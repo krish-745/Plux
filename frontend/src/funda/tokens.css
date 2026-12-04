@@ -1,0 +1,116 @@
+/* Funda web-app colours: Caddy's palette, read from caddy.app's own :root on 2026-11-09. */
+:root {
+  --color-black: #1e1e1e;
+  --color-off-white: #f4f1ec;
+  --color-white: #ffffff;
+  --color-neutral-50: #f8f7f4;
+
+  --color-brand: #615cf5;
+  --color-brand-hover: #5753dc;
+
+  --color-butter: #f9f2ae;
+  --color-marigold: #c9742a;
+  --color-chestnut: #a96948;
+  --color-rose: #c29b92;
+  --color-maroon: #40242b;
+  --color-lavender: #c8b3d3;
+  --color-cornflower: #96c5f9;
+  --color-sky: #4ebaff;
+  --color-navy: #254b84;
+  --color-mist: #ddebf6;
+  --color-pistachio: #bed599;
+  --color-pine: #457958;
+  --color-mint: #e8f5e5;
+
+  --color-grey-50: #fafafa;
+  --color-grey-100: #e2e2e2;
+  --color-grey-150: #d9d9d9;
+  --color-grey-200: #c9c9c9;
+  --color-grey-300: #b1b1b1;
+  --color-grey-400: #989898;
+  --color-grey-500: #808080;
+  --color-grey-600: #676767;
+  --color-grey-700: #4f4f4f;
+  --color-grey-800: #363636;
+
+  --gradient-abyss: linear-gradient(167.49deg, #e9f4f5 7.39%, #95cadb 22.86%, #134b60 58.31%, #010205 90.92%);
+  --gradient-bloom: linear-gradient(180deg, #ff3662, #e2e8ff);
+  --gradient-dusk: linear-gradient(180deg, #f0dede, #1f1c1f);
+  --gradient-forest: linear-gradient(180deg, #7cb98e, #030303);
+  --gradient-forge: linear-gradient(180deg, #959595, #ff8400);
+  --gradient-iris: linear-gradient(180deg, #b3d1bc, #542168);
+  --gradient-meadow: linear-gradient(180deg, #7cb98e, #ffff00);
+
+  --button-radius: 80px;
+  --button-shadow: 0 2px 4px rgb(0 0 0 / 0.15);
+  --button-inset-shadow: inset 0 3px 0 rgb(255 255 255 / 0.25);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+/*
+ * Lustre: the tactile and motion tokens every /mvp part shares (Fork C, 2026-11-30). Literals only: tokens built from
+ * the look's surfaces (--stock, --glow, --raised) live on body in look-ascii.css, because those are declared there.
+ * The duration and curve tokens (--m-hover, --m-press, --m-out…) are in transitions.css; this adds what they lacked.
+ */
+:root {
+  /* Press: how far a thing goes into the desk. Buttons and pills, cards and rows, round icon buttons. */
+  --press-btn: 0.97;
+  --press-card: 0.99;
+  --press-icon: 0.94;
+
+  /* Arriving takes longer than leaving. A stagger step stays 30–80 ms and a whole stagger under 300 ms. */
+  --m-enter: 300ms;
+  --m-exit: 150ms;
+  --m-step: 40ms;
+  --m-rise: 6px;
+  --m-blur: 2px;
+
+  /* One focus ring everywhere: an amber outline that survives paper's box-shadow rules. */
+  --ring-w: 2px;
+  --ring-gap: 3px;
+
+  /* Hit area: 44 px, met by padding or an invisible extension, never by drawing a bigger control. */
+  --target: 44px;
+
+  /* Small crisp shadows. On the dark ground a raised thing is a step lighter with a hairline edge. */
+  --shadow-crisp: 0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-crisp-hi: 0 0 0 1px rgb(0 0 0 / 0.42), 0 2px 4px rgb(0 0 0 / 0.3);
+  --edge-hair: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  /* Inks on paper (the change cards and anything else printed on --paper). */
+  --paper-ink: #1a1612;
+  --paper-ink-2: #3f3f3f;
+  --paper-ink-3: #6a6a6a;
+  --paper-warn: #9a4f12;
+  --paper-line: rgb(0 0 0 / 0.18);
+  --paper-hover: rgb(0 0 0 / 0.06);
+
+  /* Brick red for a failure, as text or a mark; never a red slab. */
+  --danger: #f0a08c;
+  --danger-rgb: 240 160 140;
+}
+
+/* The header's bare tiles (/mvp): places, streak and points. Built on base.css's paper and ground. */
+:root {
+  --tile: 44px;
+  --tile-r: 12px;
+  --tile-ink: rgb(var(--paper-rgb) / 0.56);
+  --tile-ink-meta: rgb(var(--paper-rgb) / 0.78);
+  --tile-ink-hi: var(--paper);
+  --tile-hover: rgb(var(--paper-rgb) / 0.06);
+  --tile-on: rgb(var(--paper-rgb) / 0.11);
+  --header-fade: linear-gradient(180deg, rgb(var(--ground-rgb) / 0.55), rgb(var(--ground-rgb) / 0));
+}
+
+/*
+ * /mvp only: the brief's ease-out, and no ease-in. / keeps its curves exactly as they were.
+ * --m-in stays a name so existing exits still resolve, but on /mvp it is the same ease-out, used at the exit time.
+ */
+html[data-edition='mvp'] {
+  --m-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --m-in: cubic-bezier(0.23, 1, 0.32, 1);
+  /* --ease-settle is not overridden here: DialKit writes it inline on <html> (base/dials.ts), and it is .22,1,.36,1,
+     close enough that the dial stays the owner. */
+}

@@ -1,0 +1,1427 @@
+{
+  "about": "The frontend checklist: every page, every feature. design = is it drawn in the frontend (done, partial, todo). wiring = does it talk to a real backend (wired, sample, none, unchecked). A Codex lane refreshes this file (frontend/docs/status-refresh.md); people and Claude edit it too. The Studio (#studio/plan), the briefs (#todo/<id>), the switcher and DialKit read it.",
+  "updated": "2026-12-04",
+  "places": [
+    {
+      "id": "onboarding",
+      "label": "Onboarding",
+      "isNew": false,
+      "screen": "welcome",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "onboarding-welcome-name-and-ai-disclosure",
+          "name": "Welcome, name and AI disclosure",
+          "src": "PLX-01 · ONB-02",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "Base onboarding draft keeps the name",
+          "needs": "Drawn in v4.",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-18-and-storage-consent",
+          "name": "18+ and storage consent",
+          "src": "Q-MINOR · ONB-02",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base draft has consent with provenance",
+          "needs": "Explicit consent card with a visible save; transcript consent separate",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-pass-and-lanyard",
+          "name": "Pass and lanyard",
+          "src": "v4 Pass.tsx",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "None needed (frontend over profile and proof)",
+          "needs": "Drawn in v4.",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-tap-path-draft-resume",
+          "name": "Tap path, draft, resume",
+          "src": "ONB-11 · T149 · T161 · T162",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base legacy draft routes",
+          "needs": "Resume where you left off; change an earlier answer and keep its source",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-typed-or-spoken-answers-with-readback",
+          "name": "Typed or spoken answers with readback",
+          "src": "llm_v2_c §13",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base guide route (goals, sharpen, time)",
+          "needs": "Readback chips: what Plux understood, Confirm or Change; fall back to taps",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-side-question-then-back-to-the-step",
+          "name": "Side question, then back to the step",
+          "src": "llm_v2_b · T108",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Base ask route",
+          "needs": "Ask about the current step, grounded answer with source, Back to the step",
+          "open": null
+        },
+        {
+          "id": "onboarding-teach-a-junior-opener",
+          "name": "Teach-a-junior opener",
+          "src": "LOOP-21/23 · R-021",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Name or pick a strength; \"Nothing yet\"; defer the check",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-test-out-on-the-claimed-topic",
+          "name": "Test-out on the claimed topic",
+          "src": "R-021–027 · YOU-11",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "General checks exist",
+          "needs": "Three questions on the claim; Beginner/Intermediate or untested; check later",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-nothing-to-claim-micro-lesson-route",
+          "name": "Nothing to claim: micro-lesson route",
+          "src": "03c · R-023 · T192",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "Three-minute Board micro-lesson and check; honest \"not checkable yet\"",
+          "open": null
+        },
+        {
+          "id": "onboarding-lead-goal-more-goals-one-sharpening-question",
+          "name": "Lead goal, more goals, one sharpening question",
+          "src": "ONB-04/05 · SCO-10–18",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base goal options",
+          "needs": "Lead plus up to two; one graph-backed clarifier; keep the stated aspiration",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-not-sure-yet-and-trial-journeys",
+          "name": "\"Not sure yet\" and trial journeys",
+          "src": "YAP-01/05",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "Talk about enjoy/tried/fear; two or three non-binding trials (/mvp has the logic)",
+          "open": null
+        },
+        {
+          "id": "onboarding-programme-year-semester",
+          "name": "Programme, year, semester",
+          "src": "ONB-03 · T205 · T206",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base programme and semester",
+          "needs": "Programme, year and term pickers; what each programme supports",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-earlier-core-courses-and-claims",
+          "name": "Earlier core courses and claims",
+          "src": "ONB-06/13/16 · R-020",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base past cores and claims",
+          "needs": "Inferred cores to confirm; not-cleared flags; claims stay untested until proven",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-this-term-s-courses-and-timetable",
+          "name": "This term’s courses and timetable",
+          "src": "T206",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Seed timeslot table only",
+          "needs": "Cores preselected, electives and backlogs, Mon–Sat slots, clash fixing by hand",
+          "open": null
+        },
+        {
+          "id": "onboarding-institute-calendar-loads-itself",
+          "name": "Institute calendar loads itself",
+          "src": "T207 · T068",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Seed calendar table only",
+          "needs": "Term dates, exams, holidays and swapped days shown; day-load labels",
+          "open": null
+        },
+        {
+          "id": "onboarding-transcript-consent-and-upload",
+          "name": "Transcript consent and upload",
+          "src": "T205",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.48-t205 upload route",
+          "needs": "Consent, PDF/photo upload or photo, unreadable and retake states, manual fallback",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-transcript-review-fix-rows-confirm",
+          "name": "Transcript review, fix rows, confirm",
+          "src": "T205 · T198",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Record confirm route",
+          "needs": "Editable rows with confidence and source, missing terms, separate Confirm",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-term-by-term-academic-record",
+          "name": "Term-by-term academic record",
+          "src": "R-380 · T198 · T199",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.17-t198 record routes",
+          "needs": "Record by term: credits, grade, result, backlog, source; credits left and runway",
+          "open": null
+        },
+        {
+          "id": "onboarding-unknown-cgpa-asked-for-never-zero",
+          "name": "Unknown CGPA, asked for, never zero",
+          "src": "T131–T134",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.13-t132, 5.18-t134",
+          "needs": "Leave it unknown; a specific ask; blocked rule shown; carry on",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-goal-rapid-fire-3-8-no-score",
+          "name": "Goal rapid fire, 3–8, no score",
+          "src": "LOOP-20 · R-020 · T135",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Engine rapid-fire routes",
+          "needs": "Stops early, \"Don’t know\" works, shows the gap with no score",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-first-lesson-and-today-warm-up",
+          "name": "First lesson and Today warm-up",
+          "src": "LOOP-28/29",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "First Board lesson opens on a check; Today opens on one recall question or Not now",
+          "open": null
+        },
+        {
+          "id": "onboarding-time-and-learning-preferences",
+          "name": "Time and learning preferences",
+          "src": "ONB-08/09 · LOOP-22",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Base draft time and voice",
+          "needs": "Weekly hours, session length, tone, resources, modality, language",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-speech-voice-preview-and-fallback",
+          "name": "Speech, voice preview and fallback",
+          "src": "VOX-01–06 · T176",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/3.9-voice candidate",
+          "needs": "Speak or type, hear Plux, pick tone, turn speech off, text path on failure",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-fit-band-and-honest-choices",
+          "name": "Fit band and honest choices",
+          "src": "R-009/022 · IVE-01–06",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Fit-band route",
+          "needs": "Coverage, outside hours, band and next steps per goal; alternatives; partial routes",
+          "open": null
+        },
+        {
+          "id": "onboarding-when-then-moment-weekly-target-habit-opt-in",
+          "name": "When-then moment, weekly target, habit opt-in",
+          "src": "WHEN-01 · ECO-04 · T227",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/6.29 habit opt-in candidate",
+          "needs": "Pick a moment; choose 2–7 proof-days; opt in to habits (/mvp has WhenThen)",
+          "open": null
+        },
+        {
+          "id": "onboarding-earned-trail-reveal-and-first-plan",
+          "name": "Earned trail, reveal and first plan",
+          "src": "TRL-02 · ONB-10 · T162",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Legacy finish route; rewards candidate",
+          "needs": "Trail with earned cards; first plan inside the budget; real progress",
+          "open": "/riffs/onboarding/v4"
+        },
+        {
+          "id": "onboarding-book-the-next-session",
+          "name": "Book the next session",
+          "src": "REM-02 · T068",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None needed (offline calendar file)",
+          "needs": "Next moment and length; one calendar event; replace the old one",
+          "open": null
+        },
+        {
+          "id": "onboarding-ask-later-and-what-plux-remembers",
+          "name": "Ask later, and what Plux remembers",
+          "src": "ONB-12–16 · 03f",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Profile and memory routes",
+          "needs": "One optional ask with its payoff; review, edit, forget; off the record",
+          "open": null
+        },
+        {
+          "id": "onboarding-timing-and-readiness-receipts",
+          "name": "Timing and readiness receipts",
+          "src": "LOOP-21 · T191/T192",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "Admin funnel, readiness",
+          "needs": "First evidence, proof and plan timed separately",
+          "open": "/riffs/onboarding/v4"
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "label": "Today",
+      "isNew": false,
+      "screen": "today",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "today-today-layout",
+          "name": "Today layout",
+          "src": "NAV-07, R-227",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today",
+          "needs": "Resolve the full columns and week wheel against the PRD sequence: the opening question, one next step, then an expandable Also waiting line.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-first-recall",
+          "name": "First recall question",
+          "src": "LOOP-28 · 03 §3.14",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and block answers",
+          "needs": "Load the first recall before Today opens. Reveal the page when the student answers or skips it.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-next-step",
+          "name": "One next step that fits the time",
+          "src": "HOME-01/06/08 · LOOP-22/25",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and blocks",
+          "needs": "Keep 5, 10 and 30 minutes, Why this and alternatives. Start the matching Board work and count progress from its checked result.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-pull-to-plan",
+          "name": "End-of-page pull to Plan",
+          "src": "Today v2 Next.tsx · navPull · product lead review",
+          "design": "partial",
+          "wiring": "none",
+          "backend": "None needed (frontend navigation)",
+          "needs": "Rework the pull into Plan. The current gesture and preview need product lead approval.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-daily-deck-swipe",
+          "name": "Daily Deck (swipe)",
+          "src": "DLY-01 to DLY-07, R-032, R-031",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today, blocks and answer submission",
+          "needs": "Keep the wheel. Deal 3–5 cards, add swipe judgments, recall misses and short follow-ups, and offer a spoiler-free result for the optional hard problem.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-proactive-to-dos",
+          "name": "Proactive to-dos",
+          "src": "TODO-01–04 · R-038, R-125 · T171, T219",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/nudges and POST /api/students/{sid}/nudges/{nid}/{status}",
+          "needs": "Show clickable source citations, a date and slot for personal tasks, and follow-up states for accepted work. Use eligible check evidence for proof.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-comeback",
+          "name": "Comeback",
+          "src": "CMB-01 to CMB-04, R-048, R-195",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and student clock advance",
+          "needs": "Remove the days-away count. Give the stamp, ask the reason once when eligible, and refit the smaller day. Put long-lapse rapid fire after the warm-up.",
+          "open": "/riffs/today/v2?sc=comeback"
+        },
+        {
+          "id": "today-streak-weekly-ring-stop-line",
+          "name": "Streak, weekly ring, stop line",
+          "src": "ECO-04, ECO-06, R-035, R-156, R-196",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and student progress",
+          "needs": "Show proof-days from eligible checks and mark frozen days as kept. Make the stop line follow the chosen time budget.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-packs",
+          "name": "Packs",
+          "src": "PACK-01 to PACK-09, R-150",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "T166 rewards and pack rules in stream 5; confirm the student pack contract on the integration base",
+          "needs": "Show the advertised contents after opening and on long press, keep packs quiet in exam weeks, and keep goal-required practice available outside packs.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-exam-countdown",
+          "name": "Exam countdown",
+          "src": "EXM-02, R-192",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
+          "needs": "Put the next verified exam in the header and rail. Show “not published” for unknown dates and ask about topics once after the exam.",
+          "open": "/riffs/today/v2?sc=exam"
+        },
+        {
+          "id": "today-continuity-lines",
+          "name": "Continuity lines",
+          "src": "KNW-20 to KNW-29, R-313, R-314",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: T155 after the core gate in Phase L",
+          "needs": "Draw one sourced line after the first question, with consented promise follow-ups and one-time life-event acknowledgment. Skip the line on comeback.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-weekly-reckoning",
+          "name": "Weekly reckoning",
+          "src": "OUT-13 · KNW-25 · PLX-10 · T227, T232",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.29-habit-rollup: /api/students/{sid}/habits and /habits/opt-in (T227)",
+          "needs": "Keep planned, proven and changed. Ask what the student did outside, get consent before showing a habit pattern, and show at most one per week.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-campus-weather",
+          "name": "Campus weather",
+          "src": "OUT-12, R-143",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.41-t194-dated-rows: dated events and evidence",
+          "needs": "Keep the five-minute dose, what slips and Undo. Add the busy-week trigger and make the choice change the work due.",
+          "open": "/riffs/today/v2?sc=slammed"
+        },
+        {
+          "id": "today-class-recap-ics-booking",
+          "name": "Class recap, .ics, booking",
+          "src": "CLS-01, REM-01, REM-02, R-161, R-162, R-220",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Draw two questions after class and a next-session booking with a saved time and calendar file. The current example is one recap and a fixed office-hours event.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-calendar-and-week-fit",
+          "name": "Calendar labels, exam weather, and week fit",
+          "src": "T206, T207 · 03c",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/1.22-t207-calendar: calendar branch contract (T206/T207, T248–T251); wbs/6.4-unified-backend: plan/week and plan/semester",
+          "needs": "Add holiday/exam/event labels, shrink load and pause new topics in exam windows. Fit steps around class/free slots and replan after timetable edits.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-one-number",
+          "name": "Proofs this week and ring only",
+          "src": "NAV-07",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and student progress",
+          "needs": "Keep proofs this week and the weekly ring. Resolve the header points and streak, pack meters and extra proof-day tally against NAV-07.",
+          "open": "/riffs/today/v2"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "label": "Plan",
+      "isNew": false,
+      "screen": "map",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "plan-the-trail-top-to-bottom-cup",
+          "name": "The trail (top to bottom, cup)",
+          "src": "03c §3.6 · TRL-01–07 · R-037",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
+          "needs": "Drawn in /mvp.",
+          "open": "/riffs/plan/v1?d=today"
+        },
+        {
+          "id": "plan-trail-extras",
+          "name": "Trail extras",
+          "src": "03c §3.6 · TRL-03–08 · R-157, R-207, R-225",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/plan-log, change explanations and put-back",
+          "needs": "Drawn in /mvp.",
+          "open": "/riffs/plan/v1?d=today"
+        },
+        {
+          "id": "plan-plan-nodes-and-cards-with-levels",
+          "name": "Plan nodes and cards with levels",
+          "src": "03 §3.2 · MOD-01–08 · R-023–024, R-190, R-229 · 10b D5",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/model and the levels/evidence router",
+          "needs": "Show four proof words with the evidence that earned them, honest checkability, and goal-specific difficulty bands.",
+          "open": "/riffs/plan/v1?d=today"
+        },
+        {
+          "id": "plan-change-cards",
+          "name": "Change cards",
+          "src": "03 §3.6 · R-014, R-254",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/plan-log, change explanations and put-back",
+          "needs": "Drawn in /mvp.",
+          "open": "/riffs/plan/v1?d=week"
+        },
+        {
+          "id": "plan-degree-skills-fork",
+          "name": "Degree, Skills, Fork",
+          "src": "PLAN-01 · R-340–343 · 10b D6",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/goal, /options and /options/choose",
+          "needs": "Draw all four interest/evidence cases, probe sprint and costed override. Show Stretch, elective options and outside hours for Mechanical to Software.",
+          "open": "/riffs/plan/v1?d=degree"
+        },
+        {
+          "id": "plan-deep-goal-maps",
+          "name": "Deep-goal maps",
+          "src": "03g §4 · KG-04 · R-041, T041",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/3.4-t041-deep-goal-collect: source collection; wbs/1.18-feature-readiness: pinned release crosswalk",
+          "needs": "Goal maps are sample content. Complete mapped journeys, stops, evidence routes, mocks and source/provenance handling.",
+          "open": "/riffs/plan/v1?d=degree"
+        },
+        {
+          "id": "plan-cpi-runway",
+          "name": "CPI runway",
+          "src": "03 §3.6 · OUT-14 · R-142",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester; T198/T233 academic record work",
+          "needs": "Show credits and the SPI required in each remaining term, or the best reachable target when the goal is out of reach.",
+          "open": "/riffs/plan/v1?d=degree"
+        },
+        {
+          "id": "plan-exam-view-what-this-paper-asks",
+          "name": "Exam view: what this paper asks",
+          "src": "03 §3.16 · EXM-03 · R-199",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/mock plus GATE and Quant form routes",
+          "needs": "Drawn in /mvp.",
+          "open": "/riffs/plan/v1?d=semester"
+        },
+        {
+          "id": "plan-three-full-journeys",
+          "name": "Three complete journeys",
+          "src": "10b P6, P9 · R-383, R-386",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
+          "needs": "Complete the software-switcher, quant and founder journeys end to end. Thinly mapped goals need an explicit partial roadmap.",
+          "open": "/riffs/plan/v1?d=today"
+        },
+        {
+          "id": "plan-new-course-lands",
+          "name": "New course lands and replans",
+          "src": "10b P1, P8 · R-379, R-385 · T219",
+          "design": "partial",
+          "wiring": "none",
+          "backend": "wbs/6.4-unified-backend: /api/admin/course-changes preview, apply and revert",
+          "needs": "Show mapped course tags/links, recheck affected plans and use the new course on the next question. Explain unmapped courses.",
+          "open": "/riffs/plan/v1?d=semester"
+        },
+        {
+          "id": "plan-mock-forms-by-level-band",
+          "name": "Goal mock forms by level band",
+          "src": "wires-delta Plan · T193",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/mock plus GATE and Quant form routes; wbs/5.33-t193-engine-on-bank (T193)",
+          "needs": "Show goal-specific mock forms and suppress any level band with no eligible items. Current Plan exam mock is a fixed 25-minute sample.",
+          "open": "/riffs/plan/v1?d=semester"
+        },
+        {
+          "id": "plan-goal-switch-rehearsal",
+          "name": "Talk through a goal switch",
+          "src": "wires-delta Agent · 04c · DECISIONS 10b",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · rehearse_switch",
+          "needs": "Preview carry-over, time cost and fit next to goal options, then leave commitment to the student’s explicit tap.",
+          "open": "/riffs/plan/v1?d=degree"
+        },
+        {
+          "id": "plan-external-citations-and-licence",
+          "name": "External goal citations and licence rules",
+          "src": "wires-delta Agent · 03g §4 · T216, T220",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/3.4-t041-deep-goal-collect and wbs/4.16-cited-figures: source data",
+          "needs": "Show sourced evidence with provenance and apply official-paper link-only/licence rules where goal maps cite external sources.",
+          "open": "#map/goals"
+        },
+        {
+          "id": "plan-course-topic-week",
+          "name": "Week plan by course and topic",
+          "src": "10b D4 · D018",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
+          "needs": "Lead with course and topic cards, roll progress up to the course, and keep the “syllabus not written yet” state.",
+          "open": "/riffs/plan/v1?d=semester"
+        },
+        {
+          "id": "plan-registration-rules",
+          "name": "Registration-aware courses and honest gaps",
+          "src": "10b D3–D4 · R-381 · T199",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.16-t199-real-rules: planner; wbs/3.6-rules-on-base: sourced rules seed",
+          "needs": "Show dated eligibility rules and outside steps where rules are unverified. Keep ineligible courses out of the registration list.",
+          "open": "/riffs/plan/v1?d=semester"
+        },
+        {
+          "id": "plan-catalogue-source-links",
+          "name": "Catalogue steps and source links",
+          "src": "10b P5 · R-382 · T219, T222",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/1.18-feature-readiness: feature-to-asset crosswalk; T222 specifies the sources API",
+          "needs": "Give each step a catalogue source link and a route into Board or Studio scaffolding.",
+          "open": "/riffs/plan/v1?d=semester"
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "label": "Board",
+      "isNew": false,
+      "screen": "board",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "board-lesson-player-and-stock-scenes",
+          "name": "Lesson player and stock scenes",
+          "src": "04b §A · BRD-10–14 · R-043",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Drawn in /mvp.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-pointer-and-focus-tags",
+          "name": "Pointer and focus tags",
+          "src": "04b §A · BRD-22 · BT-01–13 · R-044",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Drawn in /mvp.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-check-first-then-the-lesson",
+          "name": "Check first, then the lesson",
+          "src": "03c §3.1 · LOOP-29",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/blocks/{topic} and /blocks/{topic}/answers",
+          "needs": "Drawn in /mvp.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-generated-lesson-states",
+          "name": "Generated lesson states",
+          "src": "04b §A · BRD-20 · R-045, R-139",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Show named loading steps, a single repair attempt before the verified stock fallback, and exact replay. Surface prewritten lessons for the next two cards.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-new-components",
+          "name": "New components",
+          "src": "04b §A.3 · BRD-21 · R-140",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Stock scenes cover the seven BRD-21 components. Add the R-140 audit kinds (graph traversal, sorting trace, probability tree, confusion matrix) with code-computed answers.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-level-up-moment-stamps",
+          "name": "Level-up moment and stamps",
+          "src": "03c §3.1 · ECO-09, ECO-11",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/model and the levels/evidence router",
+          "needs": "Drawn in /mvp.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-plux-gets-quieter-catch-it",
+          "name": "Plux gets quieter, Catch it",
+          "src": "04b §A · BRD-24, BRD-25 · R-223, R-224",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "Draw the quieter coaching state and Catch it correction flow retained in P2.",
+          "open": null
+        },
+        {
+          "id": "board-source-chips-and-notebook-pane",
+          "name": "Lesson citations and Notebook pane",
+          "src": "04b §A · NAV-05 · T221–T222",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · search_notes; T222 specifies the sources API",
+          "needs": "Give saved lines and Make me notes citations with page or segment links and keep the pane available beside the lesson.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-live-drawing-and-element-questions",
+          "name": "Live drawing and questions about an element",
+          "src": "04b §A.5–A.6",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Let Plux draw and point in a conversation and let the student ask about the tapped element with scene context attached.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-explain-and-checked-beats",
+          "name": "Explain-only and code-checked beats",
+          "src": "04b §A.2–A.3 · 10b P2",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Leave explaining primitives ungraded. End each checked beat with one ask and a code-computed answer key.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-reduced-motion-focus",
+          "name": "Reduced-motion focus",
+          "src": "04b §A · wires delta Board",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Use a stable highlight in reduced motion in place of pointer travel.",
+          "open": "#board/bst"
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "label": "Arena",
+      "isNew": true,
+      "screen": "arena",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "arena-arena-home",
+          "name": "Arena home",
+          "src": "03 §3.14, MOD-10, MOD-11, R-106",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/mock plus GATE and Quant form routes; T193 goal blueprints",
+          "needs": "Show the goal’s available formats and hide difficulty bands without eligible items. Add Ranked, Scrims and Arcade filters.",
+          "open": "#arena"
+        },
+        {
+          "id": "arena-timed-mock",
+          "name": "Timed mock",
+          "src": "MOCK-01, R-028, R-181, T218",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/mock plus GATE and Quant form routes; wbs/5.36-quant-formats: T218",
+          "needs": "Add goal-specific mock previews, including duration and a locked Notebook, and a Learn this source link after submit. Keep flags, saving wrong items and the weak-mock sprint.",
+          "open": "#arena/mock"
+        },
+        {
+          "id": "arena-practice-hints",
+          "name": "Practice, hints",
+          "src": "R-034, R-130, R-165, T216",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "T216 teaching-source endpoint; wbs/6.17-source-todos-and-tools: learn_this (T221)",
+          "needs": "Keep free hint rungs and source labels. Add a code-built teaching-source citation chip for each item, respecting link-only sources.",
+          "open": "#arena/practice/trees"
+        },
+        {
+          "id": "arena-voice-mock-interview",
+          "name": "Voice mock interview",
+          "src": "M5, R-105, R-106",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · role-play tools; local speech routes under the student API",
+          "needs": "Drawn in /mvp.",
+          "open": "#arena/room/tech"
+        },
+        {
+          "id": "arena-role-play-viva-answer-writing-teach-back",
+          "name": "Role play, viva, answer writing, teach-back",
+          "src": "M6 to M9, R-107 to R-110, R-371, R-255",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · end_roleplay; wbs/1.19-studio-assets: T195",
+          "needs": "Show a persistent End action and enforce the 12-turn or 15-minute cap. Provide scenario and rubric report, while keeping answer writing in Pad and teach-back in the deck.",
+          "open": "#arena/room/pitch"
+        },
+        {
+          "id": "arena-studio-canvas-pad-sheet-talk-game",
+          "name": "Studio: Canvas, Pad, Sheet, Talk, Game",
+          "src": "03g §2, STU-01 to STU-05, M12 to M23, R-355 to R-368, T195",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/1.19-studio-assets: T195; wbs/5.36-quant-formats: M20 and M22; backend Phase L.4 grading",
+          "needs": "Add task variety and show checked criteria with where the feedback points. Keep Practice/Proven distinctions visible and let the student save the report to Notebook.",
+          "open": "#arena/studio/canvas"
+        },
+        {
+          "id": "arena-timed-set-ghost-run-chocolate-problem",
+          "name": "Timed set, ghost run, chocolate problem",
+          "src": "M3, M10, M21, R-151, R-159, T218",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.36-quant-formats: M21 Arena sprint (T218)",
+          "needs": "Keep the 80-in-8 Game, the ghost after the run and a spoiler-free share line. Surface the student’s own best on Arena home.",
+          "open": "#arena/studio/game"
+        },
+        {
+          "id": "arena-quant-mock-and-interview",
+          "name": "GRE Quant mock and Quant interview",
+          "src": "T218 · M4, M5 · R-105, R-106",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.36-quant-formats: GRE mock and Quant interview",
+          "needs": "Add a GRE Quant mock and interview entry, including goal-specific briefs and feedback.",
+          "open": "#arena"
+        },
+        {
+          "id": "arena-market-making-and-proof-pad",
+          "name": "Market-making Game and proof Pad",
+          "src": "03g §3 · M20, M22 · T218",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.36-quant-formats: M20 market-making and M22 proof tasks",
+          "needs": "Draw the market’s P&L, spread, inventory and mastery receipt. Add one to four proof problems to Pad with code checks and rubric feedback.",
+          "open": "#arena"
+        },
+        {
+          "id": "arena-format-reports",
+          "name": "Reports for every Arena format",
+          "src": "03g §3 · R-105–110, R-371, R-391 · T195",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/1.19-studio-assets: reviewed format assets; backend Phase L.4 uses open_marks.py",
+          "needs": "Keep replay, redline and next rep across formats. Distinguish code scores from model feedback and mark rubric work Practised until calibrated.",
+          "open": "#arena"
+        },
+        {
+          "id": "arena-teaching-sources-and-figure-holds",
+          "name": "Teaching sources and reviewed figures",
+          "src": "R-039 · T192, T216, T221–T223",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.17-source-todos-and-tools: learn_this; wbs/4.16-cited-figures: flag-off figure contract",
+          "needs": "Link each graded item to its teaching source. Offer Learn this after submit and hold items whose required figures lack human sign-off.",
+          "open": "#arena/mock"
+        }
+      ]
+    },
+    {
+      "id": "notebook",
+      "label": "Notebook",
+      "isNew": true,
+      "screen": "notebook",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "notebook-course-notebook-slice-a",
+          "name": "Shelf, course, goal and mix notebooks",
+          "src": "03 §3.15 NB-01 to NB-04, NB-06; R-178 to R-181, R-185",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T167 stream 5: wbs/5.31-t167-keep-notebook@002b29f9 has student blocks. Notebook membership and custom mixes have no route.",
+          "needs": "Follow the /wires shelf and document layout. Derive counts and empty spines from scoped blocks. File by course, unit and skill, or by goal route order. Keep unassigned blocks in Loose.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-plux-s-edits-as-a-diff",
+          "name": "Plux's edits as a diff",
+          "src": "03 §3.15 NB-05; R-182",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "04h and Q-NB-TOOL specify Notebook proposals. T221 drafts cited notes. Notebook edit apply is pending.",
+          "needs": "Keep the diff beside the target block. Show Accept, Decline, Edit, Cancel and Undo. Require approval before changing student text, and cite every Plux edit.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-make-me-notes-cheat-sheet",
+          "name": "Make me notes",
+          "src": "03 §3.15 NB-09; R-186; T221",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T221 stream 6: wbs/6.17-source-todos-and-tools@3b3dcb18 POST /api/students/{sid}/notebook/draft returns status, blocks and missing_skill_ids.",
+          "needs": "Show one weak-skill-first draft, cited line by line, with Accept and file and Decline. Distinguish missing class notes, loading and failed generation.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-cited-source-blocks",
+          "name": "Cited source blocks and merged duplicates",
+          "src": "03 §3.15 NB-01/NB-02/NB-05; 05b R-179/R-182; T216, T221",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T216/T221/T222 streams 4/5/6: wbs/6.17-source-todos-and-tools@3b3dcb18 has item teaching sources and skill passages.",
+          "needs": "Make source-backed Board lines, questions, side answers, own text and external excerpts visible as citation blocks. Build links from source IDs, retain provenance/page/licence, merge duplicate sources, and keep official exam papers link-only.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-cited-pane-entry-points",
+          "name": "Notebook pane on Board, dock and Arena results",
+          "src": "03 §3.14 NAV-05; 03 §3.15; wires-delta T221",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "Frontend entry points share T167 block storage and engine assessment state.",
+          "needs": "Open the same Notebook beside the Board, Dock and Arena results. Keep it closed during rapid fire, checks and timed mocks.",
+          "open": "#notebook"
+        },
+        {
+          "id": "notebook-student-note-uploads",
+          "name": "Upload and review student notes",
+          "src": "T175; R-219; backend DECISIONS 4 Dec and PLAN L.7",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Tech-1 / tech lead Phase L.7. wbs/5.38-t175-note-uploads@8bf9b1a9 has a gated T175 experiment. Base has upload schema.",
+          "needs": "Design consent, local upload and photo review, indexing and rejection states, student-source attribution, per-student Forget and reset. Refuse exam papers.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-capture",
+          "name": "Save from lessons, chat, practice and results",
+          "src": "NB-01, NB-04; R-178, R-181; STU-05",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T167 POST /api/students/{sid}/notebook on wbs/5.31-t167-keep-notebook@002b29f9.",
+          "needs": "Cover typed notes, Board lines and scenes, main and side turns, reviewed wrong or flagged answers and Studio reports. Show saving, saved, duplicate and retry states. Preserve source, skill and author.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-history",
+          "name": "Version history and restore",
+          "src": "NB-05; R-182; T167",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T167 GET /api/students/{sid}/notebook/{block_id}/versions; POST appends a block version.",
+          "needs": "Show history, selected version, loading and missing history. Restore as a new version and confirm the result.",
+          "open": "#notebook/ds/history"
+        },
+        {
+          "id": "notebook-one-page",
+          "name": "One-page study sheet",
+          "src": "NB-08; R-184; CHT-01",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "Local export uses Notebook blocks, mastery and cited past-paper patterns. No export route needed for this view.",
+          "needs": "Preview and download a local sheet for the selected course, goal or mix. Pick weak skills and sourced past-paper patterns. Show when there's too little material.",
+          "open": "#notebook/ds/sheet"
+        },
+        {
+          "id": "notebook-practice-proof-boundary",
+          "name": "Replay, saved mistakes and the proof boundary",
+          "src": "NB-06, NB-07; R-183, R-185, R-249; T067, T167",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "Stream 5 engine picker and evidence guard on wbs/6.4-unified-backend. Saved-item exclusion still needs a verified join to T167.",
+          "needs": "Rerender saved scenes and re-ask saved questions as practice without evidence. Bring back a due mistake before a fresh same-family check. Use engine mastery dots and show the indexed lesson fallback.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-learn-this",
+          "name": "Learn this and browse cited sources",
+          "src": "R-039; T216, T220–T223",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "T221/T222 GET /api/items/{item_id}/teaching-sources and GET /api/skills/{skill_id}/passages on wbs/6.17-source-todos-and-tools@3b3dcb18.",
+          "needs": "Open teaching sources after submit and from Arena. Handle no source, failed lookup and link-only material. Label outside supplements and retain citations when saving.",
+          "open": null
+        },
+        {
+          "id": "notebook-search",
+          "name": "Find saved material",
+          "src": "Shelf + Library brief; NB-03; search scope inferred",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "No personal Notebook search route identified. Agent search_notes searches teaching material.",
+          "needs": "Confirm scope for personal search and skill, course and source filters. Distinguish no matches from an empty notebook.",
+          "open": null
+        },
+        {
+          "id": "notebook-privacy",
+          "name": "Notebook privacy and Forget",
+          "src": "NB-06; T167 and T175; You privacy controls",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "T167 wbs/5.31-t167-keep-notebook@002b29f9 adds include_notebook to POST /api/students/{sid}/memory/forget-all. Notebook package export is unconfirmed.",
+          "needs": "Explain the difference between private notes and Plux memory. Keep Notebook by default and offer explicit deletion with progress, failure and result. Confirm whether full Notebook export belongs in You.",
+          "open": null
+        },
+        {
+          "id": "notebook-share-practice",
+          "name": "Share an original question as practice",
+          "src": "DAT-07; R-241; T103 replaces T076",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Stream 4 bank intake/review lane. A Notebook-facing submission contract is unverified.",
+          "needs": "Design explicit opt-in, anonymous review and decision states. Keep submissions practice-only for the author.",
+          "open": null
+        }
+      ]
+    },
+    {
+      "id": "you",
+      "label": "You",
+      "isNew": false,
+      "screen": "you",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "you-what-plux-thinks-you-know",
+          "name": "What Plux thinks you know",
+          "src": "YOU-10 · YOU-11 · R-221 · 03f §5",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/model and the levels/evidence router",
+          "needs": "Drawn in /mvp.",
+          "open": "#you"
+        },
+        {
+          "id": "you-what-plux-knows-memory",
+          "name": "What Plux knows (memory)",
+          "src": "KNW-33 · KNW-34 · KNW-35 · YOU-12 · R-305",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/memory, /memory/forget-all and /memory/pause",
+          "needs": "Drawn in /mvp.",
+          "open": "#you"
+        },
+        {
+          "id": "you-stamp-book-chalk-tiers-shop",
+          "name": "Stamp book, chalk tiers, shop",
+          "src": "ECO-02 · ECO-11 · ECO-12 · R-194",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Drawn in /mvp.",
+          "open": "#you"
+        },
+        {
+          "id": "you-sure-and-right-solo-rate",
+          "name": "Sure and right, solo rate",
+          "src": "DLY-06 · AIR-05 · R-033 · R-127",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/progress and /model",
+          "needs": "Drawn in /mvp.",
+          "open": "#you"
+        },
+        {
+          "id": "you-settings",
+          "name": "Settings",
+          "src": "PLX-09 · MDL-01 to MDL-04 · LANG-01 · R-046 · D3",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/models supplies available models and effort",
+          "needs": "Show probed models only, hide the picker for a single model, and default to low effort. Keep teaching English and expose the requested tone setting.",
+          "open": "#you"
+        },
+        {
+          "id": "you-academic-record-term-by-term",
+          "name": "Academic record, term by term",
+          "src": "10b P3 · R-380 · 03f §2 · T198",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.17-t198-academic-record: GET, POST and PATCH /api/students/{sid}/record",
+          "needs": "Show editable term rows for course, credits, grade scale, result, backlog/repeat and provenance. Reflect edits on next request.",
+          "open": "#you"
+        },
+        {
+          "id": "you-credits-eligibility-cgpa-runway",
+          "name": "Credits left, eligibility, CGPA runway",
+          "src": "T198 · T199 · D016 · wires-delta.html You",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.17-t198-academic-record: GET, POST and PATCH /api/students/{sid}/record; wbs/5.16-t199-real-rules: planner; wbs/3.6-rules-on-base: sourced rules seed",
+          "needs": "Calculate and source credits left, eligibility and CGPA runway from record and verified programme rules. Name missing/unverified rules.",
+          "open": "#you"
+        },
+        {
+          "id": "you-lighter-week-support",
+          "name": "Lighter week, when the student says so",
+          "src": "T202 · T209 · wires-delta.html You",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "Offer once only after student mentions a hard time. Never infer or add a generic button. Halve minutes, keep reviews, freeze streak, show sourced campus/national contacts.",
+          "open": "#you"
+        },
+        {
+          "id": "you-lighter-week-expiry",
+          "name": "End or extend a lighter week, with expiry",
+          "src": "T202:55-57 · wires-delta.html You",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "Allow early end or one extension. Show expiry on plan card and expire by day 14.",
+          "open": "#map"
+        },
+        {
+          "id": "you-minimal-expiring-support-note",
+          "name": "Minimal, expiring support note",
+          "src": "T202:56-57 · wires-delta.html You",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "None yet",
+          "needs": "Keep only lighter-week expiry, delete it then, and store nothing on decline.",
+          "open": "#you"
+        },
+        {
+          "id": "you-support-contacts-and-campus-how-tos",
+          "name": "Support contacts and campus how-tos",
+          "src": "T202, T209 · PLX-06",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Show verified national and locally configured campus contacts, plus steps, documents and templates for campus tasks.",
+          "open": "#you"
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "label": "Dock",
+      "isNew": false,
+      "screen": "today",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "dock-dock",
+          "name": "Dock",
+          "src": "NAV-02, R-042, R-188",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn",
+          "needs": "Drawn in /mvp.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-dock-fallbacks",
+          "name": "Dock fallbacks",
+          "src": "R-011, R-012, R-260, R-271, R-374",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn with blocked and provider fallback responses",
+          "needs": "Drawn in /mvp.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-changes-tray",
+          "name": "Changes tray",
+          "src": "NAV-03, NAV-04, R-189",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/proposals with approve/decline and plan-log put-back",
+          "needs": "Drawn in /mvp.",
+          "open": "#today/changes"
+        },
+        {
+          "id": "dock-just-talk-full-screen",
+          "name": "Just talk (full screen)",
+          "src": "YAP-01 to YAP-05, R-120, R-122",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · rehearse_switch; T172 lanes behind a flag",
+          "needs": "Drawn in /mvp.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-voice-states",
+          "name": "Voice states",
+          "src": "VOX-01 to VOX-05, R-101 to R-104",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/students/{sid}/speech and voice pending confirm/cancel",
+          "needs": "Drawn in /mvp.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-off-the-record-keep-this-abuse-and-distress-lines",
+          "name": "Off the record, Keep this, abuse and distress lines",
+          "src": "KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn with off_record, student memory routes and T200 cleanup",
+          "needs": "Drawn in /mvp.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-one-plux-agent-tools",
+          "name": "One agent with tools",
+          "src": "04c §1–2 · T201, T225 · backend decisions D1–D2",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · T201 and T225",
+          "needs": "Show the decided 14-tool agent, tool results and role-play’s persistent End. Keep /btw a dedicated side call.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-tool-receipts-and-sources",
+          "name": "Tool receipts and cited answers",
+          "src": "04d · T221–T222, T225, T228",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · streamed tool events and citations",
+          "needs": "Show completed and failed calls with actual results. Link each cited passage or reviewed figure to its source.",
+          "open": "#studio/system"
+        },
+        {
+          "id": "dock-side-questions",
+          "name": "Side questions and return to the thread",
+          "src": "04c · T201 · backend decision D1",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn with side lane",
+          "needs": "Give /btw a separate reply surface and a route back to the thread without adding side questions to the plan or memory.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-ungrounded-answer-label",
+          "name": "Empty notes and the ungrounded answer proposal",
+          "src": "T226, T229",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · search_notes; T229 proposal",
+          "needs": "Show when the scoped search finds nothing. Reserve a distinct ungrounded label for the proposed general-answer state pending the T229 decision.",
+          "open": "#today"
+        },
+        {
+          "id": "dock-student-context",
+          "name": "Context, memory and active thread",
+          "src": "04i §2 · T152, T201",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · profile, plan and session context",
+          "needs": "Show what context was used for the active turn and keep off-record and memory scope visible when switching threads.",
+          "open": "#studio/system"
+        },
+        {
+          "id": "dock-gender-neutral-language",
+          "name": "Gender-neutral Plux copy and voice",
+          "src": "T235 (open)",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Use gender-neutral first-person Hindi and Hinglish in chat and speech. Track voice selection with the open voice decision.",
+          "open": "#today"
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "Admin",
+      "isNew": false,
+      "screen": "admin",
+      "checked": "2026-12-04",
+      "features": [
+        {
+          "id": "admin-admin-console",
+          "name": "Admin console",
+          "src": "R-007 · R-025 to R-027 · R-036 · R-039 · R-053 · R-246 · T055 · T056",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/admin/students, /time and /checks; engine2 lever endpoints",
+          "needs": "Draw attention, funnel, twins and cost views, and show the change card and affected plans for each preset and edit.",
+          "open": "#admin"
+        },
+        {
+          "id": "admin-eval-lab",
+          "name": "Eval lab",
+          "src": "EVL-01 to EVL-06 · R-050 to R-053 · T055 · T064",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/admin/lab and /api/admin/checks; T164 bundle integration open",
+          "needs": "Show dated held-out aggregates, plain-model, no-model and rule-aware baselines, the oracle share, and human labels. Keep fixture runs visibly labeled.",
+          "open": "#admin/evals"
+        },
+        {
+          "id": "admin-grades-shape-plan-never-proof",
+          "name": "Grades shape the plan, never proof",
+          "src": "10b P2, P3, D5 · R-380 · T198",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/5.17-t198-academic-record: GET, POST and PATCH /api/students/{sid}/record",
+          "needs": "Change the Grades entered simulation to adjust the plan’s starting point and time. Reserve proof for independent, unhinted code-scored answers.",
+          "open": "#admin/students"
+        },
+        {
+          "id": "admin-human-review-eight-queues",
+          "name": "Human review, eight queues",
+          "src": "T208 · T196 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/2.30-label-review: T196 review page; T208 verdict write-back outstanding",
+          "needs": "Queues for dated data, Studio assets, key repairs, packs, labels, drafts, answer keys and figure crops. Preserve blocked/unreviewed items.",
+          "open": "#admin"
+        },
+        {
+          "id": "admin-reviewer-signoff",
+          "name": "Reviewer and sign-off",
+          "src": "T208 · T196 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/2.30-label-review: T196 review page; T208 verdict write-back outstanding",
+          "needs": "Record named human reviewer and date for each sign-off. Agents cannot label/sign assets.",
+          "open": "#admin"
+        },
+        {
+          "id": "admin-held-answer-keys",
+          "name": "Held answer keys",
+          "src": "T208 · T230 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.37-answer-keys: T230 held-key queues",
+          "needs": "Show held questions by reason. Human can accept repaired key or keep hidden; T208 says 710 remain held.",
+          "open": "#admin/catalogue"
+        },
+        {
+          "id": "admin-figure-crop-review",
+          "name": "Figure crop review",
+          "src": "T208 · T231 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/2.31-figure-review: T231 crop queue; T208 verdict write-back outstanding",
+          "needs": "Review crop-to-question match and logos. Accept/reject each crop and keep unreviewed figures held.",
+          "open": "#admin/catalogue"
+        },
+        {
+          "id": "admin-sourced-academic-rules-and-gaps",
+          "name": "Sourced academic rules and gaps",
+          "src": "T199 · D016 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.16-t199-real-rules: planner; wbs/3.6-rules-on-base: sourced rules seed",
+          "needs": "Inspect/edit dated credit limits, minors, online credits and prerequisites. List missing rules as unverified.",
+          "open": "#admin/catalogue"
+        },
+        {
+          "id": "admin-external-coverage-funnel",
+          "name": "External coverage funnel",
+          "src": "T224 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/2.32-external-coverage-gate: T224 counts and offline gate",
+          "needs": "Show collected → held → linked → indexed → licensed counts from coverage endpoint.",
+          "open": "#admin/catalogue"
+        },
+        {
+          "id": "admin-edit-student-record",
+          "name": "Edit a student's academic record",
+          "src": "T198 · T199 · R-007 · wires-delta.html Admin",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/5.17-t198-academic-record: GET, POST and PATCH /api/students/{sid}/record; base /api/admin/edit is audited",
+          "needs": "Edit record with audit/change receipt. Next request must read it and replan.",
+          "open": "#admin/students"
+        },
+        {
+          "id": "admin-eval-cases-human-labels",
+          "name": "Eval cases with human labels",
+          "src": "T196 · T197 · T208 · wires-delta.html Admin",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/2.19-plux-eval-sets: T197 cases; wbs/2.30-label-review: T196 review page",
+          "needs": "Cover safety, memory/off-record, path, side questions, tools and claims. Preserve independent second ratings where κ is required and reviewer receipts.",
+          "open": "#admin/evals"
+        },
+        {
+          "id": "admin-course-processing-and-replan",
+          "name": "Preview, apply and revert course changes",
+          "src": "10b P1, P8 · R-379, R-385 · backend decision E15",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: /api/admin/course-changes preview, apply and revert",
+          "needs": "Show a course change preview with mapped skills, unverified links and affected plans. Include the applied receipt and revert action.",
+          "open": "#admin/catalogue"
+        },
+        {
+          "id": "admin-reset-to-seed",
+          "name": "Reset to original seed",
+          "src": "10b P7 · R-005, R-384 · Reset-1",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: POST /api/admin/reset",
+          "needs": "Show the reset scope and completion state for edits, history, conversations, plans, proof, memory and caches.",
+          "open": "#admin/students"
+        },
+        {
+          "id": "admin-readiness-and-measured-outcomes",
+          "name": "Feature readiness and measured outcomes",
+          "src": "10b P13 · R-390 · T164, T191",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: T191 readiness v55 merged; /api/admin/coverage",
+          "needs": "Show feature-level readiness counts, evidence gaps and linked tasks. Include measured Board, voice, Studio, economy and character outcomes with denominators.",
+          "open": "#admin/evals"
+        }
+      ]
+    }
+  ]
+}

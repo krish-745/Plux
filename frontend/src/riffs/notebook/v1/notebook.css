@@ -1,0 +1,138 @@
+/* Notebook riff v1: the page only. Every control is a system part (.pill, .ui-input, GlassTabs, the ds Notebook and Shelf
+ * parts); this file lays them out. Screen custom properties are prefixed --nbr-. One left edge per column. */
+.nbr-page { position: relative; display: flex; justify-content: center; padding: 132px 48px 180px; color: var(--text); font-family: var(--ui); }
+.nbr-page ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
+/* One outer frame for both views, so the page's edges never move. Home: the log, then the shelf. Reading: the book
+ * you took down and its contents in a rail on the left, the header and notes running wide to its right. */
+.nbr-grid { --nbr-lib: 440px; --nbr-rail: 260px; display: grid; grid-template-columns: minmax(0, 1fr) var(--nbr-lib); gap: clamp(48px, 5vw, 80px); align-items: start; width: min(1220px, 100%); }
+.nbr-grid.is-open { grid-template-columns: var(--nbr-rail) minmax(0, 1fr); gap: clamp(48px, 4.5vw, 72px); }
+.nbr-grid.is-open .nbr-rail { order: -1; }
+@media (max-width: 1439px) { .nbr-grid { --nbr-lib: 400px; --nbr-rail: 236px; } }
+/* Reading: the notes at a reading measure; the book you took down stands where the shelf was, its contents under it. */
+
+/* ---------- Left: the log, or the open book ---------- */
+.nbr-main { min-width: 0; }
+.nbr-head h1 { margin: 0; font: 750 var(--t-display) / 1.1 var(--ui); letter-spacing: -0.025em; text-wrap: balance; }
+.nbr-head p { margin: 12px 0 0; color: var(--soft); font-size: var(--t-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.nbr-capture { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+.nbr-capture .ui-input { flex: 1; padding: 0 52px 0 44px; }
+.nbr-capture-key { position: absolute; right: 6px; }
+.nbr-capture-key:disabled { opacity: 0.4; }
+.nbr-capture-ic,
+.nbr-find-ic { position: absolute; left: 15px; color: var(--faint); pointer-events: none; }
+.nbr-fresh { margin: 20px 0 0; }
+/* Rows pad 12 px inside their hover fill; pull the list out by that much so its words share the header's left edge. */
+.nbr-home .an-log { margin: 32px -12px 0; }
+
+.nbr-back { margin: 0 0 24px -6px; }
+.nbr-back-ic { rotate: 180deg; }
+.nbr-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.nbr-tools-end { display: flex; align-items: center; gap: 8px; }
+.nbr-find { position: relative; display: flex; align-items: center; }
+/* Compact until you use it: room for the word, then it widens while you type or while it has focus. */
+.nbr-find .ui-input { width: 128px; height: 34px; padding: 0 14px 0 36px; border-radius: 999px; font-size: 13.5px; transition: width 240ms var(--ease-settle); }
+.nbr-find:is(:focus-within, .is-on) .ui-input { width: 232px; }
+.nbr-find .nbr-find-ic { left: 13px; }
+.nbr-reader > .an-draft { margin-top: 20px; max-width: none; }
+.nbr-waits {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 0; border: 0; background: none;
+  color: var(--soft); text-align: left; cursor: pointer; font: 500 var(--t-small) / 1.3 var(--ui);
+}
+.nbr-waits span { color: var(--text); font-weight: 650; text-decoration: underline; text-decoration-color: rgb(var(--paper-rgb) / 0.3); text-underline-offset: 3px; transition: text-decoration-color 150ms ease-out; }
+@media (hover: hover) { .nbr-waits:hover span { text-decoration-color: currentColor; } }
+
+.nbr-doc { margin-top: 24px; }
+.nbr-sec { display: grid; gap: 16px; scroll-margin-top: 120px; }
+.nbr-none { margin: 0; color: var(--faint); font-size: var(--t-small); }
+.nbr-doc .an-block { scroll-margin-top: 140px; border-radius: 14px; transition: background-color 600ms var(--ease-settle), box-shadow 600ms var(--ease-settle); }
+/* Arrived here from the log or the contents: the block glows warm for a moment, then settles. */
+.nbr-doc .an-block.is-focus { animation: nbr-focus 2.4s var(--ease-settle) both; }
+@keyframes nbr-focus {
+  0%, 40% { background: color-mix(in oklab, var(--brand-amber) 10%, transparent); box-shadow: 0 0 0 8px color-mix(in oklab, var(--brand-amber) 10%, transparent); }
+  100% { background: transparent; box-shadow: 0 0 0 8px transparent; }
+}
+.nbr-new { font-size: var(--t-caption); }
+.nbr-rm { margin-left: auto; opacity: 0; transition: opacity 150ms ease-out; }
+.an-block:is(:hover, :focus-within) .nbr-rm { opacity: 1; }
+.nbr-pending { list-style: none; scroll-margin-top: 140px; }
+.nbr-pending .an-diff { max-width: none; }
+.nbr-home-prop { margin-top: 4px; }
+.nbr-home-prop > span { flex: 1; color: var(--soft); font-size: var(--t-small); line-height: 1.4; }
+.nbr-home-prop > span b { color: var(--text); }
+.nbr-home-prop .pill { margin-left: 0; }
+.nbr-reader > .nbr-capture { margin-top: 28px; }
+.nbr-proof { margin: 20px 0 0; color: var(--faint); font-size: var(--t-caption); }
+.nbr-history { display: grid; gap: 16px; margin-top: 28px; }
+.nbr-reader > .an-sheet-wrap { margin-top: 28px; }
+.nbr-empty { display: grid; justify-items: start; gap: 16px; margin-top: 28px; }
+
+/* Below 1440 px the shelf stands a little slimmer so the log keeps its room. */
+@media (max-width: 1439px) { .nbr-lib .ds-shelf { --cover: 150px; --gap: 8px; } }
+
+/* ---------- Right: the library (the shelf, then the open book's contents) ---------- */
+.nbr-lib { position: sticky; top: 112px; display: grid; gap: 28px; justify-items: start; }
+.nbr-key { display: flex; align-items: center; gap: 8px; margin: 0 0 0 10px; color: var(--faint); font-size: var(--t-caption); }
+.nbr-rail { position: sticky; top: 112px; display: grid; gap: 44px; align-content: start; justify-items: start; }
+.nbr-rail .nbr-contents { width: 100%; }
+.nbr-fly { justify-self: start; }
+.nbr-contents { display: grid; gap: 6px; width: 100%; }
+.nbr-rail .nbr-contents { animation: nbr-in 420ms var(--ease-settle) 260ms both; }
+
+/* Under the shelf while a book is turned to you: its contents, row by row. Room is held so nothing below jumps. */
+.nbr-peek { display: grid; gap: 10px; min-width: 260px; padding-left: 10px; }
+.nbr-peek .nbr-label { padding: 0; }
+.nbr-peek ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nbr-peek li {
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 0;
+  color: var(--soft); font: 550 var(--t-small) / 1.3 var(--ui);
+  animation: nbr-peek-in 320ms var(--ease-settle) both; animation-delay: calc(var(--k) * 40ms + 120ms);
+}
+.nbr-peek li .an-mastery i { width: 10px; height: 10px; }
+.nbr-peek li.is-none { color: var(--faint); }
+.nbr-peek em { color: var(--faint); font: 600 var(--t-caption) / 1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; }
+@keyframes nbr-peek-in { from { opacity: 0; translate: 0 6px; filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) { .nbr-peek li, .nbr-rail .nbr-contents { animation: nbr-fade 160ms ease-out both; } }
+.nbr-label { padding-left: 10px; color: var(--faint); font: 650 var(--t-caption) / 1 var(--ui); }
+.nbr-mix { display: grid; gap: 10px; width: min(100%, 380px); padding: 18px; border-radius: 20px; }
+.nbr-mix b { font-size: var(--t-body); }
+.nbr-mix p { margin: 0; color: var(--soft); font-size: var(--t-small); line-height: 1.4; }
+.nbr-mix-pick,
+.nbr-mix-foot { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+
+/* ---------- Scenes drawn again (scenes.tsx): lines draw in, nodes follow ---------- */
+.nbr-edge { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nbr-draw 420ms var(--ease-settle) both; animation-delay: calc(var(--k) * 160ms + 80ms); }
+.nbr-node { opacity: 0; animation: nbr-pop 300ms var(--ease-settle) both; animation-delay: calc(var(--k) * 160ms); transform-box: fill-box; transform-origin: center; }
+.nbr-run { fill: color-mix(in oklab, var(--c-pis) 42%, var(--stock-up)); transform-box: fill-box; transform-origin: left center; animation: nbr-grow 360ms var(--ease-settle) both; animation-delay: calc(var(--k) * 140ms); }
+.an-scene svg text.nbr-tick { fill: var(--faint); font-size: 11px; font-weight: 600; }
+@keyframes nbr-draw { to { stroke-dashoffset: 0; } }
+@keyframes nbr-pop { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
+@keyframes nbr-grow { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ---------- Arrivals: the column rises in when you open a book or come back ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .nbr-main { animation: nbr-in 420ms var(--ease-settle) both; }
+  .nbr-contents,
+  .nbr-mix { animation: nbr-in 360ms var(--ease-settle) 80ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nbr-main, .nbr-contents, .nbr-mix { animation: nbr-fade 200ms ease-out both; }
+  .nbr-edge, .nbr-node, .nbr-run { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes nbr-in { from { opacity: 0; translate: 0 12px; filter: blur(4px); } }
+@keyframes nbr-fade { from { opacity: 0; } }
+
+/* ---------- The riff's own controls (dev only): saves arriving from elsewhere ---------- */
+.nbr-dev { position: fixed; left: 16px; bottom: 72px; z-index: 40; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px; border-radius: 20px; background: rgb(0 0 0 / 0.5); }
+.nbr-dev i { height: 1px; margin: 4px 6px; background: var(--line); }
+.nbr-dev .pill.small { height: 30px; font-size: 12.5px; box-shadow: none; }
+
+/* ---------- The ground: /mvp's sky, held as calm as Today's so the log and the pages read over it ---------- */
+[data-look='ascii'][data-screen='notebook'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
+
+/* "Make me notes": Plux's face and the words get room to breathe. */
+.nbr-ask { gap: 9px; padding-inline: 11px 15px; }
+
+/* Taking a book down: every other book, the mix book and the line under the shelf drop away before the page turns. */
+.nbr-lib :is(.ds-book, .ds-shelf-add, .nbr-peek, .nbr-key) { transition-property: transform, opacity, translate; }
+.nbr-lib.is-leaving :is(.ds-book:not([data-face]), .ds-shelf-add, .nbr-peek, .nbr-key) { opacity: 0; translate: 0 10px; transition: opacity 200ms ease-in, translate 200ms ease-in, transform var(--turn-out) var(--ease-settle); }

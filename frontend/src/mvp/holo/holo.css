@@ -1,0 +1,174 @@
+/* Holo card and the open-card layer. Ported from the team's own card-pack demo (NOTICE.md) and tuned to Funda.
+   The script writes four numbers on .hc: --px and --py (where the light sits, 0..100), --hyp (how far the card is
+   turned, 0..1) and --foil (how far in the foil is, 0..1). Every layer that follows the light is an oversized child
+   moved by `transform`, so a tilt moves layers instead of repainting gradients. */
+
+.hc {
+  --px: 50;
+  --py: 50;
+  --hyp: 0;
+  --foil: 0;
+  --hc-edge: color-mix(in srgb, var(--ground) 70%, #000);
+  /* the foil in Funda's warm colours: amber, chalk yellow, paper, clay and pistachio, not a rainbow */
+  --hc-sheen: repeating-linear-gradient(110deg, #f2b37a 0%, #f9f2ae 5%, #fff8ec 10%, #e9a8a0 15%, #c9d9a8 20%, #f2b37a 25%);
+  /* sparse specks of glitter: thresholded noise, drawn inline so nothing is fetched */
+  --hc-glitter: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 14 0 0 0 -8.6'/></filter><rect width='160' height='160' filter='url(%23g)'/></svg>");
+  position: relative;
+  border-radius: inherit;
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+}
+.hc-tilt, .hc-turn { position: absolute; inset: 0; border-radius: inherit; transform-style: preserve-3d; }
+.hc-tilt { will-change: transform; }
+/* stacked copies between the two sides give the card a real edge when it tilts or turns */
+.hc-slab { position: absolute; inset: 0; border-radius: inherit; background: var(--hc-edge); pointer-events: none; }
+.hc-slab:nth-child(1) { transform: translateZ(-1.5px); }
+.hc-slab:nth-child(2) { transform: translateZ(-3px); }
+.hc-slab:nth-child(3) { transform: translateZ(-4.5px); box-shadow: 0 26px 40px -16px rgb(10 8 4 / 0.55); }
+
+/* a side. Its content's own fill is lifted onto .hc-fill (HoloCard reads it), so the foil shines on the fill and the
+   text and art stay solid ink on top. Bottom to top: fill, foil, glitter, glare, clear coat, then the content. */
+.hc-face { --lx: var(--px); position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: inherit; container-type: inline-size; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(0); }
+/* the back is turned round and sits behind the slabs; its light runs the other way across it */
+.hc-back { --lx: calc(100 - var(--px)); transform: translateZ(-6px) rotateY(180deg); }
+/* the foil is the front's: the back is the card's reading side, plain under its clear coat */
+.hc-back :is(.hc-holo, .hc-glit) { display: none; }
+/* reduced motion: the card never turns; its sides cross-fade in 150ms, the back facing out like the front */
+.hc[data-still] .hc-back { transform: translateZ(1px); }
+.hc[data-still] .hc-face { transition: opacity 150ms ease; }
+.hc[data-still] .hc-back, .hc[data-still][data-flipped] .hc-front { opacity: 0; }
+.hc[data-still][data-flipped] .hc-back { opacity: 1; }
+.hc-fill { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background-color: var(--hc-fill-c, transparent); background-image: var(--hc-fill-i, none); }
+.hc-body { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.hc-face[data-lifted] > .hc-body > :first-child { background: transparent !important; }
+/* text on a card in the light is solid ink: the faded meta lines a small card uses would sit under 4.5:1 here */
+.hc-body :is(.mv-sc-state, .mv-sc-meta, .mv-sc-evs em) { opacity: 1 !important; }
+
+.hc-holo, .hc-glit, .hc-glare, .hc-glaze { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.hc-holo i, .hc-glit i, .hc-glare i, .hc-glaze i, .hc-glaze b { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+
+/* the foil: a sheet four times the card, slid so the light's spot lines up (background-position p% on a 400% image).
+   It sits under the text now, so it keeps the demo's full strength. */
+.hc-holo { mix-blend-mode: color-dodge; opacity: calc((0.3 + var(--hyp) * 0.6) * var(--foil)); filter: brightness(0.7) contrast(1.5) saturate(1.4); }
+.hc-holo i, .hc-glit i { width: 400%; height: 400%; background: var(--hc-sheen); transform: translate(calc(var(--lx) * -0.75%), calc(var(--py) * -0.75%)); }
+/* glitter catches the same light, held still by a mask that does not move */
+.hc-glit { mix-blend-mode: color-dodge; opacity: calc((0.3 + var(--hyp) * 0.6) * var(--foil)); filter: brightness(1.26) contrast(1.5) saturate(1.4); -webkit-mask: var(--hc-glitter) 0 0 / 140px 140px; mask: var(--hc-glitter) 0 0 / 140px 140px; }
+/* glare where the light hits: a soft spot twice the card, centred on the light */
+.hc-glare { mix-blend-mode: overlay; opacity: calc(0.25 + var(--hyp) * 0.55); }
+.hc-glare i { width: 200%; height: 200%; background: radial-gradient(circle farthest-side at 50% 50%, rgb(255 248 236 / 0.8), rgb(255 248 236 / 0.12) 38%, rgb(0 0 0 / 0.3)); transform: translate(calc(var(--lx) * 0.5% - 50%), calc(var(--py) * 0.5% - 50%)); }
+/* a clear coat (under the text, like everything that catches the light): a lit rim, a pool of light along the top, a hot spot that follows the light and two windows reflected in it */
+.hc-glaze { z-index: 1; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), inset 0 2px 1.5px rgb(255 255 255 / 0.8), inset 0 -2px 4px rgb(0 0 0 / 0.18); background: linear-gradient(rgb(255 255 255 / 0.24), #0000 16%); }
+.hc-glaze > i { width: 200%; height: 200%; background: radial-gradient(21% 13% at 50% 50%, #fff, #0000); opacity: calc(0.1 + var(--hyp) * 0.5); transform: translate(calc(var(--lx) * 0.5% - 50%), calc(var(--py) * 0.5% - 50%)); }
+.hc-glaze > b { inset: 0; width: 100%; height: 100%; overflow: hidden; -webkit-mask: linear-gradient(#000 30%, #0000 88%); mask: linear-gradient(#000 30%, #0000 88%); }
+.hc-glaze > b i { width: 220%; height: 100%; background: linear-gradient(112deg, #0000 44%, rgb(255 255 255 / 0.4) 44.4%, rgb(255 255 255 / 0.13) 52%, #0000 52.4%, #0000 54%, rgb(255 255 255 / 0.22) 54.3%, rgb(255 255 255 / 0.05) 56.4%, #0000 56.7%); transform: translateX(calc((var(--lx) - 100) * 0.5455%)); }
+
+/* how much foil a card has says how far it is proven (FOIL in foil.ts) */
+.hc[data-foil='art'] .hc-holo { display: none; }
+.hc[data-foil='art'] .hc-glit { opacity: calc((0.55 + var(--hyp) * 0.45) * var(--foil)); }
+.hc[data-foil='none'] .hc-holo, .hc[data-foil='none'] .hc-glit { display: none; }
+
+/* the slot an open card left: empty, outlined, the same radius (outline follows border-radius) */
+[data-hc-away] { background: transparent !important; box-shadow: none !important; outline: 1.5px dashed color-mix(in srgb, var(--paper) 28%, transparent); outline-offset: -1.5px; }
+[data-hc-away] > * { visibility: hidden; }
+
+/* ── the open card: a backdrop that hides the page, and the card flown from where it was to the middle ── */
+.hc-layer { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+.hc-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: radial-gradient(60% 46% at 50% 46%, rgb(232 154 60 / 0.16), #0000 70%), radial-gradient(120% 90% at 50% 40%, rgb(var(--ground-rgb) / 0.9), rgb(var(--ground-rgb) / 0.97));
+  -webkit-backdrop-filter: var(--scrim-blur);
+  backdrop-filter: var(--scrim-blur);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-settle);
+}
+.hc-layer[data-state='open'] .hc-backdrop { opacity: 1; }
+.hc-layer[data-state='closing'] .hc-backdrop { opacity: 0; transition-duration: 200ms; transition-timing-function: ease-out; }
+/* a card out of a pack: the pack's own backdrop is already there, so this one only catches the click */
+.hc-layer[data-bare] .hc-backdrop { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hc-fly { position: fixed; left: 50%; top: 46%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 22px; pointer-events: auto; will-change: transform; touch-action: none; outline: none; cursor: pointer; }
+.hc-fly > .hc { position: absolute; inset: 0; }
+.hc-fly .sc { border-radius: inherit; }
+.hc-fly:focus-visible .hc-face { outline: 2px solid var(--paper); outline-offset: -2px; }
+/* a card with nowhere to go home to fades as it goes */
+.hc-layer[data-fade][data-state='closing'] .hc-fly { opacity: 0; transition: opacity 220ms ease-out; }
+.hc-acts { position: fixed; left: 50%; top: calc(46% + var(--h, 0px) / 2 + 24px); translate: -50% 0; justify-content: center; display: flex; gap: 10px; pointer-events: auto; opacity: 0; transition: opacity 200ms ease-out; }
+.hc-acts .pill { white-space: nowrap; box-shadow: none; }
+.hc-layer[data-state='open'] .hc-acts { opacity: 1; transition-delay: 350ms; }
+.hc-layer[data-state='closing'] .hc-acts { opacity: 0; transition-delay: 0ms; transition-duration: 120ms; }
+.hc-acts .pill:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+/* reduced motion: no flight; the card and its backdrop cross-fade in place */
+.hc-layer[data-still] .hc-fly { opacity: 0; transition: opacity 250ms ease; }
+.hc-layer[data-still][data-state='open'] .hc-fly { opacity: 1; }
+.hc-layer[data-still][data-state='closing'] .hc-fly { opacity: 0; transition-duration: 200ms; }
+
+/* a slot that opens a card: the same lift as the Board's, but only where a pointer can hover, quicker, and a firmer press */
+.sc-slot.hc-opener { transition: transform 150ms var(--ease-settle), box-shadow 150ms ease; }
+.sc-slot.hc-opener:hover { transform: none; }
+@media (hover: hover) { .sc-slot.hc-opener:hover { transform: translateY(-4px) rotate(-1.5deg); } }
+.sc-slot.hc-opener:active { transform: scale(0.96); transition-duration: 100ms; }
+@media (prefers-reduced-motion: reduce) { .sc-slot.hc-opener { transition-duration: 1ms; } }
+
+/* ── #dev/holo ── */
+.hc-dev { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 32px 16px; background: var(--ground); color: var(--paper); font-family: var(--ui); text-align: center; }
+.hc-dev h1 { margin: 0; font-size: 22px; font-weight: 700; text-wrap: balance; }
+.hc-dev p { max-width: 46ch; margin: 0; color: var(--soft); font-size: 15px; line-height: 22px; text-wrap: pretty; }
+.hc-dev-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.hc-dev-row .sc-slot { width: 124px; }
+body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
+.hc-dev-free { width: min(240px, 60vw); aspect-ratio: 3 / 4; border-radius: 18px; }
+
+/* ── H6: the drawing lifts off the card face (HoloDepth.tsx) ──
+   .hd keeps the art's box (it carries .mv-cf-art). The stage turns with the pointer, the layers sit at their depths
+   and the shadow stays on the face. Only transform and opacity move. --hx/--hy (-1 to 1) come from the pointer;
+   --l is how far it is lifted (0 at rest). Each layer is scaled back by what its depth adds under the perspective, so
+   the drawing keeps its size and its 1.5px stroke; the lift reads from the parallax and the shadow. */
+.hd { --l: 0; position: relative; display: grid; perspective: 360px; }
+.hd-stage { grid-area: 1 / 1; display: grid; transform-style: preserve-3d; }
+.hd-stage > * { grid-area: 1 / 1; }
+.hd-l { display: block; width: 100%; height: 100%; outline: 1px solid transparent; backface-visibility: hidden; }
+.hd-l > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hd-shadow { display: block; color: rgb(0 0 0 / 0.5); filter: blur(1.6px); }
+.hd-shadow > svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: 1; }
+.hd-shadow > svg path { fill: none !important; stroke-width: 2.5px !important; }
+.hd-shadow.solid { align-self: center; justify-self: center; width: 84%; height: 52%; border-radius: 50%; filter: none;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.14) 60%, transparent); }
+.mv-cf.new .hd-shadow { color: rgb(0 0 0 / 0.75); }
+/* a faded drawing is see-through, so a shadow under it reads as a doubled, blurred stroke: it only lifts */
+.mv-cf.fading .hd-shadow { display: none; }
+/* group opacity on a turned layer is drawn offscreen and comes back stepped: fade the ink instead (same look at rest) */
+.hd-l > .ca.fading { opacity: 1; color: color-mix(in srgb, currentColor 50%, transparent); }
+/* a claimed or locked card is only an outline on the page: nothing for a shadow to fall on */
+:is(.mv-cf.claimed, .mv-cf.locked) .hd-shadow { display: none; }
+.hd-glow { display: none; }
+
+.hd-stage { transform: rotateX(calc(var(--hy, 0) * var(--l) * -14deg)) rotateY(calc(var(--hx, 0) * var(--l) * 16deg)); }
+.hd-back { transform: translate3d(calc(var(--hx, 0) * var(--l) * 3%), calc(var(--hy, 0) * var(--l) * 3%), calc(var(--l) * 22px)) scale(calc(1 - var(--l) * 22 / 360)); }
+.hd-front { transform: translate3d(calc(var(--hx, 0) * var(--l) * 6%), calc(var(--hy, 0) * var(--l) * 6%), calc(var(--l) * 40px)) scale(calc(1 - var(--l) * 40 / 360)); }
+.hd-shadow { opacity: min(var(--l), 1); transform: translate(calc(var(--hx, 0) * var(--l) * 5%), calc(var(--l) * 5% + var(--hy, 0) * var(--l) * 4%)) scale(calc(1 + min(var(--l), 1) * 0.03)); }
+.hd-shadow.solid { transform: translate(calc(var(--hx, 0) * var(--l) * 9%), calc(var(--l) * 9% + var(--hy, 0) * var(--l) * 6%)) scale(calc(0.75 + min(var(--l), 1) * 0.3)); }
+/* the return is quicker, on the same curve */
+.hd :is(.hd-stage, .hd-l, .hd-shadow) { transition: transform 140ms cubic-bezier(.23, 1, .32, 1), opacity 140ms cubic-bezier(.23, 1, .32, 1); }
+
+/* lifted: hover (pointer devices only), keyboard focus, the review page's pinned states, and always on the open card */
+@media (hover: hover) {
+  :is(.mv-cf, [data-edition='mvp'] :is(.sc-slot, .stk-face)):hover .hd { --l: 1; }
+}
+:is(.mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus, [data-edition='mvp'] :is(.sc-slot, .stk-face):focus-visible) .hd { --l: 1; }
+:is(.mv-cf:hover, .mv-cf:focus-visible, .mv-cf.is-hover, .mv-cf.is-focus, .sc-slot:hover, .sc-slot:focus-visible, .stk-face:hover, .stk-face:focus-visible) .hd :is(.hd-stage, .hd-l, .hd-shadow) {
+  transition: transform 200ms cubic-bezier(.23, 1, .32, 1), opacity 200ms cubic-bezier(.23, 1, .32, 1);
+}
+/* the open card already moves on its own spring: follow its tilt, stronger, with no lag */
+.hc-layer .hd { --l: 1.5; --hx: calc(var(--px, 50) / 50 - 1); --hy: calc(var(--py, 50) / 50 - 1); }
+.hc-layer .hd :is(.hd-stage, .hd-l, .hd-shadow) { transition: none; }
+
+/* reduced motion: nothing lifts or turns; the drawing only brightens a little */
+@media (prefers-reduced-motion: reduce) {
+  .hd :is(.hd-stage, .hd-l, .hd-shadow) { transform: none !important; transition: opacity 150ms ease !important; }
+  .hd .hd-shadow { opacity: 0 !important; }
+  .hd-glow { display: block; grid-area: 1 / 1; background: radial-gradient(closest-side, rgb(255 255 255 / 0.22), transparent); opacity: 0; transition: opacity 150ms ease; }
+  .hd .hd-glow { opacity: min(var(--l), 1); }
+}
+.hc-back :is(h1, h2, h3, header)[tabindex='-1']:focus { outline: none; }

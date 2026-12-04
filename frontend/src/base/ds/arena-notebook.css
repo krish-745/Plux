@@ -1,0 +1,551 @@
+/*
+ * Arena and Notebook parts, on the approved look (look-ascii.css): warm matte stock, lit rims, sunk wells, paper for the one action.
+ * Every class is prefixed `an-` (base.css already owns `.diff`, `.rule` and friends). Tokens come from base.css and look-ascii.css;
+ * the few this needs and the look doesn't have are defined on `.an` below and listed in ops/tmp-arena-notebook-inventory.md
+ * for the parent session to promote.
+ *
+ * Emphasis, as in the look: ground (text, no surface) · quiet (hairline) · resting (raised) · now (paper, once per part).
+ * Motion: press is scale .97 over 160 ms on --ease-settle; hover only on fine pointers; everything under 300 ms.
+ * The one loop is the voice level, and it stops when the page is hidden ([data-hidden]) or motion is reduced.
+ */
+
+/* ---------- Local tokens (to promote). On body, beside --stock, so a part reaches them wherever it renders (popovers are portaled) ---------- */
+body {
+  --an-rec: #e2735c;            /* recording: a warm red, never the only signal (a word and a shape go with it) */
+  --an-rec-rgb: 226 115 92;
+  --an-on-rec: #fff;
+  --an-ins: color-mix(in srgb, var(--c-pis) 16%, transparent);   /* --c-pis at 16%: words Plux adds */
+  --an-ins-line: color-mix(in srgb, var(--c-pis) 55%, transparent);
+  --an-del: rgb(var(--an-rec-rgb) / 0.12);    /* --an-rec at 12%: words Plux cuts */
+  --an-del-ink: rgb(var(--paper-rgb) / 0.55);
+  --an-on-paper-mark: #9a5a1c;  /* emphasis on the paper cheat sheet: --c-mar darkened to pass 4.5:1 on --paper */
+  --an-hot: #d8873f;            /* the last minute: --c-mar lifted to 5.2:1 on --stock for small text; marigold, not alarm red */
+  --an-surface: var(--stock, var(--row));
+  --an-surface-up: var(--stock-up, var(--row-up));
+  --an-well: var(--stock-sunk, rgb(0 0 0 / 0.25));
+  --an-rim: var(--rim, linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02)));
+  --an-raised: var(--raised, 0 10px 24px -12px rgb(0 0 0 / 0.6));
+  --an-sunk: var(--sunk, inset 0 1px 2px rgb(0 0 0 / 0.45));
+  --an-quiet-line: var(--quiet-line, rgb(255 255 255 / 0.06));
+  --an-quiet-fill: var(--quiet-fill, rgb(255 255 255 / 0.025));
+  --an-paper-key: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 0 rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.35), 0 10px 22px -12px rgb(0 0 0 / 0.75);
+}
+.an { color: var(--text); font-family: var(--ui); }
+
+/* ---------- Surfaces ---------- */
+.an-raised { border: 1px solid transparent; background: linear-gradient(var(--an-surface), var(--an-surface)) padding-box, var(--an-rim) border-box; box-shadow: var(--an-raised); }
+.an-sunk { background: var(--an-well); box-shadow: var(--an-sunk); }
+.an-quiet { border: 1px solid var(--an-quiet-line); background: var(--an-quiet-fill); }
+
+/* ---------- Buttons: the core CTA ladder (look-ascii.css): .pill.accent once per part, .pill, .pill.ghosted, .pill.danger ---------- */
+.an .pill > svg { width: 16px; height: 16px; flex: none; }
+
+/* Labels and small type */
+.an-eyebrow { margin: 0; color: var(--faint); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.an-meta { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
+.an-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 80px; border: 1px solid var(--an-quiet-line); color: var(--soft); font-size: 12.5px; font-weight: 650; white-space: nowrap; }
+.an-chip svg { width: 13px; height: 13px; }
+.an-chip.is-cap { color: var(--brand-amber); border-color: color-mix(in srgb, var(--brand-amber) 35%, transparent); }
+.an-chip.is-warn { color: var(--an-hot); border-color: color-mix(in srgb, var(--an-hot) 45%, transparent); }
+.an-plux { flex: none; color: var(--paper); }
+
+/* =====================================================================================
+   ARENA
+   ===================================================================================== */
+
+/* ---------- Scenario card: who you'll face, the brief, one Start ---------- */
+.an-scenario { display: grid; gap: 14px; width: 100%; max-width: 360px; padding: 18px; border-radius: 22px; }
+.an-scenario-top { display: flex; align-items: center; gap: 12px; }
+.an-role { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; font-size: 20px; font-weight: 760; font-variation-settings: 'ROND' 75; color: var(--ink-on-paper, #1a1612); background: var(--c-blue); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.3); }
+.an-role.is-investor { background: var(--c-pis); }
+.an-role.is-prof { background: var(--c-lav); }
+.an-scenario h3 { margin: 0; font-size: 17px; line-height: 1.2; text-wrap: balance; }
+.an-scenario p { margin: 0; color: var(--soft); font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
+.an-scenario-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.an-scenario-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.an-scenario.is-off { border-color: var(--an-quiet-line); background: var(--an-quiet-fill); box-shadow: none; }
+.an-scenario.is-off .an-role { filter: saturate(0.3) brightness(0.8); }
+
+/* ---------- Timer: three readings of the same clock (experiment) ---------- */
+.an-timer { display: inline-grid; align-items: center; color: var(--text); font-variant-numeric: tabular-nums; }
+.an-timer-say { color: var(--faint); font-size: 12.5px; font-weight: 650; min-height: 1.2em; }
+.an-timer[data-zone='minute'] .an-timer-say, .an-timer[data-zone='ten'] .an-timer-say { color: var(--an-hot); }
+.an-timer[data-zone='over'] .an-timer-say { color: var(--soft); }
+/* A: digits in a sunk well. Only the digits' colour and the word change; nothing pulses. */
+.an-timer.is-digits { grid-template-columns: auto; gap: 4px; justify-items: start; }
+.an-timer.is-digits .an-timer-face { display: inline-flex; align-items: baseline; gap: 2px; padding: 6px 14px; border-radius: 14px; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; transition: color 200ms ease; }
+.an-timer.is-digits[data-zone='minute'] .an-timer-face, .an-timer.is-digits[data-zone='ten'] .an-timer-face { color: var(--an-hot); }
+.an-timer.is-digits[data-zone='ten'] .an-timer-face { font-weight: 800; }
+/* B: a ring that drains, the time inside */
+.an-timer.is-ring { grid-template-columns: auto auto; gap: 12px; }
+.an-timer.is-ring .an-ring { position: relative; width: 64px; height: 64px; }
+.an-timer.is-ring svg { width: 64px; height: 64px; rotate: -90deg; }
+.an-timer.is-ring .an-ring-track { fill: none; stroke: var(--an-well); stroke-width: 6; }
+.an-timer.is-ring .an-ring-fill { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1000ms linear, stroke 200ms ease; }
+.an-timer.is-ring[data-zone='minute'] .an-ring-fill, .an-timer.is-ring[data-zone='ten'] .an-ring-fill { stroke: var(--an-hot); }
+.an-timer.is-ring .an-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 750; }
+/* C: a thin bar under a small readout */
+.an-timer.is-bar { grid-template-columns: 1fr auto; gap: 6px 12px; width: 220px; }
+.an-timer.is-bar .an-timer-face { font-size: 16px; font-weight: 750; justify-self: end; }
+.an-timer.is-bar .an-bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; overflow: hidden; background: rgb(255 255 255 / 0.07); }
+.an-timer.is-bar .an-bar i { display: block; height: 100%; border-radius: 6px; background: var(--paper); transform-origin: left; transition: scale 1000ms linear, background-color 200ms ease; }
+.an-timer.is-bar[data-zone='minute'] .an-bar i, .an-timer.is-bar[data-zone='ten'] .an-bar i { background: var(--an-hot); }
+.an-timer.is-bar .an-timer-say { grid-row: 1; }
+.an-timer[data-zone='paused'] :is(.an-timer-face, .an-ring b) { color: var(--faint); }
+.an-timer[data-zone='over'] :is(.an-timer-face, .an-ring b) { color: var(--soft); }
+.an-turns { display: inline-flex; align-items: center; gap: 3px; }
+.an-turns i { width: 6px; height: 14px; border-radius: 2px; background: var(--an-well); box-shadow: var(--an-sunk); }
+.an-turns i, .an-pips i { position: relative; }
+/* A filled dash paints its fill on top of the well, so the fill can grow in: turns rise from the foot, pips run left to right. */
+.an-turns i.on::after, .an-pips i.on::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--soft); transform-origin: 50% 100%; }
+.an-pips i.on::after { background: var(--paper); transform-origin: 0 50%; }
+
+/* ---------- Talk control: push to talk, hands-free, interrupt, failed ---------- */
+.an-talk { display: inline-flex; align-items: center; gap: 12px; min-width: 300px; height: 60px; padding: 0 16px 0 8px; border-radius: 80px; }
+.an-talk-key {
+  position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0;
+  background: var(--key-gloss, none), var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: var(--key, var(--an-paper-key)); cursor: pointer;
+  transition: scale 160ms var(--ease-settle), background-color 150ms ease, color 150ms ease;
+}
+.an-talk-key svg { width: 20px; height: 20px; }
+.an-talk-key:active, .an-talk-key[aria-pressed='true'] { scale: 0.97; }
+.an-talk-key:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+/* Listening: the key turns to the recording colour and a ring sits round it. The word "Listening" carries it too. */
+.an-talk[data-state='listening'] .an-talk-key { background: var(--an-rec); color: var(--an-on-rec); box-shadow: 0 0 0 4px rgb(var(--an-rec-rgb) / 0.22), 0 0 0 1px rgb(0 0 0 / 0.35); }
+.an-talk[data-state='thinking'] .an-talk-key, .an-talk[data-state='speaking'] .an-talk-key { background: var(--an-surface-up); color: var(--soft); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4); }
+.an-talk[data-state='failed'] .an-talk-key { background: transparent; color: var(--faint); box-shadow: inset 0 0 0 1px var(--an-quiet-line); }
+.an-talk-body { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.an-talk-body b { font-size: 14.5px; font-weight: 700; }
+.an-talk-body small { color: var(--faint); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.an-talk[data-state='listening'] .an-talk-body b { color: var(--an-rec); }
+
+/* The level: 7 bars. Still when idle; moving only while someone is talking, and only while the page is visible. */
+.an-level { display: inline-flex; align-items: center; gap: 3px; height: 26px; flex: none; }
+.an-level i { width: 3px; height: 26px; border-radius: 3px; background: currentColor; scale: 1 0.16; transform-origin: center; }
+.an-talk .an-level { color: var(--faint); }
+.an-talk[data-state='listening'] .an-level { color: var(--an-rec); }
+.an-talk[data-state='speaking'] .an-level { color: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .an-talk:is([data-state='listening'], [data-state='speaking']) .an-level i { animation: an-level 900ms var(--ease-settle) infinite alternate; }
+  .an-level i:nth-child(1) { animation-delay: -120ms; --a: 0.35; }
+  .an-level i:nth-child(2) { animation-delay: -480ms; --a: 0.7; }
+  .an-level i:nth-child(3) { animation-delay: -260ms; --a: 0.95; }
+  .an-level i:nth-child(4) { animation-delay: -640ms; --a: 0.6; }
+  .an-level i:nth-child(5) { animation-delay: -60ms; --a: 0.85; }
+  .an-level i:nth-child(6) { animation-delay: -380ms; --a: 0.5; }
+  .an-level i:nth-child(7) { animation-delay: -720ms; --a: 0.3; }
+  .an-talk[data-state='speaking'] .an-level i { animation-duration: 1100ms; }
+  /* Thinking: three dots take turns, a slow breath, not a spinner */
+  .an-talk[data-state='thinking'] .an-dots i { animation: an-dot 1200ms ease-in-out infinite; }
+  .an-talk[data-state='thinking'] .an-dots i:nth-child(2) { animation-delay: 200ms; }
+  .an-talk[data-state='thinking'] .an-dots i:nth-child(3) { animation-delay: 400ms; }
+}
+/* Reduced motion: a still level at varied heights, so "someone is talking" still reads */
+@media (prefers-reduced-motion: reduce) {
+  .an-talk:is([data-state='listening'], [data-state='speaking']) .an-level i:nth-child(odd) { scale: 1 0.6; }
+  .an-talk:is([data-state='listening'], [data-state='speaking']) .an-level i:nth-child(even) { scale: 1 0.35; }
+}
+/* Hidden page or a static specimen: the loop holds still */
+.an-talk:is([data-hidden], [data-still]) :is(.an-level, .an-dots) i, :is([data-hidden], [data-still]) .an-talk :is(.an-level, .an-dots) i { animation-play-state: paused; }
+@keyframes an-level { from { scale: 1 0.16; } to { scale: 1 var(--a, 0.7); } }
+@keyframes an-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.an-dots { display: inline-flex; gap: 4px; }
+.an-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--soft); opacity: 0.35; }
+.an-talk-type { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.an-talk-type .ui-input { flex: 1; min-width: 0; height: 38px; }
+
+/* ---------- Live transcript: a document on the ground, not a stack of bubbles ---------- */
+.an-transcript { display: grid; gap: 14px; max-width: 520px; margin: 0; padding: 0; list-style: none; }
+.an-turn { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 10px; align-items: start; }
+.an-turn-who { grid-column: 2; color: var(--faint); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+.an-turn-mark { grid-row: 1 / span 2; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; }
+.an-turn-mark .an-you { width: 8px; height: 8px; border-radius: 50%; background: var(--soft); }
+.an-turn p { grid-column: 2; margin: 0; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.an-turn time { grid-column: 3; grid-row: 1; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.an-turn.is-them p { color: var(--text); }
+.an-turn.is-you p { color: var(--soft); }
+/* still landing: the newest words are fainter, a caret waits */
+.an-turn.is-partial p { color: var(--faint); }
+.an-turn.is-partial p::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -2px; background: var(--an-rec); }
+/* cut off: what wasn't heard is not stored, and says so */
+.an-cut { margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: var(--an-well); color: var(--faint); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.an-turn.is-reflex p { color: var(--faint); font-style: italic; }
+
+/* ---------- Plux steps out of character ---------- */
+.an-stepout { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center; max-width: 440px; padding: 16px 18px; border-radius: 20px; }
+.an-stepout p { margin: 0; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+.an-stepout .pill { grid-column: 2; justify-self: start; }
+.an-role-badge { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 6px; border-radius: 80px; font-size: 13px; font-weight: 700; }
+.an-role-badge .an-role { width: 22px; height: 22px; border-radius: 7px; font-size: 12px; }
+.an-role-badge small { color: var(--faint); font-weight: 600; }
+
+/* ---------- Rubric report ---------- */
+.an-report { display: grid; gap: 16px; max-width: 760px; padding: 20px; border-radius: 24px; }
+.an-report-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.an-report-head h3 { margin: 2px 0 4px; font-size: 22px; line-height: 1.2; text-wrap: balance; }
+.an-report-head p { margin: 0; color: var(--soft); font-size: 14.5px; text-wrap: pretty; }
+.an-crit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.an-crit { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 16px; }
+.an-crit-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.an-crit-top b { font-size: 15px; }
+.an-level-word { display: inline-flex; align-items: center; gap: 8px; color: var(--soft); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.an-pips { display: inline-flex; gap: 3px; }
+.an-pips i { width: 12px; height: 6px; border-radius: 3px; background: var(--an-well); box-shadow: var(--an-sunk); }
+.an-crit blockquote { margin: 0; padding: 0; color: var(--soft); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+.an-crit blockquote::before { content: '“'; color: var(--faint); }
+.an-crit blockquote::after { content: '”'; color: var(--faint); }
+.an-crit-why { margin: 0; color: var(--faint); font-size: 13px; line-height: 1.4; }
+/* the three gradings: three small marks; agreement is a word as well as a shape */
+.an-gradings { display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 12.5px; font-weight: 650; }
+.an-gradings span { display: inline-flex; gap: 3px; }
+.an-gradings i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); font: 750 11.5px/1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; }
+.an-gradings i.is-wait { color: transparent; }
+.an-gradings i.is-off { color: var(--an-hot); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--an-hot) 50%, transparent); }
+.an-crit.is-split { border-color: var(--an-quiet-line); background: var(--an-quiet-fill); box-shadow: none; }
+.an-crit.is-split .an-pips i.on::after { background: var(--faint); }
+.an-crit.is-pending blockquote, .an-crit.is-pending .an-crit-why { opacity: 0.5; }
+.an-report-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Past results: tickets you can open, side by side ---------- */
+.an-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 760px; }
+.an-ticket {
+  display: grid; gap: 8px; align-content: start; min-height: 132px; padding: 14px; border-radius: 18px; text-align: left; color: var(--text); font: inherit; cursor: pointer;
+  transition: scale 160ms var(--ease-settle), box-shadow 150ms ease;
+}
+.an-ticket:active { scale: 0.97; }
+.an-ticket:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.an-ticket b { font-size: 15px; line-height: 1.25; }
+.an-ticket-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.an-ticket.is-quiet { border-color: var(--an-quiet-line); background: var(--an-quiet-fill); box-shadow: none; color: var(--soft); }
+@media (hover: hover) and (pointer: fine) {
+  .an-ticket.an-raised:hover { box-shadow: var(--raised-hi, var(--an-raised)); }
+  .an-ticket.is-quiet:hover { border-color: rgb(255 255 255 / 0.12); color: var(--text); }
+}
+
+/* ---------- Mock flag: quiet, no Save during a test (NB-04) ---------- */
+.an-flag { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 80px; border: 1px solid var(--an-quiet-line); background: transparent; color: var(--faint); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-settle); }
+.an-flag svg { width: 14px; height: 14px; }
+.an-flag:active { scale: 0.97; }
+.an-flag[aria-pressed='true'] { color: var(--brand-amber); border-color: color-mix(in srgb, var(--brand-amber) 45%, transparent); }
+.an-flag[aria-pressed='true'] svg path { fill: currentColor; }
+.an-flag:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+/* =====================================================================================
+   NOTEBOOK
+   ===================================================================================== */
+
+.an-page { display: grid; gap: 18px; max-width: 620px; padding: 26px 28px 28px; border-radius: 24px; }
+.an-page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.an-page-head h3 { margin: 0; font-size: 24px; line-height: 1.15; }
+.an-skill { display: flex; align-items: center; gap: 10px; margin: 6px 0 -4px; font-size: 16px; font-weight: 750; }
+/* the mastery dot comes from the engine (NB-06): a shape and a word, never colour alone */
+.an-mastery { display: inline-flex; align-items: center; gap: 6px; color: var(--faint); font-size: 12.5px; font-weight: 650; }
+.an-mastery i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--soft); }
+.an-mastery.is-practised i { background: linear-gradient(90deg, var(--soft) 50%, transparent 50%); }
+.an-mastery.is-proven i { background: var(--c-pis); box-shadow: none; }
+.an-mastery.is-shaky i { background: linear-gradient(90deg, var(--warm) 50%, transparent 50%); }
+.an-blocks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* A block: the content, and a small author mark in the gutter (no left stripe, R6) */
+.an-block { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.an-block-by { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; color: var(--faint); font: 750 11px/1 var(--ui); }
+.an-block-by:is(.is-you, .is-saved) { background: var(--an-well); box-shadow: var(--an-sunk); color: var(--soft); }
+.an-block-body { display: grid; gap: 8px; min-width: 0; }
+.an-block-body > p { margin: 0; font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
+.an-block.is-own .an-block-body > p { font-family: var(--board, var(--ui)); font-size: 18px; line-height: 1.4; color: var(--paper); }
+.an-block-meta { display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 12.5px; }
+.an-scene { display: grid; place-items: center; height: 150px; border-radius: 14px; }
+.an-scene svg { width: 220px; height: 120px; }
+.an-scene svg :is(line, path) { stroke: var(--soft); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.an-scene svg circle { fill: var(--an-surface-up); stroke: var(--soft); stroke-width: 1.6; }
+.an-scene svg circle.is-hot { stroke: var(--brand-amber); }
+.an-scene svg text { fill: var(--text); font: 700 12px var(--ui); text-anchor: middle; dominant-baseline: central; }
+.an-q { display: grid; gap: 8px; padding: 14px; border-radius: 14px; }
+.an-q p { margin: 0; font-size: 15px; line-height: 1.45; }
+.an-q-ans { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--soft); }
+.an-q-ans b { color: var(--text); }
+.an-q-ans s { color: var(--faint); text-decoration-color: rgb(var(--an-rec-rgb) / 0.7); }
+.an-quote { margin: 0; padding: 12px 14px; border-radius: 14px; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.an-loose { display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; border: 1px dashed rgb(255 255 255 / 0.12); }
+.an-loose-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.an-loose-head b { font-size: 14px; }
+
+/* ---------- Citation: a chip that lights the sentence it supports ---------- */
+.an-cite {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; margin: 0 2px; padding: 0 8px 0 6px; border-radius: 6px; border: 0; vertical-align: 1px;
+  background: rgb(255 255 255 / 0.07); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.3); color: var(--soft); font: 700 11.5px/1 var(--ui); font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.an-cite:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.an-cite[data-open], .an-cite.is-open { background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: none; }
+.an-cite.is-none { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); color: var(--faint); cursor: default; border: 0; }
+.an-claim { border-radius: 4px; transition: background-color 150ms ease; }
+.an-claim.is-lit { background: color-mix(in srgb, var(--brand-amber) 16%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-amber) 16%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .an-cite:not(.is-none):hover { color: var(--text); }
+  .an-claim:has(.an-cite:not(.is-none):hover) { background: color-mix(in srgb, var(--brand-amber) 16%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-amber) 16%, transparent); }
+}
+/* the open card. ui.css's .ui-pop carries a backdrop blur; the look has none, so it is dropped here */
+.an-cite-pop.ui-pop { width: 300px; padding: 14px; background: var(--an-surface); border: 1px solid transparent; background: linear-gradient(var(--an-surface), var(--an-surface)) padding-box, var(--an-rim) border-box; box-shadow: var(--raised-hi, var(--an-raised)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.an-cite-card { display: grid; gap: 8px; width: 300px; padding: 14px; border-radius: 16px; }
+.an-cite-card blockquote { margin: 0; color: var(--text); font-size: 14px; line-height: 1.45; }
+.an-cite-card .an-meta { display: flex; justify-content: space-between; color: var(--soft); }
+.an-cite svg { width: 12px; height: 12px; }
+
+/* ---------- Plux's edit as a diff (experiment: inline · side by side · margin) ---------- */
+.an-diff { display: grid; gap: 14px; max-width: 620px; padding: 18px; border-radius: 22px; }
+.an-diff-head { display: flex; align-items: center; gap: 10px; }
+.an-diff-head b { font-size: 15.5px; }
+.an-diff-head .an-meta { margin-left: auto; }
+.an-diff-text { margin: 0; font-size: 15px; line-height: 1.65; text-wrap: pretty; }
+.an-diff ins { text-decoration: none; background: var(--an-ins); box-shadow: inset 0 -1.5px 0 var(--an-ins-line); border-radius: 3px; color: var(--text); }
+.an-diff del { text-decoration: line-through; text-decoration-color: rgb(var(--an-rec-rgb) / 0.8); text-decoration-thickness: 1px; background: none; color: var(--faint); }
+.an-diff-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.an-diff-split > div { display: grid; gap: 6px; align-content: start; padding: 12px; border-radius: 14px; }
+.an-diff-margin { display: grid; grid-template-columns: 1fr 160px; gap: 14px; }
+.an-diff-margin aside { display: grid; gap: 6px; align-content: start; }
+.an-parked { display: grid; gap: 6px; padding: 10px; border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--soft); }
+.an-parked .pill { justify-self: start; }
+.an-diff-own { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; color: var(--brand-amber); font-size: 13px; font-weight: 650; }
+.an-diff-foot { display: flex; align-items: center; gap: 8px; }
+.an-diff-foot .an-meta { margin-left: auto; }
+/* Done states fold the card into one line in place, the action's result where the action was */
+.an-diff.is-done { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 80px; }
+.an-diff.is-done b { font-size: 14px; font-weight: 700; }
+.an-diff.is-done .pill { margin-left: auto; }
+
+/* ---------- Version history: a line with stops, not a list of rows ---------- */
+.an-history { position: relative; display: grid; gap: 2px; width: 100%; max-width: 400px; margin: 0; padding: 0; list-style: none; }
+.an-history::before { content: ''; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--an-well); box-shadow: var(--an-sunk); }
+.an-ver { position: relative; display: grid; grid-template-columns: 16px 1fr auto; gap: 2px 12px; align-items: center; padding: 8px 8px 8px 0; border-radius: 12px; }
+.an-ver > i { position: relative; z-index: 1; width: 16px; height: 16px; border-radius: 50%; background: var(--an-surface); box-shadow: inset 0 0 0 2px var(--soft); }
+.an-ver.is-now > i { background: var(--paper); box-shadow: 0 0 0 3px rgb(var(--paper-rgb) / 0.12); }
+.an-ver > i { display: grid; place-items: center; color: var(--ink-on-paper, #1a1612); }
+.an-ver.is-plux:not(.is-now) > i { background: var(--an-surface-up); box-shadow: inset 0 0 0 1.5px var(--soft); color: var(--soft); }
+.an-ver.is-plux > i svg { width: 11px; height: 11px; }
+.an-ver div { display: grid; min-width: 0; }
+.an-ver b { font-size: 14px; font-weight: 700; }
+.an-ver small { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.an-ver .pill { opacity: 0; transition: opacity 150ms ease; }
+.an-ver:focus-within .pill, .an-ver.is-picked .pill { opacity: 1; }
+/* No hover on touch: Restore stays visible there */
+@media not ((hover: hover) and (pointer: fine)) { .an-ver .pill { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .an-ver:hover .pill { opacity: 1; } }
+.an-ver.is-picked { background: var(--an-quiet-fill); }
+
+/* ---------- Cheat sheet: the one paper page in the Notebook ---------- */
+.an-sheet-wrap { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; }
+.an-sheet { width: 350px; aspect-ratio: 1 / 1.414; padding: 16px 15px; border-radius: 6px; background: var(--paper); color: var(--ink-on-paper, #1a1612); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 18px 40px -16px rgb(0 0 0 / 0.8); display: grid; grid-template-rows: auto auto 1fr; gap: 8px; overflow: hidden; }
+.an-sheet h4 { margin: 0; font-size: 16px; font-weight: 800; }
+.an-sheet .an-sheet-sub { margin: 0; font-size: 11px; opacity: 0.6; font-weight: 650; }
+.an-sheet-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-content: start; }
+.an-sheet-cols section { display: grid; gap: 3px; align-content: start; }
+.an-sheet-cols b { font-size: 12px; font-weight: 800; }
+.an-sheet-cols p { margin: 0; font-size: 11px; line-height: 1.35; opacity: 0.78; }
+.an-sheet-cols em { font-style: normal; font-weight: 800; color: var(--an-on-paper-mark); }
+.an-sheet-cols svg { width: 100%; height: 34px; }
+.an-sheet-cols svg :is(line) { stroke: var(--ink-on-paper, #1a1612); stroke-width: 1; opacity: 0.6; }
+.an-sheet-cols svg circle { fill: var(--paper); stroke: var(--ink-on-paper, #1a1612); stroke-width: 1; }
+.an-sheet-side { display: grid; gap: 12px; align-content: start; max-width: 280px; padding-top: 4px; }
+.an-sheet-side p { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- Empty and closed ---------- */
+.an-empty { display: grid; justify-items: center; gap: 10px; max-width: 320px; padding: 26px 20px; text-align: center; border-radius: 22px; }
+.an-empty svg { width: 96px; height: 72px; }
+.an-empty svg :is(rect, path, line) { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.an-empty svg .is-card { fill: var(--an-surface-up); stroke: var(--brand-amber); }
+.an-empty p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.4; text-wrap: balance; }
+.an-empty b { color: var(--text); font-size: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .an-empty[data-enter] svg .is-drop { animation: an-drop 280ms var(--ease-settle) both; }
+}
+@keyframes an-drop { from { translate: 0 -14px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+/* =====================================================================================
+   SHARED STATES (G5)
+   ===================================================================================== */
+
+/* Step loader: a pill that names its step and how long; opens into the steps; folds to a summary when done */
+.an-steps { display: grid; gap: 8px; width: 320px; padding: 8px 8px 8px 12px; border-radius: 20px; }
+.an-steps-top { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.an-steps-top b { font-size: 14px; font-weight: 700; }
+.an-steps-top .an-meta { margin-left: auto; padding-right: 6px; }
+.an-steps ol { display: grid; gap: 6px; margin: 0; padding: 4px 6px 4px 2px; list-style: none; }
+.an-steps li { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; align-items: center; color: var(--faint); font-size: 13.5px; }
+.an-steps li.is-done { color: var(--soft); }
+.an-steps li.is-now { color: var(--text); }
+.an-steps li svg { width: 14px; height: 14px; }
+.an-steps-slow { margin: 0; padding: 0 6px 2px 28px; color: var(--soft); font-size: 13px; }
+
+/* Banners: in place, quiet, one action */
+.an-banner { display: flex; align-items: center; gap: 12px; max-width: 520px; padding: 10px 10px 10px 14px; border-radius: 16px; font-size: 14px; }
+.an-banner > svg { width: 18px; height: 18px; flex: none; color: var(--soft); }
+.an-banner p { margin: 0; flex: 1; color: var(--soft); line-height: 1.4; text-wrap: pretty; }
+.an-banner p b { color: var(--text); }
+.an-banner.is-fail > svg { color: var(--an-rec); }
+.an-reply { display: grid; gap: 10px; max-width: 420px; padding: 16px; border-radius: 18px; }
+.an-reply-head { display: flex; align-items: center; gap: 8px; }
+.an-reply p { margin: 0; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.an-reply .an-chip { justify-self: start; }
+
+/* Press and reduced motion, in one place */
+@media (prefers-reduced-motion: reduce) {
+  .an :is(.an-talk-key, .an-ticket, .an-flag):active { scale: 1; }
+  .an-timer :is(.an-ring-fill, .an-bar i) { transition: none; }
+}
+
+/* The diff folds to its result line in place: a short settle, not a jump (opacity, scale and a 2px blur; 220 ms) */
+@media (prefers-reduced-motion: no-preference) {
+  .an-diff.is-done { animation: an-fold 220ms var(--ease-settle) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .an-diff.is-done { animation: an-fade 160ms ease both; }
+}
+@keyframes an-fold { from { opacity: 0; scale: 0.97; filter: blur(2px); } }
+@keyframes an-fade { from { opacity: 0; } }
+
+/* Save on the results screen */
+.an-save { display: flex; align-items: center; gap: 12px; max-width: 420px; padding: 10px 10px 10px 14px; border-radius: 14px; }
+.an-save p { margin: 0; flex: 1; color: var(--soft); font-size: 14px; line-height: 1.4; }
+
+/* Glyph sizes where a part holds one */
+.an-diff-own svg { width: 16px; height: 16px; flex: none; }
+
+/* Meters count as they appear: each dash fills a beat after the one before it. */
+@media (prefers-reduced-motion: no-preference) {
+  .an-turns i.on::after { animation: an-fill-y calc(240ms * var(--m-speed, 1)) var(--m-out, ease-out) calc(var(--i, 0) * 28ms) both; }
+  .an-pips i.on::after { animation: an-fill-x calc(260ms * var(--m-speed, 1)) var(--m-out, ease-out) calc(120ms + var(--i, 0) * 70ms) both; }
+}
+@keyframes an-fill-y { from { scale: 1 0; } }
+@keyframes an-fill-x { from { scale: 0 1; } }
+
+/* ---------- Notebook, round 2 (Notebook riff v1): live blocks, the log, contents, the notes draft ---------- */
+/* A saved mistake tried again, and a scene drawn again: their options sit in a row of quiet pills. */
+.an-q-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.an-q-opts .an-meta { font-size: 12.5px; color: var(--faint); }
+.an-q .ui-status.an-q-due { font-size: 12.5px; }
+.an-scene-again { display: grid; gap: 10px; }
+.an-scene-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.an-scene-head b { font-size: 15.5px; font-weight: 700; }
+.an-scene-q { flex-basis: 100%; color: var(--soft); font-size: 14px; }
+.an-sheet-misses { grid-column: 1 / -1; }
+
+/* The log: one row per thing kept. The row is the button; hover fills it, nothing cuts through it. */
+.an-log { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.an-log-day { padding: 24px 12px 6px; color: var(--faint); font-size: 12.5px; font-weight: 650; }
+.an-log-day:first-child { padding-top: 0; }
+.an-log-row {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 12.5rem); gap: 16px; align-items: baseline;
+  width: 100%; padding: 11px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--text); text-align: left; cursor: pointer;
+  font: 500 15px/1.4 var(--ui); transition: background-color 150ms ease-out, opacity 150ms ease-out;
+}
+.an-log-row:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 0; }
+@media (hover: hover) { .an-log-row:hover { background: rgb(var(--paper-rgb) / 0.045); } }
+.an-log-row.is-dim { opacity: 0.3; }
+.an-log-kind { color: var(--faint); font-size: 12.5px; font-weight: 650; }
+.an-log-row.is-loud .an-log-kind { color: var(--text); }
+.an-log-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.an-log-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.an-log-new { flex: none; }
+.an-log-where { overflow: hidden; color: var(--faint); font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; text-align: right; }
+
+/* Contents: a book's skills, each with the engine's dot and how many things are kept on it. */
+.an-toc { position: relative; display: grid; gap: 2px; padding-left: 14px; }
+/* The rail: a hairline track, and a marker that glides to the row you point at, then back to where you are reading. */
+.an-toc-track { position: absolute; inset: 0 auto 0 0; width: 2px; border-radius: 1px; background: rgb(var(--paper-rgb) / 0.08); }
+.an-toc-bar {
+  position: absolute; top: 0; left: 0; width: 2px; border-radius: 1px; background: var(--text);
+  transition: transform 280ms var(--ease-settle), height 280ms var(--ease-settle), opacity 150ms ease-out, background-color 150ms ease-out;
+}
+.an-toc-bar.is-point { background: rgb(var(--paper-rgb) / 0.5); }
+@media (prefers-reduced-motion: reduce) { .an-toc-bar { transition: opacity 150ms ease-out; } }
+.an-toc-row {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--soft); text-align: left; cursor: pointer;
+  font: 600 14px/1.3 var(--ui); transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.an-toc-row .an-mastery i { width: 10px; height: 10px; }
+.an-toc-row:disabled { color: var(--faint); cursor: default; }
+.an-toc-row.is-on { color: var(--text); }
+@media (hover: hover) { .an-toc-row:not(:disabled):hover { color: var(--text); } }
+.an-toc-row:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 0; }
+.an-toc-n { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.an-toc-none { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
+
+/* Make me notes: Plux's draft, one proposal, the same card as its diff. */
+.an-draft { display: grid; gap: 18px; padding: 20px; border-radius: 22px; }
+.an-draft-parts { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.an-draft-parts li { display: grid; gap: 8px; }
+.an-draft-parts .an-skill { margin: 0; }
+.an-draft-parts .an-skill .an-meta { margin-left: auto; }
+.an-draft-line { margin: 0; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+
+/* ---------- Reading (an-read): a notebook's pages, set for reading rather than as UI ----------
+ * One frosted plane so the sky can't get between you and the words. No chips beside each note: who wrote it shows in
+ * the type itself (Plux's lines in the body face, yours in the Board's hand, the source's own words hung off a quote
+ * mark). Skills read as numbered chapters. Sources stay faint until you point at a note. */
+.an-read {
+  counter-reset: an-sec;
+  display: grid;
+  gap: 64px;
+  padding: 56px 64px 64px;
+  border-radius: 28px;
+  background: color-mix(in oklab, var(--stock-sunk) 78%, transparent);
+  backdrop-filter: blur(22px) saturate(1.1);
+  box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.05), 0 30px 80px -40px rgb(0 0 0 / 0.6);
+}
+.an-read > section { display: grid; gap: 22px; }
+.an-read > section > .an-skill {
+  counter-increment: an-sec;
+  display: flex; align-items: baseline; gap: 14px; margin: 0;
+  color: var(--text); font: 750 24px / 1.2 var(--ui); letter-spacing: -0.02em;
+}
+.an-read > section > .an-skill::before {
+  content: counter(an-sec, decimal-leading-zero);
+  color: var(--faint); font: 600 13px / 1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+}
+.an-read > section > .an-skill .an-mastery { margin-left: auto; font-size: 12.5px; font-weight: 600; }
+.an-read .an-blocks { gap: 26px; }
+.an-read .an-block { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.an-read .an-block > :is(.an-block-by, .an-plux) { display: none; }
+.an-read .an-block-body { gap: 10px; }
+.an-read .an-block-body > p {
+  max-width: 68ch;
+  color: rgb(var(--paper-rgb) / 0.88);
+  font: 450 17px / 1.7 var(--ui);
+  letter-spacing: -0.003em;
+  text-wrap: pretty;
+}
+/* Your own words, in your hand. */
+.an-read .an-block.is-own .an-block-body > p {
+  color: color-mix(in oklab, var(--paper) 88%, var(--brand-amber));
+  font: 400 20px / 1.5 var(--board, var(--ui));
+}
+/* Word for word from the source: hung off its quote mark, a size up, a shade softer. */
+.an-read .an-quote {
+  position: relative;
+  max-width: 64ch;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: rgb(var(--paper-rgb) / 0.78);
+  font: 500 18.5px / 1.6 var(--ui);
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+.an-read .an-quote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.18em;
+  left: -0.62em;
+  color: color-mix(in oklab, var(--brand-amber) 70%, transparent);
+  font: 700 2em / 1 var(--ui);
+}
+/* Sources and actions: present, quiet, full strength when you point at the note. */
+.an-read .an-block-meta { opacity: 0.6; transition: opacity 150ms ease-out; }
+.an-read .an-block:is(:hover, :focus-within) .an-block-meta { opacity: 1; }
+.an-read :is(.an-q, .an-scene) { border-radius: 18px; }
+.an-read .an-q { padding: 18px 20px; }
+.an-read .an-q p { font-size: 16.5px; line-height: 1.55; }
+.an-read .an-loose { padding: 0; border: 0; background: none; box-shadow: none; gap: 22px; }
+.an-read .an-loose-head b { font: 750 24px / 1.2 var(--ui); letter-spacing: -0.02em; }

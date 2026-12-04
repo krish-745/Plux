@@ -1,0 +1,46 @@
+/* Plux's name tag and thought bubble (PluxTag.tsx, PluxThought.tsx). One look: the matte pill under the mascot. */
+/* One track exactly the pill's width: the wordmark and the status (the wider of the two stays drawn, faded) both centre on
+   the pill. With an auto track, a long status left the track wider than the pill and pushed {plux} off centre. */
+.plux-tag { --tag-h: 32px; position: relative; display: inline-grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: var(--tag-h); min-width: var(--tag-h); padding: 0;
+  border-radius: 999px; background: color-mix(in oklab, var(--deep) 74%, transparent); box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.14);
+  color: var(--paper); overflow: hidden; white-space: nowrap; vertical-align: middle;
+  transition: width 460ms var(--ease-settle), box-shadow 300ms ease-out; }
+.plux-tag > span { grid-area: 1 / 1; width: max-content; justify-self: unsafe center; display: inline-flex; align-items: center; gap: calc(var(--tag-h) * 0.22);
+  transition: opacity 220ms ease-out, filter 260ms ease-out, translate 360ms var(--ease-settle), scale 360ms var(--ease-settle); }
+.plux-tag-word { font: 600 calc(var(--tag-h) * 0.42) / 1 var(--ui); letter-spacing: 0.005em; color: rgb(var(--paper-rgb) / 0.9); }
+/* The working spinner from ui.css (ui-status), in the brand amber. */
+.plux-tag-word::before { content: '|' / ''; width: 0.7em; text-align: center; color: var(--brand-amber, #d8a25e); font-weight: 700; animation: plux-tag-spin 0.56s steps(1, end) infinite; }
+/* A soft sweep across the word while it works. */
+.plux-tag[data-busy] .plux-tag-word { background: linear-gradient(90deg, rgb(var(--paper-rgb) / 0.55) 0 35%, var(--paper) 50%, rgb(var(--paper-rgb) / 0.55) 65% 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: plux-tag-sweep 1.6s linear infinite; }
+.plux-tag[data-busy] .plux-tag-word::before { -webkit-text-fill-color: var(--brand-amber, #d8a25e); }
+@keyframes plux-tag-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes plux-tag-spin { 0% { content: '|' / ''; } 25% { content: '/' / ''; } 50% { content: '–' / ''; } 75% { content: '\\' / ''; } }
+
+.plux-tag:not([data-busy]) .plux-tag-word, .plux-tag[data-busy] .plux-tag-name { opacity: 0; filter: blur(4px); scale: 0.96; pointer-events: none; }
+.plux-tag:not([data-busy]) .plux-tag-word { translate: 0 calc(var(--tag-h) * -0.3); }
+.plux-tag[data-busy] .plux-tag-name { translate: 0 calc(var(--tag-h) * 0.3); }
+.plux-tag[data-busy] .plux-tag-word { animation: plux-tag-sweep 1.6s linear infinite, plux-tag-in 380ms var(--ease-settle) both; }
+@keyframes plux-tag-in { from { opacity: 0; translate: 0 calc(var(--tag-h) * 0.3); filter: blur(4px); scale: 0.96; } }
+
+.plux-with-tag { display: inline-grid; justify-items: center; }
+.plux-with-tag > .plux-tag { margin-top: calc(var(--plux) * -0.1); position: relative; z-index: -1; }
+
+/* The thought bubble. */
+.plux-thought { position: relative; width: max-content; max-width: min(32ch, 80vw); padding: 14px 20px; border-radius: 24px;
+  background: color-mix(in oklab, var(--deep) 74%, transparent); box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.14);
+  transform-origin: 0% 100%; animation: plux-thought-in 520ms var(--ease-pop) both; }
+.plux-thought[data-side='left'] { transform-origin: 100% 100%; }
+.plux-thought p { margin: 0; font: 500 17px/1.4 var(--ui); color: var(--paper); text-wrap: pretty; animation: plux-tag-in 380ms var(--ease-settle) both; }
+.plux-thought > i { position: absolute; border-radius: 50%; background: inherit; box-shadow: inherit; }
+.plux-thought > i:nth-of-type(1) { width: 14px; height: 14px; left: 10px; bottom: -14px; }
+.plux-thought > i:nth-of-type(2) { width: 8px; height: 8px; left: -2px; bottom: -28px; }
+.plux-thought[data-side='left'] > i:nth-of-type(1) { left: auto; right: 10px; }
+.plux-thought[data-side='left'] > i:nth-of-type(2) { left: auto; right: -2px; }
+@keyframes plux-thought-in { from { opacity: 0; scale: 0.6; filter: blur(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .plux-tag, .plux-tag > span { transition-duration: 1ms; }
+  .plux-tag-word, .plux-tag-word::before, .plux-thought, .plux-thought p { animation: none !important; }
+  .plux-tag[data-busy] .plux-tag-word { color: var(--paper); background: none; }
+}

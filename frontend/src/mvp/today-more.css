@@ -1,0 +1,116 @@
+/*
+ * Today's rhythm on /mvp (TodayMore.tsx): the stop line, the booking, the continuity line, the exam tile, packs,
+ * the weekly reckoning and campus weather. Existing tokens only (base.css). Hover is 150ms, inside (hover: hover).
+ */
+
+/* ---------- ECO-06 the stop line ---------- */
+.r-stop { display: grid; justify-items: center; gap: 6px; width: min(640px, calc(100vw - 48px)); text-align: center; animation: b-rise 320ms var(--ease-settle) both; }
+.r-stop .b-ring { margin-bottom: 14px; }
+.r-stop h1 { font-size: clamp(32px, 3vw, 44px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.r-stop-sub { color: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums; }
+.r-stop .r-book { margin-top: 22px; }
+.r-keep { margin-top: 6px; font-size: 14px; color: var(--faint); }
+.r-stop.v-banner { grid-auto-flow: column; align-items: center; gap: 14px; width: auto; padding: 10px 12px 10px 22px; border-radius: 999px; background: var(--row); border: 0.5px solid var(--row-line); }
+.r-stop.v-banner h1 { font-size: 18px; letter-spacing: 0; }
+.r-stop.v-banner .r-stop-sub { display: none; }
+.r-stop.v-banner .r-book, .r-stop.v-banner .r-keep { margin: 0; }
+
+/* ---------- REM-02 booking the next one ---------- */
+.r-book { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.r-book svg { color: var(--good); }
+.r-book-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--paper); color: var(--ground); font-size: 15px; font-weight: 700; box-shadow: var(--drop); transition: transform 150ms var(--ease-settle), background-color 150ms ease-out; }
+.r-book-btn svg { color: var(--ground); }
+@media (hover: hover) { .r-book-btn:hover { background: var(--paper-hover, var(--paper)); } }
+.r-book-btn:active { transform: scale(0.96); }
+.r-book-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+/* ---------- KNW-20, 21, 28 the continuity line ---------- */
+.r-line { display: grid; justify-items: center; gap: 10px; margin: 0 auto 22px; max-width: 560px; animation: b-rise 320ms var(--ease-settle) both; }
+.r-line-say { font-family: var(--board); font-size: 21px; line-height: 1.3; word-spacing: var(--board-word); letter-spacing: var(--board-letter); color: var(--text); text-align: center; text-wrap: balance; }
+.r-line.done .r-line-say { color: var(--soft); }
+.r-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.r-chips .pill { font-variant-numeric: tabular-nums; min-width: 44px; justify-content: center; }
+
+/* ---------- EXM-02 the exam tile in the header ---------- */
+.meters .m-exam { display: inline-flex; align-items: center; gap: 4px; position: relative; outline: none; }
+.meters .m-exam:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.meters .m-exam b { font-variant-numeric: tabular-nums; }
+.m-exam .r-exam-pop { left: -110px; white-space: normal; width: 240px; }
+.m-exam .r-exam-pop small { font-weight: 500; color: var(--soft); }
+@media (hover: hover) { .m-exam:hover .m-pop { opacity: 1; transform: none; pointer-events: auto; } }
+.m-exam:focus .m-pop, .m-exam:focus-within .m-pop { opacity: 1; transform: none; pointer-events: auto; }
+.r-exam-link { justify-self: start; font-size: 13px; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
+.r-exam-ask { display: grid; gap: 8px; padding-top: 4px; }
+.r-exam-ask label { font-size: 14px; font-weight: 700; color: var(--text); }
+.r-exam-ask span { display: flex; gap: 6px; }
+.r-exam-ask input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 12px; border: 0; background: var(--row-up); color: var(--text); font: 600 13px var(--ui); color-scheme: dark; }
+.r-exam-ask input:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
+
+/* ---------- PACK-01 to 09 the shelf ---------- */
+.r-packs { display: grid; justify-items: center; gap: 22px; width: min(920px, calc(100vw - 48px)); margin: 0 auto; padding-bottom: 140px; grid-column: 1 / -1; }
+.r-packs-head { justify-self: start; font-size: 15px; color: var(--soft); }
+.r-packs { justify-items: start; }
+.r-shelf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: 22px; }
+.r-pack-wrap { display: grid; justify-items: center; gap: 8px; position: relative; animation: b-rise 320ms var(--ease-settle) both; animation-delay: calc(var(--i) * 60ms); }
+/* a pack is card stock in its tier's colour, with a torn strip along the top; never a glossy shine */
+.r-pack, .r-charge { --t: var(--warm); position: relative; display: grid; justify-items: center; align-content: end; gap: 4px; width: 150px; height: 200px; padding: 18px 12px; border-radius: 18px; overflow: hidden; text-align: center; }
+.r-pack { color: var(--ground); background: color-mix(in srgb, var(--paper) 58%, var(--t)); box-shadow: var(--drop); cursor: pointer; touch-action: none; transition: transform 150ms var(--ease-settle); user-select: none; -webkit-touch-callout: none; }
+.r-pack svg { margin-bottom: auto; margin-top: 28px; opacity: 0.8; }
+.r-pack b { font: 800 20px/1 var(--ui); }
+.r-pack small { font-size: 12px; font-weight: 600; opacity: 0.66; font-variant-numeric: tabular-nums; }
+.r-pack-tear { position: absolute; inset: 0 0 auto; height: 16px; background: rgb(var(--ground-rgb) / 0.12); clip-path: polygon(0 0, 100% 0, 100% 60%, 93% 100%, 86% 60%, 79% 100%, 72% 60%, 65% 100%, 58% 60%, 51% 100%, 44% 60%, 37% 100%, 30% 60%, 23% 100%, 16% 60%, 9% 100%, 0 60%); }
+@media (hover: hover) { .r-pack:hover { transform: translateY(-4px) rotate(-1deg); } }
+.r-pack:active { transform: scale(0.97); }
+.r-pack:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+.t-bronze { --t: color-mix(in srgb, var(--warm) 70%, var(--c-mar)); }
+.t-silver { --t: color-mix(in srgb, var(--c-blue) 55%, var(--paper)); }
+.t-gold { --t: var(--note); }
+.r-charge { color: var(--soft); background: var(--row); border: 0.5px solid var(--row-line); }
+.r-charge b { font: 800 18px/1 var(--ui); color: var(--text); }
+.r-charge small { font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; text-wrap: balance; }
+/* proof fills it from the bottom, in the tier's colour */
+.r-charge-fill { position: absolute; inset: 0; background: color-mix(in srgb, var(--t) 32%, transparent); transform: scaleY(var(--fill)); transform-origin: 50% 100%; transition: transform 600ms var(--ease-settle); }
+.r-charge > :not(.r-charge-fill) { position: relative; }
+.r-inside-btn { min-height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.25); transition: color 150ms ease-out; }
+@media (hover: hover) { .r-inside-btn:hover { color: var(--text); } }
+.r-inside { position: absolute; top: 210px; z-index: 2; width: 220px; margin: 0; padding: 12px 14px; list-style: none; border-radius: 16px; background: var(--row); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); font-size: 13px; line-height: 1.35; color: var(--text); text-align: left; animation: b-rise 200ms var(--ease-settle) both; }
+.r-inside li + li { margin-top: 6px; }
+.r-packs-rule { max-width: 52ch; font-size: 13px; color: var(--faint); text-wrap: pretty; }
+/* Fan: the ready packs overlap like a hand, the charging ones sit apart */
+.r-packs.v-fan .r-pack-wrap { margin-right: -70px; rotate: calc((var(--i) - 1) * 5deg); transform-origin: 50% 120%; }
+.r-packs.v-fan .r-pack-wrap:last-of-type { margin-right: 30px; }
+
+/* ---------- OUT-13 the weekly reckoning ---------- */
+.r-week { display: grid; justify-items: start; gap: 10px; width: min(640px, calc(100vw - 48px)); margin: 0 auto; padding-bottom: 140px; grid-column: 1 / -1; text-align: left; }
+.r-days { display: flex; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+.r-days li { display: grid; justify-items: center; gap: 6px; animation: b-rise 260ms var(--ease-settle) both; animation-delay: calc(var(--i) * 40ms); }
+.r-days li span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.16); color: var(--c-pis-ink); }
+.r-days li[data-on] span { background: var(--good); box-shadow: none; }
+.r-days small { font-size: 12px; font-weight: 700; color: var(--faint); }
+.r-week h2 { font: 800 28px/1.15 var(--ui); letter-spacing: -0.02em; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.r-week-sub { color: var(--faint); font-size: 14px; }
+.r-offer { display: grid; justify-items: start; gap: 12px; margin-top: 22px; padding: 18px 22px; border-radius: 22px; background: var(--paper); color: var(--ground); box-shadow: var(--drop); }
+.r-offer p { font-size: 16px; font-weight: 600; text-wrap: balance; }
+.r-offer .pill.small { background: transparent; color: var(--ground); border-color: rgb(0 0 0 / 0.18); box-shadow: none; }
+.r-offer .pill.small.accent { background: var(--ground); color: var(--paper); border-color: var(--ground); }
+.r-outside { display: grid; justify-items: start; gap: 10px; width: 100%; margin-top: 26px; }
+.r-outside label { font-family: var(--board); font-size: 20px; color: var(--text); }
+.r-outside span { display: flex; gap: 8px; width: 100%; }
+.r-outside input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--row); box-shadow: inset 0 0 0 0.5px var(--row-line); color: var(--text); font: 500 15px var(--ui); }
+.r-outside input::placeholder { color: var(--faint); }
+.r-outside input:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.r-saved { display: inline-flex; align-items: center; gap: 6px; color: var(--soft); }
+.r-saved svg { color: var(--good); }
+
+/* ---------- OUT-12 campus weather ---------- */
+.r-storm-btn { display: inline-flex; align-items: center; gap: 6px; }
+.r-storm { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--row); border: 0.5px solid var(--row-line); font-size: 14px; color: var(--soft); text-align: left; }
+.r-storm svg { color: var(--c-blue); flex: none; }
+.r-storm .r-undo { margin: 0; min-height: 32px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r-stop, .r-line, .r-pack-wrap, .r-days li, .r-inside { animation: b-fade 160ms ease-out both; animation-delay: 0ms; }
+  .r-charge-fill { transition: none; }
+}
+
+.r-offer .r-chips, .r-week .r-chips { justify-content: flex-start; }

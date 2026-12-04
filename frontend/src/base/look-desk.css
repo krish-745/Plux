@@ -1,0 +1,107 @@
+/*
+ * Night desk: the visual direction under A/B (look.ts, `?look=desk`).
+ * A walnut drawer of index cards, photocopied in ink. Two materials and one accent:
+ *   Paper (cream, ink type) for what you act on. Desk (flat walnut-black, hairlines) for context.
+ *   Amber, from the tassel and the braces, marks the one thing that is now.
+ * Glass stays only where the blur does work: the dock floating over a scrolling page.
+ * The ground is toner: an ASCII grain that drifts very slowly (DeskGround.tsx), never a photo or a shader.
+ * The signature move is Develop (Develop.tsx): something that becomes true develops from dither into ink.
+ * The variables are set on body, so they beat the palette that theme.ts writes inline on :root.
+ */
+[data-look='desk'] body {
+  --desk: #15110d;
+  --desk-up: #1e1813;
+  --desk-up-2: #272019;
+  --hair: rgb(var(--paper-rgb) / 0.1);
+  --ink-on-paper: #21180f;
+
+  --glass: var(--desk-up);
+  --glass-line: var(--hair);
+  --glass-blur: none;
+  --glass-near: inset 0 1px 0 rgb(var(--paper-rgb) / 0.05), 0 1px 2px rgb(0 0 0 / 0.35);
+  --glass-far: inset 0 1px 0 rgb(var(--paper-rgb) / 0.05), 0 18px 36px -14px rgb(0 0 0 / 0.6);
+  --glass-on: rgb(var(--paper-rgb) / 0.1);
+  --pane: var(--desk-up);
+  --pane-line: var(--hair);
+  --pane-blur: none;
+  --row: var(--desk-up);
+  --row-up: var(--desk-up-2);
+  --row-line: rgb(var(--paper-rgb) / 0.07);
+  --primary: var(--paper);
+  --primary-ink: var(--ink-on-paper);
+  --primary-top: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 2px 0 rgb(0 0 0 / 0.25), 0 10px 22px -12px rgb(0 0 0 / 0.7);
+  --accent: var(--brand-amber);
+  --accent-ink: var(--ink-on-paper);
+  /* Kubai two-tone: the wash is the ink thinned on whatever it sits on, not mixed with white. */
+  --kd-b: color-mix(in srgb, currentColor 34%, transparent);
+  background: var(--desk);
+}
+
+/* The sky shader is the glass world's backdrop. The desk has toner instead. */
+[data-look='desk'] .sky { display: none; }
+
+/* Toner: a tile of ASCII grain painted once by DeskGround, drifting a tile's width every few minutes. */
+[data-look='desk'] .desk-ground {
+  position: fixed;
+  inset: -256px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--toner, none);
+  background-size: 256px 256px;
+  animation: desk-drift 240s linear infinite;
+  will-change: transform;
+}
+[data-look='desk'] .desk-ground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 30%, transparent 40%, rgb(0 0 0 / 0.55));
+}
+@keyframes desk-drift { to { transform: translate3d(256px, 128px, 0); } }
+
+/* Paper: the one material you act on. A card stock edge, a short real shadow, no blur. */
+[data-look='desk'] :is(.pill.accent, .pill.light, .pill.paper, .round) { border: 0; }
+[data-look='desk'] .pill:not(.accent, .light, .paper):hover { background: var(--desk-up-2); }
+
+/* Amber marks now: focus, the selected tab's pill, the braces. Nothing else. */
+[data-look='desk'] :focus-visible { outline-color: var(--brand-amber); }
+[data-look='desk'] .tabbar a.on { color: var(--paper); }
+[data-look='desk'] .tabbar ul::before { background: rgb(var(--paper-rgb) / 0.08); box-shadow: inset 0 0 0 1px rgb(216 162 94 / 0.35); }
+
+/* Selection and scrollbars belong to the design too. */
+[data-look='desk'] ::selection { background: rgb(216 162 94 / 0.4); color: var(--paper); }
+[data-look='desk'] * { scrollbar-color: rgb(var(--paper-rgb) / 0.18) transparent; }
+
+/* Develop: the canvas sits over its content until the content has developed. */
+.develop { position: relative; }
+.develop > canvas.develop-c { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-look='desk'] .desk-ground { animation: none; }
+}
+
+/* One entrance per moment: where Develop runs, the old line stagger stands down. */
+[data-look='desk'] .develop .t-stagger-line { animation: none; transition: none; opacity: 1; transform: none; filter: none; }
+
+/* ---------- The live ground and its glass (look.ground: field, lens) ---------- */
+[data-look='desk'] .ascii-field { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
+
+/*
+ * Glass, our way. The shader magnifies the field under each lens and frosts its glyphs into soft points of light,
+ * so the panel itself is mostly clear: a breath of desk and a rim lit from above. No backdrop-filter here: a CSS blur
+ * over the live canvas lost Chrome its GPU context (tested 2026-11-30).
+ */
+[data-look='desk'][data-ground='lens'] body {
+  --glass: rgb(21 17 13 / 0.38);
+  --glass-blur: none;
+  --glass-line: rgb(var(--paper-rgb) / 0.12);
+  --glass-near: inset 0 1px 0 rgb(var(--paper-rgb) / 0.1), inset 0 0 0 1px rgb(var(--paper-rgb) / 0.04), 0 1px 2px rgb(0 0 0 / 0.35);
+  --glass-far: inset 0 1px 0 rgb(var(--paper-rgb) / 0.1), inset 0 0 0 1px rgb(var(--paper-rgb) / 0.04), 0 22px 44px -18px rgb(0 0 0 / 0.7);
+  --pane: rgb(21 17 13 / 0.42);
+  --pane-blur: none;
+}
+[data-look='desk'][data-ground='lens'] :is([data-lens], .ds-sec, .row-card, .mv-peek-empty, .mv-time-chips) {
+  background: rgb(21 17 13 / 0.2);
+    box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.1), inset 0 0 0 1px rgb(var(--paper-rgb) / 0.05), 0 22px 44px -18px rgb(0 0 0 / 0.7);
+  border-color: transparent;
+}

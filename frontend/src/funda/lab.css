@@ -1,0 +1,113 @@
+/* The avatar lab's own page styles. */
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-black);
+  font-family: -apple-system, system-ui, sans-serif;
+}
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.stage {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.surface {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  transition: background 400ms ease;
+}
+.surface canvas {
+  max-width: 100%;
+}
+.now {
+  margin: 0;
+  opacity: 0.72;
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+button {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: rgb(0 0 0 / 0.06);
+  border: 0;
+  border-radius: var(--button-radius);
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 150ms ease;
+}
+button:active {
+  transform: scale(0.97);
+}
+button.on {
+  background: var(--color-black);
+  color: var(--color-off-white);
+  box-shadow: var(--button-shadow), var(--button-inset-shadow);
+}
+h2 {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.6;
+  margin: 18px 0 8px;
+}
+h2:first-child {
+  margin-top: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border-radius: var(--radius-lg);
+  padding: 8px 4px;
+  background: var(--color-off-white);
+}
+.tile.on {
+  background: var(--color-off-white);
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px var(--color-black);
+}
+.tile span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+@media (max-width: 760px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .stage {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .surface {
+    transition: none;
+  }
+}

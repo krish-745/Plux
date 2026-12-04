@@ -1,0 +1,112 @@
+/* Studio in Arena (R-355, STU-05). Built on the Arena's room shell (places.css): the glass, raised and sunk looks, no new surface. */
+
+/* ---------- The shelf on Arena's home: five objects, one action each ---------- */
+.ws-shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ws-tile { display: grid; justify-items: start; align-content: start; gap: 6px; min-height: 148px; padding: 18px; border-radius: 22px; color: var(--text); background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); text-decoration: none; animation: mv-rise 260ms var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 40ms); transition: transform 150ms var(--ease-settle), background-color 150ms ease; }
+.ws-tile-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px; border-radius: 14px; background: rgb(255 255 255 / 0.08); }
+.ws-tile b { font-size: 17px; line-height: 21px; font-weight: 700; }
+.ws-tile small { color: var(--soft); font-size: 14px; line-height: 1.4; text-wrap: pretty; }
+@media (hover: hover) {
+  .ws-tile:hover { transform: translateY(-2px); background: rgb(255 255 255 / 0.14); }
+}
+.ws-tile:active { transform: scale(0.98); }
+.ws-tile:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+/* ---------- Room widths ---------- */
+.ws-room { --room-w: 1004px; }
+.ws-room:has(.ws-game) { --room-w: 640px; }
+.ws-room:has(.mv-brief) { --room-w: 560px; }
+
+.ws-work { display: grid; gap: 18px; max-width: var(--room-w); margin: 0 auto; animation: mv-rise 260ms var(--ease-settle) both; }
+.ws-work > .pill.accent { justify-self: start; }
+.ws-brief { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 640; text-wrap: balance; }
+.ws-note { margin: 0; color: var(--soft); font-size: 14px; }
+.ws-ghost-line { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.4; }
+
+/* ---------- Game ---------- */
+.ws-game { display: grid; justify-items: center; gap: 22px; max-width: 640px; margin: 6vh auto 0; }
+.ws-game-meta { display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.ws-game-meta .an-timer-face { padding: 4px 12px; border-radius: 12px; font-size: 22px; }
+.ws-game-meta .an-timer-face.low { color: var(--brand-amber, #d8a25e); }
+.ws-sum { margin: 0; font-size: 64px; line-height: 1; font-weight: 720; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; animation: mv-fade 120ms ease-out both; }
+.ws-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.ws-opts .pick { min-height: 92px; animation-duration: 160ms; }
+.ws-opts .pick b { font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ws-opts kbd { font: 600 12px/1 ui-monospace, monospace; padding: 3px 6px; border-radius: 6px; background: rgb(255 255 255 / 0.08); color: var(--soft); }
+.ws-score { display: grid; gap: 8px; }
+.ws-big { margin: 0; font-size: 44px; line-height: 1; font-weight: 720; font-variant-numeric: tabular-nums; }
+.ws-big small { font-size: 16px; font-weight: 500; color: var(--soft); }
+.ws-copy { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ws-copy code { padding: 8px 12px; border-radius: 12px; background: rgb(0 0 0 / 0.22); font: 500 14px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+
+/* ---------- Sheet ---------- */
+.ws-sheet { display: grid; gap: 4px; padding: 18px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-line); }
+.ws-sheet-head, .ws-row { display: grid; grid-template-columns: minmax(180px, 1.2fr) 170px minmax(0, 2fr); align-items: center; gap: 14px; }
+.ws-sheet-head { padding: 12px 10px 6px; color: var(--soft); font-size: 13px; font-weight: 600; }
+.ws-sheet-head:not(:first-child) { margin-top: 10px; }
+.ws-row { min-height: 48px; padding: 4px 10px; border-radius: 12px; transition: background-color 150ms ease; }
+.ws-row label { font-size: 15px; }
+.ws-row small { color: var(--soft); font-size: 14px; }
+.ws-row.hot { background: rgb(255 255 255 / 0.08); }
+.ws-row[data-fail] { box-shadow: inset 3px 0 0 var(--brand-amber, #d8a25e); }
+.ws-row[data-pass] { box-shadow: inset 3px 0 0 var(--ok, #7ccf9a); }
+.ws-cell { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 10px; background: rgb(0 0 0 / 0.2); font-variant-numeric: tabular-nums; }
+.ws-cell.is-grey { background: rgb(255 255 255 / 0.12); }
+.ws-cell i { font-style: normal; color: var(--soft); font-size: 14px; }
+.ws-cell input { width: 100%; min-width: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-align: right; }
+.ws-cell input:focus { outline: none; }
+.ws-cell:focus-within, .ws-why:focus { outline: 2px solid var(--paper); outline-offset: 1px; }
+.ws-why { height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: rgb(0 0 0 / 0.14); color: inherit; font: inherit; font-size: 15px; }
+.ws-why::placeholder { color: var(--soft); opacity: 0.7; }
+
+/* ---------- Canvas ---------- */
+.ws-canvas { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+.ws-art { display: grid; place-items: center; min-height: 420px; margin: 0; padding: 28px; border-radius: 22px; background: rgb(0 0 0 / 0.22); }
+.ws-screen { display: flex; flex-direction: column; width: 320px; padding: 28px 24px; border-radius: 18px; color: #1d1d1d; box-shadow: 0 18px 40px rgb(0 0 0 / 0.3); transition: gap 150ms ease; }
+.ws-screen h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+.ws-screen p { margin: 0; font-size: 15px; line-height: 1.45; transition: color 150ms ease; }
+.ws-primary { display: grid; place-items: center; min-height: 20px; border: 0; border-radius: 10px; background: #2f5bd8; color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; transition: height 150ms ease; }
+.ws-link { justify-self: center; border: 0; background: none; color: #2f5bd8; font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; padding: 0; }
+.ws-art [data-where] { transition: outline-color 150ms ease; outline: 2px dashed transparent; outline-offset: 4px; }
+.ws-art[data-lit='body'] [data-where='body'], .ws-art[data-lit='button'] [data-where='button'], .ws-art[data-lit='secondary'] [data-where='secondary'] { outline-color: var(--brand-amber, #d8a25e); }
+.ws-art[data-lit='gap'] .ws-screen { outline: 2px dashed var(--brand-amber, #d8a25e); outline-offset: 4px; }
+.ws-controls { display: grid; gap: 12px; }
+.ws-controls fieldset { display: grid; gap: 8px; margin: 0; padding: 14px 16px; border: 0; border-radius: 18px; background: var(--glass); }
+.ws-controls legend { float: left; font-size: 15px; font-weight: 650; }
+.ws-controls .chips-row { margin-top: 0; }
+.ws-controls .chip { height: 34px; padding: 0 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ws-ink i { width: 12px; height: 12px; border-radius: 50%; }
+.ws-controls small { color: var(--brand-amber, #d8a25e); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ws-controls small[data-pass] { color: var(--soft); }
+.ws-controls .ws-slider { width: 100%; }
+.ws-controls .ws-slider[data-off] { opacity: 0.5; pointer-events: none; }
+
+/* ---------- Pad ---------- */
+.ws-pad { display: grid; gap: 8px; }
+.ws-pad textarea { min-height: 340px; padding: 22px 24px; border: 0; border-radius: 22px; background: rgb(0 0 0 / 0.22); color: inherit; font: inherit; font-size: 17px; line-height: 1.6; resize: vertical; }
+.ws-pad textarea:focus { outline: 2px solid var(--paper); outline-offset: 2px; }
+.ws-pad textarea::placeholder { color: var(--soft); opacity: 0.6; }
+.ws-count { justify-self: end; margin: 0; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.ws-count.over { color: var(--brand-amber, #d8a25e); }
+
+/* ---------- Report card ---------- */
+.ws-report { display: grid; gap: 14px; padding: 26px 28px; border-radius: 26px; animation: mv-rise 260ms var(--ease-settle) both; }
+.ws-report header h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; }
+.ws-report header p { margin: 4px 0 0; color: var(--soft); font-size: 15px; }
+.ws-checks { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ws-check { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 10px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; transition: background-color 150ms ease; }
+.ws-check.on { background: rgb(255 255 255 / 0.08); }
+.ws-check small { color: var(--soft); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.ws-mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(216 162 94 / 0.22); color: var(--brand-amber, #d8a25e); }
+[data-pass] > .ws-check .ws-mark { background: rgb(124 207 154 / 0.2); color: var(--ok, #7ccf9a); }
+.ws-rubric { margin: 0; padding: 10px 14px; border-radius: 14px; background: rgb(255 255 255 / 0.05); color: var(--soft); font-size: 14px; line-height: 1.45; }
+.ws-next { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.ws-report .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-tile, .ws-work, .ws-report, .ws-sum, .ws-opts .pick { animation: none; }
+  .ws-tile, .ws-screen, .ws-primary { transition: none; }
+}
+.ws-room:has(.ws-game-done) { --room-w: 640px; }
+.ws-report .row { justify-content: flex-start; }
+.ws-room.is-pad { --room-w: 760px; }

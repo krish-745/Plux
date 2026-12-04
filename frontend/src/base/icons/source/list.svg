@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="plan steps">
+  <circle cx="4" cy="6" r="0.3"/>
+  <circle cx="4" cy="12" r="0.3"/>
+  <circle cx="4" cy="18" r="0.3"/>
+  <path d="M8.5 6H20"/>
+  <path d="M8.5 12H20"/>
+  <path d="M8.5 18H20"/>
+</svg>

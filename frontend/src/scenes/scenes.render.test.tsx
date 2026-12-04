@@ -1,0 +1,132 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import LearnBoard from '@/base/LearnBoard'
+import { journey } from '@/base/journey'
+import { Mvp } from '@/mvp/edition'
+import { resetAll } from '@/mvp/log'
+import { isSaved } from '@/mvp/notebook'
+import { strengthOf, verdict } from './arc'
+import LessonsScreen from './LessonsScreen'
+
+beforeEach(() => {
+  sessionStorage.setItem('funda-board-intro', '1')
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    disconnect() {}
+    unobserve() {}
+  } as unknown as typeof ResizeObserver
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  resetAll()
+})
+const skill = (id: string) => Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === id)!
+const run = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
+const click = async (name: RegExp | string) => {
+  await act(async () => void fireEvent.click(screen.getAllByRole('button', { name })[0]!))
+  await run(400)
+}
+
+describe('a lesson runs on the original Board', () => {
+  it('opens each named lesson directly on a fresh visit, without consuming the blank Board tour', async () => {
+    sessionStorage.removeItem('funda-board-intro')
+    const before = location.href
+    history.replaceState(null, '', '#board/problem')
+    render(<Mvp.Provider value><LessonsScreen /></Mvp.Provider>)
+    try {
+      await run(30000)
+      expect(screen.getByRole('heading', { name: 'Which line is the problem?' })).toBeTruthy()
+      for (const [card, title] of [['pitch', 'Which reason is weakest?'], ['segments', 'Who do you sell to first?']]) {
+        history.replaceState(null, '', `#board/${card}`)
+        act(() => window.dispatchEvent(new HashChangeEvent('hashchange')))
+        await run(30000)
+        expect(screen.getByRole('heading', { name: title })).toBeTruthy()
+      }
+      expect(sessionStorage.getItem('funda-board-intro')).toBeNull()
+      history.replaceState(null, '', '#board')
+      act(() => window.dispatchEvent(new HashChangeEvent('hashchange')))
+      expect(screen.getByRole('heading', { name: 'I talk to you' })).toBeTruthy()
+    } finally {
+      history.replaceState(null, '', before)
+    }
+  }, 20000)
+
+  it('teaches the scene in the Board’s loop, marks in code, and holds proof to the bar', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    expect(screen.getByText('Checked lesson · Search tree', { exact: false })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Right of 6' })).toBeTruthy()
+    // The answers are the dashed spots on the drawing, not a row of text buttons (review B1).
+    expect(screen.queryByRole('group', { name: 'Your answer' })).toBeNull()
+    // LOOP-29: the lesson opens on its own check, with no help offered. A miss starts the lesson at the build.
+    expect(screen.queryByRole('group', { name: 'Help' })).toBeNull()
+    await click('Right of 1')
+    await run(30000)
+    expect(screen.getByRole('button', { name: 'Right of 6' })).toBeTruthy()
+    await click('Right of 1')
+    await run(8000)
+    expect(screen.getByText(/Not yet. Walk it with me/)).toBeTruthy()
+    for (let i = 0; i < 6 && screen.queryByRole('button', { name: /Next step|Try it now/ }); i++) await click(/Next step|Try it now/)
+    await click('Right of 6')
+    await run(20000)
+    await click('Right of 25')
+    await run(12000)
+    const field = screen.getByRole('textbox') as HTMLInputElement
+    await act(async () => void fireEvent.change(field, { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
+    await click('Check my answer')
+    await run(2000)
+    // A missed check and a wrong first try make the right answer medium: one strong pass isn't the bar (CARD-09).
+    expect(screen.getByText('In progress')).toBeTruthy()
+    expect(skill('bst').proof).toBe('practising')
+    await click('Save this scene')
+    expect(isSaved('scene-bst')).toBe(true)
+    expect(screen.getByRole('button', { name: 'In your notebook' })).toBeTruthy()
+  }, 20000)
+
+  it('a passed opening check skips the lesson and goes to the unseen one (LOOP-29)', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    await click('Right of 6')
+    await run(12000)
+    expect(screen.getByText(/Lesson skipped/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Right of 25' })).toBeTruthy()
+  }, 20000)
+
+  it('takes a typed answer from the Board’s typing bar, and lists the lessons in its drawer', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    const rows = screen.getAllByRole('link').filter((l) => l.classList.contains('board-row'))
+    expect(rows.map((r) => r.getAttribute('href'))).toContain('#board/sql')
+    expect(rows.find((r) => r.getAttribute('aria-current') === 'page')?.getAttribute('href')).toBe('#board/bst')
+    const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLInputElement
+    await act(async () => void fireEvent.change(field, { target: { value: 'right of 6' } }))
+    await act(async () => void fireEvent.submit(field.form!))
+    await run(4000)
+    expect(screen.getByText(/First try, no hints/)).toBeTruthy()
+  }, 20000)
+})
+
+describe('evidence', () => {
+  it('help lowers it, showing makes it weak, and only the bar proves', () => {
+    expect(strengthOf(true, 0, false)).toBe('strong')
+    expect(strengthOf(false, 0, false)).toBe('medium')
+    expect(strengthOf(true, 0, true)).toBe('weak')
+    expect(verdict([{ what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
+    expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('proven')
+  })
+})

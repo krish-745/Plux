@@ -1,0 +1,2324 @@
+/**
+ * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
+ * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
+ */
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { proxy } from 'valtio/vanilla'
+import Chapters from './Chapters'
+import Count from './Count'
+import Dim from './Dim'
+import Guide, { type GuideHandle } from './Guide'
+import Icon from './Icon'
+import PlayMark from './PlayMark'
+import Sky from './Sky'
+import StepPlayer from './StepPlayer'
+import { Transition } from './Transition'
+import { cx } from './cx'
+import { activeSkills, award as prove, journey } from './journey'
+import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
+import type { MoodId } from './moods'
+import { useMvp } from '@/mvp/edition'
+import { toast } from '@/base/glass'
+import ProvenReveal from '@/mvp/ProvenReveal'
+import { add, log, record } from '@/mvp/log'
+import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
+import { candidates, exploring, rank } from '@/mvp/next'
+import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
+import { componentOf, reveal as revealLabels } from '@/scenes/components'
+import SceneView, { anchorOf } from '@/scenes/SceneView'
+import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
+import { missStart, stampFor, type Stamp } from '@/scenes/arc'
+import { isCached, loadScene, prewarm, type Generate, type Loaded } from '@/scenes/source'
+import { STOCK, stockFor } from '@/scenes/stock'
+import { gradeSayBack } from '@/scenes/validate'
+import { isSaved, notebook, saveLine, saveScene } from '@/mvp/notebook'
+import { collect } from '@/mvp/economy'
+import { useTrack } from './store'
+
+type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
+type Stage = 'none' | 'ask' | 'ladder' | 'sayback'
+
+
+function createBoard(mvp = false, showTour = true) {
+  function seenIntro() {
+    try {
+      return sessionStorage.getItem('funda-board-intro') === '1'
+    } catch {
+      return false
+    }
+  }
+  const S = proxy({
+    phase: (!showTour || seenIntro() ? 'idle' : 'intro') as Phase,
+    gain: '',
+    notes: [] as string[],
+    saved: new Set<string>(),
+    guessed: '',
+    loadingAt: 0,
+    /** BRD-20, 03b Thinking: a lesson being written for over 600 ms shows the "Drawing it out" pose. */
+    drawingOut: false,
+    loadingSteps: [] as string[],
+    introAt: 0,
+    stage: 'none' as Stage,
+    boardsOpen: false,
+    drawerOpen: false,
+    topicsOpen: false,
+    flagOpen: false,
+    typing: false,
+    listening: false,
+    paused: false,
+    muted: false,
+    speed: 1,
+    draft: '',
+    toast: '',
+    line: '',
+    lineKey: 0,
+    interject: '',
+    transcript: [] as string[],
+    drawn: new Set<string>(),
+    showFocus: false,
+    showRule: false,
+    showKey: false,
+    showSlots: false,
+    showWhy: false,
+    dim: false,
+    picked: null as Slot | null,
+    showScaffold: false,
+    ladderAt: 0,
+    ladderMiss: false,
+    lit: false,
+    ring: null as { x: number; y: number } | null,
+    pencil: null as { x: number; y: number } | null,
+    beatAt: 0,
+    beatFill: 0,
+    reached: 0,
+    browsing: false,
+    byScroll: false,
+    pull: 0,
+    leaveOpen: false,
+    btw: null as { q: string; a: string } | null,
+    pointing: null as { x: number; y: number } | null,
+    stageBox: { w: 1200, h: 800 },
+    earned: 0,
+    nailed: false,
+    /* MVP: how far up the hint ladder the student went (BRD-15). 0 is none, 4 is "just show me". */
+    hint: 0,
+    /* V2: on a phone the hint ladder folds into one "Stuck?" button until it's opened. */
+    helpOpen: false,
+    flagKind: '',
+    /* Scene mode: the Board plays a generated or stock scene (src/scenes) through the same loop. */
+    scene: false,
+    sVar: false,
+    /** LOOP-29: the lesson opens on its own question; a pass skips the teaching. */
+    sCheck: false,
+    sAnswered: false,
+    sTries: 0,
+    sWalk: -1,
+    sMark: [] as string[],
+    sEvidence: [] as LessonEvidence[],
+    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number; stamp: Stamp | null }
+  })
+  /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
+  const X = { loaded: null as Loaded | null }
+  const face = { current: null as GuideHandle | null }
+  const stageEl = { current: null as HTMLElement | null }
+  const guideEl = { current: null as HTMLDivElement | null }
+  const inputEl = { current: null as HTMLInputElement | null }
+  const pageEl = { current: null as HTMLElement | null }
+  const treeEl = { current: null as SVGSVGElement | null }
+  /* Vue's nextTick: run once the DOM has caught up with the store. The component flushes this after each commit. */
+  const later: (() => void)[] = []
+  function nextTick(fn: () => void) {
+    later.push(fn)
+    window.setTimeout(flush, 50)
+  }
+  function flush() {
+    while (later.length) later.shift()!()
+  }
+
+  const INTRO = [
+    { art: 'book', t: 'I talk to you', s: 'Turn your sound on. I teach out loud and write as I go.' },
+    { art: 'query', t: 'You can talk back', s: 'Hold Space and interrupt me. Typing works too.' },
+    { art: 'tree', t: 'Just have a conversation', s: 'Ask why, say you’re lost, change the topic.' },
+    ...(mvp ? [{ art: 'shield', t: 'Then you prove it', s: 'Each lesson ends with one you do alone. That’s what moves a card. Help is always free; it just counts a little less.' }] : [])
+  ]
+
+
+
+
+  /* The lesson's beats, in order. The bar sits on one and fills as the professor actually gets through it. */
+  const BEATS = CHAPTERS.map((c) => c.t)
+  /* You can always go back, and you can skip the explaining. You can't skip past a question you haven't answered, or the arrows would hand you the answer. */
+  const FIRST_QUESTION = 3
+  const jumpLimit = () => Math.max(FIRST_QUESTION, S.reached)
+  function beat(at: number) {
+    S.beatAt = at
+    S.beatFill = 0
+    S.reached = Math.max(S.reached, at)
+  }
+
+  /* One chapter at a time is how the board teaches. Scrolling past the edge of the page pulls back from it:
+     the board shrinks under the hand, and past the catch the chapters take its place until one is picked. */
+  let heldPause = false
+  function browse(scrolled = false) {
+    if (S.scene) return
+    if (S.browsing || (S.phase !== 'lesson' && S.phase !== 'done')) return
+    letGo()
+    heldPause = S.paused
+    S.paused = true
+    S.byScroll = scrolled
+    S.typing = false
+    S.drawerOpen = false
+    S.browsing = true
+  }
+  function backToLesson() {
+    if (!S.browsing) return
+    S.browsing = false
+    S.paused = heldPause
+    spend()
+    if (S.stage === 'sayback') openTyping()
+  }
+  function pickChapter(i: number) {
+    if (i === S.beatAt && S.phase === 'lesson') {
+      heldPause = false
+      backToLesson()
+    } else {
+      spend()
+      jump(i)
+    }
+  }
+
+  /* One scroll does one thing. It either moves the page, or pulls back from it, or has already been used up;
+     it only gets to choose again after the wheel has been quiet for a moment, so a coasting trackpad cannot do two. */
+  const CATCH = 150
+  let wheelDoes: 'none' | 'page' | 'pull' | 'spent' = 'none'
+  let wheelAt = 0
+  let pulled = 0
+  let slack = 0
+  function letGo() {
+    clearTimeout(slack)
+    pulled = 0
+    S.pull = 0
+  }
+  function spend() {
+    wheelDoes = 'spent'
+    wheelAt = performance.now()
+  }
+  function roomFor(down: boolean) {
+    const el = pageEl.current
+    /* a page that only overflows by a sliver has nothing worth scrolling to, so the pull starts straight away */
+    if (!el || el.scrollHeight - el.clientHeight < 80) return false
+    return down ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0
+  }
+  function onWheel(e: WheelEvent) {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+    if (e.timeStamp - wheelAt > 180) wheelDoes = 'none'
+    wheelAt = e.timeStamp
+    if (wheelDoes === 'spent') return e.preventDefault()
+    if (wheelDoes === 'page' || (wheelDoes === 'none' && roomFor(e.deltaY > 0))) {
+      wheelDoes = 'page'
+      return
+    }
+    wheelDoes = 'pull'
+    e.preventDefault()
+    pulled += Math.abs(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY)
+    S.pull = Math.min(1, pulled / CATCH)
+    clearTimeout(slack)
+    if (pulled >= CATCH) {
+      wheelDoes = 'spent'
+      browse(true)
+    } else slack = window.setTimeout(letGo, 220)
+  }
+  let touchY = 0
+  let touchPulls = false
+  function onTouchStart(e: TouchEvent) {
+    touchY = e.touches[0]?.clientY ?? 0
+    touchPulls = false
+  }
+  function onTouchMove(e: TouchEvent) {
+    const y = e.touches[0]?.clientY ?? touchY
+    if (!touchPulls && roomFor(touchY > y)) {
+      touchY = y
+      return
+    }
+    touchPulls = true
+    S.pull = Math.min(1, Math.abs(touchY - y) / CATCH)
+    if (S.pull >= 1) browse(true)
+  }
+
+  const LEAVE = [
+    { href: '#today', icon: 'home', t: 'Home', i: 2 },
+    { href: '#map', icon: 'map', t: 'Plan', i: 1 },
+    { href: '#you', icon: 'user', t: 'You', i: 0 }
+  ]
+
+
+
+  let run = 0
+  const stale = Symbol('stale')
+
+  async function wait(ms: number, id: number) {
+    let left = ms / S.speed
+    while (left > 0 || S.paused || S.btw || S.interject) {
+      if (id !== run) throw stale
+      await new Promise((r) => setTimeout(r, 40))
+      if (!S.paused && !S.btw && !S.interject) left -= 40
+    }
+    if (id !== run) throw stale
+  }
+
+  /** Speaks word by word. `span` is the stretch of the bar these words fill; null leaves the bar to something else. */
+  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void }[] = []) {
+    S.transcript.push(text)
+    S.lineKey += 1
+    const words = text.split(' ')
+    /* BRD-22: a cue fires a lead (150 ms) ahead of its word, so the pencil lands before the word shows (04b §A.4).
+       Words land about every 80 ms (52 ms on a 40 ms wait tick), so the lead is two words, and never past the last cue. */
+    const ahead = Math.max(1, Math.round(LEAD_MS / (WORD_MS * 1.5)))
+    const left = [...cues]
+    for (let i = 1; i <= words.length; i++) {
+      while (left.length && left[0]!.word - ahead <= i - 1) left.shift()!.fn()
+      S.line = words.slice(0, i).join(' ')
+      if (span) S.beatFill = span[0] + ((span[1] - span[0]) * i) / words.length
+      face.current?.bob()
+      await wait(52, id)
+    }
+    await wait(420, id)
+  }
+
+  async function draw(key: string, at: { x: number; y: number }, id: number) {
+    S.pencil = at
+    await wait(300, id)
+    S.drawn = new Set(S.drawn).add(key)
+    await wait(380, id)
+  }
+
+  function scrollDown() {
+    nextTick(() => pageEl.current?.scrollTo({ top: pageEl.current.scrollHeight, behavior: 'smooth' }))
+  }
+  /* A lesson keeps its chalk title and drawing in view (review B2): it scrolls to the top, or only as far as a new
+     block needs, never to the bottom. */
+  function scrollTop() {
+    nextTick(() => pageEl.current?.scrollTo({ top: 0, behavior: 'smooth' }))
+  }
+  function scrollTo(sel: string) {
+    nextTick(() => pageEl.current?.querySelector(sel)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+  }
+  /* V2: opening the hint ladder scrolls it clear of the speech bubble, which sits over the page's bottom on a phone. */
+  function toggleHelp() {
+    S.helpOpen = !S.helpOpen
+    if (S.helpOpen) clearBubble()
+  }
+  /* On a phone the question's help row scrolls up just clear of the speech bubble; elsewhere the page goes to the top. */
+  function askScroll() {
+    if (phone()) clearBubble()
+    else scrollTop()
+  }
+  function clearBubble() {
+    nextTick(() => {
+      const page = pageEl.current
+      const row = page?.querySelector('.mv-help')
+      const bubble = document.querySelector('.speech .bubble')
+      if (!page || !row) return
+      const limit = bubble ? bubble.getBoundingClientRect().top - 12 : page.getBoundingClientRect().bottom - 12
+      const over = row.getBoundingClientRect().bottom - limit
+      if (over > 0) page.scrollTo({ top: page.scrollTop + over, behavior: 'smooth' })
+    })
+  }
+
+  function reset() {
+    run += 1
+    S.stage = 'none'
+    S.line = ''
+    S.interject = ''
+    S.transcript = []
+    S.drawn = new Set()
+    S.showFocus = S.showRule = S.showKey = S.showSlots = S.showWhy = false
+    S.dim = S.showScaffold = S.lit = S.ladderMiss = false
+    S.picked = null
+    S.ladderAt = 0
+    S.hint = 0
+    S.helpOpen = false
+    S.ring = S.pencil = S.pointing = null
+    S.beatAt = 0
+    S.beatFill = 0
+    S.reached = 0
+    S.btw = null
+    S.typing = false
+    S.draft = ''
+    S.browsing = false
+    S.sVar = S.sAnswered = S.sCheck = false
+    S.sTries = 0
+    S.sWalk = -1
+    S.sMark = []
+  }
+
+  function nextIntro() {
+    face.current?.react('nod')
+    if (S.introAt < INTRO.length - 1) S.introAt += 1
+    else {
+      try {
+        sessionStorage.setItem('funda-board-intro', '1')
+      } catch {
+        /* It shows once more next visit. */
+      }
+      S.phase = 'idle'
+    }
+  }
+
+  /** A lesson is being written now (BRD-20). The board names the step at once, and past 600 ms Plux takes the Thinking
+   *  pose with "Drawing it out." If writing fails, startScene opens the stock scene with no error in between. */
+  function drafting() {
+    S.phase = 'loading'
+    S.scene = true
+    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you', 'Setting up the board']
+    S.loadingAt = 1
+    S.drawingOut = false
+    const t = setTimeout(() => {
+      S.drawingOut = true
+      face.current?.settle('thinking')
+    }, 600)
+    return () => {
+      clearTimeout(t)
+      S.drawingOut = false
+      face.current?.settle(null)
+    }
+  }
+
+  /* ── scene mode ───────────────────────────────────────────── */
+  const sc = () => X.loaded!.scene
+  const comp = () => componentOf<unknown>(sc().kind)
+  const sData = () => (S.sVar ? sc().variant.data : sc().data)
+  const sAsk = () => (S.sVar ? sc().variant.ask : sc().beats.find((x) => x.ask)!.ask!)
+  const sWalkLines = () => comp().walk(sData() as never, sAsk())
+  function keepEv(e: LessonEvidence) {
+    S.sEvidence = [...S.sEvidence.filter((x) => x.what !== e.what), e]
+  }
+  /** Everything on the board except what gives the answer away. */
+  function revealAll() {
+    S.drawn = new Set(comp().parts(sData() as never).filter((p) => p.t !== 'slot' && !p.secret).map((p) => p.id))
+  }
+  /** Opens a lesson on this board. The loading steps say where it came from: checked ahead of time, or written now. */
+  async function startScene(l: Loaded) {
+    reset()
+    paid.clear()
+    X.loaded = l
+    S.scene = true
+    S.sEvidence = []
+    S.sResult = null
+    S.earned = 0
+    const id = run
+    S.phase = 'loading'
+    /* BRD-20, R-139: a cached lesson opens in under 300 ms, with one step named and no wait. */
+    S.loadingSteps = l.cached ? ['Opening the lesson written for you'] : ['Finding where you left off', l.origin === 'stock' ? 'Opening a lesson checked ahead of time' : 'Writing this lesson for you', 'Setting up the board']
+    S.loadingAt = 0
+    try {
+      if (l.cached) {
+        S.loadingAt = 1
+        await wait(150, id)
+        void openCheck()
+        return
+      }
+      for (let i = 0; i < S.loadingSteps.length; i++) {
+        S.loadingAt = i
+        await wait(700, id)
+      }
+      S.loadingAt = S.loadingSteps.length
+      face.current?.react('cheer')
+      await wait(400, id)
+      void openCheck()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** LOOP-29: every lesson opens with its own short check, on the whole drawing, before any teaching. No help on it:
+   *  it asks what the student already knows. */
+  async function openCheck() {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(300, id)
+      S.showFocus = true
+      S.sCheck = true
+      S.drawerOpen = false
+      revealAll()
+      await say('Before I teach it, one question. Get it and we skip ahead.', id, [0, 0.15])
+      S.stage = 'ask'
+      S.showSlots = true
+      askScroll()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  async function teachScene(from = 0) {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(400, id)
+      S.showFocus = true
+      const beats = sc().beats
+      for (let i = from; i < beats.length; i++) {
+        const bt = beats[i]!
+        beat(Math.min(i, 3))
+        S.sMark = bt.mark ?? []
+        /* BRD-22: focus tags come off the line before it's spoken; the pencil goes to each tagged part and arrives
+           before the word that names it (04b §A.4). */
+        const { text: line, tags } = parseFocus(bt.say)
+        if (bt.draw?.length) {
+          const talking = say(line, id, null)
+          talking.catch(() => {})
+          /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
+             list (a table's cells) goes quicker so the line and the drawing finish together. */
+          const all = comp().parts(sData() as never)
+          const quick = bt.draw.length > 8
+          let n = 0
+          for (const k of bt.draw) {
+            const p = all.find((x) => x.id === k)
+            if (p) S.pencil = anchorOf(p)
+            await wait(quick ? 90 : 260, id)
+            S.drawn = new Set(S.drawn).add(k)
+            S.beatFill = ++n / bt.draw.length
+            await wait(quick ? 110 : 320, id)
+          }
+          S.pencil = null
+          await talking
+        } else {
+          /* A line with no tags but a mark still points: at the first marked part, before the first word. */
+          const plan = tags.length ? tags : bt.mark?.length ? [{ ref: bt.mark[0]!, word: 0 }] : []
+          if (!plan.length) await say(line, id)
+          else {
+            const all = comp().parts(sData() as never)
+            const go = (ref: string) => {
+              const p = all.find((x) => x.id === ref)
+              if (!p) return
+              S.pencil = anchorOf(p)
+              S.sMark = [...new Set([...(bt.mark ?? []), ref])]
+            }
+            /* Anything due at the first word goes now, and the line waits one lead so the pencil lands first. */
+            const first = plan.filter((x) => x.word === 0)
+            first.forEach((x) => go(x.ref))
+            if (first.length) await wait(LEAD_MS, id)
+            await say(line, id, [0, 1], plan.filter((x) => x.word > 0).map((x) => ({ word: x.word, fn: () => go(x.ref) })))
+            S.pencil = null
+          }
+        }
+        if (i >= 2) S.showRule = true
+      }
+      S.sMark = []
+      revealAll()
+      S.stage = 'ask'
+      S.showSlots = true
+      askScroll()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  async function answerScene(pick: string) {
+    if (S.stage !== 'ask' || !S.scene) return
+    const c = comp()
+    const d = sData() as never
+    const a = sAsk()
+    const ok = pick === c.answer(d, a)
+    const id = ++run
+    S.stage = 'none'
+    S.showSlots = false
+    try {
+      if (S.sCheck) {
+        S.sCheck = false
+        if (ok) {
+          /* A pass is strong evidence; the unseen variant, done alone, makes the second. Lesson skipped. */
+          keepEv({ what: 'Checked first', strength: 'strong', right: true })
+          S.lit = true
+          face.current?.feel('firstTry')
+          await say('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
+          return await sceneVariant(id)
+        }
+        keepEv({ what: 'Checked first', strength: 'weak', right: false })
+        face.current?.feel('notYet')
+        record('memories', `Missed the opening check: ${sc().title}`, c.why(d, a, pick))
+        await say(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
+        S.lit = false
+        S.drawn = new Set()
+        return void teachScene(missStart(sc()))
+      }
+      if (S.sVar) {
+        keepEv({ what: 'On your own', strength: ok ? 'strong' : 'medium', right: ok })
+        S.sAnswered = true
+        S.lit = true
+        face.current?.feel(ok ? 'firstTry' : 'notYet')
+        await say(ok ? 'Right, with no help at all. That’s the proof.' : `Not this time. ${c.why(d, a, pick)}`, id)
+        return await sayBack(id)
+      }
+      S.sTries += 1
+      if (ok) {
+        const first = S.sTries === 1 && S.hint === 0
+        keepEv({ what: 'Your turn', strength: (first ? 'strong' : 'medium') as Strength, right: true })
+        S.sAnswered = true
+        S.lit = true
+        S.dim = false
+        S.showScaffold = false
+        face.current?.feel(first ? 'firstTry' : 'right')
+        await say(first ? 'First try, no hints. That counts.' : 'That’s it. It counts, a little less because you had help.', id)
+        return await sceneVariant(id)
+      }
+      S.dim = true
+      face.current?.feel('notYet')
+      record('memories', `Missed: ${sc().title}`, c.why(d, a, pick))
+      await say(`Not yet. ${c.why(d, a, pick)}`, id, [0.5, 1])
+      await walkScene(id)
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  async function walkScene(id: number) {
+    S.showScaffold = true
+    S.sWalk = 0
+    S.stage = 'ladder'
+    beat(4)
+    scrollTo('.scaffold')
+    await say(sWalkLines()[0]!, id, null)
+  }
+  function stepScene() {
+    if (S.stage !== 'ladder') return
+    const lines = sWalkLines()
+    face.current?.react('nod')
+    if (S.sWalk + 1 < lines.length) {
+      S.sWalk += 1
+      S.beatFill = (S.sWalk + 1) / lines.length
+      const id = ++run
+      say(lines[S.sWalk]!, id, null).catch((e) => {
+        if (e !== stale) throw e
+      })
+      return
+    }
+    S.stage = 'ask'
+    S.showSlots = true
+    S.dim = false
+    S.interject = 'Your turn again.'
+    setTimeout(() => S.interject === 'Your turn again.' && (S.interject = ''), 2200)
+  }
+  async function sceneVariant(id: number) {
+    beat(5)
+    await wait(700, id)
+    S.sVar = true
+    S.sAnswered = false
+    /* NB-04, NAV-05: the notes pane closes for a check done alone. */
+    S.drawerOpen = false
+    S.lit = false
+    S.showScaffold = false
+    S.showRule = false
+    S.sWalk = -1
+    S.drawn = new Set()
+    scrollTop()
+    await wait(200, id)
+    revealAll()
+    await say(plain(sc().variant.say), id)
+    S.stage = 'ask'
+    S.showSlots = true
+    askScroll()
+  }
+  function endScene(text: string) {
+    const g = gradeSayBack(sc(), text)
+    keepEv({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
+    S.stage = 'none'
+    S.typing = false
+    /* Read before the evidence lands, which may move the card off its claim. */
+    const was = activeSkills().find((x) => x.id === sc().card)?.proof
+    const claimed = was === 'claimed'
+    let got = 0
+    for (const r of asRecords(sc().card, S.sEvidence)) got += recordEvidence(r, log.today)
+    const proven = meetsBar(evidenceFor(sc().card))
+    if (proven) add({ tier: 1, title: `${sc().title}: proven on the Board`, why: `Two strong passes, one an unseen one done alone.${got ? ` +${got} points.` : ''}`, source: 'The Board', state: 'applied' })
+    S.sResult = { proof: proven ? 'proven' : S.sEvidence.some((e) => e.right && e.strength !== 'weak') ? 'practising' : 'unchanged', paid: got, stamp: stampFor(S.sEvidence, proven, claimed, proven && was !== 'proven' && was !== 'fading') }
+    /* ECO-11: the stamp also goes in the stamp book on You */
+    if (S.sResult.stamp) collect(S.sResult.stamp)
+    S.earned = got
+    if (got) {
+      S.gain = `+${got}`
+      setTimeout(() => (S.gain = ''), 1300)
+    }
+    face.current?.feel(proven ? 'proven' : 'almost')
+    S.beatFill = 1
+    S.phase = 'done'
+    scrollDown()
+  }
+
+  async function startLesson(steps = ['Finding where you left off', 'Setting up the board', 'Pulling this week’s PYQs']) {
+    reset()
+    paid.clear()
+    const id = run
+    S.boardsOpen = false
+    S.phase = 'loading'
+    S.loadingSteps = steps
+    S.loadingAt = 0
+    try {
+      for (let i = 0; i < steps.length; i++) {
+        S.loadingAt = i
+        await wait(760, id)
+      }
+      S.loadingAt = steps.length
+      face.current?.react('cheer')
+      await wait(460, id)
+      S.phase = 'guess'
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  function snapToStart() {
+    face.current?.feel('looking')
+    void startLesson(['Reading your photo', 'Working out the topic', 'Setting up the board'])
+  }
+
+  function guess(pick: string, e: { currentTarget: EventTarget | null }) {
+    S.guessed = pick
+    face.current?.lookAt(e.currentTarget as Element)
+    face.current?.feel(pick === 'Yes' ? 'surprised' : pick === 'No' ? 'notYet' : 'sheepish', 600)
+    setTimeout(teach, 620)
+  }
+
+  /** The first four beats, from whichever one you ask for. */
+  async function teach(from = 0) {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(from ? 120 : 400, id)
+      S.showFocus = true
+      if (from <= 0) {
+        beat(0)
+        await say('Binary search trees today. They come up in round one of SDE interviews, so this one pays off.', id)
+      }
+      if (from <= 1) {
+        beat(1)
+        const start = say('Every key takes the same small test at each node it meets.', id, null)
+        start.catch(() => {})
+        let done = 0
+        for (const n of NODES) {
+          const edge = EDGES.find((e) => e.to === n.id)
+          if (edge) await draw(edge.key, NODES.find((p) => p.id === edge.to)!, id)
+          await draw(n.id, n, id)
+          S.beatFill = ++done / NODES.length
+        }
+        await start
+        S.pencil = null
+      }
+      S.showRule = true
+      S.showWhy = true
+      if (from <= 2) {
+        beat(2)
+        await say('Smaller goes left. Bigger goes right.', id)
+      }
+      S.showKey = true
+      S.showSlots = true
+      S.stage = 'ask'
+      beat(3)
+      scrollDown()
+      await say('So where does 7 go? Tap a spot, or tell me.', id, [0, 0.5])
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  async function pointAt(node: string, id: number) {
+    const el = treeEl.current?.querySelector(`[data-node="${node}"]`)
+    if (!el || !guideEl.current) return
+    const box = el.getBoundingClientRect()
+    S.pointing = { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+    const n = NODES.find((x) => x.id === node)!
+    await wait(620, id)
+    S.ring = { x: n.x, y: n.y }
+    await wait(900, id)
+    S.ring = null
+    S.pointing = null
+    await wait(420, id)
+  }
+
+  async function answer(slot: Slot) {
+    if (S.stage !== 'ask') return
+    const id = ++run
+    S.stage = 'none'
+    S.showSlots = false
+    S.picked = slot
+    try {
+      if (slot.right) return await finish(id)
+      S.dim = true
+      face.current?.feel('notYet')
+      await say(`Not yet. ${slot.miss}`, id, [0.5, 1])
+      await pointAt(slot.blame, id)
+      await walkDown(id)
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  async function walkDown(id: number) {
+    S.showScaffold = true
+    S.ladderAt = 1
+    S.stage = 'ladder'
+    beat(4)
+    S.beatFill = 1 / LADDER.length
+    scrollDown()
+    await say('Walk it down with me. 7 against 3: which way?', id, null)
+  }
+
+  async function chooseLadder(dir: 'left' | 'right') {
+    if (S.stage !== 'ladder') return
+    const row = LADDER[S.ladderAt]!
+    if (row.answer !== dir) {
+      S.ladderMiss = true
+      face.current?.feel('recheck')
+      S.interject = `Look at it again: is 7 bigger or smaller than ${row.against}?`
+      setTimeout(() => (S.interject = ''), 2600)
+      return
+    }
+    S.ladderMiss = false
+    face.current?.react('nod')
+    S.ladderAt += 1
+    const id = ++run
+    try {
+      if (S.ladderAt >= LADDER.length) {
+        S.stage = 'none'
+        return await finish(id)
+      }
+      S.beatFill = S.ladderAt / LADDER.length
+      const next = LADDER[S.ladderAt]!
+      await say(`Good. 7 against ${next.against}?`, id, null)
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+
+  async function finish(id: number, replay = false) {
+    S.dim = false
+    S.picked = null
+    S.showKey = false
+    beat(5)
+    await draw(NEW_EDGE.key, NEW_NODE, id)
+    S.beatFill = 0.2
+    await draw(NEW_NODE.id, NEW_NODE, id)
+    S.beatFill = 0.4
+    S.pencil = null
+    S.lit = true
+    if (!replay) face.current?.feel(S.ladderAt === 0 ? 'firstTry' : 'right')
+    if (!replay) {
+      /* Right without help moves the card. Right after a walk-through still pays, but the card waits for a clean one. */
+      S.nailed = S.ladderAt === 0 && !S.hint
+      award(10, 'placed', S.nailed ? 'Placed 7 first try, no hints' : S.hint ? 'Placed 7 with help' : 'One right placement after a walk-through', S.nailed)
+    }
+    await say('Right of 6. Smaller than 8, bigger than 3, bigger than 6.', id, [0.4, 1])
+    await sayBack(id)
+  }
+
+  async function sayBack(id: number) {
+    S.stage = 'sayback'
+    S.typing = true
+    S.showWhy = false
+    beat(6)
+    focusInput()
+    await say(S.scene ? sc().sayBack.prompt : 'Last thing. Say the rule back in one line, your own words.', id, [0, 0.25])
+  }
+
+  /**
+   * BRD-15 / STR-01, MVP only: a nudge, then one worked step, then the full walk-through. "Just show me" is always
+   * there. Help lowers how strong the evidence is; it never costs points and is never refused.
+   */
+  const HINTS = ['Start at the top. Is 7 bigger or smaller than 8?', '7 is smaller than 8, so it goes left, to 3. Now: 7 against 3?']
+  function help(level: 1 | 2 | 3) {
+    if (S.stage !== 'ask') return
+    S.hint = Math.max(S.hint, level)
+    face.current?.feel('listening')
+    if (S.scene) {
+      if (level < 3) {
+        S.interject = level === 1 ? `The rule: ${sc().rule.replace(/\*/g, '')}` : sWalkLines()[0]!
+        S.transcript.push(S.interject)
+        const said = S.interject
+        setTimeout(() => S.interject === said && (S.interject = ''), 4800)
+        return
+      }
+      const id = ++run
+      S.stage = 'none'
+      S.showSlots = false
+      S.dim = true
+      walkScene(id).catch((e) => {
+        if (e !== stale) throw e
+      })
+      return
+    }
+    if (level < 3) {
+      S.interject = HINTS[level - 1]!
+      S.transcript.push(S.interject)
+      setTimeout(() => S.interject === HINTS[level - 1] && (S.interject = ''), 4200)
+      return
+    }
+    const id = ++run
+    S.stage = 'none'
+    S.showSlots = false
+    S.dim = true
+    walkDown(id).catch((e) => {
+      if (e !== stale) throw e
+    })
+  }
+  function showMe() {
+    if (S.stage !== 'ask' && S.stage !== 'ladder') return
+    S.hint = 4
+    if (S.scene) {
+      S.stage = 'none'
+      S.showSlots = false
+      S.showScaffold = false
+      S.dim = false
+      S.sAnswered = true
+      S.lit = true
+      keepEv({ what: S.sVar ? 'On your own' : 'Your turn', strength: 'weak', right: false })
+      const id = ++run
+      ;(async () => {
+        await say(`${sWalkLines().at(-1)} I showed you this one, so it counts as practice, not proof.`, id)
+        if (S.sVar) await sayBack(id)
+        else await sceneVariant(id)
+      })().catch((e) => {
+        if (e !== stale) throw e
+      })
+      return
+    }
+    S.stage = 'none'
+    S.showSlots = false
+    S.showScaffold = false
+    const id = ++run
+    finish(id).catch((e) => {
+      if (e !== stale) throw e
+    })
+  }
+
+  /** Jumping to a chapter puts the board where that chapter starts and teaches on from there. Your words and notes stay. */
+  function jump(to: number) {
+    if (S.scene) return
+    if (to < 0 || to >= BEATS.length || to > jumpLimit()) return
+    const said = S.transcript
+    const got = S.reached
+    reset()
+    S.transcript = said
+    S.reached = got
+    S.paused = false
+    S.phase = 'lesson'
+    face.current?.react('nod')
+    S.showFocus = to >= 1
+    if (to >= 2) S.drawn = new Set([...EDGES.map((e) => e.key), ...NODES.map((n) => n.id)])
+    if (to >= 3) S.showRule = true
+    if (to <= 2) nextTick(() => pageEl.current?.scrollTo({ top: 0 }))
+    S.beatAt = to
+    const id = ++run
+    let going: Promise<unknown>
+    if (to <= FIRST_QUESTION) going = teach(to)
+    else if (to === 4) {
+      S.dim = true
+      S.showKey = true
+      S.picked = SLOTS.find((s) => !s.right) ?? null
+      going = walkDown(id)
+    } else if (to === 5) going = finish(id, true)
+    else {
+      S.drawn = new Set([...S.drawn, NEW_EDGE.key, NEW_NODE.id])
+      S.lit = true
+      going = sayBack(id)
+    }
+    going.catch((e) => {
+      if (e !== stale) throw e
+    })
+  }
+
+  /* Going back over a chapter doesn't pay out twice. */
+  const paid = new Set<string>()
+  function award(n: number, what: string, ev?: string, moves = false) {
+    if (paid.has(what)) return
+    paid.add(what)
+    let got = n
+    if (ev) got = prove('bst', ev, moves)
+    else journey.points += n
+    S.earned += got
+    S.gain = `+${got}`
+    setTimeout(() => (S.gain = ''), 1300)
+  }
+
+  function save(key: string, text: string) {
+    if (S.saved.has(key)) return
+    S.saved = new Set(S.saved).add(key)
+    S.notes.push(text)
+    face.current?.feel('saved')
+  }
+
+  function why() {
+    S.interject = 'Because everything smaller than 8 lives on its left. 7 is smaller, so left is the only place it can be.'
+    S.transcript.push(S.interject)
+    S.showWhy = false
+    setTimeout(() => (S.interject = ''), 4200)
+  }
+
+  function endLesson() {
+    S.stage = 'none'
+    S.typing = false
+    face.current?.feel('almost')
+    award(15, 'said-back')
+    S.beatFill = 1
+    S.phase = 'done'
+    scrollDown()
+  }
+
+  /** Out of a lesson goes to a blank board. Out of a blank board goes home. */
+  function exitBoard() {
+    if (S.phase === 'idle') {
+      location.hash = 'today'
+      return
+    }
+    reset()
+    S.scene = false
+    X.loaded = null
+    S.phase = 'idle'
+    if (location.hash.startsWith('#board/') || location.hash.startsWith('#lessons/')) location.hash = 'board'
+  }
+  /** No hover on a touch screen, so the first tap opens the three ways out. */
+  function tapExit(e: MouseEvent) {
+    if ((e as PointerEvent).pointerType === 'touch' && !S.leaveOpen) S.leaveOpen = true
+    else exitBoard()
+  }
+
+  /** Typed answers in a lesson: the option whose label the student typed (or most of it), else nothing. */
+  function matchOption(text: string) {
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9.%-]+/g, ' ').trim()
+    const t = norm(text)
+    const opts = comp().options(sData() as never, sAsk())
+    const exact = opts.find((o) => norm(o.label) === t || o.id.toLowerCase() === t)
+    if (exact) return exact.id
+    const hits = opts.filter((o) => norm(o.label).includes(t) || (t.length > 2 && t.includes(norm(o.label))))
+    return hits.length === 1 ? hits[0]!.id : null
+  }
+
+  function submit() {
+    const text = S.draft.trim()
+    if (!text) return
+    S.draft = ''
+    if (text.startsWith('/btw')) {
+      const q = text.replace('/btw', '').trim() || 'how is a heap different?'
+      S.btw = {
+        q,
+        a: 'A heap only promises that a parent beats its children. A search tree orders left against right, which is why it can find a key and a heap can’t. (Sample answer in this prototype.)'
+      }
+      S.transcript.push(`btw: ${q}`)
+      return
+    }
+    if (S.phase === 'idle') return void startLesson(['Reading your question', 'Finding the right starting point', 'Setting up the board'])
+    if (S.scene && S.stage === 'ask') {
+      const pick = matchOption(text)
+      if (pick) return void answerScene(pick)
+      S.interject = 'Tap an answer, or type it the way it reads on the board.'
+      setTimeout(() => (S.interject = ''), 2600)
+      return
+    }
+    if (S.scene && S.stage === 'ladder') return stepScene()
+    if (S.stage === 'ask') {
+      const t = text.toLowerCase()
+      const slot = SLOTS.find((s) => s.match.test(t))
+      if (slot) return void answer(slot)
+      S.interject = 'Tap a spot on the board, or say something like "left of 10".'
+      setTimeout(() => (S.interject = ''), 2600)
+      return
+    }
+    if (S.stage === 'ladder') {
+      const t = text.toLowerCase()
+      return void chooseLadder(t.includes('left') ? 'left' : 'right')
+    }
+    if (S.stage === 'sayback') return S.scene ? endScene(text) : endLesson()
+    S.interject = 'Good question. I’ll answer on this board, then come back here. (Sample reply in this prototype.)'
+    setTimeout(() => (S.interject = ''), 2800)
+  }
+
+  function focusInput() {
+    nextTick(() => inputEl.current?.focus())
+  }
+  function openTyping() {
+    S.typing = true
+    focusInput()
+  }
+  function cycleSpeed() {
+    S.speed = S.speed === 1 ? 1.25 : S.speed === 1.25 ? 1.5 : S.speed === 1.5 ? 0.75 : 1
+  }
+  function sendFlag() {
+    S.flagOpen = false
+    /* BRD-18: recorded, and visible to admins. */
+    record('flags', `Flag: ${S.flagKind || 'Something else'}`, `Board, ${BEATS[S.beatAt] ?? 'lesson'}`)
+    S.flagKind = ''
+    face.current?.feel('sheepish')
+    // /mvp: the app's glass toast stack. The frozen prototype (/) keeps its own strip.
+    if (mvp) return void toast.success('Flagged', { description: 'This moment goes to review with the board attached.' })
+    S.toast = 'Flagged. This moment goes to review with the board attached.'
+    setTimeout(() => (S.toast = ''), 3000)
+  }
+
+  const inField = (e: KeyboardEvent) => ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
+
+  function onKeyDown(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      if (S.browsing) backToLesson()
+      else if (S.btw) S.btw = null
+      else if (S.flagOpen) S.flagOpen = false
+      else if (S.topicsOpen) S.topicsOpen = false
+      else if (S.drawerOpen) S.drawerOpen = false
+      else if (S.typing) S.typing = false
+      return
+    }
+    if (inField(e) || S.browsing) return
+    if (e.code === 'Space') {
+      e.preventDefault()
+      S.listening = true
+    } else if (e.key === '/') {
+      e.preventDefault()
+      openTyping()
+    } else if (e.key === 'v') {
+      S.listening = !S.listening
+    }
+  }
+  function onKeyUp(e: KeyboardEvent) {
+    if (e.code === 'Space' && !inField(e)) S.listening = false
+  }
+  function measure() {
+    const el = stageEl.current
+    if (el) S.stageBox = { w: el.clientWidth, h: el.clientHeight }
+  }
+
+  const phone = () => S.stageBox.w < 640
+  const guideSize = () => (phone() ? 72 : 100)
+
+  const guideTransform = () => {
+    const size = guideSize()
+    const pad = phone() ? 12 : 28
+    const homeTop = S.stageBox.h - size - (phone() ? 14 : 22)
+    if (S.pointing && stageEl.current) {
+      const b = stageEl.current.getBoundingClientRect()
+      const x = S.pointing.x - b.left - pad - size / 2
+      const y = S.pointing.y - b.top - homeTop - size / 2
+      return `translate(${x}px, ${y}px) scale(0.26)`
+    }
+    if (S.phase === 'intro' || S.phase === 'idle' || S.phase === 'loading' || S.phase === 'guess') {
+      const x = S.stageBox.w / 2 - pad - size / 2
+      /* V3: on a phone the toolbar wraps, so on /mvp the guide waits below it instead of sitting on the speed control. */
+      const idleTop = mvp && phone() ? 92 : 46
+      const y = (S.phase === 'loading' ? S.stageBox.h / 2 - size - 96 : S.phase === 'idle' ? idleTop : 54) - homeTop
+      return `translate(${x}px, ${y}px) scale(1.15)`
+    }
+    return 'translate(0, 0)'
+  }
+
+  /** What the professor looks like right now, from what the lesson is doing. */
+  const mood = (): MoodId => {
+    if (S.flagOpen) return 'flagged'
+    if (S.browsing) return 'rest'
+    if (S.paused) return 'paused'
+    if (S.listening) return 'listening'
+    if (S.phase === 'idle' || S.phase === 'intro') return 'newBoard'
+    if (S.phase === 'loading') return 'thinking'
+    if (S.phase === 'guess' || S.stage === 'ask' || S.stage === 'ladder' || S.btw) return 'asking'
+    if (S.stage === 'sayback') return 'listening'
+    if (S.phase === 'done') return 'almost'
+    return 'rest'
+  }
+
+  /* Where the mic sits, measured from the bar's right edge, so the fill starts on it. */
+  const micRight = () => {
+    const tool = S.typing ? 48 : 56
+    return 5 + (S.phase === 'lesson' || (S.typing && S.draft) ? tool : 0) + tool / 2
+  }
+  const bubble = () => S.interject || S.line
+  const placeholder = () => {
+    if (S.phase === 'idle') return 'Ask anything, or paste a question'
+    if (S.stage === 'sayback') return 'In your own words…'
+    if (S.stage === 'ask' || S.stage === 'ladder') return '…answer and I’ll check'
+    return 'Ask, or /btw for a side question'
+  }
+
+  /* The page takes the wheel natively: React's wheel listener is passive, and a pull has to cancel the scroll. */
+  function setPage(el: HTMLElement | null) {
+    pageEl.current?.removeEventListener('wheel', onWheel)
+    pageEl.current = el
+    el?.addEventListener('wheel', onWheel, { passive: false })
+  }
+  function unmount() {
+    run += 1
+  }
+
+  return {
+    drafting,
+    S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
+    INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
+    nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
+    submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
+    phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
+    X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene
+  }
+}
+
+function devGenerator(): Generate | undefined {
+  const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search)
+  const g = q.has('dev') ? q.get('gen') : null
+  if (g !== 'slow' && g !== 'fail' && g !== 'live') return undefined
+  const ms = g === 'live' ? 300 : g === 'slow' ? 4000 : 1400
+  return (card) => new Promise((ok, no) => setTimeout(() => (g === 'fail' ? no(new Error('The writer timed out')) : ok(stockFor(card))), ms))
+}
+
+/** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
+export default function LearnBoard({ card }: { card?: string }) {
+  const mvp = useMvp()
+  // A named lesson is already a choice to start; the tour belongs to the blank Board.
+  const [b] = useState(() => createBoard(mvp, !card))
+  const S = b.S
+  /* NB-04, NAV-05: the notes pane stays shut while a check is answered alone (the opening check, the unseen one). */
+  const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)
+  useEffect(() => {
+    if (!card) return
+    let live = true
+    /* Dev only (?dev&gen=slow|fail|live): stands in for the backend's scene writer, so the waiting and fallback states
+       can be seen. No network; the frontend never calls a model. */
+    const gen = devGenerator()
+    const student = { goal: journey.personas[journey.personaId].goal, level: 'practising' as const, mistakes: [] }
+    /* BRD-20: a cached scene opens at once, so there is nothing to draw out. */
+    const done = gen && !isCached(card, student) ? b.drafting() : () => {}
+    loadScene(card, student, gen).then((l) => {
+      done()
+      if (live && l) void b.startScene(l)
+      /* R-139: write the next two cards ahead while this one is played. */
+      if (live) void prewarm(rank(candidates(), 30, exploring()).map((p) => p.id).filter((id) => id !== card), student, gen)
+    })
+    return () => {
+      live = false
+    }
+  }, [card, b])
+  useTrack(S, journey)
+  // Run what the script asked to do once the DOM caught up (Vue's nextTick).
+  useLayoutEffect(() => b.flush())
+
+  const firstBoards = useRef(true)
+  useEffect(() => {
+    if (firstBoards.current) {
+      firstBoards.current = false
+      return
+    }
+    b.measure()
+  }, [S.boardsOpen, b])
+  /* While you say the rule back, the bar fills as you write. */
+  const firstDraft = useRef(true)
+  useEffect(() => {
+    if (firstDraft.current) {
+      firstDraft.current = false
+      return
+    }
+    if (S.stage === 'sayback') S.beatFill = 0.25 + 0.7 * Math.min(1, S.draft.trim().length / 48)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [S.draft])
+  useEffect(() => {
+    b.measure()
+    const ro = new ResizeObserver(b.measure)
+    if (b.stageEl.current) ro.observe(b.stageEl.current)
+    window.addEventListener('keydown', b.onKeyDown)
+    window.addEventListener('keyup', b.onKeyUp)
+    return () => {
+      b.unmount()
+      ro.disconnect()
+      window.removeEventListener('keydown', b.onKeyDown)
+      window.removeEventListener('keyup', b.onKeyUp)
+    }
+  }, [b])
+
+  const { INTRO, BEATS, LEAVE } = b
+  const phase = S.phase
+  const stage = S.stage
+  const bubble = b.bubble()
+  const guideSize = b.guideSize()
+  const inLesson = phase === 'lesson' || phase === 'done'
+  const ink = (n: { x: number; y: number }, i: number) => wobble(n.x, n.y, 30, i + 2)
+  const saveBtn = (key: string, text: string) => (
+    <button className={cx('save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
+      <Icon name={S.saved.has(key) ? 'check' : 'plus'} size={13} /> {S.saved.has(key) ? 'Saved' : 'Save to notes'}
+    </button>
+  )
+
+  return (
+    <div className={cx('learn', { 'boards-on': S.boardsOpen })}>
+      <div className="learn-sky">
+        <Sky />
+      </div>
+      {/* The shell: it lives under the board, and the board slides over to uncover it. The three icons move in here, the panel button exactly where it was. */}
+      <aside className={cx('boards', { open: S.boardsOpen })} inert={!S.boardsOpen} aria-label="Boards">
+        <header className="b-tools">
+          <button className="ghost" style={{ '--i': 0 } as CSSProperties} aria-label="Hide boards" title="Hide boards" onClick={() => (S.boardsOpen = false)}>
+            <Icon name="panel" />
+          </button>
+          <button className="ghost" style={{ '--i': 1 } as CSSProperties} aria-label={S.muted ? 'Unmute' : 'Mute'} title="Voice" onClick={() => (S.muted = !S.muted)}>
+            <Icon name={S.muted ? 'mute' : 'sound'} />
+          </button>
+          <button className="ghost" style={{ '--i': 2 } as CSSProperties} aria-label="Flag this" title="Flag this" onClick={() => (S.flagOpen = true)}>
+            <Icon name="flag" />
+          </button>
+        </header>
+        <button
+          className="board-new"
+          onClick={() => {
+            b.exitBoard()
+            S.boardsOpen = false
+          }}
+        >
+          <Icon name="plus" size={16} /> New board
+        </button>
+        {mvp ? <LessonRows b={b} /> : (<>
+        <h4>Courses</h4>
+        <div className="course-row">
+          <div>
+            <b>Data Structures</b>
+            <small>3 boards</small>
+          </div>
+          <button className="ghost" aria-label="New board in Data Structures">
+            <Icon name="plus" size={16} />
+          </button>
+        </div>
+        <button className="board-row on">Binary search trees</button>
+        <button className="board-row">Recursion, by hand</button>
+        <button className="board-row">Heaps vs trees</button>
+        <div className="course-row">
+          <div>
+            <b>Operating Systems</b>
+            <small>Mid-sem in 19 days</small>
+          </div>
+          <button className="ghost" aria-label="New board in Operating Systems">
+            <Icon name="plus" size={16} />
+          </button>
+        </div>
+        <h4>General</h4>
+        <button className="board-row">Why is quicksort fast?</button>
+        <p className="muted">Boards you start with your own question show up here.</p>
+        </>)}
+      </aside>
+
+      <main
+        ref={(el) => {
+          b.stageEl.current = el
+        }}
+        className="stage"
+      >
+        <header className="bar">
+          <div className={cx('tools glass left', { away: S.boardsOpen })} inert={S.boardsOpen}>
+            <button className="ghost" style={{ '--d': -1 } as CSSProperties} aria-label="Show boards" title="Boards" onClick={() => (S.boardsOpen = true)}>
+              <Icon name="panel" />
+            </button>
+            <button className="ghost" style={{ '--d': 0 } as CSSProperties} aria-label={S.muted ? 'Unmute' : 'Mute'} title="Voice" onClick={() => (S.muted = !S.muted)}>
+              <Icon name={S.muted ? 'mute' : 'sound'} />
+            </button>
+            <button className="ghost" style={{ '--d': 1 } as CSSProperties} aria-label="Flag this" title="Flag this" onClick={() => (S.flagOpen = true)}>
+              <Icon name="flag" />
+            </button>
+          </div>
+          {inLesson && (
+            <StepPlayer
+              steps={S.scene ? ARC.length : BEATS.length}
+              names={S.scene ? ARC : BEATS}
+              at={S.beatAt}
+              fill={S.beatFill}
+              playing={!S.paused && phase === 'lesson'}
+              jumps
+              limit={b.jumpLimit()}
+              chapters={S.browsing}
+              onChapters={() => (S.browsing ? b.backToLesson() : b.browse())}
+              onJump={b.jump}
+              onToggle={() => (phase === 'lesson' ? (S.paused = !S.paused) : void b.startLesson())}
+            >
+              {S.scene && b.X.loaded ? topicOf(b.sc().card, b.sc().title) : 'Search trees'}
+            </StepPlayer>
+          )}
+          <div className="tools-r">
+            {inLesson && (
+              <span className="meters board-meters">
+                <span>
+                  <Icon name="flame" bold size={18} />
+                  {journey.streak}
+                </span>
+                <span className="xp">
+                  <Icon name="bolt" bold size={18} />
+                  <Count value={journey.points} />
+                  {S.gain && <em className="gain">{S.gain}</em>}
+                </span>
+              </span>
+            )}
+            <div className="tools glass">
+              <button className="ghost speed" aria-label="Speaking speed" title="Speaking speed" onClick={b.cycleSpeed}>
+                {S.speed}x
+              </button>
+              <button className="ghost" aria-label="What's left to cover" title="What's left" onClick={() => (S.topicsOpen = true)}>
+                <Icon name="list" />
+              </button>
+              <button className="ghost" aria-label="Words and notes" title={closedForCheck ? 'Closed during the check' : 'Words and notes'} disabled={closedForCheck} onClick={() => (S.drawerOpen = !S.drawerOpen)}>
+                <Icon name="notes" />
+              </button>
+            </div>
+            <div className="leave-slot">
+              <nav className={cx('leave glass', { open: S.leaveOpen })} aria-label="Leave the board">
+                {LEAVE.map((l) => (
+                  <a key={l.href} className="ghost tip-down" href={l.href} aria-label={l.t} data-tip={l.t} style={{ '--i': l.i } as CSSProperties}>
+                    <Icon name={l.icon} size={22} />
+                  </a>
+                ))}
+                <button className="ghost tip-down" aria-label="Exit board" data-tip="Exit" onClick={(e) => b.tapExit(e.nativeEvent)}>
+                  <Icon name="exit" />
+                </button>
+              </nav>
+            </div>
+          </div>
+        </header>
+
+        {phase === 'intro' && mvp ? (
+          /* /mvp: Plux says each step itself, in its own hand, with the thing shown working rather than a picture of
+             it. Step 1 lights the real Voice button up top. Skip is always there. */
+          <section className="intro mv-intro" data-step={S.introAt} aria-live="polite">
+            <div key={S.introAt} className="mv-intro-say">
+              <p className="mv-intro-count">
+                {S.introAt + 1} of {INTRO.length}
+              </p>
+              <h2>{INTRO[S.introAt]!.t}</h2>
+              <p className="mv-intro-hand">{INTRO[S.introAt]!.s}</p>
+              <IntroDemo art={INTRO[S.introAt]!.art} />
+              <div className="mv-intro-acts">
+                <button className="pill accent" onClick={b.nextIntro} autoFocus>
+                  {S.introAt < INTRO.length - 1 ? 'Next' : 'Let’s go'} <Icon name="arrow" size={16} />
+                </button>
+                {S.introAt < INTRO.length - 1 && (
+                  <button
+                    className="pill ghosted"
+                    onClick={() => {
+                      S.introAt = INTRO.length - 1
+                      b.nextIntro()
+                    }}
+                  >
+                    Skip
+                  </button>
+                )}
+              </div>
+              <div className="mv-intro-pips" aria-hidden="true">
+                {INTRO.map((_, n) => (
+                  <i key={n} className={cx({ on: n === S.introAt, done: n < S.introAt })} />
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : phase === 'intro' ? (
+          <section className="intro">
+            <div key={S.introAt} className="intro-card pop-in">
+              <div className="sunburst">
+                <Dim name={INTRO[S.introAt]!.art} size={110} />
+              </div>
+              <h2>{INTRO[S.introAt]!.t}</h2>
+              <p>{INTRO[S.introAt]!.s}</p>
+              <button className="pill accent block" onClick={b.nextIntro}>
+                {S.introAt < INTRO.length - 1 ? 'Next' : 'Let’s go'}
+              </button>
+              <div className="pips">
+                {INTRO.map((_, n) => (
+                  <i key={n} className={n === S.introAt ? 'on' : undefined} />
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : phase === 'idle' ? (
+          /* Empty board: also the new-board screen. Image, text or voice all start from the dock. */
+          <section className="idle">
+            <h2 className="board-q fade-up">What are we working out?</h2>
+            <p className="fade-up idle-sub" style={{ '--i': 1 } as CSSProperties}>
+              Snap a problem, type it or just say it. Or pick up where you left off.
+            </p>
+            {mvp ? (
+              <>
+                <div className="cards">
+                  {lessonCards().map((l, i) => (
+                    <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#board/${l.card}`}>
+                      <span className={cx('tile', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
+                        <Dim name={l.art} size={56} />
+                      </span>
+                      <span className="row-copy">
+                        <b>
+                          {l.topic}
+                          {l.why && <em className={cx('mv-row-why', { first: i === 0 })}>{l.why}</em>}
+                        </b>
+                        <small>{l.line}</small>
+                      </span>
+                      <span className="row-c">
+                        <Icon name="chev" size={16} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
+                  {STARTERS.map((t) => (
+                    <a key={t.t} href={`#board/${t.card}`}>
+                      {t.t}
+                    </a>
+                  ))}
+                </div>
+              </>
+            ) : (
+            <div className="cards">
+              <button className="fade-up card row-card" style={{ '--i': 2 } as CSSProperties} onClick={() => void b.startLesson()}>
+                <span className="tile blue">
+                  <Dim name="tree" size={56} />
+                </span>
+                <span className="row-copy">
+                  <b>Binary search trees</b>
+                  <small>Continue: where does a new key go?</small>
+                </span>
+                <span className="row-c">
+                  <Icon name="chev" size={16} />
+                </span>
+              </button>
+              <button className="fade-up card row-card" style={{ '--i': 3 } as CSSProperties} onClick={() => void b.startLesson()}>
+                <span className="tile pis">
+                  <Dim name="schedule" size={56} />
+                </span>
+                <span className="row-copy">
+                  <b>Scheduling</b>
+                  <small>Operating Systems, mid-sem in 19 days</small>
+                </span>
+                <span className="row-c">
+                  <Icon name="chev" size={16} />
+                </span>
+              </button>
+              <button className="fade-up card row-card" style={{ '--i': 4 } as CSSProperties} onClick={() => void b.startLesson(['Picking 10 questions', 'Matching them to your goal', 'Setting up the board'])}>
+                <span className="tile lav">
+                  <Dim name="query" size={56} />
+                </span>
+                <span className="row-copy">
+                  <b>Find my gaps</b>
+                  <small>10 questions, then a plan</small>
+                </span>
+                <span className="row-c">
+                  <Icon name="chev" size={16} />
+                </span>
+              </button>
+            </div>
+            )}
+            {!mvp && (
+            <div className="any fade-up" style={{ '--i': 5 } as CSSProperties}>
+              {['Why is quicksort fast?', 'Explain deadlocks', 'Normal forms, simply'].map((t) => (
+                <button key={t} onClick={() => void b.startLesson(['Reading your question', 'Finding the right starting point', 'Setting up the board'])}>
+                  {t}
+                </button>
+              ))}
+            </div>
+            )}
+          </section>
+        ) : phase === 'loading' ? (
+          <section className="loading">
+            <div className="named">
+              <ul>
+                {S.loadingSteps.map((s, i) => (
+                  <li key={s} className={cx({ done: i < S.loadingAt, now: i === S.loadingAt })}>
+                    <span className="tick">
+                      {i < S.loadingAt && (
+                        <span className="t-success-check" data-state="in">
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M6 13l4 4 8-9" />
+                          </svg>
+                        </span>
+                      )}
+                    </span>
+                    <span className={cx({ 't-shimmer': i === S.loadingAt })} data-text={s}>
+                      {s}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {S.drawingOut && (
+                <p className="drawing-out" role="status">
+                  Drawing it out.
+                </p>
+              )}
+              {S.loadingAt >= 1 && (
+                <div className="cover pop-in">
+                  <Dim name={(S.scene && ART[b.X.loaded?.scene.kind ?? 'tree']) || 'tree'} size={92} />
+                </div>
+              )}
+            </div>
+          </section>
+        ) : phase === 'guess' ? (
+          <section className="guess">
+            <div className="guess-card pop-in">
+              <small>Quick guess before we start</small>
+              <h2>In a search tree, is the smallest key always the leftmost?</h2>
+              <div className="row">
+                {['Yes', 'No', 'Not sure'].map((g) => (
+                  <button key={g} className={cx('pill ghosted', { picked: S.guessed === g })} onClick={(e) => b.guess(g, e)}>
+                    {g}
+                  </button>
+                ))}
+              </div>
+              <button
+                className="quiet-link"
+                onClick={() => {
+                  b.face.current?.feel('bored')
+                  void b.teach()
+                }}
+              >
+                Don’t ask before lessons
+              </button>
+            </div>
+          </section>
+        ) : (
+          <section
+            ref={b.setPage}
+            className={cx('page', { quiet: phase === 'done', away: S.browsing, pulling: S.pull > 0 })}
+            style={{ '--pull': S.pull } as CSSProperties}
+            inert={S.browsing}
+            onTouchStart={(e) => b.onTouchStart(e.nativeEvent)}
+            onTouchMove={(e) => b.onTouchMove(e.nativeEvent)}
+            onTouchEnd={b.letGo}
+            onTouchCancel={b.letGo}
+          >
+            {S.scene && b.X.loaded ? (
+              <ScenePage b={b} />
+            ) : (
+            <>
+            {S.showFocus && (
+              <div className="focus write-in">
+                <small>Today’s focus</small>
+                <h2>
+                  <mark>Where does a new key go?</mark>
+                </h2>
+                {saveBtn('focus', 'Where does a new key go? Walk down, comparing at each node.')}
+              </div>
+            )}
+
+            <svg
+              ref={(el) => {
+                b.treeEl.current = el
+              }}
+              className={cx('tree', { dim: S.dim })}
+              viewBox="0 0 640 372"
+              role="img"
+              aria-label="A binary search tree: 8 at the root, 3 and 10 below it, 1 and 6 below 3."
+            >
+              {EDGES.map((e) => (
+                <g key={e.key}>{S.drawn.has(e.key) && <path className={cx('ink', { lit: S.lit && PATH_TO_NEW.includes(e.key) })} pathLength={1} d={edgePath(e.from, e.to)} />}</g>
+              ))}
+              {S.drawn.has(NEW_EDGE.key) && <path className="ink lit" pathLength={1} d={edgePath(NEW_EDGE.from, NEW_EDGE.to)} />}
+              {NODES.map((n, i) => (
+                <g key={n.id} data-node={n.id}>
+                  {S.drawn.has(n.id) && (
+                    <>
+                      <path className={cx('ink node', { lit: S.lit && PATH_TO_NEW.includes(n.id) })} pathLength={1} d={ink(n, i)} />
+                      <text className="write-in" x={n.x} y={n.y + 9}>
+                        {n.label}
+                      </text>
+                    </>
+                  )}
+                </g>
+              ))}
+              {S.drawn.has(NEW_NODE.id) && (
+                <g className="proven">
+                  <path className="ink node lit" pathLength={1} d={ink(NEW_NODE, 8)} />
+                  <text className="write-in" x={NEW_NODE.x} y={NEW_NODE.y + 9}>
+                    7
+                  </text>
+                </g>
+              )}
+
+              {S.showKey && (
+                <g className="key write-in">
+                  <path className="ghostline" d={wobble(566, 56, 30, 11)} />
+                  <text x="566" y="65">
+                    7
+                  </text>
+                  <text className="note" x="566" y="112">
+                    new key
+                  </text>
+                </g>
+              )}
+
+              {S.showSlots &&
+                SLOTS.map((s) => (
+                  <g
+                    key={s.id}
+                    className="slot"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={s.label}
+                    onClick={() => void b.answer(s)}
+                    onKeyDown={(e) => e.key === 'Enter' && void b.answer(s)}
+                    onPointerEnter={(e) => b.face.current?.lookAt(e.currentTarget, 0.9)}
+                  >
+                    <path className="ghostline" d={edgePath(s.parent, s.id, s)} />
+                    <circle cx={s.x} cy={s.y} r="26" />
+                    <text x={s.x} y={s.y + 7}>
+                      ?
+                    </text>
+                  </g>
+                ))}
+              {S.picked && !S.picked.right && (
+                <g className="missed write-in">
+                  <circle cx={S.picked.x} cy={S.picked.y} r="26" />
+                  <text x={S.picked.x} y={S.picked.y + 9}>
+                    7
+                  </text>
+                </g>
+              )}
+
+              {S.ring && <circle className="ring" pathLength={1} cx={S.ring.x} cy={S.ring.y} r="42" />}
+
+              {S.pencil && (
+                <g className="pencil" style={{ transform: `translate(${S.pencil.x + 20}px, ${S.pencil.y - 42}px)` }}>
+                  <path d="M0 40L6 22 26 2l12 12-20 20z" fill="var(--text)" />
+                  <path className="tip" d="M0 40l6-18 12 12z" fill="var(--accent)" />
+                </g>
+              )}
+            </svg>
+
+            {S.showRule && (
+              <p className="rule write-in">
+                Smaller goes <mark>left</mark>. Bigger goes <mark>right</mark>. {saveBtn('rule', 'Smaller goes left. Bigger goes right.')}
+              </p>
+            )}
+
+            {mvp && (stage === 'ask' || stage === 'ladder') && (
+              <div className="mv-help fade-up" data-req="BRD-15" role="group" aria-label="Help">
+                <span>Stuck?</span>
+                {stage === 'ask' && (
+                  <>
+                    <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                      A nudge
+                    </button>
+                    <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                      One step
+                    </button>
+                    <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                      Walk me through
+                    </button>
+                  </>
+                )}
+                <button className="pill small" onClick={b.showMe}>
+                  Just show me
+                </button>
+                <small>Help never costs points. It only changes how strongly this counts.</small>
+              </div>
+            )}
+
+            </>
+            )}
+
+            {stage === 'sayback' && (
+              <button className={cx('pill accent check-my fade-up', { dull: !S.draft.trim() })} onClick={b.submit}>
+                Check my answer
+              </button>
+            )}
+
+            {S.showScaffold && !S.scene && (
+              <div className="scaffold fade-up">
+                <p className="notyet">{S.hint === 3 ? 'Walk it down with me:' : 'Not yet. Walk it down:'}</p>
+                {LADDER.map((r, i) => (
+                  <div key={r.against} className={cx('rung', { done: i < S.ladderAt, now: i === S.ladderAt })}>
+                    <span>7 vs {r.against}</span>
+                    <i>→</i>
+                    {i < S.ladderAt ? (
+                      <b>{r.answer}</b>
+                    ) : i === S.ladderAt ? (
+                      <span className="choices">
+                        <button className="pill matte" onClick={() => void b.chooseLadder('left')}>
+                          left
+                        </button>
+                        <button className="pill matte" onClick={() => void b.chooseLadder('right')}>
+                          right
+                        </button>
+                      </span>
+                    ) : (
+                      <b className="blank">______</b>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {phase === 'done' && S.scene && b.X.loaded && <SceneEnd b={b} />}
+            {phase === 'done' && !S.scene && (
+              <div className="end-wrap">
+                <div className="endcard pop-in">
+                  {mvp && S.nailed ? (
+                    <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
+                  ) : (
+                  <div className="end-top">
+                    <span className="tile pis">
+                      <Dim name="shield" size={60} />
+                    </span>
+                    <div>
+                      <small>{S.nailed ? 'Proven' : 'Almost proven'}</small>
+                      <h2>Inserting into a search tree</h2>
+                    </div>
+                  </div>
+                  )}
+                  {mvp && S.nailed ? (
+                    <p>
+                      <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                    </p>
+                  ) : S.nailed ? (
+                    <p>
+                      Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                    </p>
+                  ) : S.hint === 4 ? (
+                    <p>
+                      You asked me to show you, so this one is <b>weak evidence</b>. Next time you’ll get an unseen tree to place alone, and passing that counts as proven.
+                    </p>
+                  ) : S.hint ? (
+                    <p>
+                      Right, with a hint. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
+                    </p>
+                  ) : (
+                    <p>
+                      One right placement after a walk-through. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
+                    </p>
+                  )}
+                  <div className="tally">
+                    <span>
+                      <Dim name="bolt" size={22} /> +{S.earned} points
+                    </span>
+                    <span>
+                      <Dim name="flame" size={22} /> Day {journey.streak} kept
+                    </span>
+                  </div>
+                  <ul>
+                    <li>
+                      <span>Next open</span>Deleting a node with two children
+                    </li>
+                    <li>
+                      <span>Comes back</span>Thursday, in your daily set
+                    </li>
+                  </ul>
+                  <div className="row">
+                    <button className="pill dark" onClick={() => void b.startLesson()}>
+                      Try a fresh tree
+                    </button>
+                    <a className="pill outline" href="#today">
+                      Back to today
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {inLesson && !S.scene && (
+          <p className={cx('pull-hint glass', { pulling: S.pull > 0 })} style={{ '--pull': S.pull } as CSSProperties} aria-hidden="true">
+            <Icon name="book" size={16} />
+            Keep going for chapters
+          </p>
+        )}
+
+        <Transition name="chap">
+          {S.browsing && <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} />}
+        </Transition>
+
+        {/* The guide, its words and the dock stay at the bottom left. */}
+        {phase === 'lesson' && !S.browsing && (
+          <div className="speech">
+            {S.showWhy && stage !== 'ladder' && (
+              <button className="why fade-up" onClick={b.why}>
+                wait, why left at 8?
+              </button>
+            )}
+            {bubble && (
+              <div key={S.lineKey} className={cx('bubble', { behind: S.btw })} aria-live="polite">
+                {bubble.split(' ').map((w, i) => (
+                  <span key={i} className="w">
+                    {w}&nbsp;
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {S.btw && (
+          <div className="btw" role="dialog" aria-label="Side question">
+            <header>
+              <small>btw · lesson paused here</small>
+              <button className="ghost" aria-label="Close and go back" onClick={() => (S.btw = null)}>
+                <Icon name="close" size={16} />
+              </button>
+            </header>
+            <p className="q">{S.btw.q}</p>
+            <p>{S.btw.a}</p>
+            <button
+              className="pill ghosted small"
+              onClick={() => {
+                b.save('btw', S.btw!.q + ': ' + S.btw!.a)
+                if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
+                S.btw = null
+              }}
+            >
+              Keep as a note
+            </button>
+          </div>
+        )}
+
+        <div
+          ref={(el) => {
+            b.guideEl.current = el
+          }}
+          className="guide"
+          style={{ transform: b.guideTransform(), width: `${guideSize}px`, height: `${guideSize}px` }}
+        >
+          <Guide ref={b.face} mood={b.mood()} size={guideSize} tone="Moon" />
+        </div>
+
+        {phase !== 'done' && phase !== 'intro' && phase !== 'loading' && phase !== 'guess' && (
+          <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing })} inert={S.browsing}>
+            {/* One element the whole way: the capsule widens, the field opens inside it and the tools slide along. Nothing is swapped out. */}
+            <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
+              <form
+                className="field"
+                inert={!S.typing}
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  b.submit()
+                }}
+              >
+                <input
+                  ref={(el) => {
+                    b.inputEl.current = el
+                  }}
+                  value={S.draft}
+                  onChange={(e) => (S.draft = e.target.value)}
+                  placeholder={b.placeholder()}
+                  aria-label="Your message"
+                  tabIndex={S.typing ? 0 : -1}
+                />
+              </form>
+              <button className="tool grow" aria-label="Add a file" data-tip="Add a file" tabIndex={S.typing ? 0 : -1}>
+                <Icon name="plus" bold size={26} />
+              </button>
+              <button className="tool" aria-label="Add a photo of your working" data-tip="Photo" onClick={() => (phase === 'idle' ? b.snapToStart() : undefined)}>
+                <Icon name="snap" bold size={26} />
+              </button>
+              {phase !== 'idle' && (
+                <button className="tool" aria-label="Draw on the board" data-tip="Draw">
+                  <Icon name="pen" bold size={26} />
+                </button>
+              )}
+              <button className="tool swap" aria-label={S.typing ? 'Close typing' : 'Type'} data-tip={S.typing ? 'Close' : 'Type, or press /'} onClick={() => (S.typing ? (S.typing = false) : b.openTyping())}>
+                <span className={S.typing ? 'off' : undefined}>
+                  <Icon name="keyboard" bold size={26} />
+                </span>
+                <span className={!S.typing ? 'off' : undefined}>
+                  <Icon name="close" bold size={26} />
+                </span>
+              </button>
+              <button className="tool" aria-label="Talk" data-tip="Talk, or hold Space" onClick={() => (S.listening = !S.listening)}>
+                <Icon name="mic" bold size={26} />
+              </button>
+              <span className={cx('end', { on: phase === 'lesson' || (S.typing && !!S.draft) })}>
+                {phase === 'lesson' && (
+                  <button className={cx('tool', { off: S.typing && !!S.draft })} aria-label={S.paused ? 'Resume' : 'Pause'} data-tip={S.paused ? 'Resume' : 'Pause'} onClick={() => (S.paused = !S.paused)}>
+                    <PlayMark className="pm" playing={!S.paused} size={24} />
+                  </button>
+                )}
+                <button className={cx('round send', { off: !(S.typing && S.draft) })} aria-label="Send" tabIndex={S.typing && S.draft ? 0 : -1} onClick={b.submit}>
+                  <Icon name="send" size={20} />
+                </button>
+              </span>
+              <button className={cx('listen', { on: S.listening })} aria-label="Stop listening" tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
+                <span>Listening</span>
+              </button>
+            </div>
+          </footer>
+        )}
+
+        <aside className={cx('drawer', { open: S.drawerOpen })} aria-label="Words and notes">
+          <header>
+            <strong>Words and notes</strong>
+            <button className="ghost" aria-label="Close" onClick={() => (S.drawerOpen = false)}>
+              <Icon name="close" size={18} />
+            </button>
+          </header>
+          {!S.transcript.length && <p className="muted">The guide’s words show up here as it talks.</p>}
+          {S.transcript.map((t, i) => (
+            <p key={i} className="said">
+              {t}
+            </p>
+          ))}
+          {S.notes.length > 0 && (
+            <>
+              <h4>Saved</h4>
+              {S.notes.map((n) => (
+                <p key={n} className="said">
+                  {n}
+                </p>
+              ))}
+            </>
+          )}
+          <h4>From the class notes</h4>
+          <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
+        </aside>
+
+        {S.topicsOpen && (
+          <div className="scrim" onClick={(e) => e.target === e.currentTarget && (S.topicsOpen = false)}>
+            <section className="sheet" aria-label="What's left to cover">
+              <i className="grab" />
+              <h2>Data Structures</h2>
+              <p className="muted">2 of 14 skills proven</p>
+              <div className="left-card">
+                <h3>What’s left to cover</h3>
+                <p>You’re on search trees. Next up is deletion, then 11 more skills before the DSA mid-sem.</p>
+                <div className="meter">
+                  <i style={{ transform: 'scaleX(0.14)' }} />
+                </div>
+                <button className="pill accent" onClick={() => (S.topicsOpen = false)}>
+                  Go to next topic <Icon name="arrow" size={15} />
+                </button>
+              </div>
+              <ul className="units">
+                <li className="here">
+                  <div>
+                    <b>Inserting into a search tree</b>
+                    <small>Learn, then one check</small>
+                  </div>
+                  <em>You’re here</em>
+                </li>
+                <li>
+                  <div>
+                    <b>Deleting a node</b>
+                    <small>Three cases</small>
+                  </div>
+                  <button className="pill ghosted small">Open</button>
+                </li>
+                <li>
+                  <div>
+                    <b>Balancing, the idea</b>
+                    <small>Why rotations exist</small>
+                  </div>
+                  <button className="pill ghosted small">Open</button>
+                </li>
+              </ul>
+            </section>
+          </div>
+        )}
+
+        {S.flagOpen && (
+          <div className="scrim center" onClick={(e) => e.target === e.currentTarget && (S.flagOpen = false)}>
+            <form
+              className="flag"
+              onSubmit={(e) => {
+                e.preventDefault()
+                b.sendFlag()
+              }}
+            >
+              <h3>What’s wrong here?</h3>
+              <div className="chips">
+                {['Wrong', 'Confusing', 'Inappropriate', 'Something else'].map((f) => (
+                  <label key={f}>
+                    <input type="radio" name="flag" onChange={() => (S.flagKind = f)} />
+                    <span>{f}</span>
+                  </label>
+                ))}
+              </div>
+              <textarea rows={3} placeholder="Tell us what you saw (optional)" aria-label="Details" />
+              <p className="muted">This moment on the board is attached for you.</p>
+              <button className="pill accent block">Send</button>
+            </form>
+          </div>
+        )}
+
+        <div className={cx('toast t-toast', { 'is-open': !!S.toast })} role="status">
+          {S.toast || 'Flagged. This moment goes to review with the board attached.'}
+        </div>
+      </main>
+    </div>
+  )
+}
+
+/* ── scene mode, drawn in the Board's own grammar: the focus line, chalk on the page, the rule, rungs ── */
+type Board = ReturnType<typeof createBoard>
+const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack' }
+const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
+
+/** The new-board list on /mvp (review B5): rows titled by the topic the student knows, the question as the line under
+ * it, and one tag saying why this one now. The plan's pick comes first, then the others in this journey. */
+function lessonCards() {
+  const mine = journey.personas[journey.personaId].branches.flatMap((b) => b.skills)
+  const top = rank(candidates(), 30, exploring()).find((p) => stockFor(p.id))
+  const rest = STOCK.filter((s) => s.card !== top?.id && mine.some((m) => m.id === s.card))
+  return [...(top ? [stockFor(top.id)!] : []), ...rest].slice(0, 3).map((s, i) => {
+    const m = mine.find((x) => x.id === s.card)
+    const q = s.title.charAt(0).toLowerCase() + s.title.slice(1)
+    const started = !!m && m.proof !== 'new'
+    const why =
+      i === 0 && top ? 'Your plan’s pick' : m?.proof === 'practising' ? 'One more to prove it' : m?.proof === 'fading' ? 'Fading' : m?.proof === 'proven' ? 'Proven' : m ? 'New' : ''
+    return { card: s.card, topic: m?.t ?? s.title, line: `${started ? 'Continue' : 'Start'}: ${q}`, art: ART[s.kind] ?? 'tree', why }
+  })
+}
+/** The original's three starter questions, kept under the list. Live lessons aren't connected, so each opens the
+ * checked lesson that answers it. */
+const STARTERS = [
+  { t: 'What does a WHERE return?', card: 'sql' },
+  { t: 'Why does recursion need a base case?', card: 'recursion' },
+  { t: 'Can everyone read this text?', card: 'contrast' }
+]
+
+/** The original lesson teaches where a new key goes: the notebook files its lines under BST insert (NB-03). */
+const BOARD_SKILL = 'BST insert'
+
+/** NB-01, NB-02: keep the whole scene. The notebook draws it again from the checked stock scene, never a picture. */
+function SaveScene({ card, title }: { card: string; title: string }) {
+  useTrack(notebook)
+  const done = isSaved(`scene-${card}`)
+  return (
+    <button type="button" className={cx('pill small', done ? 'ghosted' : 'outline', 'end-save')} disabled={done} onClick={() => saveScene(card, title, topicOf(card, title))}>
+      <Icon name={done ? 'check' : 'plus'} size={13} /> {done ? 'In your notebook' : 'Save this scene'}
+    </button>
+  )
+}
+
+/** The card's own name ("Search trees"), as the original's step player showed it. */
+const topicOf = (card: string, fallback: string) =>
+  Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === card)?.t ?? fallback
+
+/** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
+const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
+
+/** The Boards drawer on /mvp: every checked lesson, grouped by course, the open one marked. */
+function LessonRows({ b }: { b: Board }) {
+  const S = b.S
+  const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : ''
+  const mine = new Set(journey.personas[journey.personaId].branches.flatMap((x) => x.skills).map((x) => x.id))
+  const groups = [
+    { t: 'In your plan', rows: STOCK.filter((s) => mine.has(s.card)) },
+    { t: 'Other lessons', rows: STOCK.filter((s) => !mine.has(s.card)) }
+  ].filter((g) => g.rows.length)
+  return (
+    <>
+      {groups.map((g) => (
+        <section key={g.t} aria-label={g.t}>
+          <h4>{g.t}</h4>
+          {g.rows.map((s) => (
+            <a key={s.card} className={cx('board-row', { on: s.card === now })} aria-current={s.card === now ? 'page' : undefined} href={`#board/${s.card}`} onClick={() => (S.boardsOpen = false)}>
+              {s.title}
+            </a>
+          ))}
+        </section>
+      ))}
+      <p className="muted">Boards you start with your own question show up here.</p>
+    </>
+  )
+}
+
+function ScenePage({ b }: { b: Board }) {
+  const S = b.S
+  const scene = b.sc()
+  const c = b.comp()
+  const data = b.sData() as never
+  const ask = b.sAsk()
+  const parts = c.parts(data)
+  const options = c.options(data, ask)
+  const shows = c.shows(data, ask)
+  const asking = S.stage === 'ask'
+  const points = c.points?.(data, ask) ?? null
+  /* B1: when every answer has a place on the drawing, the student taps the drawing; text choices only otherwise. */
+  const taps = asking && points ? options.map((o) => ({ ...o, parts: points[o.id] ?? [] })) : []
+  const answered = S.sAnswered
+  const shown = new Set([...S.drawn, ...(answered ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : [])])
+  const lit = new Set(answered ? shows : S.stage === 'ladder' ? shows.slice(0, S.sWalk + 1) : [])
+  const lines = b.sWalkLines()
+  return (
+    <>
+      {S.showFocus && (
+        <div className="focus write-in">
+          <small>
+            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
+          </small>
+          <h2>
+            <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
+          </h2>
+        </div>
+      )}
+      <div className={cx('mv-scene', { dim: S.dim })}>
+        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+      </div>
+      {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
+      {asking && (
+        <div className="mv-scene-ask fade-up">
+          {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
+          {(!points || (S.sVar && scene.variant.title)) && <p className="mv-scene-q">{ask.prompt}</p>}
+          {!points && (
+            <div className="choices" role="group" aria-label="Your answer">
+              {options.map((o) => (
+                <button key={o.id} className="pill matte" onClick={() => void b.answerScene(o.id)}>
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {(S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck && (
+        <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
+          <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
+            Stuck?
+          </button>
+          <span>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
+          {S.stage === 'ask' && !S.sVar && (
+            <>
+              <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                A nudge
+              </button>
+              <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                One step
+              </button>
+              <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                Walk me through
+              </button>
+            </>
+          )}
+          <button className="pill small" onClick={b.showMe}>
+            Just show me
+          </button>
+          <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>
+        </div>
+      )}
+      {S.showScaffold && S.sWalk >= 0 && (
+        <div className="scaffold fade-up">
+          <p className="notyet">{S.hint === 3 ? 'Walk it with me:' : 'Not yet. Walk it with me:'}</p>
+          {lines.slice(0, S.sWalk + 1).map((w, i) => (
+            <div key={i} className={cx('rung mv-rung', { done: i < S.sWalk, now: i === S.sWalk })}>
+              <span>{w}</span>
+            </div>
+          ))}
+          <button className="pill matte" onClick={b.stepScene}>
+            {S.sWalk + 1 < lines.length ? 'Next step' : 'Try it now'}
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+
+function SceneEnd({ b }: { b: Board }) {
+  const S = b.S
+  const r = S.sResult
+  const mvp = useMvp()
+  if (!r) return null
+  /* /mvp (K9): a proven card draws itself in as the end card's top, and the way out is the one main action. */
+  const reveal = mvp && r.proof === 'proven'
+  return (
+    <div className="end-wrap">
+      <div className="endcard pop-in">
+        {reveal ? (
+          <ProvenReveal card={b.sc().card} title={b.sc().title} line="Two strong passes, one of them an unseen one done alone." />
+        ) : (
+        <div className="end-top">
+          <span className="tile pis">
+            <Dim name="shield" size={60} />
+          </span>
+          <div>
+            <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'In progress' : 'Not yet'}</small>
+            <h2>{b.sc().title}</h2>
+          </div>
+        </div>
+        )}
+        {reveal ? (
+          <p>
+            <b>The card is yours</b>, and it comes back for review before it fades.
+          </p>
+        ) : (
+        <p>
+          {r.proof === 'proven' ? (
+            <>
+              Two strong passes, one of them an unseen one done alone. <b>The card is yours</b>, and it comes back for review before it fades.
+            </>
+          ) : r.proof === 'practising' ? (
+            <>
+              Counted. <b>One more clean pass</b>, with no help, proves it.
+            </>
+          ) : (
+            <>Nothing lost. Next time starts where you slipped.</>
+          )}
+        </p>
+        )}
+        <div className="tally">
+          <span className="tally-points">
+            <Dim name="bolt" size={22} /> +{r.paid} points
+            {r.stamp && (
+              <span className="stamp" data-stamp={r.stamp}>
+                {r.stamp}
+              </span>
+            )}
+          </span>
+          <span>
+            <Dim name="flame" size={22} /> Day {journey.streak} kept
+          </span>
+        </div>
+        <ul>
+          {S.sEvidence.map((e) => (
+            <li key={e.what}>
+              <span>{e.what}</span>
+              {e.right ? STRENGTH[e.strength] : 'Practice'}
+            </li>
+          ))}
+        </ul>
+        {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
+        {reveal ? (
+          <div className="row">
+            <a className="pill dark" href="#today">
+              Back to today
+            </a>
+            <a className="pill outline" href="#board">
+              Another lesson
+            </a>
+          </div>
+        ) : (
+        <div className="row">
+          <a className="pill dark" href="#board">
+            Another lesson
+          </a>
+          <a className="pill outline" href="#today">
+            Back to today
+          </a>
+        </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/** The Board intro's live demos (/mvp): each is the thing itself, small. Pure CSS motion; still under reduced motion. */
+function IntroDemo({ art }: { art: string }) {
+  if (art === 'book')
+    return (
+      <div className="mv-demo mv-demo-voice" aria-hidden="true">
+        {Array.from({ length: 13 }, (_, i) => (
+          <i key={i} style={{ '--i': i } as CSSProperties} />
+        ))}
+      </div>
+    )
+  if (art === 'query')
+    return (
+      <div className="mv-demo mv-demo-space" aria-hidden="true">
+        <kbd className="ui-kbd">Hold Space</kbd>
+        <span>“wait, why log n?”</span>
+      </div>
+    )
+  if (art === 'tree')
+    return (
+      <div className="mv-demo mv-demo-chips" aria-hidden="true">
+        {['Why?', 'I’m lost', 'Show an example', 'Can we do graphs?'].map((t, i) => (
+          <span key={t} style={{ '--i': i } as CSSProperties}>
+            {t}
+          </span>
+        ))}
+      </div>
+    )
+  return (
+    <div className="mv-demo mv-demo-prove" aria-hidden="true">
+      {['Lesson', 'Practice', 'On your own'].map((t, i) => (
+        <span key={t} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
+          {t}
+        </span>
+      ))}
+    </div>
+  )
+}
