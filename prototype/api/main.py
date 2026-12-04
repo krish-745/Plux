@@ -654,6 +654,10 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     before = planlog.inputs_of(w, sid)
     out = w.apply(sid, kind, payload)
     if not out.get("valid"):
+        if kind == "change_goal" and out.get("timeout"):  # the planner ran out of time: 503 blocked, not a 422
+            raise PlanningTimeout(out["blocked_by"])
+        if kind == "change_goal" and out.get("rules"):  # no valid plan exists: the blocked answer, not a 422
+            raise RulesInfeasible(out["rules"])
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
     origin = "student_ui"
     if out.get("triggers") == ["INIT"]:
