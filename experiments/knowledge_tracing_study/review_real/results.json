@@ -1,0 +1,81 @@
+{
+  "source_sha256": "79430da163205d78a2041e2c77217b0fa2c73b246babd241815f657eba7698c9",
+  "modulus": 20,
+  "source_counts": {
+    "source_rows": 6123270,
+    "sampled_rows": 321802,
+    "excluded_metadata": 185138,
+    "excluded_invalid_time_or_score": 28,
+    "excluded_duplicate_id_rows": 0
+  },
+  "replay_exclusions": {
+    "card_initializations": 102911,
+    "overlapping_events": 29604,
+    "same_day_item_events": 507
+  },
+  "evaluation": {
+    "development_events": 723,
+    "development_learners": 63,
+    "test_events": 631,
+    "test_learners": 69,
+    "score_one_rate": 0.7242472266244057,
+    "methods": {
+      "fsrs": {
+        "test": {
+          "brier": 0.19749055182521524,
+          "log_loss": 0.586647140638045
+        },
+        "calibration_coefficients_development": [
+          0.7589017330863465,
+          0.5538727477044206
+        ],
+        "due_count": 608,
+        "due_fraction": 0.9635499207606973,
+        "due_score_one_rate": 0.7220394736842105,
+        "not_due_count": 23,
+        "not_due_score_one_rate": 0.782608695652174,
+        "mean_scheduled_days": 2.6386687797147386
+      },
+      "ladder": {
+        "test": {
+          "brier": 0.20049036975945606,
+          "log_loss": 0.5915434283937427
+        },
+        "calibration_coefficients_development": [
+          1.701716388945507,
+          -0.24003259037098812
+        ],
+        "due_count": 612,
+        "due_fraction": 0.9698890649762282,
+        "due_score_one_rate": 0.7222222222222222,
+        "not_due_count": 19,
+        "not_due_score_one_rate": 0.7894736842105263,
+        "mean_scheduled_days": 2.445324881141046
+      }
+    },
+    "fsrs_minus_ladder_brier": -0.0029998179342408237,
+    "paired_learner_bootstrap_95": [
+      -0.005903321366387448,
+      -0.00019480733417155202
+    ],
+    "due_disagreement_fraction": 0.01901743264659271
+  },
+  "protocol": {
+    "target": "recorded score equals 1; otherwise 0",
+    "unit": "same learner and same problem, first eligible event on a later day",
+    "fsrs": "Prototype 2 FSRS-6 default weights; 0.9 retention; binary AGAIN/GOOD",
+    "ladder": "illustrative 1,3,7,14,30 day intervals; advance on success, down one on failure",
+    "comparison": "each state feature mapped to score probability via two-coefficient logistic fit on development learners",
+    "test": "learner-disjoint holdout, paired learner bootstrap on same events"
+  },
+  "limitations": [
+    "Logged return times were not randomized by FSRS or this ladder; neither counterfactual outcome is observed.",
+    "Recorded score is composite and not a verified unaided first-answer recall outcome.",
+    "Item repetition is a proxy for review, not independently verified Funda skill review.",
+    "Timestamps are naive with unverified timezone/daylight-saving and may distort intervals.",
+    "Ladder rung schedule is illustrative; exact historical D017 is not verified.",
+    "FSRS parameters are stock, not fitted on target-domain recall data; binary grade mapping is assumed.",
+    "Logistic calibration is observational, and a better forecast does not establish a better schedule.",
+    "Learner sample and repeat selection may be unrepresentative; bootstrap excludes training uncertainty."
+  ]
+}
