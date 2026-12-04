@@ -180,7 +180,7 @@ def part_of_weights(child_edges, qfiles):
     return w
 
 
-def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
+def rows(courses, graph, programs, sources, qfiles, nfiles, goals, shared_goals=()):
     """Everything to insert, as plain tuples, so it can be checked without a database."""
     leaf = {n["id"]: n for n in graph["nodes"]}
     progs = defaultdict(set)
@@ -266,7 +266,12 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 edges[(n["id"], c["skill"], "covers")] = c["w"]
     for g in goals:
         for l in g["skills"]:
-            edges[(g["id"], l["skill"], "needs")] = l["w"]
+            if l.get("graph", GRAPH) == GRAPH:
+                edges[(g["id"], l["skill"], "needs")] = l["w"]
+    for g in shared_goals:
+        for l in g["skills"]:
+            if l.get("graph") == GRAPH:
+                edges[(g["id"], l["skill"], "needs")] = l["w"]
 
     # External courses and files (kg/ext.py): a course node each, a resource node per file
     from ext import ext_sources, load_resources

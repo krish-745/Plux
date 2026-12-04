@@ -463,6 +463,20 @@ def check_goals(goals, leaf_ids, handles):
     return errors
 
 
+def shared_pool_leaf_ids():
+    """Return CS and Econ skill IDs that a common-graph goal may share through pool links."""
+    leaf_ids, errors = set(), []
+    for graph_name in ("cs", "econ"):
+        roots = (HERE / graph_name, COMMON)
+        courses = [json.loads(p.read_text(encoding="utf-8"))
+                   for root in roots for p in sorted(root.glob("*/courses/*.json"))]
+        graph, _, _, problems = build(courses)
+        errors.extend(f"{graph_name}: {problem}" for problem in problems)
+        if graph:
+            leaf_ids.update(n["id"] for n in graph["nodes"] if n["is_leaf"])
+    return leaf_ids, errors
+
+
 def check_aliases(aliases, leaf_ids):
     """kg/skill_aliases.json: {"_review": {...}, skill id: [alias, ...]}. Returns a list of problems."""
     errors = []
@@ -633,7 +647,12 @@ def main(argv):
         errors += check_resources(rfiles, leaf_ids, {s["id"] for s in sources + xsources}, handles)
         gpath = ROOT / "goals.json"
         goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
-        errors += check_goals(goals, leaf_ids, handles)
+        goal_leaf_ids = leaf_ids
+        if gname == "common" and goals:
+            shared_leaf_ids, shared_errors = shared_pool_leaf_ids()
+            goal_leaf_ids = leaf_ids | shared_leaf_ids
+            errors += [f"shared goal targets: {e}" for e in shared_errors]
+        errors += check_goals(goals, goal_leaf_ids, handles)
         apath = ROOT / "skill_aliases.json"
         errors += check_aliases(json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}, leaf_ids)
         spath = ROOT / "skill_same.json"
@@ -673,7 +692,9 @@ def main(argv):
             if load_db:
                 # Every graph's programmes, so shared courses keep all programme links.
                 every = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/*/program.json"))]
-                data = rows(courses, graph, every, sources, qfiles, nfiles, goals)
+                common_goals_path = COMMON / "goals.json"
+                shared_goals = json.loads(common_goals_path.read_text(encoding="utf-8")) if gname in ("cs", "econ") and common_goals_path.exists() else []
+                data = rows(courses, graph, every, sources, qfiles, nfiles, goals, shared_goals=shared_goals)
                 loaded = load(conn, data, sources + xsources, reset, commit=not export)
             if export:
                 counts = export_seed(conn)
