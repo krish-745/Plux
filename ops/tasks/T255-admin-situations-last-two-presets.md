@@ -22,3 +22,9 @@ updated: 2026-12-04
 - A status note on this ticket lists all ten presets with their result on the current base.
 
 **Base:** `origin/wbs/6.4-unified-backend`. Merges through the windows with the tech lead's yes (E18).
+
+## Status note (4 Dec, tech-pm, base f1954543 of wbs/6.4-unified-backend, student S026, offline)
+Pass 7: strong_honest, overclaimer, not_studying, slow, revision, repeats, hints_guesses.
+Fail 1: admin_edit (plan version 30 stayed 30 after a score edit; no new version, so T7 is not firing on this base). Needs an owner.
+Blocked 2: low_cgpa (no CGPA/backlog persona in the simulator, no credit-cap or backlog-within-4-weeks grader); exam_soon (T10 exam_near trigger is "named, not built", so no sprint week exists to check).
+Run: pytest-style TestClient on POST /api/admin/situations/{key}/run. Nothing built; no code branch pushed.
