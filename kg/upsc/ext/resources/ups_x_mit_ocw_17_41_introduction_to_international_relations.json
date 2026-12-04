@@ -1,0 +1,556 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_17_41_introduction_to_international_relations",
+  "name": "MIT OCW 17.41 Introduction to International Relations",
+  "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_eace65ac8c6a",
+   "title": "Introduction to International Relations, Lecture 10: Applications: Regime Type and War",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eace65ac8c6a",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_comparative_politics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_14d6ee937131",
+   "title": "Introduction to International Relations, Lecture 11: Applications: Psychology and War",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec11_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_14d6ee937131",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c876a38d1015",
+   "title": "Introduction to International Relations, Lecture 12: Applications: Civil War and Terrorism",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec12_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c876a38d1015",
+   "covers": [
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2e17391bcaf3",
+   "title": "Introduction to International Relations, Lecture 16: Applications: Development",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec16_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e17391bcaf3",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b7834b081dc8",
+   "title": "Introduction to International Relations, Lecture 18: Applications: The Environment",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec18_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b7834b081dc8",
+   "covers": [
+    {
+     "skill": "ups_climate_agreements",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_cbd9554a4012",
+   "title": "Introduction to International Relations, Lecture 1: Welcome: Making Sense of a Global Pandemic",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec01_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cbd9554a4012",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8ef5f68b9713",
+   "title": "Introduction to International Relations, Lecture 20: Applications: Human Rights",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec20_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ef5f68b9713",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_vulnerable_sections",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1b7167dcb523",
+   "title": "Introduction to International Relations, Lecture 21: Applications: Nuclear Weapons",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec21_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1b7167dcb523",
+   "covers": [
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c388419f87e6",
+   "title": "Introduction to International Relations, Lecture 2: Foundations: Frameworks for Understanding International Relations",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec02_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c388419f87e6",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5c502253035d",
+   "title": "Introduction to International Relations, Lecture 3: Foundations: Forgotten History of the International Relations Discipline",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec03_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c502253035d",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2c4d1649f1ae",
+   "title": "Introduction to International Relations, Lecture 4: Foundations: Interests, Interactions, and Institutions",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec04_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2c4d1649f1ae",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4ab31f438bde",
+   "title": "Introduction to International Relations, Lecture 5: Foundations:  Institutions and Cooperation",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec05_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ab31f438bde",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d2d2e7989747",
+   "title": "Introduction to International Relations, Lecture 6: Foundations: International Institutions, Law, and Norms",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec06_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2d2e7989747",
+   "covers": [
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8e04d1fe77cf",
+   "title": "Introduction to International Relations, Lecture 7: Foundations: History of the International System",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec07_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e04d1fe77cf",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_92f40d65fd97",
+   "title": "Introduction to International Relations, Lecture 8: Applications: Bargaining Model of War",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec08_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_92f40d65fd97",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_497e4fd5e3ba",
+   "title": "Introduction to International Relations, Lecture 9: Applications: Domestic Interests and War",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec09_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_497e4fd5e3ba",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d2e6406b9c04",
+   "title": "Introduction to International Relations, Lectures 14 and 15: Applications: Trade",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/resources/mit17_41_s23_lec14_lec15_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2e6406b9c04",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_external_sector",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a408e34fafb9",
+   "title": "Long Policy Memo",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/pages/long-policy-memo-instructions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a408e34fafb9",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_eb0e4658814a",
+   "title": "Oral Presentation",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/pages/oral-presentation-instructions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb0e4658814a",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_interview_communication",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e41582040f3c",
+   "title": "Policy Memo 1",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/pages/policy-memo-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e41582040f3c",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_77d5fc55a231",
+   "title": "Policy Memo 2",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/pages/policy-memo-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77d5fc55a231",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_68709547003c",
+   "title": "Policy Memo 3",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/pages/policy-memo-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68709547003c",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b984c0e65edf",
+   "title": "Short Policy Memos",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/pages/short-policy-memo-instructions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b984c0e65edf",
+   "covers": [
+    {
+     "skill": "ups_ir_theory",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

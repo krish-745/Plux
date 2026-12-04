@@ -24,7 +24,7 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
 HERE = Path(__file__).resolve().parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 ROOT = HERE / GRAPH
-assert GRAPH in ("cs", "me", "econ", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
+assert GRAPH in ("cs", "me", "econ", "founder", "design", "upsc", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
 
 
@@ -475,7 +475,7 @@ def load(conn, data, sources, reset=False, *, commit=True):
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
 SEED = HERE.parent / "seed_data" / "kg"
-SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
+SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design", "upsc")
 # Sort text keys bytewise in every export, regardless of the database's locale.
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"

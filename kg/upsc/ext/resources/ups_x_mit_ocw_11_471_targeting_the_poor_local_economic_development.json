@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_11_471_targeting_the_poor_local_economic_development",
+  "name": "MIT OCW 11.471 Targeting the Poor - Local Economic Development in Developing Countries",
+  "url": "https://ocw.mit.edu/courses/11-471-targeting-the-poor-local-economic-development-in-developing-countries-spring-2010/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_3d875469ed57",
+   "title": "What Happens in an Agrarian Reform",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/11-471-targeting-the-poor-local-economic-development-in-developing-countries-spring-2010/resources/mit11_471s10_agrarian/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3d875469ed57",
+   "covers": [
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "course_id": "ups_l1_geography",
+ "course_name": "Geography",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_physical",
+   "name": "Physical geography",
+   "children": [
+    {
+     "id": "ups_geomorphology",
+     "name": "Landforms and drainage systems"
+    },
+    {
+     "id": "ups_climatology",
+     "name": "Atmosphere, climate and the monsoon"
+    },
+    {
+     "id": "ups_oceanography",
+     "name": "Oceans, currents and the carbon cycle",
+     "requires": [
+      "ups_climatology"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_india_world",
+   "name": "Indian and world geography",
+   "children": [
+    {
+     "id": "ups_indian_physiography",
+     "name": "India's physiography, rivers and soils",
+     "requires": [
+      "ups_geomorphology"
+     ]
+    },
+    {
+     "id": "ups_resources_distribution",
+     "name": "Distribution of natural resources and industries"
+    },
+    {
+     "id": "ups_mapping_locations",
+     "name": "Map-based places and features"
+    }
+   ]
+  }
+ ]
+}

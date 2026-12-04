@@ -1,0 +1,563 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_24_231_ethics",
+  "name": "MIT OCW 24.231 Ethics",
+  "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_6d2375871338",
+   "title": "Handout 10: My Notes on Mill\u2019s Utilitarianism",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d2375871338",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_49b55e393539",
+   "title": "Handout 11: My Notes on Theories of Well-Being",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_49b55e393539",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a49991a19e7b",
+   "title": "Handout 12: My notes, Norcross, \"Comparing Harms: Headaches and Human Lives\"",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a49991a19e7b",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_139daaa92cee",
+   "title": "Handout 13: Williams, \"A Critique of Utilitarianism\"",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_139daaa92cee",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ef8c507c96b3",
+   "title": "Handout 14: Notes on Lenman, \"Consequentialism and Cluelessness\"",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ef8c507c96b3",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4c5b7054eae6",
+   "title": "Handout 15: Singer, \"Is Act-Utilitarianism Self-Defeating?\"",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec16/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4c5b7054eae6",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_70298c2b9263",
+   "title": "Handout 16: Rawls, \"Two Concepts of Rules\"",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70298c2b9263",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6d600aab40c6",
+   "title": "Handout 17: Nagel, \"Ethics\" (or \"Autonomy and Deontology\")",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d600aab40c6",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d47023f125a1",
+   "title": "Handout 18: Rawls, \"Classical Utilitarianism\" and Nagel, \"Equality\"",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d47023f125a1",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_32e6df8a3beb",
+   "title": "Handout 19: Bernard Williams, \"The Idea of Equality\"",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec20/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_32e6df8a3beb",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1505863b89d1",
+   "title": "Handout 1: Plato, \"The Euthyphro\"",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1505863b89d1",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_07a5c5ccf222",
+   "title": "Handout 20: Singer, \"Famine, Affluence, and Morality\"",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec21/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_07a5c5ccf222",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f23f9cebb10e",
+   "title": "Handout 21: Nomy Arpaly, \"Moral Worth\"",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec22/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f23f9cebb10e",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2ada625aae81",
+   "title": "Handout 22: Susan Wolf, \"Moral Saints\"",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec23/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ada625aae81",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e971613eb45f",
+   "title": "Handout 23: Peter van Inwagen, \"The Incompatibility of Free Will and Determinism\"",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec24/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e971613eb45f",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1281a2bd32ca",
+   "title": "Handout 24: Harry Frankfurt, \"Alternate Possibilities and Moral  Responsibility\"",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec25/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1281a2bd32ca",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8d20fe925184",
+   "title": "Handout 25: Nagel, \"Moral Luck\"",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec26/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d20fe925184",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0302eb030694",
+   "title": "Handout 2: Moore on Goodness",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0302eb030694",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2e9472c72e3f",
+   "title": "Handout 3: Ayer\u2019s Emotivism",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e9472c72e3f",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3300e5dd07c9",
+   "title": "Handout 4: Brink, \"The Form and Content of Moral Judgments\"",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec05/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3300e5dd07c9",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_eb3ba7ef1949",
+   "title": "Handout 5: Harman, \"Ethics and Observation\"",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec06/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb3ba7ef1949",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ea0e0ddfbe0b",
+   "title": "Handout 6: Sturgeon, \"Moral Explanations\"",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec07/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea0e0ddfbe0b",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c22e3c47b985",
+   "title": "Handout 7: Harman, \"What Is Moral Relativism?\"",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec08/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c22e3c47b985",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_60cbb2574e4e",
+   "title": "Handout 8: Foot, \"What Is Moral Relativism?\"",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/24-231-ethics-fall-2009/resources/mit24_231f09_lec09/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_60cbb2574e4e",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

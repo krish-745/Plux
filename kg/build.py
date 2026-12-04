@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
-GRAPHS = ("cs", "me", "econ", "founder", "design", "common")  # founder and design: standalone goal graphs (D016)
+GRAPHS = ("cs", "me", "econ", "founder", "design", "upsc", "common")  # founder, design, upsc: standalone goal graphs (D016, T245)
 # common: kg/common alone, as its own Postgres graph that cs and me load on top of (load it first)
 ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
 COMMON = HERE / "common"  # the first year and the IDE/HSS pool: one copy that cs and me both read

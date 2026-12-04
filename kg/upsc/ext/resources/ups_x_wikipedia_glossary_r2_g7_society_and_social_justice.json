@@ -1,0 +1,179 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g7_society_and_social_justice",
+  "name": "Wikipedia glossary R2 (G7 - Society and social justice)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_6c84b6051e7a",
+   "title": "Caste system in India",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Caste_system_in_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6c84b6051e7a",
+   "covers": [
+    {
+     "skill": "ups_caste_secularism",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2471063f56e5",
+   "title": "Demographics of India",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Demographics_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2471063f56e5",
+   "covers": [
+    {
+     "skill": "ups_demography",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_042da7babeba",
+   "title": "Mahatma Gandhi National Rural Employment Guarantee Act, 2005",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi_National_Rural_Employment_Guarantee_Act%2C_2005",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_042da7babeba",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5f9e7fe84364",
+   "title": "Public Distribution System",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Public_Distribution_System",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5f9e7fe84364",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_agriculture_food",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c7f6278751d9",
+   "title": "Right of Children to Free and Compulsory Education Act, 2009",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Right_of_Children_to_Free_and_Compulsory_Education_Act%2C_2009",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c7f6278751d9",
+   "covers": [
+    {
+     "skill": "ups_vulnerable_sections",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a28e83e76b6f",
+   "title": "Secularism in India",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Secularism_in_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a28e83e76b6f",
+   "covers": [
+    {
+     "skill": "ups_caste_secularism",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ebd2aabc5e5d",
+   "title": "Urbanisation in India",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Urbanisation_in_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ebd2aabc5e5d",
+   "covers": [
+    {
+     "skill": "ups_urbanisation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7bf96ce35728",
+   "title": "Welfare state",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Welfare_state",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7bf96ce35728",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

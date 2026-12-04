@@ -1,0 +1,35 @@
+{
+ "course_id": "ups_l1_optional_interview",
+ "course_name": "Optional subject and interview",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_optional",
+   "name": "Optional subject",
+   "children": [
+    {
+     "id": "ups_optional_choice",
+     "name": "Choosing an optional subject"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_interview",
+   "name": "Personality test",
+   "children": [
+    {
+     "id": "ups_interview_communication",
+     "name": "Speaking clearly under questioning"
+    },
+    {
+     "id": "ups_interview_judgement",
+     "name": "Judgement and honesty in the interview"
+    }
+   ]
+  }
+ ]
+}
