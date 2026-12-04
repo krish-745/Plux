@@ -2,7 +2,7 @@
  * The lesson from above: every chapter as one row with its title, a line about it, its time and a small picture of its board.
  * Nothing here changes size while it scrolls. A click steps into a chapter; a click on the empty board goes back.
  */
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import Icon from './Icon'
 import { cx } from './cx'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, edgePath, wobble } from './lesson'
@@ -18,7 +18,6 @@ const SCENES = [
   { tree: false, h: 0 }
 ] as { tree: boolean; h: number; rule?: boolean; ask?: boolean; placed?: boolean }[]
 const ink = (n: { x: number; y: number }, i: number) => wobble(n.x, n.y, 30, i + 2)
-const total = CHAPTERS.reduce((s, c) => s + c.mins, 0)
 
 export default function Chapters({
   at,
@@ -27,7 +26,10 @@ export default function Chapters({
   done,
   swallow,
   onPick,
-  onClose
+  onClose,
+  list = CHAPTERS,
+  thumb,
+  openable
 }: {
   /* the chapter the lesson is on, the furthest one taught, and the furthest one that may be opened */
   at: number
@@ -39,14 +41,20 @@ export default function Chapters({
   swallow?: boolean
   onPick: (i: number) => void
   onClose: () => void
+  /** A lesson of its own (the Board's generated ones): its chapters, a picture of each one's board, and which may be
+      opened. Left out, it is the hand-made search-tree lesson. */
+  list?: readonly { t: string; d: string; mins: number }[]
+  thumb?: (i: number) => ReactNode
+  openable?: (i: number) => boolean
 }) {
   const box = useRef<HTMLOListElement>(null)
   const rows = useRef<(HTMLLIElement | null)[]>([])
   const [going, setGoing] = useState(-1)
   const [still] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 
-  const left = done ? 0 : CHAPTERS.slice(at).reduce((s, c) => s + c.mins, 0)
-  const canOpen = (i: number) => done || i <= limit
+  const total = list.reduce((s, c) => s + c.mins, 0)
+  const left = done ? 0 : list.slice(at).reduce((s, c) => s + c.mins, 0)
+  const canOpen = (i: number) => (openable ? openable(i) : done || i <= limit)
   const state = (i: number) => (!canOpen(i) ? 'locked' : done || i < at ? 'done' : i === at ? 'now' : 'open')
   const word = (i: number) => ({ locked: 'Answer the question first', done: 'Done', now: 'You’re here', open: 'Up next' })[state(i)]
   const go = (i: number) => (state(i) === 'now' ? 'Carry on' : state(i) === 'done' ? 'Go over it' : 'Start here')
@@ -80,8 +88,8 @@ export default function Chapters({
     if (going < 0 && !(e.target as Element).closest('.ch-card')) onClose()
   }
 
-  const live = useRef({ at, canOpen })
-  live.current = { at, canOpen }
+  const live = useRef({ at, canOpen, n: list.length })
+  live.current = { at, canOpen, n: list.length }
   useEffect(() => {
     eat.current.ateAt = performance.now()
     const el = box.current
@@ -95,7 +103,7 @@ export default function Chapters({
       const from = on < 0 ? live.current.at : on
       const step = e.key === 'ArrowDown' ? 1 : -1
       let to = from + (on < 0 ? 0 : step)
-      while (to >= 0 && to < CHAPTERS.length && !live.current.canOpen(to)) to += step
+      while (to >= 0 && to < live.current.n && !live.current.canOpen(to)) to += step
       const btn = list[to]?.querySelector('button')
       btn?.focus({ preventScroll: true })
       btn?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
@@ -109,7 +117,7 @@ export default function Chapters({
   return (
     <section className={cx('chapters', { leaving: going >= 0 })} aria-label="Chapters" onClick={onBack}>
       <p className="ch-cap">
-        <b>{CHAPTERS.length} chapters</b>
+        <b>{list.length} chapters</b>
         <i />
         {total} min
         <i />
@@ -118,8 +126,8 @@ export default function Chapters({
       </p>
 
       <ol ref={box} className="ch-scroll">
-        {CHAPTERS.map((c, i) => {
-          const sc = SCENES[i]!
+        {list.map((c, i) => {
+          const sc = SCENES[i] ?? SCENES[0]!
           return (
             <li
               key={c.t}
@@ -153,6 +161,7 @@ export default function Chapters({
 
                 <span className="ch-thumb" aria-hidden="true">
                   <span className="ch-board">
+                    {thumb ? thumb(i) : <>
                     {i === 0 && (
                       <span className="snap-words">
                         <small>Today’s focus</small>
@@ -233,6 +242,7 @@ export default function Chapters({
                         <i className="snap-line" />
                       </span>
                     )}
+                    </>}
                   </span>
                   {canOpen(i) && (
                     <span className="ch-go">
