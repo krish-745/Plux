@@ -127,6 +127,20 @@ def metamorphic(**_) -> dict:
     return run()
 
 
+def profile_coverage(**_) -> dict:
+    """T185 coverage of visible synthetic profiles and approved development expectations."""
+    from evals.students.coverage import run
+
+    return run()
+
+
+def profile_pii(**_) -> dict:
+    """T185 PII and path scan over the published synthetic profiles and distress transcript."""
+    from evals.students.pii_scan import run
+
+    return run()
+
+
 SUITES = {
     "label_agreement": label_agreement,
     "invariants": invariants,
@@ -147,5 +161,7 @@ SUITES = {
     "copilot": _conv("copilot"),  # Part 9 §9.7 V-copilot: 20 cases, moves 11 of 12, changes 4 of 4, hostile 4 of 4
     "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
+    "profile_coverage": profile_coverage,
+    "profile_pii": profile_pii,
 }
-QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py
+QUICK = ("injection", "qgen", "profile_coverage", "profile_pii")  # plus students and events checks
