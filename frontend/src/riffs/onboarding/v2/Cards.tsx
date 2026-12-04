@@ -36,7 +36,7 @@ function Go({ children, onClick, off }: { children: ReactNode; onClick: () => vo
 }
 function Quiet({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
-    <button type="button" className="pill ghost matte" onClick={onClick}>
+    <button type="button" className="pill ghosted matte" onClick={onClick}>
       {children}
     </button>
   )

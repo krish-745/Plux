@@ -14,14 +14,14 @@
 
 /* ── Plux: one avatar for the whole flow, moved between places ─────────────── */
 .v2-plux { position: fixed; z-index: 45; left: 0; top: 0; width: 200px; height: 200px; pointer-events: none; /* only the face takes the pointer, below */
-  translate: calc(var(--px) - 100px) calc(var(--py) - 100px); scale: var(--ps);
+  translate: calc(var(--v2-px) - 100px) calc(var(--v2-py) - 100px); scale: var(--v2-ps);
   transition: translate 820ms var(--ease-settle), scale 820ms var(--ease-settle), opacity 500ms ease-out, filter 700ms ease-out; }
-.v2-plux[data-at='splash'] { --px: 50vw; --py: 44vh; --ps: 1; }
-.v2-plux[data-at='hero'] { --px: 50vw; --py: calc(50vh - 160px); --ps: 0.9; }
-.v2-plux[data-at='chat'] { --px: calc(var(--v2-left) / 2); --py: 73px; --ps: 0.375; }
-.v2-plux[data-at='diag'] { --px: 27vw; --py: 52vh; --ps: 1.35; }
-.v2-plux[data-at='load'] { --px: 68px; --py: 62px; --ps: 0.26; }
-.v2-plux[data-rise='pre'] { opacity: 0; filter: blur(10px) brightness(2); translate: calc(var(--px) - 100px) calc(var(--py) - 100px); scale: 0.2; }
+.v2-plux[data-at='splash'] { --v2-px: 50vw; --v2-py: 44vh; --v2-ps: 1; }
+.v2-plux[data-at='hero'] { --v2-px: 50vw; --v2-py: calc(50vh - 160px); --v2-ps: 0.9; }
+.v2-plux[data-at='chat'] { --v2-px: calc(var(--v2-left) / 2); --v2-py: 73px; --v2-ps: 0.375; }
+.v2-plux[data-at='diag'] { --v2-px: 27vw; --v2-py: 52vh; --v2-ps: 1.35; }
+.v2-plux[data-at='load'] { --v2-px: calc(var(--v2-left) / 2); --v2-py: 73px; --v2-ps: 0.375; }
+.v2-plux[data-rise='pre'] { opacity: 0; filter: blur(10px) brightness(2); translate: calc(var(--v2-px) - 100px) calc(var(--v2-py) - 100px); scale: 0.2; }
 .v2-plux[data-rise='pre'], .v2-plux[data-rise='up'] { transition: translate 460ms var(--ease-pop), scale 460ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 180ms ease-out, filter 320ms ease-out; }
 
 .v2-plux .gd { pointer-events: auto; }
@@ -125,7 +125,7 @@
   opacity: 0; translate: 30px 0; pointer-events: none; transition: opacity 420ms ease-out 260ms, translate 700ms var(--ease-settle) 200ms; }
 .v2-talk[data-mode='split'] .v2-chat { opacity: 1; translate: 0 0; pointer-events: auto; }
 .v2-chat-head { height: 98px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; }
-.v2-msgs { overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 18px 4px 24px; scrollbar-width: none;
+.v2-msgs { mask-image: linear-gradient(to bottom, transparent, #000 22px); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 18px 4px 24px; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .v2-msg { max-width: 92%; animation: v2-msg 380ms var(--ease-settle) both; }
 .v2-msg p { margin: 0; font: 400 17px/1.5 var(--ui); text-wrap: pretty; }
@@ -154,7 +154,7 @@
 
 /* ── Diagnostic: Plux large on the left, one question on the right ──────────── */
 .v2-diag { position: fixed; inset: 0; z-index: 30; display: grid; grid-template-columns: 54vw 1fr; align-items: center; }
-.v2-diag-think { position: fixed; left: calc(27vw + 96px); bottom: calc(48vh + 100px); z-index: 46; }
+.v2-diag .v2-diag-think { position: fixed; left: calc(27vw + 80px); bottom: calc(48vh + 100px); z-index: 46; max-width: calc(27vw - 120px); }
 .v2-diag-q { grid-column: 2; display: grid; gap: 18px; max-width: 560px; padding-right: 48px; animation: v2-q 520ms var(--ease-settle) both; }
 @keyframes v2-q { from { opacity: 0; translate: 24px 0; filter: blur(4px); } }
 .v2-diag-where { font: 600 13px var(--ui); letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--paper-rgb) / 0.5); font-variant-numeric: tabular-nums; }
