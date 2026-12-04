@@ -17,6 +17,7 @@ import { EFFORTS, LANGS, SURE_MIN, SOLO_MIN, beliefs, bySection, editRow, forget
 import VoicePick from './VoicePick'
 import { arena } from './arena'
 import './screens-a.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 /** Where each row on "What I know about you" came from, and how sure Funda is of it (YOU-01). */
 export const SOURCES: Record<string, { src: string; str: 'Strong' | 'Medium' | 'Weak' }> = {
@@ -187,7 +188,7 @@ export function ThinksYouKnow() {
       <h3 id="fa-bel-h">What I think you know</h3>
       <p className="fa-sub">Each one says why. Disagree and we check it together, in about a minute.</p>
       {list.length === 0 ? (
-        <p className="fa-empty">No cards yet. Pick a goal and they show up here.</p>
+        <EmptyState scene="deck" title="No cards yet">Pick a goal and they show up here.</EmptyState>
       ) : (
         <ul className="fa-bel-grid">
           {list.map((b, i) => (
@@ -317,7 +318,7 @@ export function Memory() {
       </div>
       {memory.paused && <p className="fa-sub">Paused. Nothing new is kept; what’s here stays.</p>}
       {groups.length === 0 ? (
-        <p className="fa-empty">Nothing kept yet. Pin a deadline and I’ll plan around it.</p>
+        <EmptyState scene="tray" title="Nothing kept yet">Pin a deadline and I’ll plan around it.</EmptyState>
       ) : (
         <div className="fa-mem-panel">
           {groups.map((g) => (
@@ -411,13 +412,7 @@ export function Settings() {
       )}
       <div className="fa-lang" data-req="LANG-01">
         <h3 id="fa-lang-h">Plux talks in</h3>
-        <div className="chips-row" role="radiogroup" aria-labelledby="fa-lang-h">
-          {LANGS.map((l) => (
-            <button key={l} type="button" role="radio" aria-checked={settings.lang === l} className={cx('chip', { on: settings.lang === l })} onClick={() => (settings.lang = l)}>
-              {l}
-            </button>
-          ))}
-        </div>
+        <GlassTabs aria-label="Plux talks in" size="sm" options={LANGS.map((l) => ({ value: l, label: l }))} value={settings.lang} onValueChange={(l) => (settings.lang = l)} />
         <p className="fa-sub">Your Board, cards and checks stay in English, the language your exams are in. Technical words stay English in every language.</p>
       </div>
       <VoicePick />

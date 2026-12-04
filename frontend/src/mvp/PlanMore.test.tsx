@@ -16,7 +16,7 @@ describe('Plan, PRD v2 views', () => {
     expect(screen.getByText('CPU scheduling')).toBeTruthy()
     expect(screen.getByText('You: In progress')).toBeTruthy()
     expect(screen.getByRole('link', { name: /Mock this paper/ }).getAttribute('href')).toBe('#arena/mock/os-midsem')
-    fireEvent.click(screen.getByRole('button', { name: 'DS mid-sem' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'DS mid-sem' }))
     expect(screen.getByText(/too few dated DS papers/)).toBeTruthy()
   })
   it('the goals view keeps interest and evidence apart and draws a deep-goal map', () => {

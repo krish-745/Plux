@@ -8,6 +8,7 @@
  *   #arena/practice/<id>   practice with free hints (R-034, R-130), labelled by source
  * The voice is a script. Holding to talk plays the sample student's answer; nothing listens (VOX-06, PS §5).
  */
+import { toast } from '@/base/glass'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Exchange } from './arena'
 import { add } from './log'
@@ -24,6 +25,7 @@ import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, mockSet, PRACTICE, REFLEX, R
 import { isSaved, notebook, saveMistake } from './notebook'
 import { StudioRoom, StudioShelf } from './StudioRooms'
 import './places.css'
+import { Deal } from '@/base/motion/Deal'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -102,12 +104,13 @@ function ArenaHome() {
             {more ? 'Hide the others' : `${asked.length} more on request`}
           </button>
         </div>
-        <div className="mv-rooms">
+        {/* The picked rooms are dealt onto the table as Arena opens. */}
+        <Deal className="mv-rooms" from="left">
           {offered.map((r) => (
             <ScenarioCard key={r.id} role={r.role} brief={r.brief} chips={r.chips} primary={false} cap={r.kind !== 'practice'} foot={r.kind === 'practice' ? 'Text, at your pace' : undefined} onStart={() => go(r)} />
           ))}
           {more && asked.map((r) => <ScenarioCard key={r.id} role={r.role} brief={r.brief} chips={r.chips} state="not-offered" onStart={() => go(r)} />)}
-        </div>
+        </Deal>
       </section>
 
       <StudioShelf />
@@ -309,11 +312,11 @@ function MockRoom({ paper }: { paper?: string }) {
               <span>Before your {set.short}. Your plan moves only if you say yes.</span>
             </p>
             {added ? (
-              <span className="ui-status" data-state="done" role="status">
-                Proposed. It waits on Today for your yes.
+              <span className="ui-status" data-state="done">
+                Proposed
               </span>
             ) : (
-              <button type="button" className="pill small accent" onClick={() => (proposeSprint(sprint.skill, sprint.days), setAdded(true))}>
+              <button type="button" className="pill small accent" onClick={() => (proposeSprint(sprint.skill, sprint.days), setAdded(true), toast.success('Proposed', { description: 'It waits on Today for your yes.', action: { label: 'See it', onAction: () => (location.hash = 'today') } }))}>
                 Add to plan
               </button>
             )}

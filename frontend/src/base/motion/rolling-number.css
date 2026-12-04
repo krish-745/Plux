@@ -1,0 +1,31 @@
+/* RollingNumber: each digit a reel of 0–9 (three times over) seen through a one-digit window. */
+:root {
+  /* A reel's turn: long enough to read the digits passing, short enough for a live timer (one turn a second). */
+  --m-roll: calc(520ms * var(--m-speed, 1));
+}
+.rn { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: inherit; }
+.rn-sym { display: inline-block; }
+.rn-reel {
+  position: relative; display: inline-block; overflow: hidden; vertical-align: baseline;
+  /* The window fades the reel at its top and bottom edge, so passing digits blur into the line instead of being cut. */
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  /* A new place (9 → 10) rises in; the reel starts below its window. */
+  animation: rn-arrive var(--m-roll) var(--m-spring-soft, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.rn-sizer { visibility: hidden; display: inline-block; }
+.rn-strip {
+  position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; text-align: center;
+  height: 3000%; /* 30 cells, each one window tall */
+  transition: transform var(--m-roll) var(--m-spring-soft, cubic-bezier(0.22, 1, 0.36, 1)) var(--rn-delay, 0ms);
+  will-change: transform;
+}
+.rn-strip > span { display: block; height: calc(100% / 30); }
+.rn[data-snap] .rn-strip { transition: none; }
+/* The first paint shows the value as it is: nothing rolls in. */
+.rn:not([data-live]) .rn-reel { animation: none; }
+@keyframes rn-arrive { from { opacity: 0; translate: 0 0.5em; } }
+@media (prefers-reduced-motion: reduce) {
+  .rn-strip { transition: none; }
+  .rn-reel { mask-image: none; animation-name: rn-fade; }
+  @keyframes rn-fade { from { opacity: 0; } }
+}

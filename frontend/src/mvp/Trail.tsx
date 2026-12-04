@@ -19,6 +19,7 @@ import { goalsFor } from './tags'
 import { CupLetter, TrailPast } from './PlanMore'
 import { addedBack, trailNotes } from './planRules'
 import './screens-b.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 const VARIANTS = ['Path', 'Spine'] as const
 /* TRL-03: 3 to 5 career facts in the cup, each with its source or labelled "fun fact, unsourced". Sample data. */
@@ -77,13 +78,9 @@ export default function Trail() {
   return (
     <div className={cx('b-trail', `v-${variant.toLowerCase()}`)} key={round} data-req="TRL-01 TRL-02 TRL-03 TRL-07">
       {all.length === 0 ? (
-        <div className="b-ghost-wrap">
-          <div className="b-stop-ghost" aria-hidden="true" />
-          <p className="b-empty">No stops yet. Pick a goal and the trail draws itself.</p>
-          <a className="pill accent" href="#welcome">
-            Pick a goal
-          </a>
-        </div>
+        <EmptyState scene="trail" title="No stops yet" action={<a className="pill accent" href="#welcome">Pick a goal</a>}>
+          Pick a goal and the trail draws itself.
+        </EmptyState>
       ) : (
         <ol className="b-trail-list">
           {stretches.map((st) => (
@@ -93,7 +90,7 @@ export default function Trail() {
                 {st.t}
               </h3>
               {st.stops.length === 0 ? (
-                <p className="b-empty small">No cards in this stretch yet.</p>
+                <EmptyState scene="deck" size="inline">No cards in this stretch yet.</EmptyState>
               ) : (
                 <ol className="b-stops">
                   {st.stops.map(({ s, i }) => {

@@ -4,6 +4,7 @@
  * capture says where it was filed, with Undo. When the model is slow or down, or the day's words are spent, code
  * answers and says so (R-012, R-271, PRN-12).
  */
+import { toast } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { ModelDown, NotPossible, OverCap } from '@/base/ds/States'
 import { cx } from '@/base/cx'
@@ -198,11 +199,11 @@ function Blocked({ t }: { t: Extract<Turn, { kind: 'blocked' }> }) {
   const [taken, setTaken] = useState(false)
   if (taken)
     return (
-      <span className="ui-status" data-state="done" role="status">
-        Proposed. It waits on Today for your yes.
+      <span className="ui-status" data-state="done">
+        Proposed
       </span>
     )
-  return <NotPossible rule={`${t.rule.t} (Rule ${t.rule.id}).`} option={t.nearest.charAt(0).toUpperCase() + t.nearest.slice(1)} cost={t.gives || 'nothing else'} onTake={() => (takeNearest(t), setTaken(true))} />
+  return <NotPossible rule={`${t.rule.t} (Rule ${t.rule.id}).`} option={t.nearest.charAt(0).toUpperCase() + t.nearest.slice(1)} cost={t.gives || 'nothing else'} onTake={() => (takeNearest(t), setTaken(true), toast.success('Proposed', { description: 'It waits on Today for your yes.', action: { label: 'See it', onAction: () => (location.hash = 'today') } }))} />
 }
 
 /** Quick capture: filed by code, with Undo. Costs no words, so it works on a capped day too. */

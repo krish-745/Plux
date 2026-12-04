@@ -1,8 +1,21 @@
 /** A segmented control with the transitions.dev sliding pill. */
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { cx } from './cx'
+import { GlassTabs } from './glass/glass-tabs'
+import { useMvp } from '@/mvp/edition'
 
-export default function Tabs({ options, value, onChange, label, quiet }: { options: { id: string; label: string }[]; value: string; onChange: (id: string) => void; label: string; quiet?: boolean }) {
+type TabsProps = { options: { id: string; label: string }[]; value: string; onChange: (id: string) => void; label: string; quiet?: boolean }
+
+/** /mvp: the glass segmented control, like every other pick-one in the app. / keeps its sliding pill. */
+export default function Tabs(props: TabsProps) {
+  if (useMvp())
+    return (
+      <GlassTabs className={cx('t-tabs-glass', { quiet: props.quiet })} aria-label={props.label} size="sm" options={props.options.map((o) => ({ value: o.id, label: o.label }))} value={props.value} onValueChange={props.onChange} />
+    )
+  return <PillTabs {...props} />
+}
+
+function PillTabs({ options, value, onChange, label, quiet }: TabsProps) {
   const bar = useRef<HTMLDivElement>(null)
   const pill = useRef<HTMLSpanElement>(null)
   const mounted = useRef(false)

@@ -1,7 +1,15 @@
 /** transitions.dev number pop-in. The last two digits ride in a beat behind the rest. */
 import { useEffect, useRef } from 'react'
+import { RollingNumber } from './motion/RollingNumber'
+import { useMvp } from '@/mvp/edition'
 
 export default function Count({ value }: { value: number | string }) {
+  // /mvp: every changing number rolls, a reel per digit (RollingNumber). / keeps its pop-in.
+  if (useMvp()) return <RollingNumber className="count" value={value} />
+  return <PopCount value={value} />
+}
+
+function PopCount({ value }: { value: number | string }) {
   const digits = String(value).split('')
   const group = useRef<HTMLSpanElement>(null)
   const first = useRef(true)

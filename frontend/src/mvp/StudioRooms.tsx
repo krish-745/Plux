@@ -8,7 +8,7 @@
  * Talk is the Arena's existing rooms.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { GlassSlider } from '@/base/glass'
+import { GlassSlider, GlassTabs } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -30,6 +30,12 @@ export const WORKSPACES: { id: Workspace | 'talk'; icon: string; t: string; s: s
 ]
 
 /** The Studio row on Arena's home: five workspaces as objects, each one action. */
+const GAPS = [8, 12, 13, 16, 24].map((g) => ({ value: String(g), label: String(g) }))
+const SECONDARY = [
+  { value: 'primary', label: 'A button' },
+  { value: 'link', label: 'A link' }
+] as const
+
 export function StudioShelf() {
   return (
     <section className="mv-sec" aria-labelledby="ar-studio" data-req="R-355">
@@ -406,12 +412,8 @@ function Canvas() {
           </fieldset>
           <fieldset>
             <legend>Space between blocks</legend>
-            <div className="chips-row">
-              {[8, 12, 13, 16, 24].map((g) => (
-                <button key={g} type="button" className={cx('chip', { on: s.gap === g })} aria-pressed={s.gap === g} disabled={done} onClick={() => setS({ ...s, gap: g })}>
-                  {g}
-                </button>
-              ))}
+            <div className="ws-slider" data-off={done || undefined}>
+              <GlassTabs aria-label="Space between blocks" size="sm" options={GAPS} value={String(s.gap)} onValueChange={(g) => !done && setS({ ...s, gap: Number(g) })} />
             </div>
             <small data-pass={live('grid').pass || undefined}>
               {live('grid').note}, grid of {GRID}
@@ -419,12 +421,8 @@ function Canvas() {
           </fieldset>
           <fieldset>
             <legend>“Learn more” as</legend>
-            <div className="chips-row">
-              {(['primary', 'link'] as const).map((v) => (
-                <button key={v} type="button" className={cx('chip', { on: s.secondary === v })} aria-pressed={s.secondary === v} disabled={done} onClick={() => setS({ ...s, secondary: v })}>
-                  {v === 'primary' ? 'A button' : 'A link'}
-                </button>
-              ))}
+            <div className="ws-slider" data-off={done || undefined}>
+              <GlassTabs aria-label="Learn more as" size="sm" options={SECONDARY} value={s.secondary} onValueChange={(v) => !done && setS({ ...s, secondary: v })} />
             </div>
           </fieldset>
         </div>

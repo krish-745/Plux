@@ -179,7 +179,7 @@ export function RangeSlider({
       {(label || showValue) && (
         <div className="tw:flex tw:items-center tw:justify-between tw:px-1 tw:text-[13px] tw:font-medium">
           <FieldLabel className="tw:text-neutral-900 tw:dark:text-white">{label}</FieldLabel>
-          {showValue && <span className="tw:text-neutral-500 tw:tabular-nums">{Math.round(current)}</span>}
+          {showValue && <span className="tw:text-neutral-500 tw:tabular-nums">{step < 1 ? current.toFixed(String(step).split('.')[1]?.length ?? 2) : Math.round(current)}</span>}
         </div>
       )}
       <Slider

@@ -18,3 +18,4 @@ export { GlassDialog, GlassDialogTrigger, GlassDialogContent, GlassDialogTitle, 
 export { Switch as GlassSwitch, type SwitchProps as GlassSwitchProps } from './controls/Switch'
 export { Checkbox as GlassCheckbox, type CheckboxProps as GlassCheckboxProps } from './controls/Checkbox'
 export { RangeSlider as GlassSlider, type RangeSliderProps as GlassSliderProps } from './controls/RangeSlider'
+export { GlassTicker } from './glass-ticker'

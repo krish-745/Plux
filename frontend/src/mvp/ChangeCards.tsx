@@ -4,7 +4,6 @@
  * Paper, like the Plan's change toast: on this app, paper means "Funda changed something".
  */
 import { useState } from 'react'
-import Drift from '@/base/Drift'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { TransitionGroup } from '@/base/Transition'
@@ -12,6 +11,7 @@ import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
 import { FACTOR_WORD, NOT_THIS, TIER_WORD, approve, decline, keep, log, openChanges, undo, type Change } from './log'
 import './screens-b.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 /** `titled` is off on Today's changes subpage, whose page title already says it (review H3). */
 export default function ChangeCards({ titled = true }: { titled?: boolean }) {
@@ -26,8 +26,11 @@ export default function ChangeCards({ titled = true }: { titled?: boolean }) {
       ) : (
         <p className="mv-sub-note">{list.length ? `${list.length} to look at` : 'All seen'}</p>
       )}
-      {list.length === 0 && <Drift id="empty-drift-route" loop={false} className="empty-drift" />}
-      {list.length === 0 && <p className="mv-empty">Nothing new. When I move something in your plan, it shows up here first.</p>}
+      {list.length === 0 && (
+        <EmptyState scene="clear" title="Nothing new" live>
+          When I move something in your plan, it shows up here first.
+        </EmptyState>
+      )}
       <TransitionGroup tag="div" name="forget" className="mv-change-list">
         {list.map((c) => (
           <ChangeCard key={c.id} c={c} />

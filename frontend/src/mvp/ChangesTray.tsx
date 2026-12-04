@@ -13,6 +13,7 @@ import { notebook } from './notebook'
 import { KIND_WORD, trayAccept, trayDecline, trayItems, trayRedo, trayUndo, type TrayItem } from './tray'
 import { devData, WORST_TRAY } from './worst'
 import './screens-a.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 export type TrayLook = 'sheet' | 'ledger'
 
@@ -91,7 +92,7 @@ export default function ChangesTray({ look = 'sheet', onClose }: { look?: TrayLo
         </button>
       </header>
       {items.length === 0 ? (
-        <p className="fa-tray-empty">Nothing changed today. Anything Plux moves shows up here, with Undo.</p>
+        <EmptyState scene="clear" size="inline">Nothing changed today. Anything Plux moves shows up here, with Undo.</EmptyState>
       ) : (
         <ol className="fa-tray-list">
           {items.map((it, i) => (

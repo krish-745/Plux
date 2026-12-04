@@ -82,7 +82,6 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .ds-tweaks { position: sticky; top: var(--sp-24); display: grid; gap: var(--sp-20); padding: var(--sp-20); border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
 .ds-tweaks h2 { margin: 0; font-size: var(--t-body); }
 .ds-hint { margin: 0; color: var(--faint); font-size: var(--t-caption); text-wrap: pretty; }
-.ds-select { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 36px; margin-top: var(--sp-6); padding: 0 var(--sp-12); border-radius: var(--r-sm); color: var(--text); font: inherit; font-size: var(--t-small); box-shadow: var(--lift); }
 .ds-main { display: grid; gap: var(--sp-16); min-width: 0; }
 .ds-sec { padding: var(--sp-24); border-radius: var(--r-card); background: var(--row); border: 0.5px solid var(--row-line); }
 .ds-sec h2 { margin-bottom: var(--sp-6); }
@@ -168,7 +167,6 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .dl-card b { font-size: 22px; }
 .dl-card span { font-size: 14px; line-height: 1.4; text-wrap: pretty; }
 .dl-icons-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.dl-sizes { display: flex; gap: 6px; }
 .dl-grid { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
 .dl-grid th, .dl-grid td { padding: 7px 10px; border-bottom: 0.5px solid var(--row-line); text-align: left; vertical-align: middle; }
 .dl-grid thead th { color: var(--faint); font-weight: 700; font-size: 12.5px; }
@@ -179,3 +177,19 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .dl-why { color: var(--faint); font-size: 12.5px; text-wrap: pretty; }
 .st-built { margin: 8px 0 0; color: var(--soft); font-size: 15px; }
 .ds-hand { display: grid; gap: 18px; justify-items: start; padding: 20px 24px; border-radius: 16px; background: rgb(var(--paper-rgb) / 0.04); color: var(--paper); text-align: left; cursor: pointer; }
+.ds-tweaks { grid-template-columns: minmax(0, 1fr); }
+.ds-dial { min-width: 0; }
+
+/* Building blocks (BlocksLab) */
+.bl-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.bl-num { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 22px 14px 16px; border-radius: var(--r-card, 24px); background: rgb(var(--paper-rgb) / 0.03); }
+.bl-num figcaption { color: var(--faint); font-size: 13px; }
+.bl-big { color: var(--text); font-size: 44px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.bl-btns { display: flex; gap: 8px; }
+.bl-deal { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.bl-meters { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.bl-empties { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+.bl-empty { display: grid; align-content: space-between; margin: 0; padding: 8px; border-radius: var(--r-card, 24px); background: rgb(var(--paper-rgb) / 0.025); }
+.bl-empty.is-wide { grid-column: 1 / -1; padding: 8px 20px; }
+.bl-empty figcaption { color: var(--faint); font: 12px/1 ui-monospace, monospace; text-align: center; padding: 6px 0 4px; }
+.bl-meters .an-results { flex: 0 1 320px; }

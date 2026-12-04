@@ -41,7 +41,7 @@ describe('admin parts', () => {
     render(<QuestionBank />)
     fireEvent.click(screen.getByRole('checkbox'))
     expect(screen.getAllByText(/Fig\./).length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole('button', { name: /^calibrated/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /^calibrated/ }))
     expect(screen.getByText(/No item matches|Fig\./)).toBeTruthy()
   })
   it('the review queue turns a failure into a case', () => {

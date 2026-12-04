@@ -1,7 +1,21 @@
 /** transitions.dev text swap: the old text leaves up, the new text arrives from below. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { GlassStyles, GlassSwap } from './glass/glass-layer'
+import { useMvp } from '@/mvp/edition'
 
 export default function SwapText({ text }: { text: string }) {
+  // /mvp: a label re-forms letter by letter out of a blur, as in every glass button. / keeps the slide.
+  if (useMvp())
+    return (
+      <span className="t-text-swap">
+        <GlassStyles />
+        <GlassSwap>{text}</GlassSwap>
+      </span>
+    )
+  return <SlideText text={text} />
+}
+
+function SlideText({ text }: { text: string }) {
   const [shown, setShown] = useState(text)
   const el = useRef<HTMLSpanElement>(null)
   const timer = useRef(0)
