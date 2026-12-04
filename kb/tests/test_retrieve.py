@@ -310,6 +310,27 @@ def test_model_key_ignores_the_provider_route():
     assert keys == {"text-embedding-3-large@768"}
 
 
+def test_embedding_defaults_to_768_when_dimensions_are_unset_or_empty(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from kb import vectors
+
+    model = "openrouter/openai/text-embedding-3-large"
+    monkeypatch.delenv("EMBEDDING_DIMENSIONS", raising=False)
+    assert vectors.model_key(model) == "text-embedding-3-large@768"
+
+    monkeypatch.setenv("EMBEDDING_DIMENSIONS", "")
+    assert vectors.model_key(model) == "text-embedding-3-large@768"
+    assert vectors.model_key("") == ""
+
+    captured = {}
+    monkeypatch.setitem(sys.modules, "litellm", SimpleNamespace(
+        embedding=lambda **kwargs: captured.update(kwargs) or SimpleNamespace(data=[{"embedding": [0.1]}])
+    ))
+    vectors.litellm_embed(model)(["hello"])
+    assert captured["dimensions"] == 768
+
+
 def test_note_parts_embed_resume_go_stale_and_round_trip(vecs, tmp_path):
     """Part vectors (migration 014) follow the item rules: the start-up stop leaves them for later, a second pass
     embeds only what's left, an edited part goes stale, and the part seed loads back the same rows."""

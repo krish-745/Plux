@@ -176,8 +176,8 @@ def skill_courses(graph: str, skill: str) -> list[dict]:
 
 FTS_CONFIG = "english"  # settled by evals/sources/fts_settle.py on 1.1; the gold-set sweep can override it
 FTS_MODE = "any"        # "any": match any word, ranked by how many match; "all": every word required
-RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer
-KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256)
+RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer; the 768 rerun confirmed k=30 (I-405, "Rerun at 768")
+KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256); k=30 also held in the 768 rerun (I-405, "Rerun at 768")
 POOL = 50               # candidates taken from each list before fusing
 _WORD = re.compile(r"[a-z0-9]+")
 

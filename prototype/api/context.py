@@ -41,13 +41,15 @@ MSG_OVERHEAD = 4  # tokens per message for role and framing
 
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
 CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
-        "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400}
+        "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
+        "habits": 120}  # T227 (G-5): weekly habit facts, context only
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
 SUMMARY_SHRUNK = 250
 H_FLOOR_TURNS = 4
 H_LAST_RESORT = (2, 400)  # turns, characters each
 MAX_LEVEL = 7
+HABITS_HEADER = "Habits (context, not proof)"  # T227: how the student studies, from events; never evidence of a skill
 
 S0 = (
     "You are the Professor, a warm, plain-spoken study buddy inside a university learning app. You talk with one "
@@ -274,6 +276,7 @@ class Inputs:
     session_goal: str = ""  # 3b: code proposes, model adjusts, code checks (session_goal.py, B-2d.6)
     recalled: list[dict] = field(default_factory=list)  # 6: past chat, when the message refers back (B-2d.4)
     extra: dict = field(default_factory=dict)  # 7: extra context by question type (B-2d.4)
+    habits: str | None = None  # T227 (G-5): weekly habit rollup, only when the student opted in; never proof
 
 
 def _render_s3(lines: list[str], notes: list[str]) -> tuple[str, str]:
@@ -322,6 +325,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     sec["S3_index"] = _fit_lines(memory_lines, CAPS["S3_index"], ratio)
     sec["S3_notes"] = _cut_to(_render_s3([], inp.session_notes)[1], CAPS["S3_notes"], ratio)
     sec["S3b"] = _cut_to(inp.session_goal, 60, ratio)
+    sec["S3h"] = _cut_to(f"{HABITS_HEADER}: {inp.habits}" if inp.habits else "", CAPS["habits"], ratio)
     sec["S4"] = _cut_to(("Summary of earlier messages:\n" + inp.summary) if inp.summary else "", CAPS["S4"], ratio)
     recalled = list(inp.recalled)
     extra = dict(inp.extra)
@@ -377,7 +381,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     gap_on = True
 
     def render() -> tuple[list[dict], dict[str, int]]:
-        system = [(k, sec[k]) for k in ("S0", "S1", "S2", "S3_index", "S3_notes", "S3b", "S4") if sec[k]]
+        system = [(k, sec[k]) for k in ("S0", "S1", "S2", "S3_index", "S3_notes", "S3b", "S3h", "S4") if sec[k]]
         msgs: list[dict] = [{"role": "system",
                              "content": [{"type": "text", "text": t, "section": k} for k, t in system]}]
         chat: list[dict] = []
@@ -701,7 +705,13 @@ def gather(w, thread: dict, *, message: str, page: dict | None = None, mode: str
         turns=unsummarised(thread), plan=plan_of(w, sid), page=page or {}, facts=facts or {},
         passages=passages or [], asides=recent_asides(thread["id"]) if mode == "aside" else [],
         memory_bodies=memory_bodies or [], message=message, mode=mode, instruction=instruction,
-        focus=focus or {})
+        focus=focus or {}, habits=_habits(sid))
+
+
+def _habits(sid: str) -> str | None:
+    from prototype.api import habits
+
+    return habits.context_block(sid)
 
 
 def ratio_for(model: str | None) -> float:

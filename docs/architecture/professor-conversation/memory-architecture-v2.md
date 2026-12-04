@@ -76,7 +76,7 @@ def embed(self, texts: list[str], call_type: str, student_id: str | None,
 | Log | One `llm_calls` row per batch with `call_type`, token count, cost, `student_id`, and **no input text** (store a sha256 of the joined input instead). Forget then has nothing to blank here |
 | Cache | Row vectors are keyed by `(model, text_sha)` in `p1_vectors`, so re-embedding the same text is skipped. Message vectors: in-process LRU, 256 entries, key `(model, sha(message))`, never persisted. Forget clears the student's entries |
 | Daily cap | `LLM_DAILY_CAP` counts every real call in `llm_calls` [code: `store.real_calls_today`]. Embedding calls would eat the chat budget, so exclude `call_type LIKE 'embed%'` from that count and give them `LLM_EMBED_DAILY_CAP` (default 5000; 0 = off). Over the cap, `embed()` returns None and retrieval falls back to full text |
-| Fake mode | `LLM_FAKE=1`: a deterministic hashed bag of words, 256 dimensions, model key `fake@256`. Tests the plumbing, never quality |
+| Fake mode | `LLM_FAKE=1`: a deterministic hashed bag of words, 768 dimensions, model key `fake@768`. Tests the plumbing, never quality |
 | Tokenizer | Never call `litellm.token_counter` with a Hugging Face tokenizer here; it may download weights (part 6). Truncate input by characters: 2,000 per text |
 
 ## 4. Schema

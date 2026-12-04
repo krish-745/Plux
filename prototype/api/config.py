@@ -308,8 +308,8 @@ def get_memory_settings() -> MemorySettings:
 
     return MemorySettings(
         embedding_model=(env("EMBEDDING_MODEL") or "").strip(),
-        # the size stream 4 settled (EMBEDDING_DIMENSIONS, 256 on 2.5), so memory's key matches kg_vectors.model
-        embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 1024))),
+        # the size stream 4 settled (EMBEDDING_DIMENSIONS, 768 per E10), so memory's key matches kg_vectors.model
+        embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 768))),
         retrieval=(env("MEMORY_RETRIEVAL") or "fts").strip().lower(),
         embed_timeout_ms=kb_vectors.embed_timeout_ms(),  # DECISIONS F3: shared KB and memory embedding budget
         sim_floor=f("MEMORY_SIM_FLOOR", 0.30),

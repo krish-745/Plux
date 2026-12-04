@@ -32,6 +32,7 @@ from prototype.api import (
     admin_edit,
     digest,
     behaviour,
+    habits,
     db,
     explain,
     gate_mock,
@@ -130,6 +131,7 @@ app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
+app.include_router(habits.router)  # T227 (G-5): weekly habit rollup, opt-in
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
