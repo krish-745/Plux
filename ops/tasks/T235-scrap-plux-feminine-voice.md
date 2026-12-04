@@ -2,7 +2,7 @@
 id: T235
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 1
 links: [T234]
 assigned_by: product lead
@@ -35,3 +35,5 @@ Also search the evals and copy decks for strings that already use feminine first
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
 
 **Note (5 Dec, tech-pm):** all table edits and the PRD pronouns done (03b, 05b, 04 line 335); copy-lint row extended in 05b (doc only: no lint script exists); filed D024. Grep of evals, persona, app, seed, prototype, bank for feminine first-person Plux strings: 0 hits, nothing to list. Status stays doing.
+
+**Where the work is (5 Dec, tech-pm orchestrator):** branch `wbs/2.22-plux-no-gender-o` (2e359743), decision `ops/decisions/D024-plux-has-no-gender.md`. Open: 03b line 29 still says the voice reads as a woman's (point it at the open voice question in 04); no lint script exists.
