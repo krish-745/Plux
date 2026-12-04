@@ -27,6 +27,7 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 - T145/T190 labels: the joint labels are merged and G-EDGE AI&DS passes; T190 ships 406 of 494 drafts (843304a5).
 - T191 readiness crosswalk: runs on bank v55 (a178d4d0).
 - Known test gap: 8 eval tests call the `git` binary, which the test image lacks, so they fail there with FileNotFoundError. On a dev machine they pass.
+- T183 survey summary: on the base (0112954b), with the survey's impact on PRD v2 and real vs synthetic deltas for DQ-16. The usefulness check still needs people to run it.
 - Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
 
 ## Knowledge graph data decision
