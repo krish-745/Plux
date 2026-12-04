@@ -34,7 +34,7 @@ The one `/api` string in `frontend/src` is a comment in `riffs/notebook/v1/Noteb
 | Rows by verified verdict | missing-route 61, no-ui-writer 3, ok 50, shape-gap 84 |
 | Features on sample or hardcoded data | 134 of 134 |
 | Requirements with neither route nor screen | 140 of 264 |
-| Tickets drafted | 10 in `tickets/` |
+| Tickets drafted | 11 in `tickets/` |
 
 Rerun the gate: `scripts/contract-check.sh` (runs `scripts/contract_check.py`, exit 1). It fails on: a new backend operation not in `raw/openapi.json`; a removed one; a frontend call whose path or method has no route; a dynamic path not in `raw/contract-allow.json` (1 entry now). It does not check response shapes (untyped OpenAPI). `--update` rewrites the baseline: only after classifying new routes.
 

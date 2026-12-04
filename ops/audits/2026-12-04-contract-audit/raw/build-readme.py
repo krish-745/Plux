@@ -430,7 +430,7 @@ w(table(["Count", "Value"], [
     ["Rows by verified verdict", ", ".join("%s %d" % (k, v) for k, v in sorted(Counter(vv(r) for r in ROWS).items()))],
     ["Features on sample or hardcoded data", "%d of %d" % (len(ES["features"]), len(ES["features"]))],
     ["Requirements with neither route nor screen", "%d of %d" % (len(neither), len(R))],
-    ["Tickets drafted", "%d in `tickets/`" % len(TICKET_DEFS)],
+    ["Tickets drafted", "%d in `tickets/`" % (len(TICKET_DEFS) + len([p for p in TICKETS.glob("*.md") if p.stem not in {d["id"] for d in TICKET_DEFS}]))],
 ]))
 w("")
 w("Rerun the gate: `scripts/contract-check.sh` (runs `scripts/contract_check.py`, exit 1). It fails on: a new backend operation not in `raw/openapi.json`; a removed one; a frontend call whose path or method has no route; a dynamic path not in `raw/contract-allow.json` (%d entry now). It does not check response shapes (untyped OpenAPI). `--update` rewrites the baseline: only after classifying new routes." % len(ALLOW.get("allow", [])))
