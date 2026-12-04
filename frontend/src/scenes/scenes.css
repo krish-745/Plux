@@ -90,3 +90,8 @@ text.sb-text { fill: var(--soft); }
 /* ECO-11: the stamp beside "+{points}" is the design system's GlassBadge (no rubber stamp, taste.md); it lands once. */
 .tally .mv-stamp { animation: pop-in var(--dur-pop, 320ms) var(--ease-pop, var(--ease-settle)) 380ms both; }
 @media (prefers-reduced-motion: reduce) { .tally .mv-stamp { animation: none; } }
+
+/* 04b §A.5: a drawn part you can ask about. It answers to hover and focus quietly; the question opens beside the lesson. */
+.mv-scene [data-ask] { cursor: help; outline: none; }
+.mv-scene [data-ask]:hover .ink, .mv-scene [data-ask]:hover rect { stroke: var(--soft); }
+.mv-scene [data-ask]:focus-visible .ink, .mv-scene [data-ask]:focus-visible rect { stroke: var(--brand-amber); stroke-width: 3px; }

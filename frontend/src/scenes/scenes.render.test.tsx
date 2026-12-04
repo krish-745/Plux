@@ -140,7 +140,35 @@ describe('a lesson runs on the original Board', () => {
     const panel = document.querySelector('.btw')!
     expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain('is a heap the same?')
     expect(panel.querySelector('.cht-msg.cht-a')?.textContent).toContain('A heap only promises')
+    /* T221: the side answer cites its source as the kit's citation, not a bare [1]. */
+    expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe('Source 1: Your class notes: heaps')
   }, 20000)
+
+  it('asks about a drawn part: the part goes along as context, Plux points at it, the answer cites the lesson', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    // Never while answering: a question about the drawing could give the answer away.
+    expect(document.querySelector('.mv-scene [data-ask]')).toBeNull()
+    await click('Right of 1')
+    let part: Element | null = null
+    for (let t = 0; t < 100 && !part; t++) {
+      await run(100)
+      part = document.querySelector('.mv-scene .sb-node[data-ask]')
+    }
+    expect(part).toBeTruthy()
+    const label = part!.getAttribute('aria-label')!.replace('Ask about ', '')
+    await act(async () => void fireEvent.click(part!))
+    await run(500)
+    const panel = document.querySelector('.btw')!
+    expect(panel.querySelector('.cht-ctx-name')?.textContent).toBe(`${label} on the board`)
+    expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain(`What is ${label} here?`)
+    expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe(`Source 1: ${STOCK.find((s) => s.card === 'bst')!.title}`)
+    expect(document.querySelector('.mv-scene .sb-node.mark')).toBeTruthy()
+  }, 30000)
 })
 
 describe('reduced motion (04b §A.6)', () => {

@@ -22,7 +22,7 @@ import { useMvp } from '@/mvp/edition'
 import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
 import { SideSheet } from './Sheet'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
-import { AssistantMessage, SendKey, ThreadList, UserMessage, type ThreadInfo } from '@/base/chat'
+import { AssistantMessage, ContextChips, SendKey, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -99,9 +99,9 @@ function createBoard(mvp = false, showTour = true) {
     byScroll: false,
     pull: 0,
     leaveOpen: false,
-    btw: null as { q: string; a: string } | null,
+    btw: null as { q: string; a: string; about?: string } | null,
     /* /mvp: the board's side talk (side questions, questions that aren't answers) as assistant-ui messages. */
-    talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number }[],
+    talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number; sources?: Source[] }[],
     pointing: null as { x: number; y: number } | null,
     stageBox: { w: 1200, h: 800 },
     earned: 0,
@@ -1124,7 +1124,8 @@ function createBoard(mvp = false, showTour = true) {
         q,
         a: 'A heap only promises that a parent beats its children. A search tree orders left against right, which is why it can find a key and a heap can’t. (Sample answer in this prototype.)'
       }
-      talk(q, S.btw.a)
+      /* NAV-05, T221: a side answer cites where it comes from; code builds the link, never the model. */
+      talk(q, S.btw.a.replace(' (Sample', ' [1] (Sample'), [{ id: 'notes-heaps', n: 1, title: 'Your class notes: heaps', snippet: 'A heap keeps each parent at least as big as its children; nothing orders left against right.', where: 'Unit 3, page 14 (sample)', kind: 'note' }])
       S.transcript.push(`btw: ${q}`)
       return
     }
@@ -1155,9 +1156,25 @@ function createBoard(mvp = false, showTour = true) {
     setTimeout(() => (S.interject = ''), 2800)
   }
   /** A side question and Plux's answer, kept in the board's thread (assistant-ui messages on /mvp). */
-  function talk(q: string, a: string) {
+  function talk(q: string, a: string, sources?: Source[]) {
     const at = Date.now()
-    S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text: q, at }, { id: `a${at}-${S.talk.length}`, role: 'assistant', text: a, at })
+    S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text: q, at }, { id: `a${at}-${S.talk.length}`, role: 'assistant', text: a, at, sources })
+  }
+  /** 04b §A.5: "what is this?" about a drawn part. The part goes along as context and Plux points at it; the answer
+   *  comes from the lesson itself (its rule), and cites it. The lesson waits while the side talk is open. */
+  function askAbout(partId: string) {
+    if (!S.scene || S.stage === 'ask' || S.stage === 'catch') return
+    const part = comp().parts(sData() as never).find((x) => x.id === partId)
+    if (!part || !('label' in part)) return
+    const label = part.label
+    const rule = sc().rule.replace(/\*/g, '')
+    const q = `What is ${label} here?`
+    const a = `${label} is part of the ${comp().name.toLowerCase()} this lesson is built on, and it follows the lesson’s rule: ${rule} [1]`
+    S.pencil = anchorOf(part)
+    S.sMark = [partId]
+    S.btw = { q, a, about: label }
+    talk(q, a, [{ id: `lesson-${sc().card}`, n: 1, title: sc().title, snippet: rule, where: X.loaded?.origin === 'stock' ? 'Checked lesson' : 'Written for you', kind: 'note' }])
+    S.transcript.push(`asked about ${label}`)
   }
 
   function focusInput() {
@@ -1278,7 +1295,7 @@ function createBoard(mvp = false, showTour = true) {
     onLoadStep,
     S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
-    caught, missedSlip, talkMeThrough,
+    caught, missedSlip, talkMeThrough, askAbout,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
@@ -1976,10 +1993,11 @@ export default function LearnBoard({ card }: { card?: string }) {
           <div className="btw" role="dialog" aria-label="Side question">
             <header>
               <small>btw · lesson paused here</small>
-              <button className="ghost" aria-label="Close and go back" onClick={() => (S.btw = null)}>
+              <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
                 <Icon name="close" size={16} />
               </button>
             </header>
+            {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
             {mvp ? (
               /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
               <ThreadPrimitive.Root className="cht btw-talk">
@@ -2298,7 +2316,7 @@ function BoardTalk({ b, children }: { b: Board; children: ReactNode }) {
   const S = b.S
   const n = S.talk.length
   const messages = useMemo<ThreadMessageLike[]>(
-    () => S.talk.map((m) => ({ id: m.id, role: m.role, content: [{ type: 'text', text: m.text }], createdAt: new Date(m.at) })),
+    () => S.talk.map((m) => ({ id: m.id, role: m.role, content: [{ type: 'text', text: m.text }], createdAt: new Date(m.at), ...(m.sources ? { metadata: { custom: { sources: m.sources } } } : {}) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [n]
   )
@@ -2464,7 +2482,7 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} onAsk={S.phase === 'lesson' && S.stage !== 'ask' && S.stage !== 'catch' ? b.askAbout : undefined} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
