@@ -43,12 +43,23 @@ def solve(p: Problem) -> PlanContent | Unsolved:
     if status == cp_model.INFEASIBLE:
         by_index = {lit.Index(): name for name, lit in b.lits.items()}
         core = sorted(by_index[i] for i in solver.SufficientAssumptionsForInfeasibility() if i in by_index)
+    elif status != cp_model.UNKNOWN:
+        raise RuntimeError(f"invalid planning model: {solver.StatusName(status)}")
     return Unsolved(solver.StatusName(status), core, groups)
 
 
-def is_feasible(p: Problem, groups: list[Group], time_limit: float = 5.0) -> bool:
+def is_feasible(p: Problem, groups: list[Group], time_limit: float = 5.0) -> bool | None:
+    """True for a witness, False for a proof of infeasibility, None for an inconclusive solve."""
     b = build(p, groups, objective=False)
-    return make_solver(time_limit).Solve(b.model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    solver = make_solver(time_limit)
+    status = solver.Solve(b.model)
+    if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return True
+    if status == cp_model.INFEASIBLE:
+        return False
+    if status == cp_model.UNKNOWN:
+        return None
+    raise RuntimeError(f"invalid planning model: {solver.StatusName(status)}")
 
 
 def extract(b: Built, solver: cp_model.CpSolver, status: str) -> PlanContent:

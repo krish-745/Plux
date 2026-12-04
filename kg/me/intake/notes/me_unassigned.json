@@ -1,0 +1,42 @@
+[
+ {
+  "id": "n_me_unassigned_6434e3_d06ed118",
+  "course_id": null,
+  "from_source": "src_6434e338efef",
+  "title": "untitled",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "misrun_cold_shut_hot_tear",
+    "w": 0.5
+   },
+   {
+    "skill": "sand_related_casting_defects",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ },
+ {
+  "id": "n_me_unassigned_931cf4_8a24a562",
+  "course_id": null,
+  "from_source": "src_931cf4739ae3",
+  "title": "untitled",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "blanking_punching",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ }
+]

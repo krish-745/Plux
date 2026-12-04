@@ -70,7 +70,7 @@ def compute(w, sid: str, since_event: int | None = None) -> dict:
     today = int(math.floor(w.clock(sid)))
     goal = w.kg.goals.get(w.profile(sid).goal_id)
     weights = goal.weights if goal else {}
-    passed = [e for e in events if e.raw_score >= PASS]
+    passed = [e for e in events if e.raw_score >= PASS and getattr(e, "assessment_edit", None) is None]
     days = {int(math.floor(e.timestamp_days)) for e in passed}
     runs = _runs(days, max([today, *days]) if days else today)
     paid, points, by_day, earned = set(), 0, {}, 0

@@ -48,8 +48,8 @@ def course_items(plan: PlanContent) -> list[tuple[int, str, str]]:
 
 @pytest.fixture
 def twins(engine, session: Session, graph: GraphStore):
-    """MA101 (the only prerequisite of CS201) at a neutral, a low and a high grade. All three stay passed
-    and mastered, so the solver sees the same problem and only the study layer can differ."""
+    """MA101 (the only prerequisite of CS201) at a neutral, a low and a high grade.
+    All three stay passed, so the solver sees the same problem and the study layer can differ."""
     out = {}
     for name, score in (("base", 0.8), ("low", 0.72), ("high", 0.95)):
         set_grade(session, "stu-a", "MA101", score)

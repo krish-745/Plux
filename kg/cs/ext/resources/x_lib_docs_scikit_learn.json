@@ -759,6 +759,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_29525ca7515a",
+   "title": "gaussian process",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/scikit-learn/scikit-learn/blob/98408191f7e021819b5b39c82db92c116ed03619/doc/modules/gaussian_process.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_29525ca7515a",
+   "covers": [
+    {
+     "skill": "nonparametric_bayes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

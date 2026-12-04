@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Any
+from datetime import date
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, SerializerFunctionWrapHandler, model_serializer, model_validator
 
 from app.llm.schemas import FORMATS, RuleSpec
 
@@ -26,6 +27,36 @@ class KeepItem(BaseModel):
     course_code: str
 
 
+class SkillMilestone(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    kind: Literal["project", "internship", "exam"]
+    id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    goal_id: str
+    skill_id: str
+    within_terms: int = Field(ge=1)
+
+
+class BlockedMilestone(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    kind: Literal["exam_window", "booking"]
+    id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    start_date: date
+    end_date: date
+
+    @model_validator(mode="after")
+    def check_dates(self) -> BlockedMilestone:
+        if self.end_date < self.start_date:
+            raise ValueError("end_date precedes start_date")
+        return self
+
+
+MilestoneInput = Annotated[SkillMilestone | BlockedMilestone, Field(discriminator="kind")]
+MilestoneReason = Literal["no_eligible_offering", "insufficient_days", "conflicts_with_exam_window",
+                          "conflicts_with_booking", "conflicts_with_calendar", "constraint_conflict"]
+
+
 class PlanRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     student_id: str
@@ -39,8 +70,20 @@ class PlanRequest(BaseModel):
     keep: list[KeepItem] = Field(default_factory=list)  # pinned items (re-planning)
     # Courses taken in frozen past terms with no grade recorded yet: counted as passed, teach nothing.
     assume_passed: list[str] = Field(default_factory=list)
+    milestones: list[MilestoneInput] = Field(default_factory=list)
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler: SerializerFunctionWrapHandler):
+        data = handler(self)
+        if not self.milestones:
+            data.pop("milestones", None)
+        return data
 
     def model_post_init(self, _ctx: Any) -> None:
+        if len({m.id for m in self.milestones}) != len(self.milestones):
+            raise ValueError("milestone IDs must be unique")
+        if any(isinstance(m, SkillMilestone) and m.goal_id not in self.goal_ids for m in self.milestones):
+            raise ValueError("skill milestones must belong to a requested goal")
         if self.preferred_formats is not None:
             bad = [f for f in self.preferred_formats if f not in FORMATS]
             if bad:
@@ -57,8 +100,16 @@ class PlanItem(BaseModel):
     timeslot: str | None
     covers: list[str]  # goal skills this course teaches that the student hasn't mastered
     serves_goals: list[str]
-    reason: str  # goal | core | prerequisite | required | filler | kept; frozen history: taken | failed
+    reason: str  # goal | core | prerequisite | required | filler | kept | milestone; history: taken | failed
     frozen: bool = False
+    study_day: date | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler: SerializerFunctionWrapHandler):
+        data = handler(self)
+        if self.study_day is None:
+            data.pop("study_day", None)
+        return data
 
 
 class TermSummary(BaseModel):
@@ -86,6 +137,16 @@ class MilestoneStatus(BaseModel):
     status: str  # already_mastered | met | unreachable
     met_by: str | None = None  # course code
     note: str = ""
+    kind: Literal["skill", "project", "internship", "exam"] | None = None
+    reason_code: MilestoneReason | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler: SerializerFunctionWrapHandler):
+        data = handler(self)
+        for field in ("kind", "reason_code"):
+            if getattr(self, field) is None:
+                data.pop(field, None)
+        return data
 
 
 class PlanContent(BaseModel):
@@ -99,6 +160,14 @@ class PlanContent(BaseModel):
     milestones: list[MilestoneStatus]
     objective: int
     solver_status: str
+    blocked_windows: list[BlockedMilestone] = Field(default_factory=list)
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler: SerializerFunctionWrapHandler):
+        data = handler(self)
+        if not self.blocked_windows:
+            data.pop("blocked_windows", None)
+        return data
 
     def canonical(self) -> str:
         return canonical_json(self.model_dump(mode="json"))
@@ -109,7 +178,7 @@ class PlanContent(BaseModel):
 
 class ConflictItem(BaseModel):
     group: str  # e.g. rule:R-MAXCR, prereq:CS304<-CS204, core:CS203
-    kind: str  # rule | prereq | core | milestone | hours_cap | keep
+    kind: str  # rule | prereq | core | milestone | hours_cap | keep | calendar
     detail: str
     relaxable: bool
     data: dict[str, Any] = Field(default_factory=dict)

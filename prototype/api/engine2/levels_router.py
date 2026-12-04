@@ -1,65 +1,120 @@
-"""GET /api/engine2/{sid}/levels (R-024) and GET /api/engine2/{sid}/evidence (R-031: the student's evidence view).
+"""Admin lab views of a student's levels (R-024) and answer evidence (R-031).
 
-Read-only. Levels come from `levels.compute` (pure); this file only gathers its inputs: the student's answers from
-`p2_attempt_events`, the proof rule's result from v1 (`views.proven_set`), the bank's band counts from the graph, and
-the goal's `needs` weight.
+Read-only. Live skill states own proof. DATA's active release provides supply and the Advanced policy.
 """
 
 from __future__ import annotations
 
+from collections import defaultdict
+
 from fastapi import APIRouter, HTTPException
 
-from prototype.api import db, explain, views
+from bank.mocks.bands import advanced_allowed, band_of
+from experiments.prototype_1_3 import settings
+from experiments.prototype_1_3.normalizer import normalize_signal
+from prototype.api import explain, flags, kg_read, mock_bank, outside_work, retrieve
 from prototype.api.engine import world
 from prototype.api.engine2 import events_v2, levels
 
-router = APIRouter(prefix="/api/engine2", tags=["engine2-levels"])
+router = APIRouter(prefix="/engine2", tags=["engine2-levels"])
+SHORT = "not enough questions yet"
 
 
-def _bank_counts(topics: list[str]) -> dict[str, levels.Bank]:
-    """Askable questions per band for each topic (graph `tests` edges; difficulty 1 to 10 mapped onto the bands)."""
-    counts: dict[str, dict[str, int]] = {t: {"easy": 0, "medium": 0, "hard": 0} for t in topics}
-    if not topics:
-        return {}
-    with db.cursor() as cur:
-        cur.execute("SELECT e.dst AS topic, q.difficulty FROM kg_edges e JOIN kg_questions q ON q.id = e.src "
-                    "WHERE e.type = 'tests' AND e.dst = ANY(%s) AND q.difficulty IS NOT NULL", (topics,))
-        for r in cur.fetchall():
-            counts[r["topic"]][levels.band_from_difficulty(r["difficulty"])] += 1
-    return {t: levels.Bank(**c) for t, c in counts.items()}
+def present_level(passes, proven, receipt, policy):
+    """Combine live proof and attempts with the release's supply and configured badge rules."""
+    bank = levels.Bank(**receipt["counts"]) if receipt else levels.Bank()
+    allowed = receipt["levels_allowed"] if receipt else dict.fromkeys(levels.LABEL, False)
+    target = receipt["target_level"] if receipt else "none"
+    checkable = bool(receipt and receipt["level_allowed"])
+    minimum = policy["minimum_distinct_items"]
+    passed = {p.question_id for p in passes if p.correct and p.weight > 0}
+    hard = {p.question_id for p in passes if p.correct and p.weight > 0 and p.in_window and p.band == "hard"}
+    rule = policy["advanced"]
+    timed = any(p.correct and p.weight > 0 and p.in_window and p.modality in rule["timed_modalities"]
+                and rule["timed_band"] in ("any", p.band) for p in passes)
+    intermediate = proven and allowed["intermediate"]
+    advanced = bool(receipt and advanced_allowed(passes, intermediate=intermediate,
+                                                 unit_receipt=receipt, policy=policy))
+    beginner = allowed["beginner"] and len(passed) >= minimum
+    attained = "advanced" if advanced else "intermediate" if intermediate else "beginner" if beginner else "none"
+    status = {}
+    for name in levels.LABEL:
+        if not allowed[name]:
+            status[name] = {"status": "not_checkable_yet", "line": SHORT}
+        else:
+            status[name] = {"status": "held" if levels.ORDER[attained] >= levels.ORDER[name] else "not_yet"}
+    status["beginner"]["passes"] = min(len(passed), minimum)
+    status["advanced"].update(hard_passes=min(len(hard), rule["hard_passes"]), timed_or_mixed=timed)
+    asks = {"level": target, "line": "Read only: no test yet" if target == "read_only" else ""}
+    if target in levels.LABEL:
+        asks = {"level": target, "line": f"Goal asks for {levels.LABEL[target]}"}
+        if not checkable:
+            asks["availability_line"] = SHORT
+    offer = None
+    if attained == "beginner" and allowed["intermediate"]:
+        offer = {"band": policy["level_bands"]["intermediate"][0], "why": "Work toward Intermediate."}
+    elif intermediate and not advanced and target == "advanced" and checkable:
+        offer = {"band": "hard", "timed": True, "why": "A timed hard question counts toward Advanced."}
+    return {"level": attained, "label": levels.LABEL.get(attained, "Not started" if any(allowed.values()) else SHORT),
+            "levels": status, "goal_asks": asks, "gap": levels.ORDER.get(target, 0) > levels.ORDER[attained],
+            "offer": offer, "untested": list(levels.UNTESTED), "level_allowed": checkable,
+            "band_counts": {name: getattr(bank, name) for name in levels.BANDS}}
 
 
-def _passes(rows: list[dict]) -> dict[str, list[levels.Pass]]:
-    by_topic: dict[str, list[levels.Pass]] = {}
-    for r in rows:
-        if r["correct"] is None or r["band"] not in levels.BANDS:
-            continue  # shown, ungraded or unbanded answers are no pass
-        hints = r["hint_rungs"] if isinstance(r["hint_rungs"], int) else 0
-        by_topic.setdefault(r["topic"], []).append(levels.Pass(
-            question_id=r["question_id"], band=r["band"], modality=str(r["modality"]), hints=hints,
-            correct=bool(r["correct"]), weight=r["weight_factor"] or 0.0))
-    return by_topic
+def _passes(topic, events, state, now, release):
+    due = state.next_review_day if state and state.proficiency_demonstrated else None
+    ladder = settings.ACTIVE["review_ladder"]
+    duration = ladder[min(state.review_k, len(ladder) - 1)] if due is not None and ladder else None
+    for event in events:
+        if not event.item_id:
+            continue
+        qid = kg_read.question_id(event.item_id)
+        item = release.supply.items.get(qid)
+        if item is None or topic not in release.supply.tests.get(qid, ()):
+            continue
+        band = band_of(item.rank, release.policy["crosswalk"])
+        score, weight, _ = normalize_signal(event)
+        if band is None or score is None or score < settings.PASS_AT:
+            continue
+        in_window = (duration is not None and event.timestamp_days <= now < due
+                     and due - event.timestamp_days <= duration + 1e-9)
+        yield levels.Pass(qid, band, "mock" if event.signal_type == "final_exam" else "practice",
+                          weight=weight, in_window=in_window)
 
 
 @router.get("/{sid}/levels")
-def student_levels(sid: str) -> dict:
+def lab_levels(sid: str) -> dict:
     w = world()
-    if sid not in w.student_ids:
-        raise HTTPException(404, f"unknown student {sid}")
-    goal = w.kg.goals[w.profile(sid).goal_id]
-    passes = _passes(events_v2.rows(sid))
-    topics = sorted(set(goal.targets) | set(passes))
-    bank = _bank_counts(topics)
-    proven = views.proven_set(w, sid)
+    events = defaultdict(list)
+    with w.lock:
+        if sid not in w.student_ids:
+            raise HTTPException(404, f"unknown student {sid}")
+        profile = w.profile(sid)
+        goal = w.buddy._goal(profile)
+        states, now = w.states(sid), w.clock(sid)
+        for event in w.store.events(sid):
+            events[event.node_id].append(event)
+        release = mock_bank.active_bank(held=flags.held_questions(sid))
+        receipt = release.receipts.get(retrieve.ENGINE_GOALS.get(goal.id), {}).get("units", {})
+    confirmed = outside_work.confirmed_skills(sid) if outside_work.enabled() else set()
+    topics = sorted(set(goal.targets) | set(w.kg.ext_goal_targets.get(goal.id, {})) | set(receipt) | set(events) | confirmed)
     units = []
     for t in topics:
-        r = levels.compute(passes.get(t, []), t in proven, bank[t], goal.weights.get(t))
+        state = states.get(t)
+        r = present_level(list(_passes(t, events[t], state, now, release)), bool(state and state.proficiency_demonstrated),
+                          receipt.get(t), release.policy)
+        if t in confirmed:
+            levels.apply_outside_credit(r)
         units.append({"topic": t, "name": explain.topic_name(t), **r})
-    return {"student": sid, "goal": goal.name, "units": units, "untested": list(levels.UNTESTED)}
+    return {"student": sid, "goal": goal.name if profile.goal_id else None, "bank_release": release.version, "units": units,
+            "untested": list(levels.UNTESTED)}
 
 
 @router.get("/{sid}/evidence")
-def student_evidence(sid: str) -> dict:
+def lab_evidence(sid: str) -> dict:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
-    return {"student": sid, "rows": events_v2.evidence_rows(sid)}
+    result = {"student": sid, "rows": events_v2.evidence_rows(sid)}
+    if outside_work.enabled():
+        result["outside_work"] = outside_work.evidence(sid)
+    return result

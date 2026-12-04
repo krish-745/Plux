@@ -5,6 +5,8 @@ A resources file holds one external course (an MIT course, a book, a repo) and i
    "resources": [{"id": "r_...", "title", "role", "ord", "url", "licence", "from_source": "src_..." | null,
                   "covers": [{"skill", "w"}], "review": {"status", ...}, optional "solution_sha256", optional "duration_s" (a video's seconds)}]}
 Files we hold point at ext/sources.json through from_source (same shape as sources.json); links and videos have none.
+Held rows also carry ZIP member provenance and licence metadata from pipeline/ext_apply.py. The sha256 identifies
+the member's raw bytes; status is ship, ship_nc, link, or verify when archive or licence evidence is incomplete.
 New skills live in course-shaped area files (ext/courses/area_*.json, "origin": "external"), read by build() as usual.
 pipeline/link.py owns */notes and */questions and deletes what it did not write, so external data never uses them.
 """
@@ -94,6 +96,11 @@ def check_resources(rfiles, leaf_ids, source_ids, handles):
                 errors.append(f"{where}: unknown from_source '{r['from_source']}'")
             if r.get("from_source") is None and not r.get("url"):
                 errors.append(f"{where}: a file we do not hold needs a url")
+            if "nc" in r and not isinstance(r["nc"], bool):
+                errors.append(f"{where}: nc must be a boolean")
+            if r.get("nc") and "attribution" in r and not all(
+                    isinstance(r.get(field), str) and r[field].strip() for field in ("url", "licence", "attribution")):
+                errors.append(f"{where}: noncommercial resources need a source URL, licence and attribution")
             d = r.get("duration_s")
             if d is not None and (not isinstance(d, int) or isinstance(d, bool) or d <= 0 or r.get("role") != "video"):
                 errors.append(f"{where}: duration_s must be a positive whole number of seconds, on a video")

@@ -36,7 +36,8 @@ BOILERPLATE = re.compile(r"^(license|licence|contributing|code_of_conduct|securi
 TEXT_FORMATS = {"pdf", "md", "html", "wiki", "ipynb", "rst", "asc", "ptx", "mdx", "txt", "py", "htm", "tex",
                 "adoc", "qmd", "go"}  # V5: Cassandra docs, R-book chapters, Go by Example (comments teach)
 SOL = re.compile(r"(sol|soln|solns|solution|solutions|ans|answer|answers|key)$")
-PREFIX = {"cs": "x_", "founder": "fnd_x_", "design": "des_x_"}  # ids never collide across graphs in one database
+PREFIX = {"cs": "x_", "founder": "fnd_x_", "design": "des_x_",
+          "me": "me_x_", "econ": "econ_x_", "common": "common_x_"}  # unique across graphs in one database
 
 
 def slug(s):

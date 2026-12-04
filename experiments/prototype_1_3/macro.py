@@ -9,21 +9,24 @@ Deterministic: one worker, fixed seed, fixed time limit in deterministic units.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from math import floor
 
 from ortools.sat.python import cp_model
 
-from experiments.prototype_1_3 import transcript_rules
-from experiments.prototype_1_3.graph import Goal, KnowledgeGraph, fixed_load
+from experiments.prototype_1_3 import ordinance, transcript_rules
+from experiments.prototype_1_3.academic_rules import MISSING_SOURCE, Registration
+from experiments.prototype_1_3.graph import Course, Goal, KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.rules import DEFAULT_RULES
-from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
+from experiments.prototype_1_3.schemas import CgpaAsk, CgpaGate, SkillKTState, StudentProfile
 
 SCALE = 100
 
 
 class RulesInfeasible(RuntimeError):
-    def __init__(self, rules: list[str]) -> None:
+    def __init__(self, rules: list[str], references: list[str] | None = None) -> None:
         super().__init__(f"rules alone are infeasible: {rules}")
         self.rules = rules
+        self.references = references or []
 
 
 class PlanningTimeout(RuntimeError):
@@ -51,6 +54,7 @@ class MacroResult:
     mus: list[str] = field(default_factory=list)
     dropped_requests: list[str] = field(default_factory=list)
     programme: dict = field(default_factory=dict)  # what the programme requires and how it was met (see requirements)
+    rule_refs: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -115,6 +119,37 @@ def allowed_in(course, sem: int, current: int) -> bool:
     return sem >= current and (sem - course.semester) % 2 == 0
 
 
+def cgpa_exclusion(profile: StudentProfile, course: Course) -> str | None:
+    minimum = course.min_cgpa
+    if not profile.cgpa_known:
+        return f"CGPA_UNKNOWN (min_cgpa {minimum})" if minimum > 0 else None
+    if profile.cgpa < minimum:
+        return f"CGPA_BELOW_MIN ({profile.cgpa} < {minimum})"
+    return None
+
+
+def cgpa_question(courses: list[CgpaGate]) -> CgpaAsk:
+    return {"field": "cgpa", "question": "I don't have your CGPA yet. Add it?", "courses": courses}
+
+
+def cgpa_ask(profile: StudentProfile, kg: KnowledgeGraph, excluded: dict[str, str],
+             registration: Registration | None = None) -> CgpaAsk | None:
+    """Ask once for the missing profile field when a considered course runs within the plan horizon."""
+    if profile.cgpa_known:
+        return None
+    terms = semesters(profile)
+    courses: list[CgpaGate] = []
+    for code, reason in sorted(excluded.items()):
+        if not reason.startswith("CGPA_UNKNOWN ("):
+            continue
+        course = kg.courses.get(code)
+        if course and any(allowed_in(course, term, profile.current_semester) for term in terms):
+            minor = registration.minor_minimum(course) if registration and " per " in reason else None
+            minimum = minor[0] if minor else course.min_cgpa
+            courses.append({"course": code, "min_cgpa": minimum})
+    return cgpa_question(courses) if courses else None
+
+
 def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     return sorted(
         t for t in goal.targets if not states[t].proficiency_demonstrated and t not in profile.locked_out_nodes
@@ -122,24 +157,27 @@ def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentP
 
 
 def candidates(
-    profile: StudentProfile, goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], requests: list[Request]
+    profile: StudentProfile, goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], requests: list[Request],
+    registration: Registration | None = None,
 ) -> tuple[list[str], dict[str, str]]:
+    registration = registration or Registration(kg, profile, None)
+    kg = registration.kg
+    req = requirements(profile, registration.home)
     unmet = set(unmet_targets(goal, states, profile))
     # courses that serve the goal or were asked for, and everything they need first: a prerequisite
     # that teaches nothing the goal wants still has to be plannable, or the course behind it is lost
     considered: set[str] = set()
     todo = [r.course for r in requests] + list(goal.courses)
     todo += [code for code, c in kg.courses.items() if unmet & set(c.teaches)]
-    todo += sorted(requirements(profile, kg).courses)  # the programme's own, whatever the goal
+    todo += sorted(req.courses)  # the programme's own, whatever the goal
     todo += list(profile.registered_courses)  # this semester's registration is fixed, so always plannable
     while todo:
         c = todo.pop()
         if c in considered or c not in kg.courses:
             continue
         considered.add(c)
-        todo += kg.courses[c].prereqs
+        todo += registration.prerequisites(kg.courses[c])
     cands, excluded = [], {}
-    req = requirements(profile, kg)
     compulsory = set(req.cores) | set(req.backlog_cores)  # a rejection never removes one of these
     for code in sorted(considered):
         c = kg.courses[code]
@@ -147,10 +185,8 @@ def candidates(
             continue
         if code in profile.locked_out_nodes and code not in compulsory:
             excluded[code] = "REJECTED_BY_STUDENT"
-        elif profile.cgpa < c.min_cgpa:
-            excluded[code] = f"CGPA_BELOW_MIN ({profile.cgpa} < {c.min_cgpa})"
-        elif any(p not in profile.completed_courses and p not in kg.courses for p in c.prereqs):
-            excluded[code] = "PREREQ_UNKNOWN"
+        elif (reason := registration.refusal(c) or cgpa_exclusion(profile, c)) is not None:
+            excluded[code] = reason
         else:
             cands.append(code)
     # a course whose prerequisite is neither done nor plannable can't be planned either
@@ -158,10 +194,15 @@ def candidates(
     while changed:
         changed = False
         for code in list(cands):
-            for p in kg.courses[code].prereqs:
+            for p, source in registration.prerequisites(kg.courses[code]).items():
                 if p not in profile.completed_courses and p not in cands:
                     cands.remove(code)
-                    excluded[code] = f"PREREQ_NOT_PLANNABLE ({p})"
+                    if source and (p not in kg.courses or excluded.get(p, "").startswith(MISSING_SOURCE)):
+                        excluded[code] = f"{MISSING_SOURCE}: {source.reference} requires {p}. Verified eligibility is not published."
+                    elif source:
+                        excluded[code] = f"PREREQ_NOT_PLANNABLE ({p}) per {source.reference}"
+                    else:
+                        excluded[code] = f"PREREQ_NOT_PLANNABLE ({p})" if p in kg.courses else "PREREQ_UNKNOWN"
                     changed = True
                     break
     return cands, excluded
@@ -176,7 +217,8 @@ def _earliest(course, current: int) -> int | None:
     return current + ((course.semester - current) % 2)
 
 
-def blocked(code: str, profile: StudentProfile, kg: KnowledgeGraph, seen=None) -> str | None:
+def blocked(code: str, profile: StudentProfile, kg: KnowledgeGraph, seen=None,
+            registration: Registration | None = None) -> str | None:
     """Why a course cannot be planned in time, or None: a prerequisite that is neither completed nor able to run in an
     earlier semester (recursively). Checked before solving, so an impossible requirement is reported, not searched."""
     seen = set() if seen is None else seen
@@ -185,29 +227,32 @@ def blocked(code: str, profile: StudentProfile, kg: KnowledgeGraph, seen=None) -
     seen.add(code)
     c = kg.courses[code]
     mine = _earliest(c, profile.current_semester)
-    for p in c.prereqs:
+    prereqs = registration.prerequisites(c) if registration else dict.fromkeys(c.prereqs)
+    for p, source in prereqs.items():
+        ref = f" per {source.reference}" if source else ""
         if p in profile.completed_courses:
             continue
         if p not in kg.courses:
-            return f"needs {p}, which is not in the catalogue"
+            return f"needs {p}, which is not in the catalogue{ref}"
         e = _earliest(kg.courses[p], profile.current_semester)
         if mine is not None and e is not None and e >= mine:
-            return f"needs {p} first, and {p} cannot run before semester {mine}"
-        why = blocked(p, profile, kg, seen)
+            return f"needs {p} first, and {p} cannot run before semester {mine}{ref}"
+        why = blocked(p, profile, kg, seen, registration)
         if why:
-            return f"needs {p} first, which {why}"
+            return f"needs {p} first, which {why}{ref}"
     return None
 
 
 class _Model:
-    def __init__(self, profile, goal, kg, states, cands, requests, rules):
+    def __init__(self, profile, goal, registration, states, cands, requests, rules):
+        kg = registration.kg
         self.m = cp_model.CpModel()
         self.sems = semesters(profile)
         self.cands = cands
         self.x = {(c, s): self.m.NewBoolVar(f"x_{c}_{s}") for c in cands for s in self.sems}
         self.groups: dict[str, cp_model.IntVar] = {}
         m, x, sems = self.m, self.x, self.sems
-        self.req = req = requirements(profile, kg)
+        self.req = req = requirements(profile, registration.home)
         own = req.courses  # the programme's courses: not extras, so the extra-credit and open-elective caps skip them
 
         def group(name):
@@ -218,15 +263,15 @@ class _Model:
 
         self.blocked: dict[str, str] = {}
         for c in req.cores:  # every compulsory course still ahead, in its own semester
-            why = blocked(c, profile, kg)
+            why = blocked(c, profile, kg, registration=registration)
             if why:
                 self.blocked[c] = why
             elif c in cands:
                 m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_CORE_{c}"))
         for slot, opts in req.slots.items():  # exactly one course in every elective slot still ahead
-            live = [c for c in opts if c in cands and not blocked(c, profile, kg)]
+            live = [c for c in opts if c in cands and not blocked(c, profile, kg, registration=registration)]
             if not live and opts:
-                self.blocked[slot] = blocked(opts[0], profile, kg) or "no option can be planned"
+                self.blocked[slot] = blocked(opts[0], profile, kg, registration=registration) or "no option can be planned"
             if live:
                 m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
 
@@ -243,10 +288,15 @@ class _Model:
             for s in sems:
                 if not allowed_in(course, s, profile.current_semester):
                     m.Add(x[c, s] == 0).OnlyEnforceIf(g)
-            for p in course.prereqs:
+            if start := registration.minor_start(course):
+                earliest, source = start
+                for s in sems:
+                    if s < earliest and not (s == profile.current_semester and c in reg):
+                        m.Add(x[c, s] == 0).OnlyEnforceIf(group(source.rule_id))
+            for p, source in registration.prerequisites(course).items():
                 if p in profile.completed_courses:
                     continue
-                g = group(f"PREREQ_{p}_BEFORE_{c}")
+                g = group(source.rule_id if source else f"PREREQ_{p}_BEFORE_{c}")
                 for s in sems:
                     m.Add(sum(x[p, t] for t in sems if t < s) >= 1).OnlyEnforceIf([g, x[c, s]])
         cap = rules.get("max_credits_per_sem", DEFAULT_RULES["max_credits_per_sem"])
@@ -258,36 +308,51 @@ class _Model:
             # extra credits only: the programme's own courses do not use the headroom
             tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands if c not in own)
             m.Add(tenths <= round(limit * 10)).OnlyEnforceIf(group(f"CREDIT_CAP_S{s}"))
-        tot_cap = rules.get("max_total_credits_per_sem", DEFAULT_RULES["max_total_credits_per_sem"])
-        hrs_cap = rules.get("max_contact_hours_per_sem", DEFAULT_RULES["max_contact_hours_per_sem"])
+        credit_source, hour_source = registration.total_cap, registration.contact_cap
+        tot_cap = (ordinance.to_graph_credits(credit_source.row["value"]) if credit_source
+                   else rules.get("max_total_credits_per_sem"))
+        hrs_cap = hour_source.row["value"] if hour_source else rules.get("max_contact_hours_per_sem")
+        count_home = not registration.release or registration.home.follows_programme(profile.programme)
         for s in sems:
-            fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, cands)
+            fx_cr, fx_hr = fixed_load(registration.home, profile.completed_courses, s, cands) if count_home else (0, 0)
             # a core course the programme puts here stays fixed load here while the plan leaves it out
-            home = [c for c in cands if kg.courses[c].course_type == "Core" and kg.courses[c].semester == s]
+            home = [c for c in cands if count_home and c in registration.home.courses and kg.courses[c].course_type == "Core"
+                    and kg.courses[c].semester == s]
             left = {c: 1 - sum(x[c, t] for t in sems) for c in home}
             if tot_cap is not None:  # ordinance 8.4(b), fixed load counted
                 tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands)
                 tenths += sum(round(kg.courses[c].credits * 10) * left[c] for c in home)
-                m.Add(tenths + round(fx_cr * 10) <= round(tot_cap * 10)).OnlyEnforceIf(group(f"TOTAL_CREDIT_CAP_S{s}"))
+                g = group(credit_source.rule_id if credit_source else f"TOTAL_CREDIT_CAP_S{s}")
+                limit = floor(tot_cap * 10 + 1e-9) if credit_source else round(tot_cap * 10)
+                m.Add(tenths + round(fx_cr * 10) <= limit).OnlyEnforceIf(g)
             if hrs_cap is not None:
                 tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in cands)
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
-                m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
-        electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective" and c not in own]
+                g = group(hour_source.rule_id if hour_source else f"CONTACT_HOURS_CAP_S{s}")
+                limit = floor(hrs_cap * 10 + 1e-9) if hour_source else round(hrs_cap * 10)
+                m.Add(tenths + round(fx_hr * 10) <= limit).OnlyEnforceIf(g)
+        if online := registration.online_cap:
+            # Completed online credits consume the same programme allowance as future online registrations.
+            planned_online = sum(round(kg.courses[c].credits * SCALE) * x[c, s]
+                                 for c in cands if kg.courses[c].mode == "online" for s in sems)
+            remaining = max(0, floor(ordinance.to_graph_credits(online.row["value"]) * SCALE + 1e-9)
+                            - round(registration.online_completed() * SCALE))
+            m.Add(planned_online <= remaining).OnlyEnforceIf(group(online.rule_id))
+        electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in own]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
         slots: dict[str, list[str]] = {}
         for c in cands:
-            if kg.courses[c].elective_slot:
+            if kg.courses[c].elective_slot and not registration.foreign(kg.courses[c]):
                 slots.setdefault(kg.courses[c].elective_slot, []).append(c)
         for slot, cs in sorted(slots.items()):  # one course per DE slot, counting one the student already completed
-            used = sum(1 for k in profile.completed_courses if k in kg.courses and kg.courses[k].elective_slot == slot)
+            used = sum(1 for k in profile.completed_courses if k in registration.home.courses
+                       and not registration.foreign(kg.courses[k]) and kg.courses[k].elective_slot == slot)
             m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, 1 - used)).OnlyEnforceIf(group(f"ONE_PER_SLOT_{slot}"))
-        pairs = {tuple(sorted(p)) for p in list(profile.mutex_course_pairs) + kg.mutex}
-        for a, b in sorted(pairs):
+        for a, b, source in registration.mutexes():
             if a in cands and b in cands:
-                g = group(f"MUTEX_{a}_{b}")
+                g = group(source.rule_id if source else f"MUTEX_{a}_{b}")
                 for s in sems:
                     m.Add(x[a, s] + x[b, s] <= 1).OnlyEnforceIf(g)
         for r in requests:
@@ -356,8 +421,11 @@ def solve_macro(
 ) -> MacroResult:
     requests = requests or []
     rules = {**DEFAULT_RULES, **(rules or {})}
-    cands, excluded = candidates(profile, goal, kg, states, requests)
-    model = _Model(profile, goal, kg, states, cands, requests, rules)
+    release = rules.get("academic_rules")
+    registration = Registration(kg, profile, release)
+    kg = registration.kg
+    cands, excluded = candidates(profile, goal, kg, states, requests, registration)
+    model = _Model(profile, goal, registration, states, cands, requests, rules)
     all_groups = sorted(model.groups)
     ok, solver = model.solve(all_groups)
     conflict, dropped = [], []
@@ -382,7 +450,7 @@ def solve_macro(
         conflict = sorted(set(conflict) | set(core))
         drop = [g for g in core if g.startswith("USER_")] or [g for g in core if g.startswith("PROGRAMME_")]
         if not drop:
-            raise RulesInfeasible(core)
+            raise RulesInfeasible(core, release.explanations(core) if release else None)
         active.remove(drop[0])
         dropped.append(drop[0])
         ok, solver = model.solve(active)
@@ -394,7 +462,9 @@ def solve_macro(
     self_paced = [t for t in unmet_targets(goal, states, profile) if t not in covered]
     status = "OK" if not conflict else "INFEASIBLE_RELAXED"
     prog = _programme_report(model, plan, excluded, dropped, profile, kg)
-    return MacroResult(status, plan, excluded, self_paced, conflict, [d for d in dropped if d.startswith("USER_")], prog)
+    refs = release.explanations(conflict) if release else []
+    return MacroResult(status, plan, excluded, self_paced, conflict, [d for d in dropped if d.startswith("USER_")],
+                       prog, refs)
 
 
 def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> dict:

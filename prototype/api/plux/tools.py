@@ -8,6 +8,9 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from kb import figures
+from psycopg import Error as DatabaseError
+
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
 import logging
@@ -21,7 +24,7 @@ ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
 KINDS = ("add_review", "pin_first", "defer", "set_minutes", "set_steps_done", "change_goal",
          "notebook_add", "notebook_move", "notebook_edit")
-MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11")
+MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11", "M20", "M21", "M22")
 
 S, I, N = "string", "integer", "null"
 
@@ -62,7 +65,7 @@ TOOLS: list[dict] = [
         "options": {"type": "array", "items": {"type": S, "maxLength": 40}, "minItems": 2, "maxItems": 4}},
        "Ask one multiple-choice question about the student's wishes.", "ask_choice"),
     _o({"kind": {"type": S, "enum": list(MODALITIES)}, "card": {"type": [S, N]}},
-       "Start a practice mode such as a mock interview.", "start_modality"),
+       "Start a practice mode.", "start_modality"),
     _o({"card": {"type": S}, "direction": {"type": S, "enum": ["forward", "back"]}},
        "Explain why a card is in the plan and what it leads to.", "explain_path"),
 ]
@@ -76,7 +79,12 @@ AGENT_TOOLS: list[dict] = [
        "rehearse_switch"),
     _o({}, "End the role play when the student asks to stop, in any words.", "end_roleplay"),
 ]
-ALL_TOOLS = TOOLS + AGENT_TOOLS
+FIGURE_TOOL = _o(
+    {"skill_id": {"type": [S, N]}, "passage_id": {"type": [S, N]}},
+    "Attach one reviewed, cited figure. Provide exactly one known skill or passage ID.",
+    "attach_figure",
+)
+ALL_TOOLS = TOOLS + AGENT_TOOLS + [FIGURE_TOOL]
 SCHEMAS = {t["function"]["name"]: t["function"]["parameters"] for t in ALL_TOOLS}
 
 
@@ -265,6 +273,30 @@ def _search_notes(a: dict, c: Ctx) -> dict:
     return {"notes": notes, "untrusted": True}
 
 
+def _attach_figure(a: dict, c: Ctx) -> dict:
+    from prototype.api import engine, retrieval_port
+
+    if not figures.enabled() or any(show["kind"] == "figure" for show in c.shows):
+        return {"none": True}
+    skill_id, passage_id = ((a[field] or "").strip() or None for field in ("skill_id", "passage_id"))
+    if bool(skill_id) == bool(passage_id):
+        return error("blocked", rule_text="provide exactly one skill_id or passage_id")
+    world = engine.current_world()
+    if world is None:
+        return {"none": True}
+    try:
+        student = world.profile(c.student_id)
+        found = retrieval_port.figure_passages(student, skill_id=skill_id, passage_id=passage_id)
+    except (DatabaseError, KeyError):
+        return {"none": True}
+    if not found:
+        return {"none": True}
+    figure = found[0]
+    c.shows.append({"kind": "figure", "data": figure})
+    c.cites.append(figure["id"])
+    return {"figure": figure}
+
+
 def _remember(a: dict, c: Ctx) -> dict:
     if c.lane == "offrecord":
         return error("refused", reason="this chat is off the record")
@@ -331,6 +363,7 @@ def _start_modality(a: dict, c: Ctx) -> dict:
         if "session_id" in r:
             _stage(c, "session", "pending", modality=a["kind"], card=a["card"], session_id=r["session_id"],
                    brief_id=r["brief_id"])
+        if "session_id" in r or "launch_url" in r:
             c.shows.append({"kind": "modality", "data": r})  # a card the student taps to start
         return r
     _stage(c, "session", "started", modality=a["kind"], card=a["card"])
@@ -366,4 +399,4 @@ _RUN = {"update_profile": _update_profile, "propose_change": _propose_change, "s
         "search_notes": _search_notes, "remember": _remember, "recall": _recall, "forget": _forget,
         "show_cards": _show_cards, "open_lesson": _open_lesson, "ask_choice": _ask_choice,
         "start_modality": _start_modality, "explain_path": _explain_path,
-        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay}
+        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay, "attach_figure": _attach_figure}

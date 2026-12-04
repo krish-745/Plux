@@ -1,0 +1,8 @@
+{
+  "source": "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
+  "label": "GRE Quantitative Reasoning practice mock",
+  "sections": [
+    {"name": "Quantitative Reasoning 1", "expected_items": 12, "time_limit_s": 1260},
+    {"name": "Quantitative Reasoning 2", "expected_items": 15, "time_limit_s": 1560}
+  ]
+}

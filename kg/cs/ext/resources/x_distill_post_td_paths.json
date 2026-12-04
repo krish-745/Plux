@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_distill_post_td_paths",
+  "name": "Distill: td paths",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--td-paths"
+ },
+ "resources": [
+  {
+   "id": "r_e67f0807bd72",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--td-paths/blob/684dcf420a54b1cfe8634d1c6953493160159654/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e67f0807bd72",
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

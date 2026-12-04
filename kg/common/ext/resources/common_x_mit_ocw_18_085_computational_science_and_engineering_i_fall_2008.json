@@ -1,0 +1,269 @@
+{
+ "course": {
+  "id": "common_x_mit_ocw_18_085_computational_science_and_engineering_i_fall_2008",
+  "name": "Computational Science and Engineering I",
+  "item": "mit_ocw:18-085-computational-science-and-engineering-i-fall-2008"
+ },
+ "resources": [
+  {
+   "id": "common_r_0003f0f7451b",
+   "title": "Transcript – Recitation 9",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/18-085f08-r09/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_0003f0f7451b",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_1895b548c1e7",
+   "title": "Lecture 27: Finite Elements in 2D (part 2) (transcript)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/gyme3ebiqv4-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_1895b548c1e7",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_217d936a9d94",
+   "title": "Lecture 26: Fast Poisson Solver (part 2); Finite Elements in 2D (transcript)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/a6sppqxst5e-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_217d936a9d94",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_392dda47e833",
+   "title": "Transcript – Lecture 28",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/18-085f08-l28/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_392dda47e833",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_50a8a7d802b3",
+   "title": "Transcript – Lecture 27",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/18-085f08-l27/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_50a8a7d802b3",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_5c44d7052e92",
+   "title": "Transcript – Lecture 34",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/18-085f08-l34/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_5c44d7052e92",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_674e93ecd586",
+   "title": "Lecture 22: Gradient and Divergence (transcript)",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/srejp2u0vio-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_674e93ecd586",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_695512da0c39",
+   "title": "Transcript – Lecture 22",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/18-085f08-l22/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_695512da0c39",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_a97e1e4c0ace",
+   "title": "Recitation 9 (transcript)",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/zi9csv3qkz0-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_a97e1e4c0ace",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_b0e61ef4dc75",
+   "title": "Lecture 28: Fourier Series (part 1) (transcript)",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/stnog-q2ts8-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_b0e61ef4dc75",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_b7063234ec0a",
+   "title": "Transcript – Lecture 26",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/18-085f08-l26/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_b7063234ec0a",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_d55c9041b0b1",
+   "title": "Lecture 25: Fast Poisson Solver (part 1) (transcript)",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/e1o1h-_4bn4-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_d55c9041b0b1",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_d6d1619e22a8",
+   "title": "Lecture 34: Fourier Integral Transform (part 2) (transcript)",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/resources/kv7eosmvx6e-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.085 Computational Science and Engineering I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_d6d1619e22a8",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

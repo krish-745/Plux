@@ -36,7 +36,8 @@ NUMBER_WORDS.update({"thirty": 30, "forty": 40})
 
 TIER = {"reject_course": 2, "choose_option": 2, "set_hours": 2, "change_goal": 3, "restore_course": 2,
         "clear_option": 2, "revert": 2}
-INVERSE = {"set_hours", "change_goal", "reject_course", "choose_option", "restore_course", "clear_option"}
+INVERSE = {"set_hours", "change_goal", "reject_course", "choose_option", "restore_course", "clear_option",
+           "set_placement", "record_assessment"}
 
 
 def chat_apply_undo() -> bool:

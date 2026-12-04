@@ -41,3 +41,7 @@ funda_planner.egg-info/
 
 # local-only notes (over the docs size limit)
 local/
+
+# new-data audit (Dec 2026): the 10 GB zip, its extract, the unused-file links and the reports: never commit
+Data_*.zip
+New Data Audit/

@@ -346,11 +346,12 @@ def test_failing_explain_and_side_question_use_templates(failing):
     assert _fell_back(failing, "explain") and _fell_back(failing, "side_question")
 
 
-def test_failing_memory_and_summary_fall_back_to_code(failing):
+def test_failing_memory_and_summary_fall_back_to_code(failing, monkeypatch):
     from prototype.api import context, memory_store
 
-    row, _ = memory_store.remember(_sid(6), f"remember that I like flashcards {_tag()}")
-    assert row is not None
+    monkeypatch.setattr(llm, "get_llm", lambda: failing)
+    row, reply = memory_store.remember(_sid(6), f"remember that I like flashcards {_tag()}")
+    assert row is not None, reply
     fold = [{"id": i, "role": "student", "kind": "words", "text": f"line {i}"} for i in range(1, 6)]
     assert context.summarise("", fold, closing=False)["by"] == "code"
     assert _fell_back(failing, "memory_extract") and _fell_back(failing, "chat_summarize")

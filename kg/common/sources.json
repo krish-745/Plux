@@ -1,5 +1,13 @@
 [
  {
+  "id": "src_0174e13d126d",
+  "sha256": "0174e13d126d7918365a178ee43883551e3d0641baeefebed7b8bfe113ab95ee",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 37
+ },
+ {
   "id": "src_01cc6e212243",
   "sha256": "01cc6e2122436319fd274c23d0a7257e49256293f29dc38975e697dce7bcc18b",
   "kind": "notes",
@@ -32,12 +40,28 @@
   "pages": 6
  },
  {
+  "id": "src_031f913a1aef",
+  "sha256": "031f913a1aef46321a21ab4d0f316e364b84e93f7269adb849ffe5f7eded0f58",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 56
+ },
+ {
   "id": "src_036857fbcfc6",
   "sha256": "036857fbcfc6f39cfc06fad6c766c4394da9c0b32108b6ce1c99e57707698d2c",
   "kind": "exam_paper",
   "course_id": "HSX01",
   "label": "HSX01 MSE 2013",
   "pages": 2
+ },
+ {
+  "id": "src_0369506da04d",
+  "sha256": "0369506da04d8172f3da05c775ccc06abb4673cb9115a7772f4d297a47d5c536",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 59
  },
  {
   "id": "src_056b15aae648",
@@ -56,6 +80,14 @@
   "pages": 29
  },
  {
+  "id": "src_06cbf1a26305",
+  "sha256": "06cbf1a2630522568f565774849aa135a0a6ad73a68881db01323f28a1f31866",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 3
+ },
+ {
   "id": "src_077c148d699b",
   "sha256": "077c148d699bf32a850ff39a7e71fe97de592652f9c18213ad0c0ea10baaf26c",
   "kind": "notes",
@@ -72,12 +104,28 @@
   "pages": 2
  },
  {
+  "id": "src_099e0509e78c",
+  "sha256": "099e0509e78c6b284138aead9ec58e1fb9e16c6532d4a6d47cad319872cf0463",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 65
+ },
+ {
   "id": "src_09eb9ec38644",
   "sha256": "09eb9ec38644108a845b708de25939ae6b654e744a8efae38ba02fc2643f3c29",
   "kind": "notes",
   "course_id": "CSX03",
   "label": "CSX03 notes",
   "pages": 35
+ },
+ {
+  "id": "src_0a0ebdff8339",
+  "sha256": "0a0ebdff8339e3eb88c34e8a071c8d216a80503d8a7f6299ef1d8b11f3b4aa0a",
+  "kind": "notes",
+  "course_id": "HSX05",
+  "label": "HSX05 notes",
+  "pages": 16
  },
  {
   "id": "src_0ab504732e28",
@@ -112,6 +160,14 @@
   "pages": 12
  },
  {
+  "id": "src_0d7b8627ecd6",
+  "sha256": "0d7b8627ecd6e26db0d3898fc4e09b8f079d7165b26b7bd42b2bd369e834ffbc",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 54
+ },
+ {
   "id": "src_0d9bf94b2dfb",
   "sha256": "0d9bf94b2dfbb762048310b32b4c18a5aa1b4d0f020871723bc12a8b69781a96",
   "kind": "exam_paper",
@@ -144,6 +200,14 @@
   "pages": 42
  },
  {
+  "id": "src_10dd53ab9bf4",
+  "sha256": "10dd53ab9bf4e7379860c8ddf51770dcabf7a5309aed4786d5d35d55242adea5",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 15
+ },
+ {
   "id": "src_10e45b99e885",
   "sha256": "10e45b99e8853af888950066715e3e3d7920328fe00d858a94a802e87539dc6d",
   "kind": "notes",
@@ -158,6 +222,22 @@
   "course_id": "MAX01",
   "label": "MAX01 notes",
   "pages": 8
+ },
+ {
+  "id": "src_1209985ec8ad",
+  "sha256": "1209985ec8ad5765af7c3cfa73b53f996540880f336e08b869c9745a4d3c5758",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 25
+ },
+ {
+  "id": "src_12cb130bf08a",
+  "sha256": "12cb130bf08afff235dc72af30ea5bbf29d0ff49a49f539bb0d4f72d2d661f23",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 38
  },
  {
   "id": "src_138d46fa36be",
@@ -200,6 +280,14 @@
   "pages": 17
  },
  {
+  "id": "src_1c3feaf2c971",
+  "sha256": "1c3feaf2c9717e9600aea486e548b6095a72b217571467c4451d99dba6c36100",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 27
+ },
+ {
   "id": "src_1dda4df04d0d",
   "sha256": "1dda4df04d0d3aed5be8a08c8274875aaa84ae330a25947578c6b690874b79f2",
   "kind": "exam_paper",
@@ -216,6 +304,22 @@
   "pages": 3
  },
  {
+  "id": "src_1f67377d89c3",
+  "sha256": "1f67377d89c3d25e0b16c1924f7f383f9e36787e4fa796d64dbd8afc69f789df",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 30
+ },
+ {
+  "id": "src_224732d0810e",
+  "sha256": "224732d0810e8b7f5b96d940bbc6ef876b4c7e86571fcf7ef89f3fbbbea4c09f",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 65
+ },
+ {
   "id": "src_2288f22fe573",
   "sha256": "2288f22fe5734a81d3e0a8dc7ce7ed67a99e3bd6fbd1b0102a35a04407f07a78",
   "kind": "notes",
@@ -224,12 +328,44 @@
   "pages": 0
  },
  {
+  "id": "src_22c3af1fba4d",
+  "sha256": "22c3af1fba4d1cb7d03554657892043cb1c37fce92207debb95095d387fcb0cf",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 33
+ },
+ {
+  "id": "src_2317f396a3a5",
+  "sha256": "2317f396a3a5770ed7bb734d9c0ab378eb1cbd02fb0b30d6294d6022052eec17",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 7
+ },
+ {
   "id": "src_232e8e218aad",
   "sha256": "232e8e218aad201642aef9462690f9cd48f0552000bbe38144ba1a142156c923",
   "kind": "notes",
   "course_id": "EEX02",
   "label": "EEX02 notes",
   "pages": 31
+ },
+ {
+  "id": "src_23be42598e2b",
+  "sha256": "23be42598e2bc1524a23246cb6e4683ac5d05a38b0c4dfa4b750c1aeb10048a1",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 57
+ },
+ {
+  "id": "src_248507818bd0",
+  "sha256": "248507818bd09afc25274b69fb28e7e8f156a6d94405290466449ea9c798cec4",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 80
  },
  {
   "id": "src_2755642e014b",
@@ -280,6 +416,14 @@
   "pages": 78
  },
  {
+  "id": "src_2c2096a77ed7",
+  "sha256": "2c2096a77ed7311cfbc0f22a95f997a8f978afa50a9ccf54debdee7c037c446c",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 57
+ },
+ {
   "id": "src_2c963346192e",
   "sha256": "2c963346192e0479083bfb89d076609fd2dcf12d03683089fb273d333e4bd81f",
   "kind": "exam_paper",
@@ -326,6 +470,14 @@
   "course_id": "MEX04",
   "label": "MEX04 Tutorial",
   "pages": 7
+ },
+ {
+  "id": "src_3041383773c3",
+  "sha256": "3041383773c37c820a12226c82bcdce827183572ed74cfe9d67e094eb046eb28",
+  "kind": "notes",
+  "course_id": "HSX05",
+  "label": "HSX05 notes",
+  "pages": 27
  },
  {
   "id": "src_311ef0e45ab2",
@@ -400,12 +552,36 @@
   "pages": 25
  },
  {
+  "id": "src_382e8139dea5",
+  "sha256": "382e8139dea5a823820558def6550d7a4545673d08c9cf4a89b3e6d57c4cf128",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_3a355c3f35cc",
+  "sha256": "3a355c3f35cc300097a596402ffa2a72b7033863533c817c88dc4fdef629fe15",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 48
+ },
+ {
   "id": "src_3afeea68e599",
   "sha256": "3afeea68e599752c8258bc0e730d7338cac66b8db4a58232b4ad1744a0b51863",
   "kind": "lab",
   "course_id": "MEX03",
   "label": "MEX03 lab",
   "pages": 24
+ },
+ {
+  "id": "src_3c26d11949b5",
+  "sha256": "3c26d11949b572de4c263e58edc6ec7be27efda31a2eb47d1e67c1801bebd739",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 25
  },
  {
   "id": "src_3db2e9504293",
@@ -422,6 +598,22 @@
   "course_id": "MEX04",
   "label": "MEX04 Tutorial",
   "pages": 7
+ },
+ {
+  "id": "src_3f205dbb303e",
+  "sha256": "3f205dbb303ed73eca7f3c60dfa22babe25418a2242447bbbdfb33c079ffd657",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 99
+ },
+ {
+  "id": "src_3f8fc554b3d2",
+  "sha256": "3f8fc554b3d21f4452bf09eb4683618a7f82009bc57867d3f187b5575053a52f",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 27
  },
  {
   "id": "src_3fbfab624abd",
@@ -446,6 +638,14 @@
   "course_id": "EEX02",
   "label": "EEX02 ESE 2025",
   "pages": 4
+ },
+ {
+  "id": "src_42700ba31297",
+  "sha256": "42700ba3129763f02ecc0a44e4abf1443d73f2822366829b2f58a750ba81d13c",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 28
  },
  {
   "id": "src_42b02efe8d5b",
@@ -520,6 +720,22 @@
   "pages": 2
  },
  {
+  "id": "src_4961301700d7",
+  "sha256": "4961301700d79022ac22234aa6556b8907460b5a260e26c0f252a7fff1f999b6",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 35
+ },
+ {
+  "id": "src_49d2090a14de",
+  "sha256": "49d2090a14deeaa2154ecae2de641ec8ba55579685cb4381c763449d5af101bd",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 85
+ },
+ {
   "id": "src_4a98a9974c5a",
   "sha256": "4a98a9974c5abaf411ab046c888723a4242b51151dce144c12eb7276f19375f7",
   "kind": "tutorial",
@@ -542,6 +758,14 @@
   "course_id": "MEX04",
   "label": "MEX04 Tutorial",
   "pages": 6
+ },
+ {
+  "id": "src_4c0d418cf9bb",
+  "sha256": "4c0d418cf9bb5413a6bf0024777509a42135b85aba951536bc581dfc6e4ecdda",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 32
  },
  {
   "id": "src_4ca901408fe8",
@@ -592,12 +816,28 @@
   "pages": 20
  },
  {
+  "id": "src_50b042169720",
+  "sha256": "50b042169720cc882c17a54d323559dfedbad996fdf50224a79e13bac6719214",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 56
+ },
+ {
   "id": "src_512892896a21",
   "sha256": "512892896a2112910700944ed6e7bea71f6497b74cc805c533013098d7aa4d2f",
   "kind": "exam_paper",
   "course_id": "CSX03",
   "label": "CSX03 MSE 2025",
   "pages": 6
+ },
+ {
+  "id": "src_5256ed9533d9",
+  "sha256": "5256ed9533d9656396b5e7918edfc56de3c1129324537ea3aa14a47de5d238e9",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 18
  },
  {
   "id": "src_5356529fb914",
@@ -632,12 +872,36 @@
   "pages": 2
  },
  {
+  "id": "src_54e2bc4d4bcc",
+  "sha256": "54e2bc4d4bcc95a7b12650cabb9cc91c31dc4869eee7adae898e6435eb1ce718",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 3
+ },
+ {
   "id": "src_563735106c9a",
   "sha256": "563735106c9a3e4111669305ff70fa435281d9ee81078e3c83baefb12b387467",
   "kind": "notes",
   "course_id": "PHX01",
   "label": "PHX01 notes",
   "pages": 0
+ },
+ {
+  "id": "src_582dfbb23875",
+  "sha256": "582dfbb23875c83d5c298870bfe949ca355c361f748b61ad5829f1fc35d487cb",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 29
+ },
+ {
+  "id": "src_5b05e9b522e7",
+  "sha256": "5b05e9b522e711e454af39390894959911f24b638b7ea8f4d231f8046870f0c8",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 32
  },
  {
   "id": "src_5bb4ea0376d2",
@@ -656,6 +920,14 @@
   "pages": 1
  },
  {
+  "id": "src_5cae6f7321d0",
+  "sha256": "5cae6f7321d0babded5ae5e1768c0f70e7db84cde926cde48e66e6e2a7c0bfb4",
+  "kind": "notes",
+  "course_id": "HSX05",
+  "label": "HSX05 notes",
+  "pages": 17
+ },
+ {
   "id": "src_601d5cef910d",
   "sha256": "601d5cef910dc36480ef073830ac058a420d883669930e53b2f6dc0b47d71195",
   "kind": "tutorial",
@@ -670,6 +942,22 @@
   "course_id": "MEX04",
   "label": "MEX04 Quiz 2026",
   "pages": 1
+ },
+ {
+  "id": "src_615ae01604ac",
+  "sha256": "615ae01604ac4c9452a508ed47f0da71d2deffb1cfbf3fa6ca0c9cacb224eaea",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 40
+ },
+ {
+  "id": "src_6235d6baec0f",
+  "sha256": "6235d6baec0ff08c868b0c0ce0f8fe3afb5c1f14e5b2cf5f51fa15ae33597cf5",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 64
  },
  {
   "id": "src_628c6e048739",
@@ -784,6 +1072,22 @@
   "pages": 10
  },
  {
+  "id": "src_6cddbcb2e1ab",
+  "sha256": "6cddbcb2e1ab09206cb29a6a714ed82d6026aba9d2d0361b2f08798a269e32e4",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 19
+ },
+ {
+  "id": "src_6e098ad0ca79",
+  "sha256": "6e098ad0ca7982cc85dacb5427cb9c1ed01535f72fa5ad88aba499c817382000",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 41
+ },
+ {
   "id": "src_6e941a88ffd7",
   "sha256": "6e941a88ffd708d2372e2d39f2e43e0744c80f28ceb4bb1669f44ce1e5c28d47",
   "kind": "notes",
@@ -792,12 +1096,28 @@
   "pages": 0
  },
  {
+  "id": "src_6e95dcc7c528",
+  "sha256": "6e95dcc7c528abd2df06fcb77ff1a5f5821242040f79aea38c7558974164db82",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 27
+ },
+ {
   "id": "src_6f28c40f6d1b",
   "sha256": "6f28c40f6d1b18c9c49dbd0b2fb6b279e9c27b91946d04a91f7f0ed02bb39ab9",
   "kind": "exam_paper",
   "course_id": "MEX04",
   "label": "MEX04 ESE 2026",
   "pages": 2
+ },
+ {
+  "id": "src_6f85ea83c093",
+  "sha256": "6f85ea83c093eec158e9e9b977cf664a4c600d8b52e053a9e33b4d786011cdb9",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 47
  },
  {
   "id": "src_6fa07c0ab604",
@@ -832,12 +1152,44 @@
   "pages": 13
  },
  {
+  "id": "src_72a99f12cacb",
+  "sha256": "72a99f12cacb7b30f3360b89e26ef4058d16888af183c023b35239224a302628",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 57
+ },
+ {
   "id": "src_72c102773353",
   "sha256": "72c102773353814a8f2db2fefb00f702c97b1cb96b7fecb4a2b9a0cefc15f1ef",
   "kind": "notes",
   "course_id": "EEX02",
   "label": "EEX02 notes",
   "pages": 33
+ },
+ {
+  "id": "src_74031a44ce7b",
+  "sha256": "74031a44ce7b5af5dfb112af6bb1758708a53e40b47a28096e6055ef7506da04",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 47
+ },
+ {
+  "id": "src_743836ce9c54",
+  "sha256": "743836ce9c548793c5725e1462fdd8f246ef1d7f3e03c8fc078f8886ce495009",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 45
+ },
+ {
+  "id": "src_754fb7aca013",
+  "sha256": "754fb7aca0135d0c84d676539a6be8b8417a7fa14764e5d5a7fa283b3224eacc",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 26
  },
  {
   "id": "src_75ac63191a0c",
@@ -928,6 +1280,14 @@
   "pages": 3
  },
  {
+  "id": "src_7f626fe6eab1",
+  "sha256": "7f626fe6eab1605d56b4c4642c4a0c16b5c7881794f800bb6b30c60f1b9420f5",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 35
+ },
+ {
   "id": "src_7ff209f4046c",
   "sha256": "7ff209f4046c4e9cf96a3218a6b8920c29477e98a96e4fd14abc2919d38a657a",
   "kind": "exam_paper",
@@ -966,6 +1326,30 @@
   "course_id": "PHX01",
   "label": "PHX01 notes",
   "pages": 14
+ },
+ {
+  "id": "src_82acbf6a8961",
+  "sha256": "82acbf6a8961051d4064c0016412af8bbc5d5bfa1e6d0740e463608d31ceec0f",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 38
+ },
+ {
+  "id": "src_82ce74d5daaf",
+  "sha256": "82ce74d5daafd345fbd41a6c56bc56f94b483f44753f7a049c7ddb33a0866675",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 37
+ },
+ {
+  "id": "src_82f6e19c602e",
+  "sha256": "82f6e19c602edb8f0423e3e60626e508a885cda02810c55fdf18ac53c4b6b05b",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 40
  },
  {
   "id": "src_831852be9200",
@@ -1016,6 +1400,14 @@
   "pages": 2
  },
  {
+  "id": "src_8a5b6e125c4f",
+  "sha256": "8a5b6e125c4fe24d6e57ca3a71ebb9ebdcc739d4a5297dc4d410164db75ca64c",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 41
+ },
+ {
   "id": "src_8bff2281c840",
   "sha256": "8bff2281c84036eea5505d1379d04f2a26759dc4d23428088b10b247a50c97f2",
   "kind": "exam_paper",
@@ -1024,12 +1416,28 @@
   "pages": 2
  },
  {
+  "id": "src_8c06ae92e895",
+  "sha256": "8c06ae92e8952c2029d7c08459f99c60481e0918efebcbf68a5b82a69cd3eb2b",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 30
+ },
+ {
   "id": "src_8d76528b7b37",
   "sha256": "8d76528b7b377e085eedcd641463490f6faa015da3f35c98749f79607941562d",
   "kind": "exam_paper",
   "course_id": "HSX01",
   "label": "HSX01 MSE",
   "pages": 4
+ },
+ {
+  "id": "src_8e6969aaefac",
+  "sha256": "8e6969aaefac0ceb69b993d70ef32b6ee3df7e3fd4cee7f4e7a7bb4d97811410",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 2
  },
  {
   "id": "src_8e7a9142d125",
@@ -1048,6 +1456,14 @@
   "pages": 0
  },
  {
+  "id": "src_8f9b936122f9",
+  "sha256": "8f9b936122f9b9fea8c9dc886f9e243d1a3c47aaaf63ac5d162721ee86711b61",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 19
+ },
+ {
   "id": "src_91816f95eb6b",
   "sha256": "91816f95eb6be2db49a0df96a5cb75b823c55424a72b789f56d29c3e9ad96966",
   "kind": "exam_paper",
@@ -1064,6 +1480,14 @@
   "pages": 11
  },
  {
+  "id": "src_9358e72126e2",
+  "sha256": "9358e72126e2747dd41ec2c85fb79f7813c188b990f5b23fff5ceb506f32cf41",
+  "kind": "notes",
+  "course_id": "HSX01",
+  "label": "HSX01 notes",
+  "pages": 12
+ },
+ {
   "id": "src_94d3308b2365",
   "sha256": "94d3308b236512504aa3cdafa40538c3cdfdb4a386d794a2f7cfc800cd8232a0",
   "kind": "notes",
@@ -1078,6 +1502,22 @@
   "course_id": "MEX04",
   "label": "MEX04 Quiz",
   "pages": 6
+ },
+ {
+  "id": "src_96bc95c71d7c",
+  "sha256": "96bc95c71d7c336941e523508ee1573d74b95fdc2b9cf9444d5e52d8c9e94ebe",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 54
+ },
+ {
+  "id": "src_96e3704b245f",
+  "sha256": "96e3704b245f55b4896b3630676707c54f3146a3acaed5be360a3bfb1f7d55e5",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 85
  },
  {
   "id": "src_9706fc40dd0f",
@@ -1168,6 +1608,14 @@
   "pages": 33
  },
  {
+  "id": "src_9d620c2d841a",
+  "sha256": "9d620c2d841acbe92300687cfd86fe15eb2b578d3516544b804a75f4ec86cac0",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 26
+ },
+ {
   "id": "src_9ec101e6f5a2",
   "sha256": "9ec101e6f5a2ad6827a53d3f75b7b1e52d1d91ec88ef9c75ca24a24175759a2b",
   "kind": "exam_paper",
@@ -1182,6 +1630,14 @@
   "course_id": "CSX02",
   "label": "CSX02 MSE",
   "pages": 1
+ },
+ {
+  "id": "src_a02b23ca6203",
+  "sha256": "a02b23ca62036ecc4f5a6a5b6b66bf98f33675140dfe039f0960f307041e7c65",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 18
  },
  {
   "id": "src_a12a2586115c",
@@ -1224,6 +1680,22 @@
   "pages": 30
  },
  {
+  "id": "src_a56ee3e13e50",
+  "sha256": "a56ee3e13e5001e549d969c52c8b34f39f95a2033dbc08ea3a189806ac318a1f",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 29
+ },
+ {
+  "id": "src_a5b64e7076f3",
+  "sha256": "a5b64e7076f30de9dde42b5b9aef9d492671ab961509b707dbac846713211967",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 27
+ },
+ {
   "id": "src_a5c18e15cfec",
   "sha256": "a5c18e15cfec023d6e88cd9a39faeebfdd3d218c9e26dfc3ea77cd3bb1b3c123",
   "kind": "tutorial",
@@ -1238,6 +1710,14 @@
   "course_id": "MEX04",
   "label": "MEX04 notes",
   "pages": 49
+ },
+ {
+  "id": "src_a8cb64003365",
+  "sha256": "a8cb640033652507088601545ee91992a69c860bb7d8cdc40f47a830a127f6c8",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 33
  },
  {
   "id": "src_aa7906defc92",
@@ -1256,6 +1736,30 @@
   "pages": 6
  },
  {
+  "id": "src_abf34c8e8ac1",
+  "sha256": "abf34c8e8ac11026a4d4cc09a035e30aca308cb90a5d783df69453af46dbf792",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 27
+ },
+ {
+  "id": "src_ac9ae0be0487",
+  "sha256": "ac9ae0be048746fcc9d4d926f69a2c36fd0ffe70f0b1d19fc5e707b62889b402",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 28
+ },
+ {
+  "id": "src_add36bd76ad4",
+  "sha256": "add36bd76ad43148877769096e9111b52c2729f78f43a206ebc1d02cdb311633",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 45
+ },
+ {
   "id": "src_af85dd1dc9aa",
   "sha256": "af85dd1dc9aa8cae9b23f62310bf15409f4cb335063483a590ace5fe9b1c631e",
   "kind": "exam_paper",
@@ -1270,6 +1774,14 @@
   "course_id": "MEX04",
   "label": "MEX04 notes",
   "pages": 16
+ },
+ {
+  "id": "src_b1b626ccf0fe",
+  "sha256": "b1b626ccf0fe79134c3105637198f48a25054399d5f15f85ac7ad31caa602703",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 10
  },
  {
   "id": "src_b1f4670c3fcc",
@@ -1288,6 +1800,14 @@
   "pages": 6
  },
  {
+  "id": "src_b30ea87ac7ca",
+  "sha256": "b30ea87ac7ca8302901bb12e64fc3cc2d7cbce38684b6ee982c8c13af635574f",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 20
+ },
+ {
   "id": "src_b4689d63b482",
   "sha256": "b4689d63b4821ea1f42e13e9752e4f5074003bf00439ae0f64f3dcbf73f90dab",
   "kind": "exam_paper",
@@ -1304,12 +1824,36 @@
   "pages": 27
  },
  {
+  "id": "src_b5a94a99c3f7",
+  "sha256": "b5a94a99c3f72310c8a08f56a5fe19d3d8d49a58825d13aaa6530b62520cb6c3",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 99
+ },
+ {
+  "id": "src_b655b4fd9b25",
+  "sha256": "b655b4fd9b25f6bbc8d0e67564f0d0ec7231af614327ede952a43d218c05d698",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 28
+ },
+ {
   "id": "src_b66c004358c9",
   "sha256": "b66c004358c934b5f9005f65cd5f1693ff923e729181c07c6e5bab0ffff0999c",
   "kind": "exam_paper",
   "course_id": "HSX01",
   "label": "HSX01 Other",
   "pages": 10
+ },
+ {
+  "id": "src_b699717b785b",
+  "sha256": "b699717b785bf4d7260a8edf843df6c6e57b9cc8fda868c5a4e4918e33ef0cbc",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 80
  },
  {
   "id": "src_b7b3b186b712",
@@ -1334,6 +1878,22 @@
   "course_id": "MEX04",
   "label": "MEX04 MSE 2026",
   "pages": 2
+ },
+ {
+  "id": "src_bb3b211c5a26",
+  "sha256": "bb3b211c5a26152f7e7598763258d90920448c0adb5bdefd97ff2c123123ea11",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 59
+ },
+ {
+  "id": "src_bd16a436a032",
+  "sha256": "bd16a436a03278a9c958030f8d791749b5403e88b9b50d6be8a87f11a306780a",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 27
  },
  {
   "id": "src_bd922207cc2c",
@@ -1366,6 +1926,14 @@
   "course_id": "MEX04",
   "label": "MEX04 Tutorial 2026",
   "pages": 10
+ },
+ {
+  "id": "src_c1c964f19081",
+  "sha256": "c1c964f190813b66d5e2a30724fbca239d9bf4b22b902d7e20b8c2978f0702d4",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 19
  },
  {
   "id": "src_c31e316221dc",
@@ -1424,12 +1992,36 @@
   "pages": 21
  },
  {
+  "id": "src_c5b5fb9dc6f1",
+  "sha256": "c5b5fb9dc6f11629e736e57c46a2eb16f25b87ab7c2e77368a888ebade3d1e9e",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 47
+ },
+ {
   "id": "src_c682f0dcb4dc",
   "sha256": "c682f0dcb4dcf548b009f6a51a667cc8d325c5252c4a137d67b57fe7ae63894f",
   "kind": "exam_paper",
   "course_id": "CSX24",
   "label": "CSX24 ESE 2017",
   "pages": 2
+ },
+ {
+  "id": "src_c6f1b1385217",
+  "sha256": "c6f1b138521777277bc8f5071de9adb1acade41338312836365f3310d19dd548",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 52
+ },
+ {
+  "id": "src_c95a083ff955",
+  "sha256": "c95a083ff9558f225eacb832464287695ef048280473d0106dbea6f3ce30913f",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 40
  },
  {
   "id": "src_caf286e1a0a3",
@@ -1512,6 +2104,14 @@
   "pages": 8
  },
  {
+  "id": "src_d0f5fe150716",
+  "sha256": "d0f5fe1507160039421b3de44e06bed207de70d7b64aa0fa4fba2a6478c21343",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 37
+ },
+ {
   "id": "src_d21d57a1cd7c",
   "sha256": "d21d57a1cd7cf4cb183249fe21e48c1568709206421a535a5af3f0000d19ab42",
   "kind": "exam_paper",
@@ -1544,12 +2144,28 @@
   "pages": 10
  },
  {
+  "id": "src_d4a53762962c",
+  "sha256": "d4a53762962ce2aefae76a0cd9a9fb3a68372f1262faf04eb9e37a9b06fdf210",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 26
+ },
+ {
   "id": "src_d5568e628f1a",
   "sha256": "d5568e628f1a18d9b2610628d9781eb48d364205ce37166ee6213cb55afe350c",
   "kind": "exam_paper",
   "course_id": "MEX04",
   "label": "MEX04 ESE 2026",
   "pages": 2
+ },
+ {
+  "id": "src_d692cc8af541",
+  "sha256": "d692cc8af5415807f2271c33adc79f0467a09a5ef32cd857aa9b6e1c671434c4",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 35
  },
  {
   "id": "src_d6a8620d1909",
@@ -1600,6 +2216,38 @@
   "pages": 13
  },
  {
+  "id": "src_dca8e2be29ae",
+  "sha256": "dca8e2be29aeb5314e5e32c3a40a6ed878054225d402d8685722c1ce00d7eafb",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 28
+ },
+ {
+  "id": "src_de7718b7b746",
+  "sha256": "de7718b7b746f281b07b38cf01c07e2fef962bdfd0ffe2ebb93b5423808a1e17",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 29
+ },
+ {
+  "id": "src_de86ad59c6d8",
+  "sha256": "de86ad59c6d8f34ed6e248825b38d896d3a875c3db30091af3bf8f04c214e9c3",
+  "kind": "notes",
+  "course_id": "HSX05",
+  "label": "HSX05 notes",
+  "pages": 8
+ },
+ {
+  "id": "src_dee8beb328ff",
+  "sha256": "dee8beb328ffbfeb859154d4b9ae80d09473ae51f02eb3d65b5e16df1d83ced7",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 6
+ },
+ {
   "id": "src_dee9fc34d9dc",
   "sha256": "dee9fc34d9dc91cae555af82c96f730ce9a6b2da272064381603097601a81f3d",
   "kind": "assignment",
@@ -1608,12 +2256,28 @@
   "pages": 6
  },
  {
+  "id": "src_df99f71d1007",
+  "sha256": "df99f71d100710efda602ef5ce1972999103d1efb98ce019429ca49cb4c452e3",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 52
+ },
+ {
   "id": "src_e018cba190d6",
   "sha256": "e018cba190d6deb0d178ea8dc83933222feb68cda97a37bb30744227aec90969",
   "kind": "notes",
   "course_id": "CEX01",
   "label": "CEX01 notes",
   "pages": 66
+ },
+ {
+  "id": "src_e0ec5471c175",
+  "sha256": "e0ec5471c175e784947a82d9c40579931da87b480d936d4825c467134cfbb34e",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 45
  },
  {
   "id": "src_e2023912a812",
@@ -1646,6 +2310,14 @@
   "course_id": "CEX01",
   "label": "CEX01 notes",
   "pages": 81
+ },
+ {
+  "id": "src_e31fe0dda9c4",
+  "sha256": "e31fe0dda9c47ee5c492b118faf72b300381035343ee58f948c05d93e3ea34dc",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 2
  },
  {
   "id": "src_e36f4dd1df9b",
@@ -1688,6 +2360,22 @@
   "pages": 25
  },
  {
+  "id": "src_e61c36be6dac",
+  "sha256": "e61c36be6dac76f794d29dbaf489e931dee6c9231e4375879a50f88a31ad2705",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 93
+ },
+ {
+  "id": "src_e66cf719810f",
+  "sha256": "e66cf719810fa21e6496d606366e2f37fe0aeaea270d2a8a3119fd5b2becb81d",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 32
+ },
+ {
   "id": "src_e6a978430e27",
   "sha256": "e6a978430e27449b0968fd02a98e75709b418b332534f15b2cd7e3442ad0e6a4",
   "kind": "tutorial",
@@ -1696,12 +2384,28 @@
   "pages": 3
  },
  {
+  "id": "src_e73722b82180",
+  "sha256": "e73722b821804991dc6e146fbdb4a8767c8a0a1090325a773a62d0d1c0f2bfab",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 48
+ },
+ {
   "id": "src_e8bb333478b8",
   "sha256": "e8bb333478b81bce2bab3fc2706b5f35a2442c270bb30b40b55e9ef6d128db34",
   "kind": "exam_paper",
   "course_id": "MEX03",
   "label": "MEX03 Quiz",
   "pages": 19
+ },
+ {
+  "id": "src_e8c796510a5e",
+  "sha256": "e8c796510a5ed4c75304570570fa05d2928bd48c32e5b780d901c1df67789dd9",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 15
  },
  {
   "id": "src_e8dd3c2c5422",
@@ -1718,6 +2422,38 @@
   "course_id": "MAX02",
   "label": "MAX02 notes",
   "pages": 3
+ },
+ {
+  "id": "src_eb872217acff",
+  "sha256": "eb872217acff9a8b0aefa5d0552a422cc14a9523e8be665bb3c79cbaea95d2a0",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 20
+ },
+ {
+  "id": "src_ecb919f817e2",
+  "sha256": "ecb919f817e2493cedcc15ac2aefca0ed5924b329dd8057fb52f96161eeee679",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 26
+ },
+ {
+  "id": "src_ecd56406a5b9",
+  "sha256": "ecd56406a5b96d1719159607816560e21c22099fa6b4d1e88d5f9f761b0e62b0",
+  "kind": "notes",
+  "course_id": "HSX01",
+  "label": "HSX01 notes",
+  "pages": 13
+ },
+ {
+  "id": "src_ece97bc17f84",
+  "sha256": "ece97bc17f8428d2bf5234ad45185ccbb603fc0a46d89d42fdd5317eda119ef5",
+  "kind": "notes",
+  "course_id": "CSX03",
+  "label": "CSX03 notes",
+  "pages": 19
  },
  {
   "id": "src_ed5fe83de00d",
@@ -1742,6 +2478,14 @@
   "course_id": "PHX01",
   "label": "PHX01 notes",
   "pages": 0
+ },
+ {
+  "id": "src_efe291da55e4",
+  "sha256": "efe291da55e432b46ec9bbfc4fe107bb45815e6c2c14f59c6dac2d32951611af",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 87
  },
  {
   "id": "src_f039a780d5fd",
@@ -1776,6 +2520,14 @@
   "pages": 29
  },
  {
+  "id": "src_f565d16a0e2a",
+  "sha256": "f565d16a0e2a4f8bdaf6d3e1d4d0fa88e3910b2958db438c7ed798f24582122c",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 36
+ },
+ {
   "id": "src_f87f0964bcca",
   "sha256": "f87f0964bccaab11e824471875a05961b0c0c3b6d8f0373232f3f42b87de3804",
   "kind": "notes",
@@ -1790,5 +2542,21 @@
   "course_id": "MAX02",
   "label": "MAX02 notes",
   "pages": 64
+ },
+ {
+  "id": "src_fb1728d26ca5",
+  "sha256": "fb1728d26ca59202686c72fe233eb31637b4eb150be3fd9e5afbfb6112b20100",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 47
+ },
+ {
+  "id": "src_fc506c96b8ca",
+  "sha256": "fc506c96b8caad06b658375e411d0eeb0570f3bc6e06b2c8b4c0cdb86ea88790",
+  "kind": "notes",
+  "course_id": "CSX02",
+  "label": "CSX02 notes",
+  "pages": 93
  }
 ]

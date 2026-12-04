@@ -1,0 +1,89 @@
+{
+ "course": {
+  "id": "me_x_wikipedia_glossary_r2_c2",
+  "name": "Wikipedia glossary R2 (C2 - Mechanics and strength of materials)",
+  "item": "wikipedia:glossary_r2_c2"
+ },
+ "resources": [
+  {
+   "id": "me_r_4bf5782e15c6",
+   "title": "Buckling",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Buckling",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_4bf5782e15c6",
+   "covers": [
+    {
+     "skill": "fem_euler_bernoulli_beam_element",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_a387c9d27091",
+   "title": "Euler–Bernoulli beam theory",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_a387c9d27091",
+   "covers": [
+    {
+     "skill": "fem_euler_bernoulli_beam_element",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_dc8fee676efb",
+   "title": "Friction",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Friction",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_dc8fee676efb",
+   "covers": [
+    {
+     "skill": "particle_newton_second_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_f4f3730bc967",
+   "title": "Lagrangian mechanics",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Lagrangian_mechanics",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_f4f3730bc967",
+   "covers": [
+    {
+     "skill": "particle_newton_second_law",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

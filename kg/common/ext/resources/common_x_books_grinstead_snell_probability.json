@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "common_x_books_grinstead_snell_probability",
+  "name": "Introduction to Probability (Grinstead & Snell), GNU FDL edition",
+  "item": "books:grinstead-snell-probability"
+ },
+ "resources": [
+  {
+   "id": "common_r_763eab989498",
+   "title": "Introduction to Probability (Grinstead & Snell), GNU FDL edition",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://chance.dartmouth.edu/teaching_aids/books_articles/probability_book/book.html",
+   "licence": "GFDL",
+   "nc": false,
+   "attribution": "Charles M. Grinstead and J. Laurie Snell, Introduction to Probability (2nd rev. ed.), American Mathematical Society. GNU Free Documentation License.",
+   "from_source": "xsrc_763eab989498",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

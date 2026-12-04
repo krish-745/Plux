@@ -1,16 +1,15 @@
-"""The levers as endpoints (T056), on the prototype's own engine (experiments/prototype_1_3), not on app/planner.
+"""Adobe lever previews for the admin lab, using the live engine's planning rules.
 
 POST /api/engine2/{sid}/levers/{kind}   {value, ...}  -> the change card and the plan diff, or 409 + blocked shape
 GET  /api/engine2/{sid}/plan-or-blocked               -> the student's current plan, or "no plan yet" with a first step
 
-Every lever is tried on a throwaway copy of the student (the same copy the admin twins use), so the real student's
-plan and clock never move. The same snapshot and the same edit give the same answer (the engine is deterministic).
-No model is involved. The blocked body is 04h section 2: {"error": "blocked", "detail": {blocked_by, rule_text,
-nearest}}. A lever that needs data the prototype does not hold yet answers 503 with the same blocked shape.
+Levers solve against the current snapshot. Only a skill-score edit needs a throwaway copy to replay evidence.
+No model is involved. A lever that needs unpublished data or hits the solver budget answers 503.
 """
 
 from __future__ import annotations
 
+from math import isfinite
 from typing import Any
 
 from fastapi import APIRouter, HTTPException
@@ -19,6 +18,7 @@ from pydantic import BaseModel
 
 from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3.orchestrator import PlanInvalid
+from experiments.prototype_1_3.outcomes import blocked_answer, planning_answer
 from prototype.api import admin
 from prototype.api.engine import World, world
 
@@ -42,6 +42,11 @@ class LeverBody(BaseModel):
     goal: str | None = None  # accepted and ignored: a prototype student always has a goal
 
 
+def refusal_response(body: dict) -> JSONResponse:
+    rule = body["detail"]["blocked_by"]
+    return JSONResponse(status_code=503 if rule in ("solver_unknown", "missing_source") else 409, content=body)
+
+
 def blocked_answer(blocked_by: str, rule_text: str, nearest: str | None) -> dict[str, Any]:
     return {"error": "blocked", "detail": {"blocked_by": blocked_by, "rule_text": rule_text, "nearest": nearest}}
 
@@ -52,11 +57,8 @@ def _blocked(body: dict[str, Any]) -> JSONResponse:
 
 def planning_blocked(error: macro.RulesInfeasible | macro.PlanningTimeout) -> JSONResponse:
     if isinstance(error, macro.PlanningTimeout):
-        body = blocked_answer("planning_timeout", "The planner ran out of time. Try again.", None)
-        return JSONResponse(status_code=503, content=body)
-    return _blocked(blocked_answer(
-        ", ".join(error.rules) or "academic_rules", "The academic rules conflict for this request.", None,
-    ))
+        return JSONResponse(status_code=503, content=blocked_answer("planning_timeout", "The planner ran out of time. Try again.", None))
+    return refusal_response(planning_answer(error))
 
 
 def _known(sid: str) -> World:
@@ -70,6 +72,66 @@ def _need(kind: str, **fields: Any) -> None:
     missing = [k for k, v in fields.items() if v is None]
     if missing:
         raise HTTPException(422, f"{kind} needs {', '.join(missing)}")
+
+
+def study_hours(w: World, sid: str, body: LeverBody) -> tuple[float, float, float]:
+    _need("study_time", value=body.value)
+    try:
+        scale = float(body.value)
+    except (TypeError, ValueError):
+        scale = float("nan")
+    before = w.profile(sid).weekly_hours_available
+    return scale, before, round(before * scale, 2)
+
+
+def goal_id(w: World, body: LeverBody) -> str:
+    _need("goal", value=body.value)
+    if body.value == []:
+        raise HTTPException(422, "goal needs a goal id")
+    gid = body.value[0] if isinstance(body.value, list) else str(body.value)
+    if gid not in w.buddy.kg.goals:
+        raise HTTPException(422, f"unknown goal {gid}")
+    return gid
+
+
+def placement(w: World, body: LeverBody) -> tuple[str, int]:
+    _need("offering", course=body.course, value=body.value)
+    try:
+        term = float(body.value)
+        if not term.is_integer():
+            raise ValueError
+    except (TypeError, ValueError):
+        raise HTTPException(422, "offering needs a whole semester number") from None
+    if body.course not in w.buddy.kg.courses:
+        raise HTTPException(422, f"unknown course {body.course}")
+    return body.course, int(term)
+
+
+def assessment(w: World, body: LeverBody) -> tuple[str, float, int]:
+    _need("skill_score", skill=body.skill, value=body.value)
+    if body.skill not in w.buddy.kg.micro:
+        raise HTTPException(422, f"unknown skill {body.skill}")
+    try:
+        score = float(body.value)
+    except (TypeError, ValueError):
+        score = float("nan")
+    if not 0 <= score <= 1:
+        raise HTTPException(422, "skill_score needs a score between 0 and 1")
+    return body.skill, score, STRONG_EVIDENCE if "stronger" in body.source else 1
+
+
+def exam_date(body: LeverBody) -> float | None:
+    if "value" not in body.model_fields_set:
+        raise HTTPException(422, "exam_date needs a day or null to clear it")
+    if body.value is None:
+        return None
+    try:
+        day = float(body.value)
+        if isfinite(day) and day >= 0:
+            return day
+    except (TypeError, ValueError):
+        pass
+    raise HTTPException(422, "exam_date needs a nonnegative day or null to clear it")
 
 
 # --- reading a plan -------------------------------------------------------------------------------------------
@@ -119,11 +181,11 @@ def diff_text(d: dict[str, Any]) -> str:
     return "; ".join(parts) if parts else "nothing else changed"
 
 
-# --- the edits, each on a copy ------------------------------------------------------------------------------------
+# --- lever previews ----------------------------------------------------------------------------------------------
 
 
 def _apply(w: World, cid: str, kind: str, b: LeverBody) -> str:
-    """Make the edit on the copy and return the words for it. Raises PlanInvalid or HTTPException."""
+    """Apply a legacy Adobe lever to a throwaway student copy."""
     if kind == "study_time":
         _need(kind, value=b.value)
         scale = float(b.value)
@@ -177,6 +239,29 @@ class _Unplaceable(Exception):
         self.course, self.sem, self.now, self.mus = course, sem, now, mus
 
 
+def _preview(w: World, sid: str, kind: str, b: LeverBody) -> tuple[str, dict]:
+    if kind == "study_time":
+        scale, before, after = study_hours(w, sid, b)
+        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)", w.preview_hours(w.profile(sid), after)
+    if kind == "goal":
+        gid = goal_id(w, b)
+        old = w.profile(sid).goal_id
+        return f"goal changed from {old} to {gid}", w.buddy.preview_goal(sid, gid)
+    if kind == "offering":
+        course, sem = placement(w, b)
+        return f"{course} placed in semester {sem}", w.buddy.preview_placement(sid, [macro.Request(course, sem)])
+    skill, score, n = assessment(w, b)
+    cid = admin._copy(w, sid, "lv")
+    try:
+        w._at(cid)
+        with w.store.write_batch():
+            w.buddy.record_assessment(cid, skill, score, n)
+        words = f"score {score:g} for skill {skill}" + (f", {n} answers" if n > 1 else "")
+        return words, {"plan": w.latest(cid)[1]}
+    finally:
+        admin._drop(w, cid)
+
+
 @router.post("/{sid}/levers/{kind}")
 def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
     if kind not in KINDS:
@@ -204,6 +289,8 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
             changes = diff_plans(base, after)
             return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
                     "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
+        except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+            return planning_blocked(error)
         finally:
             admin._drop(w, cid)
 

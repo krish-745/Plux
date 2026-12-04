@@ -12,12 +12,14 @@ declared complete (`outside_catalogue == []`). A goal nobody has reviewed is "un
 
 from __future__ import annotations
 
+from experiments.prototype_1_3.academic_rules import Registration
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
 from experiments.prototype_1_3.schemas import StudentProfile
 
 
 def coverage(
-    goal: Goal, kg: KnowledgeGraph, profile: StudentProfile, semesters: dict, excluded: dict[str, str]
+    goal: Goal, kg: KnowledgeGraph, profile: StudentProfile, semesters: dict, excluded: dict[str, str],
+    *, registration: Registration | None = None,
 ) -> dict:
     planned = {c for cs in semesters.values() for c in cs}
     done = set(profile.completed_courses)
@@ -45,9 +47,10 @@ def coverage(
         if not topics and code not in goal.courses:
             continue
         limit = {"course": code, "reason": excluded[code], "topics": topics}
-        if excluded[code].startswith("CGPA_BELOW_MIN"):
-            limit["needs_cgpa"] = course.min_cgpa
-            limit["cgpa"] = profile.cgpa
+        if excluded[code].startswith(("CGPA_BELOW_MIN", "CGPA_UNKNOWN")):
+            minor = registration.minor_minimum(course) if registration and " per " in excluded[code] else None
+            limit["needs_cgpa"] = minor[0] if minor else course.min_cgpa
+            limit["cgpa"] = profile.cgpa if profile.cgpa_known else None
         limits.append(limit)
 
     covered_any = bool(via_course or self_paced or courses["planned"] or courses["completed"])
@@ -93,7 +96,9 @@ def statement(cov: dict) -> str:
     missing += [f"the course {c}" for c in cov["courses"]["not_in_catalogue"]]
 
     level = cov["level"]
-    if level == "none":
+    if level == "none" and any(lim["reason"].startswith("CGPA_UNKNOWN") for lim in cov["limits"]):
+        out = [f"Coverage of {cov['goal']}: none. This plan has no route for this goal yet."]
+    elif level == "none":
         out = [
             f"Coverage of {cov['goal']}: none. The catalogue has nothing for this goal yet, "
             "so there is no route to give."
@@ -112,13 +117,18 @@ def statement(cov: dict) -> str:
         out = [f"Coverage of {cov['goal']}: full. The catalogue has everything this goal lists: {' and '.join(have)}."]
     for lim in cov["limits"]:
         topics = ", ".join(lim["topics"]) or "this goal"
-        if "needs_cgpa" in lim:
+        if "needs_cgpa" in lim and lim["cgpa"] is None:
+            why = f"needs a CGPA of at least {lim['needs_cgpa']} (your CGPA is unknown)"
+        elif "needs_cgpa" in lim:
             why = f"needs a CGPA of {lim['needs_cgpa']} (yours is {lim['cgpa']})"
         elif lim["reason"] == "REJECTED_BY_STUDENT":
             why = "you turned it down"
         else:
             why = f"cannot be planned for you ({lim['reason']})"
-        tail = "so those topics are planned as self-paced study" if lim["topics"] else "so it is left out"
+        self_paced = bool(lim["topics"])
+        if lim["reason"].startswith("CGPA_UNKNOWN"):
+            self_paced = self_paced and all(topic in t["self_paced"] for topic in lim["topics"])
+        tail = "so those topics are planned as self-paced study" if self_paced else "so it is left out"
         out.append(f"{lim['course']} would cover {topics} but {why}, {tail}.")
     if cov["milestones_not_scheduled"]:
         out.append(

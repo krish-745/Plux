@@ -2,11 +2,14 @@
 
     PYTHONPATH=. python -m evals.retrieval_port.check_gold evals/retrieval_port/gold_v2.jsonl [more files]
     PYTHONPATH=. python -m evals.retrieval_port.check_gold --off evals/retrieval_port/offtopic_v2.jsonl
+    PYTHONPATH=. python -m evals.retrieval_port.check_gold --external-only
 
 Reads the database at DATABASE_URL (the compose db, localhost:5433). Prints one line per problem, `file:line: what`,
 and exits 1 if any row fails; a WARN line does not fail. On-topic rows:
 - shape: id, graph (one of retrieve.GRAPHS), query, skills, and notes and/or resources (lists of ids); optional pages,
   tags, review ("draft" or "checked"), written_by, reviewed_by (a checked row needs one);
+- external cases name a source_id and pages (empty for unpaginated material); the opt-in port must return a matching
+  source, page and skill in the top five;
 - every id is in kg_nodes, of the right kind, in a graph the row's graph can see (retrieve.visible);
 - pages are pages of one of the row's notes; WARN when no listed note or resource covers a listed skill;
 - no real course code (kg/build.py REAL_CODE), no email address, no private term (team.yaml names, .anonymity-local);
@@ -24,8 +27,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+GOLD_EXTERNAL = Path(__file__).resolve().with_name("gold_external.jsonl")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-ON_KEYS = {"id", "graph", "query", "skills", "notes", "resources", "pages", "tags", "review", "written_by",
+ON_KEYS = {"id", "graph", "query", "skills", "notes", "resources", "source_id", "pages", "tags", "review", "written_by",
            "reviewed_by"}
 OFF_KEYS = {"id", "graph", "query", "why", "tags", "review", "written_by", "reviewed_by"}
 
@@ -84,7 +88,7 @@ def _db():
     return db
 
 
-def check(files: list[Path], off: list[Path]) -> tuple[list[str], list[str]]:
+def check(files: list[Path], off: list[Path], *, external_only: bool = False) -> tuple[list[str], list[str]]:
     """(errors, warnings) for these files, each line `file:line: what`."""
     from prototype.api import retrieve
 
@@ -101,6 +105,8 @@ def check(files: list[Path], off: list[Path]) -> tuple[list[str], list[str]]:
             err = lambda m: errors.append(f"{at}: {m}")  # noqa: E731
             if row is None:
                 err(why)
+                continue
+            if external_only and "source_id" not in row:
                 continue
             extra = set(row) - (ON_KEYS if on else OFF_KEYS)
             if extra:
@@ -146,9 +152,23 @@ def check(files: list[Path], off: list[Path]) -> tuple[list[str], list[str]]:
                 lists[k] = v
             if not lists.get("skills"):
                 err("'skills' must name at least one skill")
-            if not (lists.get("notes") or lists.get("resources")):
-                err("give 'notes' or 'resources': the items that answer the query")
+            source_id = row.get("source_id")
+            if source_id is not None and (not isinstance(source_id, str) or not re.fullmatch(r"xsrc_[a-z0-9_]+", source_id)):
+                err("'source_id' must be an external source id")
+                continue
+            if not (lists.get("notes") or lists.get("resources") or source_id):
+                err("give 'notes', 'resources', or 'source_id': the items that answer the query")
             if graph is None:
+                continue
+            if source_id:
+                from prototype.api import retrieval_port
+
+                if "pages" not in lists or any(p < 1 for p in lists["pages"]):
+                    err("external source needs 'pages', empty for an unpaginated source")
+                    continue
+                matches = retrieval_port.external_passages([graph], query, k=5)
+                if not any(external_hit(p, source_id, lists["pages"], lists.get("skills", [])) for p in matches):
+                    err(f"external retrieval missed the expected source, page and skill ({source_id})")
                 continue
             vis = list(retrieve.visible(graph))
             want = {**{i: "skill" for i in lists.get("skills", [])}, **{i: "note" for i in lists.get("notes", [])},
@@ -179,18 +199,29 @@ def check(files: list[Path], off: list[Path]) -> tuple[list[str], list[str]]:
     return errors, warns
 
 
+def external_hit(passage, source_id, pages, skills):
+    found_pages = passage.get("pages", [])
+    return (passage.get("source_id") == source_id
+            and (bool(set(found_pages) & set(pages)) if pages else not found_pages)
+            and bool(set(passage.get("skill_ids", [])) & set(skills)))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*", type=Path, help="on-topic gold files (jsonl)")
     ap.add_argument("--off", action="append", default=[], type=Path, help="off-topic files (jsonl), repeatable")
+    ap.add_argument("--external-only", action="store_true",
+                    help="check only external source/page cases (defaults to gold_external.jsonl)")
     args = ap.parse_args(argv)
     paths = [p.resolve() for p in args.files]
+    if args.external_only and not paths:
+        paths = [GOLD_EXTERNAL]
     offs = [p.resolve() for p in args.off]
     missing = [str(p) for p in paths + offs if not p.exists()]
     if missing or not (paths or offs):
         print("no such file: " + ", ".join(missing) if missing else "give at least one file", file=sys.stderr)
         return 2
-    errors, warns = check(paths, offs)
+    errors, warns = check(paths, offs, external_only=args.external_only)
     for line in errors + warns:
         print(line)
     print(f"{len(errors)} problems, {len(warns)} warnings", file=sys.stderr)

@@ -6,7 +6,7 @@ import pytest
 
 from experiments.prototype_1_3 import kt_engine as kt
 from experiments.prototype_1_3 import settings
-from experiments.prototype_1_3.schemas import Calibration
+from experiments.prototype_1_3.schemas import AssessmentProof, Calibration
 
 
 @pytest.fixture(autouse=True)
@@ -19,7 +19,9 @@ def _restore():
 def _feed(results):
     s = kt.init_skill("t", Calibration())
     for k, y in enumerate(results):
-        s = kt.update_skill(s, y, 1.2, f"q{k}", float(k + 1), Calibration())
+        item = f"q{k}"
+        proof = AssessmentProof(question_id=item, trust="person-checked", eligible=True, strong=True, unseen=True)
+        s = kt.update_skill(s, y, 1.2, item, float(k + 1), Calibration(), proof=proof)
     return s
 
 

@@ -166,6 +166,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 result = tools.error("not_found", tool=name, offered=offered)
             else:
                 result = tools.run(name, args, tc)
+            if name == "attach_figure" and "figure" in result:
+                # Internal figure metadata is sent to the client only via the local show event.
+                result = {"attached": True}
             results.append(result)
             out.calls.append({"name": name, "args": args, "result": result})
             cid = step.get("id") or f"call_{len(out.calls)}"

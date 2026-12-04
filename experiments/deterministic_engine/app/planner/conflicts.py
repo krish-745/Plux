@@ -13,11 +13,11 @@ from sqlalchemy.orm import Session
 
 from app.domain import ConflictItem, Infeasibility, PlanContent, PlanRequest, Repair
 from app.graph.store import GraphStore
-from app.planner.model import Group, all_groups
+from app.planner.model import Group
 from app.planner.problem import Problem, build_problem
 from app.planner.solve import Unsolved, is_feasible, solve
 
-KIND_ORDER = {"core": 0, "prereq": 1, "rule": 2, "hours_cap": 3, "milestone": 4, "keep": 5}
+KIND_ORDER = {"core": 0, "prereq": 1, "rule": 2, "hours_cap": 3, "milestone": 4, "keep": 5, "calendar": 6}
 
 
 def quickxplain(groups: list[Group], consistent: Callable[[list[Group]], bool]) -> list[Group]:
@@ -113,7 +113,7 @@ def explain(session: Session, graph: GraphStore, req: PlanRequest, p: Problem, u
             return None
         return build_problem(session, graph, req.model_copy(update={"horizon_terms": req.horizon_terms + 1}))
 
-    repairs = repairs_for(p, conflict, all_groups(p), widen)
+    repairs = repairs_for(p, conflict, unsolved.groups, widen)
     items = [_conflict_item(g) for g in conflict]
     return Infeasibility(student_id=p.student_id, goal_ids=sorted(req.goal_ids), status="INFEASIBLE",
                          conflict=items, repairs=repairs, summary=summarise(items, repairs))

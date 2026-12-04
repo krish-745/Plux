@@ -6592,6 +6592,174 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_025999b58db6",
+   "title": "description",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/book-store/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_025999b58db6",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03b07be272ad",
+   "title": "description",
+   "role": "practice",
+   "ord": 215,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/lens-person/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_03b07be272ad",
+   "covers": [
+    {
+     "skill": "immutability_purity",
+     "w": 0.4
+    },
+    {
+     "skill": "abstract_classes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dfa600a13b8",
+   "title": "instructions",
+   "role": "practice",
+   "ord": 310,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/prism/instructions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9dfa600a13b8",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b206cf223181",
+   "title": "description",
+   "role": "practice",
+   "ord": 233,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/markdown/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b206cf223181",
+   "covers": [
+    {
+     "skill": "text_processing_tools",
+     "w": 0.3
+    },
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9c5c1c5fc41",
+   "title": "description",
+   "role": "practice",
+   "ord": 356,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/resistor-color/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b9c5c1c5fc41",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbb01d54e892",
+   "title": "description",
+   "role": "practice",
+   "ord": 369,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/robot-name/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bbb01d54e892",
+   "covers": [
+    {
+     "skill": "file_manipulation_scripts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed73c7cbfd96",
+   "title": "description",
+   "role": "practice",
+   "ord": 170,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/hangman/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ed73c7cbfd96",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    },
+    {
+     "skill": "higher_order_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f14fb62c9cec",
+   "title": "description",
+   "role": "practice",
+   "ord": 213,
+   "url": "https://github.com/exercism/problem-specifications/blob/7b49ec415e9169cce4aa0206d2b51ce66d98b9aa/exercises/ledger/description.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f14fb62c9cec",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.6
+    },
+    {
+     "skill": "oop_file_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

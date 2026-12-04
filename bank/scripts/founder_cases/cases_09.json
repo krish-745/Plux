@@ -1,0 +1,112 @@
+[
+  {
+    "id": "case_01",
+    "title": "Retention before acquisition",
+    "situation": "A study-planning app has 1,200 trial signups per month, but only 18% return in week two. Paid search costs $24 per signup; the team has $18,000 left and six weeks before its next funding review.",
+    "question": "What should the founder prioritize over the next six weeks?",
+    "options": {
+      "add_referrals": "Offer existing users a referral reward and compare the signup cost of referred users with that of users acquired through search.",
+      "improve_first_week": "Hold search spend flat and test whether onboarding changes and reminders increase week-two return.",
+      "increase_search": "Double the paid-search budget for six weeks and track cost per signup and the number of returning users in the new cohorts."
+    },
+    "expert": {
+      "decision": "improve_first_week",
+      "reasons": [
+        "At 18% week-two return, buying more signups would scale a weak retention funnel.",
+        "The $24 signup cost and $18,000 reserve make a measured six-week product experiment less cash intensive than doubling acquisition."
+      ]
+    },
+    "outcome": "After six weeks, a 400-user test raised week-two return from 18% to 29%; the team held search spend flat and projected 132 additional returning users per monthly signup cohort.",
+    "skill_ids": [
+      "fnd_problem_statements"
+    ]
+  },
+  {
+    "id": "case_02",
+    "title": "Narrowing the customer segment",
+    "situation": "A scheduling tool has 12 clinic pilots and 12 agency pilots. Eight clinics use it weekly and six pay on time. Three agencies use it weekly and none have converted. The two-person team can support only one segment for the next month.",
+    "question": "Which segment should the team focus on for the next month?",
+    "options": {
+      "focus_clinics": "Focus on clinic onboarding and sales for a month, pause agency work, and track how many additional clinics start paying.",
+      "pursue_agencies": "Give agencies a month of sales support and build their most requested project-management integration.",
+      "serve_both": "Split engineering and sales time between both segments and compare weekly use and paid conversions at the end of the month."
+    },
+    "expert": {
+      "decision": "focus_clinics",
+      "reasons": [
+        "Eight of twelve clinic pilots use the product weekly, compared with three of twelve agency pilots.",
+        "Six clinic pilots already pay on time, while no agency pilot has converted, giving the small team stronger evidence of near-term willingness to pay."
+      ]
+    },
+    "outcome": "In four weeks, the team converted 5 more clinics to paid plans and lifted weekly clinic usage to 10 of 12; agency work remained paused.",
+    "skill_ids": [
+      "fnd_market_segmentation"
+    ]
+  },
+  {
+    "id": "case_03",
+    "title": "Choosing pilot scope",
+    "situation": "A campus meal-preorder service has 90 interested students, one kitchen partner, and a six-week pilot window. The kitchen can reliably fulfill 40 orders a day; adding two pickup points would require $7,500 and another operations lead.",
+    "question": "What pilot scope should the founders commit to?",
+    "options": {
+      "campus_wide": "Invite students across campus and put orders beyond the 40-per-day limit on a rolling waitlist.",
+      "two_pickup_points": "Open two pickup points for six weeks and split the kitchen's 40 daily slots between them to compare demand by location.",
+      "one_pickup_point": "Run the six-week pilot at one pickup point with a 40-order daily cap, and track repeat orders and pickup times."
+    },
+    "expert": {
+      "decision": "one_pickup_point",
+      "reasons": [
+        "The partner's demonstrated limit is 40 daily orders, so a cap makes fulfillment measurable and manageable.",
+        "Avoiding the $7,500 expansion and second hire preserves the six-week window for testing repeat demand."
+      ]
+    },
+    "outcome": "The six-week pilot fulfilled 1,080 orders with 96% on-time pickup; 31 of 90 students ordered at least three times, and the team deferred the second pickup point.",
+    "skill_ids": [
+      "fnd_scoping_an_mvp"
+    ]
+  },
+  {
+    "id": "case_04",
+    "title": "Channel economics",
+    "situation": "A home-repair booking marketplace spent $9,000 on social ads for 300 completed jobs, averaging $30 per job. Trade referrals produced 120 jobs for $1,800 in thank-you credits, but require 12 hours a week of partner support; gross margin is $42 per job.",
+    "question": "How should the founder allocate the next $6,000 of growth effort?",
+    "options": {
+      "expand_referrals": "Use the $6,000 for referral tracking and partner support, then recruit more trades and monitor acquisition cost per completed job.",
+      "scale_social": "Commit the full $6,000 to social ads, tune targeting weekly, and track spend per completed job.",
+      "split_spend": "Allocate $3,000 to each channel and compare costs across the resulting jobs."
+    },
+    "expert": {
+      "decision": "expand_referrals",
+      "reasons": [
+        "Trade referrals cost $15 per completed job ($1,800 divided by 120), half the social channel's $30.",
+        "At a $42 gross margin, referrals leave $27 per job before support, compared with $12 for social ads; the support burden can be tracked during expansion."
+      ]
+    },
+    "outcome": "Over eight weeks, referral volume grew to 240 completed jobs at $16 per job including credits and added support. After referral costs, the jobs contributed $6,240 toward fixed costs.",
+    "skill_ids": [
+      "fnd_unit_economics_cac"
+    ]
+  },
+  {
+    "id": "case_05",
+    "title": "Packaging a paid trial",
+    "situation": "A reporting tool has 14 design partners; 9 use it weekly, but only 2 have paid after three months. Buyers say security review and setup consume about 10 staff hours. The founders need a commercial signal before spending $20,000 on enterprise features.",
+    "question": "What offer should the founders test next?",
+    "options": {
+      "annual_contract": "Offer design partners a discounted annual plan and ask for a signed order before scheduling security review or guided setup.",
+      "free_extension": "Give all 14 design partners three more months of free access and track whether teams finish setup and return weekly.",
+      "paid_setup_trial": "Sell a six-week, $1,200 trial with guided setup and a defined reporting outcome."
+    },
+    "expert": {
+      "decision": "paid_setup_trial",
+      "reasons": [
+        "Two current partners paying while nine use the product weekly shows usage has not yet translated into broad willingness to pay.",
+        "Including guided setup addresses the reported 10-hour implementation burden and makes the $1,200 offer a test of payment for a concrete outcome."
+      ]
+    },
+    "outcome": "Five partners accepted the six-week trial; four completed setup within three weeks, and three renewed at $600 per month, giving the team $6,000 in trial fees plus $1,800 in monthly recurring revenue.",
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ]
+  }
+]

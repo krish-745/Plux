@@ -399,6 +399,29 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_64c3f5243f82",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/troubleshooting.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_64c3f5243f82",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.2
+    },
+    {
+     "skill": "x_python_for_ml_numpy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

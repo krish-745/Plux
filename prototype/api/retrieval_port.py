@@ -46,6 +46,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from kb import figures
+
 from prototype.api import degraded
 
 log = logging.getLogger(__name__)
@@ -281,30 +283,65 @@ def _shape(rows: list[dict], budget_tokens: int | None = None) -> list[dict]:
     """kb rows -> passages: a note's page text (or its whole text), a link's name and summary, within the budget."""
     from prototype.api import rag
 
-    summaries = _summaries([r["id"] for r in rows if r["kind"] != "note"])
+    summaries = _summaries([r["id"] for r in rows if r["kind"] not in {"note", "ext_chunk", "figure"}])
     budget = budget_tokens or rag.passage_budget_tokens()
     out, used = [], 0
     for r in rows:
-        if r["kind"] == "note":
+        if r["kind"] == "figure":
+            if figures.enabled() and figures.reviewed_internal(r):
+                out.append({**{field: r[field] for field in figures.PUBLIC_FIELDS},
+                            "text": "", "note_id": None, "pages": [r["page"]], "rank": 1.0, "sources": []})
+            continue
+        if r["kind"] == "ext_chunk":
+            body = r["text"]
+        elif r["kind"] == "note":
             body = _part_text(r["id"], r.get("pages") or []) or r.get("text") or ""
         else:
             body = ". ".join(x for x in (r.get("name"), summaries.get(r["id"])) if x)
         cost = rag._tokens(body)
         if out and used + cost > budget:
             break
-        out.append({"id": r["id"], "text": body if cost <= budget else body[: budget * 4], "note_id": r["id"],
-                    "graph": r["graph"], "pages": [int(p) for p in (r.get("pages") or [])], "rank": float(r["rank"]),
-                    "sources": r.get("sources") or []})
+        text = body if cost <= budget else body[: budget * 4]
+        if r["kind"] == "ext_chunk":
+            out.append({**r, "text": text, "note_id": None})
+        else:
+            out.append({"id": r["id"], "text": text, "note_id": r["id"],
+                        "graph": r["graph"], "pages": [int(p) for p in (r.get("pages") or [])], "rank": float(r["rank"]),
+                        "sources": r.get("sources") or []})
         used += cost
     return out
 
 
+def figure_passages(student: Any, *, skill_id: str | None = None, passage_id: str | None = None) -> list[dict]:
+    """Opt-in attachment path. Figures stay out of text grounding and reranking."""
+    from kb import retrieve as kb_retrieve
+    from prototype.api import retrieve
+
+    if not figures.enabled():
+        return []
+    rows = kb_retrieve.figure_passages(retrieve.graphs_for(student), skill_id=skill_id, passage_id=passage_id)
+    return _shape(rows)
+
+
+def external_passages(graphs: list[str], text: str, k: int = 5, budget_tokens: int | None = None) -> list[dict]:
+    """Opt-in passage.v1 retrieval. Keep external text out of the Plux answer and reranking paths."""
+    from kb import retrieve
+
+    strict = os.environ.get("EXTERNAL_PASSAGE_APPROVED_ONLY", "").strip().lower() in {"1", "true"}
+    rows = retrieve.passages(graphs, text, k=k, qv=False, external_only=True, approved_only=strict)
+    return _shape(rows, budget_tokens)
+
+
 def passages(student: Any, text: str, k: int = 5, budget_tokens: int | None = None,
              qvec: list[float] | tuple[str, str] | bool | None = None, prefer: list[str] | None = None, *,
-             off_record: bool = False) -> list[dict]:
+             off_record: bool = False, include_external: bool = False) -> list[dict]:
     from prototype.api import rag, retrieve
 
     graphs = retrieve.graphs_for(student)
+    if include_external:
+        external = external_passages(graphs, text, k, budget_tokens)
+        if external:
+            return external
     if os.environ.get("RETRIEVAL", "kb").strip().lower() != "rag":
         try:
             qv = False if qvec is False else kb_qv(qvec)  # another model's vector: ground() embeds itself
