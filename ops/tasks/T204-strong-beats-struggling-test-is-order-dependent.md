@@ -35,3 +35,5 @@ updated: 2026-12-03
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+
+**Note 2026-12-05 (tech-pm orchestrator):** Option chosen by tech-pm: compare mean belief at day 14 (engine bar untouched, D017). Test changed on `wbs/2.21-t204-belief-o` (239d90c6), with the reset line from `wbs/2.21-t204-d1-twins`. Alone-twice and full-file-twice runs wait for the green-line run to finish (one heavy job at a time).

@@ -34,3 +34,5 @@ updated: 2026-12-04
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+
+**Note 2026-12-05 (tech-pm orchestrator):** Feed regenerated at base `7622ecb5` on `wbs/2.17-feed-refresh-o` (97ed0a26; needs the repo `.venv`, fastapi 0.163; the system python's 0.103 fails).
