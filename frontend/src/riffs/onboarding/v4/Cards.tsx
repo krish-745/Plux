@@ -6,14 +6,14 @@
  * `.pill.accent`; picks are `.pill.small`, `.picked` when on; quiet is `.pill.ghost`), and ui-sdk's segmented
  * control, checkbox and meter styled in ui.css. In-page things are flat: the card is stock with a hairline.
  */
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack } from '@ui-sdk/react/progress'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { t } from './copy'
-import { GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type SubjectResult } from './script'
+import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type SubjectResult } from './script'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
 
@@ -249,7 +249,64 @@ export function Results({ rows }: { rows: SubjectResult[] }) {
   )
 }
 
-const HOURS = [3, 5, 8, 12, 20]
+/**
+ * Hours a week: one pill row like One sitting, with any whole hour from 1 to 30. The five labels sit where the old
+ * segments did; drag the bubble (it settles on each hour, and onto a label within 0.75 h of it), or tap anywhere to
+ * jump there. Arrow keys step an hour, Page keys a label. No default: the student sets it.
+ */
+const PAD = 14
+function Hours({ value, onChange }: { value: number | null; onChange: (h: number) => void }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [drag, setDrag] = useState(false)
+  const at = (e: PointerEvent) => {
+    const r = track.current!.getBoundingClientRect()
+    return snapHour(fracHour((e.clientX - r.left - PAD) / (r.width - PAD * 2)))
+  }
+  const down = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    setDrag(true)
+    onChange(at(e))
+  }
+  const move = (e: PointerEvent<HTMLDivElement>) => drag && onChange(at(e))
+  const up = () => setDrag(false)
+  const key = (e: KeyboardEvent) => {
+    const h = value ?? 8
+    const next = { ArrowRight: h + 1, ArrowUp: h + 1, ArrowLeft: h - 1, ArrowDown: h - 1, Home: HOURS_MIN, End: HOURS_MAX,
+      PageUp: HOUR_LABELS.find((l) => l > h) ?? HOURS_MAX, PageDown: [...HOUR_LABELS].reverse().find((l) => l < h) ?? HOURS_MIN }[e.key]
+    if (next == null) return
+    e.preventDefault()
+    onChange(value == null ? h : Math.min(HOURS_MAX, Math.max(HOURS_MIN, next)))
+  }
+  const pos = (h: number) => `calc(${PAD}px + (100% - ${PAD * 2}px) * ${hourFrac(h)})`
+  return (
+    <div
+      ref={track}
+      className="v2-hours"
+      data-drag={drag || undefined}
+      role="slider"
+      tabIndex={0}
+      aria-label={t('timeHours')}
+      aria-valuemin={HOURS_MIN}
+      aria-valuemax={HOURS_MAX}
+      aria-valuenow={value ?? undefined}
+      aria-valuetext={value == null ? 'Not set' : `${value} hours a week`}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onKeyDown={key}
+    >
+      {Array.from({ length: HOURS_MAX - HOURS_MIN + 1 }, (_, k) => k + HOURS_MIN).map((h) => (
+        <i key={h} className={cx('v2-hours-tick', (HOUR_LABELS as readonly number[]).includes(h) && 'label')} style={{ left: pos(h) }} aria-hidden="true" />
+      ))}
+      {HOUR_LABELS.map((h) => (
+        <span key={h} className="v2-hours-label" style={{ left: pos(h) }} data-on={value === h || undefined} data-near={(value != null && value !== h && Math.abs(hourFrac(value) - hourFrac(h)) < 0.14) || undefined} aria-hidden="true">{h} h</span>
+      ))}
+      {value != null && <span className="v2-hours-bubble" style={{ left: pos(value) }} aria-hidden="true">{value} h</span>}
+    </div>
+  )
+}
+
 const SITTING = [15, 25, 45, 60]
 export function Time({ onDone }: { onDone: (hours: number, session: number, learnBy: string[]) => void }) {
   const [h, setH] = useState<number | null>(null)
@@ -258,7 +315,7 @@ export function Time({ onDone }: { onDone: (hours: number, session: number, lear
   return (
     <Card label="Your week">
       <span className="v2-card-label">{t('timeHours')}</span>
-      <Seg label={t('timeHours')} items={HOURS} value={h} onChange={setH} show={(n) => `${n} h`} />
+      <Hours value={h} onChange={setH} />
       <span className="v2-card-label">{t('timeSession')}</span>
       <Seg label={t('timeSession')} items={SITTING} value={s} onChange={setS} show={(n) => `${n} min`} />
       <span className="v2-card-label">{t('timeLearn')}</span>

@@ -206,6 +206,10 @@ export interface Answer { item: Item; pick: string; dontKnow: boolean; sure: boo
 export const isRight = (a: Answer) => !a.dontKnow && a.pick === a.item.right
 
 /** The contract's per-answer line: what happened, then on. */
+/** How long the last answer's feedback stays: long enough to read, longer for longer text (1.8 s to 6 s). Reduced
+    motion doesn't shorten it: it's reading time, not animation. */
+export const feedbackHoldMs = (text: string) => Math.min(6000, Math.max(1800, 1200 + text.length * 45))
+
 export const answerLine = (a: Answer) => (isRight(a) ? 'Right.' : a.dontKnow ? 'Noted. Your plan will cover it.' : `Not this time. The answer: ${a.item.right}.`)
 
 export interface SubjectResult { subject: string; right: number; asked: number; level: 'strong' | 'mixed' | 'needs_work' }
@@ -300,3 +304,35 @@ export async function describe(p: Profile): Promise<PassText> {
 }
 
 export const initials = (name: string) => (name.trim()[0] ?? '?').toUpperCase()
+
+/* ── hours a week: any whole hour 1 to 30, on a pill whose labels sit evenly like a segmented control ── */
+export const HOUR_LABELS = [3, 5, 8, 12, 20] as const
+export const HOURS_MIN = 1
+export const HOURS_MAX = 30
+/** The scale's joints: 1 at the left end, each label at the centre of its fifth, 30 at the right end. */
+const JOINTS: [number, number][] = [[HOURS_MIN, 0], ...HOUR_LABELS.map((h, k) => [h, (k + 0.5) / HOUR_LABELS.length] as [number, number]), [HOURS_MAX, 1]]
+/** Where an hour sits along the pill, 0 to 1. */
+export function hourFrac(h: number) {
+  const v = Math.min(HOURS_MAX, Math.max(HOURS_MIN, h))
+  for (let i = 1; i < JOINTS.length; i++) {
+    const [h0, f0] = JOINTS[i - 1]!
+    const [h1, f1] = JOINTS[i]!
+    if (v <= h1) return f0 + ((v - h0) / (h1 - h0)) * (f1 - f0)
+  }
+  return 1
+}
+/** The hour at a point along the pill, unrounded. */
+export function fracHour(f: number) {
+  const v = Math.min(1, Math.max(0, f))
+  for (let i = 1; i < JOINTS.length; i++) {
+    const [h0, f0] = JOINTS[i - 1]!
+    const [h1, f1] = JOINTS[i]!
+    if (v <= f1) return h0 + ((v - f0) / (f1 - f0)) * (h1 - h0)
+  }
+  return HOURS_MAX
+}
+/** Magnetic: within 0.75 h of a label it lands on the label; otherwise on the nearest whole hour. */
+export function snapHour(raw: number) {
+  const near = HOUR_LABELS.find((l) => Math.abs(raw - l) <= 0.75)
+  return near ?? Math.min(HOURS_MAX, Math.max(HOURS_MIN, Math.round(raw)))
+}

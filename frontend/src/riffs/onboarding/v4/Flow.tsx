@@ -19,7 +19,12 @@ import '@/base/look'
 import '@/mvp/mvp.css'
 import './flow.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { toast } from '@/base/glass'
+import { GlassToaster } from '@/base/glass/glass-toast'
+import { GLASS_OPTICS } from '@/base/glass/GlassPills'
 import Guide, { type GuideHandle } from '@/base/Guide'
+import { GATHER, gatherPage } from '@/base/glass/glass-gather'
 import Sky from '@/base/Sky'
 import { useDials } from '@/base/dials'
 import { DONT } from '@/mvp/onboard'
@@ -37,7 +42,7 @@ import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review,
 import { t } from './copy'
 import type { CardFace } from './badge'
 import {
-  EMPTY, GOALS, NOT_SURE, TEACHABLE, TESTOUT_N, answerLine, describe, gapOf, goal, isRight, parseCgpa, parseName,
+  EMPTY, GOALS, NOT_SURE, TEACHABLE, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
   parseProgramme, pastCores, planGoalOf, programme, rapidDone, rapidQueue, summary, termLabel, testoutProof,
   testoutQueue, type Answer, type Item, type Profile
 } from './script'
@@ -46,7 +51,11 @@ type Stage = 'splash' | 'talk' | 'diag' | 'load' | 'out'
 export type PluxAt = 'splash' | 'hero' | 'chat' | 'diag' | 'load'
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+const wait = sleep
+/** Thrown into a script run that an Edit has replaced, at its next await, so it stops where it stands. */
+const ABORT = Symbol('rewound')
+type Logged = { v: unknown; said?: string }
 /** Plux "types" for about as long as reading the line takes, clamped so it never drags. */
 const typingFor = (s: string) => (reduced() ? 80 : Math.min(1100, Math.max(420, s.length * 16)))
 
@@ -69,6 +78,9 @@ export default function Flow() {
   const [at, setAt] = useState<PluxAt>('splash')
   const [rise, setRise] = useState<'pre' | 'up' | 'done'>('pre')
   const guide = useRef<GuideHandle>(null)
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  useEffect(() => setHost(document.body), [])
+  const [over, setOver] = useState(false)
   const skipped = useRef(false)
   /* Resolves when the splash field has drawn its first frames; Flow waits on it (900 ms at most) before the rise. */
   const drawn = useRef<{ done: boolean; wake?: () => void }>({ done: false })
@@ -91,8 +103,42 @@ export default function Flow() {
   const listen = useRef<((text: string) => boolean) | null>(null)
   const answerQ = useRef<((pick: string, sure: boolean) => void) | null>(null)
   const loaded = useRef<(() => void) | null>(null)
+  const continueQ = useRef<(() => void) | null>(null)
   const ids = useRef(0)
   const id = () => `m${++ids.current}`
+
+  /* Edit: every answer is logged in order. Editing one starts a new run that replays the answers before it at once
+     (no cards, no typing), then asks that step again. The old run stops at its next await (ABORT). */
+  const runRef = useRef(0)
+  const log = useRef<Logged[]>([])
+  const replay = useRef<Logged[]>([])
+  const pendingEdit = useRef<string | null>(null)
+  const msgsNow = useRef<Msg[]>([])
+  msgsNow.current = msgs
+  const quick = () => replay.current.length > 0
+  const alive = (r: number) => {
+    if (r !== runRef.current) throw ABORT
+  }
+  /** A logged answer: the next replayed one, recorded again; or null when the step is live. */
+  const replayed = () => {
+    const e = replay.current.shift()
+    if (!e) return null
+    const k = log.current.length
+    log.current.push(e)
+    if (e.said) me(e.said, k)
+    return e
+  }
+  const record = (v: unknown, said?: string) => {
+    const k = log.current.length
+    log.current.push({ v, said })
+    if (said) me(said, k)
+  }
+  /** After a rewind, the edited words answer the re-asked step if they fit it; otherwise its card waits as usual. */
+  const tryEdit = () => {
+    const text = pendingEdit.current
+    pendingEdit.current = null
+    if (text) listen.current?.(text)
+  }
 
   /* The app's own look, exactly as /mvp#welcome sets it: the same dials (Chalkboard palette, the sky, motion curves,
      Plux's hover wake), the ascii look, the welcome screen. Nothing riff-local. */
@@ -104,28 +150,40 @@ export default function Flow() {
 
   /* ── the conversation's verbs ─────────────────────────────────────────── */
 
-  const me = (text: string) => setMsgs((m) => [...m, { id: id(), from: 'me', text, at: Date.now() }])
+  const me = (text: string, step?: number) => setMsgs((m) => [...m, { id: id(), from: 'me', text, at: Date.now(), step }])
 
   /** Plux does something with an answer (saves it to the pass, looks a programme up): a tool call that runs, then lands
       with its result. The student can open it to see what was sent and what came back. */
   const use = useCallback(async (name: string, args: Record<string, unknown>, result: unknown, ms = 650) => {
+    const r = runRef.current
     const key = id()
+    if (quick()) return setMsgs((m) => [...m, { id: key, from: 'plux', tool: { name, args, result }, at: Date.now() }])
     setMsgs((m) => [...m, { id: key, from: 'plux', tool: { name, args }, at: Date.now() }])
     await wait(reduced() ? 0 : ms)
+    alive(r)
     setMsgs((m) => m.map((x) => (x.id === key && x.tool ? { ...x, tool: { ...x.tool, result } } : x)))
     await wait(reduced() ? 0 : 120)
+    alive(r)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const say = useCallback(async (text: string) => {
+    const r = runRef.current
+    if (quick()) return setMsgs((m) => [...m, { id: id(), from: 'plux', text, at: Date.now() }])
     setTyping(true)
     await wait(typingFor(text))
+    alive(r)
     setTyping(false)
     setMsgs((m) => [...m, { id: id(), from: 'plux', text, at: Date.now() }])
     await wait(reduced() ? 0 : 160)
+    alive(r)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   /** Puts a card in the chat and waits for it. Answered, the card leaves and the answer stays as the student's words. */
   function ask<T>(draw: (done: (v: T, said?: string) => void) => ReactNode, typed?: (text: string) => T | undefined, placeholder = t('typeHint')): Promise<T> {
+    const again = replayed()
+    if (again) return Promise.resolve(again.v as T)
     return new Promise((resolve) => {
       const key = id()
       let open = true
@@ -135,7 +193,7 @@ export default function Flow() {
         cards.current.delete(key)
         listen.current = null
         setMsgs((m) => m.filter((x) => x.id !== key))
-        if (said) me(said)
+        record(v, said)
         setComposer((c) => ({ ...c, off: true, suggestions: undefined }))
         resolve(v)
       }
@@ -150,37 +208,46 @@ export default function Flow() {
           }
         : null
       setComposer({ placeholder, off: !typed })
+      tryEdit()
     })
   }
 
   /** A free answer in the composer, with optional chips under it. */
   function hear<T>(placeholder: string, parse: (text: string) => T | undefined, suggestions?: string[]): Promise<T> {
+    const again = replayed()
+    if (again) return Promise.resolve(again.v as T)
     return new Promise((resolve) => {
       listen.current = (text) => {
         const v = parse(text)
         if (v === undefined) return false
         listen.current = null
-        me(text)
+        record(v, text)
         setComposer((c) => ({ ...c, off: true, suggestions: undefined }))
         resolve(v)
         return true
       }
       setComposer({ placeholder, suggestions, off: false })
+      tryEdit()
     })
   }
 
   /** The pass changes in front of them, and Plux notices. */
   function stamp(patch: Partial<CardFace>, mood: 'right' | 'firstTry' | 'saved' = 'saved') {
     setFace((f) => ({ ...f, ...patch }))
-    guide.current?.feel(mood)
+    if (!quick()) guide.current?.feel(mood)
   }
   async function redescribe() {
+    const r = runRef.current
     const d = await describe(p.current)
+    alive(r)
     setFace((f) => ({ ...f, intro: d.intro || f.intro, tags: d.tags }))
   }
 
   /** A run of questions on the left, Plux large beside them. Returns the answers. */
   async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean): Promise<Answer[]> {
+    const again = replayed()
+    if (again) return again.v as Answer[]
+    const r = runRef.current
     const answers: Answer[] = []
     setAt('diag')
     setStage('diag')
@@ -189,28 +256,50 @@ export default function Flow() {
     for (let n = 0; n < queue.length; n++) {
       const item = queue[n]!
       setDiag({ q: item, where: label(n, item), say: line })
-      const [pick, sure] = await new Promise<[string, boolean]>((r) => (answerQ.current = (a, b) => r([a, b])))
+      const [pick, sure] = await new Promise<[string, boolean]>((res) => (answerQ.current = (a, b) => res([a, b])))
+      alive(r)
       const a: Answer = { item, pick, dontKnow: pick === DONT, sure }
       answers.push(a)
       line = answerLine(a)
       guide.current?.feel(isRight(a) ? (sure ? 'firstTry' : 'right') : a.dontKnow ? 'saved' : 'notYet')
       if (stop?.(answers)) break
     }
-    setDiag({ q: queue[Math.min(answers.length, queue.length) - 1]!, where: '', say: line })
-    await wait(reduced() ? 0 : 900)
+    /* The last answer's feedback stays long enough to read (reduced motion doesn't shorten reading), or until Continue. */
+    setDiag({ q: queue[Math.min(answers.length, queue.length) - 1]!, where: '', say: line, end: true })
+    await Promise.race([sleep(feedbackHoldMs(line)), new Promise<void>((res) => (continueQ.current = res))])
+    continueQ.current = null
+    alive(r)
     setDiag(null)
     setStage('talk')
     setAt('chat')
     guide.current?.settle(null)
     await wait(reduced() ? 0 : 520)
+    alive(r)
+    log.current.push({ v: answers })
     return answers
   }
 
   /* ── the script ───────────────────────────────────────────────────────── */
 
-  async function conversation() {
-    /* who: the hero ask. The first answer moves the conversation left and drops the pass in. */
-    const name = await new Promise<string>((resolve) => {
+  async function conversation(run = runRef.current) {
+    /* Waits inside the script stop a replaced run too, and are instant while replaying. */
+    const wait = async (ms: number) => {
+      await sleep(quick() ? 0 : ms)
+      alive(run)
+    }
+    /* who: the hero ask. The first answer moves the conversation left and drops the pass in. After an Edit back to the
+       name, it's asked in the chat instead (the hero is gone). */
+    const hello = { id: id(), from: 'plux' as const, text: t('hello'), at: Date.now() }
+    const again = replay.current.shift()
+    let name: string
+    if (again) {
+      name = again.v as string
+      log.current.push(again)
+      setMsgs([hello, { id: id(), from: 'me', text: name, at: Date.now(), step: 0 }])
+    } else if (run > 0) {
+      setMsgs([hello])
+      name = await hear(t('helloHint'), (text) => parseName(text) || undefined)
+    } else name = await new Promise<string>((resolve) => {
       listen.current = (text) => {
         const n = parseName(text)
         if (!n) {
@@ -218,13 +307,15 @@ export default function Flow() {
           return true
         }
         listen.current = null
+        log.current.push({ v: n, said: n })
+        setMsgs([hello, { id: id(), from: 'me', text: n, at: Date.now(), step: 0 }])
         resolve(n)
         return true
       }
       setComposer({ placeholder: t('helloHint'), off: false })
     })
+    alive(run)
     p.current.name = name
-    setMsgs([{ id: id(), from: 'plux', text: t('hello'), at: Date.now() }, { id: id(), from: 'me', text: name, at: Date.now() }])
     setComposer({ placeholder: t('typeHint'), off: true })
     setMode('split')
     setAt('chat')
@@ -362,6 +453,7 @@ export default function Flow() {
       <Time onDone={(h, s, by) => done([h, s, by], `${h} hours a week, ${s} minutes at a time`)} />
     ))
     Object.assign(p.current, { hours, session, learnBy })
+    if (!quick()) toast.success(t('weekSet', { hours, session }), { duration: 2500 })
     const days = daysFor(hours, session)
     stamp({ days: { kept: 0, target: days } })
     await redescribe()
@@ -402,6 +494,7 @@ export default function Flow() {
       t('loadToday')
     ])
     await new Promise<void>((r) => (loaded.current = r))
+    alive(run)
     guide.current?.settle(null)
     setStage('out')
     await wait(reduced() ? 0 : 900)
@@ -416,9 +509,39 @@ export default function Flow() {
     if (started.current) return
     started.current = true
     setStage('talk')
-    void conversation()
+    start(0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  function start(run: number) {
+    conversation(run).catch((e) => {
+      if (e !== ABORT) throw e
+    })
+  }
+
+  /** Edit on one of the student's answers: everything after it goes, the pass and profile go back, and it's asked again. */
+  function rewind(msgId: string, text: string) {
+    const k = msgsNow.current.find((m) => m.id === msgId)?.step
+    if (k == null) return
+    const keep = log.current.slice(0, k)
+    runRef.current += 1
+    replay.current = keep
+    log.current = []
+    pendingEdit.current = text
+    cards.current.clear()
+    listen.current = null
+    answerQ.current = null
+    continueQ.current = null
+    loaded.current = null
+    p.current = { ...EMPTY }
+    setMsgs([])
+    setTyping(false)
+    setDiag(null)
+    setFace({ term: termLabel() })
+    setComposer({ placeholder: t('typeHint'), off: true })
+    guide.current?.settle(null)
+    start(runRef.current)
+  }
 
   useEffect(() => {
     let live = true
@@ -450,9 +573,10 @@ export default function Flow() {
       guide.current?.feel('firstTry', 950)
       await wait(950)
       if (!live || skipped.current) return
-      /* The delight carries into the hero: the liquid glass toast's ripple runs out of Plux and the ground goes with
-         it (flow.css, .v2-splash[data-phase='out']). */
+      /* The delight carries into the hero: the design system's ripple (the one every toast runs) leans the page in to
+         Plux and runs out of it, and the splash fades under the crest (flow.css, .v2-splash[data-phase='out']). */
       setPhase('out')
+      strike()
       setAt('hero')
       await wait(520)
       if (!live || skipped.current) return
@@ -464,10 +588,28 @@ export default function Flow() {
     }
   }, [begin])
 
+  /** The strike: the splash has just cut to its flat ground (flow.css), so two frames on the kit's picture of the page
+      matches the page exactly; then the ripple runs. */
+  function strike() {
+    requestAnimationFrame(() => requestAnimationFrame(ripple))
+  }
+
+  /** The kit's ripple, out of Plux: it stays live while the page around it leans in and lets go. */
+  function ripple() {
+    const plux = document.querySelector<HTMLElement>('.v2-plux')
+    const box = plux?.getBoundingClientRect()
+    const at = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: innerWidth / 2, y: innerHeight * 0.44 }
+    /* Plux is left out of the picture and stands over the field while it runs, live and whole. */
+    if (!gatherPage(at, { span: Math.max(innerWidth, innerHeight), skip: (el) => el === plux })) return
+    setOver(true)
+    setTimeout(() => setOver(false), GATHER.in + GATHER.run + 60)
+  }
+
   const skip = useCallback(() => {
     if (skipped.current || started.current) return
     skipped.current = true
     setPhase('out')
+    strike()
     setRise('done')
     setAt('hero')
     begin()
@@ -477,7 +619,7 @@ export default function Flow() {
     setHeroNote(null)
     if (listen.current?.(text)) return
     me(text)
-    void say(t('typeTap'))
+    say(t('typeTap')).catch(() => {})
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [say])
 
@@ -494,9 +636,13 @@ export default function Flow() {
       </div>
       <div className="v2-frame" aria-hidden="true" />
       <Splash phase={phase} onSkip={skip} onReady={onDrawn} />
-      <div className="v2-plux" data-at={at} data-rise={rise === 'done' ? undefined : rise}>
-        <Guide ref={guide} size={200} tone="Paper" />
-      </div>
+      {/* Plux lives outside .v2 (a fixed box is its own stacking context) so it can stand over the ripple's field. */}
+      {host && createPortal(
+        <div className="v2-plux" data-at={at} data-stage={stage} data-over={over || undefined} data-rise={rise === 'done' ? undefined : rise}>
+          <Guide ref={guide} size={200} tone="Paper" />
+        </div>,
+        host
+      )}
       {stage !== 'splash' && (
         <Talk
           mode={mode}
@@ -508,10 +654,13 @@ export default function Flow() {
           renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
           aside={face.name ? <Pass face={face} /> : null}
           tail={loadSteps && <Loader steps={loadSteps} onDone={() => loaded.current?.()} />}
+          onEdit={stage === 'talk' && mode === 'split' && !diag && !loadSteps ? rewind : undefined}
         />
       )}
-      {diag && <Diagnostic view={diag} onAnswer={(pick, sure) => answerQ.current?.(pick, sure)} />}
+      {diag && <Diagnostic view={diag} onAnswer={(pick, sure) => answerQ.current?.(pick, sure)} onContinue={() => continueQ.current?.()} />}
       <div className="v2-sweep" aria-hidden="true" />
+      {/* The design system's glass toaster, top right here: the chat's composer holds the bottom. */}
+      <GlassToaster side="top" align="end" tint={0.5} optics={GLASS_OPTICS} labels={{ less: 'Show less', clear: 'Clear all' }} className="glass-toasts" />
     </div>
   )
 }
