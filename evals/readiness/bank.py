@@ -112,6 +112,7 @@ def project(root, manifest_path):
                 origin = f"generator-receipt:{generated[qid]}"
             questions[qid] = {
                 "tier": tier,
+                "item_source": q["source"],
                 "band": band_of(manifest["bands"].get(qid), crosswalk) or "unknown",
                 "eligible": qid in supply.items,
                 "source": origin,
