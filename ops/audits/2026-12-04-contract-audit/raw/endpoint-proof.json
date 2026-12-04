@@ -1,0 +1,2866 @@
+{
+ "student": "S028",
+ "total": 174,
+ "summary": {
+  "ok": 110,
+  "expected-4xx": 63,
+  "unexpected-4xx": 1
+ },
+ "operations": [
+  {
+   "method": "GET",
+   "path": "/api/admin/attention",
+   "called": "/api/admin/attention",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "flags",
+    "groups",
+    "line",
+    "not_this",
+    "rows",
+    "students",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 1438
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/checks",
+   "called": "/api/admin/checks",
+   "status": 200,
+   "response_top_level_keys": [
+    "at",
+    "can_run",
+    "empty",
+    "job",
+    "last_green_at",
+    "line",
+    "note",
+    "rows",
+    "students",
+    "tag",
+    "title",
+    "tolerance"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 17
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/checks/run",
+   "called": "/api/admin/checks/run",
+   "status": 200,
+   "response_top_level_keys": [
+    "started",
+    "state"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 5
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/cost",
+   "called": "/api/admin/cost",
+   "status": 200,
+   "response_top_level_keys": [
+    "by_call_type",
+    "by_route",
+    "by_session",
+    "by_student",
+    "calls",
+    "cap",
+    "context_sections",
+    "empty",
+    "line",
+    "no_student",
+    "projection",
+    "quality",
+    "requests",
+    "simulation_copies",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 28
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/course-changes",
+   "called": "/api/admin/course-changes",
+   "status": 200,
+   "response_top_level_keys": "<list len 0>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/course-changes/apply",
+   "called": "/api/admin/course-changes/apply",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "{'message': 'Nothing was changed.', 'errors': [{'op': None, 'message': 'Graph must be one of cs, me, common (goal graphs are edited offline).'}]}",
+   "ms": 54
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/course-changes/draft",
+   "called": "/api/admin/course-changes/draft",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'string_too_short', 'loc': ['body', 'syllabus'], 'msg': 'String should have at least 40 characters'}]",
+   "ms": 13
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/course-changes/examples",
+   "called": "/api/admin/course-changes/examples",
+   "status": 200,
+   "response_top_level_keys": [
+    "1-new-course",
+    "2-add-skill-and-prerequisite",
+    "3-change-course-data",
+    "4-add-material",
+    "5-a-refused-change",
+    "6-move-course-to-another-semester",
+    "7-new-course-reusing-skills"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 15
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/course-changes/export",
+   "called": "/api/admin/course-changes/export",
+   "status": 200,
+   "response_top_level_keys": [
+    "changes",
+    "format",
+    "note"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 46
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/course-changes/lab",
+   "called": "/api/admin/course-changes/lab",
+   "status": 200,
+   "response_top_level_keys": null,
+   "content_type": "text/html; charset=utf-8",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/course-changes/preview",
+   "called": "/api/admin/course-changes/preview",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "{'message': 'Nothing was changed.', 'errors': [{'op': None, 'message': 'Graph must be one of cs, me, common (goal graphs are edited offline).'}]}",
+   "ms": 35
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/course-changes/replay",
+   "called": "/api/admin/course-changes/replay",
+   "status": 200,
+   "response_top_level_keys": [
+    "already_present",
+    "failed",
+    "replayed"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 8
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/course-changes/unmapped/{topic_id}/review",
+   "called": "/api/admin/course-changes/unmapped/1/review",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "No unmapped topic '1'.",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/course-changes/{change_id}/revert",
+   "called": "/api/admin/course-changes/1/revert",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "No change 1.",
+   "ms": 27
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/coverage",
+   "called": "/api/admin/coverage",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "export",
+    "gaps",
+    "line",
+    "mechanical_software",
+    "rows",
+    "students",
+    "tag",
+    "title",
+    "topics"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 379
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/coverage.csv",
+   "called": "/api/admin/coverage.csv",
+   "status": 200,
+   "response_top_level_keys": null,
+   "content_type": "text/csv; charset=utf-8",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 649
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/digest/cohort",
+   "called": "/api/admin/digest/cohort",
+   "status": 200,
+   "response_top_level_keys": [
+    "allowed",
+    "facts",
+    "headline",
+    "label",
+    "line",
+    "next_step",
+    "points",
+    "prompt_version",
+    "source",
+    "students",
+    "tag",
+    "title",
+    "why",
+    "why_template"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 1454
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/digest/scenario/{scenario_id}",
+   "called": "/api/admin/digest/scenario/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown scenario",
+   "ms": 7
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/digest/student/{sid}",
+   "called": "/api/admin/digest/student/S028",
+   "status": 200,
+   "response_top_level_keys": [
+    "allowed",
+    "facts",
+    "headline",
+    "label",
+    "line",
+    "next_step",
+    "points",
+    "prompt_version",
+    "source",
+    "students",
+    "tag",
+    "title",
+    "why",
+    "why_template"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 46
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/edit/course/{code}",
+   "called": "/api/admin/edit/course/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "No course '1' in the catalogue.",
+   "ms": 13
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/edit/question/{qid}",
+   "called": "/api/admin/edit/question/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "No question '1' in the catalogue.",
+   "ms": 8
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/edit/score",
+   "called": "/api/admin/edit/score",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "S028 has no answer number 1.",
+   "ms": 9
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/edit/student/{sid}",
+   "called": "/api/admin/edit/student/S028",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "Nothing to change: send at least one of goal_id, weekly_hours_available, year, self_declared_skills.",
+   "ms": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/edits",
+   "called": "/api/admin/edits",
+   "status": 200,
+   "response_top_level_keys": [
+    "count",
+    "empty",
+    "line",
+    "pending",
+    "rows",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 15
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/engine2/shadow",
+   "called": "/api/admin/engine2/shadow",
+   "status": 200,
+   "response_top_level_keys": [
+    "agree_rate",
+    "false_proven_rate",
+    "rows"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 41
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/feed",
+   "called": "/api/admin/feed",
+   "status": 200,
+   "response_top_level_keys": [
+    "count",
+    "cursor",
+    "empty",
+    "items",
+    "line",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 22
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/feedback",
+   "called": "/api/admin/feedback",
+   "status": 200,
+   "response_top_level_keys": [
+    "rows",
+    "summary"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/flags",
+   "called": "/api/admin/flags",
+   "status": 200,
+   "response_top_level_keys": [
+    "flags",
+    "held"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/flags/{question_id}/clear",
+   "called": "/api/admin/flags/1/clear",
+   "status": 200,
+   "response_top_level_keys": [
+    "cleared_for",
+    "ok"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/journey/{sid}",
+   "called": "/api/admin/journey/S028",
+   "status": 200,
+   "response_top_level_keys": [
+    "behaviour",
+    "counts",
+    "day",
+    "empty",
+    "flags",
+    "goal",
+    "label",
+    "line",
+    "onboarding",
+    "onboarding_check",
+    "onboarding_meta",
+    "student",
+    "students",
+    "synthetic",
+    "tag",
+    "timeline",
+    "title",
+    "version"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 284
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/journey/{sid}/fast-forward",
+   "called": "/api/admin/journey/S028/fast-forward",
+   "status": 200,
+   "response_top_level_keys": [
+    "answered",
+    "change",
+    "copy_deleted",
+    "days",
+    "line",
+    "original_version",
+    "student",
+    "tag",
+    "version_from",
+    "version_to",
+    "week",
+    "why"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 29320
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/lab/assess",
+   "called": "/api/admin/lab/assess",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "hello has no assessed items in this week's plan: pick a topic from the week",
+   "ms": 1043
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/calls",
+   "called": "/api/admin/lab/calls",
+   "status": 200,
+   "response_top_level_keys": "<list len 0>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/course-topics",
+   "called": "/api/admin/lab/course-topics",
+   "status": 200,
+   "response_top_level_keys": [
+    "code",
+    "graph",
+    "topics"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/goals",
+   "called": "/api/admin/lab/goals",
+   "status": 200,
+   "response_top_level_keys": "<list len 9>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/last-call",
+   "called": "/api/admin/lab/last-call",
+   "status": 200,
+   "response_top_level_keys": [
+    "id"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/passages",
+   "called": "/api/admin/lab/passages",
+   "status": 200,
+   "response_top_level_keys": "<list len 1>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/plan",
+   "called": "/api/admin/lab/plan",
+   "status": 200,
+   "response_top_level_keys": [
+    "plan",
+    "versions"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/plan-diff",
+   "called": "/api/admin/lab/plan-diff",
+   "status": 200,
+   "response_top_level_keys": [
+    "a",
+    "b",
+    "goal_changed",
+    "semesters",
+    "week"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 10
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/students",
+   "called": "/api/admin/lab/students",
+   "status": 200,
+   "response_top_level_keys": "<list len 63>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lab/tools",
+   "called": "/api/admin/lab/tools",
+   "status": 200,
+   "response_top_level_keys": "<list len 0>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/live/{sid}",
+   "called": "/api/admin/live/S028",
+   "status": 200,
+   "response_top_level_keys": [
+    "batches",
+    "patterns",
+    "student"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 15
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lookup/courses",
+   "called": "/api/admin/lookup/courses",
+   "status": 200,
+   "response_top_level_keys": [
+    "count",
+    "rows"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 9
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lookup/question/{qid}",
+   "called": "/api/admin/lookup/question/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "No question with that id.",
+   "ms": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/lookup/questions",
+   "called": "/api/admin/lookup/questions",
+   "status": 200,
+   "response_top_level_keys": [
+    "count",
+    "rows"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 10
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/onboarding",
+   "called": "/api/admin/onboarding",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "funnel",
+    "line",
+    "questions",
+    "said_vs_tested",
+    "slowest",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 10
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/overview",
+   "called": "/api/admin/overview",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "kpis",
+    "last_day",
+    "line",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 17
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/patterns",
+   "called": "/api/admin/patterns",
+   "status": 200,
+   "response_top_level_keys": [
+    "cohort",
+    "empty",
+    "labels",
+    "line",
+    "rows",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 338
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/patterns/{sid}",
+   "called": "/api/admin/patterns/S028",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "label",
+    "line",
+    "metrics",
+    "pattern",
+    "student",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 14
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/plan-log-stats",
+   "called": "/api/admin/plan-log-stats",
+   "status": 200,
+   "response_top_level_keys": [
+    "applied",
+    "proposals"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/score",
+   "called": "/api/admin/score",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "S028 has no answer number 1.",
+   "ms": 9
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/situations",
+   "called": "/api/admin/situations",
+   "status": 200,
+   "response_top_level_keys": [
+    "line",
+    "rows",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 4
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/situations/{key}/run",
+   "called": "/api/admin/situations/1/run",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown situation",
+   "ms": 5
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/status",
+   "called": "/api/admin/status",
+   "status": 200,
+   "response_top_level_keys": [
+    "budget",
+    "degraded",
+    "engine",
+    "explanations",
+    "failed_jobs",
+    "flags",
+    "llm",
+    "students",
+    "tracing"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 225
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/students",
+   "called": "/api/admin/students",
+   "status": 200,
+   "response_top_level_keys": [
+    "default",
+    "students"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 383
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/students/{sid}/conversation",
+   "called": "/api/admin/students/S028/conversation",
+   "status": 200,
+   "response_top_level_keys": [
+    "memory",
+    "memory_log",
+    "threads"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 11
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/admin/students/{sid}/memory/{memory_id}",
+   "called": "/api/admin/students/S028/memory/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such memory",
+   "ms": 13
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/time/compare",
+   "called": "/api/admin/time/compare",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "unexpected-4xx",
+   "reason": "404 on a path with no id params",
+   "note": "unknown scenario",
+   "ms": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/time/personas",
+   "called": "/api/admin/time/personas",
+   "status": 200,
+   "response_top_level_keys": [
+    "personas",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/time/presets",
+   "called": "/api/admin/time/presets",
+   "status": 200,
+   "response_top_level_keys": [
+    "rows",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/time/scenarios",
+   "called": "/api/admin/time/scenarios",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "line",
+    "scenarios",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/time/scenarios",
+   "called": "/api/admin/time/scenarios",
+   "status": 200,
+   "response_top_level_keys": [
+    "created",
+    "day",
+    "days",
+    "empty",
+    "error",
+    "id",
+    "line",
+    "persona",
+    "persona_name",
+    "progress",
+    "seconds",
+    "seed",
+    "state",
+    "students",
+    "tag",
+    "title"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 9
+  },
+  {
+   "method": "GET",
+   "path": "/api/admin/time/scenarios/{sid}",
+   "called": "/api/admin/time/scenarios/S028",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown scenario",
+   "ms": 12
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/twins",
+   "called": "/api/admin/twins",
+   "status": 200,
+   "response_top_level_keys": [
+    "diff",
+    "different",
+    "label",
+    "line",
+    "strong",
+    "student",
+    "students",
+    "tag",
+    "title",
+    "weak"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 59341
+  },
+  {
+   "method": "GET",
+   "path": "/api/engine2/{sid}/evidence",
+   "called": "/api/engine2/S028/evidence",
+   "status": 200,
+   "response_top_level_keys": [
+    "rows",
+    "student"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 10
+  },
+  {
+   "method": "GET",
+   "path": "/api/engine2/{sid}/fit-band",
+   "called": "/api/engine2/S028/fit-band",
+   "status": 200,
+   "response_top_level_keys": [
+    "band",
+    "covered_n",
+    "extra_hours",
+    "extra_weeks",
+    "goal",
+    "goal_id",
+    "outside_more",
+    "outside_steps",
+    "percent",
+    "programme",
+    "programme_on_file",
+    "total_n",
+    "words"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 10
+  },
+  {
+   "method": "GET",
+   "path": "/api/engine2/{sid}/levels",
+   "called": "/api/engine2/S028/levels",
+   "status": 200,
+   "response_top_level_keys": [
+    "goal",
+    "student",
+    "units",
+    "untested"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 594
+  },
+  {
+   "method": "POST",
+   "path": "/api/engine2/{sid}/levers/{kind}",
+   "called": "/api/engine2/S028/levers/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown lever 1; one of study_time, credits, minor, offering, skill_score, goal",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/engine2/{sid}/next",
+   "called": "/api/engine2/S028/next",
+   "status": 200,
+   "response_top_level_keys": [
+    "item_ids",
+    "reason",
+    "unit"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 1711
+  },
+  {
+   "method": "GET",
+   "path": "/api/engine2/{sid}/plan-or-blocked",
+   "called": "/api/engine2/S028/plan-or-blocked",
+   "status": 200,
+   "response_top_level_keys": [
+    "not_placed",
+    "plan",
+    "status",
+    "version"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 21
+  },
+  {
+   "method": "POST",
+   "path": "/api/engine2/{sid}/rapid-fire/answer",
+   "called": "/api/engine2/S028/rapid-fire/answer",
+   "status": 409,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "business rule 409",
+   "note": "that is not the question being asked; ask for the next one",
+   "ms": 404
+  },
+  {
+   "method": "POST",
+   "path": "/api/engine2/{sid}/rapid-fire/next",
+   "called": "/api/engine2/S028/rapid-fire/next",
+   "status": 200,
+   "response_top_level_keys": [
+    "done",
+    "progress",
+    "question",
+    "reason",
+    "topic"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 18
+  },
+  {
+   "method": "GET",
+   "path": "/api/engine2/{sid}/state",
+   "called": "/api/engine2/S028/state",
+   "status": 200,
+   "response_top_level_keys": [
+    "calibration",
+    "units"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 3834
+  },
+  {
+   "method": "GET",
+   "path": "/api/goals",
+   "called": "/api/goals",
+   "status": 200,
+   "response_top_level_keys": "<list len 9>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 11
+  },
+  {
+   "method": "POST",
+   "path": "/api/ground",
+   "called": "/api/ground",
+   "status": 200,
+   "response_top_level_keys": [
+    "fallback",
+    "ms",
+    "nodes",
+    "passages",
+    "reason",
+    "skills"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 189
+  },
+  {
+   "method": "GET",
+   "path": "/api/ground/events",
+   "called": "/api/ground/events",
+   "status": 200,
+   "response_top_level_keys": "<list len 1>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 9
+  },
+  {
+   "method": "GET",
+   "path": "/api/health",
+   "called": "/api/health",
+   "status": 200,
+   "response_top_level_keys": [
+    "status"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/howtos",
+   "called": "/api/howtos",
+   "status": 200,
+   "response_top_level_keys": "<list len 22>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 18
+  },
+  {
+   "method": "GET",
+   "path": "/api/howtos/{guide_id}",
+   "called": "/api/howtos/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "Guide not found",
+   "ms": 23
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/{item_id}/flag",
+   "called": "/api/items/1/flag",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such question",
+   "ms": 24
+  },
+  {
+   "method": "POST",
+   "path": "/api/items/{item_id}/hint",
+   "called": "/api/items/1/hint",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such question",
+   "ms": 20
+  },
+  {
+   "method": "GET",
+   "path": "/api/models",
+   "called": "/api/models",
+   "status": 200,
+   "response_top_level_keys": [
+    "default",
+    "effort_applies_to",
+    "models",
+    "show_picker"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 17
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding",
+   "called": "/api/onboarding",
+   "status": 200,
+   "response_top_level_keys": [
+    "id",
+    "steps"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/onboarding/options",
+   "called": "/api/onboarding/options",
+   "status": 200,
+   "response_top_level_keys": [
+    "goals",
+    "learn_by",
+    "limits",
+    "mapped_goals",
+    "programmes",
+    "programmes_note",
+    "semesters",
+    "voices"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 13
+  },
+  {
+   "method": "GET",
+   "path": "/api/onboarding/{draft_id}",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313",
+   "status": 200,
+   "response_top_level_keys": [
+    "check",
+    "facts",
+    "id",
+    "next_step",
+    "reveal",
+    "student_id"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 26
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/onboarding/{draft_id}",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "unknown step 'hello'",
+   "ms": 25
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding/{draft_id}/ask",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/ask",
+   "status": 200,
+   "response_top_level_keys": [
+    "resume",
+    "sources",
+    "text"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 2064
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding/{draft_id}/check/answer",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/check/answer",
+   "status": 409,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "business rule 409",
+   "note": "that isn't the question being asked; ask for the next one",
+   "ms": 25
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding/{draft_id}/check/next",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/check/next",
+   "status": 409,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "business rule 409",
+   "note": "answer the earlier steps first",
+   "ms": 45
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding/{draft_id}/check/skip",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/check/skip",
+   "status": 200,
+   "response_top_level_keys": [
+    "done",
+    "summary"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 34
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding/{draft_id}/finish",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/finish",
+   "status": 409,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "business rule 409",
+   "note": "still to answer: consent, who, background, goals, claims, time, voice",
+   "ms": 35
+  },
+  {
+   "method": "POST",
+   "path": "/api/onboarding/{draft_id}/guide",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/guide",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'string_pattern_mismatch', 'loc': ['body', 'step'], 'msg': \"String should match pattern '^(goals|sharpen|time)$'\"}]",
+   "ms": 18
+  },
+  {
+   "method": "GET",
+   "path": "/api/onboarding/{draft_id}/say",
+   "called": "/api/onboarding/75b38cf06b2b49afa610f296d321c313/say",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing to say for that ref",
+   "ms": 15
+  },
+  {
+   "method": "POST",
+   "path": "/api/plux/turn",
+   "called": "/api/plux/turn",
+   "status": 200,
+   "response_top_level_keys": null,
+   "content_type": "text/event-stream; charset=utf-8",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 3624
+  },
+  {
+   "method": "POST",
+   "path": "/api/professor/turn",
+   "called": "/api/professor/turn",
+   "status": 200,
+   "response_top_level_keys": [
+    "actions",
+    "auto_ok",
+    "cites",
+    "context",
+    "detail",
+    "effort",
+    "intent",
+    "kind",
+    "latency_ms",
+    "memory_saved",
+    "proposal",
+    "resume",
+    "route",
+    "row_id",
+    "source",
+    "sources",
+    "text",
+    "thinking",
+    "thread_id",
+    "turn_id"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 5278
+  },
+  {
+   "method": "POST",
+   "path": "/api/professor/turn/stream",
+   "called": "/api/professor/turn/stream",
+   "status": 200,
+   "response_top_level_keys": null,
+   "content_type": "text/event-stream; charset=utf-8",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 2464
+  },
+  {
+   "method": "POST",
+   "path": "/api/sim/{sid}/week",
+   "called": "/api/sim/S028/week",
+   "status": 200,
+   "response_top_level_keys": [
+    "answered",
+    "blocks",
+    "change",
+    "day",
+    "triggers",
+    "version_from",
+    "version_to"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 28233
+  },
+  {
+   "method": "GET",
+   "path": "/api/speech/config",
+   "called": "/api/speech/config",
+   "status": 200,
+   "response_top_level_keys": [
+    "confirm_seconds",
+    "credit",
+    "disclosure",
+    "enabled",
+    "fake",
+    "silence_ms",
+    "stt",
+    "tts"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 55
+  },
+  {
+   "method": "GET",
+   "path": "/api/speech/say",
+   "called": "/api/speech/say",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'string_pattern_mismatch', 'loc': ['query', 'ref'], 'msg': \"String should match pattern '^tpl:[a-z_.]+$'\"}]",
+   "ms": 13
+  },
+  {
+   "method": "GET",
+   "path": "/api/speech/tts",
+   "called": "/api/speech/tts",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'string_pattern_mismatch', 'loc': ['query', 'ref'], 'msg': \"String should match pattern '^tpl:[a-z_.]+$'\"}]",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/students",
+   "called": "/api/students",
+   "status": 200,
+   "response_top_level_keys": "<list len 63>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 27321
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/blocks/{topic}",
+   "called": "/api/students/S028/blocks/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "that topic isn't in this week's plan",
+   "ms": 702
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/blocks/{topic}/answers",
+   "called": "/api/students/S028/blocks/1/answers",
+   "status": 409,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "business rule 409",
+   "note": "this block is no longer in the plan; reload the week",
+   "ms": 13
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/changes/{version}",
+   "called": "/api/students/S028/changes/1",
+   "status": 200,
+   "response_top_level_keys": [
+    "added",
+    "deferred_study",
+    "explanation",
+    "explanation_source",
+    "feedback",
+    "initial",
+    "inserted",
+    "moved",
+    "named",
+    "pending_words",
+    "pruned",
+    "reason",
+    "removed",
+    "source",
+    "text",
+    "trigger",
+    "trigger_words",
+    "version",
+    "why"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 103
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/changes/{version}/explanation",
+   "called": "/api/students/S028/changes/1/explanation",
+   "status": 200,
+   "response_top_level_keys": [
+    "cached",
+    "detail",
+    "source",
+    "text"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 59
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/changes/{version}/feedback",
+   "called": "/api/students/S028/changes/1/feedback",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'string_pattern_mismatch', 'loc': ['body', 'verdict'], 'msg': \"String should match pattern '^(yes|not_this)$'\"}]",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/clock/advance",
+   "called": "/api/students/S028/clock/advance",
+   "status": 200,
+   "response_top_level_keys": [
+    "day"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 670
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/conversation",
+   "called": "/api/students/S028/conversation",
+   "status": 200,
+   "response_top_level_keys": "<list len 0>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 79
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/goal",
+   "called": "/api/students/S028/goal",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "hello",
+   "ms": 540
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/habits",
+   "called": "/api/students/S028/habits",
+   "status": 200,
+   "response_top_level_keys": [
+    "line",
+    "opted_in",
+    "weeks"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/habits/opt-in",
+   "called": "/api/students/S028/habits/opt-in",
+   "status": 200,
+   "response_top_level_keys": [
+    "ok",
+    "opted_in"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/history",
+   "called": "/api/students/S028/history",
+   "status": 200,
+   "response_top_level_keys": "<list len 24>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 467
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/memory",
+   "called": "/api/students/S028/memory",
+   "status": 200,
+   "response_top_level_keys": [
+    "active",
+    "older",
+    "paused",
+    "proposed"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 197
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/memory",
+   "called": "/api/students/S028/memory",
+   "status": 200,
+   "response_top_level_keys": [
+    "action",
+    "body",
+    "created_at",
+    "description",
+    "expires_day",
+    "id",
+    "last_used_at",
+    "learned_day",
+    "name",
+    "origin",
+    "pinned",
+    "source_turn_id",
+    "status",
+    "student_id",
+    "superseded_by",
+    "thread_id",
+    "type",
+    "updated_at",
+    "use_count",
+    "would_supersede"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 70
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/memory/export",
+   "called": "/api/students/S028/memory/export",
+   "status": 200,
+   "response_top_level_keys": [
+    "memories",
+    "student_id"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/memory/pause",
+   "called": "/api/students/S028/memory/pause",
+   "status": 200,
+   "response_top_level_keys": [
+    "paused"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 17
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/students/{sid}/memory/{memory_id}",
+   "called": "/api/students/S028/memory/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such memory",
+   "ms": 8
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/memory/{memory_id}/confirm",
+   "called": "/api/students/S028/memory/1/confirm",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing to confirm",
+   "ms": 11
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/memory/{memory_id}/pin",
+   "called": "/api/students/S028/memory/1/pin",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such memory",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/memory/{memory_id}/reject",
+   "called": "/api/students/S028/memory/1/reject",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing to reject",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/mock",
+   "called": "/api/students/S028/mock",
+   "status": 200,
+   "response_top_level_keys": [
+    "minutes",
+    "needs",
+    "practised",
+    "questions",
+    "ready",
+    "why"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 730
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/mock/answers",
+   "called": "/api/students/S028/mock/answers",
+   "status": 200,
+   "response_top_level_keys": [
+    "after",
+    "before",
+    "change",
+    "minutes",
+    "of",
+    "progress",
+    "proven_now",
+    "results",
+    "right",
+    "skipped",
+    "within_time"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 3897
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/mock/gate",
+   "called": "/api/students/S028/mock/gate",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "GATE draft mock is disabled",
+   "ms": 152
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/mock/gate/{form_id}",
+   "called": "/api/students/S028/mock/gate/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "GATE draft mock is disabled",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/mock/gate/{form_id}",
+   "called": "/api/students/S028/mock/gate/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "GATE draft mock is disabled",
+   "ms": 12
+  },
+  {
+   "method": "PUT",
+   "path": "/api/students/{sid}/mock/gate/{form_id}/answers/{position}",
+   "called": "/api/students/S028/mock/gate/1/answers/1",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'uuid_parsing', 'loc': ['body', 'attempt_id'], 'msg': 'Input should be a valid UUID, invalid character: found `h` at 0'}]",
+   "ms": 24
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/mock/gate/{form_id}/submit",
+   "called": "/api/students/S028/mock/gate/1/submit",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'uuid_parsing', 'loc': ['body', 'attempt_id'], 'msg': 'Input should be a valid UUID, invalid character: found `h` at 0'}]",
+   "ms": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/mock/quant",
+   "called": "/api/students/S028/mock/quant",
+   "status": 200,
+   "response_top_level_keys": "<list len 3>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 39
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/mock/quant/{form_id}",
+   "called": "/api/students/S028/mock/quant/1",
+   "status": 200,
+   "response_top_level_keys": [
+    "label",
+    "name",
+    "sections",
+    "status"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/mock/quant/{form_id}",
+   "called": "/api/students/S028/mock/quant/1",
+   "status": 200,
+   "response_top_level_keys": [
+    "label",
+    "name",
+    "position",
+    "question",
+    "remaining_s",
+    "section",
+    "sections",
+    "status",
+    "step"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 30
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/mock/quant/{form_id}/action",
+   "called": "/api/students/S028/mock/quant/1/action",
+   "status": 409,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "business rule 409",
+   "note": "the Quant mock moved on; reload to get the current step",
+   "ms": 37
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/model",
+   "called": "/api/students/S028/model",
+   "status": 200,
+   "response_top_level_keys": [
+    "completed_courses",
+    "evidence",
+    "goal_topics_untouched",
+    "memory",
+    "readiness",
+    "strength_note",
+    "topics"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 21
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/nudges",
+   "called": "/api/students/S028/nudges",
+   "status": 200,
+   "response_top_level_keys": "<list len 1>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 7
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/nudges/{nid}/{status}",
+   "called": "/api/students/S028/nudges/1/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such nudge, or that isn't opened or dismissed",
+   "ms": 5
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/options",
+   "called": "/api/students/S028/options",
+   "status": 200,
+   "response_top_level_keys": [],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 9
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/options/choose",
+   "called": "/api/students/S028/options/choose",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "name the topic: no offers are open",
+   "ms": 15
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/outside/{skill}",
+   "called": "/api/students/S028/outside/recursion",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "that isn't an outside step in your plan",
+   "ms": 10
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/outside/{skill}/check",
+   "called": "/api/students/S028/outside/recursion/check",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "that isn't an outside step in your plan",
+   "ms": 11
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/outside/{skill}/check/answer",
+   "called": "/api/students/S028/outside/recursion/check/answer",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "[{'type': 'uuid_parsing', 'loc': ['body', 'attempt_id'], 'msg': 'Input should be a valid UUID, invalid character: found `h` at 0'}]",
+   "ms": 5
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/plan-log",
+   "called": "/api/students/S028/plan-log",
+   "status": 200,
+   "response_top_level_keys": [
+    "entries",
+    "more"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 30
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/plan-log/{version}/object",
+   "called": "/api/students/S028/plan-log/1/object",
+   "status": 200,
+   "response_top_level_keys": [
+    "ok"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/plan-log/{version}/put-back",
+   "called": "/api/students/S028/plan-log/1/put-back",
+   "status": 422,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "validation (minimal body rejected; see detail)",
+   "note": "This follows from your answers, so it changes again as you practise.",
+   "ms": 13
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/plan/past",
+   "called": "/api/students/S028/plan/past",
+   "status": 200,
+   "response_top_level_keys": [
+    "weeks"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/plan/semester",
+   "called": "/api/students/S028/plan/semester",
+   "status": 200,
+   "response_top_level_keys": [
+    "completed",
+    "completed_named",
+    "coverage",
+    "excluded",
+    "goal",
+    "goal_id",
+    "goal_scope",
+    "options",
+    "semesters",
+    "standing",
+    "version"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 67
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/plan/week",
+   "called": "/api/students/S028/plan/week",
+   "status": 200,
+   "response_top_level_keys": [
+    "blocks",
+    "budget_minutes",
+    "deferred",
+    "minutes",
+    "no_material",
+    "no_material_count",
+    "outside",
+    "reviews_due",
+    "version"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 74
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/profile",
+   "called": "/api/students/S028/profile",
+   "status": 200,
+   "response_top_level_keys": [
+    "change",
+    "changed",
+    "delta",
+    "explanation",
+    "triggers",
+    "version"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 2835
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/progress",
+   "called": "/api/students/S028/progress",
+   "status": 200,
+   "response_top_level_keys": [
+    "broken",
+    "heatmap",
+    "longest",
+    "multiplier",
+    "points",
+    "streak",
+    "studied_today",
+    "this_week"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 15
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/proposals",
+   "called": "/api/students/S028/proposals",
+   "status": 200,
+   "response_top_level_keys": "<list len 0>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 18
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/proposals/{pid}/approve",
+   "called": "/api/students/S028/proposals/1/approve",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such proposal",
+   "ms": 50
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/proposals/{pid}/decline",
+   "called": "/api/students/S028/proposals/1/decline",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such proposal",
+   "ms": 5
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/ready-next",
+   "called": "/api/students/S028/ready-next",
+   "status": 200,
+   "response_top_level_keys": [
+    "empty",
+    "note",
+    "title",
+    "topics",
+    "total"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 1693
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/reject-course",
+   "called": "/api/students/S028/reject-course",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown course 'hello'",
+   "ms": 5
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/sessions",
+   "called": "/api/students/S028/sessions",
+   "status": 200,
+   "response_top_level_keys": [
+    "ok",
+    "thread_id"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/speech",
+   "called": "/api/students/S028/speech",
+   "status": 200,
+   "response_top_level_keys": [
+    "speech_lang",
+    "speech_light",
+    "speech_on",
+    "voice_mode",
+    "voice_patience"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 10
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/speech",
+   "called": "/api/students/S028/speech",
+   "status": 200,
+   "response_top_level_keys": [
+    "speech_lang",
+    "speech_light",
+    "speech_on",
+    "voice_mode",
+    "voice_patience"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 8
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/speech/say",
+   "called": "/api/students/S028/speech/say",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing to say for that ref",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/speech/spoken-upto",
+   "called": "/api/students/S028/speech/spoken-upto",
+   "status": 200,
+   "response_top_level_keys": [
+    "ok"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 12
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/speech/tts",
+   "called": "/api/students/S028/speech/tts",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing to say for that ref",
+   "ms": 16
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/threads",
+   "called": "/api/students/S028/threads",
+   "status": 200,
+   "response_top_level_keys": "<list len 3>",
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/threads",
+   "called": "/api/students/S028/threads",
+   "status": 200,
+   "response_top_level_keys": [
+    "closed_reason",
+    "created_at",
+    "frozen",
+    "id",
+    "kind",
+    "last_day",
+    "last_turn_at",
+    "opened_day",
+    "state",
+    "status",
+    "student_id",
+    "summary",
+    "summary_n",
+    "summary_upto",
+    "surface_key",
+    "title",
+    "wall_idle"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 16
+  },
+  {
+   "method": "GET",
+   "path": "/api/students/{sid}/today",
+   "called": "/api/students/S028/today",
+   "status": 200,
+   "response_top_level_keys": [
+    "alternatives",
+    "blocks_open",
+    "blocks_total",
+    "changes",
+    "coverage",
+    "day",
+    "minutes",
+    "outside",
+    "progress",
+    "readiness",
+    "reviews_due",
+    "step",
+    "student",
+    "week_minutes"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 1515
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/voice/pending/{pid}/cancel",
+   "called": "/api/students/S028/voice/pending/1/cancel",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing waiting",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/voice/pending/{pid}/confirm",
+   "called": "/api/students/S028/voice/pending/1/confirm",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "nothing waiting to confirm",
+   "ms": 5
+  },
+  {
+   "method": "GET",
+   "path": "/api/threads/{tid}",
+   "called": "/api/threads/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown thread",
+   "ms": 5
+  },
+  {
+   "method": "POST",
+   "path": "/api/threads/{tid}/asides/{turn_id}/save",
+   "called": "/api/threads/1/asides/1/save",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown thread",
+   "ms": 5
+  },
+  {
+   "method": "POST",
+   "path": "/api/threads/{tid}/close",
+   "called": "/api/threads/1/close",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown thread",
+   "ms": 6
+  },
+  {
+   "method": "POST",
+   "path": "/api/threads/{tid}/compact",
+   "called": "/api/threads/1/compact",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown thread",
+   "ms": 6
+  },
+  {
+   "method": "GET",
+   "path": "/api/topics/{skill_id}/past-papers",
+   "called": "/api/topics/recursion/past-papers",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such topic",
+   "ms": 8
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/reset",
+   "called": "/api/admin/reset",
+   "status": 200,
+   "response_top_level_keys": [
+    "course_changes_undone",
+    "ok",
+    "seconds",
+    "shadow_jobs_dropped",
+    "upload_notes_removed"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 58451
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/admin/time/scenarios/{sid}",
+   "called": "/api/admin/time/scenarios/S028",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "unknown scenario",
+   "ms": 19
+  },
+  {
+   "method": "POST",
+   "path": "/api/students/{sid}/memory/forget-all",
+   "called": "/api/students/S028/memory/forget-all",
+   "status": 200,
+   "response_top_level_keys": [
+    "forgotten"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 1389
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/students/{sid}/memory/{memory_id}",
+   "called": "/api/students/S028/memory/1",
+   "status": 404,
+   "response_top_level_keys": [
+    "detail"
+   ],
+   "content_type": "application/json",
+   "outcome": "expected-4xx",
+   "reason": "not-found (plausible id absent)",
+   "note": "no such memory",
+   "ms": 8
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/live/{sid}",
+   "called": "/api/admin/live/S028",
+   "status": 200,
+   "response_top_level_keys": [
+    "batch",
+    "day",
+    "line",
+    "pattern",
+    "student",
+    "version",
+    "weeks"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 66541
+  },
+  {
+   "method": "POST",
+   "path": "/api/admin/live/{sid}/undo",
+   "called": "/api/admin/live/S028/undo",
+   "status": 200,
+   "response_top_level_keys": [
+    "day",
+    "student",
+    "undone",
+    "version"
+   ],
+   "content_type": "application/json",
+   "outcome": "ok",
+   "reason": "",
+   "note": "",
+   "ms": 378
+  }
+ ]
+}

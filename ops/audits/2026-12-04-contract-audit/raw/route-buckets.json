@@ -1,0 +1,2224 @@
+{
+ "GET /api/onboarding/options": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by frontend (unmapped-live)",
+  "evidence": [
+   "prototype/api/tests/test_c1_admin.py",
+   "prototype/api/tests/test_onboarding.py",
+   "prototype/api/tests/test_programme_goal_matrix.py",
+   "evals/ps_bundle/checks_luna.py",
+   "frontend/src/riffs/onboarding/v4/script.ts"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "options_api_onboarding_options_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/onboarding": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-197"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "start_api_onboarding_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-197"
+  ]
+ },
+ "GET /api/onboarding/{draft_id}": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by frontend (unmapped-live)",
+  "evidence": [
+   "prototype/api/tests/test_c1_admin.py",
+   "prototype/api/tests/test_fallbacks.py",
+   "prototype/api/tests/test_onboarding.py",
+   "prototype/api/tests/test_onboarding_voice.py",
+   "prototype/api/tests/test_part4_changes.py",
+   "prototype/api/tests/test_programme_goal_matrix.py"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "get_api_onboarding__draft_id__get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "PATCH /api/onboarding/{draft_id}": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by frontend (unmapped-live)",
+  "evidence": [
+   "prototype/api/tests/test_c1_admin.py",
+   "prototype/api/tests/test_fallbacks.py",
+   "prototype/api/tests/test_onboarding.py",
+   "prototype/api/tests/test_onboarding_voice.py",
+   "prototype/api/tests/test_part4_changes.py",
+   "prototype/api/tests/test_programme_goal_matrix.py"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "save_step_api_onboarding__draft_id__patch",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/onboarding/{draft_id}/check/next": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-020"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "check_next_api_onboarding__draft_id__check_next_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-020"
+  ]
+ },
+ "POST /api/onboarding/{draft_id}/check/answer": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-020"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "check_answer_api_onboarding__draft_id__check_answer_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-020"
+  ]
+ },
+ "POST /api/onboarding/{draft_id}/check/skip": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-020"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "check_skip_api_onboarding__draft_id__check_skip_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-020"
+  ]
+ },
+ "POST /api/onboarding/{draft_id}/finish": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_onboarding.py",
+   "evals/journey/run.py",
+   "evals/onboarding/fill.py",
+   "evals/onboarding/onboarding_eval.py",
+   "evals/ps_bundle/checks_luna.py"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "finish_api_onboarding__draft_id__finish_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/onboarding/{draft_id}/say": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_onboarding_voice.py"
+  ],
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "say_api_onboarding__draft_id__say_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/onboarding/{draft_id}/guide": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "guide_api_onboarding__draft_id__guide_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/onboarding/{draft_id}/ask": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [
+   "onboarding"
+  ],
+  "opId": "guide_ask_api_onboarding__draft_id__ask_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/outside/{skill}/check": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-152",
+   "R-371"
+  ],
+  "tags": [],
+  "opId": "start_check_api_students__sid__outside__skill__check_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-152",
+   "R-371"
+  ]
+ },
+ "POST /api/students/{sid}/outside/{skill}/check/answer": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-371"
+  ],
+  "tags": [],
+  "opId": "answer_check_api_students__sid__outside__skill__check_answer_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-371"
+  ]
+ },
+ "POST /api/students/{sid}/sessions": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_behaviour.py",
+   "prototype/api/tests/test_threads.py"
+  ],
+  "tags": [
+   "behaviour"
+  ],
+  "opId": "session_api_students__sid__sessions_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/habits/opt-in": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_habits.py"
+  ],
+  "tags": [
+   "habits"
+  ],
+  "opId": "post_opt_in_api_students__sid__habits_opt_in_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/habits": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_habits.py"
+  ],
+  "tags": [
+   "habits"
+  ],
+  "opId": "get_habits_api_students__sid__habits_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/ready-next": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_s2_ready_next.py"
+  ],
+  "tags": [],
+  "opId": "ready_next_route_api_students__sid__ready_next_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/changes/{version}/feedback": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_c1_admin.py",
+   "prototype/api/tests/test_s5_feedback.py"
+  ],
+  "tags": [],
+  "opId": "give_api_students__sid__changes__version__feedback_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/admin/feedback": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "admin_feedback_api_admin_feedback_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/items/{item_id}/flag": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-134"
+  ],
+  "tags": [],
+  "opId": "flag_route_api_items__item_id__flag_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-134"
+  ]
+ },
+ "GET /api/admin/flags": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-134"
+  ],
+  "tags": [],
+  "opId": "review_list_api_admin_flags_get",
+  "is_admin_path": true,
+  "rids": [
+   "R-134"
+  ]
+ },
+ "POST /api/admin/flags/{question_id}/clear": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "clear_route_api_admin_flags__question_id__clear_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "PATCH /api/admin/edit/student/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-007"
+  ],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "edit_student_api_admin_edit_student__sid__patch",
+  "is_admin_path": true,
+  "rids": [
+   "R-007"
+  ]
+ },
+ "POST /api/admin/edit/score": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-007"
+  ],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "edit_score_api_admin_edit_score_post",
+  "is_admin_path": true,
+  "rids": [
+   "R-007"
+  ]
+ },
+ "PATCH /api/admin/edit/course/{code}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-007"
+  ],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "edit_course_api_admin_edit_course__code__patch",
+  "is_admin_path": true,
+  "rids": [
+   "R-007"
+  ]
+ },
+ "PATCH /api/admin/edit/question/{qid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "edit_question_api_admin_edit_question__qid__patch",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lookup/courses": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "lookup_courses_api_admin_lookup_courses_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lookup/question/{qid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "lookup_question_api_admin_lookup_question__qid__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lookup/questions": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "lookup_questions_api_admin_lookup_questions_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/edits": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin edits"
+  ],
+  "opId": "edits_api_admin_edits_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/course-changes/preview": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "preview_route_api_admin_course_changes_preview_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/course-changes/apply": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "apply_route_api_admin_course_changes_apply_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/course-changes": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "list_route_api_admin_course_changes_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/course-changes/{change_id}/revert": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "revert_route_api_admin_course_changes__change_id__revert_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/course-changes/replay": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "replay_route_api_admin_course_changes_replay_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/course-changes/unmapped/{topic_id}/review": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "review_unmapped_route_api_admin_course_changes_unmapped__topic_id__review_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/course-changes/draft": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "draft_route_api_admin_course_changes_draft_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/course-changes/export": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "export_route_api_admin_course_changes_export_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/course-changes/examples": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "examples_route_api_admin_course_changes_examples_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/course-changes/lab": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "course changes"
+  ],
+  "opId": "lab_route_api_admin_course_changes_lab_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/patterns": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin console"
+  ],
+  "opId": "cohort_patterns_api_admin_patterns_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/patterns/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console",
+   "admin console"
+  ],
+  "opId": "student_patterns_api_admin_patterns__sid__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/attention": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "attention_api_admin_attention_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/journey/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "journey_api_admin_journey__sid__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/journey/{sid}/fast-forward": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-036"
+  ],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "fast_forward_api_admin_journey__sid__fast_forward_post",
+  "is_admin_path": true,
+  "rids": [
+   "R-036"
+  ]
+ },
+ "POST /api/admin/twins": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "twins_api_admin_twins_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/students": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "student_list_api_admin_students_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/checks": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "checks_api_admin_checks_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/checks/run": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-131"
+  ],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "checks_run_api_admin_checks_run_post",
+  "is_admin_path": true,
+  "rids": [
+   "R-131"
+  ]
+ },
+ "GET /api/admin/situations": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "situations_api_admin_situations_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/situations/{key}/run": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "situation_run_api_admin_situations__key__run_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/onboarding": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "onboarding_funnel_api_admin_onboarding_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/coverage": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-027"
+  ],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "coverage_grid_api_admin_coverage_get",
+  "is_admin_path": true,
+  "rids": [
+   "R-027"
+  ]
+ },
+ "GET /api/admin/coverage.csv": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-027"
+  ],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "coverage_csv_api_admin_coverage_csv_get",
+  "is_admin_path": true,
+  "rids": [
+   "R-027"
+  ]
+ },
+ "GET /api/admin/overview": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "overview_api_admin_overview_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/feed": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "feed_api_admin_feed_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/ground": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-235",
+   "R-260",
+   "R-262"
+  ],
+  "tags": [
+   "ground"
+  ],
+  "opId": "post_ground_api_ground_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-235",
+   "R-260",
+   "R-262"
+  ]
+ },
+ "GET /api/ground/events": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-235",
+   "R-260"
+  ],
+  "tags": [
+   "ground"
+  ],
+  "opId": "get_events_api_ground_events_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-235",
+   "R-260"
+  ]
+ },
+ "GET /api/admin/time/personas": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "personas_api_admin_time_personas_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/time/scenarios": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "listing_api_admin_time_scenarios_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/time/scenarios": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "create_api_admin_time_scenarios_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/time/scenarios/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "one_api_admin_time_scenarios__sid__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "DELETE /api/admin/time/scenarios/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "delete_api_admin_time_scenarios__sid__delete",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/time/compare": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "compare_api_admin_time_compare_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/time/presets": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-053"
+  ],
+  "tags": [
+   "time machine"
+  ],
+  "opId": "preset_coverage_api_admin_time_presets_get",
+  "is_admin_path": true,
+  "rids": [
+   "R-053"
+  ]
+ },
+ "POST /api/admin/live/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin"
+  ],
+  "opId": "run_api_admin_live__sid__post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/live/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin"
+  ],
+  "opId": "status_api_admin_live__sid__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/live/{sid}/undo": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin"
+  ],
+  "opId": "undo_api_admin_live__sid__undo_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/students/{sid}/mock/gate": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-368"
+  ],
+  "tags": [
+   "GATE draft mock"
+  ],
+  "opId": "form_list_api_students__sid__mock_gate_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-368"
+  ]
+ },
+ "GET /api/students/{sid}/mock/gate/{form_id}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-368"
+  ],
+  "tags": [
+   "GATE draft mock"
+  ],
+  "opId": "get_attempt_api_students__sid__mock_gate__form_id__get",
+  "is_admin_path": false,
+  "rids": [
+   "R-368"
+  ]
+ },
+ "POST /api/students/{sid}/mock/gate/{form_id}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-368"
+  ],
+  "tags": [
+   "GATE draft mock"
+  ],
+  "opId": "start_attempt_api_students__sid__mock_gate__form_id__post",
+  "is_admin_path": false,
+  "rids": [
+   "R-368"
+  ]
+ },
+ "PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-368"
+  ],
+  "tags": [
+   "GATE draft mock"
+  ],
+  "opId": "save_answer_api_students__sid__mock_gate__form_id__answers__position__put",
+  "is_admin_path": false,
+  "rids": [
+   "R-368"
+  ]
+ },
+ "POST /api/students/{sid}/mock/gate/{form_id}/submit": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-368"
+  ],
+  "tags": [
+   "GATE draft mock"
+  ],
+  "opId": "submit_attempt_api_students__sid__mock_gate__form_id__submit_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-368"
+  ]
+ },
+ "GET /api/students/{sid}/mock/quant": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-363"
+  ],
+  "tags": [
+   "quant mock"
+  ],
+  "opId": "form_list_api_students__sid__mock_quant_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-363"
+  ]
+ },
+ "GET /api/students/{sid}/mock/quant/{form_id}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-363"
+  ],
+  "tags": [
+   "quant mock"
+  ],
+  "opId": "get_attempt_api_students__sid__mock_quant__form_id__get",
+  "is_admin_path": false,
+  "rids": [
+   "R-363"
+  ]
+ },
+ "POST /api/students/{sid}/mock/quant/{form_id}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-363"
+  ],
+  "tags": [
+   "quant mock"
+  ],
+  "opId": "start_attempt_api_students__sid__mock_quant__form_id__post",
+  "is_admin_path": false,
+  "rids": [
+   "R-363"
+  ]
+ },
+ "POST /api/students/{sid}/mock/quant/{form_id}/action": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-363"
+  ],
+  "tags": [
+   "quant mock"
+  ],
+  "opId": "submit_api_students__sid__mock_quant__form_id__action_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-363"
+  ]
+ },
+ "GET /api/engine2/{sid}/levels": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-023",
+   "R-024"
+  ],
+  "tags": [
+   "engine2-levels"
+  ],
+  "opId": "student_levels_api_engine2__sid__levels_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-023",
+   "R-024"
+  ]
+ },
+ "GET /api/engine2/{sid}/evidence": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-233",
+   "R-248"
+  ],
+  "tags": [
+   "engine2-levels"
+  ],
+  "opId": "student_evidence_api_engine2__sid__evidence_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-233",
+   "R-248"
+  ]
+ },
+ "GET /api/engine2/{sid}/fit-band": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-022"
+  ],
+  "tags": [
+   "engine2"
+  ],
+  "opId": "get_fit_band_api_engine2__sid__fit_band_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-022"
+  ]
+ },
+ "POST /api/engine2/{sid}/rapid-fire/next": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-020"
+  ],
+  "tags": [
+   "engine2"
+  ],
+  "opId": "rapid_next_api_engine2__sid__rapid_fire_next_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-020"
+  ]
+ },
+ "POST /api/engine2/{sid}/rapid-fire/answer": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-020"
+  ],
+  "tags": [
+   "engine2"
+  ],
+  "opId": "rapid_answer_api_engine2__sid__rapid_fire_answer_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-020"
+  ]
+ },
+ "GET /api/admin/digest/student/{sid}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "student_digest_api_admin_digest_student__sid__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/digest/cohort": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "cohort_digest_api_admin_digest_cohort_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/digest/scenario/{scenario_id}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "scenario_digest_api_admin_digest_scenario__scenario_id__get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/course-topics": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "course_topics_api_admin_lab_course_topics_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/last-call": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "last_call_api_admin_lab_last_call_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/calls": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "calls_api_admin_lab_calls_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/tools": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "tool_calls_api_admin_lab_tools_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/passages": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "passages_api_admin_lab_passages_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/plan": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "plan_api_admin_lab_plan_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/plan-diff": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-053"
+  ],
+  "tags": [],
+  "opId": "plan_diff_api_admin_lab_plan_diff_get",
+  "is_admin_path": true,
+  "rids": [
+   "R-053"
+  ]
+ },
+ "GET /api/admin/lab/goals": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "goals_api_admin_lab_goals_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "POST /api/admin/lab/assess": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "assess_api_admin_lab_assess_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/admin/lab/students": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "students_api_admin_lab_students_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/engine2/{sid}/state": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-247",
+   "R-250"
+  ],
+  "tags": [
+   "engine2-shadow"
+  ],
+  "opId": "state_api_engine2__sid__state_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-247",
+   "R-250"
+  ]
+ },
+ "GET /api/engine2/{sid}/next": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-136",
+   "R-249"
+  ],
+  "tags": [
+   "engine2-shadow"
+  ],
+  "opId": "next_item_api_engine2__sid__next_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-136",
+   "R-249"
+  ]
+ },
+ "GET /api/admin/engine2/shadow": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-025",
+   "R-246"
+  ],
+  "tags": [
+   "engine2-shadow"
+  ],
+  "opId": "verdicts_api_admin_engine2_shadow_get",
+  "is_admin_path": true,
+  "rids": [
+   "R-025",
+   "R-246"
+  ]
+ },
+ "POST /api/engine2/{sid}/levers/{kind}": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_levers_router.py"
+  ],
+  "tags": [
+   "engine2"
+  ],
+  "opId": "pull_lever_api_engine2__sid__levers__kind__post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/engine2/{sid}/plan-or-blocked": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_levers_router.py"
+  ],
+  "tags": [
+   "engine2"
+  ],
+  "opId": "plan_or_blocked_api_engine2__sid__plan_or_blocked_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/plux/turn": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_plux_retrieval_memory.py",
+   "evals/privacy/run.py"
+  ],
+  "tags": [
+   "plux"
+  ],
+  "opId": "turn_api_plux_turn_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/howtos": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [
+   "howtos"
+  ],
+  "opId": "list_howtos_api_howtos_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/howtos/{guide_id}": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [
+   "howtos"
+  ],
+  "opId": "get_howto_api_howtos__guide_id__get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/admin/cost": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [
+   "admin console"
+  ],
+  "opId": "cost_api_admin_cost_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/health": {
+  "bucket": "internal",
+  "rule": "internal: health/debug/proxy/ops path or tag",
+  "evidence": null,
+  "tags": [],
+  "opId": "health_api_health_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by frontend (unmapped-live)",
+  "evidence": [
+   "prototype/api/tests/test_adobe_cases.py",
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_assessment_score_replay.py",
+   "prototype/api/tests/test_behaviour.py",
+   "prototype/api/tests/test_c1_admin.py",
+   "prototype/api/tests/test_context_blocks.py"
+  ],
+  "tags": [],
+  "opId": "students_api_students_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/today": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-227"
+  ],
+  "tags": [],
+  "opId": "today_api_students__sid__today_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-227"
+  ]
+ },
+ "GET /api/students/{sid}/plan/semester": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_adobe_cases.py",
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_onboarding.py",
+   "prototype/api/tests/test_programmes.py",
+   "prototype/api/tests/test_viewer_edits.py",
+   "evals/journey/run.py"
+  ],
+  "tags": [],
+  "opId": "plan_semester_api_students__sid__plan_semester_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/plan/past": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_livesim.py"
+  ],
+  "tags": [],
+  "opId": "plan_past_api_students__sid__plan_past_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/plan/week": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_adobe_cases.py",
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_goal_graphs_progress.py",
+   "prototype/api/tests/test_livesim.py",
+   "prototype/api/tests/test_perf_view.py",
+   "prototype/api/tests/test_programmes.py"
+  ],
+  "tags": [],
+  "opId": "plan_week_api_students__sid__plan_week_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/history": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-189"
+  ],
+  "tags": [],
+  "opId": "plan_history_api_students__sid__history_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-189"
+  ]
+ },
+ "GET /api/students/{sid}/model": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_onboarding.py",
+   "prototype/api/tests/test_s3_strength.py",
+   "prototype/api/tests/test_s4_moved.py",
+   "prototype/api/tests/test_viewer_edits.py",
+   "evals/journey/run.py"
+  ],
+  "tags": [],
+  "opId": "student_model_api_students__sid__model_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/changes/{version}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-007",
+   "R-189",
+   "R-254"
+  ],
+  "tags": [],
+  "opId": "change_api_students__sid__changes__version__get",
+  "is_admin_path": false,
+  "rids": [
+   "R-007",
+   "R-189",
+   "R-254"
+  ]
+ },
+ "GET /api/students/{sid}/changes/{version}/explanation": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-014"
+  ],
+  "tags": [],
+  "opId": "explanation_api_students__sid__changes__version__explanation_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-014"
+  ]
+ },
+ "GET /api/students/{sid}/blocks/{topic}": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_assessment_score_replay.py",
+   "prototype/api/tests/test_behaviour.py",
+   "prototype/api/tests/test_goal_graphs_progress.py",
+   "prototype/api/tests/test_s1_reasons.py",
+   "prototype/api/tests/test_s3_strength.py"
+  ],
+  "tags": [],
+  "opId": "block_api_students__sid__blocks__topic__get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/topics/{skill_id}/past-papers": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-165",
+   "R-191",
+   "R-199"
+  ],
+  "tags": [],
+  "opId": "past_papers_api_topics__skill_id__past_papers_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-165",
+   "R-191",
+   "R-199"
+  ]
+ },
+ "POST /api/students/{sid}/blocks/{topic}/answers": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_assessment_score_replay.py",
+   "prototype/api/tests/test_behaviour.py",
+   "prototype/api/tests/test_sources.py",
+   "evals/cost_latency/run.py",
+   "evals/journey/run.py",
+   "evals/out/cost_latency.md"
+  ],
+  "tags": [],
+  "opId": "submit_api_students__sid__blocks__topic__answers_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/items/{item_id}/hint": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-034",
+   "R-154"
+  ],
+  "tags": [],
+  "opId": "hint_api_items__item_id__hint_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-034",
+   "R-154"
+  ]
+ },
+ "POST /api/students/{sid}/reject-course": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_part4_changes.py",
+   "evals/changelog/run.py"
+  ],
+  "tags": [],
+  "opId": "reject_course_api_students__sid__reject_course_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/goal": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-007"
+  ],
+  "tags": [],
+  "opId": "change_goal_api_students__sid__goal_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-007"
+  ]
+ },
+ "GET /api/students/{sid}/options": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "options_api_students__sid__options_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/options/choose": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "choose_api_students__sid__options_choose_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/profile": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_adobe_cases.py",
+   "prototype/api/tests/test_onboarding.py",
+   "prototype/api/tests/test_part4_changes.py",
+   "evals/changelog/run.py",
+   "evals/voice/run.py"
+  ],
+  "tags": [],
+  "opId": "profile_update_api_students__sid__profile_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/goals": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_gate_mock.py",
+   "prototype/api/tests/test_goal_graphs_progress.py",
+   "prototype/api/tests/test_programme_goal_matrix.py",
+   "evals/journey/run.py",
+   "evals/ps_bundle/checks_sol.py",
+   "evals/tests/test_journey.py"
+  ],
+  "tags": [],
+  "opId": "goals_api_goals_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/mock": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-028",
+   "R-105"
+  ],
+  "tags": [],
+  "opId": "mock_test_api_students__sid__mock_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-028",
+   "R-105"
+  ]
+ },
+ "POST /api/students/{sid}/mock/answers": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-028",
+   "R-105"
+  ],
+  "tags": [],
+  "opId": "mock_submit_api_students__sid__mock_answers_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-028",
+   "R-105"
+  ]
+ },
+ "GET /api/students/{sid}/progress": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_goal_graphs_progress.py",
+   "prototype/api/tests/test_livesim.py"
+  ],
+  "tags": [],
+  "opId": "student_progress_api_students__sid__progress_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/outside/{skill}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-152",
+   "R-244",
+   "R-371"
+  ],
+  "tags": [],
+  "opId": "outside_tick_api_students__sid__outside__skill__post",
+  "is_admin_path": false,
+  "rids": [
+   "R-152",
+   "R-244",
+   "R-371"
+  ]
+ },
+ "POST /api/professor/turn": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-107",
+   "R-188"
+  ],
+  "tags": [],
+  "opId": "professor_turn_api_professor_turn_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-107",
+   "R-188"
+  ]
+ },
+ "POST /api/professor/turn/stream": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-042"
+  ],
+  "tags": [],
+  "opId": "professor_turn_stream_api_professor_turn_stream_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-042"
+  ]
+ },
+ "GET /api/students/{sid}/conversation": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_thinking.py",
+   "prototype/api/tests/test_threads.py"
+  ],
+  "tags": [],
+  "opId": "conversation_api_students__sid__conversation_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/threads": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-307"
+  ],
+  "tags": [],
+  "opId": "list_threads_api_students__sid__threads_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-307"
+  ]
+ },
+ "POST /api/students/{sid}/threads": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_course_lifecycle.py",
+   "prototype/api/tests/test_threads.py"
+  ],
+  "tags": [],
+  "opId": "open_thread_api_students__sid__threads_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/threads/{tid}": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_course_lifecycle.py",
+   "evals/ps_bundle/checks_sol.py"
+  ],
+  "tags": [],
+  "opId": "get_thread_api_threads__tid__get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/threads/{tid}/close": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_course_lifecycle.py"
+  ],
+  "tags": [],
+  "opId": "close_thread_api_threads__tid__close_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/threads/{tid}/compact": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "compact_thread_api_threads__tid__compact_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/threads/{tid}/asides/{turn_id}/save": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-188"
+  ],
+  "tags": [],
+  "opId": "save_aside_api_threads__tid__asides__turn_id__save_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-188"
+  ]
+ },
+ "GET /api/students/{sid}/memory": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-300"
+  ],
+  "tags": [],
+  "opId": "memory_list_api_students__sid__memory_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-300"
+  ]
+ },
+ "POST /api/students/{sid}/memory": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-301",
+   "R-263"
+  ],
+  "tags": [],
+  "opId": "memory_add_api_students__sid__memory_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-301",
+   "R-263"
+  ]
+ },
+ "PATCH /api/students/{sid}/memory/{memory_id}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-305"
+  ],
+  "tags": [],
+  "opId": "memory_edit_api_students__sid__memory__memory_id__patch",
+  "is_admin_path": false,
+  "rids": [
+   "R-305"
+  ]
+ },
+ "DELETE /api/students/{sid}/memory/{memory_id}": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-304"
+  ],
+  "tags": [],
+  "opId": "forget_api_students__sid__memory__memory_id__delete",
+  "is_admin_path": false,
+  "rids": [
+   "R-304"
+  ]
+ },
+ "POST /api/students/{sid}/memory/forget-all": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-304",
+   "R-305"
+  ],
+  "tags": [],
+  "opId": "forget_all_api_students__sid__memory_forget_all_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-304",
+   "R-305"
+  ]
+ },
+ "POST /api/students/{sid}/memory/{memory_id}/confirm": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-303"
+  ],
+  "tags": [],
+  "opId": "memory_confirm_api_students__sid__memory__memory_id__confirm_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-303"
+  ]
+ },
+ "POST /api/students/{sid}/memory/{memory_id}/reject": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "memory_reject_api_students__sid__memory__memory_id__reject_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/memory/{memory_id}/pin": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "memory_pin_api_students__sid__memory__memory_id__pin_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/memory/pause": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-305"
+  ],
+  "tags": [],
+  "opId": "memory_pause_api_students__sid__memory_pause_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-305"
+  ]
+ },
+ "GET /api/students/{sid}/memory/export": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-305"
+  ],
+  "tags": [],
+  "opId": "memory_export_api_students__sid__memory_export_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-305"
+  ]
+ },
+ "GET /api/admin/students/{sid}/conversation": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "admin_conversation_api_admin_students__sid__conversation_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "PATCH /api/admin/students/{sid}/memory/{memory_id}": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "admin_memory_edit_api_admin_students__sid__memory__memory_id__patch",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/students/{sid}/proposals": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-182"
+  ],
+  "tags": [],
+  "opId": "list_proposals_api_students__sid__proposals_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-182"
+  ]
+ },
+ "POST /api/students/{sid}/proposals/{pid}/approve": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-182"
+  ],
+  "tags": [],
+  "opId": "approve_proposal_api_students__sid__proposals__pid__approve_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-182"
+  ]
+ },
+ "POST /api/students/{sid}/proposals/{pid}/decline": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-182"
+  ],
+  "tags": [],
+  "opId": "decline_proposal_api_students__sid__proposals__pid__decline_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-182"
+  ]
+ },
+ "GET /api/students/{sid}/plan-log": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_part4_changes.py",
+   "evals/changelog/run.py"
+  ],
+  "tags": [],
+  "opId": "plan_log_api_students__sid__plan_log_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/plan-log/{version}/put-back": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_part4_changes.py"
+  ],
+  "tags": [],
+  "opId": "put_back_api_students__sid__plan_log__version__put_back_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/plan-log/{version}/object": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_part4_changes.py"
+  ],
+  "tags": [],
+  "opId": "object_to_api_students__sid__plan_log__version__object_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/nudges": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-125"
+  ],
+  "tags": [],
+  "opId": "list_nudges_api_students__sid__nudges_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-125"
+  ]
+ },
+ "POST /api/students/{sid}/nudges/{nid}/{status}": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "mark_nudge_api_students__sid__nudges__nid___status__post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/admin/plan-log-stats": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "plan_log_stats_api_admin_plan_log_stats_get",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/speech/config": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech.py"
+  ],
+  "tags": [],
+  "opId": "speech_config_api_speech_config_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/speech/tts": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech.py"
+  ],
+  "tags": [],
+  "opId": "speech_tts_api_students__sid__speech_tts_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/speech/tts": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech.py",
+   "evals/readiness/features.py"
+  ],
+  "tags": [],
+  "opId": "speech_tts_fixed_api_speech_tts_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/speech/say": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech_v4.py"
+  ],
+  "tags": [],
+  "opId": "speech_say_api_students__sid__speech_say_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/speech/say": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech_v4.py"
+  ],
+  "tags": [],
+  "opId": "speech_say_fixed_api_speech_say_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "GET /api/students/{sid}/speech": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech.py",
+   "prototype/api/tests/test_speech_v4.py"
+  ],
+  "tags": [],
+  "opId": "speech_prefs_api_students__sid__speech_get",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/speech": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_speech.py",
+   "prototype/api/tests/test_speech_v4.py"
+  ],
+  "tags": [],
+  "opId": "set_speech_prefs_api_students__sid__speech_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/speech/spoken-upto": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-102"
+  ],
+  "tags": [],
+  "opId": "spoken_upto_api_students__sid__speech_spoken_upto_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-102"
+  ]
+ },
+ "POST /api/students/{sid}/voice/pending/{pid}/confirm": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-103"
+  ],
+  "tags": [],
+  "opId": "voice_confirm_tap_api_students__sid__voice_pending__pid__confirm_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-103"
+  ]
+ },
+ "POST /api/students/{sid}/voice/pending/{pid}/cancel": {
+  "bucket": "dead",
+  "rule": "dead: no R-ID, no screen, no reference",
+  "evidence": null,
+  "tags": [],
+  "opId": "voice_cancel_tap_api_students__sid__voice_pending__pid__cancel_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/students/{sid}/clock/advance": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-036"
+  ],
+  "tags": [],
+  "opId": "advance_api_students__sid__clock_advance_post",
+  "is_admin_path": false,
+  "rids": [
+   "R-036"
+  ]
+ },
+ "POST /api/sim/{sid}/week": {
+  "bucket": "user",
+  "rule": "user: no R-ID, referenced by tests/scripts only",
+  "evidence": [
+   "prototype/api/tests/test_api.py",
+   "prototype/api/tests/test_c1_admin.py",
+   "prototype/api/tests/test_c1_edits.py",
+   "prototype/api/tests/test_c1_noreason.py",
+   "prototype/api/tests/test_digest.py",
+   "prototype/api/tests/test_explain_words.py"
+  ],
+  "tags": [],
+  "opId": "sim_week_api_sim__sid__week_post",
+  "is_admin_path": false,
+  "rids": []
+ },
+ "POST /api/admin/reset": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [
+   "R-005"
+  ],
+  "tags": [],
+  "opId": "reset_api_admin_reset_post",
+  "is_admin_path": true,
+  "rids": [
+   "R-005"
+  ]
+ },
+ "POST /api/admin/score": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "admin_score_api_admin_score_post",
+  "is_admin_path": true,
+  "rids": []
+ },
+ "GET /api/models": {
+  "bucket": "user",
+  "rule": "user: has R-ID",
+  "evidence": [
+   "R-046"
+  ],
+  "tags": [],
+  "opId": "models_api_models_get",
+  "is_admin_path": false,
+  "rids": [
+   "R-046"
+  ]
+ },
+ "GET /api/admin/status": {
+  "bucket": "admin-only",
+  "rule": "admin-only: /admin path or admin tag",
+  "evidence": [],
+  "tags": [],
+  "opId": "admin_status_api_admin_status_get",
+  "is_admin_path": true,
+  "rids": []
+ }
+}

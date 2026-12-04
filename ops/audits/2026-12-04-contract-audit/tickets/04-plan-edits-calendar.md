@@ -1,0 +1,75 @@
+# Plan edits: move session, probe sprint, add-back, course-changes, calendar and record
+
+Area: 04-plan-edits-calendar. Draft ticket from the contract audit, not yet in ops/tasks.
+
+Owner (suggested, tech-pm decides): stream 5 algorithms (tech-2); stream 1 product-and-ui (product-lead).
+
+Calendar sync is T207 (`origin/wbs/1.22-t207-calendar`), academic record is T198 (`origin/wbs/5.17-t198-academic-record`), goals are T199 (product-lead). Land those before inventing parallel routes. Origin: UI intended; plan shape-gaps are actual (prototype/web Plan page works on the base).
+
+## Draft contracts (copied from raw/contracts-A.md)
+
+Origin label: actual/intended
+
+### A1. Move a clashing session (row 73)
+- Method and path: `POST /api/students/{sid}/plan/sessions/{session_id}/move`
+- Request (Week.tsx:70-73, clash object Day.clash in data.ts:90): `{to: {day: string (ISO date), at: string ("11:00")}, reason?: "clash"}`
+- Response (Day/Sess types, data.ts:89-90): the change card used by other plan edits plus `{version, entry_id}` so the existing `POST /plan-log/{version}/put-back` can serve the Undo action (Week.tsx:72 passes an Undo).
+- Persistence: a plan-log row with kind `move_session` and inverse payload; plan/week must then return the session on the new day. Needs a day/at field on plan/week blocks first (see shape-gap row 72).
+- Owner: stream 5 (tech-2), UI in stream 1.
+
+Origin label: intended
+
+### A2. Probe sprint: predict, then answer 3 checks (row 82)
+- Method and path: `POST /api/students/{sid}/goals/{goal_id}/probe` (start, returns the 3 checks and the pass band) and `POST /api/students/{sid}/goals/{goal_id}/probe/answers`
+- Request (Sheets.tsx:272-290): start `{}`; answers `{answers: [{skill_id, pred: 1|2|3 (how sure), ans: int}]}`
+- Response (PROBE in data.ts:175-181): start `{goal, why, band, skills: [{id, t, q, opts[]}]}` (the correct option `a` stays server-side); answers `{right: int, of: 3, passed: bool, band, per_skill: [{id, right, pred}]}`
+- Persistence: probe attempt per student per goal, counted as practice not proof; result feeds the interest-vs-evidence rule (T196 IVE-01..06). Confidence is stored like Answer.confidence (main.py:463).
+- Owner: stream 5 (tech-2); T196 defines the rule set but no route.
+
+Origin label: intended
+
+### A3. Add a skipped skill back (row 89)
+- Method and path: `POST /api/students/{sid}/plan/add-back` and `DELETE /api/students/{sid}/plan/add-back/{skill_id}` (for the Undo at Degree.tsx:199)
+- Request (Degree.tsx:192-202, SKIPS in data.ts:222): `{skill_id: string, minutes?: int}`
+- Response: `{skill_id, added: true, minutes, day, version}` (UI shows "On Thursday, 20 min"), plus the change card.
+- Persistence: plan-log row kind `add_back` with inverse; the planner must keep the skill out of the next re-plan skip list while the row stands.
+- Owner: stream 5 (tech-2).
+
+Origin label: intended
+
+### A4. Student-side "new course lands" (row 93)
+- Method and path: `GET /api/students/{sid}/course-changes`
+- Request: none (Sheets.tsx:22-34 imports COURSE_ADDED from data.ts:~210).
+- Response (COURSE_ADDED, data.ts): `{code, t (title), term, when, by: "The institute", mapped: bool, moved: string[]}` as a list of changes affecting this student's plan.
+- Persistence: derived from the admin course-changes records (`/api/admin/course-changes`) joined to the student's plan versions; read only, no new table needed.
+- Owner: stream 3 (tech-3) for the course-change pipeline, student view in stream 5.
+
+## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)
+
+| origin | verdict | status | UI element | missing / dropped | file:line |
+|---|---|---|---|---|---|
+| actual | shape-gap | confirmed | Trail top to bottom: stops with proof state, evidence line,~ | stop.needs (prerequisite edges), evidence line per stop (model has ev~ | frontend/src/riffs/plan/v1/data.ts:34 |
+| actual | shape-gap | confirmed | Week view: sessions by day with kind, minutes, clash, busy ~ | per-day slot, session kind (review/practice/new/revision), clash, eve~ | frontend/src/riffs/plan/v1/Week.tsx:107 |
+| intended | missing-route | new | Move a clashing session to Sun 11 am (Week 'Move to') | move-session lever (KINDS: study_time, credits, minor, offering, skil~ | frontend/src/riffs/plan/v1/Week.tsx:78 |
+| actual | shape-gap | confirmed | Semester view: courses with topics, exam flags, registratio~ | exam dates, registration opens/eligible/outside, topics-per-course wi~ | frontend/src/riffs/plan/v1/Semester.tsx:96 |
+| intended | shape-gap | confirmed | Pick a department elective (radiogroup) | elective choice (lever 'offering' takes course+value; credits/minor r~ | frontend/src/riffs/plan/v1/Semester.tsx:137 |
+| actual | shape-gap | confirmed | Degree view: terms done/now/ahead, SPI, credits, CPI runway | per-term SPI and credits, RECORD.{cpi, done, total}; student_card has~ | frontend/src/riffs/plan/v1/data.ts:122 |
+| actual | shape-gap | confirmed | Enter/Change CGPA, credits done, target CPI (inputs) | credits done, target CPI (profile takes grades, credit_headroom, not_~ | frontend/src/riffs/plan/v1/Sheets.tsx:553 |
+| actual | shape-gap | confirmed | Letter to future me at the cup (textarea, Save) | letter/note-to-self as goal-start line (R-207); no dedicated field | frontend/src/riffs/plan/v1/Degree.tsx:168 |
+| intended | shape-gap | confirmed | Set lead goal / add goal / pause goal (Goals sheet) | lead vs exploring vs paused roles, multiple goals (POST /goal takes o~ | frontend/src/riffs/plan/v1/Sheets.tsx:213 |
+| actual | shape-gap | confirmed | Goals list with interest vs evidence, fit band, forecast | interest (Curious/Keen/Committed), forecast ready%/likely range | frontend/src/riffs/plan/v1/data.ts:145 |
+| intended | missing-route | new | Probe sprint: predict then answer 3 checks for a new goal |  | frontend/src/riffs/plan/v1/Sheets.tsx:275 |
+| intended | shape-gap | confirmed | Fork screen: commit / lead+side / explore / stash (CHOICES) | choice ids commit/lead/explore/stash (backend choice string is free-f~ | frontend/src/mvp/ForkScreen.tsx:197 |
+| actual | shape-gap | confirmed | Plan history: versions with when, why, by, source, moved[] | by (You/Plux), source, moved[] kinds | frontend/src/riffs/plan/v1/data.ts:202 |
+| intended | missing-route | new | Add a skipped skill back onto the plan | add-back lever (none in KINDS) | frontend/src/riffs/plan/v1/Degree.tsx:199 |
+| actual | shape-gap | confirmed | Mock forms by level band, goal-specific | band suppression for no eligible items | frontend/src/riffs/plan/v1/Sheets.tsx:743 |
+| intended | missing-route | planned(product-lead/T199; calendar T20~ | Registration rules with dates, eligibility, outside steps |  | frontend/src/riffs/plan/v1/data.ts:140 |
+| intended | missing-route | new | New course lands: mapped tags/links, affected plans | Student sees the result as a change card; the data would come via his~ | frontend/src/riffs/plan/v1/Sheets.tsx:26 |
+| intended | missing-route | planned(product-lead/T222) | Deep goal maps, sourced citations and licences |  | frontend/src/riffs/plan/v1/data.ts:160 |
+| intended | missing-route | planned(product-lead/T222) | Catalogue source link per step |  | frontend/src/riffs/plan/v1/Sheets.tsx:155 |
+
+Unverified rows in this area (no live sample, not a finding): 5.
+
+Done when: (1) a persistence round-trip test for each route above passes (write, read back, restart, still there; repeat write not double counted; unknown student rejected; other student untouched); (2) `scripts/contract-check.sh` is green with the routes in `raw/openapi.json` and the call sites in the allowlist updated; (3) the matching rows in `raw/verified-*.json` are re-judged `ok`.
+
+Who does what: frontend items go to the product lead; backend items go to the tech lead and the owning stream (`ops/streams.yaml`). Never edit another stream's paths: file the change as a task to its owner.
