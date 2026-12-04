@@ -15,6 +15,8 @@ dependencies = [
   "psycopg[binary]>=3.1",
   "jinja2>=3.1",
   "python-multipart>=0.0.9",
+  "pypdfium2>=4.30",  # T205: PDF pages to images and clean-PDF text, all local
+  "pillow>=10",  # T205: shrink transcript photos before the model reads them
 ]
 
 [project.optional-dependencies]
