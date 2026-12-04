@@ -1,6 +1,6 @@
 {
-  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
-  "bank_version": 54,
+  "bank_sha": "d945d6c28e6ae3fe151104253b87c95f579af26b011789edfd42d10b16b006ba",
+  "bank_version": 58,
   "cards": {
     "customer_interviews": {
       "declared_proof": "known",
@@ -140,13 +140,23 @@
       },
       "link_refs": [],
       "prove": {
-        "candidate": "viva_briefs",
-        "human_gate": "STU-04 project viva on the MVP and iteration evidence.",
+        "assessment_scope": "The offline visitor checks the first-viewport CTA, required fields, invalid and valid submission, single completion and funnel events.",
+        "evidence": "code_graded_studio_asset",
+        "human_gate": "STU-04 project viva for outside MVP and iteration evidence.",
         "practice_sources": [
           "local:viva"
         ],
-        "reason": "A synthetic scenario cannot establish whether the learner shipped, observed onboarding and iterated on an actual MVP.",
-        "status": "deferred"
+        "skill_ids": [
+          "fnd_a_first_version_onboarding",
+          "fnd_scoping_an_mvp"
+        ],
+        "sources": [
+          "studio:first_version:exam_week_study_group",
+          "studio:first_version:hostel_marketplace",
+          "studio:first_version:mess_menu_feedback",
+          "studio:first_version:term_break_rides"
+        ],
+        "status": "covered"
       },
       "units": {
         "fnd_a_first_version_iterating": [
@@ -216,14 +226,32 @@
         "openstax_entrepreneurship"
       ],
       "prove": {
+        "assessment_scope": "Code checks evidence tags, segment selection and the slotted statement in bounded M18 cases.",
         "evidence": "code_graded_studio_asset",
+        "human_gate": "STU-03 human-labelled rubric for free-text rewording and justification, which stay in practice.",
+        "skill_ids": [
+          "fnd_assumption_mapping",
+          "fnd_early_adopters",
+          "fnd_pain_vs_nice_to_have",
+          "fnd_problem_solution_fit",
+          "fnd_problem_statements",
+          "fnd_the_mom_test"
+        ],
         "sources": [
           "studio:founder_cases:case_01",
           "studio:founder_cases:case_05",
           "studio:founder_cases:case_06",
           "studio:founder_cases:case_07",
           "studio:founder_cases:case_12",
-          "studio:founder_cases:case_19"
+          "studio:founder_cases:case_19",
+          "studio:framing_cases:fr_founder_03_1",
+          "studio:framing_cases:fr_founder_03_2",
+          "studio:framing_cases:fr_founder_03_3",
+          "studio:framing_cases:fr_founder_03_4",
+          "studio:framing_cases:fr_founder_04_1",
+          "studio:framing_cases:fr_founder_04_2",
+          "studio:framing_cases:fr_founder_04_3",
+          "studio:framing_cases:fr_founder_04_4"
         ],
         "status": "covered"
       },
@@ -826,14 +854,14 @@
       }
     ],
     "reason": "The original checked section exists; the full staged studio mock has unverified practice steps.",
-    "selection": "generated_v51_only",
+    "selection": "generated_v58_only",
     "status": "deferred"
   },
   "schema_version": 1,
   "sources": {
     "bank:founder_mcq": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "founder_mcq",
       "kind": "bank_family",
       "licence": "project-original",
@@ -841,7 +869,7 @@
     },
     "bank:founder_numeric": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "founder_numeric",
       "kind": "bank_family",
       "licence": "project-original",
@@ -849,7 +877,7 @@
     },
     "bank:founder_numeric2": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "founder_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
@@ -857,7 +885,7 @@
     },
     "bank:numbers_cases": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "numbers_cases",
       "kind": "bank_family",
       "licence": "project-original",
@@ -865,7 +893,7 @@
     },
     "bank:quick_fd_c01": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_fd_c01",
       "kind": "bank_family",
       "licence": "project-original",
@@ -873,7 +901,7 @@
     },
     "bank:quick_fd_c02": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_fd_c02",
       "kind": "bank_family",
       "licence": "project-original",
@@ -881,7 +909,7 @@
     },
     "bank:quick_fd_c03": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_fd_c03",
       "kind": "bank_family",
       "licence": "project-original",
@@ -889,7 +917,7 @@
     },
     "bank:quick_fd_c04": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_fd_c04",
       "kind": "bank_family",
       "licence": "project-original",
@@ -897,7 +925,7 @@
     },
     "bank:quick_noncs_c03": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_noncs_c03",
       "kind": "bank_family",
       "licence": "project-original",
@@ -905,7 +933,7 @@
     },
     "bank:quick_rest_c07": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_rest_c07",
       "kind": "bank_family",
       "licence": "project-original",
@@ -913,7 +941,7 @@
     },
     "bank:quick_rest_c08": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_rest_c08",
       "kind": "bank_family",
       "licence": "project-original",
@@ -921,7 +949,7 @@
     },
     "bank:quick_rest_c09": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_rest_c09",
       "kind": "bank_family",
       "licence": "project-original",
@@ -929,7 +957,7 @@
     },
     "bank:quick_rest_c10": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_rest_c10",
       "kind": "bank_family",
       "licence": "project-original",
@@ -1132,6 +1160,78 @@
       "path": "kg/packs/notes/investor_round.md",
       "title": "Practicing a clear product pitch"
     },
+    "studio:first_version:exam_week_study_group": {
+      "access_date": "2026-12-04",
+      "asset_group": "first_version",
+      "asset_id": "exam_week_study_group",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/flows/first_version_briefs.json",
+      "skill_ids": [
+        "fnd_a_first_version_onboarding",
+        "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+        "fnd_scoping_an_mvp",
+        "fnd_shipping_fast"
+      ],
+      "verifier": "bank/scripts/flows/first_version/harness.py"
+    },
+    "studio:first_version:hostel_marketplace": {
+      "access_date": "2026-12-04",
+      "asset_group": "first_version",
+      "asset_id": "hostel_marketplace",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/flows/first_version_briefs.json",
+      "skill_ids": [
+        "fnd_a_first_version_onboarding",
+        "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+        "fnd_scoping_an_mvp",
+        "fnd_shipping_fast"
+      ],
+      "verifier": "bank/scripts/flows/first_version/harness.py"
+    },
+    "studio:first_version:mess_menu_feedback": {
+      "access_date": "2026-12-04",
+      "asset_group": "first_version",
+      "asset_id": "mess_menu_feedback",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/flows/first_version_briefs.json",
+      "skill_ids": [
+        "fnd_a_first_version_onboarding",
+        "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+        "fnd_scoping_an_mvp",
+        "fnd_shipping_fast"
+      ],
+      "verifier": "bank/scripts/flows/first_version/harness.py"
+    },
+    "studio:first_version:term_break_rides": {
+      "access_date": "2026-12-04",
+      "asset_group": "first_version",
+      "asset_id": "term_break_rides",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/flows/first_version_briefs.json",
+      "skill_ids": [
+        "fnd_a_first_version_onboarding",
+        "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+        "fnd_scoping_an_mvp",
+        "fnd_shipping_fast"
+      ],
+      "verifier": "bank/scripts/flows/first_version/harness.py"
+    },
     "studio:founder_cases:case_01": {
       "access_date": "2026-12-04",
       "asset_group": "founder_cases",
@@ -1203,6 +1303,150 @@
         "fnd_problem_solution_fit"
       ],
       "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_03_1": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_03_1",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_03.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_03_2": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_03_2",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_03.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_03_3": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_03_3",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_03.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_03_4": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_03_4",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_03.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_04_1": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_04_1",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_04.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_04_2": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_04_2",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_04.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_04_3": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_04_3",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_04.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
+    },
+    "studio:framing_cases:fr_founder_04_4": {
+      "access_date": "2026-12-04",
+      "asset_group": "framing_cases",
+      "asset_id": "fr_founder_04_4",
+      "goal_ids": [
+        "goal_founder"
+      ],
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/framing_cases/cases_04.json",
+      "skill_ids": [
+        "fnd_early_adopters",
+        "fnd_pain_vs_nice_to_have",
+        "fnd_problem_solution_fit",
+        "fnd_the_mom_test"
+      ],
+      "verifier": "bank/scripts/framing_cases/check.py"
     }
   }
 }

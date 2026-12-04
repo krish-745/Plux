@@ -1,6 +1,6 @@
 {
-  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
-  "bank_version": 54,
+  "bank_sha": "d945d6c28e6ae3fe151104253b87c95f579af26b011789edfd42d10b16b006ba",
+  "bank_version": 58,
   "cards": {
     "linear_algebra": {
       "declared_proof": "code",
@@ -39,7 +39,7 @@
         ],
         "linear_systems": [
           {
-            "count": 24,
+            "count": 25,
             "sample_items": [
               "g_gre_algebra_0001",
               "g_gre_algebra_0002",
@@ -123,11 +123,11 @@
       "units": {
         "binomial_distribution": [
           {
-            "count": 7,
+            "count": 15,
             "sample_items": [
+              "g_probability_0016",
               "g_probability_0017",
-              "g_probability_0019",
-              "g_probability_0021"
+              "g_probability_0018"
             ],
             "source": "bank:probability"
           },
@@ -143,16 +143,16 @@
         ],
         "conditional_probability_bayes": [
           {
-            "count": 12,
+            "count": 30,
             "sample_items": [
+              "g_probability_0046",
               "g_probability_0047",
-              "g_probability_0049",
-              "g_probability_0051"
+              "g_probability_0048"
             ],
             "source": "bank:probability"
           },
           {
-            "count": 6,
+            "count": 10,
             "sample_items": [
               "g_proof_problems_0009",
               "g_proof_problems_0010",
@@ -163,11 +163,11 @@
         ],
         "probability_axioms": [
           {
-            "count": 23,
+            "count": 45,
             "sample_items": [
               "g_probability_0001",
-              "g_probability_0003",
-              "g_probability_0005"
+              "g_probability_0002",
+              "g_probability_0003"
             ],
             "source": "bank:probability"
           }
@@ -196,13 +196,22 @@
       "units": {
         "discrete_expectation_linearity": [
           {
-            "count": 12,
+            "count": 15,
             "sample_items": [
               "g_probability_0091",
               "g_probability_0092",
               "g_probability_0093"
             ],
             "source": "bank:probability"
+          },
+          {
+            "count": 6,
+            "sample_items": [
+              "g_proof_problems_0001",
+              "g_proof_problems_0002",
+              "g_proof_problems_0003"
+            ],
+            "source": "bank:proof_problems"
           }
         ],
         "inclusion_exclusion": [
@@ -227,7 +236,7 @@
             "source": "bank:probability"
           },
           {
-            "count": 12,
+            "count": 14,
             "sample_items": [
               "g_proof_problems_0005",
               "g_proof_problems_0006",
@@ -365,7 +374,7 @@
       "units": {
         "x_fractions_and_percentages": [
           {
-            "count": 19,
+            "count": 22,
             "sample_items": [
               "g_gre_algebra_0016",
               "g_gre_algebra_0017",
@@ -446,11 +455,11 @@
       "units": {
         "x_kelly_sizing": [
           {
-            "count": 16,
+            "count": 26,
             "sample_items": [
-              "g_options_kelly_0027",
-              "g_options_kelly_0030",
-              "g_options_kelly_0036"
+              "g_options_kelly_0003",
+              "g_options_kelly_0006",
+              "g_options_kelly_0009"
             ],
             "source": "bank:options_kelly"
           }
@@ -647,7 +656,7 @@
       }
     ],
     "origin": "project_original",
-    "selection": "generated_v51_only",
+    "selection": "generated_v58_only",
     "sources": [
       "mock:goal_quant"
     ],
@@ -657,7 +666,7 @@
   "sources": {
     "bank:cs_numeric": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "cs_numeric",
       "kind": "bank_family",
       "licence": "project-original",
@@ -665,7 +674,7 @@
     },
     "bank:estimation": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "estimation",
       "kind": "bank_family",
       "licence": "project-original",
@@ -673,7 +682,7 @@
     },
     "bank:gre_algebra": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gre_algebra",
       "kind": "bank_family",
       "licence": "project-original",
@@ -681,7 +690,7 @@
     },
     "bank:mental_maths": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "mental_maths",
       "kind": "bank_family",
       "licence": "project-original",
@@ -689,7 +698,7 @@
     },
     "bank:mental_maths_sprint": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "mental_maths_sprint",
       "kind": "bank_family",
       "licence": "project-original",
@@ -697,7 +706,7 @@
     },
     "bank:options_kelly": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "options_kelly",
       "kind": "bank_family",
       "licence": "project-original",
@@ -705,7 +714,7 @@
     },
     "bank:probability": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "probability",
       "kind": "bank_family",
       "licence": "project-original",
@@ -713,7 +722,7 @@
     },
     "bank:proof_problems": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "proof_problems",
       "kind": "bank_family",
       "licence": "project-original",
@@ -721,7 +730,7 @@
     },
     "bank:quant_numeric": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quant_numeric",
       "kind": "bank_family",
       "licence": "project-original",
@@ -729,7 +738,7 @@
     },
     "bank:quant_numeric2": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quant_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
@@ -737,7 +746,7 @@
     },
     "bank:quant_numeric3": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quant_numeric3",
       "kind": "bank_family",
       "licence": "project-original",
@@ -745,7 +754,7 @@
     },
     "bank:quick_band3_c11": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_band3_c11",
       "kind": "bank_family",
       "licence": "project-original",
@@ -753,7 +762,7 @@
     },
     "bank:quick_band3_c17": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_band3_c17",
       "kind": "bank_family",
       "licence": "project-original",
@@ -761,7 +770,7 @@
     },
     "bank:quick_probdist_c01": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_probdist_c01",
       "kind": "bank_family",
       "licence": "project-original",
@@ -769,7 +778,7 @@
     },
     "bank:quick_v42_c22": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_v42_c22",
       "kind": "bank_family",
       "licence": "project-original",
@@ -777,7 +786,7 @@
     },
     "bank:quick_v42_c43": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_v42_c43",
       "kind": "bank_family",
       "licence": "project-original",
@@ -785,7 +794,7 @@
     },
     "bank:sequences": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "sequences",
       "kind": "bank_family",
       "licence": "project-original",
@@ -793,7 +802,7 @@
     },
     "bank:statistics": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "statistics",
       "kind": "bank_family",
       "licence": "project-original",

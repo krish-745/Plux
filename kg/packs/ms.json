@@ -1,6 +1,6 @@
 {
-  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
-  "bank_version": 54,
+  "bank_sha": "d945d6c28e6ae3fe151104253b87c95f579af26b011789edfd42d10b16b006ba",
+  "bank_version": 58,
   "cards": {
     "h_gre_quant": {
       "declared_proof": "code",
@@ -41,7 +41,7 @@
         ],
         "linear_systems": [
           {
-            "count": 24,
+            "count": 25,
             "sample_items": [
               "g_gre_algebra_0001",
               "g_gre_algebra_0002",
@@ -63,7 +63,7 @@
         ],
         "x_fractions_and_percentages": [
           {
-            "count": 19,
+            "count": 22,
             "sample_items": [
               "g_gre_algebra_0016",
               "g_gre_algebra_0017",
@@ -179,15 +179,17 @@
     }
   },
   "mock": {
-    "candidate": "Validated GRE selection",
-    "reason": "The GRE selection is not fully present in the checked seed.",
-    "status": "deferred"
+    "origin": "project_original",
+    "sources": [
+      "local:gre_quant"
+    ],
+    "status": "covered"
   },
   "schema_version": 1,
   "sources": {
     "bank:gate_numeric6": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gate_numeric6",
       "kind": "bank_family",
       "licence": "project-original",
@@ -195,7 +197,7 @@
     },
     "bank:gate_verbal": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gate_verbal",
       "kind": "bank_family",
       "licence": "project-original",
@@ -203,7 +205,7 @@
     },
     "bank:gre_algebra": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gre_algebra",
       "kind": "bank_family",
       "licence": "project-original",
@@ -211,7 +213,7 @@
     },
     "bank:gre_geometry": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gre_geometry",
       "kind": "bank_family",
       "licence": "project-original",
@@ -219,7 +221,7 @@
     },
     "bank:mental_maths": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "mental_maths",
       "kind": "bank_family",
       "licence": "project-original",
@@ -227,7 +229,7 @@
     },
     "bank:mental_maths_sprint": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "mental_maths_sprint",
       "kind": "bank_family",
       "licence": "project-original",
@@ -235,7 +237,7 @@
     },
     "bank:sequences": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "sequences",
       "kind": "bank_family",
       "licence": "project-original",
@@ -243,7 +245,7 @@
     },
     "local:gre_quant": {
       "access_date": "2026-12-04",
-      "count": 94,
+      "count": 100,
       "item_ids": [
         "g_mental_maths_0001",
         "g_mental_maths_0012",
@@ -273,6 +275,7 @@
         "g_gre_algebra_0003",
         "g_gre_algebra_0007",
         "g_gre_algebra_0009",
+        "g_gre_algebra_0010",
         "g_gre_algebra_0023",
         "g_gre_algebra_0025",
         "g_gre_algebra_0027",
@@ -319,6 +322,11 @@
         "g_gre_geometry_0054",
         "g_gre_geometry_0055",
         "g_gre_geometry_0059",
+        "g_probability_0002",
+        "g_probability_0024",
+        "g_probability_0032",
+        "g_probability_0042",
+        "g_probability_0052",
         "g_probability_0071",
         "g_probability_0079",
         "g_probability_0112",

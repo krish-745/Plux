@@ -1,6 +1,6 @@
 {
-  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
-  "bank_version": 54,
+  "bank_sha": "d945d6c28e6ae3fe151104253b87c95f579af26b011789edfd42d10b16b006ba",
+  "bank_version": 58,
   "cards": {
     "u_csat": {
       "declared_proof": "code",
@@ -87,7 +87,7 @@
         ],
         "x_fractions_and_percentages": [
           {
-            "count": 19,
+            "count": 22,
             "sample_items": [
               "g_gre_algebra_0016",
               "g_gre_algebra_0017",
@@ -164,6 +164,16 @@
       "prove": {
         "assessment_scope": "Original known-answer items for polity, public finance and environment within GS prelims.",
         "evidence": "code_graded_studio_asset",
+        "skill_ids": [
+          "balanced_surplus_deficit_budget",
+          "carbon_pricing_global_warming",
+          "direct_indirect_taxes",
+          "emissions_cap_permit_price",
+          "government_unitary_federal",
+          "national_local_public_goods",
+          "social_private_costs_benefits",
+          "unconditional_conditional_grants"
+        ],
         "sources": [
           "studio:gs_prelims:gs_budget",
           "studio:gs_prelims:gs_cap",
@@ -320,7 +330,7 @@
   "sources": {
     "bank:gate_numeric6": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gate_numeric6",
       "kind": "bank_family",
       "licence": "project-original",
@@ -328,7 +338,7 @@
     },
     "bank:gate_verbal": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gate_verbal",
       "kind": "bank_family",
       "licence": "project-original",
@@ -336,7 +346,7 @@
     },
     "bank:gre_algebra": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "gre_algebra",
       "kind": "bank_family",
       "licence": "project-original",
@@ -344,7 +354,7 @@
     },
     "bank:mental_maths": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "mental_maths",
       "kind": "bank_family",
       "licence": "project-original",
@@ -352,7 +362,7 @@
     },
     "bank:mental_maths_sprint": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "mental_maths_sprint",
       "kind": "bank_family",
       "licence": "project-original",
@@ -360,7 +370,7 @@
     },
     "bank:quick_band3_c17": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_band3_c17",
       "kind": "bank_family",
       "licence": "project-original",
@@ -368,7 +378,7 @@
     },
     "bank:quick_band_c27": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_band_c27",
       "kind": "bank_family",
       "licence": "project-original",
@@ -376,7 +386,7 @@
     },
     "bank:quick_v42_c44": {
       "access_date": "2026-12-04",
-      "bank_version": 54,
+      "bank_version": 58,
       "family": "quick_v42_c44",
       "kind": "bank_family",
       "licence": "project-original",
