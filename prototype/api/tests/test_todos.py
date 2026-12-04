@@ -21,6 +21,7 @@ SKILL = "des_8pt_spacing_system"
 def design(client, monkeypatch, tmp_path):
     (tmp_path / "rows.jsonl").touch()
     monkeypatch.setattr(todo_seed, "DATED_DIRECTORY", tmp_path)
+    monkeypatch.setattr(todos.source_material, "outside_steps", lambda *_: [])
     monkeypatch.setenv("P1_TODOS", "demo")
     _ok(client.post("/api/admin/reset"))
     # Reset keeps the catalogue. Start the design checks with their explicit source fixtures.
@@ -204,6 +205,26 @@ def test_release_ignores_persisted_legacy_rows(design, monkeypatch):
     assert design.post(f"{TODOS}/{card['id']}/accept").status_code == 404
     monkeypatch.setenv("P1_TODOS", "demo")
     assert _refresh(design)["coming_up"] == [card]
+
+
+def test_release_graph_learning_todo_exposes_source_and_keeps_return_check(design, monkeypatch):
+    def sources(skill, _prefer):
+        if skill != SKILL:
+            return []
+        return [dict(kind="learn", resource_id="reading", source_id="chapter-01", title="Spacing basics",
+                     url="https://example.org/spacing", citation="Spacing basics, pages 2–4",
+                     licence="CC-BY-4.0", action="Read pages 2–4 of Spacing basics.", minutes=8,
+                     page_range=[2, 4])]
+
+    monkeypatch.setattr(todos.source_material, "outside_steps", sources)
+    monkeypatch.setenv("P1_TODOS", "1")
+    card, = _refresh(design)["coming_up"]
+    assert card["kind"] == "learn" and card["source_id"] == "chapter-01" and card["page_range"] == [2, 4]
+    assert _ok(design.post(f"{TODOS}/{card['id']}/accept"))["todo"]["status"] == "accepted"
+    assert _refresh(design)["outside_steps"][0]["id"] == card["id"]
+    done = _ok(design.post(f"{TODOS}/{card['id']}/done"))
+    assert done["return_check"]["skill"] == SKILL
+    assert _refresh(design)["return_check"]["reason"] == "outside_done"
 
 
 def test_generic_role_copy_omits_seed_identity(design):
