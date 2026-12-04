@@ -27,6 +27,7 @@ PORT = 8098
 ALLOWED_ORIGINS = ["http://localhost:8099", "http://127.0.0.1:8099"]
 MAX_TTS_CHARS = 1500
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+TTS_STEPS = int(os.environ.get("VOICE_TTS_STEPS", "5"))  # package default is 8; 5 is faster, still clear
 
 STATE: dict = {"tts": None, "stt": None, "styles": {}, "load_ms": {}, "sample_rate": 44100}
 
@@ -149,7 +150,7 @@ def tts(body: TtsIn):
         style = _style(voice)
     except Exception:
         raise HTTPException(400, f"unknown voice {voice}")
-    wav, _dur = STATE["tts"].synthesize(text, voice_style=style, lang=body.lang or "en")
+    wav, _dur = STATE["tts"].synthesize(text, voice_style=style, lang=body.lang or "en", total_steps=TTS_STEPS)
     samples = np.asarray(wav, dtype=np.float32).reshape(-1)
     return Response(_to_wav_bytes(samples, STATE["sample_rate"]), media_type="audio/wav")
 
