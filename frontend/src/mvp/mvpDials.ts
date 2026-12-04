@@ -13,13 +13,25 @@ import { comeback } from './deck'
 import { dock, type ModelState } from './dock'
 import { mvpDials } from './mvpDialState'
 import { devData, setDevData, type DevData } from './worst'
+import { PLACES } from '@/studio/plan'
+
+/* The frontend checklist in DialKit: pick a page, open it or its checklist. */
+const PAGES = PLACES.map((p) => p.label)
+const pageOf = (label: string) => PLACES.find((p) => p.label === label)
 
 export { mvpDials } from './mvpDialState'
 
 export function MvpDials() {
+  const page = useRef(PAGES[0]!)
   const v = useDialKit(
     'Product',
     {
+      Pages: {
+        Page: { type: 'select', options: PAGES, default: PAGES[0]! },
+        'Open page': { type: 'action', label: 'Open page' },
+        'Open checklist': { type: 'action', label: 'Open checklist' },
+        'Next to draw': { type: 'action', label: 'Next to draw' }
+      },
       Agent: {
         'Toggle sidebar': { type: 'action', label: 'Toggle sidebar' },
         'Toggle Just talk': { type: 'action', label: 'Toggle Just talk' },
@@ -68,6 +80,16 @@ export function MvpDials() {
         if (action.endsWith('Toggle sidebar')) agent.open ? closeAgent() : openAgent()
         else if (action.endsWith('Toggle Just talk')) agent.talk = !agent.talk
         else if (action.endsWith('Replay wave')) sweepInto(() => {})
+        else if (action.endsWith('Open page') || action.endsWith('Open checklist') || action.endsWith('Next to draw')) {
+          const p = pageOf(page.current)
+          if (!p) return
+          const todo = p.views.find((x) => x.design !== 'done')
+          const open = p.views.find((x) => x.open)?.open ?? (p.screen ? `#${p.screen}` : null)
+          const to = action.endsWith('Open page') ? open : action.endsWith('Next to draw') ? (todo ? `#todo/${todo.id}` : null) : `#studio/plan`
+          if (!to) return
+          if (to.startsWith('/')) location.href = to
+          else location.hash = to
+        }
       }
     }
   )
@@ -81,6 +103,8 @@ export function MvpDials() {
     cap: v.States['Cap reached'],
     comeback: v.States.Comeback
   })
+
+  page.current = v.Pages.Page as string
 
   useEffect(() => {
     const s = document.documentElement.style

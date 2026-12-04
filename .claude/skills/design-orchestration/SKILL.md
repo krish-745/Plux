@@ -37,8 +37,10 @@ The design is for the product as it will be, not for whatever happens to be buil
 - [ ] **Every branch:** what each live `wbs/*` branch has built or is building for this screen (backend routes, contracts, data, the agent's tools). Use `branch-survey.sh` from the orchestrate skill.
 - [ ] **What we have:** `/mvp`, the latest riff for this flow, and the Studio's design-system parts that already serve it.
 - [ ] **The wires delta:** `frontend/docs/wires-delta.html`, served from `/tmp/wires-drift/page/` on :5196 (it can be stale, so check its date against the PRD and tickets). Its screen-by-screen add/change/remove rows.
-- [ ] **Update the wires page with the result:** the screen's section in `frontend/docs/frontend-status.html` (one page for the whole frontend, onboarding first): wires then, built now, backend, and Have / Build now / Design ahead per feature, linked from the delta.
+- [ ] **Put the result in the frontend checklist:** `frontend/src/studio/status.json`, seen in the Studio (`/mvp?dev#studio/plan`), the briefs (`#todo/<id>`) and DialKit (Pages). Per feature: `design` (drawn yet, the product lead's question) and `wiring` (talks to a real backend yet, secondary).
 - [ ] **The result:** one table of features and affordances for this screen, each row with its source and a status: *have*, *build now*, *design ahead*. Show it to the user before the build.
+
+**The checklist stays current on its own.** At the start of a design session, launch one Codex Sol in the background on `frontend/docs/status-refresh.md` and keep working; never wait on it. Read its five-line report when it lands.
 
 **Design for the maximum.** If the PRD or a ticket asks for a feature, design it, even when no branch has built its backend yet. Sample data stands in behind the backend contract's shapes. The frontend leads; the devs see what it needs and push the backend to meet it. Never drop a feature because nobody built it yet, and never cut one the user asked for.
 

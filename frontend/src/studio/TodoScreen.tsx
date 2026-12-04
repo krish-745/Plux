@@ -30,7 +30,7 @@ export default function TodoScreen() {
   const prev = place.views[i - 1]
   const next = place.views[i + 1]
   const built = BUILT[view.id]
-  const open = built ? built.href : place.screen && !view.status.startsWith('Missing') ? `#${place.screen}` : null
+  const open = view.open ?? (built ? built.href : place.screen && !view.status.startsWith('Missing') ? `#${place.screen}` : null)
 
   return (
     <main className="studio todo">
@@ -41,7 +41,7 @@ export default function TodoScreen() {
       <h1>{view.name}</h1>
       <div className="st-chips">
         <span className={`st-chip s-${view.status.split(' ')[0]!.toLowerCase()}`}>{view.status}</span>
-        <span className="st-chip">Priority {view.pri}</span>
+        <span className="st-chip">Wiring: {view.wiring}</span>
         {built && <span className="st-chip s-exists">Built</span>}
       </div>
       {built && <p className="st-built">{built.note}</p>}
@@ -50,6 +50,12 @@ export default function TodoScreen() {
         <p>{view.lacking}</p>
         <h2>Requirements</h2>
         <p className="st-rows">{view.rows}</p>
+        {view.backend && (
+          <>
+            <h2>Backend</h2>
+            <p>{view.backend}</p>
+          </>
+        )}
       </section>
       <nav className="st-step" aria-label="Other views in this place">
         {prev ? <a href={`#todo/${prev.id}`}>← {prev.name}</a> : <span />}
@@ -57,8 +63,8 @@ export default function TodoScreen() {
         {next ? <a href={`#todo/${next.id}`}>{next.name} →</a> : <span />}
       </nav>
       <p className="st-foot">
-        Brief only, nothing drawn yet. Source: <code>ops/design-gaps-prd-v2.md</code>. {PLACES.reduce((n, p) => n + p.views.length, 0)} views in the
-        plan. <a href="#studio/plan">See them all</a>
+        Source: <code>src/studio/status.json</code>, checked {place.checked}. {PLACES.reduce((n, p) => n + p.views.length, 0)} features in the
+        checklist. <a href="#studio/plan">See them all</a>
       </p>
     </main>
   )

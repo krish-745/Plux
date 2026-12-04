@@ -16,7 +16,7 @@ import { persona, type Proof, type Skill } from '@/base/journey'
 import HoloCard from '@/mvp/holo/HoloCard'
 import { holoOf, openSkill } from '@/mvp/holo/skill'
 import { openPack } from '@/mvp/holo/Pack'
-import { PLACES } from './plan'
+import { PLACES, STATUS_UPDATED } from './plan'
 import { STUDIO_SUBS } from './subs'
 import SystemLab from './SystemLab'
 import DirectionLab from './DirectionLab'
@@ -24,7 +24,7 @@ import AssetsLab from './AssetsLab'
 
 const LABS = [
   { href: '#studio/system', title: 'Design system', note: 'Tokens and ui-sdk parts in our look, with live tweaks' },
-  { href: '#studio/plan', title: 'Design plan', note: 'Every view PRD v2 needs, with what each is missing' },
+  { href: '#studio/plan', title: 'Frontend checklist', note: 'Every page and feature: drawn yet, and wired yet' },
   { href: '#studio/lab', title: 'Experiments', note: 'The holo card and pack, logo variants, avatar moods' },
   { href: '#studio/cards', title: 'Cards', note: 'Every card face and back, all 29 drawings' },
   { href: '/lab', title: 'Avatar lab', note: 'The engine: shapes, faces, tones, frozen frames' },
@@ -76,19 +76,20 @@ function Labs() {
 }
 
 function Plan() {
-  const total = PLACES.reduce((n, p) => n + p.views.length, 0)
-  const missing = PLACES.reduce((n, p) => n + p.views.filter((v) => v.status.startsWith('Missing')).length, 0)
+  const all = PLACES.flatMap((p) => p.views)
+  const n = (f: (v: (typeof all)[number]) => boolean) => all.filter(f).length
   return (
     <>
-      <h1>Design plan</h1>
+      <h1>Frontend checklist</h1>
       <p className="st-lede">
-        {total} views across {PLACES.length} places, {missing} not started. Open one for its brief.
+        {all.length} features across {PLACES.length} places. Drawn: {n((v) => v.design === 'done')}, partly: {n((v) => v.design === 'partial')}, not yet:{' '}
+        {n((v) => v.design === 'todo')}. Wired to a real backend: {n((v) => v.wiring === 'wired')}. Updated {STATUS_UPDATED}; open a feature for its brief.
       </p>
       <div className="st-plan">
         {PLACES.map((p) => (
           <section key={p.id} className="st-place">
             <h2>
-              {p.label} {p.isNew && <span className="st-chip new">New</span>}
+              {p.label} {p.isNew && <span className="st-chip new">New</span>} <small>checked {p.checked}</small>
             </h2>
             <ul>
               {p.views.map((v) => (
@@ -96,7 +97,7 @@ function Plan() {
                   <a href={`#todo/${v.id}`}>
                     <i className={`rs-dot ${({ Exists: 'ok', Partial: 'part', Missing: 'miss' } as Record<string, string>)[v.status.split(' ')[0]!] ?? 'else'}`} aria-hidden="true" />
                     <span>{v.name}</span>
-                    <small>{v.pri}</small>
+                    <small>{v.wiring === 'unchecked' ? '' : v.wiring}</small>
                   </a>
                 </li>
               ))}
