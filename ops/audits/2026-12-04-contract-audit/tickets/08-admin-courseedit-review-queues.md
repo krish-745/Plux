@@ -4,11 +4,11 @@ Area: 08-admin-courseedit-review-queues. Draft ticket from the contract audit, n
 
 Owner (suggested, tech-pm decides): stream 7 runtime-and-platform (tech-3); stream 2 truth (tech-pm).
 
-65 admin operations exist and answered in the endpoint run. The shape-gaps below are fields the admin screen edits that the route drops (CourseEdit has only credits and semester). T196/T208 run reviews on a file-based page; add a live write only if the admin screen must save. Origin: actual (prototype/web admin) and intended (frontend/ admin).
+65 admin operations exist and answered in the endpoint run. The shape-gaps below are fields the admin screen edits that the route drops (CourseEdit has only credits and semester). T196/T208 run reviews on a file-based page; add a live write only if the admin screen must save. Label: intended (frontend/ not wired yet) + reference (prototype/web admin already uses these routes).
 
 ## Draft contracts (copied from raw/contracts-A.md)
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### E1. Review queue verdicts (row 192)
 - Method and path: `POST /api/admin/review/{queue}/{item_id}` where queue is `eval-cases`
@@ -19,12 +19,12 @@ Origin label: intended
 
 ## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)
 
-| origin | verdict | status | UI element | missing / dropped | file:line |
+| label | verdict | status | UI element | missing / dropped | file:line |
 |---|---|---|---|---|---|
-| actual | shape-gap | confirmed | Inject event buttons (EVENTS) into selected student | event kinds exam/course change/skip (live takes weeks, pattern) | frontend/src/mvp/AdminScreen.tsx:201 |
-| actual | shape-gap | confirmed | Catalogue: courses table (code, title, credits, sem, feeds)~ | feeds (course to skills) and plansUsing | frontend/src/mvp/AdminScreen.tsx:41 |
-| actual | shape-gap | confirmed | Edit a course: credits and semester, then recheck cap | sem and feeds editable in UI; CourseEdit has only name, credits | frontend/src/mvp/AdminScreen.tsx:94 |
-| actual | shape-gap | confirmed | Eval lab: held-out aggregates, baselines, kappa, review que~ | dated held-out aggregates, baselines, kappa (proposed /api/admin/eval~ | frontend/src/mvp/AdminParts.tsx:4 |
+| intended + reference | shape-gap | confirmed | Inject event buttons (EVENTS) into selected student | event kinds exam/course change/skip (live takes weeks, pattern) | frontend/src/mvp/AdminScreen.tsx:201 |
+| intended + reference | shape-gap | confirmed | Catalogue: courses table (code, title, credits, sem, feeds)~ | feeds (course to skills) and plansUsing | frontend/src/mvp/AdminScreen.tsx:41 |
+| intended + reference | shape-gap | confirmed | Edit a course: credits and semester, then recheck cap | sem and feeds editable in UI; CourseEdit has only name, credits | frontend/src/mvp/AdminScreen.tsx:94 |
+| intended + reference | shape-gap | confirmed | Eval lab: held-out aggregates, baselines, kappa, review que~ | dated held-out aggregates, baselines, kappa (proposed /api/admin/eval~ | frontend/src/mvp/AdminParts.tsx:4 |
 | intended | missing-route | new | Review queue: 'Add as a case' / 'Not a failure' |  | frontend/src/mvp/AdminParts.tsx:492 |
 | intended | missing-route | planned(tech-pm/T196) | Human review queues, reviewer sign-off, held keys, figure-c~ |  | frontend/src/mvp/AdminParts.tsx:43 |
 

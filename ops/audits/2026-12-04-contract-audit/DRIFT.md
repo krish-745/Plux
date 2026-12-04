@@ -20,3 +20,13 @@ Baseline in `raw/openapi.json` and `raw/contract-allow.json` was refreshed to th
 | GET /api/students/{sid}/gaps (main.py:695) | No row. `frontend/` at 58ff392e has no call to it; the Board 'Find my gaps' card is a 10-question check. | out `{gaps: [{skill, practice_acc, practice_n, exam_acc, exam_n}]}` | Unclassified: a Plan/skills screen would need a design row first. |
 
 Rows carry a `drift_note` in `raw/verified-A.json` and `raw/verified-B.json`; `raw/build-readme.py` prints them in the matching tickets (03, 04, 05, 06, 08). The renamed `/engine2/...` routes are unchanged here.
+
+## Delta proof (5 Dec, run in-process, LLM_FAKE=1, throwaway DB; `raw/delta-proof.json`, `raw/delta-mounts.json`)
+
+| Change | Evidence | Impact on tickets |
+|---|---|---|
+| GET /api/students/{sid}/gaps | 200, keys `[gaps]`, empty list for seed student S028 | None. No UI row; frontend at 58ff392e never calls it. |
+| POST /api/students/{sid}/board-tap | correct tap: 200 `{recorded, score_before 0.75, score_after 0.7826, proven false}`; wrong tap: 200 `{recorded:false}`; unknown skill: 404. Persists: 1 `board_practice` event written, and a fresh process reads it back. | Row 47 / T170 stays open (not the 'quieter / catch it' row); no UI calls it. |
+| PATCH /api/admin/edit/record/{sid} | 200, keys `[audit, checked, message, ok, replan, replanned, row]`; revision 1 -> 2, grade 6 -> 8, source admin. Fresh process reads revision 2 and one audit row at GET /api/admin/edits. The row was seeded in-process because student POST /record is unmounted. | Ticket 08 (admin record edit) can be wired; student record tickets still need `academic_record.router` mounted. |
+| 5 renamed engine2 routes | `/engine2/{sid}/state,levels,next,evidence` and `/engine2/shadow` all 200. Old `/api/engine2/{sid}/state` and `/api/admin/engine2/shadow` now 404. Prefix changed in engine2/router.py (`/api` -> `/engine2`) and levels_router.py (`/api/engine2` -> `/engine2`). | Any ticket citing an old engine2 path needs the new one. `frontend/` has no caller (only a prose mention in studio/status.json:1290), so no break. |
+| Mounts, 47982503..HEAD | include_router count 21 -> 21; nothing newly mounted. Still unmounted: notebook.py, uploads.py, todos.py, rewards.py, academic_record.py, studio/routes.py; no `source_material` module exists. | Tickets 01, 02 (notebook, todos, rewards) and the student record rows stay 'backend not mounted'. |

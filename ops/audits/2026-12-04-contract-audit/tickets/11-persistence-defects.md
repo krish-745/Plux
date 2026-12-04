@@ -1,6 +1,6 @@
 # Backend saves that do not hold: six defects with a repro
 
-Area: 11-persistence-defects. Draft ticket from the contract audit, not yet in ops/tasks. Label: **actual** (reproduced against the running backend, not read from code).
+Area: 11-persistence-defects. Draft ticket from the contract audit, not yet in ops/tasks. Label: **actual (reproduced against the backend)**, not read from code.
 
 Owner (suggested, tech-pm decides): tech lead for backend; each fix goes to the owner of the route's file in `ops/streams.yaml`.
 

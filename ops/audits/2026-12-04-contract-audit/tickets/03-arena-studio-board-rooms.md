@@ -4,11 +4,11 @@ Area: 03-arena-studio-board-rooms. Draft ticket from the contract audit, not yet
 
 Owner (suggested, tech-pm decides): stream 5 algorithms (tech-2); stream 1 product-and-ui (product-lead); stream 6 professor (tech-lead).
 
-Arena rooms are built locally in `frontend/src/mvp/arena.ts`. Studio submit and ghost run are in `prototype/api/studio/routes.py` on the base (`origin/int/6.54-merge-4dec` and `wbs/5.39-t173-studio-marking` are merged) but base `main.py` does not mount `studio_router` (mounted behind `config.studio_enabled()` at `origin/wbs/6.17-source-todos-and-tools` main.py:168, not merged). The Board command runtime (`wbs/5.36-t170-board-runtime`, `prototype/api/board/`) is merged; its row 'Generated lesson states' is not a missing route on the base files. Drift: `POST /api/students/{sid}/board-tap` (main.py:684, `{skill, item, correct}`) is a graded Board tap, not the quiet/catch route, so row 135 stays open. Interview/role-play rooms need `plux/turn` session state (rows below). Origin: intended.
+Arena rooms are built locally in `frontend/src/mvp/arena.ts`. Studio submit and ghost run are in `prototype/api/studio/routes.py` on the base (`origin/int/6.54-merge-4dec` and `wbs/5.39-t173-studio-marking` are merged) but base `main.py` does not mount `studio_router` (mounted behind `config.studio_enabled()` at `origin/wbs/6.17-source-todos-and-tools` main.py:168, not merged). The Board command runtime (`wbs/5.36-t170-board-runtime`, `prototype/api/board/`) is merged; its row 'Generated lesson states' is not a missing route on the base files. Drift: `POST /api/students/{sid}/board-tap` (main.py:684, `{skill, item, correct}`) is a graded Board tap, not the quiet/catch route, so row 135 stays open. Interview/role-play rooms need `plux/turn` session state (rows below). Label: intended (frontend/ not wired yet).
 
 ## Draft contracts (copied from raw/contracts-A.md)
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### C1. Arena home: rooms by goal (row 154)
 - Method and path: `GET /api/students/{sid}/arena/rooms`
@@ -17,7 +17,7 @@ Origin label: intended
 - Persistence: rooms derived from the student's goal and the quant/GATE mock availability (goal_graphs.plan_scope mock flags); `results` read from the arena result log (see C2).
 - Owner: stream 5 (tech-2), per spec/no-route-yet.tsv; needs a phase L ticket (T173 covers marking, not the room list).
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### C2. Save a report card and redo (row 167)
 - Method and path: `POST /api/students/{sid}/arena/results` (save) and `POST /api/students/{sid}/arena/rooms/{room_id}/restart` (redo)
@@ -26,7 +26,7 @@ Origin label: intended
 - Persistence: arena_results table per student; also the destination for the Notebook save button ("Save to notebook" posts to the existing notebook route). A result is practice, not proof (R-127 solo rate reads the tries log only).
 - Owner: stream 1 with stream 5; depends on T173 open-work marking for the criteria.
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### D1. Plux gets quieter / Catch it (row 135)
 - Method and path: `POST /api/students/{sid}/plux/quiet` body `{level: "quiet"|"normal"}` and `POST /api/students/{sid}/plux/catch` body `{turn_id, what: string}`
@@ -38,14 +38,14 @@ Origin label: intended
 
 ## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)
 
-| origin | verdict | status | UI element | missing / dropped | file:line |
+| label | verdict | status | UI element | missing / dropped | file:line |
 |---|---|---|---|---|---|
 | intended | missing-route | on-branch(origin/int/6.54-merge-4dec) | Save a board line / side-question answer to Notebook | Side-answer save has ASIDE route but that is thread-only. | frontend/src/base/LearnBoard.tsx:1235 |
 | intended | missing-route | on-branch(origin/int/6.54-merge-4dec) | Save scene to Notebook at lesson end |  | frontend/src/base/LearnBoard.tsx:2071 |
 | intended | missing-route | on-branch(origin/wbs/5.36-t170-board-ru~ | Generated lesson states (named loading steps, repair, verif~ |  | frontend/src/base/LearnBoard.tsx:1485 |
 | intended | missing-route | new | Plux gets quieter / Catch it correction |  | frontend/src/base/LearnBoard.tsx:46 |
 | intended | missing-route | new | Arena home: rooms by goal, offer first/also/ask, minutes, p~ | Room.{kind, role, brief, chips, offer, mins}; arena.results[] | frontend/src/mvp/arena.ts:29 |
-| actual | shape-gap | confirmed | Answer mock questions, flag, submit | flagged[] (no field) | frontend/src/mvp/ArenaScreen.tsx:266 |
+| intended + reference | shape-gap | confirmed | Answer mock questions, flag, submit | flagged[] (no field) | frontend/src/mvp/ArenaScreen.tsx:266 |
 | intended | missing-route | on-branch(origin/int/6.54-merge-4dec) | Save mock mistake to Notebook |  | frontend/src/mvp/ArenaScreen.tsx:342 |
 | intended | missing-route | planned(product-lead/T173) | Format report: criteria, redline, replay, next rep, level, ~ |  | frontend/src/mvp/arena.ts:168 |
 | intended | missing-route | on-branch(origin/wbs/6.17-source-todos-~ | Teaching sources + figure holds per graded item, Learn this |  | frontend/src/mvp/ArenaScreen.tsx:8 |

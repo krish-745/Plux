@@ -217,13 +217,24 @@ for r in ROWS:
     ROW_BY_ID.setdefault(r["rid"], r)
 
 
+def lab(r):
+    """Label scheme (2026-12-05): frontend/ is the shipped UI, nothing is wired, so every finding about it is intended.
+    prototype/web is a working reference only: a row it already calls is 'intended + reference'."""
+    if r.get("origin") == "n/a":
+        return "n/a"
+    ref = r.get("ref_in_prototype_web")
+    if ref:
+        return "intended + reference" + (" (%s)" % c(ref, 50) if isinstance(ref, str) else "")
+    return "intended"
+
+
 def origin_of_section(txt):
     ids = []
     for m in re.finditer(r"rows? (\d+(?:(?:, | and )\d+)*)", txt):
         ids += [int(x) for x in re.findall(r"\d+", m.group(1))]
-    o = Counter(ROW_BY_ID[i]["origin"] for i in ids if i in ROW_BY_ID)
+    o = Counter(("intended + reference" if ROW_BY_ID[i].get("ref_in_prototype_web") else "intended") for i in ids if i in ROW_BY_ID)
     if o:
-        return "/".join(sorted(o))
+        return " / ".join(sorted(o))
     return "intended"
 
 
@@ -269,7 +280,7 @@ TICKET_DEFS = [
                 "and `notebook.py:57` `POST /draft` (the 'Make me notes' row, not in base notebook.py). "
                 "Step 1 is to mount `notebook.router` (and uploads, if wanted) in base `main.py` or merge the 6.17 hunks, with `source_material.py`; "
                 "step 2 is the draft routes below; step 3 is to make `frontend/src/riffs/notebook/v1/store.ts` call them. "
-                "Origin: UI intended (frontend/ makes 0 calls); `prototype/web` has no notebook screen."),
+                "Label: intended (frontend/ not wired yet); `prototype/web` has no notebook screen, so no reference."),
          extra=lambda: [f"- No write route today for: {c(x['feature'])}. Evidence: {c(x['evidence'])}" for x in NOWRITE if "notebook" in x["feature"].lower()]),
     dict(id="02-today-deck-packs-todos", key="today", title="Today: deck, packs, to-dos, comeback and change-card Keep",
          owner=[5, 1], contracts=("B", ["POST /api/students/{sid}/todos", "POST /api/students/{sid}/packs", "POST /api/students/{sid}/comeback"]),
@@ -277,7 +288,7 @@ TICKET_DEFS = [
                 "Verified 5 Dec on the base: `todos.py:18`, `rewards.py:18` (incl. `POST /shop/{item}` at :397) and `challenges.py:17` exist because `wbs/5.29-t171-to-dos`, "
                 "`wbs/5.28-t166-challenges` and `wbs/5.26-t166-rewards` are merged, but none is mounted in base `main.py` (mounted at `origin/wbs/6.17-source-todos-and-tools` main.py:140, 163, 164, not merged). "
                 "`wbs/1.22-t207-calendar` (`calendar_routes.py`, mounted at its main.py:130) is not merged and the file is not on the base; `wbs/6.35-continuity-l` (`continuity.py`, mounted at its main.py:146) likewise. "
-                "Mount or merge before writing new routes. Origin: intended."),
+                "Mount or merge before writing new routes. Label: intended (frontend/ not wired yet)."),
          extra=None),
     dict(id="03-arena-studio-board-rooms", key="arena", title="Arena, studio rooms and board: room list, report card save, Plux quiet/catch",
          owner=[5, 1, 6], contracts=("A", ["C1", "C2", "D1"]),
@@ -285,7 +296,7 @@ TICKET_DEFS = [
                 "but base `main.py` does not mount `studio_router` (mounted behind `config.studio_enabled()` at `origin/wbs/6.17-source-todos-and-tools` main.py:168, not merged). "
                 "The Board command runtime (`wbs/5.36-t170-board-runtime`, `prototype/api/board/`) is merged; its row 'Generated lesson states' is not a missing route on the base files. "
                 "Drift: `POST /api/students/{sid}/board-tap` (main.py:684, `{skill, item, correct}`) is a graded Board tap, not the quiet/catch route, so row 135 stays open. "
-                "Interview/role-play rooms need `plux/turn` session state (rows below). Origin: intended."),
+                "Interview/role-play rooms need `plux/turn` session state (rows below). Label: intended (frontend/ not wired yet)."),
          extra=None),
     dict(id="04-plan-edits-calendar", key="plan", title="Plan edits: move session, probe sprint, add-back, course-changes, calendar and record",
          owner=[5, 1], contracts=("A", ["A1", "A2", "A3", "A4"]),
@@ -294,38 +305,38 @@ TICKET_DEFS = [
                 "(mount line is `origin/wbs/5.17-t198-academic-record` main.py:125); T207 calendar is not merged and not on the base. "
                 "Drift: `PATCH /api/admin/edit/record/{sid}` (admin_edit.py:328) now serves the admin record edit only. `GET /api/students/{sid}/gaps` (main.py:695, `{gaps: [{skill, practice_acc, practice_n, exam_acc, exam_n}]}`) "
                 "is not consumed by any audited row: `frontend/` at 58ff392e has no call to it; the Board 'Find my gaps' card (LearnBoard.tsx:1490) is a 10-question check, not this read. Unclassified, no screen yet. "
-                "Origin: UI intended; plan shape-gaps are actual (prototype/web Plan page works on the base)."),
+                "Label: intended (frontend/ not wired yet); the plan shape-gaps are also reference (the prototype/web Plan page already uses those routes, see the file:line in the rows)."),
          extra=None),
     dict(id="05-you-memory-pickups-disputes", key="you", title="You and memory: disputes, observation feedback, 3-state pick-ups, lighter week",
          owner=[6, 1], contracts=("B", ["POST /api/students/{sid}/beliefs", "POST /api/students/{sid}/observations", "PUT /api/students/{sid}/memory/pickups", "POST /api/students/{sid}/lighter-week"]),
          intro=("Memory add, pin, export and forget routes exist and passed the persistence run; `frontend/` has no element for add, pin or export "
                 "(rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). "
-                "Verified 5 Dec: the record rows below are `academic_record.py` routes on the base, unmounted (mount line at `origin/wbs/5.17-t198-academic-record` main.py:125); the admin PATCH record route does not serve them. Origin: intended."),
+                "Verified 5 Dec: the record rows below are `academic_record.py` routes on the base, unmounted (mount line at `origin/wbs/5.17-t198-academic-record` main.py:125); the admin PATCH record route does not serve them. Label: intended (frontend/ not wired yet)."),
          extra=None),
     dict(id="06-onboarding-schema-and-slugs", key="onboarding", title="Onboarding: schema and slug mismatches between the design UI and onboarding.py",
          owner=[1, 6], contracts=("B", ["POST /api/students/{sid}/trials"]),
          intro=("The design UI sends programme slugs (cse, aids, me, econ, other), a cgpa 'unknown' sentinel, and a separate transcript-consent tick; "
                 "`prototype/api/onboarding.py` wants programme names, a float, and no transcript field. The onboarding branch `wbs/1.11-onboarding-view` "
                 "(local only, d38ee93d, unpushed) adds no calls. Verified 5 Dec: transcript upload and confirm (`origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84`, mounted at its main.py line 129) exist only on "
-                "that branch and `origin/int/5.48-t205`, neither merged, and the file is not on the base; the record rows need `academic_record.router` mounted (on the base, unmounted). Pick one side per field and record the call on the ticket. Origin: actual for the `/start` page in prototype/web, intended for frontend/ `riffs/onboarding/v4`."),
+                "that branch and `origin/int/5.48-t205`, neither merged, and the file is not on the base; the record rows need `academic_record.router` mounted (on the base, unmounted). Pick one side per field and record the call on the ticket. Label: intended (frontend/ not wired yet) for `riffs/onboarding/v4`; the `/start` page in prototype/web is a reference only."),
          extra=None),
     dict(id="07-voice-stt-tts", key="voice", title="Voice: speech-to-text, text-to-speech and the voice list (T176)",
          owner=[7, 1], contracts=None,
          intro=("T176 (tech-3) owns stt/tts. Persistence run found no audio upload route; speech routes only set prefs, mark spoken-upto and stream TTS. "
-                "`GET /api/speech/*` and `/speech/say|tts` are used by prototype/web (actual) but frontend/ has no caller (intended). "
+                "`GET /api/speech/*` and `/speech/say|tts` are used by prototype/web (reference, not shipped) but frontend/ has no caller (intended). "
                 "Draft contract is thin: no 'new' row exists, so the owner drafts it from T176."),
          extra=lambda: [f"- No write route today for: {c(x['feature'])}. Evidence: {c(x['evidence'])}" for x in NOWRITE if "voice" in x["feature"].lower()]),
     dict(id="08-admin-courseedit-review-queues", key="admin", title="Admin: CourseEdit fields, event kinds, eval lab and review queues (T208)",
          owner=[7, 2], contracts=("A", ["E1"]),
          intro=("65 admin operations exist and answered in the endpoint run. The shape-gaps below are fields the admin screen edits that the route drops "
-                "(CourseEdit has only credits and semester). T196/T208 run reviews on a file-based page; add a live write only if the admin screen must save. Origin: actual (prototype/web admin) and intended (frontend/ admin)."),
+                "(CourseEdit has only credits and semester). T196/T208 run reviews on a file-based page; add a live write only if the admin screen must save. Label: intended (frontend/ not wired yet) + reference (prototype/web admin already uses these routes)."),
          extra=None),
     dict(id="09-typed-response-models", key="typing", title="Typed response_model on every route so shapes can be machine-checked",
          owner=[7, 6], contracts=None,
          intro=("OpenAPI is untyped: {nu} of {no} operations have no response schema ({ng} of {ngt} GET routes return no typed fields). "
                 "A shape check cannot be run by a tool, so the {n_gap} shape-gap rows in this audit were read by hand. "
                 "Add `response_model` (pydantic) per route, start with the routes named in the shape-gap table of the README, "
-                "then extend `scripts/contract_check.py` to compare each TS type's fields to the schema. Origin: actual (backend)."
+                "then extend `scripts/contract_check.py` to compare each TS type's fields to the schema. Label: actual (reproduced against the backend): the untyped responses are read from `raw/openapi.json`."
                 ).format(nu=N_UNTYPED, no=N_OPS, ng=N_GET_UNTYPED, ngt=N_GET, n_gap=len(GAPS)),
          extra=None),
     dict(id="10-contract-gate-t111", key="gate", title="Contract gate (T111): keep scripts/contract-check.sh green in CI",
@@ -333,7 +344,11 @@ TICKET_DEFS = [
          intro=("`scripts/contract-check.sh` fails (exit 1) on: a new backend operation not in `raw/openapi.json`, a removed one, a frontend call whose path or "
                 "method has no route, and a dynamic path not in `raw/contract-allow.json` (currently {na} entry). It needs fastapi>=0.110 "
                 "(system 0.103 fails) and `LLM_FAKE=1`. Wire it into CI. Also make the persistence scenarios below pass or waive them with a reason, "
-                "and re-run the endpoint proof after each route change."
+                "and re-run the endpoint proof after each route change. "
+                "Scope today: `scripts/contract_check.py` scans `prototype/web` (app, lib, components) AND `frontend/src`, but it only recognises `api(`, `useApi(`, `post(`, `del(`, `put(`, `patch(` style helpers (plus two wrapper files in WRAP). "
+                "The shipped target is `frontend/`, which makes 0 backend calls, so on `frontend/` the gate currently checks nothing; it is effectively guarding the reference UI `prototype/web`. "
+                "Recommendation (not built): add a `--strict` mode that fails on every `frontend/` screen whose intended route (`raw/intended-wiring.json`) has no backend route in the OpenAPI, and switch it on when wiring starts. "
+                "Label: intended (frontend/ not wired yet)."
                 ).format(na=len(ALLOW.get("allow", []))),
          extra=lambda: ["Persistence defects found (file each to the owner of the route):"] + [f"- {c(op, 90)}: {c(ln, 200)}" for op, ln in FAILS]),
 ]
@@ -351,7 +366,7 @@ def rows_for(key):
 
 def row_line(r):
     miss = r.get("response_schema_fields_missing_for_ui") or r.get("ui_fields_not_in_schema") or r.get("note") or ""
-    return [r["origin"], vv(r), c(st(r), 40), c(r["ui_element"], 60), c(miss, 70), c(r["file:line"], 60)]
+    return [lab(r), vv(r), c(st(r), 40), c(r["ui_element"], 60), c(miss, 70), c(r["file:line"], 60)]
 
 
 def ticket_body(d):
@@ -365,7 +380,7 @@ def ticket_body(d):
         o.append("## Draft contracts (copied from raw/contracts-%s.md)" % src)
         o.append("")
         for k, v in pick(secs, keys):
-            o.append("Origin label: " + origin_of_section(v))
+            o.append("Label: " + origin_of_section(v) + " (frontend/ not wired yet)")
             o.append("")
             o.append(re.sub(r"^### ", "### ", v))
             o.append("")
@@ -380,7 +395,7 @@ def ticket_body(d):
             o += ["## Also"] + [""] + ex + [""]
     if rows:
         o += ["## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)", "",
-              table(["origin", "verdict", "status", "UI element", "missing / dropped", "file:line"], [row_line(r) for r in rows]), ""]
+              table(["label", "verdict", "status", "UI element", "missing / dropped", "file:line"], [row_line(r) for r in rows]), ""]
     notes = [r for r in ROWS if r.get("drift_note") and ticket_of(r) == d["key"]]
     if notes:
         o += ["Drift since the pin (5 Dec, base `cfa3ccfe`):", ""] + ["- row `%s`: %s. %s" % (c(r["file:line"], 60), c(r["ui_element"], 60), c(r["drift_note"])) for r in notes] + [""]
@@ -396,7 +411,7 @@ w = M.append
 
 w("# Contract audit: frontend to backend (4-5 Dec 2026)")
 w("")
-w("Generated by `raw/build-readme.py` from `raw/*.json`. Rerun it after any input changes. Every finding is labelled **actual** (a call or element that exists in running code) or **intended** (the design app `frontend/` or a spec says it should exist).")
+w("Generated by `raw/build-readme.py` from `raw/*.json`. Rerun it after any input changes. Labels: **intended (frontend/ not wired yet)** is every finding about the shipped design app `frontend/`, which makes 0 backend calls. **intended + reference** adds that `prototype/web` (a working reference, not shipped) already calls the same route, so the route is proven with a UI but this is not a shipped call; the file:line is given. **actual (reproduced against the backend)** is used only for backend defects reproduced by running the backend (persistence proof, ticket 11).")
 w("")
 w("**Drift:** the base moved after the pin (174 -> 177 operations). See [DRIFT.md](DRIFT.md) before using the lists.")
 w("")
@@ -405,14 +420,15 @@ w("")
 w(table(["What", "Value"], [
     ["Backend", "`47982503` (origin/wbs/6.4-unified-backend)"],
     ["Frontend", "origin/wbs/1.11-prd-v2-build `58ff392e`"],
+    ["Shipped frontend (decision 2026-12-05)", "`frontend/` (the new design app) ships. `prototype/web` is a working reference only: it shows which routes a real UI already uses, nothing more"],
     ["Scratch merge", "`86905ed9`"],
     ["Env", "`LLM_FAKE=1`; needs fastapi>=0.110 (system 0.103 fails)"],
     ["Onboarding branch", "`wbs/1.11-onboarding-view`, local only (`d38ee93d`, unpushed); adds no calls (%d comment-only rows in frontend-calls.json)" % len(OB)],
 ]))
 w("")
 w(table(["Frontend", "Role", "Backend call sites", "Wiring"], [
-    ["`prototype/web`", "actual", "%d rows in frontend-calls.json, %d with an /api path" % (len(PW), len(PW_API)), "wired"],
-    ["`frontend/`", "intended (design app)", "%d with an /api path (%d non-backend rows: fonts, dev tools, scripts)" % (len(FR_API), len(FR)), "status.json: %d sample, %d none, %d wired (%d features)" % (FINV["wiring"]["sample"], FINV["wiring"]["none"], FINV["wiring"]["wired"], len(ES["features"]))],
+    ["`frontend/`", "SHIPPED (decision 2026-12-05)", "%d (0 backend calls; %d non-backend rows: fonts, dev tools, scripts)" % (len(FR_API), len(FR)), "status.json: %d sample, %d none, %d wired (%d features)" % (FINV["wiring"]["sample"], FINV["wiring"]["none"], FINV["wiring"]["wired"], len(ES["features"]))],
+    ["`prototype/web`", "working reference only, NOT shipped (older prototype UI inside the backend base)", "~108 call sites seen by the gate (`scripts/contract-check.sh`); frontend-calls.json has %d rows, %d with an /api path" % (len(PW), len(PW_API)), "shows which routes a real UI already uses"],
 ]))
 w("")
 w("`frontend/` file:line refer to origin/wbs/1.11-prd-v2-build@58ff392e.")
@@ -426,7 +442,7 @@ w(table(["Count", "Value"], [
     ["Backend paths / operations", "%d / %d" % (N_PATHS, N_OPS)],
     ["Under /api/admin (paths / operations)", "%d / %d" % (N_ADMIN_PATHS, N_ADMIN)],
     ["Operations with an untyped response (no `$ref` or `properties`: `{}` or free-form object)", "%d of %d (GET: %d of %d)" % (N_UNTYPED, N_OPS, N_GET_UNTYPED, N_GET)],
-    ["Wiring rows judged (UI element to route)", "%d (%d actual, %d intended)" % (n_rows, sum(1 for r in ROWS if r['origin'] == 'actual'), sum(1 for r in ROWS if r['origin'] == 'intended'))],
+    ["Wiring rows judged (UI element to route)", "%d (%d intended + reference, %d intended only)" % (n_rows, sum(1 for r in ROWS if r.get('ref_in_prototype_web')), sum(1 for r in ROWS if not r.get('ref_in_prototype_web')))],
     ["Rows by verified verdict", ", ".join("%s %d" % (k, v) for k, v in sorted(Counter(vv(r) for r in ROWS).items()))],
     ["Features on sample or hardcoded data", "%d of %d" % (len(ES["features"]), len(ES["features"]))],
     ["Requirements with neither route nor screen", "%d of %d" % (len(neither), len(R))],
@@ -475,7 +491,7 @@ w("First pass (`raw/route-buckets.json`): %s. After the verifier (`raw/verified-
 w("")
 w(table(["Corrected bucket", "Routes", "Meaning"], [
     ["has-screen", corrected["has-screen"], "mapped to a requirement or screen (not in this list)"],
-    ["used-by", corrected["used-by"], "called by prototype/web (actual); no element in frontend/ yet"],
+    ["used-by", corrected["used-by"], "reference: prototype/web already calls it; no element in frontend/ yet"],
     ["needs-UI", corrected["needs-UI"], "backend exists, a screen is intended, nothing calls it (intended)"],
     ["internal", corrected["internal"], "eval, shadow or in-process route: no screen wanted"],
     ["admin-only", corrected["admin-only"], "/api/admin plus routes only the admin console uses"],
@@ -487,8 +503,8 @@ w("Routes outside `has-screen` with evidence:")
 w("")
 rows41 = []
 for r in sorted(B_BWU, key=lambda x: (x["verified_tag"].split("(")[0], x["route"])):
-    rows41.append([r["verified_tag"].split("(")[0] + (" (was dead)" if r["list"] == "dead_bucket" else ""), r["origin"], "`%s`" % r["route"], c(r["evidence"], 90), c(r["verifier_note"], 70)])
-w(table(["Bucket", "Origin", "Route", "Evidence", "Note"], rows41))
+    rows41.append([r["verified_tag"].split("(")[0] + (" (was dead)" if r["list"] == "dead_bucket" else ""), lab(r), "`%s`" % r["route"], c(r["evidence"], 90), c(r["verifier_note"], 70)])
+w(table(["Bucket", "Label", "Route", "Evidence", "Note"], rows41))
 w("")
 w("Routes that exist but where `frontend/` has no element to write (verdict no-ui-writer, %d rows): %s." % (len(NOUI), "; ".join(c(r["ui_element"], 40) for r in NOUI)))
 w("")
@@ -502,15 +518,15 @@ w("")
 w(table(["Split", "Rows", "Action"], [["new", mc["new"], "ticket (see `tickets/`)"], ["on-branch", mc["on-branch"], "mount the branch (ticket 01, 04, 06 etc.)"],
                                       ["planned", mc["planned"], "the named ticket delivers"], ["other", mc["other"], "none"]]))
 w("")
-w(table(["Split", "Origin", "UI element", "file:line", "Branch / ticket", "Ticket"],
-        [[cat(r), r["origin"], c(r["ui_element"], 55), c(r["file:line"], 55),
+w(table(["Split", "Label", "UI element", "file:line", "Branch / ticket", "Ticket"],
+        [[cat(r), lab(r), c(r["ui_element"], 55), c(r["file:line"], 55),
           c(re.sub(r"^(on-branch|planned)\((.*)\)$", r"\2", st(r)) if cat(r) in ("on-branch", "planned") else "-", 50), "tickets/" + TICKET_DEFS[[d['key'] for d in TICKET_DEFS].index(ticket_of(r))]["id"] if cat(r) == "new" else "-"]
          for r in sorted(MISS, key=lambda x: (["new", "on-branch", "planned", "other"].index(cat(x)), x["screen"], x["rid"]))]))
 w("")
 
 w("### 4.3 Screens still on sample data")
 w("")
-w("Source: `raw/element-sources.json`. No fetch or axios call exists in `frontend/src` or `frontend/app`. 'sample' comes from status.json; **hardcoded** is *inferred* (status.json wiring = none, no fetch found), not read per feature. All origin: actual state of `frontend/`.")
+w("Source: `raw/element-sources.json`. No fetch or axios call exists in `frontend/src` or `frontend/app`. 'sample' comes from status.json; **hardcoded** is *inferred* (status.json wiring = none, no fetch found), not read per feature. Label for all of it: intended (frontend/ not wired yet); this is the current state of `frontend/`, read from status.json.")
 w("")
 w(table(["Place", "Features", "sample", "hardcoded (inferred)", "Data module"],
         [[p, len(fs), sum(1 for f in fs if f["data_source"] == "sample"), sum(1 for f in fs if f["data_source"] == "hardcoded"), ", ".join(sorted({"`%s`" % f["file"] for f in fs}))] for p, fs in sorted(by_place.items())]))
@@ -527,13 +543,13 @@ conf = [r for r in GAPS if st(r) in ("confirmed", "confirmed(handler)", "confirm
 cc = Counter(st(r) for r in conf)
 w("Rows judged shape-gap: %d. Listed here: %d (%s). `confirmed(handler)` = read from the route handler, no 2xx sample. Unverified: %d (not listed). Refuted: %d (listed below as refuted)." % (len(GAPS), len(conf), ", ".join("%s %d" % (k, v) for k, v in sorted(cc.items())), len(unver_gap), len(refuted)))
 w("")
-w(table(["Origin", "Status", "Screen", "UI element (field read)", "Missing from route / UI field with no home", "file:line"],
-        [[r["origin"], st(r), r["screen"], c(r["ui_element"], 50), c((r.get("response_schema_fields_missing_for_ui") or "-") + " || " + (r.get("ui_fields_not_in_schema") or "-"), 110), c(r["file:line"], 55)] for r in sorted(conf, key=lambda x: (x["screen"], x["rid"]))]))
+w(table(["Label", "Status", "Screen", "UI element (field read)", "Missing from route / UI field with no home", "file:line"],
+        [[lab(r), st(r), r["screen"], c(r["ui_element"], 50), c((r.get("response_schema_fields_missing_for_ui") or "-") + " || " + (r.get("ui_fields_not_in_schema") or "-"), 110), c(r["file:line"], 55)] for r in sorted(conf, key=lambda x: (x["screen"], x["rid"]))]))
 w("")
 w("Refuted (first pass said gap, verifier says the claim is wrong):")
 w("")
-w(table(["Origin", "Screen", "UI element", "Why refuted", "file:line"],
-        [[r["origin"], r["screen"], c(r["ui_element"], 50), c(r.get("verifier_note") or r.get("evidence"), 110), c(r["file:line"], 55)] for r in refuted]))
+w(table(["Label", "Screen", "UI element", "Why refuted", "file:line"],
+        [[lab(r), r["screen"], c(r["ui_element"], 50), c(r.get("verifier_note") or r.get("evidence"), 110), c(r["file:line"], 55)] for r in refuted]))
 w("")
 
 w("### 4.5 Requirements with neither route nor screen")
@@ -575,13 +591,13 @@ w("")
 
 w("## 6. Runtime proof (screenshots and HAR over frontend/)")
 w("")
-w("**PENDING.** `frontend/` makes %d backend calls, so a recorded journey would show no network traffic to the API. Run `scripts/ui-egress-capture.py` and the journey once a screen is wired; until then no journey is claimed. `prototype/web` is wired, but is not the design app." % len(FR_API))
+w("**PENDING.** `frontend/` makes %d backend calls, so a recorded journey would show no network traffic to the API. Run `scripts/ui-egress-capture.py` and the journey once a screen is wired; until then no journey is claimed. `prototype/web` is wired, but it is a reference, not the shipped app." % len(FR_API))
 w("")
 
 w("## 7. Open items")
 w("")
 nr_notebook = [l for l in NORT.splitlines() if "notebook" in l.lower()]
-w("1. **Which frontend ships?** `prototype/web` (actual, wired) or `frontend/` (intended, 0 calls). Every ticket assumes `frontend/`.")
+w("1. **Which frontend ships?** Decided 2026-12-05: `frontend/` (0 calls, not wired yet). `prototype/web` is a working reference only. Every ticket assumes `frontend/`.")
 w("2. **Who accepts the proof?** Journeys and acceptance owner are open.")
 w("3. **Onboarding branch unpushed.** `wbs/1.11-onboarding-view` (`d38ee93d`) is local only.")
 w("4. **Untyped OpenAPI.** %d of %d GET routes return no typed fields (`{}` or free-form object): shapes cannot be machine-checked (ticket 09)." % (N_GET_UNTYPED, N_GET))

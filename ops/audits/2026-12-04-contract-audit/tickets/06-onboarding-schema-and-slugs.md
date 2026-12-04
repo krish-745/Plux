@@ -4,11 +4,11 @@ Area: 06-onboarding-schema-and-slugs. Draft ticket from the contract audit, not 
 
 Owner (suggested, tech-pm decides): stream 1 product-and-ui (product-lead); stream 6 professor (tech-lead).
 
-The design UI sends programme slugs (cse, aids, me, econ, other), a cgpa 'unknown' sentinel, and a separate transcript-consent tick; `prototype/api/onboarding.py` wants programme names, a float, and no transcript field. The onboarding branch `wbs/1.11-onboarding-view` (local only, d38ee93d, unpushed) adds no calls. Verified 5 Dec: transcript upload and confirm (`origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84`, mounted at its main.py line 129) exist only on that branch and `origin/int/5.48-t205`, neither merged, and the file is not on the base; the record rows need `academic_record.router` mounted (on the base, unmounted). Pick one side per field and record the call on the ticket. Origin: actual for the `/start` page in prototype/web, intended for frontend/ `riffs/onboarding/v4`.
+The design UI sends programme slugs (cse, aids, me, econ, other), a cgpa 'unknown' sentinel, and a separate transcript-consent tick; `prototype/api/onboarding.py` wants programme names, a float, and no transcript field. The onboarding branch `wbs/1.11-onboarding-view` (local only, d38ee93d, unpushed) adds no calls. Verified 5 Dec: transcript upload and confirm (`origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84`, mounted at its main.py line 129) exist only on that branch and `origin/int/5.48-t205`, neither merged, and the file is not on the base; the record rows need `academic_record.router` mounted (on the base, unmounted). Pick one side per field and record the call on the ticket. Label: intended (frontend/ not wired yet) for `riffs/onboarding/v4`; the `/start` page in prototype/web is a reference only.
 
 ## Draft contracts (copied from raw/contracts-B.md)
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### POST /api/students/{sid}/trials
 - Request (frontend/src/mvp/Unsure.tsx:39 `onDone(trials: JourneyId[])`, computed by `trialsFrom(picks)` in frontend/src/mvp/onboard.ts:185): `{ picks: string[] /* option ids from UNSURE questions enjoy|tried|afraid */, accepted: JourneyId[] /* 2 or 3 of sde|pm|ai|design */ }`.
@@ -23,24 +23,24 @@ Origin label: intended
 
 ## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)
 
-| origin | verdict | status | UI element | missing / dropped | file:line |
+| label | verdict | status | UI element | missing / dropped | file:line |
 |---|---|---|---|---|---|
-| actual | shape-gap | confirmed | Open as existing student (#today link) | auth/session | frontend/src/base/LandingScreen.tsx:105 |
-| actual | shape-gap | confirmed(handler) | Separate transcript-consent tick | transcript_consent (Consent has only adult, store_answers) | frontend/src/riffs/onboarding/v4/copy.ts:15 |
-| actual | shape-gap | confirmed(handler) | Programme + year/term pickers (Background card) | programme ids cse/aids/me/econ/other are UI slugs; backend wants the ~ | frontend/src/riffs/onboarding/v4/Cards.tsx:90 |
-| actual | shape-gap | confirmed | PROGRAMMES, GOALS, SUBJECTS, past cores, LEARN_BY, VOICES o~ | UI per-programme CORES lists and 'covered' flags are local; backend r~ | frontend/src/riffs/onboarding/v4/script.ts:17 |
-| actual | shape-gap | confirmed(handler) | Grades: type CGPA or leave unknown (never zero) | cgpa='unknown' sentinel (backend: float 0..10 or null) | frontend/src/riffs/onboarding/v4/Flow.tsx:416 |
+| intended + reference | shape-gap | confirmed | Open as existing student (#today link) | auth/session | frontend/src/base/LandingScreen.tsx:105 |
+| intended + reference (prototype/web/app/start/page.tsx:116) | shape-gap | confirmed(handler) | Separate transcript-consent tick | transcript_consent (Consent has only adult, store_answers) | frontend/src/riffs/onboarding/v4/copy.ts:15 |
+| intended + reference (prototype/web/app/start/page.tsx:116) | shape-gap | confirmed(handler) | Programme + year/term pickers (Background card) | programme ids cse/aids/me/econ/other are UI slugs; backend wants the ~ | frontend/src/riffs/onboarding/v4/Cards.tsx:90 |
+| intended + reference (prototype/web/app/start/page.tsx:209) | shape-gap | confirmed | PROGRAMMES, GOALS, SUBJECTS, past cores, LEARN_BY, VOICES o~ | UI per-programme CORES lists and 'covered' flags are local; backend r~ | frontend/src/riffs/onboarding/v4/script.ts:17 |
+| intended + reference (prototype/web/app/start/page.tsx:116) | shape-gap | confirmed(handler) | Grades: type CGPA or leave unknown (never zero) | cgpa='unknown' sentinel (backend: float 0..10 or null) | frontend/src/riffs/onboarding/v4/Flow.tsx:416 |
 | intended | missing-route | on-branch(wbs/5.48-t205-transcript-uplo~ | Grades: PDF/photo transcript upload (file input) | UI keeps only the file name; no upload/parse route in openapi. | frontend/src/riffs/onboarding/v4/Cards.tsx:134 |
 | intended | missing-route | on-branch(wbs/5.17-t198-academic-record) | Transcript review: editable rows (term, course, grade) + Co~ | rows with confidence, source, missing terms | frontend/src/riffs/onboarding/v4/Cards.tsx:144 |
 | intended | missing-route | on-branch(wbs/5.17-t198-academic-record) | Term-by-term academic record (credits, grade, result, backl~ |  | frontend/src/riffs/onboarding/v4/Flow.tsx:423 |
-| actual | shape-gap | confirmed(handler) | Teach-a-junior opener: pick a strength or 'Nothing yet' | teach topic (free subject) and 'nothing yet'; Claims.levels only acce~ | frontend/src/riffs/onboarding/v4/Cards.tsx:165 |
-| actual | shape-gap | confirmed(handler) | Test-out on the claimed topic: 3 questions, proof new/pract~ | proof level result (backend returns per-subject summary strong/mixed/~ | frontend/src/riffs/onboarding/v4/Flow.tsx:342 |
+| intended + reference (prototype/web/app/start/page.tsx:116) | shape-gap | confirmed(handler) | Teach-a-junior opener: pick a strength or 'Nothing yet' | teach topic (free subject) and 'nothing yet'; Claims.levels only acce~ | frontend/src/riffs/onboarding/v4/Cards.tsx:165 |
+| intended + reference (prototype/web/app/start/page.tsx:799) | shape-gap | confirmed(handler) | Test-out on the claimed topic: 3 questions, proof new/pract~ | proof level result (backend returns per-subject summary strong/mixed/~ | frontend/src/riffs/onboarding/v4/Flow.tsx:342 |
 | intended | missing-route | planned(T170 product-lead; partial) | Nothing-to-claim micro-lesson route |  | frontend/src/riffs/onboarding/v4/Flow.tsx:360 |
-| actual | shape-gap | confirmed | Typed answer -> readback chips (Confirm / Change) | guide only for 3 of 8 steps | frontend/src/riffs/onboarding/v4/Talk.tsx:129 |
+| intended + reference (prototype/web/app/start/page.tsx:1297) | shape-gap | confirmed | Typed answer -> readback chips (Confirm / Change) | guide only for 3 of 8 steps | frontend/src/riffs/onboarding/v4/Talk.tsx:129 |
 | intended | missing-route | planned(T206 product-lead, open) | This term's courses + timetable slots, clash fixing |  | frontend/src/riffs/onboarding/v4/Flow.tsx:388 |
 | intended | missing-route | on-branch(wbs/1.22-t207-calendar) | Institute calendar: term dates, exams, holidays, day-load |  | frontend/src/riffs/onboarding/v4/Flow.tsx:46 |
-| actual | shape-gap | confirmed | Goal rapid-fire 3-8 questions, don't-know, no score | sure/'guess' toggle (Answer.sure) not in CheckAnswer {item_id,respons~ | frontend/src/riffs/onboarding/v4/Diagnostic.tsx:54 |
-| actual | shape-gap | confirmed | When-then moment + 2-7 proof-day target + habit opt-in | moment, proof-day target 2-7 (opt-in carries only {on}) | frontend/src/mvp/Unsure.tsx:104 |
+| intended + reference (prototype/web/app/start/page.tsx:799) | shape-gap | confirmed | Goal rapid-fire 3-8 questions, don't-know, no score | sure/'guess' toggle (Answer.sure) not in CheckAnswer {item_id,respons~ | frontend/src/riffs/onboarding/v4/Diagnostic.tsx:54 |
+| intended + reference (prototype/web/app/s/[sid]/page.tsx:608) | shape-gap | confirmed | When-then moment + 2-7 proof-day target + habit opt-in | moment, proof-day target 2-7 (opt-in carries only {on}) | frontend/src/mvp/Unsure.tsx:104 |
 | intended | missing-route | planned(T170 product-lead; partial) | First Board lesson / Today warm-up recall after onboarding |  | frontend/src/riffs/onboarding/v4/Flow.tsx:482 |
 
 Drift since the pin (5 Dec, base `cfa3ccfe`):

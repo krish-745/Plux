@@ -25,7 +25,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Consent needs adult and store_answers both true; no 2xx sample (422 only)",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -47,7 +48,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Backend Consent has no transcript field; the UI draws no separate tick at copy.ts:15 (it is the adult/keep consent copy); the separate consent is a spec ask (status.json 163 onboarding-transcript-consent-and-upload), also covered by branch wbs/5.48-t205 (POST /record/upload)",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -69,7 +71,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "who {name} 1-40 chars; no 2xx sample",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -91,7 +94,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "UI Programme has id (cse/aids/me/econ/other) plus full name; backend wants the programme name string. Mapping gap only: UI can send programme.name. goal_only programmes other than M.Tech get 422",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -113,7 +117,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Original reason is partly wrong: backend DOES return covered flags (programmes[].covered) and past_cores (when ?semester&programme). Real gap: UI Programme needs id and short; backend gives only {name, covered}",
-   "actual_call": "prototype/web/app/start/page.tsx:209"
+   "actual_call": "prototype/web/app/start/page.tsx:209",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:209"
   },
   {
    "screen": "welcome",
@@ -135,7 +140,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "not_passed validated against earlier cores",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -157,7 +163,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "UI cgpa is number|\"unknown\"|null; backend float 0..10 or null, so map unknown to null",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -178,7 +185,8 @@
    "evidence": "origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:17,52,84 (POST /api/students/{sid}/record/upload, /record/confirm); T205 tech-3 doing",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "Not mounted on base"
+   "verifier_note": "Not mounted on base",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -200,7 +208,8 @@
    "origin": "intended",
    "confidence": "high",
    "verifier_note": "Router file also present in origin/int/6.54-merge-4dec but not mounted in its main.py",
-   "drift_note": "not served by PATCH /api/admin/edit/record/{sid} (admin only, other path). Student-facing GET/POST/PATCH /api/students/{sid}/record is academic_record.py:137,156,161 and the file is on base, but the router is not mounted in base main.py. Upload and confirm (origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84) are only on origin/wbs/5.48-t205-transcript-upload and origin/int/5.48-t205, not merged. Remaining gap: mount academic_record.router (mounted at origin/wbs/5.17-t198-academic-record main.py:125), merge T205 for the transcript review rows."
+   "drift_note": "not served by PATCH /api/admin/edit/record/{sid} (admin only, other path). Student-facing GET/POST/PATCH /api/students/{sid}/record is academic_record.py:137,156,161 and the file is on base, but the router is not mounted in base main.py. Upload and confirm (origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84) are only on origin/wbs/5.48-t205-transcript-upload and origin/int/5.48-t205, not merged. Remaining gap: mount academic_record.router (mounted at origin/wbs/5.17-t198-academic-record main.py:125), merge T205 for the transcript review rows.",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -222,7 +231,8 @@
    "origin": "intended",
    "confidence": "high",
    "verifier_note": "",
-   "drift_note": "not served by the admin record route. Student GET/POST/PATCH /api/students/{sid}/record exists in base academic_record.py but is not mounted (mount line is main.py:125 on origin/wbs/5.17-t198-academic-record, which is merged into base without it). Remaining gap: mount it."
+   "drift_note": "not served by the admin record route. Student GET/POST/PATCH /api/students/{sid}/record exists in base academic_record.py but is not mounted (mount line is main.py:125 on origin/wbs/5.17-t198-academic-record, which is merged into base without it). Remaining gap: mount it.",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -244,7 +254,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Claims.levels keys must be offered subject codes; free teach topic has no field",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -266,7 +277,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "CheckAnswer has no sure flag; per-subject summary words differ from UI new/practising/proven. Only 409 sample",
-   "actual_call": "prototype/web/app/start/page.tsx:799"
+   "actual_call": "prototype/web/app/start/page.tsx:799",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:799"
   },
   {
    "screen": "welcome",
@@ -287,7 +299,8 @@
    "evidence": "origin/wbs/5.36-t170-board-runtime:prototype/api/board/routes.py:88-107 (POST /api/board/sessions); ops/tasks/T170-phase-l-board-runtime.md",
    "origin": "intended",
    "confidence": "low",
-   "verifier_note": "Row cites T192 but T192 is quick-check supply (done), not a route. No onboarding-specific first-lesson route found"
+   "verifier_note": "Row cites T192 but T192 is quick-check supply (done), not a route. No onboarding-specific first-lesson route found",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -309,7 +322,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -331,7 +345,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "unsure",
@@ -352,7 +367,8 @@
    "evidence": "no match: ops/spec/no-route-yet.tsv, ops/tasks/*, all origin/wbs/* route decorators",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Trial-journey (YAP) has no ticket or branch"
+   "verifier_note": "Trial-journey (YAP) has no ticket or branch",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -374,7 +390,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "GuideIn.step pattern is goals|sharpen|time only",
-   "actual_call": "prototype/web/app/start/page.tsx:1297"
+   "actual_call": "prototype/web/app/start/page.tsx:1297",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:1297"
   },
   {
    "screen": "welcome",
@@ -396,7 +413,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "",
-   "actual_call": "prototype/web/app/start/page.tsx:1388"
+   "actual_call": "prototype/web/app/start/page.tsx:1388",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:1388"
   },
   {
    "screen": "welcome",
@@ -417,7 +435,8 @@
    "evidence": "ops/tasks/T206-pick-semester-and-courses-timetable-fills-itself.md; origin/wbs/1.22-t207-calendar:prototype/api/calendar_routes.py:190 POST /api/calendar/student/{sid}/slots",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Cited line 388 is the Background card, not a timeslot read"
+   "verifier_note": "Cited line 388 is the Background card, not a timeslot read",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -438,7 +457,8 @@
    "evidence": "origin/wbs/1.22-t207-calendar:prototype/api/calendar_routes.py:133 GET /api/calendar/student/{sid}, :84 POST /api/calendar/week; T207 tech-1 open",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Cited line 46 is an import block; mismatch"
+   "verifier_note": "Cited line 46 is an import block; mismatch",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -460,7 +480,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "No sure/guess field in CheckAnswer; checks run draft-stage (409 sample only)",
-   "actual_call": "prototype/web/app/start/page.tsx:799"
+   "actual_call": "prototype/web/app/start/page.tsx:799",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:799"
   },
   {
    "screen": "welcome",
@@ -482,7 +503,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "",
-   "actual_call": "prototype/web/app/start/page.tsx:835"
+   "actual_call": "prototype/web/app/start/page.tsx:835",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:835"
   },
   {
    "screen": "welcome",
@@ -504,7 +526,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "The Time card sends exactly hours/session/learn_by, which the backend Time model accepts. tone/resources/modality/language come only from status.json:229 \"needs\" text, no UI element sends them. Spec drift, not a UI-to-schema gap",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -526,7 +549,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "UI VOICES has 2 entries (warm, brief), identical ids to backend VOICES. Original \"UI list is longer\" is wrong",
-   "actual_call": "prototype/web/app/start/page.tsx:116"
+   "actual_call": "prototype/web/app/start/page.tsx:116",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:116"
   },
   {
    "screen": "welcome",
@@ -548,7 +572,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "POST /memory takes {type about|learning|goals|pointers, name, body} and returns the stored row, so the about line has a home after finish. Only a sequencing issue (needs sid after finish), not a schema gap",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:99"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:99",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:99"
   },
   {
    "screen": "welcome",
@@ -569,7 +594,8 @@
    "evidence": "raw/endpoint-proof.json GET /api/engine2/{sid}/fit-band keys; frontend/src/riffs/onboarding/v4/Flow.tsx:440",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Observed keys already carry coverage (covered_n,total_n,percent), outside hours (extra_hours,extra_weeks,outside_steps,outside_more) and words/band. Only \"alternatives\" has no key. Cited line 440 is the rapid-fire results card, not a fit-band read, so no UI consumer exists yet"
+   "verifier_note": "Observed keys already carry coverage (covered_n,total_n,percent), outside hours (extra_hours,extra_weeks,outside_steps,outside_more) and words/band. Only \"alternatives\" has no key. Cited line 440 is the rapid-fire results card, not a fit-band read, so no UI consumer exists yet",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "unsure",
@@ -591,7 +617,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "OptIn body is {on: bool}; UI target 2-7 (week.target) has no field",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:608"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:608",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:608"
   },
   {
    "screen": "welcome",
@@ -613,7 +640,8 @@
    "origin": "actual",
    "confidence": "low",
    "verifier_note": "Finish returns {student_id, reveal{checked,said,assumed_passed,not_passed,plan,...}}; no key for earned-card trail seen, but only 409 sampled",
-   "actual_call": "prototype/web/app/start/page.tsx:1101"
+   "actual_call": "prototype/web/app/start/page.tsx:1101",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:1101"
   },
   {
    "screen": "welcome",
@@ -635,7 +663,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "finish exists; only 409 sampled",
-   "actual_call": "prototype/web/app/start/page.tsx:1101"
+   "actual_call": "prototype/web/app/start/page.tsx:1101",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:1101"
   },
   {
    "screen": "welcome",
@@ -657,7 +686,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "facts[step] is stored as {value, source, offered, at}, so provenance per answer exists",
-   "actual_call": "prototype/web/app/start/page.tsx:151"
+   "actual_call": "prototype/web/app/start/page.tsx:151",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:151"
   },
   {
    "screen": "welcome",
@@ -678,7 +708,8 @@
    "evidence": "ops/tasks/T170-phase-l-board-runtime.md; origin/wbs/5.36-t170-board-runtime:prototype/api/board/routes.py:92",
    "origin": "intended",
    "confidence": "low",
-   "verifier_note": "LOOP-28/29 not found in any ticket; no dedicated first-lesson route"
+   "verifier_note": "LOOP-28/29 not found in any ticket; no dedicated first-lesson route",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -699,7 +730,8 @@
    "evidence": "frontend/src/mvp/TodayMore.tsx:74",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "client-built .ics, no backend"
+   "verifier_note": "client-built .ics, no backend",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "welcome",
@@ -721,7 +753,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "prototype/web memory-panel.tsx:170,209 call PATCH and DELETE",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:20"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:20",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:20"
   },
   {
    "screen": "today",
@@ -743,7 +776,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Step block carries topic_name, why (\"Why this?\" sentence), reason_words, minutes; so title/why/rule/min exist under other names. Original \"why-this text missing\" is wrong; only a key rename/mapping is needed",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:293"
   },
   {
    "screen": "today",
@@ -765,7 +799,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "progress is points,streak,longest,multiplier,studied_today,broken,heatmap[{day,checks}],this_week; no proof-day-per-eligible-check",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:293"
   },
   {
    "screen": "today",
@@ -787,7 +822,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "No exam date field in either response; T207 calendar on branch wbs/1.22-t207-calendar",
-   "actual_call": "prototype/web/app/s/[sid]/plan/page.tsx:155"
+   "actual_call": "prototype/web/app/s/[sid]/plan/page.tsx:155",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/plan/page.tsx:155"
   },
   {
    "screen": "today",
@@ -808,7 +844,8 @@
    "evidence": "origin/wbs/1.22-t207-calendar:prototype/api/calendar_routes.py:162 POST /api/calendar/student/{sid}/exams {exam_date, course_id}; T207 (tech-1, open)",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "Route exists on branch; UI date input has no course_id; not mounted on base"
+   "verifier_note": "Route exists on branch; UI date input has no course_id; not mounted on base",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today",
@@ -830,7 +867,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "",
-   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:262"
+   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:262",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:262"
   },
   {
    "screen": "today",
@@ -852,7 +890,8 @@
    "origin": "actual",
    "confidence": "low",
    "verifier_note": "Only 404 sampled. Block is a list of items with minutes, not a single recall card, per views.py",
-   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:252"
+   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:252",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:252"
   },
   {
    "screen": "today",
@@ -874,7 +913,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Answer accepts item_id,response,seconds,hints,confidence 1-3,shown; 409 sampled",
-   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:359"
+   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:359",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:359"
   },
   {
    "screen": "today-deck",
@@ -896,7 +936,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "No deck key; nearest are reviews_due, outside",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:293"
   },
   {
    "screen": "today-deck",
@@ -918,7 +959,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "confidence IS accepted (1-3) and shown=true covers \"just show me\"; the unsure/\"later\" judgments have no field",
-   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:359"
+   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:359",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:359"
   },
   {
    "screen": "today-deck",
@@ -939,7 +981,8 @@
    "evidence": "raw/endpoint-proof.json POST /api/plux/turn status 200 keys None",
    "origin": "intended",
    "confidence": "low",
-   "verifier_note": "Streamed or untyped response; no keys observed"
+   "verifier_note": "Streamed or untyped response; no keys observed",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today-deck",
@@ -960,7 +1003,8 @@
    "evidence": "origin/wbs/5.21-t167-notebook:prototype/api/notebook.py:33,52,76,88 (POST/GET /api/students/{sid}/notebook, GET /{block_id}/versions); T167 product-lead doing",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "no-route-yet.tsv says \"none yet\" and is stale"
+   "verifier_note": "no-route-yet.tsv says \"none yet\" and is stale",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today-todos",
@@ -982,7 +1026,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Backend nudges are Plux chips {moment,cause,text,source,status}; no path/where/when/check/campus type, so they are not to-dos. To-do routes live on branch wbs/5.29-t171-to-dos",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:580"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:580",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:580"
   },
   {
    "screen": "today-todos",
@@ -1004,7 +1049,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "mark() accepts only opened|dismissed; no skip reason",
-   "actual_call": "prototype/web/components/funda/professor-dock.tsx:803"
+   "actual_call": "prototype/web/components/funda/professor-dock.tsx:803",
+   "ref_in_prototype_web": "prototype/web/components/funda/professor-dock.tsx:803"
   },
   {
    "screen": "today-todos",
@@ -1025,7 +1071,8 @@
    "evidence": "prototype/api/todos.py:270-395 (on base, unmounted; same routes on origin/wbs/5.29-t171-to-dos) has refresh/accept/skip/done/schedule only; no create",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Own to-do creation has no route; T171 covers proactive to-dos"
+   "verifier_note": "Own to-do creation has no route; T171 covers proactive to-dos",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today-todos",
@@ -1046,7 +1093,8 @@
    "evidence": "prototype/api/main.py:738",
    "origin": "intended",
    "confidence": "low",
-   "verifier_note": "Outside check is per skill; to-do path needs a skill map. Only 404/422 sampled"
+   "verifier_note": "Outside check is per skill; to-do path needs a skill map. Only 404/422 sampled",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today-coming",
@@ -1068,7 +1116,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "OutsideTick is {done: bool}; no free-text note field",
-   "actual_call": "prototype/web/components/funda/progress-bits.tsx:131"
+   "actual_call": "prototype/web/components/funda/progress-bits.tsx:131",
+   "ref_in_prototype_web": "prototype/web/components/funda/progress-bits.tsx:131"
   },
   {
    "screen": "today-changes",
@@ -1090,7 +1139,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Original also claims \"source\" is missing: refuted, change card has source. Tier (applied vs proposed) is not in the card; proposals are a separate route",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:293"
   },
   {
    "screen": "today-changes",
@@ -1112,7 +1162,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "\"Keep\" maps to POST /changes/{version}/feedback {verdict:\"yes\"}; decline reasons are not_enough_time|not_my_goal|rather_choose|something_else",
-   "actual_call": "prototype/web/components/funda/actions.ts:52"
+   "actual_call": "prototype/web/components/funda/actions.ts:52",
+   "ref_in_prototype_web": "prototype/web/components/funda/actions.ts:52"
   },
   {
    "screen": "today-packs",
@@ -1133,7 +1184,8 @@
    "evidence": "prototype/api/rewards.py:389 (on base, unmounted; origin/wbs/5.28-t166-challenges has it at rewards.py line 353) GET /api/students/{sid}/rewards (stamps,chalk,wallet,streak,comeback,shop,bought); T166 product-lead doing",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "No pack charge/contents/have-need keys in that response"
+   "verifier_note": "No pack charge/contents/have-need keys in that response",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today-packs",
@@ -1154,7 +1206,8 @@
    "evidence": "rewards.py only has POST /shop/{item}; no open-pack route on any branch",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Pack opening is UI-only today (openPack animation); opening should record"
+   "verifier_note": "Pack opening is UI-only today (openPack animation); opening should record",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today-week",
@@ -1176,7 +1229,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Habits are weekly rollups (minutes_done, minutes_planned, active_days), not per-day planned vs proven; no changed list",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:602"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:602",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:602"
   },
   {
    "screen": "today-week",
@@ -1198,7 +1252,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "No unnamed-activity route; outside/{skill} needs a skill id",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:608"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:608",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:608"
   },
   {
    "screen": "today",
@@ -1219,7 +1274,8 @@
    "evidence": "ops/tasks/T202 decision (lighter week); rewards.py comeback block has no reason input",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Comeback reason chips have no route; T202 decision done 3 Dec but no build ticket found"
+   "verifier_note": "Comeback reason chips have no route; T202 decision done 3 Dec but no build ticket found",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today",
@@ -1241,7 +1297,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "No days_away or warm card key; T155/T166 comeback data on branches",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:293",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:293"
   },
   {
    "screen": "today",
@@ -1262,7 +1319,8 @@
    "evidence": "raw/endpoint-proof.json POST /engine2/{sid}/levers/{kind} 404 only",
    "origin": "intended",
    "confidence": "low",
-   "verifier_note": ""
+   "verifier_note": "",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today",
@@ -1283,7 +1341,8 @@
    "evidence": "origin/wbs/6.35-continuity-l:prototype/api/continuity.py (GET /api/students/{sid}/weekly-arc, /followups); T155 tech-lead open",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "Cited line 86 is the CONTINUITY sample strings"
+   "verifier_note": "Cited line 86 is the CONTINUITY sample strings",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today",
@@ -1304,7 +1363,8 @@
    "evidence": "origin/wbs/1.22-t207-calendar:prototype/api/calendar_routes.py:84,133; T206/T207",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": ""
+   "verifier_note": "",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today",
@@ -1326,7 +1386,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Week blocks have no day key",
-   "actual_call": "prototype/web/app/s/[sid]/plan/page.tsx:155"
+   "actual_call": "prototype/web/app/s/[sid]/plan/page.tsx:155",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/plan/page.tsx:155"
   },
   {
    "screen": "today-cards",
@@ -1348,7 +1409,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "topics rows have no proof date; the model response includes evidence[] (topic, day, score) for the last 30 events, so date is derivable for recent cards only",
-   "actual_call": "prototype/web/app/s/[sid]/you/page.tsx:89"
+   "actual_call": "prototype/web/app/s/[sid]/you/page.tsx:89",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/you/page.tsx:89"
   },
   {
    "screen": "proven-reveal",
@@ -1369,7 +1431,8 @@
    "evidence": "prototype/api/engine2/levels.py:24,111-113; raw/endpoint-proof.json GET /levels keys goal,student,units,untested",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "Labels are Beginner/Intermediate/Advanced (Not started for none), not the four proof words"
+   "verifier_note": "Labels are Beginner/Intermediate/Advanced (Not started for none), not the four proof words",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1391,7 +1454,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "engine2 /evidence rows have NO day/score/attempts (only item_id,topic,correct,confidence,weight_factor,note,modality,line). model.evidence has day/score/attempts but no \"now\", so age needs the clock from /today",
-   "actual_call": "prototype/web/app/s/[sid]/you/page.tsx:89"
+   "actual_call": "prototype/web/app/s/[sid]/you/page.tsx:89",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/you/page.tsx:89"
   },
   {
    "screen": "you",
@@ -1412,7 +1476,8 @@
    "evidence": "raw/endpoint-proof.json outside check 404/422",
    "origin": "intended",
    "confidence": "low",
-   "verifier_note": ""
+   "verifier_note": "",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1433,7 +1498,8 @@
    "evidence": "plan-log object route (/plan-log/{version}/object) is for plan changes only; no belief dispute route found",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "YouMore dispute() records objections locally"
+   "verifier_note": "YouMore dispute() records objections locally",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1455,7 +1521,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "No observation id/from",
-   "actual_call": "prototype/web/app/s/[sid]/page.tsx:602"
+   "actual_call": "prototype/web/app/s/[sid]/page.tsx:602",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/page.tsx:602"
   },
   {
    "screen": "you",
@@ -1476,7 +1543,8 @@
    "evidence": "no route on any branch",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Observations feedback (hide, correct) has no route"
+   "verifier_note": "Observations feedback (hide, correct) has no route",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1498,7 +1566,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "memory type is one of 4 (about|learning|goals|pointers) vs 6 UI sections (Coming up, This semester, Changed have no type); from-line only partly derivable from origin/source_turn_id/thread_id",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:20"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:20",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:20"
   },
   {
    "screen": "you",
@@ -1520,7 +1589,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Actual call exists in prototype/web; 404 sampled",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:71"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:71",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:71"
   },
   {
    "screen": "you",
@@ -1542,7 +1612,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "Actual call; 404 sampled",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:170"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:170",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:170"
   },
   {
    "screen": "you",
@@ -1564,7 +1635,8 @@
    "origin": "actual",
    "confidence": "medium",
    "verifier_note": "",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:209"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:209",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:209"
   },
   {
    "screen": "you",
@@ -1586,7 +1658,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:47"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:47",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:47"
   },
   {
    "screen": "you",
@@ -1607,7 +1680,8 @@
    "evidence": "prototype/api/main.py memory/pause is {on: bool}",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "3-state pick-ups On/Fewer/Off has no route"
+   "verifier_note": "3-state pick-ups On/Fewer/Off has no route",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1628,7 +1702,8 @@
    "evidence": "raw/endpoint-proof.json GET /memory/export 200 keys memories,student_id; no caller in prototype/web or frontend (only scripts/contract_persistence_proof.py:244)",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "needs-UI"
+   "verifier_note": "needs-UI",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1650,7 +1725,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Actual call in prototype/web; missing only in frontend/ YouMore",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:99"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:99",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:99"
   },
   {
    "screen": "you",
@@ -1672,7 +1748,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Actual call in prototype/web; missing only in frontend/ YouMore",
-   "actual_call": "prototype/web/components/funda/memory-panel.tsx:198"
+   "actual_call": "prototype/web/components/funda/memory-panel.tsx:198",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:198"
   },
   {
    "screen": "you",
@@ -1694,7 +1771,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "progress has no sure/total or solo counts (original lists wrong keys \"checks, passes, ability, belief\"; real keys are points,streak,heatmap,this_week)",
-   "actual_call": "prototype/web/app/s/[sid]/you/page.tsx:90"
+   "actual_call": "prototype/web/app/s/[sid]/you/page.tsx:90",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/you/page.tsx:90"
   },
   {
    "screen": "you",
@@ -1715,7 +1793,8 @@
    "evidence": "raw/endpoint-proof.json GET /api/models 200 keys default,effort_applies_to,models,show_picker",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": ""
+   "verifier_note": "",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1737,7 +1816,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "SpeechPrefs has speech_on,speech_lang,speech_light,voice_mode,voice_patience; no model/effort write",
-   "actual_call": "prototype/web/app/start/page.tsx:189"
+   "actual_call": "prototype/web/app/start/page.tsx:189",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:189"
   },
   {
    "screen": "voice-pick",
@@ -1759,7 +1839,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "No voice list in speech GET",
-   "actual_call": "prototype/web/lib/speech/use-speech.ts:129"
+   "actual_call": "prototype/web/lib/speech/use-speech.ts:129",
+   "ref_in_prototype_web": "prototype/web/lib/speech/use-speech.ts:129"
   },
   {
    "screen": "voice-pick",
@@ -1781,7 +1862,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "voice_mode is hold|hands_free (mic mode), not a voice id",
-   "actual_call": "prototype/web/app/start/page.tsx:189"
+   "actual_call": "prototype/web/app/start/page.tsx:189",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:189"
   },
   {
    "screen": "you",
@@ -1803,7 +1885,8 @@
    "origin": "intended",
    "confidence": "medium",
    "verifier_note": "Cited line 561 is the CPI target sheet; record reads at Sheets.tsx:550",
-   "drift_note": "not served by the admin record route. GET /api/students/{sid}/record (academic_record.py:137) is on base but unmounted. Remaining gap: mount academic_record.router."
+   "drift_note": "not served by the admin record route. GET /api/students/{sid}/record (academic_record.py:137) is on base but unmounted. Remaining gap: mount academic_record.router.",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1825,7 +1908,8 @@
    "origin": "intended",
    "confidence": "medium",
    "verifier_note": "Cited line 563 is the target-CPI rail",
-   "drift_note": "not served by the admin record route (admin only). POST/PATCH /api/students/{sid}/record (academic_record.py:156,161) are on base but unmounted. Remaining gap: mount academic_record.router."
+   "drift_note": "not served by the admin record route (admin only). POST/PATCH /api/students/{sid}/record (academic_record.py:156,161) are on base but unmounted. Remaining gap: mount academic_record.router.",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1846,7 +1930,8 @@
    "evidence": "ops/tasks/T202 (product answers 3 Dec, no build ticket); support contacts: T209 tech-1 open",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Lighter-week route is new; contacts read is GET /api/howtos / support router (base)"
+   "verifier_note": "Lighter-week route is new; contacts read is GET /api/howtos / support router (base)",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "you",
@@ -1867,7 +1952,8 @@
    "evidence": "raw/endpoint-proof.json GET /api/howtos 200 list len 22",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "No caller in prototype/web (tests only: prototype/api/plux/tests/test_howto_routes.py:12)"
+   "verifier_note": "No caller in prototype/web (tests only: prototype/api/plux/tests/test_howto_routes.py:12)",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "rewards",
@@ -1888,7 +1974,8 @@
    "evidence": "origin/wbs/5.26-t166-rewards:prototype/api/main.py:142 rewards.router; rewards.py:389",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "Router file is in 6.4 tip tree but main.py does not mount it"
+   "verifier_note": "Router file is in 6.4 tip tree but main.py does not mount it",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "rewards",
@@ -1910,7 +1997,8 @@
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Hint cost exists as base route /api/items/{id}/hint",
-   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305"
+   "actual_call": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305"
   },
   {
    "screen": "studio",
@@ -1931,7 +2019,8 @@
    "evidence": "frontend/src/studio/StudioScreen.tsx:98",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "static design file"
+   "verifier_note": "static design file",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "todo",
@@ -1952,7 +2041,8 @@
    "evidence": "frontend/src/studio/TodoScreen.tsx:33",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "static"
+   "verifier_note": "static",
+   "ref_in_prototype_web": false
   },
   {
    "screen": "today",
@@ -1973,7 +2063,8 @@
    "evidence": "frontend/src/base/navPull.ts:8",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "frontend navigation"
+   "verifier_note": "frontend navigation",
+   "ref_in_prototype_web": false
   }
  ],
  "backend_without_ui": [
@@ -1989,7 +2080,8 @@
    "evidence": "prototype/web/components/funda/ready-next.tsx:14; prototype/api/tests/test_s2_ready_next.py",
    "confidence": "high",
    "verifier_note": "Actual in prototype/web; also needs-UI in frontend/ (no consumer there)",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/ready-next.tsx:14"
   },
   {
    "route": "POST /api/students/{sid}/changes/{version}/feedback",
@@ -2003,7 +2095,8 @@
    "evidence": "feedback-bar.tsx:24; prototype/api/tests/test_s5_feedback.py:16",
    "confidence": "high",
    "verifier_note": "Also the right route for the frontend/ \"Keep\" button (verdict yes)",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/feedback-bar.tsx:24"
   },
   {
    "route": "GET /api/ground/events",
@@ -2020,7 +2113,8 @@
    "evidence": "prototype/api/ground/router.py:1 (eval lab); no UI caller",
    "confidence": "medium",
    "verifier_note": "eval/ops view",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "POST /api/engine2/{sid}/rapid-fire/next",
@@ -2036,7 +2130,8 @@
    "evidence": "prototype/api/engine2/tests_rapid/test_routes.py:25 (tests only)",
    "confidence": "low",
    "verifier_note": "Post-onboarding retake not drawn; onboarding rapid fire uses draft check/next (prototype/web/app/start/page.tsx:799)",
-   "origin": "intended"
+   "origin": "intended",
+   "ref_in_prototype_web": false
   },
   {
    "route": "POST /api/engine2/{sid}/rapid-fire/answer",
@@ -2052,7 +2147,8 @@
    "evidence": "prototype/api/engine2/tests_rapid/test_routes.py:31 (tests only)",
    "confidence": "low",
    "verifier_note": "same as rapid-fire/next",
-   "origin": "intended"
+   "origin": "intended",
+   "ref_in_prototype_web": false
   },
   {
    "route": "GET /api/engine2/{sid}/state",
@@ -2069,7 +2165,8 @@
    "evidence": "prototype/api/engine2/tests/test_routes.py:15 (tests only); T052 read-only shadow",
    "confidence": "medium",
    "verifier_note": "",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "GET /api/engine2/{sid}/next",
@@ -2086,7 +2183,8 @@
    "evidence": "prototype/api/engine2/tests/test_routes.py:25 (tests only); shadow picker",
    "confidence": "medium",
    "verifier_note": "",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "GET /api/engine2/{sid}/plan-or-blocked",
@@ -2100,7 +2198,8 @@
    "evidence": "prototype/api/tests/test_levers_router.py:198,229,294 (tests only); branch origin/wbs/5.11-t131-blocked-shape exists",
    "confidence": "low",
    "verifier_note": "Blocked answer has no screen",
-   "origin": "intended"
+   "origin": "intended",
+   "ref_in_prototype_web": false
   },
   {
    "route": "POST /api/students/{sid}/reject-course",
@@ -2114,7 +2213,8 @@
    "evidence": "actions.ts:127 command(\"reject-course\"); prototype/api/tests/test_api.py:78",
    "confidence": "high",
    "verifier_note": "Missing in frontend/ Plan",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/actions.ts:127"
   },
   {
    "route": "POST /api/professor/turn",
@@ -2131,7 +2231,8 @@
    "evidence": "professor-dock.tsx:484; stream variant api.ts:593",
    "confidence": "high",
    "verifier_note": "Legacy; plux/turn replaces after T151 cutover",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/professor-dock.tsx:484"
   },
   {
    "route": "GET /api/students/{sid}/conversation",
@@ -2145,7 +2246,8 @@
    "evidence": "prototype/api/tests/test_api.py:89; test_thinking.py:107 (tests only)",
    "confidence": "medium",
    "verifier_note": "Superseded by threads",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "POST /api/students/{sid}/threads",
@@ -2159,7 +2261,8 @@
    "evidence": "professor-dock.tsx:335",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/professor-dock.tsx:335"
   },
   {
    "route": "GET /api/threads/{tid}",
@@ -2173,7 +2276,8 @@
    "evidence": "professor-dock.tsx:337 (threads/{id}?limit=60)",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/professor-dock.tsx:337"
   },
   {
    "route": "POST /api/threads/{tid}/close",
@@ -2187,7 +2291,8 @@
    "evidence": "prototype/api/professor.py:2006 closes in-process on /new; prototype/api/tests/test_course_lifecycle.py:85; no UI caller",
    "confidence": "medium",
    "verifier_note": "",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "GET /api/speech/config",
@@ -2201,7 +2306,8 @@
    "evidence": "use-speech.ts:118; prototype/web/components/admin/a-speech-models.tsx:20",
    "confidence": "high",
    "verifier_note": "Missing in frontend/ (VOX-06 fallback states)",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/lib/speech/use-speech.ts:118"
   },
   {
    "route": "GET /api/students/{sid}/speech/tts",
@@ -2215,7 +2321,8 @@
    "evidence": "player.ts:27 lineUrl(\"tts\")",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/lib/speech/player.ts:27"
   },
   {
    "route": "GET /api/speech/tts",
@@ -2229,7 +2336,8 @@
    "evidence": "player.ts:27",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/lib/speech/player.ts:27"
   },
   {
    "route": "GET /api/students/{sid}/speech/say",
@@ -2243,7 +2351,8 @@
    "evidence": "player.ts:27 lineUrl(\"say\")",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/lib/speech/player.ts:27"
   },
   {
    "route": "GET /api/speech/say",
@@ -2257,7 +2366,8 @@
    "evidence": "player.ts:27",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/lib/speech/player.ts:27"
   },
   {
    "route": "POST /api/sim/{sid}/week",
@@ -2271,7 +2381,8 @@
    "evidence": "prototype/web/components/admin/a-edit.tsx:259",
    "confidence": "high",
    "verifier_note": "Bucketed user, used by admin console only",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "POST /api/onboarding/{draft_id}/guide",
@@ -2285,7 +2396,8 @@
    "evidence": "start/page.tsx:1297",
    "confidence": "high",
    "verifier_note": "Bucketed dead falsely: path built from {draftId}",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:1297"
   },
   {
    "route": "POST /api/onboarding/{draft_id}/ask",
@@ -2299,7 +2411,8 @@
    "evidence": "start/page.tsx:1388",
    "confidence": "high",
    "verifier_note": "Bucketed dead falsely",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/app/start/page.tsx:1388"
   },
   {
    "route": "GET /api/howtos",
@@ -2313,7 +2426,8 @@
    "evidence": "prototype/api/plux/tests/test_howto_routes.py:12 (tests only); intended frontend/src/base/YouScreen.tsx:31",
    "confidence": "high",
    "verifier_note": "No caller in prototype/web",
-   "origin": "intended"
+   "origin": "intended",
+   "ref_in_prototype_web": false
   },
   {
    "route": "GET /api/howtos/{guide_id}",
@@ -2327,7 +2441,8 @@
    "evidence": "prototype/api/plux/tests/test_howto_routes.py:15 (tests only)",
    "confidence": "high",
    "verifier_note": "",
-   "origin": "intended"
+   "origin": "intended",
+   "ref_in_prototype_web": false
   },
   {
    "route": "GET /api/students/{sid}/options",
@@ -2341,7 +2456,8 @@
    "evidence": "plan/page.tsx:277",
    "confidence": "high",
    "verifier_note": "Bucketed dead falsely (template literal)",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/app/s/[sid]/plan/page.tsx:277"
   },
   {
    "route": "POST /api/students/{sid}/options/choose",
@@ -2355,7 +2471,8 @@
    "evidence": "actions.ts:135 command(\"options/choose\")",
    "confidence": "high",
    "verifier_note": "Bucketed dead falsely (path passed as variable)",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/actions.ts:135"
   },
   {
    "route": "POST /api/threads/{tid}/compact",
@@ -2369,7 +2486,8 @@
    "evidence": "prototype/api/professor.py:2016 compacts in-process for /compact; evals/compaction/run.py; no UI caller",
    "confidence": "medium",
    "verifier_note": "",
-   "origin": "n/a"
+   "origin": "n/a",
+   "ref_in_prototype_web": false
   },
   {
    "route": "POST /api/students/{sid}/memory/{memory_id}/reject",
@@ -2383,7 +2501,8 @@
    "evidence": "memory-panel.tsx:74 post(`/${m.id}/reject`)",
    "confidence": "high",
    "verifier_note": "Original note \"UI calls forget on proposed rows\" is wrong for prototype/web: reject IS called; frontend/ YouMore has no reject",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:74"
   },
   {
    "route": "POST /api/students/{sid}/memory/{memory_id}/pin",
@@ -2397,7 +2516,8 @@
    "evidence": "memory-panel.tsx:198",
    "confidence": "high",
    "verifier_note": "Missing only in frontend/",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/memory-panel.tsx:198"
   },
   {
    "route": "POST /api/students/{sid}/nudges/{nid}/{status}",
@@ -2411,7 +2531,8 @@
    "evidence": "professor-dock.tsx:803 (opened), :815 (dismissed)",
    "confidence": "high",
    "verifier_note": "Only opened|dismissed accepted (nudges.py:152)",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/professor-dock.tsx:803"
   },
   {
    "route": "POST /api/students/{sid}/voice/pending/{pid}/cancel",
@@ -2425,7 +2546,8 @@
    "evidence": "professor-dock.tsx:498-506 tapDecision(\"cancel\"), button at :848",
    "confidence": "high",
    "verifier_note": "Bucketed dead falsely; the Cancel button is drawn",
-   "origin": "actual"
+   "origin": "actual",
+   "ref_in_prototype_web": "prototype/web/components/funda/professor-dock.tsx:504"
   }
  ],
  "ui_without_backend": {

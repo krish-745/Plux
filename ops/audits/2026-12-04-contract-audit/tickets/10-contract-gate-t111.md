@@ -4,7 +4,7 @@ Area: 10-contract-gate-t111. Draft ticket from the contract audit, not yet in op
 
 Owner (suggested, tech-pm decides): stream 7 runtime-and-platform (tech-3); stream 2 truth (tech-pm).
 
-`scripts/contract-check.sh` fails (exit 1) on: a new backend operation not in `raw/openapi.json`, a removed one, a frontend call whose path or method has no route, and a dynamic path not in `raw/contract-allow.json` (currently 1 entry). It needs fastapi>=0.110 (system 0.103 fails) and `LLM_FAKE=1`. Wire it into CI. Also make the persistence scenarios below pass or waive them with a reason, and re-run the endpoint proof after each route change.
+`scripts/contract-check.sh` fails (exit 1) on: a new backend operation not in `raw/openapi.json`, a removed one, a frontend call whose path or method has no route, and a dynamic path not in `raw/contract-allow.json` (currently 1 entry). It needs fastapi>=0.110 (system 0.103 fails) and `LLM_FAKE=1`. Wire it into CI. Also make the persistence scenarios below pass or waive them with a reason, and re-run the endpoint proof after each route change. Scope today: `scripts/contract_check.py` scans `prototype/web` (app, lib, components) AND `frontend/src`, but it only recognises `api(`, `useApi(`, `post(`, `del(`, `put(`, `patch(` style helpers (plus two wrapper files in WRAP). The shipped target is `frontend/`, which makes 0 backend calls, so on `frontend/` the gate currently checks nothing; it is effectively guarding the reference UI `prototype/web`. Recommendation (not built): add a `--strict` mode that fails on every `frontend/` screen whose intended route (`raw/intended-wiring.json`) has no backend route in the OpenAPI, and switch it on when wiring starts. Label: intended (frontend/ not wired yet).
 
 ## Also
 

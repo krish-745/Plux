@@ -4,11 +4,11 @@ Area: 05-you-memory-pickups-disputes. Draft ticket from the contract audit, not 
 
 Owner (suggested, tech-pm decides): stream 6 professor (tech-lead); stream 1 product-and-ui (product-lead).
 
-Memory add, pin, export and forget routes exist and passed the persistence run; `frontend/` has no element for add, pin or export (rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). Verified 5 Dec: the record rows below are `academic_record.py` routes on the base, unmounted (mount line at `origin/wbs/5.17-t198-academic-record` main.py:125); the admin PATCH record route does not serve them. Origin: intended.
+Memory add, pin, export and forget routes exist and passed the persistence run; `frontend/` has no element for add, pin or export (rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). Verified 5 Dec: the record rows below are `academic_record.py` routes on the base, unmounted (mount line at `origin/wbs/5.17-t198-academic-record` main.py:125); the admin PATCH record route does not serve them. Label: intended (frontend/ not wired yet).
 
 ## Draft contracts (copied from raw/contracts-B.md)
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### POST /api/students/{sid}/beliefs/{skill}/dispute
 - Request (frontend/src/mvp/YouMore.tsx:207-211 `dispute()`, button at :234): `{ word: string /* current proof word shown */, reason?: string }`.
@@ -16,7 +16,7 @@ Origin label: intended
 - Persistence: an objection row (student, skill, word, day) so Plux asks on the Board later (UI text at YouMore.tsx:211). Today `record('objections', ...)` is local only.
 - Owner: stream 6 (tech-lead).
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### POST /api/students/{sid}/observations/{oid}/feedback
 - Request (frontend/src/mvp/YouMore.tsx:43-75 `Observations`): `{ action: 'hide' | 'correct', text?: string /* correction, trimmed */ }`.
@@ -24,7 +24,7 @@ Origin label: intended
 - Persistence: hidden ids and corrections, so a hidden observation never returns and a correction ("You corrected this") shows on reload. Needs observation ids, which GET /habits does not carry (keys line, opted_in, weeks).
 - Owner: stream 6 (tech-lead; habits are T227).
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### PUT /api/students/{sid}/memory/pickups
 - Request (frontend/src/mvp/you.ts:100, YouMore.tsx:312 GlassTabs): `{ mode: 'On' | 'Fewer' | 'Off' }`.
@@ -32,7 +32,7 @@ Origin label: intended
 - Persistence: the mode on the student, read by the memory write gate so 'Fewer' lowers pick-up rate. Today only the boolean pause exists (response key `paused`).
 - Owner: stream 6 (tech-lead; memory gate, T200/T086).
 
-Origin label: intended
+Label: intended (frontend/ not wired yet)
 
 ### POST /api/students/{sid}/lighter-week
 - Request (product answers in ops/tasks/T202-hard-times-at-home-product-question.md, UI entry near frontend/src/base/YouScreen.tsx:31): `{ extend?: boolean }`. The offer comes from Plux in a reply, never a button, so the call is made after the student accepts: `{ accepted: true, remember: boolean }`.
@@ -49,18 +49,18 @@ Origin label: intended
 
 ## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)
 
-| origin | verdict | status | UI element | missing / dropped | file:line |
+| label | verdict | status | UI element | missing / dropped | file:line |
 |---|---|---|---|---|---|
-| actual | shape-gap | confirmed-partial | What Plux thinks you know: card, proof word, evidence line,~ | age of evidence per card ('2 passes, last 18 days ago'); evidence row~ | frontend/src/mvp/you.ts:20 |
+| intended + reference (prototype/web/app/s/[sid]/you/page.tsx:89) | shape-gap | confirmed-partial | What Plux thinks you know: card, proof word, evidence line,~ | age of evidence per card ('2 passes, last 18 days ago'); evidence row~ | frontend/src/mvp/you.ts:20 |
 | intended | missing-route | new | 'That's wrong' dispute of a belief (text, objection) | objection text; record('objections') local only | frontend/src/mvp/YouMore.tsx:234 |
-| actual | shape-gap | confirmed | 'What I've noticed' observations list | observation id/from; habits returns rolled-up patterns after opt-in o~ | frontend/src/mvp/YouMore.tsx:51 |
+| intended + reference (prototype/web/app/s/[sid]/page.tsx:602) | shape-gap | confirmed | 'What I've noticed' observations list | observation id/from; habits returns rolled-up patterns after opt-in o~ | frontend/src/mvp/YouMore.tsx:51 |
 | intended | missing-route | new | Correct / dismiss an observation |  | frontend/src/mvp/YouMore.tsx:45 |
-| actual | shape-gap | confirmed | What Plux knows: memory rows by section (Goals, About you, ~ | section (backend has type, name, description, body, status, origin, p~ | frontend/src/mvp/you.ts:74 |
+| intended + reference (prototype/web/components/funda/memory-panel.tsx:20) | shape-gap | confirmed | What Plux knows: memory rows by section (Goals, About you, ~ | section (backend has type, name, description, body, status, origin, p~ | frontend/src/mvp/you.ts:74 |
 | intended | missing-route | new | Pick-ups On/Fewer/Off (how often Plux asks) | Fewer state | frontend/src/mvp/you.ts:100 |
 | intended | no-ui-writer | confirmed | Export my memory | Backend export exists (GET /memory/export); no export button is drawn~ | frontend/src/mvp/YouMore.tsx:370 |
-| actual | no-ui-writer | confirmed | Add a memory fact myself | POST /memory exists; no 'add something about me' control in You. | frontend/src/mvp/YouMore.tsx:23 |
-| actual | no-ui-writer | confirmed | Pin a memory | Backend pin route exists; no pin control. | frontend/src/mvp/YouMore.tsx:23 |
-| actual | shape-gap | confirmed | Sure-and-right and solo rate (counts, thresholds) | sure/total confidence calibration, alone/tried solo counts (progress ~ | frontend/src/mvp/you.ts:61 |
+| intended + reference (prototype/web/components/funda/memory-panel.tsx:99) | no-ui-writer | confirmed | Add a memory fact myself | POST /memory exists; no 'add something about me' control in You. | frontend/src/mvp/YouMore.tsx:23 |
+| intended + reference (prototype/web/components/funda/memory-panel.tsx:1~) | no-ui-writer | confirmed | Pin a memory | Backend pin route exists; no pin control. | frontend/src/mvp/YouMore.tsx:23 |
+| intended + reference (prototype/web/app/s/[sid]/you/page.tsx:90) | shape-gap | confirmed | Sure-and-right and solo rate (counts, thresholds) | sure/total confidence calibration, alone/tried solo counts (progress ~ | frontend/src/mvp/you.ts:61 |
 | intended | missing-route | on-branch(wbs/5.17-t198-academic-record) | Academic record term by term, credits, eligibility, CGPA ru~ |  | frontend/src/riffs/plan/v1/Sheets.tsx:561 |
 | intended | missing-route | on-branch(wbs/5.17-t198-academic-record) | Edit record rows (course, credits, grade, result, backlog) |  | frontend/src/riffs/plan/v1/Sheets.tsx:563 |
 | intended | missing-route | new | Lighter week support, expiry, minimal support note |  | frontend/src/base/YouScreen.tsx:31 |

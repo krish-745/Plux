@@ -17,7 +17,8 @@
   "evidence": "observed 2xx for POST /api/onboarding",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 0
+  "orig_idx": 0,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "landing",
@@ -37,7 +38,8 @@
   "evidence": "GET /api/students 200 (list len 63); openapi.json has no login/auth/session path (only /students/{sid}/sessions behaviour)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 1
+  "orig_idx": 1,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "landing",
@@ -57,7 +59,8 @@
   "evidence": "no route needed (NONE (static copy))",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 2
+  "orig_idx": 2,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "changes-tray",
@@ -77,7 +80,8 @@
   "evidence": "observed 2xx for GET /api/students/{sid}/history, GET /api/students/{sid}/proposals",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 54
+  "orig_idx": 54,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "changes-tray",
@@ -97,7 +101,8 @@
   "evidence": "openapi.json has no redo path; undo = POST plan-log/{version}/put-back (main.py:1203); approve/decline 404 in proof (no 2xx sample)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 55
+  "orig_idx": 55,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "open-card-pack",
@@ -117,7 +122,8 @@
   "evidence": "no route needed (NONE (frontend moment over proof event))",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 67
+  "orig_idx": 67,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "check-sheet",
@@ -137,7 +143,8 @@
   "evidence": "POST /outside/{skill}/check 404; levels 200 keys goal,student,units,untested; no skill-claim route seen in openapi",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 69
+  "orig_idx": 69,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "check-sheet",
@@ -157,7 +164,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (422)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 70
+  "orig_idx": 70,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -177,7 +185,8 @@
   "evidence": "observed model keys topics,evidence,readiness...; views.py:277-307 topics rows have name,state,progress,bar,evidence_source but no needs edges, no ev/why line; plan/week has no per-stop fields",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 71
+  "orig_idx": 71,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -197,7 +206,8 @@
   "evidence": "views.py:144-165 week blocks have topic,minutes,items,reason; no day, slot, clash, busy; observed keys blocks,budget_minutes,minutes,outside,reviews_due,...; calendar GET /api/calendar/student/{sid} on origin/wbs/1.22-t207-calendar covers busy/exams",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 72
+  "orig_idx": 72,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -217,7 +227,8 @@
   "evidence": "no reschedule route in any branch route set (union of 300 branches scanned) nor ops/tasks; levers_router.py:27 KINDS lacks a move kind",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 73
+  "orig_idx": 73,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -237,7 +248,8 @@
   "evidence": "views.py:168-215 semester courses: code,name,credits,type,slot,feeds,compulsory; no exam dates, registration or topic week; observed keys semesters,standing,options,coverage...",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 74
+  "orig_idx": 74,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -257,7 +269,8 @@
   "evidence": "levers_router.py:27 KINDS=(study_time,credits,minor,offering,skill_score,goal): no elective pick; route has no 2xx sample (404)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 75
+  "orig_idx": 75,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -277,7 +290,8 @@
   "evidence": "semesters[].credits present (views.py:190) but no SPI, no CPI/total; model.completed_courses gives code+grade only; credits per term partly refuted, SPI confirmed",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 76
+  "orig_idx": 76,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -297,7 +311,8 @@
   "evidence": "onboarding.py:779-784 ProfileUpdate = grades,credit_headroom,not_together,cgpa,hours_per_week; no target CPI. On origin/int/6.54-merge-4dec record routes (academic_record.py) add credits_done_by_term",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 77
+  "orig_idx": 77,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -317,7 +332,8 @@
   "evidence": "memory.py:19 TYPES = about,learning,goals,pointers: no letter type (goals could carry it); POST /memory 200 keys include type,body",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 78
+  "orig_idx": 78,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -337,7 +353,8 @@
   "evidence": "main.py:595 GoalReq has goal_id only: no lead/exploring/paused role; PUT /goals/order exists on origin/int/6.50-data-ext; POST goal 422 in proof",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 79
+  "orig_idx": 79,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -357,7 +374,8 @@
   "evidence": "GET /api/goals items = id,name,mapped,plan_mode,mock,resources (goal_graphs.py:119); fit-band keys band,percent,words,covered_n,...: no interest or forecast; PUT /interests on origin/int/6.50-data-ext",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 80
+  "orig_idx": 80,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -377,7 +395,8 @@
   "evidence": "POST /api/plux/turn 200 but response keys not captured (None); goal POST 422",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 81
+  "orig_idx": 81,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -397,7 +416,8 @@
   "evidence": "no probe-sprint route; GET /api/engine2/{sid}/sprint (wbs/5.6-evidence-levels:prototype/api/engine2/ladder_router.py:345) is the sprint a mock opens, not a probe; T196 only defines the rule set (IVE-01..06)",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 82
+  "orig_idx": 82,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -417,7 +437,8 @@
   "evidence": "main.py:625 Choice{choice:str,topic}; control.py:67 choose_option matches a buddy topic option, UI ids are journey choices commit/lead/explore/stash (ForkScreen.tsx:28-33); proof 422",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 83
+  "orig_idx": 83,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "fork",
@@ -437,7 +458,8 @@
   "evidence": "GET /api/students/{sid}/options 200 but empty list [] so no keys",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 84
+  "orig_idx": 84,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "fork",
@@ -457,7 +479,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (422)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 85
+  "orig_idx": 85,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -477,7 +500,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (404)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 86
+  "orig_idx": 86,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -497,7 +521,8 @@
   "evidence": "observed 2xx for POST /api/students/{sid}/plan-log/{version}/object",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 87
+  "orig_idx": 87,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -517,7 +542,8 @@
   "evidence": "planlog entries (planlog.py:196-204) have who,origin,kind,what,why,effects,change: `by` is covered by who and moved[] by effects/change (partly refuted); no `source` field (confirmed)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 88
+  "orig_idx": 88,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -537,7 +563,8 @@
   "evidence": "no add-back route in any branch; ops/tasks has no match",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 89
+  "orig_idx": 89,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -557,7 +584,8 @@
   "evidence": "GET /api/topics/{skill_id}/past-papers 404 in proof",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 90
+  "orig_idx": 90,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -577,7 +605,8 @@
   "evidence": "observed mock keys minutes,needs,practised,questions,ready,why: no band/level field; gate 404 so unverified there",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 91
+  "orig_idx": 91,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -597,7 +626,8 @@
   "evidence": "T199 doing (ops/tasks/T199-real-rules-and-honest-gaps.md); branch wbs/5.16-t199-real-rules adds no registration route (diff touches engine, levers, onboarding); GET /api/calendar/student/{sid} exists on origin/wbs/1.22-t207-calendar (origin/wbs/1.22-t207-calendar:prototype/api/calendar_routes.py:133) for dates",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 92
+  "orig_idx": 92,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -617,7 +647,8 @@
   "evidence": "no student-side route; only admin /api/admin/course-changes on base; no task",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 93
+  "orig_idx": 93,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -637,7 +668,8 @@
   "evidence": "T222 open (origin/main:ops/tasks/T222-sources-api-contract-and-frontend.md:19-20) lists teaching-sources and passages; passages on origin/wbs/6.17-source-todos-and-tools (source_material.py)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 94
+  "orig_idx": 94,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -657,7 +689,8 @@
   "evidence": "origin/main:ops/tasks/T222-sources-api-contract-and-frontend.md:19; GET /api/items/{item_id}/teaching-sources on origin/wbs/6.17-source-todos-and-tools and origin/int/6.50-data-ext",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 95
+  "orig_idx": 95,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "map",
@@ -677,7 +710,8 @@
   "evidence": "observed 2xx for GET /api/engine2/{sid}/evidence, GET /api/engine2/{sid}/levels, GET /api/students/{sid}/model",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 96
+  "orig_idx": 96,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "plan-trail",
@@ -697,7 +731,8 @@
   "evidence": "observed 2xx for GET /api/students/{sid}/model",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 97
+  "orig_idx": 97,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "map",
@@ -717,7 +752,8 @@
   "evidence": "observed 2xx for GET /api/students/{sid}/plan/past",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 98
+  "orig_idx": 98,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "board",
@@ -737,7 +773,8 @@
   "evidence": "blocks/{topic} 404; GET /api/board/scenes exists on origin/int/6.54-merge-4dec (board/routes.py) for scene commands",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 124
+  "orig_idx": 124,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "board",
@@ -757,7 +794,8 @@
   "evidence": "blocks/{topic}/answers 409; main.py:456-463 Answer has hints,seconds,response but no draft text field? (response str allowed)",
   "origin": "actual",
   "confidence": "low",
-  "orig_idx": 125
+  "orig_idx": 125,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "board",
@@ -777,7 +815,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (404)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 126
+  "orig_idx": 126,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "board",
@@ -797,7 +836,8 @@
   "evidence": "turn/stream and plux/turn 200 with no keys captured (stream/SSE)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 127
+  "orig_idx": 127,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -817,7 +857,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (404)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 128
+  "orig_idx": 128,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "board",
@@ -837,7 +878,8 @@
   "evidence": "POST /api/students/{sid}/notebook (BlockSave: block_id,kind,source_id,skill_id,author,content) at prototype/api/notebook.py:52 on origin/int/6.54-merge-4dec; path is /notebook not /notebook/blocks; planned T167 (product-lead, doing)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 129
+  "orig_idx": 129,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -857,7 +899,8 @@
   "evidence": "POST /api/students/{sid}/notebook (BlockSave: block_id,kind,source_id,skill_id,author,content) at prototype/api/notebook.py:52 on origin/int/6.54-merge-4dec; path is /notebook not /notebook/blocks; planned T167 (product-lead, doing)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 130
+  "orig_idx": 130,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -877,7 +920,8 @@
   "evidence": "main.py:1297-1302 SpeechPrefs = speech_on,speech_lang,speech_light,voice_mode,voice_patience: no speed; observed keys match",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 131
+  "orig_idx": 131,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "board",
@@ -897,7 +941,8 @@
   "evidence": "T176 open, E14 hold (origin/main:ops/tasks/T176-phase-l-voice.md:15); no stt route in any branch (grep of 300 branches)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 132
+  "orig_idx": 132,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -917,7 +962,8 @@
   "evidence": "board/routes.py + runtime.py on origin/wbs/5.36-t170-board-runtime; /api/board/sessions and /actions on origin/int/6.54-merge-4dec; T170 doing (product-lead)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 133
+  "orig_idx": 133,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -937,7 +983,8 @@
   "evidence": "observed 2xx for GET /api/engine2/{sid}/levels",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 134
+  "orig_idx": 134,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -958,7 +1005,8 @@
   "origin": "intended",
   "confidence": "med",
   "orig_idx": 135,
-  "drift_note": "checked 5 Dec against base cfa3ccfe: NOT served by POST /api/students/{sid}/board-tap. That route (main.py:684) takes {skill: str<=200, item: str<=200, correct: bool}, 404s an unknown skill, and returns {recorded: false} for a wrong tap or {recorded: true, score_before, score_after, proven} for a correct one (a light board_practice signal, never lowers mastery). It is a graded tap on a Board 'ask' beat, not a Plux quiet level or a 'Catch it' correction. Remaining gap: unchanged (quiet level and correction have no route; frontend 58ff392e calls neither)."
+  "drift_note": "checked 5 Dec against base cfa3ccfe: NOT served by POST /api/students/{sid}/board-tap. That route (main.py:684) takes {skill: str<=200, item: str<=200, correct: bool}, 404s an unknown skill, and returns {recorded: false} for a wrong tap or {recorded: true, score_before, score_after, proven} for a correct one (a light board_practice signal, never lowers mastery). It is a graded tap on a Board 'ask' beat, not a Plux quiet level or a 'Catch it' correction. Remaining gap: unchanged (quiet level and correction have no route; frontend 58ff392e calls neither).",
+  "ref_in_prototype_web": false
  },
  {
   "screen": "board",
@@ -978,7 +1026,8 @@
   "evidence": "POST /api/ground 200 keys fallback,ms,nodes,passages,reason,skills; nested passage keys not captured, so page/segment target unverified",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 136
+  "orig_idx": 136,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -998,7 +1047,8 @@
   "evidence": "GET /api/students/{sid}/notebook (notebook.py:76) on origin/int/6.54-merge-4dec; T167 doing; row also lists Blk fields (src, home, by, text, from, cite, scene, yours) vs BlockSave kind,source_id,skill_id,author,content (notebook.py:36-42): shape mapping unverified",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 137
+  "orig_idx": 137,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1018,7 +1068,8 @@
   "evidence": "POST /api/students/{sid}/notebook (BlockSave: block_id,kind,source_id,skill_id,author,content) at prototype/api/notebook.py:52 on origin/int/6.54-merge-4dec; path is /notebook not /notebook/blocks; planned T167 (product-lead, doing)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 138
+  "orig_idx": 138,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1038,7 +1089,8 @@
   "evidence": "no DELETE notebook block on any branch (notebook.py has only POST, GET, GET versions, POST draft); T167 says only block and version routes (ops/tasks/T167:19)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 139
+  "orig_idx": 139,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1058,7 +1110,8 @@
   "evidence": "POST /api/students/{sid}/notebook (BlockSave: block_id,kind,source_id,skill_id,author,content) at prototype/api/notebook.py:52 on origin/int/6.54-merge-4dec; path is /notebook not /notebook/blocks; planned T167 (product-lead, doing)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 140
+  "orig_idx": 140,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1078,7 +1131,8 @@
   "evidence": "GET proposals returned [] so no keys; proposals.py:235 approve takes (sid,pid), no body",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 141
+  "orig_idx": 141,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "notebook",
@@ -1098,7 +1152,8 @@
   "evidence": "main.py:1178 approve_proposal(sid,pid) has no body param, so edited text cannot be sent (code check; routes 404 in proof)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 142
+  "orig_idx": 142,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "notebook",
@@ -1118,7 +1173,8 @@
   "evidence": "no version restore route on any branch (notebook.py:88 GET versions only)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 143
+  "orig_idx": 143,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1138,7 +1194,8 @@
   "evidence": "GET /api/students/{sid}/notebook/{block_id}/versions notebook.py:88 on origin/int/6.54-merge-4dec (path differs from proposed)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 144
+  "orig_idx": 144,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1158,7 +1215,8 @@
   "evidence": "no version restore route on any branch (notebook.py:88 GET versions only)",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 145
+  "orig_idx": 145,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1178,7 +1236,8 @@
   "evidence": "POST /api/students/{sid}/notebook/draft notebook.py:57 on that branch; T221 doing (product-lead); path is /notebook/draft not /make-notes",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 146
+  "orig_idx": 146,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1198,7 +1257,8 @@
   "evidence": "no membership/mix route anywhere; no task",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 147
+  "orig_idx": 147,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1218,7 +1278,8 @@
   "evidence": "GET /api/items/{item_id}/teaching-sources and GET /api/skills/{skill_id}/passages (source_material.py) on that branch; teaching-sources also origin/int/6.50-data-ext; T221/T222",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 148
+  "orig_idx": 148,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1238,7 +1299,8 @@
   "evidence": "no notebook export route; only GET /api/students/{sid}/memory/export (main.py) which is memory, not notebook",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 149
+  "orig_idx": 149,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1258,7 +1320,8 @@
   "evidence": "POST /api/students/{sid}/notebook/consent and /uploads, GET /uploads (uploads.py:40,51,88) on origin/int/6.54-merge-4dec; T175 doing (product-lead)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 150
+  "orig_idx": 150,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1278,7 +1341,8 @@
   "evidence": "no notebook search route anywhere; no task",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 151
+  "orig_idx": 151,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1298,7 +1362,8 @@
   "evidence": "POST /api/students/{sid}/sharing, GET /api/share/{token}, DELETE (sharing.py:27,42,52); T178 doing (product-lead); fit to \"share practice\" unconfirmed",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 152
+  "orig_idx": 152,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "notebook",
@@ -1318,7 +1383,8 @@
   "evidence": "blocks/{topic}/answers 409 in proof",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 153
+  "orig_idx": 153,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "arena",
@@ -1338,7 +1404,8 @@
   "evidence": "no rooms route on any branch; spec/no-route-yet.tsv row Arena (tech-2, needs phase L ticket); challenges/* and mock/goals/* on origin/int/6.54-merge-4dec serve other things",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 154
+  "orig_idx": 154,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena",
@@ -1358,7 +1425,8 @@
   "evidence": "mock keys minutes,needs,practised,questions,ready,why; question nested keys not sampled; gate form 404; quant form keys label,name,sections,status",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 155
+  "orig_idx": 155,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "arena",
@@ -1378,7 +1446,8 @@
   "evidence": "main.py:456 Answer fields item_id,response,seconds,hints,session,shown,confidence: no flagged; mock/answers 200 keys results,right,skipped...; gate PUT/submit 422",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 156
+  "orig_idx": 156,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "arena",
@@ -1398,7 +1467,8 @@
   "evidence": "POST /api/students/{sid}/notebook (BlockSave: block_id,kind,source_id,skill_id,author,content) at prototype/api/notebook.py:52 on origin/int/6.54-merge-4dec; path is /notebook not /notebook/blocks; planned T167 (product-lead, doing)",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 157
+  "orig_idx": 157,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena",
@@ -1418,7 +1488,8 @@
   "evidence": "GET proposals returned []; proposals are server-created (proposals.py)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 158
+  "orig_idx": 158,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "arena",
@@ -1438,7 +1509,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (404, 409)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 159
+  "orig_idx": 159,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "arena",
@@ -1458,7 +1530,8 @@
   "evidence": "POST /api/plux/turn 200 with no keys captured",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 160
+  "orig_idx": 160,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena",
@@ -1478,7 +1551,8 @@
   "evidence": "no stt route on any branch; T176 open",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 161
+  "orig_idx": 161,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena",
@@ -1498,7 +1572,8 @@
   "evidence": "T173 doing, branch wbs/5.39-t173-studio-marking (open-work marking); no report route in route union; spec/no-route-yet.tsv Arena reports \"none yet\"",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 162
+  "orig_idx": 162,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena",
@@ -1518,7 +1593,8 @@
   "evidence": "quant list len 3 and form keys label,name,sections,status; P&L/proof pad nested keys not sampled; action 409",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 163
+  "orig_idx": 163,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena",
@@ -1538,7 +1614,8 @@
   "evidence": "GET /api/items/{item_id}/teaching-sources main.py (10 branches incl. origin/int/6.50-data-ext, origin/wbs/4.13-teaching-links); T216/T221",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 164
+  "orig_idx": 164,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena-studio-room",
@@ -1558,7 +1635,8 @@
   "evidence": "POST /api/students/{sid}/challenges/ghost/start and /ghost/finish (challenges.py) on origin/int/6.54-merge-4dec; T079 superseded, T166 rewards; fit to M21 80-in-8 unconfirmed",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 165
+  "orig_idx": 165,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena-studio-room",
@@ -1578,7 +1656,8 @@
   "evidence": "POST /api/students/{sid}/studio/projects/{project_id}/submit (studio/routes.py:154), GET /studio/tasks on origin/int/6.54-merge-4dec; T173 doing; grading for sheet/canvas/pad kinds unconfirmed",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 166
+  "orig_idx": 166,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "arena-studio-room",
@@ -1598,7 +1677,8 @@
   "evidence": "no arena result/report-card save route anywhere; no task names it",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 167
+  "orig_idx": 167,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1618,7 +1698,8 @@
   "evidence": "observed 2xx for POST /api/plux/turn",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 168
+  "orig_idx": 168,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1638,7 +1719,8 @@
   "evidence": "professor/turn/stream 200, SSE keys not captured",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 169
+  "orig_idx": 169,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1658,7 +1740,8 @@
   "evidence": "plux/turn 200, keys None",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 170
+  "orig_idx": 170,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1678,7 +1761,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (404)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 171
+  "orig_idx": 171,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "dock",
@@ -1698,7 +1782,8 @@
   "evidence": "no DELETE notebook block on any branch (see 139); capture itself on-branch as POST /notebook",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 172
+  "orig_idx": 172,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1718,7 +1803,8 @@
   "evidence": "row note says UI saves to notebook but route is thread asides (threads asides save 404 in proof); notebook POST on-branch origin/int/6.54-merge-4dec",
   "origin": "actual",
   "confidence": "low",
-  "orig_idx": 173
+  "orig_idx": 173,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "dock",
@@ -1738,7 +1824,8 @@
   "evidence": "row itself lists extra field (keep-this has no field); plux/turn keys None",
   "origin": "intended",
   "confidence": "low",
-  "orig_idx": 174
+  "orig_idx": 174,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1758,7 +1845,8 @@
   "evidence": "no stt route anywhere (300 branches); speech 200 keys speech_*, voice_mode; spoken-upto 200 [ok]; voice/pending confirm 404",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 175
+  "orig_idx": 175,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "dock",
@@ -1778,7 +1866,8 @@
   "evidence": "plux/turn 200, keys None",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 176
+  "orig_idx": 176,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dock",
@@ -1798,7 +1887,8 @@
   "evidence": "observed 2xx for GET /api/students/{sid}/threads",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 177
+  "orig_idx": 177,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "cards-review",
@@ -1818,7 +1908,8 @@
   "evidence": "no route needed (NONE (dev surface))",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 180
+  "orig_idx": 180,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "dev",
@@ -1838,7 +1929,8 @@
   "evidence": "no route needed (NONE (dev surface))",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 181
+  "orig_idx": 181,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "lessons",
@@ -1858,7 +1950,8 @@
   "evidence": "no route needed (NONE (alias; see board rows))",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 182
+  "orig_idx": 182,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "admin",
@@ -1878,7 +1971,8 @@
   "evidence": "observed 2xx for GET /api/admin/students",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 183
+  "orig_idx": 183,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -1898,7 +1992,8 @@
   "evidence": "observed 2xx for POST /api/admin/journey/{sid}/fast-forward, POST /api/students/{sid}/clock/advance",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 184
+  "orig_idx": 184,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -1918,7 +2013,8 @@
   "evidence": "livesim.py:150-153 LiveIn=weeks,pattern; PATTERNS strong/mixed/weak/top/varied/slipping cover weak/strong quiz only; grades/goal/hours/moved events (AdminScreen.tsx:66-80) have no route",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 185
+  "orig_idx": 185,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -1938,7 +2034,8 @@
   "evidence": "observed 2xx for GET /api/admin/lab/plan-diff, GET /api/admin/time/presets",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 186
+  "orig_idx": 186,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "admin",
@@ -1958,7 +2055,8 @@
   "evidence": "route in openapi.json but proof only 4xx/empty (404, 422)",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 187
+  "orig_idx": 187,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -1978,7 +2076,8 @@
   "evidence": "admin_edit.py:513 rows = code,name,credits only; no feeds or plansUsing; observed keys count,rows",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 188
+  "orig_idx": 188,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -1998,7 +2097,8 @@
   "evidence": "admin_edit.py:341 CourseEdit = name,credits only; no semester; PATCH 404, preview/apply 422 in proof",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 189
+  "orig_idx": 189,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -2018,7 +2118,8 @@
   "evidence": "observed 2xx for POST /api/admin/reset",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 190
+  "orig_idx": 190,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -2038,7 +2139,8 @@
   "evidence": "observed /admin/checks keys at,can_run,job,last_green_at,rows,tolerance...; no kappa/baseline fields; kappa only in engine2/config.py and evals",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 191
+  "orig_idx": 191,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -2058,7 +2160,8 @@
   "evidence": "T208 done and reviews happened on the file-based review page (ops/tasks/T208 note 2026-12-04); no verdict write-back route on any branch",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 192
+  "orig_idx": 192,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "admin",
@@ -2078,7 +2181,8 @@
   "evidence": "observed 2xx for GET /api/admin/coverage, GET /api/admin/lookup/questions",
   "origin": "actual",
   "confidence": "high",
-  "orig_idx": 193
+  "orig_idx": 193,
+  "ref_in_prototype_web": true
  },
  {
   "screen": "admin",
@@ -2098,7 +2202,8 @@
   "evidence": "T196 doing (label review page outside the API), T208 done, T230 open (tech-1), T231 done; no review-queue API route on any branch",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 194
+  "orig_idx": 194,
+  "ref_in_prototype_web": false
  },
  {
   "screen": "admin",
@@ -2119,7 +2224,8 @@
   "origin": "actual",
   "confidence": "med",
   "orig_idx": 195,
-  "drift_note": "partly served: PATCH /api/admin/edit/record/{sid} now on base (admin_edit.py:328). Request RecordEdit {term, course_code, expected_revision>0, optional credits, grade_scale, grade, result, backlog, repeat}; response is the audit result plus {row, replan{status: replanned|unchanged, version}}. Covers the admin term-by-term record edit. Remaining gap: no admin GET of the record rows was checked here, and PATCH /api/admin/edit/student/{sid} is unchanged (still 422 in the run)."
+  "drift_note": "partly served: PATCH /api/admin/edit/record/{sid} now on base (admin_edit.py:328). Request RecordEdit {term, course_code, expected_revision>0, optional credits, grade_scale, grade, result, backlog, repeat}; response is the audit result plus {row, replan{status: replanned|unchanged, version}}. Covers the admin term-by-term record edit. Remaining gap: no admin GET of the record rows was checked here, and PATCH /api/admin/edit/student/{sid} is unchanged (still 422 in the run).",
+  "ref_in_prototype_web": true
  },
  {
   "screen": "dock",
@@ -2139,6 +2245,7 @@
   "evidence": "Not a route: gender-neutral Hindi copy is a prompt/copy change, T235 open (tech-pm); row is a false positive for missing-route",
   "origin": "intended",
   "confidence": "high",
-  "orig_idx": 196
+  "orig_idx": 196,
+  "ref_in_prototype_web": false
  }
 ]
