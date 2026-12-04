@@ -136,3 +136,40 @@ export const STUDIO: { id: string; word: string; what: string; icon: string; art
   { id: 'pad', word: 'Pad', what: '150 words, both sides', icon: 'notes', art: 'book', tint: 'pis' },
   { id: 'talk', word: 'Talk', what: 'Pitch an angel', icon: 'mic', art: 'megaphone', tint: 'paper' },
 ]
+
+/* ---------- The sprint (M21): 80 items in 8 minutes, four options, forward only; +1 right, −1 wrong, 0 blank ---------- */
+
+export interface SprintItem { q: string; options: number[]; right: number }
+
+/** a small seeded generator, so the set (and the ghost's run on it) is the same every time */
+function rng(seed: number) {
+  let s = seed >>> 0
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32)
+}
+
+export function sprintItems(seed = 7, n = 80): SprintItem[] {
+  const r = rng(seed)
+  const int = (a: number, b: number) => a + Math.floor(r() * (b - a + 1))
+  return Array.from({ length: n }, (_, i) => {
+    const kind = i % 5
+    let q: string, a: number
+    if (kind === 0) { const x = int(24, 96), y = int(17, 89); q = `${x} + ${y}`; a = x + y }
+    else if (kind === 1) { const x = int(120, 480), y = int(36, 119); q = `${x} − ${y}`; a = x - y }
+    else if (kind === 2) { const x = int(12, 39), y = int(3, 9); q = `${x} × ${y}`; a = x * y }
+    else if (kind === 3) { const y = int(3, 9), a0 = int(11, 48); q = `${a0 * y} ÷ ${y}`; a = a0 }
+    else { const p = [10, 20, 25, 50, 75][int(0, 4)]!, x = int(2, 18) * 20; q = `${p}% of ${x}`; a = (p * x) / 100 }
+    const near = [a + 10, a - 10, a + 1, a - 1, a + 2, a - 9].filter((v) => v > 0 && v !== a)
+    const wrong: number[] = []
+    while (wrong.length < 3) { const v = near[int(0, near.length - 1)]!; if (!wrong.includes(v)) wrong.push(v) }
+    const right = int(0, 3)
+    const options = [...wrong]
+    options.splice(right, 0, a)
+    return { q, options, right }
+  })
+}
+
+/** the student's own best run on this set: reached 52, 45 right, 6 wrong, 1 skipped (score 39) */
+export const GHOST: ('right' | 'wrong' | 'skip' | 'blank')[] = Array.from({ length: 80 }, (_, i) =>
+  i >= 52 ? 'blank' : i === 31 ? 'skip' : [7, 15, 22, 29, 40, 47].includes(i) ? 'wrong' : 'right',
+)
+export const GHOST_SCORE = 39

@@ -61,7 +61,11 @@ function Head({ title, note, extra }: { title: string; note?: string; extra?: Re
  * pick-many's is the glass checkbox (GlassCheckbox, the design system's own), so both rows line up the same way.
  */
 /** One answer row, the same part every pick in the app uses (the chat's forms, a mock's question). */
-export function Row({ opt, i, on, multi, onPress }: { opt: Opt; i: number; on: boolean; multi?: boolean; onPress: () => void }) {
+/**
+ * `mark` shows a checked answer once it is settled: the right row's key fills with pistachio and gets a tick, a wrong pick
+ * gets the amber edge. A marked list is read-only: its rows stay focusable but don't change the pick.
+ */
+export function Row({ opt, i, on, multi, mark, onPress }: { opt: Opt; i: number; on: boolean; multi?: boolean; mark?: 'right' | 'wrong'; onPress: () => void }) {
   if (multi)
     return (
       <div className={cx('cht-row cht-check', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
@@ -77,8 +81,8 @@ export function Row({ opt, i, on, multi, onPress }: { opt: Opt; i: number; on: b
       </div>
     )
   return (
-    <button type="button" data-row="" role="radio" aria-checked={on} className={cx('cht-row', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
-      <kbd className="cht-row-key" aria-hidden="true">{i + 1}</kbd>
+    <button type="button" data-row="" role="radio" aria-checked={on} data-mark={mark} aria-description={mark === 'right' ? 'The right answer' : mark === 'wrong' ? 'Your pick, not right' : undefined} className={cx('cht-row', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
+      <kbd className="cht-row-key" aria-hidden="true">{mark === 'right' ? <Icon name="check" size={12} /> : i + 1}</kbd>
       <span className="cht-row-text">
         <b>{opt.label}</b>
         {opt.hint && <small>{opt.hint}</small>}

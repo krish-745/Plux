@@ -50,6 +50,8 @@ import ArenaScreen from '@/mvp/ArenaScreen'
 import { EnterKey, HouseRules, MiniCard, OpponentCard, Played, Rack, Tape, YouCard, hardest, type PlayedMatch } from '@/base/arena'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
+import PracticeRoom from './Practice'
+import SprintRoom from './Sprint'
 import { FACE, GOALS, OFFERS, PASS_FACTS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, scout, type GoalId } from './data'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -210,6 +212,10 @@ export default function Arena() {
   const talkOpp = talkId ? ROOMS[talkId] : undefined
   const talkAxes = talkOpp ? axesFor(goal, talkOpp) : []
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
+  const practiceOpp = hash.startsWith('arena/practice/') ? ROOMS[hash.split('/')[2]!] : undefined
+  const game = hash === 'arena/studio/game'
+  const sprintAxes = axesFor(goal, ROOMS.sprint!)
+  const sprintAxis = hardest(sprintAxes) ?? sprintAxes[0]!
   const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
   const mockAxes = axesFor(goal, mockOpp)
   const mockAxis = hardest(mockAxes) ?? mockAxes[0]!
@@ -245,6 +251,10 @@ export default function Arena() {
       <Surface top={<TopBar screen="arena" />} look={mvpDials.surfaceLook}>
         {mock ? (
           <MockRoom key={hash} o={mockOpp} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
+        ) : practiceOpp ? (
+          <PracticeRoom key={hash} o={practiceOpp} onLeave={() => (location.hash = '')} />
+        ) : game ? (
+          <SprintRoom key={hash} o={ROOMS.sprint!} axis={sprintAxis} onLeave={() => (location.hash = '')} />
         ) : talkOpp && talkAxis ? (
           <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
         ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} />}

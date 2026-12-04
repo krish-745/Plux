@@ -30,13 +30,15 @@ export function Clock({ left, total }: { left: number; total: number }) {
   )
 }
 
-export type CellState = 'blank' | 'done' | 'flag'
+/** blank, answered and flagged in a mock; in practice: alone (done), with hints, shown (not counted), or wrong */
+export type CellState = 'blank' | 'done' | 'flag' | 'hint' | 'shown' | 'wrong'
+const CELL_WORD: Record<CellState, string> = { blank: '', done: ', answered', flag: ', flagged', hint: ', with a hint', shown: ', shown, not counted', wrong: ', not right' }
 export function Cells({ cells, at, onGo, label = 'Questions' }: { cells: CellState[]; at: number; onGo?: (i: number) => void; label?: string }) {
   return (
     <ol className="ak-qcells" aria-label={label}>
       {cells.map((c, i) => (
         <li key={i}>
-          <button type="button" className="ak-qcell" data-state={c} aria-current={i === at ? 'step' : undefined} aria-label={`Question ${i + 1}${c === 'done' ? ', answered' : c === 'flag' ? ', flagged' : ''}`} onClick={() => onGo?.(i)} disabled={!onGo} />
+          <button type="button" className="ak-qcell" data-state={c} aria-current={i === at ? 'step' : undefined} aria-label={`Question ${i + 1}${CELL_WORD[c]}`} onClick={() => onGo?.(i)} disabled={!onGo} />
         </li>
       ))}
     </ol>

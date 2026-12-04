@@ -148,3 +148,56 @@
 .ak-rrow-better { margin-top: 10px; padding: 14px 16px; border-radius: 14px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
 .ak-rrow-better b { color: var(--soft); font: 650 13px/1 var(--ui); }
 .ak-rrow-better p { margin: 8px 0 0; font: 500 15px/1.45 var(--ui); }
+
+/* ---------- Cells: practice states ---------- */
+.ak-qcell[data-state='hint'] { background: linear-gradient(90deg, var(--paper) 0 50%, var(--stock-sunk, #1e1c1b) 50%); box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.5); }
+.ak-qcell[data-state='shown'] { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.32); }
+.ak-qcell[data-state='wrong'] { background: color-mix(in srgb, var(--brand-amber) 12%, var(--stock-sunk, #1e1c1b)); box-shadow: inset 0 0 0 1.5px rgb(var(--an-rec-rgb) / 0.7); }
+
+/* ---------- HintStack: the hint ladder as a deck of slips ---------- */
+.ak-hints { display: grid; gap: 10px; perspective: 900px; }
+.ak-hint-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ak-slip { display: grid; gap: 6px; padding: 14px 16px 15px; border-radius: 14px; background: var(--paper); color: var(--ink-on-paper); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 18px -10px rgb(0 0 0 / 0.6); text-align: start; }
+.ak-slip b { font: 650 13px/1.2 var(--ui); letter-spacing: 0.01em; }
+.ak-slip-body { font: 500 14.5px/1.45 var(--ui); text-wrap: pretty; }
+.ak-slip.is-open { transform-origin: 50% 0; animation: ak-slip-turn 460ms var(--m-out) both; }
+.ak-slip.is-show { background: color-mix(in srgb, var(--c-pis) 22%, var(--paper)); }
+@keyframes ak-slip-turn {
+  from { transform: rotateX(-96deg); filter: brightness(0.6); }
+  60% { filter: brightness(1); }
+  to { transform: none; }
+}
+.ak-deck { all: unset; box-sizing: border-box; position: relative; display: block; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
+.ak-deck[data-left='2'] { margin-bottom: 6px; }
+.ak-deck[data-left='3'] { margin-bottom: 12px; }
+.ak-deck-under { position: absolute; inset: 0; border-radius: 14px; background: color-mix(in srgb, var(--paper) 78%, var(--ground)); box-shadow: 0 1px 2px rgb(0 0 0 / 0.35); transform: translateY(calc(var(--d) * 6px)) scale(calc(1 - var(--d) * 0.035)); filter: brightness(calc(1 - var(--d) * 0.12)); }
+.ak-deck .ak-slip.is-top { position: relative; transform-origin: 50% 100%; transition: transform var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out); }
+.ak-slip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ak-slip-head .ui-kbd { color: var(--ink-on-paper); border-color: rgb(0 0 0 / 0.18); background: rgb(0 0 0 / 0.05); }
+.ak-slip small { display: inline-flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--ink-on-paper) 62%, transparent); font: 500 12.5px/1.3 var(--ui); }
+@media (hover: hover) and (pointer: fine) {
+  .ak-deck:not(:disabled):hover .ak-slip.is-top { transform: translateY(-2px) rotateX(10deg); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 2px 4px rgb(0 0 0 / 0.35), 0 14px 22px -12px rgb(0 0 0 / 0.7); }
+}
+.ak-deck:not(:disabled):active .ak-slip.is-top { transform: scale(0.98); transition-duration: var(--m-press); }
+.ak-deck:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+.ak-deck:disabled { cursor: default; filter: saturate(0.4) brightness(0.62); }
+
+/* ---------- RunStrip: the sprint's set as ticks; the ghost under it after ---------- */
+.ak-run { display: grid; gap: 6px; margin: 0; width: 100%; }
+.ak-run-cap { color: var(--faint); font: 500 12.5px/1.2 var(--ui); }
+.ak-run-cap.is-ghost { margin-top: 6px; }
+.ak-run-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }
+.ak-tick { height: 16px; border-radius: 3px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); transition: background-color 120ms var(--m-out), box-shadow 120ms var(--m-out); }
+.ak-tick[data-t='right'] { background: var(--paper); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18); }
+.ak-tick[data-t='wrong'] { background: color-mix(in srgb, var(--brand-amber) 14%, var(--stock-sunk, #1e1c1b)); box-shadow: inset 0 0 0 1.5px rgb(var(--an-rec-rgb) / 0.7); }
+.ak-tick[data-t='skip'] { background: radial-gradient(circle, rgb(var(--paper-rgb) / 0.4) 0 1.5px, transparent 2px), var(--stock-sunk, #1e1c1b); }
+.ak-tick[data-at] { outline: 2px solid rgb(var(--paper-rgb) / 0.75); outline-offset: 1px; }
+.ak-run-row[data-ghost] .ak-tick { height: 10px; animation: ak-ghost-in 220ms var(--m-out) both; animation-delay: calc(400ms + var(--i) * 9ms); }
+.ak-run-row[data-ghost] .ak-tick[data-t='right'] { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.55); }
+.ak-run-row[data-ghost] .ak-tick[data-t='wrong'] { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--an-rec-rgb) / 0.45); }
+@keyframes ak-ghost-in { from { transform: scaleY(0); filter: brightness(2); } }
+@media (prefers-reduced-motion: reduce) {
+  .ak-slip.is-open { animation-name: ak-slip-fade; }
+  .ak-run-row[data-ghost] .ak-tick { animation: none; }
+}
+@keyframes ak-slip-fade { from { filter: brightness(0.6); } }

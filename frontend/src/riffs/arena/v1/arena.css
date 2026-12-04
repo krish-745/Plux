@@ -110,3 +110,39 @@
 .ar1-end.is-talk .ak-rubric { width: 100%; margin-top: 18px; text-align: start; animation: ar1-in 420ms var(--m-out) both 200ms; }
 .ar1-end-sub { margin: -6px 0 0; color: var(--soft); font: 500 15px/1.4 var(--ui); }
 @media (prefers-reduced-motion: reduce) { .ar1-level > i { animation: none; } }
+
+/* ---------- practice desk ---------- */
+.ar1-desk { display: grid; grid-template-columns: minmax(0, 660px) 300px; justify-content: center; gap: 72px; width: min(1180px, 100%); margin-top: 56px; }
+.ar1-q.is-desk { width: auto; margin: 0; }
+.ar1-said { display: grid; justify-items: start; gap: 16px; margin-top: 18px; animation: ar1-in 320ms var(--m-out) both; }
+.ar1-said p { margin: 0; max-width: 60ch; color: var(--soft); font: 500 15px/1.5 var(--ui); text-wrap: pretty; }
+.ar1-said p b { color: var(--text); font-weight: 650; }
+.ar1-said .ui-kbd { margin-left: 4px; }
+.ar1-stuck { position: sticky; top: 120px; align-self: start; display: grid; gap: 14px; }
+.ar1-stuck h3 { margin: 0; color: var(--soft); font: 600 14px/1.2 var(--ui); }
+.ar1-stuck-note { margin: 4px 0 0; color: var(--faint); font: 500 12.5px/1.45 var(--ui); text-wrap: pretty; }
+.ar1-tally { display: grid; gap: 10px; width: min(420px, 100%); margin: 4px 0 0; padding: 0; list-style: none; }
+.ar1-tally li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; font: 500 14.5px/1.3 var(--ui); text-align: start; }
+.ar1-tally li > span { color: var(--faint); font-size: 13.5px; }
+.ar1-solo { margin: 0 0 8px; color: var(--soft); font: 500 14.5px/1.4 var(--ui); }
+.ar1-solo b { color: var(--text); font: 650 22px/1 var(--ui); font-variant-numeric: tabular-nums; margin-right: 6px; }
+
+/* ---------- sprint ---------- */
+.ar1-score { display: inline-flex; align-items: baseline; gap: 8px; color: var(--faint); font: 500 13.5px/1 var(--ui); }
+.ar1-score b { color: var(--text); font: 650 18px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.ar1-sprint { display: grid; justify-items: center; gap: 22px; width: min(1040px, 100%); margin-top: 9vh; }
+.ar1-expr { margin: 0; font: 650 clamp(64px, 7vw, 96px)/1 var(--display, var(--ui)); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; animation: ar1-expr 160ms var(--m-out) both; }
+@keyframes ar1-expr { from { transform: translateY(10px); filter: blur(3px); } }
+.cht-rows.ar1-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(760px, 100%); margin: 12px 0 0; }
+.ar1-four .cht-row { padding-block: 16px; }
+.ar1-four .cht-row-text b { font-size: 20px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.ar1-four .cht-row-mark { display: none; }
+.ar1-sprint-foot { display: flex; gap: 8px; }
+.ar1-sprint-foot .ui-kbd { margin-left: 4px; }
+.ar1-sprint-strip { width: 100%; margin-top: 7vh; }
+.ar1-end.is-sprint { width: min(980px, 100%); }
+.ar1-end.is-sprint .ak-run { margin-top: 10px; animation: ar1-in 420ms var(--m-out) both 120ms; }
+@media (prefers-reduced-motion: reduce) { .ar1-expr { animation: none; } }
+.ar1-four .cht-row { background: var(--stock-up, rgb(var(--paper-rgb) / 0.05)); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.06), 0 1px 2px rgb(0 0 0 / 0.3); border-radius: 14px; }
+@media (hover: hover) and (pointer: fine) { .ar1-four .cht-row:hover { background: var(--glass-on); } }
+.ar1-four .cht-row:active { scale: 0.96; }

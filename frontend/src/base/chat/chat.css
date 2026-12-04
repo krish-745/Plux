@@ -313,6 +313,14 @@
 .cht-row-mark.dot { border-radius: 50%; }
 .cht-row-mark.box { border-radius: 5px; }
 .cht-row.on .cht-row-mark.dot { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--stock-up, var(--ground)), inset 0 0 0 8px var(--accent); }
+/* a checked answer (Row's mark): the right row in pistachio, a wrong pick on the amber edge; never red */
+.cht-row[data-mark='right'] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-pis) 62%, transparent); }
+.cht-row[data-mark='right'] .cht-row-key { display: grid; place-items: center; background: var(--c-pis); border-color: transparent; color: var(--ink-on-paper); }
+.cht-row[data-mark='wrong'] { box-shadow: inset 0 0 0 1.5px rgb(var(--an-rec-rgb) / 0.55); }
+.cht-row[data-mark='wrong'] .cht-row-key { background: transparent; color: var(--an-rec); border-color: rgb(var(--an-rec-rgb) / 0.5); }
+.cht-row[data-mark]:not(.on) .cht-row-mark { visibility: hidden; }
+.cht-row[data-mark='right'].on .cht-row-mark.dot { border-color: var(--c-pis); box-shadow: inset 0 0 0 3px var(--stock-up, var(--ground)), inset 0 0 0 8px var(--c-pis); }
+.cht-row[data-mark='wrong'].on .cht-row-mark.dot { border-color: var(--an-rec); box-shadow: inset 0 0 0 3px var(--stock-up, var(--ground)), inset 0 0 0 8px var(--an-rec); }
 /* Pick-many rows: the same grid as a radio row, the glass checkbox in the mark's place. */
 .cht-check { grid-template-columns: 20px minmax(0, 1fr) 18px; cursor: pointer; }
 .cht-check-box { display: grid; place-items: center; width: 18px; height: 18px; }
