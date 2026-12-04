@@ -31,6 +31,36 @@ def graph_files(pattern, root=None):
     return dict(sorted(found.items()))
 
 
+def apply_reviewed_prerequisites(courses, path):
+    """Add individually approved ME edges; leave all other proposals out."""
+    nodes = {}
+
+    def visit(node):
+        if "id" in node:
+            nodes.setdefault(node["id"], []).append(node)
+        for child in node.get("children", []):
+            visit(child)
+
+    for course in courses:
+        for topic in course["topics"]:
+            visit(topic)
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        for required, review in row.get("edge_reviews", {}).items():
+            if review.get("status") != "approved":
+                continue
+            if not review.get("by") or required not in row.get("requires", []):
+                raise ValueError(f"invalid prerequisite review for {row['id']} -> {required}")
+            matches = nodes.get(row["id"], [])
+            if len(matches) != 1:
+                raise ValueError(f"reviewed prerequisite source {row['id']} has {len(matches)} definitions")
+            requires = matches[0].setdefault("requires", [])
+            if required not in requires:
+                requires.append(required)
+
+
 def build(courses):
     """Return (graph, ontology, modules, errors) for a list of course dicts."""
     errors, nodes, part_of = [], {}, []
@@ -628,6 +658,8 @@ def main(argv):
         print("--reset only goes with --load or --load-seed", file=sys.stderr)
         return 2
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json").values()]
+    if gname == "me":
+        apply_reviewed_prerequisites(courses, HERE / "me" / "prerequisite_proposals.jsonl")
     graph, ontology, modules, errors = build(courses)
     programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(ROOT.glob("*/program.json"))]
     views = []
