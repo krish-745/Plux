@@ -8,7 +8,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@ui-sdk/react/slider'
 import { Character, MockFlag, PastResults, SaveMistake, RubricReport, ScenarioCard, TalkControl, Timer, Transcript, TurnCount, clock, type Criterion, type Role, type TalkState, type TimerStyle } from '@/base/ds/Arena'
-import { CheatSheet, Cite, CiteCard, Claim, DiffProposal, NotebookEmpty, NotebookPage, VersionHistory, type DiffView, type Piece, type Section, type Source } from '@/base/ds/Notebook'
+import { BlockView, CheatSheet, Cite, CiteCard, Claim, DiffProposal, DraftNotes, NotebookContents, NotebookEmpty, NotebookLog, NotebookPage, TreeScene, VersionHistory, type DiffView, type Piece, type Section, type Source } from '@/base/ds/Notebook'
+import { Shelf, type ShelfBook } from '@/base/ds/Shelf'
 import { FailedSave, ModelDown, Offline, StepLoader } from '@/base/ds/States'
 import { usePageHidden } from '@/base/ds/glyphs'
 import './an-lab.css'
@@ -391,6 +392,29 @@ export default function ArenaNotebookLab() {
 
       <DiffExperiment />
 
+      <ShelfLab />
+
+      <Block title="Notebook · The log, contents and Make me notes" note="The log keeps everything, newest first by day; a mistake reads at full strength. Contents sit under the shelf while a book is open. Make me notes is one proposal: weak skills first, every line cited, nothing added till you accept (NB-09).">
+        <Spec label="The log" wide>
+          <NotebookLog onOpen={() => {}} items={LOG} />
+        </Spec>
+        <Spec label="Contents">
+          <NotebookContents current="BST delete" onJump={() => {}} items={[{ id: 'a', skill: 'BST insert', m: 'practised', n: 2 }, { id: 'BST delete', skill: 'BST delete', m: 'shaky', n: 3 }, { id: 'c', skill: 'Heaps', m: 'proven', n: 1 }, { id: 'd', skill: 'Hashing', m: 'new', n: 0 }, { id: 'e', skill: 'Loose', n: 1 }]} />
+        </Spec>
+        <Spec label="Make me notes" wide>
+          <DraftNotes title="Notes for Data Structures" parts={[{ skill: 'AVL rotations', m: 'shaky', saved: 1, lines: [{ text: 'After an insert, walk up from the new node; rotate at the first one whose balance is ±2.', src: L14 }] }, { skill: 'Hashing', m: 'new', saved: 0, lines: [] }]} />
+        </Spec>
+      </Block>
+
+      <Block title="Notebook · Live blocks" note="A saved mistake keeps its answer hidden till you pick (think before reveal). A saved scene draws again from its own id and asks its own check. Both are practice and never count as proof (NB-06).">
+        <Spec label="Try it again">
+          <ul className="an-blocks"><BlockView b={{ kind: 'question', q: 'Delete 8 from this tree. What takes its place?', yours: '7', right: '9, the in-order successor', options: ['7', '9', '10'], answer: 1, due: 'Tomorrow’s deck', from: 'CS 201 mock · Q4' }} /></ul>
+        </Spec>
+        <Spec label="Draw it again">
+          <ul className="an-blocks"><BlockView b={{ kind: 'scene', title: 'Search tree, 8 at the root', from: 'Board · lesson 1', art: () => <TreeScene />, check: { q: 'Insert 6. Where does it land?', options: ['Left of 7', 'Right of 3'], right: 0 } }} /></ul>
+        </Spec>
+      </Block>
+
       <Block title="Notebook · Cheat sheet and empty states" note="The cheat sheet is the one paper object in the Notebook (NB-08).">
         <Spec label="Cheat sheet" wide>
           <CheatSheet course="Data Structures" exam="End-sem" />
@@ -424,5 +448,32 @@ export default function ArenaNotebookLab() {
         </Spec>
       </Block>
     </div>
+  )
+}
+
+/* ---------- The shelf (Notebook's Shelf + Library, the lead's drawing, 4 Dec) ---------- */
+
+const SHELF: ShelfBook[] = [
+  { id: 'ds', title: 'Data Structures', code: 'CS 201', kind: 'course', coming: 1, peek: { lines: [{ skill: 'BST delete', text: 'Two children: swap with the in-order successor.' }, { skill: 'Heaps', text: 'Building a heap bottom-up costs O(n).' }], dots: ['practised', 'shaky', 'proven'], count: '8 kept' } },
+  { id: 'os', title: 'Operating Systems', code: 'CS 202', kind: 'course', fresh: 2, peek: { lines: [{ skill: 'Scheduling', text: 'Round robin: a fixed slice, then the back of the queue.' }], dots: ['shaky'], count: '3 kept' } },
+  { id: 'db', title: 'Databases', code: 'CS 204', kind: 'course', peek: { lines: [], dots: [], count: '' } },
+  { id: 'goal', title: 'Backend engineer', code: 'Goal', kind: 'goal', peek: { lines: [{ skill: 'Rate limiting', text: 'token bucket per key, refill every second' }], dots: ['practised'], count: '2 kept' } },
+  { id: 'mix', title: 'DS and OS', code: 'Mix', kind: 'mix', peek: { lines: [], dots: [], count: '11 kept' } },
+]
+
+const LOG = [
+  { id: '1', kind: 'Mistake', text: 'Delete 8 from this tree. What takes its place?', where: 'BST delete · Data Structures', day: 'Today', loud: true },
+  { id: '2', kind: 'Line', text: 'Round robin: each process gets a fixed slice.', where: 'Scheduling · Operating Systems', day: 'Today', fresh: true, dim: true },
+  { id: '3', kind: 'Your words', text: 'heapify goes bottom-up. like settling sand', where: 'Heaps · Data Structures', day: 'Last week' },
+]
+
+function ShelfLab() {
+  const [open, setOpen] = useState<string | null>('ds')
+  return (
+    <Block title="Notebook · The shelf" note="Books stand spine out. Hover or focus one and it slides forward and turns its cover to you; leave and it turns back; click opens it. The open book stays half pulled. A diamond: a saved mistake comes back soon. Transform only, no GPU.">
+      <Spec label="Shelf" wide>
+        <Shelf books={SHELF} open={open} onOpen={(id) => setOpen(id === open ? null : id)} add={{ label: 'New mix', onClick: () => {} }} />
+      </Spec>
+    </Block>
   )
 }
