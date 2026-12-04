@@ -5,18 +5,22 @@
  * in words) and the student's own say. "That's wrong" offers a 60-second check or "Disputed for now", which keeps
  * both views. After a check, only the words the evidence changed ink in amber, with a dated proof mark.
  */
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { DeckFace } from '@/mvp/PlainCard'
 import { findSkill } from '@/base/journey'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { BELIEFS, CLAIM, FACE, PROOF_WORD, READS, STOPS, SURE_WORD, belief, type Source } from '../data'
+import { CLAIM, FACE, PROOF_WORD, READS, STOPS, SURE_WORD, type Source } from '../data'
+import { beliefOf, beliefs, live } from '../state'
+import { loadYou, skillFor } from '../api'
 import {
   cancelCheck, claimLater, claimPick, claimStart, dispute, nextQ, pick, record, startCheck, undispute,
 } from '../record'
 
-const name = (id: string) => STOPS.find((s) => s.id === id)?.t ?? id
+const name = (id: string) => live.names[id] ?? STOPS.find((s) => s.id === id)?.t ?? id
+/** a belief's state; a live id the store hasn't seeded yet (or after the dev reset) reads as not started */
+const stOf = (id: string) => record.beliefs[id] ?? { state: 'not_started' as const, line: '', sure: 'none' as const, inked: null, provedOn: null, disputed: null }
 
 /** The line, with the words the last check changed inked in amber (the re-ink plays once, on mount). */
 function Line({ text, inked }: { text: string; inked: string | null }) {
@@ -36,22 +40,23 @@ function Why({ text, hot }: { text: string; hot: Source | null }) {
  * picked one is pulled out (up and in front) and the rest step back. One readout line under the wall names whichever
  * card you're on, so the cards carry no words of their own and nothing shifts. */
 function Wall({ on, onPick }: { on: string; onPick: (id: string) => void }) {
-  useTrack(record)
+  useTrack(record, live)
   const [hot, setHot] = useState<string | null>(null)
   const id = hot ?? on
-  const st = record.beliefs[id]!
+  const st = stOf(id)
+  const list = beliefs()
   return (
     <div className="yr-wall-wrap">
       <div className="yr-wall" role="list" aria-label="Skills" onPointerLeave={() => setHot(null)}>
-        {BELIEFS.map((b, i) => {
-          const skill = findSkill(b.id)
-          const s = record.beliefs[b.id]!
+        {list.map((b, i) => {
+          const s = stOf(b.id)
+          const skill = findSkill(b.id) ?? (live.beliefs ? skillFor(b.id, s.state, name(b.id), s.line) : undefined)
           return (
             <div
               role="listitem"
               key={b.id}
               className={cx('yr-board', on === b.id && 'on', s.disputed && 'disputed', s.inked && 'fresh')}
-              style={{ '--yr-i': i, '--yr-n': BELIEFS.length } as CSSProperties}
+              style={{ '--yr-i': i, '--yr-n': list.length } as CSSProperties}
               onPointerEnter={() => setHot(b.id)}
               onFocus={() => setHot(b.id)}
               onBlur={() => setHot(null)}
@@ -75,7 +80,7 @@ function Wall({ on, onPick }: { on: string; onPick: (id: string) => void }) {
 /** The 60-second check, inline: answer first, the right one shows only after you pick. */
 function Check({ id }: { id: string }) {
   useTrack(record)
-  const b = belief(id)!
+  const b = beliefOf(id)!
   const c = record.check!
   const q = b.check![c.i]!
   const picked = c.picked[c.i]
@@ -108,12 +113,13 @@ function Check({ id }: { id: string }) {
 
 /** The picked belief, opened: three reads, the why with its sources, and the ways to disagree. */
 function Inspector({ id }: { id: string }) {
-  useTrack(record)
-  const b = belief(id)!
-  const st = record.beliefs[id]!
+  useTrack(record, live)
+  const b = beliefOf(id)
+  const st = stOf(id)
   const [hot, setHot] = useState<Source | null>(null)
   const [arguing, setArguing] = useState(false)
   const checking = record.check?.id === id
+  if (!b) return null
   return (
     <aside className="yr-insp" aria-label={`${name(id)}: what Plux thinks`}>
       <header className="yr-insp-head">
@@ -215,8 +221,12 @@ function Reads() {
 }
 
 export default function Beliefs() {
-  useTrack(record)
-  const [on, setOn] = useState('recursion')
+  useTrack(record, live)
+  useEffect(loadYou, [])
+  const list = beliefs()
+  const [picked, setOn] = useState('recursion')
+  /* the live list arrives after mount: an id that isn't on the wall falls back to its first card */
+  const on = list.some((b) => b.id === picked) ? picked : list[0]?.id ?? picked
   return (
     <div className="yr-beliefs">
       <Wall on={on} onPick={setOn} />

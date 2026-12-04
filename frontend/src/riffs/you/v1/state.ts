@@ -4,6 +4,7 @@
  */
 import { proxy } from 'valtio'
 import type { CardFace } from '@/base/pass/badge'
+import { BELIEFS, HEAT, heatBranch, proofsOn, type Belief, type Branch } from './data'
 
 export type Side = 'front' | 'back'
 export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'settings'
@@ -55,3 +56,34 @@ export const act = {
   open(id: SectionId) { you.section = id },
   toggle(k: Field) { you.shown[k] = !you.shown[k]; you.touched = k },
 }
+
+/* ── live data (integration first draft, wbs/3.14): what the backend returned, else the sample ──
+ * The loaders that fill this live in api.ts. Sections read through the helpers below, so with the backend down
+ * (or under vitest) every one of them answers exactly as the sample did. */
+
+export interface LiveProof { skill: string; what: string; branch: Branch }
+export const live = proxy({
+  /** null: sample. Set once GET /api/students/{sid}/model answers. */
+  beliefs: null as Belief[] | null,
+  names: {} as Record<string, string>,
+  /** proofs per strip day (0..4) and what they were; null: sample */
+  heat: null as number[] | null,
+  proofs: null as LiveProof[][] | null,
+  /** live memory ids: the Kept id on screen -> the backend's numeric id */
+  memIds: {} as Record<string, number>,
+  pinned: {} as Record<string, boolean>,
+  /** proposals that would replace another memory: the backend's reject keeps those as their own memory */
+  replacing: {} as Record<string, boolean>,
+  /** which parts came from the backend, for the report and a dev glance */
+  from: { model: false, memory: false },
+})
+
+const SAMPLE_NAME: Record<string, string> = { recursion: 'Recursion', bst: 'Search trees', arrays: 'Arrays', sched: 'Scheduling', git: 'Code review', graphs: 'Graphs', project: 'A deployed project' }
+export const beliefs = (): Belief[] => live.beliefs ?? BELIEFS
+export const beliefOf = (id: string): Belief | null => beliefs().find((b) => b.id === id) ?? null
+export const nameOf = (id: string): string => live.names[id] ?? SAMPLE_NAME[id] ?? id
+export const heatAt = (i: number): number => (live.heat ? live.heat[i] : HEAT[i]) ?? 0
+export const heatTotal = (): number => (live.heat ?? HEAT).reduce((a, b) => a + b, 0)
+export const proofsAt = (i: number): LiveProof[] => (live.proofs ? live.proofs[i] ?? [] : proofsOn(i))
+// GAP: no route gives a topic's branch (Data structures, Systems...); live days all read as the first branch.
+export const branchAt = (i: number): Branch => (live.proofs ? live.proofs[i]?.[0]?.branch ?? 'Data structures' : heatBranch(i))
