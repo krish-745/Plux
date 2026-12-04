@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plux memory</title>
+<style>
+:root {
+  --ground: #1e1e1e; --deep: #161616; --panel: #232323; --panel-2: #2a2a2a;
+  --paper: #f4f1ec; --paper-rgb: 244 241 236;
+  --text: var(--paper); --soft: rgb(var(--paper-rgb) / 0.72); --faint: rgb(var(--paper-rgb) / 0.5);
+  --line: rgb(var(--paper-rgb) / 0.09); --line-2: rgb(var(--paper-rgb) / 0.16);
+  --blue: #96c5f9; --blue-ink: #10264a; --pis: #bed599; --pis-ink: #254b3a; --mar: #c9742a; --lav: #c8b3d3;
+  --bad: #f2a38a;
+  --ui: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --board: "Virgil", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 15px/1.5 var(--ui); }
+nav { display: flex; gap: 6px; align-items: center; padding: 10px 20px; background: var(--deep); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+nav a { color: var(--soft); text-decoration: none; padding: 5px 12px; border-radius: 999px; font-size: 14px; }
+nav a:hover { background: var(--panel-2); color: var(--text); }
+nav a.here { background: var(--blue); color: var(--blue-ink); font-weight: 600; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font: 400 30px var(--board); margin: 0 0 4px; }
+h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin: 28px 0 10px; font-weight: 600; }
+p.sub { color: var(--soft); margin: 0 0 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input, select, textarea, button { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 10px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+input.grow, textarea { flex: 1; min-width: 180px; }
+textarea { width: 100%; resize: vertical; }
+button { cursor: pointer; }
+button:hover { background: #333; }
+button.go { background: var(--blue); color: var(--blue-ink); border-color: transparent; font-weight: 600; }
+button.go:hover { filter: brightness(1.08); }
+button.small { padding: 3px 9px; font-size: 13px; }
+button.danger { color: var(--bad); }
+button:disabled { opacity: 0.5; cursor: default; }
+.mem { display: grid; gap: 6px; margin-bottom: 8px; }
+.mem .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mem .desc { flex: 1; min-width: 200px; }
+.chip { font-size: 12px; padding: 1px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--soft); }
+.chip.about { color: var(--blue); } .chip.learning { color: var(--pis); } .chip.goals { color: var(--mar); } .chip.pointers { color: var(--lav); }
+.meta { color: var(--faint); font-size: 12px; }
+.mem.used { border-color: var(--pis); box-shadow: 0 0 0 1px var(--pis); }
+.used-tag { background: var(--pis); color: var(--pis-ink); font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; }
+.pin { color: var(--mar); font-size: 12px; font-weight: 600; }
+.status { color: var(--faint); font-size: 13px; min-height: 20px; margin-top: 6px; }
+.status.err { color: var(--bad); }
+.reply { white-space: pre-wrap; margin-top: 12px; font-size: 15px; }
+.empty { color: var(--faint); padding: 8px 0; }
+.count { color: var(--faint); font-size: 12px; margin-left: auto; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/demo/board">Board</a>
+  <a href="/demo/memory" class="here">Memory</a>
+  <a href="/demo/course-changes">Course changes</a>
+  <a href="/demo/agent-view">Agent view</a>
+</nav>
+<main>
+  <h1>What Plux remembers</h1>
+  <p class="sub">The things Plux has kept about this student. Add, change or remove them, then ask Plux something and see which ones it used.</p>
+
+  <div class="row">
+    <label for="sid">Student</label>
+    <select id="sid"></select>
+    <input id="sidtext" class="grow" style="display:none" value="S028" aria-label="Student id">
+    <button id="load">Load</button>
+    <label class="row" style="gap:5px"><input type="checkbox" id="paused"> Memory paused</label>
+  </div>
+  <div class="status" id="status" role="status"></div>
+
+  <h2>Memories <span id="n" class="meta"></span></h2>
+  <div id="list"></div>
+
+  <h2>Add a memory</h2>
+  <div class="card">
+    <div class="row">
+      <select id="newtype" aria-label="Kind">
+        <option value="about">about</option><option value="learning">learning</option>
+        <option value="goals">goals</option><option value="pointers">pointers</option>
+      </select>
+      <input id="newdesc" class="grow" maxlength="150" placeholder="One short line, up to 150 characters" aria-label="Memory text">
+      <button id="add" class="go">Add</button>
+      <span class="count" id="cnt">0 / 150</span>
+    </div>
+  </div>
+
+  <h2>Try it</h2>
+  <div class="card">
+    <textarea id="msg" rows="3" aria-label="Message to Plux" placeholder="Ask Plux something, like: can you explain recursion with an example?"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="send" class="go">Send to Plux</button>
+      <span class="meta" id="sendinfo"></span>
+    </div>
+    <div class="reply" id="reply"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var sid = "S028";
+  var lastUsed = {};
+
+  function el(tag, props, kids) {
+    var e = document.createElement(tag);
+    for (var k in (props || {})) {
+      if (k === "class") e.className = props[k];
+      else if (k === "text") e.textContent = props[k];
+      else e.setAttribute(k, props[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function say(msg, bad) { var s = $("status"); s.textContent = msg || ""; s.className = "status" + (bad ? " err" : ""); }
+  function errText(d) {
+    if (!d) return "request failed";
+    if (typeof d.detail === "string") return d.detail;
+    if (d.detail) return JSON.stringify(d.detail).slice(0, 200);
+    return "request failed";
+  }
+  function api(method, url, body) {
+    var opt = { method: method, headers: {} };
+    if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+    return fetch(url, opt).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (d) {
+        if (!r.ok) throw new Error(errText(d));
+        return d;
+      });
+    });
+  }
+  var base = function () { return "/api/students/" + encodeURIComponent(sid) + "/memory"; };
+
+  function render(data) {
+    var list = $("list");
+    list.textContent = "";
+    var items = data.active || [];
+    $("paused").checked = !!data.paused;
+    $("n").textContent = "(" + items.length + ")";
+    if (!items.length) list.appendChild(el("div", { class: "empty", text: "Nothing remembered yet." }));
+    items.forEach(function (m) {
+      var card = el("div", { class: "card mem" + (lastUsed[m.id] ? " used" : ""), "data-id": String(m.id) });
+      var top = el("div", { class: "top" }, [
+        el("span", { class: "chip " + m.type, text: m.type }),
+        el("span", { class: "desc", text: m.description }),
+        lastUsed[m.id] ? el("span", { class: "used-tag", text: "used in last reply" }) : null,
+        m.pinned ? el("span", { class: "pin", text: "pinned" }) : null
+      ]);
+      var meta = el("div", { class: "meta", text: (m.source_label || m.origin || "") + " · used " + (m.use_count || 0) + " times" });
+      var acts = el("div", { class: "row" });
+      var edit = el("button", { class: "small", text: "Edit" });
+      var pin = el("button", { class: "small", text: m.pinned ? "Unpin" : "Pin" });
+      var del = el("button", { class: "small danger", text: "Remove" });
+      edit.onclick = function () { startEdit(card, m); };
+      pin.onclick = function () { act(api("POST", base() + "/" + m.id + "/pin", { on: !m.pinned }), "Saved."); };
+      del.onclick = function () { act(api("DELETE", base() + "/" + m.id), "Removed."); };
+      [edit, pin, del].forEach(function (b) { acts.appendChild(b); });
+      [top, meta, acts].forEach(function (c) { card.appendChild(c); });
+      list.appendChild(card);
+    });
+  }
+  function startEdit(card, m) {
+    card.textContent = "";
+    var inp = el("input", { class: "grow", maxlength: "150", "aria-label": "Edit memory" });
+    inp.value = m.description;
+    var sel = el("select", { "aria-label": "Kind" });
+    ["about", "learning", "goals", "pointers"].forEach(function (t) {
+      var o = el("option", { value: t, text: t }); if (t === m.type) o.selected = true; sel.appendChild(o);
+    });
+    var save = el("button", { class: "small go", text: "Save" });
+    var cancel = el("button", { class: "small", text: "Cancel" });
+    save.onclick = function () {
+      act(api("PATCH", base() + "/" + m.id, { description: inp.value, type: sel.value }), "Saved.");
+    };
+    cancel.onclick = function () { refresh(); };
+    card.appendChild(el("div", { class: "row" }, [sel, inp, save, cancel]));
+    inp.focus();
+  }
+  function act(p, okMsg) {
+    say("Working...");
+    return p.then(function () { say(okMsg); return refresh(); }).catch(function (e) { say(e.message, true); });
+  }
+  function refresh() {
+    return api("GET", base()).then(render).catch(function (e) { say(e.message, true); });
+  }
+  function useSnapshot(data) {
+    var s = {};
+    (data.active || []).forEach(function (m) { s[m.id] = m.use_count || 0; });
+    return s;
+  }
+
+  function setSid(v) {
+    sid = v || "S028"; lastUsed = {}; $("reply").textContent = ""; $("sendinfo").textContent = "";
+    say(""); return refresh();
+  }
+  $("load").onclick = function () { setSid($("sidtext").style.display === "none" ? $("sid").value : $("sidtext").value.trim()); };
+  $("sid").onchange = function () { setSid($("sid").value); };
+  $("paused").onchange = function () {
+    var on = $("paused").checked;
+    act(api("POST", base() + "/pause", { on: on }), on ? "Memory paused." : "Memory on.");
+  };
+  $("newdesc").oninput = function () { $("cnt").textContent = $("newdesc").value.length + " / 150"; };
+  $("add").onclick = function () {
+    var d = $("newdesc").value.trim();
+    if (!d) { say("Write a line first.", true); return; }
+    act(api("POST", base(), { type: $("newtype").value, description: d }), "Added.").then(function () {
+      $("newdesc").value = ""; $("cnt").textContent = "0 / 150";
+    });
+  };
+  $("newdesc").onkeydown = function (e) { if (e.key === "Enter") $("add").click(); };
+
+  $("send").onclick = function () {
+    var text = $("msg").value.trim();
+    if (!text) { say("Type a message first.", true); return; }
+    var btn = $("send"); btn.disabled = true;
+    $("reply").textContent = ""; $("sendinfo").textContent = "Plux is thinking...";
+    var before;
+    api("GET", base()).then(function (d) {
+      before = useSnapshot(d);
+      return api("POST", "/demo/board/turn", { student_id: sid, text: text });
+    }).then(function (turn) {
+      $("reply").textContent = turn.reply || "(no reply)";
+      return api("GET", base()).then(function (d) {
+        lastUsed = {}; var n = 0;
+        (d.active || []).forEach(function (m) {
+          if ((m.use_count || 0) > (before[m.id] || 0)) { lastUsed[m.id] = true; n++; }
+        });
+        $("sendinfo").textContent = n ? n + (n === 1 ? " memory" : " memories") + " used, marked green below."
+                                      : "No memory was used for this reply.";
+        render(d);
+      });
+    }).catch(function (e) { $("sendinfo").textContent = ""; say(e.message, true); })
+      .then(function () { btn.disabled = false; });
+  };
+
+  api("GET", "/api/admin/students").then(function (d) {
+    var arr = Array.isArray(d) ? d : (d && d.students) || [];
+    if (!arr.length) throw new Error("no list");
+    var sel = $("sid");
+    arr.forEach(function (s) {
+      var id = typeof s === "string" ? s : s.id;
+      var label = typeof s === "string" ? s : s.id + " · " + (s.label || "").slice(0, 60);
+      sel.appendChild(el("option", { value: id, text: label }));
+    });
+    var def = (d && d.default) || (typeof arr[0] === "string" ? arr[0] : arr[0].id);
+    sel.value = def; sid = sel.value;
+  }).catch(function () {
+    $("sid").style.display = "none"; $("sidtext").style.display = "";
+  }).then(function () { return refresh(); });
+})();
+</script>
+</body>
+</html>
