@@ -33,6 +33,7 @@ import Icon, { MascotIcon } from '@/base/Icon'
 import TopBar from '@/base/TopBar'
 import { cx } from '@/base/cx'
 import { GlassButton, GlassPills, GlassTabs, Toaster } from '@/base/glass'
+import { useDials } from '@/base/dials'
 import '@/base/chat/chat.css'
 import { Mvp } from '@/mvp/edition'
 import { mvpDials } from '@/mvp/mvpDials'
@@ -461,6 +462,13 @@ function Dev() {
 /* ── The shell ─────────────────────────────────────────────────────────── */
 
 export default function NotebookRiff() {
+  /* /mvp's own dial defaults (palette, logo, type, sky), as App and Today v2 apply them. */
+  useDials(true)
+  useEffect(() => {
+    const d = document.documentElement.dataset
+    d.edition = 'mvp'
+    d.screen = 'notebook'
+  }, [])
   return (
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>

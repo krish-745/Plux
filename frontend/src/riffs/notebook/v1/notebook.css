@@ -99,3 +99,6 @@
 .nbr-dev { position: fixed; left: 16px; bottom: 72px; z-index: 40; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px; border-radius: 20px; background: rgb(0 0 0 / 0.5); }
 .nbr-dev i { height: 1px; margin: 4px 6px; background: var(--line); }
 .nbr-dev .pill.small { height: 30px; font-size: 12.5px; box-shadow: none; }
+
+/* ---------- The ground: /mvp's sky, held as calm as Today's so the log and the pages read over it ---------- */
+[data-look='ascii'][data-screen='notebook'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
