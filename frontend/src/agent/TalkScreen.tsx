@@ -22,9 +22,12 @@ export default function TalkScreen() {
   const [threadId, setThreadId] = useState<string>()
   useEffect(() => {
     let alive = true
+    // Reuse the student's dock thread; open one when the list is empty (200 []) or can't be read.
     listTalkThreads()
-      .then((threads) => threads[0]?.id && alive && setThreadId(threads[0].id))
-      .catch(() => openTalkThread().then((thread) => alive && setThreadId(thread.id)).catch(() => undefined))
+      .catch(() => [])
+      .then((threads) => threads[0]?.id ?? openTalkThread().then((thread) => thread.id))
+      .then((id) => alive && id && setThreadId(id))
+      .catch(() => undefined)
     return () => {
       alive = false
     }
