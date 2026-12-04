@@ -71,3 +71,15 @@ def test_optionals_and_dates_carry_their_sources():
     rows = [json.loads(l) for l in (ROOT / "seed" / "dated" / "exams_upsc.jsonl").read_text().splitlines()]
     assert {r["id"] for r in rows} >= {"upsc-cse-2027-prelims", "upsc-cse-2027-mains"}
     assert all(r["goal_ids"] == ["goal_upsc"] and r["source_url"].startswith("https://www.upsc.gov.in/") for r in rows)
+
+
+def test_tagged_resources_reach_most_skills_and_keep_licences():
+    rows = read(SEED / "kg_resources.json")
+    held = {s["sha256"]: s for s in read(UPSC / "ext" / "sources.json")}
+    assert len(rows) >= 500
+    edges = read(SEED / "kg_edges.json")
+    covered = {e["dst"] for e in edges if e["type"] == "covers"}
+    assert len(covered & skills()) >= 74
+    for r in rows:
+        if r.get("sha256") in held:
+            assert r.get("licence") in (None, held[r["sha256"]]["licence_id"]) or r.get("licence_id") == held[r["sha256"]]["licence_id"]

@@ -928,6 +928,22 @@
   "sub_area": "G3_Polity_Constitution_and_governance"
  },
  {
+  "id": "xsrc_1a6efe5de3f8",
+  "sha256": "1a6efe5de3f8d1e6104630be83c5961baebfb5de0721f4c52b8d090387f5ad02",
+  "kind": "article",
+  "course_id": null,
+  "label": "Biotechnology",
+  "pages": null,
+  "archive": "More Data V2 (manual)",
+  "archive_path": null,
+  "doc_type": "article",
+  "licence_id": "CC-BY-SA-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Wikipedia contributors, \"Biotechnology\", Wikipedia (CC BY-SA 4.0).",
+  "sub_area": "G6_Science_and_technology"
+ },
+ {
   "id": "xsrc_1b3771a6a16f",
   "sha256": "1b3771a6a16f03587484c9912819a3d9b5e236e07b0d8e26453344ca8c5577ad",
   "kind": "transcript",
@@ -2688,6 +2704,22 @@
   "sub_area": "G4_Indian_economy"
  },
  {
+  "id": "xsrc_46e3ad25ae92",
+  "sha256": "46e3ad25ae921ab2ff9fed809993742e85ba81d622e4eef6012c9d32205874e9",
+  "kind": "article",
+  "course_id": null,
+  "label": "Intellectual property",
+  "pages": null,
+  "archive": "More Data V2 (manual)",
+  "archive_path": null,
+  "doc_type": "article",
+  "licence_id": "CC-BY-SA-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Wikipedia contributors, \"Intellectual property\", Wikipedia (CC BY-SA 4.0).",
+  "sub_area": "G6_Science_and_technology"
+ },
+ {
   "id": "xsrc_4747648cd83d",
   "sha256": "4747648cd83de9375e47d16c240cc582ec063ad0136803a20632be436f5ccf67",
   "kind": "wiki_page",
@@ -4222,6 +4254,22 @@
   "nc": true,
   "attribution": "MIT OpenCourseWare, 14.41 Public Finance and Public Policy, Fall 2024. CC BY-NC-SA 4.0.",
   "sub_area": "G4_Indian_economy"
+ },
+ {
+  "id": "xsrc_6f566d367317",
+  "sha256": "6f566d367317c566bb29854f3bcadfe673221ad4bfa335b82d0c38f90552e234",
+  "kind": "article",
+  "course_id": null,
+  "label": "Indian Space Research Organisation",
+  "pages": null,
+  "archive": "More Data V2 (manual)",
+  "archive_path": null,
+  "doc_type": "article",
+  "licence_id": "CC-BY-SA-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Wikipedia contributors, \"Indian Space Research Organisation\", Wikipedia (CC BY-SA 4.0).",
+  "sub_area": "G6_Science_and_technology"
  },
  {
   "id": "xsrc_6f598dce64df",
@@ -7662,6 +7710,22 @@
   "nc": false,
   "attribution": "World History, en.wikibooks.org contributors. CC BY-SA. Page history lists authors.",
   "sub_area": "G1_History_art_and_culture"
+ },
+ {
+  "id": "xsrc_cdadf10e137e",
+  "sha256": "cdadf10e137e50247c290b08565d80e84e7719e3310f7a288d408bd8d76ed7b0",
+  "kind": "article",
+  "course_id": null,
+  "label": "Chandrayaan-3",
+  "pages": null,
+  "archive": "More Data V2 (manual)",
+  "archive_path": null,
+  "doc_type": "article",
+  "licence_id": "CC-BY-SA-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Wikipedia contributors, \"Chandrayaan-3\", Wikipedia (CC BY-SA 4.0).",
+  "sub_area": "G6_Science_and_technology"
  },
  {
   "id": "xsrc_ce01c1f3d1e3",

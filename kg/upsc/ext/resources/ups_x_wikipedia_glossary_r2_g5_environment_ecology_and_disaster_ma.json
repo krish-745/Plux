@@ -1,0 +1,53 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g5_environment_ecology_and_disaster_ma",
+  "name": "Wikipedia glossary R2 (G5 - Environment ecology and disaster management)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_fbb9bfa0c151",
+   "title": "National Disaster Management Authority (India)",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/National_Disaster_Management_Authority_(India)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fbb9bfa0c151",
+   "covers": [
+    {
+     "skill": "ups_disaster_management",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8eda30553a21",
+   "title": "Paris Agreement",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8eda30553a21",
+   "covers": [
+    {
+     "skill": "ups_climate_agreements",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g8_international_relations_and_interna",
+  "name": "Wikipedia glossary R2 (G8 - International relations and internal security)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_021fcbd5a78c",
+   "title": "BRICS",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/BRICS",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_021fcbd5a78c",
+   "covers": [
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dff6b45b4b66",
+   "title": "Foreign relations of India",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Foreign_relations_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dff6b45b4b66",
+   "covers": [
+    {
+     "skill": "ups_india_foreign_policy",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6b891c763be3",
+   "title": "Money laundering",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Money_laundering",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6b891c763be3",
+   "covers": [
+    {
+     "skill": "ups_money_laundering_cyber",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_30440614fc3a",
+   "title": "Non-Aligned Movement",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Non-Aligned_Movement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_30440614fc3a",
+   "covers": [
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1bbbe21be26f",
+   "title": "Quadrilateral Security Dialogue",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1bbbe21be26f",
+   "covers": [
+    {
+     "skill": "ups_groupings_institutions",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}
