@@ -11,6 +11,7 @@
 !kb/migrations/**
 !kb/src/**
 !bank/mocks/*.py
+!bank/mocks/out/*.json
 !bank/mocks/blueprints/*.json
 !bank/common.py
 !bank/families/gre_quant/*.py

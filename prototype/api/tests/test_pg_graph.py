@@ -30,7 +30,7 @@ def conn():
     c.close()
 
 
-def _plan(conn) -> dict:
+def _plan(conn, *, placement_requests=None, rules=None) -> dict:
     from experiments.prototype_1_3 import kt_variants as V
     from experiments.prototype_1_3 import realdata as R
     from experiments.prototype_1_3 import settings as engine_settings
@@ -49,21 +49,24 @@ def _plan(conn) -> dict:
     # forgetting) for every later test in this process. Put back whatever was installed before.
     saved = {name: getattr(kt, name) for name in V._ORIG}
     try:
-        return _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root)
+        return _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root,
+                        placement_requests=placement_requests, rules=rules)
     finally:
         for name, fn in saved.items():
             setattr(kt, name, fn)
 
 
-def _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root) -> dict:
+def _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root, *, placement_requests=None, rules=None) -> dict:
     with V.installed(V.VARIANTS[engine.BELIEF_VARIANT]), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         from prototype.api import programmes
 
         programmes.install()  # as the app does: each student planned against their own programme
         kg, c2l = pg_graph.make_world(conn=conn)
         profile = R.profile_dict(engine._read_profile(root, STUDENT), kg, c2l)
+        if placement_requests:
+            profile["placement_requests"] = placement_requests
         store = Store(kg, Calibration(), path=Path(tmp) / "e.sqlite")
-        buddy = Buddy(store, rules=dict(REAL_RULES), llm=None)
+        buddy = Buddy(store, rules=dict(REAL_RULES) if rules is None else rules, llm=None)
         buddy.reset_all([profile])
         buddy.initial_plan(STUDENT)
         plan = store.latest_plan(STUDENT)[1]
@@ -71,15 +74,22 @@ def _plan_in(conn, V, R, Store, Buddy, REAL_RULES, Calibration, engine, root) ->
 
 
 def test_an_admin_edit_to_credits_changes_the_next_plan(conn):
-    before = _plan(conn)
+    # The seeded profile does not place CSX17 by default, and REAL_RULES currently has no
+    # total-credit cap. Bind semester 4 so the credit edit must change a feasible plan.
+    from experiments.prototype_1_3.rules import REAL_RULES
+
+    rules = {**REAL_RULES, "max_total_credits_per_sem": 25}
+    placement_requests = {COURSE: 4}
+    before = _plan(conn, placement_requests=placement_requests, rules=rules)
     conn.execute("UPDATE kg_courses SET credits = %s WHERE id = %s", (NEW_CREDITS, COURSE))
     try:
-        after = _plan(conn)
+        after = _plan(conn, placement_requests=placement_requests, rules=rules)
     finally:
         conn.rollback()  # the shared database is left as it was
     assert before["credits"] != NEW_CREDITS and after["credits"] == NEW_CREDITS
     assert after["semesters"] != before["semesters"]
-    assert _plan(conn)["semesters"] == before["semesters"], "the edit was not rolled back"
+    assert _plan(conn, placement_requests=placement_requests, rules=rules)["semesters"] == before["semesters"], \
+        "the edit was not rolled back"
 
 
 def test_the_switch_is_on_by_default(monkeypatch):

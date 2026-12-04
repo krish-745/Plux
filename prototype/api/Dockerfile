@@ -27,6 +27,7 @@ COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 # Server-only release-backed forms and level policy.
 COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/gre.py bank/mocks/supply.py ./bank/mocks/
+COPY bank/mocks/out/*.json ./bank/mocks/out/
 COPY bank/mocks/blueprints ./bank/mocks/blueprints
 COPY bank/common.py ./bank/common.py
 COPY bank/families/gre_quant ./bank/families/gre_quant

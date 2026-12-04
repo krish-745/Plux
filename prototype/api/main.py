@@ -1479,6 +1479,11 @@ def admin_status() -> dict:
 
     from prototype.api import degraded, jobs
 
+    students = []
+    for sid in w.student_ids:
+        plan = w.store.latest_plan(sid)
+        students.append({"id": sid, "day": w.clock(sid), "version": plan[0] if plan else None})
+
     return {"llm": {**(llm.status() if llm else {"model": None}), "preflight": preflight(),
                     "capabilities": capabilities(get_door_settings().llm_model or None)},
             # 6.4 audit leaks: what quietly did less than it should (search, embedding, memory, jobs, slots, dropped
@@ -1489,4 +1494,4 @@ def admin_status() -> dict:
             "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,
-            "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}
+            "students": students}
