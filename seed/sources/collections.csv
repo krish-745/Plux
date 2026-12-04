@@ -1,0 +1,310 @@
+source_id,title,kind,publisher,licence,locator,as_of,as_of_basis,access,rows
+SRC-INSTITUTE-assignment,Institute assignment,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,88
+SRC-INSTITUTE-exam-paper,Institute exam_paper,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,institute network or institute-email login,284
+SRC-INSTITUTE-lab,Institute lab,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,114
+SRC-INSTITUTE-notes,Institute notes,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,362
+SRC-INSTITUTE-project-note,Institute project_note,site,institute,unknown,<institute-host>/…,2026-12-04,packaged,unknown,63
+SRC-INSTITUTE-tutorial,Institute tutorial,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,67
+SRC-RULES-C,"Revised B.Tech curriculum, all programmes (NEP-2020)",site,institute,unknown,<institute-host>/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-AIDS,"B.Tech curriculum, Artificial Intelligence and Data Science",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-CBE,"B.Tech curriculum, Chemical Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-CEE,"B.Tech curriculum, Civil Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-CSE,"B.Tech curriculum, Computer Science and Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-CST,"B.Tech curriculum, Chemical Science and Technology",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-ECE,"B.Tech curriculum, Electronics and Communication Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-ECO,B.S. Economics curriculum,site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-EEE,"B.Tech curriculum, Electrical and Electronics Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-EP,"B.Tech curriculum, Engineering Physics",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-ME,"B.Tech curriculum, Mechanical Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-MME,"B.Tech curriculum, Metallurgical and Materials Engineering",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-C-MNC,"B.Tech curriculum, Mathematics and Computing",site,institute,unknown,<institute-host>/revised_syllabus/…,2026-11-09,retrieved,unknown,1
+SRC-RULES-G,Guidelines regarding credit transfer for NPTEL online courses,site,institute,unknown,<institute-host>/…/NPTEL_Guidelines.pdf,2026-11-09,retrieved,unknown,1
+SRC-RULES-I,Office order: implementation of 6-month internships,site,institute,unknown,<institute-host>/…/IMPLEMENTATION OF 6 MONTHS INTERNSHIP.pdf,2026-11-09,retrieved,unknown,1
+SRC-RULES-N,Student-body notice on applying for a minor degree,site,institute,unknown,not on file,2026-12-02,retrieved,unknown,1
+SRC-RULES-O,B.Tech Ordinances and Regulations,site,institute,unknown,<institute-host>/…/B.Tech_Ordinance_2019_onwards.pdf,2026-11-09,retrieved,unknown,1
+SRC-RULES-P,"Ordinance and semester planner rules (latest reference, team)",site,institute,unknown,Ordinances_Rules.md (wbs/5.1-research fece95f6),2026-12-03,retrieved,unknown,1
+SRC-RULES-R,B.Tech Ordinance reference,site,institute,unknown,docs/rules/BTech_Ordinance.md,2026-12-02,retrieved,unknown,1
+SRC-a16z-com,a16z.com,site,external,proprietary,https://a16z.com,2026-11-30,packaged,link only,0
+SRC-abbycovert-com,abbycovert.com,site,external,proprietary,https://abbycovert.com,2026-11-30,packaged,link only,0
+SRC-abseil-io,abseil.io,site,external,proprietary,https://abseil.io,2026-12-04,packaged,link only,0
+SRC-ai-stackexchange-com,ai.stackexchange.com,site,external,CC-BY-SA-3.0,https://ai.stackexchange.com,2026-12-04,packaged,public,0
+SRC-aim-gov-in,aim.gov.in,site,external,proprietary,https://aim.gov.in,2026-11-30,packaged,link only,0
+SRC-amplitude-com,amplitude.com,site,external,proprietary,https://amplitude.com,2026-11-30,packaged,link only,0
+SRC-atlassian-design,atlassian.design,site,external,proprietary,https://atlassian.design,2026-11-30,packaged,link only,0
+SRC-aws-amazon-com,aws.amazon.com,site,external,proprietary,https://aws.amazon.com,2026-12-04,packaged,link only,0
+SRC-balsamiq-com,balsamiq.com,site,external,proprietary,https://balsamiq.com,2026-11-30,packaged,link only,0
+SRC-blog-cloudflare-com,blog.cloudflare.com,site,external,proprietary,https://blog.cloudflare.com,2026-12-04,packaged,link only,0
+SRC-blog-flipkart-tech,blog.flipkart.tech,site,external,proprietary,https://blog.flipkart.tech,2026-12-04,packaged,link only,0
+SRC-book-mixu-net,book.mixu.net,site,external,proprietary,https://book.mixu.net,2026-12-04,packaged,link only,0
+SRC-bubble-io,bubble.io,site,external,proprietary,https://bubble.io,2026-11-30,packaged,link only,0
+SRC-bytebytego-com,bytebytego.com,site,external,proprietary,https://bytebytego.com,2026-12-04,packaged,link only,0
+SRC-carbondesignsystem-com,carbondesignsystem.com,site,external,proprietary,https://carbondesignsystem.com,2026-11-30,packaged,link only,0
+SRC-carta-com,carta.com,site,external,proprietary,https://carta.com,2026-11-30,packaged,link only,0
+SRC-ccr-sigcomm-org,ccr.sigcomm.org,site,external,proprietary,https://ccr.sigcomm.org,2026-12-04,packaged,link only,0
+SRC-cloud-google-com,cloud.google.com,site,external,proprietary,https://cloud.google.com,2026-12-04,packaged,link only,0
+SRC-colah-github-io,colah.github.io,repo,external,proprietary,https://colah.github.io,2026-12-04,packaged,link only,0
+SRC-color-adobe-com,color.adobe.com,site,external,proprietary,https://color.adobe.com,2026-11-30,packaged,link only,0
+SRC-course-fast-ai,course.fast.ai,site,external,proprietary,https://course.fast.ai,2026-12-04,packaged,link only,0
+SRC-cs229-stanford-edu,cs229.stanford.edu,site,external,proprietary,https://cs229.stanford.edu,2026-12-04,packaged,link only,0
+SRC-cs231n-stanford-edu,cs231n.stanford.edu,site,external,proprietary,https://cs231n.stanford.edu,2026-12-04,packaged,link only,0
+SRC-cs336-stanford-edu,cs336.stanford.edu,site,external,proprietary,https://cs336.stanford.edu,2026-12-04,packaged,link only,0
+SRC-cs50-harvard-edu,cs50.harvard.edu,site,external,CC-BY-NC-SA-4.0,https://cs50.harvard.edu,2026-12-04,packaged,non-commercial,211
+SRC-cs61a-org,cs61a.org,site,external,proprietary,https://cs61a.org,2026-12-04,packaged,link only,0
+SRC-css-tricks-com,css-tricks.com,site,external,proprietary,https://css-tricks.com,2026-12-04,packaged,link only,0
+SRC-dataintensive-net,dataintensive.net,site,external,proprietary,https://dataintensive.net,2026-12-04,packaged,link only,0
+SRC-datalemur-com,datalemur.com,site,external,proprietary,https://datalemur.com,2026-12-04,packaged,link only,0
+SRC-datascience-stackexchange-com,datascience.stackexchange.com,site,external,CC-BY-SA-3.0,https://datascience.stackexchange.com,2026-12-04,packaged,public,0
+SRC-deepgenerativemodels-github-io,deepgenerativemodels.github.io,repo,external,proprietary,https://deepgenerativemodels.github.io,2026-12-04,packaged,link only,0
+SRC-design-google,design.google,site,external,proprietary,https://design.google,2026-11-30,packaged,link only,0
+SRC-design-system-service-gov-uk,design-system.service.gov.uk,site,external,OGL v3.0,https://design-system.service.gov.uk,2026-11-30,packaged,public,0
+SRC-dev-java,dev.java,site,external,proprietary,https://dev.java,2026-12-04,packaged,link only,0
+SRC-developer-android-com,developer.android.com,site,external,proprietary,https://developer.android.com,2026-12-04,packaged,link only,0
+SRC-developer-apple-com,developer.apple.com,site,external,proprietary,https://developer.apple.com,2026-12-04,packaged,link only,0
+SRC-developer-hashicorp-com,developer.hashicorp.com,site,external,proprietary,https://developer.hashicorp.com,2026-12-04,packaged,link only,0
+SRC-developers-google-com,developers.google.com,site,external,proprietary,https://developers.google.com,2026-12-04,packaged,link only,0
+SRC-diataxis-fr,diataxis.fr,site,external,proprietary,https://diataxis.fr,2026-12-04,packaged,link only,0
+SRC-disciplinedentrepreneurship-com,disciplinedentrepreneurship.com,site,external,proprietary,https://disciplinedentrepreneurship.com,2026-11-30,packaged,link only,0
+SRC-discrete-openmathbooks-org,discrete.openmathbooks.org,site,external,CC BY-NC-SA 4.0,https://discrete.openmathbooks.org,2026-12-04,packaged,non-commercial,0
+SRC-docs-aws-amazon-com,docs.aws.amazon.com,site,external,proprietary,https://docs.aws.amazon.com,2026-12-04,packaged,link only,0
+SRC-docs-djangoproject-com,docs.djangoproject.com,site,external,proprietary,https://docs.djangoproject.com,2026-12-04,packaged,link only,0
+SRC-docs-evidentlyai-com,docs.evidentlyai.com,site,external,proprietary,https://docs.evidentlyai.com,2026-12-04,packaged,link only,0
+SRC-docs-opencv-org,docs.opencv.org,site,external,proprietary,https://docs.opencv.org,2026-12-04,packaged,link only,0
+SRC-docs-pytest-org,docs.pytest.org,site,external,proprietary,https://docs.pytest.org,2026-12-04,packaged,link only,0
+SRC-docs-swift-org,docs.swift.org,site,external,proprietary,https://docs.swift.org,2026-12-04,packaged,link only,0
+SRC-docs-ultralytics-com,docs.ultralytics.com,site,external,proprietary,https://docs.ultralytics.com,2026-12-04,packaged,link only,0
+SRC-docs-wandb-ai,docs.wandb.ai,site,external,proprietary,https://docs.wandb.ai,2026-12-04,packaged,link only,0
+SRC-en-cppreference-com,en.cppreference.com,site,external,proprietary,https://en.cppreference.com,2026-12-04,packaged,link only,0
+SRC-en-wikibooks-org,en.wikibooks.org,site,external,CC-BY-SA-3.0,https://en.wikibooks.org,2026-12-04,packaged,public,581
+SRC-en-wikiversity-org,en.wikiversity.org,site,external,CC-BY-SA-3.0,https://en.wikiversity.org,2026-12-04,packaged,public,52
+SRC-eugeneyan-com,eugeneyan.com,site,external,proprietary,https://eugeneyan.com,2026-12-04,packaged,link only,0
+SRC-facebook-github-io,facebook.github.io,repo,external,proprietary,https://facebook.github.io,2026-12-04,packaged,link only,0
+SRC-fairmlbook-org,fairmlbook.org,site,external,proprietary,https://fairmlbook.org,2026-12-04,packaged,link only,0
+SRC-feat-engineering,feat.engineering,site,external,proprietary,https://feat.engineering,2026-12-04,packaged,link only,0
+SRC-fonts-google-com,fonts.google.com,site,external,proprietary,https://fonts.google.com,2026-11-30,packaged,link only,0
+SRC-fullstackdeeplearning-com,fullstackdeeplearning.com,site,external,proprietary,https://fullstackdeeplearning.com,2026-12-04,packaged,link only,0
+SRC-github-com-18f,github.com/18F,repo,external,CC0-1.0,https://github.com/18F,2026-12-04,packaged,public,112
+SRC-github-com-a11yproject,github.com/a11yproject,repo,external,Apache-2.0,https://github.com/a11yproject,2026-12-04,packaged,public,56
+SRC-github-com-aip-dev,github.com/aip-dev,repo,external,CC-BY-4.0,https://github.com/aip-dev,2026-12-04,packaged,public,40
+SRC-github-com-allendowney,github.com/AllenDowney,repo,external,CC-BY-NC-SA-4.0,https://github.com/AllenDowney,2026-12-04,packaged,non-commercial,199
+SRC-github-com-alphagov,github.com/alphagov,repo,external,OGL-UK-3.0,https://github.com/alphagov,2026-12-04,packaged,public,76
+SRC-github-com-apache,github.com/apache,repo,external,Apache-2.0,https://github.com/apache,2026-12-04,packaged,public,461
+SRC-github-com-ashishps1,github.com/ashishps1,repo,external,proprietary,https://github.com/ashishps1,2026-12-04,packaged,link only,0
+SRC-github-com-chiphuyen,github.com/chiphuyen,repo,external,proprietary,https://github.com/chiphuyen,2026-12-04,packaged,link only,0
+SRC-github-com-christophm,github.com/christophm,repo,external,CC-BY-NC-SA-4.0,https://github.com/christophm,2026-12-04,packaged,non-commercial,17
+SRC-github-com-cp-algorithms,github.com/cp-algorithms,repo,external,CC-BY-SA-4.0,https://github.com/cp-algorithms,2026-12-04,packaged,public,63
+SRC-github-com-d2l-ai,github.com/d2l-ai,repo,external,CC-BY-SA-4.0,https://github.com/d2l-ai,2026-12-04,packaged,public,142
+SRC-github-com-dair-ai,github.com/dair-ai,repo,external,MIT,https://github.com/dair-ai,2026-12-04,packaged,public,85
+SRC-github-com-datatalksclub,github.com/DataTalksClub,repo,external,proprietary,https://github.com/DataTalksClub,2026-12-04,packaged,link only,0
+SRC-github-com-dcai-course,github.com/dcai-course,repo,external,CC-BY-NC-SA-4.0,https://github.com/dcai-course,2026-12-04,packaged,non-commercial,11
+SRC-github-com-distillpub,github.com/distillpub,repo,external,CC-BY-4.0,https://github.com/distillpub,2026-12-04,packaged,public,47
+SRC-github-com-dmlc,github.com/dmlc,repo,external,Apache-2.0,https://github.com/dmlc,2026-12-04,packaged,public,13
+SRC-github-com-docker,github.com/docker,repo,external,Apache-2.0,https://github.com/docker,2026-12-04,packaged,public,311
+SRC-github-com-donnemartin,github.com/donnemartin,repo,external,CC-BY-4.0,https://github.com/donnemartin,2026-12-04,packaged,public,26
+SRC-github-com-eleutherai,github.com/EleutherAI,repo,external,MIT,https://github.com/EleutherAI,2026-12-04,packaged,public,8
+SRC-github-com-exercism,github.com/exercism,repo,external,MIT,https://github.com/exercism,2026-12-04,packaged,public,298
+SRC-github-com-explosion,github.com/explosion,repo,external,CC-BY-NC-4.0,https://github.com/explosion,2026-12-04,packaged,non-commercial,7
+SRC-github-com-expressjs,github.com/expressjs,repo,external,CC-BY-4.0,https://github.com/expressjs,2026-12-04,packaged,public,22
+SRC-github-com-facebook,github.com/facebook,repo,external,CC-BY-4.0,https://github.com/facebook,2026-12-04,packaged,public,118
+SRC-github-com-fairlearn,github.com/fairlearn,repo,external,MIT,https://github.com/fairlearn,2026-12-04,packaged,public,18
+SRC-github-com-fastapi,github.com/fastapi,repo,external,MIT,https://github.com/fastapi,2026-12-04,packaged,public,108
+SRC-github-com-feast-dev,github.com/feast-dev,repo,external,Apache-2.0,https://github.com/feast-dev,2026-12-04,packaged,public,74
+SRC-github-com-flutter,github.com/flutter,repo,external,CC-BY-3.0,https://github.com/flutter,2026-12-04,packaged,public,469
+SRC-github-com-fullstack-hy2020,github.com/fullstack-hy2020,repo,external,CC-BY-NC-SA-3.0,https://github.com/fullstack-hy2020,2026-12-04,packaged,non-commercial,30
+SRC-github-com-github,github.com/github,repo,external,CC-BY-4.0,https://github.com/github,2026-12-04,packaged,public,312
+SRC-github-com-gokumohandas,github.com/GokuMohandas,repo,external,MIT,https://github.com/GokuMohandas,2026-12-04,packaged,public,1
+SRC-github-com-golang,github.com/golang,repo,external,CC-BY-4.0,https://github.com/golang,2026-12-04,packaged,public,18
+SRC-github-com-google,github.com/google,repo,external,CC-BY-3.0,https://github.com/google,2026-12-04,packaged,public,11
+SRC-github-com-google-research-datasets,github.com/google-research-datasets,repo,external,CC BY 4.0 (README; no LICENSE file),https://github.com/google-research-datasets,2026-11-30,packaged,unknown,0
+SRC-github-com-grpc,github.com/grpc,repo,external,CC-BY-4.0,https://github.com/grpc,2026-12-04,packaged,public,67
+SRC-github-com-gsa,github.com/GSA,repo,external,CC0-1.0,https://github.com/GSA,2026-11-30,packaged,public,41
+SRC-github-com-harvardnlp,github.com/harvardnlp,repo,external,MIT,https://github.com/harvardnlp,2026-12-04,packaged,public,2
+SRC-github-com-huggingface,github.com/huggingface,repo,external,Apache-2.0,https://github.com/huggingface,2026-12-04,packaged,public,424
+SRC-github-com-humansignal,github.com/HumanSignal,repo,external,Apache-2.0,https://github.com/HumanSignal,2026-12-04,packaged,public,73
+SRC-github-com-jax-ml,github.com/jax-ml,repo,external,Apache-2.0,https://github.com/jax-ml,2026-12-04,packaged,public,135
+SRC-github-com-jlevy,github.com/jlevy,repo,external,CC-BY-SA-4.0,https://github.com/jlevy,2026-12-04,packaged,public,1
+SRC-github-com-kelseyhightower,github.com/kelseyhightower,repo,external,Apache-2.0,https://github.com/kelseyhightower,2026-12-04,packaged,public,12
+SRC-github-com-keras-team,github.com/keras-team,repo,external,Apache-2.0,https://github.com/keras-team,2026-12-04,packaged,public,156
+SRC-github-com-kubeflow,github.com/kubeflow,repo,external,CC-BY-4.0,https://github.com/kubeflow,2026-12-04,packaged,public,127
+SRC-github-com-kubernetes,github.com/kubernetes,repo,external,CC-BY-4.0,https://github.com/kubernetes,2026-12-04,packaged,public,197
+SRC-github-com-langchain-ai,github.com/langchain-ai,repo,external,MIT,https://github.com/langchain-ai,2026-12-04,packaged,public,335
+SRC-github-com-lightgbm-org,github.com/lightgbm-org,repo,external,MIT,https://github.com/lightgbm-org,2026-12-04,packaged,public,7
+SRC-github-com-marijnh,github.com/marijnh,repo,external,CC-BY-NC-3.0,https://github.com/marijnh,2026-12-04,packaged,non-commercial,19
+SRC-github-com-matplotlib,github.com/matplotlib,repo,external,Matplotlib,https://github.com/matplotlib,2026-12-04,packaged,public,49
+SRC-github-com-mdn,github.com/mdn,repo,external,CC-BY-SA-2.5,https://github.com/mdn,2026-12-04,packaged,public,207
+SRC-github-com-microsoft,github.com/microsoft,repo,external,MIT,https://github.com/microsoft,2026-12-04,packaged,public,386
+SRC-github-com-microsoftdocs,github.com/MicrosoftDocs,repo,external,CC-BY-4.0,https://github.com/MicrosoftDocs,2026-12-04,packaged,public,70
+SRC-github-com-missing-semester,github.com/missing-semester,repo,external,CC-BY-NC-SA-4.0,https://github.com/missing-semester,2026-12-04,packaged,non-commercial,9
+SRC-github-com-mlflow,github.com/mlflow,repo,external,Apache-2.0,https://github.com/mlflow,2026-12-04,packaged,public,60
+SRC-github-com-mmcgrana,github.com/mmcgrana,repo,external,CC-BY-3.0,https://github.com/mmcgrana,2026-12-04,packaged,public,30
+SRC-github-com-modelcontextprotocol,github.com/modelcontextprotocol,repo,external,CC-BY-4.0,https://github.com/modelcontextprotocol,2026-12-04,packaged,public,50
+SRC-github-com-mwaskom,github.com/mwaskom,repo,external,BSD-3-Clause,https://github.com/mwaskom,2026-12-04,packaged,public,13
+SRC-github-com-nuknightlab,github.com/NUKnightLab,repo,external,CC-BY-SA-4.0,https://github.com/NUKnightLab,2026-12-04,packaged,public,1
+SRC-github-com-numpy,github.com/numpy,repo,external,BSD-3-Clause,https://github.com/numpy,2026-12-04,packaged,public,25
+SRC-github-com-open-telemetry,github.com/open-telemetry,repo,external,CC-BY-4.0,https://github.com/open-telemetry,2026-12-04,packaged,public,18
+SRC-github-com-openai,github.com/openai,repo,external,MIT,https://github.com/openai,2026-12-04,packaged,public,20
+SRC-github-com-opendp,github.com/opendp,repo,external,MIT,https://github.com/opendp,2026-12-04,packaged,public,11
+SRC-github-com-openintrostat,github.com/OpenIntroStat,repo,external,CC-BY-SA-3.0,https://github.com/OpenIntroStat,2026-12-04,packaged,public,81
+SRC-github-com-openpracticelibrary,github.com/openpracticelibrary,repo,external,CC-BY-4.0,https://github.com/openpracticelibrary,2026-11-30,packaged,public,32
+SRC-github-com-ossu,github.com/ossu,repo,external,proprietary,https://github.com/ossu,2026-12-04,packaged,link only,0
+SRC-github-com-owasp,github.com/OWASP,repo,external,CC-BY-SA-4.0,https://github.com/OWASP,2026-12-04,packaged,public,125
+SRC-github-com-pandas-dev,github.com/pandas-dev,repo,external,BSD-3-Clause,https://github.com/pandas-dev,2026-12-04,packaged,public,54
+SRC-github-com-plotly,github.com/plotly,repo,external,MIT,https://github.com/plotly,2026-12-04,packaged,public,157
+SRC-github-com-progit,github.com/progit,repo,external,CC-BY-NC-SA-3.0,https://github.com/progit,2026-12-04,packaged,non-commercial,67
+SRC-github-com-prometheus,github.com/prometheus,repo,external,Apache-2.0,https://github.com/prometheus,2026-12-04,packaged,public,50
+SRC-github-com-python,github.com/python,repo,external,PSF-2.0,https://github.com/python,2026-12-04,packaged,public,5
+SRC-github-com-pytorch,github.com/pytorch,repo,external,BSD-3-Clause,https://github.com/pytorch,2026-12-04,packaged,public,84
+SRC-github-com-quantecon,github.com/QuantEcon,repo,external,CC-BY-SA-4.0,https://github.com/QuantEcon,2026-12-04,packaged,public,63
+SRC-github-com-raft,github.com/raft,repo,external,CC-BY-3.0,https://github.com/raft,2026-12-04,packaged,public,1
+SRC-github-com-reactjs,github.com/reactjs,repo,external,CC-BY-4.0,https://github.com/reactjs,2026-12-04,packaged,public,117
+SRC-github-com-recommenders-team,github.com/recommenders-team,repo,external,MIT,https://github.com/recommenders-team,2026-12-04,packaged,public,49
+SRC-github-com-redis,github.com/redis,repo,external,CC-BY-NC-SA-4.0,https://github.com/redis,2026-12-04,packaged,non-commercial,157
+SRC-github-com-run-llama,github.com/run-llama,repo,external,MIT,https://github.com/run-llama,2026-12-04,packaged,public,130
+SRC-github-com-scikit-learn,github.com/scikit-learn,repo,external,BSD-3-Clause,https://github.com/scikit-learn,2026-12-04,packaged,public,35
+SRC-github-com-scikit-learn-contrib,github.com/scikit-learn-contrib,repo,external,MIT,https://github.com/scikit-learn-contrib,2026-12-04,packaged,public,10
+SRC-github-com-shap,github.com/shap,repo,external,MIT,https://github.com/shap,2026-12-04,packaged,public,7
+SRC-github-com-swcarpentry,github.com/swcarpentry,repo,external,CC-BY-4.0,https://github.com/swcarpentry,2026-12-04,packaged,public,34
+SRC-github-com-tensorflow,github.com/tensorflow,repo,external,Apache-2.0,https://github.com/tensorflow,2026-12-04,packaged,public,79
+SRC-github-com-theodinproject,github.com/TheOdinProject,repo,external,CC-BY-NC-SA-4.0,https://github.com/TheOdinProject,2026-12-04,packaged,non-commercial,186
+SRC-github-com-treeverse,github.com/treeverse,repo,external,Apache-2.0,https://github.com/treeverse,2026-12-04,packaged,public,53
+SRC-github-com-uswds,github.com/uswds,repo,external,CC0-1.0,https://github.com/uswds,2026-12-04,packaged,public,189
+SRC-github-com-vllm-project,github.com/vllm-project,repo,external,Apache-2.0,https://github.com/vllm-project,2026-12-04,packaged,public,183
+SRC-github-com-yangshun,github.com/yangshun,repo,external,MIT,https://github.com/yangshun,2026-12-04,packaged,public,18
+SRC-graphql-org,graphql.org,site,external,proprietary,https://graphql.org,2026-12-04,packaged,link only,0
+SRC-greenteapress-com,greenteapress.com,site,external,CC-BY-NC-SA-4.0,https://greenteapress.com,2026-12-04,packaged,non-commercial,2
+SRC-hefferon-net,hefferon.net,site,external,GNU FDL or CC BY-SA 3.0 US (author's source page),https://hefferon.net,2026-12-04,packaged,unknown,0
+SRC-helm-sh,helm.sh,site,external,proprietary,https://helm.sh,2026-12-04,packaged,link only,0
+SRC-help-figma-com,help.figma.com,site,external,proprietary,https://help.figma.com,2026-11-30,packaged,link only,0
+SRC-help-penpot-app,help.penpot.app,site,external,proprietary,https://help.penpot.app,2026-11-30,packaged,link only,0
+SRC-highscalability-com,highscalability.com,site,external,proprietary,https://highscalability.com,2026-12-04,packaged,link only,0
+SRC-huyenchip-com,huyenchip.com,site,external,proprietary,https://huyenchip.com,2026-12-04,packaged,link only,0
+SRC-inclusive-microsoft-design,inclusive.microsoft.design,site,external,proprietary,https://inclusive.microsoft.design,2026-11-30,packaged,link only,0
+SRC-incompleteideas-net,incompleteideas.net,site,external,proprietary,https://incompleteideas.net,2026-12-04,packaged,link only,0
+SRC-interviewing-io,interviewing.io,site,external,proprietary,https://interviewing.io,2026-12-04,packaged,link only,0
+SRC-isocpp-github-io,isocpp.github.io,repo,external,proprietary,https://isocpp.github.io,2026-12-04,packaged,link only,0
+SRC-jakevdp-github-io,jakevdp.github.io,repo,external,CC-BY-NC-ND-3.0,https://jakevdp.github.io,2026-12-04,packaged,non-commercial,0
+SRC-jalammar-github-io,jalammar.github.io,repo,external,proprietary,https://jalammar.github.io,2026-12-04,packaged,link only,0
+SRC-javascript-info,javascript.info,site,external,proprietary,https://javascript.info,2026-12-04,packaged,link only,0
+SRC-jeffe-cs-illinois-edu,jeffe.cs.illinois.edu,site,external,CC BY-NC-SA 4.0,https://jeffe.cs.illinois.edu,2026-12-04,packaged,non-commercial,0
+SRC-jestjs-io,jestjs.io,site,external,proprietary,https://jestjs.io,2026-12-04,packaged,link only,0
+SRC-jwt-io,jwt.io,site,external,proprietary,https://jwt.io,2026-12-04,packaged,link only,0
+SRC-karpathy-ai,karpathy.ai,site,external,proprietary,https://karpathy.ai,2026-12-04,packaged,link only,0
+SRC-killercoda-com,killercoda.com,site,external,proprietary,https://killercoda.com,2026-12-04,packaged,link only,0
+SRC-kotlinlang-org,kotlinlang.org,site,external,proprietary,https://kotlinlang.org,2026-12-04,packaged,link only,0
+SRC-labs-play-with-docker-com,labs.play-with-docker.com,site,external,proprietary,https://labs.play-with-docker.com,2026-12-04,packaged,link only,0
+SRC-lawsofux-com,lawsofux.com,site,external,proprietary,https://lawsofux.com,2026-11-30,packaged,link only,0
+SRC-leananalyticsbook-com,leananalyticsbook.com,site,external,proprietary,https://leananalyticsbook.com,2026-11-30,packaged,link only,0
+SRC-leetcode-com,leetcode.com,site,external,proprietary,https://leetcode.com,2026-12-04,packaged,link only,0
+SRC-lilianweng-github-io,lilianweng.github.io,repo,external,proprietary,https://lilianweng.github.io,2026-12-04,packaged,link only,0
+SRC-linuxcommand-org,linuxcommand.org,site,external,proprietary,https://linuxcommand.org,2026-12-04,packaged,link only,0
+SRC-m3-material-io,m3.material.io,site,external,proprietary,https://m3.material.io,2026-11-30,packaged,link only,0
+SRC-martinfowler-com,martinfowler.com,site,external,proprietary,https://martinfowler.com,2026-12-04,packaged,link only,0
+SRC-maze-co,maze.co,site,external,proprietary,https://maze.co,2026-11-30,packaged,link only,0
+SRC-microservices-io,microservices.io,site,external,proprietary,https://microservices.io,2026-12-04,packaged,link only,0
+SRC-mirrors-edge-kernel-org,mirrors.edge.kernel.org,site,external,CC-BY-SA-3.0-US,https://mirrors.edge.kernel.org,2026-12-04,packaged,public,1
+SRC-mitp-content-server-mit-edu,mitp-content-server.mit.edu,site,external,CC-BY-SA-4.0,https://mitp-content-server.mit.edu,2026-12-04,packaged,public,14
+SRC-mml-book-github-io,mml-book.github.io,repo,external,proprietary,https://mml-book.github.io,2026-12-04,packaged,link only,0
+SRC-mode-com,mode.com,site,external,proprietary,https://mode.com,2026-12-04,packaged,link only,0
+SRC-moz-com,moz.com,site,external,proprietary,https://moz.com,2026-11-30,packaged,link only,0
+SRC-neuralnetworksanddeeplearning-com,neuralnetworksanddeeplearning.com,site,external,proprietary,https://neuralnetworksanddeeplearning.com,2026-12-04,packaged,link only,0
+SRC-nextjs-org,nextjs.org,site,external,proprietary,https://nextjs.org,2026-12-04,packaged,link only,0
+SRC-nptel-ac-in,nptel.ac.in,site,external,proprietary,https://nptel.ac.in,2026-12-04,packaged,link only,0
+SRC-nvca-org,nvca.org,site,external,proprietary,https://nvca.org,2026-11-30,packaged,link only,0
+SRC-ocw-mit-edu,ocw.mit.edu,site,external,CC-BY-NC-SA-4.0,https://ocw.mit.edu,2026-12-04,packaged,non-commercial,1246
+SRC-onlinestatbook-com,onlinestatbook.com,site,external,public domain (home-page statement),https://onlinestatbook.com,2026-12-04,packaged,public,0
+SRC-opendatastructures-org,opendatastructures.org,site,external,CC BY 2.5 CA,https://opendatastructures.org,2026-12-04,packaged,unknown,0
+SRC-opensource-zalando-com,opensource.zalando.com,site,external,proprietary,https://opensource.zalando.com,2026-12-04,packaged,link only,0
+SRC-otexts-com,otexts.com,site,external,proprietary,https://otexts.com,2026-12-04,packaged,link only,0
+SRC-paulgraham-com,paulgraham.com,site,external,proprietary,https://paulgraham.com,2026-11-30,packaged,link only,0
+SRC-pgexercises-com,pgexercises.com,site,external,proprietary,https://pgexercises.com,2026-12-04,packaged,link only,0
+SRC-platform-openai-com,platform.openai.com,site,external,proprietary,https://platform.openai.com,2026-12-04,packaged,link only,0
+SRC-pm-stackexchange-com,pm.stackexchange.com,site,external,CC-BY-SA-3.0,https://pm.stackexchange.com,2026-11-30,packaged,public,0
+SRC-portswigger-net,portswigger.net,site,external,proprietary,https://portswigger.net,2026-12-04,packaged,link only,0
+SRC-practicaltypography-com,practicaltypography.com,site,external,proprietary,https://practicaltypography.com,2026-11-30,packaged,link only,0
+SRC-probml-github-io,probml.github.io,repo,external,proprietary,https://probml.github.io,2026-12-04,packaged,link only,0
+SRC-projecteuler-net,projecteuler.net,site,external,CC-BY-NC-SA-4.0,https://projecteuler.net,2026-12-04,packaged,non-commercial,388
+SRC-redux-js-org,redux.js.org,site,external,proprietary,https://redux.js.org,2026-12-04,packaged,link only,0
+SRC-refactoring-guru,refactoring.guru,site,external,proprietary,https://refactoring.guru,2026-12-04,packaged,link only,0
+SRC-roadmap-sh,roadmap.sh,site,external,proprietary,https://roadmap.sh,2026-12-04,packaged,link only,0
+SRC-scrumguides-org,scrumguides.org,site,external,CC-BY-SA-4.0,https://scrumguides.org,2026-12-04,packaged,public,1
+SRC-seeing-theory-brown-edu,seeing-theory.brown.edu,site,external,proprietary,https://seeing-theory.brown.edu,2026-12-04,packaged,link only,0
+SRC-selectstarsql-com,selectstarsql.com,site,external,proprietary,https://selectstarsql.com,2026-12-04,packaged,link only,0
+SRC-sensible-com,sensible.com,site,external,proprietary,https://sensible.com,2026-11-30,packaged,link only,0
+SRC-shopify-dev,shopify.dev,site,external,proprietary,https://shopify.dev,2026-11-30,packaged,link only,0
+SRC-simonwillison-net,simonwillison.net,site,external,proprietary,https://simonwillison.net,2026-12-04,packaged,link only,0
+SRC-skillbuilder-aws,skillbuilder.aws,site,external,proprietary,https://skillbuilder.aws,2026-12-04,packaged,link only,0
+SRC-softwareengineering-stackexchange-com,softwareengineering.stackexchange.com,site,external,CC-BY-SA-3.0,https://softwareengineering.stackexchange.com,2026-12-04,packaged,public,0
+SRC-sp24-datastructur-es,sp24.datastructur.es,site,external,proprietary,https://sp24.datastructur.es,2026-12-04,packaged,link only,0
+SRC-spring-io,spring.io,site,external,proprietary,https://spring.io,2026-12-04,packaged,link only,0
+SRC-sqlbolt-com,sqlbolt.com,site,external,proprietary,https://sqlbolt.com,2026-12-04,packaged,link only,0
+SRC-sqlzoo-net,sqlzoo.net,site,external,proprietary,https://sqlzoo.net,2026-12-04,packaged,link only,0
+SRC-sre-google,sre.google,site,external,proprietary,https://sre.google,2026-12-04,packaged,link only,0
+SRC-stanford-cs329s-github-io,stanford-cs329s.github.io,repo,external,proprietary,https://stanford-cs329s.github.io,2026-12-04,packaged,link only,0
+SRC-statquest-org,statquest.org,site,external,proprietary,https://statquest.org,2026-12-04,packaged,link only,0
+SRC-stats-stackexchange-com,stats.stackexchange.com,site,external,CC-BY-SA-2.5,https://stats.stackexchange.com,2026-12-04,packaged,public,0
+SRC-steveblank-com,steveblank.com,site,external,proprietary,https://steveblank.com,2026-11-30,packaged,link only,0
+SRC-stripe-com,stripe.com,site,external,proprietary,https://stripe.com,2026-12-04,packaged,link only,0
+SRC-szeliski-org,szeliski.org,site,external,proprietary,https://szeliski.org,2026-12-04,packaged,link only,0
+SRC-tanstack-com,tanstack.com,site,external,proprietary,https://tanstack.com,2026-12-04,packaged,link only,0
+SRC-theleanstartup-com,theleanstartup.com,site,external,proprietary,https://theleanstartup.com,2026-11-30,packaged,link only,0
+SRC-tls13-xargs-org,tls13.xargs.org,site,external,proprietary,https://tls13.xargs.org,2026-12-04,packaged,link only,0
+SRC-toc-cryptobook-us,toc.cryptobook.us,site,external,proprietary,https://toc.cryptobook.us,2026-12-04,packaged,link only,0
+SRC-udlbook-github-io,udlbook.github.io,repo,external,proprietary,https://udlbook.github.io,2026-12-04,packaged,link only,0
+SRC-university-webflow-com,university.webflow.com,site,external,proprietary,https://university.webflow.com,2026-11-30,packaged,link only,0
+SRC-use-the-index-luke-com,use-the-index-luke.com,site,external,proprietary,https://use-the-index-luke.com,2026-12-04,packaged,link only,0
+SRC-web-dev,web.dev,site,external,proprietary,https://web.dev,2026-12-04,packaged,link only,0
+SRC-web-stanford-edu,web.stanford.edu,site,external,proprietary,https://web.stanford.edu,2026-12-04,packaged,link only,0
+SRC-webaim-org,webaim.org,site,external,proprietary,https://webaim.org,2026-12-04,packaged,link only,0
+SRC-www-100x-vc,www.100x.vc,site,external,proprietary,https://www.100x.vc,2026-11-30,packaged,link only,0
+SRC-www-3blue1brown-com,www.3blue1brown.com,site,external,proprietary,https://www.3blue1brown.com,2026-12-04,packaged,link only,0
+SRC-www-amazon-jobs,www.amazon.jobs,site,external,proprietary,https://www.amazon.jobs,2026-12-04,packaged,link only,0
+SRC-www-anthropic-com,www.anthropic.com,site,external,proprietary,https://www.anthropic.com,2026-12-04,packaged,link only,0
+SRC-www-atlassian-com,www.atlassian.com,site,external,proprietary,https://www.atlassian.com,2026-11-30,packaged,link only,0
+SRC-www-bestfolios-com,www.bestfolios.com,site,external,proprietary,https://www.bestfolios.com,2026-11-30,packaged,link only,0
+SRC-www-christenseninstitute-org,www.christenseninstitute.org,site,external,proprietary,https://www.christenseninstitute.org,2026-11-30,packaged,link only,0
+SRC-www-cis-upenn-edu,www.cis.upenn.edu,site,external,proprietary,https://www.cis.upenn.edu,2026-12-04,packaged,link only,0
+SRC-www-cloudskillsboost-google,www.cloudskillsboost.google,site,external,proprietary,https://www.cloudskillsboost.google,2026-12-04,packaged,link only,0
+SRC-www-coursera-org,www.coursera.org,site,external,proprietary,https://www.coursera.org,2026-12-04,packaged,link only,0
+SRC-www-crypto101-io,www.crypto101.io,site,external,proprietary,https://www.crypto101.io,2026-12-04,packaged,link only,0
+SRC-www-cs-cornell-edu,www.cs.cornell.edu,site,external,proprietary,https://www.cs.cornell.edu,2026-12-04,packaged,link only,0
+SRC-www-deeplearning-ai,www.deeplearning.ai,site,external,proprietary,https://www.deeplearning.ai,2026-12-04,packaged,link only,0
+SRC-www-designkit-org,www.designkit.org,site,external,proprietary,https://www.designkit.org,2026-11-30,packaged,link only,0
+SRC-www-designtokens-org,www.designtokens.org,site,external,proprietary,https://www.designtokens.org,2026-11-30,packaged,link only,0
+SRC-www-edx-org,www.edx.org,site,external,proprietary,https://www.edx.org,2026-11-30,packaged,link only,0
+SRC-www-elementsofai-com,www.elementsofai.com,site,external,proprietary,https://www.elementsofai.com,2026-12-04,packaged,link only,0
+SRC-www-forentrepreneurs-com,www.forentrepreneurs.com,site,external,proprietary,https://www.forentrepreneurs.com,2026-11-30,packaged,link only,0
+SRC-www-freecodecamp-org,www.freecodecamp.org,site,external,proprietary,https://www.freecodecamp.org,2026-12-04,packaged,link only,0
+SRC-www-geeksforgeeks-org,www.geeksforgeeks.org,site,external,proprietary,https://www.geeksforgeeks.org,2026-12-04,packaged,link only,0
+SRC-www-gov-uk,www.gov.uk,site,external,OGL-UK-3.0,https://www.gov.uk,2026-12-04,packaged,public,73
+SRC-www-hackerrank-com,www.hackerrank.com,site,external,proprietary,https://www.hackerrank.com,2026-12-04,packaged,link only,0
+SRC-www-hellointerview-com,www.hellointerview.com,site,external,proprietary,https://www.hellointerview.com,2026-12-04,packaged,link only,0
+SRC-www-holloway-com,www.holloway.com,site,external,proprietary,https://www.holloway.com,2026-11-30,packaged,link only,0
+SRC-www-indiehackers-com,www.indiehackers.com,site,external,proprietary,https://www.indiehackers.com,2026-11-30,packaged,link only,0
+SRC-www-intercom-com,www.intercom.com,site,external,proprietary,https://www.intercom.com,2026-11-30,packaged,link only,0
+SRC-www-jenkins-io,www.jenkins.io,site,external,proprietary,https://www.jenkins.io,2026-12-04,packaged,link only,0
+SRC-www-kaggle-com,www.kaggle.com,site,external,proprietary,https://www.kaggle.com,2026-12-04,packaged,link only,0
+SRC-www-learncpp-com,www.learncpp.com,site,external,proprietary,https://www.learncpp.com,2026-12-04,packaged,link only,0
+SRC-www-mindtheproduct-com,www.mindtheproduct.com,site,external,proprietary,https://www.mindtheproduct.com,2026-11-30,packaged,link only,0
+SRC-www-momtestbook-com,www.momtestbook.com,site,external,proprietary,https://www.momtestbook.com,2026-11-30,packaged,link only,0
+SRC-www-mongodb-com,www.mongodb.com,site,external,proprietary,https://www.mongodb.com,2026-12-04,packaged,link only,0
+SRC-www-nngroup-com,www.nngroup.com,site,external,proprietary,https://www.nngroup.com,2026-11-30,packaged,link only,0
+SRC-www-oauth-com,www.oauth.com,site,external,proprietary,https://www.oauth.com,2026-12-04,packaged,link only,0
+SRC-www-pinecone-io,www.pinecone.io,site,external,proprietary,https://www.pinecone.io,2026-12-04,packaged,link only,0
+SRC-www-postgresql-org,www.postgresql.org,site,external,proprietary,https://www.postgresql.org,2026-12-04,packaged,link only,0
+SRC-www-producthunt-com,www.producthunt.com,site,external,proprietary,https://www.producthunt.com,2026-11-30,packaged,link only,0
+SRC-www-refactoringui-com,www.refactoringui.com,site,external,proprietary,https://www.refactoringui.com,2026-11-30,packaged,link only,0
+SRC-www-reforge-com,www.reforge.com,site,external,proprietary,https://www.reforge.com,2026-11-30,packaged,link only,0
+SRC-www-sequoiacap-com,www.sequoiacap.com,site,external,proprietary,https://www.sequoiacap.com,2026-11-30,packaged,link only,0
+SRC-www-startupschool-org,www.startupschool.org,site,external,proprietary,https://www.startupschool.org,2026-11-30,packaged,link only,0
+SRC-www-statlearning-com,www.statlearning.com,site,external,proprietary,https://www.statlearning.com,2026-12-04,packaged,link only,0
+SRC-www-statsmodels-org,www.statsmodels.org,site,external,proprietary,https://www.statsmodels.org,2026-12-04,packaged,link only,0
+SRC-www-stratascratch-com,www.stratascratch.com,site,external,proprietary,https://www.stratascratch.com,2026-12-04,packaged,link only,0
+SRC-www-svpg-com,www.svpg.com,site,external,proprietary,https://www.svpg.com,2026-11-30,packaged,link only,0
+SRC-www-talkingtohumans-com,www.talkingtohumans.com,site,external,proprietary,https://www.talkingtohumans.com,2026-11-30,packaged,link only,0
+SRC-www-tryexponent-com,www.tryexponent.com,site,external,proprietary,https://www.tryexponent.com,2026-12-04,packaged,link only,0
+SRC-www-uber-com,www.uber.com,site,external,proprietary,https://www.uber.com,2026-12-04,packaged,link only,0
+SRC-www-useronboard-com,www.useronboard.com,site,external,proprietary,https://www.useronboard.com,2026-11-30,packaged,link only,0
+SRC-www-venturedeals-com,www.venturedeals.com,site,external,proprietary,https://www.venturedeals.com,2026-11-30,packaged,link only,0
+SRC-www-w3-org,www.w3.org,site,external,proprietary,https://www.w3.org,2026-12-04,packaged,link only,0
+SRC-www-ycombinator-com,www.ycombinator.com,site,external,proprietary,https://www.ycombinator.com,2026-11-30,packaged,link only,0
+SRC-www-youtube-com-figma,www.youtube.com/@Figma,video,external,proprietary,https://www.youtube.com/@Figma,2026-11-30,packaged,link only,0
+SRC-www-youtube-com-watch,www.youtube.com/watch,video,external,CC-BY-NC-SA-4.0,https://www.youtube.com/watch,2026-12-04,packaged,non-commercial,0

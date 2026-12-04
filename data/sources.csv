@@ -1,0 +1,310 @@
+source_id,title,section_or_page,retrieved,sha256,locator,licence,access
+SRC-INSTITUTE-assignment,Institute assignment,88 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
+SRC-INSTITUTE-exam-paper,Institute exam_paper,284 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,institute network or institute-email login
+SRC-INSTITUTE-lab,Institute lab,114 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
+SRC-INSTITUTE-notes,Institute notes,362 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
+SRC-INSTITUTE-project-note,Institute project_note,63 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,<institute-host>/…,unknown,unknown
+SRC-INSTITUTE-tutorial,Institute tutorial,67 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
+SRC-RULES-C,"Revised B.Tech curriculum, all programmes (NEP-2020)",cited by printed page,2026-11-09,not on file,<institute-host>/…,unknown,unknown
+SRC-RULES-C-AIDS,"B.Tech curriculum, Artificial Intelligence and Data Science",programme total,2026-11-09,ba2ba12da4f9788e5921f44bdedbf6f402207877db1cae7ca9c3903851005b8a,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-CBE,"B.Tech curriculum, Chemical Engineering",minor list,2026-11-09,170c9e91018e44f1260ad916e9e120cc6da1ab88feb17f4adc1f4b5072e481b5,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-CEE,"B.Tech curriculum, Civil Engineering",minor list,2026-11-09,a0161fbfb5991ec48b0635691537ff8cd32c322b139e4fc1ab580e1a3ab767b3,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-CSE,"B.Tech curriculum, Computer Science and Engineering",minor lists,2026-11-09,2f59bde6030e89c87b091d68cf570af68d992c263068817b8a725a689d6b0a1d,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-CST,"B.Tech curriculum, Chemical Science and Technology",elective groups,2026-11-09,ead629f91b1c4c1c1d05a17e71d6c30b6a9c2752994a96f508a47e49761d21ce,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-ECE,"B.Tech curriculum, Electronics and Communication Engineering",minor list,2026-11-09,5e66c71b13d326b0021ab70d4b82e78064078cc6de70d1376e99be14829c14db,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-ECO,B.S. Economics curriculum,minor lists,2026-11-09,8aaa0fde9b083b5a48f875dfcb257a29017100aedc3890b2fac34aeff30574f1,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-EEE,"B.Tech curriculum, Electrical and Electronics Engineering",elective groups,2026-11-09,f69527b7a6a4063a140a012c4632644f8d0d6401dd8bf13afc5afe155b7bbadb,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-EP,"B.Tech curriculum, Engineering Physics",minor lists,2026-11-09,412d6c76f7c70cb1dba26f470929fdaa21373bac99b41591b28c9f3503ce0526,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-ME,"B.Tech curriculum, Mechanical Engineering",minor list,2026-11-09,1bcba3a81e58638936e170634ca12fa36b43cf7bbf23dcd5ccd543b0eace5891,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-MME,"B.Tech curriculum, Metallurgical and Materials Engineering",minor list,2026-11-09,182a5de224a6cc5a2625bab8d405baa25f643f5914dc5c2ec87d8a682979ad6a,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-C-MNC,"B.Tech curriculum, Mathematics and Computing",elective groups,2026-11-09,1f1ac310ba27c62948f220956f4392f86a105bb963da7778329abf6b3a0a285f,<institute-host>/revised_syllabus/…,unknown,unknown
+SRC-RULES-G,Guidelines regarding credit transfer for NPTEL online courses,items 1-13 (2 pages),2026-11-09,8b7619b6496ad30074755155b9c018c01eda6b9a658be89e679121761b28c4e6,<institute-host>/…/NPTEL_Guidelines.pdf,unknown,unknown
+SRC-RULES-I,Office order: implementation of 6-month internships,"para 1, Option 1 (2 pages)",2026-11-09,d1c531db7636cc245382ca405896f619c1e07dc5a68507ff6c5f914651ab7089,<institute-host>/…/IMPLEMENTATION OF 6 MONTHS INTERNSHIP.pdf,unknown,unknown
+SRC-RULES-N,Student-body notice on applying for a minor degree,"how to apply, minimum CPI, seat ranking",2026-12-02,not on file,not on file,unknown,unknown
+SRC-RULES-O,B.Tech Ordinances and Regulations,cited by clause and page (10 pages),2026-11-09,a13632d161cb150e96a638f7160aa0d0440dee1ee889faa48c8081dd9c376ee7,<institute-host>/…/B.Tech_Ordinance_2019_onwards.pdf,unknown,unknown
+SRC-RULES-P,"Ordinance and semester planner rules (latest reference, team)",Minor course requirements; Ordinance rules; Semester planner rules,2026-12-03,in repo,Ordinances_Rules.md (wbs/5.1-research fece95f6),unknown,unknown
+SRC-RULES-R,B.Tech Ordinance reference,docs/rules/BTech_Ordinance.md,2026-12-02,in repo,docs/rules/BTech_Ordinance.md,unknown,unknown
+SRC-a16z-com,a16z.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://a16z.com,proprietary,link only
+SRC-abbycovert-com,abbycovert.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://abbycovert.com,proprietary,link only
+SRC-abseil-io,abseil.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://abseil.io,proprietary,link only
+SRC-ai-stackexchange-com,ai.stackexchange.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://ai.stackexchange.com,CC-BY-SA-3.0,public
+SRC-aim-gov-in,aim.gov.in,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://aim.gov.in,proprietary,link only
+SRC-amplitude-com,amplitude.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://amplitude.com,proprietary,link only
+SRC-atlassian-design,atlassian.design,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://atlassian.design,proprietary,link only
+SRC-aws-amazon-com,aws.amazon.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://aws.amazon.com,proprietary,link only
+SRC-balsamiq-com,balsamiq.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://balsamiq.com,proprietary,link only
+SRC-blog-cloudflare-com,blog.cloudflare.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://blog.cloudflare.com,proprietary,link only
+SRC-blog-flipkart-tech,blog.flipkart.tech,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://blog.flipkart.tech,proprietary,link only
+SRC-book-mixu-net,book.mixu.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://book.mixu.net,proprietary,link only
+SRC-bubble-io,bubble.io,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://bubble.io,proprietary,link only
+SRC-bytebytego-com,bytebytego.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://bytebytego.com,proprietary,link only
+SRC-carbondesignsystem-com,carbondesignsystem.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://carbondesignsystem.com,proprietary,link only
+SRC-carta-com,carta.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://carta.com,proprietary,link only
+SRC-ccr-sigcomm-org,ccr.sigcomm.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://ccr.sigcomm.org,proprietary,link only
+SRC-cloud-google-com,cloud.google.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://cloud.google.com,proprietary,link only
+SRC-colah-github-io,colah.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://colah.github.io,proprietary,link only
+SRC-color-adobe-com,color.adobe.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://color.adobe.com,proprietary,link only
+SRC-course-fast-ai,course.fast.ai,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://course.fast.ai,proprietary,link only
+SRC-cs229-stanford-edu,cs229.stanford.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://cs229.stanford.edu,proprietary,link only
+SRC-cs231n-stanford-edu,cs231n.stanford.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://cs231n.stanford.edu,proprietary,link only
+SRC-cs336-stanford-edu,cs336.stanford.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://cs336.stanford.edu,proprietary,link only
+SRC-cs50-harvard-edu,cs50.harvard.edu,211 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://cs50.harvard.edu,CC-BY-NC-SA-4.0,non-commercial
+SRC-cs61a-org,cs61a.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://cs61a.org,proprietary,link only
+SRC-css-tricks-com,css-tricks.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://css-tricks.com,proprietary,link only
+SRC-dataintensive-net,dataintensive.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://dataintensive.net,proprietary,link only
+SRC-datalemur-com,datalemur.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://datalemur.com,proprietary,link only
+SRC-datascience-stackexchange-com,datascience.stackexchange.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://datascience.stackexchange.com,CC-BY-SA-3.0,public
+SRC-deepgenerativemodels-github-io,deepgenerativemodels.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://deepgenerativemodels.github.io,proprietary,link only
+SRC-design-google,design.google,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://design.google,proprietary,link only
+SRC-design-system-service-gov-uk,design-system.service.gov.uk,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://design-system.service.gov.uk,OGL v3.0,public
+SRC-dev-java,dev.java,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://dev.java,proprietary,link only
+SRC-developer-android-com,developer.android.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://developer.android.com,proprietary,link only
+SRC-developer-apple-com,developer.apple.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://developer.apple.com,proprietary,link only
+SRC-developer-hashicorp-com,developer.hashicorp.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://developer.hashicorp.com,proprietary,link only
+SRC-developers-google-com,developers.google.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://developers.google.com,proprietary,link only
+SRC-diataxis-fr,diataxis.fr,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://diataxis.fr,proprietary,link only
+SRC-disciplinedentrepreneurship-com,disciplinedentrepreneurship.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://disciplinedentrepreneurship.com,proprietary,link only
+SRC-discrete-openmathbooks-org,discrete.openmathbooks.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://discrete.openmathbooks.org,CC BY-NC-SA 4.0,non-commercial
+SRC-docs-aws-amazon-com,docs.aws.amazon.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.aws.amazon.com,proprietary,link only
+SRC-docs-djangoproject-com,docs.djangoproject.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.djangoproject.com,proprietary,link only
+SRC-docs-evidentlyai-com,docs.evidentlyai.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.evidentlyai.com,proprietary,link only
+SRC-docs-opencv-org,docs.opencv.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.opencv.org,proprietary,link only
+SRC-docs-pytest-org,docs.pytest.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.pytest.org,proprietary,link only
+SRC-docs-swift-org,docs.swift.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.swift.org,proprietary,link only
+SRC-docs-ultralytics-com,docs.ultralytics.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.ultralytics.com,proprietary,link only
+SRC-docs-wandb-ai,docs.wandb.ai,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://docs.wandb.ai,proprietary,link only
+SRC-en-cppreference-com,en.cppreference.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://en.cppreference.com,proprietary,link only
+SRC-en-wikibooks-org,en.wikibooks.org,581 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://en.wikibooks.org,CC-BY-SA-3.0,public
+SRC-en-wikiversity-org,en.wikiversity.org,52 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://en.wikiversity.org,CC-BY-SA-3.0,public
+SRC-eugeneyan-com,eugeneyan.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://eugeneyan.com,proprietary,link only
+SRC-facebook-github-io,facebook.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://facebook.github.io,proprietary,link only
+SRC-fairmlbook-org,fairmlbook.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://fairmlbook.org,proprietary,link only
+SRC-feat-engineering,feat.engineering,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://feat.engineering,proprietary,link only
+SRC-fonts-google-com,fonts.google.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://fonts.google.com,proprietary,link only
+SRC-fullstackdeeplearning-com,fullstackdeeplearning.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://fullstackdeeplearning.com,proprietary,link only
+SRC-github-com-18f,github.com/18F,112 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/18F,CC0-1.0,public
+SRC-github-com-a11yproject,github.com/a11yproject,56 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/a11yproject,Apache-2.0,public
+SRC-github-com-aip-dev,github.com/aip-dev,40 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/aip-dev,CC-BY-4.0,public
+SRC-github-com-allendowney,github.com/AllenDowney,199 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/AllenDowney,CC-BY-NC-SA-4.0,non-commercial
+SRC-github-com-alphagov,github.com/alphagov,76 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/alphagov,OGL-UK-3.0,public
+SRC-github-com-apache,github.com/apache,461 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/apache,Apache-2.0,public
+SRC-github-com-ashishps1,github.com/ashishps1,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/ashishps1,proprietary,link only
+SRC-github-com-chiphuyen,github.com/chiphuyen,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/chiphuyen,proprietary,link only
+SRC-github-com-christophm,github.com/christophm,17 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/christophm,CC-BY-NC-SA-4.0,non-commercial
+SRC-github-com-cp-algorithms,github.com/cp-algorithms,63 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/cp-algorithms,CC-BY-SA-4.0,public
+SRC-github-com-d2l-ai,github.com/d2l-ai,142 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/d2l-ai,CC-BY-SA-4.0,public
+SRC-github-com-dair-ai,github.com/dair-ai,85 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/dair-ai,MIT,public
+SRC-github-com-datatalksclub,github.com/DataTalksClub,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/DataTalksClub,proprietary,link only
+SRC-github-com-dcai-course,github.com/dcai-course,11 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/dcai-course,CC-BY-NC-SA-4.0,non-commercial
+SRC-github-com-distillpub,github.com/distillpub,47 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/distillpub,CC-BY-4.0,public
+SRC-github-com-dmlc,github.com/dmlc,13 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/dmlc,Apache-2.0,public
+SRC-github-com-docker,github.com/docker,311 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/docker,Apache-2.0,public
+SRC-github-com-donnemartin,github.com/donnemartin,26 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/donnemartin,CC-BY-4.0,public
+SRC-github-com-eleutherai,github.com/EleutherAI,8 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/EleutherAI,MIT,public
+SRC-github-com-exercism,github.com/exercism,298 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/exercism,MIT,public
+SRC-github-com-explosion,github.com/explosion,7 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/explosion,CC-BY-NC-4.0,non-commercial
+SRC-github-com-expressjs,github.com/expressjs,22 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/expressjs,CC-BY-4.0,public
+SRC-github-com-facebook,github.com/facebook,118 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/facebook,CC-BY-4.0,public
+SRC-github-com-fairlearn,github.com/fairlearn,18 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/fairlearn,MIT,public
+SRC-github-com-fastapi,github.com/fastapi,108 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/fastapi,MIT,public
+SRC-github-com-feast-dev,github.com/feast-dev,74 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/feast-dev,Apache-2.0,public
+SRC-github-com-flutter,github.com/flutter,469 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/flutter,CC-BY-3.0,public
+SRC-github-com-fullstack-hy2020,github.com/fullstack-hy2020,30 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/fullstack-hy2020,CC-BY-NC-SA-3.0,non-commercial
+SRC-github-com-github,github.com/github,312 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/github,CC-BY-4.0,public
+SRC-github-com-gokumohandas,github.com/GokuMohandas,1 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/GokuMohandas,MIT,public
+SRC-github-com-golang,github.com/golang,18 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/golang,CC-BY-4.0,public
+SRC-github-com-google,github.com/google,11 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/google,CC-BY-3.0,public
+SRC-github-com-google-research-datasets,github.com/google-research-datasets,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://github.com/google-research-datasets,CC BY 4.0 (README; no LICENSE file),unknown
+SRC-github-com-grpc,github.com/grpc,67 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/grpc,CC-BY-4.0,public
+SRC-github-com-gsa,github.com/GSA,41 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://github.com/GSA,CC0-1.0,public
+SRC-github-com-harvardnlp,github.com/harvardnlp,2 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/harvardnlp,MIT,public
+SRC-github-com-huggingface,github.com/huggingface,424 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/huggingface,Apache-2.0,public
+SRC-github-com-humansignal,github.com/HumanSignal,73 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/HumanSignal,Apache-2.0,public
+SRC-github-com-jax-ml,github.com/jax-ml,135 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/jax-ml,Apache-2.0,public
+SRC-github-com-jlevy,github.com/jlevy,1 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/jlevy,CC-BY-SA-4.0,public
+SRC-github-com-kelseyhightower,github.com/kelseyhightower,12 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/kelseyhightower,Apache-2.0,public
+SRC-github-com-keras-team,github.com/keras-team,156 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/keras-team,Apache-2.0,public
+SRC-github-com-kubeflow,github.com/kubeflow,127 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/kubeflow,CC-BY-4.0,public
+SRC-github-com-kubernetes,github.com/kubernetes,197 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/kubernetes,CC-BY-4.0,public
+SRC-github-com-langchain-ai,github.com/langchain-ai,335 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/langchain-ai,MIT,public
+SRC-github-com-lightgbm-org,github.com/lightgbm-org,7 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/lightgbm-org,MIT,public
+SRC-github-com-marijnh,github.com/marijnh,19 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/marijnh,CC-BY-NC-3.0,non-commercial
+SRC-github-com-matplotlib,github.com/matplotlib,49 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/matplotlib,Matplotlib,public
+SRC-github-com-mdn,github.com/mdn,207 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/mdn,CC-BY-SA-2.5,public
+SRC-github-com-microsoft,github.com/microsoft,386 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/microsoft,MIT,public
+SRC-github-com-microsoftdocs,github.com/MicrosoftDocs,70 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/MicrosoftDocs,CC-BY-4.0,public
+SRC-github-com-missing-semester,github.com/missing-semester,9 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/missing-semester,CC-BY-NC-SA-4.0,non-commercial
+SRC-github-com-mlflow,github.com/mlflow,60 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/mlflow,Apache-2.0,public
+SRC-github-com-mmcgrana,github.com/mmcgrana,30 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/mmcgrana,CC-BY-3.0,public
+SRC-github-com-modelcontextprotocol,github.com/modelcontextprotocol,50 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/modelcontextprotocol,CC-BY-4.0,public
+SRC-github-com-mwaskom,github.com/mwaskom,13 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/mwaskom,BSD-3-Clause,public
+SRC-github-com-nuknightlab,github.com/NUKnightLab,1 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/NUKnightLab,CC-BY-SA-4.0,public
+SRC-github-com-numpy,github.com/numpy,25 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/numpy,BSD-3-Clause,public
+SRC-github-com-open-telemetry,github.com/open-telemetry,18 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/open-telemetry,CC-BY-4.0,public
+SRC-github-com-openai,github.com/openai,20 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/openai,MIT,public
+SRC-github-com-opendp,github.com/opendp,11 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/opendp,MIT,public
+SRC-github-com-openintrostat,github.com/OpenIntroStat,81 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/OpenIntroStat,CC-BY-SA-3.0,public
+SRC-github-com-openpracticelibrary,github.com/openpracticelibrary,32 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://github.com/openpracticelibrary,CC-BY-4.0,public
+SRC-github-com-ossu,github.com/ossu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/ossu,proprietary,link only
+SRC-github-com-owasp,github.com/OWASP,125 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/OWASP,CC-BY-SA-4.0,public
+SRC-github-com-pandas-dev,github.com/pandas-dev,54 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/pandas-dev,BSD-3-Clause,public
+SRC-github-com-plotly,github.com/plotly,157 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/plotly,MIT,public
+SRC-github-com-progit,github.com/progit,67 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/progit,CC-BY-NC-SA-3.0,non-commercial
+SRC-github-com-prometheus,github.com/prometheus,50 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/prometheus,Apache-2.0,public
+SRC-github-com-python,github.com/python,5 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/python,PSF-2.0,public
+SRC-github-com-pytorch,github.com/pytorch,84 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/pytorch,BSD-3-Clause,public
+SRC-github-com-quantecon,github.com/QuantEcon,63 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/QuantEcon,CC-BY-SA-4.0,public
+SRC-github-com-raft,github.com/raft,1 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/raft,CC-BY-3.0,public
+SRC-github-com-reactjs,github.com/reactjs,117 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/reactjs,CC-BY-4.0,public
+SRC-github-com-recommenders-team,github.com/recommenders-team,49 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/recommenders-team,MIT,public
+SRC-github-com-redis,github.com/redis,157 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/redis,CC-BY-NC-SA-4.0,non-commercial
+SRC-github-com-run-llama,github.com/run-llama,130 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/run-llama,MIT,public
+SRC-github-com-scikit-learn,github.com/scikit-learn,35 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/scikit-learn,BSD-3-Clause,public
+SRC-github-com-scikit-learn-contrib,github.com/scikit-learn-contrib,10 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/scikit-learn-contrib,MIT,public
+SRC-github-com-shap,github.com/shap,7 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/shap,MIT,public
+SRC-github-com-swcarpentry,github.com/swcarpentry,34 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/swcarpentry,CC-BY-4.0,public
+SRC-github-com-tensorflow,github.com/tensorflow,79 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/tensorflow,Apache-2.0,public
+SRC-github-com-theodinproject,github.com/TheOdinProject,186 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/TheOdinProject,CC-BY-NC-SA-4.0,non-commercial
+SRC-github-com-treeverse,github.com/treeverse,53 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/treeverse,Apache-2.0,public
+SRC-github-com-uswds,github.com/uswds,189 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/uswds,CC0-1.0,public
+SRC-github-com-vllm-project,github.com/vllm-project,183 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/vllm-project,Apache-2.0,public
+SRC-github-com-yangshun,github.com/yangshun,18 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://github.com/yangshun,MIT,public
+SRC-graphql-org,graphql.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://graphql.org,proprietary,link only
+SRC-greenteapress-com,greenteapress.com,2 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://greenteapress.com,CC-BY-NC-SA-4.0,non-commercial
+SRC-hefferon-net,hefferon.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://hefferon.net,GNU FDL or CC BY-SA 3.0 US (author's source page),unknown
+SRC-helm-sh,helm.sh,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://helm.sh,proprietary,link only
+SRC-help-figma-com,help.figma.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://help.figma.com,proprietary,link only
+SRC-help-penpot-app,help.penpot.app,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://help.penpot.app,proprietary,link only
+SRC-highscalability-com,highscalability.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://highscalability.com,proprietary,link only
+SRC-huyenchip-com,huyenchip.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://huyenchip.com,proprietary,link only
+SRC-inclusive-microsoft-design,inclusive.microsoft.design,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://inclusive.microsoft.design,proprietary,link only
+SRC-incompleteideas-net,incompleteideas.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://incompleteideas.net,proprietary,link only
+SRC-interviewing-io,interviewing.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://interviewing.io,proprietary,link only
+SRC-isocpp-github-io,isocpp.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://isocpp.github.io,proprietary,link only
+SRC-jakevdp-github-io,jakevdp.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://jakevdp.github.io,CC-BY-NC-ND-3.0,non-commercial
+SRC-jalammar-github-io,jalammar.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://jalammar.github.io,proprietary,link only
+SRC-javascript-info,javascript.info,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://javascript.info,proprietary,link only
+SRC-jeffe-cs-illinois-edu,jeffe.cs.illinois.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://jeffe.cs.illinois.edu,CC BY-NC-SA 4.0,non-commercial
+SRC-jestjs-io,jestjs.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://jestjs.io,proprietary,link only
+SRC-jwt-io,jwt.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://jwt.io,proprietary,link only
+SRC-karpathy-ai,karpathy.ai,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://karpathy.ai,proprietary,link only
+SRC-killercoda-com,killercoda.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://killercoda.com,proprietary,link only
+SRC-kotlinlang-org,kotlinlang.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://kotlinlang.org,proprietary,link only
+SRC-labs-play-with-docker-com,labs.play-with-docker.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://labs.play-with-docker.com,proprietary,link only
+SRC-lawsofux-com,lawsofux.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://lawsofux.com,proprietary,link only
+SRC-leananalyticsbook-com,leananalyticsbook.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://leananalyticsbook.com,proprietary,link only
+SRC-leetcode-com,leetcode.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://leetcode.com,proprietary,link only
+SRC-lilianweng-github-io,lilianweng.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://lilianweng.github.io,proprietary,link only
+SRC-linuxcommand-org,linuxcommand.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://linuxcommand.org,proprietary,link only
+SRC-m3-material-io,m3.material.io,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://m3.material.io,proprietary,link only
+SRC-martinfowler-com,martinfowler.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://martinfowler.com,proprietary,link only
+SRC-maze-co,maze.co,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://maze.co,proprietary,link only
+SRC-microservices-io,microservices.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://microservices.io,proprietary,link only
+SRC-mirrors-edge-kernel-org,mirrors.edge.kernel.org,1 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://mirrors.edge.kernel.org,CC-BY-SA-3.0-US,public
+SRC-mitp-content-server-mit-edu,mitp-content-server.mit.edu,14 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://mitp-content-server.mit.edu,CC-BY-SA-4.0,public
+SRC-mml-book-github-io,mml-book.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://mml-book.github.io,proprietary,link only
+SRC-mode-com,mode.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://mode.com,proprietary,link only
+SRC-moz-com,moz.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://moz.com,proprietary,link only
+SRC-neuralnetworksanddeeplearning-com,neuralnetworksanddeeplearning.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://neuralnetworksanddeeplearning.com,proprietary,link only
+SRC-nextjs-org,nextjs.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://nextjs.org,proprietary,link only
+SRC-nptel-ac-in,nptel.ac.in,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://nptel.ac.in,proprietary,link only
+SRC-nvca-org,nvca.org,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://nvca.org,proprietary,link only
+SRC-ocw-mit-edu,ocw.mit.edu,1246 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://ocw.mit.edu,CC-BY-NC-SA-4.0,non-commercial
+SRC-onlinestatbook-com,onlinestatbook.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://onlinestatbook.com,public domain (home-page statement),public
+SRC-opendatastructures-org,opendatastructures.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://opendatastructures.org,CC BY 2.5 CA,unknown
+SRC-opensource-zalando-com,opensource.zalando.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://opensource.zalando.com,proprietary,link only
+SRC-otexts-com,otexts.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://otexts.com,proprietary,link only
+SRC-paulgraham-com,paulgraham.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://paulgraham.com,proprietary,link only
+SRC-pgexercises-com,pgexercises.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://pgexercises.com,proprietary,link only
+SRC-platform-openai-com,platform.openai.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://platform.openai.com,proprietary,link only
+SRC-pm-stackexchange-com,pm.stackexchange.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://pm.stackexchange.com,CC-BY-SA-3.0,public
+SRC-portswigger-net,portswigger.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://portswigger.net,proprietary,link only
+SRC-practicaltypography-com,practicaltypography.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://practicaltypography.com,proprietary,link only
+SRC-probml-github-io,probml.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://probml.github.io,proprietary,link only
+SRC-projecteuler-net,projecteuler.net,388 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://projecteuler.net,CC-BY-NC-SA-4.0,non-commercial
+SRC-redux-js-org,redux.js.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://redux.js.org,proprietary,link only
+SRC-refactoring-guru,refactoring.guru,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://refactoring.guru,proprietary,link only
+SRC-roadmap-sh,roadmap.sh,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://roadmap.sh,proprietary,link only
+SRC-scrumguides-org,scrumguides.org,1 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://scrumguides.org,CC-BY-SA-4.0,public
+SRC-seeing-theory-brown-edu,seeing-theory.brown.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://seeing-theory.brown.edu,proprietary,link only
+SRC-selectstarsql-com,selectstarsql.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://selectstarsql.com,proprietary,link only
+SRC-sensible-com,sensible.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://sensible.com,proprietary,link only
+SRC-shopify-dev,shopify.dev,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://shopify.dev,proprietary,link only
+SRC-simonwillison-net,simonwillison.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://simonwillison.net,proprietary,link only
+SRC-skillbuilder-aws,skillbuilder.aws,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://skillbuilder.aws,proprietary,link only
+SRC-softwareengineering-stackexchange-com,softwareengineering.stackexchange.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://softwareengineering.stackexchange.com,CC-BY-SA-3.0,public
+SRC-sp24-datastructur-es,sp24.datastructur.es,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://sp24.datastructur.es,proprietary,link only
+SRC-spring-io,spring.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://spring.io,proprietary,link only
+SRC-sqlbolt-com,sqlbolt.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://sqlbolt.com,proprietary,link only
+SRC-sqlzoo-net,sqlzoo.net,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://sqlzoo.net,proprietary,link only
+SRC-sre-google,sre.google,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://sre.google,proprietary,link only
+SRC-stanford-cs329s-github-io,stanford-cs329s.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://stanford-cs329s.github.io,proprietary,link only
+SRC-statquest-org,statquest.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://statquest.org,proprietary,link only
+SRC-stats-stackexchange-com,stats.stackexchange.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://stats.stackexchange.com,CC-BY-SA-2.5,public
+SRC-steveblank-com,steveblank.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://steveblank.com,proprietary,link only
+SRC-stripe-com,stripe.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://stripe.com,proprietary,link only
+SRC-szeliski-org,szeliski.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://szeliski.org,proprietary,link only
+SRC-tanstack-com,tanstack.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://tanstack.com,proprietary,link only
+SRC-theleanstartup-com,theleanstartup.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://theleanstartup.com,proprietary,link only
+SRC-tls13-xargs-org,tls13.xargs.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://tls13.xargs.org,proprietary,link only
+SRC-toc-cryptobook-us,toc.cryptobook.us,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://toc.cryptobook.us,proprietary,link only
+SRC-udlbook-github-io,udlbook.github.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://udlbook.github.io,proprietary,link only
+SRC-university-webflow-com,university.webflow.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://university.webflow.com,proprietary,link only
+SRC-use-the-index-luke-com,use-the-index-luke.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://use-the-index-luke.com,proprietary,link only
+SRC-web-dev,web.dev,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://web.dev,proprietary,link only
+SRC-web-stanford-edu,web.stanford.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://web.stanford.edu,proprietary,link only
+SRC-webaim-org,webaim.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://webaim.org,proprietary,link only
+SRC-www-100x-vc,www.100x.vc,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.100x.vc,proprietary,link only
+SRC-www-3blue1brown-com,www.3blue1brown.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.3blue1brown.com,proprietary,link only
+SRC-www-amazon-jobs,www.amazon.jobs,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.amazon.jobs,proprietary,link only
+SRC-www-anthropic-com,www.anthropic.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.anthropic.com,proprietary,link only
+SRC-www-atlassian-com,www.atlassian.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.atlassian.com,proprietary,link only
+SRC-www-bestfolios-com,www.bestfolios.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.bestfolios.com,proprietary,link only
+SRC-www-christenseninstitute-org,www.christenseninstitute.org,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.christenseninstitute.org,proprietary,link only
+SRC-www-cis-upenn-edu,www.cis.upenn.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.cis.upenn.edu,proprietary,link only
+SRC-www-cloudskillsboost-google,www.cloudskillsboost.google,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.cloudskillsboost.google,proprietary,link only
+SRC-www-coursera-org,www.coursera.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.coursera.org,proprietary,link only
+SRC-www-crypto101-io,www.crypto101.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.crypto101.io,proprietary,link only
+SRC-www-cs-cornell-edu,www.cs.cornell.edu,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.cs.cornell.edu,proprietary,link only
+SRC-www-deeplearning-ai,www.deeplearning.ai,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.deeplearning.ai,proprietary,link only
+SRC-www-designkit-org,www.designkit.org,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.designkit.org,proprietary,link only
+SRC-www-designtokens-org,www.designtokens.org,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.designtokens.org,proprietary,link only
+SRC-www-edx-org,www.edx.org,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.edx.org,proprietary,link only
+SRC-www-elementsofai-com,www.elementsofai.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.elementsofai.com,proprietary,link only
+SRC-www-forentrepreneurs-com,www.forentrepreneurs.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.forentrepreneurs.com,proprietary,link only
+SRC-www-freecodecamp-org,www.freecodecamp.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.freecodecamp.org,proprietary,link only
+SRC-www-geeksforgeeks-org,www.geeksforgeeks.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.geeksforgeeks.org,proprietary,link only
+SRC-www-gov-uk,www.gov.uk,73 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.gov.uk,OGL-UK-3.0,public
+SRC-www-hackerrank-com,www.hackerrank.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.hackerrank.com,proprietary,link only
+SRC-www-hellointerview-com,www.hellointerview.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.hellointerview.com,proprietary,link only
+SRC-www-holloway-com,www.holloway.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.holloway.com,proprietary,link only
+SRC-www-indiehackers-com,www.indiehackers.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.indiehackers.com,proprietary,link only
+SRC-www-intercom-com,www.intercom.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.intercom.com,proprietary,link only
+SRC-www-jenkins-io,www.jenkins.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.jenkins.io,proprietary,link only
+SRC-www-kaggle-com,www.kaggle.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.kaggle.com,proprietary,link only
+SRC-www-learncpp-com,www.learncpp.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.learncpp.com,proprietary,link only
+SRC-www-mindtheproduct-com,www.mindtheproduct.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.mindtheproduct.com,proprietary,link only
+SRC-www-momtestbook-com,www.momtestbook.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.momtestbook.com,proprietary,link only
+SRC-www-mongodb-com,www.mongodb.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.mongodb.com,proprietary,link only
+SRC-www-nngroup-com,www.nngroup.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.nngroup.com,proprietary,link only
+SRC-www-oauth-com,www.oauth.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.oauth.com,proprietary,link only
+SRC-www-pinecone-io,www.pinecone.io,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.pinecone.io,proprietary,link only
+SRC-www-postgresql-org,www.postgresql.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.postgresql.org,proprietary,link only
+SRC-www-producthunt-com,www.producthunt.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.producthunt.com,proprietary,link only
+SRC-www-refactoringui-com,www.refactoringui.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.refactoringui.com,proprietary,link only
+SRC-www-reforge-com,www.reforge.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.reforge.com,proprietary,link only
+SRC-www-sequoiacap-com,www.sequoiacap.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.sequoiacap.com,proprietary,link only
+SRC-www-startupschool-org,www.startupschool.org,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.startupschool.org,proprietary,link only
+SRC-www-statlearning-com,www.statlearning.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.statlearning.com,proprietary,link only
+SRC-www-statsmodels-org,www.statsmodels.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.statsmodels.org,proprietary,link only
+SRC-www-stratascratch-com,www.stratascratch.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.stratascratch.com,proprietary,link only
+SRC-www-svpg-com,www.svpg.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.svpg.com,proprietary,link only
+SRC-www-talkingtohumans-com,www.talkingtohumans.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.talkingtohumans.com,proprietary,link only
+SRC-www-tryexponent-com,www.tryexponent.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.tryexponent.com,proprietary,link only
+SRC-www-uber-com,www.uber.com,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.uber.com,proprietary,link only
+SRC-www-useronboard-com,www.useronboard.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.useronboard.com,proprietary,link only
+SRC-www-venturedeals-com,www.venturedeals.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.venturedeals.com,proprietary,link only
+SRC-www-w3-org,www.w3.org,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.w3.org,proprietary,link only
+SRC-www-ycombinator-com,www.ycombinator.com,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.ycombinator.com,proprietary,link only
+SRC-www-youtube-com-figma,www.youtube.com/@Figma,0 files; per-file list in seed/sources/file_sources.csv,2026-11-30,unknown,https://www.youtube.com/@Figma,proprietary,link only
+SRC-www-youtube-com-watch,www.youtube.com/watch,0 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,https://www.youtube.com/watch,CC-BY-NC-SA-4.0,non-commercial
