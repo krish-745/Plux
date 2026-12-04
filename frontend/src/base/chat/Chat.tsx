@@ -334,7 +334,7 @@ function SuggestionChip() {
   )
 }
 
-function EditComposer() {
+export function EditComposer() {
   return (
     <ComposerPrimitive.Root className="cht-msg cht-u cht-edit">
       <label className="mv-sr" htmlFor="cht-edit-input">
