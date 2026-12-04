@@ -1,0 +1,181 @@
+/*
+ * The wireframe kit. Greys only, so layout, hierarchy and motion are all that's judged.
+ * Type, spacing, radii and easing are the app's own (base.css): Allo in its three voices, the 4/8 spacing scale,
+ * --ease-settle for every entrance. One light fill (the primary) per view; everything else steps down in grey.
+ */
+@font-face { font-family: 'Allo'; src: url('../base/fonts/AlloVariable.woff2') format('woff2-variations'), url('../base/fonts/AlloVariable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.wf {
+  --w-bg: #111;
+  --w-1: #181818;
+  --w-2: #202020;
+  --w-3: #2a2a2a;
+  --w-4: #363636;
+  --w-line: rgb(255 255 255 / 0.08);
+  --w-line-2: rgb(255 255 255 / 0.16);
+  --w-text: #e8e8e8;
+  --w-soft: #a3a3a3;
+  --w-faint: #6b6b6b;
+  --w-hi: #ececec;
+  --w-hi-ink: #121212;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-xl: 32px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.12, 0.8, 0.35, 1.2);
+  --page-max: 1200px;
+  --page-top: 96px;
+
+  min-height: 100dvh;
+  background: var(--w-bg);
+  color: var(--w-text);
+  font-family: 'Allo', ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: 'ROND' 40;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
+}
+.wf * { box-sizing: border-box; }
+.wf :where(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }
+.wf :where(ul, ol) { list-style: none; }
+.wf :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.wf :where(input, textarea) { font: inherit; color: inherit; }
+.wf :focus-visible { outline: 2px solid var(--w-hi); outline-offset: 2px; }
+
+/* Type: three voices of Allo */
+.wf .d1 { font-size: 56px; line-height: 1.04; font-weight: 760; font-variation-settings: 'ROND' 75; letter-spacing: -0.02em; text-wrap: balance; }
+.wf .d2 { font-size: 40px; line-height: 1.1; font-weight: 760; font-variation-settings: 'ROND' 75; letter-spacing: -0.02em; text-wrap: balance; }
+.wf .h1 { font-size: 28px; line-height: 1.2; font-weight: 720; font-variation-settings: 'ROND' 75; letter-spacing: -0.015em; text-wrap: balance; }
+.wf .h2 { font-size: 20px; line-height: 1.3; font-weight: 640; font-variation-settings: 'ROND' 60; letter-spacing: -0.005em; text-wrap: balance; }
+.wf .h3 { font-size: 16px; line-height: 1.35; font-weight: 640; font-variation-settings: 'ROND' 60; }
+.wf .b { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.wf .s { font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+.wf .c { font-size: 13px; line-height: 1.4; color: var(--w-soft); }
+.wf .k { font-size: 12px; line-height: 1.2; font-weight: 640; font-variation-settings: 'ROND' 60; letter-spacing: 0.06em; text-transform: uppercase; color: var(--w-faint); }
+.wf .soft { color: var(--w-soft); }
+.wf .faint { color: var(--w-faint); }
+.wf .num { font-variant-numeric: tabular-nums; }
+
+/* Layout helpers */
+.wf .row { display: flex; align-items: center; gap: var(--g, var(--s3)); }
+.wf .col { display: flex; flex-direction: column; gap: var(--g, var(--s3)); }
+.wf .grow { flex: 1; min-width: 0; }
+.wf .between { justify-content: space-between; }
+.wf .wrap { flex-wrap: wrap; }
+.wf .page { max-width: var(--page-max); margin-inline: auto; padding: var(--page-top) 40px 160px; }
+
+/* Surfaces: matte card stock in three depths, and a dashed ghost for "space reserved" */
+.wf .card { background: var(--w-2); border-radius: var(--r-l); padding: var(--s5); }
+.wf .card.up { background: var(--w-3); }
+.wf .card.sunk { background: var(--w-1); }
+.wf .card.tight { padding: var(--s4); border-radius: var(--r-m); }
+.wf .ghost { border: 1px dashed var(--w-line-2); border-radius: var(--r-l); padding: var(--s5); }
+.wf .hair { border-top: 1px solid var(--w-line); }
+
+/* Buttons: one light primary per view, then grey, then text */
+.wf .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 640; font-variation-settings: 'ROND' 60; font-size: 15px; white-space: nowrap; transition: transform 150ms var(--ease), background 150ms; }
+.wf .btn:active { transform: scale(0.96); }
+.wf .btn.pri { background: var(--w-hi); color: var(--w-hi-ink); }
+.wf .btn.sec { background: var(--w-3); }
+.wf .btn.txt { padding: 0 var(--s2); height: 32px; color: var(--w-soft); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--w-line-2); }
+.wf .btn.sm { height: 32px; padding: 0 14px; font-size: 13px; }
+.wf .btn.lg { height: 56px; padding: 0 28px; font-size: 17px; }
+@media (hover: hover) { .wf .btn.sec:hover { background: var(--w-4); } }
+
+.wf .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--w-2); font-size: 13px; font-weight: 600; font-variation-settings: 'ROND' 60; color: var(--w-soft); white-space: nowrap; transition: background 150ms, color 150ms; }
+.wf .chip[data-on] { background: var(--w-hi); color: var(--w-hi-ink); }
+.wf .chip.line { background: none; box-shadow: inset 0 0 0 1px var(--w-line-2); }
+.wf .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--w-3); font-size: 12px; font-weight: 600; color: var(--w-soft); white-space: nowrap; }
+
+/* Placeholders */
+.wf .ph { position: relative; background: var(--w-2); border-radius: var(--r-m); overflow: hidden; display: grid; place-items: center; color: var(--w-faint); font-size: 12px; }
+.wf .ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--w-line-2); }
+.wf .ph > span { position: relative; padding: 2px 8px; background: var(--w-2); border-radius: 6px; }
+.wf .ico { display: inline-block; width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.7; flex: none; }
+.wf .ico.round { border-radius: 50%; }
+.wf .line-ph { height: 10px; border-radius: 5px; background: var(--w-3); }
+
+/* Plux, the mascot: a cap and two eyes, never the logo */
+.wf .plux { position: relative; flex: none; width: var(--sz, 40px); height: var(--sz, 40px); border-radius: 46% 46% 42% 42%; background: var(--w-4); }
+.wf .plux::before, .wf .plux::after { content: ''; position: absolute; top: 44%; width: 14%; height: 20%; border-radius: 50%; background: var(--w-bg); }
+.wf .plux::before { left: 30%; }
+.wf .plux::after { right: 30%; }
+.wf .plux > i { position: absolute; left: 12%; right: 12%; top: -8%; height: 22%; border-radius: 40% 40% 10% 10%; background: var(--w-3); }
+
+/* Skill card object: art on top, title, state */
+.wf .tile { position: relative; width: var(--tw, 148px); aspect-ratio: 5 / 7; border-radius: var(--r-m); background: var(--w-3); padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: none; transition: transform 200ms var(--ease); }
+.wf .tile .art { flex: 1; border-radius: 10px; background: repeating-linear-gradient(135deg, var(--w-2) 0 6px, var(--w-3) 6px 12px); }
+.wf .tile .t { font-size: 14px; font-weight: 640; font-variation-settings: 'ROND' 60; line-height: 1.2; }
+.wf .tile .st { font-size: 12px; color: var(--w-soft); }
+.wf .tile[data-state='proven'] .art { background: var(--w-4); }
+.wf .tile[data-state='fading'] { box-shadow: inset 0 0 0 1.5px var(--w-line-2); }
+.wf .tile[data-state='fading'] .art { opacity: 0.55; }
+.wf .tile.big { --tw: 220px; padding: 14px; }
+.wf .tile.big .t { font-size: 18px; }
+
+/* Strength: four dots, filled to the level */
+.wf .dots { display: inline-flex; gap: 3px; }
+.wf .dots > i { width: 6px; height: 6px; border-radius: 50%; background: var(--w-4); }
+.wf .dots > i[data-on] { background: var(--w-text); }
+
+.wf .bar { height: 6px; border-radius: 3px; background: var(--w-3); overflow: hidden; }
+.wf .bar > i { display: block; height: 100%; background: var(--w-text); border-radius: inherit; }
+
+/* Annotations (N): designer notes pinned to the idea they explain */
+.wf .pin { display: none; }
+.wf[data-notes] .pin { display: inline-flex; gap: 6px; align-items: flex-start; max-width: 260px; padding: 6px 10px; border-radius: 10px; background: #3b3520; color: #efe2a8; font-size: 12px; line-height: 1.35; font-weight: 500; }
+.wf[data-notes] .pin > b { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #efe2a8; color: #3b3520; font-size: 10px; }
+.wf .pin.float { position: absolute; z-index: 5; }
+
+/* Motion: every view rises in with a stagger (R replays). Reduced motion: opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .wf .in { animation: wf-in 420ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf .in { animation: wf-fade 200ms ease-out both; }
+}
+@keyframes wf-in { from { opacity: 0; transform: translateY(12px) scale(0.98); filter: blur(4px); } }
+@keyframes wf-fade { from { opacity: 0; } }
+
+/* ── The frame: nav and the Professor's dock ─────────────────────────────── */
+.wf .fr-top { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 72px; display: flex; align-items: center; padding: 0 40px; gap: var(--s5); background: linear-gradient(var(--w-bg) 60%, transparent); }
+.wf .brand { display: flex; align-items: center; gap: 10px; font-weight: 760; font-variation-settings: 'ROND' 75; font-size: 20px; }
+.wf .tabs-pill { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--w-2); }
+.wf .tabs-pill > button { width: 44px; height: 36px; border-radius: 999px; display: grid; place-items: center; color: var(--w-soft); }
+.wf .tabs-pill > button[data-on] { background: var(--w-4); color: var(--w-text); }
+.wf .stat { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 640; color: var(--w-soft); }
+.wf .tabs-text { display: flex; gap: var(--s1); }
+.wf .tabs-text > button { height: 36px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 600; font-variation-settings: 'ROND' 60; color: var(--w-soft); }
+.wf .tabs-text > button[data-on] { color: var(--w-text); background: var(--w-2); }
+
+.wf .fr-rail { position: fixed; inset: 0 auto 0 0; z-index: 20; width: 232px; padding: 28px 16px; display: flex; flex-direction: column; gap: var(--s5); border-right: 1px solid var(--w-line); background: var(--w-bg); }
+.wf .fr-rail nav { display: flex; flex-direction: column; gap: 2px; }
+.wf .fr-rail nav > button { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 15px; font-weight: 600; font-variation-settings: 'ROND' 60; color: var(--w-soft); text-align: start; }
+.wf .fr-rail nav > button[data-on] { background: var(--w-2); color: var(--w-text); }
+.wf[data-frame='rail'] .page { padding-left: calc(232px + 56px); padding-right: 56px; max-width: calc(var(--page-max) + 232px); padding-top: 56px; }
+
+.wf .dock { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: var(--s2); width: 440px; height: 52px; padding: 0 8px 0 10px; border-radius: 999px; background: var(--w-2); box-shadow: 0 0 0 1px var(--w-line), 0 12px 32px rgb(0 0 0 / 0.5); color: var(--w-soft); font-size: 15px; }
+.wf[data-frame='rail'] .dock { left: calc(50% + 116px); }
+.wf .kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--w-line-2); font-size: 12px; color: var(--w-faint); }
+
+/* ── Lab chrome (not part of any design) ───────────────────────────────── */
+.wf-lab { position: fixed; left: 16px; bottom: 24px; z-index: 2147483646; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 10, 0.82); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 8px 24px rgba(0, 0, 0, 0.24); font: 13px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; user-select: none; }
+.wf-lab button { height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.55); font: inherit; cursor: pointer; }
+.wf-lab button[data-on] { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.wf-lab i { width: 1px; height: 16px; margin: 0 4px; background: rgba(255, 255, 255, 0.12); }
+.wf-axis { position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 2147483646; padding: 4px 10px; border-radius: 8px; background: rgba(10, 10, 10, 0.82); color: rgba(255, 255, 255, 0.7); font: 12px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; white-space: nowrap; pointer-events: none; }
+.wf[data-clean] .wf-axis, .wf[data-clean] .wf-lab, .wf[data-clean] .proto-picker { display: none; }
+
+/* The lab owns the whole page */
+html:has(.wf), html:has(.wf) body { margin: 0; background: #111; }
+.wf .dock { bottom: 28px; }
+.wf .card.up .btn.sec, .wf .card[style*='--w-3'] .btn.sec { background: var(--w-4); }
+.wf-axis { left: 16px; bottom: 64px; transform: none; }
+
+/* Kit fixes: a row's gap never leaks into rows nested inside it; Plux keeps its size outside a flex parent */
+@property --g { syntax: '*'; inherits: false; }
+.wf .plux { display: inline-block; vertical-align: middle; }
+
+/* Craft floor (impeccable/reference/craft-floor.md): no uppercase kickers. .k is now a quiet sentence-case label;
+   round 3 removes the ones that sit above a heading as an eyebrow. */
+.wf .k { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--w-soft); }
