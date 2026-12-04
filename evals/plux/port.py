@@ -1,6 +1,6 @@
 """The one door between the evals and the v2 agent. The suites never import agent code directly.
 
-v2 implements the port by naming its functions (DEFAULTS below; the environment overrides):
+v2 implements the port by naming its functions in the environment:
     PLUX_AGENT="module.path:run_turn"     run_turn(case: dict, model) -> TurnResult (or a dict with the same keys)
     PLUX_CLAIM="module.path:check"        check(sentence: str, context: dict) -> bool (True = kept, False = blocked)
     PLUX_BUDGETS="module.path:sizes"      sizes() -> dict of token counts (see budgets())
@@ -49,13 +49,8 @@ class TurnResult:
         return cls(**d)
 
 
-# T108: Plux is on the base, so the port points at it unless the environment names another build ("" turns one off).
-DEFAULTS = {"PLUX_AGENT": "prototype.api.plux.port:run_turn", "PLUX_CLAIM": "prototype.api.plux.port:check",
-            "PLUX_BUDGETS": "prototype.api.plux.port:sizes"}
-
-
 def _load(var: str) -> Callable:
-    target = os.environ.get(var, DEFAULTS.get(var, "")).strip()
+    target = os.environ.get(var, "").strip()
     if not target:
         raise NotBuilt(f"{var} is not set")
     mod, _, fn = target.partition(":")
