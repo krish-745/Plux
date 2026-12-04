@@ -662,8 +662,7 @@ def main(argv):
                 loaded = load(conn, data, sources + xsources, reset, commit=not export)
                 _, unmapped = course_columns_by_alias()
                 if unmapped:
-                    print(f"course_columns without alias ({len(unmapped)}): {', '.join(unmapped[:10])}"
-                          + (" ..." if len(unmapped) > 10 else ""))
+                    print(f"course_columns without alias ({len(unmapped)}): {', '.join(unmapped)}")
             if export:
                 counts = export_seed(conn)
         if load_db:

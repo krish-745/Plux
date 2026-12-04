@@ -134,12 +134,12 @@ def test_rows_attach_course_columns_and_kg_stays_anonymous(tmp_path, monkeypatch
     monkeypatch.setattr(load_pg, "frozen_ranks", lambda raw, **kwargs: {})
 
     course = {
-        "course_id": "QQX01", "course_name": "Intro", "course_type": "Core",
+        "course_id": "QQX01", "course_name": "Intro", "course_type": "HSS",
         "semester": 3, "ltpc": "3-0-0-3", "credits": 3, "topics": [],
     }
     data = load_pg.rows([course], {"nodes": [], "edges": []}, [], [], {}, {}, [])
     assert data["courses"] == [(
-        "QQX01", "Intro", "QQX01", [], 3, "Core", 3, False, None, None, "3-0-0-3", False,
+        "QQX01", "Intro", "QQX01", [], 3, "IDE", 3, False, None, None, "3-0-0-3", False,
         "not published", "odd", "<institute-host>/revised/qq", "2026-12-04", "tech-3",
     )]
     assert build.real_course_codes(load_pg.HERE) == []

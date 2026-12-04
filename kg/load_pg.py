@@ -34,6 +34,7 @@ COURSE_TYPE_MAP = {
     "Core": "Core",
     "DE": "DE",
     "IDE": "IDE",
+    "External": "External",
     "HSS": "IDE",
     "SPEC": "DE",
     "minor": "IDE",
@@ -363,8 +364,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         nodes.append((c["course_id"], "course", "internal"))
         meta = col_meta.get(c["course_id"], {})
         courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
-                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None, c.get("ltpc"),
-                          c.get("summer", False), meta.get("mode"), meta.get("semester_offered"),
+                          c["semester"], map_course_type(c["course_type"]), c["credits"], has_lab(c.get("ltpc")), None, None,
+                          c.get("ltpc"), c.get("summer", False), meta.get("mode"), meta.get("semester_offered"),
                           meta.get("source_locator"), meta.get("as_of"), meta.get("verified_by")))
     for n in graph["nodes"]:
         if n["is_leaf"]:
