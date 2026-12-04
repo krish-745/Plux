@@ -31,7 +31,7 @@ import { DONT } from '@/mvp/onboard'
 import Splash, { type SplashPhase } from './Splash'
 import { BEAM_GATHER, BEAM_IN } from './Beam'
 import Talk, { type Composer, type Msg } from './Talk'
-import Pass from './Pass'
+import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
 
 /* The theme boots on the first palette (Walnut, brown) and the dials only switch it once they mount, so the splash
@@ -40,7 +40,7 @@ theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
 import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
-import type { CardFace } from './badge'
+import type { CardFace } from '@/base/pass/badge'
 import {
   EMPTY, GOALS, NOT_SURE, TEACHABLE, TESTOUT_N, answerLine, describe, feedbackHoldMs, gapOf, goal, isRight, parseCgpa, parseName,
   parseProgramme, pastCores, planGoalOf, programme, rapidDone, rapidQueue, summary, termLabel, testoutProof,

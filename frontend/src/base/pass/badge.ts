@@ -253,7 +253,15 @@ export function front(f: CardFace) {
   return c.toDataURL('image/png')
 }
 
-export function back() {
+/** The back: the braced mark and a line. On You it's Plux's side, with a few counts of what's behind it. */
+export interface BackFace {
+  /** under the mark; default "Learn it. Prove it." */
+  line?: string
+  /** small counts printed low on the card, e.g. ["4 proven", "14 kept"] */
+  facts?: string[]
+}
+
+export function back(b: BackFace = {}) {
   const [c, x] = canvas(W, H)
   x.fillStyle = GROUND
   x.fillRect(0, 0, W, H)
@@ -265,7 +273,12 @@ export function back() {
   x.fillStyle = MUTE
   x.textAlign = 'center'
   x.font = `500 22px ${F.ui}`
-  x.fillText('Learn it. Prove it.', W / 2, H / 2 + 72)
+  x.fillText(b.line ?? 'Learn it. Prove it.', W / 2, H / 2 + 72)
+  if (b.facts?.length) {
+    x.font = `600 21px ${F.ui}`
+    x.fillStyle = 'rgba(244,241,236,0.42)'
+    x.fillText(b.facts.join('   ·   '), W / 2, H - 92)
+  }
   grain(x, W, H, 0.035)
   return c.toDataURL('image/png')
 }

@@ -1,0 +1,237 @@
+/* You v1, the back's sections. Every value from base.css, look-ascii.css and ui.css tokens; classes are yr-, custom
+   properties --yr-, so nothing here can capture another screen's variables. One elevation per surface (matte stock
+   and its shadow, no border under it); faded things dim with filter, never opacity on an object. */
+
+.yr-faint { color: var(--faint); }
+.yr-lead { margin: 0; font-size: 15px; color: var(--soft); }
+.yr-lead b { color: var(--text); font-size: 20px; font-weight: 700; margin-right: 4px; }
+.yr-big { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.yr-big b { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--text); }
+.yr-big span { color: var(--soft); font-size: 15px; }
+.yr-input { height: 34px; min-width: 0; flex: 1; padding: 0 12px; border: 0; border-radius: 12px; background: rgb(var(--paper-rgb) / 0.06); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 14px; }
+.yr-input:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.yr-prop-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.yr-elsewhere { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 13.5px; }
+.yr-elsewhere a { text-decoration: none; }
+.yr-sub > h3, .yr-group > h3, .yr-set > h3 { margin: 0 0 12px; font-size: 15px; font-weight: 650; color: var(--soft); }
+/* the rail's one live fact, as Plan's off-trail rows */
+.yr-railn { margin-left: auto; font-size: 12.5px; font-weight: 650; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yr-railn.amber { color: var(--brand-amber); }
+.yr-railn.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-amber); }
+.yr-opt.right { background: color-mix(in oklab, var(--c-pis) 26%, transparent); color: var(--text); }
+.yr-opt.wrong { filter: saturate(0.4) brightness(0.75); text-decoration: line-through; }
+.yr-opt:disabled:not(.right, .wrong) { filter: brightness(0.7); }
+
+/* ── What I think you know: a field of objects, the inspector at the right ── */
+.yr-beliefs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); gap: 48px; align-items: start; }
+.yr-field { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+.yr-spots { display: grid; grid-template-columns: repeat(auto-fill, minmax(204px, 1fr)); gap: 32px 24px; }
+.yr-spot { --cf-w: 76px; position: relative; display: flex; align-items: flex-start; gap: 14px; isolation: isolate; }
+.yr-spot .mv-cf { position: relative; flex: none; width: var(--cf-w); aspect-ratio: 64 / 86; border-radius: calc(var(--cf-w) * 0.16); container-type: inline-size; cursor: pointer; border: 0; transition: box-shadow var(--m-hover) var(--m-out), translate var(--m-pop) var(--m-out); }
+.yr-spot .mv-cf .pc-field { border-radius: calc(var(--cf-w) * 0.12); }
+@media (hover: hover) and (pointer: fine) { .yr-spot:not(.on) .mv-cf:hover { translate: 0 -3px; } }
+.yr-spot.on .mv-cf { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber), 0 18px 36px -8px rgb(0 0 0 / 0.55); }
+.yr-spot-label { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 4px 0 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.yr-spot-label b { font-size: 15px; font-weight: 650; line-height: 1.25; color: var(--text); }
+.yr-word { font-size: 13px; font-weight: 600; color: var(--soft); transition: color 150ms var(--m-out); }
+.yr-word.fresh { color: var(--brand-amber); }
+.yr-spot-sure { font-size: 12px; color: var(--faint); }
+.yr-spot.disputed .yr-spot-sure { color: var(--brand-amber); }
+
+/* the inspector: matte stock, one shadow */
+.yr-insp { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 24px; background: var(--stock); box-shadow: var(--raised); }
+.yr-insp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.yr-insp-head h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.yr-proved { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--c-pis); }
+.yr-proved .tick, .yr-day-list .tick, .yr-still .tick, .yr-claim-later .tick { width: 18px; height: 18px; background: var(--c-pis); color: var(--c-pis-ink); }
+.yr-three { display: grid; gap: 14px; margin: 0; }
+.yr-three > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.yr-three dt { font-size: 12.5px; color: var(--faint); }
+.yr-three dd { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+.yr-three dd b { font-size: 15px; font-weight: 650; }
+.yr-three dd span { font-size: 13.5px; color: var(--soft); }
+/* the re-ink: only the words a check changed, amber, drawn in once (~150 ms), then kept */
+.yr-ink { background: linear-gradient(var(--brand-amber), var(--brand-amber)) left bottom / 100% 1.5px no-repeat; color: var(--brand-amber); animation: yr-ink 150ms var(--m-out) both; }
+@keyframes yr-ink { from { background-size: 0 1.5px; color: var(--soft); } }
+@media (prefers-reduced-motion: reduce) { .yr-ink { animation: none; } }
+.yr-why { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.yr-under { text-decoration: underline 2px var(--brand-amber); text-underline-offset: 4px; }
+.yr-sources { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yr-sources li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; margin-inline: -10px; border-radius: 12px; font-size: 13.5px; color: var(--soft); cursor: default; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.yr-sources li:is(:hover, :focus-visible) { background: var(--quiet-fill); color: var(--text); outline: none; }
+.yr-sources li > svg { color: var(--faint); }
+.yr-insp-acts { min-height: 34px; }
+.yr-argue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.yr-check { display: flex; flex-direction: column; gap: 12px; }
+.yr-check-head, .yr-check-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.yr-check-q { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+.yr-check-a { display: flex; flex-wrap: wrap; gap: 8px; }
+.yr-check-foot .yr-faint { min-height: 18px; }
+
+/* the claim offer: Plan's question card */
+.yr-claim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 18px; border-radius: 18px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.yr-claim-t { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+.yr-claim-t b { font-size: 15.5px; font-weight: 650; }
+.yr-claim-acts { display: flex; gap: 8px; }
+.yr-claim-qs { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; margin: 0; padding-left: 20px; font-size: 14px; }
+.yr-claim-qs li { display: flex; flex-direction: column; gap: 8px; }
+.yr-claim-a { display: flex; flex-wrap: wrap; gap: 6px; }
+.yr-claim-later { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0; font-size: 14px; }
+.yr-reads { display: flex; flex-wrap: wrap; gap: 10px; }
+.yr-read { cursor: default; }
+.yr-read b { font-weight: 700; color: var(--text); }
+.yr-wait b { color: var(--faint); }
+
+/* ── Your proof: the strip of days, the day it opens, the marks ── */
+.yr-proof { display: flex; flex-direction: column; gap: 28px; }
+.yr-proof-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.yr-proof-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.yr-strip { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px 10px; }
+.yr-strip-months { grid-column: 2; display: grid; grid-template-columns: repeat(var(--yr-weeks), minmax(0, 1fr)); gap: 6px; font-size: 12px; color: var(--faint); }
+.yr-strip-days { display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 11.5px; color: var(--faint); align-items: center; }
+.yr-strip-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(var(--yr-weeks), minmax(0, 1fr)); gap: 6px; }
+.yr-cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px; background: rgb(var(--paper-rgb) / 0.05); cursor: pointer; transition: filter var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out), scale var(--m-pop) var(--m-out); }
+.yr-cell.pad { background: none; cursor: default; }
+.yr-cell.l1 { background: color-mix(in oklab, var(--c-pis) 30%, var(--ground)); }
+.yr-cell.l2 { background: color-mix(in oklab, var(--c-pis) 52%, var(--ground)); }
+.yr-cell.l3 { background: color-mix(in oklab, var(--c-pis) 76%, var(--ground)); }
+.yr-cell.l4 { background: var(--c-pis); }
+/* a day off reads as a quiet outline, never as a miss */
+.yr-cell.rest { background: none; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.08); }
+.yr-cell.off { filter: saturate(0) brightness(0.55); }
+.yr-cell.on { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber); }
+@media (hover: hover) and (pointer: fine) { .yr-cell:not(.pad):hover { scale: 1.08; } }
+.yr-cell:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.yr-day { display: flex; flex-direction: column; gap: 14px; min-height: 280px; padding: 22px; border-radius: 22px; background: var(--stock); box-shadow: var(--raised); }
+.yr-day header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.yr-day h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.yr-day p { margin: 0; font-size: 14px; }
+.yr-day-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.yr-day-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 10px; font-size: 14px; }
+.yr-day-list li .yr-faint { grid-column: 2; font-size: 13px; }
+.yr-day-marks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto !important; color: var(--brand-amber); font-size: 13px; font-weight: 600; }
+.yr-day-marks span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* marks: Plux icons, never stamps; each opens its day */
+.yr-marks, .yr-book { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.yr-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border: 0; border-radius: 18px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.yr-mark b { font-size: 14px; font-weight: 650; }
+.yr-mark .num, .yr-mark .yr-faint { font-size: 12.5px; color: var(--faint); }
+.yr-mark-ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 6px; border-radius: 50%; background: color-mix(in oklab, var(--brand-amber) 16%, var(--ground)); color: var(--brand-amber); }
+.yr-mark.none { cursor: default; filter: saturate(0) brightness(0.7); }
+.yr-mark.on .yr-mark-ic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber); }
+@media (hover: hover) and (pointer: fine) { .yr-mark:not(.none):hover { background: var(--quiet-fill); } }
+
+/* ── What I keep ── */
+.yr-keeps { display: flex; flex-direction: column; gap: 14px; }
+.yr-keeps-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.yr-ctl { display: inline-flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--soft); }
+.yr-keeps-bar-end { display: flex; gap: 8px; margin-left: auto; }
+.yr-receipt { min-height: 20px; margin: 0; font-size: 13.5px; color: var(--c-pis); }
+.yr-keeps-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.yr-groups { columns: 2 300px; column-gap: 40px; }
+.yr-group { break-inside: avoid; margin-bottom: 28px; }
+.yr-group ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yr-fact { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 12px; margin-inline: -12px; border-radius: 14px; transition: background-color var(--m-hover) var(--m-out); }
+.yr-fact-t { grid-column: 1; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--text); text-wrap: pretty; }
+.yr-fact-t svg { vertical-align: -2px; color: var(--faint); }
+.yr-fact-from { grid-column: 1; display: flex; gap: 8px; margin: 2px 0 0; font-size: 12.5px; color: var(--faint); }
+/* Edit and Forget keep their slot; they come up with the row */
+.yr-fact-acts { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 4px; opacity: 0; transition: opacity var(--m-hover) var(--m-out); }
+.yr-fact:is(:hover, :focus-within) { background: var(--quiet-fill); }
+.yr-fact:is(:hover, :focus-within) .yr-fact-acts { opacity: 1; }
+.yr-fact-edit { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+.yr-empty { margin: 0; font-size: 14.5px; color: var(--soft); }
+.yr-keeps-side { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 16px; }
+.yr-proposed { display: flex; flex-direction: column; gap: 12px; }
+.yr-prop, .yr-still { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 18px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand-amber) 38%, transparent); }
+.yr-prop .yr-fact-from { margin: 0; }
+.yr-still { box-shadow: inset 0 0 0 1px var(--line); }
+.yr-still p { margin: 0; font-size: 14.5px; }
+.yr-still.done { flex-direction: row; align-items: center; padding: 12px 16px; margin: 0; font-size: 14px; }
+.yr-offrec { display: flex; gap: 10px; margin: 0; font-size: 13px; color: var(--soft); line-height: 1.45; }
+.yr-offrec svg { flex: none; margin-top: 2px; color: var(--faint); }
+.yr-forget-all { display: flex; flex-direction: column; gap: 14px; }
+
+/* ── Your record ── */
+.yr-record { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.yr-record-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.yr-terms { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.yr-term { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 0; border-radius: 16px; background: rgb(var(--paper-rgb) / 0.04); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.yr-term b { font-size: 14px; font-weight: 650; }
+.yr-term .num { font-size: 13px; }
+.yr-term.on { background: var(--paper); color: var(--paper-ink, var(--ground)); }
+.yr-term.on .yr-faint { color: inherit; filter: opacity(0.6); }
+.yr-term.ahead { filter: brightness(0.6); cursor: default; }
+@media (hover: hover) and (pointer: fine) { .yr-term:not(.on, :disabled):hover { background: var(--quiet-fill); } }
+.yr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.yr-table th { padding: 0 0 10px; font-size: 12.5px; font-weight: 500; color: var(--faint); text-align: left; }
+.yr-table td { padding: 10px 0; vertical-align: middle; }
+.yr-table tbody tr + tr td { box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.05); }
+.yr-table td b { font-weight: 650; margin-right: 6px; }
+.yr-r { text-align: right !important; }
+.yr-flag { margin-left: 10px; font-size: 12px; }
+.yr-grade { min-width: 54px; font-variant-numeric: tabular-nums; }
+.yr-grade.empty { color: var(--faint); }
+.yr-gradepop { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+.yr-gradegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.yr-revs { margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--soft); }
+.yr-replan { display: flex; align-items: center; gap: 12px; min-height: 34px; margin: 0; font-size: 14px; }
+.yr-import { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; }
+.yr-import p { margin: 0; }
+.yr-import.idle { flex-direction: row; gap: 8px; padding: 0; background: none; box-shadow: none; }
+.yr-import-rows { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.yr-import-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
+.yr-import-rows li > .yr-faint { grid-column: 1; font-size: 13px; }
+.yr-import-g { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 4px; }
+.yr-runway { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 22px; padding: 24px; border-radius: 24px; background: var(--stock); box-shadow: var(--raised); }
+.yr-run-block { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.yr-run-block p { margin: 0; font-size: 13.5px; }
+.yr-credits { cursor: default; }
+.yr-cgpa { display: flex; align-items: baseline; gap: 10px; }
+.yr-cgpa b { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.yr-cgpa span { color: var(--soft); font-size: 14px; }
+.yr-proj { color: var(--soft); line-height: 1.5; }
+.yr-proj b { color: var(--text); }
+.yr-proj-tag { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 650; color: var(--c-lav); background: color-mix(in oklab, var(--c-lav) 16%, transparent); }
+.yr-ask { display: flex; flex-direction: column; gap: 10px; }
+.yr-ask p { line-height: 1.45; }
+.yr-rules { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.yr-rules li { display: flex; flex-direction: column; gap: 2px; }
+.yr-rules .yr-faint { font-size: 12.5px; }
+
+/* ── Marks and chalk ── */
+.yr-rewards { display: flex; flex-direction: column; gap: 40px; }
+.yr-rewards-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.yr-week, .yr-chalk { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.yr-week p, .yr-chalk p { margin: 0; font-size: 13.5px; }
+.yr-wallet { display: flex; flex-direction: column; gap: 6px; }
+.yr-stick-row { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.yr-stick-row > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.yr-stick { width: 72px; height: 16px; border-radius: 5px 8px 8px 5px; background: var(--yr-chalk); box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.16), 0 6px 14px -6px rgb(0 0 0 / 0.6); }
+.yr-shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px 32px; }
+.yr-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 12px 0; }
+.yr-item-ic { grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgb(var(--paper-rgb) / 0.06); color: var(--soft); }
+.yr-item > b { font-size: 14.5px; font-weight: 600; }
+.yr-item-limit { grid-column: 2; font-size: 12.5px; }
+.yr-price { grid-column: 3; grid-row: 1; }
+.yr-item-why { grid-column: 3; grid-row: 2; font-size: 12px; text-align: right; min-height: 16px; }
+.yr-item.blocked .yr-item-ic { filter: saturate(0) brightness(0.7); }
+.yr-shop-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; }
+
+/* ── Settings ── */
+.yr-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; align-items: start; }
+.yr-set { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 14px; }
+.yr-set > p { margin: 0; line-height: 1.45; }
+.yr-set-row { display: flex; align-items: center; gap: 16px; }
+.yr-set-row > span { min-width: 70px; color: var(--soft); font-size: 13.5px; }
+.yr-sample { margin: 0; padding: 12px 16px; border-radius: 16px; background: rgb(var(--paper-rgb) / 0.04); font-size: 14.5px; font-style: normal; color: var(--text); }
+.yr-habit-line { min-height: 20px; }
+.yr-contacts { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.yr-contacts li { display: flex; flex-direction: column; gap: 1px; }
+.yr-contacts .yr-faint { font-size: 12.5px; }
+.yr-howtos { display: flex; flex-wrap: wrap; gap: 8px; }
+.yr-howpop { display: flex; flex-direction: column; gap: 8px; max-width: 320px; padding: 14px 16px; font-size: 13.5px; }
+.yr-howpop ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.yr-howpop p { margin: 0; }
+.yr-set-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; }
