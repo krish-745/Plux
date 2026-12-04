@@ -1,0 +1,671 @@
+{
+ "note": "UI writes that would never be saved (no backend write route), and writes that partly persist (route exists, fields dropped).",
+ "writes_with_no_route": [
+  {
+   "screen": "welcome",
+   "ui_element": "Separate transcript-consent tick",
+   "file:line": "frontend/src/riffs/onboarding/v4/copy.ts:15",
+   "intended_route": "PROPOSED PATCH /api/onboarding/{draft_id} step=transcript_consent",
+   "verdict": "shape-gap",
+   "reason": "status.json says transcript consent must be separate; the draft schema has no such field."
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Grades: PDF/photo transcript upload (file input)",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:134",
+   "intended_route": "BRANCH wbs/5.48-t205 upload route (not on base)",
+   "verdict": "missing-route",
+   "reason": "UI keeps only the file name; no upload/parse route in openapi."
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Transcript review: editable rows (term, course, grade) + Confirm",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:144",
+   "intended_route": "BRANCH wbs/5.17-t198 record routes (not on base)",
+   "verdict": "missing-route",
+   "reason": "Backend has no student record route; closest is POST /profile {grades, cgpa}."
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Term-by-term academic record (credits, grade, result, backlog)",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:423",
+   "intended_route": "BRANCH GET/POST/PATCH /api/students/{sid}/record (T198, not on base)",
+   "verdict": "missing-route",
+   "reason": "No backend route: BRANCH GET/POST/PATCH /api/students/{sid}/record (T198, not on base)"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Nothing-to-claim micro-lesson route",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:360",
+   "intended_route": "PROPOSED Board micro-lesson + check (T192)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED Board micro-lesson + check (T192)"
+  },
+  {
+   "screen": "unsure",
+   "ui_element": "Not-sure talk (enjoy/tried/afraid) -> 2-3 trial journeys",
+   "file:line": "frontend/src/mvp/Unsure.tsx:39",
+   "intended_route": "PROPOSED trial-journey route (YAP-01/05)",
+   "verdict": "missing-route",
+   "reason": "Only lead='not_sure' is stored; the talk and trials have no route (no-route-yet: Modality/voice, none for trials)."
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "This term's courses + timetable slots, clash fixing",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:388",
+   "intended_route": "PROPOSED seed timeslot table route",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED seed timeslot table route"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "First Board lesson / Today warm-up recall after onboarding",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:482",
+   "intended_route": "PROPOSED first-lesson route (LOOP-28/29)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED first-lesson route (LOOP-28/29)"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Book the next session (ICS download)",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:74",
+   "intended_route": "NONE (client-built .ics)",
+   "verdict": "ok",
+   "reason": "Local file, no backend needed."
+  },
+  {
+   "screen": "today",
+   "ui_element": "Set exam date by hand when not published (date input)",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:163",
+   "intended_route": "PROPOSED PUT exam date (no route; levers kinds: study_time, credits, minor, offering, skill_score, goal)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED PUT exam date (no route; levers kinds: study_time, credits, minor, offering, skill_score, goal)"
+  },
+  {
+   "screen": "today-deck",
+   "ui_element": "Save a deck mistake to Notebook",
+   "file:line": "frontend/src/mvp/Today.tsx:397",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST /api/students/{sid}/notebook/blocks"
+  },
+  {
+   "screen": "today-todos",
+   "ui_element": "Add own to-do (text)",
+   "file:line": "frontend/src/riffs/today/v2/state.ts:78",
+   "intended_route": "PROPOSED create personal to-do route",
+   "verdict": "missing-route",
+   "reason": "No create-nudge route; own tasks would vanish on reload."
+  },
+  {
+   "screen": "today-packs",
+   "ui_element": "Open a pack (tap/hold)",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:223",
+   "intended_route": "PROPOSED POST open-pack",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST open-pack"
+  },
+  {
+   "screen": "today",
+   "ui_element": "Comeback: 'what got in the way?' (GOT_IN_WAY chips) -> smaller Today",
+   "file:line": "frontend/src/riffs/today/v2/data.ts:94",
+   "intended_route": "PROPOSED comeback reason route (or PLUX turn)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED comeback reason route (or PLUX turn)"
+  },
+  {
+   "screen": "open-card-pack",
+   "ui_element": "Open card pack / celebrate a proven card",
+   "file:line": "frontend/src/mvp/holo/Pack.tsx:27",
+   "intended_route": "NONE (frontend moment over proof event)",
+   "verdict": "ok",
+   "reason": "Animation over proven state; no write."
+  },
+  {
+   "screen": "map",
+   "ui_element": "Move a clashing session to Sun 11 am (Week 'Move to')",
+   "file:line": "frontend/src/riffs/plan/v1/Week.tsx:78",
+   "intended_route": "PROPOSED session reschedule (nearest: POST /api/engine2/{sid}/levers/{kind}, no matching kind)",
+   "verdict": "missing-route",
+   "reason": "No session reschedule route."
+  },
+  {
+   "screen": "map",
+   "ui_element": "Probe sprint: predict then answer 3 checks for a new goal",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:275",
+   "intended_route": "PROPOSED probe-sprint route",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED probe-sprint route"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Add a skipped skill back onto the plan",
+   "file:line": "frontend/src/riffs/plan/v1/Degree.tsx:199",
+   "intended_route": "PROPOSED add-back (nearest: POST /api/engine2/{sid}/levers/{kind}, no matching kind)",
+   "verdict": "missing-route",
+   "reason": "Also Plan 'Put it back' on Today.tsx. Undo has no counterpart either."
+  },
+  {
+   "screen": "you",
+   "ui_element": "'That's wrong' dispute of a belief (text, objection)",
+   "file:line": "frontend/src/mvp/YouMore.tsx:234",
+   "intended_route": "PROPOSED objection/dispute route",
+   "verdict": "missing-route",
+   "reason": "Closest: POST /api/admin/edit/score (admin) or levers skill_score; nothing student-side."
+  },
+  {
+   "screen": "you",
+   "ui_element": "Correct / dismiss an observation",
+   "file:line": "frontend/src/mvp/YouMore.tsx:45",
+   "intended_route": "PROPOSED observation feedback route",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED observation feedback route"
+  },
+  {
+   "screen": "you",
+   "ui_element": "Pick-ups On/Fewer/Off (how often Plux asks)",
+   "file:line": "frontend/src/mvp/you.ts:100",
+   "intended_route": "NONE (3-state; memory/pause is boolean)",
+   "verdict": "missing-route",
+   "reason": "PickUps has 3 states; the only backend toggle is {on:bool}."
+  },
+  {
+   "screen": "you",
+   "ui_element": "Edit record rows (course, credits, grade, result, backlog)",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:563",
+   "intended_route": "BRANCH wbs/5.17-t198 POST/PATCH record",
+   "verdict": "missing-route",
+   "reason": "No backend route: BRANCH wbs/5.17-t198 POST/PATCH record"
+  },
+  {
+   "screen": "you",
+   "ui_element": "Lighter week support, expiry, minimal support note",
+   "file:line": "frontend/src/base/YouScreen.tsx:31",
+   "intended_route": "NONE (T202, no route)",
+   "verdict": "missing-route",
+   "reason": "No backend route: NONE (T202, no route)"
+  },
+  {
+   "screen": "rewards",
+   "ui_element": "Buy shop item (hint, second look, pack, freeze, character, theme)",
+   "file:line": "frontend/src/mvp/Rewards.tsx:74",
+   "intended_route": "PROPOSED POST shop/buy; hint cost via POST /api/items/{item_id}/hint",
+   "verdict": "missing-route",
+   "reason": "Points exist in today.progress but there is no spend route."
+  },
+  {
+   "screen": "board",
+   "ui_element": "Save a board line / side-question answer to Notebook",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1235",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "verdict": "missing-route",
+   "reason": "Side-answer save has ASIDE route but that is thread-only."
+  },
+  {
+   "screen": "board",
+   "ui_element": "Save scene to Notebook at lesson end",
+   "file:line": "frontend/src/base/LearnBoard.tsx:2071",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST /api/students/{sid}/notebook/blocks"
+  },
+  {
+   "screen": "board",
+   "ui_element": "Plux gets quieter / Catch it correction",
+   "file:line": "frontend/src/base/LearnBoard.tsx:46",
+   "intended_route": "NONE (no route)",
+   "verdict": "missing-route",
+   "reason": "No backend route: NONE (no route)"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Add a typed line (quick capture form: 'Add your own line')",
+   "file:line": "frontend/src/riffs/notebook/v1/Notebook.tsx:271",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks (T167 branch POST /notebook)",
+   "verdict": "missing-route",
+   "reason": "Saved only to localStorage key riff-notebook-v1; lost on a new device and never visible to Plux. This is the headline 'would not persist' case."
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Remove a block (Undo toast / uncapture)",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:80",
+   "intended_route": "PROPOSED DELETE /api/students/{sid}/notebook/blocks/{id}",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED DELETE /api/students/{sid}/notebook/blocks/{id}"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Receive saved item from Board/deck/mock/btw (receive)",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:85",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks (idempotent on src)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST /api/students/{sid}/notebook/blocks (idempotent on src)"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Revert an accepted proposal (Undo)",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:114",
+   "intended_route": "PROPOSED notebook version restore",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED notebook version restore"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Restore an earlier version",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:124",
+   "intended_route": "PROPOSED POST notebook version restore",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST notebook version restore"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Make me notes: draft cited lines, Accept / Decline",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:138",
+   "intended_route": "BRANCH POST /api/students/{sid}/notebook/make-notes (T221, branch 6.17)",
+   "verdict": "missing-route",
+   "reason": "No backend route: BRANCH POST /api/students/{sid}/notebook/make-notes (T221, branch 6.17)"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Make a mix notebook of 2+ courses/goals",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:160",
+   "intended_route": "PROPOSED notebook membership route",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED notebook membership route"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Student note uploads (consent, photo review)",
+   "file:line": "frontend/src/mvp/NotebookMore.tsx:19",
+   "intended_route": "BRANCH wbs/5.38-t175 (gated experiment)",
+   "verdict": "missing-route",
+   "reason": "No backend route: BRANCH wbs/5.38-t175 (gated experiment)"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Share practice (opt-in submission)",
+   "file:line": "frontend/src/mvp/NotebookMore.tsx:19",
+   "intended_route": "NONE (contract unverified)",
+   "verdict": "missing-route",
+   "reason": "No backend route: NONE (contract unverified)"
+  },
+  {
+   "screen": "arena",
+   "ui_element": "Save mock mistake to Notebook",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:342",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST /api/students/{sid}/notebook/blocks"
+  },
+  {
+   "screen": "arena",
+   "ui_element": "Hold-to-talk voice answer",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:536",
+   "intended_route": "PROPOSED POST /api/plux/voice/stt",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED POST /api/plux/voice/stt"
+  },
+  {
+   "screen": "arena-studio-room",
+   "ui_element": "Studio game M21: 80-in-8 sprint, ghost, result line",
+   "file:line": "frontend/src/mvp/StudioRooms.tsx:213",
+   "intended_route": "PROPOSED arena studio attempt route",
+   "verdict": "missing-route",
+   "reason": "addResult()/collect() mutate local proxy only."
+  },
+  {
+   "screen": "arena-studio-room",
+   "ui_element": "Studio sheet M16 (numbers + 'where it comes from' text), canvas M12, pad M7 (textarea answer)",
+   "file:line": "frontend/src/mvp/StudioRooms.tsx:465",
+   "intended_route": "PROPOSED studio submit + grading route (Phase L.4)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED studio submit + grading route (Phase L.4)"
+  },
+  {
+   "screen": "arena-studio-room",
+   "ui_element": "Redo / save report card",
+   "file:line": "frontend/src/mvp/StudioRooms.tsx:119",
+   "intended_route": "PROPOSED arena result save",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED arena result save"
+  },
+  {
+   "screen": "dock",
+   "ui_element": "Undo a capture ('filed under X')",
+   "file:line": "frontend/src/mvp/DockReply.tsx:223",
+   "intended_route": "PROPOSED DELETE notebook block",
+   "verdict": "missing-route",
+   "reason": "Capture itself (dock.ts captureText -> notebook) has no write route."
+  },
+  {
+   "screen": "admin",
+   "ui_element": "Review queue: 'Add as a case' / 'Not a failure'",
+   "file:line": "frontend/src/mvp/AdminParts.tsx:492",
+   "intended_route": "PROPOSED verdict write-back (T208)",
+   "verdict": "missing-route",
+   "reason": "No backend route: PROPOSED verdict write-back (T208)"
+  },
+  {
+   "screen": "admin",
+   "ui_element": "Human review queues, reviewer sign-off, held keys, figure-crop review",
+   "file:line": "frontend/src/mvp/AdminParts.tsx:43",
+   "intended_route": "BRANCH T196/T208/T230/T231 (not on base)",
+   "verdict": "missing-route",
+   "reason": "No backend route: BRANCH T196/T208/T230/T231 (not on base)"
+  }
+ ],
+ "writes_with_route_but_dropped_fields": [
+  {
+   "screen": "welcome",
+   "ui_element": "Programme + year/term pickers (Background card)",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:90",
+   "intended_route": "PATCH /api/onboarding/{draft_id}",
+   "ui_fields_not_in_schema": "programme ids cse/aids/me/econ/other are UI slugs; backend wants the programme NAME string and rejects 'goal_only' programmes other than M.Tech",
+   "reason": "Route exists but the write cannot carry: programme ids cse/aids/me/econ/other are UI slugs; backend wants the programme NAME string and rejects 'goal_only' programmes other than M.Tech"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Grades: type CGPA or leave unknown (never zero)",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:416",
+   "intended_route": "PATCH /api/onboarding/{draft_id}",
+   "ui_fields_not_in_schema": "cgpa='unknown' sentinel (backend: float 0..10 or null)",
+   "reason": "Route exists but the write cannot carry: cgpa='unknown' sentinel (backend: float 0..10 or null)"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Teach-a-junior opener: pick a strength or 'Nothing yet'",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:165",
+   "intended_route": "PATCH /api/onboarding/{draft_id}",
+   "ui_fields_not_in_schema": "teach topic (free subject) and 'nothing yet'; Claims.levels only accepts a_little|comfortable per offered subject code",
+   "reason": "Route exists but the write cannot carry: teach topic (free subject) and 'nothing yet'; Claims.levels only accepts a_little|comfortable per offered subject code"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Test-out on the claimed topic: 3 questions, proof new/practising/proven",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:342",
+   "intended_route": "POST /api/onboarding/{draft_id}/check/next + POST /api/onboarding/{draft_id}/check/answer",
+   "ui_fields_not_in_schema": "proof level result (backend returns per-subject summary strong/mixed/needs_work, not new/practising/proven); 'sure' flag",
+   "reason": "Route exists but the write cannot carry: proof level result (backend returns per-subject summary strong/mixed/needs_work, not new/practising/proven); 'sure' flag"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Typed answer -> readback chips (Confirm / Change)",
+   "file:line": "frontend/src/riffs/onboarding/v4/Talk.tsx:129",
+   "intended_route": "POST /api/onboarding/{draft_id}/guide",
+   "ui_fields_not_in_schema": "guide only for 3 of 8 steps",
+   "reason": "Route exists but the write cannot carry: guide only for 3 of 8 steps"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Goal rapid-fire 3-8 questions, don't-know, no score",
+   "file:line": "frontend/src/riffs/onboarding/v4/Diagnostic.tsx:54",
+   "intended_route": "POST /api/onboarding/{draft_id}/check/next + POST /api/onboarding/{draft_id}/check/answer",
+   "ui_fields_not_in_schema": "sure/'guess' toggle (Answer.sure) not in CheckAnswer {item_id,response,dont_know,seconds}",
+   "reason": "Route exists but the write cannot carry: sure/'guess' toggle (Answer.sure) not in CheckAnswer {item_id,response,dont_know,seconds}"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Time: weekly hours, session length, learn-by chips",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:311",
+   "intended_route": "PATCH /api/onboarding/{draft_id}",
+   "ui_fields_not_in_schema": "tone, resources, modality, language (status.json 'needs') not in Time{hours_per_week, session_minutes, learn_by<=3}",
+   "reason": "Route exists but the write cannot carry: tone, resources, modality, language (status.json 'needs') not in Time{hours_per_week, session_minutes, learn_by<=3}"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "Voice pick with live preview (onHear)",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:333",
+   "intended_route": "PATCH /api/onboarding/{draft_id} + GET /api/onboarding/{draft_id}/say",
+   "ui_fields_not_in_schema": "Voice enum is 'one of the two'; UI VOICES list is longer",
+   "reason": "Route exists but the write cannot carry: Voice enum is 'one of the two'; UI VOICES list is longer"
+  },
+  {
+   "screen": "welcome",
+   "ui_element": "About-you optional line for the pass",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:468",
+   "intended_route": "POST /api/students/{sid}/memory",
+   "ui_fields_not_in_schema": "about (no draft step; only possible after finish as a memory write needing sid)",
+   "reason": "Route exists but the write cannot carry: about (no draft step; only possible after finish as a memory write needing sid)"
+  },
+  {
+   "screen": "unsure",
+   "ui_element": "When-then moment + 2-7 proof-day target + habit opt-in",
+   "file:line": "frontend/src/mvp/Unsure.tsx:104",
+   "intended_route": "POST /api/students/{sid}/habits/opt-in",
+   "ui_fields_not_in_schema": "moment, proof-day target 2-7 (opt-in carries only {on})",
+   "reason": "Route exists but the write cannot carry: moment, proof-day target 2-7 (opt-in carries only {on})"
+  },
+  {
+   "screen": "today-deck",
+   "ui_element": "Answer a deck card (right/wrong/unsure) and swipe judgments (done/later)",
+   "file:line": "frontend/src/riffs/today/v2/state.ts:71",
+   "intended_route": "POST /api/students/{sid}/blocks/{topic}/answers",
+   "ui_fields_not_in_schema": "unsure/'later' judgments, confidence (answers accept confidence)",
+   "reason": "Route exists but the write cannot carry: unsure/'later' judgments, confidence (answers accept confidence)"
+  },
+  {
+   "screen": "today-deck",
+   "ui_element": "Teach-it-back text box (textarea, Skip)",
+   "file:line": "frontend/src/mvp/Today.tsx:313",
+   "intended_route": "POST /api/plux/turn",
+   "ui_fields_not_in_schema": "teach-back answer graded with feedback; no dedicated route",
+   "reason": "Route exists but the write cannot carry: teach-back answer graded with feedback; no dedicated route"
+  },
+  {
+   "screen": "today-todos",
+   "ui_element": "Accept / Skip a to-do with a reason (SKIP_WHY chips)",
+   "file:line": "frontend/src/mvp/Today.tsx:452",
+   "intended_route": "POST /api/students/{sid}/nudges/{nid}/{status}",
+   "ui_fields_not_in_schema": "skip reason",
+   "reason": "Route exists but the write cannot carry: skip reason"
+  },
+  {
+   "screen": "today-coming",
+   "ui_element": "Outside step: tick done, record what you learned (input), 2-min check",
+   "file:line": "frontend/src/mvp/OutsideStep.tsx:57",
+   "intended_route": "POST /api/students/{sid}/outside/{skill} + POST /api/students/{sid}/outside/{skill}/check + POST /api/students/{sid}/outside/{skill}/check/answer",
+   "ui_fields_not_in_schema": "free-text 'what did you learn' (kept as memory)",
+   "reason": "Route exists but the write cannot carry: free-text 'what did you learn' (kept as memory)"
+  },
+  {
+   "screen": "today-changes",
+   "ui_element": "Approve / Not this (reason) / Undo / Keep on a change",
+   "file:line": "frontend/src/mvp/ChangeCards.tsx:84",
+   "intended_route": "POST /api/students/{sid}/proposals/{pid}/approve + POST /api/students/{sid}/proposals/{pid}/decline + POST /api/students/{sid}/plan-log/{version}/put-back",
+   "ui_fields_not_in_schema": "'Keep' (acknowledge an applied change) has no route; CHGFB gives verdict+reason",
+   "reason": "Route exists but the write cannot carry: 'Keep' (acknowledge an applied change) has no route; CHGFB gives verdict+reason"
+  },
+  {
+   "screen": "changes-tray",
+   "ui_element": "Accept / Decline / Undo / Redo",
+   "file:line": "frontend/src/mvp/ChangesTray.tsx:61",
+   "intended_route": "POST /api/students/{sid}/proposals/{pid}/approve + POST /api/students/{sid}/proposals/{pid}/decline + POST /api/students/{sid}/plan-log/{version}/put-back",
+   "ui_fields_not_in_schema": "Redo of an undo (no route)",
+   "reason": "Route exists but the write cannot carry: Redo of an undo (no route)"
+  },
+  {
+   "screen": "today-week",
+   "ui_element": "'Anything outside?' text + habit opt-in",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:327",
+   "intended_route": "POST /api/students/{sid}/habits/opt-in + POST /api/students/{sid}/outside/{skill}",
+   "ui_fields_not_in_schema": "free-text outside activity (no route for unnamed activity; outside/{skill} needs a skill id)",
+   "reason": "Route exists but the write cannot carry: free-text outside activity (no route for unnamed activity; outside/{skill} needs a skill id)"
+  },
+  {
+   "screen": "today",
+   "ui_element": "'Slammed this week' weather: drop to 5 min, names what slips, Undo",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:10",
+   "intended_route": "POST /api/engine2/{sid}/levers/{kind} (study_time)",
+   "ui_fields_not_in_schema": "slips list, undo",
+   "reason": "Route exists but the write cannot carry: slips list, undo"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Pick a department elective (radiogroup)",
+   "file:line": "frontend/src/riffs/plan/v1/Semester.tsx:137",
+   "intended_route": "POST /api/engine2/{sid}/levers/{kind}",
+   "ui_fields_not_in_schema": "elective choice (lever 'offering' takes course+value; credits/minor return 503)",
+   "reason": "Route exists but the write cannot carry: elective choice (lever 'offering' takes course+value; credits/minor return 503)"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Enter/Change CGPA, credits done, target CPI (inputs)",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:553",
+   "intended_route": "POST /api/students/{sid}/profile",
+   "ui_fields_not_in_schema": "credits done, target CPI (profile takes grades, credit_headroom, not_together, cgpa, hours_per_week)",
+   "reason": "Route exists but the write cannot carry: credits done, target CPI (profile takes grades, credit_headroom, not_together, cgpa, hours_per_week)"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Letter to future me at the cup (textarea, Save)",
+   "file:line": "frontend/src/riffs/plan/v1/Degree.tsx:168",
+   "intended_route": "POST /api/students/{sid}/memory",
+   "ui_fields_not_in_schema": "letter/note-to-self as goal-start line (R-207); no dedicated field",
+   "reason": "Route exists but the write cannot carry: letter/note-to-self as goal-start line (R-207); no dedicated field"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Set lead goal / add goal / pause goal (Goals sheet)",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:213",
+   "intended_route": "POST /api/students/{sid}/goal",
+   "ui_fields_not_in_schema": "lead vs exploring vs paused roles, multiple goals (POST /goal takes one goal_id)",
+   "reason": "Route exists but the write cannot carry: lead vs exploring vs paused roles, multiple goals (POST /goal takes one goal_id)"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Goal switch rehearsal: preview carry-over, time cost; Yes make it lead",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:210",
+   "intended_route": "POST /api/plux/turn + POST /api/students/{sid}/goal",
+   "ui_fields_not_in_schema": "rehearse_switch result (adds, drops, courses, hours)",
+   "reason": "Route exists but the write cannot carry: rehearse_switch result (adds, drops, courses, hours)"
+  },
+  {
+   "screen": "map",
+   "ui_element": "Fork screen: commit / lead+side / explore / stash (CHOICES)",
+   "file:line": "frontend/src/mvp/ForkScreen.tsx:197",
+   "intended_route": "POST /api/students/{sid}/options/choose",
+   "ui_fields_not_in_schema": "choice ids commit/lead/explore/stash (backend choice string is free-form; value set unknown)",
+   "reason": "Route exists but the write cannot carry: choice ids commit/lead/explore/stash (backend choice string is free-form; value set unknown)"
+  },
+  {
+   "screen": "you",
+   "ui_element": "'60 seconds to prove it?' on a claimed card",
+   "file:line": "frontend/src/mvp/YouMore.tsx:231",
+   "intended_route": "POST /api/students/{sid}/outside/{skill}/check + POST /api/students/{sid}/outside/{skill}/check/answer",
+   "ui_fields_not_in_schema": "skill claim check (outside/{skill}/check is for outside steps)",
+   "reason": "Route exists but the write cannot carry: skill claim check (outside/{skill}/check is for outside steps)"
+  },
+  {
+   "screen": "you",
+   "ui_element": "Choose model / effort / language",
+   "file:line": "frontend/src/mvp/YouMore.tsx:402",
+   "intended_route": "POST /api/students/{sid}/speech",
+   "ui_fields_not_in_schema": "model and effort selection (no write route; /speech takes speech_lang only)",
+   "reason": "Route exists but the write cannot carry: model and effort selection (no write route; /speech takes speech_lang only)"
+  },
+  {
+   "screen": "voice-pick",
+   "ui_element": "Pick a voice",
+   "file:line": "frontend/src/mvp/VoicePick.tsx:15",
+   "intended_route": "POST /api/students/{sid}/speech",
+   "ui_fields_not_in_schema": "voice id (speech takes voice_mode, speech_on, speech_lang, speech_light, voice_patience)",
+   "reason": "Route exists but the write cannot carry: voice id (speech takes voice_mode, speech_on, speech_lang, speech_light, voice_patience)"
+  },
+  {
+   "screen": "board",
+   "ui_element": "Answer a lesson/check question",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1644",
+   "intended_route": "POST /api/students/{sid}/blocks/{topic}/answers",
+   "ui_fields_not_in_schema": "hint rung used, draft text answer",
+   "reason": "Route exists but the write cannot carry: hint rung used, draft text answer"
+  },
+  {
+   "screen": "board",
+   "ui_element": "Typed / spoken / photo question to Plux on the board (/btw, Send, Talk, Photo)",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1921",
+   "intended_route": "POST /api/professor/turn/stream + POST /api/plux/turn",
+   "ui_fields_not_in_schema": "photo of working (no upload route), page context",
+   "reason": "Route exists but the write cannot carry: photo of working (no upload route), page context"
+  },
+  {
+   "screen": "board",
+   "ui_element": "Mute / speaking speed / voice",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1251",
+   "intended_route": "POST /api/students/{sid}/speech",
+   "ui_fields_not_in_schema": "speed (no field in speech settings)",
+   "reason": "Route exists but the write cannot carry: speed (no field in speech settings)"
+  },
+  {
+   "screen": "notebook",
+   "ui_element": "Accept / Edit-then-accept / Decline a proposal",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:104",
+   "intended_route": "POST /api/students/{sid}/proposals/{pid}/approve + POST /api/students/{sid}/proposals/{pid}/decline",
+   "ui_fields_not_in_schema": "edited text on accept (approve has no body)",
+   "reason": "Route exists but the write cannot carry: edited text on accept (approve has no body)"
+  },
+  {
+   "screen": "arena",
+   "ui_element": "Answer mock questions, flag, submit",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:266",
+   "intended_route": "POST /api/students/{sid}/mock/answers + PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position} + POST /api/students/{sid}/mock/gate/{form_id}/submit",
+   "ui_fields_not_in_schema": "flagged[] (no field)",
+   "reason": "Route exists but the write cannot carry: flagged[] (no field)"
+  },
+  {
+   "screen": "arena",
+   "ui_element": "Propose a sprint from mock result (proposeSprint)",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:319",
+   "intended_route": "GET /api/students/{sid}/proposals",
+   "ui_fields_not_in_schema": "client-created proposal (proposals are server-created; no create route)",
+   "reason": "Route exists but the write cannot carry: client-created proposal (proposals are server-created; no create route)"
+  },
+  {
+   "screen": "arena",
+   "ui_element": "Interview / role-play / viva room: talk or type turns, cap 12 turns/15 min, End",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:629",
+   "intended_route": "POST /api/plux/turn",
+   "ui_fields_not_in_schema": "role-play session state, persistent End (plux/turn has `end`), rubric report",
+   "reason": "Route exists but the write cannot carry: role-play session state, persistent End (plux/turn has `end`), rubric report"
+  },
+  {
+   "screen": "dock",
+   "ui_element": "Dock ask: typed text, suggestions, Talk, Snap",
+   "file:line": "frontend/src/mvp/dock.ts:82",
+   "intended_route": "POST /api/plux/turn",
+   "ui_fields_not_in_schema": "daily cap and model state; client uses DAILY_ASKS=40 locally",
+   "reason": "Route exists but the write cannot carry: daily cap and model state; client uses DAILY_ASKS=40 locally"
+  },
+  {
+   "screen": "dock",
+   "ui_element": "Off the record toggle / keep this",
+   "file:line": "frontend/src/mvp/dock.ts:24",
+   "intended_route": "POST /api/plux/turn",
+   "ui_fields_not_in_schema": "off_record flag exists on turn; keep-this has no field",
+   "reason": "Route exists but the write cannot carry: off_record flag exists on turn; keep-this has no field"
+  },
+  {
+   "screen": "dock",
+   "ui_element": "Just talk full screen (voice orb), voice states, spoken-up-to",
+   "file:line": "frontend/src/agent/VoiceRoom.tsx:53",
+   "intended_route": "POST /api/students/{sid}/speech + POST /api/students/{sid}/speech/spoken-upto + POST /api/students/{sid}/voice/pending/{pid}/confirm",
+   "ui_fields_not_in_schema": "stt (no route); tts via GET /api/speech/tts exists",
+   "reason": "Route exists but the write cannot carry: stt (no route); tts via GET /api/speech/tts exists"
+  },
+  {
+   "screen": "admin",
+   "ui_element": "Inject event buttons (EVENTS) into selected student",
+   "file:line": "frontend/src/mvp/AdminScreen.tsx:201",
+   "intended_route": "POST /api/admin/live/{sid}",
+   "ui_fields_not_in_schema": "event kinds exam/course change/skip (live takes weeks, pattern)",
+   "reason": "Route exists but the write cannot carry: event kinds exam/course change/skip (live takes weeks, pattern)"
+  },
+  {
+   "screen": "admin",
+   "ui_element": "Edit a course: credits and semester, then recheck cap",
+   "file:line": "frontend/src/mvp/AdminScreen.tsx:94",
+   "intended_route": "PATCH /api/admin/edit/course/{code} + POST /api/admin/course-changes/preview + POST /api/admin/course-changes/apply",
+   "ui_fields_not_in_schema": "sem and feeds editable in UI; CourseEdit has only name, credits",
+   "reason": "Route exists but the write cannot carry: sem and feeds editable in UI; CourseEdit has only name, credits"
+  }
+ ]
+}

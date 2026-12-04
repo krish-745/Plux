@@ -1,0 +1,139 @@
+{
+ "student": "S028",
+ "skill": "a_star_search",
+ "ops": {
+  "GET /api/students/{sid}/gaps": {
+   "called": "/api/students/S028/gaps",
+   "status": 200,
+   "top_level_keys": [
+    "gaps"
+   ],
+   "gaps_len": 0
+  },
+  "POST /api/students/{sid}/board-tap": {
+   "status": 200,
+   "top_level_keys": [
+    "proven",
+    "recorded",
+    "score_after",
+    "score_before"
+   ],
+   "body": {
+    "recorded": true,
+    "score_before": 0.75,
+    "score_after": 0.7826,
+    "proven": false
+   },
+   "events_before": 0,
+   "events_after_correct_tap": 1,
+   "wrong_tap": {
+    "status": 200,
+    "body": {
+     "recorded": false
+    }
+   },
+   "unknown_skill": {
+    "status": 404
+   }
+  },
+  "PATCH /api/admin/edit/record/{sid}": {
+   "seeded_in_process": true,
+   "status": 200,
+   "top_level_keys": [
+    "audit",
+    "checked",
+    "message",
+    "ok",
+    "replan",
+    "replanned",
+    "row"
+   ],
+   "revision_before": 1,
+   "response": {
+    "replan": {
+     "status": "unchanged",
+     "version": 1
+    },
+    "row": {
+     "term": 1,
+     "course_code": "DELTA101",
+     "credits": 3.0,
+     "grade_scale": 10.0,
+     "grade": 8.0,
+     "result": "passed",
+     "backlog": false,
+     "repeat": false,
+     "source": "admin",
+     "student_id": "S028",
+     "revision": 2
+    }
+   },
+   "same_client_readback": {
+    "note": "first run used wrong path /api/admin/edit/edits (404); correct path is /api/admin/edits, read in the fresh process below"
+   }
+  },
+  "GET /engine2/{sid}/state": {
+   "status": 200,
+   "top_level_keys": [
+    "calibration",
+    "units"
+   ]
+  },
+  "GET /engine2/{sid}/levels": {
+   "status": 200,
+   "top_level_keys": [
+    "bank_release",
+    "goal",
+    "student",
+    "units",
+    "untested"
+   ]
+  },
+  "GET /engine2/{sid}/next": {
+   "status": 200,
+   "top_level_keys": [
+    "item_ids",
+    "reason",
+    "unit"
+   ]
+  },
+  "GET /engine2/{sid}/evidence": {
+   "status": 200,
+   "top_level_keys": [
+    "rows",
+    "student"
+   ]
+  },
+  "GET /engine2/shadow": {
+   "status": 200,
+   "top_level_keys": [
+    "agree_rate",
+    "false_proven_rate",
+    "rows"
+   ]
+  },
+  "OLD /api/engine2/S028/state": {
+   "status": 404
+  },
+  "OLD /api/admin/engine2/shadow": {
+   "status": 404
+  }
+ },
+ "fresh_process_readback": {
+  "record_rows": [
+   {
+    "course_code": "DELTA101",
+    "grade": 8.0,
+    "revision": 2
+   }
+  ],
+  "board_practice_events": 1,
+  "board_practice_items": [
+   "delta-proof-1"
+  ],
+  "edits_status": 200,
+  "edits_count": 1,
+  "gaps_status": 200
+ },
+ "frontend_check": "git grep 58ff392e -- frontend for engine2|/gaps|edit/record|board-tap: one hit, frontend/src/studio/status.json:1290, prose only; no fetch to /engine2, /api/engine2 or the 3 new routes"
+}

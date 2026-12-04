@@ -1,0 +1,1211 @@
+{
+ "summary": "No fetch/axios/api call exists anywhere in frontend/src or frontend/app (grep verified); every feature is sample or hardcoded. No disagreement with status.json found at the fetch-vs-not level; sample vs hardcoded for wiring=none is inferred, not read per feature.",
+ "features": [
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-welcome-name-and-ai-disclosure",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-18-and-storage-consent",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-pass-and-lanyard",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-tap-path-draft-resume",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-typed-or-spoken-answers-with-readback",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-side-question-then-back-to-the-step",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-teach-a-junior-opener",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-test-out-on-the-claimed-topic",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-nothing-to-claim-micro-lesson-route",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-lead-goal-more-goals-one-sharpening-question",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-not-sure-yet-and-trial-journeys",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-programme-year-semester",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-earlier-core-courses-and-claims",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-this-term-s-courses-and-timetable",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-institute-calendar-loads-itself",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-transcript-consent-and-upload",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-transcript-review-fix-rows-confirm",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-term-by-term-academic-record",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-unknown-cgpa-asked-for-never-zero",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-goal-rapid-fire-3-8-no-score",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-first-lesson-and-today-warm-up",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-time-and-learning-preferences",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-speech-voice-preview-and-fallback",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-fit-band-and-honest-choices",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-when-then-moment-weekly-target-habit-opt-in",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-earned-trail-reveal-and-first-plan",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-book-the-next-session",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-ask-later-and-what-plux-remembers",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "onboarding",
+   "feature_id": "onboarding-timing-and-readiness-receipts",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/onboarding/v4/script.ts",
+   "line": 14,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-today-layout",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-first-recall",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "today",
+   "feature_id": "today-next-step",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-pull-to-plan",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "today",
+   "feature_id": "today-daily-deck-swipe",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-proactive-to-dos",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-comeback",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-streak-weekly-ring-stop-line",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-packs",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-exam-countdown",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-continuity-lines",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-weekly-reckoning",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-campus-weather",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-class-recap-ics-booking",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-calendar-and-week-fit",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "today",
+   "feature_id": "today-one-number",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/today/v2/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-the-trail-top-to-bottom-cup",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-trail-extras",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-plan-nodes-and-cards-with-levels",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-change-cards",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-degree-skills-fork",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-deep-goal-maps",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-cpi-runway",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-exam-view-what-this-paper-asks",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-three-full-journeys",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-new-course-lands",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-mock-forms-by-level-band",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-goal-switch-rehearsal",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-external-citations-and-licence",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/PlanMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-course-topic-week",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-registration-rules",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "plan",
+   "feature_id": "plan-catalogue-source-links",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/plan/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-lesson-player-and-stock-scenes",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-pointer-and-focus-tags",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-check-first-then-the-lesson",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-generated-lesson-states",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-new-components",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-level-up-moment-stamps",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-plux-gets-quieter-catch-it",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "board",
+   "feature_id": "board-source-chips-and-notebook-pane",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-live-drawing-and-element-questions",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-explain-and-checked-beats",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "board",
+   "feature_id": "board-reduced-motion-focus",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/LearnBoard.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-arena-home",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-timed-mock",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-practice-hints",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-voice-mock-interview",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-role-play-viva-answer-writing-teach-back",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-studio-canvas-pad-sheet-talk-game",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-timed-set-ghost-run-chocolate-problem",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-quant-mock-and-interview",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-market-making-and-proof-pad",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-format-reports",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "arena",
+   "feature_id": "arena-teaching-sources-and-figure-holds",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/arena.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-course-notebook-slice-a",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-plux-s-edits-as-a-diff",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-make-me-notes-cheat-sheet",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-cited-source-blocks",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-cited-pane-entry-points",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-student-note-uploads",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-capture",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-history",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-one-page",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-practice-proof-boundary",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/riffs/notebook/v1/data.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-learn-this",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/NotebookScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-search",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/NotebookScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-privacy",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/NotebookScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "notebook",
+   "feature_id": "notebook-share-practice",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/NotebookScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "you",
+   "feature_id": "you-what-plux-thinks-you-know",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "you",
+   "feature_id": "you-what-plux-knows-memory",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "you",
+   "feature_id": "you-stamp-book-chalk-tiers-shop",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "you",
+   "feature_id": "you-sure-and-right-solo-rate",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "you",
+   "feature_id": "you-settings",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "you",
+   "feature_id": "you-academic-record-term-by-term",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "you",
+   "feature_id": "you-credits-eligibility-cgpa-runway",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "you",
+   "feature_id": "you-lighter-week-support",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "you",
+   "feature_id": "you-lighter-week-expiry",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "you",
+   "feature_id": "you-minimal-expiring-support-note",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "you",
+   "feature_id": "you-support-contacts-and-campus-how-tos",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/base/YouScreen.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-dock",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-dock-fallbacks",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-changes-tray",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-just-talk-full-screen",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-voice-states",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-off-the-record-keep-this-abuse-and-distress-lines",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-one-plux-agent-tools",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-tool-receipts-and-sources",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-side-questions",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-ungrounded-answer-label",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-student-context",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "dock",
+   "feature_id": "dock-gender-neutral-language",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/DockMore.tsx",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-admin-console",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-eval-lab",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-grades-shape-plan-never-proof",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-human-review-eight-queues",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-reviewer-signoff",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-held-answer-keys",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-figure-crop-review",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-sourced-academic-rules-and-gaps",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-external-coverage-funnel",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-edit-student-record",
+   "status_wiring": "none",
+   "data_source": "hardcoded",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. wiring=none verified as no fetch; static/hardcoded"
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-eval-cases-human-labels",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-course-processing-and-replan",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-reset-to-seed",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  },
+  {
+   "place": "admin",
+   "feature_id": "admin-readiness-and-measured-outcomes",
+   "status_wiring": "sample",
+   "data_source": "sample",
+   "file": "frontend/src/mvp/adminLab.ts",
+   "line": 1,
+   "note": "file/line is the place-level data module for the screen (no per-feature mapping); status.json has no \"wired\" value anywhere. "
+  }
+ ]
+}

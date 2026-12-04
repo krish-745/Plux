@@ -1,0 +1,2222 @@
+{
+ "places": [
+  {
+   "id": "onboarding",
+   "label": "Onboarding",
+   "status_screen": "welcome",
+   "t161_match": "welcome",
+   "same_id_screens": [],
+   "n_features": 29
+  },
+  {
+   "id": "today",
+   "label": "Today",
+   "status_screen": "today",
+   "t161_match": "today",
+   "same_id_screens": [
+    "today",
+    "today-cards",
+    "today-changes",
+    "today-coming",
+    "today-deck",
+    "today-packs",
+    "today-todos",
+    "today-week"
+   ],
+   "n_features": 16
+  },
+  {
+   "id": "plan",
+   "label": "Plan",
+   "status_screen": "map",
+   "t161_match": "map",
+   "same_id_screens": [
+    "plan-trail"
+   ],
+   "n_features": 16
+  },
+  {
+   "id": "board",
+   "label": "Board",
+   "status_screen": "board",
+   "t161_match": "board",
+   "same_id_screens": [
+    "board"
+   ],
+   "n_features": 11
+  },
+  {
+   "id": "arena",
+   "label": "Arena",
+   "status_screen": "arena",
+   "t161_match": "arena",
+   "same_id_screens": [
+    "arena",
+    "arena-studio-room"
+   ],
+   "n_features": 11
+  },
+  {
+   "id": "notebook",
+   "label": "Notebook",
+   "status_screen": "notebook",
+   "t161_match": "notebook",
+   "same_id_screens": [
+    "notebook"
+   ],
+   "n_features": 14
+  },
+  {
+   "id": "you",
+   "label": "You",
+   "status_screen": "you",
+   "t161_match": "you",
+   "same_id_screens": [
+    "you"
+   ],
+   "n_features": 11
+  },
+  {
+   "id": "dock",
+   "label": "Dock",
+   "status_screen": "today",
+   "t161_match": "today",
+   "same_id_screens": [
+    "dock"
+   ],
+   "n_features": 12
+  },
+  {
+   "id": "admin",
+   "label": "Admin",
+   "status_screen": "admin",
+   "t161_match": "admin",
+   "same_id_screens": [
+    "admin"
+   ],
+   "n_features": 14
+  }
+ ],
+ "features": [
+  {
+   "place": "onboarding",
+   "feature": "onboarding-welcome-name-and-ai-disclosure",
+   "name": "Welcome, name and AI disclosure",
+   "src": "PLX-01 · ONB-02",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-18-and-storage-consent",
+   "name": "18+ and storage consent",
+   "src": "Q-MINOR · ONB-02",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-pass-and-lanyard",
+   "name": "Pass and lanyard",
+   "src": "v4 Pass.tsx",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-tap-path-draft-resume",
+   "name": "Tap path, draft, resume",
+   "src": "ONB-11 · T149 · T161 · T162",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-typed-or-spoken-answers-with-readback",
+   "name": "Typed or spoken answers with readback",
+   "src": "llm_v2_c §13",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-side-question-then-back-to-the-step",
+   "name": "Side question, then back to the step",
+   "src": "llm_v2_b · T108",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-teach-a-junior-opener",
+   "name": "Teach-a-junior opener",
+   "src": "LOOP-21/23 · R-021",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-021"
+   ],
+   "extra_screens_by_rid": [
+    "unsure"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-test-out-on-the-claimed-topic",
+   "name": "Test-out on the claimed topic",
+   "src": "R-021–027 · YOU-11",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-021",
+    "R-022",
+    "R-023",
+    "R-024",
+    "R-025",
+    "R-026",
+    "R-027"
+   ],
+   "extra_screens_by_rid": [
+    "admin",
+    "map",
+    "check-sheet"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-nothing-to-claim-micro-lesson-route",
+   "name": "Nothing to claim: micro-lesson route",
+   "src": "03c · R-023 · T192",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-023"
+   ],
+   "extra_screens_by_rid": [
+    "check-sheet"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-lead-goal-more-goals-one-sharpening-question",
+   "name": "Lead goal, more goals, one sharpening question",
+   "src": "ONB-04/05 · SCO-10–18",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-not-sure-yet-and-trial-journeys",
+   "name": "\"Not sure yet\" and trial journeys",
+   "src": "YAP-01/05",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-programme-year-semester",
+   "name": "Programme, year, semester",
+   "src": "ONB-03 · T205 · T206",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-earlier-core-courses-and-claims",
+   "name": "Earlier core courses and claims",
+   "src": "ONB-06/13/16 · R-020",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-020"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-this-term-s-courses-and-timetable",
+   "name": "This term’s courses and timetable",
+   "src": "T206",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-institute-calendar-loads-itself",
+   "name": "Institute calendar loads itself",
+   "src": "T207 · T068",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-transcript-consent-and-upload",
+   "name": "Transcript consent and upload",
+   "src": "T205",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-transcript-review-fix-rows-confirm",
+   "name": "Transcript review, fix rows, confirm",
+   "src": "T205 · T198",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-term-by-term-academic-record",
+   "name": "Term-by-term academic record",
+   "src": "R-380 · T198 · T199",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-380"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-380"
+   ]
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-unknown-cgpa-asked-for-never-zero",
+   "name": "Unknown CGPA, asked for, never zero",
+   "src": "T131–T134",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-goal-rapid-fire-3-8-no-score",
+   "name": "Goal rapid fire, 3–8, no score",
+   "src": "LOOP-20 · R-020 · T135",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-020"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-first-lesson-and-today-warm-up",
+   "name": "First lesson and Today warm-up",
+   "src": "LOOP-28/29",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-time-and-learning-preferences",
+   "name": "Time and learning preferences",
+   "src": "ONB-08/09 · LOOP-22",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-speech-voice-preview-and-fallback",
+   "name": "Speech, voice preview and fallback",
+   "src": "VOX-01–06 · T176",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-fit-band-and-honest-choices",
+   "name": "Fit band and honest choices",
+   "src": "R-009/022 · IVE-01–06",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-009",
+    "R-010",
+    "R-011",
+    "R-012",
+    "R-013",
+    "R-014",
+    "R-015",
+    "R-016",
+    "R-017",
+    "R-018",
+    "R-019",
+    "R-020",
+    "R-021",
+    "R-022"
+   ],
+   "extra_screens_by_rid": [
+    "dock",
+    "map",
+    "today-changes"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-015",
+    "R-016",
+    "R-017",
+    "R-018",
+    "R-019"
+   ]
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-when-then-moment-weekly-target-habit-opt-in",
+   "name": "When-then moment, weekly target, habit opt-in",
+   "src": "WHEN-01 · ECO-04 · T227",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-earned-trail-reveal-and-first-plan",
+   "name": "Earned trail, reveal and first plan",
+   "src": "TRL-02 · ONB-10 · T162",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-book-the-next-session",
+   "name": "Book the next session",
+   "src": "REM-02 · T068",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-ask-later-and-what-plux-remembers",
+   "name": "Ask later, and what Plux remembers",
+   "src": "ONB-12–16 · 03f",
+   "wiring": "none",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "onboarding",
+   "feature": "onboarding-timing-and-readiness-receipts",
+   "name": "Timing and readiness receipts",
+   "src": "LOOP-21 · T191/T192",
+   "wiring": "sample",
+   "primary_screen": "welcome",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-today-layout",
+   "name": "Today layout",
+   "src": "NAV-07, R-227",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-227"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-first-recall",
+   "name": "First recall question",
+   "src": "LOOP-28 · 03 §3.14",
+   "wiring": "none",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-next-step",
+   "name": "One next step that fits the time",
+   "src": "HOME-01/06/08 · LOOP-22/25",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-pull-to-plan",
+   "name": "End-of-page pull to Plan",
+   "src": "Today v2 Next.tsx · navPull · product lead review",
+   "wiring": "none",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-daily-deck-swipe",
+   "name": "Daily Deck (swipe)",
+   "src": "DLY-01 to DLY-07, R-032, R-031",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-031",
+    "R-032"
+   ],
+   "extra_screens_by_rid": [
+    "today-deck",
+    "check-sheet"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-proactive-to-dos",
+   "name": "Proactive to-dos",
+   "src": "TODO-01–04 · R-038, R-125 · T171, T219",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-038",
+    "R-125"
+   ],
+   "extra_screens_by_rid": [
+    "today-todos"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-comeback",
+   "name": "Comeback",
+   "src": "CMB-01 to CMB-04, R-048, R-195",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-048",
+    "R-195"
+   ],
+   "extra_screens_by_rid": [
+    "today-week"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-streak-weekly-ring-stop-line",
+   "name": "Streak, weekly ring, stop line",
+   "src": "ECO-04, ECO-06, R-035, R-156, R-196",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-035",
+    "R-156",
+    "R-196"
+   ],
+   "extra_screens_by_rid": [
+    "fork"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-packs",
+   "name": "Packs",
+   "src": "PACK-01 to PACK-09, R-150",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-150"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-exam-countdown",
+   "name": "Exam countdown",
+   "src": "EXM-02, R-192",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-192"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-continuity-lines",
+   "name": "Continuity lines",
+   "src": "KNW-20 to KNW-29, R-313, R-314",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-313",
+    "R-314"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-weekly-reckoning",
+   "name": "Weekly reckoning",
+   "src": "OUT-13 · KNW-25 · PLX-10 · T227, T232",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-campus-weather",
+   "name": "Campus weather",
+   "src": "OUT-12, R-143",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-143"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-class-recap-ics-booking",
+   "name": "Class recap, .ics, booking",
+   "src": "CLS-01, REM-01, REM-02, R-161, R-162, R-220",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-161",
+    "R-162",
+    "R-220"
+   ],
+   "extra_screens_by_rid": [
+    "today-coming"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-calendar-and-week-fit",
+   "name": "Calendar labels, exam weather, and week fit",
+   "src": "T206, T207 · 03c",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "today",
+   "feature": "today-one-number",
+   "name": "Proofs this week and ring only",
+   "src": "NAV-07",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-the-trail-top-to-bottom-cup",
+   "name": "The trail (top to bottom, cup)",
+   "src": "03c §3.6 · TRL-01–07 · R-037",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-037"
+   ],
+   "extra_screens_by_rid": [
+    "plan-trail"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-trail-extras",
+   "name": "Trail extras",
+   "src": "03c §3.6 · TRL-03–08 · R-157, R-207, R-225",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-157",
+    "R-207",
+    "R-225"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-plan-nodes-and-cards-with-levels",
+   "name": "Plan nodes and cards with levels",
+   "src": "03 §3.2 · MOD-01–08 · R-023–024, R-190, R-229 · 10b D5",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-023",
+    "R-024",
+    "R-190",
+    "R-229"
+   ],
+   "extra_screens_by_rid": [
+    "check-sheet",
+    "proven-reveal"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-change-cards",
+   "name": "Change cards",
+   "src": "03 §3.6 · R-014, R-254",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-014",
+    "R-254"
+   ],
+   "extra_screens_by_rid": [
+    "today-changes"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-degree-skills-fork",
+   "name": "Degree, Skills, Fork",
+   "src": "PLAN-01 · R-340–343 · 10b D6",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-340",
+    "R-341",
+    "R-342",
+    "R-343"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-deep-goal-maps",
+   "name": "Deep-goal maps",
+   "src": "03g §4 · KG-04 · R-041, T041",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-041"
+   ],
+   "extra_screens_by_rid": [
+    "dock"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-cpi-runway",
+   "name": "CPI runway",
+   "src": "03 §3.6 · OUT-14 · R-142",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-142"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-exam-view-what-this-paper-asks",
+   "name": "Exam view: what this paper asks",
+   "src": "03 §3.16 · EXM-03 · R-199",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-199"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-three-full-journeys",
+   "name": "Three complete journeys",
+   "src": "10b P6, P9 · R-383, R-386",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-383",
+    "R-386"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-383",
+    "R-386"
+   ]
+  },
+  {
+   "place": "plan",
+   "feature": "plan-new-course-lands",
+   "name": "New course lands and replans",
+   "src": "10b P1, P8 · R-379, R-385 · T219",
+   "wiring": "none",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-379",
+    "R-385"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-379",
+    "R-385"
+   ]
+  },
+  {
+   "place": "plan",
+   "feature": "plan-mock-forms-by-level-band",
+   "name": "Goal mock forms by level band",
+   "src": "wires-delta Plan · T193",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-goal-switch-rehearsal",
+   "name": "Talk through a goal switch",
+   "src": "wires-delta Agent · 04c · DECISIONS 10b",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-external-citations-and-licence",
+   "name": "External goal citations and licence rules",
+   "src": "wires-delta Agent · 03g §4 · T216, T220",
+   "wiring": "none",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-course-topic-week",
+   "name": "Week plan by course and topic",
+   "src": "10b D4 · D018",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "plan",
+   "feature": "plan-registration-rules",
+   "name": "Registration-aware courses and honest gaps",
+   "src": "10b D3–D4 · R-381 · T199",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-381"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-381"
+   ]
+  },
+  {
+   "place": "plan",
+   "feature": "plan-catalogue-source-links",
+   "name": "Catalogue steps and source links",
+   "src": "10b P5 · R-382 · T219, T222",
+   "wiring": "sample",
+   "primary_screen": "map",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-382"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-382"
+   ]
+  },
+  {
+   "place": "board",
+   "feature": "board-lesson-player-and-stock-scenes",
+   "name": "Lesson player and stock scenes",
+   "src": "04b §A · BRD-10–14 · R-043",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-043"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-pointer-and-focus-tags",
+   "name": "Pointer and focus tags",
+   "src": "04b §A · BRD-22 · BT-01–13 · R-044",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-044"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-check-first-then-the-lesson",
+   "name": "Check first, then the lesson",
+   "src": "03c §3.1 · LOOP-29",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-generated-lesson-states",
+   "name": "Generated lesson states",
+   "src": "04b §A · BRD-20 · R-045, R-139",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-045",
+    "R-139"
+   ],
+   "extra_screens_by_rid": [
+    "lessons",
+    "dev"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-new-components",
+   "name": "New components",
+   "src": "04b §A.3 · BRD-21 · R-140",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-140"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-level-up-moment-stamps",
+   "name": "Level-up moment and stamps",
+   "src": "03c §3.1 · ECO-09, ECO-11",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-plux-gets-quieter-catch-it",
+   "name": "Plux gets quieter, Catch it",
+   "src": "04b §A · BRD-24, BRD-25 · R-223, R-224",
+   "wiring": "none",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-223",
+    "R-224"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-source-chips-and-notebook-pane",
+   "name": "Lesson citations and Notebook pane",
+   "src": "04b §A · NAV-05 · T221–T222",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-live-drawing-and-element-questions",
+   "name": "Live drawing and questions about an element",
+   "src": "04b §A.5–A.6",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-explain-and-checked-beats",
+   "name": "Explain-only and code-checked beats",
+   "src": "04b §A.2–A.3 · 10b P2",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "board",
+   "feature": "board-reduced-motion-focus",
+   "name": "Reduced-motion focus",
+   "src": "04b §A · wires delta Board",
+   "wiring": "sample",
+   "primary_screen": "board",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-arena-home",
+   "name": "Arena home",
+   "src": "03 §3.14, MOD-10, MOD-11, R-106",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-106"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-timed-mock",
+   "name": "Timed mock",
+   "src": "MOCK-01, R-028, R-181, T218",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-028",
+    "R-181"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-practice-hints",
+   "name": "Practice, hints",
+   "src": "R-034, R-130, R-165, T216",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-034",
+    "R-130",
+    "R-165"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-voice-mock-interview",
+   "name": "Voice mock interview",
+   "src": "M5, R-105, R-106",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-105",
+    "R-106"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [
+    "arena-studio-room"
+   ],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-role-play-viva-answer-writing-teach-back",
+   "name": "Role play, viva, answer writing, teach-back",
+   "src": "M6 to M9, R-107 to R-110, R-371, R-255",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-107",
+    "R-110",
+    "R-255",
+    "R-371"
+   ],
+   "extra_screens_by_rid": [
+    "dock"
+   ],
+   "screens_by_open_hash": [
+    "arena-studio-room"
+   ],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-studio-canvas-pad-sheet-talk-game",
+   "name": "Studio: Canvas, Pad, Sheet, Talk, Game",
+   "src": "03g §2, STU-01 to STU-05, M12 to M23, R-355 to R-368, T195",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-355",
+    "R-368"
+   ],
+   "extra_screens_by_rid": [
+    "arena-studio-room"
+   ],
+   "screens_by_open_hash": [
+    "studio"
+   ],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-timed-set-ghost-run-chocolate-problem",
+   "name": "Timed set, ghost run, chocolate problem",
+   "src": "M3, M10, M21, R-151, R-159, T218",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-151",
+    "R-159"
+   ],
+   "extra_screens_by_rid": [
+    "arena-studio-room"
+   ],
+   "screens_by_open_hash": [
+    "studio"
+   ],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-quant-mock-and-interview",
+   "name": "GRE Quant mock and Quant interview",
+   "src": "T218 · M4, M5 · R-105, R-106",
+   "wiring": "none",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-105",
+    "R-106"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-market-making-and-proof-pad",
+   "name": "Market-making Game and proof Pad",
+   "src": "03g §3 · M20, M22 · T218",
+   "wiring": "none",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "arena",
+   "feature": "arena-format-reports",
+   "name": "Reports for every Arena format",
+   "src": "03g §3 · R-105–110, R-371, R-391 · T195",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-105",
+    "R-106",
+    "R-107",
+    "R-108",
+    "R-109",
+    "R-110",
+    "R-371",
+    "R-391"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-391"
+   ]
+  },
+  {
+   "place": "arena",
+   "feature": "arena-teaching-sources-and-figure-holds",
+   "name": "Teaching sources and reviewed figures",
+   "src": "R-039 · T192, T216, T221–T223",
+   "wiring": "sample",
+   "primary_screen": "arena",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-039"
+   ],
+   "extra_screens_by_rid": [
+    "admin"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-course-notebook-slice-a",
+   "name": "Shelf, course, goal and mix notebooks",
+   "src": "03 §3.15 NB-01 to NB-04, NB-06; R-178 to R-181, R-185",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-178",
+    "R-181",
+    "R-185"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-plux-s-edits-as-a-diff",
+   "name": "Plux's edits as a diff",
+   "src": "03 §3.15 NB-05; R-182",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-182"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-make-me-notes-cheat-sheet",
+   "name": "Make me notes",
+   "src": "03 §3.15 NB-09; R-186; T221",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-186"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-cited-source-blocks",
+   "name": "Cited source blocks and merged duplicates",
+   "src": "03 §3.15 NB-01/NB-02/NB-05; 05b R-179/R-182; T216, T221",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-179",
+    "R-182"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-cited-pane-entry-points",
+   "name": "Notebook pane on Board, dock and Arena results",
+   "src": "03 §3.14 NAV-05; 03 §3.15; wires-delta T221",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-student-note-uploads",
+   "name": "Upload and review student notes",
+   "src": "T175; R-219; backend DECISIONS 4 Dec and PLAN L.7",
+   "wiring": "none",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-219"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-capture",
+   "name": "Save from lessons, chat, practice and results",
+   "src": "NB-01, NB-04; R-178, R-181; STU-05",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-178",
+    "R-181"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-history",
+   "name": "Version history and restore",
+   "src": "NB-05; R-182; T167",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-182"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-one-page",
+   "name": "One-page study sheet",
+   "src": "NB-08; R-184; CHT-01",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-184"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-practice-proof-boundary",
+   "name": "Replay, saved mistakes and the proof boundary",
+   "src": "NB-06, NB-07; R-183, R-185, R-249; T067, T167",
+   "wiring": "sample",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-183",
+    "R-185",
+    "R-249"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-learn-this",
+   "name": "Learn this and browse cited sources",
+   "src": "R-039; T216, T220–T223",
+   "wiring": "none",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-039"
+   ],
+   "extra_screens_by_rid": [
+    "admin"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-search",
+   "name": "Find saved material",
+   "src": "Shelf + Library brief; NB-03; search scope inferred",
+   "wiring": "none",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-privacy",
+   "name": "Notebook privacy and Forget",
+   "src": "NB-06; T167 and T175; You privacy controls",
+   "wiring": "none",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "notebook",
+   "feature": "notebook-share-practice",
+   "name": "Share an original question as practice",
+   "src": "DAT-07; R-241; T103 replaces T076",
+   "wiring": "none",
+   "primary_screen": "notebook",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-241"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-what-plux-thinks-you-know",
+   "name": "What Plux thinks you know",
+   "src": "YOU-10 · YOU-11 · R-221 · 03f §5",
+   "wiring": "sample",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-221"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-what-plux-knows-memory",
+   "name": "What Plux knows (memory)",
+   "src": "KNW-33 · KNW-34 · KNW-35 · YOU-12 · R-305",
+   "wiring": "sample",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-305"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-stamp-book-chalk-tiers-shop",
+   "name": "Stamp book, chalk tiers, shop",
+   "src": "ECO-02 · ECO-11 · ECO-12 · R-194",
+   "wiring": "sample",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-194"
+   ],
+   "extra_screens_by_rid": [
+    "today-packs",
+    "today-cards",
+    "rewards"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-sure-and-right-solo-rate",
+   "name": "Sure and right, solo rate",
+   "src": "DLY-06 · AIR-05 · R-033 · R-127",
+   "wiring": "sample",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-033",
+    "R-127"
+   ],
+   "extra_screens_by_rid": [
+    "arena"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-settings",
+   "name": "Settings",
+   "src": "PLX-09 · MDL-01 to MDL-04 · LANG-01 · R-046 · D3",
+   "wiring": "sample",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-046"
+   ],
+   "extra_screens_by_rid": [
+    "voice-pick"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-academic-record-term-by-term",
+   "name": "Academic record, term by term",
+   "src": "10b P3 · R-380 · 03f §2 · T198",
+   "wiring": "none",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-380"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-380"
+   ]
+  },
+  {
+   "place": "you",
+   "feature": "you-credits-eligibility-cgpa-runway",
+   "name": "Credits left, eligibility, CGPA runway",
+   "src": "T198 · T199 · D016 · wires-delta.html You",
+   "wiring": "none",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-lighter-week-support",
+   "name": "Lighter week, when the student says so",
+   "src": "T202 · T209 · wires-delta.html You",
+   "wiring": "none",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-lighter-week-expiry",
+   "name": "End or extend a lighter week, with expiry",
+   "src": "T202:55-57 · wires-delta.html You",
+   "wiring": "none",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-minimal-expiring-support-note",
+   "name": "Minimal, expiring support note",
+   "src": "T202:56-57 · wires-delta.html You",
+   "wiring": "none",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "you",
+   "feature": "you-support-contacts-and-campus-how-tos",
+   "name": "Support contacts and campus how-tos",
+   "src": "T202, T209 · PLX-06",
+   "wiring": "sample",
+   "primary_screen": "you",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-dock",
+   "name": "Dock",
+   "src": "NAV-02, R-042, R-188",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-042",
+    "R-188"
+   ],
+   "extra_screens_by_rid": [
+    "dock"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-dock-fallbacks",
+   "name": "Dock fallbacks",
+   "src": "R-011, R-012, R-260, R-271, R-374",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-011",
+    "R-012",
+    "R-260",
+    "R-271",
+    "R-374"
+   ],
+   "extra_screens_by_rid": [
+    "dock"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-changes-tray",
+   "name": "Changes tray",
+   "src": "NAV-03, NAV-04, R-189",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-189"
+   ],
+   "extra_screens_by_rid": [
+    "changes-tray"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-just-talk-full-screen",
+   "name": "Just talk (full screen)",
+   "src": "YAP-01 to YAP-05, R-120, R-122",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-120",
+    "R-122"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-voice-states",
+   "name": "Voice states",
+   "src": "VOX-01 to VOX-05, R-101 to R-104",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-101",
+    "R-104"
+   ],
+   "extra_screens_by_rid": [
+    "voice-pick"
+   ],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-off-the-record-keep-this-abuse-and-distress-lines",
+   "name": "Off the record, Keep this, abuse and distress lines",
+   "src": "KNW-32, KNW-35, PLX-02, PLX-06, R-303, R-306",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-303",
+    "R-306"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-one-plux-agent-tools",
+   "name": "One agent with tools",
+   "src": "04c §1–2 · T201, T225 · backend decisions D1–D2",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-tool-receipts-and-sources",
+   "name": "Tool receipts and cited answers",
+   "src": "04d · T221–T222, T225, T228",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-side-questions",
+   "name": "Side questions and return to the thread",
+   "src": "04c · T201 · backend decision D1",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-ungrounded-answer-label",
+   "name": "Empty notes and the ungrounded answer proposal",
+   "src": "T226, T229",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-student-context",
+   "name": "Context, memory and active thread",
+   "src": "04i §2 · T152, T201",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "dock",
+   "feature": "dock-gender-neutral-language",
+   "name": "Gender-neutral Plux copy and voice",
+   "src": "T235 (open)",
+   "wiring": "sample",
+   "primary_screen": "today",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-admin-console",
+   "name": "Admin console",
+   "src": "R-007 · R-025 to R-027 · R-036 · R-039 · R-053 · R-246 · T055 · T056",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-007",
+    "R-025",
+    "R-027",
+    "R-036",
+    "R-039",
+    "R-053",
+    "R-246"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-eval-lab",
+   "name": "Eval lab",
+   "src": "EVL-01 to EVL-06 · R-050 to R-053 · T055 · T064",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-050",
+    "R-053"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-grades-shape-plan-never-proof",
+   "name": "Grades shape the plan, never proof",
+   "src": "10b P2, P3, D5 · R-380 · T198",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-380"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-380"
+   ]
+  },
+  {
+   "place": "admin",
+   "feature": "admin-human-review-eight-queues",
+   "name": "Human review, eight queues",
+   "src": "T208 · T196 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-reviewer-signoff",
+   "name": "Reviewer and sign-off",
+   "src": "T208 · T196 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-held-answer-keys",
+   "name": "Held answer keys",
+   "src": "T208 · T230 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-figure-crop-review",
+   "name": "Figure crop review",
+   "src": "T208 · T231 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-sourced-academic-rules-and-gaps",
+   "name": "Sourced academic rules and gaps",
+   "src": "T199 · D016 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-external-coverage-funnel",
+   "name": "External coverage funnel",
+   "src": "T224 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-edit-student-record",
+   "name": "Edit a student's academic record",
+   "src": "T198 · T199 · R-007 · wires-delta.html Admin",
+   "wiring": "none",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-007"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-eval-cases-human-labels",
+   "name": "Eval cases with human labels",
+   "src": "T196 · T197 · T208 · wires-delta.html Admin",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": []
+  },
+  {
+   "place": "admin",
+   "feature": "admin-course-processing-and-replan",
+   "name": "Preview, apply and revert course changes",
+   "src": "10b P1, P8 · R-379, R-385 · backend decision E15",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-379",
+    "R-385"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-379",
+    "R-385"
+   ]
+  },
+  {
+   "place": "admin",
+   "feature": "admin-reset-to-seed",
+   "name": "Reset to original seed",
+   "src": "10b P7 · R-005, R-384 · Reset-1",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-005",
+    "R-384"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-384"
+   ]
+  },
+  {
+   "place": "admin",
+   "feature": "admin-readiness-and-measured-outcomes",
+   "name": "Feature readiness and measured outcomes",
+   "src": "10b P13 · R-390 · T164, T191",
+   "wiring": "sample",
+   "primary_screen": "admin",
+   "rule": "place.screen id",
+   "rids_in_src": [
+    "R-390"
+   ],
+   "extra_screens_by_rid": [],
+   "screens_by_open_hash": [],
+   "rids_with_no_t161_row": [
+    "R-390"
+   ]
+  }
+ ],
+ "summary": {
+  "places": 9,
+  "places_matched": 9,
+  "features": 134,
+  "features_matched_via_place_screen": 134,
+  "features_with_extra_rid_screen": 26,
+  "features_no_rid_at_all": 60,
+  "t161_screens": 32,
+  "t161_screens_reached": [
+   "admin",
+   "arena",
+   "arena-studio-room",
+   "board",
+   "changes-tray",
+   "check-sheet",
+   "dev",
+   "dock",
+   "fork",
+   "lessons",
+   "map",
+   "notebook",
+   "plan-trail",
+   "proven-reveal",
+   "rewards",
+   "studio",
+   "today",
+   "today-cards",
+   "today-changes",
+   "today-coming",
+   "today-deck",
+   "today-packs",
+   "today-todos",
+   "today-week",
+   "unsure",
+   "voice-pick",
+   "welcome",
+   "you"
+  ],
+  "t161_screens_unmatched": [
+   "cards-review",
+   "landing",
+   "open-card-pack",
+   "todo"
+  ],
+  "places_screen_conflicts": [
+   "plan: status.json says map, T161 has same-id screen plan-trail",
+   "dock: status.json says today, T161 has same-id screen dock"
+  ]
+ }
+}

@@ -1,0 +1,265 @@
+rid	area	status	routes	schema	screens	owner	note
+R-001	packaging	not built				tech-3	no route by nature; fresh-clone CI job not seen
+R-002	egress	not built				tech-3	no route by nature; egress test unverified
+R-003	model config	not built				tech-3	no route by nature; README and .env.example unverified
+R-004	packaging	not built				tech-3	no route by nature; lockfile hash unverified
+R-005	seed and reset	built	POST /api/admin/reset			tech-3	reset route served; hash check unverified
+R-006	synthetic students	not built				tech-pm	no route by nature; 150-student set not confirmed
+R-007	admin edits	built	PATCH /api/admin/edit/student/{sid}; POST /api/admin/edit/score; PATCH /api/admin/edit/course/{code}; POST /api/students/{sid}/goal; GET /api/students/{sid}/changes/{version}		studio;todo	tech-3	Adminer half and 5 s re-plan unverified
+R-008	style invariance	not built				tech-pm	no route by nature; twin-profile test unverified
+R-009	declared scope	not built				product-lead	no route; scope check and partial plan unverified
+R-010	side questions	not built				tech-lead	unverified; side-question eval not seen
+R-011	not-possible replies	not built			studio;todo;dock	tech-lead	unverified; reply rules not confirmed
+R-012	timeout fallback	not built			studio;todo;dock	tech-lead	proposed: POST /api/plux/turn; fallback not on base
+R-013	verifier and determinism	not built				tech-2	no route by nature; evals not confirmed
+R-014	change card wording	not built	GET /api/students/{sid}/changes/{version}/explanation		studio;todo;today-changes	tech-lead	unverified; plain-words grep not run
+R-020	rapid fire	built	POST /api/onboarding/{draft_id}/check/answer; POST /api/onboarding/{draft_id}/check/next; POST /api/onboarding/{draft_id}/check/skip; POST /api/engine2/{sid}/rapid-fire/answer; POST /api/engine2/{sid}/rapid-fire/next		studio;todo;welcome	tech-2	first-plan timing and overclaim check unverified
+R-021	teach-a-junior opener	not built			studio;todo;unsure	product-lead	unverified; test-out route not seen
+R-022	fit band	built	GET /api/engine2/{sid}/fit-band		map;studio;todo	tech-2	plan-shape change unverified
+R-023	proof gate	not built	GET /api/engine2/{sid}/levels		studio;todo;check-sheet	tech-2	levels route served; 2-item gate unverified
+R-024	levels	built	GET /api/engine2/{sid}/levels		studio;todo;proven-reveal	tech-2	level names and card copy unverified
+R-025	proof rule	shadow	GET /api/admin/engine2/shadow		admin;studio;todo	tech-2	fast-K rule in shadow; shipping rule unverified
+R-026	question trust status	not built			admin	tech-1	no route found; status filter unverified
+R-027	deep-goal coverage	not built	GET /api/admin/coverage; GET /api/admin/coverage.csv		admin;studio;todo	tech-1	grid served; PRD gives 55% and 42% today
+R-039	needs_figure flag	not built			admin;studio;todo	tech-1	admin filter and student exclusion unverified
+R-047	bank quality report	not built				tech-1	no route; release report unverified
+R-048	cheap restart	not built			studio;todo	tech-2	no route found; resume logic unverified
+R-028	timed mock	built	GET /api/students/{sid}/mock; POST /api/students/{sid}/mock/answers		studio;todo	tech-2	server timer and sprint change unverified
+R-029	re-diagnosis triggers	not built				tech-2	no route found; clock advance exists, trigger unverified
+R-030	event schema v2	not built				tech-2	no route found; event fields unverified
+R-031	confidence tap	not built			studio;todo;check-sheet	tech-2	proposed: POST /api/students/{sid}/blocks/{topic}/answers
+R-032	daily deck	not built			studio;todo;today-deck;today	tech-2	unverified; today route may serve deck
+R-033	calibration stat	not built			you;studio;todo	tech-2	no route found; You screen unverified
+R-034	hints	built	POST /api/items/{item_id}/hint		arena;studio;todo	product-lead	zero-point rule unverified
+R-035	streak	not built			studio;todo	tech-2	no route found; freeze rules unverified
+R-036	admin clock	built	POST /api/students/{sid}/clock/advance; POST /api/admin/journey/{sid}/fast-forward		admin;studio;todo	tech-3	event log of changes unverified
+R-037	trail	not built			studio;todo;plan-trail	product-lead	frontend trail; no route; order and cup unverified
+R-038	proactive to-dos	not built			studio;todo;today-todos	tech-lead	no to-do route found; grounding unverified
+R-040	Plux persona block	not built			dock	tech-lead	proposed: POST /api/plux/turn; persona hash not seen
+R-041	disclosure and abuse	not built			studio;todo;dock	tech-lead	proposed: POST /api/plux/turn; abuse set not seen
+R-042	streaming turns	built	POST /api/professor/turn/stream		studio;todo;dock	tech-lead	Plux route proposed; p50 under 2 s unverified
+R-043	board command runtime	not built			studio;todo;board	product-lead	frontend scenes; no route; lint unverified
+R-044	focus tags	not built			studio;todo;board	product-lead	no route; pointer timing unverified
+R-045	generated lessons	not built			studio;todo;dev	tech-lead	no lesson route found; validation unverified
+R-046	model and effort picker	built	GET /api/models		you;studio;todo;voice-pick	tech-lead	effort floors and Deep setting unverified
+R-050	metamorphic levers	not built			admin	tech-pm	CLI suite; lab routes served, no lever check seen
+R-051	held-out set	not built			admin	tech-pm	no route by nature; sealing unverified
+R-052	baselines and oracle	not built			admin	tech-pm	lab routes served; baseline columns unverified
+R-053	judge presets	not built	GET /api/admin/time/presets; GET /api/admin/lab/plan-diff		admin;studio;todo	tech-pm	six presets unverified; evals routes only proposed
+R-054	deliverables	not built				product-lead	no route by nature; README and video unverified
+R-100	voice modalities	not built				tech-lead	no route by nature; go or no-go in ops/insights unverified
+R-101	voice modalities	not built			studio;todo;voice-pick	tech-lead	proposed: POST /api/plux/voice/stt; speech routes served, cascade unverified
+R-102	voice modalities	not built	POST /api/students/{sid}/speech/spoken-upto			tech-lead	Stores heard part only; 300 ms stop unverified
+R-103	voice modalities	not built	POST /api/students/{sid}/voice/pending/{pid}/confirm			tech-lead	Tap route served; yes-never-approves rule unverified
+R-104	voice modalities	not built			studio;todo	tech-lead	Language mirroring not served; unverified
+R-105	voice modalities	not built	GET /api/students/{sid}/mock;POST /api/students/{sid}/mock/answers		studio;todo	tech-lead	Text mock served; rubric report and voice unverified
+R-106	voice modalities	not built			studio;todo	tech-2	Blueprint routing not served; unverified
+R-107	voice modalities	not built	POST /api/professor/turn		studio;todo	tech-lead	Role play via professor turn; rubric feedback unverified
+R-108	voice modalities	not built				tech-lead	Viva not served; unverified
+R-109	voice modalities	not built				tech-lead	No served route implements this; unverified
+R-110	voice modalities	not built			studio;todo	tech-lead	No served route implements this; unverified
+R-120	plux to-dos	not built			studio;todo	tech-lead	proposed: POST /api/plux/turn; not on the base
+R-121	plux to-dos	not built				tech-lead	explain_path tool not served; unverified
+R-122	plux to-dos	not built			studio;todo	tech-2	No served route implements this; unverified
+R-123	plux to-dos	not built				tech-pm	Eval; no route by nature; unverified
+R-124	plux to-dos	not built				product-lead	Study with five students; no route by nature; result unverified
+R-125	plux to-dos	not built	GET /api/students/{sid}/nudges		studio;todo	tech-3	Nudges served; nine to-do kinds and seed tables unverified
+R-126	plux to-dos	not built			map	tech-lead	No served route implements this; unverified
+R-127	plux to-dos	not built			you;arena;studio;todo	product-lead	No served route implements this; unverified
+R-130	content engine	not built			arena;studio;todo	tech-1	Unit view not served; unverified
+R-131	content engine	not built	POST /api/admin/checks/run			tech-1	Admin checks run served; G1 to G7 release report unverified
+R-132	content engine	not built				tech-1	No served route implements this; unverified
+R-133	content engine	not built				tech-1	No served route implements this; unverified
+R-134	content engine	not built	POST /api/items/{item_id}/flag;GET /api/admin/flags			tech-1	Flag and review list served; quarantine rule unverified
+R-135	content engine	not built				tech-1	Blocked on Q-DATA; no route
+R-136	content engine	shadow	GET /api/engine2/{sid}/next			tech-2	Shadow picker only; intent targets unverified
+R-137	content engine	not built				tech-2	No served route implements this; unverified
+R-138	content engine	not built				tech-2	No served route implements this; unverified
+R-139	content engine	not built			board;lessons;studio;todo	tech-lead	No served route implements this; unverified
+R-140	content engine	not built			studio;todo	product-lead	No served route implements this; unverified
+R-141	content engine	not built				tech-2	No served route implements this; unverified
+R-142	content engine	not built			map;studio;todo	tech-2	No served route implements this; unverified
+R-143	content engine	not built			studio;todo	tech-2	No served route implements this; unverified
+R-150	game copy	not built			studio;todo	tech-2	No served route implements this; unverified
+R-151	game copy	not built			studio;todo;arena-studio-room	product-lead	No served route implements this; unverified
+R-152	game copy	not built	POST /api/students/{sid}/outside/{skill};POST /api/students/{sid}/outside/{skill}/check			tech-2	Outside tick and check served; weak-evidence rule unverified
+R-153	game copy	not built				tech-2	No served route implements this; unverified
+R-154	game copy	not built	POST /api/items/{item_id}/hint			product-lead	Hint route served; points cost unverified
+R-155	game copy	not built				tech-2	No served route implements this; unverified
+R-156	game copy	not built			studio;todo	product-lead	No served route implements this; unverified
+R-157	game copy	not built			studio;todo	product-lead	No served route implements this; unverified
+R-158	game copy	not built				product-lead	no route by nature; copy lint not served
+R-160	game copy	not built			studio;todo	product-lead	Onboarding served; when-then step unverified
+R-159	game copy	not built			studio;todo;arena-studio-room	product-lead	No served route implements this; unverified
+R-161	game copy	not built			studio;todo	tech-2	No served route implements this; unverified
+R-162	game copy	not built			studio;todo	product-lead	no route by nature; .ics export is in-app
+R-163	game copy	not built				tech-lead	No served route implements this; unverified
+R-165	game copy	not built	GET /api/topics/{skill_id}/past-papers		studio;todo	tech-1	Past-paper list served; format labels unverified
+R-166	game copy	not built				tech-2	No served route implements this; unverified
+R-167	game copy	not built				tech-1	No served route implements this; unverified
+R-170	platform lab	not built				tech-pm	Shadow verdicts are the closest route; cohorts unverified
+R-171	platform lab	not built				tech-pm	No served route implements this; unverified
+R-172	platform lab	not built				tech-pm	proposed: POST /api/admin/evals/run; kappa unverified
+R-173	platform lab	not built			admin	tech-pm	proposed: POST /api/admin/evals/run; benchmark unverified
+R-174	platform lab	not built				tech-pm	No served route implements this; unverified
+R-175	platform lab	not built				tech-lead	no route by nature; dev MCP not served
+R-176	platform lab	not built				tech-lead	Fallback on forced 429 unverified
+R-177	platform lab	not built				tech-lead	No served route implements this; unverified
+R-178	notebook	not built			studio;todo	product-lead	Notebook screen only; no notebook route
+R-179	notebook	not built			notebook	product-lead	No notebook route; block lint unverified
+R-180	notebook	not built				product-lead	No notebook route; code sorting unverified
+R-181	notebook	not built			studio;todo	product-lead	No served route implements this; unverified
+R-182	notebook	not built	GET /api/students/{sid}/proposals;POST /api/students/{sid}/proposals/{pid}/approve;POST /api/students/{sid}/proposals/{pid}/decline		studio;todo	tech-lead	Approve and decline served; notebook kind unverified
+R-183	notebook	not built				tech-2	No served route implements this; unverified
+R-184	notebook	not built			studio;todo	product-lead	no route by nature; local download
+R-185	notebook	not built			notebook;studio;todo	tech-2	Engine tests only; no route; unverified
+R-186	notebook	not built			notebook;studio;todo	tech-lead	No served route implements this; unverified
+R-187	navigation exams	not built				product-lead	Frontend rail; no route by nature
+R-188	navigation exams	not built	POST /api/professor/turn;POST /api/threads/{tid}/asides/{turn_id}/save		studio;todo;dock	product-lead	Asides saved; dock reads the page unverified
+R-189	navigation exams	not built	GET /api/students/{sid}/changes/{version};GET /api/students/{sid}/history		studio;todo;changes-tray	product-lead	Change routes served; tray and undo unverified
+R-190	navigation exams	not built			studio;todo	product-lead	No served route implements this; unverified
+R-191	navigation exams	not built	GET /api/topics/{skill_id}/past-papers			tech-1	Past-paper list served; card count and tag spot check unverified
+R-192	navigation exams	not built			studio;todo	tech-2	No served route implements this; unverified
+R-193	navigation exams	not built				tech-lead	explain_path not served; registry count unverified
+R-194	rewards comebacks	not built			studio;todo;rewards;today-cards;open-card-pack;cards-review;today-packs	tech-2	No served route implements this; unverified
+R-195	rewards comebacks	not built			studio;todo;today-week	tech-2	No served route implements this; unverified
+R-196	rewards comebacks	not built			studio;todo;fork	product-lead	No served route implements this; unverified
+R-197	rewards comebacks	not built	POST /api/onboarding		studio;todo;landing	product-lead	Onboarding served; first-minute order unverified
+R-198	rewards comebacks	not built				tech-lead	No served route implements this; unverified
+R-199	rewards comebacks	not built	GET /api/topics/{skill_id}/past-papers		map;studio;todo	tech-1	Past-paper list served; top-5 spike unverified
+R-220	rewards comebacks	not built			studio;todo;today-coming	product-lead	no route by nature; .ics in-app
+R-221	rewards comebacks	not built			studio;todo	product-lead	No served route implements this; unverified
+R-222	rewards comebacks	not built				product-lead	No served route implements this; unverified
+R-227	rewards comebacks	not built	GET /api/students/{sid}/today		studio;todo	product-lead	Today served; one-number rule unverified
+R-228	rewards comebacks	not built				product-lead	No served route implements this; unverified
+R-229	data first	not built			studio;todo	product-lead	No served route implements this; unverified
+R-230	data first	not built				tech-1	no route by nature; data check sheet
+R-231	data first	not built				tech-2	explain_path back not served; unverified
+R-232	data first	not built				tech-2	No served route implements this; unverified
+R-233	data first	not built	GET /api/engine2/{sid}/evidence			tech-2	Evidence route served; per-skill weights unverified
+R-234	data first	not built				tech-2	No served route implements this; unverified
+R-235	retrieval	not built	POST /api/ground;GET /api/ground/events	Grounding		tech-1	Graph-first ranking and fallback log served; recall bar unverified
+R-236	retrieval	not built				tech-lead	Frontier block not served; unverified
+R-237	retrieval	not built				tech-lead	Claim validator not served; unverified
+R-238	evals	not built				tech-pm	no route by nature; eval suite not built
+R-239	data first	not built				tech-lead	No served route implements this; unverified
+R-240	data first	not built				tech-1	No served route implements this; unverified
+R-241	data first	not built				product-lead	No served route implements this; unverified
+R-242	data first	not built				tech-pm	No served route implements this; unverified
+R-243	data first	not built				tech-2	No served route implements this; unverified
+R-244	data first	not built	POST /api/students/{sid}/outside/{skill}			tech-2	Outside tick served; plan step and proof rule unverified
+R-300	plux memory	not built	GET /api/students/{sid}/memory			tech-lead	Memory list served; new schema fields unverified
+R-301	plux memory	not built	POST /api/students/{sid}/memory			tech-lead	Memory add served; write policy unverified
+R-302	plux memory	not built				tech-lead	No served route implements this; unverified
+R-303	plux memory	not built	POST /api/students/{sid}/memory/{memory_id}/confirm		studio;todo	tech-lead	Confirm served; Keep chip and Not now unverified
+R-304	plux memory	not built	DELETE /api/students/{sid}/memory/{memory_id};POST /api/students/{sid}/memory/forget-all			tech-lead	Forget routes served; canary across all copies unverified
+R-305	plux memory	not built	GET /api/students/{sid}/memory/export;PATCH /api/students/{sid}/memory/{memory_id};POST /api/students/{sid}/memory/pause;POST /api/students/{sid}/memory/forget-all		studio;todo	product-lead	Edit, pause and forget served; source lines unverified
+R-306	plux memory	not built			studio;todo	tech-lead	No served route implements this; unverified
+R-307	plux memory	not built	GET /api/students/{sid}/threads			tech-lead	Thread list served; lazy pick-up unverified
+R-308	plux memory	not built				tech-lead	no route by nature; scripted tests not built
+R-309	plux memory	not built				tech-lead	Recall ranking not served; unverified
+R-310	plux memory	not built				tech-lead	No served route implements this; unverified
+R-311	plux memory	not built				tech-lead	No served route implements this; unverified
+R-312	plux memory	not built				tech-lead	No served route implements this; unverified
+R-313	plux memory	not built			studio;todo	tech-lead	No served route implements this; unverified
+R-314	plux memory	not built			studio;todo	tech-lead	No served route implements this; unverified
+R-315	plux memory	not built				tech-lead	No served route implements this; unverified
+R-316	plux memory	not built				tech-2	No served route implements this; unverified
+R-317	plux memory	not built				tech-pm	no route by nature; evals in professor/evals
+R-245	P2 backlog	later				product-lead	P2; not scheduled
+R-200	P2 backlog	later				tech-pm	Moved to R-167 (P1); P2 row kept for history
+R-201	P2 backlog	later				tech-1	Superseded by R-363 (P1, 2026-11-29); R-363 not in this register
+R-202	P2 backlog	later				product-lead	P2; not scheduled
+R-203	P2 backlog	later				tech-2	P2; not scheduled
+R-204	P2 backlog	later				tech-2	P2; not scheduled
+R-205	P2 backlog	later				tech-2	Folded into the How much today control (LOOP-25)
+R-206	P2 backlog	later				product-lead	P2; not scheduled
+R-207	P2 backlog	later			map;studio;todo	product-lead	P2; not scheduled
+R-208	P2 backlog	later				product-lead	P2; not scheduled
+R-209	P2 backlog	later				product-lead	P2; not scheduled
+R-210	P2 backlog	later				tech-1	P2; not scheduled
+R-211	P2 backlog	later				tech-1	P2; not scheduled
+R-212	P2 backlog	later				tech-2	P2; not scheduled
+R-213	P2 backlog	later				tech-2	P2; not scheduled
+R-214	P2 backlog	later				tech-1	P2; not scheduled
+R-215	P2 backlog	later				tech-1	P2; not scheduled
+R-216	P2 backlog	later				product-lead	Superseded by R-196; P2 row, no route
+R-217	P2 backlog	later				product-lead	P2; not scheduled
+R-218	P2 backlog	later				product-lead	Folded into R-184 (P1); no separate route
+R-219	P2 backlog	later				tech-1	P2; not scheduled
+R-223	P2 backlog	later			studio;todo	product-lead	P2; not scheduled
+R-224	P2 backlog	later			studio;todo	product-lead	P2; not scheduled
+R-225	P2 backlog	later			map;studio;todo	tech-2	P2; not scheduled
+R-226	P2 backlog	later				product-lead	P2; not scheduled
+R-246	engine branch A shadow	shadow	GET /api/admin/engine2/shadow		admin;studio;todo	tech-2	shadow verdicts served; switch and e12 arm d not built
+R-247	practice units as states	not built	GET /api/engine2/{sid}/state			tech-1	state route served; Q-UNIT and unit hashing unverified
+R-248	evidence weight factors	not built	GET /api/engine2/{sid}/evidence			tech-2	evidence route served; weight factors unverified
+R-249	one picker with hard filters	not built	GET /api/engine2/{sid}/next			tech-2	picker route is shadow-tagged; filters and tie-break unverified
+R-250	calibration and percentile	not built	GET /api/engine2/{sid}/state			tech-2	state carries calibration; nightly batch and percentile unverified
+R-251	FSRS-6 in shadow	not built				tech-2	no FSRS route on the base; unverified
+R-252	triggers with logged inputs	not built				tech-2	no trigger log route on the base; unverified
+R-253	open answers graded 3 times	not built				tech-3	no grading route on the base; unverified
+R-254	plan value score with factors	not built	GET /api/students/{sid}/changes/{version}		studio;todo;today-changes	tech-2	change cards served; factor naming unverified
+R-255	talk and roleplay lanes	not built			dock	tech-3	proposed: POST /api/plux/turn
+R-256	strict schemas for twelve tools	not built				tech-3	depends on LLM_v2 W1; schemas unverified
+R-257	explain_path built by code	not built				tech-3	no explain_path route; unverified
+R-258	persona in block 1b	not built				tech-3	prompt block and cache hit unverified
+R-259	claim validator by lexicon	not built				tech-3	no validator route; unverified
+R-260	ground with logged fallbacks	not built	POST /api/ground;GET /api/ground/events		studio;todo	tech-3	grounding routes served; fallback logs and no-text check unverified
+R-261	frontier fuse as third RRF list	not built				tech-3	no fuse on the base; unverified
+R-262	embedding failure is invisible	not built	POST /api/ground			tech-1	word-only fallback field exists; retrieval bars unverified
+R-263	skill ids on memories by code	not built	POST /api/students/{sid}/memory			tech-3	memory write served; code-filled skill ids unverified
+R-264	item family interface	not built				tech-1	no route by nature; bank pipeline unverified
+R-265	distractors carry a diagnosis	not built				tech-1	no route by nature; unverified
+R-278	bank fast lane by 25 Nov	not built				tech-1	no route by nature; 25 Nov release report unverified
+R-266	gate bars on planted-fault fixture	not built				tech-pm	no route by nature; unverified
+R-267	reproducible releases	not built				tech-1	no route by nature; unverified
+R-268	G7 on 6 cells until 29 Nov	not built				tech-1	no route by nature; cell cut is a proposal
+R-269	every model call declares its type	not built				tech-3	no route by nature; registry test unverified
+R-270	circuit breaker and response cache	not built				tech-3	no route by nature; unverified
+R-271	daily token cap per student	not built			studio;todo;dock	tech-3	no route by nature; cap and reply line unverified
+R-272	egress test covers every call type	not built				needs phase L ticket	no route by nature; CI test; stream 7 owner not in inputs
+R-273	degraded-mode suite	not built				needs phase L ticket	no route by nature; stream 7 owner not in inputs
+R-274	cost and latency per call type	not built			admin	tech-pm	admin cost route served; per-call-type view unverified
+R-275	one command runs mechanism map	not built				tech-pm	no route by nature; unverified
+R-276	pass^3 for agent suites	not built				tech-pm	proposed: GET /api/admin/evals/runs
+R-277	PPR spike against fuse	later				tech-1	P2 spike; no route by nature
+R-340	interest vs evidence	not built			map;studio;todo	needs phase L ticket	unverified: no two-signal view on base; engine2 levels exist
+R-341	probe sprint and four cases	not built				 needs phase L ticket	no route for four cases or probe sprint seen
+R-342	predict then check	not built			map;studio;todo	needs phase L ticket	no prediction log route seen on base
+R-343	override with cost	not built			map;studio;todo	needs phase L ticket	plan-log object route exists; cost statement unverified
+R-344	hidden truth gains	not built				 tech-pm	no route by nature; generator fields unverified
+R-345	3-semester simulator	not built				 tech-pm	no route by nature; sim week route covers one week only
+R-346	semester timeline	not built				 needs phase L ticket	student plan/semester route exists; admin timeline not seen
+R-347	data quality suite	not built				 tech-pm	no route by nature; eval command not seen on base
+R-348	human-verified sample	not built				 product-lead	no route by nature; labels not seen
+R-349	minors and rules tables	not built				 tech-3	no route by nature; tables unverified
+R-350	sources.csv	not built				 tech-3	no route by nature; file unverified
+R-351	768 embeddings	not built				 tech-1	no route by nature; re-embed and bake-off unverified
+R-352	arm64 images	not built				 tech-3	no route by nature; CI arm64 build unverified
+R-353	quantitative survey	not built				 product-lead	no route by nature; survey summary unverified
+R-354	35 skills anchored	not built				 tech-1	no route by nature; anchor list unverified
+R-355	Studio in Arena	not built			studio;todo;arena-studio-room	product-lead	StudioRooms code exists; offline seeded tasks unverified
+R-356	grading rule STU-01 to STU-04	not built				 tech-2	no route by nature; kappa gate unverified
+R-357	M12 Fix this screen	not built				 needs phase L ticket	no planted-flaw eval route seen on base
+R-358	M13 heuristic critique	not built				 needs phase L ticket	no critique route seen on base
+R-359	M15 design for an agent	not built				 tech-lead	eval harness; no route by nature; unverified
+R-360	M16 numbers case	not built				 needs phase L ticket	no numbers-case route seen on base
+R-361	M17 customer interview	not built				 needs phase L ticket	interview scoring route not seen on base
+R-362	M18 decision cases and M19 panel	not built				 needs phase L ticket	no decision-case route seen on base
+R-363	quant goal	not built	GET /api/students/{sid}/mock/quant;GET /api/students/{sid}/mock/quant/{form_id};POST /api/students/{sid}/mock/quant/{form_id};POST /api/students/{sid}/mock/quant/{form_id}/action			tech-1	partial: quant mock served; goal node and families unverified
+R-364	M20 market-making game	not built				 needs phase L ticket	no game route seen; determinism unverified
+R-365	designer goal deep	not built				 tech-1	no route by nature; KG-02 readiness unverified
+R-366	founder goal deep	not built				 tech-1	no route by nature; KG-02 readiness unverified
+R-367	UPSC strong	not built				 tech-1	no UPSC mock scoring route seen on base
+R-368	GATE route deep and MS strong	not built	GET /api/students/{sid}/mock/gate;GET /api/students/{sid}/mock/gate/{form_id};POST /api/students/{sid}/mock/gate/{form_id};PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position};POST /api/students/{sid}/mock/gate/{form_id}/submit		studio;todo	tech-1	partial: GATE mock served; GRE, SOP, faculty match missing
+R-369	campus data anonymised	not built				 tech-3	no route by nature; anonymity check unverified
+R-370	human labels for kappa gates	not built				 product-lead	no route by nature; labels not seen
+R-371	outside evidence with viva	not built	POST /api/students/{sid}/outside/{skill};POST /api/students/{sid}/outside/{skill}/check;POST /api/students/{sid}/outside/{skill}/check/answer		studio;todo	tech-2	partial: outside routes served; viva step unverified
+R-372	Studio evals	not built				 tech-pm	no route by nature; mechanisms eval unverified
+R-373	PS examples as seed profiles	not built				 tech-pm	S1024 admin load unverified; no route by nature
+R-374	boots with no key	not built				 tech-3	no route by nature; empty-key CI check unverified
+R-375	LiteLLM drop_params and cost lookups	not built				 tech-lead	no route by nature; untested tool claims
+R-376	ports and compose rules	not built				 tech-3	no route by nature; compose lint unverified
+R-377	submission excludes agent layer	not built				 tech-3	no route by nature; snapshot script unverified
+R-378	deep-goal source map	not built				 tech-3	no route by nature; check_map.py unverified

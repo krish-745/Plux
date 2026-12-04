@@ -1,0 +1,2 @@
+.
+NOT COMPLETED: pytest prototype/api/tests -x -q killed by the 290 s cap (exit 124) after 1 passing test; suite does not finish under 5 minutes here (Postgres on 5435, LLM_FAKE=1).
