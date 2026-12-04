@@ -1,0 +1,29 @@
+---
+id: T254
+type: task
+owner: tech-pm
+status: open
+stream: 6
+approver: tech-lead
+links: [T201, T164]
+assigned_by: tech-lead
+updated: 2026-12-04
+---
+# T254: Admin view of what the agent did, turn by turn, for one student
+
+**Why:** The student page in `/admin` shows the conversation and lets you edit memory, but not what the Plux agent did
+on each turn. Judges and we need to see it. The Board demo's "Under the hood" panel (`demo/board-1page`,
+`prototype/api/demo_board.py` trace, `prototype/demo/board.html`) already builds this from the model call log.
+
+**Do:**
+1. On `/admin/students/{sid}`, a Turns tab: per turn, the tools the agent called with their arguments and results,
+   the notes it used (note, page), memory read or written, the claim-check result, model calls with time and cost.
+2. Read from the model call log (`llm.llm_calls`, which keeps system, messages and answer per call) and the agent's
+   turn record; no new model calls. Reuse the demo's trace code where it fits.
+3. Never show keys or environment values.
+
+**Done when:**
+- For a seeded student, one agent turn shows every tool call and model call, with full prompts behind a click, and
+  the numbers match `llm.llm_calls`.
+
+**Base:** `origin/wbs/6.4-unified-backend`. Merges through the windows with the tech lead's yes (E18).

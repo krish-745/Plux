@@ -25,3 +25,9 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/1.15-mvp-on-backend`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T064 (kept for history, marked superseded).
+
+## Note (tech lead, 4 Dec)
+- The eval registry and bundle (T143, `wbs/2.15-eval-registry`) are being pre-merged for tonight's window on
+  `int/6.52-evals`. Once they're on the base, the admin's Measure pages (Checks, Cost and speed, Coverage) can read
+  them instead of sample data. tech-pm has capacity and owns T143: the tech lead suggests tech-pm takes the backend
+  half of this ticket; the product lead keeps the frontend half. New admin tickets: T253, T254, T255.

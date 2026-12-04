@@ -1,0 +1,33 @@
+---
+id: T253
+type: task
+owner: tech-pm
+status: open
+stream: 6
+approver: tech-lead
+links: [T164, T186, T153]
+assigned_by: tech-lead
+updated: 2026-12-04
+---
+# T253: Admin screen for course changes: add, edit, move to another semester
+
+**Why:** A judge must be able to change course data at runtime (DECISIONS E15). The backend is built and on the base
+(`prototype/api/course_changes.py`, mounted at `/api/admin/course-changes`: check, preview, apply, revert, re-embed),
+but no admin page calls it (no `course-changes` reference anywhere in `prototype/web`). Today the only ways in are the
+raw API and Adminer.
+
+**Do:**
+1. In the `/admin` console (`prototype/web`, Change group), add a Courses screen: add a course, edit a course
+   (credits, prerequisites, syllabus text), move a course to another semester.
+2. Every change goes preview first: the checks' result, the mapped skills and any unmapped ones, and which students'
+   plans would change and how. Then Apply, with the receipt shown, and Undo (revert) on the same screen.
+3. Read and write only through `/api/admin/course-changes`; no logic in the page.
+4. A reset still clears every course change (Reset-1).
+
+**Done when:**
+- A course added, edited and moved from the screen shows in the next plan of an affected student, and Undo restores
+  the plan; each step is in the admin edit log.
+- The product lead's frontend tracks the same screen as `#admin/catalogue` (`frontend/src/studio/status.json`, design
+  partial, wiring sample): agree with the product lead which admin ships it, so it isn't built twice.
+
+**Base:** `origin/wbs/6.4-unified-backend`. Merges through the windows with the tech lead's yes (E18).
