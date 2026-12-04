@@ -98,7 +98,7 @@
 .yr-check-foot .yr-faint { min-height: 18px; }
 
 /* the claim offer: Plan's question card */
-.yr-claim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 18px; border-radius: 18px; background: var(--stock); box-shadow: var(--raised); }
+.yr-claim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 4px 0 0; }
 .yr-claim-t { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
 .yr-claim-t b { font-size: 15.5px; font-weight: 650; }
 .yr-claim-acts { display: flex; gap: 8px; }
@@ -114,12 +114,13 @@
 /* ── Your proof: the strip of days, the day it opens, the marks ── */
 .yr-proof { display: flex; flex-direction: column; gap: 28px; }
 .yr-proof-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.yr-proof-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
-.yr-strip { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px 10px; }
-.yr-strip-months { grid-column: 2; display: grid; grid-template-columns: repeat(var(--yr-weeks), minmax(0, 1fr)); gap: 6px; font-size: 12px; color: var(--faint); }
-.yr-strip-days { display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 11.5px; color: var(--faint); align-items: center; }
-.yr-strip-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(var(--yr-weeks), minmax(0, 1fr)); gap: 6px; }
-.yr-cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px; background: rgb(var(--paper-rgb) / 0.05); cursor: pointer; transition: filter var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out), scale var(--m-pop) var(--m-out); }
+.yr-proof-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: start; }
+/* the GitHub graph: small fixed squares in a tight grid, months over the weeks, Less to More under it */
+.yr-strip { --yr-c: 28px; --yr-g: 5px; display: grid; grid-template-columns: 34px auto; grid-template-rows: auto auto auto; gap: 8px 10px; }
+.yr-strip-months { grid-column: 2; display: grid; grid-template-columns: repeat(var(--yr-weeks), var(--yr-c)); gap: var(--yr-g); font-size: 12px; color: var(--faint); white-space: nowrap; }
+.yr-strip-days { display: grid; grid-template-rows: repeat(7, var(--yr-c)); gap: var(--yr-g); font-size: 11.5px; color: var(--faint); align-items: center; }
+.yr-strip-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--yr-c)); grid-template-columns: repeat(var(--yr-weeks), var(--yr-c)); gap: var(--yr-g); }
+.yr-cell { width: var(--yr-c); height: var(--yr-c); padding: 0; border: 0; border-radius: 6px; background: rgb(var(--paper-rgb) / 0.05); cursor: pointer; transition: filter var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out), scale var(--m-pop) var(--m-out); }
 .yr-cell.pad { background: none; cursor: default; }
 .yr-cell.l1 { background: color-mix(in oklab, var(--c-pis) 30%, var(--ground)); }
 .yr-cell.l2 { background: color-mix(in oklab, var(--c-pis) 52%, var(--ground)); }
@@ -131,7 +132,11 @@
 .yr-cell.on { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber); }
 @media (hover: hover) and (pointer: fine) { .yr-cell:not(.pad):hover { scale: 1.08; } }
 .yr-cell:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
-.yr-day { display: flex; flex-direction: column; gap: 14px; min-height: 280px; padding: 22px; border-radius: 22px; background: var(--stock); box-shadow: var(--raised); }
+.yr-strip-key { grid-column: 2; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 4px 0 0; font-size: 12px; color: var(--faint); }
+.yr-strip-key span { margin: 0 4px; }
+.yr-strip-key .yr-cell { --yr-c: 12px; border-radius: 3px; cursor: default; }
+/* the picked day: no card, it reads off the graph beside it */
+.yr-day { display: flex; flex-direction: column; gap: 14px; min-height: 240px; padding-top: 26px; }
 .yr-day header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .yr-day h3 { margin: 0; font-size: 18px; font-weight: 700; }
 .yr-day p { margin: 0; font-size: 14px; }
@@ -143,13 +148,14 @@
 
 /* marks: Plux icons, never stamps; each opens its day */
 .yr-marks, .yr-book { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
-.yr-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; border: 0; border-radius: 18px; background: var(--stock); box-shadow: var(--raised); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), scale var(--m-press, 120ms) var(--m-out); }
+.yr-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 8px; border: 0; border-radius: 16px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), scale var(--m-press, 120ms) var(--m-out); }
 .yr-mark b { font-size: 14px; font-weight: 650; }
 .yr-mark .num, .yr-mark .yr-faint { font-size: 12.5px; color: var(--faint); }
 .yr-mark-ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 6px; border-radius: 50%; background: color-mix(in oklab, var(--brand-amber) 16%, var(--ground)); color: var(--brand-amber); }
-.yr-mark.none { cursor: default; background: none; box-shadow: inset 0 0 0 1px var(--line); filter: saturate(0) brightness(0.7); }
+.yr-mark.none { cursor: default; filter: saturate(0) brightness(0.6); }
+.yr-mark.none .yr-mark-ic { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
 .yr-mark.on .yr-mark-ic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber); }
-@media (hover: hover) and (pointer: fine) { .yr-mark:not(.none):hover { background: color-mix(in oklab, var(--paper) 5%, var(--stock)); } }
+@media (hover: hover) and (pointer: fine) { .yr-mark:not(.none):hover { background: var(--tile-hover); } }
 .yr-mark:not(.none):active { scale: 0.97; }
 
 /* ── What I keep ── */

@@ -35,7 +35,7 @@ export const FIELDS: { k: Field; word: string }[] = [
 
 export const you = proxy({
   side: 'front' as Side,
-  section: 'beliefs' as SectionId,
+  section: 'proof' as SectionId,
   /** the page is mid-turn: the old side is still drawn under the moving edge */
   turning: false,
   shown: { line: true, intro: true, tags: true, teach: true, heading: true, term: true, days: true } as Record<Field, boolean>,

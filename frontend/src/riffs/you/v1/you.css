@@ -21,7 +21,9 @@
 @keyframes yo-under-in { from { opacity: 0; translate: 0 6px; } }
 
 .yo-front-under { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.yo-hint { font-size: 13px; color: var(--faint); }
+.yo-turn { gap: 8px; }
+/* the key that does the same: a small keycap, quieter than the words */
+.yo-key { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 2px; padding: 0 5px; border-radius: 6px; background: rgb(var(--paper-rgb) / 0.08); color: var(--faint); font: 600 11.5px/1 var(--ui); }
 
 /* the back's rail: Plan's grammar (.lu-rail), one section per row, its live fact at the row's end */
 .yo-rail { display: flex; flex-direction: column; gap: 20px; }
@@ -100,8 +102,9 @@
 .yf [data-k='grades'] { --yf-c: var(--c-mar); }
 .yf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 .yf-total { display: flex; align-items: baseline; gap: 10px; margin: 0; }
-.yf-total b, .yf-total .count, .yf-total .count * { font-size: 34px; font-weight: 650; letter-spacing: -0.025em; line-height: 1; }
-.yf-total span { font-size: 15px; color: var(--soft); }
+/* the size goes on the number, not into its reels: each reel keeps the line height its window's fade is measured on */
+.yf-total b { font-size: 34px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.25; }
+.yf-total > span { font-size: 15px; color: var(--soft); }
 /* the readout: a fixed slot, so hovering never moves anything */
 .yf-read { display: flex; align-items: center; gap: 8px; height: 20px; min-width: 0; max-width: 60%; margin: 0; font-size: 13.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .yf-read i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--yf-c); }
@@ -139,15 +142,32 @@
 
 @media (prefers-reduced-motion: reduce) { .yf-dot.gone, .yf-dot.fresh { animation: none; } }
 
-/* ── the front: the pass's lines beside a peek at Plux's side ── */
-.yo-front-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.yo-lines { display: flex; flex-direction: column; }
-.yo-line { display: grid; grid-template-columns: 196px minmax(0, 1fr); align-items: center; column-gap: 16px; min-height: 54px; padding: 6px 0; }
-.yo-line + .yo-line { border-top: 1px solid rgb(var(--paper-rgb) / 0.06); }
-.yo-line-k { font-size: 13.5px; font-weight: 600; color: var(--soft); }
-.yo-line-v { min-width: 0; font-size: 15.5px; color: var(--text); transition: filter var(--m-hover) var(--m-out); }
-.yo-line.off .yo-line-v { filter: saturate(0) brightness(0.5); }
-.yo-line.touched .yo-line-v { animation: yo-touch 520ms var(--ease-settle); }
-.yo-lines .yo-rule { margin-top: 18px; }
-.yo-peek .yf { padding-top: 20px; }
-.yf.peek .yf-body { grid-template-columns: auto; }
+/* ── the front: the pass's fields as tiles, sized by the room the pass gives each; then a glimpse of Plux's side ── */
+.yo-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 40px; }
+.yo-tile { position: relative; grid-column: span var(--yo-span); display: flex; flex-direction: column; gap: 12px; min-height: 104px; padding: 18px 0 22px; border-top: 1px solid rgb(var(--paper-rgb) / 0.08); }
+.yo-tile-k > div { display: flex; width: 100%; justify-content: space-between; }
+.yo-tile-k label span:first-child { font-size: 13px; font-weight: 600; color: var(--faint); }
+.yo-tile-v { flex: 1; display: flex; align-items: flex-end; min-width: 0; font-size: 16px; line-height: 1.35; color: var(--text); transition: filter var(--m-hover) var(--m-out); }
+.yo-tile-v b { font-weight: 650; }
+.yo-tile[data-k='heading'] .yo-tile-v { font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; }
+.yo-tile[data-k='teach'] .yo-teach b { font-size: 19px; }
+.yo-tile[data-k='intro'] .yo-hand { font-size: 24px; }
+/* off the pass: the words go quiet (filter, never opacity) and say so */
+.yo-tile.off .yo-tile-v { filter: saturate(0) brightness(0.5); }
+.yo-tile-off { position: absolute; right: 0; bottom: 22px; font-size: 12.5px; color: var(--faint); opacity: 0; translate: 0 4px; transition: opacity var(--m-hover) var(--m-out), translate var(--m-hover) var(--m-out); pointer-events: none; }
+.yo-tile.off .yo-tile-off { opacity: 1; translate: 0 0; }
+.yo-tile.touched .yo-tile-v { animation: yo-touch 520ms var(--ease-settle); }
+.yo-front .yo-rule { margin-top: -16px; }
+@media (prefers-reduced-motion: reduce) { .yo-tile.touched .yo-tile-v { animation: none; } }
+
+/* the glimpse of Plux's side: one strip, the count beside every dot, nothing to read or press (the pass turns it) */
+.yf.peek { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 22px 26px; }
+.yf.peek .yf-body { padding: 0; grid-template-columns: auto; }
+.yf.peek .yf-total { flex-direction: column; gap: 4px; }
+
+/* Plux's line on the back: no card, one amber word and the sentence, on the section it's about */
+.yo-advice { display: flex; align-items: baseline; gap: 14px; margin-bottom: -16px; }
+.yo-advice-who { flex: none; font: 700 12px/1 var(--ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-amber); }
+.yo-advice p { margin: 0; font-size: 15.5px; color: var(--soft); }
+.yo-sec-dot { flex: none; width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: var(--brand-amber); }
+.yo-sec-n + .yo-sec-dot { margin-left: 10px; }

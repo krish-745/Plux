@@ -1,7 +1,7 @@
 /**
  * Your proof (YOU-02): twelve weeks of days as one strip of marks, filtered by branch. A day off is a quiet outline,
- * never a miss. Pick a day and what was proven on it opens beside the strip, with what each proof was. The marks
- * you've earned sit under the strip; each opens the day it was earned on (the strip keeps its place).
+ * never a miss. Pick a day and what was proven on it opens beside the strip, with what each proof was. The marks live
+ * in Marks and chalk, once.
  * One pages live in Notebook, so this links there instead of copying them.
  */
 import { type CSSProperties } from 'react'
@@ -9,7 +9,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { BRANCHES, DAYS, HEAT, MARKS, dayDate, dayLabel, heatBranch, proofsOn, shortDay, totalProofs } from '../data'
+import { BRANCHES, DAYS, HEAT, MARKS, dayDate, dayLabel, heatBranch, proofsOn, totalProofs } from '../data'
 import { record } from '../record'
 
 const LEVEL = ['l0', 'l1', 'l2', 'l3', 'l4']
@@ -50,6 +50,7 @@ function Strip() {
           )
         })}
       </div>
+      <p className="yr-strip-key" aria-hidden><span>Less</span>{['', 'l1', 'l2', 'l3', 'l4'].map((l) => <i key={l} className={cx('yr-cell', l)} />)}<span>More</span></p>
     </div>
   )
 }
@@ -82,30 +83,6 @@ function Day() {
   )
 }
 
-/** the marks: Plux icons with their counts; each opens the day it was last earned */
-function Marks() {
-  useTrack(record)
-  return (
-    <div className="yr-marks" role="list" aria-label="Marks you’ve earned">
-      {MARKS.map((m) => (
-        <button
-          key={m.id}
-          type="button"
-          role="listitem"
-          className={cx('yr-mark', !m.count && 'none', m.lastDay != null && record.day === m.lastDay && 'on')}
-          disabled={m.lastDay == null}
-          data-tip={m.lastDay != null ? `${m.line}. Last on ${shortDay(m.lastDay)}` : `${m.line}. Not yet`}
-          onClick={() => { if (m.lastDay != null) { record.branch = 'All'; record.day = m.lastDay } }}
-        >
-          <span className="yr-mark-ic"><Icon name={m.icon} size={20} /></span>
-          <b>{m.t}</b>
-          <span className="num">{m.count ? `×${m.count}` : 'Not yet'}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
 export default function Proof() {
   useTrack(record)
   return (
@@ -121,7 +98,6 @@ export default function Proof() {
         <Strip />
         <Day />
       </div>
-      <Marks />
       <p className="yr-elsewhere">
         <span className="yr-faint">Exam one pages are made from this proof.</span>
         <a className="pill small ghosted" href="/riffs/notebook/v1">Open them in Notebook<Icon name="arrow" size={14} /></a>
