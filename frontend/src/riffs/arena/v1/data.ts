@@ -3,7 +3,7 @@
  * round-3 fixtures (MOD-10/11/12, 03g §3), with each room's push written on the goal's own axes so the tape can lay
  * the student's level beside it. Levels are sample graded rounds. Nothing here is validated.
  */
-import type { CardFace } from '@/riffs/onboarding/v4/badge'
+import type { CardFace } from '@/base/pass/badge'
 import type { Axis, Opponent } from '@/base/arena'
 import type { PlayedMatch } from '@/base/arena'
 
