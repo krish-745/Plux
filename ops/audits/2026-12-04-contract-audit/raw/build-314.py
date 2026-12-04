@@ -300,6 +300,7 @@ w("- **The notebook saves only in the browser.** Close the browser data and the 
 w("- **Two examples.** (1) %s: kept in %s. (2) %s: kept in %s." % (c(_uw_nb[0]["write"], 90) if _uw_nb else "a notebook save", c(_uw_nb[0]["stored_in"], 40) if _uw_nb else "the browser", c(_uw_ex[0]["write"], 90), c(_uw_ex[0]["stored_in"], 40)))
 w("- **%d writes we looked at do not survive a reload.** The student thinks it saved; it did not." % len(UW))
 w("- **What works today.** %d backend operations are called by a screen and %d of the %d calls have a matching answer shape; every call the frontend makes has a route (%d missing)." % (len(HASSCREEN), _shape_ok, n_calls, len(CALL_NO_ROUTE)))
+w("- **The browser run is not complete.** Only journey 1 (onboarding) was run in a real browser: 4 calls, all fine. Journeys 2 and 3 were not proven (a retry used the wrong backend app). Everything else here is proven by API runs or read from the code; see section 8.")
 w("- **What to do first.** (1) Mount the routers that exist but are switched off (ticket 12, T278). (2) Fix the %d answer-shape gaps (section 3.4). (3) Make the %d unsaved writes save, starting with the notebook. (4) Then build the screens for the routes with no screen, easy ones first (next section)." % (len(GAP), len(UW)))
 w("- **How much frontend work is left for the routes with no screen.** %d groups, very rough: %d very high, %d medium, %d easy, about %g to %g days for one developer. The numbers are estimates, not measurements." % (sum(FE_TOT[t]["groups"] for t in TIERS), FE_TOT["VERY HIGH"]["groups"], FE_TOT["MEDIUM"]["groups"], FE_TOT["EASY"]["groups"], FE_LO, FE_HI))
 w("")
@@ -540,7 +541,7 @@ if har or shots:
     def api_calls(p):
         ents = json.loads(p.read_text(encoding="utf-8"))["log"]["entries"]
         return ", ".join("%s %s %s" % (e["request"]["method"], "/" + e["request"]["url"].split("//", 1)[1].split("/", 1)[1].split("?")[0], e["response"]["status"]) for e in ents if "/api/" in e["request"]["url"]) or "none"
-    w("**In progress, not complete.** Another helper is writing [runtime/](runtime/) (a browser run of the 3.14 app against the backend). Present at build time: %d HAR files (%s; tens of MB each, do not commit as they are), %d screenshots. %s Nothing in this report depends on it." % (
+    w("**Partial, not complete: journey 1 only. A retry on 5 Dec was invalid (it started the wrong backend app), so journeys 2 and 3 are not proven.** See [RUNTIME.md](RUNTIME.md). Local files at build time: %d HAR files (%s; tens of MB each, do not commit as they are), %d screenshots. %s Nothing in this report depends on it." % (
         len(har), ", ".join(p.name for p in har), len(shots), ("Report files: %s." % ", ".join("[%s](runtime/%s)" % (p.name, p.name) for p in rt_docs)) if rt_docs else "No summary or journey report file yet."))
     w("")
     w("Partial readout so far (`/api/` requests in each HAR, computed here): %s. Only the onboarding start was reached in those; a full journey is not yet shown." % "; ".join("%s: %s" % (p.name, api_calls(p)) for p in har))
