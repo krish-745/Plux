@@ -1,0 +1,6 @@
+surface	rids	proposed route	owner	note
+Notebook: save a block, versions	R-178;R-179;R-184;R-185;R-186	none yet (POST /api/students/{sid}/notebook/blocks, GET .../notebook/versions)	tech-lead, needs phase L ticket	No notebook route on the base; /mvp notebook is sample data
+Studio: rooms, plan to design list	R-151;R-159;R-355	none yet	product-lead, needs phase L ticket	/mvp studio and todo are design surfaces with no API
+Board commands: focus tags, lines, generated lessons	R-043;R-044;R-045;R-139	none yet (board command runtime)	tech-lead, needs phase L ticket	Board command runtime is R-043; contract has no route
+Arena: practice rooms, reports	R-127;R-130	none yet; mock routes exist for GATE and Quant only	tech-2, needs phase L ticket	Arena rooms and reports have no route
+Modality and voice: stt, tts, voice pending	R-100;R-101;R-102;R-103;R-104;R-105;R-106;R-107;R-108	proposed /api/plux/voice/stt, /api/plux/voice/tts (contract 3.1); base serves speech and voice-pending routes only	tech-lead, speech waits for E14 (T176)	Plux voice routes are proposed, not on the base

@@ -9,10 +9,12 @@ plus the Postgres start of the injection suite.
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -114,14 +116,66 @@ def invariants(**_) -> dict:
     return run()
 
 
-def metamorphic(**_) -> dict:
-    """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
-    from evals.metamorphic.run import run
+def label_agreement(**_) -> dict:
+    from evals.labels.agreement import run
 
     return run()
 
 
+def metamorphic(*, detailed=False, **_) -> dict:
+    """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
+    from evals.metamorphic.run import run, run_suite
+
+    return run_suite() if detailed else run()
+
+
+def plux(*, detailed=False, **_) -> dict:
+    """T042: the v2 agent's ten suites. NOT_BUILT is never PASS: with nothing built and nothing passing it says so."""
+    if detailed:
+        from evals.plux.run import SUITES as PLUX_SUITES
+        from evals.plux.run import run_suite
+
+        rows = [run_suite(name, live=False) for name in PLUX_SUITES]
+        status = "FAIL" if any(row["status"] == "FAIL" for row in rows) else (
+            "PASS" if all(row["status"] == "PASS" for row in rows) else "NOT_BUILT"
+        )
+        summary = ", ".join(f"{row['suite']}={row['status']}" for row in rows)
+        return {"status": status, "summary": summary, "rows": rows}
+    res = _conv("plux")()
+    if res["status"] == "PASS" and "not_built" in res["summary"] and "pass" not in res["summary"].replace("not_built", ""):
+        res["status"] = "NOT_BUILT"
+    return res
+
+
+def mechanisms(*, detailed=False, **_) -> dict:
+    """T089: the scripted agent mechanisms suite (evals/agent). NOT_BUILT and SKIPPED rows are never green."""
+    from evals.agent.run import run
+
+    if detailed:
+        with TemporaryDirectory(prefix="funda-mechanisms-") as directory:
+            output = Path(directory)
+            result = run(out_dir=output)
+            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+        return {**result, "rows": report["rows"]}
+    return run()
+
+
+def ps_bundle(**_) -> dict:
+    from evals.ps_bundle.run import run
+
+    return run()
+
+
+def _plux(name: str):
+    def run(**_) -> dict:
+        from evals.plux.run import run as run_plux
+
+        return run_plux(name)
+    return run
+
+
 SUITES = {
+    "label_agreement": label_agreement,
     "invariants": invariants,
     "metamorphic": metamorphic,
     "onboarding": onboarding,
@@ -139,6 +193,16 @@ SUITES = {
     "retrieval_port": retrieval_port,  # retrieval gold: hits at 3, pool recall, leaks at the shipped floors
     "copilot": _conv("copilot"),  # Part 9 §9.7 V-copilot: 20 cases, moves 11 of 12, changes 4 of 4, hostile 4 of 4
     "routing": _conv("routing"),  # V-routing: 38 code rows; plan questions never sent to the notes (2026-11-30)
+    "plux": plux,  # T042: the v2 agent's ten suites (04c, 04i); NOT_BUILT until v2 wires evals/plux/port.py
+    "mechanisms": mechanisms,  # T089: scripted agent mechanisms; a blocking failure exits 2, NOT_BUILT is not a pass
+    "ps_bundle": ps_bundle,
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
+    "plux_paths": _plux("paths"),
+    "plux_side": _plux("side"),
+    "plux_tools": _plux("tools"),
+    "plux_claims": _plux("claims"),
+    "plux_why": _plux("why"),
+    "plux_guard": _plux("guard"),
+    "plux_memory": _plux("memory"),
 }
 QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py

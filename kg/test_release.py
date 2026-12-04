@@ -1,5 +1,7 @@
 """build.py --release (PRD v2 04f §5): the manifest is a pure function of seed_data/kg."""
 import json
+import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -117,9 +119,14 @@ def test_disputed_keys_are_listed_in_the_manifest_and_stamped_as_unservable():
 
     import load_pg
 
-    manifest = release.manifest(39)
+    version, _ = release.latest()
+    manifest = release.manifest(version)
     quarantined = release.g3_serving_quarantine()
-    assert len(quarantined) == 9
+    previous_receipts = json.loads((release.HERE / "gates" / "t123_objective_keys.json").read_text())
+    previous_disputes = {item for item, record in previous_receipts["items"].items()
+                         if record["status"] == "key_disputed"}
+    assert len(previous_disputes) == 9
+    assert quarantined == previous_disputes | {"q_csx26_mse2024_ed2f59_3_b"}
     assert quarantined <= set(manifest["g3_receipts"]["quarantined_item_ids"])
 
     conn = MagicMock()
@@ -144,3 +151,68 @@ def test_bands_frozen_when_items_are_added(monkeypatch):
     assert {k: after[k] for k in old} == {k: before[k] for k in old} == old
     assert all(1 <= after[f"new_{i}"] <= 10 for i in range(100))
     assert load_pg.frozen_ranks({}, include_unrated=True) == bands
+
+
+def test_graph_only_seed_change_changes_graph_sha_not_bank_sha():
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        temp_path = Path(temp)
+        seed = temp_path / "seed"
+        graph = seed / "cs"
+        graph.mkdir(parents=True)
+        for name in (*release.BANK_FILES, *release.GRAPH_FILES):
+            (graph / f"{name}.json").write_text("[]\n", encoding="utf-8")
+
+        bank_before = release.bank_sha(["cs"], seed=seed)
+        graph_before = release.graph_sha(["cs"], seed=seed)
+
+        (graph / "kg_edges.json").write_text(
+            '[{"src":"skill_a","dst":"skill_b","type":"requires","w":1.0}]\n', encoding="utf-8"
+        )
+        assert release.bank_sha(["cs"], seed=seed) == bank_before
+        assert release.graph_sha(["cs"], seed=seed) != graph_before
+
+
+def test_summary_only_review_metadata_change_changes_graph_sha_not_bank_sha():
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        temp_path = Path(temp)
+        seed = temp_path / "seed"
+        graph = seed / "cs"
+        graph.mkdir(parents=True)
+        for name in (*release.BANK_FILES, *release.GRAPH_FILES):
+            (graph / f"{name}.json").write_text("[]\n", encoding="utf-8")
+        summary_file = temp_path / "summaries.jsonl"
+        summary_file.write_text(
+            '{"id":"skill_a","summary":"A summary.","status":"proposed","by":""}\n', encoding="utf-8"
+        )
+
+        bank_before = release.bank_sha(["cs"], seed=seed)
+        graph_before = release.graph_sha(["cs"], seed=seed, summary_file=summary_file)
+        summary_file.write_text(
+            '{"id":"skill_a","summary":"A summary.","status":"approved","by":"tech-pm"}\n',
+            encoding="utf-8",
+        )
+
+        assert release.bank_sha(["cs"], seed=seed) == bank_before
+        assert release.graph_sha(["cs"], seed=seed, summary_file=summary_file) != graph_before
+
+
+def test_write_cuts_on_graph_sha_change_and_is_idempotent(monkeypatch):
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        temp_path = Path(temp)
+        output = temp_path / "releases"
+        output.mkdir()
+        previous = {"bank_sha": "same-bank", "graph_sha": "old-graph"}
+        (output / "bank_v1.json").write_text(json.dumps(previous), encoding="utf-8")
+        current = {"bank_sha": "same-bank", "graph_sha": "new-graph", "tiers": {}, "gates": {},
+                   "go_no_go": {"goals": []}}
+        monkeypatch.setattr(release, "OUT", output)
+        monkeypatch.setattr(release, "ROOT", temp_path)
+        monkeypatch.setattr(release, "manifest", lambda version: {**current, "version": f"bank v{version}"})
+
+        release.write()
+        second = json.loads((output / "bank_v2.json").read_text(encoding="utf-8"))
+        assert second["bank_sha"] == previous["bank_sha"]
+        assert second["graph_sha"] == current["graph_sha"]
+
+        release.write()
+        assert sorted(path.name for path in output.glob("bank_v*.json")) == ["bank_v1.json", "bank_v2.json"]

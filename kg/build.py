@@ -31,6 +31,36 @@ def graph_files(pattern, root=None):
     return dict(sorted(found.items()))
 
 
+def apply_reviewed_prerequisites(courses, path):
+    """Add individually approved ME edges; leave all other proposals out."""
+    nodes = {}
+
+    def visit(node):
+        if "id" in node:
+            nodes.setdefault(node["id"], []).append(node)
+        for child in node.get("children", []):
+            visit(child)
+
+    for course in courses:
+        for topic in course["topics"]:
+            visit(topic)
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        for required, review in row.get("edge_reviews", {}).items():
+            if review.get("status") != "approved":
+                continue
+            if not review.get("by") or required not in row.get("requires", []):
+                raise ValueError(f"invalid prerequisite review for {row['id']} -> {required}")
+            matches = nodes.get(row["id"], [])
+            if len(matches) != 1:
+                raise ValueError(f"reviewed prerequisite source {row['id']} has {len(matches)} definitions")
+            requires = matches[0].setdefault("requires", [])
+            if required not in requires:
+                requires.append(required)
+
+
 def build(courses):
     """Return (graph, ontology, modules, errors) for a list of course dicts."""
     errors, nodes, part_of = [], {}, []
@@ -463,6 +493,20 @@ def check_goals(goals, leaf_ids, handles):
     return errors
 
 
+def shared_pool_leaf_ids():
+    """Return CS and Econ skill IDs that a common-graph goal may share through pool links."""
+    leaf_ids, errors = set(), []
+    for graph_name in ("cs", "econ"):
+        roots = (HERE / graph_name, COMMON)
+        courses = [json.loads(p.read_text(encoding="utf-8"))
+                   for root in roots for p in sorted(root.glob("*/courses/*.json"))]
+        graph, _, _, problems = build(courses)
+        errors.extend(f"{graph_name}: {problem}" for problem in problems)
+        if graph:
+            leaf_ids.update(n["id"] for n in graph["nodes"] if n["is_leaf"])
+    return leaf_ids, errors
+
+
 def check_aliases(aliases, leaf_ids):
     """kg/skill_aliases.json: {"_review": {...}, skill id: [alias, ...]}. Returns a list of problems."""
     errors = []
@@ -573,6 +617,21 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--load-summaries" in argv:
+        if argv != ["--load-summaries"]:
+            print("--load-summaries runs on its own after loading the graph seed", file=sys.stderr)
+            return 2
+        path = HERE / "node_summaries" / "summaries.jsonl"
+        with db_conn() as conn:
+            from kb.node_contract import load_summaries
+
+            missing = load_summaries(conn, path)
+            if missing:
+                conn.rollback()
+                print(f"summary import rolled back: {missing} IDs are absent from the loaded graph", file=sys.stderr)
+                return 1
+        print("node summaries imported; existing approvals preserved")
+        return 0
     if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
         from release import write
         return write()
@@ -599,6 +658,8 @@ def main(argv):
         print("--reset only goes with --load or --load-seed", file=sys.stderr)
         return 2
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json").values()]
+    if gname == "me":
+        apply_reviewed_prerequisites(courses, HERE / "me" / "prerequisite_proposals.jsonl")
     graph, ontology, modules, errors = build(courses)
     programs = [(p.parent, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(ROOT.glob("*/program.json"))]
     views = []
@@ -618,7 +679,12 @@ def main(argv):
         errors += check_resources(rfiles, leaf_ids, {s["id"] for s in sources + xsources}, handles)
         gpath = ROOT / "goals.json"
         goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
-        errors += check_goals(goals, leaf_ids, handles)
+        goal_leaf_ids = leaf_ids
+        if gname == "common" and goals:
+            shared_leaf_ids, shared_errors = shared_pool_leaf_ids()
+            goal_leaf_ids = leaf_ids | shared_leaf_ids
+            errors += [f"shared goal targets: {e}" for e in shared_errors]
+        errors += check_goals(goals, goal_leaf_ids, handles)
         apath = ROOT / "skill_aliases.json"
         errors += check_aliases(json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}, leaf_ids)
         spath = ROOT / "skill_same.json"
@@ -658,7 +724,9 @@ def main(argv):
             if load_db:
                 # Every graph's programmes, so shared courses keep all programme links.
                 every = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/*/program.json"))]
-                data = rows(courses, graph, every, sources, qfiles, nfiles, goals)
+                common_goals_path = COMMON / "goals.json"
+                shared_goals = json.loads(common_goals_path.read_text(encoding="utf-8")) if gname in ("cs", "econ") and common_goals_path.exists() else []
+                data = rows(courses, graph, every, sources, qfiles, nfiles, goals, shared_goals=shared_goals)
                 loaded = load(conn, data, sources + xsources, reset, commit=not export)
             if export:
                 counts = export_seed(conn)

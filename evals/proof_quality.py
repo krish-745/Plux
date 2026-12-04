@@ -1,4 +1,4 @@
-"""Measure first-proof accuracy on the live D019 planner with development profiles."""
+"""Measure first-proof accuracy on the prototype planner with development profiles."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,7 @@ import re
 import tempfile
 from collections import Counter, defaultdict, deque
 from contextlib import nullcontext
+from math import sqrt
 from pathlib import Path
 from unittest.mock import patch
 
@@ -23,6 +24,7 @@ from evals.metamorphic.run import (
 from evals.sim.model import Item
 from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, difficulty_of
 from experiments.prototype_1_3.realdata import leaf_truth
+from experiments.prototype_1_3.settings import PRESETS
 
 ROOT = Path(__file__).resolve().parents[1]
 SIMULATORS = ("sim1", "sim1b")
@@ -261,7 +263,7 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
         _drop_student(w, learner)
 
 
-def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False):
+def dev_rows(w, engine2, profiles, seeds, weeks, *, preset, compare_repeat_weight=False):
     from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
     from experiments.prototype_1_3.orchestrator import PlanInvalid
 
@@ -276,7 +278,7 @@ def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False)
             reason = str(error)
         for seed in seeds:
             for simulator in SIMULATORS:
-                row = {"student": sid, "seed": seed, "simulator": simulator, "weeks": weeks}
+                row = {"student": sid, "seed": seed, "simulator": simulator, "weeks": weeks, "preset": preset}
                 if compare_repeat_weight:
                     row["compare_repeat_weight"] = True
                 if reason is not None:
@@ -286,12 +288,23 @@ def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False)
                                            compare_repeat_weight=compare_repeat_weight)}
 
 
+def _wilson95(successes, total):
+    if not total:
+        return None
+    z = 1.959963984540054
+    p = successes / total
+    scale = 1 + z**2 / total
+    center = (p + z**2 / (2 * total)) / scale
+    margin = z * sqrt(p * (1 - p) / total + z**2 / (4 * total**2)) / scale
+    return [max(0.0, center - margin), min(1.0, center + margin)]
+
+
 def _group_metrics(group, arm, *, paired):
     counts = Counter(dict.fromkeys(
         ("events", "eligible_evidence", "proofs", "false_proofs", "checks_on_proven_topics", "unscored_proofs"),
         0,
     ))
-    scored = [row for row in group if "blocked" not in row] if paired else group
+    scored = [row for row in group if "blocked" not in row]
     for row in scored:
         counts.update(row.get("arms", {}).get(arm, {}))
     proofs = counts["proofs"]
@@ -304,6 +317,7 @@ def _group_metrics(group, arm, *, paired):
         "rejected_plans": sum(row.get("invalid_plans", 0) for row in group),
         "final_plans_with_verifier_findings": sum(bool(row.get("final_verifier_violations")) for row in group),
         "false_proven_rate": rate,
+        "false_proven_wilson95": _wilson95(counts["false_proofs"], proofs),
         "checks_per_proof": counts["checks_on_proven_topics"] / proofs if proofs else None,
     }
 
@@ -328,6 +342,11 @@ def summarize(rows):
     weeks = {row["weeks"] for row in rows}
     if len(weeks) != 1:
         raise ValueError("Reports must come from a single replay horizon and contain at least one row.")
+    presets = {row.get("preset", "d019") for row in rows}
+    if len(presets) != 1:
+        raise ValueError("Use outputs from one proof preset per report.")
+    preset = presets.pop()
+    proof_rule = PRESETS[preset]["proof_rule"]
     modes = {row.get("compare_repeat_weight", False) for row in rows}
     if len(modes) != 1:
         raise ValueError("Use outputs from one replay mode per report.")
@@ -337,14 +356,20 @@ def summarize(rows):
         identity = row["simulator"], row["seed"], row["student"]
         if identity in seen:
             raise ValueError(f"Duplicate replay: {identity}")
-        if paired and "blocked" not in row:
+        if "blocked" not in row:
             scores = row.get("arms")
             missing = [
                 arm for arm in arms
                 if not isinstance(scores, dict) or not isinstance(scores.get(arm), dict)
             ]
             if missing:
-                raise ValueError(f"Paired replay {identity} is missing arm scores: {', '.join(missing)}")
+                mode = "Paired replay" if paired else "Replay"
+                raise ValueError(f"{mode} {identity} is missing arm scores: {', '.join(missing)}")
+            for arm in arms:
+                total = scores[arm].get("proofs")
+                false = scores[arm].get("false_proofs")
+                if type(total) is not int or type(false) is not int or not 0 <= false <= total:
+                    raise ValueError(f"Replay {identity}, arm {arm}, has invalid proof counts.")
         seen.add(identity)
         groups[identity[:2]].append(row)
     results = [
@@ -381,8 +406,9 @@ def summarize(rows):
             "observed_seed_zero_pairs": len(seed_zero_pairs),
             "truth_threshold": TRUE_MASTERY_BAR,
             "checks_per_proof_scope": "submitted diagnostics before the first proof of each scored topic",
-            "plans_issued_by": "current D019",
-            "proof_rules": {"c": "current D019", HALF_REPEAT_ARM: "D019 with half Elo step for eligible repeats"},
+            "preset": preset,
+            "plans_issued_by": preset,
+            "proof_rules": {"c": proof_rule, HALF_REPEAT_ARM: f"{proof_rule} with half Elo step for eligible repeats"},
             "groups": results, "pooled_by_simulator": pooled,
         }
     return {
@@ -394,7 +420,8 @@ def summarize(rows):
             "c": "submitted diagnostics before first proof of each scored topic",
             "d": "diagnostics with positive evidence weight before first proof of each scored unit",
         },
-        "proof_rules": {"c": "trusted_fast_elo", "d": "engine2 unit shadow"},
+        "preset": preset,
+        "proof_rules": {"c": proof_rule, "d": "engine2 unit shadow"},
         "shadow_truth": "mean simulated mastery over all mapped unit members, at first proof",
         "true_mastery_bar": TRUE_MASTERY_BAR,
         "false_proven_limit": FALSE_PROVEN_LIMIT,
@@ -404,7 +431,10 @@ def summarize(rows):
 
 
 def main(argv=None):
+    from prototype.api.config import get_p1_settings
+
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preset", choices=sorted(PRESETS), default=get_p1_settings().preset)
     parser.add_argument("--students", nargs="+", help="Limit the replay to these development profile IDs.")
     parser.add_argument("--seeds", nargs="+", default=SEEDS, type=int)
     parser.add_argument("--weeks", default=WEEKS, type=int)
@@ -433,7 +463,7 @@ def main(argv=None):
     if not re.fullmatch(r"funda_test_[a-z0-9_]+", database):
         parser.error("Set DATABASE_URL to a dedicated PostgreSQL database named funda_test_<suffix>.")
     os.environ.update(
-        P1_PRESET="d019", P1_KG_FROM_PG="1", P1_STUDENTS="S026", ENGINE2_SHADOW="0",
+        P1_PRESET=args.preset, P1_KG_FROM_PG="1", P1_STUDENTS="S026", ENGINE2_SHADOW="0",
         FUNDA_TRACING="off", LLM_FAKE="1", LLM_MODEL="", LLM_API_KEY="", EMBEDDING_MODEL="",
         LITELLM_LOCAL_MODEL_COST_MAP="True", HARNESS_PATH=str(ROOT),
     )
@@ -442,14 +472,15 @@ def main(argv=None):
         os.environ["P1_DATA_DIR"] = data_dir
         w = build_world()
         if args.compare_repeat_weight:
-            for row in dev_rows(w, None, selected, args.seeds, args.weeks, compare_repeat_weight=True):
+            for row in dev_rows(w, None, selected, args.seeds, args.weeks,
+                                preset=args.preset, compare_repeat_weight=True):
                 print(json.dumps(row, sort_keys=True), flush=True)
             return
         from prototype.api.engine2 import shadow
 
         with shadow.connect() as conn:
             engine2 = shadow.open_engine(conn, read_only=True)
-            for row in dev_rows(w, engine2, selected, args.seeds, args.weeks):
+            for row in dev_rows(w, engine2, selected, args.seeds, args.weeks, preset=args.preset):
                 print(json.dumps(row, sort_keys=True), flush=True)
 
 

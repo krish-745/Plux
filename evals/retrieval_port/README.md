@@ -10,6 +10,7 @@ Questions with known answers, used to measure the note search that the Professor
 | `gold_v2.jsonl` | 48 on-topic, ids `g001`..`g048` (econ 10, me 8, cs 8, common 6, founder 8, design 8) | tech-3 with Antigravity, from `GOLD_BRIEF.md` | draft |
 | `offtopic.jsonl` | 30 off-topic, `o01`..`o30` | tech-3 | |
 | `offtopic_v2.jsonl` | 30 off-topic, `o31`..`o60` | tech-3 with Antigravity | |
+| `empty_scope.jsonl` | 4 skills with no linked material (T226), `e01`..`e04` | tech-1 | draft |
 | `GOLD_NOTES.md` | Counts, and the rows a reviewer should look at first | Antigravity | |
 
 An on-topic row names the notes or links that answer it. It's a hit when one of them is in the port's top 3. An off-topic row leaks when the port returns any passage at all.

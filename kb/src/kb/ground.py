@@ -28,7 +28,7 @@ class Grounding(BaseModel):
     nodes: list[dict]       # find_nodes rows after the frontier fuse: id, level, kind, graph, name, rank
     skills: list[str]       # what the top node stands for; empty on no_node and low_rank
     passages: list[dict]    # retrieve.passages rows, each with its sources and pages
-    fallback: str | None    # None, "no_node", "low_rank" or "no_vector"
+    fallback: str | None    # None, "no_node", "low_rank", "no_scope" (skills resolved, no material; `skills` says which) or "no_vector"
     ms: dict[str, int]      # embed, nodes, passages
     _qv: tuple[str, str] | bool = PrivateAttr(default=False)
 
@@ -85,11 +85,13 @@ def _store_event(query_sha: str, graphs: list[str], reason: str, ms: dict, turn_
 
 def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None, k: int = 5,
            turn_id: int | None = None, qv: tuple[str, str] | None | bool = None, *,
-           record_event: bool = True) -> Grounding:
+           record_event: bool = True, widen: bool = False) -> Grounding:
     """Nodes, skills and cited passages for the student's words. `graphs`: the graphs the student may see.
     `frontier`: their frontier skill ids, best first; a node both searched for and on the frontier rises.
     `turn_id`: stored with a fallback event so the trace can join it to the turn.
-    `qv`: reuse a (model, halfvec) pair, use False for words only, or let ground embed when None."""
+    `qv`: reuse a (model, halfvec) pair, use False for words only, or let ground embed when None.
+    `widen`: when the resolved skills have no material, False (default) returns no passages and `fallback="no_scope"`;
+    True searches the whole visible graph instead, rows marked `in_scope` False, `fallback` still "no_scope"."""
     graphs = [graphs] if isinstance(graphs, str) else list(graphs)
     marks = [time.perf_counter()]
     if qv is None:
@@ -100,6 +102,10 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
     near = neighbourhood(graphs, frontier or [])
     if near and (words or vec):
         nodes = retrieve.node_rows(retrieve.rrf([words, vec, near])[:retrieve.POOL])
+    if nodes:
+        from kb import node_contract
+        with db.cursor() as cur:
+            nodes = node_contract.enrich_rows(cur.connection, nodes)
     reason = None
     if not nodes:
         reason = "no_node"
@@ -109,7 +115,10 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
     skills = top["skills"] if top else []
     marks.append(time.perf_counter())
     passage_skills = retrieve._skills_of(graphs, nodes[:PASSAGE_NODES]) if top else []
-    passages = retrieve.passages(graphs, text, skills=passage_skills, k=k, qv=qv)
+    if passage_skills and not retrieve.scope_of(graphs, passage_skills):
+        reason = "no_scope"
+    passages = [] if reason == "no_scope" and not widen else retrieve.passages(
+        graphs, text, skills=passage_skills, k=k, qv=qv)
     marks.append(time.perf_counter())
     if not reason and not qv:
         reason = "no_vector"

@@ -78,9 +78,63 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
             and s.consecutive_misses == 0
             and sigmoid(s.elo_theta) >= settings.ELO_PROVEN
         )
+    elif settings.ACTIVE["proof_rule"] == "confident_elo":
+        # Lab: two passes on different items, the latest not a miss, and we are sure enough the score is high.
+        # A steady student gets there in fewer answers; a right-wrong-right student needs more.
+        s.proficiency_demonstrated = (
+            len(s.passed_items) >= 2
+            and s.consecutive_misses == 0
+            and confident_low(s) >= settings.CONF_BAR
+        )
     else:
         s.proficiency_demonstrated = s.routine_unlocked and s.lcb_25 >= GATE_LCB
     return s
+
+
+def confident_low(s: SkillKTState) -> float:
+    """The lower edge of the band around P(right on a typical question), at CONF_Z."""
+    return sigmoid(s.elo_theta - settings.CONF_Z * math.sqrt(max(s.elo_var, 0.0)))
+
+
+def proof_line(s: SkillKTState) -> dict | None:
+    """The evidence line for the confident_elo rule (Proof-3): why a topic is Proven, or why not yet.
+
+    {"proven", "more", "words"}; `more` is how many more right answers on new questions, one a day, would prove it
+    (None past 30). Other presets have no such line and get None, so their own wording stays."""
+    if settings.ACTIVE["proof_rule"] != "confident_elo":
+        return None
+    passes = len(s.passed_items)
+    if s.proficiency_demonstrated:
+        sure = round(50 * (1 + math.erf(settings.CONF_Z / math.sqrt(2))))  # z 1.28 is a 90% one-sided band
+        quarters = max(int(confident_low(s) * 4), 1)
+        return {"proven": True, "more": 0,
+                "words": f"Proven: right on {passes} different questions, and we're {sure}% sure you'd get at least "
+                         f"{quarters} in 4 right."}
+    theta, var, more = s.elo_theta, s.elo_var, None
+    for k in range(1, 31):
+        theta, var = confident_update(theta, var, 1.0, 0.0, 1.0)
+        if passes + k >= 2 and sigmoid(theta - settings.CONF_Z * math.sqrt(var)) >= settings.CONF_BAR:
+            more = k
+            break
+    if more is None:
+        return {"proven": False, "more": None,
+                "words": "Not proven yet: it needs a longer run of steady answers on different questions."}
+    lead = "your latest answer needs to be right, and then " if s.consecutive_misses > 0 else ""
+    return {"proven": False, "more": more,
+            "words": f"Not proven yet: {lead}{more} more steady answer{'s' if more != 1 else ''} on different "
+                     f"questions."}
+
+
+def confident_update(theta: float, var: float, y: float, d_i: float, dt_days: float) -> tuple[float, float]:
+    """One Bayesian step for a logistic score with a normal belief (the Laplace step, Glicko without its g factor).
+
+    The uncertainty first grows with the days since the last answer, then shrinks by the answer's information
+    p(1-p). The score moves by var * (y - p): big moves while we know little, small ones once we are sure.
+    y is the effective result in [0, 1], so a hinted pass (a lower y) moves it less."""
+    var = var + settings.CONF_DRIFT_PER_DAY * max(0.0, dt_days)
+    p = sigmoid(theta + d_i)
+    var = 1.0 / (1.0 / var + p * (1.0 - p))
+    return theta + var * (y - p), var
 
 
 def finish(
@@ -106,6 +160,12 @@ def finish(
                     s.proof_passed_questions.append(proof.question_id)
                     if item_id:
                         s.passed_items.append(item_id)
+    elif settings.ACTIVE["proof_rule"] == "confident_elo":
+        s.elo_theta, s.elo_var = confident_update(
+            prev.elo_theta, prev.elo_var, y_eff, d_i, t_days - prev.last_timestamp_days
+        )
+        if right and item_id and item_id not in s.passed_items:
+            s.passed_items.append(item_id)
     else:
         s.elo_theta += settings.ELO_K * (y_eff - sigmoid(prev.elo_theta + d_i))
         if right and item_id and item_id not in s.passed_items:
@@ -127,6 +187,7 @@ def finish(
         else:
             s.proficiency_demonstrated = False
             s.elo_theta, s.passed_items, s.run = 0.0, [], 0
+            s.elo_var = settings.CONF_PRIOR_VAR
             s.review_k, s.next_review_day = 0, None
         return s
     if ladder:

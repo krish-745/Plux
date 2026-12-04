@@ -32,13 +32,17 @@ CREATE TABLE student_skill_state (student_id TEXT, skill_id TEXT, state_json TEX
 CREATE TABLE plan_versions (student_id TEXT, version INTEGER, trigger TEXT, trigger_event_id INTEGER,
                             plan_json TEXT NOT NULL, delta_json TEXT, PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id INTEGER PRIMARY KEY, action TEXT NOT NULL, payload_json TEXT NOT NULL);
-""" + ACADEMIC_RECORD_SCHEMA
+""" + ACADEMIC_RECORD_SCHEMA + """
+CREATE TABLE proof_preset (preset TEXT NOT NULL);
+"""
 CORE_TABLES = ("students", "evidence_log", "student_skill_state", "plan_versions", "admin_log")
-TABLES = ("academic_record", *CORE_TABLES)
+TABLES = ("academic_record", *CORE_TABLES, "proof_preset")
 RECORD_COLUMNS = tuple(AcademicRecordRow.model_fields)
 INSERT_RECORD = (
     f"INSERT INTO academic_record ({', '.join(RECORD_COLUMNS)}) VALUES ({', '.join('?' for _ in RECORD_COLUMNS)})"
 )
+# proof_preset stores the preset used to compute cached topic states.
+
 
 
 class Store:
@@ -187,6 +191,16 @@ class Store:
 
     # ---- state ----
 
+    def proof_preset(self) -> str | None:
+        """The preset the stored topic states were computed under, or None (a fresh or older store)."""
+        row = self.db.execute("SELECT preset FROM proof_preset").fetchone()
+        return row[0] if row else None
+
+    def set_proof_preset(self, name: str) -> None:
+        self.db.execute("DELETE FROM proof_preset")
+        self.db.execute("INSERT INTO proof_preset VALUES (?)", (name,))
+        self.db.commit()
+
     def _write_states(self, student_id: str, states: dict[str, SkillKTState]) -> None:
         self.db.executemany(
             "INSERT OR REPLACE INTO student_skill_state VALUES (?, ?, ?)",
@@ -310,4 +324,4 @@ class Store:
 
     def dump(self) -> str:
         """Every runtime table as one string, to check that reset restores the exact start state."""
-        return "\n".join(f"{t}: {self.db.execute(f'SELECT * FROM {t} ORDER BY 1, 2').fetchall()}" for t in TABLES)
+        return "\n".join(f"{t}: {self.db.execute(f'SELECT * FROM {t} ORDER BY 1, 2').fetchall()}" for t in TABLES if t != 'proof_preset')

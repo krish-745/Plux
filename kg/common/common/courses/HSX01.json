@@ -14,7 +14,7 @@
       {"id": "tenses", "name": "Tenses", "source": "syllabus", "requires": ["sentence_construction_agreement"]},
       {"id": "active_passive_voice", "name": "Active and passive voice", "source": "syllabus", "requires": ["tenses"]},
       {"id": "advanced_vocabulary", "name": "Advanced vocabulary", "source": "syllabus"},
-      {"id": "persuasion_negotiation", "name": "Persuading and negotiating with brevity and clarity", "source": "syllabus", "requires": ["advanced_vocabulary"]}
+      {"id": "persuasion_negotiation", "name": "Persuading and negotiating with brevity and clarity", "source": "syllabus", "requires": []}
     ]},
     {"id": "technical_communication", "name": "Characteristics of technical communication", "source": "syllabus", "children": [
       {"id": "communication_types_forms", "name": "Types and forms of communication: formal and informal", "source": "syllabus"},

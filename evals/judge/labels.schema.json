@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Judge calibration JSONL row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reply_id", "call_type", "human_label", "labeller_role"],
+  "properties": {
+    "reply_id": {"type": "string", "pattern": "\\S", "description": "Opaque reply identifier"},
+    "call_type": {"type": "string", "pattern": "\\S"},
+    "human_label": {"type": "string", "pattern": "\\S"},
+    "labeller_role": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Labeller's role, for example reviewer. Use a role only."
+    },
+    "model_label": {
+      "anyOf": [
+        {"type": "string", "pattern": "\\S"},
+        {"type": "null"}
+      ]
+    }
+  }
+}

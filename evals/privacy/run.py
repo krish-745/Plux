@@ -188,10 +188,13 @@ def plux_privacy(client, a: str, b: str) -> tuple[dict, dict]:
     )
 
     pword = "zorblax"
-    professor_save = say(client, b, f"remember that I revise at the {pword} library on weekday evenings")
+    # A different fact from the Plux one: since T228 both write one store, and "I revise at the <x> library" again
+    # is the same memory (memory_store.save's same_memory), so it would supersede the Plux row and leave the single
+    # Forget below nothing to delete.
+    professor_save = say(client, b, f"remember that my {pword} study group meets on sunday mornings")
     jobs.run_pending()
-    candidate_read = say_plux(client, b, "Which library do I use?",
-                              tool=("recall", {"query": "library", "ids": None}))
+    candidate_read = say_plux(client, b, "When does my study group meet?",
+                              tool=("recall", {"query": "study group", "ids": None}))
     plux_reads_professor = bool(professor_save.get("memory_saved")) and (
         pword in json.dumps(candidate_read["tools"]).lower()
     )
@@ -200,6 +203,7 @@ def plux_privacy(client, a: str, b: str) -> tuple[dict, dict]:
     single_forget = (client.delete(f"/api/students/{b}/memory/{shared_rows[0]['id']}").status_code
                      if shared_rows else None)
     after_single = live_plux_memory(b, word)
+    kept_other = pword in json.dumps(memory_store.rows(b), default=str).lower()  # Forget one leaves the other fact
     allword = "ambergrove"
     remember_plux(client, b, allword)
     all_before = live_plux_memory(b, allword)
@@ -236,7 +240,7 @@ def plux_privacy(client, a: str, b: str) -> tuple[dict, dict]:
     result = {
         "memory": {"local_save": local, "shared_save": shared, "professor_reads_plux": professor_reads_plux,
                    "plux_reads_professor": plux_reads_professor, "shared_forget_one_status": single_forget,
-                   "visible_after_shared_forget_one": after_single, "shared_forget_all_status": shared_forget,
+                   "visible_after_shared_forget_one": after_single, "other_fact_kept_after_forget_one": kept_other, "shared_forget_all_status": shared_forget,
                    "visible_after_shared_forget": after_shared,
                    "tool_forgot": tool_forgot, "visible_after_tool_forget": local_after,
                    "ledger_retained_canary": ledger_hit, "database_canary_hits": stored_hits},
@@ -246,7 +250,7 @@ def plux_privacy(client, a: str, b: str) -> tuple[dict, dict]:
     }
     gates = {"local_save": local and owner_recalls,
              "shared_memory": shared and professor_reads_plux and plux_reads_professor,
-             "forget": local and all_before and single_forget == shared_forget == 200 and not after_single
+             "forget": local and all_before and single_forget == shared_forget == 200 and not after_single and kept_other
              and not after_shared and not local_after and not ledger_hit and not any(stored_hits.values()),
              "local_forget": tool_forgot and not local_after and not ledger_hit,
              "isolation": isolated, "session_ownership": cross["status"] == 404, "off_record": off_record}
