@@ -656,7 +656,8 @@ def test_compose_and_env_example_ship_the_agent_on_and_lanes_off():
 
 
 def test_a_side_answer_stands_only_on_notes_searched_this_turn(on, monkeypatch):
-    """T120-ALIGN: the side lane's citation check reads the turn's searched passages (Ctx.passages, T228)."""
+    """T120-ALIGN: one side-lane citation check: the shown answer must cite [id] a note searched this turn
+    (agent._cites over Ctx.passages), else NO_NOTES."""
     from prototype.api import retrieval_port
 
     note = {"id": "n_heap", "text": "The root is the smallest element.", "sources": [{"label": "Notes p. 7"}]}

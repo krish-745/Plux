@@ -7,8 +7,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from prototype.api import professor
-from prototype.api.plux import agent, agent_context, kgdata, lanes, modality, roleplay, router
+from prototype.api import professor, retrieval_port
+from prototype.api.plux import agent, agent_context, lanes, modality, roleplay, router
 from prototype.api.plux.ledger import MemoryLedger
 
 
@@ -56,8 +56,9 @@ def test_practice_doubt_is_an_aside_and_blocks_the_open_answer(client, monkeypat
 
 
 def test_btw_answers_from_notes_and_returns_to_the_main_thread(client, monkeypatch):
-    monkeypatch.setattr(kgdata, "search_notes", lambda query, card: [{
+    monkeypatch.setattr(retrieval_port, "passages", lambda profile, query, k, qvec=None, off_record=False: [{
         "id": "n_stack", "title": "Stack notes", "text": "A stack is last in, first out.",
+        "sources": [],
     }])
     script = Script(
         {"tool": "search_notes", "args": {"query": "what is a stack", "card": None}},

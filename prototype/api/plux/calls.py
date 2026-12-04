@@ -38,8 +38,11 @@ CALLS: dict[str, Call] = {
     "agent_roleplay": Call("turn", "plux-agent-roleplay-1", 6_000, "tools+text", "code_led"),
 }
 
-TURN_DEADLINE_S = _f("TURN_DEADLINE_S", 12.0)         # 04g, llm_v2_a
-ROUND_START_CUTOFF_S = _f("ROUND_START_CUTOFF_S", 7.0)
+# P0 (4 Dec): the old 12 / 7 cut off the real model's 2nd tool round (the demo's turn 1 fell back). A real 2-round turn
+# takes 5-13 s, so a 2nd round must be allowed to start after a slow 1st (up to ~10 s) and the retry budget must outlast
+# the whole turn. 12 / 20 is the smallest pair that fits those times; the demo ran 20 / 30. Both are env vars.
+TURN_DEADLINE_S = _f("TURN_DEADLINE_S", 20.0)         # 04g, llm_v2_a
+ROUND_START_CUTOFF_S = _f("ROUND_START_CUTOFF_S", 12.0)
 MAX_ROUNDS = int(_f("MAX_ROUNDS", 4))
 MAX_RETRIES = 2                                       # 04i §4: two retries inside the turn deadline, then code-led
 
