@@ -75,7 +75,7 @@ def test_today_hides_study_step_only_when_holiday_is_off(monkeypatch):
     monkeypatch.setattr(views, "readiness", lambda w, sid: {})
     monkeypatch.setattr(views.pts, "compute", lambda w, sid: {})
     monkeypatch.setattr(views, "coverage", lambda *args: {})
-    w = SimpleNamespace(clock=lambda sid: 3.0)
+    w = SimpleNamespace(clock=lambda sid: 3.0, store=SimpleNamespace(latest_plan=lambda sid: {"version": 1}))
     assert views.today(w, "s")["step"] is None
     week["calendar"]["study_holidays"] = True
     assert views.today(w, "s")["step"] is week["blocks"][0]
