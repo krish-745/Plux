@@ -1,0 +1,39 @@
+{
+ "J1-run1": {
+  "requests": 71,
+  "api": [
+   [
+    "GET",
+    "onboarding/options",
+    200
+   ],
+   [
+    "POST",
+    "onboarding",
+    200
+   ],
+   [
+    "PATCH",
+    "onboarding/cc21ff2c0dad4bb3b3544fa4bd01156a",
+    200
+   ],
+   [
+    "PATCH",
+    "onboarding/cc21ff2c0dad4bb3b3544fa4bd01156a",
+    200
+   ]
+  ],
+  "status_ge_400": []
+ },
+ "J1-explore": {
+  "requests": 51,
+  "api": [
+   [
+    "GET",
+    "onboarding/options",
+    200
+   ]
+  ],
+  "status_ge_400": []
+ }
+}
