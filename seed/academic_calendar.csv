@@ -1,0 +1,71 @@
+# SOURCE: public institute calendar, anonymised; dates and term structure kept
+start_date,end_date,kind,label,load,no_teaching,swap_weekday,tentative,applies_to
+2026-01-05,2026-01-05,registration,Registration,,,,false,not_ug_2026_intake
+2026-01-06,2026-01-06,term_start,Classes begin,,,,false,all
+2026-01-12,2026-01-12,add_drop,Add/drop deadline,,,,false,not_ug_2026_intake
+2026-01-12,2026-01-12,registration,Late registration,,,,false,not_ug_2026_intake
+2026-01-17,2026-01-17,swap,Monday timetable,,,0,false,all
+2026-01-23,2026-01-25,event,Campus event,medium,false,,false,all
+2026-01-26,2026-01-26,holiday,Holiday,,true,,false,all
+2026-02-06,2026-02-06,event,Campus fest,heavy,true,,true,all
+2026-02-07,2026-02-08,event,Campus fest,heavy,false,,true,all
+2026-02-14,2026-02-14,swap,Friday timetable,,,4,false,all
+2026-02-21,2026-03-01,exam_mid,Mid-semester exams,,,,false,all
+2026-03-02,2026-03-06,break,Mid-semester break,,true,,false,all
+2026-03-04,2026-03-04,holiday,Holiday,,true,,false,all
+2026-03-14,2026-03-15,exam_makeup,Mid-semester make-up exams,,,,false,all
+2026-03-21,2026-03-21,holiday,Holiday,,true,,true,all
+2026-03-31,2026-03-31,holiday,Holiday,,true,,false,all
+2026-04-03,2026-04-03,holiday,Holiday,,true,,false,all
+2026-04-18,2026-04-18,swap,Friday timetable,,,4,false,all
+2026-04-28,2026-04-28,term_end,Last day of classes,,,,false,all
+2026-04-29,2026-05-07,exam_end,End-semester exams,,,,false,all
+2026-05-01,2026-05-01,holiday,Holiday,,true,,false,all
+2026-05-13,2026-05-16,exam_makeup,Make-up exams,,,,false,all
+2026-05-16,2026-07-19,vacation,Undergraduate vacation,,true,,false,all
+2026-05-21,2026-05-21,results,Results announced,,,,false,all
+2026-05-22,2026-05-22,registration,Summer-term registration,,,,false,all
+2026-05-25,2026-05-25,term_start,Summer-term instruction begins,,,,false,all
+2026-05-27,2026-05-27,holiday,Holiday,,true,,true,all
+2026-06-03,2026-06-03,swap,Saturday timetable,,,5,false,all
+2026-06-14,2026-06-16,exam_mid,Summer-term mid-semester exams,,,,false,all
+2026-06-26,2026-06-26,holiday,Holiday,,true,,true,all
+2026-07-14,2026-07-14,term_end,Last day of summer-term instruction,,,,false,all
+2026-07-15,2026-07-18,exam_end,Summer-term end and supplementary exams,,,,false,all
+2026-07-24,2026-07-24,registration,Orientation and registration,,,,false,not_ug_2026_intake
+2026-07-27,2026-07-27,registration,Registration,,,,false,not_ug_2026_intake
+2026-07-28,2026-07-28,term_start,Classes begin,,,,false,not_ug_2026_intake
+2026-07-31,2026-07-31,registration,New undergraduate registration,,,,false,ug_2026_intake
+2026-08-01,2026-08-03,event,Induction,light,false,,false,ug_2026_intake
+2026-08-04,2026-08-04,term_start,Classes begin,,,,false,ug_2026_intake
+2026-08-06,2026-08-06,add_drop,Add/drop deadline,,,,false,not_ug_2026_intake
+2026-08-06,2026-08-06,event,Campus ceremony,medium,false,,true,all
+2026-08-15,2026-08-15,holiday,Holiday,,true,,false,all
+2026-08-26,2026-08-26,holiday,Holiday,,true,,true,all
+2026-08-29,2026-08-30,event,Campus event,medium,false,,true,all
+2026-08-29,2026-08-29,swap,Tuesday timetable,,,1,false,ug_2026_intake
+2026-09-05,2026-09-05,swap,Wednesday timetable,,,2,false,ug_2026_intake
+2026-09-12,2026-09-13,event,Campus event,medium,false,,true,all
+2026-09-19,2026-09-19,swap,Monday timetable,,,0,false,ug_2026_intake
+2026-09-20,2026-09-28,exam_mid,Mid-semester exams,,,,false,all
+2026-09-29,2026-10-03,break,Mid-semester break,,true,,false,all
+2026-10-02,2026-10-02,holiday,Holiday,,true,,false,all
+2026-10-04,2026-10-05,exam_makeup,Mid-semester make-up exams,,,,false,all
+2026-10-09,2026-10-11,event,Campus fest,heavy,false,,true,all
+2026-10-10,2026-10-10,swap,Monday timetable,,,0,false,ug_2026_intake
+2026-10-19,2026-10-19,holiday,Holiday,,true,,false,all
+2026-10-20,2026-10-20,holiday,Holiday,,true,,false,all
+2026-10-24,2026-10-24,swap,Monday timetable,,,0,false,ug_2026_intake
+2026-10-30,2026-11-01,event,Campus fest,heavy,false,,true,all
+2026-11-08,2026-11-08,event,Campus event,medium,false,,false,all
+2026-11-08,2026-11-08,holiday,Holiday,,true,,false,all
+2026-11-16,2026-11-16,holiday,Holiday,,true,,false,all
+2026-11-19,2026-11-20,swap,Monday timetable,,,0,false,not_ug_2026_intake
+2026-11-21,2026-11-21,term_end,Last day of classes,,,,false,all
+2026-11-21,2026-11-30,exam_end,End-semester exams,,,,false,all
+2026-11-24,2026-11-24,holiday,Holiday,,true,,false,all
+2026-12-01,2027-01-01,vacation,Undergraduate vacation,,true,,false,all
+2026-12-05,2026-12-06,exam_makeup,End-semester make-up exams,,,,false,all
+2026-12-14,2026-12-14,results,Results announced,,,,false,all
+2026-12-25,2026-12-25,holiday,Holiday,,true,,false,all
+2027-01-04,2027-01-04,registration,Spring-term registration,,,,false,all

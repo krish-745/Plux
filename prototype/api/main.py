@@ -28,6 +28,7 @@ from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    calendar_routes,
     admin,
     admin_edit,
     digest,
@@ -127,6 +128,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
+app.include_router(calendar_routes.router)
+app.include_router(calendar_routes.admin_router)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
@@ -473,7 +476,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     w = world()
     _sid(sid)
     _, plan = w.latest(sid)
-    items = {it["id"]: it for b in plan["week"]["blocks"] if b["micro"] == topic for it in b["items"]}
+    blocks, _ = w.calendar_blocks(sid, plan["week"])
+    items = {it["id"]: it for b in blocks if b["micro"] == topic for it in b["items"]}
     if not items:
         raise HTTPException(409, "this block is no longer in the plan; reload the week")
     if len(body.answers) > len(items):
