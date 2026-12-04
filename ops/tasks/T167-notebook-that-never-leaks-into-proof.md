@@ -2,14 +2,16 @@
 id: T167
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 replaces: [T075]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T167: Notebook persistence that never leaks into proof
+
+**Built (3 Dec):** pushed on `wbs/5.21-t167-notebook` fd7af8a5, `wbs/5.31-t167-keep-notebook` 002b29f9. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** Notes are the student's. They never count as evidence (old T075).
 

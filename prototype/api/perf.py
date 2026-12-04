@@ -120,6 +120,8 @@ async def _peek(request: Request) -> dict:
     if not isinstance(body, dict):
         return {}
     out = {}
+    if body.get("off_record") is True:  # T154: an off-the-record request is timed, but tied to no student or session
+        return {}
     for key, names in (("student", ("student_id", "student")), ("session", ("session_id", "session"))):
         for nm in names:
             if isinstance(body.get(nm), str) and body[nm]:
@@ -431,6 +433,7 @@ def build_cost(rows: list[dict], fallbacks: list[dict], perf: list[dict], turns:
         "simulation_copies": {"calls": len(copies), **_cost_block(copies),
                               "note": "calls made for a throwaway copy (id with ~); counted here, not under a student"},
         "projection": proj,
+        "context_sections": context_sections(rows_main),
         "cap": cap,
         "quality": {
             "side_questions": side_questions(turns),
@@ -442,6 +445,32 @@ def build_cost(rows: list[dict], fallbacks: list[dict], perf: list[dict], turns:
         "empty": None if rows_main or n_perf else
         "No model calls or timed requests yet. Open a student's plan or ask the Professor something, then come back.",
     }
+
+
+def context_sections(rows: list[dict]) -> list[dict]:
+    """Part 2 §2.5: how much context each conversation call gets. Median estimated tokens per section, per call
+    type, and the prompt tokens the provider served from its cache. This is the table the README quotes."""
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        raw = r.get("sections")
+        if not raw:
+            continue
+        try:
+            sec = json.loads(raw) if isinstance(raw, str) else dict(raw)
+        except (TypeError, ValueError):
+            continue
+        groups.setdefault(r["call_type"], []).append({**r, "_sec": sec})
+    out = []
+    for ct, rs in sorted(groups.items()):
+        names = sorted({k for r in rs for k in r["_sec"]})
+        med = {k: percentile([float(r["_sec"].get(k, 0)) for r in rs], 50) for k in names}
+        cached = [r.get("cache_read_tokens") for r in rs if r.get("cache_read_tokens") is not None]
+        prompt = [r.get("input_tokens") for r in rs if r.get("input_tokens")]
+        out.append({"call_type": ct, "calls": len(rs), "median_tokens_by_section": med,
+                    "median_total": percentile([float(sum(r["_sec"].values())) for r in rs], 50),
+                    "cache_read_tokens": sum(cached) if cached else None,
+                    "prompt_tokens": sum(prompt) if prompt else None})
+    return out
 
 
 def _count(items) -> dict:

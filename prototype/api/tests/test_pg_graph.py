@@ -31,19 +31,19 @@ def conn():
 
 
 def _plan(conn) -> dict:
-    from experiments.prototype_1 import kt_variants as V
-    from experiments.prototype_1 import realdata as R
-    from experiments.prototype_1 import settings as engine_settings
-    from experiments.prototype_1.event_store import Store
-    from experiments.prototype_1.orchestrator import Buddy
-    from experiments.prototype_1.rules import REAL_RULES
-    from experiments.prototype_1.schemas import Calibration
+    from experiments.prototype_1_3 import kt_variants as V
+    from experiments.prototype_1_3 import realdata as R
+    from experiments.prototype_1_3 import settings as engine_settings
+    from experiments.prototype_1_3.event_store import Store
+    from experiments.prototype_1_3.orchestrator import Buddy
+    from experiments.prototype_1_3.rules import REAL_RULES
+    from experiments.prototype_1_3.schemas import Calibration
     from prototype.api import engine
 
     s = get_p1_settings()
     root = s.students_dir
     engine_settings.use(s.preset)
-    from experiments.prototype_1 import kt_engine as kt
+    from experiments.prototype_1_3 import kt_engine as kt
 
     # V.installed() restores the *baseline* on exit, which would switch off the app world's own variant (and its
     # forgetting) for every later test in this process. Put back whatever was installed before.

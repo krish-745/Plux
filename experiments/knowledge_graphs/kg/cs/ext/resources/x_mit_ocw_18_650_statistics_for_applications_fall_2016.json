@@ -1,0 +1,835 @@
+{
+ "course": {
+  "id": "x_mit_ocw_18_650_statistics_for_applications_fall_2016",
+  "name": "Statistics for Applications ",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:18-650-statistics-for-applications-fall-2016"
+ },
+ "resources": [
+  {
+   "id": "r_5f89a79067c1",
+   "title": "Statistics for Applications : Lecture 2: Introduction to Statistics (cont.)",
+   "role": "video",
+   "ord": 3,
+   "url": "https://www.youtube.com/watch?v=C_W1adH-NVE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.4
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6674486d1d5",
+   "title": "Lecture 3: Parametric Inference",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-2-parametric-inference/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d6674486d1d5",
+   "covers": [
+    {
+     "skill": "parametric_vs_nonparametric",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7ec8fc8acbd",
+   "title": "Statistics for Applications : Lecture 3: Parametric Inference",
+   "role": "video",
+   "ord": 5,
+   "url": "https://www.youtube.com/watch?v=TSkDZbGS94k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "parametric_vs_nonparametric",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76dbeeb3888c",
+   "title": "Statistics for Applications : Lecture 4: Parametric Inference (cont.) and Maximum Likelihood Estimation",
+   "role": "video",
+   "ord": 6,
+   "url": "https://www.youtube.com/watch?v=rLlZpnT02ZU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.5
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4164e837681e",
+   "title": "Statistics for Applications : Lecture 5: Maximum Likelihood Estimation (cont.)",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=0Va2dOLqUfM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e5a437f7adf",
+   "title": "Lecture 6: The Method of Moments",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/mit18_650f16_method_of_moments_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e5a437f7adf",
+   "covers": [
+    {
+     "skill": "x_method_of_moments",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21e134a6fd69",
+   "title": "Old Lecture 6 (To Be Deleted)",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-4-the-method-of-moments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_21e134a6fd69",
+   "covers": [
+    {
+     "skill": "x_method_of_moments",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b7778e819b5",
+   "title": "Statistics for Applications : Lecture 6: Maximum Likelihood Estimation (cont.) and the Method of Moments",
+   "role": "video",
+   "ord": 10,
+   "url": "https://www.youtube.com/watch?v=JTbZP0yt9qc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa467cc090ee",
+   "title": "Statistics for Applications : Lecture 7: Parametric Hypothesis Testing",
+   "role": "video",
+   "ord": 11,
+   "url": "https://www.youtube.com/watch?v=phbw9r1iUDI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74c7349c0994",
+   "title": "Statistics for Applications : Lecture 8: Parametric Hypothesis Testing (cont.)",
+   "role": "video",
+   "ord": 12,
+   "url": "https://www.youtube.com/watch?v=4HRhg4eUiMo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba8549be55ab",
+   "title": "Statistics for Applications : Lecture 9: Parametric Hypothesis Testing (cont.)",
+   "role": "video",
+   "ord": 13,
+   "url": "https://www.youtube.com/watch?v=QXkOaifVfW4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_517789a50459",
+   "title": "Statistics for Applications : Lecture 11: Parametric Hypothesis Testing (cont.) and Testing Goodness of Fit",
+   "role": "video",
+   "ord": 14,
+   "url": "https://www.youtube.com/watch?v=a66tfLdr6oY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84307783ffe0",
+   "title": "Statistics for Applications : Lecture 12: Testing Goodness of Fit (cont.)",
+   "role": "video",
+   "ord": 15,
+   "url": "https://www.youtube.com/watch?v=vMaKx9fmJHE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.5
+    },
+    {
+     "skill": "cdf",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_868a1ccbe52a",
+   "title": "Statistics for Applications : Lecture 13: Regression",
+   "role": "video",
+   "ord": 16,
+   "url": "https://www.youtube.com/watch?v=yP1S37BiEsQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfc69f0d6d8a",
+   "title": "Statistics for Applications : Lecture 14: Regression (cont.)",
+   "role": "video",
+   "ord": 17,
+   "url": "https://www.youtube.com/watch?v=JBIz7UadY5M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "multivariate_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcb810e994a2",
+   "title": "Statistics for Applications : Lecture 15: Regression (cont.)",
+   "role": "video",
+   "ord": 18,
+   "url": "https://www.youtube.com/watch?v=V4xOdtqic3o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "multivariate_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25e349941194",
+   "title": "Statistics for Applications : Lecture 17: Bayesian Statistics",
+   "role": "video",
+   "ord": 19,
+   "url": "https://www.youtube.com/watch?v=bFZ-0FH5hfs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "informative_noninformative_priors",
+     "w": 0.5
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2174e7398825",
+   "title": "Statistics for Applications : Lecture 18: Bayesian Statistics (cont.)",
+   "role": "video",
+   "ord": 20,
+   "url": "https://www.youtube.com/watch?v=k2inA31Gups",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "informative_noninformative_priors",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24bfe2f37515",
+   "title": "Statistics for Applications : Lecture 20: Principal Component Analysis (cont.)",
+   "role": "video",
+   "ord": 22,
+   "url": "https://www.youtube.com/watch?v=a1ZCeFpeW0o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1d3eb5ebc82",
+   "title": "Statistics for Applications : Lecture 21: Generalized Linear Models",
+   "role": "video",
+   "ord": 23,
+   "url": "https://www.youtube.com/watch?v=X-ix97pw0xY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa5e417eda18",
+   "title": "Statistics for Applications : Lecture 22: Generalized Linear Models (cont.)",
+   "role": "video",
+   "ord": 24,
+   "url": "https://www.youtube.com/watch?v=mc1y8m9-hOM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_928c14a482d5",
+   "title": "Statistics for Applications : Lecture 23: Generalized Linear Models (cont.)",
+   "role": "video",
+   "ord": 25,
+   "url": "https://www.youtube.com/watch?v=OYcdw5vOgIc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.6
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d598e8da69f",
+   "title": "Statistics for Applications : Lecture 24: Generalized Linear Models (cont.)",
+   "role": "video",
+   "ord": 26,
+   "url": "https://www.youtube.com/watch?v=lWW54ts9Ubo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.5
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd882a3b4c38",
+   "title": "Lectures 17-18: Bayesian Statistics",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/mit18_650f16_bayesian_statistics_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cd882a3b4c38",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6bd1504353d",
+   "title": "Lectures 11-12: Testing Goodness of Fit",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-6-testing-goodness-of-fit/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e6bd1504353d",
+   "covers": [
+    {
+     "skill": "cdf",
+     "w": 0.6
+    },
+    {
+     "skill": "chi_square_tests",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b228e310c460",
+   "title": "Lectures 13-16: Regression",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-7-regression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b228e310c460",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2da9ead0db3c",
+   "title": "Lectures 19-20: Principal Component Analysis (PCA)",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-9-principal-component-analysis-pca/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2da9ead0db3c",
+   "covers": [
+    {
+     "skill": "random_vectors_covariance",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af23e7d87f09",
+   "title": "Lectures 21-24: Generalized Linear Models",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-10-generalized-linear-models-glms/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_af23e7d87f09",
+   "covers": [
+    {
+     "skill": "glm",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b088a9dc1d3f",
+   "title": "Lectures 4-5: Maximum Likelihood Estimation",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-3-maximum-likelihood-estimation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b088a9dc1d3f",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13194e93f76b",
+   "title": "Lectures 7-10: Parametric Hypothesis Testing",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-5-parametric-hypothesis-testing/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13194e93f76b",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.6
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87df45eb3046",
+   "title": "Old Lectures 17-18 (To Be Deleted)",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-8-bayesian-statistics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87df45eb3046",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4c8c653ff5b",
+   "title": "Problem Set 1",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b4c8c653ff5b",
+   "covers": [
+    {
+     "skill": "x_limit_theorems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9426e899fcb1",
+   "title": "Problem Set 10",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9426e899fcb1",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.3
+    },
+    {
+     "skill": "informative_noninformative_priors",
+     "w": 0.3
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f64cc9aaa861",
+   "title": "Problem Set 2",
+   "role": "practice",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f64cc9aaa861",
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbf5ebf728a7",
+   "title": "Problem Set 3",
+   "role": "practice",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dbf5ebf728a7",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_029d7abc7fbb",
+   "title": "Problem Set 4",
+   "role": "practice",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_029d7abc7fbb",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae9da722348e",
+   "title": "Problem Set 5",
+   "role": "practice",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ae9da722348e",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c13e5555b77",
+   "title": "Problem Set 6",
+   "role": "practice",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c13e5555b77",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e8748e78194",
+   "title": "Problem Set 8",
+   "role": "practice",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e8748e78194",
+   "covers": [
+    {
+     "skill": "multivariate_regression",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0940620f5813",
+   "title": "Problem Set 9",
+   "role": "practice",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/problem-set-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0940620f5813",
+   "covers": [
+    {
+     "skill": "nonparametric_regression",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

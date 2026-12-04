@@ -1,0 +1,76 @@
+{
+ "course": {
+  "id": "x_distill_post_selforg_adversarial",
+  "name": "Distill: selforg adversarial",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--selforg-adversarial"
+ },
+ "resources": [
+  {
+   "id": "r_bdbdedfb26b0",
+   "title": "article",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--selforg-adversarial/blob/c3575c0745a3374f790ddbcf2027842a06cfc694/article.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bdbdedfb26b0",
+   "covers": [
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e84954fda5a2",
+   "title": "demo",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/distillpub/post--selforg-adversarial/blob/c3575c0745a3374f790ddbcf2027842a06cfc694/public/demo.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e84954fda5a2",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34796f8712dd",
+   "title": "index",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/distillpub/post--selforg-adversarial/blob/c3575c0745a3374f790ddbcf2027842a06cfc694/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_34796f8712dd",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -247,6 +247,24 @@ export type Evidence = {
 
 export type Memory = { id: number; fact: string; source: string; created_at: string }
 
+/** Memory version 2 (Part 3): one typed fact per row, with where it came from and its status. */
+export type MemoryRow = {
+  id: number
+  type: "about" | "learning" | "goals" | "pointers"
+  name: string
+  description: string
+  body: string
+  status: "active" | "proposed" | "superseded" | "archived" | "expired"
+  origin: "stated" | "inferred" | "edited"
+  source_label: string
+  pinned: boolean
+  expires_day: number | null
+  replaces?: string | null
+  created_at: string
+}
+
+export type MemoryList = { paused: boolean; active: MemoryRow[]; proposed: MemoryRow[]; older: MemoryRow[] }
+
 export type Model = {
   topics: TopicRow[]
   readiness: Readiness
@@ -311,7 +329,26 @@ export type Action = {
   label: string
   payload?: Record<string, string>
   target?: string
+  source?: Source // open_source: the passage's recorded source, from the server (Part 9 §9.3)
 }
+
+export type Resume = {
+  label: string
+  target: { screen: string; topic?: string | null; item_id?: string | null; view?: string }
+}
+
+export type ContextAbout = {
+  target: number
+  tokens: number
+  level: number
+  sections: Record<string, number>
+  turns_shown: number
+  turns_in_gap: number
+  mode: string
+}
+
+/** How long the model may think before it answers: the dock's switch. */
+export type Effort = "low" | "medium" | "high"
 
 export type Turn = {
   kind: "words" | "change" | "decline" | string
@@ -324,7 +361,137 @@ export type Turn = {
   detail: unknown
   route?: string
   latency_ms?: number
+  // Part 2: the conversation layer
+  thread_id?: string | null
+  turn_id?: string | null
+  row_id?: number | null
+  resume?: Resume | null
+  context?: ContextAbout | null
+  memory_saved?: unknown
+  replayed?: boolean
+  auto_ok?: boolean // Part 9 §9.2: may the first view-only move run without a tap (not an aside, flagged or onboarding)
+  used_memories?: { id: number; description: string }[]
+  proposal?: ProposalCard | null
+  voice?: VoiceResult | null
+  say?: string[]
+  say_refs?: string[]
+  effort?: Effort | null
+  thinking?: string | null // the model's own working, as it showed it; never on a practice question
 }
+
+/** Part 5 v3 §5.5: what the voice agent did with an utterance. */
+export type VoiceResult = {
+  status: string
+  pending_id?: number
+  readback?: string
+  readback_ref?: string
+  result_ref?: string
+  strict?: boolean
+  expires_at?: string
+  focus?: { kind: string; id: string }
+  say?: string
+  say_tpl?: string
+  items?: { n: number; kind: string; id: string; one_line: string }[]
+  choice?: "open" | "stay" // status "suggestion": the waiting card's Open or Stay here, said aloud
+}
+
+/** Part 4 §4.3: a plan change the Professor proposed or the student asked for, checked by a dry run. */
+export type ProposalCard = {
+  id: number
+  kind: string
+  payload: Record<string, unknown>
+  reason: string
+  tier: number
+  control: "ask" | "apply_undo" | "apply" | "log_only"
+  status: string
+  surprise_words: string
+  preview: { added: string[]; removed: string[]; moved: string[]; week_changes: number }
+  applied?: boolean
+  version?: number
+  only_you: boolean
+  decline_reasons: Record<string, string>
+}
+
+/** Part 4 §4.7.3: one entry of the change log. */
+export type PlanLogEntry = {
+  version: number
+  day: number | null
+  who: string
+  origin: string
+  kind: string
+  what: string
+  why: string
+  reason: string
+  effects: string[]
+  control: string
+  status: "applied" | "put_back" | "changed_again"
+  can_put_back: boolean
+  why_not: string | null
+  reverts: number | null
+  reverted_by: number | null
+  objection: string | null
+  evidence: boolean
+  group: string | null
+  change: Change
+}
+
+export type Nudge = { id: number; moment: string; text: string; status: string }
+
+export type TurnRow = {
+  id: number
+  role: "student" | "professor" | "code"
+  text: string
+  intent: string | null
+  source: string | null
+  kind: "main" | "aside" | "note"
+  reply: {
+    kind?: string
+    cites?: string[]
+    actions?: Action[]
+    sources?: Source[]
+    resume?: Resume | null
+    proposal?: ProposalCard | null
+    effort?: Effort | null
+    thinking?: string | null
+  } | null
+  page: Record<string, unknown> | null
+  created_at: string
+}
+
+export type Thread = {
+  id: string
+  student_id: string
+  kind: "dock" | "board" | "onboarding"
+  surface_key: string | null
+  title: string | null
+  status: "open" | "closed"
+  closed_reason: string | null
+  summary: string
+  summary_upto: number
+  summary_n: number
+  last_turn_at: string
+  turns?: TurnRow[]
+}
+
+export type ThreadListRow = {
+  id: string
+  kind: string
+  surface_key: string | null
+  title: string | null
+  status: "open" | "closed"
+  last_turn_at: string
+  turns: number
+  has_summary: boolean
+}
+
+export type StreamEvent =
+  | { event: "ack"; data: { turn_id: string; thread_id: string; kind: string; intent: string | null; route: string | null } }
+  | { event: "status"; data: { code: "reading_notes" | "checking_plan" | "thinking" | string } }
+  | { event: "thinking"; data: { text: string } }
+  | { event: "sentence"; data: { n: number; text: string; say?: string; say_refs?: string[] } }
+  | { event: "focus"; data: { kind: string; id: string } }
+  | { event: "confirm"; data: { pending_id: number; readback_ref: string; strict: boolean; expires_at: string } }
+  | { event: "final"; data: Turn }
 
 export type ConvRow = {
   role: "student" | "professor"
@@ -403,6 +570,53 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
 }
 
 export const post = <T,>(path: string, body: unknown = {}) => api<T>(path, { body })
+
+function parseEvent(block: string): StreamEvent | null {
+  let event = ""
+  const data: string[] = []
+  for (const line of block.split("\n")) {
+    if (line.startsWith("event: ")) event = line.slice(7)
+    else if (line.startsWith("data: ")) data.push(line.slice(6))
+  }
+  if (!event || !data.length) return null
+  try {
+    return { event, data: JSON.parse(data.join("\n")) } as StreamEvent
+  } catch {
+    return null
+  }
+}
+
+/** One Professor turn over server-sent events (Part 2 §2.7): ack, status, one checked sentence at a time, final.
+ *  Resolves with the final reply; throws if the stream breaks before it, so the caller can use the JSON route
+ *  with the same client_turn_id (the server stores each reply once). */
+export async function streamTurn(body: Record<string, unknown>, on: (e: StreamEvent) => void): Promise<Turn> {
+  const r = await fetch("/api/professor/turn/stream", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  })
+  if (!r.ok || !r.body) throw new ApiError(r.status, "The answer couldn't stream.")
+  const reader = r.body.getReader()
+  const dec = new TextDecoder()
+  let buf = ""
+  let final: Turn | null = null
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += dec.decode(value, { stream: true })
+    let i: number
+    while ((i = buf.indexOf("\n\n")) !== -1) {
+      const ev = parseEvent(buf.slice(0, i))
+      buf = buf.slice(i + 2)
+      if (!ev) continue
+      on(ev)
+      if (ev.event === "final") final = ev.data
+    }
+  }
+  if (!final) throw new ApiError(0, "The answer stopped part way.")
+  return final
+}
 export const del = <T,>(path: string) => api<T>(path, { method: "DELETE" })
 
 export function pct(x: number | null | undefined, digits = 0) {

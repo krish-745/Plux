@@ -2,14 +2,16 @@
 id: T138
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 replaces: [T070, T007]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T138: Checked graph routes, walk-back and exam ordering
+
+**Built (3 Dec):** pushed on `wbs/5.22-t138-checked-routes-exam-order` 2a0ec44f. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** `explain_path`'s back path is gated until the G-EDGE edges are checked (O6).
 

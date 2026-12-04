@@ -1,0 +1,462 @@
+{
+ "q_mex13_tutorial_ce8fd1_6": {
+  "answer": "7.582",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_ese2023_8ce924_1_ii": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_ese2023_8ce924_1_iii": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_ese2023_8ce924_1_iv": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_ese2023_8ce924_1_vii": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_ese2024_438f8c_1_iv": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_ese2024_438f8c_1_vi": {
+  "answer": "D",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_ii": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_iii": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_iv": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_ix": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_v": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_vii": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_viii": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2018_58cf85_1_x": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2019_1047e9_1_i": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2019_1047e9_1_ii": {
+  "answer": "C",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2019_1047e9_1_ix": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_mse2019_1047e9_1_x": {
+  "answer": "D",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_other_319fae_12_2": {
+  "answer": "20.92",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_other_319fae_12_23": {
+  "answer": "47.37",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_other_319fae_12_29": {
+  "answer": "-640",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_other_319fae_12_30": {
+  "answer": "-427.1",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_other_319fae_12_32": {
+  "answer": "304.3",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_quiz_3d950d_1_ii": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_quiz_f5635c_1_i": {
+  "answer": "B",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex17_quiz_f5635c_1_ii": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex24_other_c10fd2_11": {
+  "answer": "1.879",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex24_other_c10fd2_3": {
+  "answer": "190.5",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex24_quiz2025_88521e_2": {
+  "answer": "6.612",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex25_mse2023_d42e20_2": {
+  "answer": "ABC",
+  "format": "msq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex25_mse2023_d42e20_3": {
+  "answer": "B",
+  "format": "msq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex31_assignment_e7305f_2": {
+  "answer": "75.11",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex31_quiz2025_b98ff6_7": {
+  "answer": "A",
+  "format": "mcq",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex33_assignment_35b1ba_7_1": {
+  "answer": "22.94",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex33_other_0a73dc_1": {
+  "answer": "2240",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex33_other_219540_2": {
+  "answer": "32.08",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex33_other_880779_3": {
+  "answer": "32.08",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex33_other_d01632_2": {
+  "answer": "120",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_mse2025_917f1c_7_a": {
+  "answer": "1800",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_mse2025_917f1c_7_d": {
+  "answer": "3055556",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_mse2025_917f1c_7_e": {
+  "answer": "-340000",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_mse2025_917f1c_8_b_ii": {
+  "answer": "0.0455",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_quiz_f771be_1_a": {
+  "answer": "0.1285",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_quiz_f771be_1_b": {
+  "answer": "0.8159",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ },
+ "q_mex34_quiz_f771be_1_c": {
+  "answer": "0.04284",
+  "format": "numeric",
+  "gate": "G3",
+  "solvers": [
+   "gpt-6.1-terra medium",
+   "gpt-6-luna low or medium"
+  ],
+  "agreed": "2026-12-01"
+ }
+}

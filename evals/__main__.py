@@ -224,6 +224,10 @@ def _run_suite(name, out):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "data_quality":
+        from evals.data_quality import main as data_quality
+
+        sys.exit(data_quality(sys.argv[2:]))
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__.splitlines()[0])
     ap.add_argument("--quick", action="store_true", help="fast tier: students, events, injection. No model, LLM_FAKE")
     ap.add_argument("--suite", action="append", choices=sorted(suites.SUITES), help="run one registered suite")

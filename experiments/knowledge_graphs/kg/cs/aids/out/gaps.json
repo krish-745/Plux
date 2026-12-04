@@ -1,0 +1,90 @@
+[
+  {
+    "skill": "buffer_overflow",
+    "requires_untaught": "runtime_environment"
+  },
+  {
+    "skill": "clock_synchronization",
+    "requires_untaught": "message_passing_dc"
+  },
+  {
+    "skill": "cloud_bigdata_services",
+    "requires_untaught": "cloud_service_models"
+  },
+  {
+    "skill": "cloud_deployment_models",
+    "requires_untaught": "cloud_service_models"
+  },
+  {
+    "skill": "cloud_forensics",
+    "requires_untaught": "cloud_service_models"
+  },
+  {
+    "skill": "cloud_latency_rtt_limits",
+    "requires_untaught": "cloud_service_models"
+  },
+  {
+    "skill": "cloud_principles",
+    "requires_untaught": "cloud_service_models"
+  },
+  {
+    "skill": "cloud_to_edge",
+    "requires_untaught": "fog_computing"
+  },
+  {
+    "skill": "containers_docker",
+    "requires_untaught": "virtualization_basics"
+  },
+  {
+    "skill": "drone_sensors_payloads",
+    "requires_untaught": "sensor_types"
+  },
+  {
+    "skill": "edge_architecture_models",
+    "requires_untaught": "fog_computing"
+  },
+  {
+    "skill": "edge_pipelines_mqtt_kafka",
+    "requires_untaught": "mqtt"
+  },
+  {
+    "skill": "failure_timing_models",
+    "requires_untaught": "distributed_system_characteristics"
+  },
+  {
+    "skill": "hypervisors_vm_management",
+    "requires_untaught": "virtualization_basics"
+  },
+  {
+    "skill": "kafka",
+    "requires_untaught": "replication_redundancy"
+  },
+  {
+    "skill": "kubernetes_orchestration",
+    "requires_untaught": "load_balancing"
+  },
+  {
+    "skill": "leader_election",
+    "requires_untaught": "message_passing_dc"
+  },
+  {
+    "skill": "lightweight_edge_clouds",
+    "requires_untaught": "virtualization_basics"
+  },
+  {
+    "skill": "logical_clocks",
+    "requires_untaught": "message_passing_dc"
+  },
+  {
+    "skill": "mapreduce",
+    "requires_untaught": "distributed_file_systems"
+  },
+  {
+    "skill": "mips_arithmetic_memory",
+    "requires_untaught": "mips_instruction_formats"
+  },
+  {
+    "skill": "vm_forensics",
+    "requires_untaught": "virtualization_basics"
+  }
+]

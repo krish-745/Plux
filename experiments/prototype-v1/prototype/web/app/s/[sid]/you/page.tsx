@@ -1,0 +1,212 @@
+"use client"
+
+import * as React from "react"
+import { CheckIcon, XIcon } from "lucide-react"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
+import { Progress } from "@/components/ui/progress"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { MemoryCard } from "@/components/funda/memory-card"
+import { PROOF, ProofBadge } from "@/components/funda/proof"
+import { ErrorState, Loading } from "@/components/funda/states"
+import { useDockContext, useStudent } from "@/components/funda/student-context"
+import { dayLabel, pct, type Model, type TopicRow } from "@/lib/api"
+import { useApi } from "@/lib/use-api"
+
+const FILTERS = [
+  { v: "goal", label: "For your goal" },
+  { v: "all", label: "Everything" },
+  { v: "proven", label: "Proven" },
+  { v: "practising", label: "Practising" },
+  { v: "you_said_so", label: "You said so" },
+]
+
+function Bar({ label, have, need, fmt }: { label: string; have: number; need: number; fmt?: (x: number) => string }) {
+  const ok = have >= need
+  const f = fmt ?? ((x: number) => String(x))
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="num flex items-center gap-1">
+          {ok && <CheckIcon className="size-3 text-proof-proven" aria-label="met" />}
+          {f(have)} / {f(need)}
+        </span>
+      </div>
+      <Progress value={Math.min(100, (have / need) * 100)} aria-label={label} />
+    </div>
+  )
+}
+
+function TopicCard({ t }: { t: TopicRow }) {
+  const p = t.progress
+  return (
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle className="text-sm leading-snug">{t.name}</CardTitle>
+        <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <Tooltip>
+            <TooltipTrigger render={<span className="cursor-help" />}>
+              <ProofBadge state={t.state} />
+            </TooltipTrigger>
+            <TooltipContent>{PROOF[t.state].hint}</TooltipContent>
+          </Tooltip>
+          {t.for_goal && t.goal_level !== null && (
+            <span className="num text-xs">goal needs {t.goal_level.toFixed(2)}</span>
+          )}
+          {t.claimed_level !== null && <span className="num text-xs">you said {t.claimed_level.toFixed(2)}</span>}
+        </CardDescription>
+        {t.strength && (
+          <CardAction>
+            <Badge variant="outline" className="text-xs">
+              {t.state === "you_said_so" ? "not checked yet" : `${t.strength} evidence`}
+            </Badge>
+          </CardAction>
+        )}
+      </CardHeader>
+      {(t.state === "practising" || t.state === "proven" || t.state === "review_due") && (
+        <CardContent className="grid gap-2 sm:grid-cols-3">
+          <Bar label="Checks taken" have={p.checks} need={p.checks_needed} />
+          <Bar label="Different ones right" have={p.distinct_passes} need={p.passes_needed} />
+          <Bar label="Ability" have={p.ability} need={p.ability_needed} fmt={(x) => x.toFixed(2)} />
+          {p.last_missed && t.state === "practising" && (
+            <p className="text-xs text-muted-foreground sm:col-span-3">
+              Your last answer here was a miss, so proof waits for the next one right.
+            </p>
+          )}
+        </CardContent>
+      )}
+    </Card>
+  )
+}
+
+export default function YouPage() {
+  const { sid } = useStudent()
+  const { data, error, reload } = useApi<Model>(`students/${sid}/model`)
+  const [filter, setFilter] = React.useState("goal")
+  useDockContext({ screen: "you" })
+
+  if (error) return <ErrorState error={error} onRetry={reload} />
+  if (!data) return <Loading step="Reading your answers and what they show…" />
+
+  const rows = data.topics.filter((t) =>
+    filter === "all" ? true : filter === "goal" ? t.for_goal : t.state === filter
+  )
+  const counts = data.topics.reduce<Record<string, number>>((a, t) => ({ ...a, [t.state]: (a[t.state] ?? 0) + 1 }), {})
+  const r = data.readiness
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <section className="flex flex-col gap-4" aria-labelledby="you-h">
+        <div className="flex flex-col gap-1">
+          <h1 id="you-h" className="text-3xl font-semibold">
+            What you know
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Built from your answers. A topic is proven when you&apos;ve taken enough checks, got different
+            ones right, and your ability estimate clears the bar.
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {(["proven", "practising", "you_said_so", "review_due"] as const).map((s) => (
+            <div key={s} className="rounded-lg border bg-card p-3">
+              <dt>
+                <ProofBadge state={s} />
+              </dt>
+              <dd className="num mt-1 font-heading text-2xl font-semibold">{counts[s] ?? 0}</dd>
+            </div>
+          ))}
+        </dl>
+        <ToggleGroup
+          aria-label="Filter topics"
+          variant="outline"
+          size="sm"
+          value={[filter]}
+          onValueChange={(v) => v[0] && setFilter(v[0])}
+          className="flex-wrap"
+        >
+          {FILTERS.map((f) => (
+            <ToggleGroupItem key={f.v} value={f.v}>
+              {f.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        {rows.length ? (
+          <ul className="flex flex-col gap-2">
+            {rows.map((t) => (
+              <li key={t.topic}>
+                <TopicCard t={t} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyTitle>Nothing here yet</EmptyTitle>
+              <EmptyDescription>Answer a block of questions and topics show up here as evidence comes in.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        )}
+        {r.has_topic_map && (
+          <p className="num text-xs text-muted-foreground">
+            {data.goal_topics_untouched.toLocaleString()} of the {r.topics.toLocaleString()} topics your goal needs
+            have no evidence yet. The plan gets to them over the semesters.
+          </p>
+        )}
+      </section>
+
+      <aside className="flex flex-col gap-6" aria-label="Evidence and memory">
+        <Card>
+          <CardHeader>
+            <CardDescription>Ready for {r.goal}</CardDescription>
+            <CardTitle className="num font-heading text-2xl">{r.has_topic_map ? pct(r.proven_share) : "Not measured"}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Progress value={r.proven_share * 100} aria-label="Share of goal topics proven" />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Your latest answers</CardTitle>
+            <CardDescription>The evidence everything above is built on.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {data.evidence.length ? (
+              <ItemGroup className="gap-1">
+                {data.evidence.slice(0, 12).map((e) => (
+                  <Item key={e.event_id} size="xs">
+                    <ItemContent>
+                      <ItemTitle className="line-clamp-1 text-xs">{e.topic_name}</ItemTitle>
+                      <ItemDescription className="num text-xs">{dayLabel(e.day)}</ItemDescription>
+                    </ItemContent>
+                    <ItemActions>
+                      {e.score >= 50 ? (
+                        <span className="flex items-center gap-1 text-xs text-proof-proven">
+                          <CheckIcon className="size-3.5" aria-hidden /> Right
+                        </span>
+                      ) : (
+                        <span className="flex items-center gap-1 text-xs text-destructive">
+                          <XIcon className="size-3.5" aria-hidden /> Missed
+                        </span>
+                      )}
+                    </ItemActions>
+                  </Item>
+                ))}
+              </ItemGroup>
+            ) : (
+              <p className="text-sm text-muted-foreground">No answers yet.</p>
+            )}
+          </CardContent>
+        </Card>
+
+        <MemoryCard sid={sid} memory={data.memory} />
+      </aside>
+    </div>
+  )
+}

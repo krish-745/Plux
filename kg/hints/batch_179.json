@@ -1,0 +1,162 @@
+{
+  "q_mex04_quiz_66da5f_1_d": {
+    "nudge": "An equivalent-system FBD at A replaces all distributed-location loads with the single resultant force and resultant couple acting at A.",
+    "step": "Redraw component ABDE showing only the support reactions at A together with the resultant force vector R and resultant couple vector M_A^R applied directly at point A."
+  },
+  "q_mex04_quiz_66da5f_1_e": {
+    "nudge": "In 3D static equilibrium, the fixed support at A supplies reactions equal in magnitude and opposite in direction to the equivalent force and couple at A.",
+    "step": "Set A_x, A_y, A_z equal to the negatives of the i, j, k components of R, and set M_Ax, M_Ay, M_Az equal to the negatives of the components of M_A^R."
+  },
+  "q_mex04_quiz_9ec101_a": {
+    "nudge": "Position vectors relative to A subtract A's coordinates from each target point and convert millimeters to meters.",
+    "step": "Read the mm coordinates of A, B, C, and D from the bracket diagram, compute B - A, C - A, and D - A component-wise, and divide by 1000 for meters."
+  },
+  "q_mex04_quiz_9ec101_b": {
+    "nudge": "Unit vectors along 3D cables normalize endpoint differences, while planar forces resolve using cosines of their axis angles.",
+    "step": "Divide vector BE by |BE| for lambda_{F_B}, use 45-degree components in the xz-plane for lambda_{F_C}, and use 60/30-degree direction cosines in the xy-plane for lambda_{F_D}."
+  },
+  "q_mex04_quiz_9ec101_c": {
+    "nudge": "Multiplying each force's scalar magnitude by its unit vector gives its Cartesian components in newtons.",
+    "step": "Scale lambda_{F_B} by 700 N, lambda_{F_C} by 1000 N, and lambda_{F_D} by 1200 N from part (b) to write F_B, F_C, and F_D."
+  },
+  "q_mex04_quiz_9ec101_d": {
+    "nudge": "The moment of each force about A equals the 3D cross product r_{P/A} x F_P in N-m.",
+    "step": "Evaluate the 3x3 determinant for r_{B/A} x F_B, r_{C/A} x F_C, and r_{D/A} x F_D using meters for position and newtons for force."
+  },
+  "q_mex04_quiz_9ec101_e": {
+    "nudge": "To find M_A^B without using r_{B/A}, pick another point on F_B's line of action such as anchor E.",
+    "step": "Compute r_{E/A} = r_E - r_A in meters from the given coordinates of E, then take the cross product r_{E/A} x F_B."
+  },
+  "q_mex04_quiz_9ec101_f": {
+    "nudge": "Sliding a force along its own line of action leaves its moment about any point unchanged.",
+    "step": "Compare M_A^B and M_{A,new}^B to verify they are equal, and explain via the principle of transmissibility since r_{E/B} is parallel to F_B."
+  },
+  "q_mex04_quiz_9ec101_g": {
+    "nudge": "Moving a force to point A preserves its force vector and adds a couple equal to its moment about A.",
+    "step": "Pair each force vector from part (c) with its matching moment vector about A from part (d) as three separate force-couple systems."
+  },
+  "q_mex04_tutorial_025cf9_1_a": {
+    "nudge": "The unit vector along BC points from B toward C and equals the displacement C - B divided by its length.",
+    "step": "Write B(6, 0, 0) and C(0, 2.4, -4) relative to origin A, subtract B from C to form vector BC, and divide by |BC|."
+  },
+  "q_mex04_tutorial_025cf9_1_b": {
+    "nudge": "Cable tension T_{BC} at B pulls toward C, so its vector equals tension magnitude times unit vector lambda_{BC}.",
+    "step": "Multiply the 2.5 kN cable tension by the i, j, k components of lambda_{BC} found in part (a)."
+  },
+  "q_mex04_tutorial_025cf9_1_c": {
+    "nudge": "The moment about fixed end A of the cable pull at B equals r_{B/A} x T_{BC}.",
+    "step": "Take r_{B/A} = 6i m along the boom and compute the cross product r_{B/A} x T_{BC} using your vector from part (b)."
+  },
+  "q_mex04_tutorial_025cf9_1_d": {
+    "nudge": "The scalar moment of a force about the y-axis is the dot product of unit vector j with the moment vector about origin A.",
+    "step": "Dot unit vector j with M_A from part (c) (which simply extracts the y-component of M_A) to obtain the scalar moment about the y-axis."
+  },
+  "q_mex04_tutorial_025cf9_2_a": {
+    "nudge": "Vector DC connects point D on the vertical axis directly to cable anchor C.",
+    "step": "Assign coordinates to D(0, 2.4, 0) and C(0, 2.4, -4) relative to A, and subtract D from C to obtain vector DC."
+  },
+  "q_mex04_tutorial_025cf9_2_b": {
+    "nudge": "Since point C lies on cable BC's line of action, the moment about D equals r_{DC} x T_{BC}.",
+    "step": "Evaluate the 3x3 cross product of vector DC from part (a) with T_{BC} from Problem 1 to find M_D."
+  },
+  "q_mex04_tutorial_025cf9_2_c": {
+    "nudge": "Because D lies directly on the y-axis, dotting M_D with unit vector j yields the scalar moment about the y-axis.",
+    "step": "Take the dot product j . M_D using M_D from part (b) to read off the scalar moment about the y-axis."
+  },
+  "q_mex04_tutorial_025cf9_2_d": {
+    "nudge": "The moment about an axis is independent of which point on the axis and which point on the force's line of action you choose.",
+    "step": "Compare the y-axis moment from part (c) with Problem 1(d) and explain why switching from r_{B/A} to r_{DC} gives the exact same scalar projection."
+  },
+  "q_mex04_tutorial_1aacbc_1": {
+    "nudge": "At joint A, the upward balloon lift P and the three cable tensions form a concurrent 3D force system in equilibrium.",
+    "step": "Express unit vectors from A to B, C, and D using the given coordinates, write T_AB, T_AC, and T_AD (with T_AD = 481 N), and solve Sum(F_x)=0, Sum(F_z)=0, and Sum(F_y)=0 for T_AB, T_AC, and P."
+  },
+  "q_mex04_tutorial_1aacbc_2_a": {
+    "nudge": "A cable passing over a frictionless ring carries uniform tension, pulling away from support D along direction DB.",
+    "step": "Locate D and B relative to origin O, form unit vector lambda_{DB} from D toward B, and multiply by the 385 N tension to get the vector and x, y, z components at D."
+  },
+  "q_mex04_tutorial_1aacbc_2_b": {
+    "nudge": "On the other branch of the frictionless cable, the force exerted on support E acts from E toward B with the same 385 N magnitude.",
+    "step": "Subtract E's coordinates from B's to build unit vector lambda_{EB}, normalize it, and scale by 385 N to find the force vector and scalar components at E."
+  },
+  "q_mex04_tutorial2026_6b088e_1_a": {
+    "nudge": "A beam FBD replaces the pin and roller supports with their unknown reactions and shows every applied load and span length.",
+    "step": "Draw beam AB with pin reactions A_x, A_y at A, roller reaction B_y at B, the 60 kN load at C, the 25 kN/m UDL from D to B, and all segment lengths."
+  },
+  "q_mex04_tutorial2026_6b088e_1_b": {
+    "nudge": "Replace the uniform distributed load by its resultant at the segment midpoint to solve for support reactions via equilibrium.",
+    "step": "Lump the 25 kN/m UDL over DB into a single force at its center, take Sum(M_A) = 0 to find B_y, and use Sum(F_y) = 0 and Sum(F_x) = 0 for A_y and A_x."
+  },
+  "q_mex04_tutorial2026_6b088e_1_c": {
+    "nudge": "Shear force jumps at concentrated loads and reactions, stays constant on unloaded spans, and slopes linearly under a uniform distributed load.",
+    "step": "Start at x = 0 with V = A_y, drop by 60 kN at C, hold constant to D, decrease linearly at 25 kN/m to B, and label coordinates at A, C, D, and B."
+  },
+  "q_mex04_tutorial2026_6b088e_1_d": {
+    "nudge": "Bending moment equals the cumulative area under the shear force diagram, so linear shear under a UDL integrates to a parabola.",
+    "step": "Start at M_A = 0, add rectangular SFD areas across AC and CD, add the trapezoidal SFD area across DB to verify M_B = 0, and note the parabolic curve on DB."
+  },
+  "q_mex04_tutorial2026_6b088e_2_e": {
+    "nudge": "Replacing the UDL with its 50 kN resultant at midpoint E leaves support reactions unchanged but turns the sloped SFD segment into a step jump at E.",
+    "step": "Place the 50 kN point load at midpoint E of DB, keep shear constant from D to E, apply a -50 kN vertical drop at E, and label coordinates at A, C, D, E, and B."
+  },
+  "q_mex04_tutorial2026_809809_1_a": {
+    "nudge": "Isolating the 5 m beam exposes the pin reactions at A, roller reaction at B, point load at C, and distributed load on DB.",
+    "step": "Sketch the beam with A_x and A_y at pin A, B_y at roller B, 60 kN downward at C (x = 2 m), and 25 kN/m from D (x = 3 m) to B (x = 5 m)."
+  },
+  "q_mex04_tutorial2026_809809_1_b": {
+    "nudge": "Taking moments about pin A eliminates A_x and A_y so you can solve directly for the roller reaction at B.",
+    "step": "Represent the 25 kN/m UDL over 2 m as 50 kN acting 4 m from A, solve Sum(M_A) = 0 for R_B, then apply Sum(F_y) = 0 for R_A and Sum(F_x) = 0 for A_x."
+  },
+  "q_mex04_tutorial2026_809809_1_c": {
+    "nudge": "Trace the shear force V(x) from left to right by adding upward reactions and subtracting downward point and distributed loads.",
+    "step": "Evaluate V just before and after C (x = 2 m), across unloaded CD (x = 2 to 3 m), and linearly down by 25 kN/m from D to B, marking all endpoint coordinates."
+  },
+  "q_mex04_tutorial2026_809809_1_d": {
+    "nudge": "Integrate the SFD across each span to find bending moments at A, C, D, and B, noting how load shape dictates curve degree.",
+    "step": "Compute M_C and M_D from rectangular shear areas, integrate the linear shear on DB (or subtract the trapezoidal area) to reach M_B = 0, and identify the DB segment as parabolic."
+  },
+  "q_mex04_tutorial2026_809809_2_e": {
+    "nudge": "When a UDL is lumped into a 50 kN point force at E, the shear diagram changes from a ramp between D and B to a flat step at E.",
+    "step": "Keep V constant across DE, drop V by 50 kN at the midpoint E (x = 4 m), keep V constant across EB, and mark both pre-drop and post-drop coordinates at E."
+  },
+  "q_mex04_tutorial2026_bf95ac_1_a": {
+    "nudge": "A free-body diagram of the simply supported beam must display every external load, support reaction component, and span dimension.",
+    "step": "Draw beam AB cleanly with pin components A_x, A_y at A, vertical roller reaction R_B at B, the 60 kN downward force at C, and the 25 kN/m UDL over DB."
+  },
+  "q_mex04_tutorial2026_bf95ac_1_b": {
+    "nudge": "Convert the uniform load on DB into its resultant at the midpoint before applying the three planar equilibrium equations.",
+    "step": "Compute the UDL resultant (25 kN/m * 2 m) acting at the midpoint of DB, sum moments about A to obtain R_B, and sum vertical and horizontal forces for R_A and A_x."
+  },
+  "q_mex04_tutorial2026_bf95ac_1_c": {
+    "nudge": "Constructing the SFD tracks internal shear changes: horizontal lines on unloaded intervals, vertical steps at point loads, and a constant negative slope under the UDL.",
+    "step": "Start at V(0) = R_A, step down by 60 kN at C, stay flat from C to D, ramp down linearly over DB by 50 kN, and label coordinates at A, C, D, and B."
+  },
+  "q_mex04_tutorial2026_bf95ac_1_d": {
+    "nudge": "Bending moment grows linearly where shear is constant and curves parabolically where shear varies linearly under the UDL.",
+    "step": "Calculate M at A, C, D, and B by summing areas under the SFD (or taking section cuts), plot straight lines on AC and CD, and state that DB is a parabola."
+  },
+  "q_mex04_tutorial2026_bf95ac_2_a": {
+    "nudge": "Before solving reactions, sketch the entire beam detached from its supports with all reaction arrows and load lengths labeled.",
+    "step": "Draw the 5 m span with A_x and R_A at pin A, R_B at roller B, 60 kN at C (2 m from A), and the 25 kN/m UDL over the 2 m span DB."
+  },
+  "q_mex04_tutorial2026_bf95ac_2_b": {
+    "nudge": "Equilibrium of the whole beam determines both vertical support reactions once the UDL is replaced by its static resultant.",
+    "step": "Use Sum(F_x) = 0 for A_x, Sum(M_A) = 0 (with the 50 kN UDL resultant at x = 4 m) for R_B, and Sum(F_y) = 0 for R_A."
+  },
+  "q_mex04_tutorial2026_bf95ac_2_c": {
+    "nudge": "Use the jump-and-slope rules dV/dx = -w(x) to draw the shear force diagram across all three intervals AC, CD, and DB.",
+    "step": "Plot V = R_A from A to C, drop by 60 kN at C, keep V flat from C to D, decrease linearly by 25 kN/m from D to B, and annotate all corner coordinates."
+  },
+  "q_mex04_tutorial2026_bf95ac_2_d": {
+    "nudge": "Use dM/dx = V(x) so that each interval's bending moment change equals the area under the SFD on that interval.",
+    "step": "Evaluate M_A = 0, M_C, M_D, and M_B = 0 from the SFD areas, plot linear segments on AC and CD, and sketch a parabolic arc from D to B."
+  },
+  "q_mex04_tutorial2026_bf95ac_2_e": {
+    "nudge": "Lumping the UDL into a concentrated 50 kN load at midpoint E preserves external reactions but alters the internal shear distribution between D and B.",
+    "step": "Place 50 kN at E (midpoint of DB), keep shear constant from C through D to E, introduce a -50 kN vertical jump at E, and label coordinates at A, C, D, E, and B."
+  },
+  "q_mex04_tutorial_2970f1_2": {
+    "nudge": "Classify each plate by counting its independent reaction components (3 needed in 2D) and checking whether their lines of action are parallel or concurrent.",
+    "step": "For each of the 8 cases, count the unknown reactions, test if they prevent both translation and rotation (completely vs. partially vs. improperly constrained), check determinacy vs. 3 equations, and solve equilibrium where possible."
+  }
+}

@@ -1,0 +1,156 @@
+{
+ "course": {
+  "id": "x_swcarpentry_shell_novice",
+  "name": "Software Carpentry: The Unix Shell",
+  "url": null,
+  "licence": null,
+  "item": "swcarpentry:shell-novice"
+ },
+ "resources": [
+  {
+   "id": "r_15d04129e8b9",
+   "title": "01 intro",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/01-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_15d04129e8b9",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8067975630a2",
+   "title": "02 filedir",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/02-filedir.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8067975630a2",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.6
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46e0ce25459c",
+   "title": "03 create",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/03-create.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_46e0ce25459c",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.6
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e11ed86159f3",
+   "title": "04 pipefilter",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/04-pipefilter.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e11ed86159f3",
+   "covers": [
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddcd1b9e28b2",
+   "title": "05 loop",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/05-loop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ddcd1b9e28b2",
+   "covers": [
+    {
+     "skill": "shell_control_structures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e62231e76ec",
+   "title": "06 script",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/06-script.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7e62231e76ec",
+   "covers": [
+    {
+     "skill": "first_shell_script",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8cc9a30127d",
+   "title": "07 find",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/swcarpentry/shell-novice/blob/b91d85b848405a4a2fe0a297d8cedb71d68ab9bd/episodes/07-find.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e8cc9a30127d",
+   "covers": [
+    {
+     "skill": "text_processing_tools",
+     "w": 0.6
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

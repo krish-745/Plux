@@ -1,0 +1,270 @@
+{
+ "course": {
+  "id": "x_distill_post_attribution_baselines",
+  "name": "Distill: attribution baselines",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--attribution-baselines"
+ },
+ "resources": [
+  {
+   "id": "r_b394961f6540",
+   "title": "README",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b394961f6540",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12fda56f869f",
+   "title": "figure3",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure3.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_12fda56f869f",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d157d0af37c",
+   "title": "figure4",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure4.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9d157d0af37c",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f906531a91d",
+   "title": "figure5",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure5.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f906531a91d",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f9de74a5bd7",
+   "title": "figure6",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure6.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5f9de74a5bd7",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49abec6cbb20",
+   "title": "figure7",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure7.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_49abec6cbb20",
+   "covers": [
+    {
+     "skill": "x_saliency_attribution",
+     "w": 0.6
+    },
+    {
+     "skill": "x_saliency_sanity_checks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faf123f7948c",
+   "title": "figure ablation",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure_ablation.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_faf123f7948c",
+   "covers": [
+    {
+     "skill": "x_saliency_sanity_checks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c57bc76bdf16",
+   "title": "figure baseline comp",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure_baseline_comp.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c57bc76bdf16",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5058a04e7401",
+   "title": "figure decoy mnist",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure_decoy_mnist.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5058a04e7401",
+   "covers": [
+    {
+     "skill": "x_saliency_sanity_checks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a46afea3ffb",
+   "title": "figure multi ref",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure_multi_ref.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a46afea3ffb",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f46ca12d55a1",
+   "title": "figure random mnist",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/figure_random_mnist.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f46ca12d55a1",
+   "covers": [
+    {
+     "skill": "x_saliency_sanity_checks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dead9815ac73",
+   "title": "index",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dead9815ac73",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.6
+    },
+    {
+     "skill": "x_saliency_attribution",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a66510de335",
+   "title": "slides",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/distillpub/post--attribution-baselines/blob/acef50a406334fb7eedebf93f745b01760fade26/public/slides.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2a66510de335",
+   "covers": [
+    {
+     "skill": "x_integrated_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_saliency_attribution",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

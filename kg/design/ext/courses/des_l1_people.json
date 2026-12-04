@@ -134,6 +134,40 @@
     {
      "id": "des_inclusive_design",
      "name": "Inclusive design"
+    },
+    {
+     "id": "des_target_size",
+     "name": "Target size"
+    },
+    {
+     "id": "des_focus_order",
+     "name": "Focus order"
+    },
+    {
+     "id": "des_error_identification",
+     "name": "Error identification"
+    }
+   ]
+  },
+  {
+   "id": "des_l2_ux_research",
+   "name": "UX research",
+   "children": [
+    {
+     "id": "des_research_planning",
+     "name": "Research planning"
+    },
+    {
+     "id": "des_recruiting_and_sampling",
+     "name": "Recruiting and sampling"
+    },
+    {
+     "id": "des_synthesis_across_methods",
+     "name": "Synthesis across methods"
+    },
+    {
+     "id": "des_research_ops",
+     "name": "Research ops"
     }
    ]
   }

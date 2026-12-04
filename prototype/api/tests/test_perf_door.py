@@ -74,6 +74,7 @@ def test_fallbacks_are_kept_on_disk(tmp_path, monkeypatch):
     monkeypatch.setenv("P1_DATA_DIR", str(tmp_path))
     monkeypatch.setenv("LLM_FAKE", "1")
     monkeypatch.setenv("LLM_MODEL", "")
+    monkeypatch.setenv("LLM_STORE", "sqlite")  # this test is about the SQLite file surviving a restart
     from prototype.api.llm import P1LLM
 
     llm = P1LLM()

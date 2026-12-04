@@ -2,14 +2,16 @@
 id: T136
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 replaces: [T045, T046, T024, T025, T026]
 links: [D017, D019]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T136: Decision packet: levels, proof rule and review timing
+
+**Built (3 Dec):** the packet is [`ops/handoffs/2026-12-03-t136-decision-packet.md`](../handoffs/2026-12-03-t136-decision-packet.md) (ENGINE, read-only lane, every claim pinned to a SHA and line). Settled: D5, the proof rule (Proof-3), reset (Reset-1), and Advanced (product lead, 3 Dec in [T203](T203-product-questions-levels-figures-notes.md): two different hard passes, one timed or mixed). Waiting for: the tech lead to sign the draft §6 rows in section C (levels and band mapping, review timing, D019 record and rollout, closing O4, FP-6 wording), and tech-2's maths check in section D.
 
 **Why:** O4 (Advanced level conflict) is the tech lead's. D019 is open and not in this build (F4). The T045 and T046 results are simulation only.
 

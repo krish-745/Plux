@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_sqlbolt",
+  "name": "sqlbolt (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:sqlbolt"
+ },
+ "resources": [
+  {
+   "id": "r_bba1ae502fa9",
+   "title": "SQLBolt",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://sqlbolt.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_dml",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

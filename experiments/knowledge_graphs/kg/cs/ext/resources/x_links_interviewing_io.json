@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_interviewing_io",
+  "name": "interviewing_io (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:interviewing_io"
+ },
+ "resources": [
+  {
+   "id": "r_ffc60f4290e8",
+   "title": "interviewing.io anonymous mock interviews",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://interviewing.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.3
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.2
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

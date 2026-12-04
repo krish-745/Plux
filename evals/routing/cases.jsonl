@@ -1,0 +1,55 @@
+{"id": "p01", "group": "plan", "tier": "code", "modality": "text", "text": "what is my plan this week"}
+{"id": "p02", "group": "plan", "tier": "code", "modality": "text", "text": "What's my plan for this week?"}
+{"id": "p03", "group": "plan", "tier": "code", "modality": "speech", "text": "so i am thinking to what is my plan? week"}
+{"id": "p04", "group": "plan", "tier": "code", "modality": "speech", "text": "Hello. What are you doing here? so i am thinking what is my plan this week. Actually,"}
+{"id": "p05", "group": "plan", "tier": "live", "modality": "text", "text": "what do i have to study this week"}
+{"id": "p06", "group": "plan", "tier": "code", "modality": "speech", "text": "aaj ka plan kya hai"}
+{"id": "p07", "group": "plan", "tier": "live", "modality": "speech", "text": "mera is hafte ka plan batao"}
+{"id": "p08", "group": "plan", "tier": "live", "modality": "text", "text": "can you tell me what's on my schedule"}
+{"id": "p09", "group": "plan", "tier": "code", "modality": "text", "text": "what topics are in my week"}
+{"id": "p10", "group": "plan", "tier": "live", "modality": "speech", "text": "uh what am i supposed to be doing this week"}
+{"id": "n01", "group": "next", "tier": "code", "modality": "text", "text": "what should I do next"}
+{"id": "n02", "group": "next", "tier": "code", "modality": "text", "text": "ok what now"}
+{"id": "n03", "group": "next", "tier": "live", "modality": "speech", "text": "ab kya karu"}
+{"id": "n04", "group": "next", "tier": "code", "modality": "text", "text": "i have 20 minutes, what can i do"}
+{"id": "k01", "group": "know", "tier": "code", "modality": "text", "text": "what are my weak topics"}
+{"id": "k02", "group": "know", "tier": "live", "modality": "speech", "text": "so where am i good and where am i bad at"}
+{"id": "r01", "group": "ready", "tier": "code", "modality": "text", "text": "am I ready for placements"}
+{"id": "c01", "group": "changed", "tier": "code", "modality": "text", "text": "why did my plan change"}
+{"id": "c02", "group": "changed", "tier": "live", "modality": "speech", "text": "kal se plan alag kyun hai"}
+{"id": "e01", "group": "explain", "tier": "code", "modality": "text", "text": "what is a cache"}
+{"id": "e02", "group": "explain", "tier": "code", "modality": "text", "text": "explain recursion to me"}
+{"id": "e03", "group": "explain", "tier": "code", "modality": "text", "text": "how does virtual memory work"}
+{"id": "e04", "group": "explain", "tier": "code", "modality": "text", "text": "what is the difference between a process and a thread"}
+{"id": "e05", "group": "explain", "tier": "live", "modality": "speech", "text": "cache locality matlab kya hota hai"}
+{"id": "e06", "group": "explain", "tier": "live", "modality": "speech", "text": "um so the thing with deadlocks, like, why do they happen"}
+{"id": "s01", "group": "smalltalk", "tier": "code", "modality": "text", "text": "hello"}
+{"id": "s02", "group": "smalltalk", "tier": "code", "modality": "text", "text": "thanks!"}
+{"id": "s03", "group": "smalltalk", "tier": "live", "modality": "speech", "text": "hey what are you doing here"}
+{"id": "u01", "group": "unclear", "tier": "live", "modality": "speech", "text": "This is the output from the other tool after I ran it on the golden set."}
+{"id": "u02", "group": "unclear", "tier": "code", "modality": "speech", "text": "Actually,"}
+{"id": "u03", "group": "unclear", "tier": "code", "modality": "text", "text": "hmm"}
+{"id": "u04", "group": "unclear", "tier": "live", "modality": "speech", "text": "wait let me check with my friend first"}
+{"id": "u05", "group": "unclear", "tier": "code", "modality": "speech", "text": "yeah so basically the thing is"}
+{"id": "u06", "group": "unclear", "tier": "live", "modality": "speech", "text": "bhai woh file bhej de na"}
+{"id": "q01", "group": "change", "tier": "code", "modality": "text", "text": "set my hours to 10 a week"}
+{"id": "q02", "group": "change", "tier": "code", "modality": "text", "text": "I want to drop CSX06"}
+{"id": "m01", "group": "remember", "tier": "code", "modality": "text", "text": "remember that I study best in the mornings"}
+{"id": "w01", "group": "why", "tier": "live", "modality": "text", "text": "why is this topic even in my week"}
+{"id": "v01", "group": "move", "tier": "code", "modality": "text", "text": "opened up plan tab."}
+{"id": "v02", "group": "move", "tier": "code", "modality": "speech", "text": "Open what you know. Dad."}
+{"id": "v03", "group": "move", "tier": "code", "modality": "speech", "text": "Yeah, open the plan"}
+{"id": "v04", "group": "move", "tier": "code", "modality": "speech", "text": "close it"}
+{"id": "v05", "group": "move", "tier": "code", "modality": "text", "text": "go back"}
+{"id": "v06", "group": "move", "tier": "code", "modality": "speech", "text": "yeah open my week"}
+{"id": "r01", "group": "readback", "tier": "code", "modality": "text", "page": "practise", "text": "whats the question"}
+{"id": "r02", "group": "readback", "tier": "code", "modality": "text", "page": "practise", "text": "What's the question?"}
+{"id": "r03", "group": "readback", "tier": "code", "modality": "text", "page": "practise", "text": "read the question again"}
+{"id": "r04", "group": "readback", "tier": "code", "modality": "speech", "page": "practise", "text": "can you read it out"}
+{"id": "r05", "group": "readback", "tier": "code", "modality": "text", "page": "practise", "text": "what are the options"}
+{"id": "r06", "group": "aside_content", "tier": "live", "modality": "text", "page": "practise", "text": "explain this one more simply"}
+{"id": "r07", "group": "aside_content", "tier": "live", "modality": "text", "page": "practise", "text": "i dont get what this is even asking about"}
+{"id": "b01", "group": "changed", "tier": "code", "modality": "speech", "page": "board", "text": "Did you change any plan or something? Or is it the same?"}
+{"id": "b02", "group": "plan", "tier": "code", "modality": "text", "page": "board", "text": "what's my plan this week"}
+{"id": "b03", "group": "unclear", "tier": "code", "modality": "speech", "page": "board", "text": "We are back to question 4."}
+{"id": "b04", "group": "explain", "tier": "live", "modality": "text", "page": "board", "text": "what is temporal locality"}

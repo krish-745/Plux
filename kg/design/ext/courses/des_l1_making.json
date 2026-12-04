@@ -98,6 +98,32 @@
      "name": "Material Design & Apple HIG"
     }
    ]
+  },
+  {
+   "id": "des_l2_agent_experience",
+   "name": "Agent experience",
+   "children": [
+    {
+     "id": "des_tool_and_capability_descriptions",
+     "name": "Tool and capability descriptions"
+    },
+    {
+     "id": "des_confirm_and_undo",
+     "name": "Confirm and undo"
+    },
+    {
+     "id": "des_failure_and_hand_off",
+     "name": "Failure and hand-off"
+    },
+    {
+     "id": "des_showing_uncertainty",
+     "name": "Showing uncertainty"
+    },
+    {
+     "id": "des_conversation_design",
+     "name": "Conversation design"
+    }
+   ]
   }
  ]
 }

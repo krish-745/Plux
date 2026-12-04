@@ -59,35 +59,12 @@ def _ensure() -> None:
 # ---------------------------------------------------------------- copies (the pattern of admin._copy / _drop)
 
 def _copy(w: World, sid: str, tag: str, claims: dict | None = None) -> str:
-    """A throwaway copy: the same profile (plus any simulated claims), the same answers so far, a fresh plan on top."""
-    with w.lock:
-        cid = f"{sid}~{tag}{int(time.time() * 1000) % 10_000_000}"
-        upd = {"student_id": cid}
-        if claims is not None:
-            upd["self_declared_skills"] = claims
-        p = w.store.profile(sid).model_copy(update=upd)
-        w.set_clock(cid, 0.0)
-        w._at(cid)
-        w.store.add_student(p)
-        w.store.db.commit()
-        w.buddy.initial_plan(cid)
-        evs = [e.model_copy(update={"student_id": cid}) for e in w.store.events(sid)]
-        if evs:
-            w._at(cid)
-            w.buddy.process_events(evs)
-        w.set_clock(cid, w.clock(sid))
-        return cid
+    """A throwaway copy (World.copy, Part 4 §4.3), under a time-based tag so parallel scenarios never share one."""
+    return w.copy(sid, f"{tag}{int(time.time() * 1000) % 10_000_000}", claims)
 
 
 def _drop(w: World, cid: str) -> None:
-    with w.lock:
-        for t in ("students", "evidence_log", "student_skill_state", "plan_versions"):
-            w.store.db.execute(f"DELETE FROM {t} WHERE student_id=?", (cid,))
-        w.store.db.commit()
-    with db.cursor() as cur:
-        for t in ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events", "p1_sessions",
-                  "p1_shown", "p1_turns", "p1_memory"):
-            cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
+    w.drop(cid)
 
 
 # ---------------------------------------------------------------- one scenario

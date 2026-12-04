@@ -1,0 +1,202 @@
+{
+  "q_csx38_ese2014_d78467_3_c_iii": {
+    "nudge": "Factor the highest power of k from the denominator.",
+    "step": "Starting from the previous expression, write k(k+1)(k+2) as k cubed times (1+1/k)(1+2/k). Examine the remaining factors as k grows."
+  },
+  "q_csx38_ese2014_d78467_4_a": {
+    "nudge": "Closeness uses distances; betweenness uses paths passing through a node.",
+    "step": "For each vertex sum its shortest-path distances to all others. Separately count shortest paths between pairs that pass through it, accounting for ties."
+  },
+  "q_csx38_ese2014_d78467_5_a": {
+    "nudge": "Treat each point in turn as an anchor and test the target-zone constraints.",
+    "step": "For the anchor at time 0 and frequency 100 Hz, inspect later points within 10 ms and within 50 Hz. Form a triplet for each qualifying target, then repeat."
+  },
+  "q_csx38_ese2014_d78467_5_b": {
+    "nudge": "Fan-out counts the qualifying targets for a single anchor.",
+    "step": "For each point, count later points satisfying both the time and frequency bounds. Compare those counts across anchors."
+  },
+  "q_csx38_ese2014_d78467_5_c": {
+    "nudge": "A smaller target zone can only remove qualifying anchor-target pairs.",
+    "step": "Reapply the time bound to each existing candidate while keeping the frequency bound unchanged. Count remaining pairs per anchor, then consider lookup work."
+  },
+  "q_csx38_mse2014_9bc627_1_b": {
+    "nudge": "Compare how the two link types schedule transmissions.",
+    "step": "One connection type reserves recurring slots, while the other permits variable scheduling and retransmission. Consider the effect on delay variation."
+  },
+  "q_csx38_mse2014_9bc627_1_c": {
+    "nudge": "Compare protocol headers and reliability mechanisms.",
+    "step": "TCP includes connection and acknowledgement mechanisms; UDP has a smaller basic header. Consider how these affect overhead and delay for video."
+  },
+  "q_csx38_mse2014_9bc627_1_d": {
+    "nudge": "Entropy depends on the source model and the statistics being encoded.",
+    "step": "For a specified model, entropy bounds average code length under appropriate coding assumptions. Consider whether a single-symbol estimate captures all patterns in a string."
+  },
+  "q_csx38_mse2014_9bc627_1_e": {
+    "nudge": "Distinguish colour statistics from relationships between neighbouring pixel positions.",
+    "step": "Median cut partitions occupied colour space using a selected colour component. Ask whether pixel coordinates influence those partitions."
+  },
+  "q_csx38_mse2014_9bc627_2_a": {
+    "nudge": "The number of palette entries follows from the available bits per pixel.",
+    "step": "Start with the full set of colours and a target of 2^5 entries. Split along the widest colour dimension at its median, then repeat on the resulting boxes."
+  },
+  "q_csx38_mse2014_9bc627_2_b": {
+    "nudge": "Separate properties of the canvas from shared and frame-specific palettes.",
+    "step": "Start with the logical screen dimensions in the screen descriptor. Then compare the scope of a global colour map with a local one."
+  },
+  "q_csx38_mse2014_9bc627_3_a": {
+    "nudge": "Count symbol frequencies, then construct a prefix tree by repeatedly merging the least frequent nodes.",
+    "step": "List the occurrences of A, B, C and D and clarify how the separator is treated. Combine the two lowest frequencies first, then continue and label branches."
+  },
+  "q_csx38_mse2014_9bc627_3_b": {
+    "nudge": "Track the adaptive tree after each symbol; new symbols use the not-yet-transmitted node.",
+    "step": "Start with a weight-zero NYT node. For the first unseen character, output the NYT path and its initial code, then update the tree before processing the next character."
+  },
+  "q_csx38_mse2014_9bc627_3_c": {
+    "nudge": "Maintain a shared dictionary and extend the longest match as you scan.",
+    "step": "Start with the supplied single-character dictionary. The first two characters form a new candidate; emit the longest existing match and add the extension when it is absent."
+  },
+  "q_csx38_mse2014_9bc627_4_a": {
+    "nudge": "CDMA sequences should have zero pairwise inner products.",
+    "step": "Start with one length-four sequence of all positive chips. Construct another with equal positive and negative chips and test their dot product."
+  },
+  "q_csx38_mse2014_9bc627_4_b": {
+    "nudge": "Encode each bit using its station's sequence or its negative, then add componentwise.",
+    "step": "Take the sequence selected for A for its 1 bit. Do the same for B, reverse the signs for D's 0 bit, and sum each chip position."
+  },
+  "q_csx38_mse2014_9bc627_4_c": {
+    "nudge": "Recover one station by correlating the received chips with its code.",
+    "step": "Multiply each received chip by the corresponding chip of B's sequence, sum the products, and divide by the code length. Interpret the sign."
+  },
+  "q_csx38_mse2014_9bc627_4_d": {
+    "nudge": "The number of mutually orthogonal nonzero sequences cannot exceed their length.",
+    "step": "Five stations require a code space of dimension at least five. Consider extending a Walsh construction to the next suitable power-of-two length."
+  },
+  "q_csx59_mse2024_d296ed_1": {
+    "nudge": "Separate the data characteristics from the processing architecture.",
+    "step": "Start with the scale and arrival rate of data as two characteristics. Then compare a distributed storage-and-compute system with a traditional centralised approach."
+  },
+  "q_csx59_mse2024_d296ed_2_a": {
+    "nudge": "A mapper is assigned an input split, which need not equal a storage block.",
+    "step": "Look at the input format's splitability decision. Configure or implement it so that the entire file is represented by one input split."
+  },
+  "q_csx59_mse2024_d296ed_2_b": {
+    "nudge": "First count logical blocks, then account for replication separately.",
+    "step": "Divide 514 MB by the default 128 MB block size and round up. Determine the remaining partial-block size, then apply the replication factor."
+  },
+  "q_csx59_mse2024_d296ed_3": {
+    "nudge": "Consider both metadata overhead and mapper startup costs.",
+    "step": "Each small file and block requires NameNode metadata. Think about combining input splits or consolidating files to reduce the number of tasks."
+  },
+  "q_csx59_mse2024_d296ed_4": {
+    "nudge": "For each selected item, identify where it runs and the problem it solves.",
+    "step": "For example, a DataNode scanner reads blocks and checks checksums. Explain two other items in the same cause-and-purpose format."
+  },
+  "q_csx59_mse2024_d296ed_5": {
+    "nudge": "Compare where the metastore service and its backing database run.",
+    "step": "Start with embedded deployment, where the service and embedded database run locally. Contrast this with local and remote services, then consider database transaction needs."
+  },
+  "q_csx59_mse2024_d296ed_6": {
+    "nudge": "ACID provides transactional guarantees for row-level changes.",
+    "step": "Explain how transactions change update and delete behaviour, then identify the storage format, table properties and transaction configuration required by the relevant Hive version."
+  },
+  "q_csx59_mse2024_d296ed_7_a": {
+    "nudge": "Partitioning groups by column values; bucketing subdivides data by a hash.",
+    "step": "Put the city field in a partition specification and choose a bucket count for salary. Sketch the table declaration with separate partition and clustering clauses."
+  },
+  "q_csx59_mse2024_d296ed_7_b": {
+    "nudge": "Trace the program from driver to tasks, then consider recovery.",
+    "step": "The driver creates a session and asks a cluster manager for executors. Follow how transformations form a DAG and how lineage can reconstruct a lost partition."
+  },
+  "n_cex01_138d46_071ab7e1_d1": {
+    "nudge": "Each polygon side is a chord spanning one fifth of a full circle.",
+    "step": "Bisect the central triangle: half the chord is 50 times sin(36 degrees). Double that quantity and round."
+  },
+  "n_cex01_138d46_0c4aa3a9_d1": {
+    "nudge": "Compare the two triangles on either side of the proposed bisector.",
+    "step": "The two initial radii are equal, the two later arc radii are equal, and the vertex-to-intersection side is shared. Apply triangle congruence."
+  },
+  "n_cex01_138d46_26d87621_d1": {
+    "nudge": "Both constructed points are equidistant from S and T.",
+    "step": "PS = PT and US = UT. Use the perpendicular-bisector locus for both P and U to establish the direction of PU."
+  },
+  "n_cex01_138d46_42100eb1_d1": {
+    "nudge": "A semicircle subtends half a full turn.",
+    "step": "Divide 180 degrees by the number of equal arcs, rather than dividing a full 360-degree turn."
+  },
+  "n_cex01_138d46_4bfbf996_d1": {
+    "nudge": "Bisect the isosceles triangle joining the centre to one side.",
+    "step": "Half the side is 20 mm and half the central angle is 36 degrees. Use sine to relate the half-side to the radius."
+  },
+  "n_cex01_138d46_52ea725d_d1": {
+    "nudge": "Equal chords of a circle subtend equal central angles.",
+    "step": "Each compass step has the same chord length. Consider how this affects the spacing of the corners around the circle."
+  },
+  "n_cex01_138d46_9cbe69ec_d1": {
+    "nudge": "The inscribed circle touches the midpoint of each side.",
+    "step": "Its diameter equals the distance between opposite sides of the square. Use the given side length to determine the radius."
+  },
+  "n_cex01_138d46_abd881da_d1": {
+    "nudge": "Use the triangle inequality to test whether the arcs can cross.",
+    "step": "For each set, add the two shorter lengths and compare the sum with the longest. A nondegenerate triangle needs a strict inequality."
+  },
+  "n_cex01_138d46_b0cccb59_d1": {
+    "nudge": "Consider how the lines' perpendicular separation behaves.",
+    "step": "Compare lines that keep the same shortest distance throughout with lines that intersect or form a right angle."
+  },
+  "n_cex01_138d46_d98e79c2_d1": {
+    "nudge": "Use proportionality of segments cut by parallel lines on two transversals.",
+    "step": "The construction line has equal marked intervals. The intercept theorem transfers their ratios to the corresponding intervals along AB."
+  },
+  "n_cex01_138d46_eb633d1b_d1": {
+    "nudge": "A point on a perpendicular bisector is equally distant from the segment's endpoints.",
+    "step": "At the intersection, XA = XB and XB = XC. Use these equalities to identify a common radius."
+  },
+  "n_cex01_138d46_f71b365f_d1": {
+    "nudge": "Join the circle centre to neighbouring vertices of the hexagon.",
+    "step": "The central angle is one sixth of a full turn. Determine the triangle type and compare its radial sides with the polygon side."
+  },
+  "n_cex01_3524c2_1359f3a4_d1": {
+    "nudge": "Resolve the line into XY, depth and height components.",
+    "step": "The tangent of the apparent angle uses height divided by the XY component; the true angle uses height divided by the full plan length. Compare denominators."
+  },
+  "n_cex01_3524c2_1cf8abb0_d1": {
+    "nudge": "The front-view length is a cosine projection of the true length.",
+    "step": "Write 60 = true length times cos(30 degrees). Divide by the cosine and round to one decimal place."
+  },
+  "n_cex01_3524c2_243f44b0_d1": {
+    "nudge": "The plan length is the true length times the cosine of inclination to HP.",
+    "step": "Set cos(theta) = 65/75. Take the inverse cosine in degrees and round."
+  },
+  "n_cex01_3524c2_34f7446e_d1": {
+    "nudge": "Resolve both views into their shared horizontal component and the remaining components.",
+    "step": "The elevation gives x = 55 cos 50 degrees and height = 55 sin 50 degrees. Use depth = x tan 60 degrees, then apply the three-dimensional distance formula."
+  },
+  "n_cex01_3524c2_425cad89_d1": {
+    "nudge": "Use the differences in height, depth and position along XY as perpendicular components.",
+    "step": "Calculate 55-20 for height and 75-20 for depth. Combine these with the 50 mm separation using Pythagoras in three dimensions."
+  },
+  "n_cex01_3524c2_5c772cb6_d1": {
+    "nudge": "The elevation length is the true length multiplied by cosine of the VP inclination.",
+    "step": "Substitute 70 mm and 45 degrees into that relation and round to one decimal place."
+  },
+  "n_cex01_3524c2_71ac792a_d1": {
+    "nudge": "A projection cannot be longer than the original segment.",
+    "step": "The longer projection sets a lower bound on true length. Consider whether a horizontal line can meet the given elevation length while attaining that bound."
+  },
+  "n_cex01_3524c2_95243370_d1": {
+    "nudge": "A line parallel to a projection plane is shown at full length there.",
+    "step": "Since depth is constant, the projection onto VP preserves the line's height and horizontal components. Identify the view and the angle it reveals."
+  },
+  "n_cex01_3524c2_a50a22d6_d1": {
+    "nudge": "A line parallel to HP appears in true length when projected onto HP.",
+    "step": "Its angle in that projection reflects its direction relative to VP. Match both the view and the inclination to the choices."
+  },
+  "n_cex01_3524c2_cb47d352_d1": {
+    "nudge": "The elevation length depends on the true inclination to VP.",
+    "step": "Set cos(phi) = 65/90 and take the inverse cosine in degrees. The separate HP inclination is not needed for this calculation."
+  },
+  "n_cex01_3524c2_ecebae60_d1": {
+    "nudge": "A line inclined to a plane is foreshortened in that plane's projection.",
+    "step": "Apply that rule separately to HP and VP, then consider whether either view is parallel to XY."
+  }
+}

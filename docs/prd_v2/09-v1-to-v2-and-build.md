@@ -14,7 +14,7 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | Area | Where | State | v2 verdict |
 | --- | --- | --- | --- |
 | Running product (MVP 1.1) | `origin/wbs/2.5-prototype-1-1`: `prototype/api` (FastAPI), `prototype/web` (Next.js), Postgres with pgvector, Adminer, engine state in SQLite | Onboarding, Today, Plan, practise, You, a **timed mock with a server lock**, admin console (attention feed, timelines, onboarding funnel, time machine, twins, 10 situations, checks, cost and speed, coverage, data edits that re-plan, system); 2.36 GB of images; code routes p50 65 ms | **Keep as the backbone.** Fix the fresh-clone start (R-001) first |
-| Engine | `experiments/prototype_1` (live in MVP 1.1); prototype 2 on `origin/wbs/5.1-research` | Beta buckets + HMM mastery + Elo; preset `d017`; wheel-spin struggle; review ladder; CP-SAT planner with `verify.py`; triggers T1 to T7 | **Move to prototype 2's engine** (calibration, exact replay, one ability per skill) if the tech lead agrees (Q-ENGINE); add ENG-01 to ENG-08 |
+| Engine | `experiments/prototype_1` (live in MVP 1.1); prototype 2 on `origin/wbs/5.1-research` | Beta buckets + HMM mastery + Elo; preset `d017`; wheel-spin struggle; review ladder; CP-SAT planner with `verify.py`; triggers T1 to T7 | **Keep `experiments/prototype_1_3`** (N5). Prototype 2 is admin-only shadow, off by default (F5) |
 | Knowledge graph | `origin/wbs/4.1-knowledge-graphs` (`kg/cs`, `me`, `econ`, `design`, `founder`, `common`) | 4,444 distinct skills; CSE 1,583 micro-skills in 402 topics; recursive SQL in plain Postgres (D013); three levels (D018) | Keep; add practice units (Q-UNIT), trust status, readiness per goal |
 | Question bank | `kg/*/questions/` | About 4,900 items, all `proposed`; 917 of 1,583 CSE skills without a question; stratified key check: about 1% wrong keys, about 9% not usable as is (15% of past papers) | **The gating dependency** of v2 (R-026, R-027, R-131, R-132) |
 | Plux's backend | `origin/wbs/6.1-integration`: `professor/` (door, 7-tool loop, memory, compaction) | Real code, runs only against Postgres; the frontend's dock is a stand-in | Wire per LLM_v2 (W0 to W10); add lanes, persona, tools from `04` §4.5 |
@@ -51,11 +51,11 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | --- | --- | --- |
 | 7 | Clean-clone CI; seed files in git; egress test with voice on; LiteLLM pinned by hash; tested model in `.env.example` and no model names in code; Adminer edits trigger re-plans | R-001 to R-005, R-007 |
 | 6 | LLM_v2 W0 (pin, facts, egress) and W1 (student route, streaming, guard, validators, ledger); side questions; "not possible"; fallbacks; persona block from `persona/plux.md`; abuse and disclosure guards | R-010 to R-012, R-040 to R-042 |
-| 5 | Proof rule fast-K; "not checkable yet" where the bank is thin; levels data model; event schema v2; confidence tap; existing validity and determinism evals kept green on all 150 students | R-013, R-023 to R-025, R-030, R-031 |
+| 5 | Confidence-aware proof rule (Proof-3); "not checkable yet" where the bank is thin; levels data model; event schema v2; confidence tap; existing validity and determinism evals kept green on all 150 students | R-013, R-023 to R-025, R-030, R-031 |
 | 4 | Trust status on every item; `needs_figure` flag; practice units (if Q-UNIT); readiness table; start keying deep-goal units | R-026, R-039, R-130 |
 | 2 | 150 profiles with hidden keys; style twins; lever suite skeleton; held-out hash | R-006, R-008, R-050, R-051 |
 | 1 | README scope section; plain-word change cards; Plux character into `persona/plux.md`; three avatar variants | R-009, R-014, R-124 |
-| Both leads | Answer Q-FRONT, Q-ENGINE, Q-GOAL, Q-UNIT, Q-HINT, Q-MODEL | `10` |
+| Both leads | Answer Q-FRONT, Q-GOAL, Q-UNIT, Q-HINT | `10` |
 
 ### S2 The ICP loop: 24 to 28 Nov
 
@@ -63,7 +63,7 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | --- | --- | --- |
 | 5 | Rapid fire; teach-a-junior; fit band (courses and real hours); mock places itself and opens sprints; re-diagnosis triggers; cheap restart; deck and calibration; streak freezes; modality router; CPI runway; next item by target chance | R-020 to R-022, R-028, R-029, R-032, R-033, R-035, R-048, R-106, R-136, R-142 |
 | 4 | Coverage to R3 on deep goals; course-pattern practice labelled by source; bank releases with gates and a quality report; item families; frozen bands; "why is this here?" paths | R-027, R-047, R-121, R-131 to R-133, R-165 |
-| 6 | Speech-to-text spike (decision by 25 Nov); proactive to-dos, minimum; picker with probe and floors; dev MCP server; rate-limit and no-tools fallbacks | R-038, R-046, R-100, R-175 to R-177 |
+| 6 | Voice model and image measurement (Voice-1); proactive to-dos, minimum; picker with probe and floors; dev MCP server; rate-limit and no-tools fallbacks | R-038, R-046, R-100, R-175 to R-177 |
 | 1 | Board command runtime; stock scenes compiled; focus tags and pointer; trail with cup; hints free on goal cards | R-034, R-037, R-043, R-044 |
 | 7, 2 | Admin clock; judge presets; two cohorts; Langfuse experiments | R-036, R-053, R-170, R-174 |
 
@@ -87,7 +87,7 @@ Today is 19 Nov; submission is **6 Dec**. 17 days, four slices. v2 is not anchor
 | S2 | R-278 first (the bank's fast lane, by 25 Nov), R-246 (engine shadow), R-249 to R-252, R-254 (picker, calibration, FSRS shadow, triggers, plan value), R-257 to R-259 (paths, persona block, claim validator), R-260, R-261, R-263 (grounding, frontier fuse, memory ids), R-264, R-266 to R-268 (families, gates, releases, G7 cells), R-270, R-271, R-273, R-276 | 2, 4, 5, 6, 7 |
 | S3 | R-253 (open-answer grading), R-255 (talk and role play), R-265 (distractor diagnosis), R-274, R-275 (cost and the mechanism map) | 2, 4, 5, 6 |
 
-Sizes, dependencies and the critical paths are in `05c` §5c.7; the bank's go/no-go is 27 Nov (`04f` §5b). The tech lead answers Q-UNIT, Q-TOOLS and Q-DATA-SYS by 23 Nov, and Q-ENGINE by 28 Nov from the shadow run (`04e` §1 runs either way).
+Sizes, dependencies and the critical paths are in `05c` §5c.7; the bank's go/no-go is 27 Nov (`04f` §5b). The tech lead answers Q-UNIT, Q-TOOLS and Q-DATA-SYS by 23 Nov. N5 and F5 settle Q-ENGINE (`04e` §1).
 
 **2 Dec: P0 freeze.** Any P0 still red is escalated to both leads the same day, ranked by priority; nothing is cut (`10b`).
 

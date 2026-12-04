@@ -2,14 +2,16 @@
 id: T193
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T136, T138, T192]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T193: Goal-format mocks and level-band receipts
+
+**Built (3 Dec):** pushed on `wbs/5.33-t193-engine-on-bank` cfe216df, `wbs/5.47-canvas-range-grading` 4110b45b, `wbs/4.5-bank-v55` ad0d660a. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** Only Quant and GATE have mock forms (three each), and the released GATE forms fail their format check. Levels need two distinct items per band and two hard passes for Advanced, but the 1–10 to 4–16 band mapping is untested.
 

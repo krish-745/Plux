@@ -1,8 +1,13 @@
 """Goal graphs reach the planner, outside steps reach the week, points and streak follow PTS (product.md 8.2)."""
 
+import json
 from types import SimpleNamespace as NS
 
+from evals.adobe import receipt
+from experiments.prototype_1_3 import verify
+from experiments.prototype_1_3.schemas import StudentProfile
 from prototype.api import goal_graphs, progress
+from prototype.api.engine import world
 
 
 def test_founder_and_design_graphs_give_their_goals_targets_and_links():
@@ -19,6 +24,55 @@ def test_pick_n_keeps_only_the_heaviest_members_of_a_group():
     rows = [{"skill": "a", "w": 1.0, "group": "g"}, {"skill": "b", "w": 0.7, "group": "g"},
             {"skill": "c", "w": 0.4, "group": "g"}, {"skill": "d", "w": 0.2}]
     assert goal_graphs.pick_n(rows, {"g": 1}) == {"a": 1.0, "d": 0.2}
+
+
+def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, record_property):
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    sid, original, alternate = "S026", "GOAL_AI", "GOAL_SDE"
+
+    def persisted(w):
+        conn = w.store.db  # the engine store is Postgres behind pgshim (6.4), which takes these queries as written
+        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id = ?", (sid,)).fetchone()
+        evidence = conn.execute("SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id",
+                                (sid,)).fetchall()
+        states = conn.execute("SELECT state_json FROM student_skill_state WHERE student_id = ? ORDER BY skill_id",
+                              (sid,)).fetchall()
+        version, plan = conn.execute("SELECT version, plan_json FROM plan_versions WHERE student_id = ? "
+                                     "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
+        return StudentProfile.model_validate_json(profile), evidence, states, version, json.loads(plan)
+
+    def replay():
+        assert client.post("/api/admin/reset").status_code == 200
+        assert client.post(f"/api/sim/{sid}/week", json={"quality": "mixed", "seed": 5}).status_code == 200
+        w = world()
+        baseline = persisted(w)
+        profile, ledger, states, version, starting_plan = baseline
+        assert profile.goal_id == original and profile.completed_courses and ledger
+        clock = w.clock(sid)
+        plans = []
+        for prior_goal, next_goal in ((original, alternate), (alternate, original)):
+            edit = client.post(f"/api/students/{sid}/goal", json={"goal_id": next_goal})
+            assert edit.status_code == 200, edit.text
+            assert edit.json()["changed"]
+            version += 1
+            new_profile, new_ledger, new_states, saved_version, plan = persisted(w)
+            assert new_profile == profile.model_copy(update={"goal_id": next_goal})
+            assert new_ledger == ledger and new_states == states and w.clock(sid) == clock
+            assert saved_version == version and plan["goal_id"] == next_goal
+            violations = verify.verify_plan(plan, new_profile, w.kg, w.states(sid), w.buddy.rules)
+            assert violations == [] and w.buddy.llm is None
+            card = client.get(f"/api/students/{sid}/changes/{version}").raise_for_status().json()
+            assert card["reason"] == f"goal changed from {w.kg.goals[prior_goal].name} to {w.kg.goals[next_goal].name}"
+            plans.append((plan, card["reason"]))
+        assert plans[-1][0] == starting_plan
+        return baseline, plans
+
+    baseline, plans = replay()
+    assert (baseline, plans) == replay()
+    record_property("adobe_7", receipt(
+        baseline, plans, plans[0][1], return_reason=plans[1][1], verifier_violations=[],
+        scope="AI engineer and software engineer. Higher-studies runway and dates need sourced inputs.",
+    ))
 
 
 def _world(events, clock=10.0, weights=None):
@@ -89,19 +143,26 @@ def test_a_submit_reports_what_it_earned_and_the_same_question_never_pays_twice(
     week = client.get("/api/students/S028/plan/week").json()
     for b in [b for b in week["blocks"] if b["assessed"]][:6]:
         d = client.get(f"/api/students/S028/blocks/{b['topic']}").json()
-        right = [q for q in d["questions"] if kg_read.key_for(kg_read.question_id(q["item_id"]))]
-        if not right:
+        q = next((q for q in d["questions"] if q["gradable"] and not q["done"]), None)
+        if q is None:
             continue
-        q = right[0]
-        key = str(kg_read.key_for(kg_read.question_id(q["item_id"]))[1]["answer"])
-        ans = {"answers": [{"item_id": q["item_id"], "response": key, "seconds": 30}]}
-        first = client.post(f"/api/students/S028/blocks/{b['topic']}/answers", json=ans).json()
-        if first["results"][0]["correct"]:
-            assert first["progress"]["earned"] > 0
-            again = client.post(f"/api/students/S028/blocks/{b['topic']}/answers", json=ans)
-            if again.status_code == 200:
-                assert again.json()["progress"]["earned"] == 0
-            return
+        key = kg_read.key_for(q["question_id"])[0]
+        if key.format == "mcq":
+            response = min(key.correct)
+        elif key.format == "msq":
+            response = sorted(key.correct)
+        else:
+            response = str(key.correct)
+        ans = {"answers": [{"item_id": q["item_id"], "response": response, "seconds": 30}]}
+        path = f"/api/students/S028/blocks/{b['topic']}/answers"
+        first = client.post(path, json=ans).raise_for_status().json()
+        assert first["results"][0]["correct"] is True
+        assert first["progress"]["earned"] > 0
+        again = client.post(path, json=ans)
+        assert again.status_code in (200, 400, 409), again.text
+        if again.status_code == 200:
+            assert again.json()["progress"]["earned"] == 0
+        return
     raise AssertionError("no question answered right in the first blocks")
 
 

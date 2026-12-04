@@ -1,0 +1,202 @@
+{
+ "g_mental_maths_sprint_0114": {
+  "nudge": "Write 19 as 20 minus 1 so the big multiplication uses a round number.",
+  "step": "Find $28 \\times 20$ first, then subtract one copy of 28. Subtract 90 from that result and divide by 10."
+ },
+ "g_mental_maths_sprint_0115": {
+  "nudge": "Split 16 into 10 and 6 before multiplying by 32.",
+  "step": "Find $32 \\times 10$ first, then $32 \\times 6$ as $30 \\times 6$ plus $2 \\times 6$. Subtract 60 and divide by 10."
+ },
+ "g_mental_maths_sprint_0116": {
+  "nudge": "Write 19 as 20 minus 1 so the big multiplication uses a round number.",
+  "step": "Find $41 \\times 20$ first, then subtract one copy of 41. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0117": {
+  "nudge": "Write 19 as 20 minus 1 before you multiply by 42.",
+  "step": "Find $42 \\times 20$ first, then subtract one copy of 42. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0118": {
+  "nudge": "Split 12 into 10 and 2 before multiplying by 45.",
+  "step": "Find $45 \\times 10$ first, then $45 \\times 2$. Add the two products, subtract 20 and divide by 10."
+ },
+ "g_mental_maths_sprint_0119": {
+  "nudge": "Split 17 into 10 and 7 before multiplying by 48.",
+  "step": "Find $48 \\times 10$ first, then $48 \\times 7$ as $40 \\times 7$ plus $8 \\times 7$. Subtract 70 and divide by 10."
+ },
+ "g_mental_maths_sprint_0120": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 55.",
+  "step": "Find $55 \\times 10$ first, then $55 \\times 4$ by doubling twice. Subtract 40 and divide by 10."
+ },
+ "g_mental_maths_sprint_0121": {
+  "nudge": "Write 19 as 20 minus 1 before you multiply by 57.",
+  "step": "Find $57 \\times 20$ first, then subtract one copy of 57. Subtract 90 and divide by 10."
+ },
+ "g_mental_maths_sprint_0122": {
+  "nudge": "Multiply the digit 6 first, then put back the zero from 60.",
+  "step": "Work out $6 \\times 15$ first, then restore the zero from 60 to scale the answer. Subtract 50 and divide by 10."
+ },
+ "g_mental_maths_sprint_0123": {
+  "nudge": "Split 14 into 10 and 4 before multiplying by 65.",
+  "step": "Find $65 \\times 10$ first, then $65 \\times 4$ by doubling twice. Subtract 40 and divide by 10."
+ },
+ "g_mental_maths_sprint_0124": {
+  "nudge": "Write 69 as 70 minus 1 so the multiplication uses a round number.",
+  "step": "Find $70 \\times 13$ first, then subtract one 13. Subtract 30 and divide by 10."
+ },
+ "g_mental_maths_sprint_0125": {
+  "nudge": "Write 18 as 20 minus 2 before multiplying by 73.",
+  "step": "Find $73 \\times 20$ first, then subtract $2 \\times 73$. Subtract 80 and divide by 10."
+ },
+ "g_mental_maths_sprint_0126": {
+  "nudge": "Write 17 as 20 minus 3 before multiplying by 75.",
+  "step": "Find $75 \\times 20$ first, then subtract $3 \\times 75$. Subtract 70 and divide by 10."
+ },
+ "g_mental_maths_sprint_0127": {
+  "nudge": "Find one tenth of 250 first, then scale it up by two.",
+  "step": "One tenth of 250 is 25. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0128": {
+  "nudge": "Find one tenth of 290 first, then scale it up by six.",
+  "step": "One tenth of 290 is 29. Multiply that by 6 to finish."
+ },
+ "g_mental_maths_sprint_0129": {
+  "nudge": "Find one tenth of 310 first, then scale it up by nine.",
+  "step": "One tenth of 310 is 31. Multiply that by 9 to finish."
+ },
+ "g_mental_maths_sprint_0130": {
+  "nudge": "Five tenths is half, so halve the number.",
+  "step": "Split 330 into 300 and 30. Halve each part separately and add the two halves."
+ },
+ "g_mental_maths_sprint_0131": {
+  "nudge": "Find one tenth of 410 first, then scale it up by four.",
+  "step": "One tenth of 410 is 41. Multiply that by 4 to finish."
+ },
+ "g_mental_maths_sprint_0132": {
+  "nudge": "Five tenths is half, so halve the number.",
+  "step": "Split 420 into 400 and 20. Halve each part separately and add the two halves."
+ },
+ "g_mental_maths_sprint_0133": {
+  "nudge": "Find one tenth of 460 first, then scale it up by nine.",
+  "step": "One tenth of 460 is 46. Multiply that by 9 to finish."
+ },
+ "g_mental_maths_sprint_0134": {
+  "nudge": "Five tenths is half of 500.",
+  "step": "Think of 500 as five hundreds and find half of that total."
+ },
+ "g_mental_maths_sprint_0135": {
+  "nudge": "Find one tenth of 540 first, then scale it up by two.",
+  "step": "One tenth of 540 is 54. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0136": {
+  "nudge": "Find one tenth of 580 first, then scale it up by two.",
+  "step": "One tenth of 580 is 58. Double that value to finish."
+ },
+ "g_mental_maths_sprint_0137": {
+  "nudge": "Find one tenth of 620 first, then scale it up by seven.",
+  "step": "One tenth of 620 is 62. Multiply that by 7 to finish."
+ },
+ "g_mental_maths_sprint_0138": {
+  "nudge": "Find one tenth of 650 first, then scale it up by eight.",
+  "step": "One tenth of 650 is 65. Multiply that by 8 to finish."
+ },
+ "g_mental_maths_sprint_0139": {
+  "nudge": "Find one tenth of 700 first, then scale it up by six.",
+  "step": "One tenth of 700 is 70. Multiply that by 6 to finish."
+ },
+ "g_mental_maths_sprint_0140": {
+  "nudge": "Five tenths is half, so halve the number.",
+  "step": "Split 720 into 700 and 20. Halve each part separately and add the two halves."
+ },
+ "g_mental_maths_sprint_0141": {
+  "nudge": "Find one tenth of 750 first, then scale it up by three.",
+  "step": "One tenth of 750 is 75. Multiply that by 3 to finish."
+ },
+ "g_mental_maths_sprint_0142": {
+  "nudge": "Find one tenth of 800 first, then scale it up by nine.",
+  "step": "One tenth of 800 is 80. Multiply that by 9 to finish."
+ },
+ "g_mental_maths_sprint_0143": {
+  "nudge": "Pad 2.6 with a zero so the hundredths line up before you subtract.",
+  "step": "Write 2.6 as 2.60. Subtract the hundredths first, borrowing a tenth if you need to."
+ },
+ "g_mental_maths_sprint_0144": {
+  "nudge": "Pad 2.8 so the subtraction starts in the hundredths column.",
+  "step": "Write 2.8 as 2.80. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0145": {
+  "nudge": "Write 1.50 as 1.5 so the tenths line up with 3.2.",
+  "step": "Write 1.50 as 1.5. Subtract the units first, then the tenths."
+ },
+ "g_mental_maths_sprint_0146": {
+  "nudge": "Pad 3.5 so the hundredths line up with 2.25.",
+  "step": "Write 3.5 as 3.50. Start the subtraction in the hundredths column."
+ },
+ "g_mental_maths_sprint_0147": {
+  "nudge": "Pad 4.1 to two decimal places before subtracting.",
+  "step": "Write 4.1 as 4.10. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0148": {
+  "nudge": "Pad 4.2 so every column lines up before you subtract.",
+  "step": "Write 4.2 as 4.20. Start in the hundredths column and borrow a tenth if you need to."
+ },
+ "g_mental_maths_sprint_0149": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 2 from the units digit 4. Keep the decimal part .7 unchanged."
+ },
+ "g_mental_maths_sprint_0150": {
+  "nudge": "Write 5.0 with two decimal places so the hundredths column is there.",
+  "step": "Write 5.0 as 5.00. Start in the hundredths column and borrow across the zeros."
+ },
+ "g_mental_maths_sprint_0151": {
+  "nudge": "Pad 5.6 so the hundredths line up before you subtract.",
+  "step": "Write 5.6 as 5.60. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0152": {
+  "nudge": "Pad 5.8 so the hundredths line up before you subtract.",
+  "step": "Write 5.8 as 5.80. Subtract the hundredths first, then the tenths, then the units."
+ },
+ "g_mental_maths_sprint_0153": {
+  "nudge": "Pad 6.1 so the hundredths line up before you subtract.",
+  "step": "Write 6.1 as 6.10. Start in the hundredths column and work across."
+ },
+ "g_mental_maths_sprint_0154": {
+  "nudge": "Pad 6.5 so the hundredths line up before you subtract.",
+  "step": "Write 6.5 as 6.50. Start in the hundredths column and work across."
+ },
+ "g_mental_maths_sprint_0155": {
+  "nudge": "Pad 7.0 with zeros so it has the same decimal places as 1.50.",
+  "step": "Write 7.0 as 7.00. Subtract the hundredths first, borrowing across the zeros."
+ },
+ "g_mental_maths_sprint_0156": {
+  "nudge": "Pad 7.4 so the hundredths line up before you subtract.",
+  "step": "Write 7.4 as 7.40. Start in the hundredths column and borrow if you need to."
+ },
+ "g_mental_maths_sprint_0157": {
+  "nudge": "Write 1.50 as 1.5 so the tenths line up.",
+  "step": "Write 1.50 as 1.5. Subtract the units first, then the tenths."
+ },
+ "g_mental_maths_sprint_0158": {
+  "nudge": "Subtracting a whole number changes only the units part.",
+  "step": "Take 1 from the units digit 7. Keep the decimal part .8 unchanged."
+ },
+ "g_mental_maths_sprint_0159": {
+  "nudge": "20% is one fifth, so think about dividing by 5 once you know the total.",
+  "step": "Add 26 and 2 first. Then divide that total by 5."
+ },
+ "g_mental_maths_sprint_0160": {
+  "nudge": "70% is seven tenths. Add the bracket before you take the percentage.",
+  "step": "Add 29 and 7 to get the total. Find one tenth of that total, then multiply by 7."
+ },
+ "g_mental_maths_sprint_0161": {
+  "nudge": "Take the 6 in a way that lands on a round number.",
+  "step": "Take 6 from 26 to reach 20. Then add back the 1 you took too many."
+ },
+ "g_mental_maths_sprint_0162": {
+  "nudge": "Add 3 to 27 to reach a round number first.",
+  "step": "Add 3 to 27 to reach 30. Then add the remaining 3 of the 6."
+ },
+ "g_mental_maths_sprint_0163": {
+  "nudge": "Take the 8 in two parts so the first part lands on a round number.",
+  "step": "Take 2 from 32 to reach 30. Then take the remaining 6 from 30."
+ }
+}

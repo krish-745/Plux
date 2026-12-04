@@ -2,12 +2,12 @@
 id: T186
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 approver: tech-pm
 links: [T106, T153, T112]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T186: Close the database-viewer edit loop
 
@@ -24,3 +24,6 @@ updated: 2026-12-02
 - Three tests pass on the base: a profile, a score and a course edited in the viewer change the next plan or reply.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+## Status note (3 Dec)
+- Database-viewer edits to profiles, scores and courses reach the next request (change-stamp check), 6 tests. Merged e85a3fbb. Left: new and deleted rows, to T106.

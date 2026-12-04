@@ -1,0 +1,162 @@
+{
+  "q_mex04_tutorial_3ecc5d_1": {
+    "nudge": "Find the parabola coefficients c and k from the shared intersection (a, b) first, then integrate a vertical differential strip between the two curves.",
+    "step": "Plug (a, b) into y_1 = 2b - cx^2 and y_2 = kx^2 to get c = k = b/a^2, integrate dA = (y_1 - y_2)dx and x dA from 0 to a for x_bar, and use symmetry about y = b for y_bar."
+  },
+  "q_mex04_tutorial_3ecc5d_2": {
+    "nudge": "By the first theorem of Pappus-Guldinus, the remaining surface area equals 2*pi times Sum(x_bar * L) summed over the flat cap circles and the spherical arc.",
+    "step": "Find the half-angle alpha from cos(alpha) = 3/5 (or tan alpha = 4/3), compute arc centroid x_bar_2 = R sin(alpha)/alpha and arc length L_2 = 2 R alpha, and add the two circular flat faces of radius 3 cm."
+  },
+  "q_mex04_tutorial_45057f_3": {
+    "nudge": "The crate knot A is in 3D particle equilibrium under its downward weight W and the three cable tensions along AB, AC, and AD.",
+    "step": "Write unit vectors lambda_AB, lambda_AC, and lambda_AD from A's coordinates to B, C, and D, substitute T_AB = 750 N into Sum(F_x)=0 and Sum(F_z)=0 for T_AD and T_AC, then use Sum(F_y)=0 for W."
+  },
+  "q_mex04_tutorial_4a98a9_1_a": {
+    "nudge": "A continuous cable over a frictionless pulley carries equal tension T on both segments attached to the beam.",
+    "step": "Isolate beam ABC with pin reactions C_x and C_y at C, the downward 120 N force at midpoint E, and equal tension arrows T along AD and BD at A and B."
+  },
+  "q_mex04_tutorial_4a98a9_1_b": {
+    "nudge": "Taking moments about pin C eliminates C_x and C_y immediately, leaving one equation for the cable tension T.",
+    "step": "Compute lengths AD and BD from the 80 mm, 200 mm, and 150 mm dimensions to resolve the vertical tension components at A and B, then solve Sum(M_C) = 0 for T."
+  },
+  "q_mex04_tutorial_4a98a9_1_c": {
+    "nudge": "Once cable tension T is found, horizontal and vertical force equilibrium of the beam give both components of the pin reaction at C.",
+    "step": "Substitute T into Sum(F_x) = 0 and Sum(F_y) = 0 for C_x and C_y, then combine them via sqrt(C_x^2 + C_y^2) and atan2(C_y, C_x) for magnitude and angle."
+  },
+  "q_mex04_tutorial_4a98a9_2_a": {
+    "nudge": "A 3D FBD of the boom replaces the ball-and-socket at A with three orthogonal reaction forces and shows both cable tensions at B.",
+    "step": "Draw boom ABC along the x-axis with A_x, A_y, A_z at A, the 4 kN downward load at C (10 m), and tensions T_BD and T_BE pulling from B (6 m) toward D and E."
+  },
+  "q_mex04_tutorial_4a98a9_2_b": {
+    "nudge": "Summing moments about ball-and-socket A eliminates all three support reactions, letting you solve for T_BD and T_BE from vector equilibrium.",
+    "step": "Form unit vectors lambda_BD and lambda_BE, compute r_{B/A} x (T_BD + T_BE) + r_{C/A} x (-4j kN) = 0, and equate the j and k components to zero."
+  },
+  "q_mex04_tutorial_4a98a9_2_c": {
+    "nudge": "With both cable tensions known, the three scalar force-equilibrium equations directly yield the ball-and-socket reactions at A.",
+    "step": "Substitute T_BD and T_BE into Sum(F_x) = 0, Sum(F_y) = 0, and Sum(F_z) = 0 to solve for A_x, A_y, and A_z in kN."
+  },
+  "q_mex04_tutorial_4bae0f_1_a": {
+    "nudge": "For the resultant of P and the second force to point purely vertically, their horizontal components must cancel to zero.",
+    "step": "Construct the force triangle (or use the law of sines) with the resultant along the vertical axis and P inclined at alpha = 25 degrees, then solve for P."
+  },
+  "q_mex04_tutorial_4bae0f_2_a": {
+    "nudge": "A free-rolling pulley on a single support cable ACB keeps tension uniform on both sides of the pulley.",
+    "step": "Draw the FBD of pulley C with equal tension T_ACB along CA and CB (at angles alpha = 30 deg and beta = 10 deg), pull force T_CD, and the 900 N weight, then solve the two 2D force equations."
+  },
+  "q_mex04_tutorial_601d5c_1_a": {
+    "nudge": "Isolate boom ABC from its supports by showing the three ball-and-socket force reactions at A, both cable pulls at B, and the 4 kN load at C.",
+    "step": "Label A(0,0,0), B(6,0,0), C(10,0,0), D(0,7,6), and E(0,7,-6) in meters, and draw A_x, A_y, A_z, T_BD, T_BE, and -4j kN."
+  },
+  "q_mex04_tutorial_601d5c_1_b": {
+    "nudge": "Moment equilibrium about A removes all three reactions at A and decouples the two cable tensions via the j and k moment components.",
+    "step": "Express vectors BD and BE (length 11 m each), set r_{B/A} x (T_BD + T_BE) + r_{C/A} x (-4j) = 0, use the j-equation for symmetry T_BD = T_BE, and solve the k-equation."
+  },
+  "q_mex04_tutorial_601d5c_1_c": {
+    "nudge": "Summing forces along the x, y, and z axes after finding T_BD and T_BE determines every component of the joint reaction at A.",
+    "step": "Plug the cable tensions into Sum(F_x)=0, Sum(F_y)=0, and Sum(F_z)=0 to calculate A_x, A_y, and A_z in kN."
+  },
+  "q_mex04_tutorial_601d5c_2": {
+    "nudge": "Determine the curve parameters k and c at the boundary point (a, b), then integrate a vertical strip dx from x = 0 to a.",
+    "step": "Find c = k = b/a^2, write dA = (y_1 - y_2)dx and x_el = x, integrate A = Int dA and Q_y = Int x dA over [0, a] to get x_bar = Q_y / A, and read y_bar = b from horizontal symmetry."
+  },
+  "q_mex04_tutorial_6bf497_1_a": {
+    "nudge": "The moment about origin O of cable tension at B equals the cross product r_{B/O} x T_{BD}.",
+    "step": "Find coordinates of B and D relative to O, normalize vector BD to scale the 900 N tension into T_{BD}, and compute r_{B/O} x T_{BD}."
+  },
+  "q_mex04_tutorial_6bf497_1_b": {
+    "nudge": "The perpendicular distance from point C to cable BD equals the magnitude of the cable's moment about C divided by the cable tension.",
+    "step": "Compute M_C = r_{B/C} x T_{BD} using r_{B/C} = 2j m, take the Euclidean magnitude |M_C|, and divide by 900 N."
+  },
+  "q_mex04_tutorial_6bf497_2_a": {
+    "nudge": "Subtract point B's coordinates from point E's coordinates and divide by the segment length BE.",
+    "step": "Read B(2.5, 2.0, 0) m from the figure, subtract from E(1.5, 0, -0.5) m to get vector BE, and divide by |BE|."
+  },
+  "q_mex04_tutorial_6bf497_2_b": {
+    "nudge": "Any cable force vector equals its unknown scalar tension magnitude T_{BE} multiplied by the unit vector along BE.",
+    "step": "Multiply the scalar unknown T_{BE} by lambda_{BE} computed in part (a) to express vector T_{BE} in i, j, k components."
+  },
+  "q_mex04_tutorial_6bf497_2_c": {
+    "nudge": "Requiring the y-component of the resultant moment about O to vanish sets the j-component of (M_O^{BD} + r_{B/O} x T_{BE}) equal to zero.",
+    "step": "Compute r_{B/O} x T_{BE} in terms of T_{BE}, add its j-component to the j-component of M_O^{BD} from Problem 1(a), set the sum to zero, and solve for T_{BE}."
+  },
+  "q_mex04_tutorial_7e1a53_1_a": {
+    "nudge": "Express T_{BD} as 900 N times lambda_{BD}, then cross the position vector from O to B with T_{BD}.",
+    "step": "Locate B and D relative to O using the 2.5 m, 2 m, and 1 m dimensions, build T_{BD} = 900 * (D - B)/|D - B|, and evaluate r_{B/O} x T_{BD}."
+  },
+  "q_mex04_tutorial_7e1a53_1_b": {
+    "nudge": "Because |M_C| = |T_{BD}| * d, finding the moment of T_{BD} about C gives the perpendicular lever arm d directly.",
+    "step": "Form r_{B/C} from C to B, take the cross product r_{B/C} x T_{BD} to get M_C, and divide |M_C| by 900 N."
+  },
+  "q_mex04_tutorial_7e1a53_2_a": {
+    "nudge": "Normalize the displacement vector pointing from B to E(1.5, 0, -0.5) m.",
+    "step": "Form r_E - r_B using B's coordinates from the wall diagram, compute its length sqrt(dx^2 + dy^2 + dz^2), and divide each component by that length."
+  },
+  "q_mex04_tutorial_7e1a53_2_b": {
+    "nudge": "Write the force exerted by cable BE at B as the scalar tension T_{BE} times the unit vector from B to E.",
+    "step": "Scale lambda_{BE} from part (a) by the unknown magnitude T_{BE} to write T_{BE} in Cartesian i, j, k form."
+  },
+  "q_mex04_tutorial_7e1a53_2_c": {
+    "nudge": "Setting the j-component of the combined moment about O to zero balances the y-moments of cables BD and BE.",
+    "step": "Extract the j-component of r_{B/O} x T_{BE} (or dot with j), add the j-component of M_O^{BD} from Problem 1(a), set equal to zero, and solve for T_{BE}."
+  },
+  "q_mex04_tutorial_7e1a53_2_d": {
+    "nudge": "The perpendicular distance from origin O to cable BE equals the magnitude of T_{BE}'s moment about O divided by |T_{BE}|.",
+    "step": "Compute M_O^{BE} = r_{B/O} x T_{BE} (or r_{E/O} x lambda_{BE} directly for unit tension), take its magnitude, and divide by T_{BE}."
+  },
+  "q_mex04_tutorial_922f4f_1": {
+    "nudge": "All three cable tensions and the vertical balloon lift P meet at point A, forming a concurrent 3D equilibrium system.",
+    "step": "Write unit vectors lambda_AB, lambda_AC, and lambda_AD from A(0, 5.60, 0) to the ground anchors, substitute T_AD = 481 N into Sum(F_z)=0 for T_AC, Sum(F_x)=0 for T_AB, and Sum(F_y)=0 for P."
+  },
+  "q_mex04_tutorial_922f4f_2_a": {
+    "nudge": "A cable passing through a frictionless ring at B pulls support D along the direction from D toward B with the full 385 N tension.",
+    "step": "Determine the coordinates of D and B from origin O, normalize vector DB = B - D, and multiply by 385 N to obtain the force vector and its x, y, z components."
+  },
+  "q_mex04_tutorial_9d06d8_1_a": {
+    "nudge": "Sketch boom ABC detached from the wall and cables, replacing the ball-and-socket at A with three orthogonal reaction components.",
+    "step": "Draw the 10 m boom along +x with A_x, A_y, A_z at A(0,0,0), cable tensions T_BD and T_BE at B(6,0,0), and the 4 kN downward force at C(10,0,0)."
+  },
+  "q_mex04_tutorial_9d06d8_1_b": {
+    "nudge": "Take moments about ball-and-socket A so all three support reactions drop out, leaving equations solely in T_BD and T_BE.",
+    "step": "Write unit vectors for BD and BE, expand r_{B/A} x (T_BD + T_BE) + r_{C/A} x (-4j) = 0, and solve the j and k component equations for both cable tensions."
+  },
+  "q_mex04_tutorial_9d06d8_1_c": {
+    "nudge": "Apply the three scalar force-equilibrium equations along x, y, and z to determine the reaction vector at A.",
+    "step": "Sum the x, y, and z components of T_BD, T_BE, the -4j kN load, and (A_x, A_y, A_z) to zero to solve for each reaction component at A."
+  },
+  "q_mex04_tutorial_9d06d8_2": {
+    "nudge": "Solve for the boundary constants c and k at x = a, y = b, then use a vertical strip element to integrate area and first moment Q_y.",
+    "step": "Set c = k = b/a^2, integrate dA = 2b(1 - x^2/a^2)dx and x dA from 0 to a to get x_bar = Q_y/A, and note y_bar = b by symmetry about the horizontal midline."
+  },
+  "q_mex04_tutorial_ed5fe8_1a": {
+    "nudge": "A simple truss begins with a three-member triangle and adds each new joint using exactly two non-collinear bars.",
+    "step": "Trace the truss construction from one base triangle (such as H-I-A or K-G-J) and verify whether every remaining joint is attached by two new members."
+  },
+  "q_mex04_tutorial_ed5fe8_1b": {
+    "nudge": "Spot zero-force members by checking unloaded joints with only two non-collinear bars or three bars where two are collinear.",
+    "step": "Inspect each unloaded interior and perimeter joint (starting at joints like L, I, J, G, F, E, D, C, B) to eliminate zero-force bars sequentially while load P acts at A."
+  },
+  "q_mex04_tutorial_ed5fe8_1c": {
+    "nudge": "Moving load P from A to B unloads joint A, turning both members meeting at A into zero-force members and propagating zero-force status inward.",
+    "step": "Re-apply the two-bar and three-bar zero-force joint rules starting from unloaded joint A and then working toward adjacent joints under the load at B."
+  },
+  "q_mex04_tutorial_ed5fe8_1d": {
+    "nudge": "Member AI ceases to be a zero-force member only if an external vertical force at the tested joint requires a vertical/inclined reaction path through AI.",
+    "step": "For each joint (D, I, E) loaded one at a time, check vertical equilibrium at I and adjacent joints to see whether the load passes directly to the support or forces AI to carry load."
+  },
+  "q_mex04_tutorial_ed5fe8_2": {
+    "nudge": "Evaluate each plate's support arrangement by comparing reaction count and geometry (parallel or concurrent vs. independent) against the three 2D equilibrium equations.",
+    "step": "For each of the 8 cases, classify constraint completeness, determinacy, and equilibrium status (using W = 40g downward at the center), and solve Sum(F_x)=0, Sum(F_y)=0, Sum(M)=0 wherever possible."
+  },
+  "q_hsx35_ese2024_59456a_1": {
+    "nudge": "Write the joint PDF of the Gamma(alpha, beta) sample, factor out the part depending on beta and sum(x_i) for Neyman-Fisher factorization, and use additivity of Gamma variables.",
+    "step": "Form L(beta; x) = (beta^{n*alpha} / Gamma(alpha)^n) * (prod x_i)^{alpha-1} * exp(-beta * sum x_i) to show T is sufficient, identify T ~ Gamma(n*alpha, beta), and compute Var(T) = n*alpha / beta^2."
+  },
+  "q_hsx35_ese2024_59456a_2": {
+    "nudge": "The MLE maximizes the likelihood L(theta; x) over the parameter space; for N(-2, sigma^2), differentiate log L with respect to sigma^2 and relate E(T - E(T))^2 to Var(chi^2).",
+    "step": "Maximize log L(sigma^2) to get T = (1/n) sum (X_i + 2)^2, note that nT / sigma^2 ~ chi^2_n, and use Var(chi^2_n) = 2n to evaluate Var(T) = E(T - E(T))^2."
+  },
+  "q_hsx35_ese2024_59456a_3": {
+    "nudge": "Method of moments equates the first two sample moments to E[X] = mu and E[X^2] = mu^2 + sigma^2, then uses E[sum (X_i - X_bar)^2] = (n - 1) sigma^2.",
+    "step": "Set X_bar = mu_hat and (1/n) sum X_i^2 = mu_hat^2 + sigma_hat^2 to get sigma_hat^2 = (1/n) sum (X_i - X_bar)^2, then compute E[sigma_hat^2] = ((n - 1)/n) sigma^2."
+  }
+}

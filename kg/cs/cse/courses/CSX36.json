@@ -19,10 +19,10 @@
       {"id": "multiparadigm_languages", "name": "Multiparadigm languages: Python, modern C++", "source": "syllabus", "requires": ["higher_order_functions", "oop_paradigm_pl"]}
     ]},
     {"id": "functional_paradigm", "name": "Functional programming", "source": "syllabus", "children": [
-      {"id": "lambda_calculus", "name": "Lambda calculus basics: abstraction, application, beta reduction", "requires": ["functions_discrete"]},
+      {"id": "lambda_calculus", "name": "Lambda calculus basics: abstraction, application, beta reduction"},
       {"id": "higher_order_functions", "name": "Higher-order functions: map, filter, fold", "requires": ["lambda_calculus", "recursion_base_and_recursive_case"]},
-      {"id": "immutability_purity", "name": "Immutability, purity and referential transparency", "requires": ["higher_order_functions"]},
-      {"id": "pattern_matching_adts", "name": "Algebraic data types and pattern matching", "requires": ["higher_order_functions"]},
+      {"id": "immutability_purity", "name": "Immutability, purity and referential transparency"},
+      {"id": "pattern_matching_adts", "name": "Algebraic data types and pattern matching"},
       {"id": "lazy_evaluation", "name": "Lazy vs. eager evaluation", "requires": ["lambda_calculus"]}
     ]},
     {"id": "pl_concepts", "name": "Programming language concepts", "source": "syllabus", "children": [

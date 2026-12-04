@@ -14,13 +14,13 @@ from __future__ import annotations
 import json
 import re
 
-from experiments.prototype_1 import narrate as N
-from experiments.prototype_1.schemas import PlanDelta
+from experiments.prototype_1_3 import narrate as N
+from experiments.prototype_1_3.schemas import PlanDelta
 
 from prototype.api import db, kg_read, reasons
 from prototype.api.reasons import BLOCK_WHY
 from prototype.api.engine import world
-from prototype.api.llm import get_llm
+from prototype.api.llm import get_llm, note_off
 
 PROMPT_VERSION = "explain-v2"
 SYSTEM = (
@@ -109,6 +109,9 @@ def humanize(text: str) -> str:
     def course(m: re.Match) -> str:
         c = m.group(0)
         n = (names.get(c) or {}).get("name") or (kg.courses[c].title if c in kg.courses else None)
+        after = m.string[m.end():m.end() + len(n) + 3].lstrip(" :-–=").lower() if n else ""
+        if n and after.startswith(n.lower()):  # 6.4: "CSX21 Machine Learning" already names it; don't say it twice
+            return c
         return f"{c} ({n})" if n else c
 
     return re.sub(r"\b[A-Z]{2,3}\d{2,3}\b(?! \()", course, text)
@@ -117,6 +120,7 @@ def humanize(text: str) -> str:
 def _narrate(d: PlanDelta) -> dict:
     llm = get_llm()
     if llm is None:
+        note_off("explain")
         return {"text": N.template(d), "source": "template"}
     f = N.facts(d)
     for_model = {k: v for k, v in f.items() if k not in N.CODE_ONLY}

@@ -2,14 +2,16 @@
 id: T185
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-pm
 links: [T142, T143]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T185: Publish the synthetic learner profile set
+
+**Built (3 Dec):** pushed on `wbs/5.35-t185-cohort-loader` b23986c5. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PS §4 asks for 50–100+ varied synthetic profiles covering Appendix A, survey personas and edge cases. The base has about 600 eval fixture files (Merge-1), but they're eval inputs, not a judge-facing set with a coverage receipt.
 

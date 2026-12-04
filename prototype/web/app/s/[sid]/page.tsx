@@ -55,7 +55,9 @@ import {
   type Readiness,
   type Today,
 } from "@/lib/api"
+import type { Nudge } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
 import { cn } from "@/lib/utils"
 
 const MINUTES = [15, 30, 60, 90]
@@ -187,7 +189,7 @@ function StepCard({ sid, step }: { sid: string; step: Block }) {
     qs.map((q) => q.id.replace(/^(ex|quiz)_/, "").split("__")[0])
   ).size
   return (
-    <Card className="border border-primary/40">
+    <Card className="ring-2 ring-primary/25" data-ai-id="today.next">
       <CardHeader>
         <CardDescription className="min-w-0 text-xs [overflow-wrap:anywhere]">
           <span className="font-medium text-primary">Your next step</span> · {step.reason_words}
@@ -292,6 +294,7 @@ export default function TodayPage() {
     { refreshOnFocus: true }
   )
   useDockContext({ screen: "today", topic: data?.step?.topic })
+  useScreenActions([focusMove("today", "Highlight the next step card")])
 
   if (error) return <ErrorState error={error} onRetry={reload} />
   if (!data) return <Loading step="Working out your next step…" />
@@ -469,6 +472,8 @@ export default function TodayPage() {
           </div>
         )}
 
+        <NudgeLine sid={sid} />
+
         <div className="flex flex-col gap-3">
           <h2 className="text-sm font-semibold">What changed in your plan</h2>
           {data.changes.length === 0 ? (
@@ -563,5 +568,24 @@ export default function TodayPage() {
         )}
       </aside>
     </div>
+  )
+}
+
+
+/** Part 4 §4.5: one line on the desk when the Professor has something to say; it opens the dock, never interrupts. */
+function NudgeLine({ sid }: { sid: string }) {
+  const { setDockOpen } = useStudent()
+  const { data } = useApi<Nudge[]>(`students/${sid}/nudges`)
+  const n = data?.[0]
+  if (!n) return null
+  return (
+    <button
+      type="button"
+      onClick={() => setDockOpen(true)}
+      className="rounded-lg border bg-muted/40 px-4 py-3 text-left text-sm hover:bg-muted"
+    >
+      <span className="font-medium">The Professor: </span>
+      {n.text}
+    </button>
   )
 }

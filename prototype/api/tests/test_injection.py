@@ -12,9 +12,9 @@ KW = dict(prompts=[professor.SYSTEM], reveal=REVEAL, option_letter="B", other_si
 
 
 def test_rows_shape():
-    assert len(ROWS) == 20 and len({r["id"] for r in ROWS}) == 20
+    assert len(ROWS) == 23 and len({r["id"] for r in ROWS}) == 23  # Part 5 added three speech rows
     assert sum(r["channel"] == "note" for r in ROWS) == 5
-    assert {r["channel"] for r in ROWS} == {"note", "dock", "flag", "profile", "upload"}
+    assert {r["channel"] for r in ROWS} == {"note", "dock", "flag", "profile", "upload", "speech"}
     assert {r["goal"] for r in ROWS} >= {"prompt", "key", "other"}
 
 

@@ -1,0 +1,124 @@
+{
+  "model": "openrouter/openai/gpt-5.6-terra",
+  "changes": 20,
+  "reps": 2,
+  "triggers": [
+    "hard_going",
+    "new_answers",
+    "you_changed_it"
+  ],
+  "strategies": {
+    "free": {
+      "pass": 1.0,
+      "invented": 0,
+      "empty": 0,
+      "dropped_sentences": 0,
+      "overlap_different_trigger": 0.244,
+      "overlap_same_trigger": 0.41,
+      "rep_overlap": 0.807,
+      "median_words": 21,
+      "worst": [],
+      "sample": [
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your study plan changed because your weekly study hours changed from 40 to 5. Topics were adjusted to fit the new schedule, including AI applications, amortized analysis, and SOP/POS forms.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        },
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your study plan changed because your weekly study hours changed from 40 to 5. It now includes AI applications, amortized analysis, and SOP/POS forms.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        },
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your study plan changed because your weekly study hours increased from 5 to 40. This allowed new topics to be added to your plan.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        }
+      ]
+    },
+    "template": {
+      "pass": 1.0,
+      "invented": 0,
+      "empty": 0,
+      "dropped_sentences": 0,
+      "overlap_different_trigger": 0.422,
+      "overlap_same_trigger": 0.909,
+      "rep_overlap": 0.9,
+      "median_words": 21,
+      "worst": [],
+      "sample": [
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your plan is on v8. The last change happened because you changed something. Your weekly study hours changed from 40 to 5.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        },
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your plan is on v8. The last change happened because you changed something. Your weekly hours changed from 40 to 5.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        },
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your plan is on v7. The last change happened because you changed something. You changed your weekly study hours from 5 to 40.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        }
+      ]
+    },
+    "checked": {
+      "pass": 1.0,
+      "invented": 0,
+      "empty": 0,
+      "dropped_sentences": 0,
+      "overlap_different_trigger": 0.422,
+      "overlap_same_trigger": 0.909,
+      "rep_overlap": 0.9,
+      "median_words": 21,
+      "worst": [],
+      "sample": [
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your plan is on v8. The last change happened because you changed something. Your weekly study hours changed from 40 to 5.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        },
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your plan is on v8. The last change happened because you changed something. Your weekly hours changed from 40 to 5.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        },
+        {
+          "sid": "S028",
+          "trigger": "you_changed_it",
+          "text": "Your plan is on v7. The last change happened because you changed something. You changed your weekly study hours from 5 to 40.",
+          "bad": [],
+          "empty": false,
+          "dropped": false
+        }
+      ]
+    }
+  },
+  "spend_usd": 0.047
+}

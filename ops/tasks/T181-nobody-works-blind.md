@@ -2,11 +2,11 @@
 id: T181
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 replaces: [T013]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T181: Nobody works blind: one branch map, refreshed every window
 
@@ -24,3 +24,9 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T013 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** Refresh rule (tech-pm, to save tokens): at a window, refresh `ops/branches.md` and regenerate the T161 feed only if the base SHA moved since the last refresh (`git rev-parse origin/wbs/6.4-unified-backend` vs the SHA in the file). Otherwise skip.
+
+**Note 2026-12-03 (tech-pm):** `ops/branches.md` refreshed for base `9deb8a30`: all 148 remote branches listed with merged-by-ancestry flag, stale tips and counts fixed. Needs another run after the 17:00 window if the base moves.
+
+**Note 2026-12-04 (tech-pm), status → doing:** Ongoing by design: tech-pm refreshes `ops/branches.md` at each window when the base moves. No review needed.

@@ -1,0 +1,559 @@
+[
+  {
+    "id": "qg_4f05a425a90b01a4",
+    "format": "numeric",
+    "question_text": "What is the maximum number of midpoint probes that binary search requires on a sorted array of 16 elements to either find a target or prove it is absent? Give your answer as an exact integer count of probes.",
+    "difficulty": 3,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "5.0",
+    "solution": "For a sorted array of n >= 1 elements, binary search requires at most floor(log2(n)) + 1 midpoint probes. Substituting n = 16 gives floor(log2(16)) + 1 = 4 + 1 = 5 probes.",
+    "generated": true,
+    "provenance": {
+      "track": "A",
+      "tests": [
+        "x_binary_search"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "card_version": "approved-2026-11-29",
+      "pilot": true
+    }
+  },
+  {
+    "id": "qg_0e929dbb452590c7",
+    "format": "mcq",
+    "question_text": "In a sorted array containing duplicate occurrences of a target value, the standard iterative exact binary search returns the first (lowest) index where the target appears.",
+    "difficulty": 3,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "False",
+      "True"
+    ],
+    "answer": "A",
+    "solution": "Standard exact binary search stops and returns mid as soon as arr[mid] == target. With duplicates, it may return any matching index rather than the first or last; lower_bound is needed for the first occurrence. Therefore, the statement is False.",
+    "generated": true,
+    "provenance": {
+      "track": "A",
+      "tests": [
+        "x_binary_search"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "card_version": "approved-2026-11-29",
+      "pilot": true
+    }
+  },
+  {
+    "id": "qg_75025f0f3516e8e0",
+    "format": "numeric",
+    "question_text": "Iterative exact binary search runs on a sorted array indexed from 0 to 24 (starting with lo = 0 and hi = 24), using mid = lo + (hi - lo) // 2. In iteration 1, arr[mid] < target. What midpoint index mid is probed in iteration 2? Give your answer as an exact integer index.",
+    "difficulty": 5,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "18.0",
+    "solution": "In iteration 1, lo = 0 and hi = 24, so mid = 0 + (24 - 0) // 2 = 12. Because arr[12] < target, update lo = mid + 1 = 13 while hi remains 24. In iteration 2, mid = 13 + (24 - 13) // 2 = 13 + 5 = 18.",
+    "generated": true,
+    "provenance": {
+      "track": "A",
+      "tests": [
+        "x_binary_search"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "card_version": "approved-2026-11-29",
+      "pilot": true
+    }
+  },
+  {
+    "id": "qg_65405b3991e039f2",
+    "format": "mcq",
+    "question_text": "Suppose the canonical iterative exact binary search (`while lo <= hi`, `lo = 0`, `hi = len(arr) - 1`, `mid = lo + (hi - lo) // 2`) is modified by changing `hi = mid - 1` to `hi = mid`. When called with `arr = [5, 10]` and `target = 2`, this modified function enters an infinite loop.",
+    "difficulty": 5,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "A",
+    "solution": "Start with lo = 0, hi = 1. Iteration 1 computes mid = 0 + (1 - 0) // 2 = 0; since arr[0] = 5 > 2, the modified branch sets hi = mid = 0. Iteration 2 has lo = 0, hi = 0, which still satisfies lo <= hi, and computes mid = 0. Again arr[0] = 5 > 2 sets hi = 0. Because lo and hi stay at 0 forever, the loop never terminates, so the statement is True.",
+    "generated": true,
+    "provenance": {
+      "track": "A",
+      "tests": [
+        "x_binary_search"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "card_version": "approved-2026-11-29",
+      "pilot": true
+    }
+  },
+  {
+    "id": "qg_b98463fc7d0e8469",
+    "format": "numeric",
+    "question_text": "Trace canonical iterative exact binary search (`lo = 0`, `hi = n - 1`, `while lo <= hi`, `mid = lo + (hi - lo) // 2`) on the 12-element sorted array `arr = [3, 7, 11, 15, 19, 24, 28, 33, 38, 42, 47, 51]` (indices `0` through `11`) when searching for the absent value `target = 40`. What is the index `mid` examined on the final midpoint probe before the loop terminates and returns `-1`? Give your answer as an exact integer index.",
+    "difficulty": 7,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "9.0",
+    "solution": "Probe 1: `lo = 0, hi = 11` -> `mid = 0 + (11 - 0) // 2 = 5`, `arr[5] = 24 < 40` -> `lo = 6`. Probe 2: `lo = 6, hi = 11` -> `mid = 6 + (11 - 6) // 2 = 8`, `arr[8] = 38 < 40` -> `lo = 9`. Probe 3: `lo = 9, hi = 11` -> `mid = 9 + (11 - 9) // 2 = 10`, `arr[10] = 47 > 40` -> `hi = 9`. Probe 4 (final): `lo = 9, hi = 9` -> `mid = 9 + (9 - 9) // 2 = 9`, `arr[9] = 42 > 40` -> `hi = 8`. Now `lo = 9 > hi = 8`, so the loop terminates and returns `-1`. The final probed index is `9`.",
+    "generated": true,
+    "provenance": {
+      "track": "A",
+      "tests": [
+        "x_binary_search"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "card_version": "approved-2026-11-29",
+      "pilot": true
+    }
+  },
+  {
+    "id": "qg_f5c4fff8ab6ce3db",
+    "format": "mcq",
+    "question_text": "True or False: When searching a rotated sorted array that may contain duplicate values, binary search still guarantees `O(log n)` worst-case time because at every midpoint at least one of `arr[lo..mid]` or `arr[mid..hi]` can be identified as sorted.",
+    "difficulty": 10,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "B",
+    "solution": "When duplicate elements are present and `arr[lo] == arr[mid] == arr[hi]`, neither `arr[lo..mid]` nor `arr[mid..hi]` can be identified as sorted. Shrinking the bounds via `lo += 1` and `hi -= 1` degrades the worst-case time complexity to `O(n)`, not `O(log n)`. Therefore, the statement is False.",
+    "generated": true,
+    "provenance": {
+      "track": "A",
+      "tests": [
+        "x_binary_search"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "card_version": "approved-2026-11-29",
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_006972fb36fe346f",
+    "format": "mcq",
+    "question_text": "A heavy box rests without sliding on a rough horizontal floor while a horizontal pulling force F (smaller than mu_s N) is applied to it. What is the magnitude of the static friction force acting on the box?",
+    "difficulty": 3,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "Equal to the applied pulling force F",
+      "Equal to zero before sliding starts",
+      "Equal to the normal force N on the floor",
+      "Equal to the maximum static limit mu_s N"
+    ],
+    "answer": "A",
+    "solution": "Because the box is not moving relative to the floor and F < mu_s N, static friction matches the applied pulling force: f_s = F. Option A confuses actual static friction with its upper bound mu_s N; Option C confuses friction with normal force; Option D ignores static equilibrium.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+        "source": "OpenStax",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from OpenStax University Physics Volume 1, Section 6.2 Friction, CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_5f7ab06e8c8308bd",
+    "format": "numeric",
+    "question_text": "A crate of weight 320 N slides across a rough horizontal floor with a coefficient of kinetic friction mu_k = 0.25. Calculate the magnitude of the kinetic friction force acting on the crate, in N, to one decimal place.",
+    "difficulty": 3,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "80.0",
+    "solution": "On a horizontal floor with no other vertical loads, the normal force equals the weight: N = W = 320 N. The kinetic friction force is f_k = mu_k * N = 0.25 * 320 = 80.0 N.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+        "source": "OpenStax",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from OpenStax University Physics Volume 1, Section 6.2 Friction, CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_68fdef64a8aaf59c",
+    "format": "mcq",
+    "question_text": "True or False: For a block resting on a rough inclined plane of angle theta (0° < theta < 90°) with no other external loads, the normal force N exerted by the plane on the block is strictly less than the block's weight mg.",
+    "difficulty": 3,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "False",
+      "True"
+    ],
+    "answer": "B",
+    "solution": "On an inclined plane of angle theta, the normal force balances only the weight component perpendicular to the slope: N = mg cos(theta). Since 0° < theta < 90°, cos(theta) < 1, so N < mg. The statement is True.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+        "source": "OpenStax",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from OpenStax University Physics Volume 1, Section 6.2 Friction, CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_e9630c655428bcdb",
+    "format": "mcq",
+    "question_text": "A block of weight 400 N rests on a rough horizontal floor with mu_s = 0.35 and mu_k = 0.25. A horizontal pushing force of 90 N is applied to the block. What is the magnitude of the friction force exerted by the floor on the block?",
+    "difficulty": 5,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "100 N",
+      "140 N",
+      "90 N",
+      "50 N"
+    ],
+    "answer": "C",
+    "solution": "The normal force is N = W = 400 N, so the maximum static friction is f_s_max = mu_s * N = 0.35 * 400 = 140 N. Because the horizontal push P = 90 N is less than 140 N, the block does not slip and static friction matches the push: f = 90 N. Option A mistakenly uses kinetic friction (0.25 * 400 = 100 N); Option C uses f_s_max (140 N); Option D takes f_s_max - P (50 N).",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+        "source": "OpenStax",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from OpenStax University Physics Volume 1, Section 6.2 Friction, CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_ae91d15257ed6f23",
+    "format": "numeric",
+    "question_text": "A block rests on a rough ramp with a coefficient of static friction mu_s = 0.75. The ramp is slowly tilted until the block is on the verge of sliding down. Find the maximum ramp angle (angle of repose), in degrees, to one decimal place.",
+    "difficulty": 5,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "36.9",
+    "solution": "At impending slip down the ramp, mg sin(theta_s) = mu_s * mg cos(theta_s), which simplifies to tan(theta_s) = mu_s = 0.75. Thus theta_s = atan(0.75) = 36.87°, or 36.9 degrees to one decimal place.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+        "source": "OpenStax",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from OpenStax University Physics Volume 1, Section 6.2 Friction, CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_e90276106a952d3e",
+    "format": "mcq",
+    "question_text": "True or False: Doubling the mass of a block resting freely on a rough inclined plane halves the maximum ramp angle (angle of repose) at which the block can remain at rest without sliding.",
+    "difficulty": 5,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "B",
+    "solution": "At the angle of repose, mg sin(theta) = mu_s * mg cos(theta), so mass m cancels out and theta = atan(mu_s) is independent of the block's mass. Doubling the mass leaves the angle of repose unchanged, so the statement is False.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics (Dry Friction), CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_79608eb17de45f69",
+    "format": "msq",
+    "question_text": "A block of weight W rests on a rough horizontal floor with coefficient of static friction mu_s. Compare applying a force of magnitude P at angle alpha (0 < alpha < 90 degrees, with P sin(alpha) < W) by pulling upward versus pushing downward. Which of the following statements are correct?",
+    "difficulty": 7,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "Both loading directions keep the normal force equal to W, leaving the maximum static friction unchanged.",
+      "Pulling upward decreases the normal force to W - P sin(alpha), reducing the maximum static friction.",
+      "Pushing downward increases the normal force to W + P sin(alpha), raising the maximum static friction.",
+      "Pushing downward requires a smaller applied force P to start sliding because gravity assists the motion."
+    ],
+    "answer": "B, C",
+    "solution": "Resolve forces vertically for a pull at angle alpha above the horizontal: N + P sin(alpha) = W, so N = W - P sin(alpha) and f_max = mu_s * (W - P sin(alpha)). Resolve forces vertically for a push at angle alpha below the horizontal: N = W + P sin(alpha), so f_max = mu_s * (W + P sin(alpha)). Therefore, pulling upward reduces N and f_max, whereas pushing downward increases N and f_max. Keeping N = W ignores the vertical component of P, and pushing downward increases friction resistance rather than reducing the force needed to slide.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics (Dry Friction), CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_546cfe58a5a176c9",
+    "format": "numeric",
+    "question_text": "A crate weighing 500 N rests on a rough plane inclined at 60 degrees to the horizontal, where the coefficient of static friction is 0.30. Calculate the minimum force parallel to and directed up the incline needed to keep the crate from sliding down (in N, to one decimal place).",
+    "difficulty": 7,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "358.0",
+    "solution": "Resolve the weight perpendicular to the incline to find the normal force: N = 500 * cos(60 degrees) = 250 N. Find the maximum static friction force opposing impending downward sliding: f_max = 0.30 * 250 = 75.0 N acting up the incline. Resolve forces parallel to the incline at impending downward slip: P + f_max = 500 * sin(60 degrees) = 433.01 N. Solve for the minimum upward restraint force: P = 433.01 - 75.0 = 358.0 N.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://gate.iitk.ac.in/",
+        "source": "GATE PYQs",
+        "exam": "GATE ME",
+        "year": 2018,
+        "qno": "incline-restraint",
+        "licence": "public_exam_rewrite",
+        "licence_class": "rewrite_of_public",
+        "attribution": "Isomorphic rewrite inspired by GATE ME inclined-plane dry friction PYQ pattern",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_779e221968308bd3",
+    "format": "mcq",
+    "question_text": "True or False: When a block on a rough inclined plane is pulled upward and is on the verge of sliding up the plane, the static friction force acts up the incline to assist the applied pull.",
+    "difficulty": 7,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "False",
+      "True"
+    ],
+    "answer": "A",
+    "solution": "Static friction opposes the direction of impending relative motion between the contacting surfaces. Because the block is about to slide up the incline, the impending motion is up the plane, so static friction acts down the plane. Therefore, the statement is False.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics (Dry Friction), CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_43ba72ffb6c28330",
+    "format": "mcq",
+    "question_text": "A uniform rectangular block of weight 600 N, base width 0.8 m, and total height 1.6 m rests on a rough horizontal floor with coefficient of static friction 0.40. A horizontal pushing force P is gradually increased at a height of 1.2 m above the floor. Which failure mode occurs first, and at what force P?",
+    "difficulty": 10,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "The block tips first at 200 N",
+      "The block slips first at 240 N",
+      "The block tips first at 400 N",
+      "The block slips first at 150 N"
+    ],
+    "answer": "A",
+    "solution": "Compute the horizontal force required for impending slipping: P_slip = mu_s * W = 0.40 * 600 = 240 N. Compute the horizontal force required for impending tipping about the front lower edge: P_tip * h = W * (b / 2), so P_tip = 600 * (0.8 / 2) / 1.2 = 200 N. Compare the two thresholds: since P_tip = 200 N < P_slip = 240 N, the block tips first at 200 N. Using b instead of b/2 gives 400 N, while substituting H = 1.6 m gives 150 N.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://gate.iitk.ac.in/",
+        "source": "GATE PYQs",
+        "exam": "GATE ME",
+        "year": 2020,
+        "qno": "slip-vs-tip",
+        "licence": "public_exam_rewrite",
+        "licence_class": "rewrite_of_public",
+        "attribution": "Isomorphic rewrite inspired by GATE ME slipping-vs-tipping block PYQ pattern",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_55b78b161d474d73",
+    "format": "numeric",
+    "question_text": "Block A (weight 150 N) rests on top of Block B (weight 250 N), which sits on a rough horizontal floor. The coefficient of static friction is 0.35 between blocks A and B, and 0.20 between block B and the floor. Block A is held stationary by a horizontal cord attached to a fixed wall while a horizontal force P pulls block B. Find the minimum force P required to start moving block B (in N, to one decimal place).",
+    "difficulty": 10,
+    "source": "derived",
+    "stem_text": null,
+    "options": null,
+    "answer": "132.5",
+    "solution": "Find the normal force and maximum static friction at the A-B interface: N_AB = 150 N, so f_AB_max = 0.35 * 150 = 52.5 N. Find the normal force and maximum static friction at the floor interface: N_floor = 150 + 250 = 400 N, so f_floor_max = 0.20 * 400 = 80.0 N. At impending motion of block B, both friction forces oppose the pull P: P = f_AB_max + f_floor_max = 52.5 + 80.0 = 132.5 N.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics (Stacked Blocks Friction), CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  },
+  {
+    "id": "qr_3beb03f590b44223",
+    "format": "mcq",
+    "question_text": "True or False: For a uniform rectangular block of base width b resting on a rough horizontal floor and pushed horizontally at height h above the floor, tipping precedes slipping whenever the coefficient of static friction satisfies mu_s > b / (2h).",
+    "difficulty": 10,
+    "source": "derived",
+    "stem_text": null,
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "A",
+    "solution": "The force required to cause slipping is P_slip = mu_s * W, and the force required to cause tipping about the front edge is P_tip = W * b / (2h). Tipping occurs before slipping when P_tip < P_slip, which simplifies to W * b / (2h) < mu_s * W, or mu_s > b / (2h). Therefore, the statement is True.",
+    "generated": true,
+    "provenance": {
+      "track": "B",
+      "tests": [
+        "dry_friction"
+      ],
+      "prompt_version": "preseed-v1",
+      "created_by_agent": "antigravity",
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics (Dry Friction), CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      },
+      "pilot": true
+    }
+  }
+]

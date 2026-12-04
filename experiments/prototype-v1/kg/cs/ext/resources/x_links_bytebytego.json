@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_bytebytego",
+  "name": "bytebytego (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:bytebytego"
+ },
+ "resources": [
+  {
+   "id": "r_3d9b245610a7",
+   "title": "ByteByteGo (system design)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://bytebytego.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "load_balancing",
+     "w": 0.3
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    },
+    {
+     "skill": "cap_theorem",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

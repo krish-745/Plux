@@ -2,15 +2,17 @@
 id: T133
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [B-2c.4]
 replaces: [T043]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T133: A course grade is not mastery
+
+**Built (3 Dec):** pushed on `wbs/5.12-t133-grade-not-mastery` b275d219. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PLAN B-2c.4. `app/student_state.py` treats a course grade of 0.7 or more as a mastered skill. A grade must not mint proof.
 

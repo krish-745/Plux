@@ -1,0 +1,20 @@
+# Dev only: Langfuse tracing for prototype 1 (D015). Never part of the submission.
+#   cd prototype && docker compose -f compose.yaml -f compose.tracing.yaml up --build
+# Needs LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_HOST in prototype/.env (gitignored) or the shell.
+# For the lab stack in experiments/funda-lab-infra on this Mac: `sh link-langfuse.sh` fills them in, with
+# LANGFUSE_HOST=http://host.docker.internal:3100. Or point LANGFUSE_HOST at the tailnet URL.
+# /api/admin/status shows "tracing" on/off and why. Start with: sh up.sh trace
+services:
+  api:
+    build:
+      args:
+        TRACING: "1"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # reach Langfuse on this Mac (Linux needs this; Docker Desktop has it)
+    environment:
+      FUNDA_TRACING: "on"
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-}
+      LANGFUSE_TRACING_ENVIRONMENT: ${LANGFUSE_TRACING_ENVIRONMENT:-prototype}
+      FUNDA_TRACE_CONTENT: ${FUNDA_TRACE_CONTENT:-0}

@@ -1,0 +1,6 @@
+{"id":"reused","format":"mcq","question_text":"Which collection stores each value only once?","options":["List","Set","Tuple","Queue"],"answer":"B","distractor_reasons":[" A set keeps only unique values. ","","A set keeps only\nunique values.","A set keeps only unique values."]}
+{"id":"distinct","format":"mcq","question_text":"Which collection stores each value only once?","options":["List","Tuple","Set","Queue"],"answer":"C","distractor_reasons":["A list can store the same value at multiple indices.","A tuple is immutable, but it can contain repeated values.","","A queue controls removal order and can hold repeated values."]}
+{"id":"mixed","format":"mcq","question_text":"Which operator tests equality in Python?","options":["==","=","!=",":="],"answer":"A","distractor_reasons":["","Use the equality operator. ","Use the equality  operator."," \t"]}
+{"id":"absent","format":"mcq","question_text":"What is the first valid index of a nonempty Python list?","options":["1","2","3","0"],"answer":"D"}
+{"id":"numeric","format":"numeric","question_text":"What is two plus two?","answer":"4"}
+{"id":"invalid_key","format":"mcq","options":["1","2","3","4"],"answer":"E"}

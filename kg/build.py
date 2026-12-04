@@ -331,6 +331,10 @@ def load_items():
     sources.sort(key=lambda s: s["id"])
     qfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/questions/*.json").items()}
     nfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/notes/*.json").items()}
+    from load_pg import bank_notes  # our own notes (bank/notes/), each its own source document
+    bsrc, bfiles, _ = bank_notes()
+    sources = sorted(sources + bsrc, key=lambda s: s["id"])
+    nfiles.update(bfiles)
     return sources, qfiles, nfiles
 
 
@@ -537,8 +541,8 @@ def items_view(view, qfiles, nfiles, sources, modules, goals=()):
     for e in edges:
         if e["type"] == "requires":
             index["skill_to_prereqs"].setdefault(e["from"], []).append(e["to"])
-    from load_pg import difficulty_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
-    diff = difficulty_ranks(ratings())
+    from load_pg import frozen_ranks, ratings  # the same 1 to 10 rank the database gets, as a 0 to 1 weight
+    diff = frozen_ranks(ratings(), include_unrated=True)
     questions = []
     for q, _ in qs:
         sk = [t["skill"] for t in q["tests"]]
@@ -569,6 +573,9 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
+        from release import write
+        return write()
     if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: seed_data/kg/ holds every graph as plain JSON
         only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
         if only:
@@ -644,20 +651,22 @@ def main(argv):
         z = level_sizes(view["levels"])
         print(f"  levels: {z['topics']} L2 topics, {z['share_inside']:.0%} hold 3 to 8 micro-topics, "
               f"{len(z['one_item'])} hold one, {len(z['over'])} hold more than 8")
-    if load_db:  # needs psycopg: uv run --project kb python kg/build.py --load
-        from load_pg import load, rows
-        # every graph's programmes, so a common course lists cs and me ones whichever graph loads it
-        every = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/*/program.json"))]
-        data = rows(courses, graph, every, sources, qfiles, nfiles, goals)
+    if load_db or export:
+        from load_pg import SEED, export_seed, load, rows
+
         with db_conn() as conn:
-            counts = load(conn, data, sources + xsources, reset)
-        print("loaded: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
-    if export:  # after a load: write seed_data/kg/ (every loaded graph, plain JSON) from the database
-        from load_pg import SEED, export_seed
-        with db_conn() as conn:
-            counts = export_seed(conn)
-        print(f"seed: {SEED.relative_to(HERE.parent)} ({sum(p.stat().st_size for p in SEED.rglob('*.json')) / 1e6:.1f} MB): "
-              + "; ".join(f"{g} {c['kg_nodes']} nodes, {c['kg_edges']} edges" for g, c in counts.items()))
+            if load_db:
+                # Every graph's programmes, so shared courses keep all programme links.
+                every = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/*/program.json"))]
+                data = rows(courses, graph, every, sources, qfiles, nfiles, goals)
+                loaded = load(conn, data, sources + xsources, reset, commit=not export)
+            if export:
+                counts = export_seed(conn)
+        if load_db:
+            print("loaded: " + ", ".join(f"{k} {v}" for k, v in loaded.items()))
+        if export:
+            print(f"seed: {SEED.relative_to(HERE.parent)} ({sum(p.stat().st_size for p in SEED.rglob('*.json')) / 1e6:.1f} MB): "
+                  + "; ".join(f"{g} {c['kg_nodes']} nodes, {c['kg_edges']} edges" for g, c in counts.items()))
     return 0
 
 

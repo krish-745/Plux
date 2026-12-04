@@ -1,0 +1,158 @@
+{
+  "investors": [
+    {
+      "id": "investor_01",
+      "persona": "A patient early-stage investor who backs tools for small organisations.",
+      "cares_about": [
+        "customer evidence",
+        "retention",
+        "capital efficiency"
+      ],
+      "probes": [
+        "Who has used the product repeatedly?",
+        "What did customers do before this existed?",
+        "What evidence would change your view of demand?",
+        "How long will the requested capital last?",
+        "What causes customers to leave?"
+      ]
+    },
+    {
+      "id": "investor_02",
+      "persona": "A commercially focused investor who has built subscription businesses.",
+      "cares_about": [
+        "pricing",
+        "distribution",
+        "unit economics"
+      ],
+      "probes": [
+        "Who pays and who uses the product?",
+        "How did you test willingness to pay?",
+        "What does it cost to acquire one customer?",
+        "Which channel can reach the next hundred customers?",
+        "How does the margin change as usage grows?"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "pitch_01",
+      "context": "A scheduling tool for independent repair shops has three unpaid pilot users.",
+      "probes": [
+        "What did each shop use before the pilot?",
+        "Which scheduling task saves time?",
+        "What would make a shop pay?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_02",
+      "context": "A meal-planning service for students has a waitlist but no active product.",
+      "probes": [
+        "How were waitlist members recruited?",
+        "How many attempted to solve this problem recently?",
+        "What is the smallest test of repeat use?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_03",
+      "context": "A water-leak sensor startup has sold five devices through a local installer.",
+      "probes": [
+        "Who decides whether to buy?",
+        "How often do sensors need maintenance?",
+        "What does the installer earn per sale?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_04",
+      "context": "A language practice app has weekly users but no paid subscribers.",
+      "probes": [
+        "How is weekly use measured?",
+        "Which users return after a month?",
+        "What have you learned about willingness to pay?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_05",
+      "context": "A freight coordination service relies on its founders to manually match each job.",
+      "probes": [
+        "How much time does each match take?",
+        "Which step can be automated without harming service?",
+        "How does the cost per job compare with revenue?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_06",
+      "context": "A clinic appointment reminder product reduced missed visits in one pilot.",
+      "probes": [
+        "How was the baseline measured?",
+        "What other changes occurred during the pilot?",
+        "Who approves a purchase at the clinic?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_07",
+      "context": "A reusable packaging startup has a promising prototype and no return network.",
+      "probes": [
+        "Who will collect used packaging?",
+        "What return rate makes the model viable?",
+        "How will you test that rate?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_08",
+      "context": "A farm inventory tool has paying customers concentrated in one district.",
+      "probes": [
+        "How were those customers acquired?",
+        "What differs in a second district?",
+        "How much revenue depends on the largest customer?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_09",
+      "context": "A tutoring marketplace has many tutors but few repeat learners.",
+      "probes": [
+        "Why do learners stop returning?",
+        "How do you assess tutor quality?",
+        "Which change will you test first?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    },
+    {
+      "id": "pitch_10",
+      "context": "A small-business invoicing product seeks funding to expand to a second region.",
+      "probes": [
+        "What did it cost to acquire current customers?",
+        "What regulation changes in the new region?",
+        "Which milestone will the requested funding reach?"
+      ],
+      "skills": [
+        "fnd_pitching_to_a_panel"
+      ]
+    }
+  ]
+}

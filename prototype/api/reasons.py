@@ -2,7 +2,7 @@
 
 The student sees these words, never an engine code. Copy for this surface lives only here, so the later
 /humanizer pass touches one file. A test (tests/test_s1_reasons.py) enumerates the engine's triggers from
-experiments/prototype_1/triggers.py and fails when one has no entry here.
+experiments/prototype_1_3/triggers.py and fails when one has no entry here.
 
 Per trigger:
   slug      what the API returns in place of the engine code (no `T<n>_` and no `NO_TRIGGER` ever leaves the API)
@@ -32,8 +32,8 @@ TRIGGERS: dict[str, tuple[str, str, str]] = {
                             "You changed something, so the plan changed to match."),
     "T6_GOAL_SWITCH": ("goal_changed", "your goal changed",
                        "You changed your goal, so the plan was rebuilt around it."),
-    "T7_ADMIN_EDIT": ("catalogue_changed", "the catalogue changed",
-                      "The course catalogue or a result was edited, so the plan was refreshed."),
+    "T7_ADMIN_EDIT": ("catalogue_changed", "an admin made an edit",
+                      "An admin edit prompted a plan refresh."),
     # the seam's own labels (engine.py) and the engine's "found nothing" label: an honest sentence, not a code
     "NO_TRIGGER": ("new_answers", "of your latest answers",
                    "Your latest answers moved the plan a little. No single answer caused it."),

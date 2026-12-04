@@ -1,0 +1,131 @@
+{
+ "course": {
+  "id": "x_links_books_free",
+  "name": "books_free (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:books_free"
+ },
+ "resources": [
+  {
+   "id": "r_9b119ea6a742",
+   "title": "Python Data Science Handbook (VanderPlas)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+   "licence": "CC-BY-NC-ND-3.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "numpy_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.3
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.2
+    },
+    {
+     "skill": "scikit_learn_workflow",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bee9d688ef27",
+   "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://mml-book.github.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "partial_derivatives",
+     "w": 0.2
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.2
+    },
+    {
+     "skill": "constrained_optimization_kkt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5f0fb2427aa",
+   "title": "Probabilistic Machine Learning (Murphy)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://probml.github.io/pml-book/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bayesian_vs_nonbayesian_ml",
+     "w": 0.3
+    },
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.2
+    },
+    {
+     "skill": "mixture_models_em",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f206c1460b9c",
+   "title": "An Introduction to Statistical Learning (ISLR / ISLP)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.statlearning.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.2
+    },
+    {
+     "skill": "random_forest",
+     "w": 0.2
+    },
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -2,14 +2,16 @@
 id: T199
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T033, T124, T198, T131]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T199: Plan with the real rules, and say plainly when one is missing
+
+**Built (3 Dec):** pushed on `wbs/5.16-t199-real-rules` dfd1df03. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PS §2.1 and Appendix A persona 1 depend on credit limits, minor eligibility, online credit and prerequisites. The planner's credit cap is a placeholder, and there are no verified rule rows (PRD `10b` P4, R-381, KG-08).
 
@@ -28,3 +30,5 @@ Stream 5 paths, run by the product lead (D007 handover, 2 Dec). The tech lead ap
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/5.25-rules-and-gaps`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Note (tech-3, 2026-12-03):** the T033 tables are on a base branch, `wbs/3.6-rules-on-base` (4e0b313f): `seed/rules/rule.jsonl`, `minor.jsonl`, `open_elective.jsonl`. Run through `academic_rules.py` from dfd1df03, they load as verified: the four scalars, the prerequisite, 278 `open_elective` rows and 14 of 14 minors. The minor cut-off reads 7.5. No `mutex` row exists, because no source gives one. ME4103 has no permission row: the PDFs use it for two different courses.

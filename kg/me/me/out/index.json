@@ -9108,7 +9108,8 @@
     ],
     "dislocation_edge_screw_burgers": [
       "n_mex19_caf16c_feefb1b0",
-      "n_mex19_caf16c_80dbb0a0"
+      "n_mex19_caf16c_80dbb0a0",
+      "note_course_materials_yield_strength"
     ],
     "stress_strain_relation": [
       "n_mex19_caf16c_80dbb0a0",
@@ -9134,7 +9135,8 @@
       "n_mex19_caf16c_58538b4d",
       "n_mex19_caf16c_1c6116da",
       "n_mex19_caf16c_8e0731ce",
-      "n_mex19_caf16c_7f9b2f8b"
+      "n_mex19_caf16c_7f9b2f8b",
+      "note_course_materials_yield_strength"
     ],
     "ductile_brittle_fracture_modes": [
       "n_mex19_caf16c_d010ec1c",
@@ -10601,7 +10603,8 @@
       "n_mex31_5fb16c_5adab5bb",
       "n_mex31_5fb16c_871288e1",
       "n_mex31_61b9b8_eea3c7a4",
-      "n_mex31_61b9b8_72de1a12"
+      "n_mex31_61b9b8_72de1a12",
+      "note_course_thermodynamics_first_law"
     ],
     "rankine_cycle_efficiency": [
       "n_mex31_61b9b8_359446af",
@@ -10691,7 +10694,8 @@
       "n_mex31_631c63_23aa827f"
     ],
     "enthalpy_definition": [
-      "n_mex31_631c63_a6576828"
+      "n_mex31_631c63_a6576828",
+      "note_course_thermodynamics_first_law"
     ],
     "carnot_corollaries": [
       "n_mex31_631c63_2876b414"
@@ -11104,7 +11108,8 @@
       "n_mex32_34fe0e_7c25992f"
     ],
     "potential_energy_conservation": [
-      "n_mex32_4f083e_6fe1b69c"
+      "n_mex32_4f083e_6fe1b69c",
+      "note_course_dynamics_work_energy"
     ],
     "generalised_coordinates_phase_space": [
       "n_mex32_68bcc4_3837987e",
@@ -12198,6 +12203,27 @@
     ],
     "refrigerant_classification_nomenclature": [
       "n_mex46_757314_96514b39"
+    ],
+    "particle_newton_second_law": [
+      "note_course_dynamics_work_energy"
+    ],
+    "work_variable_force_power": [
+      "note_course_dynamics_work_energy"
+    ],
+    "conservation_principle_choice": [
+      "note_course_dynamics_work_energy"
+    ],
+    "grain_size_hall_petch": [
+      "note_course_materials_yield_strength"
+    ],
+    "surface_defects_grain_boundaries": [
+      "note_course_materials_yield_strength"
+    ],
+    "thermo_control_volume": [
+      "note_course_thermodynamics_first_law"
+    ],
+    "first_law_closed_energy_balance": [
+      "note_course_thermodynamics_first_law"
     ]
   },
   "question_to_skills": {
@@ -24734,9 +24760,6 @@
     "dav_decision_trees": [
       "r_basics"
     ],
-    "dav_evaluation": [
-      "dav_logistic_regression"
-    ],
     "dav_hierarchical": [
       "dav_kmeans"
     ],
@@ -24890,9 +24913,6 @@
     ],
     "dynamometer_power_endurance_testing": [
       "mep_torque_power"
-    ],
-    "e_communication": [
-      "business_letters"
     ],
     "ecu_engine_control": [
       "efi_components_injectors"
@@ -26290,9 +26310,6 @@
     ],
     "remaining_life_assessment": [
       "paris_law_crack_growth"
-    ],
-    "research_proposals_abstracts": [
-      "project_reports"
     ],
     "reynolds_transport_mass": [
       "multiple_integrals"

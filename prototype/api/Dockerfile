@@ -3,7 +3,7 @@
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    LITELLM_LOCAL_MODEL_COST_MAP=True HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+    LITELLM_LOCAL_MODEL_COST_MAP=True LITELLM_TELEMETRY_GROUPS= HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
     P1_DATA_DIR=/data
 WORKDIR /srv
 
@@ -18,21 +18,28 @@ RUN if [ "$TRACING" = "1" ]; then pip install "langfuse==4.18.0"; fi
 COPY app ./app
 COPY engine/data ./engine/data
 COPY experiments/kg ./experiments/kg
-COPY experiments/prototype_1 ./experiments/prototype_1
+COPY experiments/prototype_1_3 ./experiments/prototype_1_3
 COPY kg ./kg
-# the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors
+# the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
+# R-363: server-only Quant forms, objective answer bank and simulation.
+COPY bank/mocks/out/quant_form_*.json ./bank/mocks/out/
+COPY bank/out/mental_maths_sprint.jsonl bank/out/probability.jsonl bank/out/sequences.jsonl ./bank/out/
+# Raw difficulty for the packaged Software and AI priority question families.
+COPY bank/out/priority_software.jsonl bank/out/priority_ai.jsonl bank/out/priority_remaining.jsonl ./bank/out/
+COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
-# the real-code -> graph-alias map the seed students need (built by experiments.prototype_1.course_alias from git
+# the real-code -> graph-alias map the seed students need (built by experiments.prototype_1_3.course_alias from git
 # history, so a clean clone can't rebuild it inside the image): shipped as a plain seed file
-COPY prototype/api/seed/course_alias.json ./experiments/prototype_1/data/real/course_alias.json
+COPY prototype/api/seed/course_alias.json ./experiments/prototype_1_3/data/real/course_alias.json
 # the seed students: the visible synthetic profiles only. Their hidden truth (evals/students/hidden) is for the
 # eval harness and never goes into the image.
 COPY evals/students/profiles ./evals/students/profiles
 COPY evals/students/named ./evals/students/named
+COPY evals/students/memory_seed.json ./evals/students/memory_seed.json
 
 RUN useradd -m funda && mkdir -p /data && chown funda /data
 USER funda

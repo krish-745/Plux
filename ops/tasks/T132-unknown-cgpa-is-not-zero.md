@@ -2,14 +2,16 @@
 id: T132
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [B-2c.3]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T132: An unknown CGPA is unknown, not zero
+
+**Built (3 Dec):** pushed on `wbs/5.13-t132-unknown-cgpa` 67e306b3. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** The base treats an unknown CGPA as 0.0, so case 3 fails a student it knows nothing about.
 

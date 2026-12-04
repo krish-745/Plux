@@ -12,10 +12,10 @@ case "${1:-up}" in
   down)  docker compose down ;;
   reset) docker compose down -v ;;
   *)     # the image copies the students and the course-code map; build the map if this clone has none
-         [ -f ../experiments/prototype_1/data/real/course_alias.json ] || \
-           (cd .. && python -m experiments.prototype_1.course_alias)
+         [ -f ../experiments/prototype_1_3/data/real/course_alias.json ] || \
+           (cd .. && python -m experiments.prototype_1_3.course_alias)
          docker compose up --build -d
          echo "Waiting for the API (first start loads the graph and makes the first plans)..."
-         i=0; until curl -sf http://localhost:8000/api/health >/dev/null; do i=$((i+1)); [ $i -gt 90 ] && { docker compose logs api | tail -30; exit 1; }; sleep 2; done
-         echo "Ready: app http://localhost:3000 · API http://localhost:8000/docs · database viewer http://localhost:8080" ;;
+         i=0; until curl -sf http://localhost:8001/api/health >/dev/null; do i=$((i+1)); [ $i -gt 90 ] && { docker compose logs api | tail -30; exit 1; }; sleep 2; done
+         echo "Ready: app http://localhost:3000 · API http://localhost:8001/docs · database viewer http://localhost:8080" ;;
 esac

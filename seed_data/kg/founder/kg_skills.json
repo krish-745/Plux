@@ -1,10 +1,11 @@
 [
-{"id":"fnd_aarrr_funnel","name":"AARRR funnel","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
 {"id":"fnd_a_first_version_iterating","name":"Iterating","aliases":[],"course_id":"fnd_l1_launch","source":"inferred"},
 {"id":"fnd_a_first_version_onboarding","name":"Onboarding","aliases":[],"course_id":"fnd_l1_launch","source":"inferred"},
+{"id":"fnd_aarrr_funnel","name":"AARRR funnel","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
 {"id":"fnd_assumption_mapping","name":"Assumption mapping","aliases":[],"course_id":"fnd_l1_customers","source":"inferred"},
 {"id":"fnd_avoiding_leading_questions","name":"Avoiding leading questions","aliases":[],"course_id":"fnd_l1_customers","source":"inferred"},
 {"id":"fnd_beachhead_market","name":"Beachhead market","aliases":[],"course_id":"fnd_l1_customers","source":"inferred"},
+{"id":"fnd_bottom_up_sizing","name":"Bottom-up sizing","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_burn_rate_and_runway","name":"Burn rate & runway","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_cap_tables","name":"Cap tables","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_channel_selection","name":"Channel selection","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
@@ -53,6 +54,7 @@
 {"id":"fnd_referral_loops","name":"Referral loops","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_retention_and_cohorts","name":"Retention & cohorts","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
 {"id":"fnd_riskiest_assumption","name":"Riskiest assumption","aliases":[],"course_id":"fnd_l1_customers","source":"inferred"},
+{"id":"fnd_sanity_checking_an_estimate","name":"Sanity-checking an estimate","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_saying_no","name":"Saying no","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
 {"id":"fnd_scoping_an_mvp","name":"Scoping an MVP","aliases":[],"course_id":"fnd_l1_launch","source":"inferred"},
 {"id":"fnd_shipping_fast","name":"Shipping fast","aliases":[],"course_id":"fnd_l1_launch","source":"inferred"},
@@ -62,10 +64,11 @@
 {"id":"fnd_term_sheets_safes","name":"SAFEs","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_term_sheets_vesting","name":"Vesting","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_the_mom_test","name":"The Mom Test","aliases":[],"course_id":"fnd_l1_customers","source":"inferred"},
+{"id":"fnd_top_down_sizing","name":"Top-down sizing","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_traction_story","name":"Traction story","aliases":[],"course_id":"fnd_l1_launch","source":"inferred"},
 {"id":"fnd_unit_economics_cac","name":"CAC","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
 {"id":"fnd_unit_economics_ltv","name":"LTV","aliases":[],"course_id":"fnd_l1_business","source":"inferred"},
-{"id":"fnd_vanity_vs_actionable_metrics","name":"Vanity vs actionable metrics","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
 {"id":"fnd_van_westendorp_survey","name":"Van Westendorp survey","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
+{"id":"fnd_vanity_vs_actionable_metrics","name":"Vanity vs actionable metrics","aliases":[],"course_id":"fnd_l1_product","source":"inferred"},
 {"id":"fnd_willingness_to_pay","name":"Willingness to pay","aliases":[],"course_id":"fnd_l1_product","source":"inferred"}
 ]

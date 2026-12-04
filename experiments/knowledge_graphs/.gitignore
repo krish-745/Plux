@@ -1,0 +1,6 @@
+# pipeline working files and the private real-code -> alias table: never commit (same rules as wbs/4.1)
+work/
+pipeline/course_aliases.json
+__pycache__/
+*.pyc
+.venv/

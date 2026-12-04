@@ -1,0 +1,202 @@
+{
+ "g_design_mcq_0160": {
+  "nudge": "Think about what a team gains when one button is built once and reused across products.",
+  "step": "Ask what a library is meant to share: working interface pieces, or only a style. Rule out the choice that shares only visual rules with no reusable code behind them."
+ },
+ "g_design_mcq_0161": {
+  "nudge": "Consider what each product needs from one shared date field, and whether teams should rebuild it.",
+  "step": "A shared component should behave the same wherever it is used. Rule out the choice that gives only a static picture, since a picture cannot be reused in code."
+ },
+ "g_design_mcq_0162": {
+  "nudge": "Look at what the library button already lets you change.",
+  "step": "The button takes its text as a setting, so each service can label it for its own action. Rule out the choice that uses one vague label everywhere, since labels would stop matching the actions."
+ },
+ "g_design_mcq_0163": {
+  "nudge": "Think about how to add a field without forking the shared dialog.",
+  "step": "Use the extension points the component offers, so the change stays in step with the shared code. Rule out the choice that copies the dialog without checking keyboard behaviour."
+ },
+ "g_design_mcq_0164": {
+  "nudge": "A change that affects many products needs a rollout that reaches each consumer.",
+  "step": "List what must happen: tell consumers about the change, move them across, and check focus in each flow. Rule out the choice that updates the library without checking any consumer."
+ },
+ "g_design_mcq_0165": {
+  "nudge": "Think about what a new team member needs to use a shared pattern correctly.",
+  "step": "Documentation should say when to use each pattern and how to use it. Rule out the choice that only lists component names, since a name alone gives no guidance."
+ },
+ "g_design_mcq_0166": {
+  "nudge": "The designer needs to know how to use the pattern, not only how it looks.",
+  "step": "Look for guidance that says where and how to apply the pattern, backed by a worked example. Rule out the choice that shows only one colour, since a colour alone does not show use."
+ },
+ "g_design_mcq_0167": {
+  "nudge": "The page shows what the button looks like but not when to pick it.",
+  "step": "Add the decision rule that separates a control that acts from one that navigates, with examples of each. Rule out the choice that adds only more screenshots of the same button."
+ },
+ "g_design_mcq_0168": {
+  "nudge": "The page shows the valid state but not the state that causes the error.",
+  "step": "Document an invalid state, with the message linked to its field and guidance for teams. Rule out the choice that shows only the empty default state."
+ },
+ "g_design_mcq_0169": {
+  "nudge": "Teams need to know what changed and how to move over to it.",
+  "step": "Put a version, the steps to migrate, and an updated example together, so the new keyboard behaviour is clear. Rule out the choice that gives migration steps but leaves the example outdated."
+ },
+ "g_design_mcq_0170": {
+  "nudge": "Find the feature that reverses a single action right after it happens.",
+  "step": "Look for a control that restores the removed item, not one that only starts something new or links elsewhere. Rule out the choice that only confirms the deletion, since a message does not bring the draft back."
+ },
+ "g_design_mcq_0171": {
+  "nudge": "A destructive action needs the user to understand the result before it runs.",
+  "step": "Think about what must be shown before the action starts, and whether the user can stop. Rule out the choice that explains the consequence only after the action has completed."
+ },
+ "g_design_mcq_0172": {
+  "nudge": "Two actions with different reversibility need different treatment.",
+  "step": "Compare undo with a confirmation that explains the result. Rule out the choice that uses a generic confirmation for deletion, since it does not say the deletion is permanent."
+ },
+ "g_design_mcq_0173": {
+  "nudge": "Think about what must be decided before any layout is drawn.",
+  "step": "Start from the job the page must do and the information it must carry. Rule out the choice that starts from the visual style, since style comes after the content is known."
+ },
+ "g_design_mcq_0174": {
+  "nudge": "Content-first means the content drives the layout, not the reverse.",
+  "step": "Consider the information the user needs and how it should be ordered, before any layout is drawn. Rule out the choice that fixes the typeface first."
+ },
+ "g_design_mcq_0175": {
+  "nudge": "Two problems come from a fixed card size.",
+  "step": "Let the card grow so the rules can be read, then check the action stays visible and easy to find. Rule out the choice that hides the action in a footer, since it stays hard to find."
+ },
+ "g_design_mcq_0176": {
+  "nudge": "Think about what the discipline is for: helping people find things.",
+  "step": "Its concern is the structure and the labels of information. Rule out the choice that is about the look of pages, since colour and identity are a separate concern."
+ },
+ "g_design_mcq_0177": {
+  "nudge": "Think about how visitors see the pages, not how the team owns them.",
+  "step": "Choose labels that describe the tasks visitors come to do. Rule out the choice that orders pages by internal team ownership, since visitors do not know that structure."
+ },
+ "g_design_mcq_0178": {
+  "nudge": "Users look for refunds under Payments, so the label or the location is the problem.",
+  "step": "Consider where users expect the item, and whether the label works for them. Rule out the choice that keeps the structure only because the team knows it."
+ },
+ "g_design_mcq_0179": {
+  "nudge": "Two tasks need two routes into the same data.",
+  "step": "Build a route for each task with clear labels, then test whether people can find each one. Rule out the choice that offers only one of the two routes."
+ },
+ "g_design_mcq_0180": {
+  "nudge": "Think about a small, quick response that follows from one action.",
+  "step": "Define the term by its size and its link to one action, not by a whole journey or a style. Rule out the choice that describes the overall navigation structure of the product."
+ },
+ "g_design_mcq_0181": {
+  "nudge": "The response should confirm the result, not just the press.",
+  "step": "Consider what state the button should show once the update has actually succeeded. Rule out the choice that shows success before the update starts."
+ },
+ "g_design_mcq_0182": {
+  "nudge": "A spinner that never stops hides failure from the user.",
+  "step": "Think about what the user needs to see on failure, and what they can do next. Rule out the choice that stops the spinner after a timeout without saying what happened."
+ },
+ "g_design_mcq_0183": {
+  "nudge": "Positive ratings on looks do not show that the task works.",
+  "step": "Look at the task evidence: what users actually did on the form. Rule out the choice that treats the visual ratings as proof of task success."
+ },
+ "g_design_mcq_0184": {
+  "nudge": "Compare what users did with what they said about the design.",
+  "step": "Watch people use the new control, and compare completion before and after the change. Rule out the idea of redesigning the styling before anyone has seen the control in use."
+ },
+ "g_design_mcq_0185": {
+  "nudge": "The problem is the size of the target, not the look of the icon.",
+  "step": "Think about the touch area that the user aims at. Rule out the choice that enlarges only the artwork while the touch area stays the same."
+ },
+ "g_design_mcq_0186": {
+  "nudge": "Two things matter: the size of the target and its distance from the thumb.",
+  "step": "Think about making the target bigger and closer to where the hand rests. Rule out the choice that keeps the target tiny while enlarging only the text."
+ },
+ "g_design_mcq_0187": {
+  "nudge": "Frequent and destructive actions need different treatment.",
+  "step": "Make the frequent action easy to reach. Then consider how the destructive action can be kept apart and identified without relying on colour alone. Rule out the choice that makes both targets large and touching."
+ },
+ "g_design_mcq_0188": {
+  "nudge": "Save is small and hidden in a corner, and there is empty space nearby.",
+  "step": "Think about using the empty area to make the target larger while keeping its label. Rule out the choice that moves Save into a nested menu, which hides it further."
+ },
+ "g_design_mcq_0189": {
+  "nudge": "Many unrelated choices need some structure.",
+  "step": "Look at what groups would help a person scan the menu by meaning. Rule out the choice that sorts everything alphabetically with no groups."
+ },
+ "g_design_mcq_0190": {
+  "nudge": "Common tasks should come first in a setup screen.",
+  "step": "Separate the settings people use most from the advanced ones, and decide where the advanced ones go. Rule out the choice that shows all advanced settings in a denser layout."
+ },
+ "g_design_mcq_0191": {
+  "nudge": "Keep common filters visible, and keep advanced ones reachable.",
+  "step": "Think about how advanced filters can stay available while being clearly labelled. Rule out the choice that removes the rest, since experts lose their refinements."
+ },
+ "g_design_mcq_0192": {
+  "nudge": "Grouping helps only when the groups are meaningful.",
+  "step": "Check whether the group labels help a person choose a plan, and whether plans can be compared. Rule out the choice that puts every plan in one long unstructured list."
+ },
+ "g_design_mcq_0193": {
+  "nudge": "Think about why a common symbol helps people act without thinking.",
+  "step": "Familiar conventions reduce learning. Rule out the choice that says the icon guarantees results, since an icon cannot check the search itself."
+ },
+ "g_design_mcq_0194": {
+  "nudge": "The icon's meaning clashes with what shoppers expect.",
+  "step": "Use the icon for the expected destination, and give deletion its own clear label. Rule out the choice that keeps the icon for deletion and adds only a tooltip."
+ },
+ "g_design_mcq_0195": {
+  "nudge": "The fee is hidden until payment, which goes against the user's informed choice.",
+  "step": "Think about when the fee should appear relative to the payment decision. Rule out the choice that reveals the fee only after payment."
+ },
+ "g_design_mcq_0196": {
+  "nudge": "The gesture is familiar, but accidental use needs a safety net.",
+  "step": "Keep the gesture, and add a clear alternative and a way to recover. Rule out the choice that offers the gesture with no undo."
+ },
+ "g_design_mcq_0197": {
+  "nudge": "Long codes overload short-term memory.",
+  "step": "Think about how splitting the code into smaller pieces helps a reader hold it. Rule out the choice that shrinks the font to fit one long string, since small text does not reduce memory load."
+ },
+ "g_design_mcq_0198": {
+  "nudge": "Accurate entry needs both clear structure and an easy way to copy.",
+  "step": "Group the digits with labels, and check whether pasting helps. Rule out the choice that blocks pasting, since it makes entry harder."
+ },
+ "g_design_mcq_0199": {
+  "nudge": "Splitting the code across pages makes users remember it.",
+  "step": "Keep the whole reference visible together, and make copying easy. Rule out the choice that keeps the groups on separate pages."
+ },
+ "g_design_mcq_0200": {
+  "nudge": "Meaningful groups matter more than equal sizes.",
+  "step": "Compare groups that match the tasks with groups of equal size, and think about findability. Rule out the choice that uses one broad label for all tasks."
+ },
+ "g_design_mcq_0201": {
+  "nudge": "Users should see a response right after they click.",
+  "step": "Show a progress state at once, since the report takes time to build. Rule out the choice that leaves the screen unchanged."
+ },
+ "g_design_mcq_0202": {
+  "nudge": "Users click again when nothing responds.",
+  "step": "Show that the upload has started, and block repeat submissions while it runs. Rule out the choice that accepts clicks silently."
+ },
+ "g_design_mcq_0203": {
+  "nudge": "There are two problems: slow feedback and the wrong outcome.",
+  "step": "Show progress straight away, then report the real result once the export ends. Rule out the choice that shows success before the export finishes."
+ },
+ "g_design_mcq_0204": {
+  "nudge": "Speed and accuracy both matter, so show the status of each.",
+  "step": "Show results quickly while marking whether they are fresh, and say when they update. Rule out the choice that waits for the refresh before showing anything."
+ },
+ "g_design_mcq_0205": {
+  "nudge": "Ratings of looks and evidence of understanding are different things.",
+  "step": "Keep the two apart, and look at the missed consent item to find out why it was missed. Rule out the idea of changing the look before finding the cause."
+ },
+ "g_design_mcq_0206": {
+  "nudge": "Completion rates are alike, so look at the error evidence.",
+  "step": "Consider which errors users missed, and whether the look or the message should drive the decision. Rule out the choice that discards the error observations."
+ },
+ "g_design_mcq_0207": {
+  "nudge": "A label should sit closest to the control it belongs to.",
+  "step": "Think about spacing: each label should be closest to its own switch, and rows should be separated. Rule out the choice that makes all the gaps equal, since equal spacing keeps the ambiguity."
+ },
+ "g_design_mcq_0208": {
+  "nudge": "Panels group the fields, but a label should belong to its own field.",
+  "step": "Keep the panels as they are, and find a placement for the label that ties it more clearly to its field. Rule out the choice that keeps the label where it is and only strengthens the borders."
+ },
+ "g_design_mcq_0209": {
+  "nudge": "A control should sit with the chart it controls.",
+  "step": "Think about which chart each control changes, and how spacing and boundaries show that link. Rule out the choice that adds headings but leaves the controls near the wrong chart."
+ }
+}

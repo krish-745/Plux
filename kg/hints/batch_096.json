@@ -1,0 +1,202 @@
+{
+ "q_mex17_quiz_f5635c_1_i": {
+  "nudge": "Use Grashof's rule to decide which link choice gives two full rotations.",
+  "step": "Fix a link in turn and check whether both of its neighbouring links can turn fully. Rule out the choice that fixes the longest link, since that does not give two full rotations."
+ },
+ "q_mex17_quiz_f5635c_1_ii": {
+  "nudge": "Think about how the three instantaneous centres of three bodies relate to each other.",
+  "step": "Name the three centres and ask which geometric shape they must share. Rule out the choice that places them on a circle."
+ },
+ "q_mex24_other_c10fd2_11": {
+  "nudge": "Solidification time depends on volume and cooling surface through Chvorinov's rule.",
+  "step": "Compare the round bar with the rectangular bar of the same area. Write the rectangular bar's thickness and width from the area and the width-to-thickness ratio, then find its volume over its surface area."
+ },
+ "q_mex24_other_c10fd2_3": {
+  "nudge": "Use Torricelli's speed for a liquid falling through a head h.",
+  "step": "Find the exit speed from the height of metal above the runner. Multiply the runner's cross-sectional area by that speed to get the volume flow rate, then convert the units to cubic centimetres per second."
+ },
+ "q_mex24_quiz2025_88521e_2": {
+  "nudge": "Solidification time scales with the square of the modulus, volume over surface area.",
+  "step": "Write the modulus of the original cylinder in terms of its diameter, and the modulus after the height is tripled. Take the ratio of the two moduli, square it, and scale the original time."
+ },
+ "q_mex25_mse2023_d42e20_2": {
+  "nudge": "Think about what changes a dye concentration as it moves with the water.",
+  "step": "Consider whether the concentration changes over time, whether the flow carries it, and whether molecules spread on their own. Decide whether a source term applies when nothing adds dye."
+ },
+ "q_mex25_mse2023_d42e20_3": {
+  "nudge": "Think about which discretisation writes the conservation law over each control volume.",
+  "step": "Consider which method makes the flux through each shared face leave one cell and enter its neighbour. Rule out the choice that uses the spectral method, since its expansions are not built on control volumes."
+ },
+ "q_mex31_assignment_e7305f_2": {
+  "nudge": "Indicated thermal efficiency is indicated power over fuel energy input per second.",
+  "step": "Find the indicated power from the mean effective pressure, the swept volume, the speed and the four-stroke factor. Then find the fuel energy rate from the mass flow and calorific value, converting hours to seconds."
+ },
+ "q_mex31_quiz2025_b98ff6_7": {
+  "nudge": "Compare the two air-standard cycles at the same compression ratio.",
+  "step": "Think about how each cycle takes in heat, and which one rejects a larger share of its heat for the same compression. Rule out the choice that says the two efficiencies are equal, since their heat addition processes differ."
+ },
+ "q_mex33_assignment_35b1ba_7_1": {
+  "nudge": "Use the chip thickness ratio to find the shear angle.",
+  "step": "Compute the chip thickness ratio from the depth of cut and the chip thickness. Then use the relation between that ratio, the rake angle and the shear angle, and solve for the angle."
+ },
+ "q_mex33_other_0a73dc_1": {
+  "nudge": "Use Faraday's law for electrochemical machining.",
+  "step": "Find the mass to remove per second from the volume rate and the density of iron. Set that equal to the charge flow scaled by atomic weight and valency, then solve for the current."
+ },
+ "q_mex33_other_219540_2": {
+  "nudge": "Compare the power used at the tool chip interface with the total cutting power.",
+  "step": "Find the friction force on the rake face from the cutting and thrust forces and the rake angle. Then find the chip speed from the cutting speed and the thickness ratio, and set up the power ratio."
+ },
+ "q_mex33_other_880779_3": {
+  "nudge": "The same energy split, with the thrust force given directly.",
+  "step": "Resolve the cutting and thrust forces into the friction force along the rake face. Then compare the power of that friction force with the total cutting power, using the chip speed ratio."
+ },
+ "q_mex33_other_d01632_2": {
+  "nudge": "Feed per tooth gives the feed per revolution, and speed then gives the table feed.",
+  "step": "Multiply the number of teeth by the feed per tooth to get the feed per revolution. Then multiply by the spindle speed to get the table feed rate in millimetres per minute."
+ },
+ "q_mex34_mse2025_917f1c_7_a": {
+  "nudge": "Contribution per unit uses the selling price and the variable cost.",
+  "step": "Find the selling price and the variable cost per component from the data. Subtract the second from the first."
+ },
+ "q_mex34_mse2025_917f1c_7_d": {
+  "nudge": "Margin of safety is expected sales minus break-even sales.",
+  "step": "Find break-even sales from the fixed costs and the contribution ratio. Then subtract it from the expected sales."
+ },
+ "q_mex34_mse2025_917f1c_7_e": {
+  "nudge": "Profit or loss is the contribution at the given turnover minus the fixed costs.",
+  "step": "Find the contribution from the turnover using the contribution ratio. Then subtract the fixed costs and read the sign of the result to decide between profit and loss."
+ },
+ "q_mex34_mse2025_917f1c_8_b_ii": {
+  "nudge": "The Type I error of a two-sigma limit is a tail probability of the normal distribution.",
+  "step": "Find the chance that a point falls beyond each limit when the process is in control, and add the two tails. Use the standard normal distribution function at two."
+ },
+ "q_mex34_quiz_f771be_1_a": {
+  "nudge": "Exactly k defective items out of n is a binomial probability.",
+  "step": "Write the binomial formula with n equal to 15, p equal to 0.1 and k equal to 3. Identify each factor, then work out the binomial coefficient."
+ },
+ "q_mex34_quiz_f771be_1_b": {
+  "nudge": "Less than 3 defective is a sum of three binomial probabilities.",
+  "step": "Write the binomial terms for k equal to 0, 1 and 2. Compute the coefficient for each term before adding them."
+ },
+ "q_mex34_quiz_f771be_1_c": {
+  "nudge": "Eleven non-defective items out of 15 means a count of defective items.",
+  "step": "Rewrite the event in terms of the defective count. Then write the binomial probability for that count with p equal to 0.1."
+ },
+ "q_hsx35_other_37a912_1": {
+  "nudge": "The number of up days in 15 trading days follows a binomial distribution with p equal to 0.52.",
+  "step": "Write the event as more than 10 up days, which means 11 to 15. Set up the binomial term for each of those counts and add them."
+ },
+ "q_hsx35_other_37a912_2": {
+  "nudge": "Dividend payments per month follow a Poisson distribution.",
+  "step": "Use the complement: P(8 or more) is one minus P(7 or fewer). Write the Poisson term for the given mean, with its exponential factor and factorial."
+ },
+ "q_hsx35_other_37a912_3": {
+  "nudge": "The day of the first price increase follows a geometric distribution.",
+  "step": "Write the probability that the first increase is on day 3, and then on day 5. Use the chance of no increase on each earlier day, then add the two, since the events are disjoint."
+ },
+ "q_hsx35_quiz2025_3157e3_4": {
+  "nudge": "For a Poisson, the ratio of adjacent probabilities gives the mean.",
+  "step": "Use P(X=k) divided by P(X=k-1), which equals the mean divided by k, to find each mean from the equal-probability condition. Then use the variance of a combination of independent variables, with each coefficient squared."
+ },
+ "q_hsx35_quiz2025_9b8692_4": {
+  "nudge": "Use equal-probability ratios to find each Poisson mean.",
+  "step": "Find each mean from the equal-probability condition, then write the variance of 2X minus Y using independence. Take the square root of the variance at the end."
+ },
+ "q_hsx35_quiz_c92b4f_1": {
+  "nudge": "Recall the variance formula for a binomial distribution.",
+  "step": "Note the mean is n times p, and the variance is n times p times one minus p. Rule out the choice that gives the mean itself, since variance is not the mean divided by four."
+ },
+ "q_hsx35_quiz_c92b4f_2": {
+  "nudge": "The moment generating function of a sum of independent trials combines by multiplication.",
+  "step": "Write the MGF of one Bernoulli trial, then apply the rule for the sum of n independent trials. Rule out the choice with the power one over n, since the product rule does not give that."
+ },
+ "q_hsx35_quiz_c92b4f_4": {
+  "nudge": "Think about how moments come from the MGF, and which properties hold for every variable.",
+  "step": "Consider what differentiating the MGF at zero gives. Rule out the choice that says the MGF always exists, since some distributions have no MGF."
+ },
+ "q_hsx35_quiz_c92b4f_5": {
+  "nudge": "A binomial probability has a coefficient, then p to the successes and one minus p to the failures.",
+  "step": "Recall the binomial probability formula for exactly k successes. Substitute k equal to 3 and n equal to 10, then check which factor is p and which is one minus p. Rule out the choice that swaps the two probabilities."
+ },
+ "q_hsx35_quiz_c92b4f_6": {
+  "nudge": "Recall the mean and variance of a Poisson distribution.",
+  "step": "Write the mean in terms of lambda, then recall how the variance compares with the mean. Rule out the choice that squares lambda, since the variance does not grow that way."
+ },
+ "q_hsx35_quiz_c92b4f_7": {
+  "nudge": "The expected number of successes in a binomial is trials times success probability.",
+  "step": "Multiply the number of trials by the success probability. Rule out the choice of 12, since that is the number of trials, not the expected successes."
+ },
+ "q_hsx35_tutorial_080930_example_6_2": {
+  "nudge": "Moment skewness uses the third central moment and the standard deviation cubed.",
+  "step": "Use the coded table to find the mean of the coded values, then the second and third central moments. Note how the class width scales each moment back to the original units."
+ },
+ "q_hsx35_tutorial_3531d7_1_ix": {
+  "nudge": "A percentile of a normal distribution is the mean plus the standard deviation times a z-value.",
+  "step": "Check whether the second number in N(1, 2) is the variance, then take the square root for the standard deviation. Find the z-value with probability 0.1 from the inverse normal, and scale it."
+ },
+ "q_hsx35_tutorial_3531d7_1_vii": {
+  "nudge": "The probability that Z is below a value is a lookup in the standard normal table.",
+  "step": "Look up the normal distribution function at the given value, reading the row and column carefully to two decimal places."
+ },
+ "q_hsx35_tutorial_3531d7_1_viii": {
+  "nudge": "Use the symmetry of the normal distribution about zero.",
+  "step": "Rewrite the event with the positive value, using the symmetry. Then read the normal distribution function at that value."
+ },
+ "q_hsx35_tutorial_3531d7_1_x": {
+  "nudge": "Write the absolute value event as an interval.",
+  "step": "Express the probability as a difference of two cumulative probabilities, or use symmetry. Then read the table at the half-unit point."
+ },
+ "q_hsx35_tutorial_3531d7_4": {
+  "nudge": "Standardise both temperatures, then use the normal table.",
+  "step": "Convert 70 and 80 degrees to z-scores using mean 68 and standard deviation 6. Then subtract the lower cumulative value from the upper one."
+ },
+ "q_hsx35_tutorial_3531d7_5_i": {
+  "nudge": "An expected count is the group size times the probability in the interval.",
+  "step": "Standardise the two heights, 65 and 70 inches, using mean 66 and standard deviation 5. Then multiply the normal difference by the group size of 800."
+ },
+ "q_hsx35_tutorial_3531d7_5_ii": {
+  "nudge": "The count at or above a height is the group size times the upper tail.",
+  "step": "Standardise 72 inches. Then multiply the upper-tail probability by the group size."
+ },
+ "q_hsx35_tutorial_3531d7_7_i": {
+  "nudge": "With rounding to cents, widen each bound by half a cent.",
+  "step": "Adjust the two bounds by half a cent, then standardise them using mean 15.9 and standard deviation 1.5. Subtract the two normal values and express the result as a percentage."
+ },
+ "q_hsx35_tutorial_3531d7_7_ii": {
+  "nudge": "The top five percent begins at the 95th percentile of the wage distribution.",
+  "step": "Use the z-value for the 95th percentile of the standard normal. Scale it by the standard deviation and add the mean, then round to cents."
+ },
+ "q_hsx35_tutorial_3531d7_8_i": {
+  "nudge": "Standardise the value 50 against mean 105 and standard deviation 20.",
+  "step": "Find the z-score for 50. Then read the probability of being at or above that z-score, using the symmetry of the normal."
+ },
+ "q_hsx35_tutorial_3531d7_8_ii": {
+  "nudge": "Standardise 80 with mean 105 and standard deviation 20.",
+  "step": "Compute the z-score for 80, then read the normal distribution function at that negative value."
+ },
+ "q_hsx35_tutorial_3531d7_8_iii": {
+  "nudge": "Between two values is a difference of two cumulative probabilities.",
+  "step": "Standardise 95 and 125 against mean 105 and standard deviation 20. Subtract the lower cumulative value from the upper one."
+ },
+ "q_hsx35_tutorial_3531d7_9": {
+  "nudge": "Think about the probability a continuous distribution gives to one exact value.",
+  "step": "Ask what probability a continuous distribution assigns to any single value. Rule out any reading that treats the density at a point as a probability."
+ },
+ "q_hsx35_tutorial_357962_10": {
+  "nudge": "A conditional probability uses the CDF at both ends of an interval.",
+  "step": "Find the cumulative distribution from the density by integrating. Then write the conditional probability as the difference of two CDF values over the probability of the conditioning event."
+ },
+ "q_hsx35_tutorial_357962_12_a": {
+  "nudge": "The median of a distribution is where the CDF equals one half.",
+  "step": "Integrate the density to get the CDF. Set the CDF at a equal to the probability that X is above a, and solve the equation for a."
+ },
+ "q_hsx35_tutorial_357962_12_b": {
+  "nudge": "A tail probability at b is one minus the CDF at b.",
+  "step": "Write P(X at least b) as one minus the CDF at b. Set it equal to the given tail probability and solve for b, taking a root."
+ },
+ "q_hsx35_tutorial_357962_1_i": {
+  "nudge": "A density must integrate to one over its range.",
+  "step": "Integrate x times the exponential over zero to infinity, using integration by parts. Then set the constant times that integral equal to one, and solve for the constant."
+ }
+}

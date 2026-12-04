@@ -1,0 +1,35 @@
+{
+  "graph": "cs",
+  "title": "New course: Applied Cryptography (CSX90)",
+  "author": "tech-lead",
+  "ops": [
+    {
+      "op": "add_course",
+      "id": "CSX90",
+      "name": "Applied Cryptography",
+      "semester": 6,
+      "credits": 3,
+      "course_type": "Core",
+      "programmes": ["cse"],
+      "ltpc": "3-0-0-3",
+      "topics": [
+        {
+          "id": "crypto_symmetric",
+          "name": "Symmetric-key cryptography",
+          "skills": [
+            {"id": "crypto_block_ciphers", "name": "Block ciphers and modes of operation", "aliases": ["ECB", "CBC"]},
+            {"id": "crypto_aes", "name": "The AES cipher", "aliases": ["AES", "Rijndael"], "requires": ["crypto_block_ciphers"]}
+          ]
+        },
+        {
+          "id": "crypto_public_key",
+          "name": "Public-key cryptography",
+          "skills": [
+            {"id": "crypto_rsa", "name": "RSA encryption and signatures", "aliases": ["RSA"], "requires": ["big_o"]},
+            {"id": "crypto_key_exchange", "name": "Diffie-Hellman key exchange", "aliases": ["Diffie Hellman", "DH"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

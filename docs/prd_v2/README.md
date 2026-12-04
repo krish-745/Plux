@@ -46,6 +46,7 @@ Markers used everywhere:
 | `04f-question-bank-pipeline.md` | You add, generate, check, release or calibrate questions, or write an item family | (QB mechanisms) |
 | `04h-contracts.md` | You code against a tool schema, a result shape, a new table or a file path named in `04c` to `04g` | (contracts) |
 | `04g-runtime-budgets-and-egress.md` | You add a model call, set a budget or timeout, add a service, or check what happens when something is down | (LLM mechanisms) |
+| [04i-endterm-agent-memory-context.md](04i-endterm-agent-memory-context.md) | You build the agent, context, memory, fallbacks or open-answer marking | (AGT, LLM mechanisms) |
 | `05-requirements.md` | You pick work: the P0 register, ranked, with an acceptance check a judge could run | R |
 | `05b-requirements-p1-p2.md` | The P1 and P2 register | R |
 | `05c-requirements-tech.md` | The tech-mechanism rows, R-246 on (P1, with the P0 ones noted in `05`) | R |
@@ -66,7 +67,7 @@ A buddy for engineering students at one institute. It knows two things a general
 ## What is new in v2, in twelve lines
 
 1. **Every goal gets its own way to prove things.** Timed mocks, voice mock interviews, role plays, answer writing, project vivas. Not every student gets every one (`03` §3.3).
-2. **Voice is a first-class way in.** Plux speaks Hinglish, with a personality, running inside our Docker image (`03` §3.4, `04` §4.6).
+2. **Voice is a first-class way in.** Voice is back in scope. The speech models and what ships in the image are open (Voice-1, supersedes E14; `03` §3.4).
 3. **"Just talk" mode** for students with no goal yet, or thinking of switching (`03` §3.5).
 4. **The Board generates lessons for any card** as a list of tool calls (`board_write`, `board_draw`, `board_zoom`, `board_point`, focus tags for the pointer), inside a component library whose answers code computes (`03` §3.6, `04b` Part A).
 5. **Daily cards and timed packs.** Swipe revision, one hard problem a day, and packs that open on a schedule (`03d` §1).
@@ -74,7 +75,7 @@ A buddy for engineering students at one institute. It knows two things a general
 7. **Mastery has levels** a student can see and climb: Beginner, Intermediate, Advanced (`03` §3.2).
 8. **A question bank that grows safely.** Item families whose answers code computes, plus generated items that pass gates before any student sees them (`04` §4.3).
 9. **The admin page becomes an eval lab.** Hidden test students, adversarial profiles, model-against-model runs, results in Langfuse (`04` §4.8).
-10. **A model and effort picker**, defaulting to GPT-5.6 Luna at low effort (`03` §3.12).
+10. **A model and effort picker**, with GPT-5.6 Terra as the backend default (E10, `03` §3.12).
 11. **Plux, a woman mentor with a character**: who she is, why she helps, her moods, her limits (`03b-plux.md`).
 12. **Plux finds things for you to do outside the product** (a lecture moment, a professor, a hackathon, an exam booking), grounded in the graphs and seed data, and checks them when you come back (`04b` Part B).
 

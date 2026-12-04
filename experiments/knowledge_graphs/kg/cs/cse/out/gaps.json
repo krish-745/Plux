@@ -1,0 +1,6 @@
+[
+  {
+    "skill": "genetic_algorithm_basics",
+    "requires_untaught": "exploration_exploitation"
+  }
+]

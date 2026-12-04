@@ -69,8 +69,8 @@ def _response(item_id: str, fmt: str, options: list | None, right: bool):
 
 def run_student(client, sid: str, seed: int = 0) -> dict:
     """One synthetic student through onboarding. Returns the per-student result (no student text, ids only)."""
-    from experiments.prototype_1 import real_run, realdata as R
-    from experiments.prototype_1.schemas import StudentProfile
+    from experiments.prototype_1_3 import real_run, realdata as R
+    from experiments.prototype_1_3.schemas import StudentProfile
 
     from prototype.api import onboarding
     from prototype.api.engine import world

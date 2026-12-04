@@ -3,12 +3,12 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { ArrowRightIcon, InfoIcon, LockIcon, SplitIcon, TargetIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, InfoIcon, LockIcon, SplitIcon, TargetIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
   DialogClose,
@@ -19,21 +19,23 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { PathView, StatusGlyph } from "@/components/funda/path-view"
-import { PastWeeks } from "@/components/funda/past-weeks"
+import { PathView } from "@/components/funda/path-view"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useRunAction } from "@/components/funda/actions"
-import { ChangeCard } from "@/components/funda/change-card"
+import { PendingChanges } from "@/components/funda/pending-changes"
+import { PlanLog } from "@/components/funda/plan-log"
 import { SourceChips } from "@/components/funda/source-chip"
 import { StageBCard } from "@/components/funda/stage-b-card"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { useDockContext, useStudent } from "@/components/funda/student-context"
-import { pct, type Change, type Course, type Goal, type OptionRow, type SemesterPlan, type WeekPlan } from "@/lib/api"
+import { pct, type Course, type Goal, type OptionRow, type SemesterPlan, type WeekPlan } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
-import { cn } from "@/lib/utils"
+import { focusMove, useScreenActions } from "@/lib/copilot/registry"
+
+/** A data-ai-id part: letters, digits, _ and - only, as the server's check allows (Part 9 §9.3). */
+const aiPart = (s: string) => s.replace(/[^\w-]/g, "_").slice(0, 40)
 
 function DropCourse({ c }: { c: Course }) {
   const run = useRunAction()
@@ -41,13 +43,13 @@ function DropCourse({ c }: { c: Course }) {
   if (c.compulsory) {
     return (
       <span className="flex items-center gap-1 text-xs text-muted-foreground">
-        <LockIcon className="size-3" strokeWidth={1.5} aria-hidden /> Compulsory
+        <LockIcon className="size-3.5" aria-hidden /> Compulsory
       </span>
     )
   }
   return (
     <Dialog>
-      <DialogTrigger render={<Button variant="ghost" size="xs" />}>Drop</DialogTrigger>
+      <DialogTrigger render={<Button variant="ghost" size="sm" />}>Drop</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -106,98 +108,86 @@ function SemesterTab({ sid }: { sid: string }) {
         </Alert>
       )}
       {sems.map((s) => (
-        <section
+        <Card
           key={s.semester}
-          aria-labelledby={`sem-${s.semester}`}
-          className={cn("overflow-hidden rounded-md border bg-card", s.current && "border-primary/40")}
+          className={s.current ? "ring-2 ring-primary/25" : undefined}
+          data-ai-id={`plan.semester.${s.semester}`}
         >
-          <div className="flex items-center gap-2 border-b px-3 py-2">
-            <h2 id={`sem-${s.semester}`} className="text-sm font-semibold">
-              Semester <span className="num font-mono">{s.semester}</span>
-            </h2>
+          <CardHeader>
+            <CardTitle className="font-heading text-lg">Semester {s.semester}</CardTitle>
+            <CardDescription className="num">
+              {s.courses.length} courses · {s.credits} credits
+            </CardDescription>
             {s.current && (
-              <Badge className="h-5 rounded-[4px] px-1.5 text-[11px]">Now</Badge>
+              <CardAction>
+                <Badge>Now</Badge>
+              </CardAction>
             )}
-            <span className="num ml-auto font-mono text-xs text-muted-foreground">
-              {s.courses.length} courses · {s.credits} cr
-            </span>
-          </div>
-          <ul className="divide-y">
-            {s.courses.map((c) => (
-              <li key={c.code} className="flex min-h-10 items-center gap-3 px-3 py-1.5 text-sm">
-                <span className="w-16 shrink-0 font-mono text-xs text-muted-foreground">{c.code}</span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate font-medium">{c.name}</span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {c.type.replaceAll("_", " ")}
-                    {c.feeds.length > 0 && ` · covers ${c.feeds.slice(0, 2).join(", ")}${c.feeds.length > 2 ? "…" : ""}`}
-                  </span>
-                </span>
-                {c.credits !== null && (
-                  <span className="num shrink-0 font-mono text-xs text-muted-foreground">{c.credits} cr</span>
-                )}
-                <span className="flex w-24 shrink-0 justify-end">
-                  <DropCourse c={c} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+          </CardHeader>
+          <CardContent>
+            <ItemGroup className="gap-1">
+              {s.courses.map((c) => (
+                <Item key={c.code} size="sm" variant="muted">
+                  <ItemContent>
+                    <ItemTitle>
+                      <span className="font-mono text-xs text-muted-foreground">{c.code}</span> {c.name}
+                    </ItemTitle>
+                    <ItemDescription className="line-clamp-1">
+                      {c.type.replaceAll("_", " ")}
+                      {c.credits !== null && <span className="num"> · {c.credits} credits</span>}
+                      {c.feeds.length > 0 && ` · covers ${c.feeds.slice(0, 2).join(", ")}${c.feeds.length > 2 ? "…" : ""}`}
+                    </ItemDescription>
+                  </ItemContent>
+                  <ItemActions>
+                    <DropCourse c={c} />
+                  </ItemActions>
+                </Item>
+              ))}
+            </ItemGroup>
+          </CardContent>
+        </Card>
       ))}
     </div>
   )
 }
 
 function WeekTab({ sid }: { sid: string }) {
-  const { data, error, reload } = useApi<WeekPlan>(`students/${sid}/plan/week`, { refreshOnFocus: true })
+  const { data, error, reload } = useApi<WeekPlan>(`students/${sid}/plan/week`)
   if (error) return <ErrorState error={error} onRetry={reload} />
   if (!data) return <Loading step="Building this week…" />
   const done = data.blocks.filter((b) => b.done).length
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted-foreground">
-        <span className="num font-mono text-foreground">{data.blocks.length}</span> topics, about{" "}
-        <span className="num font-mono text-foreground">{Math.round(data.minutes / 60)}</span> of your{" "}
-        <span className="num font-mono text-foreground">{Math.round(data.budget_minutes / 60)}</span> hours.{" "}
-        <span className="num font-mono text-foreground">{done}</span> done.
+      <p className="num text-sm text-muted-foreground">
+        {data.blocks.length} topics, about {Math.round(data.minutes / 60)} of your {Math.round(data.budget_minutes / 60)}{" "}
+        hours. {done} done.
       </p>
-      <ItemGroup className="gap-0 overflow-hidden rounded-md border bg-card">
+      <ItemGroup className="gap-2">
         {data.blocks.map((b) => (
           <Item
             key={b.topic}
-            size="sm"
-            className="relative rounded-none border-0 border-b last:border-b-0 has-[a[data-row-link]:hover]:bg-muted/50"
+            data-ai-id={`plan.week.${aiPart(b.topic)}`}
+            variant="outline"
+            render={b.assessed ? <Link href={`/s/${sid}/practise/${b.topic}`} /> : undefined}
           >
-            <StatusGlyph state={b.done ? "proven" : "not_started"} label={b.done ? "done" : "not started"} />
-            <ItemContent className="min-w-0">
-              <ItemTitle className="truncate">
-                {b.assessed ? (
-                  // The row opens practice through this link's overlay; the reading chips sit above it, so a chip
-                  // opens its own details and never starts a check.
-                  <Link
-                    data-row-link
-                    href={`/s/${sid}/practise/${b.topic}`}
-                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
-                  >
-                    {b.topic_name}
-                  </Link>
-                ) : (
-                  b.topic_name
-                )}
+            <ItemContent>
+              <ItemTitle>
+                {b.done && <CheckIcon className="size-4 text-proof-proven" aria-label="done" />}
+                {b.topic_name}
               </ItemTitle>
-              <ItemDescription className="text-xs">
+              <ItemDescription>
                 {b.why}
                 {b.assessed ? "" : " · reading only"}
               </ItemDescription>
-              <SourceChips sources={b.sources?.filter((s) => s.kind === "note" || s.kind === "resource")} prefix="Read:" max={3} className="relative z-10 mt-1" />
+              <SourceChips sources={b.sources?.filter((s) => s.kind === "note" || s.kind === "resource")} prefix="Read:" max={3} className="mt-1" />
             </ItemContent>
             <ItemActions>
               {b.done ? (
-                <span className="text-xs text-[var(--proof-proven)]">Done</span>
+                <Badge variant="secondary">Done</Badge>
               ) : (
-                <span className="num font-mono text-xs text-muted-foreground">{b.minutes} min</span>
+                <span className="num text-sm text-muted-foreground">{b.minutes} min</span>
               )}
-              {b.assessed > 0 && <ArrowRightIcon className="size-3.5 text-muted-foreground" strokeWidth={1.5} aria-hidden />}
+              {b.assessed > 0 && <ArrowRightIcon className="size-4 text-muted-foreground" aria-hidden />}
             </ItemActions>
           </Item>
         ))}
@@ -208,34 +198,12 @@ function WeekTab({ sid }: { sid: string }) {
           so they aren&apos;t scheduled. None are made up to fill the gap.
         </p>
       )}
-      <PastWeeks sid={sid} />
     </div>
   )
 }
 
 function HistoryTab({ sid }: { sid: string }) {
-  const { data, error, reload } = useApi<Change[]>(`students/${sid}/history`)
-  if (error) return <ErrorState error={error} onRetry={reload} />
-  if (!data) return <Loading step="Reading the plan's history…" />
-  if (!data.length)
-    return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyTitle>No changes yet</EmptyTitle>
-          <EmptyDescription>Every change to your plan shows here, with why.</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
-    )
-  return (
-    <ol className="flex flex-col gap-3">
-      {data.map((c, i) => (
-        <li key={c.version}>
-          {/* The newest three ask the model for words; older ones keep the plan's own wording. */}
-          <ChangeCard change={{ ...c, pending_words: i < 3 && c.pending_words }} />
-        </li>
-      ))}
-    </ol>
-  )
+  return <PlanLog sid={sid} />  // Part 4 §4.7.3: the Changes tab is the change log
 }
 
 function GoalCard() {
@@ -248,9 +216,9 @@ function GoalCard() {
   return (
     <Card>
       <CardHeader>
-        <CardDescription className="text-xs">Your goal</CardDescription>
-        <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight">
-          <TargetIcon className="size-4" strokeWidth={1.5} aria-hidden /> {student?.goal ?? "…"}
+        <CardDescription>Your goal</CardDescription>
+        <CardTitle className="flex items-center gap-2 font-heading text-lg">
+          <TargetIcon className="size-4" aria-hidden /> {student?.goal ?? "…"}
         </CardTitle>
       </CardHeader>
       <CardContent className="text-sm text-muted-foreground">
@@ -315,36 +283,35 @@ function OptionsCard({ sid }: { sid: string }) {
   const gname = (id: string) => goals.data?.find((g) => g.id === id)?.name ?? id
   const name = o.name ?? topic
   return (
-    <Card className="border border-amber-500/40">
+    <Card className="ring-2 ring-proof-practising/30">
       <CardHeader>
-        <CardDescription className="flex items-center gap-1.5 text-xs">
-          <SplitIcon className="size-3.5 text-amber-600 dark:text-amber-400" strokeWidth={1.5} aria-hidden /> Your goal and
-          your answers disagree
+        <CardDescription className="flex items-center gap-1.5">
+          <SplitIcon className="size-4" aria-hidden /> Your goal and your answers disagree
         </CardDescription>
-        <CardTitle className="text-base font-semibold tracking-tight">{name}</CardTitle>
+        <CardTitle className="font-heading text-lg">{name}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-sm">
         <p>
-          {gname(o.goal)} needs this at <span className="num font-mono">{o.required.toFixed(2)}</span>. After{" "}
-          <span className="num font-mono">{o.n}</span> checks your estimate is <span className="num font-mono">{o.mean.toFixed(2)}</span>{" "}
-          (90% range <span className="num font-mono">{o.ci_90[0].toFixed(2)}–{o.ci_90[1].toFixed(2)}</span>), so the chance of
-          getting there is about <span className="num font-mono">{pct(o.p_reach)}</span>.
+          {gname(o.goal)} needs this at <span className="num">{o.required.toFixed(2)}</span>. After{" "}
+          <span className="num">{o.n}</span> checks your estimate is <span className="num">{o.mean.toFixed(2)}</span>{" "}
+          (90% range <span className="num">{o.ci_90[0].toFixed(2)}–{o.ci_90[1].toFixed(2)}</span>), so the chance of
+          getting there is about <span className="num">{pct(o.p_reach)}</span>.
         </p>
         <div className="grid gap-2">
-          <div className="rounded-md border p-2.5">
+          <div className="rounded-lg border p-3">
             <p className="font-medium">A. Close the gap</p>
             <p className="text-muted-foreground">
-              About <span className="num font-mono">{o.A_close_gap.path_minutes}</span> minutes of material, aiming for{" "}
+              About <span className="num">{o.A_close_gap.path_minutes}</span> minutes of material, aiming for{" "}
               {o.A_close_gap.target_level}.
             </p>
           </div>
           {o.B_pivot?.goal && (
-            <div className="rounded-md border p-2.5">
+            <div className="rounded-lg border p-3">
               <p className="font-medium">B. Switch to {gname(o.B_pivot.goal)}</p>
               <p className="text-muted-foreground">
                 {o.B_pivot.still_needs_topic ? "It needs this topic too, " : "It doesn't need this topic; "}
-                evidence fit <span className="num font-mono">{o.B_pivot.fit.fit.toFixed(2)}</span> against{" "}
-                <span className="num font-mono">{o.B_pivot.current_fit.fit.toFixed(2)}</span> now.
+                evidence fit <span className="num">{o.B_pivot.fit.fit.toFixed(2)}</span> against{" "}
+                <span className="num">{o.B_pivot.current_fit.fit.toFixed(2)}</span> now.
               </p>
             </div>
           )}
@@ -374,19 +341,29 @@ function PlanInner() {
   const params = useSearchParams()
   const router = useRouter()
   const tab = params.get("tab") ?? "path"
-  useDockContext({ screen: "plan" })
+  useDockContext({ screen: "plan", view: tab })
+  useScreenActions([
+    {
+      type: "open_tab",
+      describe: "Switch the plan tab",
+      args: { tab: ["week", "semester", "history"] },
+      run: ({ tab: t }) => router.replace(`/s/${sid}/plan?tab=${t}`, { scroll: false }),
+    },
+    focusMove("plan", "Highlight a semester, a topic this week or a change"),
+  ])
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <section className="flex flex-col gap-3" aria-labelledby="plan-h">
-        <h1 id="plan-h" className="text-xl font-semibold tracking-tight">
+      <section className="flex flex-col gap-4" aria-labelledby="plan-h">
+        <h1 id="plan-h" className="text-3xl font-semibold">
           Your plan
         </h1>
+        <PendingChanges />
         <Tabs value={tab} onValueChange={(v) => router.replace(`/s/${sid}/plan?tab=${v}`, { scroll: false })}>
-          <TabsList variant="line" className="w-full justify-start gap-4 border-b px-0">
-            <TabsTrigger className="flex-none px-0" value="path">Path</TabsTrigger>
-            <TabsTrigger className="flex-none px-0" value="semester">Semesters</TabsTrigger>
-            <TabsTrigger className="flex-none px-0" value="week">This week</TabsTrigger>
-            <TabsTrigger className="flex-none px-0" value="history">Changes</TabsTrigger>
+          <TabsList>
+            <TabsTrigger value="path">Path</TabsTrigger>
+            <TabsTrigger value="semester">Semesters</TabsTrigger>
+            <TabsTrigger value="week">This week</TabsTrigger>
+            <TabsTrigger value="history">Changes</TabsTrigger>
           </TabsList>
           <TabsContent value="path" className="pt-4">
             <PathView sid={sid} />
@@ -402,7 +379,7 @@ function PlanInner() {
           </TabsContent>
         </Tabs>
       </section>
-      <aside className="flex flex-col gap-4" aria-label="Goal and choices">
+      <aside className="flex flex-col gap-6" aria-label="Goal and choices">
         <StageBCard />
         <GoalCard />
         <OptionsCard sid={sid} />

@@ -8127,14 +8127,14 @@
     ],
     "ricardo_diminishing_returns_rent": [
       "n_hsx38_4593ec_106ddf50",
-      "n_hsx38_4593ec_5e9ef5ac",
+      "n_hsx38_4593ec_efbf7fbc",
       "n_hsx38_4593ec_b8f06169",
       "n_hsx38_5d5892_5ccf8bf9",
       "n_hsx38_671e25_31d4ac8c",
       "n_hsx38_cdb2cd_04e68385"
     ],
     "ricardo_falling_profit": [
-      "n_hsx38_4593ec_5e9ef5ac",
+      "n_hsx38_4593ec_efbf7fbc",
       "n_hsx38_4593ec_b8f06169",
       "n_hsx38_5d5892_eaed4862",
       "n_hsx38_5d5892_5ccf8bf9",
@@ -8907,6 +8907,42 @@
       "n_csx17_a40ac0_c179f621",
       "n_csx17_a40ac0_5a2a5f1d",
       "n_csx17_a40ac0_6f48e942"
+    ],
+    "contingency_table_structure": [
+      "note_course_categorical_tables_odds"
+    ],
+    "independence_expected_counts": [
+      "note_course_categorical_tables_odds"
+    ],
+    "odds_ratio_association": [
+      "note_course_categorical_tables_odds"
+    ],
+    "ar_process": [
+      "note_course_econometrics_ar_stationarity"
+    ],
+    "unit_root_process": [
+      "note_course_econometrics_ar_stationarity"
+    ],
+    "poisson_process_definition": [
+      "note_course_probability_poisson_arrivals"
+    ],
+    "exponential_interarrival_times": [
+      "note_course_probability_poisson_arrivals"
+    ],
+    "poisson_superposition_thinning": [
+      "note_course_probability_poisson_arrivals"
+    ],
+    "one_factor_production_frontier": [
+      "note_course_trade_comparative_advantage"
+    ],
+    "ricardian_comparative_advantage": [
+      "note_course_trade_comparative_advantage"
+    ],
+    "ricardian_terms_of_trade": [
+      "note_course_trade_comparative_advantage"
+    ],
+    "specialisation_gains_from_trade": [
+      "note_course_trade_comparative_advantage"
     ]
   },
   "question_to_skills": {
@@ -20931,9 +20967,6 @@
     "dav_decision_trees": [
       "r_basics"
     ],
-    "dav_evaluation": [
-      "dav_logistic_regression"
-    ],
     "dav_hierarchical": [
       "dav_kmeans"
     ],
@@ -21140,9 +21173,6 @@
     ],
     "dynamic_panel_nickell_bias": [
       "fixed_effects_within"
-    ],
-    "e_communication": [
-      "business_letters"
     ],
     "economic_efficiency_climate": [
       "pareto_efficiency",
@@ -22778,9 +22808,6 @@
     "reputation_short_lived_opponents": [
       "perfect_bayesian_equilibrium",
       "repeated_games_stage_game"
-    ],
-    "research_proposals_abstracts": [
-      "project_reports"
     ],
     "resource_rent_user_cost": [
       "hotelling_depletable_extraction"

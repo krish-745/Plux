@@ -1,0 +1,162 @@
+{
+  "q_hsx35_tutorial_d0ac9f_5": {
+    "nudge": "Write the joint density of X_1, ..., X_n for Beta(theta, 1) and use the Factorization theorem to isolate the data summary multiplied by theta.",
+    "step": "Multiply the n densities to get theta^n * (prod x_i)^{theta - 1} on 0 < x_i < 1, and conclude that prod X_i (equivalently Sum log X_i) is sufficient for theta."
+  },
+  "q_hsx35_tutorial_d0ac9f_6_a": {
+    "nudge": "For a zero-mean normal observation X ~ N(0, sigma^2), E[X^2] = Var(X) + (E[X])^2 = sigma^2.",
+    "step": "Compute E[X^2] = Var(X) = sigma^2 directly to verify that X^2 is an unbiased estimator of sigma^2 from a single observation."
+  },
+  "q_hsx35_tutorial_d0ac9f_6_b": {
+    "nudge": "Maximize the single-observation N(0, sigma^2) log-likelihood -log(sigma) - x^2/(2 sigma^2) with respect to sigma > 0.",
+    "step": "Differentiate -log(sigma) - X^2/(2 sigma^2) with respect to sigma, set the derivative to zero, and solve for sigma_hat = |X|."
+  },
+  "q_hsx35_tutorial_d0ac9f_6_c": {
+    "nudge": "Because the first moment E[X] = 0 carries no information about sigma, match either the second moment E[X^2] = sigma^2 or E[|X|] = sigma sqrt(2/pi).",
+    "step": "Equate X^2 to sigma^2 (giving |X|) or |X| to E[|X|] = sigma sqrt(2/pi) (giving |X| sqrt(pi/2)), and explain why E[X] = 0 fails."
+  },
+  "q_hsx35_tutorial_d0ac9f_7": {
+    "nudge": "By the Weak Law of Large Numbers, X_bar converges in probability to p, and continuous functions preserve convergence in probability.",
+    "step": "Note that X_bar ->_p p (since E[X_bar] = p and Var(X_bar) = p(1-p)/n -> 0), then apply Slutsky's theorem / continuous mapping to g(X_bar) = X_bar(1 - X_bar)."
+  },
+  "q_hsx35_tutorial_d0ac9f_8_a": {
+    "nudge": "Use linearity of expectation E[a X_1 + b X_2 + c X_3] = (a + b + c) mu to test whether each estimator's expectation equals mu.",
+    "step": "Evaluate E[T_1] = (1 + 1 - 1) mu and E[T_2] = (2 - 4 + 3) mu, and check whether both equal mu."
+  },
+  "q_hsx35_tutorial_d0ac9f_8_b": {
+    "nudge": "For T_3 = (lambda X_1 + X_2 + X_3)/3 (check whether the extra /3 in the stem is a typo), unbiasedness requires the sum of weights to equal 1.",
+    "step": "Take E[T_3] using E[X_i] = mu and solve for lambda so that the coefficient of mu equals 1."
+  },
+  "q_hsx35_tutorial_d0ac9f_8_c": {
+    "nudge": "Consistency is an asymptotic property as sample size n grows to infinity, whereas T_3 only uses three observations.",
+    "step": "Compute Var(T_3) in terms of sigma^2; since it remains a positive constant independent of n rather than shrinking to 0, assess whether T_3 can be consistent."
+  },
+  "q_hsx35_tutorial_d0ac9f_8_d": {
+    "nudge": "Among unbiased estimators of mu, the best (most efficient) estimator has the smallest variance.",
+    "step": "Compute Var(T_1) = 3 sigma^2, Var(T_2) = 29 sigma^2, and Var(T_3) using Var(a X_1 + b X_2 + c X_3) = (a^2 + b^2 + c^2) sigma^2, then pick the minimum."
+  },
+  "q_hsx35_tutorial_d9be2a_a": {
+    "nudge": "Start from Var(Y) = E[(Y - E[Y])^2] with Y = aX + b and use linearity of expectation E[aX + b] = a E[X] + b.",
+    "step": "Substitute Y - E[Y] = (aX + b) - (a E[X] + b) = a(X - E[X]), square it, and factor the constant a^2 outside the expectation."
+  },
+  "q_hsx35_tutorial_d9be2a_b": {
+    "nudge": "Apply E[aX + b] = a E[X] + b and Var(aX + b) = a^2 Var(X) with a = 1/sigma and b = -mu/sigma.",
+    "step": "Write Z = (X - mu)/sigma where mu = E[X] and sigma = sqrt(Var(X)), evaluate E[Z] = (E[X] - mu)/sigma, and compute Var(Z) = Var(X)/sigma^2."
+  },
+  "q_hsx35_tutorial_d9be2a_c": {
+    "nudge": "Differentiate the geometric MGF M_X(t) = p e^t / [1 - (1 - p) e^t] once and twice at t = 0 to obtain E[X] and E[X^2].",
+    "step": "Evaluate M'_X(0) = 1/p and M''_X(0) = (2 - p)/p^2 using the quotient rule, then compute Var(X) = M''_X(0) - [M'_X(0)]^2."
+  },
+  "q_hsx35_tutorial_f538bd_10": {
+    "nudge": "Notice that f(x, y) = (3x^2)(2y) on (0,1) x (0,1) factors into independent marginal densities, and clip any integration bounds to [0, 1].",
+    "step": "Integrate 6 x^2 y over x + y < 1 (0 < y < 1 - x) and over x > y (0 < y < x < 1), use independence for the rectangle (intersecting y < 2 with y < 1), and evaluate P(X < 1 | Y < 2)."
+  },
+  "q_hsx35_tutorial_f538bd_1_a": {
+    "nudge": "Integrate the joint PDF f(x, y) = 2 over the valid triangular slice of the other variable: 0 < y < x for f_X(x), and y < x < 1 for f_Y(y).",
+    "step": "Compute f_X(x) = Int_0^x 2 dy for 0 < x < 1, and f_Y(y) = Int_y^1 2 dx for 0 < y < 1."
+  },
+  "q_hsx35_tutorial_f538bd_1_b": {
+    "nudge": "Each conditional PDF equals the joint PDF divided by the corresponding marginal PDF on the support where the marginal is positive.",
+    "step": "Divide f(x, y) = 2 by f_X(x) from part (a) to get f_{Y|X}(y|x) on 0 < y < x, and by f_Y(y) to get f_{X|Y}(x|y) on y < x < 1."
+  },
+  "q_hsx35_tutorial_f538bd_1_c": {
+    "nudge": "Two random variables are independent if and only if f(x, y) = f_X(x) f_Y(y) everywhere (requiring both functional factorization and a rectangular support).",
+    "step": "Multiply f_X(x) and f_Y(y) from part (a) and compare with f(x, y) = 2, or note that the triangular support 0 < y < x < 1 is not a Cartesian product."
+  },
+  "q_hsx35_tutorial_f538bd_2": {
+    "nudge": "Normalize k by integrating k(x^2 + y^2) over [0, 1] x [0, 2] to 1, then integrate over y for f_X, over x for f_Y, and over [0, x] x [0, y] for F_{X,Y}.",
+    "step": "Evaluate Int_0^1 Int_0^2 (x^2 + y^2) dy dx = 1/k to find k, compute the two single integrals for f_X(x) and f_Y(y), and integrate from 0 to x and 0 to y for the joint CDF."
+  },
+  "q_hsx35_tutorial_f538bd_3": {
+    "nudge": "Compute marginals f_1(x_1) and f_2(x_2) on the triangle 0 < x_1 < x_2 < 1 first, then find moments E[X_1], E[X_2], Var(X_1), Var(X_2), and E[X_1 X_2].",
+    "step": "Integrate 6 x_1 over x_1 < x_2 < 1 for f_1(x_1) and over 0 < x_1 < x_2 for f_2(x_2), evaluate Cov(X_1, X_2) = E[X_1 X_2] - E[X_1]E[X_2], and divide by sigma_1 sigma_2."
+  },
+  "q_hsx35_tutorial_f538bd_4": {
+    "nudge": "Two variables are uncorrelated when Cov(X_1, X_2) = E[X_1 X_2] - E[X_1]E[X_2] = 0; check symmetry in x_1 around 0.",
+    "step": "Since the domain -x_2 < x_1 < x_2 is symmetric about x_1 = 0 and f(x_1, x_2) = 1 is even in x_1, integrate to verify E[X_1] = 0 and E[X_1 X_2] = 0."
+  },
+  "q_hsx35_tutorial_f538bd_5_i": {
+    "nudge": "A function is a valid joint PDF if it is non-negative everywhere and integrates to 1 over its support 0 < x <= y < 1.",
+    "step": "Verify 8xy >= 0 on 0 < x <= y < 1 and evaluate the double integral Int_0^1 Int_0^y 8xy dx dy to confirm it equals 1."
+  },
+  "q_hsx35_tutorial_f538bd_5_ii": {
+    "nudge": "Integrate 8xy over x < y < 1 for f_X(x) and over 0 < x < y for f_Y(y), then divide f_{X,Y} by each marginal.",
+    "step": "Compute f_X(x) = 4x(1 - x^2) and f_Y(y) = 4y^3 on (0, 1), then form f_{X|Y}(x|y) = f_{X,Y}/f_Y on (0, y) and f_{Y|X}(y|x) = f_{X,Y}/f_X on (x, 1)."
+  },
+  "q_hsx35_tutorial_f538bd_5_iii": {
+    "nudge": "Use the marginal and conditional PDFs from part (ii) to integrate each expectation, variance, and conditional moment, and check independence via f_{X,Y} vs. f_X f_Y.",
+    "step": "Compute E[X], E[X^2], E[Y], E[Y^2], and E[XY] from the polynomial densities, evaluate E[X|Y=y] and E[Y|X=x] from the conditionals, and check Cov(X,Y) and whether f_{X|Y} depends on y."
+  },
+  "q_hsx35_tutorial_f538bd_6": {
+    "nudge": "Evaluate Y = X(X - 1)(X - 2) at each possible value k in {0, 1, 2, 3} to find the PMF of Y before computing M_Y(t) = E[e^{tY}].",
+    "step": "Notice Y = 0 for k = 0, 1, 2 (total probability 0.7) and Y = 6 for k = 3 (probability 0.3), then write M_Y(t) = 0.7 e^{0} + 0.3 e^{6t}."
+  },
+  "q_hsx35_tutorial_f538bd_7": {
+    "nudge": "Row sums give the marginal PMF of Y, column sums give the marginal PMF of X, and dividing each column by p_X(x) gives p_{Y|x}(y).",
+    "step": "Sum each column (x = 0, 1, 2) and row (y = 0, 1, 2, 3), divide each entry in column x by p_X(x) for the three conditional PMFs, and compute Sum_y y p_{Y|x}(y) for each."
+  },
+  "q_hsx35_tutorial_f538bd_8_i": {
+    "nudge": "The joint CDF F_{X,Y}(2, 1) sums all joint PMF entries with X <= 2 and Y <= 1.",
+    "step": "Add p(x, y) over x in {0, 1, 2}, y in {0, 1} for F_{X,Y}(2, 1), and sum p(x, y) over x in {2, 3}, y in {0, 1, 2} for the rectangular probability."
+  },
+  "q_hsx35_tutorial_f538bd_8_ii": {
+    "nudge": "Marginal PMFs come from summing rows and columns of the joint table; conditional PMFs divide joint probabilities by the conditioning marginal.",
+    "step": "Compute p_X(x) by summing down columns and p_Y(y) by summing across rows, then write p_{X|Y}(x|y) = p(x,y)/p_Y(y) and p_{Y|X}(y|x) = p(x,y)/p_X(x)."
+  },
+  "q_hsx35_tutorial_f538bd_8_iii": {
+    "nudge": "Use the conditional PMFs from part (ii) at Y = 0 and X = 2 to compute the conditional expectations.",
+    "step": "Divide the Y = 0 row by p_Y(0) and compute Sum x p_{X|Y}(x|0); divide the X = 2 column by p_X(2) and compute Sum y p_{Y|X}(y|2)."
+  },
+  "q_hsx35_tutorial_f538bd_9": {
+    "nudge": "X and Y are independent Exp(1) variables, so P(X < Y | X < 2Y) = P(X < Y) / P(X < 2Y) and X + Y ~ Gamma(2, 1).",
+    "step": "Evaluate P(X > 1) = e^{-1}, integrate e^{-(x+y)} over 0 < x < y and 0 < x < 2y for the ratio, and integrate the Gamma(2, 1) density t e^{-t} over [1, 2]."
+  },
+  "q_hsx36_ese2025_e141a9_1": {
+    "nudge": "Price regulation is a government-mandated limit on how high or low a market price may be set, preventing it from reaching equilibrium.",
+    "step": "Define price regulation and give one price ceiling example (e.g., rent control or capped essential medicines) and one price floor example (e.g., minimum wage or agricultural support price)."
+  },
+  "q_hsx36_ese2025_e141a9_2": {
+    "nudge": "Governments levy taxes to finance public goods and services, redistribute income, or internalize negative externalities.",
+    "step": "State one core economic rationale—such as funding non-excludable public infrastructure/defense or correcting market failures via Pigouvian taxes—and explain it briefly."
+  },
+  "q_hsx36_ese2025_e141a9_3": {
+    "nudge": "A drop in government spending G reduces aggregate demand, shifting the AD curve leftward along the upward-sloping SRAS curve.",
+    "step": "Draw AD-AS with AD shifting left from AD_0 to AD_1 along SRAS, and read off that both short-run real GDP and the price level (inflation rate) fall."
+  },
+  "q_hsx36_ese2025_e141a9_4": {
+    "nudge": "More physical capital raises an economy's productive capacity at full employment, shifting the vertical LRAS curve rightward.",
+    "step": "Sketch AD-AS with LRAS shifting right from LRAS_0 to LRAS_1, note that potential (full-employment) output increases, and explain why capital accumulation boosts long-run supply."
+  },
+  "q_hsx36_ese2025_e141a9_5_1": {
+    "nudge": "Expansionary fiscal policy (higher government spending or lower taxes) stimulates total spending in the economy.",
+    "step": "Match item 1 with the option describing a rightward shift of the aggregate demand (AD) curve."
+  },
+  "q_hsx36_ese2025_e141a9_5_2": {
+    "nudge": "A negative supply shock raises production costs and shifts SRAS left, pushing prices up while output falls.",
+    "step": "Match item 2 with the option referring to cost-push inflation."
+  },
+  "q_hsx36_ese2025_e141a9_5_3": {
+    "nudge": "A leftward shift in aggregate demand lowers equilibrium spending, putting downward pressure on both output and prices.",
+    "step": "Match item 3 with the option stating that it reduces inflation."
+  },
+  "q_hsx36_ese2025_e141a9_5_4": {
+    "nudge": "In the long run, flexible wages and prices adjust to eliminate output gaps and return the economy to equilibrium.",
+    "step": "Match item 4 with the option describing how the market self-corrects."
+  },
+  "q_hsx36_ese2025_e141a9_5_5": {
+    "nudge": "In classical/long-run macroeconomics, the natural level of output is independent of the price level.",
+    "step": "Match item 5 with the option stating that LRAS is vertical."
+  },
+  "q_hsx36_ese2025_e141a9_6_a": {
+    "nudge": "By the expenditure approach, Nominal GDP equals C + I + G + (X - M).",
+    "step": "Substitute C = 5,000, I = 900, G = 1,200, X = 800, and M = 1,000 (in Rs. crores) into C + I + G + X - M."
+  },
+  "q_hsx36_ese2025_e141a9_6_b": {
+    "nudge": "Net Domestic Product at market price equals Gross Domestic Product at market price minus depreciation (consumption of fixed capital).",
+    "step": "Subtract Depreciation = 300 from your Nominal GDP at market price found in part (a)."
+  },
+  "q_hsx36_ese2025_e141a9_6_c": {
+    "nudge": "Real GDP equals (Nominal GDP / Price Index) * 100 when the base-year price index is 100.",
+    "step": "Divide Nominal GDP from part (a) by the Price Index of 125 and multiply by 100."
+  }
+}

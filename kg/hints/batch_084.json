@@ -1,0 +1,202 @@
+{
+  "q_mex04_other_63b958_3_c": {
+    "nudge": "Use the force location and direction to calculate its moment.",
+    "step": "Form the position vector from A to the centre of pressure G. The moment about A is $\\vec r_{AG}\\times\\vec P$."
+  },
+  "q_mex04_other_63b958_3_d": {
+    "nudge": "Choose a moment centre that removes the hinge reactions.",
+    "step": "Take moments about A: the support forces through A have zero moment arm. Include the hydrostatic force and the reaction at B."
+  },
+  "q_mex04_other_63b958_3_e": {
+    "nudge": "At impending opening the support reaction at B vanishes.",
+    "step": "Set $B_y=0$ and apply moment equilibrium about A. Use the geometry of the pressure distribution to locate its resultant."
+  },
+  "q_mex04_other_63b958_3_f": {
+    "nudge": "Use the centre of pressure and the line of action through the hinge.",
+    "step": "For the triangular pressure distribution, locate the resultant at one third of the wetted length from the high-pressure end. Relate its line of action to the new hinge position."
+  },
+  "q_mex04_other_63b958_4_a": {
+    "nudge": "Consider how a simple truss is built from a triangle.",
+    "step": "Start with one triangular frame. Check whether each additional joint can be introduced with two connecting members."
+  },
+  "q_mex04_other_63b958_4_b": {
+    "nudge": "Identify the independent motions restrained by each support.",
+    "step": "A pin supplies two reaction components and a roller one. Check whether their directions and locations prevent translation and rotation."
+  },
+  "q_mex04_other_63b958_4_c": {
+    "nudge": "Compare independent reaction unknowns with planar equilibrium equations.",
+    "step": "List the pin and roller reactions, then consider $\\sum F_x=0$, $\\sum F_y=0$, and $\\sum M=0$."
+  },
+  "q_mex04_other_63b958_4_d": {
+    "nudge": "Find support reactions before analysing individual joints.",
+    "step": "Draw the whole truss free-body diagram and apply force and moment balance. Then choose a joint with at most two unknown member forces."
+  },
+  "q_mex04_other_63b958_4_e": {
+    "nudge": "Check support constraints and the member-joint count.",
+    "step": "Identify the reactions at each pin, then compare the number of members and reactions with the planar truss equilibrium count."
+  },
+  "q_mex04_other_63b958_4_f": {
+    "nudge": "Look for unloaded joints with collinear members.",
+    "step": "At such a joint, equilibrium perpendicular to the collinear pair can identify a zero-force member. Repeat as members are eliminated."
+  },
+  "q_mex04_quiz2026_610164_1_a": {
+    "nudge": "A unit vector is a displacement divided by its length.",
+    "step": "Using the figure coordinates, form $\\vec{AB}=\\vec r_B-\\vec r_A$. Calculate its magnitude in terms of $a$ before dividing."
+  },
+  "q_mex04_quiz2026_610164_1_b": {
+    "nudge": "Tension pulls the hook along the rope toward its other endpoint.",
+    "step": "Use the unit vector from B to A, which is the negative of the unit vector from A to B, multiplied by the tension magnitude."
+  },
+  "q_mex04_quiz2026_610164_1_c": {
+    "nudge": "The moment of a force is a position-force cross product.",
+    "step": "Use $\\vec M_O=\\vec r_B\\times\\vec T_{BA}$ and substitute the position of B and the force from the previous part."
+  },
+  "q_mex04_quiz2026_610164_1_d": {
+    "nudge": "Use the two specified moment components as simultaneous equations.",
+    "step": "Substitute the moment expression from the previous part into the given $y$ and $z$ components. Solve for the geometric unknown and tension factor."
+  },
+  "q_mex04_quiz2026_610164_2_b": {
+    "nudge": "Count independent support reactions and equilibrium equations.",
+    "step": "Identify the pin and roller reaction components, then check whether planar force and moment balance determine them."
+  },
+  "q_mex04_quiz2026_610164_2_d": {
+    "nudge": "Use the load resultants and the value of $a$ from the preceding part.",
+    "step": "Replace each triangular distributed load by its area acting at its centroid. Then apply horizontal and vertical force balance and a moment equation."
+  },
+  "q_mex04_quiz2026_d9193c_1_a": {
+    "nudge": "Form the directed displacement before normalising.",
+    "step": "Subtract the coordinates of A from those of B and divide the resulting vector by its magnitude."
+  },
+  "q_mex04_quiz2026_d9193c_1_b": {
+    "nudge": "A rope pulls along its length toward the opposite endpoint.",
+    "step": "The direction from B to A is opposite to $\\vec\\lambda_{AB}$. Multiply that direction by the stated tension magnitude."
+  },
+  "q_mex04_quiz2026_d9193c_1_c": {
+    "nudge": "Take the cross product of the position and force vectors.",
+    "step": "Use $\\vec M_O=\\vec r_B\\times\\vec T_{BA}$, with $\\vec r_B$ measured from O and the force applied at B."
+  },
+  "q_mex04_quiz2026_d9193c_2_a": {
+    "nudge": "Each distributed load can be replaced by a resultant.",
+    "step": "For a triangular loading diagram, the resultant is its area and acts one third of the base from the larger-intensity end. Add the support reactions to the diagram."
+  },
+  "q_mex04_quiz2026_d9193c_2_b": {
+    "nudge": "Compare the unknown reactions with independent planar equilibrium equations.",
+    "step": "List the pin and roller components, then check force balance in two directions and moment balance."
+  },
+  "q_mex04_quiz2026_d9193c_2_c": {
+    "nudge": "Use equal vertical reactions together with force and moment balance.",
+    "step": "The two triangular load resultants depend on $a$. Write $A_y+B_y$ as their total, impose $A_y=B_y$, and take moments about a support."
+  },
+  "q_mex04_quiz2026_d9193c_2_d": {
+    "nudge": "Use the solved geometry from the preceding part.",
+    "step": "Apply horizontal force balance, then substitute the preceding value of $a$ into the equal vertical-reaction expression."
+  },
+  "q_mex04_quiz2026_f1566d_2_f": {
+    "nudge": "Failure at a pin hole depends on net section area.",
+    "step": "Subtract the hole diameter from the link width, multiply by thickness, and account for the number of links before applying the strength."
+  },
+  "q_mex04_quiz2026_f1566d_2_g": {
+    "nudge": "Find the pin shear area and count the shear planes.",
+    "step": "For a circular pin, one plane has area $\\pi d^2/4$. Multiply by the applicable number of planes and allowable shear stress."
+  },
+  "q_mex04_quiz_9531b4_1_a": {
+    "nudge": "Calculate the vector from A to B and normalise it.",
+    "step": "Subtract the position coordinates of A from those of B. Divide that displacement by the square root of the sum of its squared components."
+  },
+  "q_mex04_quiz_9531b4_1_b": {
+    "nudge": "Tension points along the rope toward the other end.",
+    "step": "The B-to-A unit vector is the negative of the A-to-B unit vector. Multiply by the tension magnitude."
+  },
+  "q_mex04_quiz_9531b4_1_c": {
+    "nudge": "Use a position vector to a point on the force line of action.",
+    "step": "Set $\\vec M_O=\\vec r\\times\\vec T_{BA}$ and expand the cross product. Check that the selected point lies on the rope line."
+  },
+  "q_mex04_quiz_9531b4_1_d": {
+    "nudge": "The given moment components provide two equations.",
+    "step": "Express rope length using the coordinate differences, then use the two moment-component conditions to solve for the unknown dimension and tension."
+  },
+  "q_mex04_quiz_9531b4_2_a": {
+    "nudge": "Replace each triangular load with an equivalent force.",
+    "step": "Its magnitude is the area under the loading diagram, and its line of action passes through the triangle centroid. Include support reactions."
+  },
+  "q_mex04_quiz_9531b4_2_b": {
+    "nudge": "Count the unknown reactions and independent equilibrium equations.",
+    "step": "A planar body provides two force-balance equations and one moment equation. Compare these with the reaction components at the supports."
+  },
+  "q_mex04_quiz_9531b4_2_c": {
+    "nudge": "Use the equal-reaction condition with the equivalent load resultants.",
+    "step": "Write vertical force balance using the two triangular areas, impose equal support reactions, and take moments about one support."
+  },
+  "q_mex04_quiz_9531b4_2_d": {
+    "nudge": "Apply equilibrium using the geometry already found.",
+    "step": "Use horizontal force balance and substitute the previous value of $a$ into the vertical reaction equations."
+  },
+  "q_mex04_tutorial_2fe3aa_1": {
+    "nudge": "Use horizontal or vertical strips and their first moments.",
+    "step": "Write the boundaries as functions of one coordinate, set up $dA$, and calculate $\\bar x=\\int x\\,dA/A$ and $\\bar y=\\int y\\,dA/A$."
+  },
+  "q_mex04_tutorial_2fe3aa_2": {
+    "nudge": "Consider the curved zone and the two flat cut faces separately.",
+    "step": "The sphere radius is half its diameter. Find the height of the remaining zone from the cut locations, then combine its curved area with both circular faces."
+  },
+  "q_mex04_tutorial_6fa07c_1": {
+    "nudge": "Draw a free-body diagram of the post.",
+    "step": "Resolve the rope tension along its direction into horizontal and vertical components. Include the applied loads and support reactions, then take moments."
+  },
+  "q_mex04_tutorial_797f57_1": {
+    "nudge": "Start at unloaded joints with two collinear members.",
+    "step": "At an unloaded joint, a third noncollinear member cannot be balanced perpendicular to the collinear pair. Apply that rule successively."
+  },
+  "q_mex04_tutorial_797f57_2": {
+    "nudge": "Reassess joint equilibrium after moving the load.",
+    "step": "The loaded joint can no longer be treated as unloaded. Begin with other unloaded joints and propagate any zero-force conclusions."
+  },
+  "q_mex04_tutorial_797f57_3": {
+    "nudge": "Test each added load separately using joint equilibrium.",
+    "step": "Start from the base case and examine how an added force at each named joint changes the balance of noncollinear members."
+  },
+  "q_mex04_tutorial_797f57_4": {
+    "nudge": "Find reactions, then cut through the required members.",
+    "step": "Use whole-truss equilibrium to determine support reactions. Choose a section through EH and GI with a convenient moment centre to eliminate another cut force."
+  },
+  "q_mex04_tutorial_797f57_5": {
+    "nudge": "Analyse the whole frame before isolating member ABD.",
+    "step": "Find external reactions from force and moment equilibrium. Then draw ABD separately, including pin forces at its connections."
+  },
+  "q_mex04_tutorial_7f0d61_1_a": {
+    "nudge": "A vertical resultant has no horizontal component.",
+    "step": "Resolve both applied forces horizontally using their stated angles and set their horizontal components to cancel."
+  },
+  "q_mex04_tutorial_7f0d61_1_b": {
+    "nudge": "Use the force magnitude found in the preceding part.",
+    "step": "The horizontal resultant is zero. Sum the vertical components of the applied forces to find the remaining resultant."
+  },
+  "q_mex04_tutorial_7f0d61_2_b": {
+    "nudge": "Isolate the pulley and use equal tension in a frictionless rope.",
+    "step": "Draw the forces along each cable segment at C. Resolve the two rope tensions and the traction-cable force into components and apply equilibrium."
+  },
+  "q_phx01_ese2010_e44831_1_a": {
+    "nudge": "Consider both reference-frame acceleration and forces on the apple.",
+    "step": "Compare the observed acceleration with $g$. An accelerating elevator changes relative acceleration, while an additional force could also affect the motion."
+  },
+  "q_phx01_ese2010_e44831_1_b": {
+    "nudge": "Consider how different explanations affect different test objects.",
+    "step": "Compare objects of different masses or materials under the same conditions. An extra force may scale differently from gravitational and frame acceleration."
+  },
+  "q_phx01_ese2010_e44831_2": {
+    "nudge": "Relate time derivatives in rotating and inertial frames.",
+    "step": "Apply $(d\\vec A/dt)_{\\rm in}=(d\\vec A/dt)_{\\rm rot}+\\vec\\omega\\times\\vec A$ twice to position, then isolate the acceleration in the rotating frame."
+  },
+  "q_phx01_ese2010_e44831_3": {
+    "nudge": "Use the emission and reception events in a common frame.",
+    "step": "First compute $\\beta=v/c$ and $\\gamma$. Write the light path in the station frame and transform the event coordinates as needed."
+  },
+  "q_phx01_ese2010_e44831_4": {
+    "nudge": "Transform the longitudinal and transverse velocity components.",
+    "step": "Write $u_x\\prime=u\\prime\\cos\\theta\\prime$ and $u_y\\prime=u\\prime\\sin\\theta\\prime$, then use the inverse Lorentz velocity transformations and add their squares."
+  },
+  "q_phx01_ese2010_e44831_5": {
+    "nudge": "Start with the inverse velocity transformation for each component.",
+    "step": "Use the common denominator $D=1+vu_x\\prime/c^2$ in $u_x$ and $u_y$. Form $c^2-u_x^2-u_y^2$ over $D^2$ and simplify."
+  }
+}

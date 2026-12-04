@@ -44,7 +44,7 @@ def ensure_fake_env() -> str:
 def load_world() -> tuple:
     """Ensure the test Postgres DB is migrated/seeded and return (kg, c2l) with programmes installed."""
     ensure_fake_env()
-    from experiments.prototype_1 import settings as engine_settings
+    from experiments.prototype_1_3 import settings as engine_settings
     from prototype.api import db, pg_graph, programmes
     from prototype.api.engine import index_resources
 
@@ -58,8 +58,8 @@ def load_world() -> tuple:
 
 def make_cached_store(kg):
     """In-memory Store with the same read-through belief cache as P1Store (no planner behaviour change)."""
-    from experiments.prototype_1.event_store import Store
-    from experiments.prototype_1.schemas import Calibration
+    from experiments.prototype_1_3.event_store import Store
+    from experiments.prototype_1_3.schemas import Calibration
 
     class _CachedStore(Store):
         def __init__(self) -> None:
@@ -80,8 +80,8 @@ def make_cached_store(kg):
 
 def make_buddy(kg):
     """Build a fresh independent (store, buddy) pair with llm=None."""
-    from experiments.prototype_1.orchestrator import Buddy
-    from experiments.prototype_1.rules import REAL_RULES
+    from experiments.prototype_1_3.orchestrator import Buddy
+    from experiments.prototype_1_3.rules import REAL_RULES
 
     store = make_cached_store(kg)
     buddy = Buddy(store, rules=dict(REAL_RULES), llm=None)
@@ -90,7 +90,7 @@ def make_buddy(kg):
 
 def to_profile_dict(raw: dict, kg, c2l: dict[str, list[str]]) -> dict:
     """Convert any v1 or cohort150 visible profile dict to a StudentProfile dict."""
-    from experiments.prototype_1 import realdata as R
+    from experiments.prototype_1_3 import realdata as R
 
     p = dict(raw)
     gt = p["goal"]["type"]
@@ -116,7 +116,7 @@ def canonical_plan_bytes(plan: dict) -> bytes:
 
 def plan_once(buddy, store, prof_dict: dict) -> bytes:
     """Add student to store, run initial_plan, and return canonical plan bytes."""
-    from experiments.prototype_1.schemas import StudentProfile
+    from experiments.prototype_1_3.schemas import StudentProfile
 
     sid = prof_dict["student_id"]
     store.add_student(StudentProfile(**prof_dict))

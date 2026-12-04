@@ -2,12 +2,12 @@
 id: T120
 type: task
 owner: tech-1
-status: open
+status: done
 stream: 4
 plan: [B-2b.1, B-2b.2, B-2b.3, B-2b.5]
 replaces: [T051, T031, T018]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T120: `ground()` and one retrieval path on the base
 
@@ -26,3 +26,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.3-ground-on-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T051, T031, T018 (kept for history, marked superseded).
+
+4 Dec: ground() is on the base (merge 0b0298d2), and the callers are aligned to it (`wbs/6.43-t120-align`, merge 679f1a33).

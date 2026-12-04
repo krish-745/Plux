@@ -8,11 +8,16 @@ fetch would be an outbound call.
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]  # the repo root
 PROTO = ROOT / "prototype"
+
+# Settings also load in entry points that do not import the retrieval module.
+sys.path.insert(0, str(ROOT / "kb" / "src"))
+from kb import vectors as kb_vectors  # noqa: E402
 
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -165,7 +170,7 @@ def get_door_settings() -> DoorSettings:
         llm_max_retries=int(env("LLM_MAX_RETRIES", "2")),
         llm_daily_cap=int(env("LLM_DAILY_CAP", "500")),
         llm_reasoning_effort=effort if effort in EFFORTS else "",
-        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "route=low,chat_summarize=low,memory_extract=low")),
+        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,course_map=low,preflight=low")),
         llm_model_by_call=_model_map(env("LLM_MODEL_BY_CALL", "")),
         llm_send_temperature=p1.llm_send_temperature,
         openrouter_data_collection=env("OPENROUTER_DATA_COLLECTION", "deny"),
@@ -182,3 +187,85 @@ def chat_passage_tokens() -> int:
         return max(100, int(os.environ.get("CHAT_PASSAGE_TOKENS", "2000")))
     except ValueError:
         return 2000
+
+
+# ---- the conversation layer (Part 2 §2.5, §2.6, §2.8): every number here is a setting, tuned by evals ----
+
+def _int_env(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name, default))
+    except ValueError:
+        return default
+
+
+@dataclass(frozen=True)
+class ChatSettings:
+    context_target: int     # CHAT_CONTEXT_TARGET: tokens one conversation call may use, before the model's own limit
+    context_window: int     # LLM_CONTEXT_WINDOW: the window when LiteLLM's map doesn't know the model; 0 = unset
+    recent_tokens: int      # CHAT_RECENT_TOKENS: recent turns kept word for word
+    recent_min_turns: int   # CHAT_RECENT_MIN_TURNS: never fewer than this many
+    passage_tokens: int     # CHAT_PASSAGE_TOKENS: retrieved passages or intent facts
+    fold_tokens: int        # CHAT_FOLD_TOKENS: compaction runs once this much has left the window unsummarised
+    cache_markers: str      # LLM_CACHE_MARKERS: auto | off
+    tokenizer: str          # LLM_TOKENIZER: estimate | litellm
+    student_daily_cap: int  # LLM_STUDENT_DAILY_CAP: real calls per student per day; 0 = off
+
+
+def get_chat_settings() -> ChatSettings:
+    env = os.environ.get
+    return ChatSettings(
+        context_target=max(1000, _int_env("CHAT_CONTEXT_TARGET", 50000)),  # 04i §2 (30 Nov): 50K ceiling
+        context_window=max(0, _int_env("LLM_CONTEXT_WINDOW", 0)),
+        recent_tokens=max(200, _int_env("CHAT_RECENT_TOKENS", 35000)),  # 04i §2: ~35K word for word
+        recent_min_turns=max(1, _int_env("CHAT_RECENT_MIN_TURNS", 4)),
+        passage_tokens=chat_passage_tokens(),
+        fold_tokens=max(200, _int_env("CHAT_FOLD_TOKENS", 10000)),  # 04i §2: fold in ~10K chunks
+        cache_markers=(env("LLM_CACHE_MARKERS") or "auto").strip().lower(),
+        tokenizer=(env("LLM_TOKENIZER") or "estimate").strip().lower(),
+        student_daily_cap=max(0, _int_env("LLM_STUDENT_DAILY_CAP", 0)),
+    )
+
+
+def warn_retired() -> list[str]:
+    """Settings this layer retired. Logged once at start (part 1 §1.5)."""
+    out = []
+    if os.environ.get("CHAT_SUMMARY_TRIGGER"):
+        out.append("CHAT_SUMMARY_TRIGGER is set but ignored: compaction now runs on CHAT_FOLD_TOKENS outside the "
+                   "recent window (Part 2 §2.6)")
+    return out
+
+
+# ---- memory version 2 retrieval (memory-architecture-v2 §10). Off unless both switches are set. ----
+
+@dataclass(frozen=True)
+class MemorySettings:
+    embedding_model: str      # EMBEDDING_MODEL: empty means no vectors anywhere (the PS default)
+    embedding_dim: int        # EMBEDDING_DIMENSIONS (stream 4's setting), else the older EMBEDDING_DIM
+    retrieval: str            # MEMORY_RETRIEVAL: fts | hybrid (hybrid only after the switch-on rule passes)
+    embed_timeout_ms: int     # EMBED_TIMEOUT_MS: the waiting-path timeout for the message embedding
+    sim_floor: float          # MEMORY_SIM_FLOOR: per model; large@768 measured 0.35 (2 Dec, evals.memory_switch --door)
+    dup_cos: float            # MEMORY_DUP_COS: per model; large@768 measured 0.65 (same run). Set in compose
+    memory_wait_ms: int       # MEMORY_WAIT_MS: how long memory waits for the message vector before word match (v2 §9)
+    embed_daily_cap: int      # LLM_EMBED_DAILY_CAP: 0 = off
+
+
+def get_memory_settings() -> MemorySettings:
+    env = os.environ.get
+
+    def f(name: str, default: float) -> float:
+        try:
+            return float(env(name, default))
+        except ValueError:
+            return default
+
+    return MemorySettings(
+        embedding_model=(env("EMBEDDING_MODEL") or "").strip(),
+        # the size stream 4 settled (EMBEDDING_DIMENSIONS, 256 on 2.5), so memory's key matches kg_vectors.model
+        embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 1024))),
+        retrieval=(env("MEMORY_RETRIEVAL") or "fts").strip().lower(),
+        embed_timeout_ms=kb_vectors.embed_timeout_ms(),  # DECISIONS F3: shared KB and memory embedding budget
+        sim_floor=f("MEMORY_SIM_FLOOR", 0.30),
+        dup_cos=f("MEMORY_DUP_COS", 0.88),
+        memory_wait_ms=max(0, _int_env("MEMORY_WAIT_MS", 150)),
+        embed_daily_cap=max(0, _int_env("LLM_EMBED_DAILY_CAP", 5000)),
+    )

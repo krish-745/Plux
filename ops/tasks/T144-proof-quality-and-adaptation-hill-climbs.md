@@ -2,14 +2,16 @@
 id: T144
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 2
 approver: tech-pm
 links: [T136, T143]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T144: Proof-quality and adaptation hill climbs
+
+**Built (3 Dec):** pushed on `wbs/5.45-t144-adaptation` 8faf9411, `wbs/5.34-proof3-eligible-evidence` ad8b5f4a. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; the full T144 rerun (FP-8 verdict) and the tech lead's call on reason-code compatibility and the nearer-exam boundary.
 
 **Why:** Mastery and Adaptation are 15% each. False Proven must be 5% or less (M-27). Codex's half-weight-repeat pilot cut false proofs but also cut genuine ones (58→26), so it isn't adopted.
 

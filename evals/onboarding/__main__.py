@@ -56,7 +56,7 @@ def run(only: list[str] | None, seed: int = 0) -> dict:
     _setup_env()
     from fastapi.testclient import TestClient
 
-    from experiments.prototype_1 import realdata as R
+    from experiments.prototype_1_3 import realdata as R
     from prototype.api.main import app
 
     from evals.onboarding import onboarding_eval as E

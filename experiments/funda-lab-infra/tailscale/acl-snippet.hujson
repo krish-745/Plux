@@ -1,0 +1,34 @@
+// Tailscale access policy for funda-lab.
+// Paste into https://login.tailscale.com/admin/acls (replace the whole file
+// only after reviewing — this REMOVES the default "everyone can reach everything" rule).
+// Member logins are added in the admin console only; never commit real addresses here.
+{
+	"groups": {
+		// One line per teammate login, e.g. "member-login@example.com".
+		"group:team": [],
+	},
+
+	"hosts": {
+		// Tailscale IP of the Mac (stable for this device; see `tailscale ip -4`).
+		"funda-lab": "100.123.24.124",
+	},
+
+	"grants": [
+		// Team members and tailnet admins may reach ONLY the three published HTTPS ports.
+		// 443 = Langfuse web, 8443 = Silo console, 9443 = Silo S3 API.
+		// Postgres / ClickHouse / Redis / Langfuse worker are never listed.
+		{
+			"src": ["group:team", "autogroup:admin"],
+			"dst": ["funda-lab"],
+			"ip":  ["tcp:443", "tcp:8443", "tcp:9443"],
+		},
+	],
+
+	// No "nodeAttrs" granting "funnel": Funnel stays unavailable for every device.
+	// No "ssh" block: Tailscale SSH is not enabled.
+
+	"tests": [
+		// Fill src with one real member login in the console to self-check on save.
+		// {"src": "member-login@example.com", "accept": ["funda-lab:443", "funda-lab:9443"], "deny": ["funda-lab:5432", "funda-lab:6379", "funda-lab:8123", "funda-lab:9000", "funda-lab:3000"]},
+	],
+}

@@ -3301,7 +3301,6 @@
     ],
     "requires_micro": [
       "growth_rate_ordering",
-      "travelling_salesman",
       "vertex_cover"
     ],
     "sections": [
@@ -4665,7 +4664,6 @@
       "big_o",
       "growth_rate_ordering",
       "tm_variants",
-      "travelling_salesman",
       "vertex_cover"
     ],
     "sections": [
@@ -6449,7 +6447,6 @@
     "requires_micro": [
       "decision_tree_id3",
       "diagonalization",
-      "dimensionality_reduction_intro",
       "feature_selection",
       "sampling_distributions"
     ],
@@ -8802,7 +8799,6 @@
       "pattern_matching_adts"
     ],
     "requires_micro": [
-      "functions_discrete",
       "recursion_base_and_recursive_case"
     ],
     "sections": [

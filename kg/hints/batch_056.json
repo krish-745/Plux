@@ -1,0 +1,202 @@
+{
+  "n_cex01_e29502_97c79f27_d1": {
+    "nudge": "Consider how the line's distance from VP varies along its length.",
+    "step": "All points of a line parallel to VP have the same depth. Sketch its top projection relative to XY and determine the angle."
+  },
+  "n_cex01_e29502_ce1b383e_d1": {
+    "nudge": "The side view retains the vertical coordinate.",
+    "step": "Distance above HP represents height. Identify which of the given dimensions is height and transfer it to the side view."
+  },
+  "n_cex01_e29502_d1d29ca6_d1": {
+    "nudge": "Distinguish the unprimed plan notation from the primed elevation notation.",
+    "step": "Top views use lowercase endpoint labels. Compare the punctuation of the labels used for the different views."
+  },
+  "n_cex01_e29502_d447e8c4_d1": {
+    "nudge": "Rotate one projection until the line is parallel to the other projection plane.",
+    "step": "Bring the top view parallel to XY and construct the corresponding front view. Consider why this reveals the full length."
+  },
+  "n_cex01_e29502_e6f27ccb_d1": {
+    "nudge": "A line parallel to HP has constant height.",
+    "step": "Its endpoints have equal distances above HP. Determine how equal heights appear in elevation."
+  },
+  "n_cex01_e29502_e7721514_d1": {
+    "nudge": "A line appears at true length only in a projection plane parallel to it.",
+    "step": "Both plane inclinations are nonzero, so neither projection plane is parallel to the line. Consider the resulting lengths and orientations."
+  },
+  "n_cex01_e2e18e_072dc36a_d1": {
+    "nudge": "Compare each plane's inclination with the line.",
+    "step": "A projection is foreshortened when the line is inclined to its plane. Apply that to both planes and examine the view orientations."
+  },
+  "n_cex01_e2e18e_10001043_d1": {
+    "nudge": "A mitre line redirects the measured depth between perpendicular views.",
+    "step": "Trace the top-view projector to the construction line used to turn it through a right angle. Compare the possible guide lines."
+  },
+  "n_cex01_e2e18e_1192b8dd_d1": {
+    "nudge": "The projection onto HP is the adjacent side of a right triangle.",
+    "step": "Use projected length = true length times cosine of the inclination to HP. Substitute 70 mm and 30 degrees."
+  },
+  "n_cex01_e2e18e_1841d863_d1": {
+    "nudge": "A projection shows true length when the line is parallel to its projection plane.",
+    "step": "The VP carries the elevation. Compare the line's direction with that plane before selecting a view."
+  },
+  "n_cex01_e2e18e_1d1544be_d1": {
+    "nudge": "The true-length view also reveals the relevant true inclination.",
+    "step": "Since the line is parallel to HP, its top view is its true length. Relate its angle to XY to the inclination with the other plane."
+  },
+  "n_cex01_e2e18e_21f31496_d1": {
+    "nudge": "Principal orthographic views project onto the faces of a box.",
+    "step": "List the opposing pairs: front and rear, top and bottom, left and right. Identify the choice outside those six."
+  },
+  "n_cex01_e2e18e_2d627cb7_d1": {
+    "nudge": "Picture the horizontal plane rotating into the drawing plane.",
+    "step": "In first angle projection, the point is in front of VP. When HP is unfolded, track where its top projection falls relative to XY."
+  },
+  "n_cex01_e2e18e_3ce5cedf_d1": {
+    "nudge": "The front view is also called the elevation.",
+    "step": "Match the elevation to the plane receiving the front projection, then compare it with the planes for top and side views."
+  },
+  "n_cex01_e2e18e_3d0631c8_d1": {
+    "nudge": "First-angle projection places a side view opposite the viewing side.",
+    "step": "Imagine unfolding the profile plane onto the drawing sheet. Track where the view seen from the right is placed relative to the front."
+  },
+  "n_cex01_e2e18e_4635f88e_d1": {
+    "nudge": "A view on the horizontal plane is seen from above.",
+    "step": "Match the direction of observation to the plane onto which the object is projected."
+  },
+  "n_cex01_e2e18e_48b1ede4_d1": {
+    "nudge": "Relate the top-view length to the true length and the inclination to HP.",
+    "step": "Use cos(theta) = 65/75. Take the inverse cosine in degrees and round to two places."
+  },
+  "n_cex01_e2e18e_4a6402b7_d1": {
+    "nudge": "The projection onto HP uses the inclination to HP.",
+    "step": "Multiply the true length by cos(30 degrees); the separate inclination to VP is not needed for this projection length."
+  },
+  "n_cex01_e2e18e_4fcfb495_d1": {
+    "nudge": "Rotate a view to make the line parallel to a projection plane.",
+    "step": "Bring the top view parallel to XY and construct its corresponding front view. That construction exposes the line's full length."
+  },
+  "n_cex01_e2e18e_535c1fcc_d1": {
+    "nudge": "Resolve the front view into horizontal and vertical components.",
+    "step": "Set dx = 55 cos 50 degrees and dz = 55 sin 50 degrees. Use the top-view angle to find depth from dx, then apply the three-dimensional distance formula."
+  },
+  "n_cex01_e2e18e_64aa9dea_d1": {
+    "nudge": "Treat the differences in height, depth and projector position as perpendicular components.",
+    "step": "Compute the differences 55-20 and 75-20, alongside the 50 mm separation. Combine the three components with the Pythagorean theorem."
+  },
+  "n_cex01_e2e18e_739d277a_d1": {
+    "nudge": "The side view combines the height from one view with the depth from the other.",
+    "step": "Follow the horizontal projector from the front view and the redirected projector from the top view. Locate where they cross."
+  },
+  "n_cex01_e2e18e_7f1fae3d_d1": {
+    "nudge": "Consider the projection of a segment viewed along its own direction.",
+    "step": "Both endpoints have the same position on HP when the line is perpendicular to that plane. What does their projection look like?"
+  },
+  "n_cex01_e2e18e_8549722e_d1": {
+    "nudge": "Height determines the front view; depth determines the top view.",
+    "step": "The point is below HP, and behind VP. Track each coordinate when the horizontal plane is unfolded about XY."
+  },
+  "n_cex01_e2e18e_9584c772_d1": {
+    "nudge": "Treat height and depth separately, then unfold the horizontal plane.",
+    "step": "The front view follows the above-HP height. For the top view, track the portion of HP behind VP as it rotates into the drawing plane."
+  },
+  "n_cex01_e2e18e_a45790bf_d1": {
+    "nudge": "Orthographic projectors all share a direction normal to the projection plane.",
+    "step": "Compare the direction of neighbouring projectors with each other and with the plane receiving the view."
+  },
+  "n_cex01_e2e18e_a996c663_d1": {
+    "nudge": "A face parallel to the projection plane has no foreshortening.",
+    "step": "Its lengths and angles lie in directions parallel to the receiving plane. Consider what this preserves in the projected outline."
+  },
+  "n_cex01_e2e18e_ae95ab43_d1": {
+    "nudge": "The bottom view is observed from below.",
+    "step": "Match that viewing direction with the box face on which the projection lands; distinguish it from frontal and profile faces."
+  },
+  "n_cex01_e2e18e_b39566ee_d1": {
+    "nudge": "Recall the relative placement of planes in third-angle projection.",
+    "step": "The third-angle arrangement reverses the first-angle arrangement across XY. Compare the horizontal and vertical plane positions."
+  },
+  "n_cex01_e2e18e_b4cda156_d1": {
+    "nudge": "The front-view distance from XY represents height above HP.",
+    "step": "Select the dimension measuring height, rather than the distances to VP or the profile plane."
+  },
+  "n_cex01_e2e18e_beeaf81c_d1": {
+    "nudge": "Picture a transparent projection plane between the observer and the object.",
+    "step": "In third angle, the viewing ray reaches the plane before it reaches the object. Compare this arrangement with the choices."
+  },
+  "n_cex01_e2e18e_c4d89c86_d1": {
+    "nudge": "A rotation about a vertical axis leaves vertical coordinates unchanged.",
+    "step": "The horizontal coordinates of the endpoints change, but their heights do not. Determine which listed property depends only on those heights."
+  },
+  "n_cex01_e2e18e_cf64a040_d1": {
+    "nudge": "Match each view to the plane onto which it is projected.",
+    "step": "The elevation is seen from the front and the plan from above. Evaluate each statement independently using the corresponding reference plane."
+  },
+  "n_cex01_e2e18e_d30761fc_d1": {
+    "nudge": "The top view records the point's distance from VP.",
+    "step": "In first angle, the front portion of HP unfolds below XY. Use the stated depth as the distance of the top view from XY."
+  },
+  "n_cex01_e2e18e_e6300f3f_d1": {
+    "nudge": "A line parallel to HP has a constant height.",
+    "step": "Both projected endpoints in the front view are equally far from XY. Determine the orientation of the segment joining them."
+  },
+  "n_cex01_e2e18e_eaf10b70_d1": {
+    "nudge": "A line parallel to a projection plane is shown at true length there.",
+    "step": "Apply that rule separately to HP and VP, then consider how a line parallel to both planes relates to their intersection XY."
+  },
+  "n_cex01_e2e18e_ec8dec37_d1": {
+    "nudge": "Resolve the line into height, depth and XY components.",
+    "step": "Compute the vertical and depth components from the true length and the given inclinations. Use Pythagoras to find the XY component, then take the arctangent of vertical divided by XY."
+  },
+  "n_cex01_f27422_10134c75_d1": {
+    "nudge": "Check the triangle inequality before drawing the intersection.",
+    "step": "The arc centres are 10 mm apart and the radii sum to 4 + 5 mm. Compare this sum with the centre distance."
+  },
+  "n_cex01_f27422_11ceb2cb_d1": {
+    "nudge": "Join the centres of two neighbouring small circles and the large circle.",
+    "step": "Neighbouring small centres are 2r apart and lie at radius 35-r from the large centre. Their central angle is 90 degrees; apply the right-triangle relation."
+  },
+  "n_cex01_f27422_1eb6eeab_d1": {
+    "nudge": "Use the kite's area divided by its semiperimeter for the inradius.",
+    "step": "The half-side is 15 mm, and the apothem is 15/tan(36 degrees). Compute the kite area from its two right triangles and its semiperimeter."
+  },
+  "n_cex01_f27422_1ec2f54b_d1": {
+    "nudge": "The contact point lies on the line joining the centres.",
+    "step": "For external tangency, the centre distance consists of one radius from each circle. Add the given radii."
+  },
+  "n_cex01_f27422_297439f5_d1": {
+    "nudge": "A circle's centre is equidistant from all three points.",
+    "step": "The centre lies on the perpendicular bisector of AB and also on that of BC. Locate the intersection of those two lines."
+  },
+  "n_cex01_f27422_471ec533_d1": {
+    "nudge": "Join the centre to neighbouring vertices.",
+    "step": "A regular hexagon gives six equal central angles. Determine the shape of one triangle formed by the centre and a side, then compare its sides."
+  },
+  "n_cex01_f27422_4a40be3c_d1": {
+    "nudge": "Bisect the isosceles triangle formed by the centre and one side.",
+    "step": "Half the 40 mm side is 20 mm, and half the central angle is 36 degrees. Use sine to relate the half-side to the radius."
+  },
+  "n_cex01_f27422_4bca03b6_d1": {
+    "nudge": "Check the sides and one angle supplied by the construction.",
+    "step": "The arcs make AB, AD, BC and CD equal, while the perpendicular makes angle A a right angle. Use these properties to identify the quadrilateral."
+  },
+  "n_cex01_f27422_4c0b8afe_d1": {
+    "nudge": "Locate the centre relative to a regular figure built on AB.",
+    "step": "Let the side length be s. The intersection lies halfway along each perpendicular side direction; compare its distance to A with the circumradii of the choices."
+  },
+  "n_cex01_f27422_7c75b02a_d1": {
+    "nudge": "A semicircle represents half a full turn.",
+    "step": "Divide the 180-degree central angle into seven equal parts and round the result to two decimal places."
+  },
+  "n_cex01_f27422_7f3cce8d_d1": {
+    "nudge": "Find the dimensions of triangle ABO, then use its area and semiperimeter.",
+    "step": "Half of AB is 20 mm and the half central angle is 36 degrees. Find OA using sine and the triangle height using tangent, then calculate inradius = area/semiperimeter."
+  },
+  "n_cex01_f27422_80759bbf_d1": {
+    "nudge": "Compare the two triangles sharing AD.",
+    "step": "AE equals AF, ED equals FD, and AD is common. Apply the side-side-side congruence criterion to the angles at A."
+  },
+  "n_cex01_f27422_a2704cf8_d1": {
+    "nudge": "A side is a chord subtending one fifth of a full turn.",
+    "step": "The central angle is 360/5 degrees. Bisect the chord and use sine of half that angle to find half its length."
+  }
+}

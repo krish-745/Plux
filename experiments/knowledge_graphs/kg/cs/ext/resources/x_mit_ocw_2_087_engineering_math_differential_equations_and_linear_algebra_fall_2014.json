@@ -1,0 +1,278 @@
+{
+ "course": {
+  "id": "x_mit_ocw_2_087_engineering_math_differential_equations_and_linear_algebra_fall_2014",
+  "name": "Engineering Math: Differential Equations and Linear Algebra",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014"
+ },
+ "resources": [
+  {
+   "id": "r_e5084021e9eb",
+   "title": "Engineering Math: Differential Equations and Linear Algebra: Lecture 2: First-Order Equations",
+   "role": "video",
+   "ord": 3,
+   "url": "https://www.youtube.com/watch?v=4X0SGGrXDiI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95b4f2a20843",
+   "title": "Engineering Math: Differential Equations and Linear Algebra: Lecture 3: First-Order Equations (continued)",
+   "role": "video",
+   "ord": 4,
+   "url": "https://www.youtube.com/watch?v=Gp94Hph_-BU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7df61bdc8148",
+   "title": "Engineering Math: Differential Equations and Linear Algebra: Lecture 4: Second-Order Equations",
+   "role": "video",
+   "ord": 5,
+   "url": "https://www.youtube.com/watch?v=xvTYUnqn2wY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1e5d10d6baf",
+   "title": "Engineering Math: Differential Equations and Linear Algebra: Lecture  5: Second-Order Equations (continued)",
+   "role": "video",
+   "ord": 6,
+   "url": "https://www.youtube.com/watch?v=aFx8dVLkrWs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04fca1e7c456",
+   "title": "2.087 Engineering Math, Homework 1",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_homework1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_04fca1e7c456",
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5722aff52472",
+   "title": "2.087 Engineering Math, Homework 2",
+   "role": "practice",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_homework2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5722aff52472",
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.4
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84c006b4a198",
+   "title": "2.087 Engineering Math, Homework 3",
+   "role": "practice",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_homework3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84c006b4a198",
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.5
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_929d7add11ad",
+   "title": "2.087 Engineering Math, Homework 4",
+   "role": "practice",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_homework4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_929d7add11ad",
+   "covers": [
+    {
+     "skill": "ode_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebdd245128b1",
+   "title": "2.087 Engineering Math, Homework 5",
+   "role": "practice",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_homework5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ebdd245128b1",
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54ab91b42a84",
+   "title": "2.087 Engineering Math, Practice Final Exam",
+   "role": "practice",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_pracfinaexamv4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_54ab91b42a84",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.3
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_655049b2b6cc",
+   "title": "2.087 Engineering Math, Practice Quiz 1",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_pracquiz_1_v4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_655049b2b6cc",
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1a96af283c0",
+   "title": "2.087 Engineering Math, Quiz 1",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_quiz_1_v6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a1a96af283c0",
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb16cbf39917",
+   "title": "2.087 Engineering Math, Quiz 2",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/resources/mit2_087f14_quiz2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb16cbf39917",
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.4
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

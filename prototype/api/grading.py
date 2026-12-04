@@ -78,6 +78,11 @@ def grade(key: Key, response) -> bool | None:
     return None
 
 
+def is_numeric_response(response: str) -> bool:
+    """Whether an entire input is one finite number in the format used by the numeric grader."""
+    return _NUM.fullmatch(response) is not None and math.isfinite(float(response.replace("−", "-").replace(",", ".")))
+
+
 def answer_text(key: Key, options: list[str] | None, answer: str) -> str:
     """The key as a person reads it, shown only after the student has answered."""
     opts = options or []

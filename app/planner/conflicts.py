@@ -17,7 +17,8 @@ from app.planner.model import Group, all_groups
 from app.planner.problem import Problem, build_problem
 from app.planner.solve import Unsolved, is_feasible, solve
 
-KIND_ORDER = {"core": 0, "prereq": 1, "rule": 2, "hours_cap": 3, "milestone": 4, "keep": 5}
+_KINDS = ["core", "prereq", "rule", "hours_cap", "milestone", "keep", "headroom", "budget"]
+KIND_ORDER = {k: i for i, k in enumerate(_KINDS)}
 
 
 def quickxplain(groups: list[Group], consistent: Callable[[list[Group]], bool]) -> list[Group]:

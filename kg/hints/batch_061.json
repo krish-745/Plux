@@ -1,0 +1,202 @@
+{
+  "n_csx03_a12a25_d2d39e71_d1": {
+    "nudge": "Use a queue and mark vertices when discovered.",
+    "step": "Enqueue the start, then process neighbours in the specified order. Avoid enqueuing a vertex twice."
+  },
+  "n_csx03_a12a25_d9ae5bac_d1": {
+    "nudge": "DFS follows one path before backtracking.",
+    "step": "From 0 choose the lowest unvisited neighbour, continue until blocked, then return to the most recent vertex with an unvisited neighbour."
+  },
+  "n_csx03_cf525a_0f742fe9_d1": {
+    "nudge": "Trace each stack separately.",
+    "step": "After the pushes identify the top of each stack. Check the language rules for the order in which function arguments are evaluated."
+  },
+  "n_csx03_cf525a_17196c7b_d1": {
+    "nudge": "Consider where insertion and removal occur.",
+    "step": "Compare a last-in-first-out collection with the behaviours described in the options."
+  },
+  "n_csx03_cf525a_1d04dc46_d1": {
+    "nudge": "Trace the empty-queue transition.",
+    "step": "Advance the front to its successor, then check what must happen to the rear pointer when no nodes remain."
+  },
+  "n_csx03_cf525a_22023d1e_d1": {
+    "nudge": "A queue removes the oldest entry first.",
+    "step": "Write the queue from front to rear after each enqueue or dequeue and record the removed values."
+  },
+  "n_csx03_cf525a_28587c2c_d1": {
+    "nudge": "A stack removes its most recent entry.",
+    "step": "Write the stack with its top on one side after each operation, recording the value removed on every pop."
+  },
+  "n_csx03_cf525a_40b130e5_d1": {
+    "nudge": "An ascending priority queue removes the minimum.",
+    "step": "After the first deletion, identify the smallest remaining key before performing the second deletion."
+  },
+  "n_csx03_cf525a_4c5b322e_d1": {
+    "nudge": "Prefix notation places the operator before its operands.",
+    "step": "Convert the parenthesised sum first, then place multiplication before $A$ and that sum."
+  },
+  "n_csx03_cf525a_67bdb68b_d1": {
+    "nudge": "Track front and rear indices separately.",
+    "step": "Apply each increment in the given code. Check whether the implementation wraps around or reuses freed slots."
+  },
+  "n_csx03_cf525a_87eb7aa7_d1": {
+    "nudge": "Convert parenthesised and higher-precedence parts first.",
+    "step": "Write postfix for $A*B$ and for $C*(D+E)$ separately, then append the outer addition operator."
+  },
+  "n_csx03_cf525a_8dde1fa2_d1": {
+    "nudge": "Operator position encodes grouping.",
+    "step": "Compare how prefix and postfix evaluation identify operands and whether parentheses are needed for an unambiguous expression."
+  },
+  "n_csx03_cf525a_a738a0bd_d1": {
+    "nudge": "Constant-time deletion needs direct access to the minimum.",
+    "step": "Consider where the smallest element should be stored and whether deleting it requires shifting the remaining array."
+  },
+  "n_csx03_cf525a_ca26aea7_d1": {
+    "nudge": "Consider which operation must locate the last node.",
+    "step": "With only a front pointer, reaching the end of a singly linked list may require following each next link."
+  },
+  "n_csx03_cf525a_cfcb54e3_d1": {
+    "nudge": "Evaluate postfix with a stack.",
+    "step": "Push 10, 4, and 2. For subtraction pop the right operand first, then the left, and push the result before multiplying."
+  },
+  "n_csx03_cf525a_d4be3117_d1": {
+    "nudge": "Convert the last valid index to an element count.",
+    "step": "With zero-based indices and top initially $-1$, count the slots from index 0 through $MAXSIZE-1$."
+  },
+  "n_csx03_cf525a_d9505402_d1": {
+    "nudge": "Use a stack of opening brackets.",
+    "step": "Push each opener; each closer must match the most recent unmatched opener. Check that the stack is empty at the end."
+  },
+  "n_csx03_cf525a_dc1d413f_d1": {
+    "nudge": "Trace the empty-stack branch first.",
+    "step": "Check what the implementation prints and returns when isEmpty succeeds, before examining the tagged value."
+  },
+  "n_csx03_cf525a_df3e8108_d1": {
+    "nudge": "The top field stores an array index.",
+    "step": "Trace its initial value and how push and pop update it. Compare those transitions with the empty and full conditions."
+  },
+  "n_csx03_cf525a_f5105375_d1": {
+    "nudge": "Each push adds at the head.",
+    "step": "Draw the list after each push, then remove the head for each pop and record the returned values."
+  },
+  "n_csx03_cf525a_f7744e2f_d1": {
+    "nudge": "Build subexpressions using a stack.",
+    "step": "Scan left to right. On an operator pop the right and left expressions, combine them in infix form, and push the result."
+  },
+  "n_csx03_e4233f_0c62ccbb_d1": {
+    "nudge": "The predecessor must bypass the deleted node.",
+    "step": "Find the node after 8 in the original order and connect node 5 to it."
+  },
+  "n_csx03_e4233f_112ef4c2_d1": {
+    "nudge": "Write the list order after insertion.",
+    "step": "The new node goes between the given node and its former successor. Identify that former successor."
+  },
+  "n_csx03_e4233f_1b58ad3a_d1": {
+    "nudge": "Check whether a predecessor exists.",
+    "step": "Examine the boundary case where the pointer is at the head, then compare it with positions later in the list."
+  },
+  "n_csx03_e4233f_1db7d570_d1": {
+    "nudge": "Identify the node immediately before the pointer.",
+    "step": "Trace the prev link from the node containing 9, remove that node, and write the remaining order."
+  },
+  "n_csx03_e4233f_2fedfdcc_d1": {
+    "nudge": "Compare the location with the current first node.",
+    "step": "If the given element is the head, inserting immediately before it changes which node the head pointer must reference."
+  },
+  "n_csx03_e4233f_36fe958b_d1": {
+    "nudge": "The head points to the first node.",
+    "step": "After insertion at the front, follow the assignment that updates Head and identify the address of the new first node."
+  },
+  "n_csx03_e4233f_392a7d8b_d1": {
+    "nudge": "Trace the new local ordering.",
+    "step": "After insertion the sequence around 5 is 5, 10, 8. The prev field of 8 must refer to its immediate predecessor."
+  },
+  "n_csx03_e4233f_4133f32a_d1": {
+    "nudge": "The predecessor becomes the new tail.",
+    "step": "After deleting the last node, check what value marks the absence of a successor."
+  },
+  "n_csx03_e4233f_4facb6c1_d1": {
+    "nudge": "Compare the link fields of the two node types.",
+    "step": "Both store data and a next link. A doubly linked node also supports traversal in the opposite direction."
+  },
+  "n_csx03_e4233f_525cee67_d1": {
+    "nudge": "There is no successor beyond the tail.",
+    "step": "The update dereferences the old next pointer. Check its value when the given node is last."
+  },
+  "n_csx03_e4233f_5e1627a4_d1": {
+    "nudge": "Write the order after inserting before 5.",
+    "step": "Identify the node immediately before the new node and update its next link to the new address."
+  },
+  "n_csx03_e4233f_61f9b628_d1": {
+    "nudge": "Follow the loop condition and pointer update.",
+    "step": "Start at the head and advance while a successor exists. Stop when the condition first becomes false."
+  },
+  "n_csx03_e4233f_714a251c_d1": {
+    "nudge": "Preserve access to the old head while updating links.",
+    "step": "Connect the new node and old first node in both directions, then consider when the external Head pointer should change."
+  },
+  "n_csx03_e4233f_7fdf388c_d1": {
+    "nudge": "Use the backward link from the tail.",
+    "step": "Starting at the tail, use the link that leads to the preceding element and repeat until the boundary."
+  },
+  "n_csx03_e4233f_8c985421_d1": {
+    "nudge": "The new node follows the current tail.",
+    "step": "Identify the old tail and set the new node backward link to that node address."
+  },
+  "n_csx03_e4233f_95bad55a_d1": {
+    "nudge": "Handle the empty list as a special case.",
+    "step": "The new node is the only node, so consider what both head and traversal pointer should reference."
+  },
+  "n_csx03_e4233f_9c509319_d1": {
+    "nudge": "Use the links available from the known node.",
+    "step": "Its predecessor and successor are directly accessible. Compare unlinking it with operations that require a search."
+  },
+  "n_csx03_e4233f_af69b116_d1": {
+    "nudge": "The predecessor must skip the deleted node.",
+    "step": "Connect the given node forward to the deleted node successor; update the backward link separately if needed."
+  },
+  "n_csx03_e4233f_b03c4514_d1": {
+    "nudge": "Find the current tail before attaching the new node.",
+    "step": "Start at Head and follow next until a node has no successor, then update the end links."
+  },
+  "n_csx03_e4233f_b43497a5_d1": {
+    "nudge": "The new node sits immediately before node 5.",
+    "step": "Its next link must refer to its immediate successor. Identify that node address from the original list."
+  },
+  "n_csx03_e4233f_b4df3da3_d1": {
+    "nudge": "The successor becomes the new first node.",
+    "step": "After updating Head, ensure that its backward link indicates there is no predecessor."
+  },
+  "n_csx03_e4233f_b73f986e_d1": {
+    "nudge": "The backward link points to the preceding node.",
+    "step": "In the new order G, P, N, determine which node immediately precedes P."
+  },
+  "n_csx03_e4233f_b946ce9b_d1": {
+    "nudge": "Trace both link assignments on the three nodes.",
+    "step": "Draw the forward and backward arrows before and after each assignment, and check whether Y is still reachable."
+  },
+  "n_csx03_e4233f_c399c83e_d1": {
+    "nudge": "Identify the predecessor and successor of the removed node.",
+    "step": "The forward link of P and backward link of R must bypass Q. Trace the given assignments in order."
+  },
+  "n_csx03_e4233f_c44f1dad_d1": {
+    "nudge": "The former predecessor becomes the tail.",
+    "step": "After deleting the last node, its predecessor must indicate that it has no successor."
+  },
+  "n_csx03_e4233f_c77d9e8f_d1": {
+    "nudge": "Locate the insertion position before changing links.",
+    "step": "Search from the head for the given element and identify its predecessor, handling the head case separately."
+  },
+  "n_csx03_e4233f_c86da94a_d1": {
+    "nudge": "Connect the old tail and new node in both directions.",
+    "step": "The old tail needs a forward link to the new node, and the new node needs a backward link to the old tail."
+  },
+  "n_csx03_e4233f_dc8f8cd9_d1": {
+    "nudge": "Preserve the old successor before overwriting its link.",
+    "step": "First copy the given node current next link into the new node, then redirect the given node next link; update backward links as well."
+  },
+  "n_csx03_e4233f_e79c0dcb_d1": {
+    "nudge": "Connect the two neighbours directly.",
+    "step": "The predecessor next must bypass the removed node, and the successor prev must point back to that predecessor."
+  }
+}

@@ -1,0 +1,1904 @@
+{
+ "course": {
+  "id": "x_quantecon_lecture_python_myst",
+  "name": "QuantEcon: Intermediate Quantitative Economics with Python",
+  "url": null,
+  "licence": null,
+  "item": "quantecon:lecture-python.myst"
+ },
+ "resources": [
+  {
+   "id": "r_d2a134d5a421",
+   "title": "affine risk prices",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/affine_risk_prices.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d2a134d5a421",
+   "covers": [
+    {
+     "skill": "x_affine_pricing_sdf",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f72e8f998fc8",
+   "title": "aiyagari",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/aiyagari.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f72e8f998fc8",
+   "covers": [
+    {
+     "skill": "x_incomplete_markets_savings",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_852f8844657f",
+   "title": "ak2",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ak2.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_852f8844657f",
+   "covers": [
+    {
+     "skill": "x_overlapping_generations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff69670a86db",
+   "title": "ak aiyagari",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ak_aiyagari.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ff69670a86db",
+   "covers": [
+    {
+     "skill": "x_overlapping_generations",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a42b3188bef",
+   "title": "ar1 bayes",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ar1_bayes.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0a42b3188bef",
+   "covers": [
+    {
+     "skill": "ar_ma_models",
+     "w": 0.4
+    },
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69f69e039091",
+   "title": "ar1 turningpts",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ar1_turningpts.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_69f69e039091",
+   "covers": [
+    {
+     "skill": "point_interval_forecasts",
+     "w": 0.5
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a266384a37a2",
+   "title": "back prop",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/back_prop.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a266384a37a2",
+   "covers": [
+    {
+     "skill": "x_neural_networks_backprop",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5590ed437c53",
+   "title": "bayes nonconj",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/bayes_nonconj.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5590ed437c53",
+   "covers": [
+    {
+     "skill": "conjugate_priors",
+     "w": 0.4
+    },
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.3
+    },
+    {
+     "skill": "hamiltonian_monte_carlo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dc3c73464ac",
+   "title": "bounded rationality",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/bounded_rationality.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7dc3c73464ac",
+   "covers": [
+    {
+     "skill": "x_bounded_rationality",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c01f97c79d5",
+   "title": "cass fiscal",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/cass_fiscal.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2c01f97c79d5",
+   "covers": [
+    {
+     "skill": "x_growth_distorting_taxes",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ea98f092ce7",
+   "title": "cass koopmans 1",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/cass_koopmans_1.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7ea98f092ce7",
+   "covers": [
+    {
+     "skill": "x_cass_koopmans_planning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11f3d2a35112",
+   "title": "cass koopmans 2",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/cass_koopmans_2.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_11f3d2a35112",
+   "covers": [
+    {
+     "skill": "x_competitive_growth_equilibrium",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_442203780472",
+   "title": "chow business cycles",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/chow_business_cycles.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_442203780472",
+   "covers": [
+    {
+     "skill": "x_multiplier_accelerator",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d8a86dc9be9",
+   "title": "eig circulant",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/eig_circulant.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6d8a86dc9be9",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.6
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b19b512bafa",
+   "title": "exchangeable",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/exchangeable.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8b19b512bafa",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7224f5ca5f41",
+   "title": "finite markov",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/finite_markov.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7224f5ca5f41",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bdaff7a4539",
+   "title": "gallant tauchen",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/gallant_tauchen.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2bdaff7a4539",
+   "covers": [
+    {
+     "skill": "x_method_of_moments",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90dc0153da3f",
+   "title": "ge arrow",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ge_arrow.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_90dc0153da3f",
+   "covers": [
+    {
+     "skill": "x_competitive_equilibrium",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_141fbb7b161e",
+   "title": "hansen singleton 1982",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/hansen_singleton_1982.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_141fbb7b161e",
+   "covers": [
+    {
+     "skill": "x_method_of_moments",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b756840e103",
+   "title": "hansen singleton 1983",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/hansen_singleton_1983.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7b756840e103",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59bff69d859f",
+   "title": "harrison kreps",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/harrison_kreps.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_59bff69d859f",
+   "covers": [
+    {
+     "skill": "x_heterogeneous_beliefs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f20603d80a0",
+   "title": "hoist failure",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/hoist_failure.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9f20603d80a0",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ad108e4e061",
+   "title": "house auction",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/house_auction.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9ad108e4e061",
+   "covers": [
+    {
+     "skill": "x_mechanism_design",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d065237901c",
+   "title": "ifp opi",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ifp_opi.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6d065237901c",
+   "covers": [
+    {
+     "skill": "x_optimistic_policy_iteration",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08081b40a6f3",
+   "title": "imp sample",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/imp_sample.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_08081b40a6f3",
+   "covers": [
+    {
+     "skill": "x_monte_carlo",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8f6be42e4b1",
+   "title": "information market equilibrium",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/information_market_equilibrium.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a8f6be42e4b1",
+   "covers": [
+    {
+     "skill": "x_information_market_equilibrium",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_995198b08621",
+   "title": "information transfer",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/information_transfer.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_995198b08621",
+   "covers": [
+    {
+     "skill": "x_selling_information",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0e243ea61a1",
+   "title": "inventory dynamics",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/inventory_dynamics.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b0e243ea61a1",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19d3229e90ae",
+   "title": "kalman",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/kalman.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_19d3229e90ae",
+   "covers": [
+    {
+     "skill": "state_space_kalman",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39e64e88cbe5",
+   "title": "kalman 2",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/kalman_2.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_39e64e88cbe5",
+   "covers": [
+    {
+     "skill": "state_space_kalman",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe17ad1984c8",
+   "title": "kalman filter var",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/kalman_filter_var.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fe17ad1984c8",
+   "covers": [
+    {
+     "skill": "state_space_kalman",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_236108afaacc",
+   "title": "kesten processes",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/kesten_processes.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_236108afaacc",
+   "covers": [
+    {
+     "skill": "x_kesten_processes",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59993883552f",
+   "title": "lake model",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/lake_model.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_59993883552f",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b87da52217cf",
+   "title": "learning approximation",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/learning_approximation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b87da52217cf",
+   "covers": [
+    {
+     "skill": "x_parameterized_expectations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_492a3ec43663",
+   "title": "likelihood bayes",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/likelihood_bayes.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_492a3ec43663",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.7
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c63b104f369",
+   "title": "likelihood ratio process",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/likelihood_ratio_process.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9c63b104f369",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33aad5fd41b4",
+   "title": "likelihood ratio process 2",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/likelihood_ratio_process_2.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_33aad5fd41b4",
+   "covers": [
+    {
+     "skill": "x_likelihood_ratio_processes",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_959fad599eab",
+   "title": "likelihood var",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/likelihood_var.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_959fad599eab",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 0.6
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8dab3932cc75",
+   "title": "linear algebra",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/linear_algebra.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8dab3932cc75",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae2e5175b707",
+   "title": "linear models",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/linear_models.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ae2e5175b707",
+   "covers": [
+    {
+     "skill": "state_space_kalman",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26198954db82",
+   "title": "lln clt",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/lln_clt.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_26198954db82",
+   "covers": [
+    {
+     "skill": "x_limit_theorems",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c5e0746ae40",
+   "title": "lq bewley complete markets",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/lq_bewley_complete_markets.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4c5e0746ae40",
+   "covers": [
+    {
+     "skill": "x_consumption_smoothing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10d45920c053",
+   "title": "lq robust smoothing",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/lq_robust_smoothing.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_10d45920c053",
+   "covers": [
+    {
+     "skill": "x_robust_control",
+     "w": 0.5
+    },
+    {
+     "skill": "x_consumption_smoothing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fda84032a15f",
+   "title": "ls learning",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ls_learning.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fda84032a15f",
+   "covers": [
+    {
+     "skill": "x_least_squares_learning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09dfdb1b8378",
+   "title": "lucas prescott investment",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/lucas_prescott_investment.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_09dfdb1b8378",
+   "covers": [
+    {
+     "skill": "x_investment_adjustment_costs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e01f3843a19",
+   "title": "markov asset",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/markov_asset.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0e01f3843a19",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f233d0a11b20",
+   "title": "mccall fitted vfi",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/mccall_fitted_vfi.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f233d0a11b20",
+   "covers": [
+    {
+     "skill": "x_fitted_value_iteration",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccb7530f8b60",
+   "title": "mccall model with sep markov",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/mccall_model_with_sep_markov.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ccb7530f8b60",
+   "covers": [
+    {
+     "skill": "markov_chains_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99da12637572",
+   "title": "mccall persist trans",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/mccall_persist_trans.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_99da12637572",
+   "covers": [
+    {
+     "skill": "x_job_search_wage_shocks",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbb6fb47ae29",
+   "title": "mccall risk",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/mccall_risk.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dbb6fb47ae29",
+   "covers": [
+    {
+     "skill": "x_risk_sensitive_dp",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e2d10ef998b",
+   "title": "merging of opinions",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/merging_of_opinions.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8e2d10ef998b",
+   "covers": [
+    {
+     "skill": "x_merging_opinions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c476c057711",
+   "title": "mix model",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/mix_model.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6c476c057711",
+   "covers": [
+    {
+     "skill": "x_min_max_mixture_distributions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6b85d0e59f3",
+   "title": "mle",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/mle.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f6b85d0e59f3",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b64409944a14",
+   "title": "multi hyper",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/multi_hyper.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b64409944a14",
+   "covers": [
+    {
+     "skill": "x_hypergeometric_distributions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f979883b805",
+   "title": "multivariate normal",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/multivariate_normal.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7f979883b805",
+   "covers": [
+    {
+     "skill": "mvn_joint_marginal_conditional",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4fc19185bec",
+   "title": "navy captain",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/navy_captain.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b4fc19185bec",
+   "covers": [
+    {
+     "skill": "risk_loss_decision",
+     "w": 0.6
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e7c2f3f33d8",
+   "title": "newton method",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/newton_method.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2e7c2f3f33d8",
+   "covers": [
+    {
+     "skill": "x_newton_root_finding",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebbd8f2f7e8c",
+   "title": "ols",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ols.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ebbd8f2f7e8c",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42a708ff9a13",
+   "title": "opt transport",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/opt_transport.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_42a708ff9a13",
+   "covers": [
+    {
+     "skill": "transportation_problem",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8437eba3bf83",
+   "title": "organization capital",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/organization_capital.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8437eba3bf83",
+   "covers": [
+    {
+     "skill": "x_investment_adjustment_costs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44ebdf94f5d4",
+   "title": "os time iter",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/os_time_iter.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_44ebdf94f5d4",
+   "covers": [
+    {
+     "skill": "x_time_iteration_euler",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61281bfcc192",
+   "title": "pandas panel",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/pandas_panel.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_61281bfcc192",
+   "covers": [
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3d103c35280",
+   "title": "perm income",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/perm_income.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3d103c35280",
+   "covers": [
+    {
+     "skill": "x_permanent_income_model",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b94aab0eb147",
+   "title": "phillips credibility",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_credibility.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b94aab0eb147",
+   "covers": [
+    {
+     "skill": "x_time_inconsistency_policy",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34d5a3670407",
+   "title": "phillips credible policies",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_credible_policies.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_34d5a3670407",
+   "covers": [
+    {
+     "skill": "x_time_inconsistency_policy",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ba404760925",
+   "title": "phillips escaping nash",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_escaping_nash.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3ba404760925",
+   "covers": [
+    {
+     "skill": "x_escape_dynamics",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8544d69d1fd",
+   "title": "phillips learning",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_learning.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e8544d69d1fd",
+   "covers": [
+    {
+     "skill": "x_escape_dynamics",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9772a9a9554c",
+   "title": "phillips policy evaluation",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_policy_evaluation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9772a9a9554c",
+   "covers": [
+    {
+     "skill": "x_lucas_critique",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_779a4adf6581",
+   "title": "phillips self confirming",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_self_confirming.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_779a4adf6581",
+   "covers": [
+    {
+     "skill": "x_self_confirming_equilibria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afa9f47962a9",
+   "title": "phillips two stories",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/phillips_two_stories.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_afa9f47962a9",
+   "covers": [
+    {
+     "skill": "x_inflation_history",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d57690ba19d",
+   "title": "pricing information",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/pricing_information.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9d57690ba19d",
+   "covers": [
+    {
+     "skill": "x_selling_information",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f919e78f294",
+   "title": "prob matrix",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/prob_matrix.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5f919e78f294",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_110b592fde19",
+   "title": "prob meaning",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/prob_meaning.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_110b592fde19",
+   "covers": [
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_978a104b15b8",
+   "title": "prospects bounded rationality",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/prospects_bounded_rationality.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_978a104b15b8",
+   "covers": [
+    {
+     "skill": "x_bounded_rationality",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c52641d516a4",
+   "title": "qr decomp",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/qr_decomp.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c52641d516a4",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7121ed59d600",
+   "title": "rational expectations",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/rational_expectations.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7121ed59d600",
+   "covers": [
+    {
+     "skill": "x_rational_expectations_equilibrium",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3457c47e0fc6",
+   "title": "rational learning re",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/rational_learning_re.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3457c47e0fc6",
+   "covers": [
+    {
+     "skill": "x_rational_expectations_equilibrium",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7374e15d756",
+   "title": "re with feedback",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/re_with_feedback.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d7374e15d756",
+   "covers": [
+    {
+     "skill": "x_stability_linear_re",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca410c91ae9d",
+   "title": "robust permanent income",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/robust_permanent_income.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ca410c91ae9d",
+   "covers": [
+    {
+     "skill": "x_robust_control",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9158acad8fcb",
+   "title": "ross recovery",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/ross_recovery.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9158acad8fcb",
+   "covers": [
+    {
+     "skill": "x_state_price_recovery",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4f65fc75be1",
+   "title": "samuelson",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/samuelson.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a4f65fc75be1",
+   "covers": [
+    {
+     "skill": "x_multiplier_accelerator",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b88272acf9bd",
+   "title": "sargent surico",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/sargent_surico.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b88272acf9bd",
+   "covers": [
+    {
+     "skill": "x_money_demand_inflation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5cfa4f839f7",
+   "title": "sir model",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/sir_model.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f5cfa4f839f7",
+   "covers": [
+    {
+     "skill": "ode_systems",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ed0559816d7",
+   "title": "stats examples",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/stats_examples.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8ed0559816d7",
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.3
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e08871528ec9",
+   "title": "svd intro",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/svd_intro.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e08871528ec9",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce70fd50b539",
+   "title": "two auctions",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/two_auctions.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ce70fd50b539",
+   "covers": [
+    {
+     "skill": "x_auction_revenue_equivalence",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75c6e128da39",
+   "title": "two computation",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/two_computation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_75c6e128da39",
+   "covers": [
+    {
+     "skill": "x_overlapping_generations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8055c20f4943",
+   "title": "unemployment linear",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/unemployment_linear.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8055c20f4943",
+   "covers": [
+    {
+     "skill": "ar_ma_models",
+     "w": 0.6
+    },
+    {
+     "skill": "hamiltonian_monte_carlo",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_786d0f1df7d9",
+   "title": "unemployment shocks",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/unemployment_shocks.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_786d0f1df7d9",
+   "covers": [
+    {
+     "skill": "model_comparison_waic_loo",
+     "w": 0.6
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faffa52890e4",
+   "title": "var dmd",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/var_dmd.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_faffa52890e4",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec26943d42aa",
+   "title": "var subsets",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/var_subsets.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ec26943d42aa",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 0.6
+    },
+    {
+     "skill": "state_space_kalman",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d5cf69257a6",
+   "title": "von neumann model",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/von_neumann_model.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3d5cf69257a6",
+   "covers": [
+    {
+     "skill": "x_von_neumann_growth",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8d923907b64",
+   "title": "wald friedman",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/wald_friedman.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f8d923907b64",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ed19b24567f",
+   "title": "wald friedman 2",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/wald_friedman_2.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7ed19b24567f",
+   "covers": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 0.4
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c59bc277330c",
+   "title": "wealth dynamics",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/wealth_dynamics.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c59bc277330c",
+   "covers": [
+    {
+     "skill": "x_lorenz_inequality",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

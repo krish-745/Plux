@@ -1,11 +1,50 @@
 ---
 id: status
 type: status
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # Status
 
 The one live snapshot of where we are. Agents update it in place when a number or a stage changes; history lives in Git.
+
+> **Sprint mode today (3 Dec, until 22:00 IST):** finish every PRD v2 ticket today, working fast and cheap. Rules: top of `CLAUDE.md`. Refining starts 4 Dec.
+
+## 4 Dec: what landed today
+
+On the base (`wbs/6.4-unified-backend`), and on main through this release:
+- T225 tool cap: done (74ae3d47).
+- T228 Plux retrieval and memory: done (68aed5e5).
+- T151 cut-over switch: done (45f2a7e3). `PLUX_CUTOVER` is on in compose, so the web app talks to the agent.
+- T151 cut-over actions: landed (665a4086). The agent's plan changes get the Change card, a typed "go ahead" or "no" answers it, and the agent's shows reach the web app as actions.
+- Agent parity for practice, `/btw` and role play (AG-practice): landed (b20b5d33). No ticket of its own.
+- Agent deadlines (P0-agent-deadlines): landed (f9087539). No ticket of its own.
+- Adobe infeasible-limit fix: done. The first fix (7fc0821b), then the general one (f98e0ffa): any credit limit that leaves no plan is refused, and the lowest workable limit is computed. No ticket of its own.
+- T033 rules: the tables landed on the base (fa240808). Still doing: T199, then the twin and PER-01 read the cut-off from a row.
+- T120 alignment: done (679f1a33).
+- T112 egress: done (f8b82610).
+- The end-to-end journey test (`test_e2e_journey.py`) passes on the agent path: step 7, a plan change by chat, now runs on the fake model with a scripted agent (e00038bc).
+- T161 contract feed: regenerated on the base (61f54d15).
+- T145/T190 labels: the joint labels are merged and G-EDGE AI&DS passes; T190 ships 406 of 494 drafts (843304a5).
+- T191 readiness crosswalk: runs on bank v55 (a178d4d0).
+- Known test gap: 8 eval tests call the `git` binary, which the test image lacks, so they fail there with FileNotFoundError. On a dev machine they pass.
+- T183 survey summary: on the base (0112954b), with the survey's impact on PRD v2 and real vs synthetic deltas for DQ-16. The usefulness check still needs people to run it.
+- Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
+
+## Health check 4 Dec
+
+From a full test run on the base (679f1a33). The bank activation finding is on T104 and the retrieval test finding is on T123.
+- **Quant-mock output missing:** `bank/mocks/out/quant_form_1.json` isn't in the checkout, so 12 tests fail with FileNotFoundError: `test_quant_mock`, `test_programme_goal_matrix` and `test_learner_runtime`. One cause: the generated file needs to be tracked or built in the test image. No ticket owns it yet.
+- **Fixed (903d4263):** the privacy receipt eval now gives the Professor a separate fact, so the single shared Forget really runs, and it checks that the other fact stays. The no-floor leak test stubs `_cosines` with its two-argument signature. `test_cutover_receipt` and `test_llm_leaks` should pass again.
+- **Not traced yet:**
+  - `test_pg_graph`: after an admin edits a course's credits, the next plan's semesters differ from what the test expects.
+  - `test_sources`: the economics seed returns an empty list.
+  - `test_s6_flags`: 5 tests error during setup; these may come from the same bank activation gap as T104.
+
+## Knowledge graph data decision
+
+On 2026-12-03, the product lead confirmed that all data for the final product knowledge graph has already been obtained and no more data will be collected. Continue knowledge graph and deep-goal work with the available data; do not wait for T124, a new approved source list, or further collection. Existing source, licence and privacy restrictions still apply. See T124 and T126.
+
+**Update, 3 Dec evening (product lead):** two more zips that had been collected earlier but never handed over arrived today and are in scope: `More Data V2(External)` (Quant, UPSC, GATE core branches; licence per file) and `More Data(Internal)` (about 600 teaching files: notes, slides, tutorials, past papers). Still no *new* collection. Use them selectively (gap report §7). tech-1's V2 intake on `wbs/4.1-knowledge-graphs` is the base for T213 and T214, so don't redo it. Internal copyrighted books are `internal_only` and never ship. Gap report: `ops/handoffs/2026-12-03-external-material-gap.md`; tickets T211-T224.
 
 ## Phase
 
@@ -26,7 +65,7 @@ freeze: by readiness # D022: each part freezes when its gate is green; the submi
 | --- | --- | --- | --- |
 | Architecture | ARCHITECTURE and PLAN cover the whole project, memory first; a seam for every phase L item | T149 (tech lead, highest) | Audit running 2 Dec |
 | Backend | Merge gate (PLAN §3.1) and cut-over gate (ARCHITECTURE §4.9) green on the base | T101, T150, T151 | Base at `a25d2c3f`: Merge-1 took prototype 1.1 and the Codex line on 2 Dec; gate checks B-1.6 to B-1.9 open |
-| Data | One stream 4 release on the base: seed parity, gates, manifest | T103, T104 | The base has Codex's bank v37; tech-1's v34 line is separate; seed parity fails (27,188 vs 28,917) |
+| Data | One stream 4 release on the base: seed parity, gates, manifest | T103, T104 | The base has Codex's bank v37; tech-1's v34 line is separate; seed parity fails (27,188 vs 28,917). **Reserved: bank v56 = ext Quant release** (T217, `wbs/4.10-quant-serve`, ext_orch, 3 Dec); nobody else cuts a v56 |
 | Evals | One registry and bundle on the base, failing closed | T143, T109 | Codex's evals are on the base (Merge-1); T089 and T090 still outside; one lever hides NOT_IMPLEMENTED under PASS |
 | Frontend | Wires frozen, every screen on routes, Vitest green | T160, T162, T163 | `/mvp` on sample data, zero API calls, 3 Vitest failures |
 | Submission | PLAN §3.3 | T157, T158, T159 | — |
@@ -61,7 +100,7 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | What | Count |
 | --- | --- |
 | Interviews coded | 0 |
-| Survey responses | 0 |
+| Survey responses | 97 received, 92 usable |
 
 ## Open questions
 

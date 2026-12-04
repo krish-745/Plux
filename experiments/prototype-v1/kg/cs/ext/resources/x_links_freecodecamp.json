@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_links_freecodecamp",
+  "name": "freecodecamp (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:freecodecamp"
+ },
+ "resources": [
+  {
+   "id": "r_788c75177c03",
+   "title": "freeCodeCamp News",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.freecodecamp.org/news/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd34f0a0a1a0",
+   "title": "freeCodeCamp curriculum",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.freecodecamp.org/learn",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_ddl",
+     "w": 0.2
+    },
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

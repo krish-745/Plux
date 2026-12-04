@@ -100,6 +100,24 @@ export function SourceChip({ source, prefix, className }: { source: Source; pref
   )
 }
 
+/** The same details, opened by code (Part 9 `open_source`): no chip, the dialog only. */
+export function SourceDialog({ source, onClose }: { source: Source | null; onClose: () => void }) {
+  return (
+    <Dialog open={!!source} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{C.detailsTitle}</DialogTitle>
+          <DialogDescription>{source?.recorded ? source.label : C.notRecorded}</DialogDescription>
+        </DialogHeader>
+        {source && <Details s={source} />}
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline" />}>{C.close}</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 /** One chip per source, wrapping. Nothing renders when the list is missing or empty. */
 export function SourceChips({ sources, prefix, className, max }: { sources?: Source[] | null; prefix?: string; className?: string; max?: number }) {
   if (!sources?.length) return null

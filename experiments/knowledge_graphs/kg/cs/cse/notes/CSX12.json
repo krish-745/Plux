@@ -1,0 +1,105 @@
+[
+ {
+  "id": "n_csx12_1212f8_70142241",
+  "course_id": "CSX12",
+  "from_source": "src_1212f8403ff4",
+  "title": "Relational calculus overview and optimizer equivalence",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "relational_calculus",
+    "w": 0.8
+   },
+   {
+    "skill": "relational_algebra",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_1212f8_094874a3",
+  "course_id": "CSX12",
+  "from_source": "src_1212f8403ff4",
+  "title": "Tuple relational calculus with quantifiers",
+  "pages": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "relational_calculus",
+    "w": 0.7
+   },
+   {
+    "skill": "quantifiers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_1212f8_7fda3c02",
+  "course_id": "CSX12",
+  "from_source": "src_1212f8403ff4",
+  "title": "Domain relational calculus and safe expressions",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "relational_calculus",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx12_1212f8_dc899313",
+  "course_id": "CSX12",
+  "from_source": "src_1212f8403ff4",
+  "title": "Equivalence of algebra and calculus, aggregates",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "relational_calculus",
+    "w": 0.6
+   },
+   {
+    "skill": "relational_algebra",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

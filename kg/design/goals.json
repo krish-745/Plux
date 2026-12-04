@@ -40,7 +40,15 @@
     "w": 1.0
    },
    {
+    "skill": "des_confirm_and_undo",
+    "w": 1.0
+   },
+   {
     "skill": "des_content_first_design",
+    "w": 1.0
+   },
+   {
+    "skill": "des_conversation_design",
     "w": 1.0
    },
    {
@@ -65,6 +73,10 @@
    },
    {
     "skill": "des_f_and_z_reading_patterns",
+    "w": 1.0
+   },
+   {
+    "skill": "des_failure_and_hand_off",
     "w": 1.0
    },
    {
@@ -140,6 +152,10 @@
     "w": 1.0
    },
    {
+    "skill": "des_showing_uncertainty",
+    "w": 1.0
+   },
+   {
     "skill": "des_size_and_weight",
     "w": 1.0
    },
@@ -153,6 +169,10 @@
    },
    {
     "skill": "des_the_mom_test",
+    "w": 1.0
+   },
+   {
+    "skill": "des_tool_and_capability_descriptions",
     "w": 1.0
    },
    {
@@ -170,6 +190,10 @@
    {
     "skill": "des_wcag_contrast_ratios",
     "w": 1.0
+   },
+   {
+    "skill": "des_alt_text",
+    "w": 0.7
    },
    {
     "skill": "des_assumption_mapping",
@@ -192,11 +216,27 @@
     "w": 0.7
    },
    {
+    "skill": "des_error_identification",
+    "w": 0.7
+   },
+   {
     "skill": "des_figma_frames",
     "w": 0.7
    },
    {
+    "skill": "des_focus_order",
+    "w": 0.7
+   },
+   {
     "skill": "des_how_might_we_questions",
+    "w": 0.7
+   },
+   {
+    "skill": "des_inclusive_design",
+    "w": 0.7
+   },
+   {
+    "skill": "des_keyboard_navigation",
     "w": 0.7
    },
    {
@@ -208,11 +248,35 @@
     "w": 0.7
    },
    {
+    "skill": "des_recruiting_and_sampling",
+    "w": 0.7
+   },
+   {
+    "skill": "des_research_ops",
+    "w": 0.7
+   },
+   {
+    "skill": "des_research_planning",
+    "w": 0.7
+   },
+   {
+    "skill": "des_screen_readers",
+    "w": 0.7
+   },
+   {
     "skill": "des_sus_score",
     "w": 0.7
    },
    {
+    "skill": "des_synthesis_across_methods",
+    "w": 0.7
+   },
+   {
     "skill": "des_synthesising_findings",
+    "w": 0.7
+   },
+   {
+    "skill": "des_target_size",
     "w": 0.7
    },
    {
@@ -228,12 +292,12 @@
     "w": 0.7
    },
    {
-    "skill": "des_working_in_a_design_tool_styles",
+    "skill": "des_wcag_guidelines",
     "w": 0.7
    },
    {
-    "skill": "des_alt_text",
-    "w": 0.4
+    "skill": "des_working_in_a_design_tool_styles",
+    "w": 0.7
    },
    {
     "skill": "des_component_libraries",
@@ -256,14 +320,6 @@
     "w": 0.4
    },
    {
-    "skill": "des_inclusive_design",
-    "w": 0.4
-   },
-   {
-    "skill": "des_keyboard_navigation",
-    "w": 0.4
-   },
-   {
     "skill": "des_line_height_and_line_length",
     "w": 0.4
    },
@@ -272,19 +328,11 @@
     "w": 0.4
    },
    {
-    "skill": "des_screen_readers",
-    "w": 0.4
-   },
-   {
     "skill": "des_type_scale",
     "w": 0.4
    },
    {
     "skill": "des_typography_readability",
-    "w": 0.4
-   },
-   {
-    "skill": "des_wcag_guidelines",
     "w": 0.4
    }
   ],

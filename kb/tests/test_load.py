@@ -20,7 +20,10 @@ def test_migrations_rerunnable(conn):
     assert migrate(conn)
 
 
-def test_documents_idempotent(conn):
+def test_documents_idempotent(conn, monkeypatch):
+    import codes
+
+    monkeypatch.setattr(codes, "table", lambda: {"CS1101": "CSX01"})
     inv = pd.DataFrame([{"sha256": "a" * 64, "rel_path": "s/1770000000000-x.pdf", "doc_type": "PYQ",
                          "bucket": "structured", "department": "CS", "course_code": "CS1101",
                          "course_raw": None, "exam_year": None, "semester": None, "exam_kind": None,
@@ -30,5 +33,5 @@ def test_documents_idempotent(conn):
     assert conn.execute("SELECT count(*), min(title) FROM documents").fetchone() == (1, "x")
     # course codes are stored as aliases, never the real code
     code = conn.execute("SELECT course_code FROM documents").fetchone()[0]
-    assert code != "CS1101" and code[2] == "X"
+    assert code == "CSX01"
 

@@ -1,0 +1,202 @@
+{
+ "g_econ_numeric2_0056": {
+  "nudge": "Find the leaving row by the smallest ratio, then read the new value.",
+  "step": "Pick the entering column and the leaving row. Pivot, then read the value from the RHS."
+ },
+ "g_econ_numeric2_0057": {
+  "nudge": "Pick the entering column by the most negative objective entry, then the leaving row by the smallest ratio.",
+  "step": "After the pivot, the objective equals the entering coefficient times the leaving ratio, added to the old value."
+ },
+ "g_econ_numeric2_0058": {
+  "nudge": "Pick the entering column by the most negative objective entry, then the leaving row by the smallest ratio.",
+  "step": "After the pivot, the objective equals the entering coefficient times the leaving ratio, added to the old value."
+ },
+ "g_econ_numeric2_0059": {
+  "nudge": "Write each relation from the question, then solve step by step.",
+  "step": "Set up the equation from the given data and solve it, checking the units asked for."
+ },
+ "g_econ_numeric2_0061": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0062": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0063": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0064": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0065": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0066": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0067": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0068": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0069": {
+  "nudge": "Solve backward: first the last mover's best response, then the first mover's choice.",
+  "step": "At the final stage pick the best response for each history. Compare the first mover's payoffs."
+ },
+ "g_econ_numeric2_0071": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0072": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0073": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0074": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0075": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0076": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0077": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0078": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0079": {
+  "nudge": "Find each type's best response, then the first player's expected payoff.",
+  "step": "Check best responses for each type. Weight the payoffs by type probabilities and compare the expected values."
+ },
+ "g_econ_numeric2_0081": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0082": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0083": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0084": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0085": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0086": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0087": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0088": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0089": {
+  "nudge": "A bidder pays the harm they cause the others.",
+  "step": "Find the welfare with and without each winner. The payment is the welfare the others lose because of that winner."
+ },
+ "g_econ_numeric2_0091": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0092": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0093": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0094": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0095": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0096": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0097": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0098": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0099": {
+  "nudge": "Compute cumulative shares, apply the trapezoid rule, then Gini equals one minus twice the area.",
+  "step": "Sort the groups, find cumulative shares, sum the trapezoid areas, and subtract twice the area from one."
+ },
+ "g_econ_numeric2_0101": {
+  "nudge": "Add consumption, investment, government purchases and net exports. Leave out transfers.",
+  "step": "Net exports are exports minus imports. Sum the four components."
+ },
+ "g_econ_numeric2_0102": {
+  "nudge": "Add consumption, investment, government purchases and net exports. Leave out transfers.",
+  "step": "Net exports are exports minus imports. Sum the four components."
+ },
+ "g_econ_numeric2_0103": {
+  "nudge": "Add consumption, investment, government purchases and net exports. Leave out transfers.",
+  "step": "Net exports are exports minus imports. Sum the four components."
+ },
+ "g_econ_numeric2_0104": {
+  "nudge": "Value added is each firm's sales minus its intermediate inputs.",
+  "step": "Subtract purchased inputs from total sales for each firm, then add the firms' value added."
+ },
+ "g_econ_numeric2_0105": {
+  "nudge": "Value added is each firm's sales minus its intermediate inputs.",
+  "step": "Subtract purchased inputs from total sales for each firm, then add the firms' value added."
+ },
+ "g_econ_numeric2_0106": {
+  "nudge": "Value added is each firm's sales minus its intermediate inputs.",
+  "step": "Subtract purchased inputs from total sales for each firm, then add the firms' value added."
+ },
+ "g_econ_numeric2_0107": {
+  "nudge": "Add factor incomes, depreciation and indirect taxes, then subtract subsidies. Leave out stock trades.",
+  "step": "Sum wages, rents, interest and profits. Add depreciation and indirect taxes, subtract subsidies."
+ },
+ "g_econ_numeric2_0108": {
+  "nudge": "Add factor incomes, depreciation and indirect taxes, then subtract subsidies. Leave out stock trades.",
+  "step": "Sum wages, rents, interest and profits. Add depreciation and indirect taxes, subtract subsidies."
+ },
+ "g_econ_numeric2_0109": {
+  "nudge": "Set the two GDP measures equal, then solve for the missing item.",
+  "step": "Compute GDP by expenditure. Sum the income items except profits, then solve for profits."
+ },
+ "g_econ_numeric2_0111": {
+  "nudge": "Next year's debt is interest on debt plus the primary deficit. Divide by next year's GDP.",
+  "step": "Grow GDP by its growth rate, grow debt by the interest rate, add the deficit, then take the ratio."
+ }
+}

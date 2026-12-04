@@ -1,0 +1,146 @@
+{
+ "g_swe_numeric3_0019": {
+  "nudge": "Deleting from a contiguous array shifts all trailing elements left, while a linked list only updates pointers.",
+  "step": "Find the target's index in the array to count elements shifted, and compare with linked-list traversal/unlink cost."
+ },
+ "g_swe_numeric3_0020": {
+  "nudge": "Deleting from a contiguous array shifts all trailing elements left, while a linked list only updates pointers.",
+  "step": "Find the target's index in the array to count elements shifted, and compare with linked-list traversal/unlink cost."
+ },
+ "g_swe_numeric3_0021": {
+  "nudge": "Deleting from a contiguous array shifts all trailing elements left, while a linked list only updates pointers.",
+  "step": "Find the target's index in the array to count elements shifted, and compare with linked-list traversal/unlink cost."
+ },
+ "g_swe_numeric3_0022": {
+  "nudge": "Deleting from a contiguous array shifts all trailing elements left, while a linked list only updates pointers.",
+  "step": "Find the target's index in the array to count elements shifted, and compare with linked-list traversal/unlink cost."
+ },
+ "g_swe_numeric3_0023": {
+  "nudge": "Deleting from a contiguous array shifts all trailing elements left, while a linked list only updates pointers.",
+  "step": "Find the target's index in the array to count elements shifted, and compare with linked-list traversal/unlink cost."
+ },
+ "g_swe_numeric3_0024": {
+  "nudge": "Deleting from a contiguous array shifts all trailing elements left, while a linked list only updates pointers.",
+  "step": "Find the target's index in the array to count elements shifted, and compare with linked-list traversal/unlink cost."
+ },
+ "g_swe_numeric3_0025": {
+  "nudge": "A cookie is sent only if the request is HTTPS (when Secure), matches the Path prefix, and time < Max-Age.",
+  "step": "Check each request against all three conditions: HTTPS scheme, Path=/app prefix, and elapsed time < Max-Age."
+ },
+ "g_swe_numeric3_0026": {
+  "nudge": "A cookie is sent only if the request is HTTPS (when Secure), matches the Path prefix, and time < Max-Age.",
+  "step": "Check each request against all three conditions: HTTPS scheme, Path=/app prefix, and elapsed time < Max-Age."
+ },
+ "g_swe_numeric3_0027": {
+  "nudge": "A cookie is sent only if the request is HTTPS (when Secure), matches the Path prefix, and time < Max-Age.",
+  "step": "Check each request against all three conditions: HTTPS scheme, Path=/app prefix, and elapsed time < Max-Age."
+ },
+ "g_swe_numeric3_0028": {
+  "nudge": "A cookie is sent only if the request is HTTPS (when Secure), matches the Path prefix, and time < Max-Age.",
+  "step": "Check each request against all three conditions: HTTPS scheme, Path=/app prefix, and elapsed time < Max-Age."
+ },
+ "g_swe_numeric3_0029": {
+  "nudge": "A cookie is sent only if the request is HTTPS (when Secure), matches the Path prefix, and time < Max-Age.",
+  "step": "Check each request against all three conditions: HTTPS scheme, Path=/app prefix, and elapsed time < Max-Age."
+ },
+ "g_swe_numeric3_0030": {
+  "nudge": "A cookie is sent only if the request is HTTPS (when Secure), matches the Path prefix, and time < Max-Age.",
+  "step": "Check each request against all three conditions: HTTPS scheme, Path=/app prefix, and elapsed time < Max-Age."
+ },
+ "g_swe_numeric3_0031": {
+  "nudge": "Interface calls use dynamic dispatch based on the runtime object's concrete class.",
+  "step": "Check whether each variable holds an instance of A or B at runtime, then evaluate that class's f(x)."
+ },
+ "g_swe_numeric3_0032": {
+  "nudge": "Interface calls use dynamic dispatch based on the runtime object's concrete class.",
+  "step": "Check whether each variable holds an instance of A or B at runtime, then evaluate that class's f(x)."
+ },
+ "g_swe_numeric3_0033": {
+  "nudge": "Interface calls use dynamic dispatch based on the runtime object's concrete class.",
+  "step": "Check whether each variable holds an instance of A or B at runtime, then evaluate that class's f(x)."
+ },
+ "g_swe_numeric3_0034": {
+  "nudge": "Interface calls use dynamic dispatch based on the runtime object's concrete class.",
+  "step": "Check whether each variable holds an instance of A or B at runtime, then evaluate that class's f(x)."
+ },
+ "g_swe_numeric3_0035": {
+  "nudge": "Interface calls use dynamic dispatch based on the runtime object's concrete class.",
+  "step": "Check whether each variable holds an instance of A or B at runtime, then evaluate that class's f(x)."
+ },
+ "g_swe_numeric3_0036": {
+  "nudge": "Interface calls use dynamic dispatch based on the runtime object's concrete class.",
+  "step": "Check whether each variable holds an instance of A or B at runtime, then evaluate that class's f(x)."
+ },
+ "g_swe_numeric3_0037": {
+  "nudge": "A three-way merge of two diverged branches creates one new merge commit with two parents.",
+  "step": "Count the root commit, both branches' commits, and the merge commit (or unique ancestors) as requested."
+ },
+ "g_swe_numeric3_0038": {
+  "nudge": "A three-way merge of two diverged branches creates one new merge commit with two parents.",
+  "step": "Count the root commit, both branches' commits, and the merge commit (or unique ancestors) as requested."
+ },
+ "g_swe_numeric3_0039": {
+  "nudge": "A three-way merge of two diverged branches creates one new merge commit with two parents.",
+  "step": "Count the root commit, both branches' commits, and the merge commit (or unique ancestors) as requested."
+ },
+ "g_swe_numeric3_0040": {
+  "nudge": "A three-way merge of two diverged branches creates one new merge commit with two parents.",
+  "step": "Count the root commit, both branches' commits, and the merge commit (or unique ancestors) as requested."
+ },
+ "g_swe_numeric3_0041": {
+  "nudge": "A three-way merge of two diverged branches creates one new merge commit with two parents.",
+  "step": "Count the root commit, both branches' commits, and the merge commit (or unique ancestors) as requested."
+ },
+ "g_swe_numeric3_0042": {
+  "nudge": "A three-way merge of two diverged branches creates one new merge commit with two parents.",
+  "step": "Count the root commit, both branches' commits, and the merge commit (or unique ancestors) as requested."
+ },
+ "g_swe_numeric3_0043": {
+  "nudge": "Unescaped output risks XSS, while missing CSRF checks risk CSRF on state-changing routes.",
+  "step": "Inspect each route's (escaped, csrf_checked) tuple and count routes failing the requested security check."
+ },
+ "g_swe_numeric3_0044": {
+  "nudge": "Unescaped output risks XSS, while missing CSRF checks risk CSRF on state-changing routes.",
+  "step": "Inspect each route's (escaped, csrf_checked) tuple and count routes failing the requested security check."
+ },
+ "g_swe_numeric3_0045": {
+  "nudge": "Unescaped output risks XSS, while missing CSRF checks risk CSRF on state-changing routes.",
+  "step": "Inspect each route's (escaped, csrf_checked) tuple and count routes failing the requested security check."
+ },
+ "g_swe_numeric3_0046": {
+  "nudge": "Unescaped output risks XSS, while missing CSRF checks risk CSRF on state-changing routes.",
+  "step": "Inspect each route's (escaped, csrf_checked) tuple and count routes failing the requested security check."
+ },
+ "g_swe_numeric3_0047": {
+  "nudge": "Unescaped output risks XSS, while missing CSRF checks risk CSRF on state-changing routes.",
+  "step": "Inspect each route's (escaped, csrf_checked) tuple and count routes failing the requested security check."
+ },
+ "g_swe_numeric3_0048": {
+  "nudge": "Unescaped output risks XSS, while missing CSRF checks risk CSRF on state-changing routes.",
+  "step": "Inspect each route's (escaped, csrf_checked) tuple and count routes failing the requested security check."
+ },
+ "g_swe_numeric3_0049": {
+  "nudge": "Without synchronization, threads reading x before writing can overwrite each other's updates (lost update).",
+  "step": "Trace the minimum and maximum final values of x across interleaved read-modify-write schedules."
+ },
+ "g_swe_numeric3_0050": {
+  "nudge": "Without synchronization, threads reading x before writing can overwrite each other's updates (lost update).",
+  "step": "Trace the minimum and maximum final values of x across interleaved read-modify-write schedules."
+ },
+ "g_swe_numeric3_0051": {
+  "nudge": "Without synchronization, threads reading x before writing can overwrite each other's updates (lost update).",
+  "step": "Trace the minimum and maximum final values of x across interleaved read-modify-write schedules."
+ },
+ "g_swe_numeric3_0052": {
+  "nudge": "Without synchronization, threads reading x before writing can overwrite each other's updates (lost update).",
+  "step": "Trace the minimum and maximum final values of x across interleaved read-modify-write schedules."
+ },
+ "g_swe_numeric3_0053": {
+  "nudge": "Without synchronization, threads reading x before writing can overwrite each other's updates (lost update).",
+  "step": "Trace the minimum and maximum final values of x across interleaved read-modify-write schedules."
+ },
+ "g_swe_numeric3_0054": {
+  "nudge": "Without synchronization, threads reading x before writing can overwrite each other's updates (lost update).",
+  "step": "Trace the minimum and maximum final values of x across interleaved read-modify-write schedules."
+ }
+}

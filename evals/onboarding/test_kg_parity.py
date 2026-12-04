@@ -110,7 +110,7 @@ def test_the_planner_seed_is_identical_in_content_and_order(conn, prog):
     """What the planner actually consumes: realdata.build_seed over both graphs, byte for byte (key and list order
     included, since ties in the planner follow dict order), and the card-to-leaf map. A count-and-set match missed
     that goal targets came out in another order, which moved the E1 numbers."""
-    from experiments.prototype_1 import realdata as R
+    from experiments.prototype_1_3 import realdata as R
 
     disk, pg = _disk(prog), pg_graph.load(prog, conn)
     cards = R.load_cards()

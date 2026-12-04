@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from experiments.prototype_1.schemas import EvidenceEvent
+from experiments.prototype_1_3.schemas import EvidenceEvent
 
 from prototype.api import admin, db, patterns, reasons
 from prototype.api.engine import world

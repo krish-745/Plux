@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS p1_sessions (
   started_at timestamptz NOT NULL DEFAULT now(),
   ended_at timestamptz
 );
+ALTER TABLE p1_sessions ADD COLUMN IF NOT EXISTS thread_id text;  -- Part 2: the board thread this block opened
 """
 TABLES = ("p1_events", "p1_sessions")
 KINDS = ("answer_given", "hint_given", "session_started", "session_ended")
@@ -56,10 +57,71 @@ def record(student_id: str | None, kind: str, session: str | None = None, **data
             cur.execute("INSERT INTO p1_events (student_id, session_id, t_days, kind, data) "
                         "VALUES (%s,%s,%s,%s,%s) RETURNING id",
                         (student_id, session[:64] if session else None, t, kind, Jsonb(data)))
-            return cur.fetchone()["id"]
+            eid = cur.fetchone()["id"]
     except Exception as e:  # noqa: BLE001
         log.warning("behaviour.record failed: %s", type(e).__name__)
         return None
+    board_note(student_id, kind, session, data)
+    return eid
+
+
+# ---------------- Part 2 §2.2: a practice block is a board thread; its events become short notes ----------------
+
+def _board_of(session: str | None) -> str | None:
+    if not session:
+        return None
+    with db.cursor() as cur:
+        cur.execute("SELECT thread_id FROM p1_sessions WHERE id=%s", (session[:64],))
+        r = cur.fetchone()
+    return r["thread_id"] if r else None
+
+
+def note_text(kind: str, data: dict, n: int, right: int) -> str | None:
+    """One line from a fixed template per event kind. Never the answer text, never the answer key."""
+    if kind == "session_started":
+        mins = data.get("planned_minutes")
+        return f"Practice block started{f', about {round(mins)} minutes planned' if mins else ''}"
+    if kind == "answer_given":
+        if data.get("dont_know"):
+            return f"Question {n}: said they don't know yet"
+        if data.get("shown"):
+            return f"Question {n}: answer shown"
+        hints = int(data.get("hints") or 0)
+        how = "right" if data.get("correct") else "not right"
+        return f"Question {n}: {how} on the first try" + (f", after {hints} hint{'s' if hints != 1 else ''}"
+                                                           if hints else "")
+    if kind == "hint_given":
+        return f"Hint {int(data.get('rung') or 1)} shown"
+    if kind == "session_ended":
+        return f"Block finished: {right} of {n} right" if n else "Block closed"
+    return None
+
+
+def board_note(student_id: str, kind: str, session: str | None, data: dict) -> None:
+    """Write the event as a note on its board thread, and keep the board's position for a side question's way back.
+    `session_ended` closes the board thread (reason lesson_done). Never raises."""
+    try:
+        from prototype.api import threads
+
+        tid = _board_of(session)
+        if not tid:
+            return
+        with db.cursor() as cur:
+            cur.execute("SELECT count(*) FILTER (WHERE kind='answer_given') AS n, "
+                        "count(*) FILTER (WHERE kind='answer_given' AND (data->>'correct')::boolean) AS right "
+                        "FROM p1_events WHERE session_id=%s AND student_id=%s", (session[:64], student_id))
+            c = cur.fetchone()
+        n, right = int(c["n"]), int(c["right"])
+        text = note_text(kind, data, n, right)
+        if text:
+            threads.note(tid, text, student_id)
+        if kind == "answer_given":
+            of = int(data.get("of") or 0)
+            threads.set_state(tid, step={"n": n + 1, "of": of if of > n else None})
+        if kind == "session_ended":
+            threads.close(tid, "lesson_done")
+    except Exception as e:  # noqa: BLE001
+        log.warning("behaviour.board_note failed: %s", type(e).__name__)
 
 
 def events(student_id: str) -> list[dict]:
@@ -106,11 +168,22 @@ class SessionIn(BaseModel):
     planned_minutes: float | None = Field(None, ge=0, le=600)
     test_tag: str | None = Field(None, max_length=60)  # teammate's display name; never a roll number
     ended: bool = False
+    topic: str | None = Field(None, max_length=120)  # Part 2: the block's topic opens (or resumes) its board thread
 
 
 @router.post("/{sid}/sessions")
 def session(sid: str, body: SessionIn) -> dict:
-    """The web app opens (and closes) a session. A test tag marks one a teammate sat in on."""
+    """The web app opens (and closes) a session. A test tag marks one a teammate sat in on. With a topic, the
+    session opens (or resumes) the board thread for it; the reply carries its id."""
+    thread_id = None
+    if body.topic and not body.ended:
+        from prototype.api import threads
+        from prototype.api.engine import world
+
+        if body.topic in world().kg.micro:
+            from prototype.api.explain import topic_name
+
+            thread_id = threads.open_or_resume(sid, "board", body.topic, topic_name(body.topic))["id"]
     with db.cursor() as cur:
         if body.ended:
             cur.execute("UPDATE p1_sessions SET ended_at=now() WHERE id=%s AND student_id=%s", (body.session, sid))
@@ -118,6 +191,9 @@ def session(sid: str, body: SessionIn) -> dict:
             cur.execute("INSERT INTO p1_sessions (id, student_id, planned_minutes, test_tag) VALUES (%s,%s,%s,%s) "
                         "ON CONFLICT (id) DO UPDATE SET test_tag=COALESCE(EXCLUDED.test_tag, p1_sessions.test_tag)",
                         (body.session, sid, body.planned_minutes, (body.test_tag or "").strip() or None))
+            if thread_id:
+                cur.execute("UPDATE p1_sessions SET thread_id=%s WHERE id=%s AND student_id=%s",
+                            (thread_id, body.session, sid))
     record(sid, "session_ended" if body.ended else "session_started", body.session,
            planned_minutes=body.planned_minutes, tagged=bool(body.test_tag))
-    return {"ok": True}
+    return {"ok": True, "thread_id": thread_id}

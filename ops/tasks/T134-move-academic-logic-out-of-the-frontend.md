@@ -2,14 +2,16 @@
 id: T134
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 replaces: [T065]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T134: Move academic logic out of the frontend into the engine
+
+**Built (3 Dec):** pushed on `wbs/5.18-t134-engine-academic-routes` 46feeef4. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** `/mvp`'s `adminLab.ts` computes feasibility, goal switch, readiness and coverage, fastK and levers in TypeScript. The frontend is a window; the engine decides (E1).
 

@@ -1,0 +1,13 @@
+{
+  "_about": "Cosine floors per embedding model key (EMBEDDING_MODEL@EMBEDDING_DIMENSIONS), used by retrieval_port. Measured by `python -m evals.retrieval_port --write`; a model missing here gets the word-match off-topic rule instead. Each row records the run it came from.",
+  "openrouter/openai/text-embedding-3-large@256": {
+    "note": 0.43,
+    "link": 0.59,
+    "measured": "2026-11-30 by evals.retrieval_port: 38 gold rows, 30 off-topic; note by margin, link by sweep; hits 30, leaks 0, declined 4"
+  },
+  "text-embedding-3-large@768": {
+    "note": 0.43,
+    "link": 0.49,
+    "measured": "2026-12-01 by evals.retrieval_port with EMBED_TIMEOUT_MS=10000, on the 4.1 seed merged into 6.4 (36,465 nodes, 4,944 notes) with the 2,301 note parts embedded: 86 gold rows, 60 off-topic. Link 0.49 by sweep. Note 0.43 by hand, in the gap between the highest off-topic note cosine (0.422) and the recursion notes (0.445, 'Recursive power computation example', declined at the tool's 0.46); every note floor from 0.425 to 0.46 gives the same hits@3 72/86, declined 3, leaks 1. Written by hand: the tool holds back on any leak. The historical run leaked on o01 (World cup01, cos 0.57). T120 excluded that resource from CS and rechecked the same floors"
+  }
+}

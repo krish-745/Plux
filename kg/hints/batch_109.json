@@ -1,0 +1,202 @@
+{
+ "g_me_numeric_0001": {
+  "nudge": "Find the second moment of area first, then the distance from the neutral axis to the outer fibre.",
+  "step": "Compute I for the rectangle as width times depth cubed over 12, and take c as half the depth. Convert the moment to N mm, then apply the flexure formula sigma = M c / I."
+ },
+ "g_me_numeric_0002": {
+  "nudge": "Find the second moment of area first, then the distance from the neutral axis to the outer fibre.",
+  "step": "Compute I for the rectangle as width times depth cubed over 12, and take c as half the depth. Convert the moment to N mm, then apply the flexure formula sigma = M c / I."
+ },
+ "g_me_numeric_0003": {
+  "nudge": "Find the second moment of area first, then the distance from the neutral axis to the outer fibre.",
+  "step": "Compute I for the rectangle as width times depth cubed over 12, and take c as half the depth. Convert the moment to N mm, then apply the flexure formula sigma = M c / I."
+ },
+ "g_me_numeric_0004": {
+  "nudge": "Treat the I-section as a big rectangle with two side cutouts, and find I for the whole shape.",
+  "step": "Subtract the two side cutouts from the bounding rectangle, using the inner width and the depth between the flanges. Then apply sigma = M y / I at the outer fibre."
+ },
+ "g_me_numeric_0005": {
+  "nudge": "Treat the I-section as a big rectangle with two side cutouts, and find I for the whole shape.",
+  "step": "Subtract the two side cutouts from the bounding rectangle, using the inner width and the depth between the flanges. Then apply sigma = M y / I at the outer fibre."
+ },
+ "g_me_numeric_0006": {
+  "nudge": "Treat the I-section as a big rectangle with two side cutouts, and find I for the whole shape.",
+  "step": "Subtract the two side cutouts from the bounding rectangle, using the inner width and the depth between the flanges. Then apply sigma = M y / I at the outer fibre."
+ },
+ "g_me_numeric_0007": {
+  "nudge": "Transform the stiffer layer into the softer material by its modular ratio, then locate the neutral axis.",
+  "step": "Widen the top layer by the modular ratio, then find the centroid of the transformed section. Use the parallel-axis theorem to get I, then apply the flexure formula in the top layer."
+ },
+ "g_me_numeric_0008": {
+  "nudge": "Transform the stiffer layer into the softer material by its modular ratio, then locate the neutral axis.",
+  "step": "Widen the top layer by the modular ratio, then find the centroid of the transformed section. Use the parallel-axis theorem to get I, then apply the flexure formula in the top layer."
+ },
+ "g_me_numeric_0009": {
+  "nudge": "Transform the stiffer layer into the softer material by its modular ratio, then locate the neutral axis.",
+  "step": "Widen the top layer by the modular ratio, then find the centroid of the transformed section. Use the parallel-axis theorem to get I, then apply the flexure formula in the top layer."
+ },
+ "g_me_numeric_0010": {
+  "nudge": "Use Fourier's law for a plane wall, with the thickness converted to metres.",
+  "step": "Convert the thickness to metres, then multiply the conductivity, the area and the temperature difference, and divide by the thickness."
+ },
+ "g_me_numeric_0011": {
+  "nudge": "Use Fourier's law for a plane wall, with the thickness converted to metres.",
+  "step": "Convert the thickness to metres, then multiply the conductivity, the area and the temperature difference, and divide by the thickness."
+ },
+ "g_me_numeric_0012": {
+  "nudge": "Use Fourier's law for a plane wall, with the thickness converted to metres.",
+  "step": "Convert the thickness to metres, then multiply the conductivity, the area and the temperature difference, and divide by the thickness."
+ },
+ "g_me_numeric_0013": {
+  "nudge": "Add the thermal resistances of the layers in series, then divide the overall temperature difference.",
+  "step": "Find each layer's resistance as thickness over conductivity times area. Add the three resistances, then divide the temperature difference by the sum."
+ },
+ "g_me_numeric_0014": {
+  "nudge": "Add the thermal resistances of the layers in series, then divide the overall temperature difference.",
+  "step": "Find each layer's resistance as thickness over conductivity times area. Add the three resistances, then divide the temperature difference by the sum."
+ },
+ "g_me_numeric_0015": {
+  "nudge": "Find the interface temperature from the heat rate and the resistance between the surface and the interface.",
+  "step": "Find each layer's resistance, add them for the total, and get the heat rate from the overall difference. Then subtract the heat rate times the resistance of layer 1 from the hot face temperature."
+ },
+ "g_me_numeric_0016": {
+  "nudge": "Add the contact resistance to the two slab resistances, using per-unit-area values.",
+  "step": "Write each slab's resistance per unit area as thickness over conductivity, then add the contact resistance. Find the heat flux, then multiply by the contact resistance for the drop."
+ },
+ "g_me_numeric_0017": {
+  "nudge": "Add the contact resistance to the two slab resistances, using per-unit-area values.",
+  "step": "Write each slab's resistance per unit area as thickness over conductivity, then add the contact resistance. Find the heat flux, then multiply by the contact resistance for the drop."
+ },
+ "g_me_numeric_0018": {
+  "nudge": "Combine the two parallel halves of the second layer, then add the series resistances.",
+  "step": "Find the first layer's resistance over the full area. For the split layer, the two halves act in parallel, so combine their resistances as a reciprocal sum. Add the two and divide the temperature difference."
+ },
+ "g_me_numeric_0019": {
+  "nudge": "Find the turbine work, pump work and boiler heat, then take their ratio.",
+  "step": "Compute the turbine work as the difference of the turbine enthalpies and the pump work as the difference of the pump enthalpies. Net work is the turbine work minus the pump work, and heat in is the boiler enthalpy rise."
+ },
+ "g_me_numeric_0020": {
+  "nudge": "Find the turbine work, pump work and boiler heat, then take their ratio.",
+  "step": "Compute the turbine work as the difference of the turbine enthalpies and the pump work as the difference of the pump enthalpies. Net work is the turbine work minus the pump work, and heat in is the boiler enthalpy rise."
+ },
+ "g_me_numeric_0021": {
+  "nudge": "Find the turbine work, pump work and boiler heat, then take their ratio.",
+  "step": "Compute the turbine work as the difference of the turbine enthalpies and the pump work as the difference of the pump enthalpies. Net work is the turbine work minus the pump work, and heat in is the boiler enthalpy rise."
+ },
+ "g_me_numeric_0022": {
+  "nudge": "Use the pump work from specific volume and pressure rise, then the net work and the boiler heat.",
+  "step": "Find the pump work as specific volume times the pressure rise, and add it to the condenser enthalpy to get the pump exit. Then net work and heat in follow from the enthalpy differences."
+ },
+ "g_me_numeric_0023": {
+  "nudge": "Use the pump work from specific volume and pressure rise, then the net work and the boiler heat.",
+  "step": "Find the pump work as specific volume times the pressure rise, and add it to the condenser enthalpy to get the pump exit. Then net work and heat in follow from the enthalpy differences."
+ },
+ "g_me_numeric_0024": {
+  "nudge": "Use the pump work from specific volume and pressure rise, then the net work and the boiler heat.",
+  "step": "Find the pump work as specific volume times the pressure rise, and add it to the condenser enthalpy to get the pump exit. Then net work and heat in follow from the enthalpy differences."
+ },
+ "g_me_numeric_0025": {
+  "nudge": "For a reheat cycle, add the turbine work of both stages and the heat of both boiler passes.",
+  "step": "Sum the work of the high pressure and low pressure turbines, and subtract the pump work. The heat input is the boiler heat plus the reheater heat. Take the ratio as a percentage."
+ },
+ "g_me_numeric_0026": {
+  "nudge": "For a reheat cycle, add the turbine work of both stages and the heat of both boiler passes.",
+  "step": "Sum the work of the high pressure and low pressure turbines, and subtract the pump work. The heat input is the boiler heat plus the reheater heat. Take the ratio as a percentage."
+ },
+ "g_me_numeric_0027": {
+  "nudge": "Find the bleed fraction from the open feedwater heater energy balance, then the cycle work and heat.",
+  "step": "Write the heater balance so that the bleed fraction times the extraction enthalpy plus the rest times the pump enthalpy gives the heater exit enthalpy. Solve for the fraction, then add the turbine and pump work with that fraction."
+ },
+ "g_me_numeric_0028": {
+  "nudge": "Use the isentropic pressure ratio relation for the ideal air-standard Brayton cycle.",
+  "step": "Raise the pressure ratio to the power of minus the ratio of specific heat terms, then subtract from one. Multiply by one hundred for a percentage."
+ },
+ "g_me_numeric_0029": {
+  "nudge": "Use the isentropic pressure ratio relation for the ideal air-standard Brayton cycle.",
+  "step": "Raise the pressure ratio to the power of minus the ratio of specific heat terms, then subtract from one. Multiply by one hundred for a percentage."
+ },
+ "g_me_numeric_0030": {
+  "nudge": "Use the isentropic pressure ratio relation for the ideal air-standard Brayton cycle.",
+  "step": "Raise the pressure ratio to the power of minus the ratio of specific heat terms, then subtract from one. Multiply by one hundred for a percentage."
+ },
+ "g_me_numeric_0031": {
+  "nudge": "Find the isentropic temperatures after compression and expansion, then the work ratio.",
+  "step": "Use the pressure ratio raised to the power of the gas constant ratio to get the isentropic temperatures at the compressor and turbine exits. Then work ratio is one minus the compressor work over the turbine work."
+ },
+ "g_me_numeric_0032": {
+  "nudge": "Find the isentropic temperatures after compression and expansion, then the work ratio.",
+  "step": "Use the pressure ratio raised to the power of the gas constant ratio to get the isentropic temperatures at the compressor and turbine exits. Then work ratio is one minus the compressor work over the turbine work."
+ },
+ "g_me_numeric_0033": {
+  "nudge": "Find the isentropic temperatures after compression and expansion, then the work ratio.",
+  "step": "Use the pressure ratio raised to the power of the gas constant ratio to get the isentropic temperatures at the compressor and turbine exits. Then work ratio is one minus the compressor work over the turbine work."
+ },
+ "g_me_numeric_0034": {
+  "nudge": "Apply the component efficiencies to the isentropic temperatures, then find the actual efficiency.",
+  "step": "Use the compressor efficiency to get the actual compressor exit temperature, and the turbine efficiency to get the actual turbine exit. Then net work over heat in gives the efficiency."
+ },
+ "g_me_numeric_0035": {
+  "nudge": "Apply the component efficiencies to the isentropic temperatures, then find the actual efficiency.",
+  "step": "Use the compressor efficiency to get the actual compressor exit temperature, and the turbine efficiency to get the actual turbine exit. Then net work over heat in gives the efficiency."
+ },
+ "g_me_numeric_0036": {
+  "nudge": "Apply the component efficiencies to the isentropic temperatures, then find the actual efficiency.",
+  "step": "Use the compressor efficiency to get the actual compressor exit temperature, and the turbine efficiency to get the actual turbine exit. Then net work over heat in gives the efficiency."
+ },
+ "g_me_numeric_0037": {
+  "nudge": "Use continuity to find the exit speed, then Bernoulli on the horizontal streamline for pressure.",
+  "step": "Find the exit velocity from the area ratio, which is the square of the diameter ratio. Then subtract half the density times the change in velocity squared from the inlet pressure."
+ },
+ "g_me_numeric_0038": {
+  "nudge": "Use continuity to find the exit speed, then Bernoulli on the horizontal streamline for pressure.",
+  "step": "Find the exit velocity from the area ratio, which is the square of the diameter ratio. Then subtract half the density times the change in velocity squared from the inlet pressure."
+ },
+ "g_me_numeric_0039": {
+  "nudge": "Use Bernoulli from the free surface to the nozzle exit.",
+  "step": "With the surface at atmospheric pressure and nearly zero speed, the exit speed is the square root of two g times the depth."
+ },
+ "g_me_numeric_0040": {
+  "nudge": "Find the throat speed from the Venturi formula, then multiply by the throat area.",
+  "step": "Use the pressure drop, the density and the ratio of diameters to the fourth power to get the throat velocity. Multiply by the throat area, then convert cubic metres per second to litres per second."
+ },
+ "g_me_numeric_0041": {
+  "nudge": "Find the throat speed from the Venturi formula, then multiply by the throat area.",
+  "step": "Use the pressure drop, the density and the ratio of diameters to the fourth power to get the throat velocity. Multiply by the throat area, then convert cubic metres per second to litres per second."
+ },
+ "g_me_numeric_0042": {
+  "nudge": "Use continuity for the exit speed, then Bernoulli including the elevation term.",
+  "step": "Find the exit velocity from the diameter ratio, then include the change in kinetic energy and the change in elevation in the pressure balance. Convert the result to kilopascals."
+ },
+ "g_me_numeric_0043": {
+  "nudge": "Find the manometer pressure difference first, then solve the Venturi equation for velocity.",
+  "step": "The differential pressure is the difference of the two densities times gravity times the column height. Use it in the Venturi equation with the diameter ratio, then multiply by the inlet area."
+ },
+ "g_me_numeric_0044": {
+  "nudge": "Find the manometer pressure difference first, then solve the Venturi equation for velocity.",
+  "step": "The differential pressure is the difference of the two densities times gravity times the column height. Use it in the Venturi equation with the diameter ratio, then multiply by the inlet area."
+ },
+ "g_me_numeric_0045": {
+  "nudge": "Add the gauge pressure head to the water depth in the Bernoulli exit speed.",
+  "step": "Write the exit speed as the square root of two times the sum of the gauge pressure over density and gravity times depth. Multiply by the nozzle area and convert to litres per second."
+ },
+ "g_me_numeric_0046": {
+  "nudge": "Use Newton's law of cooling with the plate area.",
+  "step": "Find the plate area from its two sides, then multiply the heat transfer coefficient, the area and the temperature difference."
+ },
+ "g_me_numeric_0047": {
+  "nudge": "Use Newton's law of cooling with the plate area.",
+  "step": "Find the plate area from its two sides, then multiply the heat transfer coefficient, the area and the temperature difference."
+ },
+ "g_me_numeric_0048": {
+  "nudge": "Use Newton's law of cooling with the plate area.",
+  "step": "Find the plate area from its two sides, then multiply the heat transfer coefficient, the area and the temperature difference."
+ },
+ "g_me_numeric_0049": {
+  "nudge": "Check the Biot number first, then use the lumped capacitance time constant and the exponential cooling law.",
+  "step": "Use the characteristic length volume over surface area, which for a sphere is the diameter over six. Compare the Biot number with 0.1, then compute the time constant and solve the exponential for time."
+ },
+ "g_me_numeric_0050": {
+  "nudge": "Check the Biot number first, then use the lumped capacitance time constant and the exponential cooling law.",
+  "step": "Use the characteristic length volume over surface area, which for a sphere is the diameter over six. Compare the Biot number with 0.1, then compute the time constant and solve the exponential for time."
+ }
+}

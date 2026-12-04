@@ -1,0 +1,322 @@
+{
+ "course_id": "area_linear_algebra",
+ "course_name": "Linear algebra",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "linear_algebra"
+ ],
+ "topics": [
+  {
+   "id": "x_logic_proof",
+   "name": "Logic and proof",
+   "children": [
+    {
+     "id": "x_propositions_theorems",
+     "name": "Propositions and theorem statements"
+    },
+    {
+     "id": "x_quantifiers",
+     "name": "Logical quantifiers",
+     "requires": [
+      "x_propositions_theorems"
+     ]
+    },
+    {
+     "id": "x_proof_techniques",
+     "name": "Proof by induction and contradiction",
+     "requires": [
+      "x_quantifiers"
+     ]
+    },
+    {
+     "id": "x_sets_functions_relations",
+     "name": "Sets, functions and relations",
+     "requires": [
+      "x_quantifiers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_vector_space_structure",
+   "name": "Fields and direct sums",
+   "children": [
+    {
+     "id": "x_field_axioms",
+     "name": "Field axioms",
+     "requires": [
+      "x_sets_functions_relations"
+     ]
+    },
+    {
+     "id": "x_direct_sums",
+     "name": "Direct sums of subspaces",
+     "requires": [
+      "vector_space_axioms",
+      "span_linear_independence"
+     ]
+    },
+    {
+     "id": "x_quotient_spaces",
+     "name": "Quotient vector spaces",
+     "requires": [
+      "x_direct_sums",
+      "x_sets_functions_relations"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_change_of_basis",
+   "name": "Similarity and change of basis",
+   "children": [
+    {
+     "id": "x_change_of_basis_vectors",
+     "name": "Change of basis for vector representations",
+     "requires": [
+      "basis_dimension",
+      "matrix_of_linear_map"
+     ]
+    },
+    {
+     "id": "x_matrix_similarity",
+     "name": "Matrix similarity and conjugation",
+     "requires": [
+      "x_change_of_basis_vectors",
+      "diagonalization"
+     ]
+    },
+    {
+     "id": "x_iterated_maps_powers",
+     "name": "Iterated linear maps and matrix powers",
+     "requires": [
+      "x_matrix_similarity"
+     ]
+    },
+    {
+     "id": "x_nilpotent_matrices",
+     "name": "Nilpotent matrices",
+     "requires": [
+      "x_iterated_maps_powers",
+      "rank_nullity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_jordan_form",
+   "name": "Jordan form and linear differential equations",
+   "children": [
+    {
+     "id": "x_generalised_eigenspaces",
+     "name": "Generalised eigenspaces and strings",
+     "requires": [
+      "x_nilpotent_matrices",
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "x_jordan_canonical_form",
+     "name": "Jordan canonical form",
+     "requires": [
+      "x_generalised_eigenspaces",
+      "x_matrix_similarity"
+     ]
+    },
+    {
+     "id": "x_linear_odes_matrices",
+     "name": "Solving linear differential equations with matrices",
+     "requires": [
+      "diagonalization",
+      "eigenvalues_eigenvectors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_factorisations",
+   "name": "LU, SVD and the pseudoinverse",
+   "children": [
+    {
+     "id": "x_lu_factorisation",
+     "name": "LU factorisation",
+     "requires": [
+      "elementary_row_operations",
+      "matrix_inverse"
+     ]
+    },
+    {
+     "id": "x_svd",
+     "name": "Singular value decomposition",
+     "requires": [
+      "diagonalization",
+      "gram_schmidt_qr",
+      "special_matrices"
+     ]
+    },
+    {
+     "id": "x_low_rank_approximation",
+     "name": "Low-rank matrices and singular value decay",
+     "requires": [
+      "x_svd",
+      "matrix_rank"
+     ]
+    },
+    {
+     "id": "x_pseudoinverse",
+     "name": "Pseudoinverse of a non-square matrix",
+     "requires": [
+      "x_svd",
+      "least_squares"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_positive_definite",
+   "name": "Positive definite matrices",
+   "children": [
+    {
+     "id": "x_quadratic_forms",
+     "name": "Quadratic forms and their matrices",
+     "requires": [
+      "special_matrices",
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "x_positive_definite_tests",
+     "name": "Positive definite matrices and their tests",
+     "requires": [
+      "x_quadratic_forms",
+      "determinants"
+     ]
+    },
+    {
+     "id": "x_positive_definite_minima",
+     "name": "Minima of functions and positive definite Hessians",
+     "requires": [
+      "x_positive_definite_tests",
+      "critical_points_hessian_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_complex_fourier",
+   "name": "Complex roots and circulant matrices",
+   "children": [
+    {
+     "id": "x_polynomial_division_complex_roots",
+     "name": "Polynomial division and complex roots",
+     "requires": [
+      "x_field_axioms"
+     ]
+    },
+    {
+     "id": "x_fourier_matrix_circulant",
+     "name": "Eigenvectors of circulant matrices and the Fourier matrix",
+     "requires": [
+      "x_polynomial_division_complex_roots",
+      "eigenvalues_eigenvectors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_conditioning_calculus",
+   "name": "Norms, conditioning and matrix calculus",
+   "children": [
+    {
+     "id": "x_matrix_norms",
+     "name": "Vector and matrix norms",
+     "requires": [
+      "x_svd",
+      "x_vector_basics"
+     ]
+    },
+    {
+     "id": "x_numerical_accuracy",
+     "name": "Numerical accuracy of matrix computations",
+     "requires": [
+      "x_matrix_norms",
+      "linear_systems"
+     ]
+    },
+    {
+     "id": "x_gradient_descent_condition",
+     "name": "Gradient descent and condition number",
+     "requires": [
+      "x_matrix_norms",
+      "x_positive_definite_minima"
+     ]
+    },
+    {
+     "id": "x_derivatives_matrix_functions",
+     "name": "Derivatives of matrix inverses, eigenvalues and singular values",
+     "requires": [
+      "matrix_inverse",
+      "x_svd",
+      "partial_derivatives"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_graphs_optimisation",
+   "name": "Graphs, optimisation and geometry",
+   "children": [
+    {
+     "id": "x_incidence_matrices",
+     "name": "Incidence matrices of graphs",
+     "requires": [
+      "matrix_operations",
+      "matrix_rank"
+     ]
+    },
+    {
+     "id": "x_spectral_graph_clustering",
+     "name": "Spectral graph clustering and graph cuts",
+     "requires": [
+      "x_incidence_matrices",
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "x_linear_programming",
+     "name": "Linear programming",
+     "requires": [
+      "linear_systems",
+      "x_vector_basics"
+     ]
+    },
+    {
+     "id": "x_randomized_matrix_multiplication",
+     "name": "Randomized matrix multiplication",
+     "requires": [
+      "matrix_operations"
+     ]
+    },
+    {
+     "id": "x_procrustes_distance",
+     "name": "Distance matrices and Procrustes alignment",
+     "requires": [
+      "x_svd",
+      "orthogonal_subspaces_projection"
+     ]
+    },
+    {
+     "id": "x_geometry_2d_linear_maps",
+     "name": "Geometry of 2D linear maps as elementary matrices",
+     "requires": [
+      "linear_map_definition",
+      "matrix_of_linear_map"
+     ]
+    }
+   ]
+  }
+ ]
+}

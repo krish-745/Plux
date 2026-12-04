@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_selectstarsql",
+  "name": "selectstarsql (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:selectstarsql"
+ },
+ "resources": [
+  {
+   "id": "r_aafa9a496c33",
+   "title": "Select Star SQL",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://selectstarsql.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

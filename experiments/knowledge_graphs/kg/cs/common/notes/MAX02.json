@@ -1,0 +1,1769 @@
+[
+ {
+  "id": "n_max02_341848_40f8f92c",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Random samples and normal transformations",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "sampling_distributions",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_bccf8628",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Chi-square distribution from normal samples",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "sampling_distributions",
+    "w": 0.6
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_698f785b",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Chi-square percentiles and sums of normals",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "sampling_distributions",
+    "w": 0.6
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_e5be0e65",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Chi-square percentile calculations and parameter space",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "sampling_distributions",
+    "w": 0.6
+   },
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_bfa0f7de",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Unbiased estimators and squared normal pdf",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.7
+   },
+   {
+    "skill": "cdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_a2a8df00",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Estimation problem statement and unbiasedness",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_ae3740c2",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Unbiased estimators of functions of p",
+  "pages": [
+   27,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_8946db6c",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Efficiency comparison and first MLE examples",
+  "pages": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.6
+   },
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_e436ce07",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "MLE definition and gamma-type parameters",
+  "pages": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_7a157694",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "MLE for Bernoulli and Poisson parameters",
+  "pages": [
+   43,
+   44,
+   45,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_c53917c9",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Interval estimation and CI for normal mean",
+  "pages": [
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_cd8ba361",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Pivotal quantity and CI for mean",
+  "pages": [
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_e7054d96",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Tyre CI and error margin sample size",
+  "pages": [
+   54,
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_71e6817f",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Sample size and CI for variance",
+  "pages": [
+   58,
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_be4da6fd",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "CI for variance with gram seed data",
+  "pages": [
+   61,
+   62,
+   63,
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_a03d4a14",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "CI for variance with mu known",
+  "pages": [
+   66,
+   67,
+   68
+  ],
+  "covers": [
+   {
+    "skill": "confidence_intervals",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_69e99800",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Statistical hypotheses, simple and composite",
+  "pages": [
+   69,
+   70,
+   71,
+   72
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_1f7d80fa",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Type I and II errors, power",
+  "pages": [
+   73,
+   74,
+   75,
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_a9d1f7c8",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Formulating tests and error probabilities",
+  "pages": [
+   78,
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.7
+   },
+   {
+    "skill": "test_normal_mean",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_25340ac6",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Error trade-offs for mean tests",
+  "pages": [
+   81,
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.8
+   },
+   {
+    "skill": "test_normal_mean",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_0b5ce5c7",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Comparing critical regions and error probabilities",
+  "pages": [
+   84,
+   85,
+   86,
+   87,
+   88
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.7
+   },
+   {
+    "skill": "test_normal_mean",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_8dd48ae9",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Upper-tail test and critical value",
+  "pages": [
+   89
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_e9645d3d",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Two-sided test of synthetic breaking strength",
+  "pages": [
+   90,
+   91
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_89c43287",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Cow diet test and left-tail example",
+  "pages": [
+   92,
+   93
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_7af5d5d6",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Test table for normal mean",
+  "pages": [
+   94
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_341848_7f87529b",
+  "course_id": "MAX02",
+  "from_source": "src_341848a1c1b7",
+  "title": "Repeated cow diet and synthetic line tests",
+  "pages": [
+   95,
+   96
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_48e420_9d067875",
+  "course_id": "MAX02",
+  "from_source": "src_48e420aaaeb1",
+  "title": "Repeated eigenvalue systems and nonhomogeneous forms",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "ode_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_7ef4bb_6bbee674",
+  "course_id": "MAX02",
+  "from_source": "src_7ef4bb5316bc",
+  "title": "Constant coefficient nth-order homogeneous equations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "homogeneous_constant_coeff",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_7ef4bb_dda55caf",
+  "course_id": "MAX02",
+  "from_source": "src_7ef4bb5316bc",
+  "title": "Reduction of order for second-order equations",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "euler_cauchy_reduction_of_order",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_7ef4bb_3b3bbfa5",
+  "course_id": "MAX02",
+  "from_source": "src_7ef4bb5316bc",
+  "title": "Guessing trial solutions for ODEs",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "homogeneous_constant_coeff",
+    "w": 0.5
+   },
+   {
+    "skill": "euler_cauchy_reduction_of_order",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_7ef4bb_3acde599",
+  "course_id": "MAX02",
+  "from_source": "src_7ef4bb5316bc",
+  "title": "Euler-Cauchy equations and characteristic roots",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "euler_cauchy_reduction_of_order",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_7ef4bb_976088fb",
+  "course_id": "MAX02",
+  "from_source": "src_7ef4bb5316bc",
+  "title": "Euler-Cauchy repeated and complex roots",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "euler_cauchy_reduction_of_order",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_03bfd3ae",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Random variables and distribution tables",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_de6d14c2",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "PMF and CDF of discrete variables",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   },
+   {
+    "skill": "cdf",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_f118855c",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Mean, variance and expected values",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_465830a0",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Discrete uniform distribution and voice lines",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.5
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_6ebcdca0",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Scaling moments and Bernoulli distribution",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.6
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_75b12aaa",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Binomial probability worked examples",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_7c4d1804",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Binomial parameters and geometric start",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_12d6f5b7",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Sample spaces, events and set operations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "probability_axioms",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_16848296",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Relative frequency and axiomatic definition of probability",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "probability_axioms",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_76435d91",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Addition rule for events and conditional probability",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.6
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_18c548a3",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Multiplication rule, total probability and Bayes theorem",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_8c1ae73b",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Independence of events, pairwise and mutual",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_d4f88133",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Worked examples: channel errors and defective vendors",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_3c363731",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Random variables and their range space",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_d589309f",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "CDF properties and types of random variables",
+  "pages": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 0.5
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_7d639e9c",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "CDF of continuous and discrete random variables",
+  "pages": [
+   22,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 0.5
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_8414641f",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Geometric example and mixed random variables",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   },
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_c7193a4a",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Expectation of continuous random variables and existence",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_6800f289",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Expectation rules, variance and skewness",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_7b1fe2ce",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Quantiles, quartiles and the median",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_30957d78",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Quantile examples and moment generating functions",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.4
+   },
+   {
+    "skill": "cdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_1796f09e",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "MGF examples for exponential and linear transforms",
+  "pages": [
+   40
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.4
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_1adc1af7",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Hypergeometric distribution: pmf, mean and variance",
+  "pages": [
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.4
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_5ec0dd8f",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Hypergeometric approximations by binomial and Poisson",
+  "pages": [
+   45,
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.3
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 0.3
+   },
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_2e3fbde4",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Negative binomial distribution and Beta distribution",
+  "pages": [
+   49,
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.4
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_72ed89e1",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Beta type II and gamma distribution",
+  "pages": [
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "beta_gamma",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_93bdd336",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Memoryless property and exponential distribution",
+  "pages": [
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.6
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_f58e96b3",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Weibull distribution and normal distribution basics",
+  "pages": [
+   58,
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_f8f489_05abff07",
+  "course_id": "MAX02",
+  "from_source": "src_f8f4894c5b31",
+  "title": "Normal central moments, kurtosis and MGF",
+  "pages": [
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.6
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_a24c5282",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Geometric distribution and its mean and variance",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_0a22b55d",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Negative binomial and start of Poisson",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.4
+   },
+   {
+    "skill": "poisson_distribution",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_6ae0694e",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Poisson mean, variance and examples",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "poisson_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_10236df0",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Continuous random variables: pdf, cdf, moments",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   },
+   {
+    "skill": "cdf",
+    "w": 0.3
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_0409cea6",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Continuous uniform distribution: mean, variance, cdf",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_326bed08",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Normal distribution basics and standard normal",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.7
+   },
+   {
+    "skill": "uniform_exponential",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_bbd59f69",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Normal distribution worked examples",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_169b12d5",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Exponential distribution and gamma function",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.5
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_5a4dff7b",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Lognormal distribution and worked example",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_a607c18e",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Lognormal variance and beta distribution",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "beta_gamma",
+    "w": 0.5
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_b913de_2e9665a1",
+  "course_id": "MAX02",
+  "from_source": "src_b913de6457bc",
+  "title": "Markov and Chebyshev inequalities",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "probability_inequalities",
+    "w": 0.7
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_cec4ca_2c7f434f",
+  "course_id": "MAX02",
+  "from_source": "src_cec4cafc7ecb",
+  "title": "Systems of ODEs with distinct real eigenvalues",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "ode_systems",
+    "w": 0.6
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_cec4ca_aa748c56",
+  "course_id": "MAX02",
+  "from_source": "src_cec4cafc7ecb",
+  "title": "Systems of ODEs with complex eigenvalues",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "ode_systems",
+    "w": 0.5
+   },
+   {
+    "skill": "eigenvalues_eigenvectors",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_max02_ea9bb3_aed6a399",
+  "course_id": "MAX02",
+  "from_source": "src_ea9bb34001f6",
+  "title": "Existence and uniqueness examples for IVPs",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "picard_iteration",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

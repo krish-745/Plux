@@ -2,13 +2,13 @@
 id: T143
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 plan: [B-3.6]
 replaces: [T055, T013]
 links: [T109, T164]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T143: One eval registry and one result bundle on the base
 
@@ -30,3 +30,7 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.15-eval-registry`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T055, T013 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** Built on `wbs/2.15-eval-registry` (one registry, a fail-closed bundle, 22 tests). Needs **both leads**: the register says 120 dev / 30 held-out, but 132 / 30 is built. Pick one before any T143 number counts.
+
+**Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.15-eval-registry` (22 tests). **Decision asked of both leads:** 120 or 132 dev items. tech-pm then merges it.

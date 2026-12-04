@@ -1,0 +1,202 @@
+{
+  "q_csx19_ese_fe54b6_8": {
+    "nudge": "Compare fragmentation and translation overhead at small and large page sizes.",
+    "step": "Small pages fit small allocations closely; large pages cover more memory per TLB entry. Consider how page-table entries and translation hardware must encode page size."
+  },
+  "q_csx19_ese_fe54b6_9_a": {
+    "nudge": "Split a logical address into a page number and an offset.",
+    "step": "There are 32 possible pages and 512 words per page. Find the bits needed to distinguish each, then add them."
+  },
+  "q_csx19_ese_fe54b6_9_b": {
+    "nudge": "Split the physical address into a frame number and an offset.",
+    "step": "Find the bits needed for 32 frames and for 512 word positions within a frame. Add those two counts."
+  },
+  "q_csx19_mse2013_61c680_1": {
+    "nudge": "The operating system must preserve the outgoing execution state.",
+    "step": "Save registers and the program counter in the process control block, select the next process, then consider which state must be restored."
+  },
+  "q_csx19_mse2013_61c680_2_a": {
+    "nudge": "Consider whether input and output overlap with computation in the stated scenario.",
+    "step": "State whether the main thread counts and when I/O happens. Determine whether separate threads are needed for sequential input and output."
+  },
+  "q_csx19_mse2013_61c680_2_b": {
+    "nudge": "CPU-bound threads benefit from parallel cores, subject to the scenario's constraints.",
+    "step": "Count the available cores in the stem and state assumptions about other work. Compare creating one worker per core with adding extra competing workers."
+  },
+  "q_csx19_mse2013_61c680_3_a": {
+    "nudge": "Build each schedule using its selection rule and the given arrivals.",
+    "step": "Start FCFS with the earliest arriving process. For the other charts choose by burst, priority or quantum, updating the ready queue at every decision."
+  },
+  "q_csx19_mse2013_61c680_3_b": {
+    "nudge": "Waiting time is turnaround time minus CPU burst time.",
+    "step": "From each Gantt chart read the completion time of a process. Subtract its arrival time to find turnaround, then subtract its burst."
+  },
+  "q_csx19_mse2013_61c680_4_a": {
+    "nudge": "Compare the rate at which running and waiting priorities change.",
+    "step": "A running process gains priority faster under the stated inequality. Consider whether a waiting process can overtake it and how arrival affects scheduling."
+  },
+  "q_csx19_mse2013_61c680_4_b": {
+    "nudge": "Both rates are negative, but one decreases more quickly.",
+    "step": "Compare how running and waiting priorities evolve over equal intervals. Determine when a waiting process overtakes the current one, including new arrivals."
+  },
+  "q_csx19_mse2013_61c680_5": {
+    "nudge": "Adapt the bounded-waiting lock by replacing the atomic acquisition operation with swap.",
+    "step": "Maintain a waiting flag per process and a shared lock. Atomically swap a local key with the lock while waiting, then pass ownership in cyclic order on exit."
+  },
+  "q_csx19_mse2013_61c680_6": {
+    "nudge": "Use one binary semaphore to protect the count and another to block when no resource is available.",
+    "step": "Keep a shared integer count under mutual exclusion. Design wait and signal operations so a blocked caller is awakened when a unit becomes available."
+  },
+  "q_csx19_mse2013_61c680_8": {
+    "nudge": "Separate reader and writer access and protect shared bookkeeping atomically.",
+    "step": "Track the number of active readers and whether a writer owns the lock. Use the supplied swap operation to guard updates and check the intended safety properties."
+  },
+  "q_csx19_mse_6e1e59_1_a": {
+    "nudge": "Distinguish a running program from the passive executable.",
+    "step": "Include the execution state and resources associated with an instance of a program in the definition."
+  },
+  "q_csx19_mse_6e1e59_1_b": {
+    "nudge": "A context switch requires the OS to restore execution later.",
+    "step": "List the saved processor state, scheduling information and memory-management information, then consider accounting and I/O state."
+  },
+  "q_csx19_mse_6e1e59_1_c": {
+    "nudge": "Include both active and suspended forms of waiting and ready states.",
+    "step": "Begin with New, Ready, Running and Terminated. Add blocking, completion and suspend/resume transitions, checking every waiting state."
+  },
+  "q_csx19_mse_6e1e59_2_a": {
+    "nudge": "A process may contain several independently scheduled execution paths.",
+    "step": "Describe what each thread owns, such as registers and stack, and what it shares with other threads in the process."
+  },
+  "q_csx19_mse_6e1e59_2_b": {
+    "nudge": "Think about what must be preserved when execution moves to another task.",
+    "step": "The kernel saves the current CPU state and restores another task's state. Explain why this is overhead rather than application work."
+  },
+  "q_csx19_mse_6e1e59_2_c": {
+    "nudge": "Compare mappings from user threads to kernel threads.",
+    "step": "Sketch many-to-one, one-to-one and many-to-many mappings. For each consider blocking, parallelism and management overhead."
+  },
+  "q_csx19_mse_6e1e59_3_a": {
+    "nudge": "Scheduling is evaluated using both system-wide and per-process measures.",
+    "step": "Consider CPU utilisation and throughput, then waiting, turnaround and response time. State the desired direction for each."
+  },
+  "q_csx19_mse_6e1e59_3_b": {
+    "nudge": "Use arrivals and the selection rule to build a timeline first.",
+    "step": "At each scheduling decision list arrived processes and choose according to the relevant algorithm. Derive completion and waiting times from the resulting chart."
+  },
+  "q_csx19_mse_6e1e59_4": {
+    "nudge": "Use semaphores to coordinate available customers, the barber and shared waiting seats.",
+    "step": "Protect the waiting count with a mutex. A customer checks for a free chair before signalling; the barber waits when no customers are available."
+  },
+  "q_csx19_mse_6e1e59_5_a": {
+    "nudge": "A deadlock requires a cycle of waiting for held resources.",
+    "step": "Trace an interleaving where different processes acquire different mutexes first. Draw the resulting wait-for edges and check for a cycle."
+  },
+  "q_csx19_mse_6e1e59_5_b": {
+    "nudge": "Compare the order in which the two processes acquire the locks.",
+    "step": "If both acquire mutex1 before mutex2, examine whether they can each hold a lock the other needs. Use that to test for circular wait."
+  },
+  "q_csx19_mse_6e1e59_6": {
+    "nudge": "Calculate remaining need and use the safety algorithm.",
+    "step": "Subtract allocation from maximum for each process. Starting from available resources, find a process whose need is satisfied, then add its allocation back and repeat."
+  },
+  "q_csx20_ese2013_19d33e_1_a_i": {
+    "nudge": "The prefix length determines how many address bits remain for hosts.",
+    "step": "Subtract 20 from 32 to find host bits. Count the addresses and exclude the conventional network and broadcast addresses."
+  },
+  "q_csx20_ese2013_19d33e_1_a_ii": {
+    "nudge": "Use longest-prefix matching for the destination.",
+    "step": "Apply each prefix mask to the destination and compare the network portion. Select the matching entry with the most prefix bits."
+  },
+  "q_csx20_ese2013_19d33e_1_a_iii": {
+    "nudge": "Check whether the prefixes are contiguous and share a shorter common prefix.",
+    "step": "Each /21 spans eight values of the third octet. Write the four covered ranges, combine them and check alignment for a single power-of-two block."
+  },
+  "q_csx20_ese2013_19d33e_1_a_iv": {
+    "nudge": "A path vector carries more route information than just a distance.",
+    "step": "Consider what happens when an advertised path already contains the receiving autonomous system. Compare that with a distance-only advertisement."
+  },
+  "q_csx20_ese2013_19d33e_1_b": {
+    "nudge": "Repeatedly relax each node's estimate using its neighbours.",
+    "step": "Set the destination cost to zero. For each other node take the minimum of link cost plus the neighbour's previous estimate, then repeat until stable."
+  },
+  "q_csx20_ese2013_19d33e_1_c": {
+    "nudge": "Dijkstra selects the smallest unsettled tentative distance at each step.",
+    "step": "Initialize C at zero and its neighbours with their direct costs. Choose the smallest tentative entry, relax its outgoing links and continue, handling ties."
+  },
+  "q_csx20_ese2013_19d33e_2_a": {
+    "nudge": "Separate inter-domain routing from routing within an autonomous system.",
+    "step": "For each protocol identify its scope, algorithm, peers that exchange updates and support for hierarchy. Fill one row at a time."
+  },
+  "q_csx20_ese2013_19d33e_2_b": {
+    "nudge": "Invalidating a route and removing all knowledge of it are separate steps.",
+    "step": "On expiry the metric becomes unreachable. Consider why keeping that information temporarily helps advertise the failure to neighbours."
+  },
+  "q_csx20_ese2013_19d33e_3_a": {
+    "nudge": "Reliability requires the sender to know whether an update arrived.",
+    "step": "Compare an unacknowledged flood with acknowledgements and retransmission on lossy links. Consider both delivery and overhead."
+  },
+  "q_csx20_ese2013_19d33e_3_b": {
+    "nudge": "Apply BGP export policy as well as path reachability.",
+    "step": "Start at the origin and label each learned route as customer, peer or provider. At each AS check whether policy allows advertising that route onward."
+  },
+  "q_csx20_ese2013_19d33e_3_c": {
+    "nudge": "Each simultaneous connection needs a unique external translation tuple.",
+    "step": "Record inside address and port and the remote endpoint for the first connection. Allocate an external port, then repeat for the second connection."
+  },
+  "q_csx20_ese2013_19d33e_3_d": {
+    "nudge": "Distinguish address availability from other possible uses of translation.",
+    "step": "IPv6 provides a much larger address space. Consider whether address conservation requires NAT and whether deployment policies can still use it."
+  },
+  "q_csx20_ese2013_19d33e_3_e": {
+    "nudge": "ARP can reuse learned mappings and reduce unnecessary exchanges.",
+    "step": "Consider retaining recent IP-to-MAC answers in a cache. Identify another optimisation involving information learned from requests or announcements."
+  },
+  "q_csx20_ese2013_19d33e_4_a": {
+    "nudge": "Compare each service model's bandwidth and loss guarantees.",
+    "step": "Start with a constant-rate service and its reserved capacity. Then evaluate variable-rate and best-effort services against the table headings."
+  },
+  "q_csx20_ese2013_19d33e_4_b": {
+    "nudge": "Track tokens and packet arrivals in chronological order.",
+    "step": "Start with a full bucket. Between events add tokens at the given rate up to capacity; at each packet consume a token or defer it if unavailable."
+  },
+  "q_csx20_ese2013_19d33e_4_c": {
+    "nudge": "Track the bucket level after each back-to-back arrival.",
+    "step": "Each arrival adds I, while the bucket drains during the interval T before the next arrival. Write the level after the nth arrival and impose the capacity limit."
+  },
+  "q_csx20_ese2013_19d33e_5_a": {
+    "nudge": "One measure describes a packet's travel time; the other describes variation between packets.",
+    "step": "Decompose a packet's delay into processing, queueing, transmission and propagation. Compare delays of successive packets to describe jitter."
+  },
+  "q_csx20_ese2013_19d33e_5_b": {
+    "nudge": "IntServ needs signalling to request resources along a route.",
+    "step": "Follow a sender's traffic description toward the receiver and the reservation request back through routers. Identify the signalling protocol's role."
+  },
+  "q_csx20_ese2013_19d33e_5_c": {
+    "nudge": "Consider the cost of maintaining a reservation for every flow.",
+    "step": "Each router stores and processes per-flow state. Discuss scaling with flow count and the complexity of changes along a path."
+  },
+  "q_csx20_ese2013_19d33e_5_d": {
+    "nudge": "At the edge, classify, measure and condition traffic before it enters the core.",
+    "step": "Sketch a classifier followed by a meter and marker. Add shaping or dropping for traffic that exceeds its profile."
+  },
+  "q_csx20_ese2013_19d33e_5_e": {
+    "nudge": "Ordered label distribution starts at the egress and works upstream.",
+    "step": "Identify the egress router for each destination prefix. Bind a local label there, advertise it to the upstream neighbour and follow the path back to R4."
+  },
+  "q_csx20_ese2013_19d33e_6_a": {
+    "nudge": "Relate sequence-space size to the sender and receiver windows.",
+    "step": "Five bits provide a power-of-two sequence space. Apply the separate Go-Back-N and Selective Repeat window constraints to the requested blanks."
+  },
+  "q_csx20_ese2013_19d33e_6_b": {
+    "nudge": "Use stop-and-wait utilisation as transmission time divided by cycle time.",
+    "step": "Set frame time to frame bits divided by 4000 bits per second. Substitute that and the round-trip propagation delay into the efficiency inequality, then solve."
+  },
+  "q_csx20_ese2013_19d33e_7_a": {
+    "nudge": "Calculate frame transmission time, propagation ratio and probability of a successful frame.",
+    "step": "Convert the frame size to bits and divide by the link rate. Use the bit error rate to find frame error probability, then substitute in the specified efficiency formula."
+  },
+  "q_csx20_ese2013_19d33e_7_b": {
+    "nudge": "Recall the roles of addressing and sequence numbers in HDLC.",
+    "step": "The address identifies a station on a shared link. For the sequence limit, count the distinct values representable by the relevant control-field bits."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Track B Reference Metadata",
+  "type": "object",
+  "required": ["url", "source", "licence", "licence_class", "attribution", "relation"],
+  "additionalProperties": true,
+  "properties": {
+    "url": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "exam": { "type": ["string", "null"] },
+    "year": { "type": ["integer", "string", "null"] },
+    "qno": { "type": ["string", "integer", "null"] },
+    "licence": { "type": "string", "minLength": 1 },
+    "licence_class": {
+      "type": "string",
+      "enum": ["open", "rewrite_of_public", "inspired_by"]
+    },
+    "attribution": { "type": "string", "minLength": 1 },
+    "relation": {
+      "type": "string",
+      "enum": ["verbatim", "isomorphic_rewrite", "inspired_by"]
+    },
+    "source_difficulty": { "type": ["string", "null"] },
+    "official_key": { "type": ["string", "number", "array", "null"] }
+  }
+}

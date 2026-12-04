@@ -1,0 +1,174 @@
+{
+ "_review": {
+  "status": "proposed",
+  "tagged_by": "claude-opus",
+  "about": "Skills that teach the same thing under different ids (several courses define their own copy). Key: the canonical skill, the one with the most material; value: its duplicates. Loaded as same_as edges, duplicate -> canonical, so material on one counts for all (kg/SCHEMA.md)."
+ },
+ "knn": [
+  "dav_knn",
+  "ds_knn",
+  "knn_classifier"
+ ],
+ "kmeans_intro": [
+  "dav_kmeans",
+  "ds_kmeans"
+ ],
+ "ds_decision_trees": [
+  "dav_decision_trees",
+  "decision_tree_intro"
+ ],
+ "dbscan": [
+  "dav_dbscan",
+  "ds_dbscan"
+ ],
+ "pca": [
+  "ds_pca",
+  "dimensionality_reduction_intro"
+ ],
+ "naive_bayes_ai": [
+  "dav_naive_bayes",
+  "ds_naive_bayes"
+ ],
+ "lda_fisher": [
+  "dav_lda"
+ ],
+ "gmm_em": [
+  "ds_gmm"
+ ],
+ "feature_selection_methods": [
+  "feature_selection"
+ ],
+ "da_simple_multiple_regression": [
+  "linear_regression_intro",
+  "dav_simple_regression",
+  "dav_multiple_regression",
+  "ds_linear_regression"
+ ],
+ "da_logistic_classification": [
+  "logistic_regression_intro",
+  "dav_logistic_regression"
+ ],
+ "nlp_named_entity_recognition": [
+  "named_entity_recognition"
+ ],
+ "da_sentiment_analysis": [
+  "sentiment_analysis"
+ ],
+ "x_collaborative_filtering": [
+  "recommender_systems"
+ ],
+ "nlp_text_processing": [
+  "text_tokenization"
+ ],
+ "x_web_xss_csrf": [
+  "web_vulnerabilities"
+ ],
+ "x_composition_over_inheritance": [
+  "x_composition_vs_inheritance"
+ ],
+ "x_joint_distributions": [
+  "x_joint_discrete_distributions"
+ ],
+ "x_deadlock": [
+  "deadlock_prevention"
+ ],
+ "client_server_p2p": [
+  "web_architecture"
+ ],
+ "acf_pacf": [
+  "da_acf_pacf"
+ ],
+ "da_ts_components": [
+  "ts_components_stationarity"
+ ],
+ "demand_paging": [
+  "x_page_faults"
+ ],
+ "knapsack_01": [
+  "x_knapsack_01"
+ ],
+ "x_a11y_principles": [
+  "x_accessibility_basics"
+ ],
+ "x_control_flow_graphs": [
+  "basic_blocks_cfg"
+ ],
+ "population_vs_sample": [
+  "ds_population_sample"
+ ],
+ "least_squares_normal_equation": [
+  "least_squares"
+ ],
+ "set_operations": [
+  "x_set_operations"
+ ],
+ "x_segment_intersection": [
+  "x_cross_products_segments"
+ ],
+ "x_writing_design_reports": [
+  "x_writing_final_design_report"
+ ],
+ "bft_consensus": [
+  "byzantine_fault_tolerance"
+ ],
+ "x_information_entropy": [
+  "entropy_information"
+ ],
+ "tdd": [
+  "x_tdd_cycle"
+ ],
+ "x_keyboard_accessibility": [
+  "x_a11y_keyboard_focus"
+ ],
+ "x_hyperparameter_search": [
+  "x_grid_search_tuning"
+ ],
+ "assignment_problem": [
+  "hungarian_algorithm"
+ ],
+ "bfs": [
+  "bfs_search_ai"
+ ],
+ "jpeg": [
+  "cda_lossy_jpeg"
+ ],
+ "da_etl": [
+  "etl_pipeline"
+ ],
+ "da_text_mining": [
+  "text_mining_intro"
+ ],
+ "dm_tasks_overview": [
+  "data_mining_overview"
+ ],
+ "digital_image_representation": [
+  "image_representation"
+ ],
+ "kernel_density_estimation": [
+  "nonparametric_density_estimation"
+ ],
+ "primal_dual": [
+  "weak_strong_duality"
+ ],
+ "structured_prediction": [
+  "maxent_crf_tagging"
+ ],
+ "modular_design": [
+  "modularity"
+ ],
+ "nlp_text_classification": [
+  "text_classification_methods"
+ ],
+ "regularization_l1_l2": [
+  "weight_penalties"
+ ],
+ "tfidf_vectors": [
+  "tf_idf"
+ ],
+ "central_tendency_variability": [
+  "descriptive_statistics"
+ ],
+ "data_cleaning_pandas": [
+  "dav_missing_values"
+ ]
+}

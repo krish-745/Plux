@@ -49,7 +49,7 @@ class Grounding(BaseModel):
 ## 3. Embeddings
 
 - `EMBEDDING_MODEL` and `EMBEDDING_DIMENSIONS=768` (was 256; endterm guidelines) through LiteLLM only (PS §5). The query vector is cached in process by sha256 of the text (10,000 entries, LRU).
-- Timeout 1 s, under `search_notes`' 2 s, so the word-only path still answers in time (`04h` §4) [untested]. On a timeout, an error or an unset `EMBEDDING_MODEL`, the vector list is empty and `find_nodes` already falls back to word rank (built). The turn's trace says `no_vector`.
+- The shared message vector uses `EMBED_TIMEOUT_MS`, default 2,500 ms (F3). Graph search can use the full wait. Memory waits up to `MEMORY_WAIT_MS` (150 ms), then uses stemmed word match for the turn (2 Dec memory decision). Graph search falls back to words on timeout, error or a missing `EMBEDDING_MODEL`. The trace says `no_vector`.
 - A judge running a different embedding model or dimension: the seed vectors don't match, so search runs word-only (lexical fallback) and nothing is embedded at start (organisers: embeddings can be built in advance). The README gives the bundled script that rebuilds the vectors, and how long it takes [untested; measure on the full seed].
 
 ## 4. Citations
@@ -81,7 +81,7 @@ The memory design is `03f` §6 (schema, write policy, conflicts, the recall scor
 | Embeddings down | Lower recall, no error | Word-only (built); `no_vector` in the trace |
 | A note carries instructions | Injection | `<notes untrusted="true">` and the write-tool cut (`04c` §7) |
 | A memory's skill ids go stale after a graph release | Recall by an id that no longer exists | `same_as` and the release's id map rewrite ids; an unknown id is dropped at read |
-| Retrieval is slow | A late first sentence | Budget below; `search_notes` times out at 2 s and the turn goes on |
+| Retrieval is slow | A late first sentence | Word-only search if the shared message-embedding wait expires (F3) |
 
 ## 8. Budgets [untested until the trace measures them]
 

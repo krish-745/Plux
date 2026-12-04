@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from experiments.prototype_1 import orchestrator, triggers
+from experiments.prototype_1_3 import orchestrator, triggers
 
 from prototype.api import reasons
 

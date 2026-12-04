@@ -2,13 +2,13 @@
 id: T140
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 plan: [B-2e.1]
 replaces: [T059, T058]
 links: [T130, T131, T132, T121]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T140: The Adobe eight-case suite on the base
 
@@ -29,3 +29,7 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.14-adobe8`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T059, T058 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** On `wbs/2.14-adobe8` after an independent Claude review: same result twice, 0 setup errors. Case 7 PASS. Cases 1, 2 and 3 are BLOCKED (live probes, not constants). Cases 4, 5, 6 and 8 FAIL. The harness forced the rejected d019 preset; it now uses the live preset (Merge-3). Needs: **tech lead**: three SQLite PRAGMA sites still run on Postgres under d019 (`engine.py:296,307`, `engine2/shadow.py:59`, `modeldoor/store.py:105,109`), and the score tests carry d019-only asserts (cases 5 and 6). **Levers owner**: the credits lever returns 503 unconditionally (`levers_router.py:186`), and there is no CGPA lever (cases 2 and 3). **Product lead**: S014 has no registered courses (case 8), the case 1 workload fixture, and the T130 offering fixture (case 4). **T121 owner**: credit, elective-slot and CGPA rows. **Tech-3**: pytest in the image or a test target, so the run needs no host mount.
+
+**Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.14-adobe8`: case 7 passes. Cases 1–3 need live probes and 4, 5, 6 and 8 fail. **Review asked of the product lead**, who runs the Codex lanes here: assign lanes for the failing cases.

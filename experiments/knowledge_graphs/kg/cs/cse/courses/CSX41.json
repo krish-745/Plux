@@ -1,0 +1,46 @@
+{
+  "course_id": "CSX41",
+  "course_name": "Bioinformatics",
+  "course_type": "DE",
+  "semester": 7,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "bio_databases", "name": "Biological databases", "source": "syllabus", "children": [
+      {"id": "molecular_biology_basics", "name": "DNA, RNA, proteins and the central dogma"},
+      {"id": "sequence_databases", "name": "Genome and sequence databases", "source": "syllabus", "requires": ["molecular_biology_basics"]},
+      {"id": "structure_databases", "name": "Structure databases: PDB, SCOP and CSD", "source": "syllabus", "requires": ["molecular_biology_basics"]}
+    ]},
+    {"id": "protein_structure", "name": "Protein structure", "source": "syllabus", "children": [
+      {"id": "protein_structure_levels", "name": "Primary, secondary, tertiary and quaternary structure", "source": "syllabus", "requires": ["molecular_biology_basics"]},
+      {"id": "structure_determination", "name": "Biophysical structure determination: X-ray, NMR, cryo-EM", "source": "syllabus", "requires": ["protein_structure_levels"]},
+      {"id": "structure_visualization_modelling", "name": "Structure visualisation and homology modelling", "source": "syllabus", "requires": ["protein_structure_levels", "structure_databases"]}
+    ]},
+    {"id": "sequence_analysis", "name": "Sequence alignment and mining", "source": "syllabus", "children": [
+      {"id": "scoring_matrices", "name": "Scoring matrices: PAM and BLOSUM, gap penalties", "requires": ["molecular_biology_basics"]},
+      {"id": "pairwise_alignment", "name": "Pairwise alignment", "source": "syllabus", "children": [
+        {"id": "needleman_wunsch", "name": "Global alignment: Needleman-Wunsch", "requires": ["scoring_matrices", "memoization_vs_tabulation"]},
+        {"id": "smith_waterman", "name": "Local alignment: Smith-Waterman", "requires": ["needleman_wunsch"]},
+        {"id": "blast_heuristics", "name": "Heuristic search with BLAST", "requires": ["smith_waterman", "hash_functions"]}
+      ]},
+      {"id": "multiple_sequence_alignment", "name": "Multiple sequence alignment", "source": "syllabus", "requires": ["needleman_wunsch"]},
+      {"id": "sequence_motifs", "name": "Sequence and structure motif mining", "source": "syllabus", "requires": ["multiple_sequence_alignment"]}
+    ]},
+    {"id": "phylogenetics_genomics", "name": "Phylogenetics, genome context and transcriptomics", "source": "syllabus", "children": [
+      {"id": "phylogenetic_trees", "name": "Phylogenetic trees: UPGMA and neighbour-joining", "source": "syllabus", "requires": ["multiple_sequence_alignment", "hierarchical_clustering"]},
+      {"id": "genome_context_methods", "name": "Genome context methods for function prediction", "source": "syllabus", "requires": ["sequence_databases"]},
+      {"id": "rna_seq_analysis", "name": "RNA-seq and gene expression analysis", "source": "syllabus", "requires": ["sequence_databases", "hypothesis_testing"]}
+    ]},
+    {"id": "mass_spectrometry", "name": "Mass spectrometry for proteomics and metabolomics", "source": "syllabus", "children": [
+      {"id": "ms_basics", "name": "Mass spectrometry basics and peptide identification", "source": "syllabus", "requires": ["protein_structure_levels"]}
+    ]},
+    {"id": "structural_simulation", "name": "Docking, dynamics and big biological data", "source": "syllabus", "children": [
+      {"id": "protein_docking", "name": "Protein-protein and protein-ligand docking", "source": "syllabus", "requires": ["structure_visualization_modelling"]},
+      {"id": "molecular_dynamics", "name": "Molecular dynamics simulation", "source": "syllabus", "requires": ["structure_visualization_modelling", "separable_linear_first_order"]},
+      {"id": "bio_big_data_algorithms", "name": "Algorithms for big biological data: indexing, ML pipelines", "source": "syllabus", "requires": ["blast_heuristics", "ml_definition_tasks"]}
+    ]},
+    {"id": "bio_applications", "name": "Applications of bioinformatics", "source": "syllabus", "children": [
+      {"id": "bio_case_studies", "name": "Applications in drug discovery, medicine and agriculture", "source": "syllabus", "requires": ["protein_docking", "rna_seq_analysis"]}
+    ]}
+  ]
+}

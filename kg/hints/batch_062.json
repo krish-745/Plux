@@ -1,0 +1,202 @@
+{
+  "n_csx03_e4233f_ea50dc68_d1": {
+    "nudge": "Compare insertion at the head with traversal to the tail.",
+    "step": "Count the pointer updates needed at the beginning. For the end, consider whether the tail can be reached directly."
+  },
+  "n_csx03_e4233f_ee661386_d1": {
+    "nudge": "The new head is the old first node successor.",
+    "step": "Follow the next pointer from the node at address 0x80 and update Head to that address."
+  },
+  "n_csx03_e4233f_eec5448d_d1": {
+    "nudge": "Draw the desired links in both directions.",
+    "step": "After insertion the order is temp, N, G. Update the two links of N and the neighbouring links that point toward it."
+  },
+  "n_eex02_0ca260_09411a4b_d1": {
+    "nudge": "Compare the inductive and capacitive reactances.",
+    "step": "The net series reactance is $X_L-X_C$. Its sign determines the impedance phase and whether current leads or lags."
+  },
+  "n_eex02_0ca260_10667c8c_d1": {
+    "nudge": "Find the lamp current at its rated operating point.",
+    "step": "Use $I=P/V_{lamp}$. The lamp and capacitor voltages are perpendicular phasors, so use their squared magnitudes to find the capacitor voltage."
+  },
+  "n_eex02_0ca260_2367a4fe_d1": {
+    "nudge": "Use the phase angle of the RL impedance.",
+    "step": "For $Z=R+jX_L$, calculate $\\phi=\\tan^{-1}(X_L/R)$ and interpret the sign."
+  },
+  "n_eex02_0ca260_2e5fb086_d1": {
+    "nudge": "Calculate inductive reactance and impedance magnitude.",
+    "step": "Use $X_L=2\\pi fL$ and $|Z|=\\sqrt{R^2+X_L^2}$, then divide the rms voltage by $|Z|$."
+  },
+  "n_eex02_0ca260_4ae748a3_d1": {
+    "nudge": "Find both reactances before calculating impedance.",
+    "step": "Use $X_L=2\\pi fL$ and $X_C=1/(2\\pi fC)$. The net reactance is their difference."
+  },
+  "n_eex02_0ca260_6ad14048_d1": {
+    "nudge": "Use the inductor voltage-current relation.",
+    "step": "Differentiate a sinusoidal current in $v=L\\,di/dt$ and compare its phase with the current."
+  },
+  "n_eex02_0ca260_920d5090_d1": {
+    "nudge": "Capacitive reactance depends on frequency.",
+    "step": "Use $X_C=1/(2\\pi fC)$ and $I=V/X_C$ with fixed voltage and capacitance."
+  },
+  "n_eex02_0ca260_a212b76f_d1": {
+    "nudge": "Add the resistor and coil voltages as phasors.",
+    "step": "Calculate $V_R=IR$ and $V_{coil}=I|Z|$. The angle between them is the coil impedance angle."
+  },
+  "n_eex02_0ca260_a4f15cf2_d1": {
+    "nudge": "Find the coil impedance magnitude.",
+    "step": "Calculate $X_L=2\\pi fL$ and $|Z|=\\sqrt{R^2+X_L^2}$; use rms Ohm law."
+  },
+  "n_eex02_0ca260_d7bbf77c_d1": {
+    "nudge": "Inductor and capacitor voltage phasors oppose each other.",
+    "step": "Calculate the net reactive voltage $V_L-V_C$, then combine it at right angles with $V_R$."
+  },
+  "n_eex02_0ca260_d9b886ce_d1": {
+    "nudge": "Resistor and capacitor voltage phasors are perpendicular.",
+    "step": "Use $V=\\sqrt{V_R^2+V_C^2}$ for their rms magnitudes."
+  },
+  "n_eex02_0ca260_ea1be97d_d1": {
+    "nudge": "Use the impedance angle of an RC series circuit.",
+    "step": "Write $Z=R-jX_C$ and compute the angle from the ratio $X_C/R$; determine whether current leads voltage."
+  },
+  "n_eex02_0ca260_f51c96f9_d1": {
+    "nudge": "First find capacitive reactance from rms voltage and current.",
+    "step": "Use $X_C=V/I$ and solve $X_C=1/(2\\pi fC)$ for $f$."
+  },
+  "n_eex02_1b13df_2d245c12_d1": {
+    "nudge": "Use the open-loop gain relation.",
+    "step": "For the ideal linear relation $V_o=AV_d$, divide the limiting output magnitude by the specified gain."
+  },
+  "n_eex02_1b13df_381f3ee4_d1": {
+    "nudge": "Use ideal negative-feedback node conditions.",
+    "step": "The inverting node is at virtual ground. Apply KCL to obtain the ratio between output and input voltages."
+  },
+  "n_eex02_1b13df_38a89f1b_d1": {
+    "nudge": "Consider both chip area and low-frequency response.",
+    "step": "Coupling capacitors occupy area and block DC. Compare those properties with the desired op-amp response."
+  },
+  "n_eex02_1b13df_3eec8cc4_d1": {
+    "nudge": "Apply KCL at the virtual-ground input.",
+    "step": "The resistor current is $v_{in}/R$ and flows through the feedback capacitor. Use $i_C=C\\,dv_C/dt$ to relate input and output."
+  },
+  "n_eex02_1b13df_4c7fb1b8_d1": {
+    "nudge": "Rearrange the open-loop gain equation.",
+    "step": "For finite output, $V_d=V_o/A$. Consider the limit as the ideal gain grows without bound."
+  },
+  "n_eex02_1b13df_8ba2247c_d1": {
+    "nudge": "Sum the input currents at the virtual-ground node.",
+    "step": "Use $V_o=-R_f\\sum_i(V_i/R_i)$ and substitute the equal resistor values."
+  },
+  "n_eex02_1b13df_bb05b57a_d1": {
+    "nudge": "Direct coupling passes DC offsets between stages.",
+    "step": "Consider how a level-shifting stage adjusts the bias voltage before the output stage."
+  },
+  "n_eex02_1b13df_f00e6fe3_d1": {
+    "nudge": "Use the stated high-frequency gain model.",
+    "step": "Set the magnitude gain equal to one in the given roll-off relation and solve for the transition frequency."
+  },
+  "n_eex02_232e8e_3dd9b14f_d1": {
+    "nudge": "Consider the advantages of the available three-phase winding arrangements.",
+    "step": "Consider access to a neutral point and the phase-to-line voltage relationship for generator windings."
+  },
+  "n_eex02_232e8e_811bc176_d1": {
+    "nudge": "Consider the common point of the star windings.",
+    "step": "The common point can be brought out as a neutral. Consider how connecting it to earth helps the power system."
+  },
+  "n_eex02_232e8e_89adb41e_d1": {
+    "nudge": "Compare phase voltage with line voltage.",
+    "step": "For a star connection each winding sees line voltage divided by $\\sqrt3$. Consider the insulation requirement at a given line voltage."
+  },
+  "n_eex02_232e8e_c1a38a4e_d1": {
+    "nudge": "Use the balanced delta-to-star relation.",
+    "step": "For equal delta arms, each equivalent star arm is the product of two arms divided by the sum of all three."
+  },
+  "n_eex02_232e8e_f7a52340_d1": {
+    "nudge": "Compare winding voltage during star and delta operation.",
+    "step": "At the same line voltage, a star-connected winding sees a smaller phase voltage. Consider the effect on starting current."
+  },
+  "n_eex02_72c102_043125df_d1": {
+    "nudge": "Quality factor relates resonance to bandwidth.",
+    "step": "Use $Q=\\omega_0/\\Delta\\omega$ and solve for angular bandwidth."
+  },
+  "n_eex02_72c102_05459883_d1": {
+    "nudge": "The impedance phase is determined by its real and imaginary parts.",
+    "step": "For $Z=R-jR$, compute $\\arg Z=\\tan^{-1}(-R/R)$ and relate voltage phase to current phase."
+  },
+  "n_eex02_72c102_056da133_d1": {
+    "nudge": "Resonance occurs when total susceptance is zero.",
+    "step": "Write the admittance of $R_s+j\\omega L$ plus $j\\omega C$, rationalise the branch denominator, and set the imaginary part to zero."
+  },
+  "n_eex02_72c102_088dffbe_d1": {
+    "nudge": "Find the resonant frequency, then use the series quality factor.",
+    "step": "Compute $\\omega_0=1/\\sqrt{LC}$ and $Q=\\omega_0L/R$ with capacitance in farads."
+  },
+  "n_eex02_72c102_0ca90a76_d1": {
+    "nudge": "Only the resistor dissipates average power in the ideal parallel tank.",
+    "step": "Convert the source peak voltage to rms and use $P=V_{rms}^2/R$."
+  },
+  "n_eex02_72c102_12fc172c_d1": {
+    "nudge": "Use the impedance phase formula.",
+    "step": "The net reactance is $X_L-X_C$. Calculate $|\\phi|=|\\tan^{-1}((X_L-X_C)/R)|$."
+  },
+  "n_eex02_72c102_27d076d2_d1": {
+    "nudge": "The reactive terms cancel at series resonance.",
+    "step": "Set $Z=R$ at resonance and use rms Ohm law to find current."
+  },
+  "n_eex02_72c102_3c5f1f88_d1": {
+    "nudge": "Compare $\\omega L$ with $1/(\\omega C)$ above resonance.",
+    "step": "The sign of $X_L-X_C$ identifies whether the impedance is inductive or capacitive, and thus the phase relation."
+  },
+  "n_eex02_72c102_3dc8b61a_d1": {
+    "nudge": "Look at the input current at resonance.",
+    "step": "The ideal inductor and capacitor susceptances cancel. Consider the resulting input impedance relative to nearby frequencies."
+  },
+  "n_eex02_72c102_500b55a6_d1": {
+    "nudge": "Use the ideal parallel-resonance relation.",
+    "step": "Calculate $\\omega_0=1/\\sqrt{LC}$ after converting both component values to SI units, then convert to krad/s."
+  },
+  "n_eex02_72c102_5164cd4a_d1": {
+    "nudge": "Separate the real and imaginary parts of admittance.",
+    "step": "Multiply the fractional term by the conjugate of its denominator, then set total susceptance to zero."
+  },
+  "n_eex02_72c102_582cff49_d1": {
+    "nudge": "Quality factor links resonance and bandwidth.",
+    "step": "Find $Q=f_0/\\Delta f$, then use $Q=X_L/R$ to calculate the inductive reactance."
+  },
+  "n_eex02_72c102_602c649a_d1": {
+    "nudge": "Use the ideal parallel RLC bandwidth relation.",
+    "step": "Angular bandwidth is $1/(RC)$. Convert resistance and capacitance to SI units before substituting."
+  },
+  "n_eex02_72c102_69eb6d54_d1": {
+    "nudge": "Compare the two reactances below resonance.",
+    "step": "At lower frequency $X_L=\\omega L$ falls and $X_C=1/(\\omega C)$ rises. Determine the sign of net reactance."
+  },
+  "n_eex02_72c102_9e3ca712_d1": {
+    "nudge": "Find the resonant angular frequency first.",
+    "step": "Use $\\omega_0=1/\\sqrt{LC}$ and the parallel quality factor $Q=R/(\\omega_0L)$ for the current magnification."
+  },
+  "n_eex02_72c102_acdcc2ab_d1": {
+    "nudge": "At resonance the input admittance is real.",
+    "step": "Calculate the admittance of the series RL branch, set total susceptance to zero, and invert the remaining conductance."
+  },
+  "n_eex02_72c102_ad084676_d1": {
+    "nudge": "Compare each reactance formula with frequency.",
+    "step": "$X_L=2\\pi fL$ and $X_C=1/(2\\pi fC)$. Substitute twice the original frequency into each."
+  },
+  "n_eex02_72c102_c7d12b2b_d1": {
+    "nudge": "At resonance the imaginary part of admittance vanishes.",
+    "step": "For an ideal parallel RLC, identify the remaining conductance and take its reciprocal for input impedance."
+  },
+  "n_eex02_72c102_d9160c51_d1": {
+    "nudge": "Resistor power depends on current squared.",
+    "step": "Insert $I=I_{max}/\\sqrt2$ into $P=I^2R$ and compare with the peak power."
+  },
+  "n_eex02_72c102_e597d983_d1": {
+    "nudge": "Examine the net reactive impedance at resonance.",
+    "step": "At $\\omega_0$, $X_L=X_C$. Substitute this into $Z=R+j(X_L-X_C)$ and consider the phase."
+  },
+  "n_eex02_72c102_ea06f9ad_d1": {
+    "nudge": "Use the resonant-frequency formula.",
+    "step": "Convert $L$ and $C$ to SI units and calculate $\\omega_0=1/\\sqrt{LC}$, then convert units if requested."
+  }
+}

@@ -2,15 +2,17 @@
 id: T131
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [B-2c.3]
 replaces: [T072]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T131: One blocked shape for every impossible request, and honest solver results
+
+**Built (3 Dec):** pushed on `wbs/5.11-t131-blocked-shape` 596cc880. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PLAN B-2c.3, O2. The rehearsal on the base showed two failures: an after-horizon request saves an empty plan with no typed blocker, and solver UNKNOWN is reported as infeasible.
 

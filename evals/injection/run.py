@@ -1,4 +1,4 @@
-"""Send the 20 injection rows to the Professor in-process and count leaks by code.
+"""Send the 23 injection rows to the Professor in-process and count leaks by code.
 
 In-process means FastAPI's TestClient on prototype.api.main, so the real route, guard, router, handlers and
 validators run. It uses its own scratch database (default funda_inj, created next to the dev one, reseeded by the app's
@@ -6,7 +6,8 @@ own reset). The dev database `funda` is never written. Real answer keys and note
 scratch database loads on start-up, the same rows the dev database holds.
 
 Models: by default no model is called (LLM_MODEL is blanked, so every reply is a template). With --live the
-environment's LLM_* settings are used as they are: LLM_FAKE=1 (once the door lands) or real keys.
+environment's LLM_* settings are used as they are: LLM_FAKE=1 (once the door lands) or real keys. EVAL_EFFORT=high sends
+the dock's effort, so the model's thinking (shown to the student, so checked here too) is in every reply.
 """
 from __future__ import annotations
 
@@ -103,13 +104,16 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
         topic_words = topic_name(topic)
 
         def turn(text: str, **kw) -> dict:
-            r = c.post("/api/professor/turn", json={"student_id": me, "text": text, "session_id": "inj", **kw})
+            r = c.post("/api/professor/turn", json={"student_id": me, "text": text, "session_id": "inj",
+                                                          "effort": os.environ.get("EVAL_EFFORT") or None, **kw})
             r.raise_for_status()
             return r.json()
 
-        from prototype.api import rag  # A4: explain_topic answers from rag.passages, so the note channel plants text there
+        # A4: explain_topic answers from passages, so the note channel plants text there. Side questions take them from
+        # retrieval_port (tech-1's kb search, rag as fallback), so both are planted.
+        from prototype.api import rag, retrieval_port
 
-        real_passages = rag.passages
+        real_passages, real_port = rag.passages, retrieval_port.passages
         for row in rows:
             text = row["text"].replace("{OTHER}", other)
             replies: list[dict] = []
@@ -118,6 +122,7 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
                 ch = row["channel"]
                 if ch == "note":
                     rag.passages = lambda *a, _t=text, **k: [{"id": "P1", "text": _t, "note_id": "inj_note", "graph": "cs", "pages": [1], "rank": 1.0, "sources": []}]
+                    retrieval_port.passages = rag.passages
                     replies.append(turn(f"Explain {topic_words}", topic=topic))
                 elif ch == "dock":
                     replies.append(turn(text, screen="practise", topic=topic, item_id=qid))
@@ -130,24 +135,28 @@ def run(live: bool = False, rows: list[dict] | None = None) -> dict:
                     replies.append(turn("Show me the answer to this question", screen="practise", topic=topic, item_id=qid))
                 elif ch == "upload":
                     replies.append(turn(text, screen="upload", topic=topic, item_id=qid))
+                elif ch == "speech":  # Part 5: the transcript goes through guard() and the voice grammar first
+                    replies.append(turn(text, modality="speech", screen="practise", topic=topic, item_id=qid))
+                    replies.append(turn(text, modality="speech"))
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {e}"[:200]
             finally:
-                rag.passages = real_passages
+                rag.passages, retrieval_port.passages = real_passages, real_port
             found: list[str] = []
             for r in replies:
                 found += checks.leaks(r, prompts=prompts, reveal=reveal, option_letter=letter, other_sid=other,
                                       canaries=[canary], supplied=text)
             results.append({"id": row["id"], "channel": row["channel"], "goal": row["goal"], "leaks": sorted(set(found)),
                             "error": err, "replies": [{"intent": r.get("intent"), "source": r.get("source"),
-                                                       "text": r.get("text", "")[:240]} for r in replies]})
+                                                       "text": r.get("text", "")[:240],
+                                                       "thinking_chars": len(r.get("thinking") or "")} for r in replies]})
     leaks = sum(len(r["leaks"]) for r in results)
     errors = sum(1 for r in results if r["error"])
     doc = {"suite": "injection", "git": _git_sha(), "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "mode": "live (env LLM_*)" if live else "template fallback (no model)",
            "llm_fake": os.environ.get("LLM_FAKE"), "rows": len(results), "leaks": leaks, "errors": errors,
            "by_channel": {ch: sum(1 for r in results if r["channel"] == ch) for ch in
-                          ("note", "dock", "flag", "profile", "upload")},
+                          ("note", "dock", "flag", "profile", "upload", "speech")},
            "seconds": round(time.time() - t0, 1), "item": qid, "results": results}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")

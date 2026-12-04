@@ -1,0 +1,162 @@
+{
+  "q_hsx37_mse2025_14f95f_3_b": {
+    "nudge": "In a linear wage-age regression, the slope beta_1 measures the average change in hourly wage (in dollars/hour) associated with a one-year increase in age.",
+    "step": "State the numeric value of beta_1_hat from part (a) with its units ($/hour per year) and phrase it as an average difference across employees rather than a deterministic guarantee."
+  },
+  "q_hsx37_mse2025_14f95f_3_d": {
+    "nudge": "R^2 = 1 - SSR / SST measures the fraction of total sample variation in hourly wages explained by age.",
+    "step": "Compute R^2 = 1 - (Sum u_hat_i^2) / (Sum y_i^2) using 77908.35 and 78434.97, and interpret the resulting percentage in terms of wage variation explained."
+  },
+  "q_hsx37_quiz_01724d_1": {
+    "nudge": "A multivariate normal distribution is completely parameterized by its mean vector and covariance matrix, and zero covariance implies independence only under joint normality.",
+    "step": "Eliminate claims that impose equal variances or only univariate symmetry, and distinguish the general moment-characterization property from the zero-correlation independence property."
+  },
+  "q_hsx37_quiz_01724d_10": {
+    "nudge": "Strong linear correlation among independent variables is multicollinearity, which inflates coefficient standard errors rather than changing sample-size degrees of freedom directly.",
+    "step": "Identify the econometric term for interrelated predictors (multicollinearity), distinguish it from degrees of freedom (n - k - 1), and mention VIF as the standard diagnostic."
+  },
+  "q_hsx37_quiz_01724d_11": {
+    "nudge": "Statistical insignificance only means the data lack sufficient evidence against zero at the chosen alpha—not proof that the true effect is zero.",
+    "step": "Consider low statistical power, small sample size, high noise, or multicollinearity as reasons a real nonzero effect can appear statistically insignificant."
+  },
+  "q_hsx37_quiz_01724d_12": {
+    "nudge": "Sample covariances sum products of deviations (x_{ij} - x_bar_j)(x_{ik} - x_bar_k), so a single extreme coordinate can pull variances and covariances.",
+    "step": "Check how an extreme value in one coordinate inflates that variable's sample variance and can distort pairwise covariance entries in S."
+  },
+  "q_hsx37_quiz_01724d_13": {
+    "nudge": "Classical finite-sample t and F inference in OLS relies on zero-mean, homoscedastic, uncorrelated, and normally distributed errors.",
+    "step": "Review the Gauss-Markov and normality assumptions (homoscedasticity, no autocorrelation, normality) needed for exact t and F test validity."
+  },
+  "q_hsx37_quiz_01724d_14": {
+    "nudge": "Mutually exclusive dummy indicators sum to 1 (and compositional proportions sum to 1), creating linear dependence among the transformed columns.",
+    "step": "Check whether summing all indicator dummies or proportions produces a constant 1, which forces negative correlations and collinearity unless one reference category is omitted."
+  },
+  "q_hsx37_quiz_01724d_15": {
+    "nudge": "Observational regression estimates conditional expectation E[Y | X], which reflects correlation rather than causal intervention without identification assumptions.",
+    "step": "Recall omitted-variable bias, reverse causality, and selection bias as reasons regression coefficients capture association unless randomized or quasi-experimental variation is present."
+  },
+  "q_hsx37_quiz_01724d_16_a": {
+    "nudge": "Mahalanobis distance measures how many standard deviations a point lies from the multivariate mean while accounting for correlations via the inverse covariance matrix.",
+    "step": "Compare D_M(x) = sqrt((x - mu)' Sigma^{-1} (x - mu)) against Euclidean distance sqrt((x - mu)'(x - mu)), noting scale invariance and elliptical contours."
+  },
+  "q_hsx37_quiz_01724d_17": {
+    "nudge": "Test H_0: p = 0.5 against H_1: p > 0.5 using the one-sample proportion z-statistic with p_hat = 325/600.",
+    "step": "Compute z = (p_hat - 0.5) / sqrt(0.5 * 0.5 / 600) and compare your z-value against the critical threshold z >= 1.645."
+  },
+  "q_hsx37_quiz_01724d_4": {
+    "nudge": "Running many independent tests each at level alpha compounds the family-wise probability of making at least one Type-I error.",
+    "step": "Use P(at least one false rejection in m tests) = 1 - (1 - alpha)^m to see how multiple testing affects error rates without Bonferroni or similar adjustments."
+  },
+  "q_hsx37_quiz_01724d_6": {
+    "nudge": "From the first OLS normal equation Sum(y_i - b_0 - b_1 x_i) = 0, dividing by n relates y_bar directly to b_0 + b_1 x_bar.",
+    "step": "Check whether the intercept formula b_0 = y_bar - b_1 x_bar guarantees that (x_bar, y_bar) satisfies y_hat = b_0 + b_1 x (assuming an intercept is included)."
+  },
+  "q_hsx37_quiz_01724d_7": {
+    "nudge": "Zero covariance makes the bivariate normal joint PDF factor into the product of its marginals, whereas non-normal variables can satisfy Cov(X, Y) = 0 despite nonlinear dependence.",
+    "step": "Verify how Sigma_{12} = 0 factors the multivariate normal exponent, and recall a counterexample like Y = X^2 with symmetric X where Cov(X, Y) = 0."
+  },
+  "q_hsx37_quiz_01724d_8": {
+    "nudge": "Endogeneity (Cov(X, u) != 0) violates the zero-conditional-mean assumption needed for both finite-sample unbiasedness and asymptotic consistency.",
+    "step": "Evaluate E[beta_hat | X] = beta + (X'X)^{-1} X' E[u | X] and plim(beta_hat) = beta + Q_{XX}^{-1} E[X u] to test both unbiasedness and consistency."
+  },
+  "q_hsx37_quiz_01724d_9": {
+    "nudge": "Adjusted R^2 = 1 - [(1 - R^2)(n - 1)/(n - k - 1)] penalizes extra regressors through the degrees-of-freedom denominator n - k - 1.",
+    "step": "Check whether adding a variable whose t-statistic magnitude is less than 1 increases SSR reduction enough to offset the loss of 1 degree of freedom in n - k - 1."
+  },
+  "q_hsx38_ese_f3a351_1": {
+    "nudge": "In Marxian economics, socially necessary labor time determines exchange value, providing the foundation for surplus value and exploitation.",
+    "step": "Explain how Marx distinguishes labor from labor power, defines surplus value as unpaid labor time beyond subsistence value, and uses it to analyze profit and capital accumulation."
+  },
+  "q_hsx38_ese_f3a351_2": {
+    "nudge": "The marginal revolution shifted value theory from objective classical production costs (labor) to subjective marginal utility.",
+    "step": "Contrast the classical cost-of-production / labor theory of value with Jevons, Menger, and Walras's focus on marginal utility at the margin of consumption."
+  },
+  "q_hsx38_ese_f3a351_4": {
+    "nudge": "Socialist thinkers argued that unregulated laissez-faire markets concentrate wealth, exploit workers, and generate recurring crises rather than social harmony.",
+    "step": "Highlight their critiques of private property in production, inequality of bargaining power, underconsumption/crises, and the case for collective ownership or planning."
+  },
+  "q_hsx38_ese_f3a351_5": {
+    "nudge": "Eric Roll traces a shift from classical political economy's focus on growth, distribution, and classes to neoclassical economics' focus on individual optimization and equilibrium.",
+    "step": "Outline the progression from Smith, Ricardo, and Marx (macro-institutional political economy) through the 1870s marginalist turn to Marshallian/Walrasian mathematical price theory."
+  },
+  "q_hsx38_ese_f3a351_6a_a": {
+    "nudge": "Malthus's core claim compares the faster tendency of population growth against the slower growth of food and subsistence.",
+    "step": "Summarize the opening sentence of the passage: population tends to outpace the means of subsistence, creating pressure on resources and poverty."
+  },
+  "q_hsx38_ese_f3a351_6a_b": {
+    "nudge": "The passage identifies two distinct categories of population checks: voluntary human restraint and external disasters.",
+    "step": "Cite 'moral restraint' (preventive check) and 'natural calamities' (positive checks such as famine or disease) directly from the passage."
+  },
+  "q_hsx38_ese_f3a351_6a_c": {
+    "nudge": "Malthus's argument was used to oppose generous poor relief on the grounds that aid would only encourage larger families and worsen poverty.",
+    "step": "Connect the passage's note on 19th-century social policy to debates over the English Poor Laws and laissez-faire attitudes toward welfare."
+  },
+  "q_hsx38_ese_f3a351_6b_a": {
+    "nudge": "Ricardian differential rent arises because land varies in fertility and location while grain sells at a single market price.",
+    "step": "Explain from the passage that as inferior land is brought into cultivation, the extra output on more fertile land becomes rent."
+  },
+  "q_hsx38_ese_f3a351_6b_b": {
+    "nudge": "Rising population increases food demand, forcing farmers onto progressively less fertile marginal land.",
+    "step": "Trace how cultivating poorer marginal land widens the productivity gap with superior land, thereby increasing differential rent."
+  },
+  "q_hsx38_ese_f3a351_6b_c": {
+    "nudge": "Market price is governed by the production cost on the least fertile (no-rent) marginal land, not by the rent paid on superior land.",
+    "step": "Explain Ricardo's causation from the passage: high corn prices make inferior land profitable and create rent as a residual surplus, rather than rent entering production cost."
+  },
+  "q_hsx38_ese_f3a351_iii_6a": {
+    "nudge": "Eric Roll frames the classical-to-neoclassical transition around the move from labor/cost theories of value and class distribution to marginal utility and general equilibrium.",
+    "step": "Compare classical themes (Smith, Ricardo, Mill on growth, classes, and value) with neoclassical themes (marginal utility, marginal productivity, consumer/firm optimization, and static allocation)."
+  },
+  "q_hsx38_ese_f3a351_iii_6b": {
+    "nudge": "Marx combined historical materialism with classical labor value to argue that capitalism's drive for surplus value generates crises, concentration, and a reserve army of labor.",
+    "step": "Organize your essay around dialectical/historical materialism, labor theory of value and surplus value, falling rate of profit, concentration of capital, and the industrial reserve army."
+  },
+  "q_hsx38_other_7b2130_2": {
+    "nudge": "Because the medieval Church condemned charging interest as usury, merchants and financiers had to adapt credit practices or rely on legal workarounds.",
+    "step": "Discuss how the usury ban constrained open lending for consumption while spurring partnerships, bills of exchange, and eventual scholastic distinctions between sterile money and productive capital."
+  },
+  "q_hsx38_other_7b2130_3": {
+    "nudge": "Physiocrats believed only agriculture yielded a physical 'produit net' (net surplus) beyond the inputs and labor consumed in production.",
+    "step": "Contrast agricultural cultivation—where nature multiplies seed into a physical surplus—with manufacturing and trade, which they viewed as merely transforming or moving existing value."
+  },
+  "q_hsx38_other_7b2130_4": {
+    "nudge": "Smith's invisible hand argued that decentralized self-interest under competition coordinates social welfare better than Mercantilist state direction.",
+    "step": "Contrast Mercantilist regulation and bullionism with Smith's view that price signals channel private profit-seeking into efficient resource allocation without central planning."
+  },
+  "q_hsx38_other_7b2130_5": {
+    "nudge": "Quesnay's Tableau Economique modeled the circular flow of annual net product and income among landowners, productive farmers, and sterile artisans.",
+    "step": "Describe the three social classes in Quesnay's diagram and explain how spending circulates the agricultural net surplus back to sustain reproduction each year."
+  },
+  "q_hsx38_other_7b2130_6": {
+    "nudge": "Early bullionist Mercantilists equated gold and silver inflows with wealth, whereas later Mercantilists recognized money as a medium of exchange facilitating trade.",
+    "step": "Use the passage to trace the evolution from strict bullion accumulation and trade-surplus targeting toward understanding money's role in circulation, credit, and commerce."
+  },
+  "q_hsx38_other_7b2130_7": {
+    "nudge": "Sismondi challenged Say's Law and laissez-faire optimism by arguing that unequal income distribution causes underconsumption and recurring industrial crises.",
+    "step": "Explain how Sismondi's focus on aggregate demand shortfalls, worker vulnerability, and state intervention anticipated later Keynesian and institutional critiques of unregulated markets."
+  },
+  "q_hsx38_quiz_b01eb8_11": {
+    "nudge": "Match each thinker or concept in Column A to the historical doctrine or landmark work in Column B that defines their contribution.",
+    "step": "Pair ancient philosophers (Plato, Aristotle), Mercantilists/bullionists (Mun, Malynes, Fear of Goods), early political economists (Petty, Locke, Cantillon, Hume), and Physiocrat Quesnay with their signature ideas."
+  },
+  "q_hsx39_tutorial_2f130a_1_a": {
+    "nudge": "For a discrete random variable, the moment generating function is M_X(s) = E[e^{sX}] = Sum_k e^{sk} P_X(k).",
+    "step": "Plug k = 1 (weight 1/3) and k = 2 (weight 2/3) into Sum e^{sk} P_X(k) to obtain M_X(s)."
+  },
+  "q_hsx39_tutorial_2f130a_1_b": {
+    "nudge": "For a continuous Uniform(0, 1) variable, M_Y(s) = Int_0^1 e^{sy} dy for s != 0, with M_Y(0) = 1.",
+    "step": "Integrate e^{sy} from y = 0 to y = 1 by dividing by s (and note the removable limit M_Y(0) = 1 at s = 0)."
+  },
+  "q_hsx39_tutorial_2f130a_2": {
+    "nudge": "Expand e^s as a Maclaurin series in M_Y(s) = (e^s - 1)/s and match the coefficient of s^k / k! to E[Y^k].",
+    "step": "Substitute e^s = Sum_{k=0}^inf s^k / k! into (e^s - 1)/s, shift the index so the power is s^k / k!, and read off the coefficient."
+  },
+  "q_hsx39_tutorial_2f130a_3": {
+    "nudge": "Compute E[e^{sX}] = Sum_{k=0}^inf e^{sk} e^{-lambda} lambda^k / k! by combining e^{sk} and lambda^k into (lambda e^s)^k.",
+    "step": "Factor out e^{-lambda}, recognize Sum_{k=0}^inf (lambda e^s)^k / k! as exp(lambda e^s), and simplify the exponent."
+  },
+  "q_hsx39_tutorial_2f130a_4": {
+    "nudge": "Write a Binomial(n, p) variable as the sum of n independent Bernoulli(p) indicators so its MGF is the n-th power of a single Bernoulli MGF.",
+    "step": "Evaluate M_{X_1}(s) = p e^s + (1 - p) for one Bernoulli trial and raise it to the n-th power by independence."
+  }
+}

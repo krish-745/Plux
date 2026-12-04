@@ -13,15 +13,21 @@ async function forward(req: NextRequest, ctx: { params: Promise<{ path: string[]
     method: req.method,
     headers: { "content-type": req.headers.get("content-type") ?? "application/json" },
     cache: "no-store",
-    signal: AbortSignal.timeout(90_000),
+    // A streamed Professor turn can run as long as a high-effort model call; everything else keeps 90 s.
+    signal: AbortSignal.timeout(
+      path.join("/") === "professor/turn/stream" || path[path.length - 1] === "tts" ? 180_000 : 90_000
+    ),
   }
   if (req.method !== "GET" && req.method !== "HEAD") init.body = await req.text()
   try {
     const r = await fetch(url, init)
-    return new Response(r.body, {
-      status: r.status,
-      headers: { "content-type": r.headers.get("content-type") ?? "application/json" },
-    })
+    const type = r.headers.get("content-type") ?? "application/json"
+    const headers: Record<string, string> = { "content-type": type }
+    if (type.startsWith("text/event-stream") || type.startsWith("audio/")) {
+      headers["cache-control"] = "no-cache, no-transform" // Part 2 §2.7: pass each sentence through as it comes
+      headers["x-accel-buffering"] = "no"
+    }
+    return new Response(r.body, { status: r.status, headers })
   } catch {
     return Response.json({ detail: "The study engine isn't answering. Is the api service running?" }, { status: 502 })
   }

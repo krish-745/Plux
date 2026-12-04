@@ -1,0 +1,202 @@
+{
+  "q_phx01_ese2010_e44831_6": {
+    "nudge": "Differentiate the velocity transformation and account for the transformed time.",
+    "step": "Use $u_x\\prime=(u_x-v)/(1-u_xv/c^2)$ and $dt\\prime/dt=\\gamma(1-vu_x/c^2)$. Apply the quotient rule and divide by $dt\\prime/dt$."
+  },
+  "q_phx01_ese2010_e44831_7": {
+    "nudge": "Introduce a normalization constant and integrate the probability density.",
+    "step": "Set $1=A^2\\int_{-\\infty}^{\\infty}e^{-2|x|}\\sin^2(\\alpha x)\\,dx$. The integrand is even; use a double-angle identity on the positive half-line."
+  },
+  "q_phx01_ese2010_e44831_8": {
+    "nudge": "Use parity for expectation values and the appropriate operators for their squares.",
+    "step": "The wavefunction is real and even on $[-a,a]$. Write $\\langle x\\rangle=\\int x|\\psi|^2dx$ and inspect its parity before computing the other moments."
+  },
+  "q_phx01_ese2010_e44831_9": {
+    "nudge": "Compare de Broglie wavelength with the characteristic spacing.",
+    "step": "Use $p^2/(2m)=3kT/2$ to express $\\lambda=h/p$ in terms of mass and temperature, then compare it with $d$."
+  },
+  "q_phx01_ese2024_31de94_1": {
+    "nudge": "The lab observes a dilated lifetime and exponential decay.",
+    "step": "Calculate $\\gamma=(1-0.8^2)^{-1/2}$, then write $I/I_0=e^{-t/(\\gamma\\tau)}$ and solve for the travel time."
+  },
+  "q_phx01_ese2024_31de94_10": {
+    "nudge": "Choose independent loop charges and account for the shared capacitor.",
+    "step": "Let $q_1,q_2$ describe the two loops; the shared capacitor charge depends on their difference. Write Kirchhoff equations and try in-phase and out-of-phase motions."
+  },
+  "q_phx01_ese2024_31de94_2": {
+    "nudge": "Use linearity and invariance of the speed of light.",
+    "step": "For coincident origins and relative speed $v$, begin with $x\\prime=\\gamma(x-vt)$. Impose invariance of the spacetime interval to determine the time transformation and factor."
+  },
+  "q_phx01_ese2024_31de94_3": {
+    "nudge": "Relate derivatives in rotating body axes to derivatives in an inertial frame.",
+    "step": "Use $(d\\vec L/dt)_{\\rm inertial}=(d\\vec L/dt)_{\\rm body}+\\vec\\omega\\times\\vec L$ and express $\\vec L$ in principal axes."
+  },
+  "q_phx01_ese2024_31de94_4": {
+    "nudge": "Apply Kirchhoff voltage law to the source-free series circuit.",
+    "step": "With $I=\\dot q$, write $L\\ddot q+R\\dot q+q/C=0$. Solve the characteristic equation, then differentiate charge to get current."
+  },
+  "q_phx01_ese2024_31de94_5_a": {
+    "nudge": "Use the observed energy decay to infer damping.",
+    "step": "Start from $\\omega_0=\\sqrt{k/m}$ and $E/E_0=e^{-\\beta t/m}$. Determine the decay rate before calculating $Q$."
+  },
+  "q_phx01_ese2024_31de94_5_b": {
+    "nudge": "Express the damped frequency in terms of the quality factor.",
+    "step": "Write $\\omega_d=\\omega_0\\sqrt{1-1/(4Q^2)}$ and expand the square root for large $Q$."
+  },
+  "q_phx01_ese2024_31de94_6": {
+    "nudge": "Write the two small-angle equations and form their sum and difference.",
+    "step": "Gravity contributes approximately $-(mg/l)x_i$ to each bob; the spring extension is $x_2-x_1$ if unstretched at equilibrium."
+  },
+  "q_phx01_ese2024_31de94_7": {
+    "nudge": "The normal coordinates decouple the symmetric system.",
+    "step": "Write Newton equations including each spring and $-b\\dot x_i$, then add and subtract the equations for $x_1$ and $x_2$."
+  },
+  "q_phx01_ese2024_31de94_8": {
+    "nudge": "Compare the allowed harmonic frequencies of open and closed pipes.",
+    "step": "For the open pipe use $f_n=nv/(2L_A)$; for a pipe closed at one end use odd multiples of $v/(4L)$. Compare frequencies at the given lengths."
+  },
+  "q_phx01_ese2024_31de94_9": {
+    "nudge": "Use acceleration components in polar coordinates.",
+    "step": "For a straight wire rotating at constant $\\omega$, $\\vec a=(\\ddot r-r\\omega^2)\\hat e_r+2\\omega\\dot r\\hat e_\\theta$. Resolve forces along and across the wire."
+  },
+  "q_phx01_ese_bf418d_1": {
+    "nudge": "Torque is the time derivative of angular momentum.",
+    "step": "Differentiate to get $\\vec\\tau=2\\beta t\\hat j$, then use the dot product with $\\vec L$ and the given angle to find the relevant time."
+  },
+  "q_phx01_ese_bf418d_2_a": {
+    "nudge": "The transient solves the homogeneous damped equation.",
+    "step": "Write the total motion as transient plus forced response. Examine the real parts of the homogeneous characteristic roots for positive damping."
+  },
+  "q_phx01_ese_bf418d_2_b": {
+    "nudge": "Compare the transient decay time with the elapsed time.",
+    "step": "For a sinusoidal drive, write a particular solution at the driving frequency. Consider what remains after the damped homogeneous motion becomes small."
+  },
+  "q_phx01_ese_bf418d_3": {
+    "nudge": "Work is the integral of driving force times velocity.",
+    "step": "Write $m\\ddot x+b\\dot x+m\\omega_0^2x=F\\cos\\Omega t$ with the given $b$ and $\\Omega$. Determine the motion and integrate power over the specified interval."
+  },
+  "q_phx01_ese_bf418d_4": {
+    "nudge": "Sum each particle contribution to angular momentum.",
+    "step": "For rigid rotation use $\\vec L=\\sum_i m_i\\vec r_i\\times(\\vec\\omega\\times\\vec r_i)$. Evaluate one particle and repeat for the others."
+  },
+  "q_phx01_ese_bf418d_5": {
+    "nudge": "Linearise Euler equations around rotation about each principal axis.",
+    "step": "For torque-free motion, begin with $I_1\\dot\\omega_1=(I_2-I_3)\\omega_2\\omega_3$. Introduce small perturbations transverse to a principal axis."
+  },
+  "q_phx01_ese_bf418d_6": {
+    "nudge": "Relate time derivatives in the rotating and inertial frames.",
+    "step": "For any vector, $(d\\vec A/dt)_{\\rm in}=(d\\vec A/dt)_{\\rm rot}+\\vec\\omega\\times\\vec A$. Apply it twice to position and isolate apparent-force terms."
+  },
+  "q_phx01_ese_bf418d_7": {
+    "nudge": "Compare the round-trip travel times along perpendicular arms.",
+    "step": "For the parallel arm combine $L/(c-v)$ and $L/(c+v)$; for the transverse arm use the diagonal light path. Expand the difference for $v/c\\ll1$."
+  },
+  "q_phx01_ese_bf418d_8": {
+    "nudge": "Use a clock or ruler at rest in one frame and compare observations.",
+    "step": "For a light clock, the proper tick is $2L_0/c$. In the moving frame, each half-trip follows a diagonal path; use Pythagoras to relate the times."
+  },
+  "q_phx01_ese_bf418d_9": {
+    "nudge": "Write Newton equations and look for collective oscillations.",
+    "step": "The middle spring extension depends on $x_2-x_1$. Write the restoring force on each mass, then substitute $x_i=A_i e^{i\\omega t}$."
+  },
+  "q_phx01_mse2013_5ca106_1_ii": {
+    "nudge": "Express both diagonals in terms of adjacent side vectors.",
+    "step": "Let the sides be $\\vec a$ and $\\vec b$ with equal lengths. The diagonal vectors are $\\vec a+\\vec b$ and $\\vec a-\\vec b$; take their dot product."
+  },
+  "q_phx01_mse2013_5ca106_2_b": {
+    "nudge": "Think about work, potential energy, and curl.",
+    "step": "Begin with the work around a closed path and consider how path independence relates to a scalar potential."
+  },
+  "q_phx01_mse2013_5ca106_2_c": {
+    "nudge": "Apply momentum conservation to rocket and expelled fuel.",
+    "step": "At the later time the rocket has mass $M-\\Delta m$ and velocity $\\vec v+\\Delta\\vec v$. Express the expelled gas velocity in the same inertial frame."
+  },
+  "q_phx01_mse2013_5ca106_3_a": {
+    "nudge": "Find the acceleration of the complete train first.",
+    "step": "The total mass of the cars is $NM$, so their common acceleration follows from $F=NM a$. Apply Newton law to an individual car or a group of cars."
+  },
+  "q_phx01_mse2013_5ca106_3_b": {
+    "nudge": "The polar basis vectors change direction with time.",
+    "step": "Start with $\\vec r=r\\hat e_r$ and differentiate using the product rule; derive the time derivatives of the unit vectors from their Cartesian expressions."
+  },
+  "q_phx01_mse2013_5ca106_3_c": {
+    "nudge": "Sum Newton equations over all particles.",
+    "step": "Write external and pairwise internal forces for each particle. When summed, use equal-and-opposite internal forces to simplify the total."
+  },
+  "q_phx01_mse2013_5ca106_4_a": {
+    "nudge": "Use the definition of centre-of-mass velocity.",
+    "step": "Write $\\vec v_i\\prime=\\vec v_i-\\vec V_{CM}$ and sum $m_i\\vec v_i\\prime$ for the two particles."
+  },
+  "q_phx01_mse2013_5ca106_4_b": {
+    "nudge": "Combine momentum and kinetic-energy conservation in the centre-of-mass frame.",
+    "step": "The two momenta are equal and opposite there. Express total kinetic energy in terms of their common magnitude and reduced mass."
+  },
+  "q_phx01_mse2013_5ca106_4_c": {
+    "nudge": "Include the momentum carried by newly collected mass.",
+    "step": "For cloud droplets initially at rest, write $d(mv)/dt=mg$ together with $dm/dt=kmv$. Expand the derivative to obtain an equation for $v$."
+  },
+  "q_phx01_mse2013_5ca106_5_a": {
+    "nudge": "Consider a displacement tangent to a constant-potential surface.",
+    "step": "Along the surface $dU=\\nabla U\\cdot d\\vec r=0$. Use this to relate the gradient, tangent directions, and $\\vec F=-\\nabla U$."
+  },
+  "q_phx01_mse2013_5ca106_5_b_i": {
+    "nudge": "Find the stationary point and compare its energy with the far-field reference.",
+    "step": "Differentiate the given potential with respect to $r$ and set the derivative to zero. Verify that the stationary point is a minimum."
+  },
+  "q_phx01_mse2013_5ca106_5_b_ii": {
+    "nudge": "The relative coordinate has a reduced mass.",
+    "step": "For identical atoms use $\\mu=m/2$. Expand the potential to quadratic order about equilibrium and identify its curvature as the effective spring constant."
+  },
+  "q_phx01_mse2013_5ca106_6_a": {
+    "nudge": "Examine the torque about the force centre.",
+    "step": "For $\\vec F=f(r)\\hat r$, $d\\vec L/dt=\\vec r\\times\\vec F$. Use the resulting angular-momentum property to analyse the orbit and swept area."
+  },
+  "q_phx01_mse2013_5ca106_6_b": {
+    "nudge": "Separate centre-of-mass motion from motion relative to the centre.",
+    "step": "Write $\\vec r_i=\\vec R+\\vec r_i\\prime$ and $\\vec v_i=\\vec V+\\vec v_i\\prime$. Expand the angular momentum sum and use the centre-of-mass identities."
+  },
+  "q_phx01_mse2013_5ca106_6_c": {
+    "nudge": "Split position into components parallel and perpendicular to the axis.",
+    "step": "Only the perpendicular component changes during rotation. Its speed is angular speed times perpendicular distance, with direction set by the right-hand rule."
+  },
+  "q_phx01_mse2013_5ca106_7_a": {
+    "nudge": "Sum the angular momentum of each rigidly rotating mass element.",
+    "step": "Use $\\vec v=\\vec\\omega\\times\\vec r$ and the vector triple-product identity. The coefficients of the components of $\\vec\\omega$ define the inertia tensor."
+  },
+  "q_phx01_mse2013_5ca106_7_b": {
+    "nudge": "Use the point-mass inertia tensor formula.",
+    "step": "For $\\vec r=(2,0,3)$, calculate $r^2=13$ and substitute into $I_{ij}=m(r^2\\delta_{ij}-x_i x_j)$."
+  },
+  "q_phx01_mse2023_d33045_1_a": {
+    "nudge": "Differentiate both the radial coordinate and the rotating basis.",
+    "step": "From $\\vec r=r\\hat e_r$, obtain $\\vec v=\\dot r\\hat e_r+r\\dot{\\hat e}_r$. Express the unit vectors in fixed Cartesian axes to differentiate them."
+  },
+  "q_phx01_mse2023_d33045_1_b": {
+    "nudge": "A radial scalar potential produces a radial force.",
+    "step": "Use $\\vec F=-(dV/dr)\\hat e_r$ and the product rule on the exponential and $1/r$. Check the conservative property on the domain away from the origin."
+  },
+  "q_phx01_mse2023_d33045_2_a": {
+    "nudge": "Take partial derivatives, then use the dot product test.",
+    "step": "Calculate $\\partial U/\\partial x=Ce^{-y}$ and $\\partial U/\\partial y$ separately. Form the dot product with the given vector for $x\\ne0$."
+  },
+  "q_phx01_mse2023_d33045_2_b": {
+    "nudge": "Apply the divergence theorem over the cylindrical shell.",
+    "step": "Calculate $\\nabla\\cdot\\vec F=2z$. Use cylindrical bounds $1\\le\\rho\\le2$, $0\\le z\\le2$, and include the Jacobian $\\rho$."
+  },
+  "q_phx01_mse2023_d33045_3_a": {
+    "nudge": "Find stationary points and inspect the function on both sides of its singularity.",
+    "step": "Differentiate to obtain $V\\prime(x)=6(x-1)/x^3$ for $x\\ne0$. Check the derivative sign in each interval and the limiting behaviour."
+  },
+  "q_phx01_mse2023_d33045_3_b": {
+    "nudge": "Use energy and the motion of the centre of mass.",
+    "step": "Let the plank angle be $\\theta$ and express its centre and top coordinates in terms of $L$ and $\\theta$. Use energy conservation and the horizontal force to identify loss of contact."
+  },
+  "q_phx01_mse2023_d33045_4_a": {
+    "nudge": "Consider how Coriolis acceleration changes the apparent vertical force.",
+    "step": "In the rotating Earth frame use $-2\\vec\\Omega\\times\\vec v$ at the equator. Determine its vertical direction for eastward and westward travel."
+  },
+  "q_phx01_mse2023_d33045_4_b": {
+    "nudge": "Use the relative separation of the two atoms.",
+    "step": "The quadratic approximation gives a restoring force $-k(r-r_0)$. Combine the two equations of motion to obtain an oscillator with reduced mass."
+  }
+}

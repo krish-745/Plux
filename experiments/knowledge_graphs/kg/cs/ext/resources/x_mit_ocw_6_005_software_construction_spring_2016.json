@@ -1,0 +1,55 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_005_software_construction_spring_2016",
+  "name": "Software Construction",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-005-software-construction-spring-2016"
+ },
+ "resources": [
+  {
+   "id": "r_cfca2bb61ca2",
+   "title": "Quiz 1",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/resources/mit6_005s16_quiz1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cfca2bb61ca2",
+   "covers": [
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.3
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "fb883d9dfbca7a82450f575140566870a3d657c27627cd711090b5bc3463695e"
+  },
+  {
+   "id": "r_9d22d36567c0",
+   "title": "Quiz 2",
+   "role": "practice",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/resources/mit6_005s16_quiz2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d22d36567c0",
+   "covers": [
+    {
+     "skill": "oop_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "eb1821253b288b9a792792d12dc7be37dc7a6fd4fa136c392e708d12b32501d2"
+  }
+ ]
+}

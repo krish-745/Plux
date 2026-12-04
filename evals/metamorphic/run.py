@@ -20,6 +20,7 @@ import os
 import sys
 import tempfile
 import time
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -36,7 +37,6 @@ DEFAULT_TEST_DB = "funda_test_lever"
 # engine goal id (0-target goals stay 0-target; data_analytics maps to GOAL_AI).
 EXTRA_GOAL_MAP: dict[str | None, str] = {
     "data_analytics": "GOAL_AI",
-    "quant": "GOAL_HIGHER_STUDIES",
     "undecided": "GOAL_DESIGNER",
     "robotics_hardware": "GOAL_HIGHER_STUDIES",
     "medical_pg": "GOAL_HIGHER_STUDIES",
@@ -110,7 +110,7 @@ def build_world():
 
 def _profile_dict_from_raw(raw: dict, w) -> dict:
     """Convert a visible student YAML (v1 or cohort150) to a StudentProfile dict."""
-    from experiments.prototype_1 import realdata as R
+    from experiments.prototype_1_3 import realdata as R
 
     raw_copy = dict(raw)
     goal = dict(raw["goal"])
@@ -136,7 +136,7 @@ def _profile_dict_from_raw(raw: dict, w) -> dict:
 
 def _ensure_student_loaded(w, sid: str, raw: dict) -> None:
     """Load `sid` into `w.store` with its initial plan (idempotent)."""
-    from experiments.prototype_1.schemas import StudentProfile
+    from experiments.prototype_1_3.schemas import StudentProfile
 
     row = w.store.db.execute("SELECT 1 FROM students WHERE student_id=?", (sid,)).fetchone()
     if row is not None and w.store.latest_plan(sid) is not None:
@@ -189,26 +189,70 @@ def _drop_student(w, cid: str) -> None:
         cur.execute("DELETE FROM p1_clock WHERE student_id=%s", (cid,))
 
 
-def _assessed_items(w, topic: str) -> list[dict]:
-    """Return assessed resources (quiz_item / active_exercise) for `topic`."""
-    out = []
-    for r in w.kg.resources_for(topic):
-        if r.activity in ("quiz_item", "active_exercise"):
-            out.append({"id": r.id, "activity": r.activity, "minutes": r.minutes})
-    return out
+def _assessed_items(w, topic: str) -> set[str]:
+    """Bank-checked, gradable quizzes on the topic. A worked exercise cannot supply a strong check."""
+    from prototype.api import db, kg_read
+    from prototype.api.engine import PROOF_TRUST
+
+    items = {r.id for r in w.kg.resources_for(topic) if r.activity == "quiz_item"}
+    with db.cursor() as cur:
+        cur.execute("SELECT id FROM kg_questions WHERE id = ANY(%s) AND trust = ANY(%s) AND NOT needs_figure",
+                    (sorted(kg_read.question_id(item) for item in items), sorted(PROOF_TRUST)))
+        trusted = {r["id"] for r in cur.fetchall()}
+    return {item for item in items if kg_read.question_id(item) in trusted
+            and (key := kg_read.key_for(kg_read.question_id(item))) and key[0].gradable}
 
 
-def _prove_topic(w, cid: str, topic: str, max_answers: int = 24) -> bool:
-    """Submit strong passing answers on `topic` until proven (or max_answers reached)."""
+def _can_start_proof(w, topic: str, week: dict) -> bool:
+    block = next((b for b in week["blocks"] if b["micro"] == topic), None)
+    if block is None:
+        return False
+    return len(_assessed_items(w, topic) & {item["id"] for item in block["items"]}) >= 2
+
+
+@dataclass(frozen=True)
+class _ProofReplay:
+    demonstrated: bool
+    submitted: int
+    outcome: str
+
+    def describe(self) -> str:
+        return f"{self.submitted} submitted answers ({self.outcome})"
+
+
+def _prove_topic(w, cid: str, topic: str, max_answers: int = 24) -> _ProofReplay:
+    """Replay perfect simulated answers to the offered quizzes through the ordinary practice scorer."""
+    from experiments.prototype_1_3.real_run import DAYS_PER_WEEK
+    from prototype.api import grading, kg_read, views
+
     items = _assessed_items(w, topic)
     if len(items) < 2:
-        return False
-    batch = [
-        {"micro": topic, "item": items[i % len(items)], "correct": True, "minutes": float(items[i % len(items)]["minutes"])}
-        for i in range(max_answers)
-    ]
-    w.submit_mock(cid, batch, exam=True)
-    return bool(w.states(cid)[topic].proficiency_demonstrated)
+        return _ProofReplay(False, 0, "fewer than two proof-eligible quiz items")
+    for submitted in range(max_answers):
+        if w.states(cid)[topic].proficiency_demonstrated:
+            return _ProofReplay(True, submitted, "proof demonstrated")
+        _, plan = w.latest(cid)
+        block = next((b for b in plan["week"]["blocks"] if b["micro"] == topic), None)
+        if block is None:
+            return _ProofReplay(False, submitted, "topic absent from the current week")
+        offered = [it for it in block["items"] if it["id"] in items]
+        if not offered:
+            return _ProofReplay(False, submitted, "no proof-eligible quiz offered in the current block")
+        done = views.answered_this_week(w, cid)
+        item = next((it for it in offered if not views.is_done(it["id"], done)), None)
+        if item is None:
+            w.advance(cid, DAYS_PER_WEEK)
+            item = offered[0]
+        key, _ = kg_read.key_for(kg_read.question_id(item["id"]))
+        response = {"mcq": lambda: min(key.correct), "msq": lambda: sorted(key.correct),
+                    "numeric": lambda: f"{key.correct:.{key.decimals}f}"}[key.format]()
+        result = w.submit_block(cid, topic, [
+            {"item": item, "correct": grading.grade(key, response), "attempts": 1, "minutes": item["minutes"]},
+        ])
+        if result.get("invalid"):
+            return _ProofReplay(False, submitted + 1, "practice scorer rejected the last submission")
+    demonstrated = w.states(cid)[topic].proficiency_demonstrated
+    return _ProofReplay(demonstrated, max(0, max_answers), "proof demonstrated" if demonstrated else "answer cap reached")
 
 
 def _topic_position(week: dict, topic: str) -> tuple[int, int]:
@@ -236,7 +280,7 @@ def _topic_position(week: dict, topic: str) -> tuple[int, int]:
 
 def check_fewer_hours(w, sid: str, params: dict) -> dict:
     """fewer hours -> lower weekly load or a stated infeasibility with options."""
-    from experiments.prototype_1.orchestrator import PlanInvalid
+    from experiments.prototype_1_3.orchestrator import PlanInvalid
 
     scale = float(params.get("scale", 0.5))
     min_hours = float(params.get("min_hours", 0.5))
@@ -305,7 +349,7 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
         for h in wk0.get("held", []):
             dep = h["micro"]
             for pre in h.get("waiting_on", []):
-                if pre in states0 and not states0[pre].proficiency_demonstrated and len(_assessed_items(w, pre)) >= 2:
+                if pre in states0 and not states0[pre].proficiency_demonstrated and _can_start_proof(w, pre, wk0):
                     pair = (pre, dep)
                     break
             if pair:
@@ -325,7 +369,7 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
                         and pre in states0
                         and not states0[pre].proficiency_demonstrated
                         and _topic_position(wk0, pre) < pos_dep
-                        and len(_assessed_items(w, pre)) >= 2
+                        and _can_start_proof(w, pre, wk0)
                     ):
                         pair = (pre, dep)
                         break
@@ -339,10 +383,12 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
         pos_before = _topic_position(wk0, dep)
         was_held_on_pre = any(h["micro"] == dep and pre in h.get("waiting_on", []) for h in wk0.get("held", []))
 
-        proven_ok = _prove_topic(w, cid, pre, max_answers=max_answers)
+        proof = _prove_topic(w, cid, pre, max_answers=max_answers)
         proven_after = views.proven_set(w, cid)
-        if not (proven_ok and pre in proven_after):
-            return {"status": "FAIL", "reason": f"prereq {pre} not proven after {max_answers} passing answers"}
+        if not proof.demonstrated:
+            return {"status": "FAIL", "reason": f"prereq {pre} not proven after {proof.describe()}"}
+        if pre not in proven_after:
+            return {"status": "FAIL", "reason": f"prereq {pre} missing from proven set after {proof.describe()}"}
 
         _, plan1 = w.latest(cid)
         wk1 = plan1["week"]
@@ -363,8 +409,8 @@ def check_better_prerequisite_score(w, sid: str, params: dict) -> dict:
 
 def check_removed_course(w, sid: str, params: dict) -> dict:
     """removed course -> a valid swap with a trade-off."""
-    from experiments.prototype_1 import macro
-    from experiments.prototype_1.orchestrator import PlanInvalid
+    from experiments.prototype_1_3 import macro
+    from experiments.prototype_1_3.orchestrator import PlanInvalid
 
     cid = _clone_student(w, sid, "rc")
     try:
@@ -426,14 +472,18 @@ def check_goal_switch(w, sid: str, params: dict) -> dict:
         # Prove at least one skill before switching so "mastered skills kept" is non-vacuous.
         proven0 = views.proven_set(w, cid)
         if not proven0:
-            pool = list(w.kg.goals[old_goal].targets) or list(w.kg.goals[new_goal].targets)
-            seed_topic = next((t for t in sorted(pool) if len(_assessed_items(w, t)) >= 2), None)
+            _, current = w.latest(cid)
+            pool = (block["micro"] for block in current["week"]["blocks"])
+            seed_topic = next((t for t in pool if _can_start_proof(w, t, current["week"])), None)
             if seed_topic is None:
                 return {"status": "SKIP", "reason": "no topic with >=2 assessed items to prove before switch"}
-            _prove_topic(w, cid, seed_topic)
+            proof = _prove_topic(w, cid, seed_topic)
             proven0 = views.proven_set(w, cid)
             if not proven0:
-                return {"status": "FAIL", "reason": f"could not prove seed topic {seed_topic} before goal switch"}
+                return {
+                    "status": "FAIL",
+                    "reason": f"proven set empty before goal switch after replaying {seed_topic} with {proof.describe()}",
+                }
 
         w.command(cid, "change_goal", new_goal)
         r_after = views.readiness(w, cid)
@@ -471,7 +521,7 @@ def check_goal_switch(w, sid: str, params: dict) -> dict:
 
 def check_nearer_exam(w, sid: str, params: dict) -> dict:
     """nearer exam -> sprint."""
-    from experiments.prototype_1.schemas import StudentProfile
+    from experiments.prototype_1_3.schemas import StudentProfile
 
     # Check whether the engine exposes an exam-date / sprint lever on Profile, Buddy, or World.
     has_profile_field = any(k in StudentProfile.model_fields for k in ("exam_date", "exam_days", "days_to_exam"))

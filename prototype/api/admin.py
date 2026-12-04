@@ -23,14 +23,15 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from experiments.prototype_1 import realdata as R
-from prototype.api import admin_edit, behaviour, db, feedback, flags, patterns, reasons, views
+from experiments.prototype_1_3 import realdata as R
+from prototype.api import admin_edit, behaviour, course_changes, db, feedback, flags, patterns, reasons, views
 from prototype.api.config import ROOT
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/admin", tags=["admin console"])
 router.include_router(admin_edit.router)  # PS 6.1: edits that take effect, and their audit log
+router.include_router(course_changes.router)  # 6.5: new courses, material and course-data changes, as change sets
 router.include_router(patterns.router)  # how students study
 
 AWAY_DAYS = 7  # "away past their limit": no answer for a week
@@ -107,40 +108,12 @@ _LIVE: set[str] = set()
 
 
 def _copy(w: World, sid: str, tag: str) -> str:
-    """A throwaway copy of a student: the same profile, the same answers so far, a fresh plan on top of them.
-    The id is the same every time ("S026~ff"), so the simulated answers are the same on a rerun; a second copy made
-    while the first is alive gets a number."""
-    with w.lock:
-        cid, k = f"{sid}~{tag}", 1
-        while cid in _LIVE:
-            k += 1
-            cid = f"{sid}~{tag}{k}"
-        _drop(w, cid)  # a copy left over from a crashed request
-        _LIVE.add(cid)
-        p = w.store.profile(sid).model_copy(update={"student_id": cid})
-        w.set_clock(cid, 0.0)
-        w._at(cid)
-        w.store.add_student(p)
-        w.store.db.commit()
-        w.buddy.initial_plan(cid)
-        evs = [e.model_copy(update={"student_id": cid}) for e in w.store.events(sid)]
-        if evs:
-            w._at(cid)
-            w.buddy.process_events(evs)
-        w.set_clock(cid, w.clock(sid))
-        return cid
+    """A throwaway copy of a student (Part 4 §4.3 moved this into World.copy so every caller shares one version)."""
+    return w.copy(sid, tag)
 
 
 def _drop(w: World, cid: str) -> None:
-    _LIVE.discard(cid)
-    with w.lock:
-        for t in ("students", "evidence_log", "student_skill_state", "plan_versions"):
-            w.store.db.execute(f"DELETE FROM {t} WHERE student_id=?", (cid,))
-        w.store.db.commit()
-    with db.cursor() as cur:
-        for t in ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events", "p1_shown",
-                  "p1_turns", "p1_memory", "p1_flags", "p1_sessions"):
-            cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
+    w.drop(cid)
 
 
 def _week(w: World, sid: str) -> list[dict]:
@@ -627,7 +600,7 @@ NEEDS_SIM = "Needs the simulator"
 PRESETS = [
     ("strong_honest", "Strong and honest", "Never assigned content already proven (PS 2.3)", "0 proven topics planned again after a strong week", True),
     ("overclaimer", "Claims high, answers low", "Claims alone never prove a topic", "0 proven topics for a student with claims and no answers", True),
-    ("admin_edit", "Admin edit mid-run", "A score edit re-plans, and the plan says why", "A new plan version with the reason \"the catalogue changed\"", True),
+    ("admin_edit", "Admin edit mid-run", "A score edit re-plans, and the plan says why", "A new plan version that names the admin edit", True),
     ("low_cgpa", "Low CGPA", "Backlogs first, credit load within the cap", "0 plans over the cap; backlog planned within 4 weeks", False),
     ("not_studying", "Not studying", "Nothing piles up while away; a short restart session", "No guilt wording; restart 15 min or less", True),
     ("slow", "Studies slowly", "Fluency practice appears; week sized to real pace", "Planned minutes within available minutes", True),
@@ -871,6 +844,45 @@ def _coverage(w: World) -> dict:
     return {"rows": rows, "gaps": gaps, "n": len(ids)}
 
 
+def _mechanical_software_readiness(w: World) -> dict:
+    """Count active quick checks accessible through the Mechanical Software programme or goal."""
+    from prototype.api.engine2.picker import TRUSTED
+
+    outside = w.kg.ext_goal_targets.get("GOAL_SDE", {})
+    resources = _question_counts(w)
+    with db.cursor() as cur:
+        cur.execute(
+            """WITH priority AS (
+                 SELECT dst AS skill FROM kg_edges
+                 WHERE src = 'goal_software_engineer' AND type = 'needs' AND w >= 0.7::real
+               ), eligible AS (
+                 SELECT tests.dst AS skill, q.id, n.graph
+                 FROM kg_edges tests JOIN kg_questions q ON q.id = tests.src
+                 JOIN kg_nodes n ON n.id = q.id
+                 WHERE tests.type = 'tests' AND q.kind = 'question' AND NOT q.needs_figure
+                   AND q.format IN ('mcq', 'msq', 'numeric') AND q.trust = ANY(%s)
+                   AND q.bank_version = (SELECT max(version) FROM bank_releases)
+                   AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id)
+               )
+               SELECT p.skill, e.id, e.graph
+               FROM priority p LEFT JOIN eligible e ON e.skill = p.skill
+               ORDER BY p.skill, e.id""",
+            (sorted(TRUSTED),),
+        )
+        questions = {}
+        for row in cur.fetchall():
+            skill, item_id, graph = row["skill"], row["id"], row["graph"]
+            visible = graph == "cs" if skill in outside else item_id in resources.get(skill, ())
+            ids = questions.setdefault(skill, set())
+            if item_id and visible:
+                ids.add(item_id)
+    counts = [{"skill": skill, "name": topic_name(skill), "questions": len(ids),
+               "path": "outside" if skill in outside else "practice"}
+              for skill, ids in questions.items()]
+    return {"programme": "Mechanical", "goal": "Software Engineering", "priority_units": len(counts),
+            "ready_units": sum(row["questions"] >= 3 for row in counts), "skills": counts}
+
+
 @router.get("/coverage")
 def coverage_grid() -> dict:
     """V5. Programme by goal: students, plans made, and how many topics have 0, 1, 2 or 3 or more questions."""
@@ -889,6 +901,7 @@ def coverage_grid() -> dict:
             "topics": {"count": topics, "no_questions": zero, "fewer_than_3": thin},
             "rows": rows, "gaps": {"count": len(c["gaps"]), "rows": c["gaps"][:200]},
             "export": "/api/admin/coverage.csv",
+            "mechanical_software": _mechanical_software_readiness(w),
             "empty": None if rows else "The catalogue has no goals."}
 
 

@@ -40,7 +40,7 @@ OUT = ROOT / "evals" / "out" / "professor_gold.json"
 PAGE_KINDS = ("topic", "multi_page", "summarise_module")
 DECLINE = re.compile(r"outside what I (have on file|can help)|won.t guess|don.t have notes|isn.t in your (current )?plan|"
                      r"not something I have|no notes on|don.t have [^.]{0,80}on file|nothing on file", re.I)
-OFF_TOPIC_INTENTS = ("what_next", "plan_request", "smalltalk", "vague_goal", "is_ready", "what_i_know")
+OFF_TOPIC_INTENTS = ("what_next", "plan_request", "smalltalk", "vague_goal", "is_ready", "what_i_know", "unclear", "show_plan")
 DEFAULT_DB = "postgresql://funda:funda@127.0.0.1:5433/funda"
 
 

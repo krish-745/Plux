@@ -1,0 +1,6 @@
+# Secrets and local state — never commit
+.env
+silo/members.local
+.venv/
+backups/
+*.local

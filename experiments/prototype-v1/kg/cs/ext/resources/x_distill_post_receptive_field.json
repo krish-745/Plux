@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_receptive_field",
+  "name": "Distill: receptive field",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--receptive-field"
+ },
+ "resources": [
+  {
+   "id": "r_b6ade16f9d30",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--receptive-field/blob/6392d90e0ae5eae8f82c8c7785eb3b12702b9833/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b6ade16f9d30",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

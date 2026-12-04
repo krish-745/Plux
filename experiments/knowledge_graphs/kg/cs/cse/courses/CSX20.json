@@ -1,0 +1,77 @@
+{
+  "course_id": "CSX20",
+  "course_name": "Computer Network",
+  "course_type": "Core",
+  "semester": 5,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "network_intro", "name": "Introduction and layered architecture", "source": "syllabus", "children": [
+      {"id": "network_edge_core", "name": "Network edge, core, packet vs. circuit switching"},
+      {"id": "osi_tcpip_layers", "name": "OSI and TCP/IP layer models", "source": "syllabus", "requires": ["network_edge_core"]},
+      {"id": "delay_throughput", "name": "Delay, loss and throughput", "requires": ["network_edge_core"]},
+      {"id": "web_architecture", "name": "Client-server and web architecture", "source": "syllabus", "requires": ["osi_tcpip_layers"]}
+    ]},
+    {"id": "application_layer", "name": "Application layer", "source": "syllabus", "children": [
+      {"id": "http", "name": "HTTP: requests, responses, persistence, cookies and caching", "source": "syllabus", "requires": ["web_architecture"]},
+      {"id": "email_protocols", "name": "Email: SMTP, POP3 and IMAP", "source": "syllabus", "requires": ["web_architecture"]},
+      {"id": "dns", "name": "DNS hierarchy, records and resolution", "source": "syllabus", "requires": ["web_architecture"]},
+      {"id": "p2p_applications", "name": "Peer-to-peer applications", "source": "syllabus", "requires": ["web_architecture"]},
+      {"id": "socket_programming", "name": "Socket programming with TCP and UDP", "requires": ["web_architecture", "c_pointer_basics"]}
+    ]},
+    {"id": "transport_layer", "name": "Transport layer", "source": "syllabus", "children": [
+      {"id": "multiplexing_ports", "name": "Multiplexing and port numbers", "requires": ["osi_tcpip_layers"]},
+      {"id": "udp", "name": "UDP", "source": "syllabus", "requires": ["multiplexing_ports"]},
+      {"id": "reliable_data_transfer", "name": "Reliable data transfer: stop-and-wait, Go-Back-N, selective repeat", "requires": ["multiplexing_ports"]},
+      {"id": "tcp", "name": "TCP", "source": "syllabus", "children": [
+        {"id": "tcp_connection_management", "name": "TCP segments and the three-way handshake", "requires": ["reliable_data_transfer"]},
+        {"id": "tcp_flow_control", "name": "Flow control and the receive window", "requires": ["tcp_connection_management"]},
+        {"id": "tcp_congestion_control", "name": "Congestion control: slow start, AIMD, fast recovery", "source": "syllabus", "requires": ["tcp_flow_control"]}
+      ]},
+      {"id": "sctp", "name": "SCTP: multi-streaming and multi-homing", "source": "syllabus", "requires": ["tcp_connection_management"]}
+    ]},
+    {"id": "network_layer", "name": "Network layer", "source": "syllabus", "children": [
+      {"id": "ip_addressing", "name": "IP addressing", "source": "syllabus", "children": [
+        {"id": "ipv4_subnetting_cidr", "name": "IPv4 addresses, subnetting and CIDR", "requires": ["base_conversion"]},
+        {"id": "nat_dhcp", "name": "NAT and DHCP", "requires": ["ipv4_subnetting_cidr"]},
+        {"id": "ipv6", "name": "IPv6 addressing and transition", "source": "syllabus", "requires": ["ipv4_subnetting_cidr"]}
+      ]},
+      {"id": "ip_forwarding_datagram", "name": "IPv4 datagram format, forwarding and fragmentation", "source": "syllabus", "requires": ["ipv4_subnetting_cidr"]},
+      {"id": "routing", "name": "Routing", "source": "syllabus", "children": [
+        {"id": "link_state_routing", "name": "Link-state routing and OSPF", "requires": ["dijkstra", "ip_forwarding_datagram"]},
+        {"id": "distance_vector_routing", "name": "Distance-vector routing and RIP", "requires": ["bellman_ford", "ip_forwarding_datagram"]},
+        {"id": "bgp", "name": "Inter-domain routing with BGP", "requires": ["distance_vector_routing"]},
+        {"id": "multicast_routing", "name": "Multicast routing: reverse-path forwarding, flood-and-prune"},
+        {"id": "adhoc_routing", "name": "Ad hoc routing: DSR, AODV and OLSR"}
+      ]},
+      {"id": "icmp", "name": "ICMP, ping and traceroute", "requires": ["ip_forwarding_datagram"]},
+      {"id": "mpls", "name": "MPLS and label-switched paths"}
+    ]},
+    {"id": "link_layer", "name": "Link layer", "source": "syllabus", "children": [
+      {"id": "error_detection", "name": "Error detection: parity, checksum and CRC", "source": "syllabus", "requires": ["codes_bcd_gray_parity"]},
+      {"id": "mac_protocols", "name": "Multiple access: ALOHA, CSMA/CD and CSMA/CA", "source": "syllabus", "requires": ["delay_throughput"]},
+      {"id": "lan_ethernet_switching", "name": "LANs: Ethernet, MAC addresses, ARP and switches", "source": "syllabus", "requires": ["mac_protocols"]},
+      {"id": "vlans", "name": "VLANs", "requires": ["lan_ethernet_switching"]},
+      {"id": "hdlc_framing", "name": "Framing and HDLC"}
+    ]},
+    {"id": "physical_layer", "name": "Physical layer", "source": "syllabus", "children": [
+      {"id": "data_communication_basics", "name": "Signals, bandwidth, Nyquist and Shannon capacity", "source": "syllabus"},
+      {"id": "transmission_media", "name": "Guided and unguided transmission media", "source": "syllabus"},
+      {"id": "network_topologies", "name": "Network topologies", "source": "syllabus"},
+      {"id": "line_coding_pcm", "name": "Line coding (NRZ, AMI, B8ZS, HDB3), PCM and delta modulation"},
+      {"id": "spread_spectrum", "name": "FHSS and DSSS", "requires": ["data_communication_basics"]}
+    ]},
+    {"id": "networking_trends", "name": "Future trends: SDN and NFV", "source": "syllabus", "children": [
+      {"id": "sdn", "name": "Software-defined networking: control and data plane separation", "source": "syllabus", "requires": ["routing"]},
+      {"id": "nfv", "name": "Network function virtualisation", "source": "syllabus", "requires": ["sdn"]}
+    ]},
+    {"id": "network_qos", "name": "Quality of service", "children": [
+      {"id": "qos_service_classes", "name": "QoS service classes: CBR, VBR, ABR and best effort"},
+      {"id": "leaky_token_bucket", "name": "Traffic shaping and policing: leaky bucket and token bucket"},
+      {"id": "intserv_diffserv", "name": "IntServ with RSVP and DiffServ"}
+    ]},
+    {"id": "cn_security", "name": "Network security", "children": [
+      {"ref": "public_key_basics"}
+    ]}
+  ]
+}

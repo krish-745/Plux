@@ -1,0 +1,699 @@
+{
+  "chunks": {
+    "x_binary_search": {
+      "c1": "Binary search operates on a sorted array of n elements, halving the search interval each iteration to achieve O(log2 n) worst-case time complexity.",
+      "c4": "Using mid = lo + (hi - lo) // 2 avoids integer overflow in fixed-width signed integers and guarantees termination when lo <= hi and bounds strictly shrink."
+    },
+    "x_binary_search_on_answer": {
+      "c1": "Binary search on the answer applies whenever a feasibility predicate P(x) is monotonic over an ordered search space [lo, hi].",
+      "c4": "For minimizing the maximum feasible value, when P(mid) is true we set hi = mid and when P(mid) is false we set lo = mid + 1."
+    },
+    "x_quick_sort": {
+      "c1": "Quicksort partitions an array around a pivot element so smaller elements precede the pivot and larger elements follow it, then recursively sorts both partitions.",
+      "c4": "When the pivot is always the smallest or largest element, partition splits are 0 and n - 1, giving Theta(n^2) worst-case comparisons: n*(n-1)/2."
+    },
+    "x_promises_async_await": {
+      "c1": "A Promise transitions at most once from pending to either fulfilled or rejected; once settled, its state and value are immutable.",
+      "c4": "fetch() only rejects on network failures or aborted requests; HTTP error statuses such as 404 or 500 resolve with response.ok === false."
+    },
+    "x_event_loop": {
+      "c1": "After each task (macrotask) finishes and the call stack empties, the JavaScript event loop drains the entire microtask queue before taking the next task.",
+      "c4": "Promise .then callbacks and queueMicrotask enqueue microtasks, whereas setTimeout callbacks enqueue tasks (macrotasks)."
+    },
+    "x_dom_manipulation": {
+      "c1": "Element.children returns a live HTMLCollection of child Element nodes only, whereas Node.childNodes returns a live NodeList including text and comment nodes.",
+      "c4": "Appending a DocumentFragment moves all of its child nodes into the target parent in one operation, leaving the fragment empty."
+    },
+    "x_javascript_and_dom_events": {
+      "c1": "DOM events propagate in three phases: capture from root to target, target phase at the originating element, and bubble back up to the root if bubbles is true.",
+      "c4": "stopPropagation() stops further travel along the ancestor path but still runs remaining listeners on the same element; stopImmediatePropagation() stops both."
+    },
+    "matrix_operations": {
+      "c1": "If A is an m x p matrix and B is a p x n matrix, the product AB is an m x n matrix whose (i, j) entry is the dot product of row i of A and column j of B.",
+      "c4": "Matrix multiplication is associative and distributive over addition, not commutative in general, and satisfies (AB)^T = B^T A^T."
+    },
+    "truss_method_of_joints": {
+      "c1": "In a 2D pin-jointed truss with loads applied only at joints, every member is a two-force member carrying purely axial tension or compression.",
+      "c4": "If two non-collinear members meet at an unloaded joint with no external support reaction, both members are zero-force members."
+    },
+    "normal_shear_stress": {
+      "c1": "Average normal stress on a cross-section of area A under centric axial load P is sigma = P / A; average shear stress is tau = V / A.",
+      "c4": "In a double-shear clevis pin carrying total load P, each of the two shear planes resists P / 2, so tau = P / (2 A)."
+    },
+    "dry_friction": {
+      "c1": "Static dry friction adjusts to maintain equilibrium up to a maximum value f_max = mu_s * N; once sliding begins, kinetic friction is f_k = mu_k * N.",
+      "c4": "A block on an incline of angle theta begins to slide when tan(theta) = mu_s; the angle phi_s = atan(mu_s) is the angle of repose."
+    },
+    "area_moment_of_inertia": {
+      "c1": "For a rectangle of width b and height h about its centroidal x-axis parallel to the base, I_bar_x = b * h^3 / 12.",
+      "c4": "The parallel-axis theorem states that I = I_bar + A * d^2, where I_bar is about the centroidal axis parallel to the target axis and d is the perpendicular distance between them."
+    }
+  },
+  "items": [
+    {
+      "track": "A",
+      "type": "numeric",
+      "skill": "x_binary_search",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "In binary search on a sorted array of 1024 distinct integers, what is the maximum number of midpoint comparisons needed to conclude that a target is absent (in comparisons)?",
+      "options": [],
+      "key": { "value": 11, "tolerance": 0, "unit": "comparisons", "text": null },
+      "check_expr": "floor(log2(1024)) + 1",
+      "solution_steps": [
+        "Each comparison halves the remaining search interval.",
+        "For n = 1024, floor(log2(1024)) + 1 = 10 + 1 = 11 comparisons in the worst case."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "Binary search operates on a sorted array of n elements, halving the search interval each iteration to achieve O(log2 n) worst-case time complexity." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_binary_search",
+      "level": 3,
+      "target_band": "easy",
+      "bloom": "understand",
+      "stem": "What index does the following Python binary search print for target 14?",
+      "code": "arr = [2, 5, 8, 12, 14, 19, 23]\nlo, hi = 0, len(arr) - 1\nans = -1\nwhile lo <= hi:\n    mid = lo + (hi - lo) // 2\n    if arr[mid] == 14:\n        ans = mid\n        break\n    elif arr[mid] < 14:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(ans)\n",
+      "code_lang": "python",
+      "expected_output": "4",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 4, "tolerance": 0, "unit": "index", "text": null },
+      "check_expr": "4",
+      "solution_steps": [
+        "Iteration 1: mid = 3, arr[3] = 12 < 14, so lo = 4.",
+        "Iteration 2: mid = 5, arr[5] = 19 > 14, so hi = 4.",
+        "Iteration 3: mid = 4, arr[4] = 14, returning index 4."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "Using mid = lo + (hi - lo) // 2 avoids integer overflow in fixed-width signed integers" }
+      ],
+      "reference": {
+        "url": "https://opendatastructures.org/ods-python/1_1_Interfaces.html",
+        "source": "Open Data Structures",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from Open Data Structures (Pat Morin), CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "mcq_single",
+      "tf": true,
+      "skill": "x_binary_search_on_answer",
+      "level": 3,
+      "target_band": "easy",
+      "bloom": "understand",
+      "stem": "Binary search on the answer requires the feasibility predicate P(x) to be monotonic over the search interval [lo, hi].",
+      "options": [
+        { "text": "True", "is_key": true, "misconception": "" },
+        { "text": "False", "is_key": false, "misconception": "Confusing sorted input arrays with monotonic feasibility predicates" }
+      ],
+      "key": { "value": null, "tolerance": null, "unit": null, "text": null },
+      "check_expr": null,
+      "solution_steps": [
+        "Binary search eliminates half the search space only because P(x) switches from false to true (or true to false) at most once."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "Binary search on the answer applies whenever a feasibility predicate P(x) is monotonic over an ordered search space [lo, hi]." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_binary_search_on_answer",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "Packages of weights [3, 2, 2, 4, 1, 4] must be shipped in order within 3 days. What minimum ship capacity (in kg) does the Python binary-search-on-answer program print?",
+      "code": "w = [3, 2, 2, 4, 1, 4]\ndef ok(cap):\n    days, cur = 1, 0\n    for x in w:\n        if cur + x > cap:\n            days += 1\n            cur = 0\n        cur += x\n    return days <= 3\nlo, hi = max(w), sum(w)\nwhile lo < hi:\n    mid = lo + (hi - lo) // 2\n    if ok(mid):\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)\n",
+      "code_lang": "python",
+      "expected_output": "6",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 6, "tolerance": 0, "unit": "kg", "text": null },
+      "check_expr": "6",
+      "solution_steps": [
+        "With capacity 6 kg: Day 1 takes [3,2]=5, Day 2 takes [2,4]=6, Day 3 takes [1,4]=5 (3 days).",
+        "With capacity 5 kg: [3,2], [2], [4,1], [4] needs 4 days, so 6 kg is the minimum."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "when P(mid) is true we set hi = mid and when P(mid) is false we set lo = mid + 1." }
+      ],
+      "reference": {
+        "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+        "source": "LeetCode",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "original_inspired",
+        "licence_class": "inspired_by",
+        "attribution": "Original problem inspired by capacity-to-ship-packages pattern",
+        "relation": "inspired_by"
+      }
+    },
+    {
+      "track": "A",
+      "type": "numeric",
+      "skill": "x_quick_sort",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "How many element-to-pivot comparisons does deterministic quicksort perform in the worst case on an array of 10 distinct elements (in comparisons)?",
+      "options": [],
+      "key": { "value": 45, "tolerance": 0, "unit": "comparisons", "text": null },
+      "check_expr": "10 * (10 - 1) / 2",
+      "solution_steps": [
+        "In the worst case, partitions have sizes 0 and n - 1 at every recursive step.",
+        "Total comparisons = n(n - 1)/2 = 10 * 9 / 2 = 45."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "When the pivot is always the smallest or largest element, partition splits are 0 and n - 1, giving Theta(n^2) worst-case comparisons: n*(n-1)/2." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_quick_sort",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "In Lomuto partition using the last element as pivot on [9, 3, 7, 1, 5], what final index does the pivot 5 land at?",
+      "code": "a = [9, 3, 7, 1, 5]\npivot = a[-1]\ni = -1\nfor j in range(len(a) - 1):\n    if a[j] <= pivot:\n        i += 1\n        a[i], a[j] = a[j], a[i]\na[i + 1], a[-1] = a[-1], a[i + 1]\nprint(i + 1)\n",
+      "code_lang": "python",
+      "expected_output": "2",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 2, "tolerance": 0, "unit": "index", "text": null },
+      "check_expr": "2",
+      "solution_steps": [
+        "Elements <= 5 are 3 and 1, so i increments twice from -1 to 1.",
+        "Swapping pivot into i + 1 places 5 at index 2."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "Quicksort partitions an array around a pivot element so smaller elements precede the pivot and larger elements follow it" }
+      ],
+      "reference": {
+        "url": "https://opendatastructures.org/ods-python/11_1_Comparison_Based_Sorti.html",
+        "source": "Open Data Structures",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from Open Data Structures (Pat Morin), CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "mcq_single",
+      "tf": true,
+      "skill": "x_promises_async_await",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "In JavaScript, a fetch() call rejects its returned Promise whenever the server responds with an HTTP 404 Not Found status.",
+      "options": [
+        { "text": "True", "is_key": false, "misconception": "Assuming HTTP 4xx/5xx status codes cause fetch() to reject like axios" },
+        { "text": "False", "is_key": true, "misconception": "" }
+      ],
+      "key": { "value": null, "tolerance": null, "unit": null, "text": null },
+      "check_expr": null,
+      "solution_steps": [
+        "fetch() resolves for any HTTP response including 404 or 500, setting response.ok to false; it rejects only on network failure or abort."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "fetch() only rejects on network failures or aborted requests; HTTP error statuses such as 404 or 500 resolve with response.ok === false." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_promises_async_await",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "What number does the following JavaScript Promise chain log to stdout?",
+      "code": "Promise.resolve(2)\n  .then(x => x * 3)\n  .then(() => { throw new Error('boom'); })\n  .catch(() => 10)\n  .then(x => x + 5)\n  .then(x => console.log(x));\n",
+      "code_lang": "js",
+      "expected_output": "15",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 15, "tolerance": 0, "unit": "value", "text": null },
+      "check_expr": "10 + 5",
+      "solution_steps": [
+        "The thrown error is caught by .catch(), which returns 10 and recovers the chain.",
+        "The next .then adds 5, logging 15."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "A Promise transitions at most once from pending to either fulfilled or rejected" }
+      ],
+      "reference": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+        "source": "MDN Web Docs",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 2.5",
+        "licence_class": "open",
+        "attribution": "Adapted from MDN Web Docs (Using promises), CC BY-SA 2.5",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "mcq_single",
+      "skill": "x_event_loop",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "In what order are callbacks executed when a synchronous script schedules one setTimeout(..., 0) and one Promise.resolve().then(...)?",
+      "options": [
+        { "text": "Synchronous code, then Promise callback, then setTimeout callback", "is_key": true, "misconception": "" },
+        { "text": "Synchronous code, then setTimeout callback, then Promise callback", "is_key": false, "misconception": "Treating 0 ms timer as higher priority than microtasks" },
+        { "text": "Promise callback, then synchronous code, then setTimeout callback", "is_key": false, "misconception": "Assuming resolved Promises run synchronously before the script ends" },
+        { "text": "setTimeout callback, then Promise callback, then synchronous code", "is_key": false, "misconception": "Assuming async callbacks preempt the active call stack" }
+      ],
+      "key": { "value": null, "tolerance": null, "unit": null, "text": null },
+      "check_expr": null,
+      "solution_steps": [
+        "The active synchronous script finishes first.",
+        "The event loop drains the microtask queue (Promise .then) before dequeuing the next task (setTimeout)."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "After each task (macrotask) finishes and the call stack empties, the JavaScript event loop drains the entire microtask queue before taking the next task." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_event_loop",
+      "level": 10,
+      "target_band": "hard",
+      "bloom": "evaluate",
+      "stem": "At what 0-based index in the logged array does the string 'T' appear after the following JavaScript event-loop snippet finishes?",
+      "code": "const log = [];\nsetTimeout(() => { log.push('T'); console.log(log.indexOf('T')); }, 0);\nPromise.resolve().then(() => {\n  log.push('M1');\n  queueMicrotask(() => log.push('M2'));\n});\nlog.push('S');\n",
+      "code_lang": "js",
+      "expected_output": "3",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 3, "tolerance": 0, "unit": "index", "text": null },
+      "check_expr": "3",
+      "solution_steps": [
+        "'S' runs synchronously (index 0).",
+        "Microtask 'M1' runs (index 1) and queues 'M2', which also drains before the macrotask (index 2).",
+        "Timer 'T' runs last at index 3."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "Promise .then callbacks and queueMicrotask enqueue microtasks, whereas setTimeout callbacks enqueue tasks (macrotasks)." }
+      ],
+      "reference": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide",
+        "source": "MDN Web Docs",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 2.5",
+        "licence_class": "open",
+        "attribution": "Adapted from MDN Web Docs (Microtask guide), CC BY-SA 2.5",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "mcq_single",
+      "tf": true,
+      "skill": "x_dom_manipulation",
+      "level": 3,
+      "target_band": "easy",
+      "bloom": "remember",
+      "stem": "Element.children includes text nodes and comment nodes in addition to child Element nodes.",
+      "options": [
+        { "text": "True", "is_key": false, "misconception": "Confusing Element.children with Node.childNodes" },
+        { "text": "False", "is_key": true, "misconception": "" }
+      ],
+      "key": { "value": null, "tolerance": null, "unit": null, "text": null },
+      "check_expr": null,
+      "solution_steps": [
+        "Element.children contains only Element nodes; Node.childNodes includes text and comment nodes."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "Element.children returns a live HTMLCollection of child Element nodes only, whereas Node.childNodes returns a live NodeList including text and comment nodes." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_dom_manipulation",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "After appending a DocumentFragment containing 3 <li> elements to a <ul>, how many child nodes remain inside the DocumentFragment?",
+      "code": "const ul = document.createElement('ul');\nconst frag = document.createDocumentFragment();\nfor (let i = 0; i < 3; i++) frag.appendChild(document.createElement('li'));\nul.appendChild(frag);\nconsole.log(frag.childNodes.length);\n",
+      "code_lang": "js_dom",
+      "expected_output": "0",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 0, "tolerance": 0, "unit": "nodes", "text": null },
+      "check_expr": "0",
+      "solution_steps": [
+        "Appending a DocumentFragment transfers its children to the target element, emptying the fragment."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "Appending a DocumentFragment moves all of its child nodes into the target parent in one operation, leaving the fragment empty." }
+      ],
+      "reference": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment",
+        "source": "MDN Web Docs",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 2.5",
+        "licence_class": "open",
+        "attribution": "Adapted from MDN Web Docs (DocumentFragment), CC BY-SA 2.5",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "mcq_multi",
+      "skill": "x_javascript_and_dom_events",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "Which statements are true when a bubbling click event is dispatched on a child button whose listener calls event.stopPropagation()?",
+      "options": [
+        { "text": "Bubble-phase listeners on ancestor elements do not run", "is_key": true, "misconception": "" },
+        { "text": "Other click listeners registered on the same button still run", "is_key": true, "misconception": "" },
+        { "text": "Capture-phase listeners on ancestor elements are retroactively skipped", "is_key": false, "misconception": "Forgetting capture runs before the target phase" },
+        { "text": "All remaining click listeners on the same button are immediately cancelled", "is_key": false, "misconception": "Confusing stopPropagation() with stopImmediatePropagation()" }
+      ],
+      "key": { "value": null, "tolerance": null, "unit": null, "text": null },
+      "check_expr": null,
+      "solution_steps": [
+        "stopPropagation() blocks ancestor bubble listeners but does not cancel sibling listeners on the current element.",
+        "Capture-phase listeners on ancestors already executed before reaching the target."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "stopPropagation() stops further travel along the ancestor path but still runs remaining listeners on the same element; stopImmediatePropagation() stops both." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "x_javascript_and_dom_events",
+      "level": 10,
+      "target_band": "hard",
+      "bloom": "evaluate",
+      "stem": "How many times is `count` incremented when `btn.click()` runs in the DOM event snippet below?",
+      "code": "const parent = document.createElement('div');\nconst btn = document.createElement('button');\nparent.appendChild(btn);\ndocument.body.appendChild(parent);\nlet count = 0;\nparent.addEventListener('click', () => { count++; }, true);\nbtn.addEventListener('click', (e) => { count++; e.stopPropagation(); });\nbtn.addEventListener('click', () => { count++; });\nparent.addEventListener('click', () => { count++; }, false);\nbtn.click();\nconsole.log(count);\n",
+      "code_lang": "js_dom",
+      "expected_output": "3",
+      "key_source": "code_stdout",
+      "options": [],
+      "key": { "value": 3, "tolerance": 0, "unit": "invocations", "text": null },
+      "check_expr": "1 + 1 + 1",
+      "solution_steps": [
+        "1: parent capture listener runs.",
+        "2: first btn listener runs and calls stopPropagation().",
+        "3: second btn listener still runs because stopImmediatePropagation() was not called; parent bubble listener is skipped."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "stopPropagation() stops further travel along the ancestor path but still runs remaining listeners on the same element" }
+      ],
+      "reference": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation",
+        "source": "MDN Web Docs",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 2.5",
+        "licence_class": "open",
+        "attribution": "Adapted from MDN Web Docs (Event.stopPropagation), CC BY-SA 2.5",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "numeric",
+      "skill": "matrix_operations",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "Let A = [[2, -1], [3, 4]] and B = [[5, 0], [-2, 1]]. What is the (2, 1) entry of the matrix product AB (dimensionless)?",
+      "options": [],
+      "key": { "value": 7, "tolerance": 0, "unit": "dimensionless", "text": null },
+      "check_expr": "3 * 5 + 4 * (-2)",
+      "solution_steps": [
+        "The (2, 1) entry of AB is the dot product of row 2 of A and column 1 of B.",
+        "(3)(5) + (4)(-2) = 15 - 8 = 7."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "the product AB is an m x n matrix whose (i, j) entry is the dot product of row i of A and column j of B." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "matrix_operations",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "If A is a 3 x 5 matrix and B is a 5 x 2 matrix, how many scalar multiplications are performed in computing the product AB directly (in multiplications)?",
+      "options": [],
+      "key": { "value": 30, "tolerance": 0, "unit": "multiplications", "text": null },
+      "check_expr": "3 * 5 * 2",
+      "key_source": "check_expr",
+      "solution_steps": [
+        "AB has 3 x 2 = 6 entries, and each entry is a dot product of length 5.",
+        "Total scalar multiplications = 3 * 5 * 2 = 30."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "If A is an m x p matrix and B is a p x n matrix, the product AB is an m x n matrix" }
+      ],
+      "reference": {
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+        "source": "MIT OpenCourseWare",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-NC-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from MIT OCW 18.06 Linear Algebra, CC BY-NC-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "mcq_single",
+      "tf": true,
+      "skill": "truss_method_of_joints",
+      "level": 3,
+      "target_band": "easy",
+      "bloom": "remember",
+      "stem": "If two non-collinear truss members meet at an unloaded pin joint with no external support reaction, both members must be zero-force members.",
+      "options": [
+        { "text": "True", "is_key": true, "misconception": "" },
+        { "text": "False", "is_key": false, "misconception": "Assuming two non-collinear forces can cancel each other without a third force" }
+      ],
+      "key": { "value": null, "tolerance": null, "unit": null, "text": null },
+      "check_expr": null,
+      "solution_steps": [
+        "Resolving equilibrium perpendicular to one member immediately forces the other member's force to zero, and then the first is zero as well."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "If two non-collinear members meet at an unloaded joint with no external support reaction, both members are zero-force members." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "truss_method_of_joints",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "At a pin joint of a 2D truss, a vertical downward load of 12 kN is balanced by a horizontal member AB and an inclined member AC at 30 degrees above the horizontal. What is the magnitude of axial force in member AC (in kN)?",
+      "options": [],
+      "key": { "value": 24.0, "tolerance": 0.1, "unit": "kN", "text": null },
+      "check_expr": "12 / sin(radians(30))",
+      "key_source": "check_expr",
+      "solution_steps": [
+        "Vertical equilibrium at the joint gives F_AC * sin(30 deg) - 12 = 0.",
+        "F_AC = 12 / 0.5 = 24 kN."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "In a 2D pin-jointed truss with loads applied only at joints, every member is a two-force member carrying purely axial tension or compression." }
+      ],
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics, CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "numeric",
+      "skill": "normal_shear_stress",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "A steel rod of cross-sectional area 400 mm^2 carries a centric axial tensile load of 60 kN. What is the average normal stress in the rod (in MPa)?",
+      "options": [],
+      "key": { "value": 150.0, "tolerance": 0.5, "unit": "MPa", "text": null },
+      "check_expr": "(60 * 1000) / 400",
+      "solution_steps": [
+        "Convert load: P = 60 kN = 60000 N.",
+        "sigma = P / A = 60000 / 400 = 150 N/mm^2 = 150 MPa."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "Average normal stress on a cross-section of area A under centric axial load P is sigma = P / A" }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "normal_shear_stress",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "A 20 mm diameter pin in a double-shear clevis joint carries a total axial load of 31.416 kN. What is the average shear stress on each shear plane of the pin (in MPa, to one decimal place)?",
+      "options": [],
+      "key": { "value": 50.0, "tolerance": 0.2, "unit": "MPa", "text": null },
+      "check_expr": "(31.416 * 1000) / (2 * pi * (20 / 2) ** 2)",
+      "key_source": "check_expr",
+      "solution_steps": [
+        "Pin cross-sectional area A = pi * (10 mm)^2 = 314.159 mm^2.",
+        "In double shear, tau = P / (2 A) = 31416 / (2 * 314.159) = 50.0 MPa."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "In a double-shear clevis pin carrying total load P, each of the two shear planes resists P / 2, so tau = P / (2 A)." }
+      ],
+      "reference": {
+        "url": "https://gate.iitk.ac.in/",
+        "source": "GATE PYQs",
+        "exam": "GATE ME",
+        "year": 2019,
+        "qno": "14",
+        "licence": "public_exam_rewrite",
+        "licence_class": "rewrite_of_public",
+        "attribution": "Isomorphic rewrite inspired by GATE ME 2019 Q14",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "numeric",
+      "skill": "dry_friction",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "A 200 N crate rests on a rough horizontal floor with coefficient of static friction mu_s = 0.40 and kinetic friction mu_k = 0.30. A horizontal push of 50 N is applied. What is the magnitude of the friction force acting on the crate (in N)?",
+      "options": [],
+      "key": { "value": 50.0, "tolerance": 0.1, "unit": "N", "text": null },
+      "check_expr": "min(50, 0.40 * 200)",
+      "solution_steps": [
+        "Maximum static friction is f_max = mu_s * N = 0.40 * 200 = 80 N.",
+        "Since the applied 50 N push is less than 80 N, the crate remains at rest and friction equals 50 N."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "Static dry friction adjusts to maintain equilibrium up to a maximum value f_max = mu_s * N" }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "dry_friction",
+      "level": 7,
+      "target_band": "medium",
+      "bloom": "analyse",
+      "stem": "A block rests on a rough ramp with coefficient of static friction mu_s = 0.57735. At what ramp angle from the horizontal does the block just begin to slide (in degrees, to one decimal place)?",
+      "options": [],
+      "key": { "value": 30.0, "tolerance": 0.1, "unit": "deg", "text": null },
+      "check_expr": "degrees(atan(0.57735))",
+      "key_source": "check_expr",
+      "solution_steps": [
+        "Impending slip occurs at the angle of repose phi_s = atan(mu_s).",
+        "atan(0.57735) = 30.0 degrees."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "A block on an incline of angle theta begins to slide when tan(theta) = mu_s; the angle phi_s = atan(mu_s) is the angle of repose." }
+      ],
+      "reference": {
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+        "source": "OpenStax",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from OpenStax University Physics Vol. 1 Section 6.2, CC BY 4.0",
+        "relation": "isomorphic_rewrite"
+      }
+    },
+    {
+      "track": "A",
+      "type": "numeric",
+      "skill": "area_moment_of_inertia",
+      "level": 5,
+      "target_band": "medium",
+      "bloom": "apply",
+      "stem": "What is the area moment of inertia of a rectangle of width 60 mm and height 100 mm about its centroidal axis parallel to the 60 mm base (in mm^4)?",
+      "options": [],
+      "key": { "value": 5000000.0, "tolerance": 1.0, "unit": "mm^4", "text": null },
+      "check_expr": "60 * (100 ** 3) / 12",
+      "solution_steps": [
+        "Use I_bar_x = b * h^3 / 12 with b = 60 mm and h = 100 mm.",
+        "I_bar_x = 60 * 1000000 / 12 = 5,000,000 mm^4."
+      ],
+      "source_spans": [
+        { "chunk_id": "c1", "quote": "For a rectangle of width b and height h about its centroidal x-axis parallel to the base, I_bar_x = b * h^3 / 12." }
+      ]
+    },
+    {
+      "track": "B",
+      "type": "numeric",
+      "skill": "area_moment_of_inertia",
+      "level": 10,
+      "target_band": "hard",
+      "bloom": "evaluate",
+      "stem": "A rectangle of width 60 mm and height 100 mm has its centroidal x-axis shifted parallel by 50 mm to coincide with its bottom edge. Using the parallel-axis theorem, what is the moment of inertia about the bottom edge (in mm^4)?",
+      "options": [],
+      "key": { "value": 20000000.0, "tolerance": 1.0, "unit": "mm^4", "text": null },
+      "check_expr": "60 * (100 ** 3) / 12 + (60 * 100) * (50 ** 2)",
+      "key_source": "check_expr",
+      "solution_steps": [
+        "Centroidal I_bar = 60 * 100^3 / 12 = 5,000,000 mm^4; area A = 60 * 100 = 6000 mm^2.",
+        "By parallel-axis theorem: I = 5,000,000 + 6000 * 50^2 = 20,000,000 mm^4."
+      ],
+      "source_spans": [
+        { "chunk_id": "c4", "quote": "The parallel-axis theorem states that I = I_bar + A * d^2" }
+      ],
+      "reference": {
+        "url": "https://nptel.ac.in/courses/112106286",
+        "source": "NPTEL / SWAYAM",
+        "exam": null,
+        "year": null,
+        "qno": null,
+        "licence": "CC BY-SA 4.0",
+        "licence_class": "open",
+        "attribution": "Adapted from NPTEL Engineering Mechanics, CC BY-SA 4.0",
+        "relation": "isomorphic_rewrite"
+      }
+    }
+  ]
+}

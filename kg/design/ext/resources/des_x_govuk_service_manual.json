@@ -495,22 +495,26 @@
    "role": "teach",
    "ord": 160,
    "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_62e19cf2d530",
    "covers": [
     {
      "skill": "des_synthesising_findings",
-     "w": 0.6
+     "w": 0.5
     },
     {
      "skill": "des_synthesis_and_affinity_mapping",
-     "w": 0.3
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "683c08d9c08d235b8575f10b4aa74626eb3913118a7911f3941eec7b21c6eb18",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "des_r_ee8e3b3a748c",
@@ -518,18 +522,26 @@
    "role": "teach",
    "ord": 178,
    "url": "https://www.gov.uk/service-manual/user-research/running-research-sessions-with-people-with-disabilities",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_ee8e3b3a748c",
    "covers": [
     {
      "skill": "des_inclusive_design",
-     "w": 0.6
+     "w": 0.5
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "d0a426ff3a709122a6b5e124170a1c56a4d7e8bf077727bde3585af37c10b719",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "des_r_35975569b124",
@@ -537,18 +549,26 @@
    "role": "teach",
    "ord": 182,
    "url": "https://www.gov.uk/service-manual/user-research/understanding-users-who-dont-use-digital-services",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_35975569b124",
    "covers": [
     {
      "skill": "des_inclusive_design",
      "w": 0.5
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "e09b06a9fb8884378db4c0c9abdc93bf16f9d2ac6ea95ef9be330889057fa18c",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "des_r_17c64e9401b9",
@@ -556,7 +576,7 @@
    "role": "teach",
    "ord": 183,
    "url": "https://www.gov.uk/service-manual/user-research/user-research-in-alpha",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_17c64e9401b9",
    "covers": [
     {
@@ -564,14 +584,18 @@
      "w": 0.5
     },
     {
-     "skill": "des_inclusive_design",
-     "w": 0.3
+     "skill": "des_research_planning",
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "29b7f0a094eccfecf4dd6f166c578e6d88de9b28f0d240c7cdaa12d0679fc756",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "des_r_82c10098a23d",
@@ -579,22 +603,26 @@
    "role": "teach",
    "ord": 184,
    "url": "https://www.gov.uk/service-manual/user-research/user-research-in-beta",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_82c10098a23d",
    "covers": [
     {
-     "skill": "des_testing_with_prototypes",
-     "w": 0.4
+     "skill": "des_research_planning",
+     "w": 0.5
     },
     {
-     "skill": "des_inclusive_design",
-     "w": 0.3
+     "skill": "des_task_success_rate",
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "520655996916ec778d735c3f2bd5e3a056b7bbc329674f9b72558c6304899d68",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "des_r_266881115d4f",
@@ -602,7 +630,7 @@
    "role": "teach",
    "ord": 187,
    "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_266881115d4f",
    "covers": [
     {
@@ -611,13 +639,17 @@
     },
     {
      "skill": "des_avoiding_leading_questions",
-     "w": 0.3
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "2e31f1de094104fd77be1c8acd88f06f09b7b4ec766920f5d3d32d548d165534",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
   },
   {
    "id": "des_r_72c3b470c316",
@@ -625,7 +657,7 @@
    "role": "teach",
    "ord": 188,
    "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
-   "licence": "OGL-UK-3.0",
+   "licence": "OGL v3.0",
    "from_source": "xsrc_72c3b470c316",
    "covers": [
     {
@@ -633,13 +665,645 @@
      "w": 0.5
     },
     {
+     "skill": "des_test_scripts",
+     "w": 0.25
+    },
+    {
      "skill": "des_think_aloud",
-     "w": 0.4
+     "w": 0.15
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
+    "tagged_by": "manual"
+   },
+   "nc": false,
+   "sha256": "7ac22dd17896388d83458201cee54d004cc5f51a95ac45c53add17e54c1a15bf",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research"
+  },
+  {
+   "id": "des_r_b3342b80dc1b",
+   "title": "Capturing research questions",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://www.gov.uk/service-manual/user-research/capturing-research-questions",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "28c298025a48cea3641d0ae72f8d220e78cc43adf4ddd78393b4603351a60ae6",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_7c98fd6a272b",
+   "title": "Choose a location for user research",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://www.gov.uk/service-manual/user-research/choose-a-location-for-user-research",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "d2977c2004a9970c8705ff0807a16f8110d564062c23469a6784943f9ccb8ac1",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_13f4b070c188",
+   "title": "Contextual research and observation",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://www.gov.uk/service-manual/user-research/contextual-research-and-observation",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "19c94401be508de9e36b216bce720cf6774d5deb3f69fff0a926493b71f0560a",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_synthesis_across_methods",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_e7f03e008507",
+   "title": "Creating an experience map",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://www.gov.uk/service-manual/user-research/creating-an-experience-map",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "c1ec6830139faab8925f2bbfc45e87c520c771bc9b1a54bb55ff60fae6943ac2",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.5
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_c8e3384420a4",
+   "title": "Doing pop-up research",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://www.gov.uk/service-manual/user-research/doing-pop-up-research",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "9bbb301e6fc1f89ef06aa6effa16c50db2dc935285c9c4b75eb8e4f59c5694a1",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_122886687388",
+   "title": "Doing user research during coronavirus (COVID-19): choosing face to face or remote research",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://www.gov.uk/service-manual/user-research/doing-user-research-during-coronavirus-covid-19-choosing-face-to-face-or-remote-research",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "9e5faa223a13ae4307cf4ae2c4bc180209bcbec61f87f2ddc6e273fb5b1f2074",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_570dbc7f2ea1",
+   "title": "Finding participants for user research",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://www.gov.uk/service-manual/user-research/find-user-research-participants",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "6130e0a9647e947f22c71bc819cdc5d371cafb69ab1fd79b191ae6f8988d3b5b",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_bb0bc3512715",
+   "title": "Getting informed consent for user research",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "728c8c6a38a7573338565c364b81dcab9ce9c1eba7060257e545a245be9e3c63",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_abb0c8be4763",
+   "title": "User research for government services: an introduction",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://www.gov.uk/service-manual/user-research/how-user-research-improves-service-design",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "b8ef58831ec7efd5f46fff53d92d8fbd102c1b3d6862451ccbba94cd73bb5e96",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_09edcb27002e",
+   "title": "Managing user research data and participant privacy",
+   "role": "teach",
+   "ord": 198,
+   "url": "https://www.gov.uk/service-manual/user-research/managing-user-research-data-participant-privacy",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "8b3f0edd37023ebc2f53fbba3dc8a1aac3035d018eda4de9e7d63d88c6123361",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_a46825a760d0",
+   "title": "Plan a round of user research",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://www.gov.uk/service-manual/user-research/plan-round-of-user-research",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "2e77aa382f0ca10a13790d229800d525ed514ccad40f22994222655f0c0bd066",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_950f1c225d09",
+   "title": "Plan user research for your service",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "6ec3f51aa8adcf72070070a92a6bec6b9976deb836be35a420ab8039b52206d3",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_synthesis_across_methods",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_7a320f2477cf",
+   "title": "Doing user research remotely by phone or video call",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://www.gov.uk/service-manual/user-research/remote-user-research-phone-video-call",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "c70861b01aa00255d93348a0e973376a01cf91b7ab83ae449f96fc7b5bf94569",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_75c25150a032",
+   "title": "Researching in small group workshops",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://www.gov.uk/service-manual/user-research/research-small-group-workshops",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "d286306385204b5287c6d1ea48a3f3cfdc2f33779aa33f5eb1fb41ff640fe292",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_53dd2bd99c65",
+   "title": "Researching contentious subjects or during pre-election periods",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://www.gov.uk/service-manual/user-research/researching-contentious-subjects-or-during-pre-election-periods",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "b254e14e6f0271619ae72e4dbdc9c15d1defdfefc788d8b23b2cb4b44ab7f4db",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_d87af6150e23",
+   "title": "Researching emotionally sensitive subjects",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://www.gov.uk/service-manual/user-research/researching-emotionally-sensitive-subjects",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "522e463bdcb4542ccdd2fa6a907f2022e82668e34921942781d810e4ac40d770",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_657e56048035",
+   "title": "Researching user experiences",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://www.gov.uk/service-manual/user-research/researching-user-experiences",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "e9e5364c24f94edf7c37cce63187eb8005d74cd34c00cce571746d2903ca91e4",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_open_ended_questions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_b9511bb01ea3",
+   "title": "Sharing user research findings",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://www.gov.uk/service-manual/user-research/sharing-user-research-findings",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "6a578a21220713069f74aba2162c59ccdee25e19ae9d3aef5ba25bb17c17055e",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.5
+    },
+    {
+     "skill": "des_a_case_study_storytelling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_abc9c1b02c32",
+   "title": "Learning about users and their needs",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "303d4b1f72610ef0e5b1324c8619af6a01b6a17b31c01d0d0959d13c0d9c83a1",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_97758d12bacf",
+   "title": "Taking notes and recording user research sessions",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://www.gov.uk/service-manual/user-research/taking-notes-and-recording-user-research-sessions",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "8fb1ac56bf9506fe5724f12d526562b2c5cbdde84ebba720ee4cb7f3b74b12cb",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_11df76eb163d",
+   "title": "User research in discovery",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://www.gov.uk/service-manual/user-research/user-research-in-discovery",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "ea8e35e21ed173b6556dcc3831bde0b9ee1724e7ae27d18108908713b4e0f61e",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_problem_statements",
+     "w": 0.5
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_34b2419c3346",
+   "title": "User research in live",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://www.gov.uk/service-manual/user-research/user-research-in-live",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "9570bf795bee54e87a7eb93b3eb845e8f0b735ea181e98a3c0d72d49699daad1",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    },
+    {
+     "skill": "des_synthesis_across_methods",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_d9d9d94c1f54",
+   "title": "User research",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://www.gov.uk/service-manual/user-research",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "bfdf03b270a57202fc74b61f909b5125deb5cbd0dcdf0e8b6ed781a647b28dd4",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "des_r_238655aea108",
+   "title": "Write a recruitment brief",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://www.gov.uk/service-manual/user-research/write-a-recruitment-brief",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "d83e14b035efd61240a1bc8bdf481647c99ed63fb9b2bce8eb2932634ea3b918",
+   "as_of": "2025-07-23",
+   "source_key": "govuk_service_manual_research",
+   "covers": [
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.5
+    },
+    {
+     "skill": "des_research_ops",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
    }
   }
  ]

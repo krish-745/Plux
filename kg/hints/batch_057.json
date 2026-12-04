@@ -1,0 +1,202 @@
+{
+  "n_cex01_f27422_b260c12d_d1": {
+    "nudge": "Think about both intersection and separation of the lines.",
+    "step": "Consider two lines in the same plane that remain the same perpendicular distance apart. Compare that property with the statements."
+  },
+  "n_cex01_f27422_b7c260bc_d1": {
+    "nudge": "Connect the centre to the endpoints of a side and bisect the resulting triangle.",
+    "step": "The half-side is 15 mm and the half central angle is 180 degrees divided by 7. Use sine to relate these to the radius."
+  },
+  "n_cex01_f27422_c4e99665_d1": {
+    "nudge": "The required distance is measured perpendicular to AB.",
+    "step": "The circle has radius d and its centre is on AB. Find where a parallel line can touch it at perpendicular distance d."
+  },
+  "n_cex01_f27422_d3dcba4b_d1": {
+    "nudge": "Use the intercept theorem for parallel lines crossing two transversals.",
+    "step": "The marked divisions on AC are equal. Parallel lines through them cut AB in the same proportions; apply this to successive segments."
+  },
+  "n_cex01_f27422_e7ab3203_d1": {
+    "nudge": "Identify points equidistant from S and T.",
+    "step": "PS equals PT by construction, and US equals UT. Use the locus of points equidistant from S and T to determine the direction of PU."
+  },
+  "n_cex01_f27422_edf70084_d1": {
+    "nudge": "First identify the chord passing through the centre.",
+    "step": "Q and R are endpoints of a diameter. Apply the theorem about an angle on the circumference subtending that diameter."
+  },
+  "n_chx02_020170_08b54428_d1": {
+    "nudge": "Use the ideal-gas chemical potential difference in terms of the pressure ratio.",
+    "step": "Set the change equal to RT times the natural logarithm of final pressure divided by initial pressure. Convert temperature to kelvin and inspect the sign."
+  },
+  "n_chx02_020170_0ec45710_d1": {
+    "nudge": "At a phase transition, enthalpy and entropy changes are related by the transition temperature.",
+    "step": "Use entropy of vaporisation = enthalpy of vaporisation / temperature. Convert kJ to J before dividing."
+  },
+  "n_chx02_020170_0f6afad7_d1": {
+    "nudge": "The platinum is an inert conductor in contact with two oxidation states.",
+    "step": "Identify the electron-transfer couple in solution, then compare the role of platinum with the electrode types listed."
+  },
+  "n_chx02_020170_101aed6e_d1": {
+    "nudge": "Use the zeroth law of thermodynamics.",
+    "step": "A and T share a temperature, and B and T share a temperature. Consider what follows for the temperatures of A and B."
+  },
+  "n_chx02_020170_1c6b3da1_d1": {
+    "nudge": "Break sublimation into two phase changes at the stated temperature.",
+    "step": "A solid can reach the gas phase through fusion followed by vaporisation. Add the enthalpy changes for those two steps."
+  },
+  "n_chx02_020170_1ca6834e_d1": {
+    "nudge": "First calculate the standard reaction Gibbs energy with stoichiometric coefficients.",
+    "step": "Two moles of ammonia contribute twice its formation Gibbs energy; the elements contribute zero. Then use ln K = -reaction Gibbs energy/(RT), with consistent units."
+  },
+  "n_chx02_020170_226e78b1_d1": {
+    "nudge": "Combine Gibbs energies, not electrode potentials directly.",
+    "step": "Convert each reduction potential using standard Gibbs energy = -nFE. Subtract the one-electron copper reduction from the two-electron reduction, then convert back."
+  },
+  "n_chx02_020170_262c8bfc_d1": {
+    "nudge": "Multiply each partial molar volume by its amount and add.",
+    "step": "The ethanol contribution is 2 times 54 cubic centimetres. Calculate the water contribution using the same rule, then sum them."
+  },
+  "n_chx02_020170_2978b606_d1": {
+    "nudge": "Consider whether a solution can contain a measurable amount of just one ionic charge.",
+    "step": "Electrical neutrality couples cations and anions in bulk measurements. Examine which combination of their activities can be determined experimentally."
+  },
+  "n_chx02_020170_2be1a81f_d1": {
+    "nudge": "Apply the given temperature derivative with its minus sign.",
+    "step": "For the stated constant molar entropy, the change is -S_m times the temperature change. Substitute the two given values."
+  },
+  "n_chx02_020170_2cb7f4d9_d1": {
+    "nudge": "Check the sign of the logarithm of a mole fraction below one.",
+    "step": "Subtract the pure-solvent potential from the mixture expression. Inspect the sign of RT ln xA for a genuine mixture."
+  },
+  "n_chx02_020170_2dfe3d3c_d1": {
+    "nudge": "Express equilibrium partial pressures in terms of the dissociation fraction.",
+    "step": "Starting with one mole of A gives 1-alpha moles of A and 2 alpha moles of B. Use the total moles to obtain partial pressures, then substitute in K."
+  },
+  "n_chx02_020170_30d4b333_d1": {
+    "nudge": "Calculate ionic strength from the concentrations and squared charges.",
+    "step": "One formula unit produces two sodium ions and one sulfate ion. Use I = half the sum of concentration times charge squared, then apply the limiting law."
+  },
+  "n_chx02_020170_3307b404_d1": {
+    "nudge": "Compare how many excited levels are accessible at the given temperature.",
+    "step": "Both species have the same ground-state energy, but B has smaller energy gaps. Consider how this affects its partition function and populations."
+  },
+  "n_chx02_020170_3a55ac3c_d1": {
+    "nudge": "The Clapeyron equation connects the boundary slope to the volume change on melting.",
+    "step": "Fusion enthalpy is positive. Compare the densities of ice and liquid water to determine the sign of the volume change and hence the slope."
+  },
+  "n_chx02_020170_3aa86256_d1": {
+    "nudge": "Use a reaction extent to express all three equilibrium pressures.",
+    "step": "Let x be the decrease in nitrogen pressure. The equilibrium pressures are 1-x, 3-3x and 2x; substitute these in the equilibrium expression and retain the physical root."
+  },
+  "n_chx02_020170_3f5a60e0_d1": {
+    "nudge": "Convert density to molar volume, then use the pressure dependence of chemical potential.",
+    "step": "Molar volume is molar mass divided by density. Convert cubic centimetres to cubic metres and multiply by the pressure change in pascals."
+  },
+  "n_chx02_020170_43ca3f92_d1": {
+    "nudge": "Track oxidation and electron flow using the electrode definitions.",
+    "step": "Oxidation occurs at the anode and reduction at the cathode. Determine the electron flow for a spontaneous cell and compare the choices."
+  },
+  "n_chx02_020170_4a4234a2_d1": {
+    "nudge": "For reversible isothermal expansion, entropy depends on the volume ratio.",
+    "step": "Use the change in entropy nR ln(Vf/Vi). Substitute one mole and the given ratio, keeping the natural logarithm."
+  },
+  "n_chx02_020170_4d4c0c20_d1": {
+    "nudge": "For each gas, compare its final partial pressure with its initial pressure.",
+    "step": "After removal of the partition each gas occupies twice its initial volume, so its partial pressure is halved. Sum nRT ln(p_final/p_initial) for both gases."
+  },
+  "n_chx02_020170_56fbb2a9_d1": {
+    "nudge": "Use products minus reactants, weighted by their coefficients.",
+    "step": "Oxygen in its standard elemental state has zero formation enthalpy. Subtract the formation enthalpy of CO from that of CO2."
+  },
+  "n_chx02_020170_59f890a8_d1": {
+    "nudge": "Total entropy includes changes in both system and surroundings.",
+    "step": "Calculate the surroundings change as -reaction enthalpy divided by temperature, converting kJ to J. Then add the given system entropy change."
+  },
+  "n_chx02_020170_5e068ea3_d1": {
+    "nudge": "Determine the acid constant from the first solution before solving the diluted case.",
+    "step": "Substitute the initial alpha and concentration into Ka = alpha squared times c divided by (1-alpha). Use that same Ka in the new equation and solve the quadratic."
+  },
+  "n_chx02_020170_6243697c_d1": {
+    "nudge": "Use the integrated van't Hoff equation with consistent energy units.",
+    "step": "Write ln(K2/K1) = -(reaction enthalpy/R)(1/T2 - 1/T1). Substitute the two temperatures and exponentiate after evaluating the logarithm."
+  },
+  "n_chx02_020170_64cb7d5a_d1": {
+    "nudge": "The sign convention counts work done on the gas as positive.",
+    "step": "For reversible isothermal expansion use w = -nRT ln(Vf/Vi). Substitute the volume ratio and retain the negative sign."
+  },
+  "n_chx02_020170_6b566936_d1": {
+    "nudge": "Consider the limiting value of the activity coefficient at infinite dilution.",
+    "step": "On the Henry-law basis, gamma approaches unity as the solute mole fraction tends to zero. Apply that limit to a = gamma x."
+  },
+  "n_chx02_020170_6b6d609f_d1": {
+    "nudge": "Transport number is the ion's share of total current.",
+    "step": "For these singly charged ions, weight each mobility by its concentration. Divide the hydrogen contribution by the sum of all three ionic contributions."
+  },
+  "n_chx02_020170_727dd15b_d1": {
+    "nudge": "Write the reaction quotient and apply the Nernst equation.",
+    "step": "For the given reaction Q is the zinc-ion activity divided by the copper-ion activity. Use E = E standard - RT ln Q/(2F) at 298 K."
+  },
+  "n_chx02_020170_750fb2e4_d1": {
+    "nudge": "Subtract the two chemical potentials so the standard term cancels.",
+    "step": "The molality ratio is two. The change is RT times the natural logarithm of that ratio; use temperature in kelvin."
+  },
+  "n_chx02_020170_7a2ce62c_d1": {
+    "nudge": "Use equipartition for the translational degrees of freedom.",
+    "step": "A monatomic ideal gas has three quadratic translational terms, each contributing RT/2 per mole. Differentiate the resulting internal energy with respect to temperature."
+  },
+  "n_chx02_020170_7be9c6fe_d1": {
+    "nudge": "Residual entropy arises when multiple arrangements remain possible at zero temperature.",
+    "step": "A perfect ordered crystal has a unique ground-state arrangement. Consider which substance can retain orientational disorder."
+  },
+  "n_chx02_020170_7d3fa7bc_d1": {
+    "nudge": "Assign signs for heat and work before applying the first law.",
+    "step": "Heat entering gives q = +300 J. Work done by the gas has a negative sign in the stated convention; add q and w."
+  },
+  "n_chx02_020170_7dc64a5a_d1": {
+    "nudge": "Account for the number of each ion produced per formula unit.",
+    "step": "One formula unit yields one zinc ion and two chloride ions. Multiply each limiting ionic conductivity by its stoichiometric coefficient and add."
+  },
+  "n_chx02_020170_7e32de62_d1": {
+    "nudge": "Find the solvent mole fraction before applying Raoult's law.",
+    "step": "Convert the benzene mass to moles using its molar mass. Divide by the total moles of both components, then multiply by pure benzene vapour pressure."
+  },
+  "n_chx02_020170_7e6064fd_d1": {
+    "nudge": "The derivative is the slope of the Gibbs-energy curve with reaction extent.",
+    "step": "A negative slope means G decreases as the forward reaction proceeds. Compare that with zero slope at a minimum and the direction of spontaneity."
+  },
+  "n_chx02_020170_91d13973_d1": {
+    "nudge": "Compare the molecular surroundings of a dilute solute with those of pure liquid B.",
+    "step": "The solute molecules interact mainly with solvent at low concentration. Consider why their escaping tendency need not match that in the pure liquid."
+  },
+  "n_chx02_020170_956a57d1_d1": {
+    "nudge": "Calculate the standard cell potential for zinc oxidation and copper-ion reduction.",
+    "step": "Subtract the zinc reduction potential from the copper reduction potential. Use the sign of the result to assess the proposed reaction."
+  },
+  "n_chx02_020170_979c3c36_d1": {
+    "nudge": "Calibrate the heat capacity using electrical energy, then apply it to the sample.",
+    "step": "The calibration energy is current times voltage times time. Divide it by the calibration temperature rise, then multiply by the sample rise."
+  },
+  "n_chx02_020170_9b36f998_d1": {
+    "nudge": "Raoult's law is a limiting law for the solvent.",
+    "step": "Consider the solvent as its mole fraction approaches one, and how similarity of the components affects intermolecular interactions."
+  },
+  "n_chx02_020170_a4a427e4_d1": {
+    "nudge": "Relate enthalpy and internal energy through the change in gas moles.",
+    "step": "Use reaction enthalpy minus reaction internal energy = delta n_g RT. Substitute the signed change in gas moles."
+  },
+  "n_chx02_020170_a52cfffe_d1": {
+    "nudge": "Use the Carnot efficiency in absolute temperatures.",
+    "step": "The efficiency is 1 minus the cold-reservoir temperature divided by the hot-reservoir temperature. Substitute the given temperatures."
+  },
+  "n_chx02_020170_a52dca50_d1": {
+    "nudge": "Subtract the initial entropy from the final entropy.",
+    "step": "Write the change as k ln(2W) - k ln W. Apply the logarithm rule for a quotient and simplify."
+  },
+  "n_chx02_020170_a5c9bbde_d1": {
+    "nudge": "At fixed temperature and pressure, compare the molar Gibbs energies.",
+    "step": "The stable phase is the one with the lower chemical potential. Compare the two given values using the same units."
+  },
+  "n_chx02_020170_ae84c908_d1": {
+    "nudge": "Apply the entropy criterion for an isolated system.",
+    "step": "The system and surroundings exchange neither energy nor matter across the boundary. Consider the sign of the total entropy change in a spontaneous process."
+  }
+}

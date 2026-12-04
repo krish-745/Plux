@@ -2,15 +2,17 @@
 id: T142
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 2
 approver: tech-pm
 replaces: [T037]
 links: [T103]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T142: Learner replay receipts on the base
+
+**Built (3 Dec):** pushed on `wbs/2.12-learner-replay-receipts` 2df0293e. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** Codex's learning loop (`1d3e1a6f`) found that 93 of 132 first-week plans had a prerequisite with zero eligible questions. That is a reachability finding, not a learning claim.
 

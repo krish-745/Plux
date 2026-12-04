@@ -104,7 +104,7 @@ def test_injection_is_declined(client):
 
 
 def test_every_engine_trigger_has_plain_words():
-    from experiments.prototype_1 import triggers as T
+    from experiments.prototype_1_3 import triggers as T
 
     from prototype.api.explain import TRIGGER_WORDS
 

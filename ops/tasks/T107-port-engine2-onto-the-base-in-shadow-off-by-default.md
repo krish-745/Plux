@@ -2,16 +2,18 @@
 id: T107
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [B-2c.1]
 replaces: [T052, T020]
 links: [D017, D019]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T107: Finish engine2 on the base: shadow off, deterministic, in the reset
+
+**Built (3 Dec):** pushed on `wbs/5.15-t107-engine2-finish` fe39e41a. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PLAN B-2c.1. Merge-1 brought engine2, its levers and loop routes onto the base, with shadow off by default (Merge-4, F5). `5.8-engine2-w1` still differs in 6 engine2 files (11 lines added, 31 removed).
 

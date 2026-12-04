@@ -2,6 +2,17 @@
 
 Our Inter IIT Tech Meet 15.0 entry for Adobe's "Personalised Learning Buddy for Students" (`docs/PS.md`). What we build is defined in `docs/product.md` (v0.2, open to proposals through D008); the team keeps shaping it with students.
 
+## Sprint mode: 3 Dec, until 22:00 IST (tech-pm's call; product lead and tech lead can change it)
+
+Goal: every PRD v2 ticket built today and on the base at the 17:00 or 22:00 window. Refining starts 4 Dec. At today's pace we'd finish on 5 Dec, which is too late. While this section is here, it beats the slower rules below:
+
+- **Work like a worker.** Take your next open ticket, read only that ticket and the files it names, build the smallest change that meets its "Done when", run only the focused tests, push, add a one-line note to the ticket, then take the next one.
+- **Spend fewer tokens.** Use low or medium effort. Use Sonnet for routine builds, Haiku for reading and search, and Opus only for a hard bug or design call. Codex: Luna for bounded builds, Sol only for hard ones.
+- **Skip for today:** long standups (3 lines at most), `/advisor` (once before a merge at most), fresh-eyes, `/humanizer`, new audits, plans, docs and handoffs longer than 5 lines, and re-reading files you've already read.
+- **Don't wait.** If you're blocked, write a one-line ask on the ticket and start your next ticket. Make small calls yourself and note them.
+- **Reply in short lines.** Write no summaries unless someone asks.
+- **Unchanged:** PS section 5, the never-list, anonymity, the merge windows with the tech lead's yes, and tests for what you touch.
+
 ## Where truth lives
 
 | Where | What | Who changes it |

@@ -118,7 +118,7 @@ The gamification and copy thread owns the economy. These constraints come from t
 | USR-06 | P0 | Synthetic cohort of 150 with hidden keys | `check.py` reports 120 dev and 30 held-out, at least 80% plannable, each PS edge case in 2 or more students, and no hidden file readable by the app. |
 | USR-07 | P1 | Rapid fire | A new profile reaches a first plan with 3 tested items in under 10 minutes. An overclaimer's claimed card shows as untested or weak. |
 | USR-08 | P1 | CPI runway | Entering current CPI, credits done and a target shows the SPI needed per remaining term, or "not reachable" when it exceeds 10. |
-| USR-09 | P1 | Proof wallet | Adding a project and passing its viva rubric proves the linked cards and shortens the forecast. Adding it without a viva gives weak evidence only. |
+| USR-09 | P1 | Proof wallet | The product lead's STU-04 decision supersedes the original viva-as-proof proposal. A confirmed viva can raise the displayed level. Proof uses in-app checks. |
 | USR-10 | P1 | Storm-aware plan | Marking an exam week, or adding a recurring meeting block, cuts or moves planned minutes. The streak doesn't break for a student who does the keep-warm dose. |
 | USR-11 | P1 | Guide mode | A "not sure" student can talk, get a taster task per candidate goal, and leave with a trial hand. No plan change happens without a confirmation tap (trace check). |
 | USR-12 | P1 | "Why is this in my plan?" | The answer names the goal-to-card-to-skill path from the graph and at least one cited source. |

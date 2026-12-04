@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Funda launch film</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  :root {
+    --beige: #f5efe4; --card: #fbf7f0; --ink: #2e211a; --walnut: #5c3f2e; --muted: #6b5a4e; --line: #e2d6c3;
+    --tint: #eadcc6; --proven: #46613a; --dark: #1f1814; --sand: #d2ad88; --cream: #efe6d6;
+    --bw-black: #0b0b0b; --bw-white: #f7f7f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0b0b; font-family: "Inter", sans-serif; color: var(--ink); }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0b0b; }
+  .clip { position: absolute; inset: 0; overflow: hidden; }
+  .ui { width: 100%; height: 100%; object-fit: cover; background: #f5efe4; }
+  .inner { position: absolute; inset: 0; }
+  .serif { font-family: "Fraunces", serif; }
+  .bw-dark { background: var(--bw-black); color: var(--bw-white); }
+  .bw-light { background: var(--bw-white); color: var(--bw-black); }
+  .beige { background: var(--beige); color: var(--ink); }
+  .walnut-dark { background: var(--dark); color: var(--cream); }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .kicker { font-size: 28px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; z-index: 20; }
+  .cursor svg { display: block; width: 44px; height: 44px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); }
+
+  /* S1 hook */
+  #s1 .wrap { gap: 40px; }
+  #s1-line { position: relative; display: block; font-size: 132px; font-weight: 500; line-height: 1.1; margin: 0; }
+  #s1-strike { position: absolute; left: -2%; right: -2%; top: 54%; height: 9px; background: var(--bw-white); transform-origin: left center; }
+  #s1-checks { display: block; font-size: 76px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+
+  /* S2 reveal */
+  #s2 .wrap { gap: 28px; padding-top: 0; }
+  #s2-word { display: block; font-size: 210px; font-weight: 600; color: var(--walnut); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+  #s2-tag { display: block; font-size: 46px; max-width: 1380px; line-height: 1.3; margin: 0; color: var(--ink); text-wrap: balance; }
+  #s2-cards { display: flex; gap: 32px; margin-top: 44px; }
+  .scard { display: block; width: 380px; background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 28px 32px; text-align: left; }
+  .scard .id { font-size: 34px; font-weight: 700; color: var(--walnut); }
+  .scard .goal { font-family: "Fraunces", serif; font-size: 36px; font-weight: 600; margin-top: 8px; }
+  .scard .meta { font-size: 28px; color: var(--muted); margin-top: 6px; }
+  .badge { display: inline-block; font-size: 26px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line); color: var(--muted); margin-top: 16px; }
+
+  /* app frame */
+  .app { position: absolute; left: 120px; right: 120px; top: 80px; bottom: 80px; background: var(--card); border: 2px solid var(--line); border-radius: 28px; overflow: hidden; }
+  .nav { height: 96px; border-bottom: 2px solid var(--line); display: flex; align-items: center; padding: 0 48px; gap: 44px; font-size: 28px; }
+  .nav .brand { font-family: "Fraunces", serif; font-size: 38px; font-weight: 600; color: var(--walnut); margin-right: 20px; }
+  .nav .link { color: var(--muted); }
+  .nav .on { color: var(--ink); font-weight: 600; border-bottom: 3px solid var(--walnut); padding-bottom: 6px; }
+  .nav .prof { margin-left: auto; border: 2px solid var(--line); border-radius: 14px; padding: 12px 22px; font-weight: 600; color: var(--ink); }
+  .body { position: absolute; left: 72px; right: 72px; top: 140px; bottom: 48px; }
+  h1.page { font-family: "Fraunces", serif; font-size: 72px; font-weight: 600; margin: 0; }
+  .label { font-size: 28px; color: var(--muted); }
+  .btn { display: inline-block; font-size: 28px; font-weight: 600; padding: 16px 30px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn.primary { background: var(--walnut); color: var(--beige); border-color: var(--walnut); }
+
+  /* S3 today */
+  #s3-toggle { position: relative; display: flex; gap: 12px; margin-top: 18px; width: 728px; }
+  #s3-pill { position: absolute; left: 0; top: 0; width: 173px; height: 72px; border-radius: 14px; background: var(--tint); border: 2px solid var(--walnut); }
+  .tog { position: relative; width: 173px; height: 72px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line); border-radius: 14px; font-size: 26px; font-weight: 600; }
+  #s3-step { position: absolute; left: 0; right: 0; top: 330px; background: var(--beige); border: 2px solid var(--line); border-radius: 24px; padding: 40px 48px; }
+  #s3-step .title { font-family: "Fraunces", serif; font-size: 50px; font-weight: 600; margin: 12px 0 10px; }
+  #s3-step .meta { font-size: 28px; color: var(--muted); }
+  #s3-step .btn { position: absolute; right: 48px; bottom: 40px; }
+
+  /* S4 practise */
+  #s4-q { font-family: "Fraunces", serif; font-size: 50px; font-weight: 600; line-height: 1.2; margin: 14px 0 30px; max-width: 1500px; }
+  .opt { display: flex; align-items: center; gap: 22px; border: 2px solid var(--line); border-radius: 16px; padding: 16px 24px; font-size: 28px; margin-bottom: 14px; background: var(--card); width: 960px; }
+  .opt .k { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+  #s4-optB-on { position: absolute; inset: -2px; border-radius: 16px; border: 3px solid var(--walnut); background: rgba(92,63,46,0.08); }
+  #s4-optB { position: relative; }
+  #s4-actions { display: flex; gap: 16px; margin-top: 18px; align-items: center; }
+  #s4-hint { position: absolute; right: 0; top: 190px; width: 520px; background: var(--beige); border: 2px solid var(--line); border-left: 8px solid var(--sand); border-radius: 18px; padding: 26px 30px; font-size: 26px; line-height: 1.4; }
+  #s4-hint b { display: block; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--walnut); margin-bottom: 8px; }
+  #s4-graded { font-size: 28px; color: var(--muted); margin-left: 12px; }
+  #s4-result { position: absolute; right: 0; bottom: 20px; display: flex; align-items: center; gap: 14px; background: var(--proven); color: #f5efe4; border-radius: 16px; padding: 18px 28px; font-size: 30px; font-weight: 700; }
+
+  /* S5 flow */
+  #s5 h2 { position: absolute; left: 140px; top: 120px; margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -0.01em; }
+  #s5 .kicker { position: absolute; left: 140px; top: 80px; }
+  #s5-row { position: absolute; left: 140px; right: 140px; top: 440px; height: 300px; display: flex; align-items: center; justify-content: space-between; }
+  .dots { display: grid; grid-template-columns: repeat(3, 70px); gap: 16px; }
+  .dot { width: 70px; height: 70px; border-radius: 50%; border: 4px solid var(--bw-black); display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; }
+  .dot.fill { background: var(--bw-black); color: var(--bw-white); }
+  .node { width: 330px; height: 200px; border: 4px solid var(--bw-black); border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .node .n1 { font-size: 46px; font-weight: 700; }
+  .node .n2 { font-size: 28px; margin-top: 8px; }
+  .arrow { width: 110px; height: 4px; background: var(--bw-black); position: relative; transform-origin: left center; }
+  .arrow::after { content: ""; position: absolute; right: -4px; top: -12px; border-left: 22px solid var(--bw-black); border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+  #s5-plan { position: relative; width: 260px; height: 260px; }
+  .ver { position: absolute; inset: 0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #s5-v7 { border: 4px solid var(--bw-black); }
+  #s5-v8 { background: var(--bw-black); color: var(--bw-white); }
+  .ver .vl { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ver .vn { font-family: "Fraunces", serif; font-size: 120px; font-weight: 600; line-height: 1; }
+  #s5-cap { position: absolute; left: 140px; bottom: 120px; font-size: 34px; }
+
+  /* S6 change card */
+  #s6-card { position: absolute; left: 200px; right: 200px; top: 90px; bottom: 90px; background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 56px 72px; }
+  #s6-card .eyebrow { display: inline-block; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--walnut); background: var(--tint); border-radius: 999px; padding: 8px 18px; }
+  #s6-title { font-family: "Fraunces", serif; font-size: 72px; font-weight: 600; margin: 18px 0 6px; }
+  #s6-why { font-size: 34px; margin: 0 0 34px; }
+  #s6-why span { background: linear-gradient(transparent 60%, #ecd9bd 60%); }
+  .cols { display: flex; gap: 56px; }
+  .col { flex: 1; }
+  .col h3 { font-size: 26px; font-weight: 700; margin: 0 0 16px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .chip { display: block; font-size: 28px; border-radius: 14px; padding: 14px 20px; margin-bottom: 12px; border: 2px solid var(--line); }
+  .chip.add { background: #eef1e8; border-color: #c8d3bd; }
+  .chip.off { background: #f3ebe0; color: var(--muted); text-decoration: line-through; text-decoration-color: #b9a58f; }
+  #s6-foot { position: absolute; left: 72px; bottom: 50px; display: flex; align-items: center; gap: 14px; font-size: 28px; color: var(--muted); }
+  #s6-check { width: 40px; height: 40px; border-radius: 50%; background: var(--proven); color: #f5efe4; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24px; }
+
+  /* S7 proof */
+  #s7 .wrap { position: absolute; left: 240px; right: 240px; top: 130px; }
+  #s7-h { font-family: "Fraunces", serif; font-size: 90px; font-weight: 600; margin: 0 0 70px; }
+  .meter { margin-bottom: 46px; }
+  .meter .row { display: flex; justify-content: space-between; font-size: 32px; margin-bottom: 14px; }
+  .meter .row .v { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .track { height: 18px; border-radius: 9px; background: #2e2e2e; overflow: hidden; }
+  .fillbar { height: 100%; width: 100%; background: var(--bw-white); transform-origin: left center; border-radius: 9px; }
+  #s7-state { position: absolute; right: 0; top: 34px; width: 280px; height: 72px; }
+  .st { position: absolute; inset: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
+  #s7-prac { border: 3px solid var(--bw-white); }
+  #s7-prov { background: var(--bw-white); color: var(--bw-black); }
+  #s7-foot { font-size: 44px; margin-top: 30px; color: #cfcfcf; }
+
+  /* S8 professor */
+  #s8-bg { position: absolute; left: 120px; top: 80px; width: 900px; bottom: 80px; background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 56px; opacity: 0.55; }
+  #s8-bg .t { font-family: "Fraunces", serif; font-size: 60px; font-weight: 600; }
+  #s8-bg .l { height: 22px; border-radius: 11px; background: var(--line); margin-top: 26px; }
+  #s8-sheet { position: absolute; right: 0; top: 0; bottom: 0; width: 900px; background: var(--card); border-left: 2px solid var(--line); box-shadow: -30px 0 60px rgba(46,33,26,0.12); padding: 56px 60px; }
+  #s8-sheet .h { font-family: "Fraunces", serif; font-size: 52px; font-weight: 600; }
+  #s8-sheet .sub { font-size: 28px; color: var(--muted); margin-top: 4px; }
+  .starter { display: inline-block; font-size: 28px; border: 2px solid var(--line); border-radius: 999px; padding: 10px 20px; margin: 30px 10px 0 0; }
+  .bub { position: absolute; font-size: 29px; line-height: 1.4; border-radius: 22px; padding: 22px 28px; max-width: 640px; }
+  #s8-me { right: 60px; top: 330px; background: var(--walnut); color: var(--beige); }
+  #s8-pro { left: 60px; top: 470px; background: var(--beige); border: 2px solid var(--line); }
+  #s8-btns { position: absolute; left: 60px; top: 690px; display: flex; gap: 16px; }
+  #s8-toast { position: absolute; left: 140px; bottom: 120px; background: var(--ink); color: var(--beige); font-size: 28px; font-weight: 600; border-radius: 16px; padding: 22px 30px; display: flex; gap: 14px; align-items: center; }
+
+  /* S9 two weeks */
+  #s9 h2 { position: absolute; left: 140px; top: 110px; margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -0.01em; }
+  .wk { position: absolute; top: 330px; width: 760px; }
+  #s9-a { left: 140px; } #s9-b { right: 140px; }
+  .wk .t { font-size: 40px; font-weight: 700; }
+  .wk .vr { font-family: "Fraunces", serif; font-size: 60px; font-weight: 600; margin: 8px 0 26px; }
+  .pips { display: flex; flex-wrap: wrap; gap: 12px; width: 760px; }
+  .pip { width: 34px; height: 34px; border-radius: 8px; border: 3px solid var(--bw-black); }
+  .pip.on { background: var(--bw-black); }
+  .tag { display: inline-block; font-size: 28px; border: 3px solid var(--bw-black); border-radius: 999px; padding: 12px 24px; margin-top: 34px; margin-right: 12px; }
+  #s9-div { position: absolute; left: 959px; top: 330px; width: 2px; height: 520px; background: #cfcfcf; }
+
+  /* S10 outro */
+  #s10-word { display: block; font-size: 230px; font-weight: 600; line-height: 1; margin: 0; color: var(--cream); letter-spacing: -0.02em; }
+  #s10-line { display: block; font-size: 50px; margin: 36px 0 0; color: var(--sand); max-width: 1400px; text-wrap: balance; }
+  #s10-credit { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; font-size: 22px; color: #a8957f; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="79">
+
+  <!-- S1 hook -->
+  <section id="s1" class="clip bw-dark" data-start="0" data-duration="5" data-track-index="0">
+    <div class="inner center wrap" id="s1-in">
+      <div style="position:relative"><h1 id="s1-line" class="serif">You said you know it.</h1><div id="s1-strike"></div></div>
+      <p id="s1-checks">Funda checks.</p>
+    </div>
+  </section>
+
+  <!-- S2 reveal -->
+  <section id="s2" class="clip beige" data-start="5" data-duration="8.6" data-track-index="0">
+    <div class="inner center wrap" id="s2-in">
+      <h1 id="s2-word" class="serif">Funda</h1>
+      <p id="s2-tag">A study plan that changes when your answers do, and tells you why.</p>
+      <div id="s2-cards">
+        <div class="scard"><div class="id">S028</div><div class="goal">Software engineer</div><div class="meta">CSE, semester 3</div><span class="badge">Synthetic</span></div>
+        <div class="scard"><div class="id">S026</div><div class="goal">AI engineer</div><div class="meta">CSE, semester 5</div><span class="badge">Synthetic</span></div>
+        <div class="scard"><div class="id">S013</div><div class="goal">Designer</div><div class="meta">CSE, semester 4</div><span class="badge">Synthetic</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 evidence to re-plan (B/W) -->
+  <section id="s5" class="clip bw-light" data-start="29" data-duration="8" data-track-index="0">
+    <div class="inner" id="s5-in">
+      <div class="kicker">How a plan changes</div>
+      <h2 id="s5-h">Answers become evidence.</h2>
+      <div id="s5-row">
+        <div>
+          <div class="dots"><div class="dot fill s5d">&#10003;</div><div class="dot fill s5d">&#10003;</div><div class="dot s5d">&#10005;</div><div class="dot fill s5d">&#10003;</div><div class="dot fill s5d">&#10003;</div><div class="dot s5d">&#10005;</div></div>
+          <div style="font-size:28px;margin-top:16px;font-weight:600" id="s5-lab">graded answers</div>
+        </div>
+        <div class="arrow" id="s5-a1"></div>
+        <div class="node" id="s5-n1"><div class="n1">Evidence</div><div class="n2">a belief per topic</div></div>
+        <div class="arrow" id="s5-a2"></div>
+        <div class="node" id="s5-n2"><div class="n1">Engine</div><div class="n2">one re-plan per block</div></div>
+        <div class="arrow" id="s5-a3"></div>
+        <div id="s5-plan">
+          <div class="ver" id="s5-v7"><div class="vl">Plan</div><div class="vn">v7</div></div>
+          <div class="ver" id="s5-v8"><div class="vl">Plan</div><div class="vn">v8</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 proof (B/W) -->
+  <section id="s7" class="clip bw-dark" data-start="47.2" data-duration="9.6" data-track-index="0">
+    <div class="inner" id="s7-in">
+      <div class="wrap">
+        <h2 id="s7-h">Proven means proven.</h2>
+        <div id="s7-state"><div class="st" id="s7-prac">Practising</div><div class="st" id="s7-prov">Proven</div></div>
+        <div class="meter s7m"><div class="row"><span>Checks taken</span><span class="v"><span id="s7-v1">0</span> / 3</span></div><div class="track"><div class="fillbar" id="s7-f1"></div></div></div>
+        <div class="meter s7m"><div class="row"><span>Different questions right</span><span class="v"><span id="s7-v2">0</span> / 2</span></div><div class="track"><div class="fillbar" id="s7-f2"></div></div></div>
+        <div class="meter s7m"><div class="row"><span>Ability estimate</span><span class="v"><span id="s7-v3">0.00</span> / 0.85</span></div><div class="track"><div class="fillbar" id="s7-f3"></div></div></div>
+        <div id="s7-foot">Saying you know it isn&rsquo;t proof.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 two weeks (B/W) -->
+  <section id="s9" class="clip bw-light" data-start="65.4" data-duration="7.8" data-track-index="0">
+    <div class="inner" id="s9-in">
+      <h2 id="s9-h">Same student. Two different weeks.</h2>
+      <div class="wk" id="s9-a" data-hold><div class="t">Strong week</div><div class="vr">Plan v1 &rarr; v5</div><div class="pips" id="s9-pa"></div><span class="tag s9t">you showed you already know it</span></div>
+      <div id="s9-div"></div>
+      <div class="wk" id="s9-b" data-hold><div class="t">Weak week</div><div class="vr">Plan v5 &rarr; v20</div><div class="pips" id="s9-pb"></div><span class="tag s9u">these answers were hard going</span><span class="tag s9u">your answers and your goal point different ways</span></div>
+    </div>
+  </section>
+
+  <!-- S10 outro -->
+  <section id="s10" class="clip walnut-dark" data-start="73.2" data-duration="5.8" data-track-index="0">
+    <div class="inner center" id="s10-in">
+      <h1 id="s10-word" class="serif">Funda</h1>
+      <p id="s10-line">A plan that changes when your answers do, and says why.</p>
+      <div id="s10-credit" data-layout-ignore>Students shown are synthetic. Music: Sascha Ende, ende.app (CC BY 4.0)</div>
+    </div>
+  </section>
+
+  <!-- real UI, recorded from the running prototype -->
+  <video id="ui-today" class="clip ui" src="assets/ui/today.mp4" muted playsinline data-start="13.6" data-duration="6.6" data-media-start="0.2" data-playback-rate="1.15" data-track-index="1"></video>
+  <video id="ui-practise" class="clip ui" src="assets/ui/practise.mp4" muted playsinline data-start="20.2" data-duration="6.0" data-media-start="0.4" data-track-index="1"></video>
+  <img id="ui-result" class="clip ui" src="assets/ui/practise-result.png" alt="" data-start="26.2" data-duration="2.8" data-track-index="1" />
+  <video id="ui-changes" class="clip ui" src="assets/ui/changes.mp4" muted playsinline data-start="37" data-duration="10.2" data-media-start="0" data-track-index="1"></video>
+  <video id="ui-prof" class="clip ui" src="assets/ui/professor.mp4" muted playsinline data-start="56.8" data-duration="8.6" data-media-start="0" data-playback-rate="1.35" data-track-index="1"></video>
+
+  <!-- audio -->
+  <audio id="music" src="assets/music/happy-beats-business-moves-vol-9-by-ende-dot-app.mp3" data-start="0" data-duration="79" data-track-index="10" data-volume="1"
+    data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.32},{"t":0.7,"v":0.14},{"t":76.7,"v":0.14},{"t":77.2,"v":0.3},{"t":79,"v":0}]}]}'></audio>
+  <audio id="vo01" src="assets/vo/vo01.wav" data-start="0.8" data-duration="3.2" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo02" src="assets/vo/vo02.wav" data-start="5.3" data-duration="7.62" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo03" src="assets/vo/vo03.wav" data-start="13.9" data-duration="5.38" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo04" src="assets/vo/vo04.wav" data-start="20.5" data-duration="7.58" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo05" src="assets/vo/vo05.wav" data-start="29.3" data-duration="6.87" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo06" src="assets/vo/vo06.wav" data-start="37.3" data-duration="8.96" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo07" src="assets/vo/vo07.wav" data-start="47.5" data-duration="8.52" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo08" src="assets/vo/vo08.wav" data-start="57.1" data-duration="7.43" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo09" src="assets/vo/vo09.wav" data-start="65.7" data-duration="5.32" data-track-index="3" data-volume="1"></audio>
+  <audio id="vo10" src="assets/vo/vo10.wav" data-start="73.5" data-duration="3.38" data-track-index="3" data-volume="1"></audio>
+  <!-- sfx -->
+  <audio id="sfx6" src="assets/sfx/impactSoft_medium_001.ogg" data-start="34.6" data-duration="0.18" data-track-index="6" data-volume="0.45"></audio>
+  <audio id="sfx7" src="assets/sfx/impactSoft_medium_001.ogg" data-start="54.3" data-duration="0.18" data-track-index="6" data-volume="0.45"></audio>
+</div>
+
+<script>
+  // build pips (static DOM, deterministic)
+  (function () {
+    const a = document.getElementById("s9-pa"), b = document.getElementById("s9-pb");
+    for (let i = 0; i < 5; i++) { const p = document.createElement("div"); p.className = "pip s9pa"; a.appendChild(p); }
+    for (let i = 0; i < 16; i++) { const p = document.createElement("div"); p.className = "pip s9pb"; b.appendChild(p); }
+  })();
+
+  const tl = gsap.timeline({ paused: true });
+  const E = "power3.out";
+  const rise = (sel, t, o = {}) => tl.fromTo(sel, { opacity: 0, y: o.y ?? 28, scale: o.s ?? 1 }, { opacity: 1, y: 0, scale: 1, duration: o.d ?? 0.5, ease: o.e ?? E, stagger: o.st ?? 0 }, t);
+  const scene = (id, start, dur, out = 0.3) => {
+    tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, start);
+    tl.to(id, { opacity: 0, duration: out, ease: "power1.in" }, start + dur - out);
+  };
+  const click = (sel, t) => tl.to(sel, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
+  const count = (el, from, to, t, d, dec) => {
+    const o = { v: from }, node = document.getElementById(el);
+    tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { node.textContent = o.v.toFixed(dec); } }, t);
+  };
+
+  // S1 hook
+  tl.to("#s1-in", { opacity: 0, duration: 0.3, ease: "power1.in" }, 4.7);
+  tl.fromTo("#s1-line", { scale: 1 }, { scale: 1.03, duration: 2, ease: "sine.out" }, 0);
+  tl.fromTo("#s1-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 2.0);
+  tl.to("#s1-line", { opacity: 0.45, duration: 0.4 }, 2.3);
+  rise("#s1-checks", 2.9, { y: 30, s: 0.96, d: 0.55 });
+
+  // S2 reveal
+  scene("#s2-in", 5, 8.6);
+  rise("#s2-word", 5.2, { y: 50, s: 0.95, d: 0.8 });
+  rise("#s2-tag", 6.3, { y: 24, d: 0.6 });
+  tl.to("#s2-word", { scale: 1.04, duration: 4.6, ease: "sine.inOut" }, 8.6);
+  rise("#s2-cards .scard", 9.4, { y: 40, d: 0.55, st: 0.18 });
+
+  // S5 flow
+  scene("#s5-in", 29, 8);
+  rise("#s5 .kicker", 29.05, { y: 10, d: 0.35 });
+  rise("#s5-h", 29.15, { y: 24, d: 0.5 });
+  rise("#s5-lab", 29.5, { y: 10, d: 0.35 });
+  rise(".s5d", 29.5, { y: 0, s: 0.6, d: 0.35, st: 0.08, e: "back.out(2)" });
+  tl.fromTo("#s5-a1", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: E }, 30.8);
+  rise("#s5-n1", 31.0, { y: 16, d: 0.45 });
+  tl.fromTo("#s5-a2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: E }, 32.3);
+  rise("#s5-n2", 32.5, { y: 16, d: 0.45 });
+  tl.fromTo("#s5-a3", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: E }, 33.6);
+  rise("#s5-v7", 33.8, { y: 16, d: 0.4 });
+  tl.set("#s5-v8", { opacity: 0 }, 29);
+  tl.fromTo("#s5-v8", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 34.6);
+  tl.to("#s5-v7", { opacity: 0, duration: 0.3 }, 34.6);
+
+  // S7 proof
+  scene("#s7-in", 47.2, 9.6);
+  rise("#s7-h", 47.4, { y: 30, d: 0.6 });
+  rise(".s7m", 48.5, { y: 18, d: 0.4, st: 0.12 });
+  rise("#s7-state", 48.9, { y: 10, d: 0.4 });
+  tl.set("#s7-prov", { opacity: 0 }, 47.2);
+  tl.fromTo("#s7-f1", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 49.9);
+  count("s7-v1", 0, 3, 49.9, 0.8, 0);
+  tl.fromTo("#s7-f2", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 50.9);
+  count("s7-v2", 0, 2, 50.9, 0.8, 0);
+  tl.fromTo("#s7-f3", { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power2.out" }, 52.6);
+  count("s7-v3", 0, 0.85, 52.6, 1.3, 2);
+  tl.fromTo("#s7-prov", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 54.3);
+  tl.to("#s7-prac", { opacity: 0, duration: 0.25 }, 54.3);
+  rise("#s7-foot", 54.6, { y: 14, d: 0.5 });
+
+  // S9 two weeks
+  scene("#s9-in", 65.4, 7.8);
+  rise("#s9-h", 65.5, { y: 24, d: 0.5 });
+  rise("#s9-a", 66.6, { y: 20, d: 0.45 });
+  tl.fromTo(".s9pa", { backgroundColor: "rgba(11,11,11,0)" }, { backgroundColor: "#0b0b0b", duration: 0.15, stagger: 0.16 }, 66.9);
+  rise("#s9-b", 67.2, { y: 20, d: 0.45 });
+  tl.fromTo(".s9pb", { backgroundColor: "rgba(11,11,11,0)" }, { backgroundColor: "#0b0b0b", duration: 0.1, stagger: 0.07 }, 67.5);
+  tl.set([".s9t", ".s9u"], { opacity: 0 }, 65.4);
+  rise(".s9t", 68.6, { y: 12, d: 0.4 });
+  rise(".s9u", 68.9, { y: 12, d: 0.4, st: 0.25 });
+
+  // S10 outro
+  scene("#s10-in", 73.2, 5.8, 0.9);
+  rise("#s10-word", 73.4, { y: 40, s: 0.96, d: 0.8 });
+  rise("#s10-line", 74.2, { y: 20, d: 0.6 });
+  rise("#s10-credit", 75.2, { y: 0, d: 0.5 });
+
+  tl.set(["#ui-today","#ui-practise","#ui-result","#ui-changes","#ui-prof"], { opacity: 0 }, 0);
+  // real UI fades
+  [["#ui-today",13.6,6.6],["#ui-practise",20.2,6.0],["#ui-changes",37,10.2],["#ui-prof",56.8,8.6]].forEach(([id,t,d]) => {
+    tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t);
+    tl.to(id, { opacity: 0, duration: 0.3 }, t + d - 0.3);
+  });
+  tl.fromTo("#ui-result", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 26.2);
+  tl.to("#ui-result", { opacity: 0, duration: 0.3 }, 28.7);
+
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

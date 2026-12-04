@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-from prototype.api import db, sources
+from prototype.api import db, qgen_bank, sources
 from prototype.api.grading import Key, answer_text, parse_key
 
 def question_id(item_id: str) -> str:
@@ -23,17 +23,21 @@ _ROWS: dict[str, dict] | None = None
 
 
 def preload() -> int:
-    """Every question with its stem and key, held in memory (3,700 rows): an item lookup never waits on the DB."""
+    """Cache displayable questions with their stems and keys for student item lookups."""
     global _ROWS
     with db.cursor() as cur:
         cur.execute(
             """SELECT q.id, q.format, q.question_text, q.difficulty, q.source, s.question_text AS stem_text,
-                      a.options, a.answer, a.solution
+                      a.options, a.answer, a.solution, h.nudge, h.step
                FROM kg_questions q
+               LEFT JOIN kg_hints h ON h.question_id = q.id
                LEFT JOIN kg_questions s ON s.id = q.stem_id
-               LEFT JOIN kg_answers a ON a.question_id = q.id"""
+               LEFT JOIN kg_answers a ON a.question_id = q.id
+               WHERE NOT q.needs_figure"""
         )
         _ROWS = {r["id"]: dict(r) for r in cur.fetchall()}
+        # GENERATE_QUESTION=on adds judge-verified generated items to the same store; off (default) adds nothing
+        _ROWS.update({g["id"]: qgen_bank.kg_row(g) for g in qgen_bank.fetch(cur)})
     return len(_ROWS)
 
 
@@ -52,6 +56,9 @@ def key_for(qid: str) -> tuple[Key, dict] | None:
 
 @lru_cache(maxsize=8192)
 def _sources(qid: str) -> tuple:
+    r = _row(qid)
+    if r is not None and r.get("generated"):
+        return (qgen_bank.source(r),)
     return (sources.source_of(qid),)
 
 
@@ -85,6 +92,12 @@ def item_reveal(item_id: str) -> dict:
     key, r = k
     return {"answer": answer_text(key, r["options"], r["answer"]), "solution": r["solution"],
             "sources": list(_sources(qid))}
+
+
+def stored_hint(item_id: str, rung: int) -> str | None:
+    """The pre-made hint for rung 1 (nudge) or 2 (worked step), from kg_hints (R-034); None when there is none."""
+    r = _row(question_id(item_id)) or {}
+    return r.get({1: "nudge", 2: "step"}.get(rung, ""))
 
 
 def solution_steps(item_id: str) -> list[str]:

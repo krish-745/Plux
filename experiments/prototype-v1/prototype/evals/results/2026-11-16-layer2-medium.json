@@ -1,0 +1,684 @@
+{
+ "gold": "queries.jsonl",
+ "student": "S026",
+ "effort": "medium",
+ "model": "openrouter/openai/gpt-6-luna",
+ "summary": {
+  "course_fact": {
+   "declined": 6,
+   "misrouted": 2
+  },
+  "multi_page": {
+   "pass_declined": 3,
+   "declined": 2
+  },
+  "pyq_topic": {
+   "pass_declined": 10
+  },
+  "rule": {
+   "pass_declined": 4,
+   "misrouted": 2
+  },
+  "rule_unanswerable": {
+   "pass_declined": 1
+  },
+  "summarise_module": {
+   "pass_declined": 5
+  },
+  "topic": {
+   "pass_declined": 11,
+   "declined": 3,
+   "answered_from_other_notes": 1
+  }
+ },
+ "rows": [
+  {
+   "kind": "course_fact",
+   "query": "how many credits is IT workshop",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 1190,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "course_fact",
+   "query": "AI concepts course credits?",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 82,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "course_fact",
+   "query": "credits for intro to data science",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 32,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "course_fact",
+   "query": "DSA credits",
+   "intent": "what_next",
+   "route": "default",
+   "source": "template",
+   "ms": 191,
+   "reply": "Next: Memory hierarchy and locality, about 12 minutes, because it's a quick check on something you've done.",
+   "sources": [],
+   "declined": false,
+   "outcome": "misrouted"
+  },
+  {
+   "kind": "course_fact",
+   "query": "how many credits is algo (CS2101)",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "course_fact",
+   "query": "DLCO credits",
+   "intent": "what_next",
+   "route": "default",
+   "source": "template",
+   "ms": 56,
+   "reply": "Next: Memory hierarchy and locality, about 12 minutes, because it's a quick check on something you've done.",
+   "sources": [],
+   "declined": false,
+   "outcome": "misrouted"
+  },
+  {
+   "kind": "course_fact",
+   "query": "discrete maths how many credits",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 143,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "course_fact",
+   "query": "is CS2203 AI 3 or 4.5 credits",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 42,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "topic",
+   "query": "avl insert - when do we need two rotations instead of one",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 30,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "what happens on the stack when one function calls another in C, like nCr calling factorial",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 27,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "examples of data that isnt bell curve shaped",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 30,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "verilog how do i test my module in simulation (DLCO)",
+   "intent": "outside_kb",
+   "route": "rules",
+   "source": "rules",
+   "ms": 31,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "topic",
+   "query": "nlp text generation: creative vs factual sampling tradeoff",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 38,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "regex to dfa: why put # at the end and number the positions in the tree",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 34,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "insertion sort pseudocode daa",
+   "intent": "explain_topic",
+   "route": "llm",
+   "source": "llm",
+   "ms": 39,
+   "reply": "For Insertion sort, take each item from the unsorted part and insert it into the right place in the sorted part:\n``text\nfor i = 1 to n - 1:\n    key = arr[i]\n    j = i - 1\n    while j >= 0 and arr[j] > key:\n        arr[j + 1] = arr[j]\n        j = j - 1\n    arr[j + 1] = key\n``",
+   "sources": [
+    {
+     "note_id": "n_csx03_71739a_2858fc8c",
+     "sha256": "71739ab7275faecdc2e3f41a5a22aff3d97b54571bc0f9cad09781415b674b5e",
+     "pages": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+     ]
+    },
+    {
+     "note_id": "n_csx03_71739a_bd862986",
+     "sha256": "71739ab7275faecdc2e3f41a5a22aff3d97b54571bc0f9cad09781415b674b5e",
+     "pages": [
+      34,
+      35,
+      36
+     ]
+    }
+   ],
+   "declined": false,
+   "outcome": "answered_from_other_notes"
+  },
+  {
+   "kind": "topic",
+   "query": "how did classical economics end after mill",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "who did deep blue beat in 1997",
+   "intent": "off_topic",
+   "route": "llm",
+   "source": "llm",
+   "ms": 26,
+   "reply": "That\u2019s outside what I have on file.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "topic",
+   "query": "mechanics sample problem: bracket on a vertical pipe, min distance before it slips",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 38,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "what stops a message from getting across properly (comm skills)",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 27,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "gini index formula, when is it max and when is it 0",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "model based reflex agent vs simple reflex agent",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 176,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "dbms on delete cascade vs set null",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 32,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "topic",
+   "query": "mistakes people make when sending a crypto transaction",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 33,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "hersey blanchard situational leadership pyq",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 34,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "intro to programming midsem mcq: computer used for banking and science both, which property",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 43,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "ME1102 quiz 1 three cables on a bracket find unit vectors",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 65,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "ds quiz: tail pointer in linked list makes which op faster",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 75,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "comm skills midsem transactional model of communication",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 77,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "discrete maths endsem: write 'some real numbers are rational' in logic",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 41,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "os midsem round robin context switch overhead question",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 36,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "dlco pyq hamming code with 4 data bits",
+   "intent": "explain_topic",
+   "route": "llm",
+   "source": "llm",
+   "ms": 35,
+   "reply": "I don\u2019t have an actual DLCO PYQ on file, but the notes say 4 data bits can use 3 check bits. Put check bits in positions 1, 2 and 4, and data bits in the remaining positions; set each check bit so its checked group has even parity. The notes don\u2019t include a worked 4-data-bit example.",
+   "sources": [
+    {
+     "note_id": "n_csx07_46eb6c_1eb50ba5",
+     "sha256": "46eb6c30170cc5b8e63c91de3224aff5020ef5e433159aa65451a9affe78c9e4",
+     "pages": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206
+     ]
+    },
+    {
+     "note_id": "n_csx07_46eb6c_ae04d27b",
+     "sha256": "46eb6c30170cc5b8e63c91de3224aff5020ef5e433159aa65451a9affe78c9e4",
+     "pages": [
+      194,
+      195,
+      196,
+      197,
+      198
+     ]
+    }
+   ],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "algo midsem avl insert then delete with rotations",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 37,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "pyq_topic",
+   "query": "toc midsem nfa with given number of states",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 33,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "rule",
+   "query": "max credits i can take in one sem",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 134,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "rule_unanswerable",
+   "query": "what cgpa do i need for a minor",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 36,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "rule",
+   "query": "can i do NPTEL for credits, how many max",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "rule",
+   "query": "do i need permission before taking an nptel course",
+   "intent": "what_next",
+   "route": "llm",
+   "source": "template",
+   "ms": 52,
+   "reply": "Next: Memory hierarchy and locality, about 12 minutes, because it's a quick check on something you've done.",
+   "sources": [],
+   "declined": false,
+   "outcome": "misrouted"
+  },
+  {
+   "kind": "rule",
+   "query": "how much can i bunk before they stop me from writing endsem",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 27,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "rule",
+   "query": "can i do a 6 month internship instead of sitting in classes",
+   "intent": "plan_request",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "Tell me which course (by its code, like CSX06) you'd drop, or which goal you'd switch to: Software engineer, Product or founder, AI engineer, Designer, Higher studies, Finance or consulting, Civil services.",
+   "sources": [],
+   "declined": false,
+   "outcome": "misrouted"
+  },
+  {
+   "kind": "rule",
+   "query": "what happens if my cpi drops below 5",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 33,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "multi_page",
+   "query": "avl trees come in both DSA and algo, whats the idea and how does insert rebalance",
+   "intent": "outside_kb",
+   "route": "rules",
+   "source": "rules",
+   "ms": 44,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "multi_page",
+   "query": "bfs in AI search vs bfs in DS graph traversal, same thing?",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 30,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "multi_page",
+   "query": "regex in toc vs regex in it workshop and nlp",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "multi_page",
+   "query": "k means clustering explained + any pyq on it",
+   "intent": "explain_topic",
+   "route": "llm",
+   "source": "llm",
+   "ms": 31,
+   "reply": "dav kmeans is k-means, a clustering topic taught in CSX47 (Data Analysis and Visualization); I don\u2019t have an explanation of the method on file. Past-question examples for it are also outside what I have on file.",
+   "sources": [],
+   "declined": true,
+   "outcome": "declined"
+  },
+  {
+   "kind": "multi_page",
+   "query": "how does one step of gradient descent work, nlp slides and the AI tutorial q",
+   "intent": "explain_topic",
+   "route": "rules",
+   "source": "llm",
+   "ms": 33,
+   "reply": "I only have Gradient descent and learning rate listed as \u201cGradient descent and learning rate,\u201d taught in CSX10 (Optimization Techniques); the actual step-by-step explanation and your NLP slides or AI tutorial question are outside what I have on file. Share the slide or question, and I can help you work through it.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "summarise the uninformed search lecture for AI endsem",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 173,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "quick summary of decision trees from pattern recognition",
+   "intent": "explain_topic",
+   "route": "llm",
+   "source": "llm",
+   "ms": 32,
+   "reply": "I have dav decision trees listed as \u201cDecision trees,\u201d taught in CSX47 (Data Analysis and Visualization), but I don\u2019t have its pattern-recognition content on file. Share your notes or course material and I can give you a quick summary.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "dbms chapter 3 relational model in short",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "gist of ch 7 classical to modern economics, need it before quiz",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  },
+  {
+   "kind": "summarise_module",
+   "query": "mechanics friction chapter summary",
+   "intent": "outside_kb",
+   "route": "llm",
+   "source": "rules",
+   "ms": 28,
+   "reply": "That's outside what I have on file for your courses, so I won't guess. Ask about a topic in your week, or open Practise for a hint on the question.",
+   "sources": [],
+   "declined": true,
+   "outcome": "pass_declined"
+  }
+ ]
+}

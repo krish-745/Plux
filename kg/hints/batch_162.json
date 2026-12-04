@@ -1,0 +1,162 @@
+{
+ "q_csx17_ese2019_bf22ce_1_a": {
+  "nudge": "Ordinary least squares chooses the intercept alpha and slope beta that minimize the sum of squared vertical residuals.",
+  "step": "Compute the sample means x_bar and y_bar, then calculate S_xx and S_xy from the infant chest-size and weight table to find beta = S_xy / S_xx."
+ },
+ "q_csx17_ese2019_bf22ce_1_b": {
+  "nudge": "In simple linear regression, the ANOVA table partitions total sum of squares SST into regression SSR and residual SSE, with t-stats for each coefficient.",
+  "step": "Compute the fitted values and residual sum of squares SSE first, then find the residual variance s^2 = SSE/(n - 2) and standard errors of alpha and beta."
+ },
+ "q_csx17_ese2019_bf22ce_1_c": {
+  "nudge": "A linear relationship between predictor and response is tested via H_0: beta = 0 using the slope's t-statistic or ANOVA F-statistic.",
+  "step": "Compare the p-value (or |t| statistic) for the slope beta from your ANOVA table against the chosen significance level alpha (such as 0.05)."
+ },
+ "q_csx17_ese2019_bf22ce_1_d": {
+  "nudge": "The fraction of total variance explained by a linear regression model is the coefficient of determination R^2 = SSR / SST.",
+  "step": "Compute SST = sum((y_i - y_bar)^2) and SSE = sum((y_i - y_hat_i)^2) from the fitted line, then set up 1 - SSE / SST."
+ },
+ "q_csx17_ese2019_bf22ce_2_a": {
+  "nudge": "In multiple regression with p = 3 predictors, the overall F-test checks whether at least one slope coefficient is non-zero.",
+  "step": "Use the given regression equation to compute predicted nitrous oxide y_hat for each row in Table 2, then find SSR (df = 3) and SSE (df = n - 4)."
+ },
+ "q_csx17_ese2019_bf22ce_2_d": {
+  "nudge": "Forward stepwise selection starts from the null model and adds one predictor at a time that most improves a chosen criterion such as SSE or AIC.",
+  "step": "Fit each single-predictor model (x_1, x_2, x_3 individually) using the given coefficients and compare their residual sums of squares to pick the first predictor."
+ },
+ "q_csx17_ese2019_bf22ce_3_a": {
+  "nudge": "Bayes' theorem expresses the posterior class probability p_k(x) as the prior times class density divided by the marginal mixture density.",
+  "step": "Put pi_k * f_k(x) in the numerator and sum pi_j * f_j(x) over classes j in {0, 1} in the denominator."
+ },
+ "q_csx17_ese2019_bf22ce_3_b": {
+  "nudge": "The empirical prior probability pi_k is the fraction of training emails that belong to class k.",
+  "step": "Count how many of the 10,000 labeled emails have Y = k and divide by the total sample size N = 10,000."
+ },
+ "q_csx17_ese2019_bf22ce_3_c": {
+  "nudge": "When class densities are Gaussian with a shared variance sigma^2, the quadratic x^2 term cancels when comparing log-posteriors across classes.",
+  "step": "Take the natural logarithm of the numerator pi_k * f_k(x), expand (x - mu_k)^2, and drop terms that do not depend on k."
+ },
+ "q_csx17_ese2019_bf22ce_3_d": {
+  "nudge": "LDA estimates class priors by sample proportions, class means by sample averages, and the common variance by pooling within-class squared deviations.",
+  "step": "Write the sample mean mu_hat_k for class k, then pool sum((x_i - mu_hat_k)^2) across both classes and divide by N - K."
+ },
+ "q_csx17_ese2019_bf22ce_3_e": {
+  "nudge": "With class 0 as Not Spam and class 1 as Spam, sensitivity is the true positive rate and specificity is the true negative rate.",
+  "step": "Read the confusion matrix counts (9432, 138, 235, 195), assign which class is positive, and form TP/(TP + FN) and TN/(TN + FP)."
+ },
+ "q_csx17_ese2019_bf22ce_3_f": {
+  "nudge": "The ROC curve plots sensitivity against (1 - specificity) across classification thresholds, and AUC summarizes overall ranking separability.",
+  "step": "Define AUC as the probability a random positive ranks above a random negative, then explain how raising the decision threshold trades sensitivity for higher specificity."
+ },
+ "q_csx17_ese2022_cdff1d_1": {
+  "nudge": "A normal random variable is standardized to z = (X - mu) / sigma to look up tail probabilities.",
+  "step": "Find the available commute window from 8:40 A.M. to 9:00 A.M. in minutes, then compute the z-score for exceeding that duration with mu = 24 and sigma = 3.8."
+ },
+ "q_csx17_ese2022_cdff1d_10": {
+  "nudge": "With damping factor 1, PageRank satisfies r = M * r where each node splits its rank equally among its outgoing links.",
+  "step": "Write the out-degree of nodes 1, 2, 3, and 4 from the directed edges, then set up the four linear balance equations r_j = sum_{i->j} r_i / out(i) with sum(r) = 1."
+ },
+ "q_csx17_ese2022_cdff1d_12_a": {
+  "nudge": "K-means assigns each data point to the cluster whose current center has the smallest Euclidean distance.",
+  "step": "Compute |x - 3.0| and |x - 13.0| for each of 5, 7, 10, and 12, and assign each point to the closer center."
+ },
+ "q_csx17_ese2022_cdff1d_12_b": {
+  "nudge": "After assignment, each K-means cluster center is updated to the arithmetic mean of the points assigned to it.",
+  "step": "Take the points assigned to c_1 in part (a) and average them for the new c_1; do the same for c_2."
+ },
+ "q_csx17_ese2022_cdff1d_12_c": {
+  "nudge": "Lloyd's K-means algorithm strictly decreases (or preserves) the within-cluster sum of squares at every step over finitely many partitions.",
+  "step": "Consider whether there are finitely many ways to partition n points into k clusters and whether the objective can ever increase."
+ },
+ "q_csx17_ese2022_cdff1d_13": {
+  "nudge": "For an undirected unweighted graph, the unnormalized graph Laplacian is L = D - A.",
+  "step": "Write the 4x4 degree diagonal matrix D from vertex degrees in Fig: SC and subtract the 4x4 adjacency matrix A."
+ },
+ "q_csx17_ese2022_cdff1d_14": {
+  "nudge": "A matrix A with eigenvalues 2 and 0 projects every point onto the 1D eigenspace spanned by e_1 while scaling that component by 2.",
+  "step": "Express Ax = 2 * (e_1^T x) * e_1 along the 45-degree line in the direction [0.707, -0.707]^T and sketch where the grid of dots maps."
+ },
+ "q_csx17_ese2022_cdff1d_2": {
+  "nudge": "When continuous measurements are rounded to the nearest integer, exceeding 43 ohms corresponds to X > 43.5 (continuity correction) or X > 43.",
+  "step": "Standardize the threshold using mu = 40 ohms and sigma = 3 ohms to get z, then look up the upper-tail normal probability."
+ },
+ "q_csx17_ese2022_cdff1d_3": {
+  "nudge": "Testing whether the mean height has changed (two-sided) with known sigma = 6.9 and n = 50 uses a two-tailed z-test.",
+  "step": "Write H_0: mu = 162.5 and H_1: mu != 162.5, then compute z = (165.2 - 162.5) / (6.9 / sqrt(50)) and compare with the alpha = 0.05 critical value."
+ },
+ "q_csx17_ese2022_cdff1d_4": {
+  "nudge": "Testing a population variance or standard deviation against sigma_0 = 0.9 uses the chi-square statistic (n - 1)s^2 / sigma_0^2.",
+  "step": "Set up H_0: sigma = 0.9 vs H_1: sigma > 0.9 with df = 10 - 1 = 9, compute chi^2 = 9 * (1.2^2) / (0.9^2), and compare against the alpha = 0.05 table entry."
+ },
+ "q_csx17_ese2022_cdff1d_5": {
+  "nudge": "With known population standard deviation sigma = 0.3, the 95% confidence interval for the mean is x_bar +/- z_{0.025} * (sigma / sqrt(n)).",
+  "step": "Compute the standard error 0.3 / sqrt(36), multiply by z_{0.025} = 1.96, and form 2.6 +/- margin of error."
+ },
+ "q_csx17_ese2022_cdff1d_6": {
+  "nudge": "Naive Bayes compares P(y=0) * P(A|y=0) * P(B|y=0) * P(C|y=0) against the corresponding product for y=1.",
+  "step": "Count the priors P(y=0) and P(y=1) from the 7 rows, then compute the empirical conditional probabilities for A=0, B=0, and C=1 within each class."
+ },
+ "q_csx17_ese2022_cdff1d_8_a": {
+  "nudge": "At the least squares minimum w*, the partial derivatives of J(w) with respect to w_0 and w_1 both equal zero.",
+  "step": "Use dJ/dw_0 = 0 to show the residuals sum to zero, and dJ/dw_1 = 0 to show sum(r_i * x_i) = 0, then expand (x_i - x_bar)."
+ },
+ "q_csx17_ese2022_cdff1d_8_b": {
+  "nudge": "By the normal equations, the least squares residual vector is orthogonal to both the constant vector and the feature vector x.",
+  "step": "Distribute the residual (y_i - w_0* - w_1* x_i) across w_0* + w_1* x_i and apply the two first-order optimality conditions dJ/dw_0 = 0 and dJ/dw_1 = 0."
+ },
+ "q_csx17_ese2022_cdff1d_9_a": {
+  "nudge": "Greedy decision tree learning selects the root feature with the highest information gain H(label) - H(label | feature).",
+  "step": "Compute the parent entropy H(label) from the 8 rows, then compute the conditional entropy for splitting on A, B, and C individually."
+ },
+ "q_csx17_ese2022_cdff1d_9_b": {
+  "nudge": "A minimum-height decision tree for 8 binary rows seeks a root feature whose subsets can each be separated with the fewest further splits.",
+  "step": "Check whether the label can be expressed as a simple Boolean function of a subset of {A, B, C} (for example, testing if one feature is redundant or checking depth-2 trees)."
+ },
+ "q_csx17_ese_2f7867_21": {
+  "nudge": "Gaussian Mixture Models (GMMs) model multi-modal continuous data as a weighted sum of Gaussian components for soft clustering and density estimation.",
+  "step": "Pick three concrete domains (such as speaker recognition, image background subtraction, or anomaly detection) and explain why soft probabilistic cluster assignments help in each."
+ },
+ "q_csx17_ese_2f7867_22": {
+  "nudge": "PCA centers the data matrix, computes the covariance matrix, and projects onto the eigenvector with the largest eigenvalue.",
+  "step": "Compute the column means of X and subtract them to form centered X_c, noting that the second column is exactly twice the first."
+ },
+ "q_csx17_ese_2f7867_23": {
+  "nudge": "PCA finds orthogonal directions of maximum variance (uncorrelatedness), whereas ICA finds directions that maximize statistical independence of non-Gaussian sources.",
+  "step": "Compare PCA and ICA across three axes: statistical goal (uncorrelated vs independent), orthogonality of basis vectors, and Gaussianity assumptions."
+ },
+ "q_csx17_ese_2f7867_24": {
+  "nudge": "K-means alternates between assigning points to the nearest centroid by Euclidean distance and recomputing each centroid as the cluster mean.",
+  "step": "Choose two initial centroids from the 8 2D points (or well-separated guesses), assign every point to the closer centroid, and update the two means until assignments stabilize."
+ },
+ "q_csx17_ese_2f7867_25": {
+  "nudge": "From the confusion matrix, accuracy is (TP + TN)/Total, precision is TP/(TP + FP), recall is TP/(TP + FN), and F1 is 2PR/(P + R).",
+  "step": "Identify TP = 120, TN = 900, FP = 50, and FN = 30 from the table, then substitute into each metric's formula."
+ },
+ "q_csx17_ese_2f7867_26": {
+  "nudge": "A decision tree splits on the feature and threshold that best separates Purchased = Yes from Purchased = No at each node.",
+  "step": "Sort the 10 customer rows by Age and by Income to find candidate thresholds, compute impurity reductions, and pick the best root split."
+ },
+ "q_csx17_ese_2f7867_27": {
+  "nudge": "Minimizing ||y - Xw||_2^2 yields the normal equations X^T X w = X^T y, while Ridge adds lambda ||w||_2^2 to penalize large weights.",
+  "step": "Differentiate L(w) = (y - Xw)^T(y - Xw) with respect to w and set to zero for OLS, then repeat with + lambda * w^T w for Ridge."
+ },
+ "q_csx17_ese_2f7867_28": {
+  "nudge": "Framing an operational ML problem requires specifying the prediction target, available input features and data types, and a matching model family.",
+  "step": "Choose a concrete campus operations task (such as mess demand forecasting or energy usage), list the tabular/time-series features, and justify why a specific algorithm fits."
+ },
+ "q_csx17_ese_2f7867_q10": {
+  "nudge": "In DBSCAN, eps is chosen by inspecting sorted k-nearest-neighbor distances for a sharp bend where noise points separate from dense clusters.",
+  "step": "Recall how plotting k-distances in ascending order reveals a transition elbow/bend that sets the neighborhood radius eps."
+ },
+ "q_csx17_ese_2f7867_q13": {
+  "nudge": "Probabilistic models with latent variables or missing data are commonly fit by alternating expectation and maximization steps.",
+  "step": "Distinguish general optimization algorithms (like SGD) from the iterative two-step likelihood method designed specifically for probabilistic latent-variable models."
+ },
+ "q_csx17_ese_2f7867_q14": {
+  "nudge": "Skewness is the standardized third central moment, quantifying how much a distribution leans left or right around its mean.",
+  "step": "Match each option to its statistical moment: 1st moment (location), 2nd (dispersion), 3rd (asymmetry), and 4th (tail heaviness)."
+ },
+ "q_csx17_ese_2f7867_q15": {
+  "nudge": "k-NN relies on distances in feature space, so high dimensionality (curse of dimensionality) directly affects neighbor distances and accuracy.",
+  "step": "Check which of the four options actually applies to non-parametric k-NN (which has no iterative training loop or learning rate)."
+ }
+}

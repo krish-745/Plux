@@ -1,0 +1,202 @@
+{
+ "n_csx06_36ffa4_31f9de0a_d1": {
+  "nudge": "Try colouring the square with one colour first, then with two.",
+  "step": "Opposite corners share no edge, so they can take the same colour. Try giving two opposite corners one colour and the other two a second colour, then check every edge."
+ },
+ "n_csx06_36ffa4_32022807_d1": {
+  "nudge": "Think about what the entry records about the previous station.",
+  "step": "The entry names the line the fastest route came from one station earlier. An entry is not a skip marker, so the station is still visited. Rule out B: a station with an entry is still on the route."
+ },
+ "n_csx06_36ffa4_33c530c8_d1": {
+  "nudge": "Read each exponent as a repeat of the letter just before it.",
+  "step": "Write each block out in order: two a's, three b's, one a, and two b's. Then join the blocks in sequence. Rule out D: it repeats a block that the exponents do not call for."
+ },
+ "n_csx06_36ffa4_34010a4b_d1": {
+  "nudge": "Ask whether adding AB would connect two parts that are already joined.",
+  "step": "After AC and BC are taken, check whether A and B already sit in one set. Rule out B: the weight only sets the order in which edges are tried, not whether a cycle forms."
+ },
+ "n_csx06_36ffa4_35e330c8_d1": {
+  "nudge": "Use a union bound on the chance that one colouring fails, then compare it with one half.",
+  "step": "For one subset, the chance that every item is the same colour is small. Add those chances over all k subsets. That bound gives the chance of success on each try, and the expected number of tries follows from it."
+ },
+ "n_csx06_36ffa4_35e909b8_d1": {
+  "nudge": "For each set, check whether any codeword is the beginning of another.",
+  "step": "Check each set in turn by asking whether one codeword starts another. Rule out A: 0 is the start of 01."
+ },
+ "n_csx06_36ffa4_36afc692_d1": {
+  "nudge": "Find the pattern's hash first, then list which windows match it.",
+  "step": "Work out each two-digit window's hash modulo 11. Windows that hash to the pattern's value but do not read as the pattern are the spurious hits. Count them."
+ },
+ "n_csx06_36ffa4_38b96a57_d1": {
+  "nudge": "Think about the order in which BFS visits its frontier.",
+  "step": "BFS takes nodes from the front of a line and adds new ones at the back. Rule out C: BFS does not use edge weights to choose the next node."
+ },
+ "n_csx06_36ffa4_39ee0d74_d1": {
+  "nudge": "Look for vertices with few edges, since cutting around them gives a small cut.",
+  "step": "Find the vertex with the fewest edges and count the cut around it. Then check whether any single edge is a bridge, which would give a cut of one."
+ },
+ "n_csx06_36ffa4_3d1edc30_d1": {
+  "nudge": "Floyd-Warshall tests whether going through the middle vertex shortens the path.",
+  "step": "Compare the direct edge from 1 to 3 with the route from 1 to 2 and then 2 to 3. Keep the smaller total."
+ },
+ "n_csx06_36ffa4_4150412a_d1": {
+  "nudge": "Ask what lets the search abandon a branch early.",
+  "step": "With positive numbers, a partial sum above the target cannot shrink later, so the branch can be dropped. Rule out D: sorting the output does not change which branches are searched."
+ },
+ "n_csx06_36ffa4_41884f33_d1": {
+  "nudge": "Check each formula against the rule for this form: an AND of clauses, each with exactly three literals.",
+  "step": "Count the literals in each clause of each option. Rule out C: it is an OR of ANDs, which is the other normal form."
+ },
+ "n_csx06_36ffa4_41be81ba_d1": {
+  "nudge": "In union by rank, the tree with the smaller rank goes under the larger root.",
+  "step": "Compare the two ranks. Rank only rises when two trees of equal rank merge. Rule out C: the rank of the root does not rise when the ranks differ."
+ },
+ "n_csx06_36ffa4_42df6928_d1": {
+  "nudge": "To show hardness, you need a known hard problem and a fast translation from it to the new problem.",
+  "step": "Choose a known NP-hard problem and show a polynomial-time reduction from it to L2. Rule out A: showing membership in NP does not show hardness."
+ },
+ "n_csx06_36ffa4_42f0f34b_d1": {
+  "nudge": "Compare the direct edge with the route through x.",
+  "step": "Work out the route through x by adding its two edge weights. Compare the two totals and keep the smaller."
+ },
+ "n_csx06_36ffa4_43b46d83_d1": {
+  "nudge": "The running total at index 3 adds the counts for all values up to 3.",
+  "step": "Work out the count of each value from 0 to 3 in the input array, then add those counts together."
+ },
+ "n_csx06_36ffa4_4470e130_d1": {
+  "nudge": "Think about what union by rank does to the rank when the two ranks are equal.",
+  "step": "When the ranks match, one root goes under the other, and the rank of the root that remains rises by one."
+ },
+ "n_csx06_36ffa4_44dc5d89_d1": {
+  "nudge": "Follow the stack carefully: the last neighbour pushed is the first one popped.",
+  "step": "From node 0, push 5, 1 and 7 in that order, then pop 7 and look at its ready neighbours. Rule out D: node 0 was visited first, before 7."
+ },
+ "n_csx06_36ffa4_451bc183_d1": {
+  "nudge": "Look for a cut with a small total capacity, since flow cannot exceed it.",
+  "step": "Find the total capacity leaving the source, then check that paths can carry that much. Compare the two amounts."
+ },
+ "n_csx06_36ffa4_45d6a5ba_d1": {
+  "nudge": "When a full match is found, the matcher should keep the longest partial match it can.",
+  "step": "The prefix function gives the longest border of the matched prefix. Use it to continue from that length. Rule out A: restarting at zero throws away partial matches that can still succeed."
+ },
+ "n_csx06_36ffa4_46dbd270_d1": {
+  "nudge": "Kruskal skips an edge only when its two ends are already joined.",
+  "step": "Add edges in weight order and track which vertices are already in the same group. Find the first edge that joins two vertices that are already connected. Rule out D: its edge is skipped only later."
+ },
+ "n_csx06_36ffa4_4828954b_d1": {
+  "nudge": "The prefix function is about borders. Start from the value at the previous position.",
+  "step": "Find the prefix value at the previous position, then check whether the next pattern character extends that border by one."
+ },
+ "n_csx06_36ffa4_4944105c_d1": {
+  "nudge": "Think about the three properties a spanning tree has.",
+  "step": "Check each statement separately: the edge count, whether every edge is a bridge, and whether a new edge always closes a cycle. Decide on each one before you choose."
+ },
+ "n_csx06_36ffa4_49ad5d2b_d1": {
+  "nudge": "Use flow conservation: what enters a vertex must leave it.",
+  "step": "Add the flow on the incoming arcs. That total must leave on the outgoing arc."
+ },
+ "n_csx06_36ffa4_4c488d9e_d1": {
+  "nudge": "Think about how much work each step does once the list is sorted.",
+  "step": "The loop keeps one value and visits each activity once. Rule out D: trying every subset is brute force, which the greedy does not use."
+ },
+ "n_csx06_36ffa4_4d743b47_d1": {
+  "nudge": "A reverse residual arc cancels flow on the forward arc.",
+  "step": "Think about what sending flow backwards along the arc does to the flow already on it. Rule out C: the flow changes by exactly d, so it does not stay the same."
+ },
+ "n_csx06_36ffa4_4dc4f187_d1": {
+  "nudge": "Compare the costs of the two ways to multiply, starting with the first pair.",
+  "step": "Multiply the outer dimensions of the first pair to get its cost. Then multiply the resulting matrix by the last matrix and add the two costs."
+ },
+ "n_csx06_36ffa4_4eeffb8e_d1": {
+  "nudge": "Think about sorting on the most significant column first, then working inside each bin.",
+  "step": "Each bin is sorted on the next column using the same method, then the bins are combined in order. Rule out D: the method looks at one column per step, not at whole numbers."
+ },
+ "n_csx06_36ffa4_4fcd0fff_d1": {
+  "nudge": "Bellman-Ford's cost is the number of vertices times the number of edges.",
+  "step": "Put the dense edge count into that cost formula and simplify. Rule out B: $V^2$ fits sparse graphs, not this one."
+ },
+ "n_csx06_36ffa4_507c121b_d1": {
+  "nudge": "Think about how much work each of the V extractions does when the queue is an array.",
+  "step": "Each extraction scans the array, so the scans add up over all vertices. Rule out A: $E \\log V$ needs a heap, not an array."
+ },
+ "n_csx06_36ffa4_518f3d10_d1": {
+  "nudge": "Ask what it means for two activities to touch at one instant.",
+  "step": "Compare the finish of activity i with the start of activity j. Decide whether meeting at a single point counts as overlapping. Rule out D: touching end points are allowed by the rule."
+ },
+ "n_csx06_36ffa4_533fa7c6_d1": {
+  "nudge": "Separate the two kinds of randomised algorithm: one never errs, the other has a running time that varies.",
+  "step": "Ask whether a Las Vegas algorithm can ever return a wrong answer. Rule out D: random choices are the defining feature of this kind of algorithm."
+ },
+ "n_csx06_36ffa4_53ac2d78_d1": {
+  "nudge": "Relax only changes a value when the new route is better.",
+  "step": "Add the weight to d[u] and compare the total with d[v]. If the new total is not smaller, nothing changes. Rule out C: the predecessor is only set when d[v] changes."
+ },
+ "n_csx06_36ffa4_57e4909a_d1": {
+  "nudge": "A clique needs every pair of its vertices to be joined.",
+  "step": "Look for the largest set of vertices in which every pair has an edge, then check whether a larger set could also work."
+ },
+ "n_csx06_36ffa4_589b90a1_d1": {
+  "nudge": "Schedule the highest weights first, placing each task in a free slot no later than its deadline.",
+  "step": "Sort the tasks by weight, then for each task look for a free slot at or before its deadline. Add up the weights of the tasks that fit."
+ },
+ "n_csx06_36ffa4_592d0696_d1": {
+  "nudge": "Keep track of the stack order: the last neighbour pushed is popped first.",
+  "step": "Visit 5 and push its neighbours. Pop the top node, visit it, and push its new neighbours. Count the visits until the third one. Rule out D: node 0 cannot be reached from 5 before the third visit."
+ },
+ "n_csx06_36ffa4_5acdd94e_d1": {
+  "nudge": "After each pass, a value can only be an estimate of some real walk.",
+  "step": "Check that each estimate is always the weight of a real walk, and that the estimates cover paths up to the number of edges used so far. Rule out A: the first pass only handles paths of one edge."
+ },
+ "n_csx06_36ffa4_5bb19dd0_d1": {
+  "nudge": "Count how many 3s there are in the input, then place them in the sorted output.",
+  "step": "Find the sorted output by listing the values in order, then find the positions of the 3s. Rule out C: those are their input positions, not their output positions."
+ },
+ "n_csx06_36ffa4_5c6e90f1_d1": {
+  "nudge": "The predecessor of j on a direct path from i is the start vertex.",
+  "step": "With a direct edge from i to j, the vertex before j on the path is i. Rule out A: NIL marks the diagonal and missing edges."
+ },
+ "n_csx06_36ffa4_5ce53880_d1": {
+  "nudge": "Ask what each comparison form tells you about the relative order of two elements.",
+  "step": "Each form answers the same question about order. Rule out A: equality tests are dropped because they give no new information, not because they are slow."
+ },
+ "n_csx06_36ffa4_5d28e610_d1": {
+  "nudge": "Track the smallest value in each pass, and count the passes until the list is ordered.",
+  "step": "Do one pass at a time and write the list after each swap. Stop when the list is sorted."
+ },
+ "n_csx06_36ffa4_5d4d16d4_d1": {
+  "nudge": "Follow the search in alphabetical order, and backtrack when a path reaches a dead end.",
+  "step": "From a, try neighbours in order and extend the path until it either closes or gets stuck. Rule out B: f is not joined to a, so that closing edge is missing."
+ },
+ "n_csx06_36ffa4_5e4d2348_d1": {
+  "nudge": "Think about what taking the complement does to the edges between chosen vertices.",
+  "step": "A set of vertices is a clique in G when no complement edge joins two of its vertices. Check the cover condition against the complement's edges. Rule out C: it mixes the clique condition with the wrong graph."
+ },
+ "n_csx06_36ffa4_5fff4528_d1": {
+  "nudge": "Look for two elements that sum to the target.",
+  "step": "Check each option's sum in turn. Rule out C: twelve plus five is more than the target."
+ },
+ "n_csx06_36ffa4_604ff5d7_d1": {
+  "nudge": "Run breadth-first search one level at a time.",
+  "step": "List the nodes one edge from 0, then the nodes reachable from those in one more step. Count only the second ring."
+ },
+ "n_csx06_36ffa4_621ffe30_d1": {
+  "nudge": "Build the Huffman tree by merging the two smallest counts each time.",
+  "step": "Merge the smallest counts in pairs until one tree is left, then read off each letter's code length. Multiply each count by its length and add the products."
+ },
+ "n_csx06_36ffa4_66b35d8e_d1": {
+  "nudge": "NP-complete needs two properties. Check which two.",
+  "step": "One property is membership in NP and the other is hardness. Rule out C: exponential time is not part of the definition."
+ },
+ "n_csx06_36ffa4_67132826_d1": {
+  "nudge": "Think about what the table's size is in terms of the number of items and the sums.",
+  "step": "The table has one row for each item and one column for each sum up to T. Each entry takes constant time to fill. Rule out B: trying all subsets is backtracking, not dynamic programming."
+ },
+ "n_csx06_36ffa4_6747fbc4_d1": {
+  "nudge": "Count the passes: one per digit position, each a counting sort.",
+  "step": "Each pass costs the size of the input plus the number of digit values. Multiply that by the number of digit positions. Rule out A: n log n is the comparison-sort bound, which radix sort does not use."
+ },
+ "n_csx06_36ffa4_68d99c2a_d1": {
+  "nudge": "A reduction turns any instance of P1 into an instance of P2.",
+  "step": "Convert the P1 input, run the fast P2 algorithm, and map the answer back. Rule out D: a reduction from P1 to P2 makes P2 at least as hard as P1, not the other way round."
+ }
+}

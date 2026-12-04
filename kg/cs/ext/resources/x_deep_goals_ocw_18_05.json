@@ -1,0 +1,2364 @@
+{
+ "course": {
+  "id": "x_deep_goals_ocw_18_05",
+  "name": "Introduction to Probability and Statistics",
+  "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence": "CC BY-NC-SA 4.0"
+ },
+ "resources": [
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class02_pset",
+   "title": "Probability and counting practice",
+   "role": "practice",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class02_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "93a6338caa2da589f00eb382bd695e2d123695313df3007a47f9c93ae58d50dc",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class02_pset.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 5,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class03_pset",
+   "title": "Conditional probability and independence practice",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class03_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "7341aac9d1b839773915be7921577f5ebcdc574cfe92b79abfe56afd574d2e6f",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class03_pset.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class04_pset",
+   "title": "Discrete random variables and expectation practice",
+   "role": "practice",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class04_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.25
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "d4ab9ae6f321a86d02fe67854af91cfc5f00796b28ea526db256acb66db276a0",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class04_pset.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 5,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class05a_pset",
+   "title": "Variance and continuous random variables practice",
+   "role": "practice",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class05a_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "e8015d25ff7eb055e8edaf81398753a16669a0c6a43a90d953fbf470a048952a",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class05a_pset.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class05b_pset",
+   "title": "Continuous distributions and histograms practice",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class05b_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "c63c13f5df8b7f1500d9df46ae70f59b5aefb1176aa78ebfc3657c2568c72b70",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class05b_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class06a_pset",
+   "title": "Continuous expectation and quantiles practice",
+   "role": "practice",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class06a_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "cdf",
+     "w": 0.25
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "a3f9c06cc22e060320b26980c7f419c4ca4cd60c02064188dadf57372c85eec5",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class06a_pset.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class06b_pset",
+   "title": "Central limit theorem practice",
+   "role": "practice",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class06b_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "5f89daf2ac08ae77f995d8338950a1d33625743d998350bf9d1a9bbfb52c1592",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class06b_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class07_pset",
+   "title": "Joint distributions, covariance and correlation practice",
+   "role": "practice",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class07_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "0bda9edc8e4c7df0cbe326c3ad9a9b1668f51ea3eb26e49f69ef73b369a7b797",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class07_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class10_pset",
+   "title": "Likelihood practice",
+   "role": "practice",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class10_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "380e9e99bf39e8c3fdfdd7ab7e6307ed53ea608491f9a4f59b0059ec1808cc04",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class10_pset.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class11_pset",
+   "title": "Bayesian inference and updating practice",
+   "role": "practice",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class11_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "cc31d80df34ebfd9ef4757068281b328213b6fa040457340d78873b11beee195",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class11_pset.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 4,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class12_pset",
+   "title": "Bayes' theorem and odds practice",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class12_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "b70e0079b62a0eebec89928902b12877017f004a48cc1621732d2005dd45567f",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class12_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class13_pset",
+   "title": "Continuous Bayesian inference practice",
+   "role": "practice",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class13_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "beta_gamma",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "d5f4401f9f22d3d851286ed92b81f3ac00ec6f14bf5cbd602578d2705c46e48c",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class13_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class15_pset",
+   "title": "Beta and normal priors practice",
+   "role": "practice",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class15_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "beta_gamma",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "fb6ecc4690f3700b3b997e9142711e64b2a19e8ddda820c3b01386fdda0a6625",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class15_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class16_pset",
+   "title": "Comparing means and experimental treatments practice",
+   "role": "practice",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class16_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "2514ab65bc5ee0649e63ee3b44c0f84972345ea2006c20fcbfa5572c827775c4",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class16_pset.pdf",
+   "exercise_count": 1,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class17_pset",
+   "title": "Null hypothesis significance testing practice",
+   "role": "practice",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class17_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "558fa6fd857b87b15c32548e412e9e54c8640d98a441c230edf689d651f8c4c2",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class17_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class18_pset",
+   "title": "Test power and one-sample tests practice",
+   "role": "practice",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class18_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "a014e06880861b261babaf527265bab07feea48387e7c86d98dedd1276f83e11",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class18_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class19_pset",
+   "title": "Chi-square tests practice",
+   "role": "practice",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class19_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "9a249dc4e58791a0151ddbbf6058fd6c7cb7b6b813b1d582f2eceaea4cd683f4",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class19_pset.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 2
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class20_pset",
+   "title": "Multiple testing and stopping rules practice",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class20_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "ccaeef96aead225d3e73fdb8dfa3f1d311cc83e2a89cd48f142d0061037410d4",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class20_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class22_pset",
+   "title": "Confidence intervals for a mean practice",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class22_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "a0c6ec25f5b7fc8d41c4914089d4cc5babdf56e5026a5921e1b188dc8fa4d59d",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class22_pset.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class23_pset",
+   "title": "Confidence intervals and pivoting practice",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class23_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "566eab6b14c43a20ba3d9f4bc52a545f073fa487eb9dedae25f3dec8d6d5627e",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class23_pset.pdf",
+   "exercise_count": 4,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class24_pset",
+   "title": "Parametric and empirical bootstrap practice",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class24_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.5
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "86815ea1ef965be07006c3c9dfd9b2eded26d0c2587b42645c5d77186b7fc855",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class24_pset.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_class26_pset",
+   "title": "Simple linear regression practice",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class26_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_regression_intro",
+     "w": 0.5
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.25
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "fdef1472990680866ea5d33a1188f114b9afe2ecf4fdca9cac80fffe623ebaa8",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_class26_pset.pdf",
+   "exercise_count": 2,
+   "answer_availability": {
+    "complete": 0,
+    "partial": 2,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_classfinal_pset",
+   "title": "Final review practice",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_classfinal_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.25
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.15
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "94eea9724614c7fd4c59df2fde2ab482579c4ac7b798d181af96df258a2f8dc0",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_classfinal_pset.pdf",
+   "exercise_count": 8,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 2,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_exam01",
+   "title": "Exam 1",
+   "role": "practice",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_exam01_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "a613da7596bc236cc996826a4c0034c432643cb6a02ba3077c28a92d27d511ab",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_exam01.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 2,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_exam1_rev_pset",
+   "title": "Exam 1 review",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_exam1_rev_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "3b530534f6237ea562dabaa3b82ceba320a1d2670e6ec68e3e29968a495c7305",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_exam1_rev_pset.pdf",
+   "exercise_count": 14,
+   "answer_availability": {
+    "complete": 12,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_exam2_rev_pset",
+   "title": "Exam 2 review",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_exam2_rev_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.5
+    },
+    {
+     "skill": "chi_square_tests",
+     "w": 0.25
+    },
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "eaa0add4ce3b27aa2eb9dd9bc71d09ab6551ffeee6a76fe0fdd0c0e9437b1121",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_exam2_rev_pset.pdf",
+   "exercise_count": 11,
+   "answer_availability": {
+    "complete": 7,
+    "partial": 4,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_exam_final",
+   "title": "Final exam",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_exam_final_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.25
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.15
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "ea81c5cec816c91dec509c00ca56b62616bcc210a563900e38e6a468b7ae9a38",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_exam_final.pdf",
+   "exercise_count": 13,
+   "answer_availability": {
+    "complete": 6,
+    "partial": 6,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_examf_rev_pset",
+   "title": "Final review",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_examf_rev_pset_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.25
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.15
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "5f4bd4d6c2e6590a9bb92828b4909f6d16a3acd742676d0bdbe19698c580c2d4",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_examf_rev_pset.pdf",
+   "exercise_count": 8,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 2,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam01_all",
+   "title": "Exam 1 practice collection",
+   "role": "practice",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam01_all_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "c9018c34ad839b2a4d3a967d78282a4669b6264d06f6b27e0c8e3b6f810c85db",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam01_all.pdf",
+   "exercise_count": 76,
+   "answer_availability": {
+    "complete": 66,
+    "partial": 6,
+    "unavailable": 4
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam01a",
+   "title": "Exam 1 practice A",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam01a_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.25
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "f05951137bdc41ec3cb53d851bba4794718242ffdb8089607512fa085522c968",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam01a.pdf",
+   "exercise_count": 18,
+   "answer_availability": {
+    "complete": 16,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam01b",
+   "title": "Exam 1 practice B",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam01b_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "2d56eb2f6ac37d7fb560acb73fe1bb65049c87c2b3d926747c95621d7bf9a803",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam01b.pdf",
+   "exercise_count": 17,
+   "answer_availability": {
+    "complete": 16,
+    "partial": 0,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam02_post",
+   "title": "Exam 2 post-review practice",
+   "role": "practice",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam02_post_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_regression_intro",
+     "w": 0.5
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.25
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.15
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "a4e61922cb446b42cc282d6c3b11272dc97fd61085c6be393bb0062688849342",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam02_post.pdf",
+   "exercise_count": 12,
+   "answer_availability": {
+    "complete": 9,
+    "partial": 2,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam02a",
+   "title": "Exam 2 practice A",
+   "role": "practice",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam02a_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "b0a8bf86cff0822d1d6b900a0d504413657291c6d1e0c7153d0e26011534d025",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam02a.pdf",
+   "exercise_count": 19,
+   "answer_availability": {
+    "complete": 13,
+    "partial": 6,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam02b",
+   "title": "Exam 2 practice B",
+   "role": "practice",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam02b_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "db02e622ae0fff37c075d8a25f1c359a1fb10929ff7a1ef5dfc7ae59ad6784c7",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam02b.pdf",
+   "exercise_count": 7,
+   "answer_availability": {
+    "complete": 6,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam_final",
+   "title": "Final exam practice",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam_final_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.25
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.15
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "c1ddf163a51f24426efde358751b46530cd6f6270ba43e5be138daed5dd9354c",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam_final.pdf",
+   "exercise_count": 32,
+   "answer_availability": {
+    "complete": 25,
+    "partial": 1,
+    "unavailable": 6
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_prac_exam_final_probability",
+   "title": "Final exam probability practice",
+   "role": "practice",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_prac_exam_final_probability_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "c24e6064c9143de7bf260fb6240505111de8314a6e3885c548972134a7c0258c",
+   "corpus_path": "ocw_18_05/exams/mit18_05_s22_prac_exam_final_probability.pdf",
+   "exercise_count": 31,
+   "answer_availability": {
+    "complete": 27,
+    "partial": 1,
+    "unavailable": 3
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset01",
+   "title": "Problem set 1",
+   "role": "practice",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset01_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "e817a3d95c4c19031848f5c1398ef0c63705dba747f5edd68e45ac46cda6240f",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset01.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 1,
+    "partial": 2,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset02",
+   "title": "Problem set 2",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset02_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "28b7f6e90ff8e1996351c5df8850270147909665a9f9fea3250c8f47d27fd0d4",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset02.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 5,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset03",
+   "title": "Problem set 3",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset03_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "29002d59f9956fb8a0c6e8870c091a37cdfd18bbebf806eda855ed45c1e08d52",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset03.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 4,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset04",
+   "title": "Problem set 4",
+   "role": "practice",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset04_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "cc83c35f1ea92efb5ada112794c93e2f409cacd6e992fbe6cc47c5f708da057f",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset04.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 6,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset05",
+   "title": "Problem set 5",
+   "role": "practice",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset05_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "bbba81851b447be414814d3834249c4f4314c6037dba26bba8b37a73dfdf0e6f",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset05.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 3,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset06",
+   "title": "Problem set 6",
+   "role": "practice",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset06_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "c2a9b8dd2894855d63eec715bab14b8b28eeab5ad02b81ca00cd3a7bd27d9048",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset06.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 0,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset07",
+   "title": "Problem set 7",
+   "role": "practice",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset07_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "beta_gamma",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "d597e101ea34a54fe42a616704d506e5ac6d8c7b3bdaebbd3ecfd292c33e7165",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset07.pdf",
+   "exercise_count": 7,
+   "answer_availability": {
+    "complete": 5,
+    "partial": 2,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset08",
+   "title": "Problem set 8",
+   "role": "practice",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset08_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "b9f58b3605c3eb046801524125779fa538f6498004f2be877b93df8c52e15bd9",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset08.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 2,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset09",
+   "title": "Problem set 9",
+   "role": "practice",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset09_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    },
+    {
+     "skill": "chi_square_tests",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "c294cb5702da75f3741535e0db0fbbdf7b157f0ce2581e4e513d4e80bb05f2dd",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset09.pdf",
+   "exercise_count": 6,
+   "answer_availability": {
+    "complete": 4,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset10",
+   "title": "Problem set 10",
+   "role": "practice",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset10_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.5
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.25
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "47bcfcae920fc143d2fda892e16d56b713179f5934a344022276c0a1911a0902",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset10.pdf",
+   "exercise_count": 5,
+   "answer_availability": {
+    "complete": 3,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_practice_pset11",
+   "title": "Problem set 11",
+   "role": "practice",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_pset11_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.25
+    },
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "85148a06298d3a72fcfc6bea2e748a481a14c1349649cb1093f6368c535768dc",
+   "corpus_path": "ocw_18_05/problem_sets/mit18_05_s22_pset11.pdf",
+   "exercise_count": 3,
+   "answer_availability": {
+    "complete": 2,
+    "partial": 1,
+    "unavailable": 0
+   }
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec02",
+   "title": "Probability and counting",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec02_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.25
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec02.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec03",
+   "title": "Conditional probability and independence",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec03_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "d32247c1baee591605d14fccc2b551a084d3b14d1ccb6194991bff24e643fcd1",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec03.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec04",
+   "title": "Discrete random variables and expectation",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec04_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.25
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "ae4eb684ca2f8d56c5564ab05c0ce79930f0502e686ba333f49f142e87e265e5",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec04.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec05a",
+   "title": "Variance and continuous random variables",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec05a_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.25
+    },
+    {
+     "skill": "cdf",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "07e20106b52b54927ca143ac5a609e1e0af08826fd6e920c64f11a745b2871dc",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec05a.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec05b",
+   "title": "Continuous distributions and histograms",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec05b_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "656056244434e8ea879bed2146706a8f4dd3ef7b5399450a82bfdd05bdaef3d5",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec05b.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec06a",
+   "title": "Continuous expectation and quantiles",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec06a_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "cdf",
+     "w": 0.25
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "4e537b3c161a52fe7b5f09170c64725055571e2d239220eaf544e90d1b7e5349",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec06a.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec06b",
+   "title": "Central limit theorem",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec06b_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "central_limit_theorem",
+     "w": 0.25
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "218b4b16b243a8df0a1c3a97edc5e6ce46601db0c66a6ab7ce64d12e709135eb",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec06b.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec07",
+   "title": "Joint distributions, covariance and correlation",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec07_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "4d2f5998766dae59f2a7823bc3b372423e688ad3f4da21258de2d9bb191693da",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec07.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec10",
+   "title": "Likelihood",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec10_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.5
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "5e48a1e0d8d56c53fffdf3478e3704571892974ae58e331a471f3cd984f4c424",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec10.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec12",
+   "title": "Bayes' theorem and odds",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec12_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "be92bb2a41f1f4d526784f1de3fa2590ad06820a2bc280129c9169cb5e075ba6",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec12.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec13",
+   "title": "Continuous Bayesian inference",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec13_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.5
+    },
+    {
+     "skill": "bayesian_vs_frequentist",
+     "w": 0.25
+    },
+    {
+     "skill": "beta_gamma",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "2525cb7cf7866cebcd2ae419937c84b014d1afce19538873e2a488c4fa5febcd",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec13.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec15",
+   "title": "Beta and normal priors",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec15_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "beta_gamma",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "348de224df4b86be0c412b81c60fa6c2242e2ed6046460b359a36208dbcee514",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec15.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec18",
+   "title": "Test power and one-sample tests",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec18_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.5
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "4fa6980db4bc084792fde74e8e0a482f09ed483bc22e87d9c13f7c319a2b9750",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec18.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec19",
+   "title": "Chi-square tests",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec19_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "b0533b8a3b584ac7730cb254c9ced455a69bb94861c78732b8f2533a2c71f53c",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec19.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec20",
+   "title": "Multiple testing and stopping rules",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec20_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.25
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "427e2b46bc7f50812c8c6addae756dff77091087fe570a90205a682b37c8a648",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec20.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec22",
+   "title": "Confidence intervals for a mean",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec22_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "20a30a882e385d5edb34d316e90cf7fc965d912d4be725f71837ab7f9b95b8e0",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec22.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_lec24",
+   "title": "Parametric and empirical bootstrap",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_lec24_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.5
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "4dd2fdfa9d32b756ae27bdfd1d6ab58eaffcc2cd479bd679cb54ba5b2ef41891",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_lec24.pdf"
+  },
+  {
+   "id": "x_r_deep_goals_ocw_18_05_class26_prep",
+   "title": "Simple linear regression",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class26-prep_pdf/",
+   "licence": "CC BY-NC-SA 4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_regression_intro",
+     "w": 0.5
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.25
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "as_of": "2026-11-30",
+   "source_key": "ocw_18_05",
+   "sha256": "f0fb7a453bf6230710f03010ba310c33888642d250ecb7dffc2393b63833687d",
+   "corpus_path": "ocw_18_05/lecture_notes/mit18_05_s22_class26-prep.pdf"
+  }
+ ]
+}

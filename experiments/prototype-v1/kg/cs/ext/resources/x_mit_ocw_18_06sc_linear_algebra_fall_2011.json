@@ -1,0 +1,5808 @@
+{
+ "course": {
+  "id": "x_mit_ocw_18_06sc_linear_algebra_fall_2011",
+  "name": "Linear Algebra",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:18-06sc-linear-algebra-fall-2011"
+ },
+ "resources": [
+  {
+   "id": "r_1e10049a8fca",
+   "title": "Linear Algebra: 行列式",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=ZyYGJc9jNno",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39ea79142bfe",
+   "title": "Linear Algebra: 线性代数的几何表示",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=mgbjhzDndOY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b16ed61f6d4",
+   "title": "Linear Algebra: 第二次考试例题",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=ThxvK9t7DNo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.2
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c3068f76e90",
+   "title": "Linear Algebra: Gil Strang's Final 18.06 Linear Algebra Lecture",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=lUUte2o2Sn8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    },
+    {
+     "skill": "determinants",
+     "w": 0.2
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a077c52175a3",
+   "title": "Linear Algebra: 行列式和体积",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=ZuWAwCEMeWE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b04000cf442a",
+   "title": "Linear Algebra: 微分方程指数矩阵(At)",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=fiSp3Ss-Yo8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_odes_matrices",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f18cc095487e",
+   "title": "Linear Algebra: 三维空间的子空间",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=VyPIQ_8QqEk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.4
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5861a2f4f16",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-10sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d5861a2f4f16",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.5
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4dd9f7df93df",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-11sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4dd9f7df93df",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.4
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d2ddbd64a29",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-12sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d2ddbd64a29",
+   "covers": [
+    {
+     "skill": "x_incidence_matrices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43e69ce49227",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-13sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_43e69ce49227",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bde3d194d02b",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-1sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bde3d194d02b",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efa7736420e1",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-2sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_efa7736420e1",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c33d0b6e28e8",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-3sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c33d0b6e28e8",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_743ea7d35429",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-4sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_743ea7d35429",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_663fc7f539a1",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-5sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_663fc7f539a1",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.4
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.3
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_781348b0ae31",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-6sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_781348b0ae31",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ed8e07e230f",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-7sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ed8e07e230f",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0ceffc569fe",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-8sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e0ceffc569fe",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbde117b7b21",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-9sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fbde117b7b21",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d533057a6f3",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-10prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d533057a6f3",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a9f2e4ef88a",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-10sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a9f2e4ef88a",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b19e6fc92f60",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-11prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b19e6fc92f60",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c88d1fde85b6",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-11sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c88d1fde85b6",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f8c811197d1",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-12prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f8c811197d1",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccf5b52f1cb2",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-12sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ccf5b52f1cb2",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b63ab932415d",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-1prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b63ab932415d",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45b533716924",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-1sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_45b533716924",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f1951f33337",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-2prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f1951f33337",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d4b905a7dd1",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-2sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d4b905a7dd1",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6526ecf4cef",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-3prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a6526ecf4cef",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a99ce006d3b",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-3sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a99ce006d3b",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee0947459682",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-4prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee0947459682",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ce215e82760",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-4sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ce215e82760",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bb5db1f64c4",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-5prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1bb5db1f64c4",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc0971093d17",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-5sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc0971093d17",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8503f3558a2d",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-6prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8503f3558a2d",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d88716a3da9b",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-6sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d88716a3da9b",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dab547144cea",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-8prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dab547144cea",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4de60b5b4851",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-8sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4de60b5b4851",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec35794d03e0",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-9prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec35794d03e0",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d2d9ecc7606",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-9sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d2d9ecc7606",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49c99d39a702",
+   "title": "Problem set 18 solutions",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-7prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_49c99d39a702",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96f26c250ad0",
+   "title": "Problem set 18 solutions",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-7sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_96f26c250ad0",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aecd2568e6b0",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses1-14sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aecd2568e6b0",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.3
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72b3fb212367",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-10sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_72b3fb212367",
+   "covers": [
+    {
+     "skill": "x_linear_odes_matrices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d693aa5e28bc",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-11sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d693aa5e28bc",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_072b7a96bf2c",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-1sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_072b7a96bf2c",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4fb4cfb9841",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-2sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4fb4cfb9841",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f4b442d3b9b",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-3sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2f4b442d3b9b",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.5
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1150e59137ce",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-4sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1150e59137ce",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.6
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aea16eae29ec",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-5sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aea16eae29ec",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee780a63031f",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-6sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee780a63031f",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbb1d787e1a1",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-7sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fbb1d787e1a1",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b339359c086e",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-8sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b339359c086e",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9627ba8aa837",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-9sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9627ba8aa837",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.8
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c541d8eebe1",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-10prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c541d8eebe1",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.4
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9686b4c2610c",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-10sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9686b4c2610c",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.4
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c67b0aa88c9",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-11prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c67b0aa88c9",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e905a855f4a2",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-11sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e905a855f4a2",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22808310ff8a",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-1prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_22808310ff8a",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9d05e2a4953",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-1sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9d05e2a4953",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2a224e6ea67",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-2prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f2a224e6ea67",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09998ac8ed8c",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-2sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_09998ac8ed8c",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_260177734a51",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-3prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_260177734a51",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f74e4165aee",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-3sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f74e4165aee",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c233fd0d3e5",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-4prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1c233fd0d3e5",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.6
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_adc0d6e2df8d",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-4sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_adc0d6e2df8d",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.6
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f60d0259d25",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-5prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f60d0259d25",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29617f8e2093",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-5sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_29617f8e2093",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a7bcdce7fc2",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-6prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a7bcdce7fc2",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ce08a4eb722",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-6sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6ce08a4eb722",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbe3452afe09",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-7prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dbe3452afe09",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.4
+    },
+    {
+     "skill": "jacobians",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d933cc7dd3c1",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-7sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d933cc7dd3c1",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.4
+    },
+    {
+     "skill": "jacobians",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a52f04ffd7e1",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 70,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-8prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a52f04ffd7e1",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95917825d06f",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-8sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95917825d06f",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_256643197350",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-9prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_256643197350",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.7
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_712fc089a32c",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-9sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_712fc089a32c",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.7
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fc538e50acb",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses2-12sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8fc538e50acb",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.25
+    },
+    {
+     "skill": "determinants",
+     "w": 0.25
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.25
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99cbd6d4207d",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-1sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_99cbd6d4207d",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_950e648a762b",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-2sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_950e648a762b",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b558152cfa49",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-3sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b558152cfa49",
+   "covers": [
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.5
+    },
+    {
+     "skill": "x_quadratic_forms",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee62506e24d9",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-4sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee62506e24d9",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3d42fe7848d",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-5sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3d42fe7848d",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_060ec6c4f529",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_060ec6c4f529",
+   "covers": [
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_map_definition",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37cee73f1a8e",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-7sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37cee73f1a8e",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dff1294f4376",
+   "title": "Lecture 18 notes",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-8sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dff1294f4376",
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bd979afa6bf",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 83,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-1prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0bd979afa6bf",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ac7e98a482c",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 84,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-1sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ac7e98a482c",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee0511afc48c",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-2prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee0511afc48c",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7131b6b1104b",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-2sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7131b6b1104b",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_214d7c79250d",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-3prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_214d7c79250d",
+   "covers": [
+    {
+     "skill": "x_quadratic_forms",
+     "w": 0.5
+    },
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a3e3acec374",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 88,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-3sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5a3e3acec374",
+   "covers": [
+    {
+     "skill": "x_quadratic_forms",
+     "w": 0.5
+    },
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84a614b3c1ac",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 89,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-4prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84a614b3c1ac",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ad3bf191e18",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 90,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-4sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ad3bf191e18",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72de9a6d7bd8",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-5prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_72de9a6d7bd8",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3344a245724",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 92,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-5sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3344a245724",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1be32be587b0",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 93,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1be32be587b0",
+   "covers": [
+    {
+     "skill": "linear_map_definition",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25d592426f01",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 94,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-6sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25d592426f01",
+   "covers": [
+    {
+     "skill": "linear_map_definition",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_709f66f36229",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 95,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-7prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_709f66f36229",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87fec808a3fb",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 96,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-7sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87fec808a3fb",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_813b23c7b884",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 97,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-8prob/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_813b23c7b884",
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cec806fdfda6",
+   "title": "Problem set 18",
+   "role": "practice",
+   "ord": 98,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-8sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cec806fdfda6",
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_477b26163cdc",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 99,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ses3-9sum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_477b26163cdc",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1411b0d5e797",
+   "title": "Linear Algebra: Lecture 15: Projections onto Subspaces",
+   "role": "video",
+   "ord": 100,
+   "url": "https://www.youtube.com/watch?v=Y_Ac6KiQ1t0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1dac5896e4f",
+   "title": "Linear Algebra: Lecture 16: Projection Matrices and Least Squares",
+   "role": "video",
+   "ord": 101,
+   "url": "https://www.youtube.com/watch?v=osh80YCg_GM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.5
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bf4f5da0d22",
+   "title": "Linear Algebra: Lecture 17: Orthogonal Matrices and Gram-Schmidt",
+   "role": "video",
+   "ord": 102,
+   "url": "https://www.youtube.com/watch?v=0MtwqhIwdrI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66cb55ae9fe6",
+   "title": "Lecture 17: Orthogonal Matrices and Gram-Schmidt (transcript)",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/0mtwqhiwdri-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_66cb55ae9fe6",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43fbc5ec63b3",
+   "title": "Linear Algebra: Lecture 18: Properties of Determinants",
+   "role": "video",
+   "ord": 104,
+   "url": "https://www.youtube.com/watch?v=srxexLishgY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a32b9dd0e4f",
+   "title": "Linear Algebra: Lecture 19: Determinant Formulas and Cofactors",
+   "role": "video",
+   "ord": 105,
+   "url": "https://www.youtube.com/watch?v=23LLB9mNJvc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_214b381ac6d2",
+   "title": "Linear Algebra: Lecture 20: Cramer's Rule, Inverse Matrix and Volume",
+   "role": "video",
+   "ord": 106,
+   "url": "https://www.youtube.com/watch?v=QNpj-gOXW9M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba1af59c9b7a",
+   "title": "Linear Algebra: Lecture 21: Eigenvalues and Eigenvectors",
+   "role": "video",
+   "ord": 107,
+   "url": "https://www.youtube.com/watch?v=cdZnhQjJu4I",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c328bf675b61",
+   "title": "Lecture 21: Eigenvalues and Eigenvectors (transcript)",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/cdznhqjju4i-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c328bf675b61",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8331719c84ac",
+   "title": "Linear Algebra: Lecture 22: Diagonalization and Powers of A",
+   "role": "video",
+   "ord": 109,
+   "url": "https://www.youtube.com/watch?v=13r9QY6cmjc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.8
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e244dc9aa47",
+   "title": "Linear Algebra: Lecture 23: Differential Equations and exp(At)",
+   "role": "video",
+   "ord": 110,
+   "url": "https://www.youtube.com/watch?v=IZqwi0wJovM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b79c2958ce53",
+   "title": "Linear Algebra: Lecture 24: Markov Matrices; Fourier Series",
+   "role": "video",
+   "ord": 111,
+   "url": "https://www.youtube.com/watch?v=lGGDIGizcQ0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f3ef0006f64",
+   "title": "Lecture 24: Markov Matrices; Fourier Series (transcript)",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/lggdigizcq0-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f3ef0006f64",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3115d11bb837",
+   "title": "Linear Algebra: Lecture 25: Symmetric Matrices and Positive Definiteness",
+   "role": "video",
+   "ord": 113,
+   "url": "https://www.youtube.com/watch?v=UCc9q_cAhho",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.6
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc0eb0098ae5",
+   "title": "Lecture 25: Symmetric Matrices and Positive Definiteness (transcript)",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/ucc9q_cahho-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cc0eb0098ae5",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.6
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ff2d756997d",
+   "title": "Linear Algebra: Lecture 26: Complex Matrices; Fast Fourier Transform (FFT)",
+   "role": "video",
+   "ord": 115,
+   "url": "https://www.youtube.com/watch?v=M0Sa8fLOajA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5754c5343d20",
+   "title": "Linear Algebra: Lecture 27: Positive Definite Matrices and Minima",
+   "role": "video",
+   "ord": 116,
+   "url": "https://www.youtube.com/watch?v=vF7eyJ2g3kU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_positive_definite_minima",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e272369c6d5",
+   "title": "Linear Algebra: Lecture 28: Similar Matrices and Jordan Form",
+   "role": "video",
+   "ord": 117,
+   "url": "https://www.youtube.com/watch?v=TSdXJw83kyA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7931cf1f3a60",
+   "title": "Lecture 28: Similar Matrices and Jordan Form (transcript)",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/tsdxjw83kya-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7931cf1f3a60",
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.5
+    },
+    {
+     "skill": "x_jordan_canonical_form",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ef92f64f53a",
+   "title": "Linear Algebra: Lecture 29: Singular Value Decomposition",
+   "role": "video",
+   "ord": 119,
+   "url": "https://www.youtube.com/watch?v=TX_vooSnhm8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9eef3fccfb5",
+   "title": "Lecture 29: Singular Value Decomposition (transcript)",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/tx_voosnhm8-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9eef3fccfb5",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0b5d9fff12f",
+   "title": "Linear Algebra: Lecture 30: Linear Transformations and their Matrices",
+   "role": "video",
+   "ord": 121,
+   "url": "https://www.youtube.com/watch?v=Ts3o2I8_Mxc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_map_definition",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ee04ef3fb4a",
+   "title": "Linear Algebra: Lecture 31: Change of Basis; Image Compression",
+   "role": "video",
+   "ord": 122,
+   "url": "https://www.youtube.com/watch?v=0h43aV4aH7I",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d3f18100429",
+   "title": "Lecture 31: Change of Basis; Image Compression (transcript)",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/0h43av4ah7i-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d3f18100429",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e79e273050b1",
+   "title": "Linear Algebra: Lecture 33: Left and Right Inverses; Pseudoinverse",
+   "role": "video",
+   "ord": 124,
+   "url": "https://www.youtube.com/watch?v=Go2aLo7ZOlU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ace62a5268f9",
+   "title": "Change of Basis; Image Compression",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/change-of-basis-image-compression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ace62a5268f9",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af6a81233fd4",
+   "title": "Column Space and Nullspace",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/column-space-and-nullspace/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_af6a81233fd4",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85f9c6aa6088",
+   "title": "Complex Matrices; Fast Fourier Transform (FFT)",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/complex-matrices-fast-fourier-transform-fft/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_85f9c6aa6088",
+   "covers": [
+    {
+     "skill": "x_fourier_matrix_circulant",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d0a8c20adab",
+   "title": "Cramer's Rule, Inverse Matrix and Volume",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/cramers-rule-inverse-matrix-and-volume/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d0a8c20adab",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a1585f08174",
+   "title": "Determinant Formulas and Cofactors",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/determinant-formulas-and-cofactors/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a1585f08174",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a635b0c0477",
+   "title": "Diagonalization and Powers of A",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/diagonalization-and-powers-of-a/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8a635b0c0477",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.8
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b01fbec29927",
+   "title": "Differential Equations and exp(At)",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/differential-equations-and-exp-at/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b01fbec29927",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_240365f0a38a",
+   "title": "Eigenvalues and Eigenvectors",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/eigenvalues-and-eigenvectors/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_240365f0a38a",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7884e1d7003",
+   "title": "Elimination with Matrices",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/elimination-with-matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f7884e1d7003",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69443e32a6d8",
+   "title": "Exam 1",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/exam-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_69443e32a6d8",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_727c527ef768",
+   "title": "Exam 1 Review",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/exam-1-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_727c527ef768",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf4ce7207ea1",
+   "title": "Exam 2",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/exam-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bf4ce7207ea1",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.5
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9cd4216e33a",
+   "title": "Exam 2 Review",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/exam-2-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f9cd4216e33a",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "determinants",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c473b089108",
+   "title": "Exam 3",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/exam-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c473b089108",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3faea90604b5",
+   "title": "Exam 3 Review",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/exam-3-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3faea90604b5",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f455b2bec921",
+   "title": "Factorization into A = LU",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/factorization-into-a-lu/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f455b2bec921",
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5480edabd384",
+   "title": "Final Course Review",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/final-course-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5480edabd384",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c3db7d295b3",
+   "title": "Final Exam",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/final-exam/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c3db7d295b3",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc1852d30564",
+   "title": "Graphs, Networks, Incidence Matrices",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/graphs-networks-incidence-matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc1852d30564",
+   "covers": [
+    {
+     "skill": "x_incidence_matrices",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31d6e3767f22",
+   "title": "Independence, Basis and Dimension",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/independence-basis-and-dimension/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_31d6e3767f22",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.6
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d9cce0a2f8b",
+   "title": "Left and Right Inverses; Pseudoinverse",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/left-and-right-inverses-pseudoinverse/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7d9cce0a2f8b",
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e229c706abda",
+   "title": "Linear Transformations and their Matrices",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/linear-transformations-and-their-matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e229c706abda",
+   "covers": [
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_map_definition",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bd3fd0c3758",
+   "title": "Markov Matrices; Fourier Series",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/markov-matrices-fourier-series/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8bd3fd0c3758",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3efc78cb34d4",
+   "title": "Matrix Spaces; Rank 1; Small World Graphs",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/matrix-spaces-rank-1-small-world-graphs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3efc78cb34d4",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1105703a99d6",
+   "title": "Multiplication and Inverse Matrices",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/multiplication-and-inverse-matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1105703a99d6",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84d247d11e5b",
+   "title": "Orthogonal Matrices and Gram-Schmidt",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/orthogonal-matrices-and-gram-schmidt/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84d247d11e5b",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.6
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_729dc62750d3",
+   "title": "Orthogonal Vectors and Subspaces",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/orthogonal-vectors-and-subspaces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_729dc62750d3",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.6
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36eced3ebb85",
+   "title": "Positive Definite Matrices and Minima",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/positive-definite-matrices-and-minima/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36eced3ebb85",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.5
+    },
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d180d943a53",
+   "title": "Projection Matrices and Least Squares",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0d180d943a53",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.5
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_962d9347e413",
+   "title": "Projections onto Subspaces",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_962d9347e413",
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.6
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a84dfedcee1a",
+   "title": "Properties of Determinants",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/properties-of-determinants/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a84dfedcee1a",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc217346bf46",
+   "title": "Similar Matrices and Jordan Form",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/similar-matrices-and-jordan-form/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cc217346bf46",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8282a016bec2",
+   "title": "Singular Value Decomposition",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/singular-value-decomposition/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8282a016bec2",
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0781ee597a0",
+   "title": "Solving Ax = 0: Pivot Variables, Special Solutions",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/solving-ax-0-pivot-variables-special-solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0781ee597a0",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71e53e266f91",
+   "title": "Solving Ax = b: Row Reduced Form R",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/solving-ax-b-row-reduced-form-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_71e53e266f91",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.7
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ac039c2833f",
+   "title": "Symmetric Matrices and Positive Definiteness",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/symmetric-matrices-and-positive-definiteness/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ac039c2833f",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.6
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_027690758b77",
+   "title": "The Four Fundamental Subspaces",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-four-fundamental-subspaces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_027690758b77",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.5
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7242eff99221",
+   "title": "The Geometry of Linear Equations",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-geometry-of-linear-equations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7242eff99221",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_805bfe35d7f8",
+   "title": "Transposes, Permutations, Vector Spaces",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/transposes-permutations-vector-spaces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_805bfe35d7f8",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3666f5d52e46",
+   "title": "Unit I: Ax = b and the Four Subspaces",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3666f5d52e46",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae4e279d007a",
+   "title": "Unit II: Least Squares, Determinants and Eigenvalues",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ae4e279d007a",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "determinants",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffe6aa203f7a",
+   "title": "Unit III: Positive Definite Matrices and Applications",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffe6aa203f7a",
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.5
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80ac9ee69690",
+   "title": "三维空间的子空间_MIT_18.06SC_线性代数,_秋_2011.pdf",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/4e097ef47a7a95f476845b507a7a95f4_mit_18-06sc_7ebf60274ee36570-_79cb_2011-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_80ac9ee69690",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90c7e905727d",
+   "title": "微分方程指数矩阵_(At)_MIT_18.06SC_线性代数,_秋_2011.pdf",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/5fae520665b97a0b6307657077e99635_-at-_mit_18-06sc_7ebf60274ee36570-_79cb_2011-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90c7e905727d",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.6
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4e1aa79d288",
+   "title": "第二次考试例题求解_MIT_18.06SC_线性代数,_秋_2011.pdf",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/7b2c4e8c6b2180038bd54f8b98986c4289e3_mit_18-06sc_7ebf60274ee36570-_79cb_2011-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a4e1aa79d288",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ea520363216",
+   "title": "线性代数的几何表示_MIT_18.06SC_线性代数,_秋_2011.pdf",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/7ebf60274ee36570768451e04f558868793a_mit_18-06sc_7ebf60274ee36570-_79cb_2011-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7ea520363216",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.7
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bd70d0a64a2",
+   "title": "行列式_MIT_18.06SC_线性代数,_秋_2011.pdf",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/884c52175f0f_mit_18-06sc_7ebf60274ee36570-_79cb_2011-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0bd70d0a64a2",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ec4f16430d1",
+   "title": "行列式和体积_MIT_18.06SC_线性代数,_秋_2011.pdf",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/884c52175f0f548c4f5379ef_mit_18-06sc_7ebf60274ee36570-_79cb_2011-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ec4f16430d1",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e47b5627afee",
+   "title": "Linear Algebra: An Overview of Key Ideas",
+   "role": "video",
+   "ord": 179,
+   "url": "https://www.youtube.com/watch?v=OZxzHcW663g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c111c3c714af",
+   "title": "An Overview of Key Ideas (transcript)",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/ozxzhcw663g-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c111c3c714af",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_addf123e0705",
+   "title": "Linear Algebra: Basis and Dimension",
+   "role": "video",
+   "ord": 182,
+   "url": "https://www.youtube.com/watch?v=MMWqGD4Urso",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_052f1065946b",
+   "title": "Basis and Dimension (transcript)",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mmwqgd4urso-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_052f1065946b",
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.7
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d06c047f6759",
+   "title": "Linear Algebra: Column Space and Nullspace",
+   "role": "video",
+   "ord": 184,
+   "url": "https://www.youtube.com/watch?v=8o5Cmfpeo6g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e08af55026a",
+   "title": "Linear Algebra: Computing the Four Fundamental Subspaces",
+   "role": "video",
+   "ord": 185,
+   "url": "https://www.youtube.com/watch?v=D8u1LV9CnCk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da73f6cd4f31",
+   "title": "Computing the Four Fundamental Subspaces (transcript)",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/d8u1lv9cnck-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_da73f6cd4f31",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bcfa18b01db5",
+   "title": "Linear Algebra: Recitation: Elimination with Matrices",
+   "role": "video",
+   "ord": 187,
+   "url": "https://www.youtube.com/watch?v=GLFg2UBMAxc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95e1ee74a736",
+   "title": "Elimination with Matrices (transcript)",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/glfg2ubmaxc-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95e1ee74a736",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b5b933c488e",
+   "title": "Linear Algebra: Exam 1 Problem Solving",
+   "role": "video",
+   "ord": 189,
+   "url": "https://www.youtube.com/watch?v=AMLekTJR5_U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ade323b3ade1",
+   "title": "Exam 1 Problem Solving (transcript)",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/amlektjr5_u-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ade323b3ade1",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5229a87a1bb",
+   "title": "Linear Algebra: Exam 1 Review",
+   "role": "video",
+   "ord": 191,
+   "url": "https://www.youtube.com/watch?v=l88D4r74gtM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6404936bd1db",
+   "title": "Linear Algebra: Exam 2 Problem Solving",
+   "role": "video",
+   "ord": 192,
+   "url": "https://www.youtube.com/watch?v=pz3zyUO2gpM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bf420a89852",
+   "title": "Linear Algebra: Exam 2 Review",
+   "role": "video",
+   "ord": 193,
+   "url": "https://www.youtube.com/watch?v=QuZL5IKpO_U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.3
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.2
+    },
+    {
+     "skill": "determinants",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f944b1850c8",
+   "title": "Exam 2 Review (transcript)",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/quzl5ikpo_u-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3f944b1850c8",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.3
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.2
+    },
+    {
+     "skill": "determinants",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a08c475b991",
+   "title": "Linear Algebra: Exam 3 Problem Solving",
+   "role": "video",
+   "ord": 195,
+   "url": "https://www.youtube.com/watch?v=OsHY7ycgbaE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.7
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec4ccf26d22c",
+   "title": "Linear Algebra: Exam 3 Review",
+   "role": "video",
+   "ord": 196,
+   "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "special_matrices",
+     "w": 0.4
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb81a6745998",
+   "title": "Linear Algebra: Factorization into A = LU",
+   "role": "video",
+   "ord": 197,
+   "url": "https://www.youtube.com/watch?v=MsIvs_6vC38",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lu_factorisation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee764af5a00b",
+   "title": "Linear Algebra: Final Course Review",
+   "role": "video",
+   "ord": 198,
+   "url": "https://www.youtube.com/watch?v=RWvi4Vx4CDc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "rank_nullity",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60cb0f10c39f",
+   "title": "Linear Algebra: Final Exam Problem Solving",
+   "role": "video",
+   "ord": 199,
+   "url": "https://www.youtube.com/watch?v=4PnArrxCZLE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "determinants",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2461eaf8a8f4",
+   "title": "Linear Algebra: Geometry of Linear Algebra",
+   "role": "video",
+   "ord": 200,
+   "url": "https://www.youtube.com/watch?v=My5w4MXWBew",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03988a960d4a",
+   "title": "Geometry of Linear Algebra (transcript)",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/my5w4mxwbew-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_03988a960d4a",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e18010225e3",
+   "title": "Linear Algebra: Graphs and Networks",
+   "role": "video",
+   "ord": 202,
+   "url": "https://www.youtube.com/watch?v=h0m2tsmSPTI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97005c7bc2a8",
+   "title": "Graphs and Networks (transcript)",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/h0m2tsmspti-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_97005c7bc2a8",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d3d1f5a7350",
+   "title": "Linear Algebra: Graphs, Networks, Incidence Matrices",
+   "role": "video",
+   "ord": 204,
+   "url": "https://www.youtube.com/watch?v=6-wh6yvk6uc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab3abedbebaa",
+   "title": "Linear Algebra: Independence, Basis and Dimension",
+   "role": "video",
+   "ord": 205,
+   "url": "https://www.youtube.com/watch?v=yjBerM5jWsc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6718c1c45e36",
+   "title": "Linear Algebra: Inverse Matrices",
+   "role": "video",
+   "ord": 206,
+   "url": "https://www.youtube.com/watch?v=zWxhmBCdvFs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.7
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2b55266f9e1",
+   "title": "Inverse Matrices (transcript)",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/zwxhmbcdvfs-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c2b55266f9e1",
+   "covers": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.7
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e6a672c992a",
+   "title": "Linear Algebra: Elimination with Matrices",
+   "role": "video",
+   "ord": 208,
+   "url": "https://www.youtube.com/watch?v=QVKj3LADCnA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69131e99ebf4",
+   "title": "Linear Algebra: LU Decomposition",
+   "role": "video",
+   "ord": 210,
+   "url": "https://www.youtube.com/watch?v=-eA2D_rIcNA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lu_factorisation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27b6fcea0e42",
+   "title": "LU Decomposition (transcript)",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/-ea2d_ricna-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27b6fcea0e42",
+   "covers": [
+    {
+     "skill": "x_lu_factorisation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_702582b10211",
+   "title": "Linear Algebra: Matrix Spaces",
+   "role": "video",
+   "ord": 212,
+   "url": "https://www.youtube.com/watch?v=BaBoztM9Q1w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_670797739735",
+   "title": "Matrix Spaces (transcript)",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/baboztm9q1w-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_670797739735",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cac7179ea5b3",
+   "title": "Linear Algebra: Matrix Spaces; Rank 1; Small World Graphs",
+   "role": "video",
+   "ord": 214,
+   "url": "https://www.youtube.com/watch?v=2IdtqGM6KWU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d896b706fdb",
+   "title": "Linear Algebra: Multiplication and Inverse Matrices",
+   "role": "video",
+   "ord": 215,
+   "url": "https://www.youtube.com/watch?v=FX4C-JpTFgY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.7
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e8977214791",
+   "title": "Linear Algebra: Orthogonal Vectors and Subspaces",
+   "role": "video",
+   "ord": 216,
+   "url": "https://www.youtube.com/watch?v=YzZUIYRCE38",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.7
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9813977ac81",
+   "title": "Linear Algebra: Problem Solving: Change of Basis",
+   "role": "video",
+   "ord": 217,
+   "url": "https://www.youtube.com/watch?v=rMv2rDiOTsI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.6
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3592a8c61741",
+   "title": "Linear Algebra: Problem Solving: Complex Matrices",
+   "role": "video",
+   "ord": 218,
+   "url": "https://www.youtube.com/watch?v=VYS9EYZ3gCo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.4
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad79083b71e4",
+   "title": "Linear Algebra: Problem Solving: Determinants",
+   "role": "video",
+   "ord": 219,
+   "url": "https://www.youtube.com/watch?v=B17h10EF59g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c54a18e0bcda",
+   "title": "Linear Algebra: Problem Solving: Determinants and Volume",
+   "role": "video",
+   "ord": 220,
+   "url": "https://www.youtube.com/watch?v=qEBi0K5wfOs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45a840cde710",
+   "title": "Problem Solving: Determinants and Volume (transcript)",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/qebi0k5wfos-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_45a840cde710",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3f6892ad586",
+   "title": "Linear Algebra: Problem Solving: Computing the Singular Value Decomposition",
+   "role": "video",
+   "ord": 222,
+   "url": "https://www.youtube.com/watch?v=pSbafxDHdgE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_svd",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_185468cb9ef7",
+   "title": "Linear Algebra: Problem Solving: Differential Equations and exp(At)",
+   "role": "video",
+   "ord": 223,
+   "url": "https://www.youtube.com/watch?v=FzncDO1eSNI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea0087777c67",
+   "title": "Problem Solving: Determinants and VolumeDifferential Equations and exp(At) (transcript)",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/fzncdo1esni-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea0087777c67",
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd1673934190",
+   "title": "Linear Algebra: Problem Solving: Eigenvalues and Eigenvectors",
+   "role": "video",
+   "ord": 225,
+   "url": "https://www.youtube.com/watch?v=mVeuZzJdd1w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06a57a5de733",
+   "title": "Linear Algebra: Problem Solving: Gram-Schmidt Orthogonalization",
+   "role": "video",
+   "ord": 226,
+   "url": "https://www.youtube.com/watch?v=HEQuN0QELSQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0cae6e06b19d",
+   "title": "Problem Solving: Gram-Schmidt Orthogonalization (transcript)",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/hequn0qelsq-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0cae6e06b19d",
+   "covers": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_285d58d2cba0",
+   "title": "Linear Algebra: Problem Solving: Least Squares Approximation",
+   "role": "video",
+   "ord": 228,
+   "url": "https://www.youtube.com/watch?v=AmQcoopBUTk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bccc6dc7c09",
+   "title": "Linear Algebra: Problem Solving: Linear Transformations",
+   "role": "video",
+   "ord": 229,
+   "url": "https://www.youtube.com/watch?v=2uDvRUowBzg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_map_definition",
+     "w": 0.7
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36afc97c0efc",
+   "title": "Linear Algebra: Problem Solving: Markov Matrices",
+   "role": "video",
+   "ord": 230,
+   "url": "https://www.youtube.com/watch?v=wuyAeWE3iIM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.6
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93a81d5feee0",
+   "title": "Linear Algebra: Problem Solving: Orthogonal Vectors and Subspaces",
+   "role": "video",
+   "ord": 231,
+   "url": "https://www.youtube.com/watch?v=h9aDgvW59TU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.8
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a683e84998e0",
+   "title": "Linear Algebra: Problem Solving: Positive Definite Matrices and Minima",
+   "role": "video",
+   "ord": 232,
+   "url": "https://www.youtube.com/watch?v=cfn2ZUuWPd0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_positive_definite_minima",
+     "w": 0.5
+    },
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e0b46ec6f24",
+   "title": "Linear Algebra: Problem Solving: Powers of a Matrix",
+   "role": "video",
+   "ord": 233,
+   "url": "https://www.youtube.com/watch?v=5IGTFgPqlkw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62fbd80c989e",
+   "title": "Problem Solving: Powers of a Matrix (transcript)",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/5igtfgpqlkw-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_62fbd80c989e",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_925245a73675",
+   "title": "Linear Algebra: Problem Solving: Projection onto Subspaces",
+   "role": "video",
+   "ord": 235,
+   "url": "https://www.youtube.com/watch?v=t-n4a18AW08",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5a1a02ef0ea",
+   "title": "Linear Algebra: Problem Solving: Properties of Determinants",
+   "role": "video",
+   "ord": 236,
+   "url": "https://www.youtube.com/watch?v=55AoWKZZtww",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.8
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ba4fda5ad60",
+   "title": "Linear Algebra: Problem Solving: Pseudoinverses",
+   "role": "video",
+   "ord": 237,
+   "url": "https://www.youtube.com/watch?v=hSRcHTafkjE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_pseudoinverse",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_084491eddc14",
+   "title": "Linear Algebra: Problem Solving: Similar Matrices",
+   "role": "video",
+   "ord": 238,
+   "url": "https://www.youtube.com/watch?v=KUuxdk_V7To",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_matrix_similarity",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e76a0462e4c",
+   "title": "Linear Algebra: Problem Solving: Symmetric Matrices and Positive Definiteness",
+   "role": "video",
+   "ord": 239,
+   "url": "https://www.youtube.com/watch?v=lpnY5QVjU5w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_positive_definite_tests",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7baf6ebd694c",
+   "title": "Linear Algebra: Solving Ax = 0: Pivot Variables, Special Solutions",
+   "role": "video",
+   "ord": 240,
+   "url": "https://www.youtube.com/watch?v=VqP2tREMvt0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2ea523184ae",
+   "title": "Linear Algebra: Solving Ax = b: Row Reduced Form R",
+   "role": "video",
+   "ord": 241,
+   "url": "https://www.youtube.com/watch?v=9Q1q7s1jTzU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.7
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4430e6de3a40",
+   "title": "Linear Algebra: Solving Ax=0",
+   "role": "video",
+   "ord": 242,
+   "url": "https://www.youtube.com/watch?v=3cMyj8EKFGo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d040b73d7708",
+   "title": "Solving Ax=0 (transcript)",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/3cmyj8ekfgo-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d040b73d7708",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3087c270d74d",
+   "title": "Linear Algebra: Solving Ax=b",
+   "role": "video",
+   "ord": 244,
+   "url": "https://www.youtube.com/watch?v=fjsPjh0B2tU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_550edcd9c469",
+   "title": "Solving Ax=b (transcript)",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/fjspjh0b2tu-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_550edcd9c469",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84d354fcf5a7",
+   "title": "Linear Algebra: Subspaces of Three Dimensional Space",
+   "role": "video",
+   "ord": 246,
+   "url": "https://www.youtube.com/watch?v=QQpvGlF_1Qo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_059e43187dbb",
+   "title": "Subspaces of Three Dimensional Space (transcript)",
+   "role": "teach",
+   "ord": 247,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/qqpvglf_1qo-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_059e43187dbb",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56d8fa8ccfa9",
+   "title": "Linear Algebra: The Four Fundamental Subspaces",
+   "role": "video",
+   "ord": 248,
+   "url": "https://www.youtube.com/watch?v=nHlE7EgJFds",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.5
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01420bee1a4c",
+   "title": "Linear Algebra: The Geometry of Linear Equations",
+   "role": "video",
+   "ord": 249,
+   "url": "https://www.youtube.com/watch?v=J7DzL2_Na80",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa735e1435cd",
+   "title": "The Geometry of Linear Equations (transcript)",
+   "role": "teach",
+   "ord": 250,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/j7dzl2_na80-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa735e1435cd",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7f9cab2e76e",
+   "title": "Linear Algebra: Transposes, Permutations, Vector Spaces",
+   "role": "video",
+   "ord": 251,
+   "url": "https://www.youtube.com/watch?v=JibVXBElKL0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.4
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.3
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc89abebfc08",
+   "title": "Linear Algebra: Vector Subspaces",
+   "role": "video",
+   "ord": 252,
+   "url": "https://www.youtube.com/watch?v=S8DQZjE4V8U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b5b5a437f18",
+   "title": "Vector Subspaces (transcript)",
+   "role": "teach",
+   "ord": 253,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/s8dqzje4v8u-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b5b5a437f18",
+   "covers": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aab4f3f87667",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 254,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_finalrevsum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aab4f3f87667",
+   "covers": [
+    {
+     "skill": "rank_nullity",
+     "w": 0.4
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cea52d6085e",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 255,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ex1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9cea52d6085e",
+   "covers": [
+    {
+     "skill": "rank_nullity",
+     "w": 0.4
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b3a1d25b21a",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 256,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ex1s/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8b3a1d25b21a",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.7
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_681309c6260a",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 257,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ex2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_681309c6260a",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.4
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d4f7c54b0de",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 258,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ex2s/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d4f7c54b0de",
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.4
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.4
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_866089fd49b2",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 259,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ex3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_866089fd49b2",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b956c10752b",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 260,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_ex3s/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b956c10752b",
+   "covers": [
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_161216e16f21",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 261,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_final_ex/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_161216e16f21",
+   "covers": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f87dc3d7ea93",
+   "title": "Exam 18",
+   "role": "practice",
+   "ord": 262,
+   "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/resources/mit18_06scf11_final_exs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f87dc3d7ea93",
+   "covers": [
+    {
+     "skill": "rank_nullity",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

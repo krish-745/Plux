@@ -12,8 +12,8 @@ All of it is read from the engine's own states, with no model call and no new th
 
 from __future__ import annotations
 
-from experiments.prototype_1 import micro as engine_micro
-from experiments.prototype_1.kt_engine import GATE_N
+from experiments.prototype_1_3 import micro as engine_micro
+from experiments.prototype_1_3.kt_engine import GATE_N
 from fastapi import APIRouter, HTTPException
 
 from prototype.api.engine import World, world

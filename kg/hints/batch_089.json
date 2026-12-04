@@ -1,0 +1,202 @@
+{
+  "g_numbers_cases_0056": {
+    "nudge": "Apply the two market percentages in sequence.",
+    "step": "Multiply the total market by the serviceable fraction first, then apply the capture fraction to that result."
+  },
+  "g_numbers_cases_0057": {
+    "nudge": "Calculate both estimates before comparing them.",
+    "step": "The top-down segment is 120000 ? 0.50. Separately multiply segment buyers by annual spend."
+  },
+  "g_numbers_cases_0058": {
+    "nudge": "Convert confidence to a decimal before using the formula.",
+    "step": "Substitute the inputs as $(140 \\times 2 \\times 0.50)/10$ and evaluate."
+  },
+  "g_numbers_cases_0059": {
+    "nudge": "Use the given RICE formula with confidence as a decimal.",
+    "step": "Set up $(160 \\times 3 \\times 0.50)/10$, then perform the operations."
+  },
+  "g_numbers_cases_0060": {
+    "nudge": "Expected net return includes both the chance of success and the certain cost.",
+    "step": "For each initiative, calculate probability ? success gain ? cost. Compare the resulting values."
+  },
+  "g_numbers_cases_0061": {
+    "nudge": "Calculate the score before and after the effort change.",
+    "step": "The new effort is $10-2$. Use the same numerator in both RICE calculations, then subtract the original score."
+  },
+  "g_numbers_cases_0062": {
+    "nudge": "Find acquisition cost and monthly contribution per customer.",
+    "step": "Divide total acquisition spend by customers, and subtract monthly serving cost from monthly payment. Then divide the former by the latter."
+  },
+  "g_numbers_cases_0063": {
+    "nudge": "The target margin is a fraction of the selling price.",
+    "step": "Let price be $P$. Set $(P-60)/P=0.20$ and solve for $P$."
+  },
+  "g_numbers_cases_0064": {
+    "nudge": "Compute customer acquisition cost and contribution-based lifetime value separately.",
+    "step": "Divide 1440 by 20 for CAC. For LTV, use $0.60 \\times 50 / 0.10$, then form the ratio."
+  },
+  "g_numbers_cases_0065": {
+    "nudge": "First estimate the number of customers from the leads.",
+    "step": "Multiply 200 leads by the conversion fraction, then divide campaign spend by that customer count."
+  },
+  "g_numbers_cases_0066": {
+    "nudge": "Use the specified contribution-over-churn formula.",
+    "step": "Convert 10% to 0.10 and set up $50/0.10$."
+  },
+  "g_numbers_cases_0067": {
+    "nudge": "Apply the discount before calculating monthly contribution.",
+    "step": "The new price is $120(1-0.20)$. Subtract the monthly cost and divide that contribution by churn."
+  },
+  "g_numbers_cases_0068": {
+    "nudge": "Contribution per unit uses per-unit revenue and cost.",
+    "step": "Subtract the variable cost of one unit from the price of one unit; the total quantity is not needed for that subtraction."
+  },
+  "g_numbers_cases_0069": {
+    "nudge": "Payback compares acquisition cost with monthly contribution.",
+    "step": "Both figures are already per customer. Set up $160/20$ and express the result in months."
+  },
+  "g_numbers_cases_0070": {
+    "nudge": "Find monthly contribution before calculating payback.",
+    "step": "Subtract the serving cost from monthly revenue, then divide the per-customer acquisition cost by that contribution."
+  },
+  "g_numbers_cases_0071": {
+    "nudge": "Use only the effort stated for the initiative.",
+    "step": "The separate review is explicitly excluded. Set up impact minus 20."
+  },
+  "g_numbers_cases_0072": {
+    "nudge": "Calculate an impact-per-effort score for each initiative.",
+    "step": "Set up $120/10$ and $60/10$, then subtract the second score from the first."
+  },
+  "g_numbers_cases_0073": {
+    "nudge": "Use the two per-customer values in the requested ratio.",
+    "step": "Set up $360/30$; the monthly price is not needed for this ratio."
+  },
+  "g_numbers_cases_0074": {
+    "nudge": "Calculate LTV before comparing it with acquisition cost.",
+    "step": "Use $50/0.10$ for LTV, then divide the result by CAC."
+  },
+  "g_design_cases_0001": {
+    "nudge": "Consider how the team will judge the observed tasks.",
+    "step": "The plan specifies participants and activities. Look for a definition of what counts as a successful task outcome."
+  },
+  "g_design_cases_0002": {
+    "nudge": "Inspect the wording of the task for an assumed conclusion.",
+    "step": "The phrase ?how easy? suggests an evaluation before the participant acts. Consider how to state the purchase goal neutrally."
+  },
+  "g_design_cases_0003": {
+    "nudge": "Compare the recruited participants with the intended users of the form.",
+    "step": "Daily finance processors may already know the workflow. Consider whose occasional submissions the study also needs to represent."
+  },
+  "g_design_cases_0004": {
+    "nudge": "Compare the size and recruitment of the sample with the scope of the claim.",
+    "step": "Three volunteers can offer observations, but consider what is needed to support a claim about all users."
+  },
+  "g_design_cases_0005": {
+    "nudge": "Look for wording that primes participants before they begin.",
+    "step": "The task emphasises speed and tells participants what to expect. Consider how that could affect their behaviour."
+  },
+  "g_design_cases_0006": {
+    "nudge": "Discoverability depends on what participants already know.",
+    "step": "Power users may have encountered the panel previously. Consider which users can reveal an initial search for it."
+  },
+  "g_design_cases_0007": {
+    "nudge": "Compare open accounts of behaviour with prompts that suggest a solution.",
+    "step": "One question introduces a digest and assumes a problem. Consider how that framing could narrow the response."
+  },
+  "g_design_cases_0008": {
+    "nudge": "Distinguish past behaviour from forecasts about an imagined feature.",
+    "step": "One prompt asks for an estimated future frequency. Compare its evidence with descriptions of recent reporting work."
+  },
+  "g_design_cases_0009": {
+    "nudge": "Match the method to the goal of understanding reasons.",
+    "step": "Completion rates show what happened. Consider whether the researcher can follow up when a participant stops."
+  },
+  "g_design_cases_0010": {
+    "nudge": "Review what participants must agree to before recording begins.",
+    "step": "The plan captures screen and audio. Consider what people need to know and agree to before that capture."
+  },
+  "g_design_cases_0011": {
+    "nudge": "Think-aloud research needs narration during an activity.",
+    "step": "Several prompts collect ratings after an experience. Look for an opportunity to observe and hear reasoning during a task."
+  },
+  "g_design_cases_0012": {
+    "nudge": "Consider what experience participants have when they answer the questionnaire.",
+    "step": "The questionnaire appears before the tasks. Ask what its responses can measure at that point."
+  },
+  "g_design_cases_0013": {
+    "nudge": "Consider when the analysis categories were chosen.",
+    "step": "The themes came from a hypothesis before notes were reviewed. Ask how unexpected patterns could appear in that structure."
+  },
+  "g_design_cases_0014": {
+    "nudge": "Consider whether the success threshold was independent of the results.",
+    "step": "The team selected 45 seconds after seeing typical times. Ask how that affects the interpretation of the success rate."
+  },
+  "g_design_cases_0015": {
+    "nudge": "A claim of increased speed requires a basis for comparison.",
+    "step": "The goal asks whether the layout is faster. Identify a measure and baseline before considering the leading wording."
+  },
+  "g_design_cases_0016": {
+    "nudge": "Separate accounts of actual behaviour from predictions about a future product.",
+    "step": "Some questions ask about recent reporting, while others ask participants to forecast savings or payment. Compare their evidential value."
+  },
+  "g_design_cases_0017": {
+    "nudge": "Examine whether the claimed groups emerged from the evidence.",
+    "step": "The three columns were chosen before sorting the notes. Consider how that choice influences the resulting segmentation."
+  },
+  "g_design_cases_0018": {
+    "nudge": "The goal asks why people stop, not just whether they finish.",
+    "step": "A remote unmoderated session can record outcomes. Consider whether a researcher can probe the cause at the moment of abandonment."
+  },
+  "g_design_cases_0019": {
+    "nudge": "Check when each reported measure was defined or collected.",
+    "step": "The usability questionnaire came before tasks, while the success threshold came after recordings were reviewed. Assess each timing choice."
+  },
+  "g_design_cases_0020": {
+    "nudge": "Look for language in the task that anticipates the reported judgement.",
+    "step": "The prompt describes reporting as effortless before the participant uses the dashboard. Consider how that may influence their response."
+  },
+  "g_design_cases_0021": {
+    "nudge": "Compare the sample with the people whose cancellation decisions are being studied.",
+    "step": "The recruited subscribers stayed for six months. Consider whose actual second-month experience is absent."
+  },
+  "g_design_cases_0022": {
+    "nudge": "First determine whether the current ratio meets the normal-text threshold.",
+    "step": "The text is 16px regular, so compare its calculated ratio with 4.5:1. Then assess which change increases contrast."
+  },
+  "g_design_cases_0023": {
+    "nudge": "Check each padding value for divisibility by eight.",
+    "step": "The horizontal padding is 16px. Divide the vertical value by 8 and consider the nearest grid value."
+  },
+  "g_design_cases_0024": {
+    "nudge": "Consider which typographic cues distinguish a heading from body copy.",
+    "step": "The heading is larger but shares the regular weight of the body. Compare the proposed changes to its visual prominence."
+  },
+  "g_design_cases_0025": {
+    "nudge": "Compare the page heading with the section label below it.",
+    "step": "The highest-level heading is 13px while the section label is 16px. Consider the hierarchy implied by those sizes."
+  },
+  "g_design_cases_0026": {
+    "nudge": "Look at the spacing between the three separate sections.",
+    "step": "Each has a heading, but there is no gap between sections. Consider how whitespace affects scanning."
+  },
+  "g_design_cases_0027": {
+    "nudge": "Compare label-to-field spacing with spacing between neighbouring groups.",
+    "step": "A 48px gap separates each label from its input. Consider which nearby elements may be perceived as belonging together."
+  },
+  "g_design_cases_0028": {
+    "nudge": "Consider what information a visitor has before being asked to act.",
+    "step": "The first call to action precedes the headline and benefits. Trace the context available at that point."
+  },
+  "g_design_cases_0029": {
+    "nudge": "Classify the heading using the large-text criteria given.",
+    "step": "The heading is 24px and bold. Determine its threshold, then compare it with the stated contrast ratio."
+  },
+  "g_design_cases_0030": {
+    "nudge": "Divide each unique spacing value by 8.",
+    "step": "Check 20px, 12px, and 40px separately; whole-number multiples satisfy the stated grid."
+  },
+  "g_design_cases_0031": {
+    "nudge": "Calculate each adjacent size ratio.",
+    "step": "Set up $20/18$ and $18/16$, then compare both values with 1.2."
+  }
+}

@@ -5,6 +5,7 @@
 {"id":"des_l1_seeing","kind":"area","name":"Seeing"},
 {"id":"des_l2_a_case_study","kind":"topic","name":"A case study"},
 {"id":"des_l2_accessibility","kind":"topic","name":"Accessibility"},
+{"id":"des_l2_agent_experience","kind":"topic","name":"Agent experience"},
 {"id":"des_l2_colour_and_contrast","kind":"topic","name":"Colour and contrast"},
 {"id":"des_l2_customer_interviews","kind":"topic","name":"Customer interviews"},
 {"id":"des_l2_design_critique_round","kind":"topic","name":"Design critique round"},
@@ -15,6 +16,7 @@
 {"id":"des_l2_prototyping","kind":"topic","name":"Prototyping"},
 {"id":"des_l2_typography","kind":"topic","name":"Typography"},
 {"id":"des_l2_usability_testing","kind":"topic","name":"Usability testing"},
+{"id":"des_l2_ux_research","kind":"topic","name":"UX research"},
 {"id":"des_l2_visual_hierarchy","kind":"topic","name":"Visual hierarchy"},
 {"id":"des_l2_wireframing","kind":"topic","name":"Wireframing"},
 {"id":"des_l2_working_in_a_design_tool","kind":"topic","name":"Working in a design tool"}

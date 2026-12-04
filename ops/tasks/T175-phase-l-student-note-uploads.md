@@ -2,15 +2,17 @@
 id: T175
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-lead
 plan: [L.7]
 replaces: [T077]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T175: Phase L: student note uploads and photo to Notebook
+
+**Built (3 Dec):** pushed on `wbs/5.38-t175-note-uploads` 8bf9b1a9. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; a yes or no on a local OCR dependency for photos (else photos are deferred).
 
 **Why:** PLAN L.7, F8. Consent first. No exam paper or answer script is ever sent to an outside service.
 

@@ -1,0 +1,202 @@
+{
+  "q_max01_ese2022_d6a862_1_d": {
+    "nudge": "Decompose any preimage into row-space and nullspace components.",
+    "step": "Write $x=x_r+x_n$ with $x_r\\in C(A^T)$ and $x_n\\in N(A)$. Apply $A$ and use orthogonality to prove uniqueness."
+  },
+  "q_max01_ese2022_d6a862_1_e": {
+    "nudge": "Test the inner product of a column-space vector with a null vector.",
+    "step": "Write the vectors as $Ax$ and $y$ with $Ay=0$. Rearrange $(Ax)^Ty$ using symmetry of $A$."
+  },
+  "q_max01_ese2022_d6a862_1_f": {
+    "nudge": "The projection error is perpendicular to the column space.",
+    "step": "Set $A^T(b-A\\hat x)=0$. Solve the normal equations, assuming independent columns, then express $p=A\\hat x$ and its matrix."
+  },
+  "q_max01_ese2022_d6a862_1_g": {
+    "nudge": "Use the definition of an orthogonal matrix.",
+    "step": "Expand $(Q_1Q_2)^T(Q_1Q_2)$, reverse the transpose order, and use $Q_i^TQ_i=I$."
+  },
+  "q_max01_ese2022_d6a862_1_h": {
+    "nudge": "Consider a factorisation into elementary or triangular matrices.",
+    "step": "Use a factorisation such as $PA=LU$ and the determinant product rule. Compare determinants after transposing the factors."
+  },
+  "q_max01_ese2022_d6a862_1_i": {
+    "nudge": "Apply Cramer rule to each column of the identity.",
+    "step": "Solve $Ax=e_j$ for each $j$. Express each component through determinants, then assemble the resulting columns."
+  },
+  "q_max01_ese2022_d6a862_1_j": {
+    "nudge": "Use triangular determinants and the determinant product rule.",
+    "step": "The determinant of the triangular matrix is the product of its diagonal entries. Relate determinants of the inverse and square to $\\det U$."
+  },
+  "q_max01_ese2022_d6a862_2_a": {
+    "nudge": "Model a line as intercept plus slope times time.",
+    "step": "Build $A$ with rows $(1,t_i)$ and form $A^TA\\hat x=A^Tb$. Once solved, compute residuals $b-A\\hat x$."
+  },
+  "q_max01_ese2022_d6a862_2_b": {
+    "nudge": "Remove components along previously constructed directions.",
+    "step": "Start with the first vector, then subtract its projection from the second. Repeat against all earlier orthogonal vectors and normalise."
+  },
+  "q_max01_ese2022_d6a862_2_c": {
+    "nudge": "Apply Gram-Schmidt to the columns in order.",
+    "step": "Set $q_1=a/\\|a\\|$. Subtract the projection of $b$ on $q_1$, normalise, and repeat for $c$; then calculate $R=Q^TA$."
+  },
+  "q_max01_ese2022_d6a862_2_d": {
+    "nudge": "Eigenvectors for distinct eigenvalues are independent.",
+    "step": "Find roots of $\\det(A-\\lambda I)$ and solve each nullspace. For independence, assume a linear relation and apply $A-\\lambda I$ to reduce it."
+  },
+  "q_max01_ese2025_d21d57_1": {
+    "nudge": "Verify the vector-space axioms componentwise.",
+    "step": "Check closure for addition and scalar multiplication in $V\\times W$. Then use the corresponding axioms in $V$ and $W$ for the remaining properties."
+  },
+  "q_max01_ese2025_d21d57_2": {
+    "nudge": "The defining equations are homogeneous and linear.",
+    "step": "Check that zero satisfies both constraints, and that sums and scalar multiples of vectors satisfying them still satisfy them."
+  },
+  "q_max01_ese2025_d21d57_3": {
+    "nudge": "Apply differentiation to a general linear combination.",
+    "step": "Write two polynomials in coefficient form and compare $D(\\alpha p+\\beta q)$ with $\\alpha Dp+\\beta Dq$. Also verify the output degree."
+  },
+  "q_max01_ese2025_d21d57_4": {
+    "nudge": "Begin with a row operation that removes a duplicate equation.",
+    "step": "The second equation is the negative of the first. Eliminate it, then row-reduce the remaining equations and identify any free variables."
+  },
+  "q_max01_ese2025_d21d57_5": {
+    "nudge": "Augment the matrix with an identity matrix.",
+    "step": "Row-reduce $[A\\mid I]$ toward $[I\\mid A^{-1}]$. A convenient first operation is multiplying the first row by $-1$."
+  },
+  "q_max01_ese2025_d21d57_6": {
+    "nudge": "Row reduction identifies pivot columns and nullspace equations.",
+    "step": "Subtract twice row two from row three. Use the pivot positions to select original columns, and solve the reduced homogeneous system."
+  },
+  "q_max01_ese2025_d21d57_7": {
+    "nudge": "Find roots of the characteristic polynomial, then nullspaces.",
+    "step": "Compute $\\det(A-\\lambda I)$ and factor it. For each root solve $(A-\\lambda I)v=0$, including any repeated root."
+  },
+  "q_max01_ese2025_d21d57_8": {
+    "nudge": "A diagonalisation needs a basis of eigenvectors.",
+    "step": "Compute the characteristic polynomial, then solve $(A-\\lambda I)v=0$ for each eigenvalue. Place independent eigenvectors in columns of $P$."
+  },
+  "q_max01_mse2024_66588f_1": {
+    "nudge": "Polar coordinates fit the upper half-annulus.",
+    "step": "Use $2\\le r\\le3$, $0\\le\\theta\\le\\pi$, $y=r\\sin\\theta$, and $dA=r\\,dr\\,d\\theta$."
+  },
+  "q_max01_mse2024_66588f_2": {
+    "nudge": "Use the tangent-plane formula for a differentiable graph.",
+    "step": "Compute $f(2,-1)$ and the two partial derivatives there, then substitute into $z-f_0=f_x(x-x_0)+f_y(y-y_0)$."
+  },
+  "q_max01_mse2024_66588f_3": {
+    "nudge": "Control each error separately with epsilon-delta bounds.",
+    "step": "For an arbitrary $\\epsilon>0$, choose bounds for $|f-l|$ and $|g-m|$ and combine them with the triangle inequality."
+  },
+  "q_max01_mse2024_66588f_4_a": {
+    "nudge": "For nonzero $x$, differentiate using ordinary rules.",
+    "step": "Apply product and chain rules to the $x$-dependent expression, and hold $x$ fixed when taking the $y$ partial."
+  },
+  "q_max01_mse2024_66588f_4_b": {
+    "nudge": "At the piecewise boundary, use the derivative definition.",
+    "step": "For $f_x(0,y_0)$, evaluate $\\lim_{h\\to0}[f(h,y_0)-f(0,y_0)]/h$. Treat the $y$ direction separately."
+  },
+  "q_max01_mse2024_66588f_4_c": {
+    "nudge": "Test the derivative along sequences approaching the origin.",
+    "step": "Use the expression found for $f_x$ away from zero. Choose sequences for which the oscillating cosine approaches different values."
+  },
+  "q_max01_mse2024_66588f_5_a": {
+    "nudge": "Substitute the parametrisation into the function.",
+    "step": "Replace $x$ by $2t$ and $y$ by $3t$ in each term, then collect powers of $t$."
+  },
+  "q_max01_mse2024_66588f_5_b": {
+    "nudge": "Use the multivariable chain rule.",
+    "step": "Write $f_c\\prime=f_x(x(t),y(t))x\\prime(t)+f_y(x(t),y(t))y\\prime(t)$ and evaluate each term at $t=0$."
+  },
+  "q_max01_mse2024_66588f_6": {
+    "nudge": "Test the four vectors for linear independence.",
+    "step": "Place the vectors in a matrix and row-reduce or compute its determinant. Compare the resulting rank with the dimension of $\\mathbb R^4$."
+  },
+  "q_max01_mse2024_66588f_7": {
+    "nudge": "Use the relation between entries of a skew-symmetric matrix.",
+    "step": "The diagonal entries satisfy $a_{ii}=-a_{ii}$; each entry below the diagonal is determined by the corresponding entry above it. Count free entries."
+  },
+  "q_max01_mse2024_66588f_8": {
+    "nudge": "Use coordinates relative to the standard polynomial basis.",
+    "step": "Write each polynomial as a column of coefficients in $\\{1,x,x^2,x^3\\}$ and row-reduce to determine independence and span."
+  },
+  "q_max01_mse2025_7c9981_1": {
+    "nudge": "Bound the function by the distance to the origin.",
+    "step": "For nonzero $(x,y)$, $x^2/(x^2+y^2)\\le1$, so $|f(x,y)|\\le|y|\\le\\sqrt{x^2+y^2}$. Use this to choose $\\delta$."
+  },
+  "q_max01_mse2025_7c9981_2": {
+    "nudge": "Partial derivatives along axes do not by themselves establish continuity.",
+    "step": "Use the difference quotients on the coordinate axes, then compare the function along a non-axis path approaching the origin."
+  },
+  "q_max01_mse2025_7c9981_3": {
+    "nudge": "Start with the definition of differentiability as a linear approximation.",
+    "step": "Write $f(x_0+h,y_0+k)-f(x_0,y_0)=L(h,k)+o(\\sqrt{h^2+k^2})$. Evaluate along each coordinate direction to identify $L$."
+  },
+  "q_max01_mse2025_7c9981_4": {
+    "nudge": "Use the constraints to eliminate two variables.",
+    "step": "The equations imply $y=2x$ and $z=-2x$. Substitute into the objective and maximise the resulting one-variable quadratic."
+  },
+  "q_max01_mse2025_7c9981_5": {
+    "nudge": "The region is a quarter disk.",
+    "step": "Use $x=r\\cos\\theta$, $y=r\\sin\\theta$, with $0\\le r\\le2$, $0\\le\\theta\\le\\pi/2$, and include the Jacobian $r$."
+  },
+  "q_max01_mse2025_7c9981_6": {
+    "nudge": "Locate the intersection circle and use cylindrical coordinates.",
+    "step": "Set $r^2=8-r^2$ for the radial boundary. For each $(r,\\theta)$, integrate $z$ between the two paraboloids."
+  },
+  "q_max01_mse2025_7c9981_7": {
+    "nudge": "Choose coordinates that simplify both the boundaries and integrand.",
+    "step": "Try $u=x-y$ and $v=2x+y$; then $2x^2-xy-y^2=uv$. Transform the bounding lines and calculate the Jacobian."
+  },
+  "q_max01_mse2025_7c9981_8": {
+    "nudge": "Use the surface-area element for a graph.",
+    "step": "For $z=x^2+y^2$, compute $\\sqrt{1+z_x^2+z_y^2}\\,dA$. The plane cuts out a disk in the $xy$-plane."
+  },
+  "q_max01_quiz2025_cfe22b_1_1": {
+    "nudge": "Check both the square root and the denominator.",
+    "step": "The radicand must be nonnegative, while the denominator must be nonzero. Combine these restrictions and identify the resulting set."
+  },
+  "q_max01_quiz2025_cfe22b_1_2": {
+    "nudge": "Factor the numerator away from the excluded line.",
+    "step": "For $x\\ne y$, factor $x^2-y^2=(x-y)(x+y)$ and simplify before taking the limit."
+  },
+  "q_max01_quiz2025_cfe22b_1_3": {
+    "nudge": "Compare values along two paths to the origin.",
+    "step": "Evaluate the function along $y=0$ and along $y=x$. A common limit would have to agree along both paths."
+  },
+  "q_max01_quiz2025_cfe22b_1_4": {
+    "nudge": "Substitute the coordinate change before differentiating.",
+    "step": "Write $z=(u+v)^2+(u-v)^2$ and differentiate with respect to $u$, holding $v$ fixed."
+  },
+  "q_max01_quiz2025_cfe22b_1_5": {
+    "nudge": "The directional derivative is a gradient dot product.",
+    "step": "Compute $\\nabla f=(y+2x,x)$, evaluate it at $(1,2)$, and dot it with the given unit vector."
+  },
+  "q_max01_quiz2025_cfe22b_1_6": {
+    "nudge": "Differentiate the level-set equation along a tangent curve.",
+    "step": "If $\\mathbf r(t)$ lies on $f=c$, the chain rule gives $\\nabla f\\cdot\\mathbf r\\prime(t)=0$. Consider the condition needed for a normal direction."
+  },
+  "q_max01_quiz2025_cfe22b_1_7": {
+    "nudge": "Check the partial derivatives and continuity separately.",
+    "step": "Use difference quotients along the axes for the partials. Then test the two-variable limit along another path."
+  },
+  "q_max01_quiz2025_cfe22b_1_8": {
+    "nudge": "First evaluate the directional quotient along a line.",
+    "step": "For a unit direction $(a,b)$ substitute $(x,y)=(ta,tb)$ into $[f(ta,tb)-f(0,0)]/t$. Check continuity separately along a curved path."
+  },
+  "q_max01_quiz2025_cfe22b_2_1": {
+    "nudge": "Expand the sum of subinterval lengths.",
+    "step": "Write $\\Delta x_i=x_i-x_{i-1}$; adjacent endpoints cancel in the sum."
+  },
+  "q_max01_quiz2025_cfe22b_2_2": {
+    "nudge": "Every nonempty interval contains rational and irrational points.",
+    "step": "Find the supremum and infimum of $f$ on each subinterval, then use those values in the upper and lower sums."
+  },
+  "q_max01_quiz2025_cfe22b_2_3": {
+    "nudge": "Compare upper and lower sums through a common refinement.",
+    "step": "The partition $P_1\\cup P_2$ refines both partitions. Refinement cannot decrease a lower sum or increase an upper sum."
+  },
+  "q_max01_quiz2025_cfe22b_2_4": {
+    "nudge": "Apply the fundamental theorem of calculus.",
+    "step": "Consider the difference quotient for $F$ and use continuity of $f$ at the point to determine its limit."
+  }
+}

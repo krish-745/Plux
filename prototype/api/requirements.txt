@@ -1,3 +1,3 @@
 # Prototype 1 API, on top of the root pyproject.toml (pip install -e . -r prototype/api/requirements.txt)
-pyyaml>=6.0        # experiments/prototype_1/realdata.py imports yaml; not in pyproject.toml (note to stream 7)
+pyyaml>=6.0        # experiments/prototype_1_3/realdata.py imports yaml; not in pyproject.toml (note to stream 7)
 psycopg[binary]>=3.1

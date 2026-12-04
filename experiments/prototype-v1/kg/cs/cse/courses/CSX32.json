@@ -1,0 +1,49 @@
+{
+  "course_id": "CSX32",
+  "course_name": "Bayesian Data Analysis",
+  "course_type": "DE",
+  "semester": 6,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "bayesian_foundations", "name": "Basics of probability and inference", "source": "syllabus", "children": [
+      {"id": "bayesian_vs_frequentist", "name": "Bayesian vs. frequentist views of probability", "source": "syllabus", "requires": ["conditional_probability_bayes", "confidence_intervals"]},
+      {"id": "prior_likelihood_posterior", "name": "Prior, likelihood and posterior", "source": "syllabus", "requires": ["conditional_probability_bayes", "pmf_pdf"]},
+      {"id": "posterior_predictive", "name": "Posterior predictive distribution", "requires": ["prior_likelihood_posterior"]}
+    ]},
+    {"id": "single_parameter_models", "name": "Single-parameter models", "source": "syllabus", "children": [
+      {"id": "beta_binomial_model", "name": "Beta-binomial model", "requires": ["prior_likelihood_posterior", "beta_gamma", "binomial_distribution"]},
+      {"id": "conjugate_priors", "name": "Conjugate priors", "requires": ["beta_binomial_model"]},
+      {"id": "informative_noninformative_priors", "name": "Informative, weakly informative and non-informative priors", "requires": ["conjugate_priors"]},
+      {"id": "credible_intervals", "name": "Credible intervals", "requires": ["prior_likelihood_posterior"]}
+    ]},
+    {"id": "multiparameter_models", "name": "Multiparameter models", "source": "syllabus", "children": [
+      {"id": "normal_unknown_mean_variance", "name": "Normal model with unknown mean and variance", "requires": ["conjugate_priors", "normal_distribution"]},
+      {"id": "marginal_posteriors_nuisance", "name": "Marginalising nuisance parameters", "requires": ["normal_unknown_mean_variance", "multiple_integrals"]},
+      {"id": "multinomial_dirichlet", "name": "Multinomial-Dirichlet model", "requires": ["conjugate_priors"]}
+    ]},
+    {"id": "bayesian_computation", "name": "Bayesian computation", "source": "syllabus", "children": [
+      {"id": "grid_approximation", "name": "Grid approximation and direct sampling", "source": "syllabus", "requires": ["prior_likelihood_posterior"]},
+      {"id": "mcmc", "name": "Markov chain Monte Carlo", "source": "syllabus", "children": [
+        {"id": "markov_chains_basics", "name": "Markov chains and stationary distributions", "requires": ["conditional_probability_bayes", "eigenvalues_eigenvectors"]},
+        {"id": "metropolis_hastings", "name": "Metropolis-Hastings", "requires": ["markov_chains_basics", "grid_approximation"]},
+        {"id": "gibbs_sampling", "name": "Gibbs sampling", "requires": ["metropolis_hastings"]},
+        {"id": "hamiltonian_monte_carlo", "name": "Efficient simulation: Hamiltonian Monte Carlo and NUTS", "source": "syllabus", "requires": ["metropolis_hastings", "gradient_descent"]},
+        {"id": "mcmc_diagnostics", "name": "Convergence diagnostics: R-hat, effective sample size, trace plots", "requires": ["metropolis_hastings"]}
+      ]}
+    ]},
+    {"id": "bayesian_programming", "name": "Programming Bayesian models in R and Stan", "source": "syllabus", "children": [
+      {"id": "bayes_in_r", "name": "Programming Bayesian models in R", "source": "syllabus", "requires": ["grid_approximation"]},
+      {"id": "stan_programming", "name": "Writing Stan models and running them from R", "source": "syllabus", "requires": ["bayes_in_r", "hamiltonian_monte_carlo"]}
+    ]},
+    {"id": "hierarchical_models", "name": "Hierarchical models", "source": "syllabus", "children": [
+      {"id": "partial_pooling", "name": "Complete, no and partial pooling", "requires": ["normal_unknown_mean_variance"]},
+      {"id": "hierarchical_normal_model", "name": "Hierarchical normal model and hyperpriors", "requires": ["partial_pooling", "gibbs_sampling"]}
+    ]},
+    {"id": "model_checking_evaluation", "name": "Model checking and evaluation", "source": "syllabus", "children": [
+      {"id": "posterior_predictive_checks", "name": "Posterior predictive checks", "source": "syllabus", "requires": ["posterior_predictive"]},
+      {"id": "model_comparison_waic_loo", "name": "Model comparison with WAIC and LOO-CV", "source": "syllabus", "requires": ["posterior_predictive_checks", "train_test_split_cv"]},
+      {"id": "bayesian_case_studies", "name": "Case studies", "source": "syllabus", "requires": ["hierarchical_normal_model", "posterior_predictive_checks"]}
+    ]}
+  ]
+}

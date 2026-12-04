@@ -57,7 +57,7 @@ def check_determinism(world: tuple | None = None, include_heldout: bool = True) 
 
     Held-out students are evaluated in aggregate only: no held-out ID or profile content is returned or printed.
     """
-    from experiments.prototype_1 import kt_variants as V
+    from experiments.prototype_1_3 import kt_variants as V
     from prototype.api.engine import BELIEF_VARIANT
 
     if include_heldout:
@@ -125,7 +125,7 @@ def check_determinism(world: tuple | None = None, include_heldout: bool = True) 
 
 def check_style_twins(world: tuple | None = None) -> dict:
     """R-008: students differing only in learning style or interest-only fields get byte-identical plans."""
-    from experiments.prototype_1 import kt_variants as V
+    from experiments.prototype_1_3 import kt_variants as V
     from prototype.api.engine import BELIEF_VARIANT
 
     kg, c2l = world if world is not None else planner.load_world()

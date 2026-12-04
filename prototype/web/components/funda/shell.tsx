@@ -9,10 +9,12 @@ import { useTheme } from "next-themes"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { dayLabel, type Student } from "@/lib/api"
+import { dayLabel, type Nudge, type Student } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
 import { ProfessorDock } from "@/components/funda/professor-dock"
+import { MovePill } from "@/components/funda/move-pill"
 import { StudentProvider, useStudent } from "@/components/funda/student-context"
+import { useWide } from "@/lib/use-wide"
 
 const NAV = [
   { href: "", label: "Today" },
@@ -39,6 +41,7 @@ function NavTab({ href, active, label }: { href: string; active: boolean; label:
 
 function Header({ day }: { day?: number }) {
   const { sid, student, setDockOpen } = useStudent()
+  const nudges = useApi<Nudge[]>(`students/${sid}/nudges`) // Part 4 §4.5: a chip, never an interruption
   const path = usePathname()
   const { resolvedTheme, setTheme } = useTheme()
   // The theme is only known in the browser; render a neutral icon until then (no hydration mismatch).
@@ -90,10 +93,19 @@ function Header({ day }: { day?: number }) {
           <Button variant="ghost" size="icon-sm" aria-label="Admin" render={<Link href={`/admin?from=${sid}`} />}>
             <SettingsIcon strokeWidth={1.5} />
           </Button>
-          <Button size="sm" className="ml-1" onClick={() => setDockOpen(true)} aria-label="Ask the Professor">
-            <GraduationCapIcon data-icon="inline-start" strokeWidth={1.5} />
+          <Button
+            onClick={() => setDockOpen(true)}
+            aria-label={nudges.data?.length ? `Ask the Professor: ${nudges.data.length} new` : "Ask the Professor"}
+            className="relative"
+          >
+            <GraduationCapIcon data-icon="inline-start" />
             <span className="hidden sm:inline">Ask the Professor</span>
             <span className="sm:hidden">Ask</span>
+            {!!nudges.data?.length && (
+              <Badge variant="secondary" className="ml-1 h-5 min-w-5 px-1 text-xs" aria-hidden>
+                {nudges.data.length}
+              </Badge>
+            )}
           </Button>
         </div>
       </div>
@@ -113,9 +125,21 @@ export function Shell({ sid, children }: { sid: string; children: React.ReactNod
   const day = status.data?.students.find((s) => s.id === sid)?.day
   return (
     <StudentProvider sid={sid} student={student}>
-      <Header day={day} />
-      <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:py-6">{children}</main>
+      <Page day={day}>{children}</Page>
       <ProfessorDock />
+      <MovePill />
     </StudentProvider>
+  )
+}
+
+/** On a wide screen the open dock is a side panel: the page makes room for it instead of sitting under a backdrop. */
+function Page({ day, children }: { day?: number; children: React.ReactNode }) {
+  const { dockOpen } = useStudent()
+  const wide = useWide()
+  return (
+    <div className={cn("transition-[padding] duration-200 ease-out", wide && dockOpen && "pr-[28rem]")}>
+      <Header day={day} />
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-8">{children}</main>
+    </div>
   )
 }

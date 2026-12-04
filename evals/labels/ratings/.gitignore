@@ -1,0 +1,3 @@
+# T196: answers stay local until both raters finish a set (independent kappa). Add with git add -f after that.
+*
+!.gitignore

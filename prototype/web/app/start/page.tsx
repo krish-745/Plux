@@ -11,6 +11,7 @@ import {
   CircleHelpIcon,
   SparklesIcon,
   TriangleAlertIcon,
+  Volume2Icon,
   XIcon,
 } from "lucide-react"
 
@@ -27,10 +28,13 @@ import { Spinner } from "@/components/ui/spinner"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Buddy } from "@/components/funda/buddy"
 import { AnswerControl, answered, type AnswerValue } from "@/components/funda/answer-control"
+import { OnboardVoice, useOnboardVoice } from "@/components/funda/onboard-voice"
 import { SourceChips } from "@/components/funda/source-chip"
 import { MathText } from "@/components/funda/math-text"
 import { ErrorState, Loading } from "@/components/funda/states"
 import { ReadyNextGroup } from "@/components/funda/ready-next"
+import { COPY, SPOKEN_KEYS } from "@/lib/copy"
+import { localPrefs } from "@/lib/speech/use-speech"
 import { api, post, type Source } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -66,6 +70,7 @@ type Draft = {
 type CheckSubject = { code: string; name: string; asked: number; done: boolean }
 type CheckQ = {
   done: boolean
+  say_refs?: string[] // the question and its options, for the voice (onb:…)
   subject?: { code: string; name: string }
   progress: { asked: number; cap: number; subjects: CheckSubject[] }
   question?: { item_id: string; format: string | null; text: string; stem: string | null; options: string[] | null; sources?: Source[] }
@@ -173,6 +178,18 @@ export default function Start() {
     }
   }, [ready, draftId, load, setDraftId])
 
+  // 2026-11-30: the speech choice made here (kept in this browser) goes with the new student
+  const carried = React.useRef(false)
+  React.useEffect(() => {
+    const sid = draft?.student_id
+    if (!sid || carried.current) return
+    carried.current = true
+    const p = localPrefs()
+    if (p.speech_chosen)
+      void post(`students/${sid}/speech`, { speech_on: p.speech_on, voice_mode: p.voice_mode,
+                                            voice_patience: p.voice_patience ?? "normal" }).catch(() => {})
+  }, [draft?.student_id])
+
   const facts = draft?.facts ?? {}
   const semester = (facts.background?.value?.semester as number | undefined) ?? undefined
   const lead = (facts.goals?.value?.lead as string | undefined) ?? undefined
@@ -248,6 +265,7 @@ export default function Start() {
 
       {needsOpts && !opts && !error && <Loading step="Getting the next question ready…" rows={2} />}
 
+      <OnboardVoice step={step}>
       <div key={step} className="animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
         {step === "meet" && <Meet busy={busy} onNext={() => save("consent", { adult: true, store_answers: true })} />}
         {step === "consent" && <Meet busy={busy} onNext={() => save("consent", { adult: true, store_answers: true })} />}
@@ -304,14 +322,19 @@ export default function Start() {
         {step === "reveal" && draft?.reveal && <RevealView r={draft.reveal} />}
       </div>
 
+      {step !== "reveal" && step !== "finish" && (
+        <Guide key={`g-${step}`} draftId={draftId} step={step} busy={busy} onAccept={(st, v) => save(st, v)} />
+      )}
+
       {back && (
         <div>
-          <Button variant="ghost" size="sm" onClick={() => setStep(back)} disabled={busy}>
+          <Button variant="ghost" size="sm" onClick={() => setStep(back)} disabled={busy} data-voice-role="back">
             <ArrowLeftIcon data-icon="inline-start" />
             Back
           </Button>
         </div>
       )}
+      </OnboardVoice>
     </Shell>
   )
 }
@@ -344,7 +367,7 @@ function Next({ busy, disabled, label = "Continue", type = "button", onClick }: 
   onClick?: () => void
 }) {
   return (
-    <Button type={type} onClick={onClick} disabled={busy || disabled}>
+    <Button type={type} onClick={onClick} disabled={busy || disabled} data-voice-role="next">
       {busy ? <Spinner data-icon="inline-start" /> : null}
       {label}
       {!busy && <ArrowRightIcon data-icon="inline-end" />}
@@ -368,7 +391,7 @@ function Meet({ busy, onNext }: { busy: boolean; onNext: () => void }) {
         <FieldGroup className="gap-3">
           <FieldLabel htmlFor="adult">
             <Field orientation="horizontal">
-              <Checkbox id="adult" checked={adult} onCheckedChange={(c) => setAdult(!!c)} />
+              <Checkbox id="adult" checked={adult} onCheckedChange={(c) => setAdult(!!c)} data-voice-role="consent" />
               <FieldContent>
                 <FieldTitle className="font-normal">I&apos;m 18 or over</FieldTitle>
               </FieldContent>
@@ -376,7 +399,7 @@ function Meet({ busy, onNext }: { busy: boolean; onNext: () => void }) {
           </FieldLabel>
           <FieldLabel htmlFor="keep">
             <Field orientation="horizontal">
-              <Checkbox id="keep" checked={keep} onCheckedChange={(c) => setKeep(!!c)} />
+              <Checkbox id="keep" checked={keep} onCheckedChange={(c) => setKeep(!!c)} data-voice-role="consent" />
               <FieldContent>
                 <FieldTitle className="font-normal">Keep my answers so my plan can use them</FieldTitle>
                 <FieldDescription>We only ask for a first name: no roll number or email.</FieldDescription>
@@ -409,7 +432,7 @@ function Who({ initial, busy, onNext }: { initial: string; busy: boolean; onNext
         <CardContent>
           <Field data-invalid={bad || undefined}>
             <FieldLabel htmlFor="name">First name or nickname</FieldLabel>
-            <Input id="name" value={name} maxLength={40} autoFocus autoComplete="given-name" onChange={(e) => setName(e.target.value)} aria-invalid={bad || undefined} />
+            <Input id="name" value={name} maxLength={40} autoFocus autoComplete="given-name" onChange={(e) => setName(e.target.value)} aria-invalid={bad || undefined} data-voice-role="name" />
             <FieldDescription>{bad ? "Just a name, please: no numbers and no email." : "Only you and your plan see it."}</FieldDescription>
           </Field>
         </CardContent>
@@ -722,6 +745,7 @@ function Claims({ opts, planGoal, passed, initial, busy, onNext }: {
                     size="sm"
                     value={[levels[s.code] ?? "none"]}
                     aria-label={`How well you know ${s.name}`}
+                    data-voice-group={s.name}
                     onValueChange={(v: string[]) => {
                       const lv = v[0]
                       if (!lv) return
@@ -766,6 +790,7 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState<Error | null>(null)
   const t0 = React.useRef(0)
+  const say = useOnboardVoice()?.say
 
   const next = React.useCallback(async () => {
     setBusy(true)
@@ -773,6 +798,7 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
     try {
       const n = await post<CheckQ>(`onboarding/${id}/check/next`)
       setQ(n)
+      if (n.say_refs?.length) say?.(n.say_refs) // "Which is fastest? A: …, B: …"
       setValue(undefined)
       setResult(null)
       t0.current = performance.now()
@@ -781,20 +807,21 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
     } finally {
       setBusy(false)
     }
-  }, [id])
+  }, [id, say])
 
   async function answer(dontKnow: boolean) {
     if (!q?.question) return
     setBusy(true)
     setError(null)
     try {
-      const r = await post<{ correct: boolean; dont_know: boolean; answer: string | null }>(`onboarding/${id}/check/answer`, {
+      const r = await post<{ correct: boolean; dont_know: boolean; answer: string | null; say_refs?: string[] }>(`onboarding/${id}/check/answer`, {
         item_id: q.question.item_id,
         response: dontKnow ? null : value,
         dont_know: dontKnow,
         seconds: Math.round((performance.now() - t0.current) / 1000),
       })
       setResult(r)
+      if (r.say_refs?.length) say?.(r.say_refs) // "Right. Say next when you're ready."
     } catch (e) {
       setError(e as Error)
     } finally {
@@ -924,7 +951,7 @@ function Check({ id, cap, onDone }: { id: string; cap: number; onDone: () => voi
             </>
           ) : (
             <>
-              <Button variant="outline" onClick={() => answer(true)} disabled={busy}>
+              <Button variant="outline" onClick={() => answer(true)} disabled={busy} data-voice-role="dontknow">
                 <CircleHelpIcon data-icon="inline-start" />
                 Don&apos;t know
               </Button>
@@ -979,7 +1006,7 @@ function TimeStep({ opts, initial, busy, onNext }: {
                 {h} h
               </Button>
             ))}
-            <Input id="hours" type="number" min={1} max={40} step={1} className="num w-24" value={hours} onChange={(e) => setHours(Number(e.target.value))} aria-invalid={!ok || undefined} />
+            <Input id="hours" type="number" min={1} max={40} step={1} className="num w-24" value={hours} onChange={(e) => setHours(Number(e.target.value))} aria-invalid={!ok || undefined} data-voice-role="hours" />
           </div>
           <FieldDescription>{ok ? `About ${Math.round((hours * 60) / 7)} minutes a day.` : "Between 1 and 40 hours, please."}</FieldDescription>
         </Field>
@@ -1021,6 +1048,7 @@ function TimeStep({ opts, initial, busy, onNext }: {
 
 function Voice({ opts, busy, onNext }: { opts: Options; busy: boolean; onNext: (v: string) => void }) {
   const [v, setV] = React.useState("warm")
+  const speech = useOnboardVoice()?.speech
   return (
     <Card>
       <CardHeader>
@@ -1040,6 +1068,22 @@ function Voice({ opts, busy, onNext }: { opts: Options; busy: boolean; onNext: (
             </FieldLabel>
           ))}
         </RadioGroup>
+        {speech?.available && speech.voiceUp && (
+          // 2026-11-30: the tone above shapes the words; this is whether they're also read out
+          <FieldLabel htmlFor="out-loud" className="mt-4">
+            <Field orientation="horizontal">
+              <Checkbox
+                id="out-loud"
+                checked={!!speech.prefs?.speech_on}
+                onCheckedChange={(c) => void speech.savePrefs({ speech_on: !!c })}
+              />
+              <FieldContent>
+                <FieldTitle className="font-normal">{COPY.guide.voice.outLoud}</FieldTitle>
+                <FieldDescription>{COPY.guide.voice.outLoudHelp}</FieldDescription>
+              </FieldContent>
+            </Field>
+          </FieldLabel>
+        )}
       </CardContent>
       <CardFooter className="justify-end">
         <Next busy={busy} label="Build my plan" onClick={() => onNext(v)} />
@@ -1210,5 +1254,152 @@ function RevealView({ r }: { r: Reveal }) {
         </ul>
       </section>
     </div>
+  )
+}
+
+
+type GuideOut = {
+  say_refs?: string[] // the read-back, stored for this draft (onb:…), for the voice
+  mode: "readback" | "options_only" | "form_only"
+  step: string
+  value?: Record<string, unknown>
+  readback?: string
+  clarify?: string | null
+}
+
+/** Part 4 §4.4: the Professor beside the form. One line per step; on goals and time, an answer in the student's own
+ *  words becomes the step's value, read back for a Yes. The form stays the only writer (the Yes saves through it). */
+function Guide({ draftId, step, busy, onAccept }: {
+  draftId: string | null
+  step: string
+  busy: boolean
+  onAccept: (step: string, value: unknown) => void
+}) {
+  const G = COPY.guide
+  const line = G.intro[step === "meet" ? "consent" : step]
+  const freeText = ["goals", "sharpen", "time"].includes(step) && !!draftId
+  const [text, setText] = React.useState("")
+  const [out, setOut] = React.useState<GuideOut | null>(null)
+  const [thinking, setThinking] = React.useState(false)
+  const [ask, setAsk] = React.useState("")
+  const [answer, setAnswer] = React.useState<string | null>(null)
+  // 2026-11-30: the one voice of the page (components/funda/onboard-voice.tsx). It says the step's line, and free
+  // words said on this step arrive here for a read-back.
+  const voice = useOnboardVoice()
+  const voiceKey = `guide.${step === "meet" ? "consent" : step}`
+  const say = voice?.say
+  const read = React.useCallback(
+    async (said: string) => {
+      if (!said.trim() || !draftId) return
+      setText(said)
+      setThinking(true)
+      try {
+        const o = await post<GuideOut>(`onboarding/${draftId}/guide`, { step, text: said.trim() })
+        setOut(o)
+        if (o.say_refs?.length) say?.(o.say_refs) // "You said: about 6 hours a week… Right? Say yes, or change it."
+      } catch {
+        setOut({ mode: "form_only", step })
+      } finally {
+        setThinking(false)
+      }
+    },
+    [draftId, step, say]
+  )
+  const lastVoice = React.useRef(0)
+  React.useEffect(() => {
+    const g = voice?.guideText
+    if (!g || g.n === lastVoice.current || !freeText) return
+    lastVoice.current = g.n
+    void read(g.text)
+  }, [voice?.guideText, freeText, read])
+  if (!line) return null
+  return (
+    <aside aria-label={G.title} className="flex flex-col gap-3 rounded-lg border bg-muted/30 p-4">
+      <div className="flex items-start gap-2">
+        <p className="flex-1 text-sm">
+          <span className="font-medium">{G.title}: </span>
+          {line}
+        </p>
+        {voice?.speech.available && voice.speech.voiceUp && (SPOKEN_KEYS as readonly string[]).includes(voiceKey) && (
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={G.readAloud}
+            data-voice-skip
+            onClick={() => {
+              voice.speech.unlock()
+              voice.speech.stopTalking()
+              // a tap here plays the line even if the student chose "I'll read"
+              voice.speech.speak([{ ref: `tpl:${voiceKey}`, sid: null }], true)
+            }}
+          >
+            <Volume2Icon />
+          </Button>
+        )}
+      </div>
+      {freeText && !out && (
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void read(text)
+          }}
+        >
+          <label htmlFor="guide-free" className="sr-only">{G.freeTextLabel}</label>
+          <Input id="guide-free" value={text} maxLength={600} onChange={(e) => setText(e.target.value)}
+                 placeholder={G.freeTextPlaceholder} />
+          <Button type="submit" size="sm" disabled={thinking || !text.trim()}>
+            {thinking ? G.thinking : "OK"}
+          </Button>
+        </form>
+      )}
+      {out?.mode === "readback" && out.value && (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm">{out.readback}</p>
+          {out.clarify && <p className="text-xs text-muted-foreground">{out.clarify}</p>}
+          <div className="flex gap-2">
+            <Button size="sm" disabled={busy} onClick={() => onAccept(step, out.value)} data-voice-role="yes">{G.yes}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setOut(null)} data-voice-role="change">{G.change}</Button>
+          </div>
+        </div>
+      )}
+      {out && out.mode !== "readback" && (
+        <p className="text-sm text-muted-foreground">
+          {out.mode === "options_only" ? out.clarify || G.pickInstead : G.formOnly}
+        </p>
+      )}
+      {!!draftId && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-muted-foreground">{G.askLabel}</summary>
+          {answer ? (
+            <div className="mt-2 flex flex-col gap-2">
+              <p>{answer}</p>
+              <Button size="sm" variant="outline" className="self-start" onClick={() => { setAnswer(null); setAsk("") }}>
+                {G.back}
+              </Button>
+            </div>
+          ) : (
+            <form
+              className="mt-2 flex gap-2"
+              onSubmit={async (e) => {
+                e.preventDefault()
+                if (!ask.trim()) return
+                try {
+                  const r = await post<{ text: string }>(`onboarding/${draftId}/ask`, { text: ask.trim(), step })
+                  setAnswer(r.text)
+                } catch (err) {
+                  setAnswer((err as Error).message)
+                }
+              }}
+            >
+              <label htmlFor="guide-ask" className="sr-only">{G.askLabel}</label>
+              <Input id="guide-ask" value={ask} maxLength={600} onChange={(e) => setAsk(e.target.value)}
+                     placeholder={G.askPlaceholder} />
+              <Button type="submit" size="sm" variant="outline" disabled={!ask.trim()}>Ask</Button>
+            </form>
+          )}
+        </details>
+      )}
+    </aside>
   )
 }

@@ -1,8 +1,9 @@
-"""The seam over tech-2's engine (experiments/prototype_1, unchanged): one Buddy, one Store, one clock per student.
+"""The seam over tech-2's engine (experiments/prototype_1_3, with the codex engine fixes ported in): one Buddy, one
+Store, one clock per student.
 
 Everything here mirrors how the engine's own runs drive it (full_run.py, real_run.py):
 - the world is real_run.make_world() on the CSE graph, with belief variant V7 installed for the process;
-- the D017 preset (proof rule, wheel-spin, review ladder, one re-plan per block);
+- the D019 preset (trusted fast-K proof, D017's wheel-spin and review ladder, one re-plan per block);
 - answers become EvidenceEvents the way real_run.run_student builds them.
 The Buddy is built with llm=None, so a re-plan never waits on a model (NFR-01). The model words the change later,
 in explain.py, through the LiteLLM wrapper.
@@ -11,59 +12,66 @@ in explain.py, through the LiteLLM wrapper.
 from __future__ import annotations
 
 import random
-import sqlite3
+import re
 import threading
 from contextlib import ExitStack
 from pathlib import Path
 
-from experiments.prototype_1 import kt_variants as V
-from experiments.prototype_1 import realdata as R
-from experiments.prototype_1 import settings as engine_settings
-from experiments.prototype_1.event_store import TABLES, Store
-from experiments.prototype_1.orchestrator import Buddy, PlanInvalid
-from experiments.prototype_1.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
-from experiments.prototype_1.rules import REAL_RULES
-from experiments.prototype_1.schemas import Calibration, EvidenceEvent, StudentProfile
+from experiments.prototype_1_3 import kt_variants as V
+from experiments.prototype_1_3 import realdata as R
+from experiments.prototype_1_3 import settings as engine_settings
+from experiments.prototype_1_3.event_store import TABLES, Store
+from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
+from experiments.prototype_1_3.orchestrator import Buddy, PlanInvalid
+from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
+from experiments.prototype_1_3.rules import REAL_RULES
+from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
 
 from prototype.api import db, kg_read, pg_graph
 from prototype.api.config import get_p1_settings
 
 BELIEF_VARIANT = "V7_floor_decay"  # the variant tech-2's full runs use
+PROOF_TRUST = {"machine-checked", "person-checked", "calibrated"}
+PROOF_STATE_VERSION = 1
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 
 
-class _ThreadConn:
-    """A sqlite3 connection per thread on one file (WAL), so the API's worker threads can share the Store.
-    Engine writes are still serialised by World.lock."""
-
-    def __init__(self, path: Path) -> None:
-        self.path = str(path)
-        self._local = threading.local()
-
-    def _conn(self) -> sqlite3.Connection:
-        c = getattr(self._local, "c", None)
-        if c is None:
-            c = self._local.c = sqlite3.connect(self.path, timeout=30)
-            c.execute("PRAGMA journal_mode=WAL")
-        return c
-
-    def __getattr__(self, name):
-        return getattr(self._conn(), name)
+# The engine's five tables in Postgres (schema `engine` of the one database), the same columns as the engine's own
+# SQLite SCHEMA (experiments/prototype_1_3/event_store.py). JSON stays in text columns so the engine reads it unchanged;
+# plan_versions gets a rowid, which admin.py's activity feed orders by (it was SQLite's implicit rowid).
+ENGINE_SCHEMA = """
+CREATE TABLE students (student_id text PRIMARY KEY, profile_json text NOT NULL);
+CREATE TABLE evidence_log (event_id bigint PRIMARY KEY, student_id text NOT NULL, payload_json text NOT NULL);
+CREATE INDEX evidence_log_student ON evidence_log (student_id, event_id);
+CREATE TABLE student_skill_state (student_id text, skill_id text, state_json text NOT NULL,
+                                  PRIMARY KEY (student_id, skill_id));
+CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_event_id bigint,
+                            plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
+                            PRIMARY KEY (student_id, version));
+CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
+"""
 
 
 class P1Store(Store):
-    """The engine's Store drops its tables whenever it is built. Keep them when the file already has a run,
-    so a restart doesn't wipe the students' history. reset_all() still drops and rebuilds, as the engine means."""
+    """The engine's Store, kept in Postgres (schema `engine`) instead of a SQLite file (6.4: one database).
+    The engine's Store drops its tables whenever it is built. Keep them when the schema already has a run,
+    so a restart doesn't wipe the students' history. reset_all() still drops and rebuilds, as the engine means.
+    `path` is kept for the old signature and ignored."""
 
-    def __init__(self, kg, calib, path):
+    def __init__(self, kg, calib, path=None, dsn: str | None = None, schema: str = "engine"):
+        from prototype.api.pgshim import PgConn
+
         self._gen: dict[str, int] = {}  # V8 latency: bumped on every belief write; keys the caches below
         self._raw_cache: dict[str, tuple] = {}
         self._plan_cache: dict[str, tuple] = {}
+        self.kg = kg
+        self.calib = calib
+        self.now_days = None
+        self.db = PgConn(dsn or get_p1_settings().database_url, schema)
         self._keep = True
-        super().__init__(kg, calib, path)
+        self._create()
+        self.db.commit()
         self._keep = False
-        self.db.close()
-        self.db = _ThreadConn(Path(path))
 
     # ---- V8 latency: one parse and one projection per (student, belief write, clock), not five per request ----
     # Profiled 17 Nov: a 3-answer submit spent 0.88 of 1.4 s re-parsing and re-projecting ~1,600 beliefs five times.
@@ -90,12 +98,18 @@ class P1Store(Store):
         key = self._gen.get(student_id, 0)
         hit = self._raw_cache.get(student_id)
         if hit is None or hit[0] != key:
-            hit = (key, super().states(student_id))
+            raw = super().states(student_id)
+            missing = self.kg.micro.keys() - raw.keys()
+            if missing:
+                # A catalogue upgrade can add skills after a learner's first plan.
+                priors = self.priors(self.profile(student_id))
+                raw.update((skill, priors[skill]) for skill in missing)
+            hit = (key, raw)
             self._raw_cache[student_id] = hit
         return dict(hit[1])
 
     def planning_states(self, student_id: str) -> dict:
-        from experiments.prototype_1 import kt_engine as kt
+        from experiments.prototype_1_3 import kt_engine as kt
 
         if self.now_days is None:
             return self.states(student_id)
@@ -137,7 +151,42 @@ class P1Store(Store):
         self.db.commit()
         return states
 
+    def _assessment_proof(self, e: EvidenceEvent) -> AssessmentProof:
+        question = kg_read.question_id(e.item_id)
+        with db.cursor() as cur:
+            cur.execute("SELECT trust, needs_figure FROM kg_questions WHERE id = %s", (question,))
+            row = cur.fetchone()
+            trust = row["trust"] if row else None
+            key = kg_read.key_for(question) if trust in PROOF_TRUST else None
+            eligible = bool(key and key[0].gradable and not row["needs_figure"])
+            if not eligible:
+                return AssessmentProof(question_id=question, trust=trust, eligible=False, strong=False, unseen=False)
+            cur.execute(
+                "SELECT EXISTS (SELECT 1 FROM p1_shown WHERE student_id = %s AND question_id = %s) AS revealed, "
+                "MAX(data->>'rung') AS rung FROM p1_events WHERE student_id = %s AND kind = 'hint_given' "
+                "AND data->>'item' = ANY(%s)",
+                (e.student_id, question, e.student_id,
+                 [question, f"quiz_{question}__{e.node_id}", f"ex_{question}__{e.node_id}"]),
+            )
+            exposure = cur.fetchone()
+        prior_answers = self.db.execute(
+            "SELECT json_extract(payload_json, '$.item_id'), json_extract(payload_json, '$.timestamp_days') "
+            "FROM evidence_log WHERE student_id = ?",
+            (e.student_id,),
+        )
+        seen_days = [day for item, day in prior_answers if item and kg_read.question_id(item) == question]
+        revealed = exposure["revealed"] or exposure["rung"] == "3"
+        unseen = not (exposure["rung"] or revealed or seen_days)
+        this_week = e.timestamp_days // DAYS_PER_WEEK
+        eligible = not revealed and not any(day is None or day // DAYS_PER_WEEK == this_week for day in seen_days)
+        strong = (e.signal_type in {"diagnostic_quiz", "final_exam"} and e.attempts == 1
+                  and unseen)
+        return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen)
+
     def append_event(self, e):
+        if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None
+                and e.item_id and e.signal_type != "module_completion"):
+            e = e.model_copy(update={"proof": self._assessment_proof(e)})
         e, prev, new = super().append_event(e)
         if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
             new = self.replay(e.student_id)[e.node_id]
@@ -149,7 +198,9 @@ class P1Store(Store):
             have = {r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if set(TABLES) <= have:
                 return
-        super()._create()
+        for t in TABLES:
+            self.db.execute(f"DROP TABLE IF EXISTS {t}")
+        self.db.executescript(ENGINE_SCHEMA)
 
 
 def index_resources(kg) -> None:
@@ -173,11 +224,38 @@ def index_resources(kg) -> None:
     kg.resources_for = resources_for
 
 
+def infeasible_groups(e: BaseException) -> list[str]:
+    """The rule groups in the planner's "rules alone are infeasible: [...]" error (Adobe case 8: no plan exists).
+    Empty for any other error."""
+    m = re.search(r"rules alone are infeasible: \[(.*)\]", str(e))
+    return re.findall(r"'([^']+)'", m.group(1)) if m else []
+
+
+def infeasible_words(e: BaseException) -> str:
+    """The same, in words for the student: which institute rules can't all hold together."""
+    gs = infeasible_groups(e)
+    if not gs:
+        return ""
+    words = []
+    for g in gs:
+        if m := re.fullmatch(r"CREDIT_CAP_S(\d+)", g):
+            words.append(f"the credit limit for semester {m.group(1)}")
+        elif m := re.fullmatch(r"PROGRAMME_CORE_([A-Z0-9]+)", g):
+            words.append(f"compulsory course {m.group(1)}")
+        elif m := re.fullmatch(r"PREREQ_([A-Z0-9]+)", g):
+            words.append(f"the prerequisites of {m.group(1)}")
+        else:
+            words.append(g.replace("_", " ").lower())
+    return ("No valid plan exists with that: it can't fit " + ", ".join(words)
+            + ". Nothing was changed.")
+
+
 class World:
     def __init__(self) -> None:
         s = get_p1_settings()
         self.lock = threading.RLock()
         self._stack = ExitStack()
+        self.preset = s.preset
         engine_settings.use(s.preset)
         self._stack.enter_context(V.installed(V.VARIANTS[BELIEF_VARIANT]))
         from prototype.api import programmes
@@ -185,9 +263,7 @@ class World:
         programmes.install()  # each student planned against their own programme's courses in the merged graph
         self.kg, self.c2l = pg_graph.make_world() if s.kg_from_pg else make_world()  # R8: the graph from Postgres
         index_resources(self.kg)  # V8 latency
-        s.data_dir.mkdir(parents=True, exist_ok=True)
-        self.path = Path(s.data_dir) / "engine.sqlite"
-        self.store = P1Store(self.kg, Calibration(), path=self.path)
+        self.store = P1Store(self.kg, Calibration())  # Postgres schema `engine` (6.4), not P1_DATA_DIR/engine.sqlite
         self.buddy = Buddy(self.store, rules=dict(REAL_RULES), llm=None)
         # Seed students: the synthetic profiles in git (evals/students, stream 2). Only the visible profile is read;
         # the hidden truth next to it is for the eval harness and never enters the app.
@@ -203,14 +279,34 @@ class World:
                 if p["semester"] > 1 and p["courses_completed"] and not self.profiles[sid]["completed_courses"]]
         if lost:
             raise RuntimeError(f"completed courses did not map to the graph for {lost[:5]}...: build "
-                               "experiments/prototype_1/data/real/course_alias.json (python -m "
-                               "experiments.prototype_1.course_alias) and rebuild the image")
+                               "experiments/prototype_1_3/data/real/course_alias.json (python -m "
+                               "experiments.prototype_1_3.course_alias) and rebuild the image")
         self._event_id = 0
         self.resetting = False
         if not self._has_students():
             self.reset()
         else:
             self._event_id = self._max_event_id()
+        if s.preset == "d019":
+            self._upgrade_proof_states()
+
+    def _upgrade_proof_states(self) -> None:
+        """Replay derived states once. Legacy evidence stays available for practice without assumed trust."""
+        from experiments.prototype_1_3 import triggers
+
+        if self.store.db.execute("PRAGMA user_version").fetchone()[0] >= PROOF_STATE_VERSION:
+            return
+        students = self.store.db.execute(
+            "SELECT DISTINCT evidence_log.student_id FROM evidence_log JOIN students USING (student_id) "
+            "ORDER BY evidence_log.student_id"
+        ).fetchall()
+        for (sid,) in students:
+            self._at(sid)
+            self.store.replay(sid)
+            if self.store.latest_plan(sid) is not None:
+                self.buddy._replan_macro(sid, triggers.T7, "replayed evidence under the D019 proof rule")
+        self.store.db.execute(f"PRAGMA user_version = {PROOF_STATE_VERSION}")
+        self.store.db.commit()
 
     @property
     def student_ids(self) -> list[str]:
@@ -351,7 +447,8 @@ class World:
             now = self._at(sid)
             events = []
             for k, g in enumerate(graded):
-                ev = self._event(sid, g["micro"], g["item"], 100.0 if g["correct"] else 0.0, 1, g["minutes"],
+                ev = self._event(sid, g["micro"], g["item"], 100.0 if g["correct"] else 0.0,
+                                 g.get("attempts", 1), g["minutes"],
                                  now + 0.01 * (k + 1))
                 events.append(ev.model_copy(update={"signal_type": "final_exam"}) if exam else ev)
             if not events:
@@ -431,10 +528,143 @@ class World:
             self._at(sid)
             return self.buddy.options(sid)
 
+    # ---- Part 4 §4.3: one way to make a change, a dry run on a copy first, and throwaway copies ----
+
+    # every p1_* table that holds a row per student; a copy's rows go from all of them
+    COPY_TABLES = ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events", "p1_shown",
+                   "p1_turns", "p1_memory", "p1_flags", "p1_sessions", "p1_threads", "p1_session_notes",
+                   "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors", "p1_proposals",
+                   "p1_plan_meta", "p1_nudges", "p1_tool_calls", "p1_spoken", "p1_voice_pending")
+    INVERSE = {"set_hours": "set_hours", "change_goal": "change_goal", "reject_course": "restore_course",
+               "choose_option": "clear_option"}
+    TIERS = {"reject_course": 2, "choose_option": 2, "set_hours": 2, "change_goal": 3, "restore_course": 2,
+             "clear_option": 2}
+
+    def copy(self, sid: str, tag: str, claims: dict | None = None) -> str:
+        """A throwaway copy of a student: the same profile, the same answers so far, a fresh plan replayed on top.
+        Ids carry a '~' and are hidden everywhere. A second copy made while the first is alive gets a number."""
+        with self.lock:
+            live = self.__dict__.setdefault("_live_copies", set())
+            cid, k = f"{sid}~{tag}", 1
+            while cid in live:
+                k += 1
+                cid = f"{sid}~{tag}{k}"
+            self.drop(cid)  # a copy left over from a crashed request
+            live.add(cid)
+            upd = {"student_id": cid}
+            if claims is not None:
+                upd["self_declared_skills"] = claims
+            p = self.store.profile(sid).model_copy(update=upd)
+            self.set_clock(cid, 0.0)
+            self._at(cid)
+            self.store.add_student(p)
+            self.store.db.commit()
+            self.buddy.initial_plan(cid)
+            evs = [e.model_copy(update={"student_id": cid}) for e in self.store.events(sid)]
+            if evs:
+                self._at(cid)
+                self.buddy.process_events(evs)
+            self.set_clock(cid, self.clock(sid))
+            # carry the choices made since (decisions live in the plan): the copy re-plans from the same inputs
+            v, plan = self.latest(sid)
+            if plan.get("decisions"):
+                cv, cplan = self.latest(cid)
+                if cplan.get("decisions") != plan["decisions"]:
+                    cplan = {**cplan, "decisions": plan["decisions"]}
+                    self.store.save_plan(cid, cplan, "COPY", None, None)
+            return cid
+
+    def drop(self, cid: str) -> None:
+        if "~" not in cid:
+            raise ValueError("only a copy can be dropped")
+        self.__dict__.setdefault("_live_copies", set()).discard(cid)
+        with self.lock:
+            for t in ("students", "evidence_log", "student_skill_state", "plan_versions"):
+                self.store.db.execute(f"DELETE FROM {t} WHERE student_id=?", (cid,))
+            self.store.db.commit()
+        with db.cursor() as cur:
+            for t in self.COPY_TABLES:
+                cur.execute("SELECT to_regclass(%s) IS NOT NULL AS ok", (t,))
+                if cur.fetchone()["ok"]:
+                    cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
+
+    def apply(self, sid: str, kind: str, payload: dict) -> dict:
+        """Run one plan change. Returns the engine's result with valid=True, or {valid: False, blocked_by} when a
+        rule refuses it (PlanInvalid, ValueError, KeyError). Nothing is half-applied: a refused change leaves the
+        profile as it was."""
+        from experiments.prototype_1_3 import triggers
+
+        with self.lock:
+            self._at(sid)
+            p = self.profile(sid)
+            before = p.model_copy(deep=True)
+            try:
+                if kind == "reject_course":
+                    out = self.buddy.reject_course(sid, str(payload["code"]))
+                elif kind == "restore_course":
+                    out = self.buddy.restore_course(sid, str(payload["code"]))
+                elif kind == "change_goal":
+                    out = self.buddy.change_goal(sid, str(payload["goal_id"]))
+                elif kind == "choose_option":
+                    out = self.buddy.choose_option(sid, str(payload["choice"]), payload.get("topic"))
+                elif kind == "clear_option":
+                    out = self.buddy.clear_option(sid, str(payload["topic"]), payload.get("goal_id"))
+                elif kind == "set_hours":
+                    h = float(payload["hours_per_week"])
+                    if not 1 <= h <= 40:
+                        raise ValueError("weekly hours must be between 1 and 40")
+                    old = p.weekly_hours_available
+                    p.weekly_hours_available = h
+                    self.store.update_profile(p)
+                    out = self.buddy._replan_macro(sid, triggers.T5, f"weekly hours changed from {old:g} to {h:g}")
+                else:
+                    raise KeyError(f"unknown change {kind}")
+            except (PlanInvalid, ValueError, KeyError, RuntimeError) as e:
+                if type(e) is RuntimeError and not infeasible_groups(e):
+                    raise  # an unexpected engine error, not a refusal
+                self.store.update_profile(before)  # a refused change leaves no trace on the profile
+                if (kind == "change_goal" and isinstance(e, (RulesInfeasible, PlanningTimeout, PlanInvalid))
+                        and self.store.latest_plan(sid) is None):
+                    raise  # the goal endpoint returns a structured first-plan refusal
+                msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
+                return {"valid": False, "blocked_by": str(msg), "changed": False}
+            return {**_plain(out), "valid": True}
+
+    def preview(self, sid: str, kind: str, payload: dict) -> dict:
+        """The dry run (Part 4 §4.3): the change on a copy of the student. {valid, blocked_by?, nearest?, delta,
+        version_from}. The live student is never touched. Cached for the life of the plan version."""
+        import json as _json
+
+        v = self.latest(sid)[0]
+        key = (sid, v, kind, _json.dumps(payload, sort_keys=True, default=str))
+        cache = self.__dict__.setdefault("_previews", {})
+        if key in cache:
+            return cache[key]
+        with self.lock:
+            cid = self.copy(sid, "pv")
+            try:
+                out = self.apply(cid, kind, payload)
+                res = {"valid": out["valid"], "version_from": v, "delta": out.get("delta"),
+                       "changed": out.get("changed", False), "blocked_by": out.get("blocked_by")}
+                if not out["valid"] and kind == "reject_course":
+                    try:
+                        offers = self.buddy.options(cid)
+                        res["nearest"] = sorted(offers)[:1] or None
+                    except Exception:  # noqa: BLE001
+                        res["nearest"] = None
+            finally:
+                self.drop(cid)
+        if len(cache) > 500:
+            cache.clear()
+        cache[key] = res
+        return res
+
     def admin_edit_score(self, sid: str, event_id: int, score: float) -> dict:
         with self.lock:
             self._at(sid)
-            return _plain(self.buddy.admin_edit_score(sid, event_id, score))
+            out = _plain(self.buddy.admin_edit_score(sid, event_id, score))
+        _log_admin(self, sid, out)
+        return out
 
     # ---- p1.1 C1: admin edits that take effect (PS 6.1). New methods only; nothing above changes. ----
 
@@ -442,7 +672,7 @@ class World:
         """Re-plan each student with the T7 admin-edit reason. {sid: {status, version, error}}: status is replanned
         (a new version), unchanged (checked, same plan), invalid (the new plan failed our checks, the old one stays)
         or failed. Never raises for one student."""
-        from experiments.prototype_1 import triggers
+        from experiments.prototype_1_3 import triggers
 
         out: dict[str, dict] = {}
         with self.lock:
@@ -451,6 +681,7 @@ class World:
                     self._at(sid)
                     r = self.buddy._replan_macro(sid, triggers.T7, reason)
                     out[sid] = {"status": "replanned" if r.get("changed") else "unchanged", "version": r["version"]}
+                    _log_admin(self, sid, r)
                 except PlanInvalid as e:
                     out[sid] = {"status": "invalid", "version": self.latest(sid)[0], "error": str(e)[:200]}
                 except Exception as e:  # noqa: BLE001 - one student's failure must not stop the others
@@ -469,17 +700,37 @@ class World:
             if moved:  # the planner works on the semester: a year edit moves her to that year's first semester
                 new = new.model_copy(update={"current_semester": min(2 * new.year - 1, new.last_semester),
                                              "registered_courses": []})
+            if "current_semester" in changes and new.current_semester != old.current_semester:
+                # 6.4 (lab, 1 Dec): move straight to a semester. Forward, the plan's courses for the semesters passed
+                # count as done, graded at her CGPA (an assumption: 0.7 when the CGPA isn't known). Backward only
+                # moves the pointer: earlier semesters aren't in the plan, so nothing done is taken away.
+                done = dict(old.completed_courses)
+                if new.current_semester > old.current_semester:
+                    _, plan = self.latest(sid)
+                    grade = round(min(1.0, float(old.cgpa) / 10), 2) if getattr(old, "cgpa_known", False) and \
+                        old.cgpa else 0.7
+                    for s in range(old.current_semester, new.current_semester):
+                        for c in plan.get("semesters", {}).get(str(s), []):
+                            done.setdefault(c, grade)
+                new = new.model_copy(update={"completed_courses": done, "registered_courses": [],
+                                             "year": (new.current_semester + 1) // 2})
+                moved = True
             self.store.update_profile(new)
             if "self_declared_skills" in changes:
                 self.store.replay(sid)  # priors come from the profile
-            res = self.admin_replan([sid], "admin edited the profile: " + ", ".join(sorted(changes)))[sid]
+            reason = "admin edited the profile: " + ", ".join(sorted(changes))
+            if changes.keys() == {"weekly_hours_available"}:
+                old_hours = str(old.weekly_hours_available).removesuffix(".0")
+                new_hours = str(new.weekly_hours_available).removesuffix(".0")
+                reason = f"an admin changed weekly study time from {old_hours} to {new_hours} hours"
+            res = self.admin_replan([sid], reason)[sid]
             if res["status"] in ("invalid", "failed"):
                 self.store.update_profile(old)
                 self.store.replay(sid)
                 raise PlanInvalid(res.get("error") or "the plan could not be rebuilt")
             if moved:
                 self.buddy.register(sid)  # fix the new semester's courses as her registration
-            keys = list(changes) + (["current_semester"] if moved else [])
+            keys = list(dict.fromkeys(list(changes) + (["current_semester", "year"] if moved else [])))
             return {"before": {k: getattr(old, k) for k in keys}, "after": {k: getattr(new, k) for k in keys},
                     "replan": res}
 
@@ -519,7 +770,7 @@ class World:
         Returns the removed items as plain dicts, so they can be stored and restored."""
         from dataclasses import asdict
 
-        from experiments.prototype_1.graph import Resource
+        from experiments.prototype_1_3.graph import Resource
 
         with self.lock:
             if retired:
@@ -544,6 +795,16 @@ def _read_profile(root: Path, sid: str) -> dict:
     return R.load_yaml(root / sub / f"{sid}.yaml")
 
 
+def _log_admin(w: "World", sid: str, out: dict) -> None:
+    """Part 4 §4.7.3: an admin edit that re-planned a student gets a change-log row (shown, not reversible)."""
+    try:
+        from prototype.api import planlog
+
+        planlog.record(w, sid, out, origin="admin", kind="admin", control="log_only")
+    except Exception:  # noqa: BLE001 - the log never blocks an admin edit
+        pass
+
+
 def _plain(out: dict) -> dict:
     d = out.get("delta")
     return {**out, "delta": d.model_dump() if hasattr(d, "model_dump") else d}
@@ -551,6 +812,11 @@ def _plain(out: dict) -> dict:
 
 _world: World | None = None
 _world_lock = threading.Lock()
+
+
+def current_world() -> World | None:
+    """Return the running engine without starting it or seeding its store."""
+    return _world
 
 
 def world() -> World:

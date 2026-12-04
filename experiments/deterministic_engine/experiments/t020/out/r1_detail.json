@@ -1,0 +1,1036 @@
+{
+ "summary": {
+  "requests": 26,
+  "plans": 26,
+  "infeasible": 0,
+  "plan_valid": 1,
+  "kb_only": 1,
+  "rerun_same_in_process": 1,
+  "rerun_same_two_processes": 1.0,
+  "latency_p50_ms": 4.581561999657424,
+  "latency_max_ms": 7.287911001185421,
+  "plan_fit": 1,
+  "plan_fit_pairs": 13,
+  "infeasible_explained": null,
+  "invalid_examples": []
+ },
+ "rows": [
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 2,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 7.287911001185421,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS303",
+    "MA201",
+    "OC101"
+   ],
+   "digest": "b2d15bd0e73c18890b0ac9f39c2d0ff0036f922c2b671d5b1d6e5f62eb3d8bd6"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 3,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.447816001425963,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "CS303",
+    "CS306",
+    "MA201"
+   ],
+   "digest": "41bb36f50ca15c65af7800d1118c6bdb9f67e3121aca333648b69a6642f6e16f"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.279502998542739,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "CS303",
+    "CS305",
+    "CS306",
+    "MA201"
+   ],
+   "digest": "64078e2ecc1cbae7d9f0ba71bda29f4d1633368e29b145a2a0a5cafb7a4a9237"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 6,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 5.449227999633877,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS204",
+    "CS301",
+    "CS303",
+    "CS305",
+    "CS306",
+    "HS201",
+    "MA201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "8890ec1ce87ae681347e27526cbb4552f5fd4cc68a79461c29d0dd175a0e6e85"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 2,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.1116320024011657,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "HS201",
+    "MA201"
+   ],
+   "digest": "f1819823bd286e04cf72ee7cc79eecee3c94384d80b9fce3d4bffadc7263e1e8"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 3,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.5728709990507923,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "CS306",
+    "HS201",
+    "MA201"
+   ],
+   "digest": "2486bcdc73c25112cb89d9053e6b9d95e83b1a46c5bcaea35b43dd8b9ad798d9"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.967127999407239,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "CS305",
+    "CS306",
+    "HS201",
+    "MA201"
+   ],
+   "digest": "587d10ac98b956ee072cdbf5d046acf7ffa05793da6196fb886bfdd2e66bb992"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 6,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 6.159385000501061,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS204",
+    "CS301",
+    "CS303",
+    "CS305",
+    "CS306",
+    "HS201",
+    "MA201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "10f9ba8cc602066fff3ea4745597cf8d238a04ab800ce247201c16514d0180eb"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 2,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.1015729982755147,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "MA201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "de3b07480a333fc6cc40c47f1adea98e0f23bc2d6c1188fb84ea99fcee5f09a2"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 3,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.6287460025050677,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS204",
+    "CS301",
+    "CS306",
+    "MA201",
+    "OC101"
+   ],
+   "digest": "c262213ed73749b69dfa1fa13edd9be0aaef9eacbe55c1c27a6a0a9fd545920a"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.59968599898275,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS204",
+    "CS301",
+    "CS305",
+    "MA201",
+    "OC102"
+   ],
+   "digest": "18c67e7ab8bb322a2f1ca2e0fdc2d015d56a56f0c298681ccd6a6fe40c5755dd"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 6,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 6.8175950000295416,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS204",
+    "CS301",
+    "CS303",
+    "CS304",
+    "CS305",
+    "CS306",
+    "MA201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "3349475ded20ddc875fe12bb4d48b553a9ebfd8ae6ad680ecf9159aa27c5d1cd"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 2,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.1156599980022293,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS305",
+    "CS306",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "2c193cd35776e198aa7052772432b68f72fc675ef8a1b18453a5e3cbb72baf1e"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 3,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.001339002570603,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS305",
+    "CS306",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "5a23fe9be71e7cc019e7ce9b494ff7fb5dca851f3c4070068607643fdedd3eee"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.257071002939483,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS305",
+    "CS306",
+    "HS201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "ccb09ddad58fcef464e7cef4367b415a5893c678ace14f99eac7e811063fb950"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-MLE"
+    ],
+    "horizon_terms": 6,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 5.200838997552637,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS305",
+    "CS306",
+    "HS201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "ccb09ddad58fcef464e7cef4367b415a5893c678ace14f99eac7e811063fb950"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 2,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.021636999823386,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "HS201"
+   ],
+   "digest": "8a18055fedbcad16ae5c20c5125f3a93fe25535d6c8ded30d27afe7d1063e682"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 3,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.974763000063831,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS306",
+    "HS201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "74240885ea6fcf3882ff2c8aa5e85ef5876bb1f066880e49bd6b90a610c664a1"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.5634380003320985,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS305",
+    "CS306",
+    "HS201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "89c65574fbe3bf9996a3a4fb83c654357eeef82efa89ae99fe86dff6a9213e92"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-PM"
+    ],
+    "horizon_terms": 6,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 5.379997001000447,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS305",
+    "CS306",
+    "HS201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "89c65574fbe3bf9996a3a4fb83c654357eeef82efa89ae99fe86dff6a9213e92"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 2,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 3.999045002274215,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS305",
+    "CS306"
+   ],
+   "digest": "84ac6081cfb6ccebc66dabc24239a92d5563b62b3871f9244b2472abc1e3e28c"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 3,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.620835999958217,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS304",
+    "CS305",
+    "CS306"
+   ],
+   "digest": "4044483e78b6a3c501511ef6da3d1456fcd9d02225b0cda5d22568c99c1b8359"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.668686000513844,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS304",
+    "CS305",
+    "CS306",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "9fb7b98ea280ed003748c0932be3acd845cf936287181d1f93cf0b417e3e13ce"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-SDE"
+    ],
+    "horizon_terms": 6,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.650541999581037,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS304",
+    "CS305",
+    "CS306",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "9fb7b98ea280ed003748c0932be3acd845cf936287181d1f93cf0b417e3e13ce"
+  },
+  {
+   "req": {
+    "student_id": "stu-a",
+    "goal_ids": [
+     "G-MLE",
+     "G-PM"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.885825001110788,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS201",
+    "CS202",
+    "CS203",
+    "CS301",
+    "CS303",
+    "CS305",
+    "CS306",
+    "HS201",
+    "MA201"
+   ],
+   "digest": "26891f4929efdd3347f99b47d6f12c89d6a1bbafb17d9c1425aff1855388bc16"
+  },
+  {
+   "req": {
+    "student_id": "stu-b",
+    "goal_ids": [
+     "G-MLE",
+     "G-PM"
+    ],
+    "horizon_terms": 4,
+    "start_term": null,
+    "rules": [],
+    "preferred_formats": null,
+    "focus_skill_ids": [],
+    "weights": {
+     "coverage": 10,
+     "format": 2,
+     "risk": 1,
+     "time": 1,
+     "filler": 5
+    },
+    "keep": [],
+    "assume_passed": []
+   },
+   "ms": 4.345476998423692,
+   "plan": true,
+   "valid": true,
+   "violations": [],
+   "kb_only": true,
+   "same": true,
+   "courses": [
+    "CS202",
+    "CS204",
+    "CS301",
+    "CS302",
+    "CS305",
+    "CS306",
+    "HS201",
+    "OC101",
+    "OC102"
+   ],
+   "digest": "34e633b72a7d89dc03a9a59a6b33d967295c53a5f23cfad91c51124c4de643af"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1600" height="930" viewBox="0 0 1600 930" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; } .s { fill:#475569; font-size:12px; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; } .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; } .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .mini { fill:#ffffff; stroke:#94a3b8; stroke-width:1.2; } .no { fill:#fef2f2; stroke:#dc2626; stroke-width:1.2; }
+      .db { fill:#eff6ff; stroke:#2563eb; stroke-width:1.5; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; }
+    </style>
+  </defs>
+  <rect width="1600" height="930" fill="#f8fafc"/>
+  <text x="40" y="44" class="H">7. Background jobs, admin and data control, seed and reset</text>
+  <text x="40" y="68" class="s">What happens off the student's waiting path, and how a judge sees, edits and restores the data (PS: data control, seed files, reset).</text>
+
+  <!-- Jobs -->
+  <rect x="40" y="88" width="740" height="430" rx="12" class="sec"/>
+  <text x="56" y="114" class="h">Background jobs (p1_jobs in Postgres, jobs.py)</text>
+  <rect x="56" y="130" width="150" height="58" rx="8" class="mini"/><text x="66" y="152" class="t" font-weight="600">Queued</text><text x="66" y="170" class="s">same transaction as</text><text x="66" y="184" class="s">the turn that caused it</text>
+  <path d="M206 159 H224" class="ln" marker-end="url(#arr)"/>
+  <rect x="226" y="130" width="150" height="58" rx="8" class="mini"/><text x="236" y="152" class="t" font-weight="600">Claimed</text><text x="236" y="170" class="s">one worker takes it</text><text x="236" y="184" class="s">(SKIP LOCKED)</text>
+  <path d="M376 159 H394" class="ln" marker-end="url(#arr)"/>
+  <rect x="396" y="130" width="150" height="58" rx="8" class="mini"/><text x="406" y="152" class="t" font-weight="600">Running</text><text x="406" y="170" class="s">a crash sends it back</text><text x="406" y="184" class="s">to pending at start</text>
+  <path d="M546 159 H564" class="ln" marker-end="url(#arr)"/>
+  <rect x="566" y="130" width="198" height="58" rx="8" class="built"/><text x="576" y="152" class="t" font-weight="600">Done</text><text x="576" y="170" class="s">or retried after 30 s,</text><text x="576" y="184" class="s">2 min, 10 min, then failed</text>
+  <text x="56" y="210" class="s">Failed jobs show on /api/admin/status. One worker thread today; 4-8 workers are a later step.</text>
+
+  <text x="62" y="240" class="s" font-weight="600">job</text><text x="250" y="240" class="s" font-weight="600">when</text><text x="520" y="240" class="s" font-weight="600">writes</text>
+  <g>
+    <text x="62" y="264" class="t" font-weight="600">compact</text><text x="250" y="264" class="t">chat past the recent window</text><text x="520" y="264" class="t">summary form (1 AI call)</text>
+    <text x="62" y="288" class="t" font-weight="600">thread close</text><text x="250" y="288" class="t">2 h idle, or a new chat</text><text x="520" y="288" class="t">session note, memories</text>
+    <text x="62" y="312" class="t" font-weight="600">idle_sweep</text><text x="250" y="312" class="t">about every 10 minutes</text><text x="520" y="312" class="t">closes idle chats</text>
+    <text x="62" y="336" class="t" font-weight="600">memory_scan</text><text x="250" y="336" class="t">a fact may have been said</text><text x="520" y="336" class="t">memories (through the gate)</text>
+    <text x="62" y="360" class="t" font-weight="600">memory_tidy</text><text x="250" y="360" class="t">once per closed chat</text><text x="520" y="360" class="t">expire, merge, archive</text>
+    <text x="62" y="384" class="t" font-weight="600">embed_rows / backfill</text><text x="250" y="384" class="t">new memories; model change</text><text x="520" y="384" class="t">p1_vectors</text>
+    <text x="62" y="408" class="t" font-weight="600">kg_reembed</text><text x="250" y="408" class="t">an admin course change</text><text x="520" y="408" class="t">kg_vectors, part vectors</text>
+  </g>
+  <text x="56" y="440" class="t">The student never waits on a job: the reply is already sent.</text>
+  <text x="56" y="460" class="t">Jobs live in the database, so nothing queued is lost in a crash</text>
+  <text x="56" y="478" class="t">(the "re-check after a crash" decision of 30 Nov comes from this).</text>
+  <text x="56" y="502" class="s">Every job that falls back (no AI, no embedding) is counted in p1_degraded.</text>
+
+  <!-- Admin -->
+  <rect x="800" y="88" width="760" height="430" rx="12" class="sec"/>
+  <text x="816" y="114" class="h">Admin and data control</text>
+
+  <rect x="816" y="128" width="350" height="104" rx="8" class="built"/>
+  <text x="828" y="150" class="t" font-weight="600">Adminer (127.0.0.1:8080)</text>
+  <text x="828" y="170" class="s">every table in every schema, to read</text>
+  <text x="828" y="186" class="s">or edit directly (server db, user and</text>
+  <text x="828" y="202" class="s">database funda)</text>
+
+  <rect x="1186" y="128" width="358" height="104" rx="8" class="built"/>
+  <text x="1198" y="150" class="t" font-weight="600">Admin edits (/api/admin/edit/*)</text>
+  <text x="1198" y="170" class="s">a student's profile, a score, a course, a</text>
+  <text x="1198" y="186" class="s">question → audited (p1_admin_edits) →</text>
+  <text x="1198" y="202" class="s">the engine re-plans at once → the student</text>
+  <text x="1198" y="218" class="s">sees it from the next message</text>
+
+  <text x="816" y="258" class="t" font-weight="600">Course changes (/api/admin/course-changes, 6.5)</text>
+  <rect x="816" y="270" width="138" height="78" rx="8" class="mini"/><text x="826" y="290" class="t" font-weight="600">Draft</text><text x="826" y="308" class="s">from a syllabus:</text><text x="826" y="322" class="s">1 AI call, never</text><text x="826" y="336" class="s">applied as is</text>
+  <path d="M954 309 H966" class="ln" marker-end="url(#arr)"/>
+  <rect x="968" y="270" width="138" height="78" rx="8" class="mini"/><text x="978" y="290" class="t" font-weight="600">Check</text><text x="978" y="308" class="s">in code: ids, links,</text><text x="978" y="322" class="s">prerequisites,</text><text x="978" y="336" class="s">no cycles</text>
+  <path d="M1106 309 H1118" class="ln" marker-end="url(#arr)"/>
+  <rect x="1120" y="270" width="138" height="78" rx="8" class="mini"/><text x="1130" y="290" class="t" font-weight="600">Preview</text><text x="1130" y="308" class="s">in a transaction</text><text x="1130" y="322" class="s">that is rolled</text><text x="1130" y="336" class="s">back</text>
+  <path d="M1258 309 H1270" class="ln" marker-end="url(#arr)"/>
+  <rect x="1272" y="270" width="272" height="78" rx="8" class="built"/><text x="1282" y="290" class="t" font-weight="600">Apply</text><text x="1282" y="308" class="s">kg_* rows; then caches, the notes index,</text><text x="1282" y="322" class="s">a kg_reembed job, planner reload,</text><text x="1282" y="336" class="s">re-plans for affected students</text>
+  <text x="816" y="372" class="s">Every change set is kept in p1_course_changes: revert, replay after a graph reload, export to JSON.</text>
+  <text x="816" y="390" class="s">Adobe's check: add a course, ask for a plan, see the course used.</text>
+
+  <rect x="816" y="406" width="350" height="98" rx="8" class="built"/>
+  <text x="828" y="428" class="t" font-weight="600">Try things safely</text>
+  <text x="828" y="448" class="s">time machine and twins work on copies</text>
+  <text x="828" y="464" class="s">/lab: every turn's prompts, tools, notes</text>
+  <text x="828" y="480" class="s">/lab/plan: plan by semester, diffs, Adobe 8</text>
+
+  <rect x="1186" y="406" width="358" height="98" rx="8" class="built"/>
+  <text x="1198" y="428" class="t" font-weight="600">Health (/api/admin/status)</text>
+  <text x="1198" y="448" class="s">model probe result, calls today, cost</text>
+  <text x="1198" y="464" class="s">fallback counts (p1_degraded)</text>
+  <text x="1198" y="480" class="s">failed jobs</text>
+
+  <!-- Seed and reset -->
+  <rect x="40" y="538" width="1520" height="370" rx="12" class="sec"/>
+  <text x="56" y="564" class="h">Start, seed and reset</text>
+
+  <rect x="56" y="580" width="230" height="140" rx="8" class="db"/>
+  <text x="68" y="602" class="t" font-weight="600">Seed files (plain, in git)</text>
+  <text x="68" y="622" class="s">seed_data/kg/: 6 graphs (JSON)</text>
+  <text x="68" y="638" class="s">seed_data/vectors/: 768 vectors</text>
+  <text x="68" y="654" class="s">evals/students/: 63 students</text>
+  <text x="68" y="670" class="s">memory_seed.json: demo memories</text>
+  <text x="68" y="686" class="s">  and earlier session notes</text>
+  <path d="M286 650 H304" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="306" y="580" width="270" height="140" rx="8" class="built"/>
+  <text x="318" y="602" class="t" font-weight="600">1 docker compose up</text>
+  <text x="318" y="622" class="s">db healthy, then api starts:</text>
+  <text x="318" y="638" class="s">migrations (kb/migrations, the bank,</text>
+  <text x="318" y="654" class="s">each module's tables, engine, llm)</text>
+  <text x="318" y="670" class="s">about 58 s to healthy on a fresh</text>
+  <text x="318" y="686" class="s">database</text>
+  <path d="M576 650 H594" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="596" y="580" width="270" height="140" rx="8" class="built"/>
+  <text x="608" y="602" class="t" font-weight="600">2 Load</text>
+  <text x="608" y="622" class="s">graphs into kg_*; 63 students and</text>
+  <text x="608" y="638" class="s">their first plans into engine;</text>
+  <text x="608" y="654" class="s">memory seed into p1_memory</text>
+  <text x="608" y="670" class="s">the start-up probe runs</text>
+  <path d="M866 650 H884" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="886" y="580" width="270" height="140" rx="8" class="built"/>
+  <text x="898" y="602" class="t" font-weight="600">3 In the background</text>
+  <text x="898" y="622" class="s">vectors load (~45 s more), then</text>
+  <text x="898" y="638" class="s">a warm-up search; the job worker</text>
+  <text x="898" y="654" class="s">and the idle sweep start</text>
+  <text x="898" y="670" class="s">until vectors: word-only search</text>
+
+  <rect x="1176" y="580" width="368" height="140" rx="8" class="build"/>
+  <text x="1188" y="602" class="t" font-weight="600">Reset (POST /api/admin/reset)</text>
+  <text x="1188" y="622" class="s">app tables cleared (db.P1_TABLES), students</text>
+  <text x="1188" y="638" class="s">and plans rebuilt from seed, memory seed back,</text>
+  <text x="1188" y="654" class="s">catalogue edits undone; admin course changes</text>
+  <text x="1188" y="670" class="s">are kept on purpose and replayed</text>
+  <text x="1188" y="694" class="s">B-1.5 adds: llm and p2_* cleared, and a test</text>
+  <text x="1188" y="710" class="s">that the row counts and a plan hash match seed</text>
+
+  <rect x="56" y="740" width="1488" height="150" rx="8" class="mini"/>
+  <text x="68" y="764" class="t" font-weight="600">PS hard requirements this part answers</text>
+  <text x="68" y="788" class="t">· one command, linux/amd64, no GPU, images under 5 GB (the database volume doesn't count): checked by a clean clone on a second machine (B-3.1)</text>
+  <text x="68" y="810" class="t">· seed data as plain files loaded at start, and a reset that restores it</text>
+  <text x="68" y="832" class="t">· an admin page or API to view and edit profiles, scores and courses, with edits re-processed at once; a database viewer (Adminer)</text>
+  <text x="68" y="854" class="t">· no outbound call except the model provider: the egress test; models never download at runtime (HF_HUB_OFFLINE=1); Langfuse off without keys</text>
+  <text x="68" y="876" class="s">Admin routes have no login: fine for a local judged demo, stated in the README; Postgres and Adminer listen on this machine only.</text>
+</svg>

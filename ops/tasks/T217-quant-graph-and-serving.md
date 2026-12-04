@@ -1,0 +1,24 @@
+---
+id: T217
+type: task
+owner: product-lead
+status: doing
+stream: 4
+approver: tech-lead
+links: [T214, T216, T218, SCO-17, PER-07, KG-02, 03g]
+assigned_by: product-lead
+updated: 2026-12-03
+---
+# T217: Quant goal graph complete and its items served
+
+Run by: ext_orch
+
+**Why:** `goal_quant` (`kg/cs/goals.json:2414`) has 240 skills against the PRD's ~300 (03g:72) and lacks the new nodes the PRD names (estimation, market making, options basics). The ~560 Quant family items (probability 150, statistics 90, mental maths 120, sequences 60, estimation 40, options/Kelly 104, proof 30, plus quant_numeric 1-3) don't appear in the CS graph's served question data; they may reach students only through the mock (gap report 2026-12-03, gap 5). The product lead has decided Quant is in scope.
+
+**Do:** add the missing seed skills and the PRD's new nodes under D016; make sure every Quant family is in the served release through G1 and the quarantine gate, each item with skill ids and an answer key; links via T216.
+
+**Check first:** a test that `goal_quant` has the 03g:72 skill set, every Quant family item is in the active release with a key and skill ids, and KG-02's Quant readiness row reads green.
+
+**Done when:** the test passes and the Quant journey's graph and bank steps in `evals/students/cards_deep_goals.yaml` pass.
+
+**Built (3 Dec, ext_orch):** Quant goal skills are connected and exact numeric keys served; 6 grading tests pass. The v56 recut over c96b348a's v55, and the live v46 → v56 upgrade that inserts the 3,349 restored CS IDs, wait on the DB. Branch `wbs/4.14-ext-combined` (9faf86ee) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

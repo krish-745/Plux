@@ -26,7 +26,15 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "kg"))
 from paths import GRAPH, KG, WORK, kg_glob  # noqa: E402
 
-XLSX = REPO / "External Scrapped Data" / "Skill Map.xlsx"
+def _xlsx_path():
+    p = REPO / "External Scrapped Data" / "Skill Map.xlsx"
+    if not p.exists() and (REPO / ".git").is_file():
+        gitdir = Path((REPO / ".git").read_text(encoding="utf-8").split("gitdir:", 1)[1].strip())
+        p = gitdir.parent.parent.parent / "External Scrapped Data" / "Skill Map.xlsx"
+    return p
+
+
+XLSX = _xlsx_path()
 SHEETS = {"cs": {"SDE Skills": ("sde", "goal_software_engineer"), "AI-ML Engineering": ("ai", "goal_ai_engineer")},
           "founder": {"Product-Founder": ("fnd", "goal_founder")},
           "design": {"Designer": ("des", "goal_designer")}}
@@ -37,11 +45,37 @@ DEFAULT_W, OPTIONAL_W, DEEPER_W = 0.4, 0.2, 0.4
 # their cards). "Framing a problem" is core for a founder and support for a designer.
 CARD_W = {"founder": {"Framing a problem": 1.0, "Customer interviews": 1.0, "Picking a segment": 0.7, "Metrics": 1.0,
                       "Prioritising": 0.7, "Prototyping": 1.0, "Unit economics": 1.0, "Getting users": 0.7, "Pitching": 1.0,
-                      "A first version": 1.0, "Mock investor round": 1.0},
+                      "A first version": 1.0, "Mock investor round": 1.0, "Market sizing": 0.7},
           "design": {"Visual hierarchy": 1.0, "Layout and spacing": 1.0, "Colour and contrast": 1.0,
                      "Customer interviews": 1.0, "Framing a problem": 0.7, "Laws of UX": 1.0, "Usability testing": 0.7,
                      "Wireframing": 1.0, "Prototyping": 1.0, "Working in a design tool": 0.7, "A case study": 1.0,
-                     "Design critique round": 1.0}}.get(GRAPH, {})
+                     "Design critique round": 1.0, "UX research": 0.7, "Accessibility": 0.7,
+                     "Agent experience": 1.0}}.get(GRAPH, {})
+# Rows the sheet lacks, from the deep-goal cards (T034 B.7 to B.9; docs/sources/deep-goals/source-map.yaml: q_mental_arithmetic,
+# q_estimation, q_market_making, q_options_and_betting, f_market_sizing, d_ux_research, d_accessibility, d_agent_experience).
+# Kept here, not in the gitignored sheet. An (L1, L2) the sheet already has gets these L3s appended; a name already in the
+# graph (TAM/SAM/SOM) becomes a ref, not a copy. cs rows accept an optional 4th goal field (default goal_quant).
+EXTRA = {"cs": [("Quant", "Mental Arithmetic", ["Speed arithmetic", "Fractions and percentages", "Number sequence patterns"]),
+                ("Quant", "Estimation", ["Fermi estimation", "Estimation sanity checks"]),
+                ("Quant", "Market Making", ["Two-sided quotes", "Inventory skew", "Updating quotes on order flow"]),
+                ("Quant", "Options and Betting", ["Option payoffs and profit", "Put-call parity", "Kelly sizing"]),
+                ("GATE General Aptitude", "Verbal Aptitude",
+                 ["Grammatically correct sentences and subject-verb agreement", "Tenses", "Active and passive voice",
+                  "Advanced vocabulary", "Reading comprehension, interpretation and critical analysis", "Verbal reasoning"],
+                 "goal_gate_cs"),
+                ("GATE General Aptitude", "Quantitative Aptitude",
+                 ["Fractions and percentages", "Number sequence patterns", "Numerical aptitude", "Data interpretation"],
+                 "goal_gate_cs"),
+                ("GATE General Aptitude", "Analytical and Spatial Aptitude",
+                 ["Analytical reasoning", "Spatial reasoning"],
+                 "goal_gate_cs")],
+         "founder": [("Business", "Market sizing", ["Top-down sizing", "Bottom-up sizing", "Sanity-checking an estimate",
+                                                    "TAM/SAM/SOM"])],
+         "design": [("People", "UX research", ["Research planning", "Recruiting and sampling", "Synthesis across methods",
+                                               "Research ops"]),
+                    ("People", "Accessibility", ["Target size", "Focus order", "Error identification"]),
+                    ("Making", "Agent experience", ["Tool and capability descriptions", "Confirm and undo",
+                                                    "Failure and hand-off", "Showing uncertainty", "Conversation design"])]}
 # Alternatives: (group id, n, L3 names). A goal needs n of the listed L3s, not all; L3s outside a group stay compulsory.
 # A group named by an L1 lists no names: its L2s are the options, and n counts L2s (learn every L3 of n of them).
 _SDE = [("x_l1_languages", 1, None),  # one language in depth
@@ -99,6 +133,18 @@ def read_sheets():
         for r in list(wb[title].iter_rows(values_only=True))[1:]:
             if r and r[0]:
                 rows.append((tag, goal, r[0].strip(), r[1].replace("(shared with Product)", "").strip(), split_l3(r[2])))
+    for row in EXTRA.get(GRAPH, []):
+        l1, l2, items, *rest = row
+        goal = rest[0] if rest else "goal_quant"
+        if GRAPH == "cs":
+            rows.append((goal.removeprefix("goal_"), goal, l1, l2, items))
+            continue
+        row = next((r for r in rows if r[2] == l1 and r[3].replace(" (Deeper)", "") == l2), None)
+        if row:
+            row[4].extend(i for i in items if i not in row[4])
+        else:
+            tag, goal = next(iter(SHEETS[GRAPH].values()))
+            rows.append((tag, goal, l1, l2, items))
     return rows
 
 
@@ -145,6 +191,8 @@ def tree(rows):
         deeper = "(Deeper)" in l2
         l2 = l2.replace(" (Deeper)", "")
         w0 = OPTIONAL_W if "optional" in l1.lower() else CARD_W.get(l2, DEEPER_W if deeper else DEFAULT_W)
+        if goal in ("goal_quant", "goal_gate_cs"):
+            w0 = 1.0
         key = (cid, l2)
         if key in l2s and l2s[key][1] != items:  # same L2 name, other L3s: keep both
             key = (cid, f"{l2} ({tag})")
@@ -158,7 +206,7 @@ def tree(rows):
             f["topics"].append(topic)
         for i in items:
             sid = l3_id(i, p, inner, byname, l2)
-            if new:
+            if new and all((c.get("id") or c["ref"]) != sid for c in topic["children"]):
                 topic["children"].append({"ref": sid} if sid in l3 or sid in inner.values() else {"id": sid, "name": i})
             l3.setdefault(sid, {"name": i, "goals": {}, "internal": sid in inner.values(),
                                 "home": None if sid in inner.values() else l2s[key][0]})
@@ -260,7 +308,7 @@ def apply(files, l3):
         for t in f["topics"]:
             for c in t["children"]:
                 if "id" in c:
-                    rq = {m.get(r) if r in m else r for o in to[c["id"]] for r in old_req.get(o, [])} - {None, c["id"]}
+                    rq = {m.get(r) if r in m else r for o in [c["id"]] + to[c["id"]] for r in old_req.get(o, [])} - {None, c["id"]}
                     keep = []
                     for r in sorted(rq):  # folding can close a loop (HTML semantics <-> DOM): first edge wins
                         if reaches(r, c["id"]):
@@ -290,11 +338,12 @@ def apply(files, l3):
     if dropped:  # a rerun drops nothing and must not empty the first run's list
         (OUT / "dropped_resources.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in dropped),
                                                  encoding="utf-8")
-    # 3. goals: internal edges stay; the external part becomes the sheet's L3s
+    # 3. goals: a sheet goal (SDE, AI, founder, design) is exactly its sheet's L3s (product lead, 2026-12-01: no CSE
+    # skill the sheet does not name); other goals (quant, GATE) keep their internal edges and gain the sheet's extra L3s
     gpath = KG / "goals.json"
     goals = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else []
     names = {"goal_software_engineer": "Software engineer", "goal_ai_engineer": "AI engineer", "goal_founder": "Founder",
-             "goal_designer": "Designer"}
+             "goal_designer": "Designer", "goal_quant": "Quant", "goal_gate_cs": "GATE CS"}
     for gid in {g for v in l3.values() for g in v["goals"]} - {g["id"] for g in goals}:
         goals.append({"id": gid, "name": names[gid], "skills": [], "review": {"status": "proposed", "tagged_by": "skill-map"}})
     for g in goals:
@@ -305,6 +354,13 @@ def apply(files, l3):
                 if t:
                     old_w[t] = max(old_w[t], s["w"])
         kept = {s["skill"]: s["w"] for s in g["skills"] if s["skill"] not in old}
+        sheet_goals = {g2 for _, g2 in SHEETS.get(GRAPH, {}).values()}
+        if g["id"] in sheet_goals:
+            kept = {s: w for s, w in kept.items() if g["id"] in l3.get(s, {}).get("goals", {})}
+        else:
+            for sid, w_old in old_w.items():
+                if sid in l3:
+                    kept[sid] = max(kept.get(sid, 0), w_old)
         for sid, v in l3.items():
             w0 = v["goals"].get(g["id"])
             if w0:

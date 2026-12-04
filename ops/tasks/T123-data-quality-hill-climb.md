@@ -2,15 +2,17 @@
 id: T123
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 2
 approver: tech-pm
 replaces: [T035, T037]
 links: [T103, T104]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T123: Data quality hill climb on the release
+
+**Built (3 Dec):** pushed on `wbs/2.11-data-quality-apply` 39270baa, `wbs/2.29-dq-scorecard` 0f9a6e8d. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** Data and KB is 15% of the rubric. The v38 audit has 1 pass, 3 fails, 4 partial and 8 blocked, and zero human labels.
 
@@ -35,3 +37,7 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.11-data-quality-v38`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T035, T037 (kept for history, marked superseded).
+
+**Note 2026-12-03 (product lead):** the scorecard, manifest and receipts are built for bank v51 and v52 (`wbs/2.29-dq-scorecard` 0f9a6e8d; v52: 1 PASS, 3 FAIL, 4 PARTIAL, 8 BLOCKED). The human sample (G-EDGE, G-TAG) moves to tech-pm under [T196](T196-human-label-sprint.md).
+
+4 Dec health check: the ME case of `test_retrieve` (`test_questions_and_materials_return_real_rows_for_cs_and_me[me]`) returns nothing. The test picks the first ME skill alphabetically, and all its questions are in the serving quarantine (c915a567, needs a figure). The quarantine is intended; the test needs to pick a skill with a question that can be served.

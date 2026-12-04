@@ -1,0 +1,757 @@
+[
+  {
+    "seed": 7100,
+    "description": "Calm flow 1",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.15,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 186,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 4.6,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 157,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 1.6833333333333333,
+        "max_abs_inventory": 5,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 7
+      }
+    }
+  },
+  {
+    "seed": 7101,
+    "description": "Calm flow 2",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.15,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 180,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 2.15,
+        "max_abs_inventory": 6,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 150,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 1.7166666666666666,
+        "max_abs_inventory": 4,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 6
+      }
+    }
+  },
+  {
+    "seed": 7102,
+    "description": "Calm flow 3",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.15,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 210,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.35,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 163,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 2.3666666666666667,
+        "max_abs_inventory": 9,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 12
+      }
+    }
+  },
+  {
+    "seed": 7103,
+    "description": "Calm flow 4",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.15,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 206,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 4.0,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 176,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 1.65,
+        "max_abs_inventory": 7,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 17
+      }
+    }
+  },
+  {
+    "seed": 7104,
+    "description": "Calm flow 5",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.15,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 188,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.9166666666666665,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 164,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.0166666666666666,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 16
+      }
+    }
+  },
+  {
+    "seed": 7105,
+    "description": "Steady drift 1",
+    "start": 100,
+    "turns": 60,
+    "trend": 1,
+    "volatility": 1,
+    "jumps": {},
+    "informed": 0.3,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": -382,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 8.683333333333334,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 504
+      },
+      "skew": {
+        "pnl": -364,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 8.216666666666667,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 344
+      }
+    }
+  },
+  {
+    "seed": 7106,
+    "description": "Steady drift 2",
+    "start": 100,
+    "turns": 60,
+    "trend": 1,
+    "volatility": 1,
+    "jumps": {},
+    "informed": 0.3,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": -416,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 7.183333333333334,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 789
+      },
+      "skew": {
+        "pnl": -409,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 7.133333333333334,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 603
+      }
+    }
+  },
+  {
+    "seed": 7107,
+    "description": "Steady drift 3",
+    "start": 100,
+    "turns": 60,
+    "trend": 1,
+    "volatility": 1,
+    "jumps": {},
+    "informed": 0.3,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": -458,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 5.883333333333334,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 338
+      },
+      "skew": {
+        "pnl": -441,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 5.883333333333334,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 285
+      }
+    }
+  },
+  {
+    "seed": 7108,
+    "description": "Steady drift 4",
+    "start": 100,
+    "turns": 60,
+    "trend": 1,
+    "volatility": 1,
+    "jumps": {},
+    "informed": 0.3,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": -482,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 7.85,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 669
+      },
+      "skew": {
+        "pnl": -478,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 7.85,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 511
+      }
+    }
+  },
+  {
+    "seed": 7109,
+    "description": "Steady drift 5",
+    "start": 100,
+    "turns": 60,
+    "trend": 1,
+    "volatility": 1,
+    "jumps": {},
+    "informed": 0.3,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": -336,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 6.266666666666667,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 973
+      },
+      "skew": {
+        "pnl": -342,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 6.5,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 756
+      }
+    }
+  },
+  {
+    "seed": 7110,
+    "description": "Abrupt price changes 1",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 1,
+    "jumps": {
+      "20": 8,
+      "40": -8
+    },
+    "informed": 0.4,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 219,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 5.65,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 30.0,
+        "adverse_selection": 62
+      },
+      "skew": {
+        "pnl": 176,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.066666666666667,
+        "max_abs_inventory": 8,
+        "spread_discipline": 1.0,
+        "update_speed": 2.0,
+        "adverse_selection": 109
+      }
+    }
+  },
+  {
+    "seed": 7111,
+    "description": "Abrupt price changes 2",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 1,
+    "jumps": {
+      "20": 8,
+      "40": -8
+    },
+    "informed": 0.4,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 156,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 6.283333333333333,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 30.0,
+        "adverse_selection": 152
+      },
+      "skew": {
+        "pnl": 122,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 4.166666666666667,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 0.5,
+        "adverse_selection": 64
+      }
+    }
+  },
+  {
+    "seed": 7112,
+    "description": "Abrupt price changes 3",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 1,
+    "jumps": {
+      "20": 8,
+      "40": -8
+    },
+    "informed": 0.4,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 233,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 4.116666666666666,
+        "max_abs_inventory": 8,
+        "spread_discipline": 1.0,
+        "update_speed": 30.0,
+        "adverse_selection": 80
+      },
+      "skew": {
+        "pnl": 161,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 2.466666666666667,
+        "max_abs_inventory": 6,
+        "spread_discipline": 1.0,
+        "update_speed": 3.0,
+        "adverse_selection": 89
+      }
+    }
+  },
+  {
+    "seed": 7113,
+    "description": "Abrupt price changes 4",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 1,
+    "jumps": {
+      "20": 8,
+      "40": -8
+    },
+    "informed": 0.4,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 128,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 5.483333333333333,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 30.0,
+        "adverse_selection": 128
+      },
+      "skew": {
+        "pnl": 107,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.466666666666667,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 1.5,
+        "adverse_selection": 73
+      }
+    }
+  },
+  {
+    "seed": 7114,
+    "description": "Abrupt price changes 5",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 1,
+    "jumps": {
+      "20": 8,
+      "40": -8
+    },
+    "informed": 0.4,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 204,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 5.6,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 30.0,
+        "adverse_selection": 79
+      },
+      "skew": {
+        "pnl": 142,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.4166666666666665,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": 0.5,
+        "adverse_selection": 30
+      }
+    }
+  },
+  {
+    "seed": 7115,
+    "description": "Information-heavy flow 1",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.7,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 74,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 2.4166666666666665,
+        "max_abs_inventory": 7,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 73,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 0.9,
+        "max_abs_inventory": 5,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 4
+      }
+    }
+  },
+  {
+    "seed": 7116,
+    "description": "Information-heavy flow 2",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.7,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 76,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 4.15,
+        "max_abs_inventory": 10,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 98,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 0.8833333333333333,
+        "max_abs_inventory": 3,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 4
+      }
+    }
+  },
+  {
+    "seed": 7117,
+    "description": "Information-heavy flow 3",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.7,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 78,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 3.716666666666667,
+        "max_abs_inventory": 8,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 78,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 0.6666666666666666,
+        "max_abs_inventory": 2,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      }
+    }
+  },
+  {
+    "seed": 7118,
+    "description": "Information-heavy flow 4",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.7,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 64,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 2.6166666666666667,
+        "max_abs_inventory": 5,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 74,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 0.7166666666666667,
+        "max_abs_inventory": 3,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 1
+      }
+    }
+  },
+  {
+    "seed": 7119,
+    "description": "Information-heavy flow 5",
+    "start": 100,
+    "turns": 60,
+    "trend": 0,
+    "volatility": 0,
+    "jumps": {},
+    "informed": 0.7,
+    "traders": 3,
+    "limit": 10,
+    "tick_size": 1,
+    "spread_band": [
+      2,
+      6
+    ],
+    "reference_scores": {
+      "naive": {
+        "pnl": 60,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 1.8333333333333333,
+        "max_abs_inventory": 4,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      },
+      "skew": {
+        "pnl": 56,
+        "average_spread": 4.0,
+        "mean_abs_inventory": 0.43333333333333335,
+        "max_abs_inventory": 2,
+        "spread_discipline": 1.0,
+        "update_speed": null,
+        "adverse_selection": 0
+      }
+    }
+  }
+]

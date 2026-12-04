@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from experiments.prototype_1 import settings as engine_settings
-from experiments.prototype_1.kt_engine import GATE_N
-from experiments.prototype_1.stats import sigmoid
+from experiments.prototype_1_3 import settings as engine_settings
+from experiments.prototype_1_3.kt_engine import GATE_N
+from experiments.prototype_1_3.stats import sigmoid
 
-from prototype.api import db, feedback, kg_read, reasons, retrieve, sources, strength
+from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
 from prototype.api import progress as pts
 from prototype.api.engine import World
 from prototype.api.explain import cached, goal_name, humanize, template_for, topic_name
@@ -54,6 +54,8 @@ def readiness(w: World, sid: str) -> dict:
     total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
     proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
     practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
+    ext = set(w.kg.ext_goal_targets.get(p.goal_id, {}))
+    claimed, checked = pts.outside_status(sid) if ext else (set(), set())
     return {
         "goal_id": p.goal_id,
         "goal": g.name,
@@ -62,9 +64,9 @@ def readiness(w: World, sid: str) -> dict:
         "proven": sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated),
         "practising": practising,
         "has_topic_map": bool(g.targets),
-        # the goal's outside steps (no questions yet): ticked ones are "you said so", never proven (OUT-03)
-        "outside_total": len(ext := w.kg.ext_goal_targets.get(p.goal_id, {})),
-        "outside_done": len(set(ext) & set(pts.outside_done(sid))),
+        "outside_total": len(ext),
+        "outside_done": len(ext & (claimed | checked)),
+        "outside_checked": len(ext & checked),
     }
 
 
@@ -119,6 +121,7 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
         "reason": b["reason"],
+        "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
         "reason_words": reasons.block_words(b["reason"]),
         "why": reasons.block_why(b["reason"]),  # S1: the "Why this?" sentence
         "minutes": sum(i["minutes"] for i in b["items"]),
@@ -136,7 +139,13 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
 def week(w: World, sid: str) -> dict:
     v, plan = w.latest(sid)
     wk = plan.get("week", {})
-    graphs = retrieve.graphs_for(w.profile(sid))  # R1 hook (A3)
+    profile = w.profile(sid)
+    graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
+    outside_steps = pts.outside_steps(wk, sid, w.clock(sid))
+    if profile.goal_id in outside.CHECK_GOALS:
+        available = outside.available_skills(w, sid, outside_steps)
+        for step in outside_steps:
+            step["check_available"] = step["skill"] in available
     blocks = [_block_view(w, b, graphs) for b in wk.get("blocks", [])]
     return {
         "version": v,
@@ -147,19 +156,22 @@ def week(w: World, sid: str) -> dict:
         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": wk.get("deferred", []),
-        "outside": pts.outside_steps(wk, sid, w.clock(sid)),  # OUT-01..03: the goal's outside material
+        "outside": outside_steps,
     }
 
 
 def semester(w: World, sid: str) -> dict:
+    from prototype.api import goal_graphs, programmes
+
     v, plan = w.latest(sid)
     names = kg_read.course_names()
     p = w.profile(sid)
+    programme_courses = programmes.view(w.kg, p.programme).courses
     sems = []
     for s, codes in sorted(plan["semesters"].items(), key=lambda x: int(x[0])):
         rows = []
         for c in codes:
-            course = w.kg.courses.get(c)
+            course = programme_courses.get(c) or w.kg.courses.get(c)
             kc = names.get(c) or {}
             rows.append({
                 "code": c,
@@ -173,16 +185,25 @@ def semester(w: World, sid: str) -> dict:
         sems.append({"semester": int(s), "courses": rows, "credits": sum(r["credits"] or 0 for r in rows),
                      "current": int(s) == p.current_semester})
     cov = plan.get("coverage") or {}
+    programme_coverage = programmes.scope(w.kg, p.programme)
+    programme_note = {
+        "shared_btech": "Your branch is outside the knowledge graph. This plan uses the shared first year and open electives.",
+        "goal_only": "This programme is outside the knowledge graph. The plan starts with your goal.",
+    }.get(programme_coverage)
+    if programme_coverage == "programme" and programmes.key(p.programme) == "econ":
+        programme_note = programmes.ECONOMICS_NOTE
     return {
         "version": v,
         "goal_id": plan.get("goal_id"),
         "goal": goal_name(plan.get("goal_id", "")),
         "semesters": sems,
+        "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
         "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
-                     "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits")},
+                     "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits"),
+                     "programme_scope": programme_coverage, "programme_note": programme_note},
         "standing": plan.get("standing"),
         "options": plan.get("options", {}),
     }
@@ -205,6 +226,7 @@ def history(w: World, sid: str) -> list[dict]:
             "moved": d.get("moved_courses", []),
             "inserted": [x.get("micro") for x in d.get("inserted_micro_bundles", [])],
             "pruned": d.get("pruned_micro_bundles", []),
+            "deferred_study": d.get("deferred_study", []),
             "explanation": reasons.scrub(c["text"]) if c else None,
             "explanation_source": c["source"] if c else None,
         })
@@ -351,15 +373,18 @@ GOAL_ELECTIVES = {"GOAL_CIVIL_SERVICES": ("HS%", "IDE")}
 def coverage(w: World, sid: str, n_blocks: int, n_outside: int) -> dict:
     """PRN-02 and the rubric's "say when it isn't possible": what this build can't plan for this student, in words,
     and what it can still offer. `covered` is false only when the week has nothing to check and nothing outside."""
+    from prototype.api import goal_graphs
+
     p = w.profile(sid)
     g = w.kg.goals[p.goal_id]
-    covered = bool(n_blocks or n_outside)
-    out = {"covered": covered, "goal": g.name, "electives": []}
-    if covered:
-        return out
-    out["missing"] = (f"There's no skill map for {g.name.lower()} in the knowledge base yet, and no courses on file "
-                      "for your programme, so there's nothing to schedule or check for you this week.")
-    rule = GOAL_ELECTIVES.get(p.goal_id)
+    goal_scope = goal_graphs.plan_scope(w.kg, p.goal_id)
+    covered = bool(n_blocks or n_outside or (goal_scope["mock"] or {}).get("available"))
+    out = {"covered": covered, "goal": g.name, "electives": [], "goal_scope": goal_scope}
+    if goal_scope["plan_mode"] == "guidance":
+        out["missing"] = f"The knowledge base has no weekly skill plan for {g.name.lower()} yet."
+    elif not covered and goal_scope["plan_mode"] != "timed_mock":
+        out["missing"] = "No study or outside activity fits this week with the available material."
+    rule = GOAL_ELECTIVES.get(p.goal_id) if not covered else None
     if rule:
         with db.cursor() as cur:
             cur.execute("SELECT id, name, credits FROM kg_courses WHERE id LIKE %s AND course_type = %s ORDER BY id LIMIT 8",

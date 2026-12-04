@@ -9,22 +9,30 @@
  "resources": [
   {
    "id": "fnd_r_868b0f33d60d",
-   "title": "Lecture 4 Idea speed dating",
+   "title": "Idea speed dating",
    "role": "teach",
    "ord": 9,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec04/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_868b0f33d60d",
    "covers": [
     {
      "skill": "fnd_pitching_storytelling",
-     "w": 0.6
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "868b0f33d60d457a2a15cdd7f2829d8b8229f999a7dd7028d8e03481fb628fa8",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_978bb49fdd0e",
@@ -67,22 +75,30 @@
   },
   {
    "id": "fnd_r_9b10901d69f5",
-   "title": "Lecture 7 Market segmentation & how to do primary customer research",
+   "title": "Market segmentation & how to do primary customer research",
    "role": "teach",
    "ord": 14,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec07/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_9b10901d69f5",
    "covers": [
     {
      "skill": "fnd_market_segmentation",
-     "w": 0.6
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_beachhead_market",
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "9b10901d69f51aa08e8932c8f07c17c2db0f9adf62033ebb0dcdbf3af17a08a4",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_bb7512faec8b",
@@ -146,11 +162,11 @@
   },
   {
    "id": "fnd_r_fa2c6dca7e01",
-   "title": "Lecture 19 Product development",
+   "title": "Product development",
    "role": "teach",
    "ord": 30,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec19/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_fa2c6dca7e01",
    "covers": [
     {
@@ -159,151 +175,183 @@
     },
     {
      "skill": "fnd_a_first_version_iterating",
-     "w": 0.3
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "fa2c6dca7e0125d8776aca50a724217d600bf203891a17b1c8dc5c19bea92c77",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_c9472b061240",
-   "title": "Assignment 3",
+   "title": "Target customer and value proposition",
    "role": "teach",
    "ord": 39,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-3/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_c9472b061240",
    "covers": [
     {
      "skill": "fnd_picking_a_segment_personas",
-     "w": 0.4
+     "w": 0.5
     },
     {
      "skill": "fnd_problem_solution_fit",
-     "w": 0.3
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "7d85142090bed3f96553a7c41f138889eac4925067efbfa15cf09f4a4e5e428a",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_321d31318499",
-   "title": "Assignment 4",
+   "title": "Market definition and sizing",
    "role": "teach",
    "ord": 40,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-4/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_321d31318499",
    "covers": [
     {
      "skill": "fnd_tam_sam_som",
-     "w": 0.7
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_bottom_up_sizing",
+     "w": 0.25
     },
     {
      "skill": "fnd_competing_alternatives",
-     "w": 0.3
+     "w": 0.15
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "7d535baeacdd5fd2e27f88528c28cca20b1e8a1e570017bbbc555c1b3dc4f6c7",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_f9599803fad9",
-   "title": "Assignment 5",
+   "title": "Competitive advantage",
    "role": "teach",
    "ord": 41,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-5/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_f9599803fad9",
    "covers": [
     {
      "skill": "fnd_competing_alternatives",
-     "w": 0.7
+     "w": 0.5
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "e8448734767adc2c7395f4895086a55945a2d40300aa44246025a99c3519ddbd",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_13a0e32d3b07",
-   "title": "Assignment 7",
+   "title": "Go-to-market plan",
    "role": "teach",
    "ord": 43,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-7/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_13a0e32d3b07",
    "covers": [
     {
-     "skill": "fnd_unit_economics_ltv",
-     "w": 0.4
+     "skill": "fnd_channel_selection",
+     "w": 0.5
     },
     {
      "skill": "fnd_unit_economics_cac",
-     "w": 0.4
+     "w": 0.25
     },
     {
-     "skill": "fnd_ltv_cac_ratio",
-     "w": 0.2
+     "skill": "fnd_unit_economics_ltv",
+     "w": 0.15
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "b891ece5cf6fa73446a00960eb24ce8688740c88247d29a968d4d70e8584b0b2",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_432f692a4781",
-   "title": "Assignment 8",
+   "title": "Product definition",
    "role": "teach",
    "ord": 44,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-8/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_432f692a4781",
    "covers": [
     {
      "skill": "fnd_scoping_an_mvp",
-     "w": 0.4
+     "w": 0.5
     },
     {
      "skill": "fnd_paper_prototypes",
-     "w": 0.3
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "85ab13bc73ec727644e9b60e5cdc11e6cb1fffca17bb9aa7c8e60969d05ff410",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_8ce4e8ec84c4",
-   "title": "Assignment 9",
+   "title": "Financial and staffing plan",
    "role": "teach",
    "ord": 45,
    "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-9/",
-   "licence": "CC-BY-NC-SA-4.0",
+   "licence": "CC BY-NC-SA 4.0",
    "from_source": "xsrc_8ce4e8ec84c4",
    "covers": [
     {
      "skill": "fnd_burn_rate_and_runway",
-     "w": 0.4
+     "w": 0.5
     },
     {
      "skill": "fnd_gross_margin",
-     "w": 0.3
+     "w": 0.25
     }
    ],
    "review": {
     "status": "proposed",
-    "tagged_by": "claude-haiku"
-   }
+    "tagged_by": "manual"
+   },
+   "nc": true,
+   "sha256": "8f7719210cf53a845de1ddceb9bd3a15fe14a3c668e2289fbd5c5912e14b8bee",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390"
   },
   {
    "id": "fnd_r_0cdc70ebc5bf",
@@ -554,6 +602,596 @@
    "review": {
     "status": "proposed",
     "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_6e5d7d223ae5",
+   "title": "Course introduction and objectives & viable business ideas",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec01/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "93b4fad371dbb2ac42bea192b193d90147a2d77777c6df08e7122775558c2bf2",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_f6075f192f47",
+   "title": "Idea generation",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec02/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "e8c743472856f779f5cb9b332383eb266161b59d7c171314782a288f026878e8",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_6c9d13a00766",
+   "title": "Idea filtering / sanity check",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec03/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "2ca22b080dd15953c1b4b552cfd787b1421406e1b2eafa89fec212f0a144247b",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_sanity_checking_an_estimate",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_riskiest_assumption",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_7f1d82de0e78",
+   "title": "Idea refinement and team formation refinement",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec05/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "f47332da8a09762db0836d73978a1601d9f4f921c2e9b6eb03f91e9586095ea6",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_assumption_mapping",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_fb73a310602c",
+   "title": "What can you do for your customer?",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec08/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "fb02fdc3d3e5fa1a91e7176c56cd538d0cb8f715dff8532c05a84e16814c16eb",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pain_vs_nice_to_have",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_aae9f008c658",
+   "title": "What can you uniquely do for your customer?",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec09/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "d0a0024f0d92baa5584c849706f608557efd08dc4ae1d419f9fd6d6cabcafd34",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_7baa7ab006f5",
+   "title": "Competition",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec11/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "07f2d517f93b465eada9c86194c0184ada4b0a36f98551edbeca1529eff0e0a3",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_competing_alternatives",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_ffb74bcca2a3",
+   "title": "How does your customer acquire your product",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec12/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "4d78f108a2a2423316dcc7ff0f3f9f7221d522e74f4c151b4ad5dbe1158ebcf2",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_collecting_feedback",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_72c8c6ddbd85",
+   "title": "How do you make money off your product, i.e., how do you capture value?",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec13/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "3cc7d7bb04d0a64470e6349c46e0e5fe5730f0b3cb2936dc2ab6fc6b87a25528",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_willingness_to_pay",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_a599fff6ce29",
+   "title": "Business plans & designing a business model",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec14/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "0ed56bf0638831b4920fc3cdb83da8fea49aaef7b24503a6945ebeba82c0d93a",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_gross_margin",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_e83dbc2debb9",
+   "title": "Sales and distribution plans",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec15/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "b1966b0d1a72e4e57d1437f659a5c588d5283d09d5aef2043241f35a9f3471ca",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_1c829966e62c",
+   "title": "How do you design and build your product? i.e., let’s build something!",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec17/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "78f010903128a5e2de27c4bbdb9e073ffbbf90d5cd4e344f1806586d726aa0d3",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_277a01ff42dc",
+   "title": "Financials",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec18/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "08d2108981b3925d1f2ac4a3868ea79335451eb4e111d07f2c2dc9b1abc5940f",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_gross_margin",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_burn_rate_and_runway",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_67f431191afc",
+   "title": "Legal and organizational matters",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec20/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "02746c391986e519b38470f7c63d4b0830f57a1596697cbe7dd5bc7dff63f125",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_accbc4053d92",
+   "title": "Scaling the business, team section & how to present a business plan",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec21/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "42e4d16da15574240e71dfea2170637ced19ea0f98c2d2b4770ab68b0109ff4b",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_pitch_deck_structure",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_b858c8a12dd7",
+   "title": "How to help an entrepreneurial company; entrepreneurial finance",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec22/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "5bfd8eab7655113b1424781e68f154e40fe01c04fabbf77d8a791cc0189d0da2",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_cap_tables",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_eef22b317826",
+   "title": "Elevator pitch",
+   "role": "practice",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-1/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "7b894b78975ff694f8d835b0e72e7b26e9aaa03f885939960c8e0425a910b3e0",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_eaa126cb46fc",
+   "title": "Business plan executive summary",
+   "role": "practice",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-2/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "9f881965e7b91b27edba48d728221b5ff182076b374090cb3e389fc84cb9180d",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_problem_statements",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_a3be9ad4ee97",
+   "title": "Customer acquisition analysis",
+   "role": "practice",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-6/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "f7f6e54e8dd899ed7ee30875f1f5e427b2cdd9d125cf0057bc6bfec5932e0683",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_unit_economics_cac",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_3e387abaf999",
+   "title": "Revising an executive summary",
+   "role": "practice",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-10/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "e2c2ef87d1120b946312c339ee52be8fa1ceec1c3338524a81ce8ce6a643e8a1",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_cba70938a399",
+   "title": "Entrepreneur interview",
+   "role": "practice",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-11/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "800119d4b1fe53a55c1b49631b7cf6a3df569b7d83072df93cdafd86b670d513",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_open_ended_questions",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_follow_ups",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_29fa754f39db",
+   "title": "Final business plan",
+   "role": "practice",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-12/",
+   "from_source": null,
+   "licence": "CC BY-NC-SA 4.0",
+   "nc": true,
+   "sha256": "a25aec447003abfe22de78c71808c3090b5fb2ed13917ace421573a49ba81d94",
+   "as_of": "2026-11-30",
+   "source_key": "ocw_15_390",
+   "covers": [
+    {
+     "skill": "fnd_problem_solution_fit",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_tam_sam_som",
+     "w": 0.25
+    },
+    {
+     "skill": "fnd_channel_selection",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
    }
   }
  ]
