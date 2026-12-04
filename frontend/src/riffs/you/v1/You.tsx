@@ -7,8 +7,8 @@
  * record of what it thinks you know, what it keeps, your grades and your rewards, every line correctable in place.
  * One object with two depths, instead of a pass and a passport competing (research: /tmp/you-research, /tmp/you-refs).
  *
- * The turn: the 3D pass spins on its clip (the lanyard's own flip), and the design system's ripple (gatherPage) runs out
- * of the pass, the other side already laid out under the page as it lets go. No stagger, no second effect.
+ * The turn: the 3D pass spins on its clip (the lanyard's own flip), and the page changes sides with /mvp's own page
+ * transition. No stagger, no second effect.
  * The back's sections sit on the design system's rail (.lu-rail), as Plan's distances do, so the two read as siblings.
  */
 import '@/funda/register'
@@ -29,13 +29,13 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './you.css'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { GlassCheckbox, GlassPills, Toaster, toast } from '@/base/glass'
+import { GlassPills, GlassSwitch, Toaster, toast } from '@/base/glass'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
 import { subscribe } from 'valtio/vanilla'
@@ -46,11 +46,11 @@ import OpenCardLayer from '@/mvp/holo/OpenCard'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import Pass from '@/base/pass/Pass'
-import { gatherPage, GATHER } from '@/base/glass/glass-gather'
+import { Transition } from '@/base/Transition'
 import { fontsReady, front } from '@/base/pass/badge'
 import { SECTIONS } from './sections'
 import { record } from './record'
-import KnowField, { HEX, useDots } from './Field'
+import { advice, HEX, LIGHTS, useDots } from './Field'
 import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
 
 /** the rail's row pitch */
@@ -62,7 +62,14 @@ function PassColumn() {
   useTrack(you)
   const f = face()
   const dots = useDots()
-  const rear = useMemo(() => ({ line: 'For you only', count: { n: dots.length, words: 'things Plux knows about you' }, dots: dots.map((d) => (d.hollow ? `${HEX[d.kind]}55` : HEX[d.kind])) }), [dots.map((d) => d.id + (d.hollow ? 'h' : '')).join()])
+  /* the back of the pass is the overview: every dot Plux holds, and the part the open section is about lit (the rest
+     sinks to a quarter, as the field on the page used to do) */
+  const lit = LIGHTS[you.section]
+  const rear = useMemo(() => ({
+    line: 'For you only',
+    count: { n: dots.length, words: 'things Plux knows about you' },
+    dots: dots.map((d) => `${HEX[d.kind]}${!lit.includes(d.kind) ? '3a' : d.hollow ? '66' : ''}`),
+  }), [dots.map((d) => d.id + (d.hollow ? 'h' : '')).join(), lit.join()])
   return (
     <div className="yo-col">
       <div className="yo-hang">
@@ -86,7 +93,7 @@ function PassColumn() {
 function FrontUnder() {
   return (
     <div className="yo-front-under">
-      <span className="yo-hint">Tap the pass, or press T, to turn it</span>
+      <button type="button" className="pill small matte yo-turn" onClick={() => act.turn('back')}><Icon name="cycle" size={14} />Turn it over<kbd className="yo-key">T</kbd></button>
     </div>
   )
 }
@@ -94,7 +101,9 @@ function FrontUnder() {
 /** the back's sections on the design system's rail, then what lives elsewhere and is one tap away */
 function Rail() {
   useTrack(you)
+  useTrack(record)
   const i = Math.max(0, SECTIONS.findIndex((s) => s.id === you.section))
+  const wants = advice()?.to
   const was = useRef(i)
   const dir = i < was.current ? 'up' : 'down'
   useEffect(() => { was.current = i }, [i])
@@ -107,6 +116,7 @@ function Rail() {
               <Icon name={s.icon} size={17} />
               <b>{s.word}</b>
               {s.fact && <span className="yo-sec-n">{s.fact()}</span>}
+              {wants === s.id && k !== i && <i className="yo-sec-dot" aria-label="Plux needs you here" />}
             </button>
           </li>
         ))}
@@ -143,30 +153,33 @@ function FrontPage() {
   }
   return (
     <div className="yo-page yo-front">
-      <Head title="Your pass" sub="What you’d show anyone. Untick a line and it comes off.">
+      <Head title="Your pass" sub="What you’d show anyone. Switch a line off and it comes off your pass.">
         <button type="button" className="pill small ghosted" onClick={save}><Icon name="tray-down" size={15} />Save as image</button>
       </Head>
-      <div className="yo-front-grid">
-        <div className="yo-lines" role="group" aria-label="Lines on your pass">
-          {FIELDS.map(({ k, word }) => <Line key={k} k={k} word={word} />)}
-          <p className="yo-rule"><Icon name="lock" size={14} />Grades and your record never go on it.</p>
-        </div>
-        <div className="yo-peek">
-          <KnowField peek />
-        </div>
+      <div className="yo-tiles" role="group" aria-label="Lines on your pass">
+        {ORDER.map((k) => <Tile key={k} k={k} />)}
       </div>
+      <p className="yo-rule"><Icon name="lock" size={14} />Grades and your record never go on it.</p>
     </div>
   )
 }
 
-/** one line of the pass: tick it on or off and the pass in your hand repaints */
-function Line({ k, word }: { k: Field; word: string }) {
+/** the pass's lines as its own fields, the headline first; each tile's width is how much room the pass gives it */
+const ORDER: Field[] = ['heading', 'teach', 'days', 'intro', 'tags', 'line', 'term']
+const SPAN: Record<Field, number> = { heading: 6, teach: 3, days: 3, intro: 6, tags: 2, line: 2, term: 2 }
+
+/** one field of the pass: switch it off and it comes off the pass in your hand, and the tile goes to an outline */
+function Tile({ k }: { k: Field }) {
   useTrack(you)
   const on = you.shown[k]
+  const word = FIELDS.find((f) => f.k === k)!.word
   return (
-    <div className={cx('yo-line', !on && 'off', you.touched === k && 'touched')} data-k={k}>
-      <span className="yo-line-k"><GlassCheckbox size="sm" color="#d8a25e" checked={on} onChange={() => act.toggle(k)} label={word} /></span>
-      <span className="yo-line-v">{value(k)}</span>
+    <div className={cx('yo-tile', !on && 'off', you.touched === k && 'touched')} data-k={k} style={{ '--yo-span': SPAN[k] } as CSSProperties}>
+      <div className="yo-tile-k">
+        <GlassSwitch size="sm" label={word} labelSide="left" checked={on} onChange={() => act.toggle(k)} />
+      </div>
+      <div className="yo-tile-v">{value(k)}</div>
+      <span className="yo-tile-off" aria-hidden={on}>Not on your pass</span>
     </div>
   )
 }
@@ -205,11 +218,26 @@ function Days({ kept, target }: { kept: number; target: number }) {
   )
 }
 
+/** Plux's one line on its side of the pass: the most useful thing it needs from you, and the one action that settles it.
+ *  The count and the dots are on the pass in your hand, so the page never repeats them. */
+function Advice() {
+  useTrack(you, record)
+  const a = advice()
+  /* it sits on the section it's about; elsewhere that section's row on the rail carries an amber dot */
+  if (!a || a.to !== you.section) return null
+  return (
+    <div className="yo-advice" aria-live="polite">
+      <span className="yo-advice-who">Plux</span>
+      <p>{a.line}</p>
+    </div>
+  )
+}
+
 function BackPage({ id }: { id: SectionId }) {
   const s = SECTIONS.find((x) => x.id === id) ?? SECTIONS[0]!
   return (
     <div className="yo-page">
-      <KnowField />
+      <Advice />
       <Head title={s.title} sub={s.sub} />
       <div className="yo-body" key={s.id}><s.Body /></div>
     </div>
@@ -217,32 +245,20 @@ function BackPage({ id }: { id: SectionId }) {
 }
 
 /**
- * The leaf: the side that's up. A turn runs the design system's own ripple (gatherPage, base/glass/glass-gather.ts, the
- * one every toast, the onboarding's splash and Arena's way into a room run): the page leans in towards the pass as it
- * spins, the other side is laid out under it, and the ripple runs out of the pass as the page lets go. Without WebGL or
- * under reduced motion it swaps in place.
+ * The leaf: the side that's up. The pass spins on its clip in your hand, and the page changes sides the way /mvp changes
+ * places (the design system's page transition: the old side fades fast, the new one rises out of a short blur). Light on
+ * purpose: the pass's own spin is the moment, and nothing photographs the page, so the live sky never freezes.
  */
 function Leaf() {
   useTrack(you)
-  const [shown, setShown] = useState<Side>(you.side)
-
-  useLayoutEffect(() => {
-    if (you.side === shown) return
-    const card = document.querySelector('.yo-hang')?.getBoundingClientRect()
-    const at = card ? { x: card.left + card.width / 2, y: Math.min(innerHeight * 0.6, card.top + card.height * 0.55) } : { x: innerWidth / 4, y: innerHeight / 2 }
-    const ran = gatherPage(at, { span: Math.max(innerWidth, innerHeight) })
-    if (!ran) { setShown(you.side); return }
-    you.turning = true
-    const t = setTimeout(() => { setShown(you.side); scrollTo({ top: 0 }) }, GATHER.in)
-    const done = setTimeout(() => { you.turning = false }, GATHER.in + GATHER.release)
-    return () => { clearTimeout(t); clearTimeout(done) }
-  }, [you.side])
-
+  useEffect(() => { scrollTo({ top: 0 }) }, [you.side])
   return (
-    <div className="yo-leaf" data-side={shown}>
-      <div className="yo-leaf-top">
-        {shown === 'front' ? <FrontPage /> : <BackPage id={you.section} />}
-      </div>
+    <div className="yo-leaf" data-side={you.side}>
+      <Transition name="page" mode="out-in">
+        <div key={you.side} className="yo-leaf-top">
+          {you.side === 'front' ? <FrontPage /> : <BackPage id={you.section} />}
+        </div>
+      </Transition>
     </div>
   )
 }

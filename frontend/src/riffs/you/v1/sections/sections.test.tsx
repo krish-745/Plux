@@ -15,7 +15,7 @@ vi.spyOn(console, 'error').mockImplementation(() => {})
 
 describe('the sections', () => {
   it('lists six, each with a title and a body', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['beliefs', 'proof', 'keeps', 'record', 'rewards', 'settings'])
+    expect(SECTIONS.map((s) => s.id)).toEqual(['proof', 'beliefs', 'keeps', 'record', 'rewards', 'settings'])
     for (const s of SECTIONS) expect(s.title.length).toBeGreaterThan(0)
   })
   for (const s of SECTIONS) {
@@ -48,7 +48,7 @@ describe('beliefs', () => {
     expect(record.beliefs.graphs!.disputed).toBeNull()
   })
   it('opens a belief and offers That’s wrong', () => {
-    const B = SECTIONS[0]!.Body; render(<B />)
+    const B = SECTIONS.find((s) => s.id === 'beliefs')!.Body; render(<B />)
     fireEvent.click(screen.getByText('That’s wrong'))
     expect(screen.getByText('Mark disputed for now')).toBeTruthy()
   })

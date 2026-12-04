@@ -38,8 +38,6 @@ function Why({ text, hot }: { text: string; hot: Source | null }) {
 function Wall({ on, onPick }: { on: string; onPick: (id: string) => void }) {
   useTrack(record)
   const [hot, setHot] = useState<string | null>(null)
-  const id = hot ?? on
-  const st = record.beliefs[id]!
   return (
     <div className="yr-wall-wrap">
       <div className="yr-wall" role="list" aria-label="Skills" onPointerLeave={() => setHot(null)}>
@@ -62,11 +60,13 @@ function Wall({ on, onPick }: { on: string; onPick: (id: string) => void }) {
           )
         })}
       </div>
+      {/* the card under the pointer names itself here; the picked one is named by the inspector below, once */}
       <p className="yr-wall-read" aria-live="polite">
-        <b>{name(id)}</b>
-        <span className={cx('yr-word', st.inked && 'fresh')}>{PROOF_WORD[st.state]}{st.state === 'you_said_so' ? ', you said' : ''}</span>
-        <span className={cx('yr-spot-sure')}>{st.disputed ? 'Disputed' : SURE_WORD[st.sure]}</span>
-        {hot && hot !== on && <span className="yr-faint">Click to open</span>}
+        {hot && hot !== on && <>
+          <b>{name(hot)}</b>
+          <span className="yr-word">{PROOF_WORD[record.beliefs[hot]!.state]}</span>
+          <span className="yr-faint">Click to open</span>
+        </>}
       </p>
     </div>
   )

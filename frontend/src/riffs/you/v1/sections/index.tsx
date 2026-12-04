@@ -43,8 +43,8 @@ function RewardsFact() {
 }
 
 export const SECTIONS: Section[] = [
-  { id: 'beliefs', word: 'What Plux thinks', icon: 'bulb', fact: () => <BeliefsFact />, Body: Beliefs, title: 'What I think you know', sub: 'Each one says how sure I am and why. Disagree, and we check.' },
   { id: 'proof', word: 'Proof', icon: 'check', fact: () => <span className="yr-railn">{HEAT.reduce((a, b) => a + b, 0)}</span>, Body: Proof, title: 'Your proof', sub: 'Every day you proved something, and what it was.' },
+  { id: 'beliefs', word: 'What Plux thinks', icon: 'bulb', fact: () => <BeliefsFact />, Body: Beliefs, title: 'What I think you know', sub: 'Each one says how sure I am and why. Disagree, and we check.' },
   { id: 'keeps', word: 'What Plux keeps', icon: 'quotes', fact: () => <KeepsFact />, Body: Keeps, title: 'What I keep about you', sub: 'Where each thing came from. Change it or make me forget it.' },
   { id: 'record', word: 'Record', icon: 'calculator', Body: Record, title: 'Your record', sub: 'Term by term, and where each grade came from.' },
   { id: 'rewards', word: 'Marks and chalk', icon: 'cup', fact: () => <RewardsFact />, Body: Rewards, title: 'Marks and chalk', sub: `${WEEKS.kept} weeks kept. What you earned, and what it buys.` },

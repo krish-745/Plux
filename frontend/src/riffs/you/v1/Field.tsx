@@ -9,7 +9,6 @@
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { cx } from '@/base/cx'
-import Icon from '@/base/Icon'
 import Count from '@/base/Count'
 import { useTrack } from '@/base/store'
 import { BELIEFS, CLAIM, DAYS, HABITS, HEAT, proofsOn, shortDay } from './data'
@@ -24,7 +23,7 @@ export const KINDS: { k: Kind; word: string; sub: string }[] = [
   { k: 'grades', word: 'Your grades', sub: 'shape the plan, never proof' },
 ]
 /** which part of the field each section is about */
-const LIGHTS: Record<SectionId, Kind[]> = {
+export const LIGHTS: Record<SectionId, Kind[]> = {
   beliefs: ['proof', 'said'], proof: ['proof'], keeps: ['said', 'noticed'], record: ['grades'], rewards: ['proof'], settings: ['noticed'],
 }
 const ROWS = 8
@@ -82,7 +81,7 @@ function useTransition(dots: Dot[]) {
 }
 
 /** Plux's one line and its one action, most useful first. Resolves in place. */
-function advice(): { line: string; go: string; to: SectionId } | null {
+export function advice(): { line: string; go: string; to: SectionId } | null {
   const d = BELIEFS.find((b) => record.beliefs[b.id]?.disputed)
   if (d) return { line: `You and I disagree on ${nameOf(d.id)}. A minute settles it.`, go: 'Settle it', to: 'beliefs' }
   if (record.claim === 'open') return { line: `You said you know ${CLAIM.t}. Sixty seconds and it skips your plan.`, go: 'Prove it', to: 'beliefs' }
@@ -92,7 +91,7 @@ function advice(): { line: string; go: string; to: SectionId } | null {
   return null
 }
 
-/** `peek`: the front's view of it, the dots only, and a way over to them */
+/** `peek`: the front's glimpse of it, the count and the dots only (the way over is the pass's own button) */
 export default function Field({ peek = false }: { peek?: boolean }) {
   useTrack(you, record)
   const dots = useDots()
@@ -138,19 +137,14 @@ export default function Field({ peek = false }: { peek?: boolean }) {
           ))}
         </ul>}
       </div>
-      <footer className="yf-foot">
-        {peek ? (
-          <>
-            <span className="yf-advice">On Plux’s side of the pass, for you only.</span>
-            <button type="button" className="pill small matte" onClick={() => act.turn('back')}><Icon name="cycle" size={14} />Turn it over</button>
-          </>
-        ) : a ? (
+      {!peek && <footer className="yf-foot">
+        {a ? (
           <>
             <span className="yf-advice">{a.line}</span>
             <button type="button" className="pill small matte" onClick={() => act.open(a.to)}>{a.go}</button>
           </>
         ) : <span className="yf-advice ok">Nothing here needs you right now.</span>}
-      </footer>
+      </footer>}
     </section>
   )
 }
