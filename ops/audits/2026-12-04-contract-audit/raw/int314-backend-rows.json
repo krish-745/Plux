@@ -634,7 +634,7 @@
   ],
   "removed": [],
   "mounted_new_vs_base": "calendar_routes.router and admin_router (main.py:131-132); notebook, uploads, todos, rewards, studio, academic_record, source_material still NOT mounted (probes 404)",
-  "difference_vs_int314": "int314 has 179 ops (base + 2 turns ops); funda-o-all adds the 10 calendar ops",
+  "difference_vs_int314": "int314 has 179 ops (base + 2 turns ops); the combined tree adds the 10 calendar ops",
   "tickets": "only 04-plan-edits-calendar changes (calendar part served, reschedule/add-back/registration/ICS still open); other 10 unchanged"
  }
 }
