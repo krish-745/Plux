@@ -171,15 +171,20 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
             # the sheet and hierarchy path as provenance; external resources may
             # be absent or have rights that make them unsuitable as a locator.
             cur.execute(
-                """WITH RECURSIVE tree(root_id, node_id, graph, path) AS (
-                     SELECT c.id, c.id, c.graph, ARRAY[c.name]
+                """WITH RECURSIVE node_names(id, name) AS (
+                     SELECT id, name FROM kg_courses
+                     UNION ALL SELECT id, name FROM kg_topics
+                     UNION ALL SELECT id, name FROM kg_skills
+                   ), tree(root_id, node_id, graph, path) AS (
+                     SELECT c.id, c.id, c.graph, ARRAY[course.name]
                      FROM kg_nodes c JOIN kg_courses course ON course.id = c.id
                      WHERE c.graph IN ('founder', 'design') AND course.course_type = 'External'
                      UNION ALL
-                     SELECT t.root_id, child.id, t.graph, t.path || child.name
+                     SELECT t.root_id, child.id, t.graph, t.path || names.name
                      FROM tree t JOIN kg_edges e ON e.dst = t.node_id AND e.type = 'part_of'
                      JOIN kg_nodes child ON child.id = e.src AND child.graph = t.graph
                        AND child.kind IN ('topic', 'skill')
+                     JOIN node_names names ON names.id = child.id
                    )
                    SELECT DISTINCT ON (node_id) node_id, graph, path
                    FROM tree WHERE node_id = ANY(%s) AND cardinality(path) > 1

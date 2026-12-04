@@ -1,8 +1,8 @@
 """Rebuild the six source graphs over an authoritative packaged bank without rebuilding bank tuples.
 
-This is a disposable-database rehearsal, not a release command. It loads the pinned base seed, captures the bank state,
-rebuilds graph rows from kg/ source files, restores the base bank rows and bank metadata, then uses the normal strict seed
-export guard. Output is aggregate-only.
+This is a disposable-database rehearsal. It loads the pinned base seed, captures the bank state, rebuilds graph rows from
+kg/ source files, restores the base bank rows and bank metadata, then uses the normal strict seed export guard. With
+--package-seed, the verified output replaces the packaged graph seed. Output is aggregate-only.
 """
 from __future__ import annotations
 
@@ -294,7 +294,7 @@ def upsert_protected_graph_rows(conn, data, sources, protected_nodes: set[str], 
         ("kg_goals", "id, name", [row for row in data.get("goals", []) if protected(row)]),
         ("kg_notes", "id, name, document_id, pages, note_text",
          [(row[0], row[1], doc_of[row[2]], *row[3:]) for row in data.get("notes", []) if protected(row)]),
-        ("kg_resources", "id, name, role, ord, url, licence, document_id, solution_sha256, summary, duration_s",
+        ("kg_resources", "id, name, role, ord, url, licence, document_id, solution_sha256, summary, duration_s, nc, attribution",
          [(*row[:6], by_sha.get(row[6]), *row[7:]) for row in data.get("resources", []) if protected(row)]),
     )
     for table, columns, rows in specs:
@@ -365,7 +365,7 @@ def restore_safe_resources(data, graph: str, base_seed: Path, sources, load_pg) 
         keep_source(old.get("sha256"))
         current_rows.append((rid, old.get("name"), old.get("role"), old.get("ord"), old.get("url"),
                              old.get("licence"), old.get("sha256"), old.get("solution_sha256"),
-                             old.get("summary"), old.get("duration_s")))
+                             old.get("summary"), old.get("duration_s"), old.get("nc"), old.get("attribution")))
         node = old_nodes.get(rid)
         if node:
             data["nodes"].append((node["id"], node["kind"], node.get("origin")))
@@ -532,7 +532,8 @@ def expected_graph_payload(data, graph: str, common_ids: set[str], sources):
         "kg_notes": [{"id": r[0], "name": r[1], "sha256": source_sha.get(r[2]), "pages": r[3], "note_text": r[4]}
                      for r in rows("notes")],
         "kg_resources": [{"id": r[0], "name": r[1], "role": r[2], "ord": r[3], "url": r[4], "licence": r[5],
-                          "sha256": source_sha.get(r[6]), "solution_sha256": r[7], "summary": r[8], "duration_s": r[9]}
+                          "sha256": source_sha.get(r[6]), "solution_sha256": r[7], "summary": r[8], "duration_s": r[9],
+                          "nc": r[10], "attribution": r[11]}
                          for r in rows("resources")],
     }
     return {table: sorted(records, key=lambda row: json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
@@ -574,6 +575,35 @@ def capture_bank_metadata(conn):
         "SELECT id, trust, needs_figure, raw_difficulty, bank_version FROM kg_questions WHERE kind = 'question'")}
 
 
+def restore_bank_source_documents(conn, base_seed: Path) -> int:
+    documents = {}
+    for graph in GRAPHS:
+        source_shas = {row["sha256"] for row in json_rows(base_seed, graph, "kg_question_sources")}
+        graph_documents = keyed_rows(base_seed, graph, "documents", "sha256")
+        for sha in source_shas:
+            document = graph_documents.get(sha)
+            if document is None:
+                raise OverlayError("pinned bank source document is missing from the base seed")
+            if sha in documents and documents[sha] != document:
+                raise OverlayError("pinned bank source document metadata differs between graphs")
+            documents[sha] = document
+    fields = ("title", "doc_type", "bucket", "department", "course_code", "exam_year", "semester", "exam_kind",
+              "page_count")
+    with conn.cursor() as cur:
+        cur.executemany(
+            "UPDATE documents SET title=%s, doc_type=%s, bucket=%s, department=%s, course_code=%s, exam_year=%s, "
+            "semester=%s, exam_kind=%s, page_count=%s WHERE sha256=%s",
+            [(*(document.get(field) for field in fields), sha) for sha, document in sorted(documents.items())],
+        )
+    actual = {row[0]: tuple(row[1:]) for row in conn.execute(
+        "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count "
+        "FROM documents WHERE sha256 = ANY(%s)", (list(documents),))}
+    expected = {sha: tuple(document.get(field) for field in fields) for sha, document in documents.items()}
+    if actual != expected:
+        raise OverlayError("pinned bank source document metadata could not be restored")
+    return len(documents)
+
+
 def apply_base_fixture_metadata(conn, manifest, version: int):
     conn.execute("UPDATE kg_questions SET bank_version = %s WHERE kind = 'question'", (version,))
     quarantined = manifest.get("g3_receipts", {}).get("quarantined_item_ids", [])
@@ -608,6 +638,30 @@ def strict_export(conn, load_pg, path: Path):
 
 def table_counts(seed: Path):
     return {f"{g}/{table}": len(json_rows(seed, g, table)) for g in GRAPHS for table in BANK_TABLES}
+
+
+def package_seed(source: Path, target: Path) -> int:
+    source_files = {p.relative_to(source).as_posix() for p in source.rglob("*.json")}
+    target_files = {p.relative_to(target).as_posix() for p in target.rglob("*.json")}
+    if not source_files or source_files != target_files:
+        raise OverlayError("verified seed file set does not match the packaged seed")
+    for relative in sorted(source_files):
+        shutil.copyfile(source / Path(relative), target / Path(relative))
+    return len(source_files)
+
+
+def restore_bank_seed_files(base_seed: Path, target: Path) -> int:
+    restored = 0
+    for graph in GRAPHS:
+        for table in BANK_TABLES:
+            source = base_seed / graph / f"{table}.json"
+            packaged = target / graph / f"{table}.json"
+            if source.exists() != packaged.exists():
+                raise OverlayError("pinned bank table file set changed during export")
+            if source.exists():
+                shutil.copyfile(source, packaged)
+                restored += 1
+    return restored
 
 
 def verify_db(conn, base_seed: Path, output: Path, manifest, version: int, quarantined, metadata, expected):
@@ -661,7 +715,7 @@ def run(args):
         conn = connect()
         try:
             info = conn.info
-            if (info.host, info.port, info.dbname, info.user) != ("127.0.0.1", 5471, "kb", "kb"):
+            if (info.host, info.port, info.dbname, info.user) != ("127.0.0.1", 5475, "kb", "kb"):
                 raise OverlayError("DATABASE_URL is not the authorized disposable endpoint")
             mark_stage("migrate")
             migrate(conn)
@@ -696,6 +750,8 @@ def run(args):
                 source_counts[graph] = (node_count, edge_count, counts)
                 mark_stage("restore_note_parts", graph)
                 restore_note_parts(conn, graph, base_seed)
+            mark_stage("restore_bank_source_metadata")
+            bank_source_documents = restore_bank_source_documents(conn, base_seed)
             mark_stage("verify_bank_metadata")
             if capture_bank_metadata(conn) != initial_meta:
                 raise OverlayError("graph overlay changed question trust/version metadata")
@@ -704,6 +760,7 @@ def run(args):
             shutil.copytree(base_seed, output)
             mark_stage("strict_export")
             exported = strict_export(conn, load_pg, output)
+            bank_files_restored = restore_bank_seed_files(base_seed, output)
             mark_stage("compare_export")
             bank_count, bank_hash = verify_db(conn, base_seed, output, manifest, args.base_version,
                                               quarantined, initial_meta, expected)
@@ -719,6 +776,7 @@ def run(args):
             shutil.copytree(output, second)
             mark_stage("reload_export")
             strict_export(conn, load_pg, second)
+            restore_bank_seed_files(base_seed, second)
             if digest(bank_tuple_fingerprint(output, args.base_version)) != digest(bank_tuple_fingerprint(second, args.base_version)):
                 raise OverlayError("clean reload changed canonical bank tuples")
             for graph in GRAPHS:
@@ -728,9 +786,15 @@ def run(args):
             final_hash = normalized_seed_sha256(second)
             if first_seed_hash != final_hash:
                 raise OverlayError("clean reload changed normalized seed payload")
+            if args.package_seed:
+                mark_stage("package_seed")
+                packaged_files = package_seed(second, ROOT / "seed_data" / "kg")
+                print(f"packaged_seed=verified files={packaged_files} normalized_sha256={final_hash}")
             print(f"base_ref={args.base_ref} base_bank_sha={manifest['bank_sha']}")
             print(f"t234_reviewed_removals={len(removed)} source_applied={removed_applied} source_already_absent={removed_absent}")
             print(f"rights_approved_resource_summary_restores={resource_summaries_restored} resource_rows_retained={resource_rows_restored}")
+            print(f"bank_source_documents_restored={bank_source_documents}")
+            print(f"pinned_bank_table_files_restored={bank_files_restored}")
             print(f"graphs={len(GRAPHS)} structural_match=pass bank_questions={bank_count} bank_tuple_sha256={bank_hash}")
             print(f"bank_version={args.base_version} questions={initial_question_count} quarantine_held={len(quarantined)}")
             print(f"strict_export=pass clean_reload=pass reproducible_seed_sha256={final_hash}")
@@ -745,6 +809,8 @@ def main():
     parser.add_argument("--base-version", type=int, default=53)
     parser.add_argument("--t234-ref", default=T234_REF)
     parser.add_argument("--apply-disposable", action="store_true")
+    parser.add_argument("--package-seed", action="store_true",
+                        help="replace the packaged seed after strict export and clean-reload verification")
     args = parser.parse_args()
     try:
         run(args)
