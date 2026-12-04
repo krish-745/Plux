@@ -84,6 +84,26 @@ def test_source_shapes_for_course_skill_topic_and_resource():
     assert set(by_kind["resource"]) == {"kind", "url", "licence", "document_id"} and by_kind["resource"]["kind"] == "resource"
 
 
+def test_skill_map_sheet_path_is_a_source_for_founder_and_design_nodes():
+    rows = []
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        for graph, prefix, sheet in (("founder", "fnd", "Product-Founder"), ("design", "des", "Designer")):
+            course, topic, skill = (f"test_{prefix}_{part}" for part in ("l1", "l2", "skill"))
+            cur.executemany("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, %s, %s)",
+                            [(course, "course", graph), (topic, "topic", graph), (skill, "skill", graph)])
+            cur.execute("INSERT INTO kg_courses (id, name, course_code, semester, course_type, credits) "
+                        "VALUES (%s, %s, %s, 99, 'External', 0)", (course, "Product", course))
+            cur.execute("INSERT INTO kg_topics (id, name) VALUES (%s, %s)", (topic, "Metrics"))
+            cur.execute("INSERT INTO kg_skills (id, name) VALUES (%s, %s)", (skill, "North Star metric"))
+            cur.executemany("INSERT INTO kg_edges (src, dst, type) VALUES (%s, %s, 'part_of')",
+                            [(topic, course), (skill, topic)])
+            rows.append((skill, graph, sheet))
+        enriched = node_contract.enrich_rows(cur.connection, [{"id": node, "graph": graph} for node, graph, _ in rows])
+        for result, (_, _, sheet) in zip(enriched, rows):
+            assert result["source"] == {"kind": "skill_map", "sheet": sheet,
+                                         "row": "Product > Metrics > North Star metric"}
+
+
 def test_course_tree_supplies_source_when_no_note_is_linked():
     skill = _q(
         """SELECT s.id, c.course_code FROM kg_skills s JOIN kg_courses c ON c.id = s.course_id
