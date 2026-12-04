@@ -10,14 +10,14 @@ import yaml
 
 from bank.mocks.build import build_form
 from bank.mocks.supply import load_supply
+from kg import release as bank_release
 from scripts.check_deep_goal_mocks import quant_report, runtime_gate_report
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 MAP = ROOT / "docs/sources/deep-goals/source-map.yaml"
 CARDS = ROOT / "evals/students/cards_deep_goals.yaml"
-RELEASE = ROOT / "kg/releases/bank_v51.json"
-RELEASE_DATE = "2026-12-03"  # date of ed284d0d, the pinned bank release
+RELEASE_DATE = "2026-12-03"
 GOAL_IDS = {"quant": "goal_quant", "designer": "goal_designer", "founder": "goal_founder", "gate": "goal_gate_cs"}
 ORIGINAL = "project-original"
 ALLOWED_LICENCES = {
@@ -332,7 +332,8 @@ def build_packs():
         raise ValueError("source map omits frozen deep-goal cards")
     if set(crosswalk) != set(mapped_cards):
         raise ValueError("deep-goal packs differ from the source map")
-    supply = load_supply(RELEASE)
+    _, release_path = bank_release.latest()
+    supply = load_supply(release_path)
     families, bank_units = family_catalogue(supply)
     catalogue, notes = external_catalogue(source_map), note_catalogue()
     packs = {}
