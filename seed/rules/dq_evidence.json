@@ -10,7 +10,8 @@
  },
  "code_map": {
   "graph_courses": 474,
-  "matched": 474
+  "matched": 474,
+  "paired": 24
  },
  "course_fields": {
   "mode_not_published": 137,
@@ -53,7 +54,7 @@
   },
   "course_columns.jsonl": {
    "rows": 787,
-   "verified_by": 10
+   "verified_by": 785
   },
   "course_prereq.jsonl": {
    "rows": 431,

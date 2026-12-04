@@ -84,7 +84,7 @@ def core(text):
     return cc._core([(2, line) for line in text.strip().splitlines()])
 
 
-def test_core_rows_skip_slots_and_split_paired_codes():
+def test_core_rows_skip_slots_and_keep_paired_codes_together():
     r = core("""
 Subject Code SEMESTER I L T P C
 1. MA1101 Calculus and Linear Algebra 3 1 0 4.0
@@ -93,8 +93,10 @@ Subject Code SEMESTER I L T P C
 5. XX31PQ IDE - II 3 0 0 3
 TOTAL 15 2 13 23.5
 """)
-    assert [(x["code"], x["semester"]) for x in r] == [("MA1101", 1), ("PH1101", 1), ("PH1201", 2)]
+    assert [(x["code"], x["semester"]) for x in r] == [("MA1101", 1), ("PH1101", 1), ("PH1201", 1)]
     assert "paired code" in r[2]["note"]
+    assert cc.year_of(1, ["PH1101", "PH1201"]) == [1, 2] and cc.year_of(2, ["PH1201", "PH1101"]) == [1, 2]
+    assert cc.year_of(3, ["MA2101"]) == [3]
 
 
 def test_two_wrapped_rows_in_a_row_split_their_lines():

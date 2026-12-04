@@ -67,6 +67,14 @@ def syllabus_modes() -> dict[str, str]:
     return out
 
 
+def year_of(sem: int, codes: list[str]) -> list[int]:
+    """A paired code (CE1101/CE1201) can fall in either semester of its year, by section; a single code keeps its own."""
+    if len(codes) < 2:
+        return [sem]
+    first = sem if sem % 2 else sem - 1
+    return [first, first + 1]
+
+
 def parity(sem: int) -> str:
     return "odd" if sem % 2 else "even"
 
@@ -157,12 +165,11 @@ def _core(lines: list[tuple[int, str]]) -> list[dict]:
             note = "title wrapped over lines in the PDF; check the words"
         L, T, P, C = (float(x) for x in m.groups()[2:6])
         for k, code in enumerate(codes):
-            s = sem if k == 0 else (sem + 1 if sem % 2 else sem - 1)
             notes = [x for x in (note,) if x]
             if len(codes) > 1:
-                notes.append(f"paired code {'/'.join(codes)}: half the class takes each, one semester apart"
-                             + ("" if k == 0 else "; semester is the other one of the same year"))
-            out.append({"code": code, "codes": codes, "title": title, "semester": s, "L": L, "T": T, "P": P, "C": C,
+                notes.append(f"paired code {'/'.join(codes)}: either code can fall in either semester of the year, "
+                             "by section")
+            out.append({"code": code, "codes": codes, "title": title, "semester": sem, "L": L, "T": T, "P": P, "C": C,
                         "page": page, "note": "; ".join(notes) or None})
     return out
 
@@ -200,7 +207,7 @@ def build(folder: Path, sources: dict[str, dict], electives: list[dict], minors:
             if rid in rows:
                 continue
             rows[rid] = {"course_code": r["code"], "title": r["title"], "programme": match,
-                         "course_type": "Core", "slot": None, "semester": [r["semester"]],
+                         "course_type": "Core", "slot": None, "semester": year_of(r["semester"], r["codes"]),
                          "L": r["L"], "T": r["T"], "P": r["P"], "credits": r["C"],
                          "source": key, "page": r["page"], "parse_note": r["note"]}
             if r["note"] and "wrapped" in r["note"]:
@@ -211,12 +218,11 @@ def build(folder: Path, sources: dict[str, dict], electives: list[dict], minors:
             review.append(f"{match} p. {r['page']}: semester {r['semester']} course {r['title']!r} has no code in the PDF or elsewhere; left out")
             continue
         for k, code in enumerate(codes):
-            s = r["semester"] if k == 0 else (r["semester"] + 1 if r["semester"] % 2 else r["semester"] - 1)
             rid = (code, match)
             if rid in rows:
                 continue
             rows[rid] = {"course_code": code, "title": r["title"], "programme": match,
-                         "course_type": "Core", "slot": None, "semester": [s],
+                         "course_type": "Core", "slot": None, "semester": year_of(r["semester"], codes),
                          "L": r["L"], "T": r["T"], "P": r["P"], "credits": r["C"],
                          "source": key, "page": r["page"],
                          "parse_note": f"the PDF prints no code; {'/'.join(codes)} taken from the same title elsewhere"}
@@ -227,6 +233,9 @@ def build(folder: Path, sources: dict[str, dict], electives: list[dict], minors:
             row = rows[rid]
             if isinstance(e["semester"], int) and e["semester"] not in row["semester"]:
                 row["semester"].append(e["semester"])
+            if e["slot"] and row["slot"] and e["slot"] != row["slot"]:
+                also = f"also in {e['slot']}"
+                row["parse_note"] = "; ".join(x for x in (row["parse_note"], also) if x)
             continue
         rows[rid] = {"course_code": e["course_code"], "title": e["title"], "programme": e["programme"],
                      "course_type": e["course_type"], "slot": e["slot"],

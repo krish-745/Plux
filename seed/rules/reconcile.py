@@ -19,7 +19,7 @@ FIELDS = ["programme", "x_code", "real_code", "field", "pdf", "graph", "source",
 
 def load():
     with MAP.open(encoding="utf-8", newline="") as stream:
-        mapping = [r for r in csv.DictReader(stream) if r["status"] == "matched"]
+        mapping = [r for r in csv.DictReader(stream) if r["status"] in ("matched", "paired")]
     columns = {}
     for row in load_columns():
         columns.setdefault((row["course_code"], row["programme"]), row)
@@ -34,7 +34,8 @@ def load():
 def diffs(mapping, columns, views):
     out = []
     for m in mapping:
-        pdf = columns.get((m["real_code"], PROGRAMMES[m["programme"]])) or columns[(m["real_code"], None)]
+        code = m["real_code"].split("|")[0]  # a paired code's rows share title, credits and semesters
+        pdf = columns.get((code, PROGRAMMES[m["programme"]])) or columns[(code, None)]
         kg = views[m["programme"]][m["x_code"]]
         checks = {
             "title": (pdf["title"], kg["course_name"], norm(pdf["title"]) == norm(kg["course_name"])),

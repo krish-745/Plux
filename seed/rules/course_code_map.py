@@ -5,7 +5,7 @@ real rows of the same programme in course_columns.jsonl (plus the shared IDE and
 programme) on normalised title, then narrowed by semester and credits. Matching is kept inside one programme,
 because two departments' courses with the same title (Fluid Mechanics) are different courses.
 
-Writes course_code_map.csv, one row per (programme, x_code). Status: `matched`, `ambiguous` (two or more real
+Writes course_code_map.csv, one row per (programme, x_code). Status: `matched`, `paired` (a paired first-year code: one graph course, both codes), `ambiguous` (two or more real
 codes left) or `unmatched`. Hand calls in course_code_map_overrides.csv win.
 
     python seed/rules/course_code_map.py
@@ -55,6 +55,17 @@ def load_overrides():
         return {(row["programme"], row["x_code"]): row for row in csv.DictReader(stream)}
 
 
+def status_of(candidates):
+    """`paired`: a paired first-year code (CE1101/CE1201); one graph course stands for both codes."""
+    if len(candidates) == 1:
+        return "matched"
+    if not candidates:
+        return "unmatched"
+    paired = all(re.search(r"paired code|[A-Z]{2}\d{4}/[A-Z]{2}\d{4} taken from the same title", r.get("parse_note") or "")
+                 for r in candidates)
+    return "paired" if paired and len({norm(r["title"]) for r in candidates}) == 1 else "ambiguous"
+
+
 def narrow(candidates, keep):
     kept = [c for c in candidates if keep(c)]
     return kept or candidates
@@ -84,7 +95,7 @@ def match(columns, views):
                 "semester": "|".join(sorted({str(s) for r in candidates for s in r.get("semester") or []})),
                 "kg_credits": course.get("credits"),
                 "credits": "|".join(sorted({str(r.get("credits")) for r in candidates})),
-                "status": {0: "unmatched", 1: "matched"}.get(len(candidates), "ambiguous"),
+                "status": status_of(candidates),
                 "note": "",
             })
     return rows
@@ -104,7 +115,7 @@ def real_codes_used_twice(rows):
     """Inside one programme, one real code should back one X-code."""
     owners = defaultdict(list)
     for row in rows:
-        if row["status"] == "matched":
+        if row["status"] in ("matched", "paired"):
             owners[(row["programme"], row["real_code"])].append(row["x_code"])
     return {key: codes for key, codes in owners.items() if len(codes) > 1}
 

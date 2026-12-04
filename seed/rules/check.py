@@ -265,9 +265,10 @@ def evidence(here: Path = HERE) -> dict:
     rule_ids = {r["rule_id"] for r in files["rule.jsonl"]}
 
     return {
-        "code_map": {"graph_courses": len(mapping), "matched": sum(r["status"] == "matched" for r in mapping)},
+        "code_map": {"graph_courses": len(mapping), "matched": sum(r["status"] in ("matched", "paired") for r in mapping),
+                     "paired": sum(r["status"] == "paired" for r in mapping)},
         "prerequisites": course_prereq.check(prereq, columns),
-        "reconcile": {"compared": sum(r["status"] == "matched" for r in mapping),
+        "reconcile": {"compared": sum(r["status"] in ("matched", "paired") for r in mapping),
                       "differences": {f: sum(d["field"] == f for d in diffs) for f in ("title", "semester", "credits")}},
         "verified": {name: {"rows": len(rows), "verified_by": sum(bool(r.get("verified_by")) for r in rows)}
                      for name, rows in files.items()},

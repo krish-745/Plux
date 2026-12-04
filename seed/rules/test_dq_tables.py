@@ -21,7 +21,8 @@ def test_matching_stays_inside_one_programme():
 
 def test_every_graph_course_has_one_real_code():
     rows = cm.build()
-    assert {r["status"] for r in rows} == {"matched"}
+    assert {r["status"] for r in rows} <= {"matched", "paired"}
+    assert all("|" in r["real_code"] for r in rows if r["status"] == "paired")
     assert not cm.real_codes_used_twice(rows)
 
 
