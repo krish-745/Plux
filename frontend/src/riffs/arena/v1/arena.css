@@ -14,25 +14,20 @@
 .ar1-goal-tick { display: inline-grid; width: 14px; }
 
 /* ---------- The field: the roster, and the tape as the stage ---------- */
-.ar1-field { display: grid; grid-template-columns: 360px minmax(0, 1fr); align-items: start; gap: 48px; width: var(--ar1-w); margin-top: 56px; }
-.ar1-stage { display: grid; justify-items: center; align-content: start; gap: 40px; padding-top: 8px; }
-.ar1-stage .ak-tape { --ak-cell: 44px; --ak-cell-h: 18px; --ak-row: 46px; }
+.ar1-field { display: grid; grid-template-columns: 360px minmax(0, 1fr); align-items: start; gap: 48px; width: var(--ar1-w); margin-top: 32px; }
+.ar1-stage { display: grid; min-width: 0; }
+.ar1-stage .ak-tape { --ak-cell: 40px; --ak-cell-h: 16px; --ak-row: 38px; }
+.ar1-stage .ak-tape-rows { gap: 5px; }
 .ar1-stage .ak-cells > i { border-radius: 5px; }
-.ar1-stage .ak-axis { min-width: 150px; font-size: 15px; }
-.ar1-stage .ak-tape-head { align-items: start; padding-bottom: 14px; }
-.ar1-them { display: grid; gap: 4px; }
-.ar1-them b { font: 650 17px/1.2 var(--ui); white-space: nowrap; }
-.ar1-them b::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 3px; background: var(--ar1-tint); vertical-align: 1px; }
-.ar1-them.is-you { justify-items: end; }
-.ar1-them.is-you b::before { content: none; }
-.ar1-them:not(.is-you) small { padding-left: 19px; }
-.ar1-them small { color: var(--faint); font: 500 13.5px/1.2 var(--ui); white-space: nowrap; }
+.ar1-stage .ak-axis { min-width: 144px; font-size: 15px; }
 
-/* the way in: the tape's two sides close on the spine, the names and the key quiet, then the ripple takes the page */
-.ar1-stage .ak-cells, .ar1-stage .ak-axis, .ar1-stage .ak-tape-head, .ar1-stage .ak-enter { transition: transform 360ms var(--m-in), filter 300ms var(--m-in), opacity 300ms var(--m-in); }
-.ar1-stage.is-going .ak-cells.is-you { transform: translateX(80px); }
-.ar1-stage.is-going .ak-cells.is-them { transform: translateX(-80px); }
-.ar1-stage.is-going .ak-axis, .ar1-stage.is-going .ak-tape-head, .ar1-stage.is-going .ak-enter { opacity: 0; filter: blur(4px); }
+/* the clash: the two sides slam into the spine in CLASH (Ring.tsx), the names between them blur out */
+.ar1-stage .ak-cells, .ar1-stage .ak-axis { transition: transform 220ms cubic-bezier(0.55, 0, 0.9, 0.4), filter 200ms var(--m-in), opacity 200ms var(--m-in); }
+.ar1-stage[data-bell='go'] .ak-cells.is-you { transform: translateX(86px); }
+.ar1-stage[data-bell='go'] .ak-cells.is-them { transform: translateX(-86px); }
+.ar1-stage[data-bell='set'] .ak-axis { filter: brightness(0.7); }
+.ar1-stage[data-bell='go'] .ak-axis { opacity: 0; filter: blur(4px); }
+.ar1-stage[data-bell='go'] .ak-tape-row { background: none; }
 
 @keyframes ar1-in { from { opacity: 0; transform: translateY(6px); } }
 
@@ -56,7 +51,7 @@
 .ar1-report-head { margin: 4px 0 0; font: 650 22px/1.25 var(--ui); letter-spacing: -0.015em; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ar1-stage .ak-cells, .ar1-stage .ak-axis, .ar1-stage .ak-tape-head, .ar1-stage .ak-enter { transition: none; }
+  .ar1-stage .ak-cells, .ar1-stage .ak-axis { transition: none; }
 }
 
 /* ---------- A room ---------- */

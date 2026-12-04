@@ -34,7 +34,6 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
 import TopBar from '@/base/TopBar'
-import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
@@ -47,7 +46,8 @@ import { mvpDials } from '@/mvp/mvpDials'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import ArenaScreen from '@/mvp/ArenaScreen'
-import { EnterKey, Record, Roster, Tape, hardest, type Opponent, type PlayedMatch } from '@/base/arena'
+import { EnterKey, Record, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
+import type { MoodId } from '@/base/moods'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
 import PracticeRoom from './Practice'
@@ -61,8 +61,8 @@ const ROUTE: Record<string, string> = {
 }
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/room/pitch' }
 
-/** how long the tape's two sides take to close on the spine before the ripple takes the page */
-const CLOSE_MS = 380
+/** the bell, in ms: how long the ring is set before the clash, and how long the clash rings before the ripple */
+const BELL = { set: 520, go: 620 }
 const TINT = (t: Opponent['tint']) => (t === 'paper' ? 'var(--note)' : `var(--c-${t})`)
 
 function useHash() {
@@ -100,7 +100,8 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
   const offer = OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
-  const [going, setGoing] = useState(false)
+  const [bell, setBell] = useState<Bell>('idle')
+  const [looked, setLooked] = useState(false)
   const [open, setOpen] = useState<PlayedMatch | null>(null)
 
   const o = ROOMS[pick] ?? ROOMS[offer.next]!
@@ -115,10 +116,27 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
     ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
   ]
 
+  const hard = hardest(axes)
+  /* the referee's call: the one thing to watch, then the bell's two words */
+  const call = bell === 'set' ? 'Touch gloves.' : bell === 'go' ? 'Go!' : hard ? `${hard.k}. Keep your guard up.` : 'Even match. Your call.'
+  const mood: MoodId = bell === 'go' ? 'almost' : bell === 'set' || looked ? 'looking' : 'listening'
+  const pick_ = (id: string) => {
+    if (id === pick || bell !== 'idle') return
+    setPick(id)
+    setLooked(true)
+  }
+  useEffect(() => {
+    if (!looked) return
+    const t = setTimeout(() => setLooked(false), 900)
+    return () => clearTimeout(t)
+  }, [looked, pick])
+
+  /* the bell: the light comes up and the corners lift, the two sides clash at the spine, the ripple takes the page */
   const go = () => {
-    if (going) return
-    setGoing(true)
-    setTimeout(() => onEnter(o.id), CLOSE_MS)
+    if (bell !== 'idle') return
+    setBell('set')
+    setTimeout(() => setBell('go'), BELL.set)
+    setTimeout(() => onEnter(o.id), BELL.set + BELL.go)
   }
 
   return (
@@ -129,29 +147,18 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
       </header>
 
       <div className="ar1-field">
-        <Roster groups={groups} sel={pick} onPick={setPick} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
+        <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
 
-        <section className={cx('ar1-stage', going && 'is-going')} aria-label="The match">
-          <Tape
-            axes={axes}
-            tint={o.tint}
-            scan={`${goal}:${o.id}`}
-            heads={{
-              you: (
-                <span className="ar1-them is-you">
-                  <b>You</b>
-                  <small>From your graded rounds</small>
-                </span>
-              ),
-              them: (
-                <span className="ar1-them" style={{ '--ar1-tint': TINT(o.tint) } as CSSProperties}>
-                  <b>{o.title}</b>
-                  <small>{o.who}</small>
-                </span>
-              ),
-            }}
-          />
-          <EnterKey o={o} onEnter={go} disabled={going} rules={o.rules} />
+        <section className="ar1-stage" data-bell={bell} aria-label="The match">
+          <Ring
+            bell={bell}
+            referee={{ call, mood }}
+            you={<><b>You</b><small>From your graded rounds</small></>}
+            them={{ id: o.id, tint: TINT(o.tint), label: <><b>{o.title}</b><small>{o.who}</small></> }}
+            foot={<EnterKey o={o} onEnter={go} disabled={bell !== 'idle'} rules={o.rules} />}
+          >
+            <Tape axes={axes} tint={o.tint} scan={`${goal}:${o.id}`} />
+          </Ring>
         </section>
       </div>
 
@@ -223,7 +230,7 @@ export default function Arena() {
       toast('This room opens in the next riff')
       return
     }
-    const mid = document.querySelector('.ak-tape')?.getBoundingClientRect()
+    const mid = document.querySelector('.ak-ring')?.getBoundingClientRect()
     const at = mid ? { x: mid.left + mid.width / 2, y: mid.top + mid.height / 3 } : { x: innerWidth / 2, y: innerHeight / 2 }
     const ran = gatherPage(at, { span: Math.max(innerWidth, innerHeight) })
     setTimeout(() => (location.hash = route), ran ? GATHER.in : 0)

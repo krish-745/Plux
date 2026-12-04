@@ -1,8 +1,7 @@
 'use client'
 /**
- * Stepping into a match. A room with a clock (a mock that counts toward proof) starts on the glass kit's slide: the
- * gesture is the commitment, because once it starts the clock runs and nothing saves until the end. A room without one
- * starts on the page's one paper key, "Start · N min", the same part Today and Plan start a step with.
+ * Stepping into a match. Every match starts on the glass kit's slide: stepping into the ring is a commitment, never a
+ * tap. A timed room says the clock is starting; the rest say they are stepping in.
  *
  * The house rules sit right under it as small facts, an icon and a word each, so the student knows the terms before
  * the gesture, not after.
@@ -49,15 +48,9 @@ export function TermMarks({ rules }: { rules: string[] }) {
 export function EnterKey({ o, onEnter, disabled, rules }: { o: Opponent; onEnter: () => void; disabled?: boolean; rules?: string[] }) {
   return (
     <div className="ak-enter" data-timed={o.timed ? '' : undefined}>
-      {o.timed ? (
-        <GlassSlideToConfirm key={o.id} size="lg" pendingLabel="Clock starting" successLabel="Go" resetAfter={1800} onConfirm={onEnter} disabled={disabled} className="ak-slide">
-          {`Slide to start · ${o.mins} min`}
-        </GlassSlideToConfirm>
-      ) : (
-        <button type="button" className="pill matte accent ak-start" onClick={onEnter} disabled={disabled}>
-          Start · {o.mins} min
-        </button>
-      )}
+      <GlassSlideToConfirm key={o.id} size="lg" pendingLabel={o.timed ? 'Clock starting' : 'Stepping in'} successLabel="Go" resetAfter={1800} onConfirm={onEnter} disabled={disabled} className="ak-slide">
+        {`Slide to start · ${o.mins} min`}
+      </GlassSlideToConfirm>
       <span className="ak-enter-foot">
         <span className="ui-status" data-state={o.counts === 'checks' ? 'done' : 'idle'}>{COUNTS_WORD[o.counts]}</span>
         {rules && rules.length > 0 && <TermMarks rules={rules} />}
