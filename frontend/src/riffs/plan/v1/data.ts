@@ -85,6 +85,7 @@ export const COURSES: Course[] = [
 export const SHARED = { topic: 'Recursion', places: ['CS 201', 'Backend engineer'] }
 
 /* ── this week (T206/T207): seven days from today, sessions, the calendar's weather ── */
+// GAP: the live /plan/week route returns planner blocks and items, but no seven-day weather/session presentation model. Keep DAYS as the fixture until that route lands.
 export type SessKind = 'review' | 'practice' | 'new' | 'revision'
 export interface Sess { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; added?: boolean }
 export interface Day { d: string; date: string; label?: { word: string; kind: 'event' | 'exam' | 'holiday' }; busy?: string; sessions: Sess[]; clash?: { with: string; at: string; move: string } }
@@ -112,6 +113,7 @@ export const EXAMS: Exam[] = [
 export const NOT_PUBLISHED = ['Mon 14 Dec', 'Wed 16 Dec', 'Fri 18 Dec']
 
 /* ── the semester (T042 part 1): weeks Aug to Dec, where each card sat ── */
+// GAP: /plan/semester supplies courses and feeds, but not the semester timeline placement and exam presentation used by this screen.
 export const SEM = { n: 'Sem 5', when: 'Aug to Dec 2026', weekNow: 15, weeks: 18, months: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec'] }
 /** the week each trail stop falls in (1 to 18) */
 export const SEM_AT: Record<string, number> = { arrays: 2, git: 5, recursion: 9, bst: 14, graphs: 16, sched: 12 }

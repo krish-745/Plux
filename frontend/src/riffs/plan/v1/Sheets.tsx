@@ -503,7 +503,9 @@ function VersionDetail({ x }: { x: Version }) {
   const back = plan.putBack.includes(x.v)
   const obj = plan.objected[x.v]
   const who = WHO[x.by]
-  const putBack = () => { plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } }) }
+  // GAP: put-back and object stay local-only. The cards show SAMPLE versions (VERSIONS), so posting would hit whatever live
+  // plan-log version shares the number. Wire putBack/objectTo (api.ts) once the cards are built from GET /plan-log entries.
+  const putBackVersion = () => { plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } }) }
   const object = (r: string) => { plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
   return (
     <>
@@ -524,7 +526,7 @@ function VersionDetail({ x }: { x: Version }) {
         : obj ? <p className="pls-line"><Icon name="quotes" size={15} />You objected: {obj}. <Link onClick={() => { delete plan.objected[x.v] }}>Undo</Link></p>
         : (
           <div className="pls-row">
-            <button type="button" className="pill small ghosted" onClick={putBack}>Put it back</button>
+            <button type="button" className="pill small ghosted" onClick={putBackVersion}>Put it back</button>
             <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger className="pill small ghosted">Object</PopoverTrigger>
               <PopoverContent className="ui-pop pls-pop" side="bottom" align="start" sideOffset={8}>

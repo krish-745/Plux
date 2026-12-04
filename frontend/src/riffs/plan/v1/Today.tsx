@@ -211,9 +211,12 @@ function Tonight() {
 }
 
 export default function TodayDist() {
+  useTrack(plan)
+  // model.topics[0] by name (adaptModelTopic); null offline, so the sample shows
+  const liveTopic = plan.live?.model.topic ?? null
   return (
     <>
-      <Head title="Today on your trail" sub={<>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
+      <Head title="Today on your trail" sub={<>You’re at <b>{liveTopic ?? 'Recursion'}</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
         <Trail />
         <Tonight />

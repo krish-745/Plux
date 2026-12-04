@@ -4,6 +4,7 @@
  */
 import { proxy } from 'valtio/vanilla'
 import { runway, TERMS_LEFT } from '@/mvp/planRules'
+import type { LivePlan } from './api'
 import { DAYS, EXAM_DAYS, GOALS, RECORD, SKIPS, VERSIONS, type Dist, type Scenario, type Version } from './data'
 
 export type Sheet =
@@ -35,6 +36,7 @@ export const plan = proxy({
   examDate: null as string | null,
   probe: {} as Record<string, { pred?: number; ans?: number }>,
   switching: null as string | null,
+  live: null as LivePlan | null,
 })
 
 export const act = {

@@ -56,6 +56,7 @@ import WeekDist from './Week'
 import SemesterDist from './Semester'
 import DegreeDist from './Degree'
 import Sheets from './Sheets'
+import { loadPlan } from './api'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -196,6 +197,11 @@ export default function Plan() {
     if (url.d && DISTS.some((d) => d.id === url.d)) plan.dist = url.d
   }
   useDials(true)
+  useEffect(() => {
+    let alive = true
+    void loadPlan().then((live) => { if (alive) plan.live = live })
+    return () => { alive = false }
+  }, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

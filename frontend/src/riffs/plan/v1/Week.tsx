@@ -25,12 +25,14 @@ const KIND: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practi
 
 function Budget() {
   useTrack(plan)
-  const m = weekMinutes()
-  const v = Math.min(1, m / BUDGET.min)
+  // live only when /plan/week answered (adaptWeek leaves these undefined otherwise), so offline keeps the sample
+  const m = plan.live?.week.minutes ?? weekMinutes()
+  const budget = plan.live?.week.budget_minutes ?? BUDGET.min
+  const v = Math.min(1, m / budget)
   return (
-    <div className="ui-progress ui-meter pl-budget" data-tone={m > BUDGET.min ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
+    <div className="ui-progress ui-meter pl-budget" data-tone={m > budget ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
       <span className="ui-progress-label">Planned this week</span>
-      <span className="ui-progress-value">{fmtMin(m)} of {fmtMin(BUDGET.min)}</span>
+      <span className="ui-progress-value">{fmtMin(m)} of {fmtMin(budget)}</span>
       <div className="ui-progress-track"><div className="ui-progress-ind" /></div>
     </div>
   )
