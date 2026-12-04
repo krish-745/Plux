@@ -56,7 +56,14 @@ def _graph_of(ids):
 
 @pytest.mark.parametrize("graph", ["cs", "me"])
 def test_questions_and_materials_return_real_rows_for_cs_and_me(graph):
-    skill = _skill_in(graph, "tests")
+    skill = _q("""SELECT DISTINCT s.id FROM kg_skills s
+                 JOIN kg_nodes n ON n.id = s.id AND n.graph = %s
+                 JOIN kg_edges e ON e.dst = s.id AND e.type = 'tests'
+                 JOIN kg_nodes src ON src.id = e.src AND src.kind = 'question' AND src.graph = ANY(%s)
+                 JOIN kg_questions q ON q.id = src.id AND q.kind = 'question' AND NOT q.needs_figure
+                 WHERE q.difficulty IS NULL OR q.difficulty BETWEEN 0 AND 10
+                 ORDER BY s.id LIMIT 1""",
+                 graph, list(retrieve.visible(graph)))[0]["id"]
     qs = retrieve.questions_for(graph, skill, (0, 10), limit=5)
     assert qs and all(q["sources"] and q["graph"] in retrieve.visible(graph) for q in qs)
     assert retrieve.skill_materials(graph, _skill_in(graph, "covers", "note"))["notes"]
