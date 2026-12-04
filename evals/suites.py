@@ -167,6 +167,14 @@ def ps_bundle(**_) -> dict:
     return run()
 
 
+def _plux(name: str):
+    def run(**_) -> dict:
+        from evals.plux.run import run as run_plux
+
+        return run_plux(name)
+    return run
+
+
 SUITES = {
     "label_agreement": label_agreement,
     "invariants": invariants,
@@ -190,5 +198,12 @@ SUITES = {
     "mechanisms": mechanisms,  # T089: scripted agent mechanisms; a blocking failure exits 2, NOT_BUILT is not a pass
     "ps_bundle": ps_bundle,
     "context_scope": _conv("context_scope"),  # a question open: plan/progress asks answered, never the answer leaked
+    "plux_paths": _plux("paths"),
+    "plux_side": _plux("side"),
+    "plux_tools": _plux("tools"),
+    "plux_claims": _plux("claims"),
+    "plux_why": _plux("why"),
+    "plux_guard": _plux("guard"),
+    "plux_memory": _plux("memory"),
 }
 QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py
