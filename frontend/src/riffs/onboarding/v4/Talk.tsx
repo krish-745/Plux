@@ -18,7 +18,7 @@ import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, 
 import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, useExternalStoreRuntime, type FeedbackAdapter, type ThreadMessageLike } from '@assistant-ui/react'
 import Icon from '@/base/Icon'
 import { GlassButton } from '@/base/glass'
-import { MORPH_MS, OUT_MS, ReplyActions, RevealedPart, SendKey, ToolCall, TypingDots, UserMessage } from '@/base/chat'
+import { MORPH_MS, OUT_MS, ReplyActions, RevealedPart, SendKey, ToolCall, ToolGroup, TypingDots, UserMessage } from '@/base/chat'
 import '@/base/chat/chat.css'
 
 export interface Msg {
@@ -205,7 +205,7 @@ function AssistantMessage() {
   return (
     <MessagePrimitive.Root className="cht-msg cht-a">
       <div className="cht-a-body">
-        <MessagePrimitive.Parts components={{ Text: RevealedPart, tools: { Fallback: ToolCall } }} />
+        <MessagePrimitive.Parts components={{ Text: RevealedPart, tools: { Fallback: ToolCall }, ToolGroup }} />
         <ReplyActions />
       </div>
     </MessagePrimitive.Root>

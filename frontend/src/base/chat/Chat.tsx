@@ -16,7 +16,8 @@ import { cx } from '@/base/cx'
 import { GlassSwap } from '@/base/glass/glass-layer'
 import { GlassButton, GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle } from '@/base/glass'
 import { AskBody, type Foot } from './Ask'
-import { TOOL_CARDS, ToolCall } from './cards'
+import { TOOL_CARDS } from './cards'
+import { ToolCall, ToolGroup } from './tools'
 import { STREAM_MS, STREAM_WORDS, useChat, useChatMaybe } from './runtime'
 import type { AskSpec } from './types'
 import './chat.css'
@@ -92,7 +93,7 @@ export function AssistantMessage() {
   return (
     <MessagePrimitive.Root className="cht-msg cht-a">
       <div className="cht-a-body">
-        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: TOOL_CARDS, Fallback: ToolCall } }} />
+        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: TOOL_CARDS, Fallback: ToolCall }, ToolGroup }} />
         <ReplyActions />
       </div>
     </MessagePrimitive.Root>

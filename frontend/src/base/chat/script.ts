@@ -124,10 +124,10 @@ function firstOf(msgs: readonly ChatMsg[]) {
 
 /** What Plux looks at before it drafts a week: one line fails once, one waits for the student. */
 export const TERM_CALLS: Call[] = [
-  { id: 'courses', icon: 'book', doing: 'Reading your courses', done: 'Read your courses', meta: '5 courses', ms: 700 },
-  { id: 'exams', icon: 'clock', doing: 'Checking the exam calendar', done: 'Checked the exam calendar', meta: '2 exams', ms: 900, fails: { title: 'Couldn’t read the exam calendar', why: 'It didn’t load in time. Try again.' } },
-  { id: 'hours', icon: 'list', doing: 'Finding free hours', done: 'Found free hours', meta: '9 a week', ms: 600 },
-  { id: 'today', icon: 'flag', doing: 'Putting a draft on Today', done: 'Put a draft on Today', ms: 500, asks: { title: 'Put a draft week on Today?', note: 'Only you see it, and you can take it back.', no: 'Left Today as it was' } }
+  { id: 'courses', icon: 'book', doing: 'Reading your courses', done: 'Read your courses', meta: '5 courses', ms: 700, args: { term: 'Autumn', source: 'Your timetable' }, result: { courses: 5, labs: 2 } },
+  { id: 'exams', icon: 'clock', doing: 'Checking the exam calendar', done: 'Checked the exam calendar', meta: '2 exams', ms: 900, args: { from: 'today', weeks: 6 }, result: { exams: 2, first: 'Data Structures, 18 Dec' }, fails: { title: 'Couldn’t read the exam calendar', why: 'It didn’t load in time. Try again.' } },
+  { id: 'hours', icon: 'list', doing: 'Finding free hours', done: 'Found free hours', meta: '9 a week', ms: 600, args: { around: 'classes and labs' }, result: { hours_a_week: 9, best: 'Tue and Thu evenings' } },
+  { id: 'today', icon: 'flag', doing: 'Putting a draft on Today', done: 'Put a draft on Today', ms: 500, args: { where: 'Today', draft: true }, result: { added: 'a draft week' }, asks: { title: 'Put a draft week on Today?', note: 'Only you see it, and you can take it back.', no: 'Left Today as it was' } }
 ]
 
 export const demoScript: Script = {

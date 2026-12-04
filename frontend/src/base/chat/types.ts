@@ -46,6 +46,9 @@ export type Call = {
   /** What it found: "5 courses". */
   meta?: string
   ms: number
+  /** What it sent and what came back, shown behind the row's chevron. */
+  args?: Record<string, unknown>
+  result?: unknown
   fails?: { title: string; why: string }
   asks?: { title: string; note: string; no: string }
 }

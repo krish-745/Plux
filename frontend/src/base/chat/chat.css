@@ -148,38 +148,56 @@
 .cht-did.undone .cht-did-text { color: var(--faint); }
 .cht-did.is-done .cht-did-mark { animation: cht-land 300ms var(--cht-ease) both; }
 
-/* ---------- Plux at work: one quiet group of lines, no card stock ---------- */
-.cht-calls { color: var(--faint); font-size: 13px; line-height: 18px; }
-.cht-calls-head {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 26px; margin-left: -6px; padding: 0 6px; border-radius: 8px;
-  color: var(--soft); font: 500 13px/1 var(--ui); transition: background-color 150ms ease;
+/* ---------- Tool calls (tools.tsx): one bordered box, the reference recording's shape ---------- */
+.cht-tb {
+  border: 1px solid var(--cht-hair); border-radius: 14px; background: rgb(var(--paper-rgb, 243 237 226) / 0.025); color: var(--soft);
+  font-size: 13.5px; line-height: 19px; overflow: hidden;
 }
-.cht-calls-head:focus-visible { outline: 2px solid var(--accent); }
-@media (hover: hover) and (pointer: fine) { .cht-calls-head:hover { background: var(--cht-tint); } }
-.cht-calls-meta { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cht-calls-bad { color: var(--danger, #e0806c); font-size: 12px; }
-.cht-calls-caret { color: var(--faint); }
+.cht-tb-head {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 12px 0 12px; text-align: left; color: var(--soft);
+  font: 500 13.5px/1 var(--ui); transition: background-color 150ms ease;
+}
+.cht-tb-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 14px; }
+@media (hover: hover) and (pointer: fine) { .cht-tb-head:hover { background: var(--cht-tint); } }
+/* The tools' icons, stacked like faces in a row. */
+.cht-tb-stack { display: inline-flex; flex: none; padding-left: 4px; }
+.cht-tb-chip {
+  display: grid; place-items: center; width: 22px; height: 22px; margin-left: -6px; border-radius: 50%;
+  background: var(--stock-up, #262626); box-shadow: 0 0 0 2px var(--ground, #141414); color: var(--text);
+}
+.cht-tb-chip:first-child { margin-left: 0; }
+.cht-tb-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: cht-fade 200ms ease-out both; }
+.cht-tb-end { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.cht-tb-meta { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cht-tb-bad { color: var(--danger, #e0806c); font-size: 12px; }
+.cht-tb-caret { color: var(--faint); rotate: 90deg; transition: rotate 200ms var(--cht-ease); }
+.cht-tb-caret.open { rotate: -90deg; }
 /* Folding: the body's height runs to 0 by a grid row, so nothing is measured. */
-.cht-calls-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 320ms var(--cht-ease), opacity 200ms ease-out; }
-.cht-calls-body[data-open='false'] { grid-template-rows: 0fr; opacity: 0; }
-.cht-calls-list { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 2px 0 0 1px; display: flex; flex-direction: column; border-left: 1px solid var(--cht-hair); margin-left: 6px; }
-.cht-calls-list li {
-  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 14px; align-items: start; gap: 8px; padding: 4px 0 4px 10px;
-  animation: cht-in 220ms var(--cht-ease) both;
-}
-.cht-call-icon, .cht-call-mark { margin-top: 2px; }
-.cht-call-icon { color: var(--faint); }
-.cht-call-text { min-width: 0; display: flex; flex-direction: column; }
-.cht-call-label { color: var(--soft); text-wrap: pretty; animation: cht-fade 200ms ease-out both; }
-.cht-call-text small { color: var(--faint); font-size: 12px; line-height: 16px; }
-.cht-calls-list li[data-state='done'] .cht-call-label { color: var(--soft); }
-.cht-calls-list li[data-state='failed'] .cht-call-label, .cht-calls-list li[data-state='asking'] .cht-call-label { color: var(--text); }
-.cht-calls-list li[data-state='denied'] .cht-call-label { color: var(--faint); }
-.cht-call-mark { display: grid; place-items: center; width: 14px; height: 14px; color: var(--faint); }
-.cht-calls-list li[data-state='done'] .cht-call-mark { color: var(--accent); animation: cht-land 220ms var(--cht-ease) both; }
-.cht-calls-list li[data-state='failed'] .cht-call-mark { color: var(--danger, #e0806c); }
-.cht-call-do { display: flex; gap: 4px; margin-top: 6px; }
-.cht-calls-list .pill.small { height: 24px; padding: 0 10px; font-size: 12px; }
+.cht-tb-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 320ms var(--cht-ease), opacity 200ms ease-out; }
+.cht-tb-body[data-open='false'] { grid-template-rows: 0fr; opacity: 0; }
+.cht-tb-body > * { min-height: 0; overflow: hidden; }
+.cht-tb-rows { list-style: none; margin: 0; padding: 4px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--cht-hair); }
+
+.cht-tr { border-radius: 10px; animation: cht-in 220ms var(--cht-ease) both; transition: background-color 200ms ease, box-shadow 200ms ease; }
+.cht-tr[data-state='run'] { background: var(--cht-tint); }
+.cht-tr[data-state='asking'] { background: var(--cht-tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); }
+.cht-tr-line { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 4px 6px 10px; }
+.cht-tr-icon { flex: none; color: var(--text); align-self: flex-start; margin-top: 3px; }
+.cht-tr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cht-tr-label { color: var(--text); text-wrap: pretty; animation: cht-fade 200ms ease-out both; }
+.cht-tr[data-state='denied'] .cht-tr-label { color: var(--faint); }
+.cht-tr-text small { color: var(--faint); font-size: 12px; line-height: 16px; }
+.cht-tr-do { display: inline-flex; gap: 6px; flex: none; }
+.cht-tr-do .pill.small { height: 26px; padding: 0 11px; gap: 5px; font-size: 12.5px; }
+.cht-tr-mark { flex: none; display: grid; place-items: center; width: 16px; height: 16px; color: var(--faint); }
+.cht-tr[data-state='done'] .cht-tr-mark { color: var(--good, #7fcf8f); animation: cht-land 220ms var(--cht-ease) both; }
+.cht-tr[data-state='failed'] .cht-tr-mark { color: var(--danger, #e0806c); }
+.cht-tr[data-state='asking'] .cht-tr-mark { color: var(--accent); }
+.cht-tr-open { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: var(--faint); transition: color 150ms ease, background-color 150ms ease; }
+.cht-tr-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .cht-tr-open:hover { color: var(--text); background: var(--glass-on); } }
+.cht-tr .cht-tool-body { margin: 0 8px 8px 34px; }
+.cht-tool-body .cht-tool-pre { padding: 0; background: none; }
 .cht-spin { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid rgb(var(--paper-rgb, 243 237 226) / 0.18); border-top-color: var(--soft); animation: cht-spin 700ms linear infinite; }
 /* The running line's words shimmer: a lighter band moves through the text, never past its edges. */
 .cht-shine {
@@ -187,12 +205,8 @@
   -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: cht-shine 1.6s linear infinite; /* slop-lint: ok, a running line’s shimmer (the tool-call reference), not emphasis */
 }
 
-/* A plain tool call: the head names it and its state; the request and result sit behind the disclosure. */
-.cht-tool .cht-calls-head { gap: 7px; }
-.cht-tool .cht-call-mark { margin: 0; }
-.cht-tool[data-state='done'] .cht-call-mark { color: var(--accent); }
-.cht-tool[data-state='failed'] .cht-call-mark, .cht-tool[data-state='failed'] .cht-calls-title { color: var(--danger, #e0806c); }
-.cht-tool-body { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0 6px; padding: 6px 0 4px 14px; border-left: 1px solid var(--cht-hair); }
+/* A tool call's request and result, behind its row's chevron. */
+.cht-tool-body { display: flex; flex-direction: column; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--stock-sunk, rgb(0 0 0 / 0.2)); }
 .cht-tool-sec { display: flex; flex-direction: column; gap: 4px; }
 .cht-tool-sec > small { color: var(--faint); font: 600 12px/16px var(--ui); }
 .cht-tool-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; font-size: 13px; line-height: 18px; }
@@ -340,10 +354,10 @@
   .cht-dots i, .cht-steps:not(.finished) .cht-steps-head span, .cht-progress li[data-state='now'] .cht-progress-mark i { animation: none; }
   .cht-caret, .cht-row, .cht-act, .cht-icon, .cht-chip-btn { transition-property: color, background-color, box-shadow, border-color; }
   .cht-said > span[aria-hidden] { animation: cht-fade 200ms ease-out both; animation-delay: 0ms; }
-  .cht-calls-list li, .cht-call-mark { animation-name: cht-fade; }
+  .cht-tr, .cht-tr-mark { animation-name: cht-fade; }
   .cht-shine { animation: none; background: none; color: var(--soft) !important; }
   .cht-spin { animation-duration: 2s; }
-  .cht-calls-body { transition-property: opacity; }
+  .cht-tb-body { transition-property: opacity; }
   .cht-caret-live { animation: none; }
 }
 @keyframes cht-fade { from { opacity: 0; } }

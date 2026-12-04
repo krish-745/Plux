@@ -29,6 +29,11 @@ import type { Answer, AskSpec, Beat, ChatFile, ChatMsg, Feedback, Input, Part, S
 import { TOOL_CARD_NAMES } from './tool-names'
 
 let seq = 0
+
+/** Cards that wait for the student before the conversation can go on. */
+const WAITS = new Set(['ask', 'calls', 'summary'])
+/** The last message has a card still waiting for its answer. */
+export const waiting = (msgs: readonly ChatMsg[]) => !!msgs.at(-1)?.parts.some((p) => p.type === 'tool' && WAITS.has(p.name) && p.result === undefined)
 const newId = (p: string) => `${p}${++seq}`
 
 /** A streamed line: a few words every STREAM_MS (scaled by pace), so a line reads as written, not pasted. */
@@ -188,7 +193,9 @@ export function ChatProvider({ script, pace = 1, children }: { script: Script; p
         setTyping(false)
         setStreaming(null)
         setRunning(false)
-        queue.notifyIdle()
+        /* A card still waiting on the student (a form, the work group, the summary) holds the queue: what's queued
+           goes in once that card is answered and Plux's reply to it has played, not over it. */
+        if (!waiting(live.current)) queue.notifyIdle()
       }
       for (const b of beats) {
         const isWait = 'wait' in b
