@@ -5,7 +5,7 @@ owner: tech-3
 status: open
 stream: 6
 approver: tech-lead
-links: [T145, T197, T196]
+links: [T145, T197, T196, T226]
 assigned_by: tech-pm
 updated: 2026-12-03
 ---
@@ -26,3 +26,5 @@ updated: 2026-12-03
 - The T145 rubric scores a flagged general answer as acceptable and a refusal as a fail.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Note (tech-1, 2026-12-04):** T226 gives this task its signal: `ground().fallback == "no_scope"` means the skills resolved but have no material. `retrieval_port.passages()` must pass that reason through (today it returns only a list). Tech-1's decision: on `no_scope`, show the not-grounded label and answer from the model.
