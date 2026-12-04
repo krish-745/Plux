@@ -3,24 +3,29 @@
  * count), the points you can spend apart from the lifetime total that sets your chalk, the marks you've earned (each
  * opens its day in Proof) and the shop: price, its limit, why it can't be bought yet, and where a buy shows.
  */
-import { type CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { toast } from '@/base/glass'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CHALK, CHALK_NAME, MARKS, SHOP, WEEKS, shortDay, tierOf } from '../data'
-import { blockedReason, buy, record } from '../record'
+import { blockedReason, buy, record, reloadRewards } from '../record'
+import { loadProgress, more, underTest } from '../api-more'
 
 function Week() {
+  useTrack(record, more)
+  // live: rewards.streak (or this week's proof-days from /progress); the rest stays sample until rewards answers.
+  // GAP: no route gives the best run of weeks (WEEKS.best stays sample).
+  const w = { thisWeek: more.week.thisWeek ?? WEEKS.thisWeek, target: more.week.target ?? WEEKS.target, kept: more.week.kept ?? WEEKS.kept, comebacks: more.week.comebacks ?? WEEKS.comebacks }
   return (
     <div className="yr-week">
-      <span className="pill small ghosted ui-pill-meter" style={{ '--v': WEEKS.thisWeek / WEEKS.target } as CSSProperties}>
-        This week <b className="num">{WEEKS.thisWeek}/{WEEKS.target}</b>
+      <span className="pill small ghosted ui-pill-meter" style={{ '--v': w.thisWeek / w.target } as CSSProperties}>
+        This week <b className="num">{w.thisWeek}/{w.target}</b>
         <svg className="ui-pill-meter-ring" aria-hidden><rect pathLength="1" /></svg>
       </span>
-      <p className="yr-big"><b className="num">{WEEKS.kept}</b><span>weeks kept in a row</span></p>
-      <p className="yr-faint num">{record.freezes} freeze held · {WEEKS.comebacks} comeback · best run {WEEKS.best} weeks</p>
+      <p className="yr-big"><b className="num">{w.kept}</b><span>weeks kept in a row</span></p>
+      <p className="yr-faint num">{record.freezes} freeze held · {w.comebacks} comeback · best run {WEEKS.best} weeks</p>
     </div>
   )
 }
@@ -48,7 +53,10 @@ function Chalk() {
 }
 
 function Book() {
-  useTrack(record)
+  useTrack(record, more)
+  // live: counts from rewards.stamps (keyed by the mark's name). GAP: no route gives the day each mark was last earned,
+  // so lastDay (which opens Proof) stays sample.
+  const count = (m: (typeof MARKS)[number]) => more.rewards.stamps?.[m.t] ?? m.count
   return (
     <div className="yr-book" role="list" aria-label="Your marks">
       {MARKS.map((m) => (
@@ -56,7 +64,7 @@ function Book() {
           key={m.id}
           type="button"
           role="listitem"
-          className={cx('yr-mark', !m.count && 'none')}
+          className={cx('yr-mark', !count(m) && 'none')}
           disabled={m.lastDay == null}
           data-tip={m.lastDay != null ? `Opens ${shortDay(m.lastDay)} in Proof` : m.line}
           onClick={() => { if (m.lastDay != null) { record.branch = 'All'; record.day = m.lastDay; record.jump = 'proof' } }}
@@ -64,7 +72,7 @@ function Book() {
           <span className="yr-mark-ic"><Icon name={m.icon} size={20} /></span>
           <b>{m.t}</b>
           <span className="yr-faint">{m.line}</span>
-          <span className="num">{m.count ? `×${m.count}` : 'Not yet'}</span>
+          <span className="num">{count(m) ? `×${count(m)}` : 'Not yet'}</span>
         </button>
       ))}
     </div>
@@ -102,6 +110,7 @@ function Shop() {
 }
 
 export default function Rewards() {
+  useEffect(() => { if (!underTest()) void reloadRewards().then(() => loadProgress()) }, [])
   return (
     <div className="yr-rewards">
       <div className="yr-rewards-top">

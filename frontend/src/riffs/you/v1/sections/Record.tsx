@@ -5,13 +5,14 @@
  * Beside it the runway: credits, the rules with their sources, and the completed CGPA kept apart from the projection.
  * An unknown CGPA is asked for, never assumed. Grades shape the plan; only checks make something Proven.
  */
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
-import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, setGrade, undoGrade } from '../record'
+import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
+import { more, saveCgpa, underTest } from '../api-more'
 
 const termSpi = (term: string) => {
   const rows = record.rows.filter((r) => r.term === term && r.grade)
@@ -39,11 +40,13 @@ function GradePick({ r }: { r: Row }) {
 }
 
 function Terms() {
-  useTrack(record)
+  useTrack(record, more)
+  // live: a term has a record when the backend has rows for it
+  const recordTerms: readonly string[] = more.record.live ? [...new Set(record.rows.map((r) => r.term))] : RECORD_TERMS
   return (
     <div className="yr-terms" role="tablist" aria-label="Terms">
       {TERMS.map((t) => {
-        const has = (RECORD_TERMS as readonly string[]).includes(t.n)
+        const has = recordTerms.includes(t.n)
         const spi = has ? termSpi(t.n) : null
         return (
           <button
@@ -93,6 +96,8 @@ function Courses() {
   )
 }
 
+// GAP: the transcript import and typed rows stay sample here: the read is POST /uploads (T205, another lane's screen) and a
+// typed row needs a grade before POST /record (RecordAdd requires grade, credits, result). The rules list is sample too.
 /** T205: a new term from a transcript, or typed. The file is read, then dropped; only confirmed rows are kept. */
 function Import() {
   useTrack(record)
@@ -140,17 +145,19 @@ function Import() {
 
 /** the runway: credits, the rules with their sources, the CGPA you have and, apart from it, what's needed */
 function Runway() {
-  useTrack(record)
+  useTrack(record, more)
   const c = cgpa()
   const [typed, setTyped] = useState('')
-  const left = CREDITS.total - CREDITS.done
+  // live: credits done from credits_done_by_term. GAP: the total and the terms ahead have no student route (sample).
+  const done = more.record.creditsDone ?? CREDITS.done
+  const left = CREDITS.total - done
   const terms = CREDITS.perTermAhead.length + 1
-  const need = c == null ? null : Math.max(0, (RECORD.target * (CREDITS.done + left) - c * CREDITS.done) / left)
+  const need = c == null ? null : Math.max(0, (RECORD.target * (done + left) - c * done) / left)
   return (
     <aside className="yr-runway" aria-label="Your runway">
       <div className="yr-run-block">
-        <span className="pill small ghosted ui-pill-meter yr-credits" style={{ '--v': CREDITS.done / CREDITS.total } as CSSProperties}>
-          Credits <b className="num">{CREDITS.done} of {CREDITS.total}</b>
+        <span className="pill small ghosted ui-pill-meter yr-credits" style={{ '--v': done / CREDITS.total } as CSSProperties}>
+          Credits <b className="num">{done} of {CREDITS.total}</b>
           <svg className="ui-pill-meter-ring" aria-hidden><rect pathLength="1" /></svg>
         </span>
         <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
@@ -166,7 +173,7 @@ function Runway() {
           </p>
           <button type="button" className="pill small ghosted" onClick={() => (record.cgpaKnown = false, record.cgpaTyped = null)}>Don’t know it</button>
         </> : (
-          <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (n > 0 && n <= 10) record.cgpaTyped = n }}>
+          <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (n > 0 && n <= 10) { record.cgpaTyped = n; void saveCgpa(n) } }}>
             <p><b>What’s your CGPA so far?</b> <span className="yr-faint">Plux won’t guess. Until you say, the plan leaves the cut-off out.</span></p>
             <span className="yr-prop-acts">
               <input className="yr-input num" inputMode="decimal" placeholder="7.7" value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Your CGPA" />
@@ -190,6 +197,7 @@ function Runway() {
 }
 
 export default function Record() {
+  useEffect(() => { if (!underTest()) void reloadRecord() }, [])
   return (
     <div className="yr-record">
       <div className="yr-record-main">

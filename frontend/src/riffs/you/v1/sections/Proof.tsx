@@ -4,19 +4,21 @@
  * you've earned sit under the strip; each opens the day it was earned on (the strip keeps its place).
  * One pages live in Notebook, so this links there instead of copying them.
  */
-import { type CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { BRANCHES, DAYS, HEAT, MARKS, dayDate, dayLabel, heatBranch, proofsOn, shortDay, totalProofs } from '../data'
+import { BRANCHES, DAYS, MARKS, dayDate, dayLabel, shortDay } from '../data'
+import { branchAt, heatAt, heatTotal, live, proofsAt } from '../state'
+import { loadYou } from '../api'
 import { record } from '../record'
 
 const LEVEL = ['l0', 'l1', 'l2', 'l3', 'l4']
 
 /** the strip: one column a week, Mon at the top; month names over the week they start */
 function Strip() {
-  useTrack(record)
+  useTrack(record, live)
   /* pad the start so the first column begins on a Monday */
   const lead = (dayDate(0).getDay() + 6) % 7
   const cells = [...Array.from({ length: lead }, () => -1), ...Array.from({ length: DAYS }, (_, i) => i)]
@@ -34,8 +36,8 @@ function Strip() {
       <div className="yr-strip-grid" role="grid" aria-label="Proof by day, last 12 weeks">
         {cells.map((i, k) => {
           if (i < 0) return <span key={`pad${k}`} className="yr-cell pad" />
-          const n = HEAT[i] ?? 0
-          const off = record.branch !== 'All' && heatBranch(i) !== record.branch
+          const n = heatAt(i)
+          const off = record.branch !== 'All' && branchAt(i) !== record.branch
           const wd = dayDate(i).getDay()
           const rest = n === 0 && (wd === 0 || wd === 6)
           return (
@@ -56,12 +58,13 @@ function Strip() {
 
 /** the picked day, opened: what was proven, and how. A fixed slot so the strip never moves. */
 function Day() {
-  useTrack(record)
+  useTrack(record, live)
   const i = record.day
   if (i == null) return <aside className="yr-day"><p className="yr-faint">Pick a day to see what you proved on it.</p></aside>
-  const all = proofsOn(i)
+  const all = proofsAt(i)
   const list = record.branch === 'All' ? all : all.filter((p) => p.branch === record.branch)
   const wd = dayDate(i).getDay()
+  // GAP: marks are sample; no route returns earned marks by day (rewards lane / a marks route would)
   const marks = MARKS.filter((m) => m.lastDay === i)
   return (
     <aside className="yr-day" aria-live="polite">
@@ -84,7 +87,7 @@ function Day() {
 
 /** the marks: Plux icons with their counts; each opens the day it was last earned */
 function Marks() {
-  useTrack(record)
+  useTrack(record, live)
   return (
     <div className="yr-marks" role="list" aria-label="Marks you’ve earned">
       {MARKS.map((m) => (
@@ -107,11 +110,12 @@ function Marks() {
 }
 
 export default function Proof() {
-  useTrack(record)
+  useTrack(record, live)
+  useEffect(loadYou, [])
   return (
     <div className="yr-proof">
       <div className="yr-proof-top">
-        <p className="yr-lead"><b className="num">{totalProofs()}</b> proofs in 12 weeks</p>
+        <p className="yr-lead"><b className="num">{heatTotal()}</b> proofs in 12 weeks</p>
         <SegmentedControl className="ui-seg yr-branches" aria-label="Branch" value={record.branch} onValueChange={(v) => v && (record.branch = v as string)}>
           <SegmentedControlIndicator className="ui-seg-ind" />
           {['All', ...BRANCHES].map((b) => <SegmentedControlItem key={b} value={b} className="ui-seg-item">{b}</SegmentedControlItem>)}

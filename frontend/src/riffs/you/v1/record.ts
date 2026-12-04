@@ -9,6 +9,7 @@ import {
   BELIEFS, CLAIM, GRADE_POINT, IMPORT_READ, KEPT, REPLAN_LINE, ROWS, SHOP, WEEKS, listedModels,
   type Effort, type Grade, type ItemId, type Kept, type Lang, type ProofState, type Row, type Sure, type Tone,
 } from './data'
+import { buyLive, loadRecord, loadRewards, more, patchGrade, toRewards } from './api-more'
 
 export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'settings'
 
@@ -199,6 +200,17 @@ export function setGrade(rowId: string, g: Grade) {
   r.revs.unshift({ day: 'today', was: r.grade, by: 'You' })
   record.replan = { rowId, was: r.grade, line: REPLAN_LINE(r.code) }
   r.grade = g
+  void sendGrade(r, g)
+}
+/** live record: PATCH the grade, then the receipt says what the plan really did. A refusal puts the grade back. */
+async function sendGrade(r: Row, g: Grade) {
+  // only rows the backend knows (a revision) are sent; typed or sample rows stay local
+  if (!more.record.live || more.record.revision[r.id] == null) return
+  const was = record.replan?.rowId === r.id ? record.replan.was : null
+  const res = await patchGrade(r, g)
+  const row = record.rows.find((x) => x.id === r.id)
+  if (res) { if (record.replan?.rowId === r.id) record.replan.line = res.line; return }
+  if (row && row.grade === g) { row.grade = was; row.revs.shift(); record.replan = null }
 }
 export function undoGrade() {
   const p = record.replan
@@ -207,6 +219,8 @@ export function undoGrade() {
   r.grade = p.was
   r.revs.shift()
   record.replan = null
+  // live: undo is one more PATCH back to the old grade (an empty grade can't be sent: GAP, no delete-row route)
+  if (more.record.live && more.record.revision[r.id] != null && p.was) void patchGrade(r, p.was)
 }
 export function importStep(step: ImportFlow['step']) {
   record.importFlow.step = step
@@ -242,6 +256,8 @@ export function cgpa(): number | null {
 export function blockedReason(id: ItemId): string | null {
   const it = SHOP.find((x) => x.id === id)
   if (!it) return 'Not in the shop'
+  // live: the server's reason (rewards.cant_buy), in the screen's words
+  if (more.rewards.live && id in more.rewards.blocked) return more.rewards.blocked[id] ?? null
   if (id === 'pack' && record.packThisWeek) return 'One a week. Back on Monday.'
   if (id === 'freeze' && record.freezes >= 2) return 'You hold 2, the most.'
   if ((id === 'theme' || id === 'character') && record.bought.includes(id)) return 'Yours already'
@@ -256,7 +272,24 @@ export function buy(id: ItemId) {
   record.bought.push(id)
   if (id === 'pack') record.packThisWeek = true
   if (id === 'freeze') record.freezes += 1
+  if (more.rewards.live) void buyLive(id).then((d) => { if (d) applyRewards(d); else void reloadRewards() })
   return true
+}
+
+/* ── live loads (lane B): each applies only a live answer, so offline the sample stays ── */
+export function applyRewards(d: ReturnType<typeof toRewards>) {
+  Object.assign(record, { points: d.points, spent: d.spent, freezes: d.freezes, packThisWeek: d.packThisWeek, bought: d.bought })
+}
+export async function reloadRewards() {
+  const d = await loadRewards()
+  if (d) applyRewards(d)
+}
+export async function reloadRecord() {
+  const d = await loadRecord()
+  if (!d) return
+  record.rows = d.rows
+  const terms = [...new Set(d.rows.map((r) => r.term))]
+  if (!terms.includes(record.term) && terms.length) record.term = terms[terms.length - 1]!
 }
 
 /* ── habits and the lighter week ── */
