@@ -2,7 +2,8 @@ import { get, post, sid } from '@/api/client'
 
 export interface PluxReply {
   text: string
-  threadId?: string
+  /** The backend's id for this turn (the SSE `done` event's turn_id). Not a thread id. */
+  turnId?: string
   fallback?: boolean
 }
 
@@ -16,23 +17,23 @@ export async function pluxTurn(text: string, sessionId?: string): Promise<PluxRe
   if (!response.ok) throw new Error(`Plux turn failed: ${response.status}`)
   const raw = await response.text()
   let textOut = ''
-  let threadId: string | undefined
+  let turnId: string | undefined
   let fallback = false
   for (const line of raw.split(/\r?\n/)) {
     if (!line.startsWith('data:')) continue
     try {
-      const event = JSON.parse(line.slice(5).trim()) as { type?: string; delta?: string; fallback?: boolean; thread_id?: string }
+      const event = JSON.parse(line.slice(5).trim()) as { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null }
       if (event.type === 'text') textOut += event.delta ?? ''
       if (event.type === 'done') {
         fallback = Boolean(event.fallback)
-        threadId = event.thread_id
+        turnId = event.turn_id ?? undefined
       }
     } catch {
       // Ignore malformed stream records and let the scripted fallback answer.
     }
   }
   if (!textOut.trim()) throw new Error('Plux returned no text')
-  return { text: textOut.trim(), threadId, fallback }
+  return { text: textOut.trim(), turnId, fallback }
 }
 
 export interface ThreadSummary { id: string; title?: string | null; status?: string; turns?: number }

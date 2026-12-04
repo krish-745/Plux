@@ -106,9 +106,12 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
   const [step, setStep] = useState(0)
   const [started, setStarted] = useState<number | null>(null)
   const [ended, setEnded] = useState(false)
+  /* Once the backend has answered (onSend returned a reply), the call is a live chat: the script no longer paces or
+     ends it, and the student can keep typing for as many turns as they like. */
+  const [liveChat, setLiveChat] = useState(false)
   const timers = useRef<number[]>([])
-  const live = useRef({ mood, step })
-  live.current = { mood, step }
+  const live = useRef({ mood, step, liveChat })
+  live.current = { mood, step, liveChat }
   const stopAll = () => {
     timers.current.forEach((t) => (clearTimeout(t), clearInterval(t)))
     timers.current = []
@@ -170,20 +173,29 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
       return last?.who === 'you' && last.partial ? [...ts.slice(0, -1), mine] : [...ts, mine]
     })
     const n = live.current.step + 1
+    const wasLive = live.current.liveChat
     setStep(n)
-    if (n >= script.length) return setEnded(true)
+    // A scripted call ends when the script runs out; a live chat ends only on End.
+    if (!wasLive && n >= script.length) return setEnded(true)
     setMood('thinking')
     if (onSend) {
       try {
         const reply = await onSend(text.trim(), n - 1)
         if (reply) {
           setTurns((ts) => [...ts, { who: 'them', text: reply, at: stamp() }])
-          setStep(n + 1)
+          setLiveChat(true)
+          live.current.liveChat = true
           setMood('ready')
           return
         }
       } catch {
         // Keep the scripted call available when the backend is down.
+      }
+      if (wasLive || !script[n]) {
+        // Mid live chat the script has nothing left to say: say so and keep the input open.
+        setTurns((ts) => [...ts, { who: 'them', text: 'I couldn’t reach Plux just now. Try again in a moment.', at: stamp() }])
+        setMood('ready')
+        return
       }
     }
     timers.current.push(
@@ -197,7 +209,7 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
     setEnded(true)
   }
   const cut = mood === 'ready' && turns[turns.length - 1]?.cut
-  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && !!script[step]?.you, start, press, send, end }
+  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || !!script[step]?.you), start, press, send, end }
 }
 
 /* ---------- The room ---------- */

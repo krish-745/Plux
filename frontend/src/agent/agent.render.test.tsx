@@ -92,4 +92,28 @@ describe('the voice room', () => {
     await act(async () => void vi.advanceTimersByTime(4000))
     expect(screen.getByText('Done here.')).toBeTruthy()
   })
+
+  it('a live chat keeps Send open turn after turn, past the end of the script', async () => {
+    const asked: string[] = []
+    function LiveRoom() {
+      const call = useCall(SCRIPT, ['Okay.'], async (text) => (asked.push(text), `Live reply ${asked.length}.`))
+      return <VoiceRoom title="Just talk" call={call} onLeave={() => {}} end={<p>Done here.</p>} />
+    }
+    render(<LiveRoom />)
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'Type instead' })))
+    await act(async () => void vi.advanceTimersByTime(2000))
+    for (const n of [1, 2, 3]) {
+      const box = screen.getByLabelText('Your answer') as HTMLInputElement
+      expect(box.placeholder).toBe('Type your reply')
+      act(() => fireEvent.change(box, { target: { value: `Question ${n}` } }))
+      const sendButton = box.closest('form')!.querySelector('button[type="submit"]') as HTMLButtonElement
+      expect(sendButton.disabled).toBe(false)
+      await act(async () => void fireEvent.submit(box.closest('form')!))
+      await act(async () => void vi.advanceTimersByTime(100))
+      expect(screen.getAllByText(`Live reply ${n}.`).length).toBeGreaterThan(0)
+    }
+    expect(asked).toEqual(['Question 1', 'Question 2', 'Question 3'])
+    expect(screen.queryByText('Done here.')).toBeNull()
+    expect((screen.getByLabelText('Your answer') as HTMLInputElement).placeholder).toBe('Type your reply')
+  })
 })

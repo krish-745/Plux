@@ -33,8 +33,8 @@ export default function TalkScreen() {
     }
   }, [])
   const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], async (text) => {
+    // The thread comes from GET/POST /threads; the turn stream's done event carries only a turn_id.
     const reply = await pluxTurn(text, threadId)
-    if (reply.threadId) setThreadId(reply.threadId)
     return reply.text
   })
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
