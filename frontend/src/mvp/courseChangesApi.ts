@@ -28,8 +28,12 @@ export function errorLines(e: unknown): string[] {
   return ['Backend is off.']
 }
 
-/** Replans from the apply receipt (follow_up.replans, or the list itself), tolerant of shape. */
+/** Replans from the apply receipt. The backend sends follow_up.replans as { studentId: { status, version, error } }. */
 export function replansOf(f: unknown): Replan[] {
   const raw = Array.isArray(f) ? f : (f as { replans?: unknown } | null)?.replans
-  return Array.isArray(raw) ? (raw as Replan[]) : []
+  if (Array.isArray(raw)) return raw as Replan[]
+  if (raw && typeof raw === 'object') {
+    return Object.entries(raw as Record<string, Omit<Replan, 'student_id'>>).map(([student_id, r]) => ({ ...r, student_id }))
+  }
+  return []
 }

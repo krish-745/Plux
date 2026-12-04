@@ -16,11 +16,15 @@ import { resetLab } from './evalLab'
 import { BackendStatus, LiveFlags, LiveTag, RecentCalls, resetBackend } from './AdminLive'
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
+import AdminCourses from './AdminCourses'
+import AdminTurns from './AdminTurns'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
   { id: 'presets', t: 'Judge presets' },
   { id: 'catalogue', t: 'Catalogue and bank' },
+  { id: 'courses', t: 'Course changes' },
+  { id: 'turns', t: 'Agent turns' },
   { id: 'system', t: 'System' },
   { id: 'evals', t: 'Eval lab' }
 ] as const
@@ -154,6 +158,15 @@ export default function AdminScreen() {
         ))}
       </nav>
       {tab === 'presets' && <JudgePresets />}
+      {tab === 'courses' && <AdminCourses />}
+      {tab === 'turns' && (
+        <>
+          {liveStudentData && (
+            <GlassSelect label="Student" value={liveSid} onValueChange={(v) => { if (!v) return; setLiveSid(v); try { localStorage.setItem('funda.sid', v) } catch { /* private mode */ } }} options={liveStudentData.students.map((s) => ({ value: s.id, label: `${s.id} · ${s.label}` }))} />
+          )}
+          <AdminTurns sid={liveSid} />
+        </>
+      )}
       {tab === 'system' && (
         <>
           <BackendStatus />
