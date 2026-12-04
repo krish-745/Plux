@@ -1,0 +1,228 @@
+/**
+ * Plan riff v1, inside the real /mvp shell (as Today v2): the TopBar, the agent sidebar, the glass pills and the
+ * toaster. Only the page is new.
+ *
+ * The structure is the wires' Trail (the approved main view), not Today's column: a rail at the left that is the
+ * trail itself, small (Today, This week, Semester, Degree as stops down a line; Goals, Exams, Every card and History
+ * off the trail below it, in side sheets), and each distance as its own canvas: the trail down the page through the
+ * cards around you, across the page through seven days, through course lanes and weeks, then through every term to
+ * the cup. The finish is Today v2's: our design system's parts only, on /mvp's own ground.
+ *
+ * The scroll (the lead's ask, 4 Dec: "make sure I can scroll through fully THEN it goes to the next"): each distance
+ * is a page that scrolls as usual. A flick past its very end steps out to the next distance and a flick above its top
+ * steps back in (src/base/edgeStep.ts). The step is the wires' zoom, finished with our motion tokens: the place you
+ * leave falls back and blurs, the wider one settles in from closer. The rail's indicator (.lu-rail, Lustre) travels
+ * with it. No pull, no peek: nothing to work out.
+ */
+import '@/funda/register'
+import '@/funda/tokens.css'
+import '@fontsource-variable/gabarito'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/onest'
+import '@/base/transitions.css'
+import '@/base/base.css'
+import '@/base/ui.css'
+import '@/base/look-ascii.css'
+import '@/base/assets.css'
+import '@/base/glass/glass.tw.css'
+import '@/base/glass/glass.css'
+import '@/base/look'
+import '@/base/theme'
+import '@/mvp/mvp.css'
+import '@/mvp/holo/holo.css'
+import '@/mvp/holo/pack.css'
+import './plan.css'
+import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import Sky from '@/base/Sky'
+import Icon from '@/base/Icon'
+import TopBar from '@/base/TopBar'
+import { cx } from '@/base/cx'
+import { useTrack } from '@/base/store'
+import { GlassPills, Toaster } from '@/base/glass'
+import { useDials } from '@/base/dials'
+import { logo } from '@/base/logoStore'
+import { subscribe } from 'valtio/vanilla'
+import { useEdgeStep, type StepDir } from '@/base/edgeStep'
+import { Mvp } from '@/mvp/edition'
+import { mvpDials } from '@/mvp/mvpDials'
+import PackLayer from '@/mvp/holo/Pack'
+import OpenCardLayer from '@/mvp/holo/OpenCard'
+import Surface from '@/agent/Surface'
+import AgentLayer from '@/agent/AgentLayer'
+import { DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
+import { act, plan } from './state'
+import TodayDist from './Today'
+import WeekDist from './Week'
+import SemesterDist from './Semester'
+import DegreeDist from './Degree'
+import Sheets from './Sheets'
+
+/** the rail's row pitch: one distance per row */
+const ROW = 58
+/** leaving is faster than arriving (--m-exit 150, --m-enter 300; a zoom earns a little more) */
+const LEAVE = 190
+const OFF = [
+  { k: 'goals', word: 'Goals', icon: 'flag' },
+  { k: 'exams', word: 'Exams', icon: 'checked-doc' },
+  { k: 'cards', word: 'Every card', icon: 'card-pair' },
+  { k: 'history', word: 'History', icon: 'cycle' },
+] as const
+
+/** each off-trail item carries its one live fact, so the rail reads before you open anything */
+function offFact(k: (typeof OFF)[number]['k']) {
+  if (k === 'goals') return <span className="pl-offb-n amber">{FORECAST.ready}%</span>
+  if (k === 'exams') {
+    const next = EXAMS.find((e) => e.inDays != null)
+    return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
+  }
+  if (k === 'cards') return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
+  return plan.proposal === 'proposed' ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
+}
+
+function useUrl() {
+  const q = typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search)
+  const set = (k: string, v: string) => {
+    const u = new URL(location.href)
+    u.searchParams.set(k, v)
+    history.replaceState(null, '', u)
+  }
+  return { sc: q.get('sc') as Scenario | null, d: q.get('d') as Dist | null, set }
+}
+
+/** step to a distance: the page you leave falls back (out) or comes closer (in) and blurs, then the next one settles */
+let leaving = false
+function stepTo(body: HTMLElement | null, to: Dist, edge = false) {
+  const from = DISTS.findIndex((d) => d.id === plan.dist)
+  const k = DISTS.findIndex((d) => d.id === to)
+  if (k === from || leaving) return
+  const dir: StepDir = k > from ? 'next' : 'prev'
+  if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return act.go(to, dir, edge)
+  leaving = true
+  body.style.transformOrigin = `50% ${scrollY + innerHeight * 0.42 - (body.getBoundingClientRect().top + scrollY)}px`
+  const a = body.animate(
+    [{ opacity: 1, scale: '1', filter: 'blur(0px)' }, { opacity: 0, scale: dir === 'next' ? '0.9' : '1.07', filter: 'blur(6px)' }],
+    { duration: LEAVE, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
+  )
+  a.onfinish = () => { leaving = false; act.go(to, dir, edge) }
+}
+
+/**
+ * The rail: the four distances under the design system's rail indicator (.lu-rail: a paper slab whose leading edge
+ * goes first and the other follows), then what sits off the trail, on the header's own tiles.
+ */
+function Rail({ go }: { go: (to: Dist) => void }) {
+  useTrack(plan)
+  const i = DISTS.findIndex((d) => d.id === plan.dist)
+  const was = useRef(i)
+  const dir = i < was.current ? 'up' : 'down'
+  useEffect(() => { was.current = i }, [i])
+  return (
+    <nav className="pl-rail" aria-label="Plan">
+      <ul className="lu-rail pl-dists" style={{ '--at': i, '--n': DISTS.length, '--rail-row': `${ROW}px` } as CSSProperties} data-dir={dir}>
+        {DISTS.map((d, k) => (
+          <li key={d.id}>
+            <button type="button" className={cx('pl-dist', k === i && 'on', k < i && 'past')} aria-current={k === i ? 'page' : undefined} onClick={() => go(d.id)}>
+              <b>{d.word}</b><span>{d.when}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="pl-off" aria-label="Off the trail">
+        {OFF.map((o) => (
+          <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
+            <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
+          </button>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
+/** the quiet line at the very end of a distance: what's next, and that scrolling on gets there */
+function End({ to, go }: { to: (typeof DISTS)[number]; go: (to: Dist) => void }) {
+  return (
+    <button type="button" className="pl-end" onClick={() => go(to.id)}>
+      <span>Scroll on for <b>{to.word}</b></span>
+      <Icon name="chev" size={14} className="pl-end-chev" />
+    </button>
+  )
+}
+
+function Page() {
+  useTrack(plan)
+  const body = useRef<HTMLDivElement>(null)
+  const i = DISTS.findIndex((d) => d.id === plan.dist)
+  const next = DISTS[i + 1]
+  const prev = DISTS[i - 1]
+  const go = useCallback((to: Dist) => stepTo(body.current, to), [])
+
+  /* land: a step out starts at the top; a step back in lands at the end of the distance before */
+  useLayoutEffect(() => {
+    const land = () => scrollTo(0, plan.landEnd ? document.documentElement.scrollHeight : 0)
+    land()
+    if (!plan.landEnd) return
+    /* a canvas measures its width a frame later and the page grows; land again once it has */
+    let n = 0
+    let raf = requestAnimationFrame(function again() { land(); if (++n < 6) raf = requestAnimationFrame(again) })
+    return () => cancelAnimationFrame(raf)
+  }, [plan.dist])
+
+  useEdgeStep({ enabled: !plan.sheet, hasNext: !!next, hasPrev: !!prev, step: (d) => stepTo(body.current, (d === 'next' ? next : prev)!.id, true), key: plan.dist })
+
+  return (
+    <main className="pl-page" data-dist={plan.dist}>
+      <Rail go={go} />
+      <div className="pl-stage">
+        <div key={plan.dist} ref={body} className={cx('pl-body', plan.came === 'prev' ? 'in-prev' : 'in-next')}>
+          {plan.dist === 'today' && <TodayDist />}
+          {plan.dist === 'week' && <WeekDist />}
+          {plan.dist === 'semester' && <SemesterDist />}
+          {plan.dist === 'degree' && <DegreeDist />}
+          {next ? <End to={next} go={go} /> : <div className="pl-foot" />}
+        </div>
+      </div>
+      <Sheets />
+    </main>
+  )
+}
+
+export default function Plan() {
+  useTrack(plan, mvpDials)
+  const url = useUrl()
+  const first = useRef(true)
+  if (first.current) {
+    first.current = false
+    if (url.sc) act.scenario(url.sc)
+    if (url.d && DISTS.some((d) => d.id === url.d)) plan.dist = url.d
+  }
+  useDials(true)
+  useEffect(() => {
+    const d = document.documentElement.dataset
+    d.edition = 'mvp'
+    d.screen = 'map'
+  }, [])
+  /* The braced wordmark, as on Today: Plux itself sits at the top right, not beside the name. The dials reset the logo
+   * to 'auto' whenever they apply, so hold it here. */
+  useEffect(() => {
+    const brace = () => { if (logo.override === 'auto') logo.override = 'braced' }
+    brace()
+    return subscribe(logo, brace)
+  }, [])
+  useEffect(() => url.set('d', plan.dist), [plan.dist])
+  return (
+    <Mvp.Provider value>
+      <div className="app-stage" aria-hidden="true"><Sky /></div>
+      <Surface top={<TopBar screen="map" />} look={mvpDials.surfaceLook}>
+        <Page />
+      </Surface>
+      <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
+      <PackLayer />
+      <OpenCardLayer />
+      <GlassPills />
+      <Toaster />
+      <div className="pl-dev" aria-label="Riff controls">
+        {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
+      </div>
+    </Mvp.Provider>
+  )
+}
