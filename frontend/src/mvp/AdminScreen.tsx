@@ -14,6 +14,7 @@ import { add, dayLabel, history, log, resetAll } from './log'
 import { AdminClock, EvalLab, JudgePresets, ProofRule, QuestionBank } from './AdminParts'
 import { resetLab } from './evalLab'
 import { BackendStatus, LiveFlags, LiveTag, RecentCalls, resetBackend } from './AdminLive'
+import { liveStudents, type AdminStudents } from './adminApi'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
@@ -87,10 +88,15 @@ const SEMS = [4, 5, 6, 7, 8].map((s) => ({ value: String(s), label: `Sem ${s}` }
 export default function AdminScreen() {
   useTrack(journey, log)
   const [rows, setRows] = useState(CATALOGUE)
+  const [liveStudentData, setLiveStudentData] = useState<AdminStudents | null>(null)
   const [edit, setEdit] = useState<Row | null>(null)
   const [saved, setSaved] = useState('')
   const [sure, setSure] = useState(false)
   const tab = useTab()
+
+  useEffect(() => {
+    void liveStudents({ students: STUDENTS.map((s) => ({ id: s.id, label: s.name, tag: 'Simulated' })) }).then((result) => setLiveStudentData(result.data))
+  }, [])
 
   function save() {
     if (!edit) return
@@ -159,17 +165,17 @@ export default function AdminScreen() {
             </tr>
           </thead>
           <tbody>
-            {STUDENTS.map((s) => (
+            {(liveStudentData?.students ?? STUDENTS.map((s) => ({ id: s.id, label: s.name }))).map((s) => (
               <tr key={s.id} className={cx({ on: journey.personaId === s.id })}>
-                <td>{s.name}</td>
-                <td>{NAMES[s.id]}</td>
+                <td>{s.label}</td>
+                <td>{NAMES[s.id as PersonaId] ?? s.label}</td>
                 <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
                 <td>{log.changes.filter((c) => c.persona === s.id).length}</td>
                 <td>
                   {journey.personaId === s.id ? (
                     <span className="mv-tag">Selected</span>
                   ) : (
-                    <button className="pill small" onClick={() => (journey.personaId = s.id)}>
+                    <button className="pill small" onClick={() => (journey.personaId = s.id as PersonaId)}>
                       Select
                     </button>
                   )}
