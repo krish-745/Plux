@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS p1_tool_calls (
   at         timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS p1_tool_calls_student ON p1_tool_calls (student_id, id);
+ALTER TABLE p1_tool_calls ADD COLUMN IF NOT EXISTS result jsonb;  -- T254: what the tool returned (already capped by _cut)
 """
 TABLES = ("p1_tool_calls",)
 
@@ -184,10 +185,10 @@ def run(ctx: Ctx, name: str, args: dict) -> dict:
     ms = int((time.monotonic() - t0) * 1000)
     try:
         with db.cursor() as cur:
-            cur.execute("INSERT INTO p1_tool_calls (turn_id, thread_id, student_id, name, args, ok, error, ms) "
-                        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+            cur.execute("INSERT INTO p1_tool_calls (turn_id, thread_id, student_id, name, args, ok, error, ms, result) "
+                        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                         (ctx.turn_key, (ctx.thread or {}).get("id"), ctx.sid, name, Jsonb(args or {}),
-                         "error" not in out, out.get("error") if isinstance(out, dict) else None, ms))
+                         "error" not in out, out.get("error") if isinstance(out, dict) else None, ms, Jsonb(out, dumps=lambda v: json.dumps(v, default=str))))
     except Exception:  # noqa: BLE001 - the log never breaks a turn
         pass
     ctx.results.setdefault(name, []).append(out)

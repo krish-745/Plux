@@ -35,3 +35,44 @@ receipts. `--mvp` selects the committed reference stock registry.
 
 `test_readiness.py` rebuilds the pinned release twice, checks bytes and
 feature coverage, and plants a removed note and missing input tables.
+
+## External material (PS §6 and T210)
+
+```bash
+LLM_FAKE=1 python -m evals.readiness --release <bank-ref> --base <graph-ref> \
+    --first-zip /path/to/data.zip --first-zip-hashes /path/to/zip_sha.csv \
+    --external-v2-zip "/path/to/More Data V2(External).zip" \
+    --internal-zip "/path/to/More Data(Internal).zip" \
+    --out readiness.json --md readiness.md --external-out external-coverage.json
+```
+
+Use the standalone `external-coverage.json` as the completeness receipt in
+the PS §6 submission data list. It includes archive inventory digests, graph
+and bank commits, licence splits and the archive-to-served counts. Each archive
+row counts physical payload paths, including copies at different paths. The
+original ZIP is scoped to its external folder, with a PDF-only funnel also
+available in the receipt. The two newer ZIPs use their manifests to select
+payload paths and the internal ZIP is reported separately. An all-graph row
+counts a path once even if several graphs hold it. Graph rows use the same
+full archive denominator.
+
+Archive members join by SHA-256. When the graph source declares an archive
+and member path, those must also agree. The optional T211 digest export uses
+`archive,archive_path,sha256` and takes precedence over the manifest digest.
+Conflicts with the manifest are counted in `manifest_hash_disagreements` and
+the archive licence split. A source needs its own recorded `licence_id`. The
+gate writes the receipts before exiting 1 if any held graph source lacks one,
+including held sources that have no archive match.
+
+For after measurements, supply `--indexed-passages` from the loaded T212 text
+index and `--served-passages` from product response captures, both directories
+of passage JSONL. An external chunk must have text and match the source's
+graph and ID. Staged chunks and title/summary records are insufficient
+evidence of retrieval or delivery. When either export is omitted, the
+corresponding count is zero observed and its input flag records the omission.
+
+Teaching-source shares use eligible release question IDs grouped by graph and
+bank item source. `--teaching-ref` selects the T216
+`kg/<graph>/teaching_sources.jsonl` exports and defaults to the graph ref.
+Missing exports yield unknown shares. Provenance counts can overlap, and
+origin candidates do not count as teaching links.
