@@ -26,6 +26,8 @@ import { isSaved, notebook, saveMistake } from './notebook'
 import { StudioRoom, StudioShelf } from './StudioRooms'
 import './places.css'
 import { Deal } from '@/base/motion/Deal'
+import { liveOr } from '@/api/client'
+import { fetchMock, submitMock, toMockQuestions } from './arenaApi'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -160,12 +162,25 @@ function useCountdown(total: number, on: boolean) {
 function MockRoom({ paper }: { paper?: string }) {
   useTrack(notebook)
   const set = mockSet(paper)
-  const MOCK = set.qs
+  const [MOCK, setMock] = useState(set.qs)
+  const [liveMock, setLiveMock] = useState(false)
   const [phase, setPhase] = useState<'ready' | 'live' | 'results'>('ready')
   const [at, setAt] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const [flagged, setFlagged] = useState<string[]>([])
   const [added, setAdded] = useState(false)
+  useEffect(() => {
+    let alive = true
+    liveOr(fetchMock, null, 'arena mock').then(({ data, live }) => {
+      if (!alive || !data) return
+      const questions = toMockQuestions(data, set.qs)
+      setMock(questions)
+      setLiveMock(live && questions !== set.qs)
+    })
+    return () => {
+      alive = false
+    }
+  }, [set.qs])
   const left = useCountdown(set.mins * 60, phase === 'live')
   useEffect(() => {
     if (phase === 'live' && left === 0) submit()
@@ -174,8 +189,18 @@ function MockRoom({ paper }: { paper?: string }) {
   const q = MOCK[at]!
   const done = Object.keys(answers).filter((k) => answers[k] != null).length
 
-  function submit() {
+  async function submit() {
     const m = mark(MOCK, answers)
+    if (liveMock) {
+      try {
+        await submitMock(
+          MOCK.map((q) => ({ item_id: q.id, response: answers[q.id] == null ? null : answers[q.id]! })),
+          set.mins * 60 - left
+        )
+      } catch {
+        // Keep the local result when a live submission is unavailable.
+      }
+    }
     addResult({ room: 'oa', title: set.result, state: 'done', agreed: `${m.right} of ${m.of} right`, level: Math.max(1, Math.round((m.right / m.of) * 4)) })
     setPhase('results')
     window.scrollTo(0, 0)
