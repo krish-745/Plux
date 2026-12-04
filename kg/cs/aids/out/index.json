@@ -28564,6 +28564,8 @@
       "ts_imputation",
       "ts_outliers_anomalies",
       "var_models",
+      "ar_ma_models",
+      "ts_components_stationarity",
       "adjacency_matrix",
       "area_volume_applications",
       "bagging",
