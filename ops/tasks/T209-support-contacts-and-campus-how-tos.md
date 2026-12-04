@@ -7,7 +7,7 @@ stream: 4
 approver: product-lead
 links: [T202, PLX-06, PLX-11, T208]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T209: Seed support contacts and campus how-tos
 
@@ -28,3 +28,10 @@ updated: 2026-12-03
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+## Implementation and remaining checks (4 Dec)
+
+- `support_data/national.json` contains nine rows, including 1091; the user and tech-pm confirmed the national numbers on 4 Dec and the user reiterated they are correct. The 22 generic how-to cards ship. T209 does not wait on T202; its lighter-week offer is a separate follow-up.
+- The ignored `.t209-local/campus.json` has 16 local rows, all nine categories covered: health centre 1, ambulance 2, security 5 (from the SWB and ACC PDFs); wellness counsellors 2, women's grievance cell 1, student affairs 1, placement office 2, library 1, academics office 1 (mailboxes supplied by the user, 4 Dec). Phone numbers: confirmed by the user; source matching by the agent. Mailboxes: user-supplied, not independently checked. Human sign-off on the local rows remains open.
+- The support and how-to changes are in `.t209-local/integration/final-v2/`: code based on `5539aa8f`, ops based on `origin/main@77c88a79`. Both patches pass `git apply --check` and were applied in isolated worktrees. `prototype/web/**` is excluded; porting the guide UI needs the frontend owner.
+- Focused T209 tests: 68 passed, 1 warning, 2 subtests passed. The Plux suite had 297 passed and 5 failed; the same five failed on pristine base. API tests: triage pending, see `reports/T3` (the T3 report is absent; T2's API run was interrupted at 5% with three unnamed failures).
+- Model-output phone checks are heuristic and do not guarantee product-wide coverage. Professor buffers streamed model text and thinking until checking completes, adding latency. No commit or push was made. Human sign-off on campus rows, frontend port, API triage, and separation of unrelated Quant work remain open.
