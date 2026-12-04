@@ -33,38 +33,49 @@ TRIES = {"update_profile": PROFILE, "propose_change": SWITCH, "forget": {"id": 1
 
 
 def test_search_notes_uses_the_student_profile_and_one_turn_vector(monkeypatch):
-    from prototype.api import engine, retrieval_port, retrieve
+    """T120-ALIGN: Plux searches on the one grounding path (retrieval_port.passages -> kb.ground.ground()) with the
+    student's own graphs. The student's words share the turn's one embedding; a reworded query is word match (False),
+    as the Professor's search tool does; a timed-out turn embedding means word match (False), not a second wait; off the record nothing is
+    embedded and the port is told so (no retrieval event, no rerank)."""
+    from prototype.api import engine, retrieval_port, vectors
 
     profile = object()
-    vector = ("test-model", "[1.0]")
-    embeds = []
-    lookups = []
+    vector = [0.5, 0.25]
+    embeds, lookups = [], []
+    note = {"id": "n_example", "text": "A term from the note.", "sources": [{"label": "Example note"}]}
 
-    def embed(text):
-        embeds.append(text)
-        return vector
+    def embed(sid, text):
+        embeds.append((sid, text))
+        return vector, "hybrid"
 
-    def passages(student, text, k, qvec, off_record):
+    def passages(student, text, k, *, qvec=None, off_record=False):
         lookups.append((student, text, k, qvec, off_record))
-        return [{"id": "n_example", "text": "A term from the note.", "sources": [{"label": "Example note"}]}]
+        return [note]
 
     monkeypatch.setattr(engine, "world", lambda: SimpleNamespace(profile=lambda sid: profile))
-    monkeypatch.setattr(retrieve._kb, "question_vector", embed)
+    monkeypatch.setattr(vectors, "message_vector", embed)
     monkeypatch.setattr(retrieval_port, "passages", passages)
-    ctx = tools.Ctx("test-student", "main", False, {}, [], text="Explain a heap")
-    for query in (ctx.text, ctx.text, "heap invariant"):
+    ctx = tools.Ctx("test-student", "side", False, {}, [], text="/btw Explain a heap")
+    for query in ("Explain a heap", "Explain a heap", "heap invariant"):
         result = tools.run("search_notes", {"query": query, "card": None}, ctx)
-        assert result == {"notes": [{"id": "n_example", "title": "Example note",
-                                     "text": "A term from the note."}], "untrusted": True}
+        assert result == {"notes": [note], "untrusted": True}
 
-    assert embeds == [ctx.text]
-    assert lookups == [(profile, ctx.text, 3, vector, False)] * 2 + [(profile, "heap invariant", 3, False, False)]
-    assert ctx.cites == ["n_example"] * 3
+    k = tools.NOTES_K
+    assert embeds == [("test-student", "Explain a heap")]
+    assert lookups == [(profile, "Explain a heap", k, vector, False)] * 2 + [(profile, "heap invariant", k, False, False)]
+    assert ctx.passages == {"n_example": note}  # what agent._cites reads for the done event's cites and sources
 
-    private = tools.Ctx("test-student", "offrecord", False, {}, [], text=ctx.text)
+    monkeypatch.setattr(vectors, "message_vector", lambda sid, text: (embeds.append((sid, text)), (None, "fts_timeout"))[1])
+    slow = tools.Ctx("test-student", "main", False, {}, [], text="Explain a heap")
+    tools.run("search_notes", {"query": slow.text, "card": None}, slow)
+    tools.run("search_notes", {"query": slow.text, "card": None}, slow)
+    assert lookups[-2:] == [(profile, slow.text, k, False, False)] * 2
+    assert len(embeds) == 2  # one try per turn
+
+    private = tools.Ctx("test-student", "offrecord", False, {}, [], text="Explain a heap")
     tools.run("search_notes", {"query": private.text, "card": None}, private)
-    assert lookups[-1] == (profile, private.text, 3, False, True)
-    assert embeds == [ctx.text]
+    assert lookups[-1] == (profile, private.text, k, False, True)
+    assert len(embeds) == 2
 
 
 class Script:
@@ -642,3 +653,22 @@ def test_compose_and_env_example_ship_the_agent_on_and_lanes_off():
     assert "PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}" in compose
     assert "PLUX_LANES_L: ${PLUX_LANES_L:-0}" in compose
     assert "# PLUX_AGENT_TOOLS=1" in env and "# PLUX_LANES_L=0" in env
+
+
+def test_a_side_answer_stands_only_on_notes_searched_this_turn(on, monkeypatch):
+    """T120-ALIGN: one side-lane citation check: the shown answer must cite [id] a note searched this turn
+    (agent._cites over Ctx.passages), else NO_NOTES."""
+    from prototype.api import retrieval_port
+
+    note = {"id": "n_heap", "text": "The root is the smallest element.", "sources": [{"label": "Notes p. 7"}]}
+    monkeypatch.setattr(retrieval_port, "passages", lambda *a, **kw: [note])
+    monkeypatch.setattr(tools, "_profile", lambda sid: {})
+    monkeypatch.setattr(tools.Ctx, "note_vector", lambda self, q: False)
+    cited = turn("/btw what is a heap", model=Script(
+        {"tool": "search_notes", "args": {"query": "what is a heap", "card": None}},
+        {"text": "The root is the smallest element [n_heap]."}))
+    assert cited.lane == "side" and not any(b["validator"] == "citation" for b in cited.blocked)
+    assert cited.cites == ["n_heap"] and cited.sources == note["sources"]
+
+    bare = turn("/btw what is a heap", model=Script({"text": "A heap is a tree."}))
+    assert any(b["validator"] == "citation" for b in bare.blocked)

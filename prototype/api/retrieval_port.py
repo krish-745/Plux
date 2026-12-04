@@ -307,7 +307,7 @@ def passages(student: Any, text: str, k: int = 5, budget_tokens: int | None = No
     graphs = retrieve.graphs_for(student)
     if os.environ.get("RETRIEVAL", "kb").strip().lower() != "rag":
         try:
-            qv = None if qvec is None else kb_qv(qvec) or False
+            qv = False if qvec is False else kb_qv(qvec)  # another model's vector: ground() embeds itself
             return _kb_passages(graphs, text, k, budget_tokens, prefer, False if off_record else qv,
                                 off_record=off_record)
         except Exception as e:  # noqa: BLE001  a kb error must not break a turn: the old word-match path answers
