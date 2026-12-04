@@ -46,7 +46,13 @@ SESSIONS_MAX = 128
 HISTORY_TURNS = 8  # earlier messages passed to the agent (4 exchanges)
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])")
 NO_SOURCES = {"no_node", "low_rank"}  # ground() found nothing it trusts: show no citations rather than near misses
-NO_NOTES_DISCLAIMER = "There's nothing on this in your course notes, so this explanation comes from general knowledge, not from your notes or any source."
+NO_NOTES_DISCLAIMER = "(This one isn't in your course notes, so it's from general knowledge.)"
+# Board turns teach first; a plan or notes caveat is one short line at the end, never a gate before the lesson.
+TEACH_FIRST = ("If the student asks to learn, be taught or have something explained, teach it straight away. Open "
+               "with a one-line plain definition; then how it works step by step, and one small concrete example with "
+               "real values. Code, if any, only after the explanation. Be specific, not vague. Never ask permission or "
+               "offer a choice before teaching. If the topic is not in the student's plan, or a tool says it was not "
+               "found, still teach it and mention that in one short sentence at the very end.")
 RELATION = re.compile(r"\b(?:link(?:ed|s)?|relat(?:e|ed|es|ion|ionship)|connect(?:ed|s|ion)?|compare[sd]?|"
                       r"difference between|similar(?:ity)?|versus|vs)\b", re.I)
 LINK_HOPS = 3
@@ -755,9 +761,10 @@ def turn(body: TurnBody) -> dict:
     except Exception as e:  # noqa: BLE001
         grounded = {"text": gtext, "skills": [], "near": [], "rows": [], "error": type(e).__name__, "ms": 0}
     no_notes = not grounded.get("rows")
+    page["ask"] = TEACH_FIRST
     if no_notes:
-        page["ask"] = (f"There are no course-note passages for this question. Explain {body.text[:240]} briefly "
-                       "from general knowledge. End with this exact sentence: " + NO_NOTES_DISCLAIMER)
+        page["ask"] = (f"There are no course-note passages for this question. Teach {body.text[:240]} from general "
+                       "knowledge. " + TEACH_FIRST + " End with this exact sentence: " + NO_NOTES_DISCLAIMER)
     if is_relation:
         # Code decides topic B and checks the link before the agent answers, so the chat and the Board agree.
         b = _second_topic(body.text, grounded, board["skill"], set(board.get("words") or []))
@@ -784,8 +791,11 @@ def turn(body: TurnBody) -> dict:
     try:
         ctx = {"page": page, "btw": False, "end": False, "off_record": False, "history": history}
         with call_meta(off_record=False):
+            # A lesson turn on this demo page keeps its worked example: the claim check would cut every sentence whose
+            # example values (insert 50, 30, 70...) aren't in a tool result. The leak check stays on. A relation turn
+            # keeps the full claim check, because there the graph link is the fact being claimed.
             out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane="main"),
-                           demo_off_notes=no_notes)
+                           demo_off_notes=no_notes or not is_relation)
         reply = " ".join(out.sentences)
     except Exception:  # noqa: BLE001  the page never sees an error, as on /api/plux/turn
         log.warning("demo agent turn failed", exc_info=True)

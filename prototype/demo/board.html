@@ -1053,10 +1053,11 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
     const gen = V.gen;
     while (V.queue.length && gen === V.gen) {
       const item = V.queue.shift();
-      if (V.queue.length && !V.queue[0].p) V.queue[0].p = fetchWav(V.queue[0].text);   // fetch the next line while this one plays
+      for (const q of V.queue.slice(0, 3)) if (!q.p) q.p = fetchWav(q.text).catch(() => null);   // keep the next 3 lines ready so there is no gap
       try {
         const blob = await (item.p || fetchWav(item.text));
         if (gen !== V.gen) break;
+        if (!blob) continue;
         const url = URL.createObjectURL(blob), a = new Audio(url); V.audio = a;
         chip.textContent = "speaking…";
         await new Promise((res) => { a.onended = res; a.onerror = res;
@@ -1070,7 +1071,13 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
   function speak(text) {
     if (!V.up || !V.on) return;
     const t = clean(text); if (!t) return;
-    V.queue.push({ text: t, p: null }); pump();
+    // short pieces start sounding fast and the next ones are made while one plays: split at sentence ends, join tiny bits
+    const parts = []; let cur = "";
+    for (const s of t.match(/[^.!?;:]+[.!?;:]*\s*/g) || [t]) { cur += s; if (cur.length >= 60) { parts.push(cur.trim()); cur = ""; } }
+    if (cur.trim()) { if (parts.length && cur.trim().length < 25) parts[parts.length - 1] += " " + cur.trim(); else parts.push(cur.trim()); }
+    for (const x of parts) V.queue.push({ text: x, p: null });
+    if (!V.playing && V.queue[0] && !V.queue[0].p) V.queue[0].p = fetchWav(V.queue[0].text).catch(() => null);
+    pump();
   }
 
   // speak the chat reply and each Board line, in order; a new turn or a new conversation stops everything
