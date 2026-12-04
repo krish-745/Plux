@@ -40,6 +40,7 @@ EPOCH = datetime(2026, 7, 1, tzinfo=UTC)
 SCALE = 1.0  # the per-student FSRS scale is the tuner's job (Phase 3); 1.0 until then
 LOGIT_CAP = 6.0
 FLOOR = 0.30  # experiments/prototype_1_3/kt_variants.py Config.floor (V7): the mean an idle topic fades toward
+LADDER_DAYS = (1, 3, 7, 14, 30, 60, 120)
 
 
 def log_id(e: EvidenceEvent) -> str:
@@ -70,6 +71,7 @@ def to_dict(s: SkillState) -> dict:
 
 def from_dict(d: dict) -> SkillState:
     d = dict(d)
+    d.pop("ladder_rung", None)  # adapter metadata, not part of prototype 2's state
     for k in ("due_at", "updated_at"):
         d[k] = datetime.fromisoformat(d[k]) if d.get(k) else None
     m = d.get("memory")
@@ -145,7 +147,12 @@ class Bridge:
         new, rows = s, []
         known = self._known(qid)  # the calibration job can only learn questions the graph holds
         for o in evidence.from_answer(answer, self._item(qid), {skill: 1.0}, self.cfg):  # this topic only
-            new, row = self.core.step(new, card09(o, new, answer.hints), at, True, self.fsrs)
+            before = new
+            obs = card09(o, new, answer.hints)
+            new, row = self.core.step(new, obs, at, True, self.fsrs)
+            rung = int((prev.p2 or {}).get("ladder_rung", 0))
+            new, rung = ladder_step(before, new, at, bool(obs.passed), rung, counted=obs.w > 0)
+            row["due_after"] = new.due_at
             row.update(event_id=log_id(e), student_id=e.student_id, at=at, kind=answer.kind, event=answer.to_json(),
                        fsrs_scale=SCALE, item_version=self.item_version, context=answer.context,
                        config_version=self.config_version, fsrs_version=self.fsrs_version)
@@ -158,7 +165,9 @@ class Bridge:
             back = True  # a due review that didn't hold
         else:
             back = prev.back_from_review
-        return self._fill(p1_new.model_copy(update={"p2": to_dict(new), "back_from_review": back}), at)
+        payload = to_dict(new)
+        payload["ladder_rung"] = rung
+        return self._fill(p1_new.model_copy(update={"p2": payload, "back_from_review": back}), at)
 
     def log(self, e: EvidenceEvent) -> int:
         """Write the live answer just applied to p2_answer_log, the log the nightly jobs learn from (Phase 3).
@@ -207,15 +216,36 @@ class Bridge:
 def card09(o, s: SkillState, hints: int):
     """CARD-09 on top of prototype 2's evidence (decided 2026-12-02): proof needs strong, unhinted passes on
     different questions. A hinted answer still moves ability (prototype 2's 0.7 per hint) but never counts as a pass
-    toward proof. Optional, off by default: a question this topic has already passed adds nothing more."""
-    # "repeats" is off by default (decided 2026-12-02): with today's bank (most topics have under 3 quick questions)
-    # it cut proven topics from 44 to 3 on the 63-student run. P2_CARD09=hints,repeats turns it on to measure again.
-    parts = os.environ.get("P2_CARD09", "hints")
+    toward proof. Soft repeats are the default; strict zero-weight repeats remain available via the switch."""
+    parts = {p.strip() for p in os.environ.get("P2_CARD09", "hints,soft_repeats").split(",")}
     if "repeats" in parts and o.question_id and o.question_id in s.passed_items:
         return replace(o, w=0.0, passed=False, memory_event=False, note="repeat of a passed question")
+    if "soft_repeats" in parts and o.question_id and o.question_id in s.passed_items:
+        # Keep `passed`: a right repeat is still right (memory grade, due review). It can't add a new distinct
+        # question toward proof, because passed_items holds distinct ids; it only moves ability at a fifth.
+        return replace(o, w=o.w * 0.2,
+                       note=(o.note + "; " if o.note else "") + "repeat of a passed question (soft)")
     if "hints" in parts and hints > 0 and o.passed:
         return replace(o, passed=False, note=(o.note + "; " if o.note else "") + "hinted: not a proof pass")
     return o
+
+
+def ladder_step(before: SkillState, after: SkillState, at: datetime, passed: bool, rung: int = 0,
+                counted: bool = True) -> tuple[SkillState, int]:
+    """Apply D017's fixed review ladder while FSRS remains shadow memory."""
+    rung = min(max(int(rung), 0), len(LADDER_DAYS) - 1)
+    if not counted:
+        return replace(after, due_at=before.due_at), rung
+    was_due = mastery_status_at(before, at) == DUE
+    if before.status == PROVEN and was_due:
+        rung = min(rung + 1, len(LADDER_DAYS) - 1) if passed else max(rung - 2, 0)
+    if after.status != PROVEN:
+        return replace(after, due_at=None), rung
+    if before.status != PROVEN:
+        rung = 0
+    if before.status != PROVEN or was_due:
+        return replace(after, due_at=at + timedelta(days=LADDER_DAYS[rung])), rung
+    return replace(after, due_at=before.due_at), rung
 
 
 def faded(mastery: float, recall: float) -> float:

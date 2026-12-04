@@ -5,6 +5,7 @@ from __future__ import annotations
 from experiments.prototype_2.evidence import Observation
 from experiments.prototype_2.mastery import SkillState
 from prototype.api.mastery_p2 import card09
+import pytest
 
 
 def _obs(q: str = "q1", passed: bool = True) -> Observation:
@@ -26,9 +27,10 @@ def test_an_unhinted_new_pass_is_unchanged():
     assert card09(o, _state(), hints=0) == o
 
 
-def test_a_repeat_counts_by_default_and_adds_nothing_when_the_switch_is_on(monkeypatch):
+def test_a_repeat_moves_ability_softly_by_default_but_never_proves(monkeypatch):
     o = _obs("q1")
-    assert card09(o, _state(["q1"]), hints=0) == o  # the bank is too small for this half yet (D019)
+    soft = card09(o, _state(["q1"]), hints=0)
+    assert soft.w == pytest.approx(0.14) and soft.passed and soft.memory_event  # distinct ids in passed_items keep it from adding proof
     monkeypatch.setenv("P2_CARD09", "hints,repeats")
     o = card09(_obs("q1"), _state(["q1"]), hints=0)
     assert o.w == 0.0 and not o.passed and not o.memory_event
