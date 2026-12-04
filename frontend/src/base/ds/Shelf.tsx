@@ -103,15 +103,34 @@ function Book({ b, h, face, isOpen, onEnter, onOpen, onBlur }: { b: ShelfBook; h
           <span className="ds-spine-code">{b.code}</span>
         </span>
         <span className="ds-book-page">
-          {[0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)}
+          <Writing b={b} />
         </span>
         <span className="ds-book-cover">
-          <Cover b={b} />
+          <span className="ds-cover-front">
+            <Cover b={b} />
+          </span>
+          <span className="ds-cover-inside">
+            <span className="ds-inside-title">{b.title}</span>
+            {[...new Set(b.peek.lines.map((l) => l.skill))].map((k) => <span key={k} className="ds-inside-skill">{k}</span>)}
+            <i /><i /><i />
+          </span>
         </span>
       </span>
       {!!b.fresh && <GlassBadge className="ds-book-new">{`${b.fresh} new`}</GlassBadge>}
     </button>
   )
+}
+
+/** The first page, seen when the book is open: its own lines in small type, here and there, with a rule or two between. */
+function Writing({ b }: { b: ShelfBook }): ReactNode {
+  if (!b.peek.lines.length) return [0, 1, 2, 3, 4, 5].map((i) => <i key={i} />)
+  return b.peek.lines.slice(0, 3).map((l, i) => (
+    <span key={i} className="ds-page-line">
+      <b>{l.skill}</b>
+      <span>{l.text}</span>
+      {i === 0 && <i />}
+    </span>
+  ))
 }
 
 function Cover({ b }: { b: ShelfBook }): ReactNode {

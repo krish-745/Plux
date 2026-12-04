@@ -1,10 +1,15 @@
 /* The shelf (Shelf.tsx). Matte card stock, the system's rim and raised shadows; one accent (amber) for "coming back".
- * Turning out is the moment the student watches, so it takes 560 ms on --ease-settle; turning back is shorter (420 ms).
- * Everything that moves is transform. */
+ * Books stand a few degrees turned, so each shows its side board as well as its spine: they have volume. Turning out is
+ * the moment the student watches, so it takes 560 ms on --ease-settle; turning back is shorter (420 ms). Opening swings
+ * the cover past square so its inside and the first page, both written on, face you. Everything that moves is transform. */
 .ds-shelf {
   --spine: 44px;
   --cover: 176px;
-  --gap: 8px;
+  --gap: 14px;
+  /* The resting turn: enough to show the side board, not so much that the titles stop reading. */
+  --lean: -13deg;
+  /* How far the open cover reaches left of its hinge; the open book steps right by this so it never covers its neighbour. */
+  --ajar: calc(var(--cover) * 0.66);
   --turn-in: 560ms;
   --turn-out: 420ms;
   position: relative;
@@ -17,11 +22,14 @@
   display: flex;
   align-items: flex-end;
   gap: var(--gap);
-  /* Room at the end for a cover to turn out into, so the shelf never changes width. */
+  /* Room at the end for a cover to turn out into, so the shelf never changes width while you browse. */
   padding: 40px calc(var(--cover) - var(--spine)) 0 10px;
   perspective: 1100px;
-  perspective-origin: 50% 35%;
+  perspective-origin: 50% 30%;
+  transition: padding var(--turn-in) var(--ease-settle);
 }
+/* A book is open: one more cover's reach at the end, for the swung-open cover. */
+.ds-shelf:has(.ds-book[data-open]) .ds-shelf-row { padding-right: calc(var(--cover) - var(--spine) + var(--ajar)); }
 .ds-shelf-board {
   justify-self: stretch;
   height: 12px;
@@ -46,9 +54,10 @@
   transition: transform var(--turn-out) var(--ease-settle);
 }
 .ds-book:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 4px; border-radius: 6px; }
-/* The books after the turned one step aside by the cover's extra width. */
-/* They move a beat quicker than the turn, so the swinging cover never rides over them. */
-.ds-book[data-face] ~ .ds-book { transform: translateX(calc(var(--cover) - var(--spine))); transition-duration: calc(var(--turn-in) * 0.75); }
+/* The books after the turned one step aside by the cover's extra width.
+ * They move a beat quicker than the turn, so the swinging cover never rides over them. */
+.ds-book[data-face] ~ .ds-book { transform: translateX(calc(var(--cover) - var(--spine) - var(--gap))); transition-duration: calc(var(--turn-in) * 0.75); }
+.ds-book[data-open][data-face] ~ .ds-book { transform: translateX(calc(var(--cover) - var(--spine) - var(--gap) + var(--ajar))); }
 .ds-book[data-face] { z-index: 2; }
 /* The cover is wider than the spine: keep the pointer on this book while it's over the cover. */
 .ds-book[data-face]::after { content: ''; position: absolute; inset: 0 calc(var(--spine) - var(--cover)) 0 0; }
@@ -58,14 +67,16 @@
   inset: 0;
   transform-style: preserve-3d;
   transform-origin: 100% 50%;
+  transform: rotateY(var(--lean));
   transition: transform var(--turn-out) var(--ease-settle);
 }
 .ds-book[data-face] .ds-book-3d {
   transform: translateX(calc(-1 * var(--spine))) translate3d(0, -6px, 36px) rotateY(-90deg);
   transition-duration: var(--turn-in);
 }
+.ds-book[data-open][data-face] .ds-book-3d { transform: translateX(calc(var(--ajar) - var(--spine))) translate3d(0, -6px, 36px) rotateY(-90deg); }
 /* The open book, when another one is turned out: pulled up a little, like a book you've half taken. */
-.ds-book[data-open]:not([data-face]) .ds-book-3d { transform: translateY(-14px); }
+.ds-book[data-open]:not([data-face]) .ds-book-3d { transform: translateY(-14px) rotateY(var(--lean)); }
 
 /* ---------- Spine (the front face) ---------- */
 .ds-book-spine {
@@ -112,7 +123,7 @@
 .ds-book-new { position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 3; transition: opacity 150ms ease-out; }
 .ds-book[data-face] .ds-book-new { opacity: 0; }
 
-/* ---------- Cover (hinged on the spine's right edge, turned back into the shelf) ---------- */
+/* ---------- Cover (hinged on the spine's right edge, its side showing while the book stands) ---------- */
 .ds-book-cover,
 .ds-book-page {
   position: absolute;
@@ -121,41 +132,92 @@
   height: 100%;
   transform-origin: 0 50%;
   transform: rotateY(90deg);
-  backface-visibility: hidden;
-  /* Edge-on in perspective a turned-back face still shows as a sliver: it fades in only while the book turns out. */
-  opacity: 0;
-  transition: opacity 160ms ease-out calc(var(--turn-out) * 0.55);
 }
-.ds-book[data-face] :is(.ds-book-cover, .ds-book-page) { opacity: 1; transition: opacity 120ms ease-out, transform var(--turn-in) var(--ease-settle); }
 .ds-book-cover {
+  width: var(--cover);
+  transform-style: preserve-3d;
+  transition: transform var(--turn-out) var(--ease-settle);
+}
+.ds-book[data-face] .ds-book-cover { transition-duration: var(--turn-in); }
+/* Open: the cover swings past square, so its written inside faces you beside the first page. */
+.ds-book[data-open][data-face] .ds-book-cover { transform: rotateY(-18deg); transition-delay: calc(var(--turn-in) * 0.4); }
+
+.ds-cover-front,
+.ds-cover-inside {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  width: var(--cover);
-  padding: 16px 16px 14px;
+  backface-visibility: hidden;
   border-radius: 3px 10px 10px 3px;
   background: var(--rim), var(--ds-book-tint, var(--stock-up));
+}
+.ds-cover-front {
+  gap: 6px;
+  padding: 16px 16px 14px;
   box-shadow: var(--raised-hi);
   text-align: left;
-  transition: opacity 160ms ease-out calc(var(--turn-out) * 0.55), transform var(--turn-out) var(--ease-settle);
 }
-/* Open: the cover stands a little ajar and the first page shows behind it. */
-.ds-book[data-open][data-face] .ds-book-cover { transform: rotateY(64deg); transition-duration: var(--turn-in); }
-.ds-book-page {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  width: calc(var(--cover) - 6px);
-  padding: 22px 16px;
-  margin-top: 0;
-  border-radius: 2px 8px 8px 2px;
+/* Standing, the cover is the book's side board: shaded, its words not yet shown. */
+.ds-cover-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.5));
+  transition: opacity 200ms ease-out calc(var(--turn-out) * 0.3);
+  pointer-events: none;
+}
+.ds-cover-front > * { opacity: 0; transition: opacity 140ms ease-out; }
+.ds-book[data-face] .ds-cover-front::before { opacity: 0; transition-delay: 0ms; }
+.ds-book[data-face] .ds-cover-front > * { opacity: 1; transition: opacity 200ms ease-out calc(var(--turn-in) * 0.35); }
+
+/* The inside of the cover: the book's name and its skills, written in, like the front page of a school notebook. */
+.ds-cover-inside {
+  gap: 7px;
+  padding: 18px 16px;
+  text-align: left;
+  transform: rotateY(180deg);
+  border-radius: 10px 3px 3px 10px;
   background: var(--stock-sunk);
   box-shadow: var(--sunk);
 }
-.ds-book-page i { display: block; height: 2px; border-radius: 1px; background: var(--line); }
-.ds-book-page i:nth-child(2n) { width: 72%; }
-.ds-book[data-face] .ds-book-page { transform: rotateY(90deg) translateZ(-1px); }
-.ds-book[data-open][data-face] .ds-book-page { transform: rotateY(0deg) translateZ(-1px); }
+.ds-inside-title { margin-bottom: 4px; color: var(--soft); font: 700 var(--t-small) / 1.2 var(--ui); }
+.ds-inside-skill { color: var(--faint); font: 550 var(--t-caption) / 1.3 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-cover-inside i { display: block; height: 2px; margin-top: 6px; border-radius: 1px; background: var(--line); }
+.ds-cover-inside i:nth-of-type(2n) { width: 64%; }
+
+/* The first page, behind the cover. Only drawn while the book is turned out; edge-on it would show as a sliver. */
+.ds-book-page {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: calc(var(--cover) - 6px);
+  text-align: left;
+  padding: 20px 14px;
+  border-radius: 2px 8px 8px 2px;
+  background: var(--stock-sunk);
+  box-shadow: var(--sunk);
+  backface-visibility: hidden;
+  opacity: 0;
+  transition: opacity 160ms ease-out calc(var(--turn-out) * 0.55), transform var(--turn-out) var(--ease-settle);
+}
+.ds-book[data-face] .ds-book-page { opacity: 1; transform: rotateY(90deg) translateZ(-1px); transition: opacity 120ms ease-out, transform var(--turn-in) var(--ease-settle); }
+.ds-book[data-open][data-face] .ds-book-page { transform: rotateY(90deg) translateZ(-2px); }
+.ds-book-page > i { display: block; height: 2px; border-radius: 1px; background: var(--line); }
+.ds-book-page > i:nth-child(2n) { width: 72%; }
+/* Writing on the page: a skill in a heavier hand, its line under it, the odd rule between. */
+.ds-page-line { display: grid; gap: 3px; }
+.ds-page-line b { color: var(--soft); font: 650 var(--t-micro) / 1.25 var(--ui); }
+.ds-page-line span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--faint);
+  font: 500 var(--t-micro) / 1.4 var(--ui);
+}
+.ds-page-line i { display: block; width: 58%; height: 2px; margin-top: 8px; border-radius: 1px; background: color-mix(in oklab, var(--brand-amber) 40%, var(--line)); }
 
 .ds-cover-code { color: var(--faint); font: 600 var(--t-caption) / 1.2 var(--ui); font-variant-numeric: tabular-nums; }
 .ds-cover-title { color: var(--text); font: 700 var(--t-lead) / 1.2 var(--ui); letter-spacing: -0.015em; text-wrap: balance; }
@@ -177,6 +239,7 @@
 .ds-cover-due { font-size: var(--t-caption); }
 
 /* ---------- The spine that makes a new book ---------- */
+.ds-book-add .ds-book-3d { transform: none; }
 .ds-book-add .ds-book-spine { justify-content: center; background: var(--quiet-fill); box-shadow: inset 0 0 0 1px var(--quiet-line); }
 .ds-book-add .ds-spine-title { margin: 0; color: var(--faint); }
 @media (hover: hover) {
@@ -187,5 +250,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-book,
   .ds-book-3d,
-  .ds-book-cover { transition-duration: 1ms !important; }
+  .ds-book-cover,
+  .ds-shelf-row { transition-duration: 1ms !important; transition-delay: 0ms !important; }
 }

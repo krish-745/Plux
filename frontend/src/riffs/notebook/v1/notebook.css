@@ -60,7 +60,7 @@
 .nbr-empty { display: grid; justify-items: start; gap: 16px; margin-top: 28px; }
 
 /* Below 1440 px the shelf stands a little slimmer so the log keeps its room. */
-@media (max-width: 1439px) { .nbr-lib .ds-shelf { --spine: 40px; --cover: 164px; --gap: 6px; } }
+@media (max-width: 1439px) { .nbr-lib .ds-shelf { --spine: 40px; --cover: 164px; --gap: 12px; } }
 
 /* ---------- Right: the library (the shelf, then the open book's contents) ---------- */
 .nbr-lib { position: sticky; top: 88px; display: grid; gap: 28px; justify-items: start; }
@@ -102,3 +102,6 @@
 
 /* ---------- The ground: /mvp's sky, held as calm as Today's so the log and the pages read over it ---------- */
 [data-look='ascii'][data-screen='notebook'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
+
+/* "Make me notes": Plux's face and the words get room to breathe. */
+.nbr-ask { gap: 9px; padding-inline: 11px 15px; }

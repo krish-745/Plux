@@ -34,6 +34,8 @@ import TopBar from '@/base/TopBar'
 import { cx } from '@/base/cx'
 import { GlassButton, GlassPills, GlassTabs, Toaster } from '@/base/glass'
 import { useDials } from '@/base/dials'
+import { logo } from '@/base/logoStore'
+import { subscribe } from 'valtio/vanilla'
 import '@/base/chat/chat.css'
 import { Mvp } from '@/mvp/edition'
 import { mvpDials } from '@/mvp/mvpDials'
@@ -223,7 +225,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       {f.count > 0 && (
         <div className="nbr-tools">
           <GlassTabs aria-label="View" size="sm" options={VIEWS} value={view} onValueChange={(v) => setView(v as View)} />
-          <button type="button" className="pill small ghosted" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+          <button type="button" className="pill small ghosted nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
             <MascotIcon size={18} /> Make me notes
           </button>
         </div>
@@ -240,7 +242,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
         <div className="nbr-empty">
           <NotebookEmpty
             action={
-              <button type="button" className="pill small" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+              <button type="button" className="pill small nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
                 <MascotIcon size={18} /> Make me notes
               </button>
             }
@@ -468,6 +470,13 @@ export default function NotebookRiff() {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
     d.screen = 'notebook'
+  }, [])
+  /* The braced wordmark, as on Today: Plux itself sits at the top right, not beside the name. The dials reset the logo
+   * to 'auto' whenever they apply, so hold it here. */
+  useEffect(() => {
+    const brace = () => { if (logo.override === 'auto') logo.override = 'braced' }
+    brace()
+    return subscribe(logo, brace)
   }, [])
   return (
     <Mvp.Provider value>
