@@ -208,9 +208,7 @@
      "id": "vapour_compression_cop",
      "name": "Vapour compression refrigeration cycle and its COP",
      "source": "syllabus",
-     "requires": [
-      "enthalpy_definition"
-     ]
+     "requires": []
     },
     {
      "id": "irreversibility_lost_work",

@@ -191,9 +191,7 @@
      "id": "nonlinear_pricing_tariffs",
      "name": "Non-linear pricing and two-part tariffs",
      "source": "syllabus",
-     "requires": [
-      "monopoly_profit_maximisation"
-     ]
+     "requires": []
     },
     {
      "id": "price_discrimination_degrees",
