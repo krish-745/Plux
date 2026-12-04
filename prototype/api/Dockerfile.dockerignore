@@ -6,6 +6,8 @@
 !experiments/prototype_1_3/**
 !kg/**
 !seed_data/**
+!support_data/**
+!persona/**
 !kb/migrations/**
 !kb/src/**
 !bank/mocks/out/quant_form_*.json

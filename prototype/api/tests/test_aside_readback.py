@@ -268,6 +268,15 @@ def test_a_notes_answer_without_cites_is_still_rejected(records, monkeypatch):
     assert r["source"] == "template" and ("side_question", "no valid citation") in door.fallbacks
 
 
+def test_a_notes_answer_with_a_model_phone_is_rejected(records, monkeypatch):
+    passage = {"id": "n1", "text": "Locality helps caches.", "sources": []}
+    monkeypatch.setattr(retrieval_port, "passages", lambda *args, **kwargs: [passage])
+    _with(monkeypatch, {"answerable": True, "answered_from": "notes", "cites": ["P1"],
+                        "text": "Call 99996 66555 for help."})
+    r = P.aside(_World(), _item_turn("explain locality"))
+    assert "99996" not in r["text"] and r["source"] == "template"
+
+
 def test_none_is_the_only_decline(records, monkeypatch):
     _with(monkeypatch, {"answerable": False, "answered_from": "none", "cites": [], "text": ""})
     monkeypatch.setattr(retrieval_port, "item_passages", lambda *a, **k: [])
