@@ -64,7 +64,14 @@ export function toThreadMessage(m: ChatMsg): ThreadMessageLike {
     id: m.id,
     role: m.role,
     createdAt: m.at ? new Date(m.at) : undefined,
-    ...(m.role === 'assistant' && m.feedback ? { metadata: { submittedFeedback: { type: m.feedback.type } } } : {}),
+    ...(m.role === 'assistant'
+      ? {
+          metadata: {
+            ...(m.feedback ? { submittedFeedback: { type: m.feedback.type } } : {}),
+            custom: { sources: m.parts.flatMap((p) => (p.type === 'text' ? (p.sources ?? []) : [])) }
+          }
+        }
+      : {}),
     content: m.parts.map((p) =>
       p.type === 'text' ? { type: 'text' as const, text: p.text } : { type: 'tool-call' as const, toolCallId: p.id, toolName: p.name, args: p.args as never, argsText: JSON.stringify(p.args), result: p.result }
     ),
@@ -142,7 +149,7 @@ export function useChat(): ChatController {
 const opening = (script: Script): ChatMsg[] => {
   const parts: Part[] = []
   for (const b of script.open) {
-    if ('say' in b) parts.push({ type: 'text', text: b.say })
+    if ('say' in b) parts.push({ type: 'text', text: b.say, sources: b.sources })
     else if ('tool' in b) parts.push({ type: 'tool', id: newId('t'), name: b.tool, args: b.args, result: 'result' in b ? b.result : undefined })
   }
   return parts.length ? [{ id: newId('m'), role: 'assistant', parts, at: Date.now() }] : []
@@ -207,7 +214,7 @@ export function ChatProvider({ script, pace = 1, children }: { script: Script; p
         if ('say' in b) {
           /* The line streams in: the part grows a few words at a time, each new word fading in (SaidPart). */
           const chunks = pace > 0 ? streamChunks(b.say) : [b.say]
-          put({ type: 'text', text: chunks[0] ?? '' })
+          put({ type: 'text', text: chunks[0] ?? '', sources: b.sources })
           setStreaming(id)
           for (const c of chunks.slice(1)) {
             await sleep(STREAM_MS * pace)

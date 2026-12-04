@@ -1,3 +1,4 @@
+import type { Source } from './parts/types'
 /*
  * The chat layer's own shapes. A conversation is a list of ChatMsg; Plux's side is played from a Script, a pure
  * function of what the student said or answered. assistant-ui only renders: these are converted for it in runtime.tsx.
@@ -57,7 +58,8 @@ export type Call = {
  * invocation with its request and result behind a disclosure.
  */
 export type ToolPart = { type: 'tool'; id: string; name: ToolName | (string & {}); args: Record<string, unknown>; result?: unknown }
-export type TextPart = { type: 'text'; text: string }
+/** `sources`: what the line's `[n]` markers point at (inline citations). */
+export type TextPart = { type: 'text'; text: string; sources?: Source[] }
 export type Part = TextPart | ToolPart
 
 /** A file the student added. Local only: read in the browser, never sent anywhere. */
@@ -73,7 +75,7 @@ export type ChatMsg = { id: string; role: 'user' | 'assistant'; parts: Part[]; f
  * One beat of Plux's turn: a line (streamed in a few words at a time), a card, a plain tool call, or a pause. A plain
  * tool call (`result` set, or any name that isn't a card) lands with its result once its `ms` has run.
  */
-export type Beat = { say: string } | { tool: ToolName | (string & {}); args: Record<string, unknown>; result?: unknown; ms?: number } | { wait: number }
+export type Beat = { say: string; sources?: Source[] } | { tool: ToolName | (string & {}); args: Record<string, unknown>; result?: unknown; ms?: number } | { wait: number }
 
 /** What the student did: typed, or answered a card. */
 export type Input = { kind: 'text'; text: string; files?: ChatFile[] } | { kind: 'answer'; tool: ToolName | (string & {}); id: string; value: unknown }

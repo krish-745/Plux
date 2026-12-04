@@ -20,8 +20,8 @@ export function TodoList({ items, title = 'Plux’s plan' }: { items: readonly T
   return (
     <div className="cht-pt cht-todo">
       <ToolBox icons={['list']} title={head} label={title} shine={!!running} bad={failed} open={(started.length > 0 && !finished) || failed > 0}>
-        {started.map((t, i) => (
-          <ToolRow key={t.id} icon="list" label={t.label} note={t.note} state={ROW[t.state as keyof typeof ROW]} meta={`Step ${items.indexOf(t) + 1}`} request={{ step: `${i + 1} of ${n}`, plan: title }} result={t.state === 'done' ? { status: 'Done' } : undefined} />
+        {started.map((t) => (
+          <ToolRow key={t.id} icon="list" label={t.label} note={t.note} state={ROW[t.state as keyof typeof ROW]} meta={`Step ${items.indexOf(t) + 1}`} plain />
         ))}
       </ToolBox>
     </div>

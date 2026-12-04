@@ -1,6 +1,6 @@
 /*
  * The chat parts (parts/*.tsx), in the chat layer's look (chat.css): flat margin notes, a hairline, quiet type, Allo,
- * matte stock, amber the one accent. They reuse the layer's own pieces (.cht-calls folding group, .cht-chip,
+ * matte stock, amber the one accent. They reuse the layer's own pieces (tools.tsx's folding box, .cht-chip,
  * .cht-search, .cht-spin, .cht-shine) and the design system's (.pill, .ghost, .ui-pop, .ui-menu-item, .ui-kbd).
  * Every part's root carries .cht-pt so it reads right inside or outside a .cht thread, and in a popover's portal.
  */
@@ -176,6 +176,9 @@ button.cht-cite[data-popup-open], button.cht-cite[aria-expanded='true'] { backgr
 @media (hover: none) { .cht-thread-act { opacity: 1; } }
 .cht-thread.is-archived .cht-thread-hit { cursor: default; padding-block: 6px; }
 .cht-threads-arch { margin-top: 4px; }
+.cht-threads-arch-head { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.cht-threads-arch-head:hover { color: var(--ink); }
+.cht-threads-arch-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .cht-threads-arch .cht-threads-list { min-height: 0; overflow: hidden; padding-top: 2px; }
 
 /* ---------- Find in conversation ---------- */

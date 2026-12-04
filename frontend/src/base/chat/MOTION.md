@@ -39,7 +39,7 @@ The recordings were jump-cut and some were sped up, so read the measurements as 
 | The new layer's rows | 240 ms rise, 100 ms after the morph starts, 40 ms apart | `--cht-row-lag` |
 | Typing before a beat | 360 ms + 7 ms a character, at most 880 ms; a card 280 ms | `typingFor` in `runtime.tsx` |
 | A line in the work group | its own `ms` (0.5–0.9 s in the demo); the group folds 420 ms after the last | `CallsCard` |
-| Folding the group | 320 ms, grid row to 0, nothing measured | `.cht-calls-body` |
+| Folding the group | 320 ms, grid row to 0, nothing measured | `.cht-tb-body` |
 | Running label | a lighter band through the words, 1.6 s a pass; 700 ms spinner | `.cht-shine`, `.cht-spin` |
 | Worked steps | a line every 560 ms | `StepsCard` |
 | Progress | a tick every 120 ms, 6 ticks a row | `ProgressCard` |

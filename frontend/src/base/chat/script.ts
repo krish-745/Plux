@@ -4,6 +4,8 @@
  * Studio. A real flow (the onboarding) writes its own Script with the same shape.
  */
 import type { Answer, Call, AskSpec, Beat, ChatMsg, Opt, Script, ToolPart } from './types'
+import { SAMPLE_CHUNKS, SAMPLE_CITED, SAMPLE_SOURCES } from './parts/samples'
+import type { Todo } from './parts/types'
 
 /** The answer a card was given, found by its id. */
 export function answerOf(msgs: readonly ChatMsg[], id: string): unknown {
@@ -85,7 +87,8 @@ const QUESTIONS = [
 
 export const SAMPLE_SUGGESTIONS = [
   { prompt: 'Data Structures, 3rd sem', title: 'Data Structures, 3rd sem' },
-  { prompt: 'Five courses, two exams soon', title: 'Five courses, two exams soon' }
+  { prompt: 'Five courses, two exams soon', title: 'Five courses, two exams soon' },
+  { prompt: 'Why does heat speed up a reaction?', title: 'Why does heat speed up a reaction?' }
 ]
 
 /** Plux opens every form on demand: the Studio's buttons send these. */
@@ -130,6 +133,12 @@ export const TERM_CALLS: Call[] = [
   { id: 'today', icon: 'flag', doing: 'Putting a draft on Today', done: 'Put a draft on Today', ms: 500, args: { where: 'Today', draft: true }, result: { added: 'a draft week' }, asks: { title: 'Put a draft week on Today?', note: 'Only you see it, and you can take it back.', no: 'Left Today as it was' } }
 ]
 
+const ASK_PLAN: Todo[] = [
+  { id: 'p1', label: 'Find what your notes say', state: 'done' },
+  { id: 'p2', label: 'Check it against the textbook', state: 'done' },
+  { id: 'p3', label: 'Answer, with where each part came from', state: 'done' }
+]
+
 export const demoScript: Script = {
   open: [{ say: 'What are you studying this term? A course name is enough.' }],
   suggestions: (msgs) => (msgs.some((m) => m.role === 'user') ? [] : SAMPLE_SUGGESTIONS),
@@ -137,6 +146,13 @@ export const demoScript: Script = {
     if (input.kind === 'text') {
       const kind = (Object.keys(FORM_PROMPTS) as AskSpec['kind'][]).find((k) => FORM_PROMPTS[k] === input.text)
       if (kind) return [{ say: 'Here it is.' }, ask({ ...SAMPLE_ASKS[kind], id: `${SAMPLE_ASKS[kind].id}-${msgs.length}` })]
+      /* A question: Plux plans, reads the student's notes, and answers with what it read, cited. */
+      if (input.text.trim().endsWith('?'))
+        return [
+          { tool: 'plan', args: { title: 'Plux’s plan', items: ASK_PLAN } },
+          { tool: 'search_notes', args: { query: input.text.slice(0, 80) }, result: { chunks: SAMPLE_CHUNKS }, ms: 1100 },
+          { say: SAMPLE_CITED, sources: SAMPLE_SOURCES }
+        ]
       const files = input.files?.length ?? 0
       return [
         ...(files ? [{ say: `Got ${files === 1 ? 'your file' : `${files} files`}. I read them here; nothing leaves this device.` }] : []),

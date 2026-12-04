@@ -45,7 +45,7 @@ export function MemoryList({ memories, forgotten = [], now, onForget, onUndo, lo
     <section className="cht-pt cht-mems" aria-label="What Plux remembers" aria-busy={loading}>
       <header className="cht-mems-head">
         <h4>What Plux remembers</h4>
-        {!loading && memories.length > 0 && <span className="cht-calls-meta">{kept === 1 ? '1 thing' : `${kept} things`}</span>}
+        {!loading && memories.length > 0 && <span className="cht-tb-meta">{kept === 1 ? '1 thing' : `${kept} things`}</span>}
       </header>
       {loading ? (
         <p className="cht-part-empty">

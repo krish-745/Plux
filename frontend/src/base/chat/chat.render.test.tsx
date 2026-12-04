@@ -70,4 +70,25 @@ describe('ChatThread', () => {
     fireEvent.mouseEnter(container.querySelector('.cht-a:last-of-type')!)
     await waitFor(() => expect(container.querySelector('time.cht-time')).toBeTruthy())
   })
+  it('answers a question with a plan, what it read, and cited words', async () => {
+    const asked: Script = {
+      open: [{ say: 'Hi.' }],
+      reply: () => [
+        { tool: 'plan', args: { items: [{ id: 'p', label: 'Find what your notes say', state: 'done' }] } },
+        { tool: 'search_notes', args: { query: 'heat' }, result: { chunks: [{ id: 'c', source: 'Kinetics', where: 'Page 1', kind: 'pdf', match: 'close', excerpt: 'Warmer is faster.' }] } },
+        { say: 'Warmer is faster [1].', sources: [{ id: 's', n: 1, kind: 'pdf', title: 'Kinetics, chapter 4', where: 'Page 1', snippet: 'Warmer is faster.' }] }
+      ]
+    }
+    render(
+      <ChatProvider script={asked} pace={0}>
+        <ChatThread />
+      </ChatProvider>
+    )
+    fireEvent.change(screen.getByLabelText('Reply to Plux', { selector: 'textarea' }), { target: { value: 'why?' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByRole('button', { name: 'Source 1: Kinetics, chapter 4' })
+    expect(screen.getByText('Warmer is faster.', { selector: '.tw\\:sr-only' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Did 1 step/ }).getAttribute('aria-expanded')).toBe('false')
+    expect(screen.getByRole('button', { name: /Read 1 passage/ })).toBeTruthy()
+  })
 })

@@ -105,8 +105,8 @@ export function ToolBox({ icons, title, shine, bad, took, open: auto, children, 
   )
 }
 
-/** One call. Its chevron opens what was sent and what came back. */
-export function ToolRow({ icon, label, state, meta, note, actions, request, result }: { icon: string; label: string; state: RowState; meta?: string; note?: string; actions?: ReactNode; request?: unknown; result?: unknown }) {
+/** One call. Its chevron opens what was sent and what came back; `plain` rows (a plan's steps) have nothing to open. */
+export function ToolRow({ icon, label, state, meta, note, actions, request, result, plain }: { icon: string; label: string; state: RowState; meta?: string; note?: string; actions?: ReactNode; request?: unknown; result?: unknown; plain?: boolean }) {
   const [open, setOpen] = useState(false)
   const body = useId()
   return (
@@ -124,10 +124,13 @@ export function ToolRow({ icon, label, state, meta, note, actions, request, resu
         <span className="cht-tr-mark" aria-hidden="true">
           {state === 'run' ? <i className="cht-spin" /> : state === 'done' ? <Icon name="check" size={12} /> : state === 'failed' ? <Icon name="alert" size={13} /> : state === 'asking' ? <Icon name="lock" size={12} /> : <Icon name="close" size={12} />}
         </span>
+        {!plain && (
         <button type="button" className="cht-tr-open" aria-expanded={open} aria-controls={body} aria-label={open ? `Hide details: ${label}` : `Details: ${label}`} onClick={() => setOpen((o) => !o)}>
           <Icon name="chev" size={12} className={cx('cht-tb-caret', { open })} />
         </button>
+        )}
       </div>
+      {!plain && (
       <div id={body} className="cht-tb-body" data-open={open} inert={!open}>
         <div>
         <div className="cht-tool-body">
@@ -142,6 +145,7 @@ export function ToolRow({ icon, label, state, meta, note, actions, request, resu
         </div>
         </div>
       </div>
+      )}
     </li>
   )
 }

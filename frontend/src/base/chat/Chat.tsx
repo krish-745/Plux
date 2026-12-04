@@ -16,7 +16,11 @@ import { cx } from '@/base/cx'
 import { GlassSwap } from '@/base/glass/glass-layer'
 import { GlassButton, GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle } from '@/base/glass'
 import { AskBody, type Foot } from './Ask'
+import { splitCitations } from './parts/words'
 import { TOOL_CARDS } from './cards'
+import { PART_CARDS } from './parts/ToolCards'
+import { Cite } from './parts/Cite'
+import type { Source } from './parts/types'
 import { ToolCall, ToolGroup } from './tools'
 import { STREAM_MS, STREAM_WORDS, useChat, useChatMaybe } from './runtime'
 import type { AskSpec } from './types'
@@ -89,11 +93,14 @@ export function UserMessage() {
  * Plux's side of a message pair: its words, streamed, then the cards and tool calls it used, then the action bar
  * (copy, again, helpful / not right, the time). No mascot face beside it.
  */
+const CARDS = { ...TOOL_CARDS, ...PART_CARDS }
+const NO_SOURCES: Source[] = []
+
 export function AssistantMessage() {
   return (
     <MessagePrimitive.Root className="cht-msg cht-a">
       <div className="cht-a-body">
-        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: TOOL_CARDS, Fallback: ToolCall }, ToolGroup }} />
+        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: CARDS, Fallback: ToolCall }, ToolGroup }} />
         <ReplyActions />
       </div>
     </MessagePrimitive.Root>
@@ -212,7 +219,9 @@ function TextPart({ text }: { text: string }) {
 function SaidPart({ text }: { text: string }) {
   const id = useAuiState((s) => s.message.id)
   const streaming = useChatMaybe()?.streaming
-  return <StreamingText text={text} live={streaming === id} />
+  /* The reply's sources (runtime.tsx puts them on the message): its `[n]` markers draw as citations. */
+  const sources = useAuiState((s) => (s.message.metadata?.custom?.sources as Source[] | undefined) ?? NO_SOURCES)
+  return <StreamingText text={text} live={streaming === id} cite={sources.length ? (ns) => ns.map((n) => <Cite key={n} n={n} source={sources.find((s) => s.n === n)} />) : undefined} />
 }
 
 /**
@@ -227,10 +236,20 @@ export function RevealedPart({ text }: { text: string }) {
  * Streaming text. Plux's words arrive as they're written: each new word comes out of a soft blur where it lands, the
  * words already there stay put, and a caret sits at the end while the line is still coming. A line that arrives whole
  * staggers its words in instead (22 ms apart, capped). Screen readers get the line whole, once.
+ *
+ * With `cite`, the `[n]` markers in the text draw as citations among the words (each lands with the word before it).
+ * Screen readers then get the line without the numbers, and each citation by its name.
  */
-export function StreamingText({ text, live = false, reveal = false, className }: { text: string; live?: boolean; reveal?: boolean; className?: string }) {
+export function StreamingText({ text, live = false, reveal = false, className, cite }: { text: string; live?: boolean; reveal?: boolean; className?: string; cite?: (ns: number[]) => ReactNode }) {
+  type Tok = { w: string } | { cite: number[] }
+  const pieces = cite ? splitCitations(text) : [{ text }]
+  const isSpace = (t: Tok) => 'w' in t && /^\s+$/.test(t.w)
+  /* A citation hugs the word before it: the space between them goes. */
+  const tokens: Tok[] = pieces
+    .flatMap((p): Tok[] => ('text' in p ? p.text.split(/(\s+)/).filter(Boolean).map((w) => ({ w })) : [p]))
+    .filter((t, i, all) => !(isSpace(t) && all[i + 1] && 'cite' in all[i + 1]!))
+  const total = tokens.filter((t) => 'w' in t && !isSpace(t)).length
   /* `reveal`: the whole line is here, but it streams in on the client, STREAM_WORDS words every STREAM_MS. */
-  const total = text.split(/\s+/).filter(Boolean).length
   const [upTo, setUpTo] = useState(() => (reveal && !reducedMotion() ? Math.min(STREAM_WORDS, total) : Infinity))
   useEffect(() => {
     if (upTo >= total) return
@@ -239,25 +258,34 @@ export function StreamingText({ text, live = false, reveal = false, className }:
   }, [upTo, total])
   const revealing = upTo < total
   let seen = 0
-  const words = text.split(/(\s+)/).filter((w) => (/^\s+$/.test(w) || w === '' ? seen < upTo : ++seen <= upTo))
+  const shown = tokens.filter((t) => ('cite' in t ? seen > 0 && seen <= upTo : isSpace(t) ? seen < upTo : ++seen <= upTo))
   /* Words in the first render stagger in; words that stream in later land at once, as they arrive. */
   const first = useRef<number | null>(null)
-  if (first.current === null) first.current = words.length
+  if (first.current === null) first.current = shown.length
+  const plain = pieces.map((p) => ('text' in p ? p.text : '')).join('').replace(/\s+([.,;:])/g, '$1')
+  const Line = cite ? 'div' : 'p'
   let n = 0
   return (
-    <p className={cx('cht-text cht-said', className, { live: live || revealing })}>
-      <span className="tw:sr-only">{text}</span>
-      {words.map((w, i) =>
-        /^\s+$/.test(w) ? (
-          w
+    <Line className={cx('cht-text cht-said', className, { live: live || revealing, 'cht-cited': !!cite })}>
+      <span className="tw:sr-only">{plain}</span>
+      {shown.map((t, i) => {
+        const w = { '--w': i < first.current! ? n++ : 0 } as CSSProperties
+        if ('cite' in t)
+          return (
+            <span key={i} className="cht-cites" style={w}>
+              {cite!(t.cite)}
+            </span>
+          )
+        return isSpace(t) ? (
+          t.w
         ) : (
-          <span key={i} aria-hidden="true" style={{ '--w': i < first.current! ? n++ : 0 } as CSSProperties}>
-            {w}
+          <span key={i} aria-hidden="true" style={w}>
+            {t.w}
           </span>
         )
-      )}
+      })}
       {(live || revealing) && <i className="cht-caret-live" aria-hidden="true" />}
-    </p>
+    </Line>
   )
 }
 

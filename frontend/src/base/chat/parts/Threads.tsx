@@ -77,13 +77,13 @@ function Inner({ threads, loading }: Props) {
         </div>
       )}
       {archived > 0 && !loading && (
-        <div className="cht-calls cht-threads-arch">
-          <button type="button" className="cht-calls-head" aria-expanded={showArchived} aria-controls={body} onClick={() => setShowArchived((o) => !o)}>
+        <div className="cht-threads-arch">
+          <button type="button" className="cht-threads-arch-head" aria-expanded={showArchived} aria-controls={body} onClick={() => setShowArchived((o) => !o)}>
             <span>Archived</span>
-            <span className="cht-calls-meta">{archived}</span>
-            <Icon name="chev" size={12} className={cx('cht-caret cht-calls-caret', { open: showArchived })} />
+            <span className="cht-tb-meta">{archived}</span>
+            <Icon name="chev" size={12} className={cx('cht-tb-caret', { open: showArchived })} />
           </button>
-          <div id={body} className="cht-calls-body" data-open={showArchived} inert={!showArchived}>
+          <div id={body} className="cht-tb-body" data-open={showArchived} inert={!showArchived}>
             <div className="cht-threads-list is-archived" role="list">
               <ThreadListPrimitive.Items archived components={{ ThreadListItem: ArchivedRow }} />
             </div>
