@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funda Agent view</title>
+<style>
+:root {
+  --ground: #1e1e1e; --deep: #161616; --panel: #232323; --panel-2: #2a2a2a;
+  --paper: #f4f1ec; --paper-rgb: 244 241 236;
+  --text: var(--paper); --soft: rgb(var(--paper-rgb) / 0.72); --faint: rgb(var(--paper-rgb) / 0.5);
+  --line: rgb(var(--paper-rgb) / 0.09); --line-2: rgb(var(--paper-rgb) / 0.16);
+  --blue: #96c5f9; --blue-ink: #10264a; --pis: #bed599; --mar: #c9742a; --lav: #c8b3d3; --bad: #f2a38a;
+  --ui: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--ground); color: var(--text); font: 15px/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+button, select, textarea { font: inherit; color: inherit; }
+.app { display: grid; grid-template-rows: auto 1fr; height: 100dvh; min-height: 560px; }
+header.top { display: flex; align-items: center; gap: 18px; padding: 12px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand b { font-size: 18px; font-weight: 600; }
+nav { display: flex; gap: 6px; margin-left: auto; }
+nav a { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 99px; border: 1px solid var(--line-2); font-size: 13px; color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--text); background: var(--panel); }
+nav a[aria-current] { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); }
+main { display: grid; grid-template-columns: 380px minmax(0, 1fr); min-height: 0; }
+.left { display: grid; grid-template-rows: auto 1fr auto; border-right: 1px solid var(--line); min-height: 0; }
+.pick { padding: 14px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+label.l { font-size: 12px; color: var(--faint); }
+select { background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; width: 100%; }
+.turns { overflow: auto; padding: 8px; min-height: 0; }
+.turn { display: block; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 9px 11px; cursor: pointer; }
+.turn:hover { background: var(--panel); }
+.turn[aria-selected="true"] { background: var(--panel-2); border-color: var(--line-2); }
+.turn .t { font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; display: flex; gap: 8px; }
+.turn .t em { font-style: normal; color: var(--blue); }
+.turn .q { margin-top: 2px; font-weight: 500; overflow-wrap: anywhere; }
+.turn .a { margin-top: 1px; color: var(--soft); font-size: 13.5px; overflow-wrap: anywhere; }
+.empty { padding: 18px 12px; color: var(--faint); font-size: 14px; }
+.send { padding: 12px 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; background: var(--deep); }
+textarea { width: 100%; min-height: 60px; resize: vertical; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; }
+.btn { height: 34px; padding: 0 16px; border-radius: 99px; border: 0; background: var(--blue); color: var(--blue-ink); font-weight: 600; cursor: pointer; justify-self: start; }
+.btn[disabled] { opacity: 0.5; cursor: progress; }
+.hint { font-size: 12px; color: var(--faint); }
+.right { overflow: auto; padding: 18px 24px 40px; min-height: 0; }
+.right h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--faint); margin: 22px 0 8px; }
+.right h2:first-child { margin-top: 0; }
+.bubble { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; }
+.bubble.me { background: var(--blue-ink); border-color: transparent; }
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; border: 1px solid var(--line-2); color: var(--soft); margin: 0 6px 6px 0; }
+.pill.good { color: var(--pis); border-color: rgb(190 213 153 / 0.4); }
+.pill.bad { color: var(--bad); border-color: rgb(242 163 138 / 0.45); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin: 0 0 8px; }
+.card .h { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.card .h b { font-family: var(--mono); font-size: 13.5px; }
+.card .h span { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.card.blocked { border-color: rgb(242 163 138 / 0.45); }
+.card p { margin: 4px 0 0; color: var(--soft); overflow-wrap: anywhere; }
+details { margin-top: 6px; }
+summary { cursor: pointer; font-size: 12.5px; color: var(--blue); }
+pre { margin: 6px 0 0; padding: 8px 10px; background: var(--deep); border-radius: 8px; font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; color: var(--soft); }
+.none { color: var(--faint); font-size: 14px; }
+.err { color: var(--bad); font-size: 13px; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } .left { border-right: 0; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>Agent view</b></div>
+    <nav aria-label="Demo pages">
+      <a href="/demo/board">Board</a>
+      <a href="/demo/memory">Memory</a>
+      <a href="/demo/course-changes">Course changes</a>
+      <a href="/demo/agent-view" aria-current="page">Agent view</a>
+    </nav>
+  </header>
+  <main>
+    <section class="left" aria-label="Turns">
+      <div class="pick">
+        <label class="l" for="student">Student</label>
+        <select id="student"></select>
+      </div>
+      <div class="turns" id="turns" role="listbox" aria-label="Recent turns"></div>
+      <form class="send" id="sendform">
+        <label class="l" for="msg">Send a message as this student</label>
+        <textarea id="msg" maxlength="2000" placeholder="Ask something, then inspect the turn it makes"></textarea>
+        <button class="btn" id="go" type="submit">Send</button>
+        <div class="hint" id="sendnote"></div>
+      </form>
+    </section>
+    <section class="right" id="detail" aria-live="polite"><p class="none">Pick a turn to see what the agent did.</p></section>
+  </main>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { sid: "S028", saved: [], live: {}, sel: null, conv: {}, busy: false, n: 0 };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function js(v) { try { return JSON.stringify(v, null, 2); } catch (e) { return String(v); } }
+  function firstLine(s) { s = String(s || "").trim(); var i = s.search(/\n/); return (i < 0 ? s : s.slice(0, i)).slice(0, 140); }
+  function clock(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    return isNaN(d) ? "" : d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+  function getJSON(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
+  }
+
+  // ---- normalise the two sources into one shape --------------------------------------------------------------
+  function fromSaved(t) {
+    return {
+      key: "db" + t.id, at: t.at, asked: t.asked || "", reply: t.reply || "", live: false,
+      tools: (t.tools || []).map(function (c) { return { name: c.name, args: c.args, result: undefined, ok: c.ok, error: c.error, ms: c.ms }; }),
+      sources: (t.sources || []).map(function (s) { return { title: s.title || s.label || s.name || s.id || "note", pages: s.pages || [] }; }),
+      cites: t.cites || [], notes: [],
+      calls: (t.model_calls || []).map(function (c) { return { type: c.call_type, model: c.model, tin: c.input_tokens, tout: c.output_tokens, ms: c.latency_ms, usd: c.cost_usd, ok: c.ok, fake: c.fake, cached: c.cached }; }),
+      blocked: Array.isArray(t.blocked) ? t.blocked : [], grounded: null, fallback: !!t.fallback
+    };
+  }
+  function fromLive(r, asked) {
+    var blocked = [];
+    (r.steps || []).forEach(function (s) { if (s.raw && Array.isArray(s.raw.blocked)) blocked = s.raw.blocked; });
+    var tr = r.trace || {};
+    state.n += 1;
+    return {
+      key: "live" + state.n, at: new Date().toISOString(), asked: asked, reply: r.reply || "", live: true,
+      tools: (r.tools || []).map(function (c) { return { name: c.name, args: c.args, result: c.result }; }),
+      sources: (r.sources || []).map(function (s) { return { title: s.title, pages: s.pages || [] }; }),
+      cites: r.cites || [],
+      notes: ((tr.ground || {}).passages || []).map(function (p) { return { title: p.title, pages: p.pages || [], text: p.text }; }),
+      calls: (tr.model_calls || []).map(function (c) { var t = c.tokens || {}; return { type: c.type, model: c.model, tin: t["in"], tout: t.out, ms: c.ms, usd: c.usd, ok: c.ok, fake: c.fake, cached: c.from_cache }; }),
+      blocked: blocked, grounded: !!r.grounded, fallback: !!r.fallback, ms: r.ms
+    };
+  }
+
+  // ---- the turn list ------------------------------------------------------------------------------------------
+  function allTurns() {
+    var live = (state.live[state.sid] || []).slice().reverse();
+    return live.concat(state.saved);
+  }
+  function renderList() {
+    var box = $("turns"); clear(box);
+    var ts = allTurns();
+    if (!ts.length) {
+      box.appendChild(el("div", "empty", "No logged turns for " + state.sid + " yet. Send a message below and it will show up here."));
+      return;
+    }
+    ts.forEach(function (t) {
+      var b = el("button", "turn"); b.type = "button";
+      b.setAttribute("role", "option");
+      b.setAttribute("aria-selected", state.sel === t.key ? "true" : "false");
+      var top = el("div", "t"); top.appendChild(el("span", "", clock(t.at)));
+      if (t.live) top.appendChild(el("em", "", "sent here"));
+      b.appendChild(top);
+      b.appendChild(el("div", "q", firstLine(t.asked) || "(no student message logged)"));
+      b.appendChild(el("div", "a", firstLine(t.reply)));
+      b.addEventListener("click", function () { state.sel = t.key; renderList(); renderDetail(t); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---- the detail ---------------------------------------------------------------------------------------------
+  function section(root, title) { root.appendChild(el("h2", "", title)); }
+  function renderDetail(t) {
+    var root = $("detail"); clear(root);
+    section(root, "Student said");
+    root.appendChild(el("p", "bubble me", t.asked || "(not logged)"));
+    section(root, "Reply");
+    root.appendChild(el("p", "bubble", t.reply || "(empty)"));
+    var pills = el("div");
+    if (t.grounded === true) pills.appendChild(el("span", "pill good", "Grounded in notes"));
+    else if (t.grounded === false) pills.appendChild(el("span", "pill bad", "Not grounded: no notes behind it"));
+    else pills.appendChild(el("span", "pill", t.cites.length ? "Cites " + t.cites.length + " note(s)" : "No note cited"));
+    pills.appendChild(el("span", "pill" + (t.blocked.length ? " bad" : " good"), t.blocked.length ? t.blocked.length + " sentence(s) blocked" : "Nothing blocked"));
+    if (t.fallback) pills.appendChild(el("span", "pill bad", "Fell back to a code-written line"));
+    if (t.ms != null) pills.appendChild(el("span", "pill", t.ms + " ms total"));
+    root.appendChild(pills);
+
+    section(root, "Tools called (" + t.tools.length + ")");
+    if (!t.tools.length) root.appendChild(el("p", "none", "The agent answered without calling a tool."));
+    t.tools.forEach(function (c) {
+      var card = el("div", "card"), h = el("div", "h");
+      h.appendChild(el("b", "", c.name));
+      if (c.ok === false) h.appendChild(el("span", "err", "failed" + (c.error ? ": " + c.error : "")));
+      if (c.ms != null) h.appendChild(el("span", "", c.ms + " ms"));
+      card.appendChild(h);
+      var d = el("details"); d.appendChild(el("summary", "", "Arguments and result"));
+      d.appendChild(el("pre", "", "args: " + js(c.args) + (c.result !== undefined ? "\nresult: " + js(c.result) : "\n(result not stored for logged turns)")));
+      card.appendChild(d); root.appendChild(card);
+    });
+
+    section(root, "Notes and sources read");
+    if (!t.sources.length && !t.notes.length && !t.cites.length) root.appendChild(el("p", "none", "No notes were read."));
+    t.sources.forEach(function (s) {
+      var card = el("div", "card"), h = el("div", "h");
+      h.appendChild(el("b", "", s.title || "note"));
+      if (s.pages && s.pages.length) h.appendChild(el("span", "", "page " + s.pages.join(", ")));
+      card.appendChild(h); root.appendChild(card);
+    });
+    if (t.cites.length) root.appendChild(el("p", "hint", "Cited ids: " + t.cites.join(", ")));
+    if (t.notes.length) {
+      var d = el("details"); d.appendChild(el("summary", "", "Passages retrieved (" + t.notes.length + ")"));
+      d.appendChild(el("pre", "", t.notes.map(function (n) { return "[" + n.title + "] " + (n.text || ""); }).join("\n\n")));
+      root.appendChild(d);
+    }
+
+    section(root, "Model calls (" + t.calls.length + ")");
+    if (!t.calls.length) root.appendChild(el("p", "none", "No model calls logged for this turn."));
+    t.calls.forEach(function (c) {
+      var card = el("div", "card"), h = el("div", "h");
+      h.appendChild(el("b", "", c.model || "model"));
+      h.appendChild(el("span", "", c.type || ""));
+      h.appendChild(el("span", "", (c.tin == null ? "?" : c.tin) + " in / " + (c.tout == null ? "?" : c.tout) + " out tokens"));
+      h.appendChild(el("span", "", (c.ms == null ? "?" : c.ms) + " ms"));
+      if (c.usd) h.appendChild(el("span", "", "$" + Number(c.usd).toFixed(4)));
+      if (c.fake) h.appendChild(el("span", "", "fake"));
+      if (c.cached) h.appendChild(el("span", "", "cached"));
+      if (c.ok === false) h.appendChild(el("span", "err", "failed"));
+      card.appendChild(h); root.appendChild(card);
+    });
+
+    section(root, "Blocked sentences (" + t.blocked.length + ")");
+    if (!t.blocked.length) root.appendChild(el("p", "none", "Every sentence passed the checks."));
+    t.blocked.forEach(function (b) {
+      var card = el("div", "card blocked"), h = el("div", "h");
+      h.appendChild(el("b", "", (b && b.validator) || "check"));
+      card.appendChild(h);
+      card.appendChild(el("p", "", (b && b.sentence) || (typeof b === "string" ? b : js(b))));
+      root.appendChild(card);
+    });
+  }
+
+  // ---- loading and sending ------------------------------------------------------------------------------------
+  function loadTurns() {
+    state.saved = []; state.sel = null;
+    clear($("detail")); $("detail").appendChild(el("p", "none", "Pick a turn to see what the agent did."));
+    return getJSON("/demo/agent-view/turns?student_id=" + encodeURIComponent(state.sid) + "&limit=20")
+      .then(function (d) { state.saved = (d.turns || []).map(fromSaved); })
+      .catch(function () { state.saved = []; $("sendnote").textContent = "Could not read logged turns (the server may need a restart for this page's route)."; })
+      .then(renderList);
+  }
+  function loadStudents() {
+    return getJSON("/api/admin/students").then(function (d) {
+      var sel = $("student"); clear(sel);
+      (d.students || []).forEach(function (s) {
+        var o = el("option", "", s.id + " · " + (s.label || "")); o.value = s.id; sel.appendChild(o);
+      });
+      state.sid = d.students.some(function (s) { return s.id === "S028"; }) ? "S028" : (d["default"] || d.students[0].id);
+      sel.value = state.sid;
+    }).catch(function () {
+      var o = el("option", "", "S028"); o.value = "S028"; $("student").appendChild(o);
+    });
+  }
+  $("student").addEventListener("change", function () { state.sid = this.value; loadTurns(); });
+  $("sendform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = $("msg").value.trim();
+    if (!text || state.busy) return;
+    state.busy = true; $("go").disabled = true; $("sendnote").textContent = "Asking the agent...";
+    var sid = state.sid;
+    fetch("/demo/board/turn", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ student_id: sid, text: text, conversation_id: state.conv[sid] || undefined }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "request failed " + r.status); return j; }); })
+      .then(function (r) {
+        if (r.conversation_id) state.conv[sid] = r.conversation_id;
+        var t = fromLive(r, text);
+        (state.live[sid] = state.live[sid] || []).push(t);
+        $("msg").value = ""; $("sendnote").textContent = "";
+        if (state.sid === sid) { state.sel = t.key; renderList(); renderDetail(t); }
+      })
+      .catch(function (err) { $("sendnote").textContent = "Send failed: " + err.message; })
+      .then(function () { state.busy = false; $("go").disabled = false; });
+  });
+
+  loadStudents().then(loadTurns);
+})();
+</script>
+</body>
+</html>

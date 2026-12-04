@@ -1096,3 +1096,6 @@ def mount_demo(app: FastAPI) -> None:
     router.post("/answer")(answer)
     app.include_router(router)
     app.include_router(pages)
+    from prototype.api import demo_agent_view
+
+    demo_agent_view.mount(app)
