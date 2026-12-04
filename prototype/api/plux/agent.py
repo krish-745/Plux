@@ -70,7 +70,7 @@ def _kind(e: Exception) -> str:
 
 
 def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
-             sleep: Callable[[float], None] = time.sleep) -> TurnOut:
+             sleep: Callable[[float], None] = time.sleep, *, demo_off_notes: bool = False) -> TurnOut:
     started = time.monotonic()
     ledger = ledger or DEFAULT
     ctx = inp.context or {}
@@ -192,7 +192,6 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         vctx = {"tool_results": results, "student_text": inp.text}
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
-        demo_off_notes = bool(page.get("demo_off_notes"))
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
             leaked = bool(LEAK.search(s))
             item_id = page.get("item_id")

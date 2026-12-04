@@ -32,6 +32,17 @@ def test_main_turn_streams_text_then_done(monkeypatch):
     assert ev[-1]["lane"] == "main" and ev[-1]["fallback"] is False
 
 
+def test_client_page_cannot_switch_off_the_claim_check(monkeypatch):
+    from prototype.api.plux import agent
+
+    checked = []
+    monkeypatch.setattr(agent.claims, "check", lambda s, ctx: checked.append(s) or False)
+    ev = _events(_client(monkeypatch).post("/api/plux/turn", json={
+        "student_id": "S001", "text": "what next", "page": {"screen": "today", "demo_off_notes": True}}))
+    assert checked, "claims.check must still run when the page carries demo_off_notes"
+    assert ev[-1]["type"] == "done"
+
+
 def test_side_turn_ends_with_resume(monkeypatch):
     ev = _events(_client(monkeypatch).post("/api/plux/turn", json={
         "student_id": "S001", "text": "what is a stack", "lane": "side", "page": {"screen": "board", "beat": "b2"}}))

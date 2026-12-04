@@ -134,6 +134,46 @@ def test_no_notes_turn_teaches_with_a_clear_disclaimer(demo, monkeypatch):
     assert "no_scope" in json.dumps(out["steps"])
 
 
+def test_no_notes_and_no_skill_match_asks_the_scene_writer_for_the_raw_concept(demo, monkeypatch):
+    from prototype.api import demo_board
+    from prototype.api.board.stock import stock_scenes
+    from prototype.api.plux import agent
+
+    monkeypatch.setattr(demo_board, "_ground", lambda student_id, text: {
+        "text": text, "skills": [], "near": [], "rows": [], "fallback": "no_scope", "ms": 0,
+    })
+    monkeypatch.setattr(agent, "_default_model", lambda lane: Script({"text": "Zorblax is an invented idea."}))
+    monkeypatch.setattr(demo_board, "_candidates", lambda *a, **k: [])
+    monkeypatch.setattr(demo_board, "_by_name", lambda *a, **k: [])
+    seen = []
+    stock = next(iter(stock_scenes().values()))
+
+    def fake_write(skill, rows, text, relation=None, raw=None):
+        seen.append((skill, rows, raw))
+        return stock, {"skill": skill, "name": raw, "tries": [], "model_calls": 0, "source": "model"}
+
+    monkeypatch.setattr(demo_board, "_write_scene", fake_write)
+    out = demo.post("/demo/board/turn", json={"student_id": "S028", "text": "Teach me zorblax quibbling"}).json()
+    assert len(seen) == 1 and seen[0][1] == [] and seen[0][2] == "Teach me zorblax quibbling", seen
+    assert out["scene"] is not None and out["grounded"] is False
+    assert out["board"]["name"] == "Teach me zorblax quibbling"
+
+
+def test_raw_concept_scene_is_validated_and_never_a_stock_lesson(demo, monkeypatch):
+    from prototype.api import demo_board
+    from prototype.api.board.runtime import base_skill_ids
+
+    carrier = sorted(base_skill_ids())[0]
+    monkeypatch.setattr(demo_board, "scene_writer", lambda *a, **k: (lambda skill, repair: {"skill_id": "nope"}))
+    monkeypatch.setattr(demo_board, "get_door_settings", lambda: type("S", (), {"models": ["m"], "llm_fake": False})(),
+                        raising=False)
+    import prototype.api.config as config
+    monkeypatch.setattr(config, "get_door_settings", lambda: type("S", (), {"models": ["m"], "llm_fake": False})())
+    scene, info = demo_board._write_scene(carrier, [], "Teach me zorblax", raw="zorblax")
+    assert scene is None and info["source"] == "none"
+    assert [t["result"] for t in info["tries"]] == ["rejected", "rejected"]
+
+
 def test_demo_page_inline_script_parses(demo):
     html = demo.get("/demo/board").text
     script = re.search(r"<script>(.*?)</script>", html, re.S).group(1)

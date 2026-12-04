@@ -55,7 +55,8 @@ SOURCE_WORDS = {"agent_show": "the agent opened or showed it",
                 "agent_search": "it is behind a note the agent's search returned",
                 "ground": "ground() resolved it from the conversation",
                 "ground_near": "last resort: it sits under ground()'s top nodes",
-                "named": "the question names it outright"}
+                "named": "the question names it outright",
+                "raw_concept": "no skill names it: the scene is written for the concept itself"}
 
 
 def enabled() -> bool:
@@ -445,6 +446,13 @@ def _second_topic(text: str, grounded: dict, exclude: str, a_words: set[str] = f
     return min(scored, key=lambda t: t[:4])[4] if scored else None
 
 
+def _named_by(asked: set[str], skill: str) -> bool:
+    """The student's words cover at least half of the skill's name words ("teach me X" must not match a skill
+    that merely shares "teach")."""
+    name, _ = _named(skill)
+    return bool(name) and len(asked & name) * 2 >= len(name)
+
+
 def _by_name(asked: set[str], exclude: str, have: set[str]) -> list[dict]:
     """Every drawable skill whose name or alias shares a word with the question. ground() ranks by meaning and can
     miss a short name ("the binary search tree"), so these are candidates too; _second_topic scores them."""
@@ -510,7 +518,8 @@ def _link(a: str, b: str) -> dict:
     return out
 
 
-def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None = None) -> tuple[Any, dict]:
+def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None = None,
+                 raw: str | None = None) -> tuple[Any, dict]:
     """Model scene, validated, one repair; stock on failure (not for a relation: a single-topic lesson would answer
     the wrong question). `info` keeps every try for the panel."""
     from prototype.api.board.runtime import SceneRejected, validate_scene
@@ -519,8 +528,10 @@ def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None 
 
     cites = frozenset(r["id"] for r in rows)
     numbers = frozenset(m.group() for m in NUMBER.finditer(text))
-    key = (skill, cites, json.dumps(relation, sort_keys=True) if relation else "")
-    info: dict = {"skill": skill, "name": _name(skill), "tries": [], "model_calls": 0}
+    key = (skill, cites, json.dumps(relation, sort_keys=True) if relation else "", raw or "")
+    # raw: a concept no skill names. The validator only accepts a known base skill id, so `skill` is a carrier id
+    # for validation; the scene is written and labelled for the concept, and never falls back to a stock lesson.
+    info: dict = {"skill": skill, "name": raw or _name(skill), "tries": [], "model_calls": 0}
     if key in _SCENES:
         info.update(source="cached", why="the same topic and notes were drawn earlier; reused without a model call")
         return _SCENES[key], info
@@ -552,7 +563,7 @@ def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None 
     if scene is not None:
         info["source"] = "model"
         _SCENES[key] = scene
-    elif relation is None and skill in stock_scenes():
+    elif relation is None and raw is None and skill in stock_scenes():
         scene = stock_scenes()[skill]
         info["source"] = "stock"
         info["why"] = "the fake model writes no scenes" if not live else "the model's scene didn't pass validation"
@@ -747,7 +758,6 @@ def turn(body: TurnBody) -> dict:
     if no_notes:
         page["ask"] = (f"There are no course-note passages for this question. Explain {body.text[:240]} briefly "
                        "from general knowledge. End with this exact sentence: " + NO_NOTES_DISCLAIMER)
-        page["demo_off_notes"] = True
     if is_relation:
         # Code decides topic B and checks the link before the agent answers, so the chat and the Board agree.
         b = _second_topic(body.text, grounded, board["skill"], set(board.get("words") or []))
@@ -774,7 +784,8 @@ def turn(body: TurnBody) -> dict:
     try:
         ctx = {"page": page, "btw": False, "end": False, "off_record": False, "history": history}
         with call_meta(off_record=False):
-            out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane="main"))
+            out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane="main"),
+                           demo_off_notes=no_notes)
         reply = " ".join(out.sentences)
     except Exception:  # noqa: BLE001  the page never sees an error, as on /api/plux/turn
         log.warning("demo agent turn failed", exc_info=True)
@@ -810,11 +821,22 @@ def turn(body: TurnBody) -> dict:
     else:
         cands = _candidates(out, grounded, text=gtext)
         if no_notes:
-            named = _by_name(_stems(gtext), "", {c["skill"] for c in cands})
-            cands += named
+            asked = _stems(gtext)
+            # With no notes, only a skill the student's own words name may be drawn (at least half of its name
+            # words); a weak guess would teach an unrelated topic.
+            cands = [c for c in cands if _named_by(asked, c["skill"])]
+            cands += [c for c in _by_name(asked, "", {c["skill"] for c in cands}) if _named_by(asked, c["skill"])]
         chosen = _choose(cands)
         if chosen:
             scene, scene_info = _write_scene(chosen["skill"], rows, body.text)
+        elif no_notes:
+            from prototype.api.board.runtime import base_skill_ids
+
+            concept = body.text.strip()[:80]
+            carrier = sorted(base_skill_ids())[0]
+            scene, scene_info = _write_scene(carrier, [], body.text, raw=concept)
+            if scene is not None:
+                chosen = {"skill": carrier, "name": concept, "source": "raw_concept", "via": ""}
     ms["scene"] = int((time.monotonic() - t) * 1000)
 
     steps = [{"name": "ground", "args": {"text": gtext[:120]}, "result": {
