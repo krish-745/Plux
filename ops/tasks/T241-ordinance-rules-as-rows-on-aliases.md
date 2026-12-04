@@ -1,14 +1,14 @@
 ---
 id: T241
 type: task
-owner: tech-3
+owner: tech-2
 status: open
 stream: 3
 approver: tech-lead
 links: [T033, T199, T233, R-349, R-381, DQ-06, DQ-12]
 feeds: [5]
 assigned_by: tech-3
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 # T241: The rest of the ordinance as rule rows, on course aliases
 
@@ -42,3 +42,5 @@ updated: 2026-12-04
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+
+**Handed over (tech-3, 5 Dec):** tech-2 now owns this ticket's last step: check each new value in R060–R068 against its quoted ordinance clause, one line each in the T196 sheet (DQ-06). The rows are on `wbs/3.6-rules-on-base` (7a32516d). Watch the §7.4/§8.9 swap and the R036 branch-change note above. The alias list (step 2) is still with tech-1.
