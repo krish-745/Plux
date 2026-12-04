@@ -5,14 +5,35 @@ from functools import lru_cache
 from .runtime import validate_scene
 
 
-def lesson(skill, title, data, variant, rule, ask="fill"):
+def _slides(slides):
+    """Teaching slides before the first question: each is a list of commands drawn on a cleared board."""
+    out = []
+    for cmds in slides:
+        out.append({"command": "board_clear", "region": "all"})
+        out.extend(cmds)
+    return out
+
+
+def _say(text):
+    return {"command": "board_say", "text": text}
+
+
+def _write(ident, content, style="plain"):
+    return {"command": "board_write", "id": ident, "slot": "main", "style": style, "content": content}
+
+
+def lesson(skill, title, data, variant, rule, ask="fill", slides=None, intro=None):
     question = {"command": "board_ask", "component_id": "example", "ask": ask}
+    teach = _slides(slides) + [{"command": "board_clear", "region": "all"}] if slides else []
     return {
         "v": 1, "skill_id": skill, "title": title,
         "beats": [
             {"name": "placement", "commands": [
                 {"command": "board_layout", "template": "single"},
+                *(intro or []),
+                *teach,
                 {"command": "board_draw", "id": "example", "slot": "main", "data": data},
+                *([_say("Your turn. Same idea, new jobs.")] if slides else []),
                 question.copy(),
             ]},
             {"name": "build", "commands": [
@@ -45,7 +66,18 @@ def stock_scripts():
         lesson("fcfs_sjf_srtf", "Shortest job first",
                schedule(("P1", 0, 7), ("P2", 1, 3), ("P3", 2, 1), ("P4", 3, 4)),
                schedule(("A", 0, 5), ("B", 1, 2), ("C", 2, 6)),
-               "Run the *shortest* job that has *arrived*."),
+               "Run the *shortest* job that has *arrived*.",
+               intro=[{"command": "board_draw", "id": "worked", "slot": "main",
+                       "data": schedule(("A", 0, 4), ("B", 1, 3), ("C", 2, 1))},
+                      _say("Three jobs arrive at different times. Each needs some time on the CPU.")],
+               slides=[
+                   [_write("order", "Run order: A (0 to 4), then C (4 to 5), then B (5 to 8). "
+                                    "At 4, C is the shortest job waiting, so it jumps ahead of B."),
+                    _say("Whenever the CPU frees up, it picks the shortest job that is waiting.")],
+                   [_write("waits", "Wait = start - arrival. A waits 0, C waits 2, B waits 4. Average = 6 / 3 = 2."),
+                    _write("rule1", "Run the *shortest* job that has *arrived*.", "rule"),
+                    _say("Waiting time is when a job starts, minus when it arrived.")],
+               ]),
         lesson("sql_select_where", "What comes back?",
                table(["credits", "term"], [("A", [4, 2]), ("B", [3, 2]), ("C", [2, 3]), ("D", [4, 3])],
                      "at_least", 3),

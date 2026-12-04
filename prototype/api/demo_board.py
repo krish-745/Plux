@@ -120,6 +120,25 @@ point inside a sentence wrap words as <f ref="example.node:8">this node</f> (at 
 in a board_say must appear in the drawn data or the student's message; never write "the answer is"; ids are
 lowercase. At most 12 things on the board. Keep the narration short. Teach from the given notes, in plain words.
 
+SLIDES. The student sees the Board, not a wall of text, so teach in 2 or 3 slides BEFORE the first question, all inside
+the "placement" beat. A slide is a fresh board: begin each one after the first with {"command":"board_clear",
+"region":"all","keep":[]}. Follow "chat_reply" (the explanation the student just read): reuse its example and its steps,
+never a different example, and never state a number the validator cannot find in a drawn component. Element ids are
+unique for the whole lesson, even after a clear, so give every draw and write a new id.
+ slide 1, the problem: board_draw a WORKED component (id "worked") that holds the chat reply's example, then one
+   board_say.
+ slide 2, the working: board_clear, then board_write (style "plain", slot "main", up to 250 chars) the steps in order
+   with the reply's numbers, then one board_say. A tree can instead use board_step on "worked" before the clear.
+ slide 3, the result or rule: only when chat_reply is long (more than about 600 characters, or three or more steps):
+   board_clear, then board_write the outcome and a style "rule" write of at most 9 words, then one board_say. A short
+   reply gets just slides 1 and 2.
+ then board_clear, board_draw the component "example" with NEW data (this is the question), one board_say, and the
+ board_ask last. The later beats (build, rule, ...) then say more, as in the example; transfer ends the lesson.
+Choose the component that fits the topic: tree for search trees, funnel for stage drop-off, stack for recursion,
+schedule for CPU scheduling (it shows the job table; put the run order and waits in the slide 2 and 3 writes), table
+for row filtering or scoring, equation for precision or LTV:CAC, matrix for a product cell, contrast for colour
+contrast. A raw concept with no matching component: use table to show the example's numbers, and writes for the steps.
+
 When "relation" is given, the lesson connects two topics: use board_layout "split", draw topic A's component in
 "left" and topic B's in "right", then say and write the link the relation gives (only that link; never invent one),
 pointing at both drawings. Ask about the left drawing in placement, and variant the left drawing in transfer."""
@@ -129,12 +148,24 @@ EXAMPLE = {
     "beats": [
         {"name": "placement", "commands": [
             {"command": "board_layout", "template": "single"},
-            {"command": "board_draw", "id": "example", "slot": "main",
+            {"command": "board_draw", "id": "worked", "slot": "main",
              "data": {"component": "tree", "keys": [8, 3, 10, 1, 6], "insert": 7}},
-            {"command": "board_say", "text": "Here is a search tree. Before I explain, where would you put 7?"},
+            {"command": "board_say", "text": "A search tree holds 8, 3, 10, 1 and 6. Where does 7 go?"},
+            {"command": "board_clear", "region": "all", "keep": []},
+            {"command": "board_write", "id": "steps", "slot": "main", "style": "plain",
+             "content": "7 is less than 8, so go left. 7 is more than 3, so go right. 7 is more than 6, so it sits right of 6."},
+            {"command": "board_say", "text": "Each step is one comparison, then a turn."},
+            {"command": "board_clear", "region": "all", "keep": []},
+            {"command": "board_write", "id": "result", "slot": "main", "style": "rule",
+             "content": "Smaller goes *left*. Bigger goes *right*."},
+            {"command": "board_say", "text": "That one rule places every key."},
+            {"command": "board_clear", "region": "all", "keep": []},
+            {"command": "board_draw", "id": "example", "slot": "main",
+             "data": {"component": "tree", "keys": [50, 30, 70, 20, 40], "insert": 45}},
+            {"command": "board_say", "text": "Your turn. Where does 45 go?"},
             {"command": "board_ask", "component_id": "example", "ask": "choose"}]},
         {"name": "build", "commands": [
-            {"command": "board_say", "text": "Start at <f ref=\"example.node:8\">the root</f>. Smaller keys go left."},
+            {"command": "board_say", "text": "Start at <f ref=\"example.node:50\">the root</f>. Smaller keys go left."},
             {"command": "board_write", "id": "rule", "near": "example", "style": "rule",
              "content": "Smaller goes *left*. Bigger goes *right*."}]},
         {"name": "transfer", "commands": [
@@ -162,7 +193,8 @@ def _parse(text: str) -> dict:
     return draft
 
 
-def scene_writer(skill_name: str, notes: list[dict], text: str, used: dict, relation: dict | None = None):
+def scene_writer(skill_name: str, notes: list[dict], text: str, used: dict, relation: dict | None = None,
+                 reply: str = ""):
     """One model call per try through the door. `used` counts calls and keeps the last error."""
 
     def propose(skill_id: str, repair: str | None) -> dict | None:
@@ -175,6 +207,8 @@ def scene_writer(skill_name: str, notes: list[dict], text: str, used: dict, rela
         user: dict = {"skill_id": skill_id, "skill": skill_name, "student_message": text[:300],
                       "notes": [{"id": n["id"], "text": n["text"][:700]} for n in notes[:3]],
                       "example_scene": EXAMPLE}
+        if reply:
+            user["chat_reply"] = reply[:1800]
         if relation:
             user["relation"] = relation
         if repair:
@@ -525,7 +559,7 @@ def _link(a: str, b: str) -> dict:
 
 
 def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None = None,
-                 raw: str | None = None) -> tuple[Any, dict]:
+                 raw: str | None = None, reply: str = "") -> tuple[Any, dict]:
     """Model scene, validated, one repair; stock on failure (not for a relation: a single-topic lesson would answer
     the wrong question). `info` keeps every try for the panel."""
     from prototype.api.board.runtime import SceneRejected, validate_scene
@@ -534,7 +568,8 @@ def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None 
 
     cites = frozenset(r["id"] for r in rows)
     numbers = frozenset(m.group() for m in NUMBER.finditer(text))
-    key = (skill, cites, json.dumps(relation, sort_keys=True) if relation else "", raw or "")
+    key = (skill, cites, json.dumps(relation, sort_keys=True) if relation else "", raw or "",
+           hash(reply[:1800]))
     # raw: a concept no skill names. The validator only accepts a known base skill id, so `skill` is a carrier id
     # for validation; the scene is written and labelled for the concept, and never falls back to a stock lesson.
     info: dict = {"skill": raw or skill, "name": raw or _name(skill), "tries": [], "model_calls": 0}
@@ -546,7 +581,7 @@ def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None 
     t = time.monotonic()
     scene, used, repair = None, {}, None
     if live:
-        propose = scene_writer(info["name"], rows, text, used, relation)
+        propose = scene_writer(info["name"], rows, text, used, relation, reply)
         for n in (1, 2):
             try:
                 draft = propose(skill, repair)
@@ -826,7 +861,7 @@ def turn(body: TurnBody) -> dict:
         if relation.get("linked"):
             spec = {"topic_a": board["name"], "topic_b": relation["b_name"], "kind": relation["kind"],
                     "path": relation["path_names"], "shared_notes": relation["notes"]}
-            scene, scene_info = _write_scene(board["skill"], rows, body.text, spec)
+            scene, scene_info = _write_scene(board["skill"], rows, body.text, spec, reply=reply)
             chosen = {"skill": board["skill"], "name": board["name"], "source": "relation", "via": relation["b"]}
     else:
         cands = _candidates(out, grounded, text=gtext)
@@ -838,13 +873,13 @@ def turn(body: TurnBody) -> dict:
             cands += [c for c in _by_name(asked, "", {c["skill"] for c in cands}) if _named_by(asked, c["skill"])]
         chosen = _choose(cands)
         if chosen:
-            scene, scene_info = _write_scene(chosen["skill"], rows, body.text)
+            scene, scene_info = _write_scene(chosen["skill"], rows, body.text, reply=reply)
         elif no_notes:
             from prototype.api.board.runtime import base_skill_ids
 
             concept = body.text.strip()[:80]
             carrier = sorted(base_skill_ids())[0]
-            scene, scene_info = _write_scene(carrier, [], body.text, raw=concept)
+            scene, scene_info = _write_scene(carrier, [], body.text, raw=concept, reply=reply)
             if scene is not None:
                 chosen = {"skill": concept, "name": concept, "source": "raw_concept", "via": ""}
     ms["scene"] = int((time.monotonic() - t) * 1000)

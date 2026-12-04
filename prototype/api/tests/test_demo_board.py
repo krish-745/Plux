@@ -148,7 +148,7 @@ def test_no_notes_and_no_skill_match_asks_the_scene_writer_for_the_raw_concept(d
     seen = []
     stock = next(sc for sc in stock_scenes().values() if any(b.check is not None for b in sc.beats))
 
-    def fake_write(skill, rows, text, relation=None, raw=None):
+    def fake_write(skill, rows, text, relation=None, raw=None, reply=""):
         seen.append((skill, rows, raw))
         return stock, {"skill": raw, "name": raw, "tries": [], "model_calls": 0, "source": "model"}
 
@@ -341,3 +341,37 @@ def test_the_trace_shows_every_model_call_and_tool_in_full_and_no_keys(demo, mon
         assert all(g["from"].startswith("agent") for g in given)
     page = demo.get("/demo/board").text
     assert "Under the hood" in page and "innerHTML" not in page
+
+
+def test_multi_slide_scene_passes_validation_and_reaches_the_page_with_several_draws(demo):
+    from prototype.api import demo_board
+    from prototype.api.board.runtime import validate_scene
+    from prototype.api.board.stock import stock_scenes
+
+    # the stock lesson: clear + new draw inside placement, ask last on a component still on the board
+    payload = demo_board._scene_payload(stock_scenes()["fcfs_sjf_srtf"], "0" * 32)
+    cmds = payload["beats"][0]["commands"]
+    names = [c["command"] for c in cmds]
+    assert names.count("board_clear") >= 3 and names.count("board_draw") >= 2 and names[-1] == "board_ask"
+    assert payload["beats"][0]["graded"]
+    # the model-written shape
+    draft = {"v": 1, "skill_id": "bst_search_insert", "title": "t", "beats": [
+        {"name": "placement", "commands": [
+            {"command": "board_layout", "template": "single"},
+            {"command": "board_draw", "id": "worked", "slot": "main",
+             "data": {"component": "tree", "keys": [8, 3, 10, 1, 6], "insert": 7}},
+            {"command": "board_clear", "region": "all", "keep": []},
+            {"command": "board_write", "id": "steps", "slot": "main", "style": "plain", "content": "7 goes left of 8."},
+            {"command": "board_clear", "region": "all", "keep": []},
+            {"command": "board_draw", "id": "example", "slot": "main",
+             "data": {"component": "tree", "keys": [50, 30, 70, 20, 40], "insert": 45}},
+            {"command": "board_ask", "component_id": "example", "ask": "choose"}]},
+        {"name": "build", "commands": [{"command": "board_say", "text": "Smaller goes left."}]},
+        {"name": "transfer", "commands": [
+            {"command": "board_variant", "component_id": "example",
+             "data": {"component": "tree", "keys": [20, 12, 30, 25, 40], "insert": 27}},
+            {"command": "board_ask", "component_id": "example", "ask": "choose"}]}]}
+    compiled = validate_scene(draft, expected_skill="bst_search_insert")
+    out = demo_board._scene_payload(compiled, "0" * 32)
+    assert sum(c["command"] == "board_draw" for c in out["beats"][0]["commands"]) == 2
+    validate_scene(demo_board.EXAMPLE, expected_skill="bst_search_insert")
