@@ -1,0 +1,72 @@
+/* The pull-up "next place" card (engine.ts, PlacePeek.tsx): agentiquette.dev's end-of-chapter peek. Their geometry,
+   unchanged: 96px of the card shows 96px under the page's end, the mat and veil are the page's footprint, the pill
+   sits in the gap. Only the colours are ours: a dark sheet on the sky, the pill in paper. */
+
+.peek { --peek-show: 96px; --peek-seat: 300px; --peek-gap: 96px; --peek-r: 32px; --peek-rest: 0.965; --peek-edge: var(--line); --peek-sheet: #0b1613;
+  position: relative; display: flex; flex-direction: column; width: 100%; flex: none; margin-top: 128px; margin-bottom: -96px; }
+.peek-room { height: calc(var(--peek-gap) + var(--peek-show)); }
+.peek-window { position: absolute; z-index: 1; top: -200dvh; bottom: 0; left: calc(50% - var(--peek-w, 100cqw) / 2); width: var(--peek-w, 100cqw); overflow: clip; contain: layout paint; pointer-events: none; }
+
+/* the page's footprint: the veil dims it as the card rises (the sky is the desk, so the mat draws nothing of its own) */
+.peek-mat, .peek-veil { position: absolute; top: -100dvh; left: 0; right: 0; bottom: calc(var(--peek-gap) + var(--peek-show)); border-radius: 0 0 var(--peek-r) var(--peek-r); pointer-events: none; }
+.peek-veil { background: #060d0b; opacity: 0; }
+
+.peek-card { position: absolute; left: 0; right: 0; top: calc(100% - var(--peek-show)); height: calc(100dvh + 64px); overflow: clip; border-radius: var(--peek-r) var(--peek-r) 0 0; transform: scale(var(--peek-rest)); transform-origin: 50% 0; pointer-events: auto;
+  /* the sky's own colours: a pistachio glow lifting off the lit edge, teal pooling below, on green-black ink */
+  background: radial-gradient(70% 38% at 50% 0%, color-mix(in srgb, var(--c-pis) 24%, transparent), transparent 72%), radial-gradient(90% 55% at 15% 100%, rgb(44 120 104 / 0.3), transparent 70%), var(--peek-sheet);
+  box-shadow: 0 0 0 1px rgb(var(--paper-rgb) / 0.12), inset 0 1px 0 rgb(var(--paper-rgb) / 0.22); }
+/* the sky's dither, in dots, fading away from the lit edge */
+.peek-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(rgb(var(--paper-rgb) / 0.16) 0.9px, transparent 1.3px) 0 0 / 12px 12px; -webkit-mask-image: linear-gradient(#000, transparent 60%); mask-image: linear-gradient(#000, transparent 60%); pointer-events: none; }
+.peek-page { position: absolute; top: 0; left: 0; right: 0; height: 100dvh; display: flex; flex-direction: column; overflow: clip; contain: layout paint; pointer-events: none; user-select: none; -webkit-user-select: none; }
+/* the title sits on the seat line (engine.ts seat()), so it comes into view as the card rises */
+.peek-title { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 224px; color: var(--text); }
+.peek-title h1 { margin: 0; font: 600 44px/1.05 var(--display, var(--ui)); letter-spacing: -0.02em; text-wrap: balance; }
+.peek-way { position: absolute; top: 0; left: 0; right: 0; height: 280px; border-radius: calc(var(--peek-r) - 8px); cursor: pointer; }
+.peek-way:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: -8px; }
+.peek-way.pk-off { pointer-events: none; }
+
+/* the pill in the gap: shown once the end is near, and it rides up with the card */
+.peek-grabber { position: absolute; z-index: 1; left: 50%; top: calc(100% - var(--peek-show) - var(--peek-gap) / 2); translate: -50% -50%; display: flex; align-items: center; height: 40px; padding: 0 17px 0 6px; border-radius: 999px; overflow: hidden; white-space: nowrap;
+  background: var(--paper); color: var(--ground); font: 500 18px/22px var(--ui); letter-spacing: -0.01em; pointer-events: none; opacity: 0; transition: opacity 0.12s linear; }
+.peek-grabber[data-shown] { opacity: 1; }
+.peek-pill-click { pointer-events: auto; cursor: pointer; }
+.peek-grabber[data-shown].peek-pill-click:active { scale: 0.97; }
+.peek-fill { display: none; }
+.peek-pill-label { position: relative; display: flex; align-items: center; gap: 10px; }
+.peek-pill-icon { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 999px; background: color-mix(in srgb, var(--brand-amber) 22%, transparent); }
+.peek-pill-ring { position: absolute; inset: -3px; width: 34px; height: 34px; overflow: visible; rotate: -90deg; }
+.peek-pill-ring circle { fill: none; stroke: var(--brand-amber); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 69.12; stroke-dashoffset: calc(69.12 * (1 - var(--peek-progress, 0))); }
+.peek-pill-arrow { flex: none; width: 17px; height: 17px; color: color-mix(in srgb, var(--ground) 45%, transparent); }
+
+/* waiting for the place to open: the fill pulses */
+@keyframes peek-wait { 50% { opacity: 0.35; } }
+.peek[data-waiting] .peek-pill-label { animation: peek-wait 1.2s ease-in-out infinite; }
+
+/* no pull while a sheet or the browser is doing something else with the wheel; reduced motion keeps the pill, not the flight */
+@media (prefers-reduced-motion: reduce) { .peek[data-waiting] .peek-pill-label { animation: none; } }
+
+/* ── the pull-down: the same card, mirrored. It hangs above the page's top, out of sight, and comes down as you pull ── */
+.peek-top { --peek-show: 96px; --peek-gap: 96px; --peek-r: 32px; --peek-sheet: #0b1613;
+  position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 100dvh; overflow: clip; contain: layout paint; visibility: hidden; pointer-events: none; }
+.peek-top-veil { position: absolute; inset: 0; border-radius: var(--peek-r) var(--peek-r) 0 0; background: #060d0b; opacity: 0; pointer-events: none; }
+.peek-top-card { position: absolute; left: 0; right: 0; bottom: 100%; height: calc(100dvh + 64px); overflow: clip; border-radius: 0 0 var(--peek-r) var(--peek-r); transform-origin: 50% 100%; pointer-events: auto;
+  background: radial-gradient(70% 38% at 50% 100%, color-mix(in srgb, var(--c-pis) 24%, transparent), transparent 72%), radial-gradient(90% 55% at 15% 0%, rgb(44 120 104 / 0.3), transparent 70%), var(--peek-sheet);
+  box-shadow: 0 0 0 1px rgb(var(--paper-rgb) / 0.12), inset 0 -1px 0 rgb(var(--paper-rgb) / 0.22); }
+.peek-top-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(rgb(var(--paper-rgb) / 0.16) 0.9px, transparent 1.3px) 0 0 / 12px 12px; -webkit-mask-image: linear-gradient(transparent 40%, #000); mask-image: linear-gradient(transparent 40%, #000); pointer-events: none; }
+.peek-top .peek-page { top: auto; bottom: 0; }
+.peek-top .peek-title { margin-top: auto; padding: 0 0 224px; }
+.peek-top .peek-way { top: auto; bottom: 0; }
+.peek-top .peek-grabber { top: calc(var(--peek-gap) / 2); }
+
+/* a page that steps through parts of its own keeps the card away until its last part's end (and its first part's start) */
+.ag-scroll:has([data-peek-hold~='end']) .pk-end, .ag-scroll:has([data-peek-hold~='start']) .pk-top { display: none; }
+
+/* ── the curtain (curtain.ts): the landed card, kept over the screen while the place changes under it ── */
+.peek-curtain { --peek-show: 96px; --peek-r: 32px; --peek-sheet: #0b1613; position: fixed; z-index: 29; pointer-events: none; contain: layout paint;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.peek-curtain > * { position: absolute; inset: 0; top: 0; bottom: 0; height: auto; transform: none; }
+.peek-curtain .peek-title { transition: opacity 260ms ease-out, translate 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.peek-curtain[data-side='start'] .peek-page { top: auto; bottom: 0; }
+.peek-curtain[data-side='start'] .peek-title { margin-top: auto; padding: 0 0 224px; }
+.peek-curtain[data-lift] { opacity: 0; }
+.peek-curtain[data-lift] .peek-title { opacity: 0; translate: 0 -14px; }

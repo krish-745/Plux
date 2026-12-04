@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import DevFeedback from './DevFeedback'
 import PlaceNav from './PlaceNav'
+import PlacePeek from '@/base/peek/PlacePeek'
 import RiffsMount from './RiffsMount'
 
 export const metadata: Metadata = { title: 'Plux', icons: { icon: '/favicon.svg' } }
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <DevFeedback />
         <RiffsMount />
         <PlaceNav />
+        <PlacePeek />
       </body>
     </html>
   )

@@ -80,11 +80,15 @@ function arrived(to: URL, again: boolean) {
   })
 }
 
-/** Open the place at `href`. `how: 'key'` (1–6) cuts instead of moving. */
-export function goPlace(href: string, how: 'tap' | 'key' = 'tap') {
+/** Open the place at `href`. `how: 'key'` (1–6) cuts instead of moving. `'peek'` is the end-of-page pull: its card has
+    flown over the whole screen and stays there as a curtain (peek/curtain.ts, named place-curtain), so the swap happens
+    out of sight: the page under it does not animate, the place's own entrances are finished, and only the nav's lit
+    square and Plux move. Resolves once the next place has drawn (a pull: once the transition is over, which is when its
+    curtain lifts). */
+export function goPlace(href: string, how: 'tap' | 'key' | 'peek' = 'tap'): Promise<void> {
   const to = new URL(href, location.href)
   const from = new URL(location.href)
-  if (to.href === from.href) return
+  if (to.href === from.href) return Promise.resolve()
   const sameDoc = pathOf(to) === pathOf(from) && to.search === from.search
   const commit = () => {
     if (sameDoc) location.hash = to.hash
@@ -94,25 +98,34 @@ export function goPlace(href: string, how: 'tap' | 'key' = 'tap') {
   const p = placeOf(from)
   const q = placeOf(to)
   const again = !!q && q !== p && seen.has(q)
-  const doc = document as Document & { startViewTransition?: (update: () => Promise<void>) => { finished: Promise<void> } }
-  if (!doc.startViewTransition || (!sameDoc && !router)) return notePlace(to), commit()
+  const doc2 = document as Document & { startViewTransition?: (update: () => Promise<void>) => { finished: Promise<void>; updateCallbackDone: Promise<void> } }
+  if (!doc2.startViewTransition || (!sameDoc && !router)) {
+    notePlace(to)
+    commit()
+    return arrived(to, how === 'peek')
+  }
   notePlace(to)
   const a = PLACES.indexOf((p ?? 'today') as never)
   const b = PLACES.indexOf((q ?? 'today') as never)
   const html = document.documentElement
   const n = ++seq
-  html.dataset.placeNav = how === 'key' ? 'cut' : again ? 'plain' : b >= a ? 'r' : 'l'
+  html.dataset.placeNav = how === 'key' ? 'cut' : how === 'peek' ? 'peek' : again ? 'plain' : b >= a ? 'r' : 'l'
   delete html.dataset.placePhase
-  const vt = doc.startViewTransition(async () => {
+  const vt = doc2.startViewTransition(async () => {
     html.dataset.placePhase = 'new' // the old frame is captured: from here the page that comes takes its own name
     commit()
-    await arrived(to, again)
+    await arrived(to, again || how === 'peek')
   })
-  vt.finished.finally(() => {
-    if (seq !== n) return
-    delete html.dataset.placeNav
-    delete html.dataset.placePhase
-  })
+  vt.finished
+    .catch(() => {})
+    .finally(() => {
+      if (seq !== n) return
+      delete html.dataset.placeNav
+      delete html.dataset.placePhase
+    })
+  /* A pull's curtain lifts once the transition is over: lifting it inside one ties its fade to the main thread (a live
+     element is repainted into the transition's image), and a place's first effects there made it stutter. */
+  return (how === 'peek' ? vt.finished : vt.updateCallbackDone).catch(() => {})
 }
 
 /** Should this click change place here? Plain left clicks on a same-origin link from one place to another. */
