@@ -1,0 +1,33 @@
+screen	mvp_file	title	calls_api	rids
+landing	frontend/src/base/LandingScreen.tsx	Landing	no	
+welcome	frontend/src/base/OnboardingScreen.tsx	Onboarding	no	
+today	frontend/src/base/HomeScreen.tsx	Home	no	
+map	frontend/src/base/MapScreen.tsx	Plan	no	R-022;R-126;R-142;R-199;R-207;R-225;R-340;R-342;R-343
+you	frontend/src/base/YouScreen.tsx	You	no	R-033;R-046;R-127
+board	frontend/src/scenes/LessonsScreen.tsx	Board	no	R-139
+lessons	frontend/src/scenes/LessonsScreen.tsx	Lessons (alias of board)	no	R-139
+arena	frontend/src/mvp/ArenaScreen.tsx	Arena	no	R-034;R-127;R-130
+notebook	frontend/src/mvp/NotebookScreen.tsx	Notebook	no	R-179;R-185;R-186
+fork	frontend/src/mvp/ForkScreen.tsx	Fork	no	
+admin	frontend/src/mvp/AdminScreen.tsx	Admin	no	R-025;R-026;R-027;R-036;R-039;R-050;R-051;R-052;R-053;R-173;R-246
+dev	frontend/src/mvp/holo/DevScreen.tsx	Card art (dev)	no	
+studio	frontend/src/studio/StudioScreen.tsx	Studio	no	R-007;R-011;R-012;R-014;R-020;R-021;R-022;R-023;R-024;R-025;R-027;R-028;R-031;R-032;R-033;R-034;R-035;R-036;R-037;R-038;R-039;R-041;R-042;R-043;R-044;R-045;R-046;R-048;R-053;R-101;R-104;R-105;R-106;R-107;R-110;R-120;R-122;R-125;R-127;R-130;R-139;R-140;R-142;R-143;R-150;R-151;R-156;R-157;R-159;R-160;R-161;R-162;R-165;R-178;R-181;R-182;R-184;R-185;R-186;R-188;R-189;R-190;R-192;R-194;R-195;R-196;R-197;R-199;R-207;R-220;R-221;R-223;R-224;R-225;R-227;R-229;R-246;R-254;R-260;R-271;R-303;R-305;R-306;R-313;R-314;R-340;R-342;R-343;R-355;R-368;R-371;R-374
+todo	frontend/src/studio/TodoScreen.tsx	To design	no	R-007;R-011;R-012;R-014;R-020;R-021;R-022;R-023;R-024;R-025;R-027;R-028;R-031;R-032;R-033;R-034;R-035;R-036;R-037;R-038;R-039;R-041;R-042;R-043;R-044;R-045;R-046;R-048;R-053;R-101;R-104;R-105;R-106;R-107;R-110;R-120;R-122;R-125;R-127;R-130;R-139;R-140;R-142;R-143;R-150;R-151;R-156;R-157;R-159;R-160;R-161;R-162;R-165;R-178;R-181;R-182;R-184;R-185;R-186;R-188;R-189;R-190;R-192;R-194;R-195;R-196;R-197;R-199;R-207;R-220;R-221;R-223;R-224;R-225;R-227;R-229;R-246;R-254;R-260;R-271;R-303;R-305;R-306;R-313;R-314;R-340;R-342;R-343;R-355;R-368;R-371;R-374
+changes-tray	frontend/src/mvp/ChangesTray.tsx	Changes tray (TopBar)	no	R-189
+today-changes	frontend/src/mvp/ChangeCards.tsx	Changes (#today/changes)	no	R-014;R-254
+today-coming	frontend/src/mvp/OutsideStep.tsx	Coming up (#today/coming)	no	
+today-deck	frontend/src/mvp/Today.tsx	Daily deck (#today/deck)	no	
+today-todos	frontend/src/mvp/Today.tsx	To-dos (#today/todos)	no	
+today-packs	frontend/src/mvp/TodayMore.tsx	Packs (#today/packs)	no	
+today-week	frontend/src/mvp/TodayMore.tsx	Week reckoning (#today/week)	no	
+today-cards	frontend/src/mvp/CardsCollection.tsx	Cards collection (#today/cards)	no	
+check-sheet	frontend/src/mvp/CheckSheet.tsx	Check sheet	no	
+proven-reveal	frontend/src/mvp/ProvenReveal.tsx	Proven reveal	no	
+rewards	frontend/src/mvp/Rewards.tsx	Rewards (You > stamps)	no	R-194
+plan-trail	frontend/src/mvp/Trail.tsx	Trail and plan views (Map)	no	
+cards-review	frontend/src/mvp/CardsReview.tsx	Cards review (studio, dev)	no	
+unsure	frontend/src/mvp/Unsure.tsx	Unsure talk and when-then (onboarding)	no	
+voice-pick	frontend/src/mvp/VoicePick.tsx	Voice picker (You)	no	
+dock	frontend/src/mvp/DockReply.tsx	Agent dock reply	no	R-011;R-012;R-042;R-188;R-271
+arena-studio-room	frontend/src/mvp/StudioRooms.tsx	Arena studio rooms	no	R-151;R-159;R-355
+open-card-pack	frontend/src/mvp/holo/Pack.tsx	Card pack and open card	no	
