@@ -224,3 +224,34 @@ def test_cutover_shows_become_actions_the_web_app_handles(client, monkeypatch):
         {"type": "ask", "label": "Evenings", "payload": {"text": "Evenings"}},
         {"type": "practise", "label": reply["actions"][2]["label"], "payload": {"topic": topic}}]
     assert len(reply["detail"]["shows"]) == 4  # cards (and maps, modality cards) stay in detail: no web handler yet
+
+
+def test_cutover_typed_go_ahead_approves_the_open_card(client, monkeypatch):
+    """e2e step 7's "go ahead": answered in code against the newest open card, as the Professor does (6.4)."""
+    import prototype.api.main as main
+
+    w = main.world()
+    sid = _sid(client)
+    for p in main.proposals.open_for(w, sid):  # start from no open card
+        main.proposals.decline(w, sid, p["id"])
+    asked = []
+
+    def agent(*args, **kwargs):
+        asked.append(args[0].text)
+        return TurnOut(turn_id="agent-turn", lane="main", offered=[], sentences=["Agent reply."])
+
+    monkeypatch.setenv("PLUX_CUTOVER", "1")
+    monkeypatch.setattr(main, "run_turn", agent)
+    assert client.post("/api/professor/turn", json={"student_id": sid, "text": "go ahead"}).json()["source"] == "agent"
+    assert asked == ["go ahead"]  # no card open: the agent answers
+
+    before = w.profile(sid).goal_id
+    to = next(g for g in w.kg.goals if g != before)
+    _agent(monkeypatch, writes=[{"kind": "change", "status": "proposed", "student_id": sid, "change": "change_goal",
+                                 "args": {"card": None, "minutes": None, "steps": None, "goal": to}, "why": "asked"}])
+    pid = client.post("/api/professor/turn", json={"student_id": sid, "text": "switch my goal"}).json()["proposal"]["id"]
+    monkeypatch.setattr(main, "run_turn", agent)
+    reply = client.post("/api/professor/turn", json={"student_id": sid, "text": "go ahead"}).json()
+    assert reply["source"] == "rules" and reply["applied"]["proposal"] == pid, reply
+    assert w.profile(sid).goal_id == to and asked == ["go ahead"]
+    assert WEB_KEYS <= reply.keys()
