@@ -6,5 +6,6 @@ import type { RiffVersion } from 'visual-riffs'
  * app/riffs/onboarding/vN), changes only the copy, and appends one line here. Workflow: frontend/CLAUDE.md, "Riffs".
  */
 export const versions: RiffVersion[] = [
-  { label: 'Onboarding (pinned)', note: 'The onboarding we go ahead with: lanyard talk on the chat layer\'s parts, no mascot beside replies, streamed text, tool calls you can open, times, feedback.', url: '/riffs/onboarding/v4' }
+  { label: 'Onboarding (pinned)', note: 'The onboarding we go ahead with: lanyard talk on the chat layer\'s parts, no mascot beside replies, streamed text, tool calls you can open, times, feedback.', url: '/riffs/onboarding/v4' },
+  { label: 'Today v1', note: 'One centred column: the day\'s deck fans into an arc with Plux in its bowl, the picked card plays under it, the rest in two hairline lists. Arc and Stack behind the dev bar.', url: '/riffs/today/v1' }
 ]
