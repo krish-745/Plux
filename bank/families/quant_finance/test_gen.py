@@ -188,3 +188,50 @@ def test_independent_recomputation_by_kind():
     # every independent kind above was actually reached
     assert {"bin_price", "bs_call", "ruin_fair_dur", "bond_price", "dur_mac", "ar_k", "mv_var", "garch_k"} <= set(seen), seen
     assert sum(seen.values()) >= 25
+
+
+BS_PRICE_KINDS = {"bs_call", "bs_put", "bs_timevalue", "bs_parity", "bs_straddle", "bs_call2", "bs_digital"}
+
+
+def test_black_scholes_keys_match_closed_form_and_state_assumptions():
+    seen = 0
+    for i in ITEMS:
+        p = _p(i)
+        if p and p["kind"] in BS_PRICE_KINDS:
+            seen += 1
+            assert abs(float(p["value"]) - float(p["check"])) <= 0.02, (i["id"], p["value"], p["check"])
+            if i["format"] == "numeric":
+                assert abs(float(i["answer"]) - float(p["check"])) <= 0.02 and i["tolerance"] >= 0.02
+            assert "no dividends" in i["question_text"] or "non-dividend-paying" in i["question_text"], i["id"]
+    assert seen >= 7
+
+
+def test_no_impossible_mcq_options():
+    for i in ITEMS:
+        p = _p(i)
+        if i["format"] != "mcq" or not p:
+            continue
+        vals = [float(F(o)) for o in i["options"]]
+        if p["units"] == "probability":
+            assert all(0 <= v <= 1 for v in vals), (i["id"], i["options"])
+        if p["units"] == "percent squared":
+            assert all(v >= 0 for v in vals), (i["id"], i["options"])
+        if p["kind"].startswith("bs_") and p["units"] == "currency units":
+            assert all(v >= 0 for v in vals), (i["id"], i["options"])
+
+
+def test_stems_state_their_assumptions():
+    for i in ITEMS:
+        p = _p(i)
+        q = i["question_text"]
+        if p and p["kind"].startswith("var_") and p["kind"] != "var_hist":
+            assert "positive loss" in q and "z" in q and ("normal" in q), i["id"]
+            if p["kind"] in ("var_mean", "var_horizon_mean"):
+                assert "mean is included" in q
+            if i["format"] == "numeric":
+                assert i["tolerance"] >= 0.005
+        if p and p["kind"].startswith("ar_"):
+            assert "white noise" in q and "percent" in q, i["id"]
+        if p and p["kind"] in ("ito_mean", "ito_m2"):
+            assert "constants" in q and "(2\\mu" not in q and i["tolerance"] >= 0.02
+            assert all(len(x.split("= ")[-1].rstrip("$")) >= 8 for x in q.split("constants: ")[1].split(". What")[0].split(", "))

@@ -3,7 +3,7 @@
     "id": "probability_01",
     "kind": "probability",
     "title": "Two heads in a row",
-    "scenario": "A fair coin is tossed until HH appears.",
+    "scenario": "A fair coin is tossed until HH appears. Find the expected number of tosses.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -16,7 +16,11 @@
         "id": "states",
         "triggers": [
           "no head",
-          "one head"
+          "one head",
+          "state 0",
+          "saw a head",
+          "after h",
+          "last toss"
         ],
         "expected": "Track whether the last toss was a head.",
         "probes": [
@@ -28,7 +32,10 @@
         "id": "equations",
         "triggers": [
           "equation",
-          "recurrence"
+          "recurrence",
+          "first step",
+          "e0 =",
+          "markov"
         ],
         "expected": "Set E0 = 1 + (E0 + E1)/2 and E1 = 1 + E0/2.",
         "probes": [
@@ -40,7 +47,9 @@
         "id": "answer",
         "triggers": [
           "six",
-          "6 tosses"
+          "6 tosses",
+          "e0 = 6",
+          "6"
         ],
         "expected": "Solving gives six expected tosses.",
         "probes": [
@@ -54,7 +63,7 @@
     "id": "probability_02",
     "kind": "probability",
     "title": "Positive test",
-    "scenario": "A condition affects 1% of people. A test has 90% sensitivity and 95% specificity.",
+    "scenario": "A condition affects 1% of people. A test has 90% sensitivity and 95% specificity. A randomly selected person tests positive. Find the probability that they have the condition.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -67,7 +76,9 @@
         "id": "prior",
         "triggers": [
           "prior",
-          "base rate"
+          "base rate",
+          "0.01",
+          "1%"
         ],
         "expected": "Use prior 0.01.",
         "probes": [
@@ -79,7 +90,10 @@
         "id": "false positives",
         "triggers": [
           "false positive",
-          "specificity"
+          "specificity",
+          "0.05",
+          "5%",
+          "false positive rate"
         ],
         "expected": "False positive probability is 0.05.",
         "probes": [
@@ -91,7 +105,16 @@
         "id": "posterior",
         "triggers": [
           "posterior",
-          "bayes"
+          "bayes",
+          "0.009",
+          "0.0585",
+          "15.38%",
+          "p(condition | positive)",
+          "positive predictive value",
+          "2/13",
+          "0.15",
+          "0.154",
+          "15.4%"
         ],
         "expected": "The positive predictive value is 0.009/(0.009+0.0495), about 15.4%.",
         "probes": [
@@ -105,7 +128,7 @@
     "id": "probability_03",
     "kind": "probability",
     "title": "Two draws",
-    "scenario": "A bag has 3 red and 2 blue balls. Draw two without replacement.",
+    "scenario": "A bag has 3 red and 2 blue balls. Draw two without replacement. Find the probability that both balls drawn are red.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -118,7 +141,10 @@
         "id": "first",
         "triggers": [
           "first draw",
-          "3/5"
+          "3/5",
+          "0.6",
+          "60%",
+          "three fifths"
         ],
         "expected": "First red probability is 3/5.",
         "probes": [
@@ -130,7 +156,11 @@
         "id": "second",
         "triggers": [
           "second draw",
-          "2/4"
+          "2/4",
+          "1/2",
+          "0.5",
+          "half",
+          "50%"
         ],
         "expected": "After a red, the second red probability is 2/4.",
         "probes": [
@@ -142,7 +172,13 @@
         "id": "result",
         "triggers": [
           "3/10",
-          "0.3"
+          "0.3",
+          "30%",
+          "three tenths",
+          "6/20",
+          "c(3,2)/c(5,2)",
+          "choose",
+          "0.30"
         ],
         "expected": "Multiply to obtain 3/10.",
         "probes": [
@@ -169,7 +205,10 @@
         "id": "indicator",
         "triggers": [
           "indicator",
-          "each coin"
+          "each coin",
+          "bernoulli",
+          "0 or 1",
+          "x_i"
         ],
         "expected": "Define an indicator for each head.",
         "probes": [
@@ -181,7 +220,12 @@
         "id": "linearity",
         "triggers": [
           "linearity",
-          "sum expectations"
+          "sum expectations",
+          "add expectations",
+          "sum of expectations",
+          "binomial",
+          "4 * 1/2",
+          "4 x 1/2"
         ],
         "expected": "Sum expectations without requiring independence.",
         "probes": [
@@ -193,7 +237,10 @@
         "id": "result",
         "triggers": [
           "two heads",
-          "expected number is 2"
+          "expected number is 2",
+          "e = 2",
+          "2",
+          "two"
         ],
         "expected": "Four times one half is two.",
         "probes": [
@@ -220,7 +267,14 @@
         "id": "complement",
         "triggers": [
           "complement",
-          "no heads"
+          "no heads",
+          "all tails",
+          "zero heads",
+          "ttt",
+          "1/8",
+          "0.125",
+          "(1/2)^3",
+          "1 - 1/8"
         ],
         "expected": "Use the complement of no heads.",
         "probes": [
@@ -232,7 +286,9 @@
         "id": "independence",
         "triggers": [
           "independent",
-          "multiply"
+          "multiply",
+          "each toss",
+          "1/2 x 1/2 x 1/2"
         ],
         "expected": "Multiply three half probabilities.",
         "probes": [
@@ -244,7 +300,10 @@
         "id": "result",
         "triggers": [
           "7/8",
-          "0.875"
+          "0.875",
+          "87.5%",
+          "seven eighths",
+          "0.88"
         ],
         "expected": "Subtract 1/8 from one to obtain 7/8.",
         "probes": [
@@ -508,7 +567,7 @@
     "id": "probability_06",
     "kind": "probability",
     "title": "Waiting for a six",
-    "scenario": "A fair die is rolled until the first 6 shows. Find the expected number of rolls.",
+    "scenario": "A fair 6-sided die is rolled until the first 6 shows. Find the expected number of rolls. Find the expected number of rolls.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -521,7 +580,11 @@
         "id": "setup",
         "triggers": [
           "success chance",
-          "each roll"
+          "each roll",
+          "1/6",
+          "one sixth",
+          "independent",
+          "p = 1/6"
         ],
         "expected": "Each roll is an independent trial that succeeds with probability 1/6.",
         "probes": [
@@ -533,7 +596,11 @@
         "id": "method",
         "triggers": [
           "first step",
-          "geometric"
+          "geometric",
+          "1/p",
+          "recurrence",
+          "e = 1 +",
+          "first roll"
         ],
         "expected": "Use E = 1 + (5/6)E, or the geometric mean 1/p.",
         "probes": [
@@ -545,7 +612,10 @@
         "id": "answer",
         "triggers": [
           "six rolls",
-          "6 rolls"
+          "6 rolls",
+          "e = 6",
+          "6",
+          "six"
         ],
         "expected": "Solving gives E = 6 rolls.",
         "probes": [
@@ -573,7 +643,11 @@
         "id": "states",
         "triggers": [
           "no progress",
-          "last toss was a head"
+          "last toss was a head",
+          "state 0",
+          "saw a head",
+          "after h",
+          "equation"
         ],
         "expected": "Track two states: nothing yet, and last toss was a head.",
         "probes": [
@@ -585,7 +659,11 @@
         "id": "equations",
         "triggers": [
           "first step",
-          "recurrence"
+          "recurrence",
+          "two geometric",
+          "2 + 2",
+          "e1 =",
+          "e0 ="
         ],
         "expected": "Set E0 = 1 + (E0 + E1)/2 and E1 = 1 + E1/2.",
         "probes": [
@@ -597,7 +675,10 @@
         "id": "answer",
         "triggers": [
           "four tosses",
-          "4 tosses"
+          "4 tosses",
+          "e0 = 4",
+          "4",
+          "four"
         ],
         "expected": "Solving gives E1 = 2 and E0 = 4 tosses, faster than HH.",
         "probes": [
@@ -611,7 +692,7 @@
     "id": "probability_08",
     "kind": "probability",
     "title": "Shared birthday, small year",
-    "scenario": "Four people each get a birthday uniformly from a 10-day year. Find the chance that at least two share one.",
+    "scenario": "Four people independently get a birthday uniformly from a 10-day year. Find the chance that at least two share one.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -625,7 +706,11 @@
         "id": "setup",
         "triggers": [
           "10 days",
-          "equally likely"
+          "equally likely",
+          "10^4",
+          "10000",
+          "independent",
+          "uniformly"
         ],
         "expected": "There are 10^4 equally likely birthday lists.",
         "probes": [
@@ -637,7 +722,14 @@
         "id": "method",
         "triggers": [
           "complement",
-          "all different"
+          "all different",
+          "all distinct",
+          "no match",
+          "5040",
+          "no two share",
+          "1 - 5040/10000",
+          "10*9*8*7",
+          "10 x 9 x 8 x 7"
         ],
         "expected": "Count lists with all different days: 10*9*8*7 = 5040, and take the complement.",
         "probes": [
@@ -649,7 +741,12 @@
         "id": "answer",
         "triggers": [
           "62/125",
-          "0.496"
+          "0.496",
+          "0.504",
+          "49.6%",
+          "496/1000",
+          "one minus 0.504",
+          "0.5"
         ],
         "expected": "The chance is 1 - 5040/10000 = 62/125 = 0.496.",
         "probes": [
@@ -663,7 +760,7 @@
     "id": "probability_09",
     "kind": "probability",
     "title": "Four coupons",
-    "scenario": "Each box has one of 4 equally likely coupons. Find the expected number of boxes to collect all 4.",
+    "scenario": "Each box independently has one of 4 equally likely coupons. Find the expected number of boxes to collect all 4.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -677,7 +774,11 @@
         "id": "stages",
         "triggers": [
           "stage",
-          "new coupon"
+          "new coupon",
+          "distinct",
+          "already have",
+          "each stage",
+          "coupons you hold"
         ],
         "expected": "Split into stages by how many distinct coupons you already hold.",
         "probes": [
@@ -689,7 +790,12 @@
         "id": "method",
         "triggers": [
           "geometric",
-          "add the waits"
+          "add the waits",
+          "linearity",
+          "harmonic",
+          "4/3",
+          "4/4 + 4/3",
+          "sum of expectations"
         ],
         "expected": "Stage k waits a geometric time with mean 4/(4-k); add them by linearity.",
         "probes": [
@@ -701,7 +807,15 @@
         "id": "answer",
         "triggers": [
           "25/3",
-          "8.33"
+          "8.33",
+          "8 1/3",
+          "eight and a third",
+          "twenty-five thirds",
+          "25 thirds",
+          "8.333",
+          "8.3",
+          "833.3%",
+          "833.333%"
         ],
         "expected": "The total is 4(1 + 1/2 + 1/3 + 1/4) = 25/3, about 8.333 boxes.",
         "probes": [
@@ -729,7 +843,13 @@
         "id": "setup",
         "triggers": [
           "absorbing",
-          "boundaries"
+          "boundaries",
+          "p(0)=0",
+          "p(10)=1",
+          "p(0) = 0",
+          "p(10) = 1",
+          "absorbing barriers",
+          "state 3"
         ],
         "expected": "States 0 and 10 absorb; p(i) is the chance of reaching 10 from i.",
         "probes": [
@@ -741,7 +861,13 @@
         "id": "method",
         "triggers": [
           "harmonic",
-          "linear in i"
+          "linear in i",
+          "martingale",
+          "optional stopping",
+          "recurrence",
+          "i/10",
+          "gambler's ruin",
+          "linear"
         ],
         "expected": "Fairness gives p(i) = (p(i-1)+p(i+1))/2, so p is linear in i with p(0)=0 and p(10)=1.",
         "probes": [
@@ -753,7 +879,10 @@
         "id": "answer",
         "triggers": [
           "3/10",
-          "0.3"
+          "0.3",
+          "30%",
+          "three tenths",
+          "0.30"
         ],
         "expected": "So p(3) = 3/10 = 0.3.",
         "probes": [
@@ -781,7 +910,10 @@
         "id": "setup",
         "triggers": [
           "unit square",
-          "two cut points"
+          "two cut points",
+          "x and y",
+          "uniform",
+          "two points"
         ],
         "expected": "Treat the two cuts (x, y) as a point in the unit square.",
         "probes": [
@@ -793,7 +925,14 @@
         "id": "method",
         "triggers": [
           "each piece",
-          "less than half"
+          "less than half",
+          "triangle inequality",
+          "< 1/2",
+          "< 0.5",
+          "1/8",
+          "each piece below",
+          "less than 1/2",
+          "no piece"
         ],
         "expected": "A triangle needs every piece below 1/2, which cuts out the corners; the good region is two triangles of area 1/8.",
         "probes": [
@@ -805,7 +944,11 @@
         "id": "answer",
         "triggers": [
           "1/4",
-          "25%"
+          "25%",
+          "0.25",
+          "quarter",
+          "one fourth",
+          "one quarter"
         ],
         "expected": "The chance is 1/4 = 0.25.",
         "probes": [
@@ -833,7 +976,11 @@
         "id": "setup",
         "triggers": [
           "without replacement",
-          "10 choose 3"
+          "10 choose 3",
+          "c(10,3)",
+          "120",
+          "10c3",
+          "equally likely"
         ],
         "expected": "There are C(10,3) = 120 equally likely hands of three balls.",
         "probes": [
@@ -845,7 +992,13 @@
         "id": "method",
         "triggers": [
           "choose 2 red",
-          "hypergeometric"
+          "hypergeometric",
+          "c(4,2)",
+          "4 choose 2",
+          "36",
+          "sequential",
+          "c(4,2)*c(6,1)",
+          "4c2"
         ],
         "expected": "Favourable hands are C(4,2)*C(6,1) = 36.",
         "probes": [
@@ -857,7 +1010,11 @@
         "id": "answer",
         "triggers": [
           "3/10",
-          "0.3"
+          "0.3",
+          "30%",
+          "36/120",
+          "three tenths",
+          "0.30"
         ],
         "expected": "The chance is 36/120 = 3/10 = 0.3.",
         "probes": [
@@ -871,7 +1028,7 @@
     "id": "probability_13",
     "kind": "probability",
     "title": "Best of two dice",
-    "scenario": "Two fair dice are rolled. Find the expected value of the larger one.",
+    "scenario": "Two independent fair 6-sided dice are rolled. Find the expected value of the maximum of the two rolls.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -885,7 +1042,11 @@
         "id": "setup",
         "triggers": [
           "max",
-          "larger"
+          "larger",
+          "maximum",
+          "36 outcomes",
+          "cdf",
+          "max of the two"
         ],
         "expected": "Let M be the larger die; P(M <= k) = (k/6)^2.",
         "probes": [
@@ -897,7 +1058,14 @@
         "id": "method",
         "triggers": [
           "tail sum",
-          "sum of probabilities"
+          "sum of probabilities",
+          "cdf",
+          "pmf",
+          "(2k-1)/36",
+          "k * p(m=k)",
+          "k*p(m=k)",
+          "direct",
+          "sum of k"
         ],
         "expected": "Use E[M] = sum over k of P(M >= k) = sum of (1 - ((k-1)/6)^2).",
         "probes": [
@@ -909,7 +1077,12 @@
         "id": "answer",
         "triggers": [
           "161/36",
-          "4.47"
+          "4.47",
+          "4.472",
+          "4 and 17/36",
+          "4 17/36",
+          "447.2%",
+          "447.222%"
         ],
         "expected": "The total is 161/36, about 4.472.",
         "probes": [
@@ -923,7 +1096,7 @@
     "id": "probability_14",
     "kind": "probability",
     "title": "Three doors",
-    "scenario": "A car sits behind one of three doors. You pick one; the host, who knows, opens a different door with a goat. Find the chance you win by switching.",
+    "scenario": "Monty Hall. A car is placed uniformly at random behind one of three doors, and goats are behind the other two. You pick a door at random. The host, who knows where the car is, always opens an unchosen door with a goat, picking uniformly at random if both unchosen doors hide goats. You may then switch to the remaining closed door. Find the probability that you win the car by switching.",
     "persona": {
       "role": "Probability interviewer",
       "style": "Asks for assumptions and checks each step."
@@ -936,7 +1109,12 @@
         "id": "setup",
         "triggers": [
           "host knows",
-          "opens a goat door"
+          "opens a goat door",
+          "uniform",
+          "1/3",
+          "car is equally likely",
+          "two goats",
+          "random"
         ],
         "expected": "The host never opens your door or the car door, and picks at random if he has a choice.",
         "probes": [
@@ -948,7 +1126,13 @@
         "id": "method",
         "triggers": [
           "condition",
-          "bayes"
+          "bayes",
+          "initial pick",
+          "wrong door",
+          "initial choice",
+          "your pick is wrong",
+          "2/3 of the time",
+          "1/3 chance"
         ],
         "expected": "Condition on the door he opens: your first pick stays right with probability 1/3.",
         "probes": [
@@ -960,7 +1144,13 @@
         "id": "answer",
         "triggers": [
           "2/3",
-          "two thirds"
+          "two thirds",
+          "0.667",
+          "66.7%",
+          "0.67",
+          "67%",
+          "two-thirds",
+          "2 out of 3"
         ],
         "expected": "Switching wins with probability 2/3, about 0.667.",
         "probes": [
@@ -988,7 +1178,12 @@
         "id": "setup",
         "triggers": [
           "second roll",
-          "worth 3.5"
+          "worth 3.5",
+          "7/2",
+          "3.5",
+          "expected value",
+          "average of a roll",
+          "three and a half"
         ],
         "expected": "A fresh roll is worth 7/2 on average, so keep the first roll only if it beats that.",
         "probes": [
@@ -1000,7 +1195,15 @@
         "id": "method",
         "triggers": [
           "threshold",
-          "backward"
+          "backward",
+          "keep 4",
+          "reroll 1",
+          "4 or higher",
+          "above 3.5",
+          "keep the first roll",
+          "reroll if",
+          "if it beats 3.5",
+          "if it is below 3.5"
         ],
         "expected": "Work backward: keep 4, 5 or 6, and reroll 1, 2 or 3.",
         "probes": [
@@ -1012,7 +1215,12 @@
         "id": "answer",
         "triggers": [
           "17/4",
-          "4.25"
+          "4.25",
+          "four and a quarter",
+          "four twenty-five",
+          "$4.25",
+          "4 and 1/4",
+          "425%"
         ],
         "expected": "Value = (1/2)(5) + (1/2)(7/2) = 17/4 = 4.25 dollars.",
         "probes": [

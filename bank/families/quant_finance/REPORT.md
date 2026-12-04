@@ -47,3 +47,11 @@ Every key has a first method and a second method in `generate.py`; a salt where 
 - The 17 skills are in `kg/cs/ext/courses/x_l1_quant_finance.json` but not yet in `seed_data/kg/cs/kg_skills.json`, so `bank.common.check_item` would reject them. `generate.py` adds the 17 ids to `leaf_skills("cs")` at import time (no-op once seed_data holds them). Remove that shim after the seed is rebuilt.
 - No unstated normal CDF values; no American options; no calibration or estimation of GARCH/AR parameters.
 - `bank/test_families.py` has 274 failures in other (`quick_*`) families (`generate()` takes no seed argument). They are not from this family; every `quant_finance` case passes.
+
+## Review fixes (A2)
+
+- Black-Scholes: d1 and d2 are given to 4 d.p., with Phi and e^(-rT) taken at those values, "no dividends" stated, keys computed from the stated values, tolerance 0.02 (test: key within 0.02 of closed form).
+- Ito moments: constants to 6 d.p. in a small table of candidate exponents (no formula in the stem), tolerance 0.02.
+- VaR: normal additive returns, mean included or not, positive-loss VaR and the exact z are stated; numeric tolerance follows the stated z.
+- AR: percent units and zero-mean white noise stated.
+- MCQ: options outside the range of the quantity (probability outside 0 to 1, negative variance or price) are never offered; tested for all items.
