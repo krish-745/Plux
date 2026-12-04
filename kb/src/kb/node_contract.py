@@ -172,14 +172,17 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
             # be absent or have rights that make them unsuitable as a locator.
             cur.execute(
                 """WITH RECURSIVE tree(root_id, node_id, graph, path) AS (
-                     SELECT c.id, c.id, c.graph, ARRAY[c.name]
+                     SELECT c.id, c.id, c.graph, ARRAY[coalesce(course.name, course.course_code, c.id)]
                      FROM kg_nodes c JOIN kg_courses course ON course.id = c.id
                      WHERE c.graph IN ('founder', 'design') AND course.course_type = 'External'
                      UNION ALL
-                     SELECT t.root_id, child.id, t.graph, t.path || child.name
+                     SELECT t.root_id, child.id, t.graph,
+                            t.path || coalesce(topic.name, skill.name, child.id)
                      FROM tree t JOIN kg_edges e ON e.dst = t.node_id AND e.type = 'part_of'
                      JOIN kg_nodes child ON child.id = e.src AND child.graph = t.graph
                        AND child.kind IN ('topic', 'skill')
+                     LEFT JOIN kg_topics topic ON topic.id = child.id
+                     LEFT JOIN kg_skills skill ON skill.id = child.id
                    )
                    SELECT DISTINCT ON (node_id) node_id, graph, path
                    FROM tree WHERE node_id = ANY(%s) AND cardinality(path) > 1

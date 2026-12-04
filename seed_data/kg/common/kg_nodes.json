@@ -999,6 +999,7 @@
 {"id":"geometric_transformations","kind":"topic","origin":"internal","graph":"common"},
 {"id":"ggplot2_grammar","kind":"skill","origin":null,"graph":"common"},
 {"id":"gmaw","kind":"skill","origin":null,"graph":"common"},
+{"id":"goal_upsc","kind":"goal","origin":null,"graph":"common"},
 {"id":"gradient_divergence_curl","kind":"skill","origin":null,"graph":"common"},
 {"id":"gram_schmidt_qr","kind":"skill","origin":null,"graph":"common"},
 {"id":"graph_based_models","kind":"skill","origin":null,"graph":"common"},

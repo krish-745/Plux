@@ -661,7 +661,7 @@ def run(args):
         conn = connect()
         try:
             info = conn.info
-            if (info.host, info.port, info.dbname, info.user) != ("127.0.0.1", 5471, "kb", "kb"):
+            if (info.host, info.port, info.dbname, info.user) != ("127.0.0.1", 5475, "kb", "kb"):
                 raise OverlayError("DATABASE_URL is not the authorized disposable endpoint")
             mark_stage("migrate")
             migrate(conn)
@@ -728,6 +728,31 @@ def run(args):
             final_hash = normalized_seed_sha256(second)
             if first_seed_hash != final_hash:
                 raise OverlayError("clean reload changed normalized seed payload")
+            graph_seed_files = 0
+            if args.write_graph_seed:
+                mark_stage("write_graph_seed")
+                seed = Path(release.SEED)
+                bank_before = {
+                    (graph, name): (seed / graph / f"{name}.json").read_bytes()
+                    for graph in GRAPHS for name in release.BANK_FILES
+                    if (seed / graph / f"{name}.json").exists()
+                }
+                for graph in GRAPHS:
+                    for name in release.GRAPH_FILES:
+                        source = output / graph / f"{name}.json"
+                        target = seed / graph / f"{name}.json"
+                        if source.exists():
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copyfile(source, target)
+                            graph_seed_files += 1
+                        elif target.exists():
+                            target.unlink()
+                bank_after = {
+                    (graph, name): (seed / graph / f"{name}.json").read_bytes()
+                    for graph, name in bank_before
+                }
+                if bank_before != bank_after:
+                    raise OverlayError("graph seed write changed a bank seed file")
             print(f"base_ref={args.base_ref} base_bank_sha={manifest['bank_sha']}")
             print(f"t234_reviewed_removals={len(removed)} source_applied={removed_applied} source_already_absent={removed_absent}")
             print(f"rights_approved_resource_summary_restores={resource_summaries_restored} resource_rows_retained={resource_rows_restored}")
@@ -735,6 +760,8 @@ def run(args):
             print(f"bank_version={args.base_version} questions={initial_question_count} quarantine_held={len(quarantined)}")
             print(f"strict_export=pass clean_reload=pass reproducible_seed_sha256={final_hash}")
             print("aggregate_table_counts=" + json.dumps(exported_counts, sort_keys=True, separators=(",", ":")))
+            if args.write_graph_seed:
+                print(f"graph_seed_written_files={graph_seed_files} bank_seed_files=unchanged graph_sha={release.graph_sha(GRAPHS)}")
         finally:
             conn.close()
 
@@ -745,6 +772,7 @@ def main():
     parser.add_argument("--base-version", type=int, default=53)
     parser.add_argument("--t234-ref", default=T234_REF)
     parser.add_argument("--apply-disposable", action="store_true")
+    parser.add_argument("--write-graph-seed", action="store_true")
     args = parser.parse_args()
     try:
         run(args)
