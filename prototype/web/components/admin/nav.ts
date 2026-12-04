@@ -14,5 +14,6 @@ export const ADMIN_ROUTES: AdminRoute[] = [
   { href: "/admin/cost", label: "Cost and speed", question: "Is the Professor answering well, and at what cost?", group: "Measure" },
   { href: "/admin/coverage", label: "Coverage", question: "Which goals and topics can we really serve?", group: "Measure" },
   { href: "/admin/data", label: "Edit data", question: "Change a profile, a score or the course data, and see it take effect", group: "Change" },
+  { href: "/admin/courses", label: "Courses", question: "Add, edit or move a course and see who it changes", group: "Change" },
   { href: "/admin/system", label: "System", question: "Model, tracing, the clock and reset", group: "Change" },
 ]
