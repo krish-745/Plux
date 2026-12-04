@@ -192,6 +192,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         vctx = {"tool_results": results, "student_text": inp.text}
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
+        demo_off_notes = bool(page.get("demo_off_notes"))
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
             leaked = bool(LEAK.search(s))
             item_id = page.get("item_id")
@@ -201,7 +202,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 leaked = leaked or bool(leak(s, item_id))
             if leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
-            elif not claims.check(s, vctx):
+            elif not demo_off_notes and not claims.check(s, vctx):
                 out.blocked.append({"validator": "claim", "sentence": s})
                 if claims.BACK_OFF not in out.sentences:
                     out.sentences.append(claims.BACK_OFF)

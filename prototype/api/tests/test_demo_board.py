@@ -124,9 +124,11 @@ def test_no_notes_turn_teaches_with_a_clear_disclaimer(demo, monkeypatch):
         "text": text, "skills": [], "near": [], "rows": [], "fallback": "no_scope", "ms": 0,
     })
     monkeypatch.setattr(agent, "_default_model", lambda lane: Script(
-        {"text": "A graph is a set of things and the connections between them."}))
+        {"text": "A graph is a set of things and the connections between them. Vertices represent the things, and edges represent their connections."}))
     out = demo.post("/demo/board/turn", json={"student_id": "S028", "text": "Teach me graph theory"}).json()
     assert out["reply"] and out["reply"].endswith(demo_board.NO_NOTES_DISCLAIMER)
+    assert "A graph is a set of things and the connections between them." in out["reply"]
+    assert "Vertices represent the things, and edges represent their connections." in out["reply"]
     assert out["grounded"] is False
     assert out["scene"] is None or out["scene"]
     assert "no_scope" in json.dumps(out["steps"])
@@ -137,7 +139,7 @@ def test_demo_page_inline_script_parses(demo):
     script = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
     try:
         subprocess.run(["node", "--check", "-"], input=script, text=True, check=True,
-                       capture_output=True)
+                       capture_output=True, encoding="utf-8")
     except FileNotFoundError:
         # Keep this check useful on environments without Node.
         assert script.count("`") % 2 == 0

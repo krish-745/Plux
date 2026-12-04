@@ -789,10 +789,9 @@ def turn(body: TurnBody) -> dict:
     # explain why this turn has no citations, and the recovery below supplies a
     # useful answer if those checks remove every model sentence.
     if no_notes:
-        if not reply or reply == "I'll have that in a moment. Meanwhile, the lesson is right here, and you can ask me again.":
-            topic = body.text.strip().rstrip("?")
-            reply = f"{topic} is a concept I can explain using its standard definition and a small example. {NO_NOTES_DISCLAIMER}"
-        elif not reply.endswith(NO_NOTES_DISCLAIMER):
+        if not out or not reply or out.fallback_used:
+            reply = "I couldn't explain this without notes."
+        if not reply.endswith(NO_NOTES_DISCLAIMER):
             reply = reply.rstrip() + " " + NO_NOTES_DISCLAIMER
     ms["ground"] = grounded.get("ms", 0)
     # The Board teaches from the notes the chat used: the agent's cited notes, then the rest it searched; ground()'s
