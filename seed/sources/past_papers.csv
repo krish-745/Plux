@@ -17,7 +17,7 @@ sha256,graph,title,course_code,exam_kind,exam_year,public_without_login,how_reac
 06c31a241afb3009be4e08528859a837c229a785b9c985d29b0974c58dbe3632,me,MEX17 Assignment,MEX17,unknown,unknown,no,institute network or institute-email login
 07a1ea84eee4c97c3eec66ca09946e7c01a0d7400e3fe383a6214be14b93a544,common,MEX04 ESE,MEX04,unknown,2026,no,institute network or institute-email login
 080930a8b0f05a21be6937403bc96c8b1770da06727d17fa73a3ade42673afd8,econ,HSX35 Tutorial,HSX35,unknown,unknown,no,institute network or institute-email login
-08ea0457d9ef669518a167fb170dd5b3aa9712470a5607cfaaf1d580ad82bb66,cs,CSX10 MSE,CSX10,unknown,2024,no,institute network or institute-email login
+08ea0457d9ef669518a167fb170dd5b3aa9712470a5607cfaaf1d580ad82bb66,cs,CSX10 MSE,CSX10,unknown,unknown,no,institute network or institute-email login
 09a12c4599c934ffaec62fd93cac16a94ed29e94140f4853c9f474912fc549e0,econ,HSX35 Quiz 2025,HSX35,unknown,unknown,no,institute network or institute-email login
 0a73dc9c4db49e696e520e3c5b283c0b92886e476cdfe178ec21d13b82421854,me,MEX33 Other,MEX33,unknown,unknown,no,institute network or institute-email login
 0aadd1c968a19b5073e0e8b8628426f282c50276453d0ac73f5f9ee641d4cfe6,econ,HSX41 Assignment,HSX41,unknown,unknown,no,institute network or institute-email login
@@ -33,7 +33,7 @@ sha256,graph,title,course_code,exam_kind,exam_year,public_without_login,how_reac
 0fbdce4eff91ac5aff917753576e087aba8be603080ad7855beb9d422467da86,me,MEX19 MSE 2019,MEX19,unknown,unknown,no,institute network or institute-email login
 1047e9e3e2a7587329a84652a3a6ba87ebb227637d5d406ebcd5adc3468f6359,me,MEX17 MSE 2019,MEX17,unknown,unknown,no,institute network or institute-email login
 1161ab664598698a2a2377f44077f5f28d40fab2f152d5e5f06771bb45399759,econ,HSX41 Tutorial,HSX41,unknown,unknown,no,institute network or institute-email login
-1166c657567a70ff1b9d3640672f49522ef48cf3cb045db965dc6d1d154dcb1b,cs,CSX29 Other,CSX29,unknown,2018,no,institute network or institute-email login
+1166c657567a70ff1b9d3640672f49522ef48cf3cb045db965dc6d1d154dcb1b,cs,CSX29 Other,CSX29,unknown,unknown,no,institute network or institute-email login
 1185666b6a43770f7d525347e5c0b0515e6fc99a6a4930ff0185d8661c8ad27f,cs,Lecture 23: Complexity Classes Examples,unknown,unknown,unknown,no,institute network or institute-email login
 1244c492ae84f80e60c11b97ba20a751753481e7d8dad0274f11c9f99c7ba479,cs,CSX20 MSE 2016,CSX20,unknown,unknown,no,institute network or institute-email login
 1273d750888803af6d6f767a01d0d4638ad1757b0781d3443a4df1db72e8b21b,cs,15.773 (S24): Lecture 02: Backprop Example,unknown,unknown,unknown,no,institute network or institute-email login
@@ -131,7 +131,7 @@ sha256,graph,title,course_code,exam_kind,exam_year,public_without_login,how_reac
 3cf2f0a5a666a74ed890fec3634346b5579534f3995406a69af67043a226e87a,cs,"2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 4: Nutshell on Matrices and Vectors",unknown,unknown,unknown,no,institute network or institute-email login
 3d0b21380521387f7b834f2095475cfb5062cb4de3b55d7fdb1040ad1242e7c5,me,MEX22 Other 2025,MEX22,unknown,unknown,no,institute network or institute-email login
 3d950d55698ff698db4c40b7582b515c91a90ca4e6b54436bc2ae390fc58bf21,me,MEX17 Quiz,MEX17,unknown,unknown,no,institute network or institute-email login
-3eb3fa9f8ede44fadba722315c6f61ba1fa774291f304bfa2cfaf7606e7eda91,cs,CSX20 Other,CSX20,unknown,2024,no,institute network or institute-email login
+3eb3fa9f8ede44fadba722315c6f61ba1fa774291f304bfa2cfaf7606e7eda91,cs,CSX20 Other,CSX20,unknown,unknown,no,institute network or institute-email login
 3ecc5d5976dfe29925805afbb704617c1757207a6d835fab3728c833d5a2237d,common,MEX04 Tutorial,MEX04,unknown,unknown,no,institute network or institute-email login
 3f8e4be04d4414e9185866f94b34f5b5b1158a9daa7b2abf29f67f9b90ea6152,cs,Class 21 Slides: Exam 2 Review,unknown,unknown,unknown,no,institute network or institute-email login
 3fbfab624abd788c738ed15d8ca350326e9dd6c60cc453623e40cb0de28bbc2a,common,CSX03 Quiz 2026,CSX03,unknown,unknown,no,institute network or institute-email login
@@ -409,7 +409,7 @@ c10fd267a27717a1b294a984d0ba1695ded4ece4d056703afda934e2bfcc942c,me,MEX24 Other,
 c15f9b0e8aaddb3b6688b0165454da7a3cbc5f2b9b88461751691a879efcccb1,econ,HSX43 Quiz 2026,HSX43,unknown,unknown,no,institute network or institute-email login
 c1ddf163a51f24426efde358751b46530cd6f6270ba43e5be138daed5dd9354c,cs,Practice Final Exam,unknown,unknown,unknown,no,institute network or institute-email login
 c22a0068fcc983174a6d42509d46264b1e02dbe57a70fca22e4b86d6ed19ea8b,cs,Lecture 20: Fitness Tracker Object Oriented Programming Example,unknown,unknown,unknown,no,institute network or institute-email login
-c2d3964795e0f89571e991f70618df501ace890de2f959060fbdfd7f11b65868,cs,CSX11 ESE,CSX11,unknown,2011,no,institute network or institute-email login
+c2d3964795e0f89571e991f70618df501ace890de2f959060fbdfd7f11b65868,cs,CSX11 ESE,CSX11,unknown,unknown,no,institute network or institute-email login
 c31e316221dcd514a1a8e89423cc2af7f56726affa12b7b9af813f8b1698d26c,common,MAX02 Tutorial,MAX02,unknown,unknown,no,institute network or institute-email login
 c32fb4a7332bb6bea5d424588808c0ae149b2250ad5db6ff8c1c6c5aa690e476,cs,CSX12 MSE 2023,CSX12,unknown,unknown,no,institute network or institute-email login
 c40996a07031835a32960db474ce85e9cd532d5cc4c6ec25b43730e335539ca3,me,MEX25 Other,MEX25,unknown,unknown,no,institute network or institute-email login
