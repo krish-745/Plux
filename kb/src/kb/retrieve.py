@@ -344,6 +344,15 @@ def _scope(cur, graphs: list[str], skills: list[str]) -> list[str]:
     return [r["item"] for r in cur.fetchall()]
 
 
+def scope_of(graph: str | list[str], skills: list[str]) -> list[str]:
+    """The material ids `passages` would search for these skills; empty when none of them has linked material."""
+    graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
+    if not skills:
+        return []
+    with db.cursor() as cur:
+        return _scope(cur, graphs, skills)
+
+
 def _skills_of(graph, hits: list[dict]) -> list[str]:
     """Skill ids from find_nodes rows: a topic or course stands for its skills (skills_under)."""
     ids: list[str] = []
@@ -353,7 +362,7 @@ def _skills_of(graph, hits: list[dict]) -> list[str]:
 
 
 def passages(graph: str | list[str], text: str, skills: list[str] | None = None, k: int = 5, answer: str = "",
-             keep: int = KEEP_SKILLS, rrf_k: int = RRF_K, text_chars: int = 4000, qv=None) -> list[dict]:
+             keep: int = KEEP_SKILLS, rrf_k: int = RRF_K, text_chars: int = 4000, qv=None, widen: bool = True) -> list[dict]:
     """The notes and resources that answer `text`, best first, each with its Source and the page it cites.
     1. No skills given: find_nodes first (keep the top `keep`; a topic or course stands for its skills).
     2. Widen with one recursive query (_scope), inside the graph rules (cs and me reach common).
@@ -361,7 +370,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
        is reused, no new call.
     4. Each note cites the page of its best-matching part (cite_pages: the answer first, then the question; by words:
        on the 38 gold rows part vectors picked the right page less often, 14 of 28 against 17).
-    5. An empty scope falls back to the whole of the visible graphs.
+    5. Skills given but no material linked to them (empty scope): `widen` True searches the whole of the visible graphs,
+       each row marked `in_scope` False; `widen` False returns [] (T226: ground() reports it as `no_scope`).
     `qv` is a (model, vector) the caller already has for this text (the turn's one embedding); without it, it's made here."""
     graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
     if qv is None:  # False: already tried, words only (no second call)
@@ -372,6 +382,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
             hits = find_nodes(graph if isinstance(graph, str) else list(graph), text, keep, qv=qv, k=rrf_k)
             skills = _skills_of(graph, hits)
         scope = _scope(cur, graphs, skills) if skills else []
+        if skills and not scope and not widen:
+            return []
         within = scope or None
         words = []
         if q:
