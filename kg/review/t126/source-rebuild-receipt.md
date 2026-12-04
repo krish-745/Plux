@@ -10,4 +10,6 @@ The content-loss check also initially rejected 209 intentionally suppressed reso
 
 A disposable, uncommitted merge preview of bank v56 (`493f3d56`) and T126 (`90eca84c`) also built and loaded all six source graphs. The deep-goal, reviewed-prerequisite, rights-export and decision-applier suites passed 21 tests. After rebuilding note parts, the seed content guard found no note-part or rights-policy gaps, but refused 190 missing common and 67 missing CS answer fields against v56. This preview did not export a seed, run the full release gates, or create a merge commit.
 
+`restore_seed_options.py` restored 86 missing option rows in the disposable preview only, after exact checks of the source SHA and source metadata, question text and format, and existing answer. It did not overwrite answer values or existing options. A repeat found zero candidates. The export guard then refused 128 missing common and 43 missing CS answer fields; those still require reconciliation. No answer contents are recorded in this receipt.
+
 On an empty database `build.py --load-seed --reset` initially failed with `load the common graph first`. The seed loader now skips clearing graphs that are not loaded. The command passed on a fresh database and again on the populated database; `test_seed_reset_loads_empty_database` also passed against a disposable Postgres database.
