@@ -6,5 +6,5 @@ export const STUDIO_SUBS = [
   { id: 'lab', label: 'Experiments', note: 'holo, logo, moods' },
   { id: 'cards', label: 'Cards', note: 'every face and back' },
   { id: 'assets', label: 'Assets', note: 'ASCII drift, where each lives' },
-  { id: 'plan', label: 'Design plan', note: '56 views' }
+  { id: 'plan', label: 'Checklist', note: 'every page and feature' }
 ]
