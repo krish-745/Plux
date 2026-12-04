@@ -1,0 +1,86 @@
+﻿kind,graph,id,name,context,proposed,required_skill_id,verdict,reviewer_handle,reason,edited,goal,current_weight,edited_weight
+summary,cs,x_pattern_recognition,Pattern recognition,Coding Round,Recognize repeated structures in coding problems and use them to select an appropriate approach under interview constraints.,,approved,tech-pm,,,,,
+summary,cs,x_bash_scripting,Bash scripting,Linux & Shell,"Automate command-line tasks with Bash scripts that combine commands, variables, conditions, and loops.",,approved,tech-pm,,,,,
+summary,cs,x_solid_isp,ISP,SOLID,The interface segregation principle favors small focused interfaces so a client need not depend on methods it does not use.,,approved,tech-pm,,,,,
+summary,cs,x_spark_pyspark,Spark/PySpark,Big Data,"Apache Spark processes large datasets across a cluster, and PySpark provides its Python interface.",,approved,tech-pm,,,,,
+summary,cs,linear_homogeneous_recurrences,Solving linear recurrences with the characteristic equation,Recurrence relations,Solve linear homogeneous recurrence relations by finding roots of the associated characteristic equation.,,approved,tech-pm,,,,,
+summary,cs,recursive_descent,Recursive-descent parsing,Top-down parsing,Build a parser from grammar procedures and use lookahead or backtracking to choose productions for the input.,,approved,tech-pm,,,,,
+summary,cs,liveness_analysis,Liveness analysis,Optimisation techniques,"Determine which variables may be used later before being redefined, propagating live-in and live-out sets across control-flow graphs.",,approved,tech-pm,,,,,
+summary,cs,x_merge_k_sorted,Merge K sorted,Heaps,"Merging K sorted lists combines multiple ordered sequences into one sorted result, often by repeatedly choosing the smallest front item.",,approved,tech-pm,,,,,
+summary,cs,symmetric_crypto_basics,Symmetric encryption: block ciphers and AES at a high level,Cryptography basics,"Symmetric encryption uses a shared secret key to protect data, with block ciphers such as AES as a common example.",,approved,tech-pm,,,,,
+summary,cs,glove,GloVe,Word vector representations,"GloVe learns word vectors from global word co-occurrence statistics, representing words with positions in a shared vector space.",,approved,tech-pm,,,,,
+summary,cs,x_generative_models_vaes,VAEs,Generative Models,Variational autoencoders learn compressed probabilistic representations and use them to generate or reconstruct data.,,approved,tech-pm,,,,,
+summary,cs,parametric_density_estimation,Parametric density estimation with Gaussians,Pattern classification,Estimate a probability density by choosing a Gaussian family and fitting its parameters to observed data.,,approved,tech-pm,,,,,
+summary,cs,higher_order_functions,"Higher-order functions: map, filter, fold",Functional programming,"Higher-order functions take functions as inputs or return them, enabling reusable operations such as map, filter, and fold.",,approved,tech-pm,,,,,
+summary,common,confidence_intervals,Confidence intervals for a normal mean,Statistics,Estimate a plausible range for a population mean from sample data when using normal-based inference assumptions.,,approved,tech-pm,,,,,
+summary,common,matrix_of_linear_map,Matrix of a linear transformation,Vector spaces,Represent a linear transformation as a matrix after choosing bases for its input and output spaces.,,approved,tech-pm,,,,,
+summary,common,c_pointer_basics,"Address-of and dereference operators, pointer declaration",Pointers,"Declare C pointers, use the address operator to obtain an address, and dereference pointers to access stored values.",,approved,tech-pm,,,,,
+summary,common,beta_gamma,Beta and gamma distributions,Continuous distributions,Recognize beta distributions on bounded probabilities and gamma distributions on positive-valued quantities.,,approved,tech-pm,,,,,
+summary,common,c_array_of_pointers,Arrays of pointers and pointers to pointers,2D arrays with pointers,Work with arrays of pointers and pointers to pointers to represent collections of addresses in C.,,approved,tech-pm,,,,,
+summary,common,heap_sort,Heap sort,Sorting,Build a max heap and repeatedly extract its largest element to sort an array in place with O(n log n) time.,,approved,tech-pm,,,,,
+summary,common,postorder_traversal,Postorder traversal,Traversals,"Traverse a tree by visiting left and right subtrees before the node, useful for expression evaluation and deletion.",,approved,tech-pm,,,,,
+summary,founder,fnd_shipping_fast,Shipping fast,A first version,"Release a useful, limited version early so real users can reveal problems and priorities before more work is invested.",,approved,tech-pm,,,,,
+summary,founder,fnd_pain_vs_nice_to_have,Pain vs nice-to-have,Framing a problem,"Distinguish a frequent, costly customer problem from a preference that is pleasant but not important enough to address first.",,approved,tech-pm,,,,,
+summary,founder,fnd_willingness_to_pay,Willingness to pay,Pricing tests,"Estimate how much customers value a product enough to pay, using interviews, experiments, or observed purchase behavior.",,approved,tech-pm,,,,,
+summary,founder,fnd_recruiting_interviewees,Recruiting interviewees,Customer interviews,"Find and invite people whose recent experiences match the customer group being studied, while avoiding only familiar contacts.",,approved,tech-pm,,,,,
+summary,founder,fnd_channel_selection,Channel selection,Getting users,"Compare ways to reach target users by fit, cost, effort, and the evidence each channel can produce.",,approved,tech-pm,,,,,
+summary,design,des_information_architecture,Information architecture,Wireframing,"Organize content, labels, and navigation so people can find information and understand how sections relate.",,approved,tech-pm,,,,,
+summary,design,des_a_case_study_storytelling,Storytelling,A case study,"Arrange case study details into a coherent narrative that makes the design challenge, decisions, and outcome easy to follow.",,approved,tech-pm,,,,,
+summary,design,des_conversation_design,Conversation design,Agent experience,"Shape the turns, prompts, and responses in a conversational interface so people can complete tasks and understand what happens.",,approved,tech-pm,,,,,
+summary,design,des_developer_handoff,Developer handoff,Working in a design tool,"Prepare design files and specifications so developers can understand assets, states, measurements, and intended interface behavior.",,approved,tech-pm,,,,,
+summary,design,des_semantic_colours,Semantic colours,Colour and contrast,"Assign colors consistent meanings, such as success or warning, and apply them consistently across interface states.",,approved,tech-pm,,,,,
+prerequisite,me,first_law_closed_energy_balance,Energy balance for a closed system,MEX12,Heat and boundary work as energy in transit,heat_boundary_work,approved,tech-pm,,,,,
+prerequisite,me,function_generation_synthesis,Function generation: linkage that maps input angle to output angle,MEX17,"Links, lower and higher kinematic pairs",kinematic_pair_types,approved,tech-pm,,,,,
+prerequisite,me,technical_draft_revision,Writing and revising drafts,MEX35,"Editing for grammar, style and accuracy",technical_grammar_style_editing,approved,tech-pm,,,,,
+prerequisite,me,artificial_neuron_network,Artificial neurons and multi-layer neural networks,MEX22,Supervised learning: classification and regression tasks,supervised_learning_tasks,approved,tech-pm,,,,,
+prerequisite,me,plane_stress_plane_strain,Plane stress and plane strain problems,MEX19,Cauchy stress tensor and its symmetry,stress_tensor_cauchy,approved,tech-pm,,,,,
+prerequisite,me,point_defects_vacancies_interstitials,"Vacancies, interstitial and substitutional point defects",MEX14,"Ionic, covalent and metallic bonds in solids",bond_types_metallic_bonding,approved,tech-pm,,,,,
+prerequisite,me,ci_combustion_stages,Stages of CI engine combustion,MEX49,"Classifying engines: SI and CI, two-stroke and four-stroke",ic_engine_classification,approved,tech-pm,,,,,
+prerequisite,me,sheet_bending_deep_drawing_spinning,"Bending, deep drawing and spinning of sheet",MEX24,Plastic deformation and flow stress of metals,plastic_deformation_flow_stress,approved,tech-pm,,,,,
+prerequisite,me,failure_report_standards,Writing a standardised failure analysis report,MEX52,Setting objectives and collecting background data for an analysis,failure_analysis_objectives_background,approved,tech-pm,,,,,
+prerequisite,me,fluid_coupling_torque_converter,Fluid couplings and torque converters: slip and torque multiplication,MEX53,Classifying hydraulic machines as turbines or pumps,hydraulic_machine_classification,approved,tech-pm,,,,,
+prerequisite,me,system_reliability_models,Series and parallel system reliability models,MEX34,"Reliability, availability, MTBF and MTTR from failure and repair times",reliability_availability_mtbf,approved,tech-pm,,,,,
+prerequisite,me,fem_weak_and_bilinear_forms,Weak formulation of a differential equation with linear and bilinear forms,MEX45,Second-order differential equations in one dimension,fem_second_order_1d_bvp,approved,tech-pm,,,,,
+prerequisite,me,fem_solid_model_creation,Creating a solid model for analysis,MEX25,2D and 3D geometric transformation matrices,cad_2d_3d_transformations,approved,tech-pm,,,,,
+prerequisite,me,aero_drag_coefficient_frontal_area,Drag coefficient and frontal area of a vehicle,MEX42,Aerodynamic drag force from the airflow around the body,aero_drag_force,approved,tech-pm,,,,,
+prerequisite,me,pascal_pressure_variation,Pascal's law and pressure variation with depth,MEX13,"Density, specific weight and specific gravity",fluid_density_specific_weight,approved,tech-pm,,,,,
+prerequisite,me,cfd_boundary_conditions_flow,"Boundary conditions for flow problems: wall, inlet, outlet and symmetry",MEX40,Navier-Stokes equations for Newtonian viscous flow,navier_stokes_newtonian_flow,approved,tech-pm,,,,,
+prerequisite,me,molecular_diffusion_mechanism,Molecular diffusion in gases and liquids,MEX18,Binary mixtures: mass and mole fractions of two species,binary_species_composition,approved,tech-pm,,,,,
+prerequisite,me,epitaxial_growth_thin_layers,Epitaxial growth of thin crystalline layers,MEX50,Definition and need for micro-manufacturing,micro_manufacturing_definition_need,approved,tech-pm,,,,,
+prerequisite,me,max_strain_criterion_lamina,Maximum strain criterion for a lamina,MEX47,Indicial notation and stress-strain relations for orthotropic and anisotropic materials,orthotropic_stress_strain_indicial,approved,tech-pm,,,,,
+prerequisite,me,engine_combustion_injection,Combustion and fuel-air injection in SI and CI engines,MEX31,"Classifying engines: SI and CI, two-stroke and four-stroke",ic_engine_classification,approved,tech-pm,,,,,
+prerequisite,me,measurement_standards_traceability,Measurement standards and traceability,MEX20,Accuracy and precision of an instrument,static_accuracy_precision,approved,tech-pm,,,,,
+prerequisite,me,plant_cost_of_generation,Fixed and running costs and the cost per unit of electricity,MEX44,"Load factor, capacity factor and demand factor of a plant",load_capacity_factors,approved,tech-pm,,,,,
+prerequisite,me,nyquist_stability_criterion,Nyquist stability criterion and encirclement counting,MEX32,Block diagram and signal flow representation of feedback systems,block_diagram_signal_flow,approved,tech-pm,,,,,
+prerequisite,me,system_internal_external_forces,Internal and external forces on a system of particles,MEX05,"Newton's second law: force, mass and acceleration of a particle",particle_newton_second_law,approved,tech-pm,,,,,
+prerequisite,me,csg_boolean_operations,Constructive solid geometry trees and Boolean operations,MEX43,"Wireframe, surface and solid geometric models",geometric_model_types,approved,tech-pm,,,,,
+prerequisite,me,transfer_lines_buffer_storage,Automated transfer lines with and without buffer storage,MEX62,"Automation strategies: specialisation, combination and integration of operations",automation_strategies_integration,approved,tech-pm,,,,,
+prerequisite,me,stirling_cryocooler,Stirling cryocooler cycle,MEX46,"Cryocooler classification, basics and applications",cryocooler_classification_applications,approved,tech-pm,,,,,
+prerequisite,me,orthogonal_cutting_chip_formation,Orthogonal cutting and the mechanism of chip formation,MEX33,Cutting tool materials and their properties,cutting_tool_materials,approved,tech-pm,,,,,
+prerequisite,me,notch_bend_flexure_behaviour,Notch sensitivity and flexural strength in bend tests,MEX48,Elastic and plastic deformation under load,elastic_plastic_deformation,approved,tech-pm,,,,,
+prerequisite,me,lubricant_additives,"Anti-wear, extreme-pressure and friction-modifier additives",MEX39,Types and key properties of lubricants,lubricant_types_properties,approved,tech-pm,,,,,
+weight,cs,area_volume_applications,area_volume_applications,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,linear_systems,linear_systems,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,reading_comprehension,reading_comprehension,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,statement_of_purpose,statement_of_purpose,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,summarisation_precis,summarisation_precis,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,x_data_interpretation,x_data_interpretation,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,x_fractions_and_percentages,x_fractions_and_percentages,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,x_number_sequence_patterns,x_number_sequence_patterns,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,cs,x_numerical_aptitude,x_numerical_aptitude,goal_ms,1.0,goal_ms,approved,tech-pm,,1.0,MS,1.0,1.0
+weight,econ,balanced_surplus_deficit_budget,balanced_surplus_deficit_budget,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,carbon_pricing_global_warming,carbon_pricing_global_warming,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,direct_indirect_taxes,direct_indirect_taxes,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,emissions_cap_permit_price,emissions_cap_permit_price,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,government_unitary_federal,government_unitary_federal,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,national_local_public_goods,national_local_public_goods,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,common,reading_comprehension,reading_comprehension,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,social_private_costs_benefits,social_private_costs_benefits,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,common,summarisation_precis,summarisation_precis,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,econ,unconditional_conditional_grants,unconditional_conditional_grants,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,cs,x_analytical_reasoning,x_analytical_reasoning,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,cs,x_data_interpretation,x_data_interpretation,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,cs,x_fractions_and_percentages,x_fractions_and_percentages,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,cs,x_numerical_aptitude,x_numerical_aptitude,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,cs,x_speed_arithmetic,x_speed_arithmetic,goal_upsc,1.0,goal_upsc,approved,tech-pm,,1.0,UPSC,1.0,1.0
+weight,cs,linear_systems,linear_systems,Quant,0.4,,approved,tech-pm,,0.4,Quant,0.4,0.4
