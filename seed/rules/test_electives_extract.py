@@ -127,4 +127,34 @@ def test_semester_offered_is_across_programmes():
          "L": 3, "T": 0, "P": 0, "credits": 3, "source": "C-AIDS", "page": 4, "parse_note": None}
     rows, _ = cc.build(folder, {}, [e, {**e, "programme": "B", "semester": 7}], [])
     assert {r["semester_offered"] for r in rows} == {"both"}
-    assert all(r["mode"] == "not published" for r in rows)
+    assert all(r["mode"] == cc.mode_of(r["mode_text"]) for r in rows)
+
+
+def test_mode_reads_the_course_page_wording():
+    assert cc.mode_of("Lectures and Tutorials") == "offline"
+    assert cc.mode_of("O f fline") == "offline"
+    assert cc.mode_of("Off-line") == "offline"
+    assert cc.mode_of("Offline/online") == "blended"
+    assert cc.mode_of("not published") == "not published"
+    assert cc.mode_of("This course aims to provide an overview") == "not published"
+
+
+def test_a_title_that_opens_above_and_closes_below_the_row():
+    r = core("""
+SEMESTER VIII L T P C
+Project-II (Lab based project /
+Industry oriented problem solving /
+3 HS4299 Academic internship / Case Study / 0 0 16 8
+Design thinking-based project-
+Capstone Project)
+TOTAL 6 2 16 16
+""")
+    assert r[0]["code"] == "HS4299" and r[0]["title"].startswith("Project-II (") and r[0]["title"].endswith("Capstone Project)")
+
+
+def test_a_serial_with_no_dot_still_reads():
+    r = core("""
+SEMESTER VI L T P C
+1 CS3201 Cyber Security 3 0 2 4
+""")
+    assert r[0]["code"] == "CS3201" and r[0]["semester"] == 6 and r[0]["C"] == 4

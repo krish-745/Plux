@@ -35,9 +35,36 @@ OUT = HERE / "course_columns.jsonl"
 AS_OF = "2026-12-04"
 NP = ex.NP
 SEM = re.compile(r"SEMESTER\s+(VIII|VII|VI|V|IV|III|II|I)\b")
-ROW = re.compile(r"^\s*(?:\d+\.\s+)?([A-Z]{2}\d{4}(?:\s*/\s*[A-Z]{2}\d{4})*)\s*(.*?)\s*"
+ROW = re.compile(r"^\s*(?:\d+\.?\s+)?([A-Z]{2}\d{4}(?:\s*/\s*[A-Z]{2}\d{4})*)\s*(.*?)\s*"
                  rf"{ex.NUM}\s+{ex.NUM}\s+{ex.NUM}\s+{ex.NUM}\s*$")
 SKIP = re.compile(r"^(Sl\.|No\.|Subject|TOTAL\b|Minor\b|\d+$|\*|Note\b|=)")
+
+
+def mode_of(text: str) -> str:
+    """The course page's Learning Mode, as offline, online, blended or not published."""
+    t = re.sub(r"[\s\-–]+", "", text or "").casefold()
+    if not t or t == NP.replace(" ", ""):
+        return NP
+    online = "online" in t.replace("offline", "")
+    in_person = any(w in t for w in ("offline", "lecture", "classroom", "class", "practical", "lab", "tutorial",
+                                     "physical", "inperson", "workshop", "handson", "experiment", "discussion", "assignment", "demonstration"))
+    if online:
+        return "blended" if in_person else "online"
+    return "offline" if in_person else NP
+
+
+def syllabus_modes() -> dict[str, str]:
+    """Learning Mode text by course code, from the elective and core syllabus files when they exist."""
+    out: dict[str, str] = {}
+    for name in ("elective_syllabus.jsonl", "core_syllabus.jsonl"):
+        path = HERE / name
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    if r.get("mode") and r["mode"] != NP:
+                        out.setdefault(r["course_code"], " ".join(r["mode"].split()))
+    return out
 
 
 def parity(sem: int) -> str:
@@ -59,7 +86,7 @@ def core_rows(texts: list[str]) -> list[dict]:
     return _core(lines)
 
 
-SERIAL_CODE = re.compile(r"^\s*\d+\.\s+[A-Z]{2}\d{4}")
+SERIAL_CODE = re.compile(r"^\s*\d+\.?\s+[A-Z]{2}\d{4}")
 NO_CODE = re.compile(rf"^\s*\d+\.\s+[A-Za-z][^/]*?\s{ex.NUM}\s+{ex.NUM}\s+{ex.NUM}\s+{ex.NUM}\s*$")
 
 
@@ -95,6 +122,21 @@ def _core(lines: list[tuple[int, str]]) -> list[dict]:
             continue
         codes = [c.strip() for c in m.group(1).split("/")]
         title, note = m.group(2).strip(), None
+        before, i = [], n - 1
+        while title and i >= 0 and _plain(lines[i][1]):
+            before.insert(0, lines[i][1])
+            i -= 1
+        above = " ".join(before)
+        if title and above.count("(") > above.count(")"):
+            # the row line holds the middle of a title that opens above it and closes below it
+            after, i = [], n + 1
+            while i < len(lines) and _plain(lines[i][1]) and "(" not in lines[i][1]:
+                after.append(lines[i][1])
+                i += 1
+                if after[-1].count(")") > after[-1].count("("):
+                    break
+            title = " ".join(before + [title] + after)
+            note = "title wrapped over lines in the PDF; check the words"
         if not title:
             before, after = [], []
             i = n - 1
@@ -211,6 +253,7 @@ def build(folder: Path, sources: dict[str, dict], electives: list[dict], minors:
                                   "L": None, "T": None, "P": None, "credits": c.get("credits"),
                                   "source": c.get("source") or NP, "page": c.get("page"),
                                   "parse_note": "only in a minor's course list"}
+    modes = syllabus_modes()
     parities: dict[str, set] = {}
     for (code, _), row in rows.items():
         parities.setdefault(code, set()).update(parity(s) for s in row["semester"])
@@ -219,7 +262,8 @@ def build(folder: Path, sources: dict[str, dict], electives: list[dict], minors:
         p = parities[code]
         row["semester"] = sorted(row["semester"])
         row["semester_offered"] = "both" if len(p) == 2 else (next(iter(p)) if p else NP)
-        row["mode"] = NP
+        row["mode_text"] = modes.get(code, NP)
+        row["mode"] = mode_of(row["mode_text"])
         row["minor_of"] = sorted(set(minor_of.get(code, [])))
         row["as_of"] = AS_OF
         row["verified_by"] = ""
