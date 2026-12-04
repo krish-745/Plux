@@ -30,4 +30,4 @@ updated: 2026-12-02
 - The eval registry and bundle (T143, `wbs/2.15-eval-registry`) are being pre-merged for tonight's window on
   `int/6.52-evals`. Once they're on the base, the admin's Measure pages (Checks, Cost and speed, Coverage) can read
   them instead of sample data. tech-pm has capacity and owns T143: the tech lead suggests tech-pm takes the backend
-  half of this ticket; the product lead keeps the frontend half. New admin tickets: T253, T254, T255.
+  half of this ticket; the product lead keeps the frontend half. New admin tickets: T256 (course changes screen), T257 (agent view), T255 (Situations); renumbered from T253 and T254, which tech-3 also used.

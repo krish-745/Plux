@@ -1,5 +1,5 @@
 ---
-id: T254
+id: T257
 type: task
 owner: tech-pm
 status: open
@@ -9,7 +9,7 @@ links: [T201, T164]
 assigned_by: tech-lead
 updated: 2026-12-04
 ---
-# T254: Admin view of what the agent did, turn by turn, for one student
+# T257: Admin view of what the agent did, turn by turn, for one student
 
 **Why:** The student page in `/admin` shows the conversation and lets you edit memory, but not what the Plux agent did
 on each turn. Judges and we need to see it. The Board demo's "Under the hood" panel (`demo/board-1page`,

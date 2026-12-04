@@ -1,5 +1,5 @@
 ---
-id: T253
+id: T256
 type: task
 owner: tech-pm
 status: open
@@ -9,7 +9,7 @@ links: [T164, T186, T153]
 assigned_by: tech-lead
 updated: 2026-12-04
 ---
-# T253: Admin screen for course changes: add, edit, move to another semester
+# T256: Admin screen for course changes: add, edit, move to another semester
 
 **Why:** A judge must be able to change course data at runtime (DECISIONS E15). The backend is built and on the base
 (`prototype/api/course_changes.py`, mounted at `/api/admin/course-changes`: check, preview, apply, revert, re-embed),
