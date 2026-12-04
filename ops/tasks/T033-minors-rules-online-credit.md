@@ -65,4 +65,4 @@ Steps 1 to 4 and the hand check are done on `wbs/3.6-rules-tables` (pushed): 14 
 - 2026-12-04 (tech-3): elective syllabi are built as `seed/rules/elective_syllabus.jsonl` (objectives, outline, outcomes, prerequisites, mode, assessment and reading). 228 of 279 elective codes have a course page; the other 51 are marked `not published`. 105 rows are flagged for a person to check; they don't block the release. Pushed on `wbs/3.6-rules-tables` a32f8bdf and `wbs/3.6-rules-on-base` 02b9c72e.
 - Left: T199 and this branch merging (the tech lead's yes), then the twin and PER-01 read the cut-off from a row. The kg load is T233 (tech-1).
 
-4 Dec: the rules tables are merged into the base locally (fa240808, `int/3.6-rules-on-base`) and reach the base when the merger pushes.
+4 Dec: the rules tables landed on the base (`int/3.6-rules-on-base`, merge fa240808). Still left: T199, then the minor-eligibility twin and PER-01 read the cut-off from a row.

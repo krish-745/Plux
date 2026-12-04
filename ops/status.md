@@ -18,7 +18,7 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 - Agent parity for practice, `/btw` and role play (AG-practice): landed (b20b5d33). No ticket of its own.
 - Agent deadlines (P0-agent-deadlines): landed (f9087539). No ticket of its own.
 - Adobe infeasible-limit fix: partial (7fc0821b). The general fix is in progress on `wbs/6.45-infeasible-limit-general`. No ticket of its own.
-- T033 rules: doing. Merged locally as fa240808; reaches the base when the merger pushes.
+- T033 rules: the tables landed on the base (fa240808). Still doing: T199, then the twin and PER-01 read the cut-off from a row.
 - T120 alignment: doing, on `wbs/6.43-t120-align`.
 - Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
 
