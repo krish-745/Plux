@@ -496,3 +496,6 @@
 .ui-pill-meter-ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
 .ui-pill-meter-ring rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); rx: var(--pill-r, 17px); ry: var(--pill-r, 17px); fill: none; stroke: var(--c-pis, #c3d6a0); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--v, 0)); transition: stroke-dashoffset var(--m-pop, 320ms) var(--m-out, ease-out); }
 @media (prefers-reduced-motion: reduce) { .ui-pill-meter-ring rect { transition: none; } }
+
+/* Text for screen readers only: a dot's word, a count's unit. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

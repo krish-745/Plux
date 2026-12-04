@@ -3,9 +3,10 @@
  * Notebook's parts (PRD v2 §3.15 NB-01 to NB-09; R-178 to R-186). Blocks are drawn by code from typed data:
  * no HTML from a model, no links (R-179). Pure components with a state prop, for the Studio lab.
  */
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import { MascotIcon } from '@/base/Icon'
+import { GlassBadge } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { Book, Down, Lock, Undo } from './glyphs'
 import './arena-notebook.css'
@@ -16,11 +17,12 @@ import { EmptyState } from '@/base/motion/EmptyState'
 export type Mastery = 'new' | 'practised' | 'shaky' | 'proven'
 /** PRD v2's four proof words (MOD-08). The keys stay the engine's; only what the student reads changed. */
 export const MASTERY_WORD: Record<Mastery, string> = { new: 'Not started', practised: 'In progress', shaky: 'Shaky', proven: 'Proven' }
-export function MasteryDot({ m }: { m: Mastery }) {
+/** `word={false}` draws the dot alone (a cover, a contents rail); the word stays as its label for screen readers. */
+export function MasteryDot({ m, word = true }: { m: Mastery; word?: boolean }) {
   return (
-    <span className={cx('an-mastery', `is-${m}`)}>
+    <span className={cx('an-mastery', `is-${m}`)} title={word ? undefined : `${MASTERY_WORD[m]}, from your checks`}>
       <i aria-hidden="true" />
-      {MASTERY_WORD[m]}
+      {word ? MASTERY_WORD[m] : <span className="sr-only">{MASTERY_WORD[m]}</span>}
     </span>
   )
 }
@@ -69,12 +71,18 @@ export function Claim({ children, src, lit }: { children: ReactNode; src: Source
 /* ---------- Blocks (NB-02) ---------- */
 
 export type Author = 'you' | 'plux' | 'saved'
+/** A scene's own check, asked after it draws again. Practice only: nothing it says counts as proof (NB-06). */
+export type SceneCheck = { q: string; options: string[]; right: number }
 export type Block =
   | { kind: 'text'; by: Author; text: ReactNode; from: string }
   | { kind: 'own'; text: string; from: string }
-  | { kind: 'scene'; title: string; from: string; replayable?: boolean }
-  | { kind: 'question'; q: string; yours: string; right: string; from: string }
+  /** `art` draws the saved scene again from its own id (`play` restarts its drawing); with it, the block offers "Draw it". */
+  | { kind: 'scene'; title: string; from: string; replayable?: boolean; art?: (play: number) => ReactNode; check?: SceneCheck }
+  /** With `options`, the answer stays hidden until the student tries again (think before reveal). `due`: when the deck brings it back. */
+  | { kind: 'question'; q: string; yours: string; right: string; from: string; options?: string[]; answer?: number; due?: string }
   | { kind: 'citation'; line: string; from: string }
+  /** A side answer (/btw) kept as a note. */
+  | { kind: 'side'; text: ReactNode; from: string }
 
 function By({ by }: { by: Author }) {
   if (by === 'plux') return <MascotIcon size={18} className="an-plux" />
@@ -121,23 +129,33 @@ export function TreeScene({ hot = 4 }: { hot?: number }) {
   )
 }
 
-export function BlockView({ b, className, tag }: { b: Block; className?: string; tag?: ReactNode }) {
+/**
+ * One block, any kind. `tag` sits before it (New), `meta` joins its source line (a citation chip, Remove), and
+ * `after` hangs under it (Plux's diff for this block). `id` lets a contents rail or the log scroll to it.
+ */
+export function BlockView({ b, className, tag, meta, after, id }: { b: Block; className?: string; tag?: ReactNode; meta?: ReactNode; after?: ReactNode; id?: string }) {
   const author: Author = b.kind === 'text' ? b.by : b.kind === 'own' ? 'you' : 'saved'
+  const live = (b.kind === 'question' && b.options) || (b.kind === 'scene' && b.art)
   return (
-    <li className={cx('an-block', { 'is-own': b.kind === 'own' }, className)}>
-      {tag}
+    <li id={id} className={cx('an-block', { 'is-own': b.kind === 'own' }, className)}>
       <By by={author} />
       <div className="an-block-body">
+        {tag}
         {b.kind === 'text' && <p>{b.text}</p>}
         {b.kind === 'own' && <p>{b.text}</p>}
-        {b.kind === 'scene' && (b.replayable ? (
+        {b.kind === 'side' && <p>{b.text}</p>}
+        {b.kind === 'scene' && (b.art ? (
+          <SceneAgain title={b.title} art={b.art} check={b.check} />
+        ) : b.replayable ? (
           <p>{b.title}</p>
         ) : (
           <div className="an-scene an-sunk">
             <TreeScene />
           </div>
         ))}
-        {b.kind === 'question' && (
+        {b.kind === 'question' && (b.options ? (
+          <Retry q={b.q} yours={b.yours} right={b.right} options={b.options} answer={b.answer} due={b.due} />
+        ) : (
           <div className="an-q an-sunk">
             <p>{b.q}</p>
             <div className="an-q-ans">
@@ -149,19 +167,91 @@ export function BlockView({ b, className, tag }: { b: Block; className?: string;
               </span>
             </div>
           </div>
-        )}
+        ))}
         {b.kind === 'citation' && <blockquote className="an-quote an-sunk">{b.line}</blockquote>}
         <span className="an-block-meta">
-          {b.from}
-          {b.kind === 'question' && (
+          {b.kind === 'side' ? `Side answer · ${b.from}` : b.kind === 'citation' ? `Word for word · ${b.from}` : b.from}
+          {b.kind === 'question' && !live && (
             <button type="button" className="pill small ghosted">
               Try again
             </button>
           )}
-          {b.kind === 'scene' && <span>· live drawing</span>}
+          {b.kind === 'scene' && !live && <span>· live drawing</span>}
+          {meta}
         </span>
+        {after}
       </div>
     </li>
+  )
+}
+
+/** A saved mistake, tried again: the answer stays hidden until a pick, then both answers show. Practice only (NB-06). */
+export function Retry({ q, yours, right, options, answer, due }: { q: string; yours: string; right: string; options: string[]; answer?: number; due?: string }) {
+  const [trying, setTrying] = useState(false)
+  const [pick, setPick] = useState<number | null>(null)
+  return (
+    <div className="an-q an-sunk">
+      {due && <span className="ui-status an-q-due" data-state="needs">Comes back first · {due}</span>}
+      <p>{q}</p>
+      {pick === null ? (
+        trying ? (
+          <div className="an-q-opts" role="group" aria-label="Pick one">
+            {options.map((o, i) => (
+              <button key={o} type="button" className="pill small ghosted" onClick={() => setPick(i)}>
+                {o}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="an-q-opts">
+            <button type="button" className="pill small" onClick={() => setTrying(true)}>
+              Try it again
+            </button>
+            <span className="an-meta">The answer stays hidden till you pick</span>
+          </div>
+        )
+      ) : (
+        <div className="an-q-ans" role="status">
+          <span>{pick === answer ? 'Right this time.' : <>You picked <s>{options[pick]}</s></>}</span>
+          <span>
+            Right: <b>{right}</b>
+          </span>
+          <span className="an-meta">Last time you said {yours}. Practice, so it isn’t counted.</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** A saved scene that draws again from its own id, then asks its own check (R-179). Practice only. */
+export function SceneAgain({ title, art, check }: { title: string; art: (play: number) => ReactNode; check?: SceneCheck }) {
+  const [play, setPlay] = useState(0)
+  const [pick, setPick] = useState<number | null>(null)
+  return (
+    <div className="an-scene-again">
+      <div className="an-scene-head">
+        <b>{title}</b>
+        <button type="button" className="pill small ghosted" onClick={() => (setPlay(play + 1), setPick(null))}>
+          {play ? 'Draw it again' : 'Draw it'}
+        </button>
+      </div>
+      {play > 0 && (
+        <>
+          <div className="an-scene an-sunk">{art(play)}</div>
+          {check && (
+            <div className="an-q-opts" role="group" aria-label={check.q}>
+              <span className="an-scene-q">{check.q}</span>
+              {check.options.map((o, i) => (
+                <button key={o} type="button" className={cx('pill small ghosted', { picked: pick === i })} onClick={() => setPick(i)}>
+                  {o}
+                </button>
+              ))}
+              {pick !== null && <span className="an-meta" role="status">{pick === check.right ? 'Right.' : `Not quite: ${check.options[check.right]}.`} Practice, so it isn’t counted.</span>}
+            </div>
+          )}
+        </>
+      )}
+    </div>
   )
 }
 
@@ -335,9 +425,10 @@ export function DiffProposal({ title, pieces, view = 'margin', state = 'proposed
 
 /* ---------- Version history ---------- */
 
-export type Version = { n: number; what: string; who: 'you' | 'plux'; when: string }
+export type Version = { n: number; what: string; who: 'you' | 'plux' | 'saved'; when: string }
 
-export function VersionHistory({ versions, picked }: { versions: Version[]; picked?: number }) {
+/** Restoring makes a new version on top; nothing is lost. */
+export function VersionHistory({ versions, picked, onRestore }: { versions: Version[]; picked?: number; onRestore?: (n: number) => void }) {
   return (
     <ol className="an an-history" aria-label="Version history">
       {versions.map((v, i) => (
@@ -346,13 +437,13 @@ export function VersionHistory({ versions, picked }: { versions: Version[]; pick
           <div>
             <b>{v.what}</b>
             <small>
-              v{v.n} · {v.who === 'plux' ? 'Plux, accepted by you' : 'You'} · {v.when}
+              v{v.n} · {v.who === 'plux' ? 'Plux, accepted by you' : v.who === 'saved' ? 'Saved' : 'You'} · {v.when}
             </small>
           </div>
           {i === 0 ? (
             <span className="an-meta">Now</span>
           ) : (
-            <button type="button" className="pill small">
+            <button type="button" className="pill small" onClick={() => onRestore?.(v.n)}>
               Restore
             </button>
           )}
@@ -364,7 +455,17 @@ export function VersionHistory({ versions, picked }: { versions: Version[]; pick
 
 /* ---------- Cheat sheet (NB-08): one page, laid out by code, downloaded locally ---------- */
 
-export function CheatSheet({ course, exam, onDownload }: { course: string; exam: string; onDownload?: () => void }) {
+/** One line of the page: a weak skill, how often papers ask it, and the student's own key line on it. */
+export type SheetSection = { skill: string; line: ReactNode; asked?: number }
+
+export function CheatSheet({ course, exam, onDownload, sections, misses }: {
+  course: string
+  exam: string
+  onDownload?: () => void
+  /** The student's own page. Left out, the lab's sample page shows. */
+  sections?: SheetSection[]
+  misses?: { q: string; right: string }[]
+}) {
   return (
     <div className="an an-sheet-wrap">
       <div className="an-sheet" role="img" aria-label={`One-page cheat sheet for ${course}, ${exam}`}>
@@ -372,6 +473,29 @@ export function CheatSheet({ course, exam, onDownload }: { course: string; exam:
           {course} · {exam}
         </h4>
         <p className="an-sheet-sub">Your weak spots first, then what past papers ask</p>
+        {sections ? (
+          <div className="an-sheet-cols">
+            {sections.map((s) => (
+              <section key={s.skill}>
+                <b>{s.skill}</b>
+                <p>
+                  {s.line}
+                  {s.asked ? <> Asked <em>{s.asked}×</em>.</> : null}
+                </p>
+              </section>
+            ))}
+            {misses && misses.length > 0 && (
+              <section className="an-sheet-misses">
+                <b>Your mistakes</b>
+                {misses.map((m) => (
+                  <p key={m.q}>
+                    {m.q} <em>{m.right}</em>
+                  </p>
+                ))}
+              </section>
+            )}
+          </div>
+        ) : (
         <div className="an-sheet-cols">
           <section>
             <b>AVL rotations</b>
@@ -411,6 +535,7 @@ export function CheatSheet({ course, exam, onDownload }: { course: string; exam:
             <p>Prefix search in O(length). Asked once.</p>
           </section>
         </div>
+        )}
       </div>
       <div className="an-sheet-side">
         <p>One page from your own notes and past papers. It downloads to this computer and goes nowhere else.</p>
@@ -424,7 +549,8 @@ export function CheatSheet({ course, exam, onDownload }: { course: string; exam:
 
 /* ---------- Empty, and closed during a check (NB-06) ---------- */
 
-export function NotebookEmpty({ state = 'empty', onOpen }: { state?: 'empty' | 'closed'; onOpen?: () => void }) {
+/** `action` replaces the default "Open a lesson" (a book can offer Make me notes instead). */
+export function NotebookEmpty({ state = 'empty', onOpen, action }: { state?: 'empty' | 'closed'; onOpen?: () => void; action?: ReactNode }) {
   if (state === 'closed') {
     return (
       <EmptyState scene="lock" title="Closed during the check" live>
@@ -437,12 +563,141 @@ export function NotebookEmpty({ state = 'empty', onOpen }: { state?: 'empty' | '
       scene="tray"
       title="Nothing saved yet"
       action={
-        <button type="button" className="pill small" onClick={onOpen}>
-          Open a lesson
-        </button>
+        action ?? (
+          <button type="button" className="pill small" onClick={onOpen}>
+            Open a lesson
+          </button>
+        )
       }
     >
       Save a line from any lesson and it files itself here.
     </EmptyState>
+  )
+}
+
+/* ---------- The log: everything kept, newest first, by day (NB-01) ---------- */
+
+export type LogItem = {
+  id: string
+  /** What kind of thing it is, in a word: Mistake, Line, Scene, Your words, Quote, Side answer. */
+  kind: string
+  text: string
+  /** Its skill and book, e.g. "BST delete · Data Structures". */
+  where: string
+  /** The day heading it falls under: Today, Earlier this week, … */
+  day: string
+  /** A mistake reads at full strength; the rest are quieter. */
+  loud?: boolean
+  /** Not in the book being looked at (the shelf's hover lights one book's part). */
+  dim?: boolean
+  fresh?: boolean
+}
+
+/** A row's whole width is its button; hover fills it, no hairlines between rows. */
+export function NotebookLog({ items, onOpen, label = 'Everything you kept' }: { items: LogItem[]; onOpen: (id: string) => void; label?: string }) {
+  let day = ''
+  return (
+    <ol className="an an-log" aria-label={label}>
+      {items.flatMap((it) => {
+        const head = it.day !== day ? ((day = it.day), <li key={`d-${it.day}`} className="an-log-day">{it.day}</li>) : null
+        return [
+          head,
+          <li key={it.id}>
+            <button type="button" className={cx('an-log-row', { 'is-dim': it.dim, 'is-loud': it.loud })} onClick={() => onOpen(it.id)}>
+              <span className="an-log-kind">{it.kind}</span>
+              <span className="an-log-text">
+                {it.text}
+                {it.fresh && <GlassBadge className="an-log-new">New</GlassBadge>}
+              </span>
+              <span className="an-log-where">{it.where}</span>
+            </button>
+          </li>
+        ]
+      })}
+    </ol>
+  )
+}
+
+/* ---------- Contents: a book's skills in its order, each with the engine's dot and a count ---------- */
+
+export type ContentsItem = { id: string; skill: string; m?: Mastery; n: number }
+
+export function NotebookContents({ items, onJump, current, label = 'Contents' }: { items: ContentsItem[]; onJump: (id: string) => void; current?: string; label?: string }) {
+  /* A rail down the left edge. Its marker rests on the section you're reading and slides to whichever row you point at. */
+  const nav = useRef<HTMLElement>(null)
+  const [point, setPoint] = useState<string | null>(null)
+  const [bar, setBar] = useState<{ y: number; h: number } | null>(null)
+  const at = point ?? current ?? null
+  useLayoutEffect(() => {
+    const row = at ? nav.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(at)}"]`) : null
+    setBar(row ? { y: row.offsetTop, h: row.offsetHeight } : null)
+  }, [at, items])
+  return (
+    <nav ref={nav} className="an an-toc" aria-label={label} onPointerLeave={() => setPoint(null)}>
+      <span className="an-toc-track" aria-hidden="true">
+        <i className={cx('an-toc-bar', { 'is-point': !!point && point !== current })} style={bar ? { transform: `translateY(${bar.y}px)`, height: bar.h } : { opacity: 0 }} />
+      </span>
+      {items.map((x) => (
+        <button
+          key={x.id}
+          type="button"
+          data-id={x.id}
+          className={cx('an-toc-row', { 'is-on': current === x.id })}
+          aria-current={current === x.id ? 'location' : undefined}
+          disabled={!x.n}
+          onPointerEnter={() => setPoint(x.n ? x.id : null)}
+          onFocus={() => setPoint(x.id)}
+          onBlur={() => setPoint(null)}
+          onClick={() => onJump(x.id)}
+        >
+          {x.m ? <MasteryDot m={x.m} word={false} /> : <i className="an-toc-none" aria-hidden="true" />}
+          <span className="an-toc-skill">{x.skill}</span>
+          <span className="an-toc-n">{x.n || <span className="sr-only">nothing yet</span>}</span>
+        </button>
+      ))}
+    </nav>
+  )
+}
+
+/* ---------- Make me notes (NB-09): one proposal, weak skills first, every line cited ---------- */
+
+export type DraftPart = { skill: string; m: Mastery; saved: number; lines: { text: string; src: Source | null }[] }
+
+export function DraftNotes({ title, parts, onAccept, onDecline }: { title: string; parts: DraftPart[]; onAccept?: () => void; onDecline?: () => void }) {
+  return (
+    <section className="an an-draft an-raised" aria-label={`Draft: ${title}`}>
+      <header className="an-diff-head">
+        <MascotIcon size={22} className="an-plux" />
+        <b>{title}</b>
+        <span className="an-meta">Nothing is added till you accept</span>
+      </header>
+      <ol className="an-draft-parts">
+        {parts.map((p) => (
+          <li key={p.skill}>
+            <h4 className="an-skill">
+              {p.skill} <MasteryDot m={p.m} />
+              {p.saved > 0 && <span className="an-meta">{p.saved} of your saves already here</span>}
+            </h4>
+            {p.lines.length ? (
+              p.lines.map((l) => (
+                <p key={l.text} className="an-draft-line">
+                  <Claim src={l.src}>{l.text}</Claim>
+                </p>
+              ))
+            ) : (
+              <p className="an-meta">No class notes on {p.skill} yet, so this stays empty rather than made up.</p>
+            )}
+          </li>
+        ))}
+      </ol>
+      <footer className="an-diff-foot">
+        <button type="button" className="pill small accent" onClick={onAccept}>
+          Accept and file
+        </button>
+        <button type="button" className="pill small ghosted" onClick={onDecline}>
+          Decline
+        </button>
+      </footer>
+    </section>
   )
 }
