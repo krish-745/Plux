@@ -129,6 +129,20 @@ def metamorphic(*, detailed=False, **_) -> dict:
     return run_suite() if detailed else run()
 
 
+def profile_coverage(**_) -> dict:
+    """T185 coverage of visible synthetic profiles and approved development expectations."""
+    from evals.students.coverage import run
+
+    return run()
+
+
+def profile_pii(**_) -> dict:
+    """T185 PII and path scan over published synthetic profiles and distress transcript."""
+    from evals.students.pii_scan import run
+
+    return run()
+
+
 def plux(*, detailed=False, **_) -> dict:
     """T042: the v2 agent's ten suites. NOT_BUILT is never PASS: with nothing built and nothing passing it says so."""
     if detailed:
@@ -204,5 +218,7 @@ SUITES = {
     "plux_why": _plux("why"),
     "plux_guard": _plux("guard"),
     "plux_memory": _plux("memory"),
+    "profile_coverage": profile_coverage,
+    "profile_pii": profile_pii,
 }
-QUICK = ("injection", "qgen")  # plus the harness's own students and events checks, run in evals/__main__.py
+QUICK = ("injection", "qgen", "profile_coverage", "profile_pii")  # plus students and events checks
