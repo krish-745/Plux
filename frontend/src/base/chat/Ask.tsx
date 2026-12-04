@@ -24,7 +24,7 @@ export type Foot = {
 type FormProps<K extends AskSpec['kind']> = { spec: Extract<AskSpec, { kind: K }>; onFoot: (f: Foot) => void; onAnswer: (a: Answer) => void }
 
 /** Rows that take the arrow keys: up and down move, Home and End jump. */
-function rove(e: KeyboardEvent<HTMLElement>, list: HTMLElement | null) {
+export function rove(e: KeyboardEvent<HTMLElement>, list: HTMLElement | null) {
   if (!list || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return
   const rows = [...list.querySelectorAll<HTMLElement>('[data-row]:not([disabled]), .cht-check [role=checkbox]')]
   if (!rows.length) return
@@ -35,7 +35,7 @@ function rove(e: KeyboardEvent<HTMLElement>, list: HTMLElement | null) {
 }
 
 /** A number key (1 to 9) presses that row. */
-function numberKey(e: KeyboardEvent<HTMLElement>, count: number, press: (i: number) => void) {
+export function numberKey(e: KeyboardEvent<HTMLElement>, count: number, press: (i: number) => void) {
   if (e.target instanceof HTMLInputElement) return false
   const n = Number(e.key)
   if (!Number.isInteger(n) || n < 1 || n > Math.min(9, count)) return false
@@ -60,7 +60,8 @@ function Head({ title, note, extra }: { title: string; note?: string; extra?: Re
  * One option row: its number key, its label and hint, and its mark on the right. Pick-one's mark is a radio dot;
  * pick-many's is the glass checkbox (GlassCheckbox, the design system's own), so both rows line up the same way.
  */
-function Row({ opt, i, on, multi, onPress }: { opt: Opt; i: number; on: boolean; multi?: boolean; onPress: () => void }) {
+/** One answer row, the same part every pick in the app uses (the chat's forms, a mock's question). */
+export function Row({ opt, i, on, multi, onPress }: { opt: Opt; i: number; on: boolean; multi?: boolean; onPress: () => void }) {
   if (multi)
     return (
       <div className={cx('cht-row cht-check', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>

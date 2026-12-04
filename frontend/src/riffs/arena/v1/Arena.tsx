@@ -48,6 +48,7 @@ import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import ArenaScreen from '@/mvp/ArenaScreen'
 import { EnterKey, HouseRules, MiniCard, OpponentCard, Played, Rack, Tape, YouCard, hardest, type PlayedMatch } from '@/base/arena'
+import MockRoom from './Mock'
 import { FACE, GOALS, OFFERS, PASS_FACTS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, scout, type GoalId } from './data'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -203,6 +204,10 @@ export default function Arena() {
   const hash = useHash()
   const [goal, setGoal] = useState<GoalId>('backend')
   const room = hash.startsWith('arena/')
+  const mock = hash.startsWith('arena/mock')
+  const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
+  const mockAxes = axesFor(goal, mockOpp)
+  const mockAxis = hardest(mockAxes) ?? mockAxes[0]!
   useDials(true)
   useEffect(() => {
     const d = document.documentElement.dataset
@@ -233,7 +238,9 @@ export default function Arena() {
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="arena" />} look={mvpDials.surfaceLook}>
-        {room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} />}
+        {mock ? (
+          <MockRoom key={hash} o={mockOpp} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
+        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <GlassPills />

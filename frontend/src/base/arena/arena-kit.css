@@ -33,7 +33,7 @@
 .ak-tape-row.is-gap .ak-axis { color: var(--brand-amber); }
 .ak-cells { display: flex; gap: 4px; }
 .ak-cells.is-you { justify-content: flex-end; }
-.ak-cells > i { width: var(--ak-cell); height: 14px; border-radius: 4px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.ak-cells > i { width: var(--ak-cell, 30px); height: 14px; border-radius: 4px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
 .ak-cells.is-you > i[data-on] { background: var(--paper); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(0 0 0 / 0.4); }
 /* the gap: where it pushes past you. Open cells, an amber edge drawn inside so the row never grows */
 .ak-cells.is-you > i[data-gap] { background: color-mix(in srgb, var(--brand-amber) 10%, var(--stock-sunk, #1e1c1b)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--brand-amber) 78%, transparent); }
@@ -92,4 +92,44 @@
 @media (prefers-reduced-motion: reduce) {
   .ak-cells.is-them > i[data-on] { animation: none; }
   .ak-slot-card, .ak-card > .hc, .ak-played-face { transition: none; }
+}
+
+/* ---------- Inside a room ---------- */
+.ak-clock { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); color: var(--text); font: 700 17px/1 var(--ui); font-variant-numeric: tabular-nums; transition: color var(--m-hover) var(--m-out); }
+.ak-clock b { display: inline-flex; align-items: baseline; font-weight: 700; min-width: 3.1em; }
+.ak-clock svg { color: var(--faint); }
+.ak-clock[data-zone='minute'], .ak-clock[data-zone='minute'] svg { color: var(--brand-amber); }
+.ak-clock[data-zone='over'] { color: var(--soft); }
+
+.ak-qcells { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ak-qcell { all: unset; box-sizing: border-box; display: block; width: 30px; height: 14px; border-radius: 4px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out), transform var(--m-press) var(--m-out); }
+.ak-qcell:disabled { cursor: default; }
+.ak-qcell[data-state='done'] { background: var(--paper); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(0 0 0 / 0.4); }
+.ak-qcell[data-state='flag'] { background: color-mix(in srgb, var(--brand-amber) 12%, var(--stock-sunk, #1e1c1b)); box-shadow: inset 0 0 0 1.5px var(--brand-amber); }
+.ak-qcell[aria-current] { outline: 2px solid rgb(var(--paper-rgb) / 0.7); outline-offset: 2px; }
+.ak-qcell:not(:disabled):hover { transform: translateY(-1px); }
+.ak-qcell:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+.ak-flag.on { color: var(--brand-amber); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--brand-amber) 70%, transparent); }
+
+/* the verdict: each cell grows into a tile and turns over, one after another */
+.ak-verdict { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ak-vcell { display: grid; justify-items: center; gap: 8px; perspective: 500px; }
+.ak-vcell small { color: var(--faint); font: 600 12px/1.2 var(--ui); max-width: 84px; text-align: center; }
+.ak-vcell-in { position: relative; display: block; width: 56px; height: 56px; transform-style: preserve-3d; animation: ak-vturn 520ms var(--m-out) both; animation-delay: calc(280ms + var(--i) * 140ms); }
+.ak-vcell-front, .ak-vcell-back { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 14px; backface-visibility: hidden; }
+.ak-vcell-front { background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+.ak-vcell-back { transform: rotateY(180deg); background: var(--stock-up, #33302d); color: var(--soft); box-shadow: var(--raised); }
+.ak-vcell[data-ok] .ak-vcell-back { background: var(--c-pis); color: var(--c-pis-ink); }
+@keyframes ak-vturn { from { transform: rotateY(0deg) scale(0.6); } 55% { transform: rotateY(120deg) scale(1.06); } to { transform: rotateY(180deg) scale(1); } }
+
+.ak-tmove { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: start; gap: 16px; }
+.ak-tmove .ak-axis { min-width: 0; text-align: start; color: var(--text); }
+.ak-tmove-word { color: var(--soft); font: 600 13.5px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.ak-cells.is-you > i[data-fresh] { animation: ak-ink 520ms var(--m-out) both 900ms; }
+@keyframes ak-ink { from { background: color-mix(in srgb, var(--brand-amber) 10%, var(--stock-sunk, #1e1c1b)); box-shadow: inset 0 0 0 1.5px var(--brand-amber); transform: scale(0.9); } 60% { transform: scale(1.12); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-vcell-in { animation: none; transform: rotateY(180deg); }
+  .ak-cells.is-you > i[data-fresh] { animation: none; }
 }
