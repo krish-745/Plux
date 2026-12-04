@@ -59,6 +59,7 @@ services:
       LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
       LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,course_map=low,preflight=low}
       PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}  # on: one agent for every typed message, talk and role play as its add-ons; 0 turns it off
+      PLUX_CUTOVER: ${PLUX_CUTOVER:-1}  # demo: the web app talks to the agent; set 0 to fall back to the Professor
       PLUX_LANES_L: ${PLUX_LANES_L:-0}  # off: the older talk and role-play routes (the agent above replaces them)
       CLAIM_CHECK: ${CLAIM_CHECK:-1}  # on: a reply naming a prerequisite the graph lacks is blocked (O7); 0 turns it off
       LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-0}  # the model's window when LiteLLM's map doesn't know it; 0 = unset
