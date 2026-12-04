@@ -49,8 +49,9 @@ Built with Claude subagents (Sonnet and Haiku) and one Antigravity lane, because
 
 **Open, for the merge window:**
 1. The 17 new skill ids are not in `seed_data/kg` until stream 4 cuts the next bank release. Until then, `bank/families/quant_finance/generate.py` adds them to `bank.common.leaf_skills("cs")` when the module loads. Remove that once the seed is rebuilt.
-2. `x_duration_convexity` has only 1 resource; it needs 1 more.
 3. Two failures exist on the base without this branch: the `quick_*` families in `bank/test_families.py` fail, and 36 tests in `prototype/api/tests` fail to load. They are flagged here, not fixed.
 4. Once `wbs/5.36-quant-formats` (T218) lands, check that `POST /mock/quant-interview` picks from all 15 briefs.
+
+**4 Dec, later:** Antigravity reviewed 20 sampled items and all 15 briefs. It found 1 wrong key and 8 unclear items or briefs. The fixes are in e6f33af3 and 914c7d8c on the branch: exact Black-Scholes inputs, stated conventions, no impossible MCQ options, every brief ending in its question, and wider answer triggers, with tests for each. Every new skill now has 2 or more resources.
 
 **Not in this ticket:** keys for HSX61 and HSX72's own Econ questions (T240), the merged skill graph (T126), and the GRE, M20 and M22 formats (T218, already built on 5.36).
