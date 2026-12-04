@@ -1,3 +1,5 @@
+Accepted by the human on 2026-12-02. Rows marked unsure stay unsure; the runner never counts them as failures.
+
 # Mastery engine prototype 2 gold set notes
 
 This folder holds 25 draft answer sequences for checking prototype 2 against what a careful teacher expects. Sixteen rows have a clear status across all four rule docs. Nine rows are marked unsure because the docs disagree or leave a gap (`S06`, `S07`, `S08`, `S11`, `S17`, `S19`, `S21`, `S23`, `S25`). Every row stays draft until accepted.
@@ -46,6 +48,8 @@ Every row's expected status depends on its skill's `b_ref`, the median of `kg_qu
 | `S25` | `partial_derivatives` | 10 | -1.00 |
 
 Looking up `b_ref` uncovered one more hidden issue in the draft: `S23` uses `bcnf` (`b_ref = 1.67`), so its six passes on difficulties 6 to 8 never reach `proven` before day 30 (cautious mastery stays around 0.44). It currently lands on `practising` without testing a failed due review. Left untouched pending your call.
+
+The scenario runner forwards aggregate-row `difficulty` into `AggregateEvent`; this matters for `S17`, whose paper total is calibrated at its supplied difficulty rather than the skill reference.
 
 ## Doubts and rule conflicts
 
