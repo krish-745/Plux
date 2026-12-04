@@ -4,7 +4,7 @@ import csv
 from datetime import date, timedelta
 
 import pytest
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, text
 from sqlalchemy.orm import Session
 
 from app.calendar_days import (
@@ -18,7 +18,7 @@ from app.calendar_days import (
 )
 from app.config import ROOT
 from app.models import AcademicCalendar
-from app.seed import init, reset
+from app.seed import init, migrate, reset
 
 
 def test_every_date_between_first_term_start_and_last_term_end_has_type_and_weight(engine) -> None:
@@ -57,10 +57,33 @@ def test_holiday_priority_and_overlapping_facts_are_preserved(engine) -> None:
     assert holiday.weight == WEIGHT_HOLIDAY
 
 
-def test_last_class_day_and_exam_window_both_remain_in_labels(engine) -> None:
-    info = day_info("2026-11-21", engine=engine)
-    assert "Last day of classes" in info.labels
-    assert "End-semester exams" in info.labels
+def test_last_class_day_precedes_exam_window(engine) -> None:
+    last_class = day_info("2026-11-20", engine=engine)
+    exam_start = day_info("2026-11-21", engine=engine)
+    assert "Last day of classes" in last_class.labels
+    assert "End-semester exams" not in last_class.labels
+    assert "Last day of classes" not in exam_start.labels
+    assert "End-semester exams" in exam_start.labels
+
+
+def test_tentative_holiday_keeps_classes_but_confirmed_holiday_and_fest_do_not(engine) -> None:
+    tentative = day_info("2026-08-26", engine=engine)
+    assert tentative.day_type == "holiday" and not tentative.no_teaching
+    assert day_info("2026-01-26", engine=engine).no_teaching
+    assert day_info("2026-02-06", engine=engine).no_teaching
+
+
+def test_upgrade_corrects_old_seed_without_replacing_admin_edits(engine) -> None:
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE academic_calendar SET start_date='2026-11-21', end_date='2026-11-21' "
+                          "WHERE kind='term_end' AND start_date='2026-11-20'"))
+        conn.execute(text("UPDATE academic_calendar SET label='Admin holiday' WHERE kind='holiday' "
+                          "AND start_date='2026-01-26'"))
+        conn.execute(text("UPDATE alembic_version SET version_num='0002'"))
+    migrate(engine)
+    assert "Last day of classes" in day_info("2026-11-20", engine=engine).labels
+    assert "Last day of classes" not in day_info("2026-11-21", engine=engine).labels
+    assert "Admin holiday" in day_info("2026-01-26", engine=engine).labels
 
 
 def test_swapped_saturday_and_cohort_filter(engine) -> None:

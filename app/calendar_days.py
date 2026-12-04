@@ -118,7 +118,11 @@ def day_info(day: date | str, cohort: str = "all", *, engine: Engine | None = No
         day_type=day_type,
         weight=weight,
         load=load,
-        no_teaching=bool(kinds & {"holiday", "break", "vacation"}) or any(row.no_teaching for row in rows),
+        no_teaching=any(
+            (row.kind in {"holiday", "break", "vacation"} or row.no_teaching)
+            and not (row.kind == "holiday" and row.tentative)
+            for row in rows
+        ),
         class_weekday=swaps[0].swap_weekday if swaps else target_day.weekday(),
         labels=[row.label for row in rows],
         stress=bool(kinds & {"exam_mid", "exam_end", "exam_makeup"}) or fest,
