@@ -93,8 +93,8 @@
 .hc-fly:focus-visible .hc-face { outline: 2px solid var(--paper); outline-offset: -2px; }
 /* a card with nowhere to go home to fades as it goes */
 .hc-layer[data-fade][data-state='closing'] .hc-fly { opacity: 0; transition: opacity 220ms ease-out; }
-.hc-acts { position: fixed; left: 50%; bottom: max(24px, 5vh); translate: -50% 0; display: flex; gap: 10px; pointer-events: auto; opacity: 0; transition: opacity 200ms ease-out; }
-.hc-acts .pill { min-height: 44px; white-space: nowrap; }
+.hc-acts { position: fixed; left: 50%; top: calc(46% + var(--h, 0px) / 2 + 24px); translate: -50% 0; justify-content: center; display: flex; gap: 10px; pointer-events: auto; opacity: 0; transition: opacity 200ms ease-out; }
+.hc-acts .pill { white-space: nowrap; box-shadow: none; }
 .hc-layer[data-state='open'] .hc-acts { opacity: 1; transition-delay: 350ms; }
 .hc-layer[data-state='closing'] .hc-acts { opacity: 0; transition-delay: 0ms; transition-duration: 120ms; }
 .hc-acts .pill:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }

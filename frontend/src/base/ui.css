@@ -488,3 +488,11 @@
 .lx-axis { color: var(--soft); font-size: var(--t-caption); }
 /* The Studio's speed dial scales the Lustre timings too (studio.css rebinds only the --m-* it knew). */
 .ds { --m-enter: calc(300ms * var(--ds-speed, 1)); --m-exit: calc(150ms * var(--ds-speed, 1)); --m-step: calc(40ms * var(--ds-speed, 1)); }
+
+/* ---------- A pill that is also a meter: a green stroke runs round its edge as far as the count has come (3/4, 7/12).
+   Radius: --pill-r, half the pill's height (17px for .pill.small); a rect clamps rx and ry each to its own half, so a big rx draws an ellipse.
+   Markup: <span class="pill small ui-pill-meter" style="--v: 0.75">…<svg class="ui-pill-meter-ring" aria-hidden><rect pathLength="1"/></svg></span> ---------- */
+.ui-pill-meter { position: relative; }
+.ui-pill-meter-ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+.ui-pill-meter-ring rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); rx: var(--pill-r, 17px); ry: var(--pill-r, 17px); fill: none; stroke: var(--c-pis, #c3d6a0); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--v, 0)); transition: stroke-dashoffset var(--m-pop, 320ms) var(--m-out, ease-out); }
+@media (prefers-reduced-motion: reduce) { .ui-pill-meter-ring rect { transition: none; } }

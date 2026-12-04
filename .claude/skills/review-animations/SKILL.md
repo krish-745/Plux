@@ -28,7 +28,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 1. **Justified motion.** Every animation must answer "why does this animate?" — spatial consistency, state indication, feedback, explanation, or preventing a jarring change. "It looks cool" on a frequently-seen element is a block.
 
-2. **Frequency-appropriate.** Match motion to how often it's seen. Keyboard-initiated and 100+/day actions get **no** animation. Tens/day gets reduced motion. Occasional gets standard. Rare/first-time can have delight.
+2. **Frequency-appropriate.** Match motion to how often it's seen. Keyboard-initiated and 100+/day actions get **no** animation. Tens/day gets reduced motion. Occasional gets standard. Rare/first-time can have delight. Walk the everyday path and flag an intro, bounce or stagger that replays while the student works. Keep direct feedback where it helps.
 
 3. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block — it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers. Exception: Sonner-style toasts use 400ms `ease`.
 
@@ -40,11 +40,16 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 7. **GPU-only properties.** Prefer `transform` and `opacity`; `clip-path` and measured height (accordions) are the documented exceptions. Animating `width`/`height`/`margin`/`padding`/`top`/`left` (or Motion `x`/`y`/`scale` shorthands under load on versions before 14.2) is a performance finding.
 
-8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
+8. **Accessibility.** Test with `prefers-reduced-motion` enabled before opening the scene. Verify that decorative motion stops, the end state is legible, and any essential transition still reads through opacity or color. Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
 
 9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a press-and-release or hold interaction is a finding.
 
 10. **Cohesion.** Motion matches the component's personality and the rest of the product — playful can be bouncier, a dashboard stays crisp. Mismatched personality, or a jarring crossfade where a subtle blur would bridge two states, is a finding. When unsure whether motion feels right, the strongest move is often to delete it.
+
+### First-run scenes and idle loops
+
+- Try to leave a first-run scene while it starts and again midway through. Check the [hurry behavior](../choreograph/SKILL.md#first-run-scenes) on scroll and keyboard. Content becomes usable promptly and the scene reaches its end state without replaying. Flag missing hurry or skip.
+- If an auto-running loop crosses the [pause threshold](../ui-craft/references/motion.md#hygiene), hover it and focus its controls. It should hold still while the user aims or reads. Verify an explicit pause control works with keyboard and touch and holds after the pointer leaves. [Demo pause control](https://www.agentiquette.dev/_next/static/immutable/chunks/03bwobqfzvfhj.js) (`home.pretty.js`, lines 1784–1790, 1830–1858, 1870–1898).
 
 ## Aggressive Escalation Triggers
 

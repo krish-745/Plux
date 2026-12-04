@@ -174,6 +174,8 @@ Reduced motion means **fewer and gentler** animations, not zero — keep transit
 
 For ready-to-build implementations of the common cases — button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss — see [RECIPES.md](RECIPES.md). Load it whenever the request matches one of those components; start from the recipe rather than from a blank file.
 
+For a rare mascot or illustration, see [playful entrances and landings](RECIPES.md#playful-entrances-and-landings), [linked character parts](RECIPES.md#linked-character-parts), and [grab, drag, fling, settle](RECIPES.md#grab-drag-fling-settle).
+
 ## Never Ship
 
 Self-check before you finish. Each of these is an automatic block in `review-animations`:

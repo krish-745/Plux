@@ -289,6 +289,27 @@ Settle with a spring so an interrupted drag keeps its velocity:
 
 ---
 
+## Playful entrances and landings
+
+- **Rise in.** Pair a short upward translation with a fade. Hold the start pose through the delay. Group timing belongs in [choreograph](../choreograph/SKILL.md#first-run-scenes).
+- **Bounce in.** For a rare mascot entrance, grow from a visible-size pose around its feet. Pass the resting size, dip back, then settle. Fade in during the first rise. Use the sampled spring in the reference for a scripted overshoot. Use the [gesture spring](../animate/SKILL.md#5-easing-and-duration--or-a-spring) when live motion needs to carry velocity through an interruption.
+- **Squash on land.** Shift the origin to the contact point. Widen and shorten the shape together, then restore both axes. A half sine over the impact window keeps the endpoints at rest. A crouch before takeoff gives the spring back a cause.
+- **Blur by speed.** For the fast phase of a decorative wheel, apply directional blur from speed above its cruise speed. Drop the filter as the wheel returns to cruise. [Wheel example](../../../frontend/src/riffs/today/v2/Wheel.tsx)
+
+See the [reference values](../ui-craft/references/motion.md#agenti-quette-reference-values) for the source curves and timings.
+
+## Linked character parts
+
+Give the eyes, head and glasses a shared gaze target. Let the eyes lead and the heavier parts follow with their own travel and lag. Put relationships like lens depth into the rig. For a fine fix, scrub to the exact pose and check the linked parts together. A small rig with sliders helps when a prompt keeps missing the pose. [Creating personal tools](https://www.agentiquette.dev/animating#creating-personal-tools)
+
+## Grab, drag, fling, settle
+
+- On grab, snapshot the current angle. Map horizontal drag to yaw and track recent angular velocity. Keep the [pointer capture and multi-touch handling](#drag-to-dismiss) from drag-to-dismiss. A new grab during a settle starts from its current angle.
+- On release, distinguish a tap from a drag. Treat old velocity samples as stopped. A tap or a fast release starts the spin from the held angle. Use the release direction for a fling and aim for a whole turn so the character ends facing forward.
+- On a slow release, ease to the nearest whole turn. Soften the visual pull through a spring. On pointer cancellation, clear the held state.
+
+See the [reference values](../ui-craft/references/motion.md#agenti-quette-reference-values) for the gesture thresholds and settle.
+
 ## Masking a crossfade that won't settle
 
 When two states overlap visibly during a transition and no amount of easing or duration tuning fixes it, blur the seam:

@@ -1303,3 +1303,23 @@ kbd { font: inherit; font-size: 12px; font-weight: 700; padding: 1px 7px; border
   .hand:not([data-still]) path { stroke-dashoffset: 1; animation: hand-draw var(--hd) cubic-bezier(0.45, 0, 0.55, 1) var(--hw) forwards; }
 }
 @keyframes hand-draw { to { stroke-dashoffset: 0; } }
+
+/* /mvp: the prompt bar lights warm from underneath when it opens, a subsurface glow, not the sky's colours
+   (the antigravity port's dock light and prompt hint, eed871e5 agent.css 274-278 and 318-326). The veil keeps its
+   dim and blur, loses its sky bands, and a soft amber wash rises from the bottom edge instead. */
+html[data-edition='mvp'] .dock::before { background: radial-gradient(64% 160% at 22% 125%, rgb(240 179 106 / 0.55), transparent 72%), radial-gradient(56% 145% at 78% 125%, rgb(233 135 107 / 0.48), transparent 72%); }
+html[data-edition='mvp'] .dock.open::before { opacity: 0.8; }
+html[data-edition='mvp'] .mascot:hover ~ .navp .navp-bar:not(.open)::before { opacity: 0.35; }
+html[data-edition='mvp'] :is(.veil-tint, .veil-page, .veil-crest) { display: none; }
+html[data-edition='mvp'] .veil::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(78% 52% at 50% 106%, rgb(240 179 106 / 0.28), rgb(233 135 107 / 0.14) 45%, transparent 76%), radial-gradient(48% 34% at 50% 0%, rgb(216 162 94 / 0.08), transparent 70%);
+  transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+html[data-edition='mvp'] .veil.open::after { opacity: 1; transition-delay: 90ms; }
+@media (prefers-reduced-motion: reduce) { html[data-edition='mvp'] .veil::after { transition: none; } }
+/* the bar itself lit from inside its bottom edge, and a soft warm bloom just under it */
+html[data-edition='mvp'] .dock { transition-property: width, background-color, border-color, box-shadow; }
+html[data-edition='mvp'] .dock.open { border-color: rgb(240 179 106 / 0.22); box-shadow: var(--glass-far), inset 0 -16px 26px -14px rgb(240 179 106 / 0.32), inset 0 -2px 0 -1px rgb(240 179 106 / 0.28), 0 18px 46px -22px rgb(233 135 107 / 0.55); }
+
+/* /mvp: the page never scrolls sideways. clip (not hidden) keeps sticky and fixed parts working; inner scrollers that
+   need a sideways scroll keep their own overflow. */
+html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }

@@ -488,6 +488,17 @@ html[data-edition='mvp'] header.top::before { content: ''; position: absolute; i
 /* Where you are: the one lit tile in the header. */
 .mv-topnav a.on, .mv-topnav a.on:hover { color: var(--tile-ink-hi); background: var(--tile-on); }
 .mv-topnav a:focus-visible { outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap); }
+/* A place being pulled toward (navPull.ts): the tile opens to its name like a hover, and a ring round the icon fills
+   with the pull, agentiquette.dev's end-of-chapter pill on our own tile. --nav-pull (0..1) is written every frame. */
+.mv-topnav a { position: relative; }
+.mv-topnav a[data-pull] { color: var(--tile-ink-hi); background: var(--tile-hover); }
+.mv-topnav a[data-pull] .mv-tn-label { grid-template-columns: 1fr; transition-duration: var(--m-pop); }
+.mv-topnav a[data-pull] .mv-tn-label > span { opacity: 1; filter: none; translate: 0 0; transition: opacity var(--m-pop) var(--m-out) var(--m-step), filter var(--m-pop) var(--m-out) var(--m-step), translate var(--m-pop) var(--m-out); }
+.mv-tn-ring { position: absolute; left: calc(var(--sp-12) + 10px - 15px); top: 50%; width: 30px; height: 30px; translate: 0 -50%; rotate: -90deg; overflow: visible; pointer-events: none; animation: mv-tn-ring-in var(--m-pop) var(--m-out) both; }
+.mv-tn-ring circle { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.mv-tn-ring circle:first-child { stroke: color-mix(in srgb, var(--tile-ink) 22%, transparent); stroke-dasharray: 0.02 0.04; }
+.mv-tn-ring circle:last-child { stroke: var(--brand-amber); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--nav-pull, 0)); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--brand-amber) 50%, transparent)); }
+@keyframes mv-tn-ring-in { from { opacity: 0; scale: 0.8; } }
 
 /* The streak and points: the same tiles as the places, no badge around them. */
 html[data-edition='mvp'] header.top .meters { gap: var(--sp-2); height: var(--tile); padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

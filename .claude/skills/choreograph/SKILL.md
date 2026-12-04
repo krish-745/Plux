@@ -95,6 +95,13 @@ Each supporting animation hooks onto a specific moment of the lead: its start, i
 - **Land the accents with the lead.** Motion lines or sparkles around an icon should complete as the main shape finishes its move: a short, punchy burst in the last ~20% of the timeline (`times: [0.7, 0.9]`), with the most important line starting first and the others ~40ms behind.
 - **A repeat action skips the buildup.** Once the hover state is in place, a click plays immediately, with no delay on the background and the morph starting earlier in its timeline. Keep the internal proportions the same and move the whole thing earlier.
 
+### First-run scenes
+
+- Storyboard a short arc with a purpose for each beat. For a celebration, sketch the buildup, release and return to rest. Use a small set of annotated poses. Mark the direction and cause of each move. When the draft feels off, scrub to the first frame that breaks the story and give feedback on that frame. [Grounding your animations](https://www.agentiquette.dev/animating#grounding-your-animations) · [Calibrating intent](https://www.agentiquette.dev/animating#calibrating-intent)
+- Give the scene one clock. Name cues such as land, fan and mascot entry. Derive each start from the cue it depends on. Give CSS arrivals offsets from the same timeline. Group content that reads together into a single arrival.
+- Let scroll intent, navigation keys, or a direct jump hurry a first-run intro. Advance from the current scene time toward the end pose and retime pending CSS arrivals as part of the same handoff. Let arrivals already under way continue from their current position. Show the settled state if the intro has already played.
+- In the Today opening, [stage.ts](../../../frontend/src/riffs/today/v2/stage.ts) holds the clock and cues. [Wheel.tsx](../../../frontend/src/riffs/today/v2/Wheel.tsx) draws the cards and the arc. [Plux.tsx](../../../frontend/src/riffs/today/v2/Plux.tsx) reads the same clock for its entrance and fires the mascot cues. See the [reference values](../ui-craft/references/motion.md#agenti-quette-reference-values) and [single-object recipes](../animate/RECIPES.md#playful-entrances-and-landings).
+
 ## Step 4 — Adapt Timing to What Changed
 
 Fixed timing is wrong when the size of the change varies:

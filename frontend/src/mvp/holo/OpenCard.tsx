@@ -297,13 +297,14 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
           {card.front}
         </HoloCard>
       </div>
-      <div className="hc-acts">
+      {/* quiet and right under the card: the card is the moment, the buttons only answer it */}
+      <div className="hc-acts" style={{ '--h': `${size.h}px` } as CSSProperties}>
         {card.back && (
-          <button className="pill" onClick={turn} disabled={!landed}>
+          <button className="pill small ghosted" onClick={turn} disabled={!landed}>
             {flipped ? 'See front' : 'Turn over'}
           </button>
         )}
-        <button className="pill" onClick={closeCard}>
+        <button className="pill small ghosted" onClick={closeCard}>
           Put it back
         </button>
       </div>

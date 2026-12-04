@@ -2,6 +2,8 @@
 import { useRef, type CSSProperties } from 'react'
 import Icon from './Icon'
 import { useMvp } from '@/mvp/edition'
+import { useTrack } from './store'
+import { navPull } from './navPull'
 
 const TABS = [
   { id: 'today', label: 'Today', icon: 'home' },
@@ -15,6 +17,7 @@ export const MVP_TABS = [...TABS.slice(0, 3), { id: 'arena', label: 'Arena', ico
 export default function TabBar({ screen, inert, top }: { screen: string; inert?: boolean; top?: boolean }) {
   /* On /mvp, #lessons is an old alias of the Board. */
   const mvp = useMvp()
+  useTrack(navPull)
   const tabs = mvp ? MVP_TABS : TABS
   const href = (id: string) => id
   const on = (id: string) => screen === id || (mvp && id === 'board' && screen === 'lessons')
@@ -36,7 +39,13 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
         <ul>
           {tabs.map((t) => (
             <li key={t.id}>
-              <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
+              <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined} data-pull={navPull.id === t.id ? '' : undefined}>
+                {navPull.id === t.id && (
+                  <svg className="mv-tn-ring" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="16" pathLength="1" />
+                    <circle cx="18" cy="18" r="16" pathLength="1" />
+                  </svg>
+                )}
                 <Icon name={t.icon} bold size={20} />
                 <span className="mv-tn-label">
                   <span>
