@@ -1307,7 +1307,7 @@ def refresh_readers() -> None:
     try:  # tech-1's live upload (kb.ingest, wbs/4.1) keeps the skill -> course map in memory until the number of skill
         # vectors changes; an add_ref, rename or move doesn't change that number, so drop it here
         from kb.ingest import locate
-        locate._index.clear()
+        locate._matrix.clear()
     except ImportError:
         pass
     with db.cursor() as cur:
