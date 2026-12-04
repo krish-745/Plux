@@ -68,15 +68,27 @@ def test_elective_slots_can_be_reduced(client):
     assert r.status_code == 200, r.text
 
 
-def test_an_infeasible_limit_below_the_lowest_workable_names_that_limit(client, registered_extra_course):
-    """6.45: the number in the refusal is the planner's lowest workable limit (computed here independently), and
-    the limit just below it is refused with that same number, whether that limit is 0 or not."""
+@pytest.fixture
+def registered_two_extra_courses(client, monkeypatch):
+    """Two registered extra courses, so the lowest workable credit limit is above 1."""
+    sid = "S004"
+    w = world()
+    with monkeypatch.context() as patch:
+        patch.setitem(w.profiles, sid, {**w.profiles[sid], "registered_courses": ["CSX29", "CSX30"]})
+        assert client.post("/api/admin/reset").status_code == 200
+        yield sid
+    assert client.post("/api/admin/reset").status_code == 200
+
+
+def test_a_non_zero_infeasible_limit_names_the_computed_lowest(client, registered_two_extra_courses):
+    """6.45: with the lowest workable limit at 2 or more, the limit just below it (not 0) is refused with that
+    number, computed here independently with nearest_headroom; the number itself is accepted."""
     from prototype.api.onboarding import ProfileUpdate, nearest_headroom
 
-    sid = registered_extra_course
+    sid = registered_two_extra_courses
     v0 = _sem(client, sid)["version"]
     near = nearest_headroom(world(), sid, ProfileUpdate(credit_headroom=0))
-    assert near is not None and near >= 1
+    assert near is not None and near >= 2, near
     r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near - 1})
     assert r.status_code == 422 and f"valid plan is {near};" in r.json()["detail"], r.text
     assert _sem(client, sid)["version"] == v0
