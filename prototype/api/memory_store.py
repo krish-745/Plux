@@ -181,10 +181,10 @@ def _expires(cand: dict) -> float | None:
     return None
 
 
-def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student", thread_id: str | None = None,
-         turn_id: int | None = None, untrusted: bool = False, pasted: bool = False,
-         op_hint: str | None = None) -> tuple[dict | None, str | None]:
-    """Run the gate and write. Returns (row, None) with row['action'] in add | update | proposed, or (None, why)."""
+def gate(sid: str, cand: dict) -> tuple[dict | None, str | None]:
+    """The gate's fixed refusals, before any write: memory paused, the rules (memory.check: health, secrets, size),
+    and a fact the student asked to forget. Returns (clean fields, None) or (None, why). Plux's remember tool asks
+    this when the model proposes a fact, so the model hears a refusal in the same turn (T228)."""
     if paused(sid):
         return None, "memory is paused on your You page"
     clean, why = mem.check(cand.get("type", ""), cand.get("name", ""), cand.get("description", ""),
@@ -198,6 +198,16 @@ def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student"
                     (sid, tomb(clean["name"]), clean["name"]))
         if cur.fetchone():
             return None, "you asked me to forget that, so I won't learn it again"
+    return clean, None
+
+
+def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student", thread_id: str | None = None,
+         turn_id: int | None = None, untrusted: bool = False, pasted: bool = False,
+         op_hint: str | None = None) -> tuple[dict | None, str | None]:
+    """Run the gate and write. Returns (row, None) with row['action'] in add | update | proposed, or (None, why)."""
+    clean, why = gate(sid, cand)
+    if clean is None:
+        return None, why
     live = rows(sid)
     status = "proposed" if (untrusted or pasted) else "active"
     target = next((r for r in live if r["name"] == clean["name"]), None) or \
@@ -525,9 +535,11 @@ def remember(sid: str, text: str, *, thread_id: str | None = None, untrusted: bo
     if not fact:
         return None, "Tell me what to remember, like \"remember that I study best in the evenings\"."
     proposed = None
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     llm = get_llm()
+    if llm is None:
+        note_off("memory_extract")
     if llm is not None and not llm.ds.llm_fake:
         try:
             existing = [{"name": r["name"], "description": r["description"]} for r in rows(sid)]
@@ -684,9 +696,11 @@ def scan_turn(professor_turn_id: int) -> list[dict]:
         return []
     pasted = len(text) > mem.PASTE_CHARS
     cands: list[dict] = []
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     llm = get_llm()
+    if llm is None:
+        note_off("memory_extract")
     if llm is not None and not llm.ds.llm_fake:
         try:
             existing = [{"name": r["name"], "description": r["description"]} for r in rows(sid)]

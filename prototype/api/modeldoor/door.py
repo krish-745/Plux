@@ -12,8 +12,8 @@ Ported from 6.1-integration `professor/src/professor/llm/door.py` (T008). What i
 - it never raises on a provider failure. It returns `ok=False` with the error, so callers fall back.
 
 Added for the prototype:
-- the reasoning effort can be set per request (`effort_override`, from the chat's low/medium/high switch). A per-call
-  setting in LLM_EFFORT_BY_CALL still wins, so routing and summaries stay cheap;
+- the reasoning effort can be set per request (`effort_override`, from the chat's low/medium/high switch). On the reply call types the pick
+  wins over LLM_EFFORT_BY_CALL; every other call type keeps its per-call setting, so routing and summaries stay cheap;
 - the model's thinking (LiteLLM's `reasoning_content`) and its reasoning-token count come back on every result;
 - JSON schemas can be plain dicts (the prototype's REPLY_SCHEMA), sent as strict json_schema with a json_object
   fallback, as `app/llm/client.py` did;
@@ -397,9 +397,13 @@ class ModelDoor:
                 self._log(call_type, "fake@256", "", "", digest, "", None, True, None, 0,
                           sum(len(t.split()) for t in texts), 0, None, 0.0, False, True, 1, "stop")
                 return EmbedResult(vecs, "fake@256")
+            # T156 (E7): every None below is a fallback (the caller searches on word match, or a job retries), so each
+            # is counted; the gate counts its own (no_key, breaker_open)
             if not ms.embedding_model:
+                _degraded("embedding", f"off:{call_type}")
                 return None
             if ms.embed_daily_cap and self.store.embed_calls_today() >= ms.embed_daily_cap:
+                _degraded("embedding", f"daily_cap:{call_type}")
                 return None
             gate = self.provider_gate(ms.embedding_model)
             if gate:
@@ -419,6 +423,7 @@ class ModelDoor:
                 vecs = [normalise(list(_get(d, "embedding"))) for d in (_get(resp, "data") or [])]
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {str(e)[:300]}"
+                _degraded("embedding", f"error:{call_type}:{type(e).__name__}")
                 self.provider_result(ms.embedding_model, False, err)
                 self._log(call_type, ms.embedding_model, "", "", digest, "", None, False,
                           err, int((time.monotonic() - started) * 1000), None, None,
@@ -426,6 +431,7 @@ class ModelDoor:
                 return None
             self.provider_result(ms.embedding_model, True)
             if len(vecs) != len(texts) or not vecs or not vecs[0]:
+                _degraded("embedding", f"short_reply:{call_type}")
                 return None
             if ms.embedding_dim and any(len(v) != ms.embedding_dim for v in vecs):
                 # audit L3: a vector of the wrong size would be stored under @<dims> and compared with the seed's
@@ -444,12 +450,12 @@ class ModelDoor:
             _call_meta.reset(token)
 
     def effort_for(self, call_type: str) -> str:
-        """LLM_EFFORT_BY_CALL for this call type, else the student's pick for this request (only on the call types the
-        registry marks: the reply the student reads, R-046), else LLM_REASONING_EFFORT. A Quick pick never lowers
-        routing, the guard, memory or summaries."""
+        """The student's pick for this request on the call types the registry marks (the reply the student reads,
+        R-046: it beats LLM_EFFORT_BY_CALL, so a per-call low never overrides the picker), else LLM_EFFORT_BY_CALL for
+        this call type, else LLM_REASONING_EFFORT. A pick never changes routing, the guard, memory or summaries."""
         spec = registry.get(call_type)
         pick = _effort_override.get() if (spec is None or spec.student_effort) else None
-        return self.s.llm_effort_by_call.get(call_type) or pick or self.s.llm_reasoning_effort or ""
+        return pick or self.s.llm_effort_by_call.get(call_type) or self.s.llm_reasoning_effort or ""
 
     def may_retry(self, call_type: str, started: float, waited: float, delay: float) -> bool:
         """R-176: a retry may not push the call past its call type's time (a chat reply answers within 12 s); past it

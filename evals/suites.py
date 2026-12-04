@@ -114,6 +114,12 @@ def invariants(**_) -> dict:
     return run()
 
 
+def label_agreement(**_) -> dict:
+    from evals.labels.agreement import run
+
+    return run()
+
+
 def metamorphic(**_) -> dict:
     """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
     from evals.metamorphic.run import run
@@ -122,6 +128,7 @@ def metamorphic(**_) -> dict:
 
 
 SUITES = {
+    "label_agreement": label_agreement,
     "invariants": invariants,
     "metamorphic": metamorphic,
     "onboarding": onboarding,

@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
 
 from psycopg.types.json import Jsonb
 
@@ -123,6 +123,7 @@ class Ctx:
     aside: bool = False
     origin: str = "professor"  # student_request when the student asked for a change this turn
     request_text: str = ""
+    query_vector: Callable[[], list[float] | tuple[str, str] | bool] | None = None
     results: dict = field(default_factory=dict)  # merged into the turn's facts
     actions: list = field(default_factory=list)
     sources: list = field(default_factory=list)
@@ -245,7 +246,11 @@ class _Impl:
     def search_notes(ctx: Ctx, query: str) -> dict:
         from prototype.api import retrieval_port
 
-        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), str(query)[:300], 4)
+        text = str(query)[:300]
+        qvec = None
+        if ctx.query_vector is not None:
+            qvec = (ctx.query_vector() or False) if text == ctx.request_text else False
+        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), text, 4, qvec=qvec)
         ctx.passages += ps
         for p in ps:
             ctx.sources += p.get("sources") or []

@@ -816,6 +816,14 @@ def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) 
         w.store.replay(sid)
         try:
             out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
+            if body.credit_headroom is not None and not any(w.latest(sid)[1].get("semesters", {}).values()):
+                w.store.update_profile(before)
+                w.store.replay(sid)
+                said = "No valid plan exists with that credit limit. Nothing was changed."
+                near = nearest_headroom(w, sid, body) if offer else None  # computed with the planner, not assumed
+                if near is not None:
+                    said += f" The lowest credit limit that gives a valid plan is {near}; you can set that instead."
+                raise HTTPException(422, said)
         except RuntimeError as e:  # PlanInvalid, or the planner's "rules alone are infeasible"
             from prototype.api.engine import infeasible_groups, infeasible_words
 
@@ -981,7 +989,7 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     import json as _json
 
     from prototype.api import threads
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     d = _open(draft_id)
     w = world()
@@ -989,6 +997,8 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     owner = _guide_owner(draft_id)
     threads.note(th["id"], f"{body.step}: the student answered in their own words", owner)
     llm = get_llm()
+    if llm is None:
+        note_off("onboard_fill")
     if llm is None or llm.ds.llm_fake:
         return {"mode": "form_only", "step": body.step}
     try:

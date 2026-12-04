@@ -1,0 +1,567 @@
+{
+  "q_csx03_ese2014_024187_1e": {
+    "context_sha256": "3d939393cf1c00daef05cc2d622f6b2db19ce3d47321e0a876e835cf6c294eb5",
+    "graph": "common",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "1e",
+    "source_sha256": "02418786476c5778f8a9586530b33d8249dd414202353d218fa5e73cd3750b37"
+  },
+  "q_csx03_mse2025_512892_19": {
+    "after": {
+      "answer": "49/3",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "49/3 (about 16.33)",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "98e67b923bc904ef155e71162afe961f1e7bde14665a345ba439f39be7037387",
+    "reason": "exact_equivalent_scalar",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "19",
+    "source_sha256": "512892896a2112910700944ed6e7bea71f6497b74cc805c533013098d7aa4d2f"
+  },
+  "q_csx03_mse2025_512892_6": {
+    "after": {
+      "answer": "1 9 7 3 5",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "1 9 7 3 5",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "ae64bc6d78abf9e1bc054001c7da67e40372ad4a2d35b86268cb53854742951b",
+    "reason": "requires_sequence",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "6",
+    "source_sha256": "512892896a2112910700944ed6e7bea71f6497b74cc805c533013098d7aa4d2f"
+  },
+  "q_csx07_ese2017_4f7412_5_a": {
+    "context_sha256": "ab16e3edd9d9587337e29492ca17fa5a335cf97b04075404def48fa0035ee996",
+    "graph": "cs",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "5(a)",
+    "source_sha256": "4f7412de4061cd8329833bdb90f9eb20033aa20bfbef9941b12acc1a419d49e1"
+  },
+  "q_csx07_ese2017_4f7412_8_b": {
+    "context_sha256": "14eb9fdccbeb8d06366b2041ff1f99ff1a8eadb817193d605d748adbaefa0122",
+    "graph": "cs",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "8(b)",
+    "source_sha256": "4f7412de4061cd8329833bdb90f9eb20033aa20bfbef9941b12acc1a419d49e1"
+  },
+  "q_csx07_ese_b882ba_1_a": {
+    "context_sha256": "ea7bb9c945965fb418279f5df72a46fa583ccb6c06fbc7ed5c33acf735182af2",
+    "graph": "cs",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "1(a)",
+    "source_sha256": "b882ba545404bf71a21e1336d303a372d21f60dabdd81d4d13b1e7cc868c58ee"
+  },
+  "q_csx07_ese_b882ba_1_b": {
+    "context_sha256": "bdacd5fe9b2abace8106d35e7bd0776eb28e9a3abc94497f724f528e73924fd2",
+    "graph": "cs",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "1(b)",
+    "source_sha256": "b882ba545404bf71a21e1336d303a372d21f60dabdd81d4d13b1e7cc868c58ee"
+  },
+  "q_csx07_mse_bf2d6a_1_a": {
+    "after": {
+      "answer": "3FA00000H (0x3FA00000)",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "3FA00000H (0x3FA00000)",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "3060c4b288cf901258a13f6191bee77d80e4b3c1adcc23e830d08cf95da849a5",
+    "reason": "requires_hexadecimal",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "1(a)",
+    "source_sha256": "bf2d6a4bb92e9862698d5da2a42a0d15a921dfa788eadd9561c7b4be5f847df4"
+  },
+  "q_csx09_mse2013_d80f30_4": {
+    "after": {
+      "answer": "$n(n+1)\\cdot 2^{n-2}$",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "$n(n+1)\\cdot 2^{n-2}$",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "996857303ff020ebee224a039bdfb7f7142f9189673c73c436b514d6a045fac2",
+    "reason": "requires_symbolic_expression",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "4",
+    "source_sha256": "d80f300eca3d42fa881e68e56ef3758911f236b974a6bc00e012ca979bb5829b"
+  },
+  "q_csx09_mse2015_90551b_6_e": {
+    "after": {
+      "answer": "$k$",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "$k$",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "6066c4d96d0e9f549446f8e74e0ec649b60aa899b61ea082ed740c3682757ddd",
+    "reason": "requires_symbolic_expression",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "6(e)",
+    "source_sha256": "90551b416ae18eafeeefd2d8590acf0fecf0e91ffe49a1b3509f1a2bb6af5b65"
+  },
+  "q_csx11_mse_950b79_a2": {
+    "after": {
+      "answer": "C,D",
+      "format": "msq",
+      "options": [
+        "$L_1 = L_2$  if and only if  $L_1 \\cap \\overline{L_2} = \\emptyset$",
+        "$L_1 \\cup L_3$  is not regular",
+        "$\\overline{L_3}$  is not regular",
+        "$\\overline{L_1} \\cup \\overline{L_2}$  is regular"
+      ]
+    },
+    "before": {
+      "answer": "C and D",
+      "format": "msq",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "da27308f9295588aec6e8239cc6eb0d57094b6891e1003114f581bfff8ecc3cf",
+    "reason": "inline_options_and_choice_delimiters",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "A2",
+    "source_sha256": "950b797e7ea1106b868a7bce116fdb54fdc7d7257b6513fb9dd98845c79580be"
+  },
+  "q_csx11_mse_950b79_a4": {
+    "after": {
+      "answer": "B,C",
+      "format": "msq",
+      "options": [
+        "$n_a(w) > n_b(w)$",
+        "$n_a(w) > n_c(w) - 2$",
+        "$n_c(w) = n_b(w) + 1$",
+        "$n_c(w) = n_b(w) \\times 2$"
+      ]
+    },
+    "before": {
+      "answer": "(b) and (c)",
+      "format": "msq",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "aa9764c44499ba23d90cbf40e82673bd2ecd7df9cc7f4f440c0794b78dfdd345",
+    "reason": "inline_options_and_choice_delimiters",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "A4",
+    "source_sha256": "950b797e7ea1106b868a7bce116fdb54fdc7d7257b6513fb9dd98845c79580be"
+  },
+  "q_csx12_ese2025_354119_23_ii": {
+    "after": {
+      "answer": "400",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "400 disk seeks",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "9c51dd1b4ee71a4c3bf8cef87d98866576f29b3ab33027c941a351a5beec820c",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "23(ii)",
+    "source_sha256": "3541196f2ec2446dc0446496c10c567240ccde4e38709db8d4c2cac09e8e7fb4"
+  },
+  "q_csx12_ese_5ad988_4_d": {
+    "after": {
+      "answer": "14020",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "14020 ms (14000 ms for seeks plus latency, plus 20 ms of transfer).",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "2cb10a501736198d9c9eb210a155014232f4deab1dcdb4819f6f49bc86e5f802",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "4(d)",
+    "source_sha256": "5ad988a236abc288bbbc55dbd090ac3d1297a7e2cb24b517659850b3d83cc839"
+  },
+  "q_csx12_mse_eb3623_1_a": {
+    "context_sha256": "41f878145cd492cc36b5dd7eb6953b61c114b29e7c5735f14a82aacfcb393ebe",
+    "graph": "cs",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "1(a)",
+    "source_sha256": "eb3623716b412121add2dcf71a6a893f34f9f9b6ca7d1098f6bffb57aecb94f5"
+  },
+  "q_csx16_mse_2758d1_2_i_b": {
+    "after": {
+      "answer": "Quotient 5, remainder 2",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "Quotient 5, remainder 2",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "e806b6b556eeb8b4c4fee1e589d10ca5a00ef85a609ca12aa699a9378fe15aad",
+    "reason": "requires_quotient_and_remainder",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "2(i)(b)",
+    "source_sha256": "2758d1f9d0590841f5398b3f32d253293441dfbc84d1c6a58d56e34ca5b24dfb"
+  },
+  "q_csx19_ese_fc7618_3": {
+    "after": {
+      "answer": "p = (X - M) / (D - M)",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "p = (X - M) / (D - M)",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "c6c18735be13bed5a9a9bbbb07598bebba16bacd1c0a6400f8f86844fd982b06",
+    "reason": "requires_symbolic_expression",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "3",
+    "source_sha256": "fc76186789156a7c94a136f4b630779cbacf38aaf71aa5c5f13e2b9b9b8dfa85"
+  },
+  "q_csx19_ese_fc7618_4": {
+    "after": {
+      "answer": "384",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "384 MB",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "438264e9a67ff724778286773fa48c415c922015fb001bc830f2da2657b9b3e6",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "4",
+    "source_sha256": "fc76186789156a7c94a136f4b630779cbacf38aaf71aa5c5f13e2b9b9b8dfa85"
+  },
+  "q_csx19_mse_6e1e59_1_c": {
+    "context_sha256": "3300676802729e6d512ef8983189cf298b45fc584b7776a12fd0bd9a42bd2b41",
+    "graph": "cs",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "1(c)",
+    "source_sha256": "6e1e59fdb090f62ee0f32b4f49ea9858fff6aa3bc6287a9f637eec8fddbd644f"
+  },
+  "q_csx20_mse2016_bfb8cc_1_d": {
+    "after": {
+      "answer": "$\\frac{(N-1)L}{2R}$ seconds",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "$\\frac{(N-1)L}{2R}$ seconds",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "253a448a5bc7e92a413888571448e8ce0f2e571d348dbfa672ab3150e525328b",
+    "reason": "requires_symbolic_expression",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "1(d)",
+    "source_sha256": "bfb8cc5db1369444f07e8c4f6b61022b73878a207ab62cde5316a3de6e03960c"
+  },
+  "q_csx20_other_3eb3fa_10": {
+    "after": {
+      "answer": "e = 9; ciphertext 29 20 12 12 3",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "e = 9; ciphertext 29 20 12 12 3",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "797c68a59e32c1d5ceb055aad7c3c4476b6fe8193fa11f72383d25576b4e3c85",
+    "reason": "requires_key_and_ciphertext",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "10",
+    "source_sha256": "3eb3fa9f8ede44fadba722315c6f61ba1fa774291f304bfa2cfaf7606e7eda91"
+  },
+  "q_csx20_other_3eb3fa_15": {
+    "after": {
+      "answer": "128",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "128 bytes (16 MSS)",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "f669c6fd362b65839cfebcc1c3d4c0402612f2bd1ed7024f7affaca3651af848",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "15",
+    "source_sha256": "3eb3fa9f8ede44fadba722315c6f61ba1fa774291f304bfa2cfaf7606e7eda91"
+  },
+  "q_csx26_mse2024_ed2f59_3_b": {
+    "after": {
+      "answer": "A,C",
+      "format": "msq",
+      "options": [
+        "$f(x) = -\\min(2024, x)$",
+        "$f(x) = 20.24x + 1$",
+        "$f(x) = \\begin{cases} \\min(x, 20.24x) & |x \\geq 0 \\\\ \\min(x, 20.24x) & |x < 0 \\end{cases}$",
+        "$f(x) = \\begin{cases} \\max(x, 20.24x) & |x \\geq 0 \\\\ \\min(x, 20.24x) & |x < 0 \\end{cases}$"
+      ]
+    },
+    "before": {
+      "answer": "Valid: (i) and (iii). Not valid: (ii) and (iv).",
+      "format": "msq",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "f4b52451ca138c08fe7119b916fd03523e3c2b18d4fec0dcf72d16d686fb4330",
+    "reason": "inline_options_and_choice_delimiters",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "3(b)",
+    "source_sha256": "ed2f59437787dba7f5c5417129828b9b89e336a3cc596517ad8d50a6bd7b731c"
+  },
+  "q_csx28_ese2025_81be9e_3": {
+    "after": {
+      "answer": "[3, 3, 1]",
+      "format": "short",
+      "options": null
+    },
+    "before": {
+      "answer": "[3, 3, 1]",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "cs",
+    "kind": "key_normalization",
+    "prompt_sha256": "3146ebf7fe810c5af2205ea3adcbb6e3fa06b7e73067924117d69acda643f4d0",
+    "reason": "requires_vector",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "3",
+    "source_sha256": "81be9e5e7e8d041bbcbff1ffe64cc879539f929ef564e52a93edd81e9603d446"
+  },
+  "q_eex02_ese2025_784b41_1_ii": {
+    "after": {
+      "answer": "10",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "10 W",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "3f7d076d85c562c42edc7ebed96c9d4736f095578c0a65805c47ebce719cd942",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "1(II)",
+    "source_sha256": "784b419062072d8f64faf07c8228657bf60b7eab0a3132d37a247310f0cd0b79"
+  },
+  "q_eex02_ese2025_784b41_1_iv": {
+    "after": {
+      "answer": "0.5",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "0.5 s",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "a791a81f9977448c75e085bdd4db615fff0c89e03660b981adb14cf81c6e0c28",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "1(IV)",
+    "source_sha256": "784b419062072d8f64faf07c8228657bf60b7eab0a3132d37a247310f0cd0b79"
+  },
+  "q_eex02_ese2025_784b41_1_viii": {
+    "after": {
+      "answer": "1000",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "1000 W",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "2caa049928a7d99b8e2602dba0262a22d29ddaa7d114990ae603ffa58d1700ce",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "1(VIII)",
+    "source_sha256": "784b419062072d8f64faf07c8228657bf60b7eab0a3132d37a247310f0cd0b79"
+  },
+  "q_eex02_mse_66247f_1": {
+    "after": {
+      "answer": "2.144",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "2.144 mA (option b)",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "9aadc8f4dd1f52604edeffd404943a7dbd078f254eb75f7d0e808d46dcac43a3",
+    "reason": "scalar_in_preserved_prompt_unit",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "1",
+    "source_sha256": "66247fcf6303cd55973f2bcf60b3ec4a4e07ff077e01720558296ec67a2dec9f"
+  },
+  "q_eex02_mse_66247f_17_a": {
+    "context_sha256": "5a23eb491bd56e4e73614f4d8b29d96be7ddb7ea7af245cd04e0740d7ccdedcc",
+    "graph": "common",
+    "kind": "context_review",
+    "receipt_file": "kg/gates/t123_missing_context.json",
+    "receipt_status": "proposed_restoration",
+    "review_entry": "kg/gates/pyq_context_review.json",
+    "source_question_number": "17(a)",
+    "source_sha256": "66247fcf6303cd55973f2bcf60b3ec4a4e07ff077e01720558296ec67a2dec9f"
+  },
+  "q_max01_mse2025_7c9981_7": {
+    "after": {
+      "answer": "33/4",
+      "format": "numeric",
+      "options": null
+    },
+    "before": {
+      "answer": "$\\frac{33}{4}=8.25$",
+      "format": "numeric",
+      "options": null
+    },
+    "graph": "common",
+    "kind": "key_normalization",
+    "prompt_sha256": "68c00b8d99b7f0dd451360f6dfc9b9f30cf76e87d52c96a6aba3ecfc98c492b1",
+    "reason": "exact_equivalent_scalar",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "7",
+    "source_sha256": "7c9981b09d30624a5bd95f8031f9dde3c363b6f803d059fda0c88fb5ede14f90"
+  },
+  "q_mex25_mse2023_d42e20_2": {
+    "after": {
+      "answer": "A,B,C",
+      "format": "msq",
+      "options": [
+        "Temporal",
+        "Convective",
+        "Diffusive",
+        "Source term"
+      ]
+    },
+    "before": {
+      "answer": "ABC",
+      "format": "msq",
+      "options": [
+        "Temporal",
+        "Convective",
+        "Diffusive",
+        "Source term"
+      ]
+    },
+    "graph": "me",
+    "kind": "key_normalization",
+    "prompt_sha256": "5e154a4dcbace26c28148a0da43bc31fee4a867647808743277e3069397dfb50",
+    "reason": "compact_choice_labels",
+    "receipt_file": "kg/gates/t123_key_only.json",
+    "receipt_status": "proposed_normalization",
+    "source_question_number": "2",
+    "source_sha256": "d42e20dd77b0f4ea437260f4b41a67ca7a278347d195c43d06803371b3875523"
+  }
+}

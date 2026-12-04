@@ -12,13 +12,14 @@ Today a new course, new course material or a change to course data can get in tw
 | **Offline**: edit `kg/<folder>/courses/*.json`, then `kg/build.py --load --reset --export-seed` | Reviewed in git; it is the seed that ships | Slow. `--reset` **throws away every admin edit** made in the running system. |
 | **Runtime admin edit** (`admin_edit.py`) | Takes effect at once and re-plans students | Covers 4 kinds only: course name and credits, question text and key. It can't add a course, topic, skill, prerequisite or material, and nothing re-embeds the search vectors until a restart. |
 
-## The three admin flows
+## The admin flows
 
 | The admin wants to | What happens |
 |---|---|
 | **Add a new course** | Write the change set (`add_course` with its topics and skills), or paste the syllabus and let the model **draft** it. An idea the graph already has is reused with `{"ref": id}`, not copied. Checks, preview, apply. The planner reloads, and every student of its programmes who hasn't reached its semester is re-planned, so the course shows up in their plans. Its rows are embedded by a background job. |
 | **Edit a course** | `rename`, `set_course` (credits, type, programmes), `add_topic`, `add_skill`, `add_ref`, `add_requires` / `remove_requires`. Students who plan it, or who completed or registered it, are re-planned. |
 | **Move a course to another semester** | `set_course` with `semester`. Prerequisites are re-checked **both ways**: what the course needs must be taught by then, and every course that needs it (a skill or a whole topic of it) must come later. Then the same re-plan. |
+| **Remove a course or mark it unavailable** | `remove_course` removes it; `set_available` hides it while keeping a snapshot for restore. Students registered in it for the current semester keep their existing course and plan. Other affected students are re-planned. Preview and apply list those kept students under `planner.kept_registered` and the re-plan targets under `planner.students_to_replan`; revert restores the course and re-plans the others. |
 
 ## What came from where
 
@@ -91,20 +92,64 @@ change set ──► checks (code) ──► preview (dry run) ──► apply �
 6. **Export.** This writes the log as change-set files, so the graph owner can fold them into the course JSON. The JSON
    stays the reviewed source of truth; replay is the stop-gap until then.
 
-`p1_course_changes` is not in `db.P1_TABLES`. A lab reset wipes student data, not the catalogue's change log.
+A lab reset undoes course changes, clears the change log, and restores the seed catalogue and student plans.
+After an offline graph reload, use **Replay** to restore changes from the runtime log.
+
+If a course change reloads the planner during a professor reply, the reply finishes on the catalogue it
+started with. The API adds `course_data_changed: true` to the reply or final stream event. The next turn
+in the same thread reads the updated catalogue.
 
 ## The ops
 
 | Op | Fields | Notes |
 |---|---|---|
-| `add_course` | `id`, `name`, `semester`, `credits`, `course_type` (Core, DE, IDE), `programmes`, `ltpc`, `topics` (each with `skills`) | `programmes` empty means every programme of the graph. A DE or IDE course also needs an elective slot (warned). |
+| `add_course` | `id`, `name`, `semester`, `credits`, `course_type` (Core, DE, IDE), `programmes`, `ltpc`, `topics` (each with `skills`) | `programmes` empty means every programme of the graph. `ltpc` is required (the planner computes hours from it). A topic with no `skills` is mapped for you (below). A DE or IDE course also needs an elective slot (warned). |
 | `add_topic` | `course_id`, `id`, `name`, `skills` | An L2 under a course |
 | `add_skill` | `topic_id`, `id`, `name`, `aliases`, `requires` | An L3 leaf. Topic weights are re-balanced so they still sum to 1. Warned if it looks like an existing skill. |
-| `add_ref` | `topic_id`, `skill` | An existing skill taught again: placed under this topic too (`part_of`), not copied. Inside `add_course` or `add_topic`, write `{"ref": "skill_id"}` in `skills`. |
+| `add_ref` | `parent_id`, `ref` (or legacy `topic_id`, `skill`) | Reuse an existing skill under a topic or topic under a course (`part_of`), not copied. Inside `add_course` or `add_topic`, use `{"ref": "id"}` in `topics` or `skills`. |
 | `rename` | `id`, `name` | A course, topic or skill |
 | `set_course` | `id`, any of `credits`, `semester`, `course_type`, `programmes` | A new semester re-checks prerequisites both ways, topic-level ones included |
+| `remove_course` | `id` | Removes the course node and its planner row; students registered for it in the current semester keep their course and plan, while other affected students are re-planned. Revert restores the catalogue links and planner data. |
+| `set_available` | `id`, `available` | Hides or restores a course while preserving its catalogue snapshot; current-semester registrants keep their course and plan, and other affected students are re-planned. |
 | `add_requires` / `remove_requires` | `skill`, `requires` | `requires` may be a skill or a topic (a topic means all its skills) |
 | `add_material` | `course_id`, `title`, `text` | Cleaned (emails and roll numbers), cut at headings into chunks of up to 600 words, then tagged to **that course's** skills by code: does the chunk name the skill or one of its aliases? Each chunk becomes a `kg_notes` row with `covers` edges. |
+
+**Reuse (`ref`).** Anywhere a new skill goes, `{"ref": "<skill_id>"}` puts an existing skill under the topic; anywhere
+a new topic goes, `{"ref": "<topic_id>"}` puts an existing topic under the course. The node must be in the change set's
+graph or in `common`, and a topic never goes inside a topic.
+
+## Mapping a new course's topics
+
+A new topic sent **without `skills`** is mapped to existing skills before the change is checked (`course_map.py`).
+Linked skills are applied automatically; a topic that fits nothing is saved in `p1_unmapped_topics` with its reason and
+`review_state=pending`. The lab can mark it reviewed, and replay preserves both the reason and review state; reverting
+the originating change removes the unmapped row. A course with no topics is still accepted with an explicit warning
+that it has nothing to teach yet.
+
+1. The 30 skills nearest to "course name: topic name" by embedding, from the graph and `common`.
+2. A topic whose best cosine is under 0.45 stops here.
+3. The mapper sends the shortlisted topics together through the model gateway. It retries missing topic answers
+   once. Code keeps up to five listed skills per topic at score 3 or higher.
+4. The picks become `ref` entries in the change set, so the log, replay and export need no model.
+5. What fits nothing is saved and reported: each `mapping` entry has `course`, `topic`, `skills`, `how` and `why`;
+   unmapped topics also get a warning. The lab says “not linked to any skill yet” and escapes the reason.
+
+If mapping fails, the course is still saved and the topic is reported as unmapped. Without a model or embeddings, only
+an exact skill name or alias links. Preview and apply get the same picks through the model door's cache (`LLM_CACHE`,
+on by default). Measured on held-out courses
+([results](../../../kg/eval_course_map/RESULTS.md)): about 7 in 10 links match the seed's own, under half of the seed's
+links are found, and off-subject topics got a link 10 to 14% of the time against a target of 8%, mostly skills that
+`common` really teaches. The 0.45 cut-off fits `text-embedding-3-large` at 768; mapping tests used another model than
+the judges'.
+
+Skill-name vectors ship in `seed_data/part_vectors/<model>/skill_name_vectors.<model>.gz` (7 MB, text-embedding-3-large at 768) and a thread loads them at start, so a preview takes about 14 s, almost all of it the model call. For another EMBEDDING_MODEL the seed is missing: a warning is logged and the first mapping embeds every skill name (about 30 s). To rebuild after the graph seed changes, configure `LLM_MODEL` and `EMBEDDING_MODEL` for the existing model gateway, then run `python -m prototype.api.course_map export-seed`.
+
+### Goal fit
+
+After the ops run, every new course gets a `goal_fit` entry in the preview and apply report: which goals need the skills
+its topics teach (`goal -needs-> skill`, with the number of skills and summed weight per goal). A course no goal needs adds
+a warning, `CSX77 fits no goal: ...`, with one of three reasons: no skills linked, the graph has no goal needs yet (me and
+econ have none), or none of its skills is needed by any goal. It is a report only: the course is saved either way.
 
 Worked examples, which the lab loads: [`prototype/api/course_change_examples/`](../../../prototype/api/course_change_examples/).
 Example 1 is a new course that copies three skills the graph already has: its preview warns about each one. Example
@@ -156,16 +201,21 @@ python -m prototype.api.course_changes export  --graph cs --out kg/cs/changes
 From the command line, follow-ups don't run. The running server picks up the change on restart.
 
 **4. Adminer** still works for the four kinds `admin_edit.py` covers (its triggers queue them). Anything else edited in
-Adminer bypasses the checks and the log. **Prefer change sets.**
+Adminer bypasses the course-change checks and log. Use a change set to add or remove a course or mark it unavailable.
+Use the admin retirement control to remove a question from use. Direct row inserts and deletes can leave the graph or
+assessment records incomplete and have no change to replay or revert.
 
 ## Files
 
 | File | What |
 |---|---|
 | `prototype/api/course_changes.py` | Ops, checks, preview, apply, revert, replay, export, follow-ups, `kg_reembed` job, API, command line |
+| `prototype/api/course_map.py` | Maps new topics onto existing skills |
+| `prototype/api/tests/test_course_map.py` | `ref`, required L-T-P-C and mapping, with a fake model and embedder |
 | `prototype/api/course_changes_lab.html` | The lab page |
 | `prototype/api/course_change_examples/*.json` | Example change sets |
 | `prototype/api/tests/test_course_changes.py` | Contract tests (need the compose `db`, like the others) |
+| `prototype/api/tests/test_course_lifecycle.py` | Same-thread catalogue reload, untouched course rows, reset, and in-flight reply flag |
 | `prototype/api/db.py`, `admin.py` | Two lines: the table's schema, and the router mounted under `/api/admin` |
 
 ## What was tested, and what wasn't
@@ -186,6 +236,10 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
   - revert order, replay, and export
 - **The draft was tested with a stubbed model only.** The prompt hasn't been tried on a real syllabus yet: run a few
   and compare with the course's tree in `kg/`.
+- **Mapper tests** (`test_course_map.py`) cover refs and their revert, refused refs, required L-T-P-C, mapping filters,
+  unmapped topics and the no-model fallback.
+- **One live run** on `gpt-5.6-luna`: a five-topic course mapped, applied and reverted. Not checked: whether the planner
+  *picks* such a course for a student.
 - **Replay was tested against a simulated reload** (deleting the created nodes), **not against a real
   `build.py --load-seed --reset`.** Run that once before relying on it.
 - **`kg_reembed` only ran as a no-op.** Tests have no `EMBEDDING_MODEL`. The job calls `retrieve.embed_on_start()`,
@@ -206,8 +260,8 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
   time keeps the D002/D007 route.
 - **Elective slots, goal links (`needs`), questions, aliases on existing skills, `same_as`.** These are ops to add
   once we agree the shape.
-- **Model help.** Tagging is code-only. A model could *propose* tags or skills for material that matched nothing,
-  shown for approval, never applied on its own.
+- **Model help for material.** Material tagging is code-only. A model could *propose* tags or skills for material that
+  matched nothing, shown for approval, never applied on its own.
 - **Several admins at once.** A module lock serialises changes; that is enough for the demo.
 - **Planner reload** builds the planner's world again (a few seconds). Fine for admin edits, not for a hot path.
 

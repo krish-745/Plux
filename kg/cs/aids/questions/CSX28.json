@@ -122,7 +122,7 @@
    "number": "3",
    "marks": 2,
    "paper_marks": 100,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

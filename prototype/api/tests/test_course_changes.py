@@ -26,6 +26,22 @@ def _rows(sql, args=()):
         return cur.fetchall()
 
 
+def _restore_course_snapshot(snapshot):
+    from psycopg.types.json import Jsonb
+
+    with db.cursor() as cur:
+        cur.execute("INSERT INTO kg_nodes SELECT * FROM jsonb_populate_record(NULL::kg_nodes, %s)", (Jsonb(snapshot["node"]),))
+        cur.execute("INSERT INTO kg_courses SELECT * FROM jsonb_populate_record(NULL::kg_courses, %s)", (Jsonb(snapshot["course"]),))
+        if snapshot["skills"]:
+            cur.execute("UPDATE kg_skills SET course_id = %s WHERE id = ANY(%s)",
+                        (snapshot["course"]["id"], snapshot["skills"]))
+        for row in snapshot["edges"]:
+            cur.execute("INSERT INTO kg_edges SELECT * FROM jsonb_populate_record(NULL::kg_edges, %s)", (Jsonb(row),))
+        for row in snapshot["slots"]:
+            cur.execute("INSERT INTO kg_programme_slots SELECT * FROM jsonb_populate_record(NULL::kg_programme_slots, %s)",
+                        (Jsonb(row),))
+
+
 def _examples(client):
     r = client.get(API + "/examples")
     assert r.status_code == 200
@@ -74,11 +90,14 @@ def test_preview_checks_everything_and_writes_nothing(client):
     ([{"op": "add_skill", "topic_id": "linear_time_sorting", "id": "t_loop_a", "name": "Loop A"},
       {"op": "add_skill", "topic_id": "linear_time_sorting", "id": "t_loop_b", "name": "Loop B", "requires": ["t_loop_a"]},
       {"op": "add_requires", "skill": "t_loop_a", "requires": "t_loop_b"}], "loop"),
-    ([{"op": "add_course", "id": "CSX92", "name": "Early course", "semester": 1, "credits": 3,
+    ([{"op": "add_course", "id": "CSX92", "name": "Early course", "semester": 1, "credits": 3, "ltpc": "3-0-0-3",
        "topics": [{"id": "t_early", "name": "Early", "skills": [{"id": "t_early_skill", "name": "Early skill",
                                                                  "requires": ["sorting"]}]}]}], "same or an earlier semester"),
     ([{"op": "rename", "id": "hashing", "name": "Hashing CS301"}], "real-looking course code"),
     ([{"op": "set_course", "id": "CSX06"}], "Nothing to change"),
+    ([{"op": "remove_course", "id": "CSX98"}], "No course"),
+    ([{"op": "set_available", "id": "CSX98", "available": False}], "No course"),
+    ([{"op": "set_available", "id": "CSX13", "available": True}], "already available"),
     ([{"op": "add_ref", "topic_id": "linear_time_sorting", "skill": "no_such_skill"}], "no skill has that id"),
     ([{"op": "add_ref", "topic_id": "linear_time_sorting", "skill": "counting_sort"}], "already under"),
     # a semester move is re-checked both ways, topics included: CSX14 (semester 4) has a skill that requires the topic
@@ -105,6 +124,27 @@ def _where(sid, code):
     if not latest:
         return None
     return next((int(s) for s, cs in latest[1].get("semesters", {}).items() if code in cs), None)
+
+
+def _future_where(sid, code):
+    from prototype.api.engine import world
+
+    w = world()
+    latest = w.store.latest_plan(sid)
+    if not latest:
+        return []
+    current = w.store.profile(sid).current_semester
+    return [int(s) for s, courses in latest[1].get("semesters", {}).items() if int(s) >= current and code in courses]
+
+
+def _registered_this_semester(course_id):
+    from prototype.api.engine import world
+
+    w = world()
+    semester = _one("SELECT semester FROM kg_courses WHERE id = %s", (course_id,))["semester"]
+    return next(sid for sid in w.student_ids if
+                course_id in (w.store.profile(sid).registered_courses or []) and
+                w.store.profile(sid).current_semester == semester and _where(sid, course_id) == semester)
 
 
 def test_new_course_takes_effect_everywhere_then_reverts(client):
@@ -162,6 +202,101 @@ def test_move_a_course_to_another_semester(client):
     finally:
         _revert(client, out["id"])
     assert _one("SELECT semester FROM kg_courses WHERE id = 'CSX13'")["semester"] == 4
+
+
+def test_remove_course_replans_students_who_had_it_and_reverts(client):
+    from prototype.api.engine import world
+
+    registered_sid = _registered_this_semester("CSX13")
+    registered_plan = copy.deepcopy(world().store.latest_plan(registered_sid)[1])
+    cs = {"graph": "cs", "title": "remove course", "ops": [{"op": "remove_course", "id": "CSX13"}]}
+    preview = client.post(API + "/preview", json=cs)
+    assert preview.status_code == 200, preview.text
+    targeted = preview.json()["planner"]["students_to_replan"]
+    assert targeted and registered_sid not in targeted
+    kept = preview.json()["planner"]["kept_registered"]
+    assert registered_sid in kept and not set(kept) & set(targeted)  # every student registered this semester is kept
+    out = client.post(API + "/apply", json=cs)
+    assert out.status_code == 200, out.text
+    out = out.json()
+    try:
+        assert registered_sid in out["planner"]["kept_registered"]
+        assert out["planner"]["students_to_replan"] == targeted
+        assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        replans = out["follow_up"].get("replans") or {}
+        assert replans and registered_sid not in replans
+        assert set(replans) <= set(targeted)
+        assert "CSX13" in world().store.profile(registered_sid).registered_courses
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
+        remaining = [(sid, _future_where(sid, "CSX13"), replans[sid]) for sid in replans if _future_where(sid, "CSX13")]
+        assert not remaining, remaining[:5]
+        undo = _one("SELECT undo FROM p1_course_changes WHERE id = %s", (out["id"],))["undo"]
+        _restore_course_snapshot(next(step[1] for step in undo if step[0] == "restore_course"))
+        replayed = client.post(API + "/replay?graph=cs")
+        assert replayed.status_code == 200 and out["id"] in replayed.json()["replayed"]
+        assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
+    finally:
+        rev = _revert(client, out["id"])
+    assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'")
+    assert rev["follow_up"].get("replans")
+    assert any(_where(sid, "CSX13") is not None for sid in targeted)
+
+
+def test_set_available_false_hides_course_and_can_be_reverted_or_restored(client):
+    from prototype.api.engine import world
+
+    registered_sid = _registered_this_semester("CSX13")
+    registered_plan = copy.deepcopy(world().store.latest_plan(registered_sid)[1])
+    disabled_cs = {"graph": "cs", "title": "unavailable course", "ops": [
+        {"op": "set_available", "id": "CSX13", "available": False}]}
+    preview = client.post(API + "/preview", json=disabled_cs)
+    assert preview.status_code == 200, preview.text
+    targeted = preview.json()["planner"]["students_to_replan"]
+    assert targeted and registered_sid not in targeted
+    kept = preview.json()["planner"]["kept_registered"]
+    assert registered_sid in kept and not set(kept) & set(targeted)  # every student registered this semester is kept
+    disabled = client.post(API + "/apply", json=disabled_cs)
+    assert disabled.status_code == 200, disabled.text
+    disabled = disabled.json()
+    enabled = None
+    try:
+        assert registered_sid in disabled["planner"]["kept_registered"]
+        assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        state = _one("SELECT available FROM p1_course_availability WHERE course_id = 'CSX13'")
+        assert state["available"] is False
+        replans = disabled["follow_up"].get("replans") or {}
+        assert replans and registered_sid not in replans and set(replans) <= set(targeted)
+        assert "CSX13" in world().store.profile(registered_sid).registered_courses
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
+        remaining = [(sid, _future_where(sid, "CSX13"), replans[sid]) for sid in replans if _future_where(sid, "CSX13")]
+        assert not remaining, remaining[:5]
+        snapshot = _one("SELECT snapshot FROM p1_course_availability WHERE course_id = 'CSX13'")["snapshot"]
+        _restore_course_snapshot(snapshot)
+        replayed = client.post(API + "/replay?graph=cs")
+        assert replayed.status_code == 200 and disabled["id"] in replayed.json()["replayed"]
+        assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        assert world().store.latest_plan(registered_sid)[1] == registered_plan
+
+        enable_cs = {"graph": "cs", "title": "available course", "ops": [
+            {"op": "set_available", "id": "CSX13", "available": True}]}
+        enabled_response = client.post(API + "/apply", json=enable_cs)
+        assert enabled_response.status_code == 200, enabled_response.text
+        enabled = enabled_response.json()
+        assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'")
+        assert _one("SELECT available FROM p1_course_availability WHERE course_id = 'CSX13'")["available"] is True
+        _revert(client, enabled["id"])
+        enabled = None
+        assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
+        assert _one("SELECT available FROM p1_course_availability WHERE course_id = 'CSX13'")["available"] is False
+    finally:
+        if enabled:
+            _revert(client, enabled["id"])
+        _revert(client, disabled["id"])
+    assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'")
+    assert _one("SELECT 1 AS x FROM p1_course_availability WHERE course_id = 'CSX13'") is None
+    assert any(_where(sid, "CSX13") is not None for sid in targeted)
+    assert world().store.latest_plan(registered_sid)[1] == registered_plan
 
 
 def test_reuse_an_existing_skill_with_ref(client):
@@ -342,7 +477,10 @@ def test_material_replays_after_a_reload(client):
     assert _one("SELECT 1 AS x FROM documents WHERE bucket = 'admin_change'") is None
 
 
-def test_lab_reset_keeps_the_change_log(client):
-    from prototype.api import db as d
-
-    assert "p1_course_changes" not in d.P1_TABLES
+def test_reset_undoes_changes_and_empties_the_log(client):
+    """DECISIONS Reset-1 (replaces F10): a reset undoes every applied change set and empties the log."""
+    out = client.post(API + "/apply", json=_examples(client)["2-add-skill-and-prerequisite"]).json()
+    r = client.post("/api/admin/reset").json()
+    assert out["id"] in r["course_changes_undone"]
+    assert _one("SELECT count(*) AS n FROM p1_course_changes")["n"] == 0
+    assert _one("SELECT 1 AS x FROM kg_nodes WHERE id = ANY(%s)", (out["created"],)) is None

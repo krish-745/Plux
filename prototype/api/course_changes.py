@@ -9,22 +9,24 @@ Design: docs/architecture/course-data-pipeline/README.md. In short:
                                                                                               ▼
                         follow-ups: caches, notes index, re-embed job (kg_reembed), planner reload + re-plan
 
-- A change set is for one graph and holds ops in order: add_course, add_topic, add_skill, add_ref (an existing skill
-  taught again, under a new topic too), rename, set_course (credits, semester, type, programmes), add_requires,
-  remove_requires, add_material. A new course can also be drafted from its syllabus by the model (draft()): the draft is
-  a change set like any other and goes through the same checks and preview; it is never applied on its own. Every op is checked by code against the database as the earlier ops of
+- A change set is for one graph and holds ops in order: add_course, add_topic, add_skill, add_ref, rename, set_course,
+  remove_course, set_available, add_requires, remove_requires and add_material. A `{"ref": id}` reuses an existing skill under a topic or an existing
+  topic under a course (kg/SCHEMA.md). A new topic sent without skills is mapped to existing skills first
+  (course_map.py); what fits nothing is reported as unmapped. A new course can also be drafted from its syllabus; that
+  draft goes through the same checks and preview and is never applied on its own. Every op is checked against the
+  database as the earlier ops of
   the same set left it. One bad op refuses the whole set; nothing is written.
 - Preview runs the very same code inside a transaction and rolls it back, so what it reports is what apply would do:
   rows added or changed, search rows whose text changed (their vectors go stale), students who would be re-planned,
   how material was cut and tagged, and warnings (a new skill with no questions can never be proven).
 - Apply commits, writes one p1_course_changes row with the ops and an undo list, then runs the follow-ups.
-  p1_course_changes is not in db.P1_TABLES: a lab reset (student data) keeps the catalogue's change log.
+  The judge reset (DECISIONS Reset-1, reset.py) undoes every applied set and empties the log; replay is its own action.
 - `kg/build.py --load --reset` empties the kg_* tables and throws away runtime changes. `replay()` applies every applied
   change set again, in order, skipping the ones already present. `export()` writes the log as change-set files that the
   graph owner folds into kg/<folder>/courses/*.json (the JSON stays the reviewed source of truth).
 - Writes set funda.api_edit, like admin_edit, so the Adminer triggers don't queue our own changes.
 
-Prototype limits (named, not hidden): no deletes of courses, topics or skills (revert undoes a whole set instead);
+Prototype limits (named, not hidden): no deletes of topics or skills (revert undoes a whole set instead);
 material is text or Markdown (the OCR stage is an interface for later); one admin at a time (a module lock).
 """
 
@@ -43,7 +45,7 @@ from fastapi.responses import HTMLResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
-from prototype.api import db, jobs
+from prototype.api import course_map, db, jobs
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_course_changes (
@@ -89,16 +91,14 @@ class SkillIn(_Op):
     requires: list[str] = []
 
 
-class SkillRef(_Op):
-    """An idea this course teaches again: the existing skill is placed under the topic too, not copied, so it is
-    proven once (tech-1's `{"ref": id}` in pipeline/TREES.md and kg/SCHEMA.md)."""
-    ref: str
+class Ref(_Op):
+    ref: str  # an existing node: a skill under a topic, or a topic under a course
 
 
 class TopicIn(_Op):
     id: str
     name: str
-    skills: list[SkillIn | SkillRef] = []
+    skills: list[SkillIn | Ref] = []
 
 
 class AddCourse(_Op):
@@ -109,8 +109,8 @@ class AddCourse(_Op):
     credits: float
     course_type: Literal["Core", "DE", "IDE"] = "Core"
     programmes: list[str] = []
-    ltpc: str | None = None
-    topics: list[TopicIn] = []
+    ltpc: str | None = None  # required (add_course checks it): the planner computes hours from it
+    topics: list[TopicIn | Ref] = []
 
 
 class AddTopic(_Op):
@@ -118,7 +118,15 @@ class AddTopic(_Op):
     course_id: str
     id: str
     name: str
-    skills: list[SkillIn] = []
+    skills: list[SkillIn | Ref] = []
+
+
+class AddRef(_Op):
+    op: Literal["add_ref"]
+    parent_id: str | None = None  # a topic (ref is a skill) or a course (ref is a topic)
+    ref: str | None = None
+    topic_id: str | None = None  # keep the base API shape working
+    skill: str | None = None
 
 
 class AddSkill(_Op):
@@ -128,12 +136,6 @@ class AddSkill(_Op):
     name: str
     aliases: list[str] = []
     requires: list[str] = []
-
-
-class AddRef(_Op):
-    op: Literal["add_ref"]
-    topic_id: str
-    skill: str
 
 
 class Rename(_Op):
@@ -151,6 +153,17 @@ class SetCourse(_Op):
     programmes: list[str] | None = None
 
 
+class RemoveCourse(_Op):
+    op: Literal["remove_course"]
+    id: str
+
+
+class SetAvailable(_Op):
+    op: Literal["set_available"]
+    id: str
+    available: bool
+
+
 class Requires(_Op):
     op: Literal["add_requires", "remove_requires"]
     skill: str
@@ -164,7 +177,7 @@ class AddMaterial(_Op):
     text: str
 
 
-Op = Annotated[Union[AddCourse, AddTopic, AddSkill, AddRef, Rename, SetCourse, Requires, AddMaterial],
+Op = Annotated[Union[AddCourse, AddTopic, AddSkill, AddRef, Rename, SetCourse, RemoveCourse, SetAvailable, Requires, AddMaterial],
                Field(discriminator="op")]
 
 
@@ -188,7 +201,8 @@ class Refused(Exception):
 class _Run:
     """Applies ops on one open transaction. Collects what it created, an undo list, warnings and touched courses."""
 
-    def __init__(self, conn, cs: ChangeSet):
+    def __init__(self, conn, cs: ChangeSet, unmapped: dict[str, str] | None = None):
+        self.unmapped = unmapped or {}  # topic id -> why course_map linked nothing
         self.c = conn
         self.cs = cs
         self.graph = cs.graph
@@ -261,6 +275,81 @@ class _Run:
         self.c.execute("INSERT INTO kg_edges (src, dst, type, w) VALUES (%s, %s, %s, %s)", (src, dst, typ, w))
         self.undo.append(["delete_edge", src, dst, typ])
 
+    def course_snapshot(self, cid: str) -> dict | None:
+        node = self.one("SELECT to_jsonb(n) AS row FROM kg_nodes n WHERE id = %s", (cid,))
+        course = self.one("SELECT to_jsonb(c) AS row FROM kg_courses c WHERE id = %s", (cid,))
+        if not node or not course:
+            return None
+        return {
+            "node": node["row"], "course": course["row"],
+            "edges": [r["row"] for r in self.all(
+                "SELECT to_jsonb(e) AS row FROM kg_edges e WHERE src = %s OR dst = %s", (cid, cid))],
+            "slots": [r["row"] for r in self.all(
+                "SELECT to_jsonb(s) AS row FROM kg_programme_slots s WHERE course_id = %s", (cid,))],
+            "skills": [r["id"] for r in self.all("SELECT id FROM kg_skills WHERE course_id = %s", (cid,))],
+        }
+
+    def restore_course(self, snapshot: dict) -> None:
+        self.c.execute("INSERT INTO kg_nodes SELECT * FROM jsonb_populate_record(NULL::kg_nodes, %s) ON CONFLICT (id) DO NOTHING",
+                       (Jsonb(snapshot["node"]),))
+        self.c.execute("INSERT INTO kg_courses SELECT * FROM jsonb_populate_record(NULL::kg_courses, %s) ON CONFLICT (id) DO NOTHING",
+                       (Jsonb(snapshot["course"]),))
+        if snapshot["skills"]:
+            self.c.execute("UPDATE kg_skills SET course_id = %s WHERE id = ANY(%s)",
+                           (snapshot["course"]["id"], snapshot["skills"]))
+        for row in snapshot["edges"]:
+            self.c.execute("INSERT INTO kg_edges SELECT * FROM jsonb_populate_record(NULL::kg_edges, %s) ON CONFLICT (id) DO NOTHING",
+                           (Jsonb(row),))
+        for row in snapshot["slots"]:
+            self.c.execute("INSERT INTO kg_programme_slots SELECT * FROM jsonb_populate_record(NULL::kg_programme_slots, %s) ON CONFLICT DO NOTHING",
+                           (Jsonb(row),))
+
+    def drop_course(self, cid: str) -> None:
+        self.c.execute("DELETE FROM kg_nodes WHERE id = %s", (cid,))
+
+    def remove_course(self, op: RemoveCourse) -> None:
+        node = self.node(op.id)
+        if not node or node["kind"] != "course":
+            return self.err(f"No course {op.id!r}.")
+        if node["graph"] != self.graph:
+            return self.err(f"Course {op.id} is in another graph; send this change set for that graph.")
+        snapshot = self.course_snapshot(op.id)
+        if snapshot is None:
+            return self.err(f"No course {op.id!r}.")
+        self.drop_course(op.id)
+        self.undo.append(["restore_course", snapshot])
+        self.courses.add(op.id)
+        self.planner = True
+
+    def set_available(self, op: SetAvailable) -> None:
+        state = self.one("SELECT to_jsonb(a) AS row, a.available, a.snapshot FROM p1_course_availability a WHERE course_id = %s",
+                         (op.id,))
+        node = self.node(op.id)
+        if (node and node["graph"] != self.graph) or (not node and state and state["row"]["graph"] != self.graph):
+            return self.err(f"Course {op.id} is in another graph; send this change set for that graph.")
+        before_graph = self.course_snapshot(op.id)
+        if op.available:
+            if not state or state["available"]:
+                return self.err(f"Course {op.id} is already available.")
+            snapshot = state["snapshot"]
+            if before_graph is None:
+                self.restore_course(snapshot)
+            self.c.execute("UPDATE p1_course_availability SET available = true, updated_at = now() WHERE course_id = %s",
+                           (op.id,))
+        else:
+            if before_graph is None:
+                return self.err(f"Course {op.id} is already unavailable." if state and not state["available"]
+                                else f"No course {op.id!r}.")
+            snapshot = state["snapshot"] if state and not state["available"] else before_graph
+            self.drop_course(op.id)
+            self.c.execute("""INSERT INTO p1_course_availability (course_id, graph, available, snapshot)
+                              VALUES (%s, %s, false, %s)
+                              ON CONFLICT (course_id) DO UPDATE SET available = false, snapshot = EXCLUDED.snapshot,
+                                updated_at = now()""", (op.id, self.graph, Jsonb(snapshot)))
+        self.undo.append(["restore_availability", op.id, state["row"] if state else None, before_graph])
+        self.courses.add(op.id)
+        self.planner = True
+
     def course_of(self, nid: str) -> dict | None:
         """The course a skill or topic belongs to (the one that defines it, else the first part_of course)."""
         r = self.one("SELECT course_id FROM kg_skills WHERE id = %s", (nid,))
@@ -326,15 +415,16 @@ class _Run:
         bad = [p for p in progs if p not in allowed]
         if bad:
             return self.err(f"Programmes {bad} are not in the {self.graph} graph (allowed: {sorted(allowed)}).")
-        has_lab = False
-        if op.ltpc:
-            parts = op.ltpc.split("-")
-            if len(parts) != 4:
-                return self.err("L-T-P-C looks like 3-0-2-4.")
-            try:
-                has_lab = float(parts[2]) > 0
-            except ValueError:
-                return self.err("L-T-P-C looks like 3-0-2-4.")
+        if not op.ltpc:
+            return self.err("A course needs its L-T-P-C (like 3-0-2-4): the planner computes hours from it.")
+        parts = op.ltpc.split("-")
+        try:
+            hours = [float(x) for x in parts]
+        except ValueError:
+            hours = []
+        if len(hours) != 4:
+            return self.err("L-T-P-C looks like 3-0-2-4.")
+        has_lab = hours[2] > 0
         self.add_node(op.id, "course")
         self.c.execute("""INSERT INTO kg_courses (id, name, course_code, programmes, semester, course_type, credits, has_lab, ltpc)
                           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
@@ -349,15 +439,19 @@ class _Run:
             self.warnings.append(f"{op.id} is {op.course_type}: add it to an elective slot (kg_programme_slots) or the "
                                  "planner never picks it for a slot.")
         for t in op.topics:
-            self._topic(op.id, t.id, t.name, t.skills)
-        if op.topics:
+            if isinstance(t, Ref):
+                self._ref(op.id, "course", t.ref)
+            else:
+                self._topic(op.id, t.id, t.name, t.skills)
+        if any(isinstance(t, TopicIn) for t in op.topics):
             self.shape(op)
 
     def shape(self, op: AddCourse) -> None:
         """tech-1's tree sizes (D018, pipeline/TREES.md): warnings, not refusals, since a course may be added in parts.
         A 3-credit course has 20 to 30 leaves, 4 or more credits 28 to 42, a lab-heavy one (P >= 3, L <= 1) 12 to 20;
         a topic has 3 to 8."""
-        leaves = sum(len(t.skills) for t in op.topics)
+        topics = [t for t in op.topics if isinstance(t, TopicIn)]
+        leaves = sum(len(t.skills) for t in topics)
         lo, hi = (28, 42) if op.credits >= 4 else (20, 30)
         if op.ltpc:
             try:
@@ -369,11 +463,10 @@ class _Run:
         if not lo <= leaves <= hi:
             self.warnings.append(f"{op.id} has {leaves} skills; a course this size usually has {lo} to {hi} "
                                  "(pipeline/TREES.md). Fine for a first part, but plans and progress read thin.")
-        for t in op.topics:
+        for t in topics:
             if not 3 <= len(t.skills) <= 8:
                 self.warnings.append(f"Topic {t.id} has {len(t.skills)} skills; a topic has 3 to 8 (pipeline/TREES.md): "
                                      "join a small one to its neighbour, split a big one along its sub-headings.")
-
     def add_topic(self, op: AddTopic) -> None:
         c = self.one("SELECT c.id FROM kg_courses c JOIN kg_nodes n ON n.id = c.id WHERE c.id = %s", (op.course_id,))
         if not c:
@@ -383,7 +476,7 @@ class _Run:
         self._topic(op.course_id, op.id, op.name, op.skills)
         self.courses.add(op.course_id)
 
-    def _topic(self, course: str, tid: str, name: str, skills: list[SkillIn]) -> None:
+    def _topic(self, course: str, tid: str, name: str, skills: list[SkillIn | Ref]) -> None:
         if not self.new_id(tid, NODE_ID, "Topic"):
             return
         name = self.check_name(name, "Topic")
@@ -394,36 +487,46 @@ class _Run:
         self.add_edge(tid, course, "part_of")
         self.planner = True
         if not skills:
-            self.warnings.append(f"Topic {tid} has no skills: a student sees an empty module.")
+            why = self.unmapped.get(tid)
+            self.warnings.append(f"Topic {tid} has no skills: " + (
+                f"unmapped, it fits no existing skill ({why}). Add one with add_skill to extend the taxonomy."
+                if why is not None else "a student sees an empty module."))
         for s in skills:
-            if isinstance(s, SkillRef):
-                self._ref(tid, s.ref)
+            if isinstance(s, Ref):
+                self._ref(tid, "topic", s.ref)
             else:
                 self._skill(tid, course, s.id, s.name, s.aliases, s.requires)
         self.reweigh(tid)
 
     def add_ref(self, op: AddRef) -> None:
-        t = self.node(op.topic_id)
-        if not t or t["kind"] != "topic":
-            return self.err(f"No topic {op.topic_id!r}.")
-        if t["graph"] != self.graph:
-            return self.err(f"Topic {op.topic_id} is in the {t['graph']} graph; send this change set for that graph.")
-        self._ref(op.topic_id, op.skill)
-        self.reweigh(op.topic_id)
-        c = self.course_of(op.topic_id)
-        if c:
-            self.courses.add(c["id"])
+        new_shape = op.parent_id is not None or op.ref is not None
+        old_shape = op.topic_id is not None or op.skill is not None
+        if new_shape == old_shape or (op.parent_id is None) != (op.ref is None) or (op.topic_id is None) != (op.skill is None):
+            return self.err("add_ref needs parent_id and ref (or topic_id and skill).")
+        parent_id, ref = ((op.parent_id, op.ref) if new_shape else (op.topic_id, op.skill))
+        parent = self.node(parent_id)
+        if not parent or parent["kind"] not in ("course", "topic"):
+            return self.err(f"No course or topic {parent_id!r}.")
+        if parent["graph"] != self.graph:
+            return self.err(f"{parent_id} is in the {parent['graph']} graph; send this change set for that graph.")
+        course = ({"id": parent_id} if parent["kind"] == "course" else self.course_of(parent_id))
+        self._ref(parent_id, parent["kind"], ref)
+        if parent["kind"] == "topic":
+            self.reweigh(parent_id)
+        if course:
+            self.courses.add(course["id"])
 
-    def _ref(self, topic: str, skill: str) -> None:
-        """Place an existing skill under this topic as well (part_of), so the idea is proven once, wherever it's taught."""
-        s = self.node(skill)
-        if not s or s["kind"] != "skill":
-            return self.err(f"Topic {topic} refs {skill!r}, but no skill has that id.")
-        if not self.visible(s["graph"]):
-            return self.err(f"{skill} is in the {s['graph']} graph, which {self.graph} can't reach.")
-        if self.one("SELECT 1 FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (skill, topic)):
-            return self.err(f"{skill} is already under {topic}.")
-        self.add_edge(skill, topic, "part_of")
+    def _ref(self, parent: str, parent_kind: str, ref: str) -> None:
+        """Reuse an existing node: a skill under a topic, or a topic under a course. Never a topic under a topic."""
+        want = "skill" if parent_kind == "topic" else "topic"
+        n = self.node(ref)
+        if not n or n["kind"] != want:
+            return self.err(f"{parent} can't reuse {ref!r}: no {want} has that id.")
+        if not self.visible(n["graph"]):
+            return self.err(f"{ref} is in the {n['graph']} graph, which {self.graph} can't reach.")
+        if self.one("SELECT 1 FROM kg_edges WHERE src = %s AND dst = %s AND type = 'part_of'", (ref, parent)):
+            return self.err(f"{ref} is already under {parent}.")
+        self.add_edge(ref, parent, "part_of")
         self.planner = True
 
     def add_skill(self, op: AddSkill) -> None:
@@ -615,7 +718,8 @@ class _Run:
         self.c.execute("SELECT set_config('funda.api_edit', 'on', true)")  # admin_edit's triggers skip our own writes
         handlers = {"add_course": self.add_course, "add_topic": self.add_topic, "add_skill": self.add_skill,
                     "add_ref": self.add_ref,
-                    "rename": self.rename, "set_course": self.set_course, "add_requires": self.requires,
+                    "rename": self.rename, "set_course": self.set_course, "remove_course": self.remove_course,
+                    "set_available": self.set_available, "add_requires": self.requires,
                     "remove_requires": self.requires, "add_material": self.add_material}
         for self.i, op in enumerate(self.cs.ops):
             n = len(self.errors)
@@ -752,6 +856,60 @@ def _diff(before: dict[str, str], after: dict[str, str], show: int = 25) -> dict
             "vectors_to_embed": len(added) + len(changed)}
 
 
+# ---------------------------------------------------------------- map new, empty topics onto existing skills
+
+def _fill(cs: ChangeSet) -> tuple[ChangeSet, list[dict]]:
+    """A copy of the change set with refs added to every new topic sent without skills (unless a later op fills it), and
+    the mapping report. Runs before the transaction: a slow model call holds no locks."""
+    if cs.graph not in GRAPHS:
+        return cs, []
+    cs = cs.model_copy(deep=True)
+    filled_later = {getattr(o, "topic_id", None) or getattr(o, "parent_id", None) for o in cs.ops}
+    report: list[dict] = []
+    new_names = {o.id: o.name for o in cs.ops if isinstance(o, AddCourse)}  # not in the database yet
+    for op in cs.ops:
+        name_error = False
+        if isinstance(op, AddCourse):
+            course, name, topics = op.id, op.name, [t for t in op.topics if isinstance(t, TopicIn)]
+        elif isinstance(op, AddTopic):
+            course, topics = op.course_id, [op]
+            name = new_names.get(course)
+            if not name:
+                try:
+                    name = course_map.course_name(course)
+                except Exception:  # noqa: BLE001  report an unavailable course-name lookup as unmapped
+                    import logging
+
+                    logging.getLogger(__name__).exception("course-name lookup for topic mapping failed")
+                    name_error = True
+        else:
+            continue
+        empty = [t for t in topics if not t.skills and t.id not in filled_later and t.name.strip()]
+        if not empty:
+            continue
+        if not name:
+            found = {t.id: {"skills": [], "how": "unmapped", "why": "course-name lookup failed"}
+                     for t in empty} if name_error else {}
+            if not found:
+                continue
+            for t in empty:
+                report.append({"course": course, "topic": t.id, **found[t.id]})
+            continue
+        try:
+            found = course_map.map_topics(cs.graph, name.strip()[:160], [(t.id, t.name.strip()[:160]) for t in empty])
+        except Exception:  # noqa: BLE001  a mapper outage must not lose the course change or go unreported
+            import logging
+
+            logging.getLogger(__name__).exception("course topic mapping failed")
+            found = {t.id: {"skills": [], "how": "unmapped", "why": "mapping failed; no match was made"}
+                     for t in empty}
+        for t in empty:
+            m = found.get(t.id, {"skills": [], "how": "unmapped", "why": "the mapper returned no topic result"})
+            t.skills = [Ref(ref=s) for s in m.get("skills", [])]
+            report.append({"course": course, "topic": t.id, **m})
+    return cs, report
+
+
 # ---------------------------------------------------------------- preview, apply, revert, replay
 
 def _world():
@@ -759,28 +917,87 @@ def _world():
     return world()
 
 
-def _run(cs: ChangeSet, commit: bool) -> dict:
+def _goal_fit(conn, graph: str, courses: list[str]) -> tuple[list[dict], list[str]]:
+    """Which goals need the skills a new course teaches? ([{course, skills, goals: [{goal, skills, weight}]}], warnings).
+    A course no goal needs is said so: students' goals will not steer them to it (brief 1.1: fits no goal)."""
+    if not courses:
+        return [], []
+    has_needs = conn.execute("""SELECT EXISTS (SELECT 1 FROM kg_edges e JOIN kg_nodes g ON g.id = e.src AND g.kind = 'goal'
+                                WHERE e.type = 'needs' AND g.graph = %s) AS x""", (graph,)).fetchone()["x"]
+    out, warns = [], []
+    for c in courses:
+        skills = [r["id"] for r in conn.execute(
+            """SELECT DISTINCT s.src AS id FROM kg_edges t JOIN kg_edges s ON s.dst = t.src AND s.type = 'part_of'
+               JOIN kg_nodes k ON k.id = s.src AND k.kind = 'skill'
+               WHERE t.dst = %s AND t.type = 'part_of' ORDER BY 1""", (c,)).fetchall()]
+        goals = conn.execute(
+            """SELECT e.src AS goal, count(*) AS n, round(sum(e.w)::numeric, 2) AS weight FROM kg_edges e
+               WHERE e.type = 'needs' AND e.dst = ANY(%s) GROUP BY e.src ORDER BY n DESC, e.src""", (skills,)).fetchall()
+        out.append({"course": c, "skills": len(skills),
+                    "goals": [{"goal": g["goal"], "skills": g["n"], "weight": float(g["weight"])} for g in goals]})
+        if goals:
+            continue
+        if not skills:
+            why = "it has no skills linked, so no goal can need it"
+        elif not has_needs:
+            why = f"no goal in the {graph} graph lists the skills it needs yet, so a fit cannot be checked"
+        else:
+            why = f"none of its {len(skills)} skills is needed by any goal"
+        warns.append(f"{c} fits no goal: {why}. Students' goals will not steer them to it.")
+    return out, warns
+
+
+def _store_unmapped(conn, change_id: int, graph: str, mapping: list[dict]) -> None:
+    for m in mapping:
+        if not m["skills"]:
+            conn.execute("""INSERT INTO p1_unmapped_topics (topic_id, graph, course_id, reason, change_id)
+                            VALUES (%s, %s, %s, %s, %s)
+                            ON CONFLICT (topic_id) DO UPDATE SET graph = EXCLUDED.graph, course_id = EXCLUDED.course_id,
+                              reason = EXCLUDED.reason, change_id = EXCLUDED.change_id, updated_at = now()""",
+                         (m["topic"], graph, m["course"], m["why"], change_id))
+
+
+def _run(cs: ChangeSet, commit: bool, mapping: list[dict] | None = None,
+         targeted_students: list[str] | None = None, registrations_before: dict | None = None,
+         registrations_after: dict | None = None) -> dict:
     """Run a change set in one transaction. Preview rolls back; apply commits and logs. Raises Refused."""
     with db.connect(autocommit=False) as conn:
         before = _search_rows(conn, cs.graph) if cs.graph in GRAPHS else {}
-        r = _Run(conn, cs)
+        mapping = mapping or []
+        r = _Run(conn, cs, {m["topic"]: m["why"] for m in mapping if not m["skills"]})
         r.run()
         if r.errors:
             conn.rollback()
             raise Refused(r.errors)
+        for course in sorted({m["course"] for m in mapping}):
+            if not any(m["skills"] for m in mapping if m["course"] == course):
+                r.warnings.insert(0, f"{course}: none of its new topics sent without skills fits an existing skill; "
+                                     "they are saved unmapped.")
         search = _diff(before, _search_rows(conn, cs.graph))
+        goal_fit, goal_warnings = _goal_fit(conn, cs.graph, r.new_courses)
+        r.warnings.extend(goal_warnings)
         out = {"graph": cs.graph, "title": cs.title, "created": r.created, "search": search, "warnings": r.warnings,
+               "mapping": mapping, "goal_fit": goal_fit,
                "material": r.material, "planner": {"reload": r.planner, "new_courses": r.new_courses,
                                                    "courses_changed": sorted(r.courses), "moved": r.moves,
                                                    "new_reach": r.reach}}
         if not commit:
             conn.rollback()
             return out
+        summary = {k: out[k] for k in ("search", "warnings", "mapping", "goal_fit", "material", "planner")}
+        if targeted_students is not None:
+            summary["_students"] = targeted_students
+        if registrations_before is not None:
+            summary["_registrations_before"] = registrations_before
+            summary["_registrations_after"] = registrations_after or {}
         row = conn.execute(
             """INSERT INTO p1_course_changes (graph, title, author, ops, undo, created_ids, summary)
                VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id, applied_at""",
             (cs.graph, cs.title, cs.author, Jsonb(cs.model_dump(mode="json")["ops"]), Jsonb(r.undo), r.created,
-             Jsonb({k: out[k] for k in ("search", "warnings", "material", "planner")}))).fetchone()
+             Jsonb(summary))).fetchone()
+        _store_unmapped(conn, row["id"], cs.graph, mapping)
+        conn.execute("UPDATE p1_course_availability SET change_id = %s WHERE course_id = ANY(%s) AND available = false",
+                     (row["id"], [op.id for op in cs.ops if isinstance(op, SetAvailable) and not op.available]))
         conn.commit()
         out.update({"id": row["id"], "applied_at": row["applied_at"].isoformat()})
         return out
@@ -810,18 +1027,98 @@ def _students(planner: dict) -> list[str]:
     return sorted(sids)
 
 
+def _availability_students(cs: ChangeSet) -> list[str]:
+    ids = set()
+    for op in cs.ops:
+        if not isinstance(op, SetAvailable) or not op.available:
+            continue
+        with db.cursor() as cur:
+            cur.execute("SELECT change_id FROM p1_course_availability WHERE course_id = %s AND available = false", (op.id,))
+            state = cur.fetchone()
+            if state and state["change_id"]:
+                cur.execute("SELECT summary FROM p1_course_changes WHERE id = %s", (state["change_id"],))
+                row = cur.fetchone()
+                if row:
+                    ids.update(row["summary"].get("_students", []))
+    return sorted(ids)
+
+
+def _registration_updates(cs: ChangeSet, sids: list[str]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """Remove registrations for hidden courses; restoring availability reuses the prior disable's saved registrations."""
+    if not sids:
+        return {}, {}
+    w = _world()
+    before, after, restore = {}, {}, {}
+    for op in cs.ops:
+        if isinstance(op, SetAvailable) and op.available:
+            with db.cursor() as cur:
+                cur.execute("SELECT change_id FROM p1_course_availability WHERE course_id = %s AND available = false", (op.id,))
+                state = cur.fetchone()
+                if state and state["change_id"]:
+                    cur.execute("SELECT summary FROM p1_course_changes WHERE id = %s", (state["change_id"],))
+                    row = cur.fetchone()
+                    if row:
+                        restore.update(row["summary"].get("_registrations_before", {}))
+    for sid in sids:
+        current = list(w.store.profile(sid).registered_courses or [])
+        desired = current
+        for op in cs.ops:
+            if isinstance(op, RemoveCourse) or (isinstance(op, SetAvailable) and not op.available):
+                desired = [c for c in desired if c != op.id]
+            elif isinstance(op, SetAvailable) and op.available and sid in restore:
+                desired = list(restore[sid])
+        if desired != current:
+            before[sid], after[sid] = current, desired
+    return before, after
+
+
+def _kept_registered(cs: ChangeSet, sids: list[str]) -> list[str]:
+    """Keep a student's current plan when a course is removed or hidden mid-semester."""
+    affected = {op.id for op in cs.ops if isinstance(op, RemoveCourse)
+                or isinstance(op, SetAvailable) and not op.available}
+    if not affected or not sids:
+        return []
+    with db.cursor() as cur:
+        cur.execute("SELECT id, semester FROM kg_courses WHERE id = ANY(%s)", (sorted(affected),))
+        semesters = {r["id"]: r["semester"] for r in cur.fetchall()}
+    w = _world()
+    kept = []
+    for sid in sids:
+        profile = w.store.profile(sid)
+        if any(cid in affected and semesters.get(cid) == profile.current_semester
+               for cid in (profile.registered_courses or [])):
+            kept.append(sid)
+    return kept
+
+
 def preview(cs: ChangeSet) -> dict:
-    out = _run(cs, commit=False)
-    out["planner"]["students_to_replan"] = _students(out["planner"])
+    cs, mapping = _fill(cs)
+    out = _run(cs, commit=False, mapping=mapping)
+    candidates = sorted(set(_students(out["planner"])) | set(_availability_students(cs)))
+    kept = _kept_registered(cs, candidates)
+    sids = sorted(set(candidates) - set(kept))
+    out["planner"]["students_to_replan"] = sids
+    out["planner"]["kept_registered"] = kept
+    out["planner"]["registered_courses_to_update"] = sorted(_registration_updates(cs, sids)[1])
     return out
 
 
 def apply(cs: ChangeSet, follow_up: bool = True) -> dict:
+    cs, mapping = _fill(cs)  # the log keeps the refs, so a replay asks no model
     with _lock:
-        sids = _students(_run(cs, commit=False)["planner"])  # who plans these courses (or will reach them), before
-        out = _run(cs, commit=True)
+        candidates = sorted(set(_students(_run(cs, commit=False, mapping=mapping)["planner"])) |
+                            set(_availability_students(cs)))
+        kept = _kept_registered(cs, candidates)
+        sids = sorted(set(candidates) - set(kept))
+        registrations_before, registrations_after = _registration_updates(cs, sids)
+        out = _run(cs, commit=True, mapping=mapping, targeted_students=sids,
+                   registrations_before=registrations_before, registrations_after=registrations_after)
+        out["planner"]["students_to_replan"] = sids
+        out["planner"]["kept_registered"] = kept
+        out["planner"]["registered_courses_to_update"] = sorted(registrations_after)
         if follow_up:
-            out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids, f"the catalogue changed: {cs.title}")
+            out["follow_up"] = _safe_after(cs.graph, out["planner"]["reload"], sids,
+                                           f"the catalogue changed: {cs.title}", registrations_after)
         return out
 
 
@@ -835,6 +1132,41 @@ def _safe_after(*args) -> dict:
         logging.getLogger(__name__).exception("course change follow-up failed")
         return {"error": f"The change is saved, but a follow-up failed: {str(e).splitlines()[0]}. "
                          "Restart the server, or run the follow-ups again with POST /replay."}
+
+
+def _undo(conn, steps: list, graph: str) -> None:
+    """Run one change set's undo list backwards, on the caller's transaction (funda.api_edit already set)."""
+    undoer = _Run(conn, ChangeSet(graph=graph, title="Undo course change", ops=[]))
+    for step in reversed(steps):
+        kind = step[0]
+        if kind == "delete_node":
+            conn.execute("DELETE FROM kg_nodes WHERE id = %s", (step[1],))
+        elif kind == "delete_edge":
+            conn.execute("DELETE FROM kg_edges WHERE src = %s AND dst = %s AND type = %s", tuple(step[1:4]))
+        elif kind == "add_edge":
+            conn.execute("INSERT INTO kg_edges (src, dst, type, w) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
+                         tuple(step[1:5]))
+        elif kind == "restore":
+            _, table, rid, before = step
+            sets = ", ".join(f"{k} = %s" for k in before)
+            conn.execute(f"UPDATE {table} SET {sets} WHERE id = %s", (*before.values(), rid))
+        elif kind == "restore_weights":
+            for src, w in step[2].items():
+                conn.execute("UPDATE kg_edges SET w = %s WHERE src = %s AND dst = %s AND type = 'part_of'", (w, src, step[1]))
+        elif kind == "delete_document":
+            conn.execute("DELETE FROM documents WHERE id = %s", (step[1],))
+        elif kind == "restore_course":
+            undoer.restore_course(step[1])
+        elif kind == "restore_availability":
+            _, course_id, before_state, before_graph = step
+            if undoer.course_snapshot(course_id):
+                undoer.drop_course(course_id)
+            if before_graph:
+                undoer.restore_course(before_graph)
+            conn.execute("DELETE FROM p1_course_availability WHERE course_id = %s", (course_id,))
+            if before_state:
+                conn.execute("INSERT INTO p1_course_availability SELECT * FROM jsonb_populate_record(NULL::p1_course_availability, %s)",
+                             (Jsonb(before_state),))
 
 
 def revert(change_id: int) -> dict:
@@ -852,29 +1184,16 @@ def revert(change_id: int) -> dict:
         conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
         pl = row["summary"].get("planner", {})  # a new course's students still have it in their plan: re-plan them too
         courses = sorted(set(pl.get("courses_changed", [])) | set(pl.get("new_courses", [])))
-        for step in reversed(row["undo"]):
-            kind = step[0]
-            if kind == "delete_node":
-                conn.execute("DELETE FROM kg_nodes WHERE id = %s", (step[1],))
-            elif kind == "delete_edge":
-                conn.execute("DELETE FROM kg_edges WHERE src = %s AND dst = %s AND type = %s", tuple(step[1:4]))
-            elif kind == "add_edge":
-                conn.execute("INSERT INTO kg_edges (src, dst, type, w) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
-                             tuple(step[1:5]))
-            elif kind == "restore":
-                _, table, rid, before = step
-                sets = ", ".join(f"{k} = %s" for k in before)
-                conn.execute(f"UPDATE {table} SET {sets} WHERE id = %s", (*before.values(), rid))
-            elif kind == "restore_weights":
-                for src, w in step[2].items():
-                    conn.execute("UPDATE kg_edges SET w = %s WHERE src = %s AND dst = %s AND type = 'part_of'", (w, src, step[1]))
-            elif kind == "delete_document":
-                conn.execute("DELETE FROM documents WHERE id = %s", (step[1],))
+        _undo(conn, row["undo"], row["graph"])
+        conn.execute("DELETE FROM p1_unmapped_topics WHERE change_id = %s", (change_id,))
         conn.execute("UPDATE p1_course_changes SET status = 'reverted', reverted_at = now() WHERE id = %s", (change_id,))
         conn.commit()
-    sids = _students({"courses_changed": courses})  # read before the planner reloads, while it still knows the course
+    sids = row["summary"].get("_students")
+    if sids is None:
+        sids = _students({"courses_changed": courses})
     return {"id": change_id, "status": "reverted",
-            "follow_up": _safe_after(row["graph"], True, sids, f"a catalogue change was undone: {row['title']}")}
+            "follow_up": _safe_after(row["graph"], True, sids, f"a catalogue change was undone: {row['title']}",
+                                     row["summary"].get("_registrations_before", {}))}
 
 
 def replay(graph: str | None = None, follow_up: bool = True) -> dict:
@@ -882,31 +1201,38 @@ def replay(graph: str | None = None, follow_up: bool = True) -> dict:
     all present is skipped; a set that now fails its checks is reported and left alone (the graph changed under it)."""
     with _lock:
         with db.cursor() as cur:
-            cur.execute("SELECT id, graph, title, author, ops, created_ids FROM p1_course_changes WHERE status = 'applied'"
+            cur.execute("SELECT id, graph, title, author, ops, created_ids, summary, undo FROM p1_course_changes WHERE status = 'applied'"
                         + (" AND graph = %s" if graph else "") + " ORDER BY id", (graph,) if graph else ())
             rows = cur.fetchall()
-        done, skipped, failed, graphs = [], [], [], set()
+        done, skipped, failed, graphs, replan, registrations = [], [], [], set(), {}, {}
         for r in rows:
+            registrations.setdefault(r["graph"], {}).update(r["summary"].get("_registrations_after", {}))
+            replan.setdefault(r["graph"], set()).update(r["summary"].get("_students", []))
             with db.cursor() as cur:
                 cur.execute("SELECT count(*) AS n FROM kg_nodes WHERE id = ANY(%s)", (r["created_ids"],))
                 have = cur.fetchone()["n"]
             if r["created_ids"] and have == len(r["created_ids"]):
                 skipped.append(r["id"])
+                with db.connect(autocommit=False) as conn:
+                    _store_unmapped(conn, r["id"], r["graph"], r["summary"].get("mapping", []))
+                    conn.commit()
                 continue
             if not r["created_ids"] and not _needs_replay(r):
                 skipped.append(r["id"])
                 continue
             cs = ChangeSet(graph=r["graph"], title=r["title"], author=r["author"], ops=r["ops"])
             try:
-                _run_replay(cs, r["id"])
+                _run_replay(cs, r["id"], r["summary"].get("mapping", []), r["undo"])
                 done.append(r["id"])
                 graphs.add(r["graph"])
             except Refused as e:
                 failed.append({"id": r["id"], "title": r["title"], "errors": e.errors})
         out = {"replayed": done, "already_present": skipped, "failed": failed}
-        if follow_up and done:
-            out["follow_up"] = [_safe_after(g, True, [], "the catalogue was reloaded and its changes replayed")
-                                for g in sorted(graphs)]
+        follow_graphs = graphs | {g for g, updates in registrations.items() if updates}
+        if follow_up and follow_graphs:
+            out["follow_up"] = [_safe_after(g, True, sorted(replan.get(g, set())),
+                                            "the catalogue was reloaded and its changes replayed", registrations.get(g, {}))
+                                for g in sorted(follow_graphs)]
         return out
 
 
@@ -920,38 +1246,40 @@ def _needs_replay(r: dict) -> bool:
         return False  # "already called ...", "already requires ...": its effect is in the graph
 
 
-def _run_replay(cs: ChangeSet, change_id: int) -> None:
+def _run_replay(cs: ChangeSet, change_id: int, mapping: list[dict] | None = None,
+                previous_undo: list[list] | None = None) -> None:
     """Apply without a new log row: refresh the existing row's undo list, which the reload made stale."""
     with db.connect(autocommit=False) as conn:
-        r = _Run(conn, cs)
+        mapping = mapping or []
+        r = _Run(conn, cs, {m["topic"]: m["why"] for m in mapping if not m["skills"]})
         r.run()
         if r.errors:
             conn.rollback()
             raise Refused(r.errors)
+        prior_availability = {step[1]: step for step in (previous_undo or []) if step[0] == "restore_availability"}
+        undo = [prior_availability.get(step[1], step) if step[0] == "restore_availability" else step for step in r.undo]
         conn.execute("UPDATE p1_course_changes SET undo = %s, created_ids = %s WHERE id = %s",
-                     (Jsonb(r.undo), r.created, change_id))
+                     (Jsonb(undo), r.created, change_id))
+        _store_unmapped(conn, change_id, cs.graph, mapping)
+        conn.execute("UPDATE p1_course_availability SET change_id = %s WHERE course_id = ANY(%s) AND available = false",
+                     (change_id, [op.id for op in cs.ops if isinstance(op, SetAvailable) and not op.available]))
         conn.commit()
 
 
 # ---------------------------------------------------------------- follow-ups: make the change take effect
 
-def after_change(graph: str, planner: bool, sids: list[str], reason: str) -> dict:
+def after_change(graph: str, planner: bool, sids: list[str], reason: str,
+                 registered_courses: dict[str, list[str]] | None = None) -> dict:
     """Everything that reads the graph sees the change: caches, the notes index, vectors (a job), the planner."""
-    from prototype.api import admin_edit, rag, retrieve
+    if registered_courses:
+        w = _world()
+        for sid, courses in registered_courses.items():
+            if sid in w.student_ids:
+                p = w.store.profile(sid)
+                w.store.update_profile(p.model_copy(update={"registered_courses": courses}))
 
     t0 = time.monotonic()
-    admin_edit._refresh_caches()
-    retrieve._alias_map.cache_clear()
-    retrieve._materials_cached.cache_clear()
-    retrieve.skill_graph.cache_clear()
-    try:  # tech-1's live upload (kb.ingest, wbs/4.1) keeps the skill -> course map in memory until the number of skill
-        # vectors changes; an add_ref, rename or move doesn't change that number, so drop it here
-        from kb.ingest import locate
-        locate._index.clear()
-    except ImportError:
-        pass
-    with db.cursor() as cur:
-        rag.sync_index(cur)  # word search over notes (p1_note_fts) includes new material now
+    refresh_readers()
     queued = jobs.enqueue("kg_reembed", graph)
     out: dict[str, Any] = {"caches": "cleared", "notes_index": "synced", "reembed_job": "queued" if queued else "already queued"}
     if planner:
@@ -961,6 +1289,29 @@ def after_change(graph: str, planner: bool, sids: list[str], reason: str) -> dic
             out["replans"] = w.admin_replan([s for s in sids if s in w.student_ids], reason)
     out["seconds"] = round(time.monotonic() - t0, 2)
     return out
+
+
+def refresh_readers() -> None:
+    """Every in-memory reader of kg_* reads again, and word search over notes (p1_note_fts) matches kg_notes."""
+    from prototype.api import admin_edit, claims, kg_read, rag, retrieve
+
+    admin_edit._refresh_caches()
+    kg_read._sources.cache_clear()
+    kg_read.skill_name.cache_clear()
+    retrieve._alias_map.cache_clear()
+    retrieve._materials_cached.cache_clear()
+    retrieve.skill_graph.cache_clear()
+    retrieve.goal_graph.cache_clear()
+    rag._df_cache.clear()
+    claims.reset()
+    try:  # tech-1's live upload (kb.ingest, wbs/4.1) keeps the skill -> course map in memory until the number of skill
+        # vectors changes; an add_ref, rename or move doesn't change that number, so drop it here
+        from kb.ingest import locate
+        locate._index.clear()
+    except ImportError:
+        pass
+    with db.cursor() as cur:
+        rag.sync_index(cur)  # word search over notes (p1_note_fts) includes new material now
 
 
 def reload_planner() -> dict:
@@ -1074,8 +1425,13 @@ def _draft_call(system: str, user: str) -> str:
     from prototype.api import llm
     door = llm.get_llm()
     if door is None:
+        llm.note_off("course_draft")  # T156: no template can draft a course; the 503 says write it by hand, counted
         raise NoModel("No model is set (LLM_MODEL), so there is nothing to draft with: write the change set by hand.")
-    return door.json("course_draft", system=system, user=user, schema=DRAFT_SCHEMA, name="course_tree")
+    try:
+        return door.json("course_draft", system=system, user=user, schema=DRAFT_SCHEMA, name="course_tree")
+    except llm.LLMUnavailable as e:  # the route answers 502 "nothing was written"; counted like every other fallback
+        door.note_fallback("course_draft", type(e).__name__)
+        raise
 
 
 def draft(d: DraftIn) -> dict:
@@ -1172,6 +1528,17 @@ def revert_route(change_id: int) -> dict:
 @router.post("/replay")
 def replay_route(graph: str | None = None) -> dict:
     return replay(graph)
+
+
+@router.post("/unmapped/{topic_id}/review")
+def review_unmapped_route(topic_id: str) -> dict:
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_unmapped_topics SET review_state = 'reviewed', updated_at = now() WHERE topic_id = %s RETURNING topic_id",
+                    (topic_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(404, f"No unmapped topic {topic_id!r}.")
+    return {"topic_id": row["topic_id"], "review_state": "reviewed"}
 
 
 @router.post("/draft")

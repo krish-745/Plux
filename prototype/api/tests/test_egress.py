@@ -10,6 +10,7 @@ import os
 import socket
 from collections import Counter
 from contextlib import contextmanager
+from dataclasses import replace
 from types import SimpleNamespace
 from urllib.parse import urlsplit
 
@@ -134,18 +135,15 @@ def test_egress_guard_catches_unapproved_connection(monkeypatch):
     assert forwarded == [("localhost", 80)]
 
 
-def test_egress_no_outbound(request, monkeypatch, tmp_path):
-    from prototype.api import config  # noqa: F401  (pins offline defaults before importing LiteLLM)
+def test_egress_no_outbound(request, monkeypatch):
+    from prototype.api import config
+    from prototype.api.modeldoor import capabilities
 
-    # Fake the provider at LiteLLM so its call path executes. The door's offline
-    # fake mode returns earlier, and side questions and digests skip the model there.
-    monkeypatch.setenv("LLM_FAKE", "0")
-    monkeypatch.setenv("LLM_API_KEY", "test-key")  # T008: with no key the door sends nothing, so nothing to watch
-    monkeypatch.setenv("LITELLM_TELEMETRY", "False")
-    monkeypatch.setenv("LITELLM_TELEMETRY_GROUPS", "")
-
+    monkeypatch.setenv("LLM_FAKE", "1")
+    monkeypatch.setenv("LLM_API_KEY", "")
+    monkeypatch.delenv("LLM_API_BASE", raising=False)
     with egress_guard(monkeypatch):
-        import litellm
+        import litellm  # noqa: F401  (cover its import-time network behavior)
 
         from prototype.api import digest, kg_read, llm
 
@@ -154,39 +152,52 @@ def test_egress_no_outbound(request, monkeypatch, tmp_path):
         def fake_completion(**kwargs):
             assert "temperature" not in kwargs
             assert kwargs["timeout"] and kwargs["max_tokens"]
+            if kwargs.get("stream"):
+                completions.append("stream")
+                return iter([{"choices": [{"delta": {"content": "Keep going with your week."},
+                                           "finish_reason": "stop"}]}])
             fmt = kwargs.get("response_format")
+            tool_calls = []
             name = fmt["json_schema"]["name"] if fmt else None
-            completions.append(name)
-            if name == "route":
+            if kwargs.get("tools"):
+                name = "tools"
+                assert [tool["function"]["name"] for tool in kwargs["tools"]] == ["ping"]
+                tool_calls = [{"id": "ping-1", "function": {"name": "ping", "arguments": '{"word":"ready"}'}}]
+                answer = ""
+            elif name == "probe":
+                answer = {"word": "ready"}
+            elif name == "route":
                 answer = {"intent": "what_i_know", "topic": "", "confidence": 1}
-            elif name == "prof_reply":
-                answer = {"text": "Keep going with your week.", "cites": []}
             elif name == "side_answer":
-                answer = {"answerable": True, "text": "A hash table stores entries by key.", "cites": ["P1"]}
+                answer = {"answerable": True, "text": "A hash table stores entries by key.", "cites": ["P1"],
+                          "answered_from": "notes"}
             elif name == "admin_digest":
                 prompt = kwargs["messages"][-1]["content"]
                 answer = digest.template(json.loads(prompt.split("<facts>\n", 1)[1].rsplit("\n</facts>", 1)[0]))
             else:
                 assert name is None
                 answer = "Start with what you already know."
+            completions.append(name)
             content = json.dumps(answer) if fmt else answer
             return SimpleNamespace(
-                choices=[SimpleNamespace(message=SimpleNamespace(content=content), finish_reason="stop")],
+                choices=[SimpleNamespace(message=SimpleNamespace(content=content, tool_calls=tool_calls),
+                                         finish_reason="stop")],
                 usage=SimpleNamespace(cost=0),
             )
 
-        monkeypatch.setattr(litellm, "completion", fake_completion)
-        # Resolve the session fixture after installing the guard so API startup is covered too.
+        # Start the API inside the guard when this file runs first.
         client = request.getfixturevalue("client")
-        monkeypatch.setenv("LLM_MODEL", "openrouter/test-only")
-        monkeypatch.setenv("LLM_CACHE", "0")
-        monkeypatch.setenv("LLM_DAILY_CAP", "100")
-        monkeypatch.setenv("LLM_SEND_TEMPERATURE", "0")
-        monkeypatch.setattr(llm, "_llm", None)
+        # Only this door takes the provider path. It has an in-process completion stub and no key.
+        settings = replace(config.get_door_settings(), llm_model="openrouter/test-only", llm_models=(),
+                           llm_model_by_call={}, llm_fake=False, llm_cache=False, llm_daily_cap=100,
+                           llm_send_temperature=False)
+        monkeypatch.setenv("LLM_SUPPORTS_TOOLS", "0")  # use the streamed wording path after routing
         monkeypatch.setattr(llm, "_preflight", None)
         with monkeypatch.context() as patch:
-            patch.setenv("P1_DATA_DIR", str(tmp_path))
-            model = llm.get_llm()
+            patch.setattr(llm, "get_door_settings", lambda: settings)
+            model = llm.P1LLM(completion_fn=fake_completion)
+        monkeypatch.setattr(llm, "_llm", model)
+        monkeypatch.setattr(capabilities, "_probed", {})
 
         def get(path):
             return client.get(path).raise_for_status().json()
@@ -195,8 +206,9 @@ def test_egress_no_outbound(request, monkeypatch, tmp_path):
             return client.post(path, json=body).raise_for_status().json()
 
         try:
-            assert llm.preflight(force=True)["ok"]
             post("/api/admin/reset")
+            preflight = llm.preflight(force=True)
+            assert preflight["ok"] and preflight["json"]["ok"] and preflight["tools"]["ok"]
             student = "/api/students/S028"
             today = get(f"{student}/today")
             block = get(f"{student}/blocks/{today['step']['topic']}")
@@ -208,8 +220,8 @@ def test_egress_no_outbound(request, monkeypatch, tmp_path):
             get(f"{student}/changes/{result['version']}/explanation")
 
             turn = post("/api/professor/turn", {"student_id": "S028", "text": "Where am I making progress?"})
-            assert turn["route"] == turn["source"] == "llm"
-            side = post("/api/professor/turn", {"student_id": "S026", "text": "What is a hash table?"})
+            assert turn["route"] == turn["source"] == "llm", model.fallbacks
+            side = post("/api/professor/turn", {"student_id": "S026", "text": "/btw What is a hash table?"})
             assert side["intent"] == "side_question" and side["source"] == "llm"
 
             item = block["questions"][0]["item_id"]
@@ -221,11 +233,27 @@ def test_egress_no_outbound(request, monkeypatch, tmp_path):
                 assert post(f"/api/items/{item}/hint", {"rung": 1})["source"] == "llm"
             assert get("/api/admin/digest/student/S028")["source"] == "model"
 
+            from prototype.api import course_map
+
+            def fake_embedding(**kwargs):
+                assert kwargs["dimensions"] == 768
+                return SimpleNamespace(data=[{"embedding": [1.0] + [0.0] * 767}], usage=SimpleNamespace(prompt_tokens=1))
+
+            with monkeypatch.context() as patch:
+                patch.setenv("EMBEDDING_MODEL", "openrouter/test-only")
+                patch.setenv("EMBEDDING_DIMENSIONS", "768")
+                patch.setattr(litellm, "embedding", fake_embedding)
+                patch.setattr(course_map, "_cache", {})
+                patch.setattr(course_map, "_seeded", set())
+                assert course_map._embed(["Course mapping egress sample"]).shape == (1, 768)
+
             rows = model.door.store.report_rows()
             assert Counter(row["call_type"] for row in rows) == Counter(
-                ["preflight", "explain", "route", "reply", "side_question", "hint", "admin_digest"]
+                ["preflight"] * 3 + ["explain", "route", "reply", "side_question", "hint", "admin_digest", "kb_rows"]
             )
             assert all(row["ok"] and row["attempts"] == 1 for row in rows)
-            assert Counter(completions) == Counter([None, None, None, "route", "prof_reply", "side_answer", "admin_digest"])
+            assert Counter(completions) == Counter(
+                [None, None, None, "probe", "tools", "route", "stream", "side_answer", "admin_digest"]
+            )
         finally:
             model.door.store.close()

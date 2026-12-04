@@ -239,8 +239,7 @@ def test_a_reset_undoes_edits_in_the_catalogue_too(base):
     base.post("/api/admin/reset")
     w = world()
     log = base.get("/api/admin/edits").json()
-    reverted = [r for r in log["rows"] if r["status"] == "reverted"]
-    assert reverted and all("reset" in r["message"] for r in reverted)
+    assert log["rows"] == []  # DECISIONS Reset-1: the edits are undone (below) and their log goes with them
     with db.cursor() as cur:
         cur.execute("SELECT credits FROM kg_courses WHERE course_code=%s", (code,))
         assert float(cur.fetchone()["credits"]) == cr0

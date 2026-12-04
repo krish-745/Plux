@@ -1,0 +1,160 @@
+{
+  "label": {
+    "value": "Software placement assessment",
+    "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+    "chosen_because": "Use the declared goal's assessment format for the timed mock."
+  },
+  "time_limit_s": {
+    "value": 3600,
+    "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+    "chosen_because": "Recommend 60 minutes for 30 placement-style items. This gives about two minutes per item."
+  },
+  "level_bearing": {
+    "value": true,
+    "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+    "chosen_because": "Only code-gradable sections can contribute to a level. A short form reports its supply gaps."
+  },
+  "sections": {
+    "value": [
+      {
+        "name": {
+          "value": "Aptitude",
+          "source": "docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Recommend 10 placement aptitude items at one point each, without deductions."
+        },
+        "modality": {
+          "value": "objective",
+          "source": "docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Use keyed bank items and deterministic server scoring."
+        },
+        "time_limit_s": {
+          "value": null,
+          "source": "docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Share the paper clock across sections."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 10,
+              "marks": 1,
+              "formats": [
+                "mcq",
+                "numeric"
+              ],
+              "negative_fraction_by_format": {
+                "mcq": "0",
+                "numeric": "0"
+              }
+            }
+          ],
+          "source": "docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Recommend 10 placement aptitude items at one point each, without deductions."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "unit",
+            "units": [
+              "x_analytical_reasoning",
+              "x_fractions_and_percentages",
+              "x_number_sequence_patterns",
+              "x_numerical_aptitude",
+              "x_spatial_reasoning",
+              "x_speed_arithmetic",
+              "x_verbal_reasoning",
+              "active_passive_voice",
+              "advanced_vocabulary",
+              "reading_comprehension",
+              "sentence_construction_agreement",
+              "tenses",
+              "x_capacity_estimation"
+            ]
+          },
+          "source": "docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Use the current needs weights of placement aptitude units. Units outside this goal are excluded."
+        },
+        "band_mix": {
+          "value": {
+            "easy": 3,
+            "medium": 5,
+            "hard": 2
+          },
+          "source": "docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Use a provisional difficulty progression. Apply largest-remainder rounding to the requested mix."
+        }
+      },
+      {
+        "name": {
+          "value": "CS fundamentals",
+          "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Weight the fundamentals across current goal courses. Reserve AI case slots on the AI paper."
+        },
+        "modality": {
+          "value": "objective",
+          "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Use keyed bank items and deterministic server scoring."
+        },
+        "time_limit_s": {
+          "value": null,
+          "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Share the paper clock across sections."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 20,
+              "marks": 1,
+              "formats": [
+                "mcq",
+                "numeric"
+              ],
+              "negative_fraction_by_format": {
+                "mcq": "0",
+                "numeric": "0"
+              }
+            }
+          ],
+          "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Weight the fundamentals across current goal courses. Reserve AI case slots on the AI paper."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "course",
+            "exclude_units": [
+              "x_analytical_reasoning",
+              "x_fractions_and_percentages",
+              "x_number_sequence_patterns",
+              "x_numerical_aptitude",
+              "x_spatial_reasoning",
+              "x_speed_arithmetic",
+              "x_verbal_reasoning",
+              "active_passive_voice",
+              "advanced_vocabulary",
+              "reading_comprehension",
+              "sentence_construction_agreement",
+              "tenses",
+              "x_capacity_estimation"
+            ]
+          },
+          "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Allocate seats by the sum of current needs weights among eligible goal units, independent of checked-item availability."
+        },
+        "band_mix": {
+          "value": {
+            "easy": 3,
+            "medium": 5,
+            "hard": 2
+          },
+          "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+          "chosen_because": "Use a provisional difficulty progression. Apply largest-remainder rounding to the requested mix."
+        }
+      }
+    ],
+    "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+    "chosen_because": "Keep section order and scoring rules in the blueprint."
+  },
+  "practice": {
+    "value": [],
+    "source": "docs/prd_v2/02-scope-and-students.md:56; docs/prd_v2/03-experience.md:96",
+    "chosen_because": "Keep rubric and open work as Practised, with no level contribution."
+  }
+}

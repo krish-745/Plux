@@ -1,0 +1,27 @@
+{
+  "label": {
+    "value": "Design exercise",
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:73",
+    "chosen_because": "Keep the declared Designer exercise available as practice."
+  },
+  "time_limit_s": {
+    "value": 2700,
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:73",
+    "chosen_because": "Keep the 45-minute design exercise."
+  },
+  "level_bearing": {
+    "value": false,
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55-57,73",
+    "chosen_because": "Enable level-bearing only when checked artefacts and their measures ship."
+  },
+  "sections": {
+    "value": [],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,73",
+    "chosen_because": "There is no released measured artefact slot that the server can score."
+  },
+  "practice": {
+    "value": ["Heuristic critique", "Measured screen fix", "Measured flow checks", "Written rationale"],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55-57,73",
+    "chosen_because": "Keep the critique and rationale as feedback and stage the screen and flow work as practice pending checked artefacts."
+  }
+}
