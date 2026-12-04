@@ -73,10 +73,10 @@
 /* ---------- Right: the library (the shelf, then the open book's contents) ---------- */
 .nbr-lib { position: sticky; top: 112px; display: grid; gap: 28px; justify-items: start; }
 .nbr-key { display: flex; align-items: center; gap: 8px; margin: 0 0 0 10px; color: var(--faint); font-size: var(--t-caption); }
-.nbr-rail { position: sticky; top: 112px; display: grid; gap: 22px; align-content: start; justify-items: start; }
+.nbr-rail { position: sticky; top: 112px; display: grid; gap: 44px; align-content: start; justify-items: start; }
 .nbr-rail .nbr-contents { width: 100%; }
 .nbr-fly { justify-self: start; }
-.nbr-contents { display: grid; gap: 6px; width: 100%; padding-left: 4px; }
+.nbr-contents { display: grid; gap: 6px; width: 100%; }
 .nbr-rail .nbr-contents { animation: nbr-in 420ms var(--ease-settle) 260ms both; }
 
 /* Under the shelf while a book is turned to you: its contents, row by row. Room is held so nothing below jumps. */

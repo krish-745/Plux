@@ -184,7 +184,8 @@ function Cover({ b }: { b: ShelfBook }): ReactNode {
 
 /**
  * One book standing alone, cover out: the book being read. A reading screen stands it at the head of the book's
- * contents, where the shelf was, so the book you took down stays in view while you read. Square to you. Not a control.
+ * contents, off the shelf, so the book you took down stays in view while you read. Square to you, its cover's left edge on
+ * the part's left edge so it lines up with whatever sits under it. Not a control.
  */
 export function ShelfBookStand({ b, i }: { b: ShelfBook; i: number }) {
   const noop = () => {}
@@ -193,7 +194,6 @@ export function ShelfBookStand({ b, i }: { b: ShelfBook; i: number }) {
       <div className="ds-shelf-row">
         <Book b={b} h={b.height ?? HEIGHTS[i % HEIGHTS.length]!} w={b.thick ?? THICK[i % THICK.length]!} tone={shelfTone(b, i)} face isOpen={false} onEnter={noop} onOpen={noop} onBlur={noop} />
       </div>
-      <div className="ds-shelf-board" />
     </div>
   )
 }

@@ -306,9 +306,8 @@
 
 /* ---------- One book standing alone, cover out (ShelfBookStand) ---------- */
 .ds-shelf-one { margin-right: 0; }
-/* The book centred on its bit of shelf: equal board either side of the cover. */
-.ds-shelf-one .ds-shelf-row { padding: 8px calc(var(--reach) + 16px) 0 16px; }
-.ds-shelf.ds-shelf-one:has(.ds-book) .ds-shelf-board { width: 100%; }
+/* Off the shelf: no board, and the cover's left edge sits on the part's left edge. */
+.ds-shelf-one .ds-shelf-row { padding: 0 var(--reach) 0 0; }
 .ds-shelf-one .ds-book { cursor: default; pointer-events: none; }
 .ds-shelf-one .ds-book[data-face] .ds-book-3d { transform: translateX(calc(-1 * var(--spine))) rotateY(-90deg); }
 .ds-shelf-one .ds-book-new { display: none; }
