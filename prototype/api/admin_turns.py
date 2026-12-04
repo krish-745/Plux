@@ -98,7 +98,7 @@ def call_prompt(sid: str, turn_id: str, call_id: int) -> dict:
     if not r:
         raise HTTPException(404, "No such call for this turn.")
     r = dict(r)
-    r["created_at"] = r["created_at"].isoformat()
+    r["created_at"] = str(r["created_at"])  # text in the call log
     for k in ("user", "sections"):
         r[k] = _json(r[k])
     return _clean(r)
