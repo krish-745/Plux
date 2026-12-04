@@ -30,9 +30,14 @@ const RESTING: Record<string, string> = {
   you: 'Ask about your progress',
 }
 
+/* The dock's starters where a place has its own (the persona's are general). You: what Plux holds about you, and why. */
+const PLACE_CHIPS: Record<string, string[]> = {
+  you: ['What do you think I know?', 'What should I prove next?', 'What do you keep about me?'],
+}
+
 export default function TopBar({ screen }: { screen: string }) {
   useTrack(journey, theme, logo, dock, log, notebook)
-  const chips = persona().chips
+  const chips = PLACE_CHIPS[screen] ?? persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)

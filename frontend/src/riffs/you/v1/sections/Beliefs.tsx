@@ -1,17 +1,16 @@
 /**
- * What I think you know (YOU-10, YOU-11), as an open learner model: the skills are objects (the Plan trail's card
- * faces) with a name and one proof word beside each; the picked one opens in the inspector at the right. Three things
+ * What I think you know (YOU-10, YOU-11), as an open learner model, read top down: one line that sums it up, the one
+ * thing Plux asks of you (a claim to prove), then every skill as a row, the ones that need you first. A row opens in
+ * place (one at a time) to show why, from what, and the ways to disagree: progressive disclosure, no inspector. Three things
  * stay separate on every belief: how well (the proof word and its line), how sure Plux is (from how much evidence,
  * in words) and the student's own say. "That's wrong" offers a 60-second check or "Disputed for now", which keeps
  * both views. After a check, only the words the evidence changed ink in amber, with a dated proof mark.
  */
-import { useState, type CSSProperties } from 'react'
-import { DeckFace } from '@/mvp/PlainCard'
-import { findSkill } from '@/base/journey'
+import { useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { BELIEFS, CLAIM, FACE, PROOF_WORD, READS, STOPS, SURE_WORD, belief, type Source } from '../data'
+import { BELIEFS, CLAIM, PROOF_WORD, READS, STOPS, SURE_WORD, belief, type Source } from '../data'
 import {
   cancelCheck, claimLater, claimPick, claimStart, dispute, nextQ, pick, record, startCheck, undispute,
 } from '../record'
@@ -32,42 +31,98 @@ function Why({ text, hot }: { text: string; hot: Source | null }) {
   return <p className="yr-why">{text.slice(0, i)}<span className="yr-under">{hot.span}</span>{text.slice(i + hot.span.length)}</p>
 }
 
-/** The deck wall: every skill standing in one row, overlapping like boards on a shop wall. Hover lifts one; the
- * picked one is pulled out (up and in front) and the rest step back. One readout line under the wall names whichever
- * card you're on, so the cards carry no words of their own and nothing shifts. */
-function Wall({ on, onPick }: { on: string; onPick: (id: string) => void }) {
+const RANK: Record<string, number> = { you_said_so: 0, review_due: 1, practising: 2, not_started: 3, proven: 4 }
+const TONE: Record<string, string> = { proven: 'ok', practising: 'mid', review_due: 'low', you_said_so: 'said', not_started: 'none' }
+
+/** the sum of it, in one sentence with its numbers */
+function Summary() {
   useTrack(record)
-  const [hot, setHot] = useState<string | null>(null)
+  const all = Object.values(record.beliefs)
+  const n = (s: string) => all.filter((b) => b.state === s).length
+  const parts = [
+    [n('proven'), 'proven', 'ok'],
+    [n('practising'), 'in progress', 'mid'],
+    [n('review_due'), 'shaky', 'low'],
+    [n('you_said_so') + n('not_started'), 'not tested yet', 'said'],
+  ].filter(([k]) => k) as [number, string, string][]
   return (
-    <div className="yr-wall-wrap">
-      <div className="yr-wall" role="list" aria-label="Skills" onPointerLeave={() => setHot(null)}>
-        {BELIEFS.map((b, i) => {
-          const skill = findSkill(b.id)
-          const s = record.beliefs[b.id]!
-          return (
-            <div
-              role="listitem"
-              key={b.id}
-              className={cx('yr-board', on === b.id && 'on', s.disputed && 'disputed', s.inked && 'fresh')}
-              style={{ '--yr-i': i, '--yr-n': BELIEFS.length } as CSSProperties}
-              onPointerEnter={() => setHot(b.id)}
-              onFocus={() => setHot(b.id)}
-              onBlur={() => setHot(null)}
-            >
-              {skill && <DeckFace skill={skill} proof={FACE[s.state]} onOpen={() => onPick(b.id)} />}
-              <span className={cx('yr-board-tick', s.state)} aria-hidden />
-            </div>
-          )
-        })}
+    <p className="yr-sum">
+      {parts.map(([k, w, t], i) => (
+        <span key={w} className="yr-sum-part" data-tone={t}><i aria-hidden /><b className="num">{k}</b> {w}{i < parts.length - 1 ? '' : ''}</span>
+      ))}
+    </p>
+  )
+}
+
+/** one skill: its card, its word, its line; opens in place */
+function Row({ id, open, onToggle }: { id: string; open: boolean; onToggle: () => void }) {
+  useTrack(record)
+  const st = record.beliefs[id]!
+  return (
+    <li className={cx('yr-row', open && 'open', st.disputed && 'disputed')} data-tone={TONE[st.state]}>
+      <button type="button" className="yr-row-head" aria-expanded={open} onClick={onToggle}>
+        <span className="yr-row-t">
+          <b>{name(id)}</b>
+          <span className="yr-row-line"><Line text={st.line} inked={st.inked} /></span>
+        </span>
+        <span className={cx('yr-row-word', st.inked && 'fresh')}>{st.disputed ? 'Disputed' : PROOF_WORD[st.state]}</span>
+        <span className="yr-row-sure">{SURE_WORD[st.sure]}</span>
+        <Icon name="chev" size={16} className="yr-row-chev" />
+      </button>
+      <div className="yr-row-more" inert={!open}>
+        <div className="yr-row-in">{open && <Opened id={id} />}</div>
       </div>
-      {/* the card under the pointer names itself here; the picked one is named by the inspector below, once */}
-      <p className="yr-wall-read" aria-live="polite">
-        {hot && hot !== on && <>
-          <b>{name(hot)}</b>
-          <span className="yr-word">{PROOF_WORD[record.beliefs[hot]!.state]}</span>
-          <span className="yr-faint">Click to open</span>
-        </>}
-      </p>
+    </li>
+  )
+}
+
+/** the row, opened: why (its sources underline the words they back), your say, and the ways to disagree */
+function Opened({ id }: { id: string }) {
+  useTrack(record)
+  const b = belief(id)!
+  const st = record.beliefs[id]!
+  const [hot, setHot] = useState<Source | null>(null)
+  const [arguing, setArguing] = useState(false)
+  const checking = record.check?.id === id
+  return (
+    <div className="yr-open">
+      <div className="yr-open-why">
+        <Why text={b.why} hot={hot} />
+        {st.provedOn && <span className="yr-proved"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>Proof added {st.provedOn}</span>}
+        <p className="yr-say">{st.disputed ? <>You say <b>{st.disputed.yours}</b>. Disputed {st.disputed.on}; both views stay until a check.</> : b.say ? <>You say <b>{b.say}</b>. That counts as told, not proven.</> : <span className="yr-faint">{b.n === 0 ? 'Nothing to go on yet.' : `From ${b.n} ${b.n === 1 ? 'piece' : 'pieces'} of evidence.`}</span>}</p>
+      </div>
+      {b.sources.length > 0 && (
+        <ul className="yr-sources" aria-label="Where this comes from">
+          {b.sources.map((s) => (
+            <li key={s.id} onPointerEnter={() => setHot(s)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(s)} onBlur={() => setHot(null)} tabIndex={0}>
+              <Icon name={s.kind === 'chat' ? 'quotes' : s.kind === 'quiz' ? 'clock' : s.kind === 'board' ? 'board' : 'check'} size={15} />
+              <span>{s.what}</span>
+              <span className="yr-faint num">{s.day}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="yr-insp-acts">
+        {checking ? <Check id={id} /> : arguing ? (
+          <div className="yr-acts">
+            {b.check
+              ? <button type="button" className="pill small matte accent" onClick={() => { setArguing(false); startCheck(id) }}>Take the check</button>
+              : <span className="yr-faint">No check for this yet, so it stays your word.</span>}
+            <button type="button" className="yr-link" onClick={() => { dispute(id); setArguing(false) }}>Mark disputed for now</button>
+            <button type="button" className="yr-link" onClick={() => setArguing(false)}>Never mind</button>
+          </div>
+        ) : st.disputed ? (
+          <div className="yr-acts">
+            {b.check && <button type="button" className="pill small matte accent" onClick={() => startCheck(id)}>Settle it</button>}
+            <button type="button" className="yr-link" onClick={() => undispute(id)}>Drop the dispute</button>
+          </div>
+        ) : (
+          <div className="yr-acts">
+            <button type="button" className="pill small matte" onClick={() => setArguing(true)}>That’s wrong</button>
+            {b.check && st.state !== 'proven' && <button type="button" className="yr-link" onClick={() => startCheck(id)}>Take a check</button>}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
@@ -84,7 +139,7 @@ function Check({ id }: { id: string }) {
     <div className="yr-check" role="group" aria-label={`Check: ${name(id)}`}>
       <div className="yr-check-head">
         <span className="yr-faint num">Question {c.i + 1} of {b.check!.length}</span>
-        <button type="button" className="pill small ghosted" onClick={cancelCheck}>Stop</button>
+        <button type="button" className="yr-link" onClick={cancelCheck}>Stop</button>
       </div>
       <p className="yr-check-q">{q.q}</p>
       <div className="yr-check-a">
@@ -106,62 +161,6 @@ function Check({ id }: { id: string }) {
   )
 }
 
-/** The picked belief, opened: three reads, the why with its sources, and the ways to disagree. */
-function Inspector({ id }: { id: string }) {
-  useTrack(record)
-  const b = belief(id)!
-  const st = record.beliefs[id]!
-  const [hot, setHot] = useState<Source | null>(null)
-  const [arguing, setArguing] = useState(false)
-  const checking = record.check?.id === id
-  return (
-    <aside className="yr-insp" aria-label={`${name(id)}: what Plux thinks`}>
-      <header className="yr-insp-head">
-        <h3>{name(id)}</h3>
-        {st.provedOn && <span className="yr-proved"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>Proof added {st.provedOn}</span>}
-      </header>
-      <dl className="yr-three">
-        <div><dt>How well</dt><dd><b className={cx(st.inked && 'yr-word fresh')}>{PROOF_WORD[st.state]}</b><span><Line text={st.line} inked={st.inked} /></span></dd></div>
-        <div><dt>How sure</dt><dd><b>{SURE_WORD[st.sure]}</b><span className="num">{b.n === 0 ? 'Nothing to go on yet' : `From ${b.n} ${b.n === 1 ? 'piece' : 'pieces'} of evidence`}</span></dd></div>
-        <div><dt>You say</dt><dd>{st.disputed ? <><b>{st.disputed.yours}</b><span>Disputed {st.disputed.on}. Both views stay until a check.</span></> : b.say ? <><b>{b.say}</b><span>Counts as told, not proven</span></> : <><b className="yr-faint">Nothing yet</b><span>Say so if it’s wrong</span></>}</dd></div>
-      </dl>
-      <Why text={b.why} hot={hot} />
-      {b.sources.length > 0 && (
-        <ul className="yr-sources" aria-label="Where this comes from">
-          {b.sources.map((s) => (
-            <li key={s.id} onPointerEnter={() => setHot(s)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(s)} onBlur={() => setHot(null)} tabIndex={0}>
-              <Icon name={s.kind === 'chat' ? 'quotes' : s.kind === 'quiz' ? 'clock' : s.kind === 'board' ? 'board' : 'check'} size={15} />
-              <span>{s.what}</span>
-              <span className="yr-faint num">{s.day}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="yr-insp-acts">
-        {checking ? <Check id={id} /> : arguing ? (
-          <div className="yr-argue">
-            {b.check
-              ? <button type="button" className="pill small matte accent" onClick={() => { setArguing(false); startCheck(id) }}>Take the check</button>
-              : <span className="yr-faint">No check for this yet, so it stays your word.</span>}
-            <button type="button" className="pill small ghosted" onClick={() => { dispute(id); setArguing(false) }}>Mark disputed for now</button>
-            <button type="button" className="pill small ghosted" onClick={() => setArguing(false)}>Never mind</button>
-          </div>
-        ) : st.disputed ? (
-          <div className="yr-argue">
-            {b.check && <button type="button" className="pill small matte accent" onClick={() => startCheck(id)}>Settle it</button>}
-            <button type="button" className="pill small ghosted" onClick={() => undispute(id)}>Drop the dispute</button>
-          </div>
-        ) : (
-          <div className="yr-argue">
-            <button type="button" className="pill small matte" onClick={() => setArguing(true)}>That’s wrong</button>
-            {b.check && st.state !== 'proven' && <button type="button" className="pill small ghosted" onClick={() => startCheck(id)}>Take a check</button>}
-          </div>
-        )}
-      </div>
-    </aside>
-  )
-}
-
 /** YOU-11: something the student said they know, with one offer to prove it. Later costs nothing. */
 function Claim() {
   useTrack(record)
@@ -171,7 +170,8 @@ function Claim() {
   return (
     <div className="yr-claim">
       <div className="yr-claim-t">
-        <b>You said you know {CLAIM.t}</b>
+        <span className="yo-advice-who">Plux asks</span>
+        <b>You said you know {CLAIM.t}. Sixty seconds and it skips your plan.</b>
         <span className="yr-faint">{CLAIM.said} {CLAIM.when}.</span>
       </div>
       {record.claim === 'checking' ? (
@@ -190,43 +190,39 @@ function Claim() {
         </ol>
       ) : (
         <div className="yr-claim-acts">
-          <button type="button" className="pill small matte accent" onClick={claimStart}>Prove it</button>
-          <button type="button" className="pill small ghosted" onClick={claimLater}>Later</button>
+          <button type="button" className="pill small matte accent" onClick={claimStart}>Prove it · 60 s</button>
+          <button type="button" className="yr-link" onClick={claimLater}>Later</button>
         </div>
       )}
     </div>
   )
 }
 
-/** R-033, R-127: each read shows once there's enough data, and says how much more it needs until then. */
+/** R-033, R-127: how well Plux reads you, said once at the foot; each shows once there's enough to go on. */
 function Reads() {
   const { sure, solo } = READS
   return (
-    <div className="yr-reads">
-      <span className="pill small ghosted ui-pill-meter yr-read" style={{ '--v': Math.min(1, sure.right / sure.total) } as CSSProperties} data-tip="When you said “got it”, how often you were right">
-        Sure and right <b className="num">{sure.right} of {sure.total}</b>
-        <svg className="ui-pill-meter-ring" aria-hidden><rect pathLength="1" /></svg>
-      </span>
+    <p className="yr-reads">
+      <span data-tip="When you said “got it”, how often you were right"><b className="num">{sure.right} of {sure.total}</b> times you felt sure, you were right.</span>
       {solo.tried >= solo.min
-        ? <span className="pill small ghosted yr-read">Solved alone <b className="num">{solo.alone} of {solo.tried}</b></span>
-        : <span className="pill small ghosted yr-read yr-wait" data-tip="Solved alone shows after 10 tries">Solved alone <b className="num">{solo.min - solo.tried} more {solo.min - solo.tried === 1 ? 'try' : 'tries'}</b></span>}
-    </div>
+        ? <span><b className="num">{solo.alone} of {solo.tried}</b> solved alone.</span>
+        : <span className="yr-faint">Solved alone shows after {solo.min} tries ({solo.min - solo.tried} more).</span>}
+    </p>
   )
 }
 
 export default function Beliefs() {
   useTrack(record)
-  const [on, setOn] = useState('recursion')
+  const [on, setOn] = useState<string | null>('recursion')
+  const ids = [...BELIEFS].sort((a, b) => (record.beliefs[a.id]!.disputed ? -1 : 0) - (record.beliefs[b.id]!.disputed ? -1 : 0) || RANK[record.beliefs[a.id]!.state]! - RANK[record.beliefs[b.id]!.state]!).map((b) => b.id)
   return (
     <div className="yr-beliefs">
-      <Wall on={on} onPick={setOn} />
-      <div className="yr-beliefs-open">
-        <Inspector key={on} id={on} />
-        <div className="yr-field">
-          <Claim />
-          <Reads />
-        </div>
-      </div>
+      <Summary />
+      <Claim />
+      <ul className="yr-rows" aria-label="Skills">
+        {ids.map((id) => <Row key={id} id={id} open={on === id} onToggle={() => setOn(on === id ? null : id)} />)}
+      </ul>
+      <Reads />
     </div>
   )
 }
