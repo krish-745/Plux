@@ -676,6 +676,45 @@ def seed_content_gaps(graph, table, rows, path, *, removed_resources=(), referen
     return sorted(gaps)
 
 
+def goal_seed_gaps(source_goals, exported):
+    """Report goals or needs edges lost while exporting the graphs currently loaded."""
+    loaded = set(exported)
+    gaps = []
+    nodes = {graph: {row["id"] for row in tables.get("kg_nodes", [])}
+             for graph, tables in exported.items()}
+    goals = {graph: {row["id"] for row in tables.get("kg_goals", [])}
+             for graph, tables in exported.items()}
+    edges = {graph: {(row["src"], row["dst"], row["type"])
+                     for row in tables.get("kg_edges", [])}
+             for graph, tables in exported.items()}
+    for owner, declared in source_goals.items():
+        if owner not in loaded:
+            continue
+        for goal in declared:
+            goal_id = goal["id"]
+            if goal_id not in nodes[owner]:
+                gaps.append(f"{owner}/kg_nodes: missing goal node {goal_id}")
+            if goal_id not in goals[owner]:
+                gaps.append(f"{owner}/kg_goals: missing goal {goal_id}")
+            for link in goal["skills"]:
+                target_graph = link.get("graph", owner)
+                # The edge trigger assigns cross-graph edges to the non-common end.
+                edge_graph = target_graph if owner == "common" else owner
+                if edge_graph in loaded and (goal_id, link["skill"], "needs") not in edges[edge_graph]:
+                    gaps.append(f"{edge_graph}/kg_edges: missing needs edge {goal_id}->{link['skill']}")
+    return gaps
+
+
+def source_goal_files():
+    """Read declared goals by owning graph for the structural seed export guard."""
+    result = {}
+    for graph in SEED_ORDER:
+        path = HERE / graph / "goals.json"
+        if path.exists():
+            result[graph] = _json(path)
+    return result
+
+
 def reviewed_resource_exceptions(graph):
     """Only validated rights decisions may deliberately remove resource content."""
     root = HERE / graph
@@ -700,15 +739,18 @@ def export_seed(conn, path=SEED):
     """Write every loaded graph to `path`/<graph>/<table>.json, in SEED_ORDER. Returns {graph: {table: rows}}."""
     counts = {}
     payloads = {}
+    exported = {}
     errors = []
     for g in SEED_ORDER:
         if not _loaded(conn, g):
             continue
         counts[g] = {}
+        exported[g] = {}
         for table, query, _ in SEED_TABLES:
             # live uploads (origin 'upload', kb/src/kb/ingest) are admin data, never part of the seed
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
+            exported[g][table] = [json.loads(row) for row in rws]
             if table in EXISTING_CONTENT:
                 removed, references = reviewed_resource_exceptions(g) if table == "kg_resources" else (set(), set())
                 parsed = [json.loads(row) for row in rws]
@@ -724,6 +766,7 @@ def export_seed(conn, path=SEED):
             text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
             payloads[path / g / f"{table}.json"] = text.encode("utf-8")
             counts[g][table] = len(rws)
+    errors.extend(goal_seed_gaps(source_goal_files(), exported))
     if errors:
         raise ValueError("Seed export has incomplete content. Restore the extracted text and existing answers first.\n"
                          + "\n".join(errors))
