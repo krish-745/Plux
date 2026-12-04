@@ -1058,7 +1058,23 @@ def answer(body: AnswerBody) -> dict:
     return {"correct": correct, "answer": right, "answer_label": label, "record": s["answers"]}
 
 
+# Extra one-file demo pages beside the Board, served from prototype/demo/<name>.html. Each page only calls the
+# existing /api routes; nothing here adds behaviour.
+DEMO_PAGES = ("memory", "course-changes", "agent-view")
+
+
 def mount_demo(app: FastAPI) -> None:
+    pages = APIRouter(prefix="/demo", tags=["demo"])
+
+    @pages.get("/{name}", response_class=HTMLResponse)
+    def extra_page(name: str) -> HTMLResponse:
+        if name not in DEMO_PAGES:
+            raise HTTPException(404, "no such demo page")
+        path = PAGE.parent / f"{name}.html"
+        if not path.exists():
+            raise HTTPException(404, "page not built yet")
+        return HTMLResponse(path.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
+
     router = APIRouter(prefix="/demo/board", tags=["demo"])
 
     @router.get("", response_class=HTMLResponse)
@@ -1079,3 +1095,4 @@ def mount_demo(app: FastAPI) -> None:
     router.post("/turn")(turn)
     router.post("/answer")(answer)
     app.include_router(router)
+    app.include_router(pages)
