@@ -1,7 +1,7 @@
 ---
 id: T233
 type: task
-owner: tech-1
+owner: tech-2
 status: open
 stream: 4
 approver: tech-lead
