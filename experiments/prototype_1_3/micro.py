@@ -28,8 +28,17 @@ BRIDGE_MINUTES = 15  # a full check: three quick items
 
 
 def r_orig(s: SkillKTState) -> float:
-    """A topic's current level for RA4KT: the 25th-percentile bound, so an unassessed prior is not 'mastered'."""
+    """A topic's current level estimate for RA4KT: the 25th-percentile bound."""
     return s.lcb_25
+
+
+def _needs_remediation(s: SkillKTState) -> bool:
+    """A weak prerequisite needs repair. A strong grade prior can still need a check."""
+    return not s.proficiency_demonstrated and (r_orig(s) < MASK_BELOW or _repair_bridge_due(s))
+
+
+def _repair_bridge_due(s: SkillKTState) -> bool:
+    return bool(s.course_credited) and s.assessments_taken == 0 and r_orig(s) >= MASK_BELOW and bridge_due(s)
 
 
 # ---- remediation path ----
@@ -37,7 +46,7 @@ def r_orig(s: SkillKTState) -> float:
 
 def baseline_path(target: str, kg: KnowledgeGraph, states: dict[str, SkillKTState]) -> list[str]:
     """Every unmastered ancestor, foundations first, then the target."""
-    weak = [k for k in kg.prereqs(target) if not states[k].proficiency_demonstrated and r_orig(states[k]) < MASK_BELOW]
+    weak = [k for k in kg.prereqs(target) if _needs_remediation(states[k])]
     return weak + [target]
 
 
@@ -52,7 +61,7 @@ def ra4kt_select(
     hist = kg.prereqs(target)
     T = max(1, len(hist))
     ro = {k: r_orig(states[k]) for k in hist}
-    mask = {k: (ro[k] < MASK_BELOW and not states[k].proficiency_demonstrated) for k in hist}
+    mask = {k: _needs_remediation(states[k]) for k in hist}
     w = {k: math.exp(-gamma_d * kg.distance(k, target)) for k in hist}
     base = logit(states[target].p_mastery)
     r = {k: (0.5 if mask[k] else ro[k]) for k in hist}
@@ -276,6 +285,15 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState, fresh: bool = False)
     return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
 
 
+def repair_block(topic: str, kg: KnowledgeGraph, profile: StudentProfile, state: SkillKTState, reason: str) -> dict:
+    """Use an available bridge check for high, unassessed course credit on a repair path."""
+    if _repair_bridge_due(state):
+        check = bridge(topic, kg, state, fresh=True)
+        if check["items"]:
+            return check
+    return bundle(topic, kg, profile, reason)
+
+
 def needed_micro(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     """Goal targets not yet proven, with their unproven ancestors, foundations first."""
     need = set()
@@ -412,7 +430,7 @@ def build_week(
             for k in path:
                 if states[k].proficiency_demonstrated or k in chosen:
                     continue
-                b = bundle(k, kg, profile, reason)
+                b = repair_block(k, kg, profile, states[k], reason)
                 if course_of:
                     b["course"] = course_of(reason)
                 if used - start + sum(i["minutes"] for i in b["items"]) > cap:

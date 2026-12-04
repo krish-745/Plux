@@ -1,0 +1,146 @@
+"""T205 reader: catalogue matching, the vision path, and the fallbacks. Made-up data only."""
+
+import io
+import json
+from types import SimpleNamespace
+
+import pytest
+
+PIL = pytest.importorskip("PIL")
+pytest.importorskip("pypdfium2")
+
+from PIL import Image  # noqa: E402
+
+from prototype.api import transcript_read as tr  # noqa: E402
+
+CAT = tr.load_catalogue()
+
+
+def _photo() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (3000, 2000), "white").save(buf, "JPEG")
+    return buf.getvalue()
+
+
+def _text_pdf(lines: list[str]) -> bytes:
+    """A one-page PDF with real text, written by hand so the test needs no PDF writer."""
+    body = "BT /F1 10 Tf 40 800 Td 14 TL " + " ".join(f"({ln}) Tj T*" for ln in lines) + " ET"
+    objs = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        ("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R "
+        "/Resources << /Font << /F1 5 0 R >> >> >>"),
+        f"<< /Length {len(body)} >>\nstream\n{body}\nendstream",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out, offsets = b"%PDF-1.4\n", []
+    for i, o in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n{o}\nendobj\n".encode()
+    xref = len(out)
+    out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
+    out += "".join(f"{o:010d} 00000 n \n" for o in offsets).encode()
+    out += f"trailer << /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF".encode()
+    return out
+
+
+def _fake_completion(rows):
+    calls = []
+
+    def completion(**kw):
+        calls.append(kw)
+        msg = SimpleNamespace(content=json.dumps({"rows": rows}))
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)],
+                               usage=SimpleNamespace(prompt_tokens=1000, completion_tokens=200, cost=0.002))
+    return completion, calls
+
+
+ROWS = [
+    {"term": 1, "course_code": "CS101", "course_name": "x", "credits": 9, "grade": "A", "result": "pass"},
+    {"term": 1, "course_code": "MA 1O1", "course_name": "x", "credits": None, "grade": "8", "result": "unknown"},
+    {"term": 2, "course_code": "ZZ999", "course_name": "Made Up", "credits": 3, "grade": "B+", "result": "pass"},
+]
+
+
+def test_match_code_exact_typo_unknown():
+    assert tr.match_code("CS101", CAT) == ("CS101", "exact")
+    assert tr.match_code("cs 1O1", CAT) == ("CS101", "normalised")
+    assert tr.match_code("ZZ999", CAT) == (None, "none")
+
+
+def test_vision_rows_checked_against_catalogue(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    completion, calls = _fake_completion(ROWS)
+    r = tr.read_transcript(_photo(), "image/jpeg", current_semester=4, completion=completion)
+    assert r.route == "vision" and r.pages == 1 and len(calls) == 1
+    call = calls[0]
+    assert call["temperature"] == 0 and call["response_format"]["type"] == "json_schema"
+    assert 0 < call["max_tokens"] <= 8000
+    assert call["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    cs101, ma101, unknown = r.rows
+    assert cs101.credits == 4 and cs101.confidence == "high"  # credits from the catalogue, not the model's 9
+    assert ma101.course_code == "MA101" and ma101.confidence == "low" and ma101.result == "pass"
+    assert not unknown.in_catalogue and unknown.notes[0].startswith("Not in our catalogue")
+    assert r.terms_found == [1, 2] and r.missing_terms == [3]
+    assert r.prompt_tokens == 1000 and r.cost_usd == pytest.approx(0.002)
+
+
+def test_photo_shrunk_to_1500():
+    (jpeg,) = tr.to_images(_photo(), "image/jpeg")
+    assert Image.open(io.BytesIO(jpeg)).width == tr.PHOTO_WIDTH
+
+
+def test_supports_vision_sees_through_openrouter(monkeypatch):
+    monkeypatch.delenv("LLM_SUPPORTS_VISION", raising=False)
+    assert tr.supports_vision("openrouter/openai/gpt-5.6-terra")
+    monkeypatch.setenv("LLM_SUPPORTS_VISION", "0")
+    assert not tr.supports_vision("openrouter/openai/gpt-5.6-terra")
+
+
+def test_text_only_model_reads_clean_pdf_locally(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    monkeypatch.setenv("LLM_SUPPORTS_VISION", "0")
+    pdf = _text_pdf(["Semester I", "CS101 Introduction to Programming 4 A Pass",
+                     "Semester II", "CS102 Data Structures 4 8 Pass"])
+    r = tr.read_transcript(pdf, "application/pdf", current_semester=3)
+    assert r.route == "pdf_text"
+    assert [(x.term, x.course_code, x.grade_points) for x in r.rows] == [(1, "CS101", 8), (2, "CS102", 8)]
+    assert r.missing_terms == []
+
+
+def test_text_only_model_photo_falls_back_to_typing(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    monkeypatch.setenv("LLM_SUPPORTS_VISION", "0")
+    r = tr.read_transcript(_photo(), "image/jpeg")
+    assert r.route == "type" and r.rows == [] and r.message.startswith(tr.TYPE_MESSAGE)
+
+
+def test_model_error_falls_back_never_raises(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+
+    def boom(**kw):
+        raise TimeoutError("provider down")
+    r = tr.read_transcript(_photo(), "image/jpeg", completion=boom)
+    assert r.route == "type" and "TimeoutError" in r.message
+
+
+def test_garbage_file_falls_back(monkeypatch):
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    r = tr.read_transcript(b"not a file", None)
+    assert r.route == "type"
+
+
+def test_near_code_is_suggested_not_swapped():
+    (row,) = tr.check_rows([{"term": 1, "course_code": "CS1011", "course_name": "Read Name", "credits": 3,
+                             "grade": "A", "result": "pass"}], {"CS101": {"title": "Other", "credits": "4"}})
+    assert row.course_code == "CS1011" and row.course_name == "Read Name" and row.credits == 3
+    assert not row.in_catalogue and "Did you mean CS101?" in row.notes[0]
+
+
+def test_pass_no_pass_grades_are_no_credit_results():
+    pp, np_ = tr.check_rows([
+        {"term": 1, "course_code": "CS101", "course_name": "", "credits": 2, "grade": "PP", "result": "unknown"},
+        {"term": 1, "course_code": "CS102", "course_name": "", "credits": None, "grade": "NP", "result": "pass"},
+    ], CAT)
+    assert (pp.result, pp.credits, pp.grade_points, pp.confidence) == ("pass", 0.0, None, "high")
+    assert (np_.result, np_.credits) == ("fail", 0.0)

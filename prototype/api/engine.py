@@ -20,7 +20,8 @@ from pathlib import Path
 from experiments.prototype_1_3 import kt_variants as V
 from experiments.prototype_1_3 import realdata as R
 from experiments.prototype_1_3 import settings as engine_settings
-from experiments.prototype_1_3.event_store import TABLES, Store
+from experiments.prototype_1_3.academic_record import ACADEMIC_RECORD_SCHEMA, ACADEMIC_RECORD_VIEW_SCHEMA, transcript_entries
+from experiments.prototype_1_3.event_store import CORE_TABLES, TABLES, Store
 from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import Buddy, PlanInvalid
 from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
@@ -36,7 +37,7 @@ PROOF_STATE_VERSION = 1
 DEMO = ("S028", "S026", "S013")  # software engineer, AI engineer, designer (no topic map)
 
 
-# The engine's five tables in Postgres (schema `engine` of the one database), the same columns as the engine's own
+# The engine's tables in Postgres (schema `engine` of the one database), with the same columns as the engine's own
 # SQLite SCHEMA (experiments/prototype_1_3/event_store.py). JSON stays in text columns so the engine reads it unchanged;
 # plan_versions gets a rowid, which admin.py's activity feed orders by (it was SQLite's implicit rowid).
 ENGINE_SCHEMA = """
@@ -49,7 +50,7 @@ CREATE TABLE plan_versions (student_id text, version int, trigger text, trigger_
                             plan_json text NOT NULL, delta_json text, rowid bigserial UNIQUE,
                             PRIMARY KEY (student_id, version));
 CREATE TABLE admin_log (id bigserial PRIMARY KEY, action text NOT NULL, payload_json text NOT NULL);
-"""
+""" + ACADEMIC_RECORD_SCHEMA
 
 
 class P1Store(Store):
@@ -136,7 +137,7 @@ class P1Store(Store):
             states[e.node_id] = self._apply(states[e.node_id], e, self.calib)
         return states
 
-    def replay(self, student_id: str) -> dict:
+    def replay(self, student_id: str, *, commit: bool = True) -> dict:
         """The engine's replay, minus held answers, plus one guard: a topic with a held answer is Proven only if it
         is Proven with the held answers counted too, so flagging a miss can't earn proof."""
         held = self._held(student_id)
@@ -148,7 +149,8 @@ class P1Store(Store):
                     states[t] = states[t].model_copy(
                         update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0})
         self._write_states(student_id, states)
-        self.db.commit()
+        if commit:
+            self.db.commit()
         return states
 
     def _assessment_proof(self, e: EvidenceEvent) -> AssessmentProof:
@@ -196,11 +198,17 @@ class P1Store(Store):
         self.forget_cached()  # a reset drops and rebuilds every table
         if self._keep:
             have = {r[0] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if set(TABLES) <= have:
+            if set(CORE_TABLES) <= have:
+                if "academic_record" not in have:
+                    self.db.executescript(ACADEMIC_RECORD_SCHEMA)
+                if "academic_record_pending" not in have:
+                    self.db.executescript(ACADEMIC_RECORD_VIEW_SCHEMA)
                 return
+        self.db.executescript("DROP VIEW IF EXISTS academic_record_current; DROP TABLE IF EXISTS academic_record_pending;")
         for t in TABLES:
             self.db.execute(f"DROP TABLE IF EXISTS {t}")
         self.db.executescript(ENGINE_SCHEMA)
+        self.db.executescript(ACADEMIC_RECORD_VIEW_SCHEMA)
 
 
 def index_resources(kg) -> None:
@@ -384,9 +392,13 @@ class World:
         index_resources(self.kg)  # V8 latency
         db.reset_p1_tables()
         self._event_id = 0
+        aliases = R.load_aliases()
         for sid in self.seed_ids:
             self.set_clock(sid, 0.0)
             self._at(sid)
+            self.store.seed_academic_record(sid, transcript_entries(
+                self.profiles[sid]["completed_courses"], self.raw[sid]["courses_completed"], aliases
+            ))
             self.buddy.initial_plan(sid)
 
     def clock(self, sid: str) -> float:

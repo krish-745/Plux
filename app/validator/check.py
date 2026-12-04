@@ -22,10 +22,10 @@ from app.models import (
     Milestone,
     Offering,
     Rule,
-    SkillState,
     Student,
     Timeslot,
 )
+from app.student_state import assessed_mastered_skills
 
 PASS_SCORE = 0.4  # same policy as student_state, restated here on purpose
 AUTO_TAG_MIN = 0.5
@@ -78,8 +78,7 @@ def load_facts(session: Session, student_id: str) -> Facts:
             select(Evidence).where(Evidence.student_id == student_id, Evidence.kind == "course_completed"))
         if e.course_code and e.score >= PASS_SCORE
     }
-    mastered = set(session.scalars(select(SkillState.skill_id).where(
-        SkillState.student_id == student_id, SkillState.status == "mastered")))
+    mastered = assessed_mastered_skills(session, student_id)
     rules = [(r.id, r.kind, dict(r.params), r.description) for r in session.scalars(
         select(Rule).where(or_(Rule.scope == "institute", Rule.student_id == student_id)).order_by(Rule.id))]
     return Facts(

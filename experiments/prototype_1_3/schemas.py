@@ -46,6 +46,7 @@ class SkillKTState(BaseModel):
     assessments_taken: int = 0
     consecutive_misses: int = 0
     module_completed: bool = False
+    course_credited: bool | None = None  # None in saved states from before credit was tracked separately
     last_y_eff: float | None = None  # the latest assessed result, after the attempt and time penalties
     last_timestamp_days: float = 0.0
     # used only by the power-law forgetting variants (kt_variants.py); the baseline engine ignores them
@@ -78,6 +79,7 @@ class StudentProfile(BaseModel):
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
+    credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
@@ -90,6 +92,10 @@ class StudentProfile(BaseModel):
     registered_courses: list[str] = []
     current_semester: int = 1
     last_semester: int = 8
+
+    def credits_left(self, required_credits: float) -> float:
+        """The remaining requirement after credit from the recorded terms."""
+        return max(0.0, required_credits - sum(self.credits_done_by_term.values()))
 
 
 class Calibration(BaseModel):
@@ -126,7 +132,7 @@ class PlanDelta(BaseModel):
     # T4: offers that are new or changed, with the evidence behind them; and offers withdrawn
     options: dict[str, dict] = {}
     options_withdrawn: list[str] = []
-    decisions: dict[str, str] = {}  # the student's choices, new or changed: "GOAL:topic" -> A | A_DONE | B
+    decisions: dict[str, str] = {}  # choices and their status: "GOAL:topic" -> A | A_DONE | A_REOPENED | B
     # the coverage boundary, when it is new or has changed
     coverage: dict | None = None
     # the CPI standing (12.1(a)), when it is new or has changed
