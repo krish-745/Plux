@@ -1,0 +1,634 @@
+{
+  "id": "goal_gate_me",
+  "name": "GATE ME",
+  "status": "proposed",
+  "skills": [
+    {
+      "skill": "matrix_operations",
+      "w": 1.0,
+      "syllabus_topic": "Matrix operations and algebra"
+    },
+    {
+      "skill": "linear_systems",
+      "w": 1.0,
+      "syllabus_topic": "Solving linear equation systems"
+    },
+    {
+      "skill": "eigenvalues_eigenvectors",
+      "w": 1.0,
+      "syllabus_topic": "Eigenvalues and eigenvectors"
+    },
+    {
+      "skill": "continuity_one_var",
+      "w": 1.0,
+      "syllabus_topic": "Single-variable limits, continuity, and differentiability"
+    },
+    {
+      "skill": "riemann_integral",
+      "w": 1.0,
+      "syllabus_topic": "Definite and improper integral evaluation"
+    },
+    {
+      "skill": "multiple_integrals",
+      "w": 1.0,
+      "syllabus_topic": "Double and triple integration"
+    },
+    {
+      "skill": "partial_derivatives",
+      "w": 1.0,
+      "syllabus_topic": "Partial and total differentiation"
+    },
+    {
+      "skill": "taylor_two_var",
+      "w": 1.0,
+      "syllabus_topic": "One- and two-variable Taylor series expansions"
+    },
+    {
+      "skill": "optimisation_methods_local_global",
+      "w": 1.0,
+      "syllabus_topic": "Local and global extrema (maxima and minima)"
+    },
+    {
+      "skill": "gradient_divergence_curl",
+      "w": 1.0,
+      "syllabus_topic": "Vector operators (gradient, divergence, curl) and identities"
+    },
+    {
+      "skill": "area_volume_applications",
+      "w": 1.0,
+      "syllabus_topic": "Directional derivatives and line, surface, and volume integrals"
+    },
+    {
+      "skill": "tensor_fields_differentiation_divergence",
+      "w": 1.0,
+      "syllabus_topic": "Applications of divergence, curl, and planar integral theorems"
+    },
+    {
+      "skill": "separable_linear_first_order",
+      "w": 1.0,
+      "syllabus_topic": "Linear and nonlinear first-order ODEs"
+    },
+    {
+      "skill": "homogeneous_constant_coeff",
+      "w": 1.0,
+      "syllabus_topic": "Constant-coefficient higher-order linear ODEs"
+    },
+    {
+      "skill": "euler_cauchy_reduction_of_order",
+      "w": 1.0,
+      "syllabus_topic": "Equidimensional (Euler-Cauchy) differential equations"
+    },
+    {
+      "skill": "ivp_systems_multivariable",
+      "w": 1.0,
+      "syllabus_topic": "Initial-value and boundary-value ODE problems"
+    },
+    {
+      "skill": "cauchy_formula",
+      "w": 1.0,
+      "syllabus_topic": "Contour integration and complex integral theorems"
+    },
+    {
+      "skill": "conditional_probability_bayes",
+      "w": 1.0,
+      "syllabus_topic": "Probability basics, conditional probability, and sampling theorems"
+    },
+    {
+      "skill": "repeated_readings_statistics",
+      "w": 1.0,
+      "syllabus_topic": "Descriptive statistics (mean, median, mode, standard deviation)"
+    },
+    {
+      "skill": "pmf_pdf",
+      "w": 1.0,
+      "syllabus_topic": "Random variables and binomial, Poisson, and normal distributions"
+    },
+    {
+      "skill": "jacobi_gauss_seidel_iteration",
+      "w": 1.0,
+      "syllabus_topic": "Numerical solvers for linear and nonlinear algebraic equations"
+    },
+    {
+      "skill": "composite_trapezoid_simpson",
+      "w": 1.0,
+      "syllabus_topic": "Numerical integration via trapezoidal and Simpson rules"
+    },
+    {
+      "skill": "runge_kutta_fourth_order",
+      "w": 1.0,
+      "syllabus_topic": "Single-step and multi-step numerical ODE integration"
+    },
+    {
+      "skill": "free_body_diagrams",
+      "w": 0.7,
+      "syllabus_topic": "Free-body diagrams and static equilibrium"
+    },
+    {
+      "skill": "rolling_resistance",
+      "w": 0.7,
+      "syllabus_topic": "Friction in rolling resistance, belts, brakes, clutches, screws, wedges, and vehicles"
+    },
+    {
+      "skill": "fem_plane_truss_element",
+      "w": 0.7,
+      "syllabus_topic": "Static analysis of planar trusses and frames"
+    },
+    {
+      "skill": "principle_virtual_work",
+      "w": 0.7,
+      "syllabus_topic": "Principle of virtual work"
+    },
+    {
+      "skill": "euler_equations_rigid",
+      "w": 0.7,
+      "syllabus_topic": "Planar kinematics and dynamics of rigid bodies"
+    },
+    {
+      "skill": "impulse_momentum_particle",
+      "w": 0.7,
+      "syllabus_topic": "Linear and angular impulse-momentum and energy methods"
+    },
+    {
+      "skill": "stress_strain_relation",
+      "w": 1.0,
+      "syllabus_topic": "Uniaxial stress-strain behavior and elastic constant relations"
+    },
+    {
+      "skill": "principal_stresses_strains",
+      "w": 1.0,
+      "syllabus_topic": "2D stress-strain transformations and Mohr circle construction"
+    },
+    {
+      "skill": "thin_walled_cylinder_stress",
+      "w": 1.0,
+      "syllabus_topic": "Stresses in thin-walled pressure vessels"
+    },
+    {
+      "skill": "sfd_bmd",
+      "w": 1.0,
+      "syllabus_topic": "Shear force and bending moment diagrams"
+    },
+    {
+      "skill": "shear_flow_shear_centre",
+      "w": 1.0,
+      "syllabus_topic": "Bending stresses, transverse shear stresses, and shear centre"
+    },
+    {
+      "skill": "fem_euler_bernoulli_beam_element",
+      "w": 1.0,
+      "syllabus_topic": "Elastic deflection of beams"
+    },
+    {
+      "skill": "torsion_circular_shafts",
+      "w": 1.0,
+      "syllabus_topic": "Torsional stress and twist in circular shafts"
+    },
+    {
+      "skill": "euler_column_buckling",
+      "w": 1.0,
+      "syllabus_topic": "Elastic buckling of slender columns"
+    },
+    {
+      "skill": "work_and_strain_energy",
+      "w": 1.0,
+      "syllabus_topic": "Strain energy methods in structural mechanics"
+    },
+    {
+      "skill": "fem_truss_stress_thermal",
+      "w": 1.0,
+      "syllabus_topic": "Thermal stresses and strain gauge rosette analysis"
+    },
+    {
+      "skill": "fracture_toughness_kic_jic_ctod",
+      "w": 1.0,
+      "syllabus_topic": "Material mechanical properties (toughness, hardness, impact strength)"
+    },
+    {
+      "skill": "relative_velocity_link_points",
+      "w": 1.0,
+      "syllabus_topic": "Position, velocity, and acceleration analysis of planar mechanisms"
+    },
+    {
+      "skill": "dynamic_force_dalembert",
+      "w": 1.0,
+      "syllabus_topic": "Dynamic force analysis of linkages"
+    },
+    {
+      "skill": "analytical_cam_profile",
+      "w": 1.0,
+      "syllabus_topic": "Cam profiles and follower kinematics"
+    },
+    {
+      "skill": "epicyclic_gear_train_tabular",
+      "w": 1.0,
+      "syllabus_topic": "Toothed gears and compound/epicyclic gear trains"
+    },
+    {
+      "skill": "rotating_mass_dynamic_balance",
+      "w": 1.0,
+      "syllabus_topic": "Balancing of rotating and reciprocating masses"
+    },
+    {
+      "skill": "gyroscopic_couple_vehicles",
+      "w": 1.0,
+      "syllabus_topic": "Gyroscopic couples and dynamic stabilization"
+    },
+    {
+      "skill": "multi_dof_forced_harmonic",
+      "w": 0.7,
+      "syllabus_topic": "Free and forced vibration of one- and two-DOF linear systems"
+    },
+    {
+      "skill": "second_order_natural_damping",
+      "w": 0.7,
+      "syllabus_topic": "Damping estimation and its influence on dynamic response"
+    },
+    {
+      "skill": "vibration_isolation_transmissibility",
+      "w": 0.7,
+      "syllabus_topic": "Vibration isolation and transmissibility ratio"
+    },
+    {
+      "skill": "shaft_whirling_critical_speed",
+      "w": 0.7,
+      "syllabus_topic": "Resonance and critical whirling speeds of rotating shafts"
+    },
+    {
+      "skill": "pid_application_control_system",
+      "w": 0.7,
+      "syllabus_topic": "Feedback control systems, transfer functions, and PID controllers"
+    },
+    {
+      "skill": "tresca_max_shear_theory",
+      "w": 0.7,
+      "syllabus_topic": "Static and dynamic load design with failure theories"
+    },
+    {
+      "skill": "fatigue_sn_curve_metals",
+      "w": 0.7,
+      "syllabus_topic": "Fatigue life prediction and S-N curves"
+    },
+    {
+      "skill": "bolt_preload_joint_stiffness",
+      "w": 0.7,
+      "syllabus_topic": "Design of bolted, riveted, and welded joints"
+    },
+    {
+      "skill": "shaft_combined_bending_torsion",
+      "w": 0.7,
+      "syllabus_topic": "Design of shafts, gears, and belt drives"
+    },
+    {
+      "skill": "rolling_bearing_selection",
+      "w": 0.7,
+      "syllabus_topic": "Rolling-element and sliding-contact bearing selection"
+    },
+    {
+      "skill": "brake_heat_generation",
+      "w": 0.7,
+      "syllabus_topic": "Design of mechanical brakes, clutches, and springs"
+    },
+    {
+      "skill": "fluid_density_specific_weight",
+      "w": 1.0,
+      "syllabus_topic": "Fluid physical properties and hydrostatics"
+    },
+    {
+      "skill": "plane_surface_centre_of_pressure",
+      "w": 1.0,
+      "syllabus_topic": "Hydrostatic forces on submerged surfaces and floating stability"
+    },
+    {
+      "skill": "first_law_control_volume",
+      "w": 1.0,
+      "syllabus_topic": "Control-volume mass, momentum, and energy balances"
+    },
+    {
+      "skill": "differential_mass_momentum",
+      "w": 1.0,
+      "syllabus_topic": "Fluid acceleration and differential continuity and momentum equations"
+    },
+    {
+      "skill": "bernoulli_streamline_energy",
+      "w": 1.0,
+      "syllabus_topic": "Velocity potential and Bernoulli energy equation"
+    },
+    {
+      "skill": "buckingham_pi_count",
+      "w": 1.0,
+      "syllabus_topic": "Dimensional analysis and dynamic similitude"
+    },
+    {
+      "skill": "boundary_layer_separation",
+      "w": 1.0,
+      "syllabus_topic": "Incompressible viscous flow, boundary layers, and basic turbulence"
+    },
+    {
+      "skill": "forced_convection_internal",
+      "w": 1.0,
+      "syllabus_topic": "Internal pipe flow and friction/fitting head losses"
+    },
+    {
+      "skill": "speed_of_sound_compressibility",
+      "w": 1.0,
+      "syllabus_topic": "1D high-speed compressible flow in converging and converging-diverging nozzles"
+    },
+    {
+      "skill": "conduction_fourier_law_1d",
+      "w": 1.0,
+      "syllabus_topic": "Heat transfer modes and steady 1D conduction resistance networks"
+    },
+    {
+      "skill": "fem_heat_conduction_thin_fins",
+      "w": 1.0,
+      "syllabus_topic": "Extended surface (fin) heat transfer"
+    },
+    {
+      "skill": "lumped_capacitance_biot",
+      "w": 1.0,
+      "syllabus_topic": "Transient conduction and lumped-capacitance modeling"
+    },
+    {
+      "skill": "thermal_boundary_layer",
+      "w": 1.0,
+      "syllabus_topic": "Thermal boundary layers and dimensionless numbers in free and forced convection"
+    },
+    {
+      "skill": "convection_dimensionless_groups",
+      "w": 1.0,
+      "syllabus_topic": "Convective correlations for flat-plate and internal pipe flows"
+    },
+    {
+      "skill": "pool_boiling_regimes",
+      "w": 1.0,
+      "syllabus_topic": "Boiling, condensation, and turbulence effects on convection"
+    },
+    {
+      "skill": "hx_effectiveness_ntu",
+      "w": 1.0,
+      "syllabus_topic": "Heat exchanger performance via LMTD and effectiveness-NTU methods"
+    },
+    {
+      "skill": "radiant_exchange_black_surfaces",
+      "w": 1.0,
+      "syllabus_topic": "Thermal radiation laws, black/grey surfaces, view factors, and radiation networks"
+    },
+    {
+      "skill": "thermo_processes_cycles",
+      "w": 1.0,
+      "syllabus_topic": "Thermodynamic systems, processes, pure substances, and ideal/real gas models"
+    },
+    {
+      "skill": "zeroth_first_law",
+      "w": 1.0,
+      "syllabus_topic": "Zeroth, first, and second laws with work, heat, energy, and entropy changes"
+    },
+    {
+      "skill": "first_law_closed_energy_balance",
+      "w": 1.0,
+      "syllabus_topic": "Closed-system and open-system energy and entropy analysis"
+    },
+    {
+      "skill": "exergy_destruction",
+      "w": 1.0,
+      "syllabus_topic": "Property tables/charts, exergy (availability), irreversibility, and property relations"
+    },
+    {
+      "skill": "reheat_rankine_cycle",
+      "w": 0.4,
+      "syllabus_topic": "Vapor and gas power cycles with reheat and regeneration"
+    },
+    {
+      "skill": "air_standard_cycles",
+      "w": 0.4,
+      "syllabus_topic": "Air-standard Otto, Diesel, and dual IC engine cycles"
+    },
+    {
+      "skill": "engine_combustion_injection",
+      "w": 0.4,
+      "syllabus_topic": "Combustion fundamentals (air-fuel ratio and equivalence ratio)"
+    },
+    {
+      "skill": "vapour_compression_cop",
+      "w": 0.4,
+      "syllabus_topic": "Vapor and gas refrigeration and heat pump cycles"
+    },
+    {
+      "skill": "moist_air_enthalpy",
+      "w": 0.4,
+      "syllabus_topic": "Moist air properties, psychrometric charts, and air-conditioning processes"
+    },
+    {
+      "skill": "reaction_velocity_triangles",
+      "w": 0.4,
+      "syllabus_topic": "Turbomachinery impulse/reaction principles and velocity triangles"
+    },
+    {
+      "skill": "francis_turbine_design",
+      "w": 0.4,
+      "syllabus_topic": "Hydraulic (Pelton, Francis, Kaplan), steam, and gas turbines"
+    },
+    {
+      "skill": "centrifugal_pump_components",
+      "w": 0.4,
+      "syllabus_topic": "Air/gas compressors and rotodynamic pump characteristics"
+    },
+    {
+      "skill": "iron_carbon_phase_diagram",
+      "w": 0.7,
+      "syllabus_topic": "Metal crystal structures, phase diagrams, and heat treatments"
+    },
+    {
+      "skill": "nonferrous_alloy_families",
+      "w": 0.7,
+      "syllabus_topic": "Properties and uses of metals, alloys, polymers, ceramics, and composites"
+    },
+    {
+      "skill": "orthotropic_stress_strain_indicial",
+      "w": 0.7,
+      "syllabus_topic": "Engineering versus true stress-strain curves"
+    },
+    {
+      "skill": "expendable_mould_casting",
+      "w": 1.0,
+      "syllabus_topic": "Casting methods, patterns, moulds, cores, gating/riser design, and defects"
+    },
+    {
+      "skill": "hot_vs_cold_working",
+      "w": 1.0,
+      "syllabus_topic": "Plastic deformation, yield criteria, and hot versus cold working"
+    },
+    {
+      "skill": "bulk_load_slab_method",
+      "w": 1.0,
+      "syllabus_topic": "Bulk and sheet forming mechanics and load estimation"
+    },
+    {
+      "skill": "powder_metallurgy_applications",
+      "w": 1.0,
+      "syllabus_topic": "Powder metallurgy fundamentals and applications"
+    },
+    {
+      "skill": "diffusion_adhesive_welding",
+      "w": 1.0,
+      "syllabus_topic": "Welding, brazing, soldering, solid-state joining, and adhesive bonding"
+    },
+    {
+      "skill": "weld_inspection_testing",
+      "w": 1.0,
+      "syllabus_topic": "Non-destructive testing methods"
+    },
+    {
+      "skill": "lathe_operations",
+      "w": 1.0,
+      "syllabus_topic": "Conventional machining processes, machine tools, and single/multipoint cutters"
+    },
+    {
+      "skill": "tool_geometry_ors_asa",
+      "w": 1.0,
+      "syllabus_topic": "Single-point turning tool geometry (ASA and ORS) and cutting mechanics"
+    },
+    {
+      "skill": "taylor_tool_life_economics",
+      "w": 1.0,
+      "syllabus_topic": "Cutting tool materials, wear, tool life, and machining economics"
+    },
+    {
+      "skill": "micro_edm_spark_erosion",
+      "w": 1.0,
+      "syllabus_topic": "Abrasive and non-traditional machining processes"
+    },
+    {
+      "skill": "fixture_design",
+      "w": 1.0,
+      "syllabus_topic": "Work-holding principles, jigs, and fixtures"
+    },
+    {
+      "skill": "process_selection_assembly",
+      "w": 0.4,
+      "syllabus_topic": "Strengths, limitations, and industrial applications of additively built parts"
+    },
+    {
+      "skill": "limits_tolerance_grades",
+      "w": 0.4,
+      "syllabus_topic": "Limits, fits, tolerances, and assembly tolerance analysis"
+    },
+    {
+      "skill": "optical_engine_constant_volume_measurement",
+      "w": 0.4,
+      "syllabus_topic": "Linear, angular, comparator, and optical interferometry measurement"
+    },
+    {
+      "skill": "cmm_point_measurement",
+      "w": 0.4,
+      "syllabus_topic": "Surface finish, form inspection, machine alignment tests, and CMM principles"
+    },
+    {
+      "skill": "automation_strategies_integration",
+      "w": 0.4,
+      "syllabus_topic": "CAD/CAM fundamentals and manufacturing integration"
+    },
+    {
+      "skill": "cnc_machine_principle",
+      "w": 0.4,
+      "syllabus_topic": "NC/CNC machine tools and CNC part programming"
+    },
+    {
+      "skill": "electro_pneumatic_signal_chain",
+      "w": 0.4,
+      "syllabus_topic": "Pneumatic, electro-pneumatic, and hydraulic automation actuators"
+    },
+    {
+      "skill": "plc_ladder_logic_sequencing",
+      "w": 0.4,
+      "syllabus_topic": "Programmable logic controllers (PLCs)"
+    },
+    {
+      "skill": "aggregate_master_scheduling",
+      "w": 0.4,
+      "syllabus_topic": "Work study, productivity, forecasting, aggregate planning, scheduling, and MRP"
+    },
+    {
+      "skill": "push_pull_lean_jit",
+      "w": 0.4,
+      "syllabus_topic": "Six Sigma and lean manufacturing methodologies"
+    },
+    {
+      "skill": "eoq_epq_quantity_discounts",
+      "w": 0.4,
+      "syllabus_topic": "Deterministic inventory control, safety stock, and replenishment policies"
+    },
+    {
+      "skill": "reliability_availability_mtbf",
+      "w": 0.4,
+      "syllabus_topic": "Lifecycle quality management and reliability concepts"
+    },
+    {
+      "skill": "lp_formulation_graphical",
+      "w": 0.4,
+      "syllabus_topic": "Linear programming formulation and Simplex method"
+    },
+    {
+      "skill": "transportation_assignment",
+      "w": 0.4,
+      "syllabus_topic": "Transportation, assignment, and network flow optimization"
+    },
+    {
+      "skill": "pert_cpm_critical_path",
+      "w": 0.4,
+      "syllabus_topic": "Elementary queuing models and PERT/CPM project scheduling"
+    },
+    {
+      "skill": "technical_grammar_style_editing",
+      "w": 0.7,
+      "syllabus_topic": "English grammar fundamentals (tenses, parts of speech, agreement)"
+    },
+    {
+      "skill": "advanced_vocabulary",
+      "w": 0.7,
+      "syllabus_topic": "Contextual vocabulary, idioms, and phrases"
+    },
+    {
+      "skill": "reading_comprehension",
+      "w": 0.7,
+      "syllabus_topic": "Reading comprehension and narrative sequencing"
+    },
+    {
+      "skill": "plant_layout_process_charts",
+      "w": 0.7,
+      "syllabus_topic": "Interpreting charts, 2D/3D plots, maps, and tables"
+    },
+    {
+      "skill": "simple_compound_gear_train_ratio",
+      "w": 0.7,
+      "syllabus_topic": "Ratios, percentages, exponents, logarithms, combinatorics, and series"
+    },
+    {
+      "skill": "probability_axioms",
+      "w": 0.7,
+      "syllabus_topic": "Geometry, mensuration, basic statistics, and probability"
+    },
+    {
+      "skill": "cfd_solution_techniques_tradeoffs",
+      "w": 0.7,
+      "syllabus_topic": "Deductive and inductive logic"
+    },
+    {
+      "skill": "halton_quasi_random_sequence",
+      "w": 0.7,
+      "syllabus_topic": "Analogies and numerical pattern reasoning"
+    },
+    {
+      "skill": "spatial_rotation_matrices_links",
+      "w": 0.7,
+      "syllabus_topic": "2D/3D shape transformations (translation, rotation, scaling, mirroring)"
+    },
+    {
+      "skill": "csg_boolean_operations",
+      "w": 0.7,
+      "syllabus_topic": "Spatial assembly, grouping, paper folding, cutting, and 2D/3D patterns"
+    }
+  ],
+  "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+  "as_of": "2026-12-04"
+}
