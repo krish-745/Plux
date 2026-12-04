@@ -138,6 +138,9 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
 - **Delight in a line or diagram is one grammar and one useful interaction, never stacked effects.** The trail: walked is solid and inks in on arrival, ahead is dashes that dim with distance; hovering a card lights the dashes from you to it. No halos, rings, gradients or coloured dots layered on top.
   <!-- 2026-12-04, after amber dots + glow + ring + gradient: "Please make it with much better taste its so weird" -->
 
+- **A motion the design system has (the glass ripple `gatherPage`, the sweep, the toast) is called, never imitated in CSS.** When the kit can't picture something (a WebGL canvas), change the page around the call (portal the live part above the field, flatten what it can't paint), not the motion.
+  <!-- 2026-12-04, the onboarding splash's CSS ripple: "why is the ripple still not fixed yet??? there is ripple ALREADY in the design !!!!!" -->
+
 - **A reveal the student is meant to do (tearing a pack, flipping a card) waits for their gesture. It never plays by itself.**
   Why: doing it yourself is the reward.
   <!-- 2026-11-14: "I will tear the card it should not happen on its own... it should just show the pack, then I'll tear it" -->
