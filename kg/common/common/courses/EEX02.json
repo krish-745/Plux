@@ -56,7 +56,7 @@
     {"id": "magnetics_machines", "name": "Magnetic circuits, three-phase systems and machines", "source": "syllabus", "children": [
       {"id": "magnetic_circuits", "name": "Magnetic circuits and mutually coupled circuits", "source": "syllabus", "requires": ["circuit_elements"]},
       {"id": "transformers", "name": "Transformers: equivalent circuit, performance, open and short-circuit tests", "source": "syllabus", "requires": ["magnetic_circuits", "phasors"]},
-      {"id": "three_phase_circuits", "name": "Three-phase circuits and two-wattmeter power measurement", "source": "syllabus", "requires": ["ac_power"]},
+      {"id": "three_phase_circuits", "name": "Three-phase circuits and two-wattmeter power measurement", "source": "syllabus", "requires": []},
       {"id": "electromechanical_conversion", "name": "Electromechanical energy conversion", "source": "syllabus", "requires": ["magnetic_circuits"]},
       {"id": "rotating_machines", "name": "DC and AC rotating machines: construction and working principle", "source": "syllabus", "requires": ["electromechanical_conversion", "three_phase_circuits"]}
     ]}
