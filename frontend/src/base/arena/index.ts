@@ -13,3 +13,4 @@ export { COUNTS_WORD, type Axis, type Counts, type Opponent, type Tint } from '.
 export { Clock, Cells, FlagKey, Verdict, TapeMove, RubricRow, type CellState } from './Room'
 export { HintStack, type Rung } from './Hints'
 export { RunStrip, type Tick } from './Run'
+export { StudioBar, StudioReport, CheckCells, Pin, type StudioCheck } from './Studio'

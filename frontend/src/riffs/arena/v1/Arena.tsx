@@ -54,6 +54,10 @@ import MockRoom from './Mock'
 import TalkRoom from './Talk'
 import PracticeRoom from './Practice'
 import SprintRoom from './Sprint'
+import SheetRoom from './studio/Sheet'
+import CanvasRoom from './studio/Canvas'
+import PadRoom from './studio/Pad'
+import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, type GoalId } from './data'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -61,7 +65,7 @@ const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
   prof: 'arena/room/prof', trees: 'arena/practice/trees', sprint: 'arena/studio/game',
 }
-const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/room/pitch' }
+const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 
 /** the bell, in ms: how long the ring is set (the slide waits on it) before Go */
 const BELL = { set: 560 }
@@ -215,6 +219,8 @@ export default function Arena() {
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
   const practiceOpp = hash.startsWith('arena/practice/') ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
+  const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
+  const leave = () => (location.hash = '')
   const sprintAxes = axesFor(goal, ROOMS.sprint!)
   const sprintAxis = hardest(sprintAxes) ?? sprintAxes[0]!
   const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
@@ -255,6 +261,14 @@ export default function Arena() {
           <PracticeRoom key={hash} o={practiceOpp} onLeave={() => (location.hash = '')} />
         ) : game ? (
           <SprintRoom key={hash} o={ROOMS.sprint!} axis={sprintAxis} onLeave={() => (location.hash = '')} />
+        ) : ws === 'sheet' ? (
+          <SheetRoom key={hash} goal={goal} onLeave={leave} />
+        ) : ws === 'canvas' ? (
+          <CanvasRoom key={hash} goal={goal} onLeave={leave} />
+        ) : ws === 'pad' ? (
+          <PadRoom key={hash} goal={goal} onLeave={leave} />
+        ) : ws === 'talk' ? (
+          <PitchRoom key={hash} goal={goal} onLeave={leave} />
         ) : talkOpp && talkAxis ? (
           <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
         ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} />}
