@@ -3,11 +3,12 @@
  * "Why is this here?" (YAP-03) and a switch rehearsal (YAP-02); Plux answers from the plan's reasons and never
  * changes the plan on its own (YAP-05). Esc or Back returns to where the student was.
  */
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTrack } from '@/base/store'
 import { mvpDials } from '@/mvp/mvpDialState'
 import { agent } from './agent'
 import VoiceRoom, { ORB_LOOKS, useCall, type Exchange } from './VoiceRoom'
+import { listTalkThreads, openTalkThread, pluxTurn } from './api'
 
 /** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
 export const TALK: Exchange[] = [
@@ -18,7 +19,21 @@ export const TALK: Exchange[] = [
 
 export default function TalkScreen() {
   useTrack(mvpDials)
-  const call = useCall(TALK)
+  const [threadId, setThreadId] = useState<string>()
+  useEffect(() => {
+    let alive = true
+    listTalkThreads()
+      .then((threads) => threads[0]?.id && alive && setThreadId(threads[0].id))
+      .catch(() => openTalkThread().then((thread) => alive && setThreadId(thread.id)).catch(() => undefined))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], async (text) => {
+    const reply = await pluxTurn(text, threadId)
+    if (reply.threadId) setThreadId(reply.threadId)
+    return reply.text
+  })
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
   const leave = () => (agent.talk = false)
   useEffect(() => {

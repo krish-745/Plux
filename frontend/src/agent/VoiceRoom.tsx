@@ -100,7 +100,7 @@ const words = (s: string) => s.split(' ')
 
 /** Runs a call from a script: Plux (or the part it plays) speaks word by word, the student holds to talk or types,
  *  a short true-whatever-you-said line fills the wait (the reflex lane), and the call closes after the last line. */
-export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.']) {
+export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.'], onSend?: (text: string, step: number) => Promise<string | undefined>) {
   const [mood, setMood] = useState<Mood>('ready')
   const [turns, setTurns] = useState<Turn[]>([])
   const [step, setStep] = useState(0)
@@ -162,7 +162,7 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
     stopAll()
     send(mine!)
   }
-  function send(text: string) {
+  async function send(text: string) {
     if (!text.trim() || ended) return
     setTurns((ts) => {
       const last = ts[ts.length - 1]
@@ -173,6 +173,19 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
     setStep(n)
     if (n >= script.length) return setEnded(true)
     setMood('thinking')
+    if (onSend) {
+      try {
+        const reply = await onSend(text.trim(), n - 1)
+        if (reply) {
+          setTurns((ts) => [...ts, { who: 'them', text: reply, at: stamp() }])
+          setStep(n + 1)
+          setMood('ready')
+          return
+        }
+      } catch {
+        // Keep the scripted call available when the backend is down.
+      }
+    }
     timers.current.push(
       window.setTimeout(() => setTurns((ts) => [...ts, { who: 'them', text: reflex[n % reflex.length]!, at: stamp(), reflex: true }]), 420),
       window.setTimeout(() => speak(n), 1200)
