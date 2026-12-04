@@ -1,6 +1,6 @@
 {
-  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
-  "bank_version": 51,
+  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
+  "bank_version": 54,
   "cards": {
     "customer_interviews": {
       "declared_proof": "known",
@@ -33,6 +33,15 @@
         ],
         "fnd_follow_ups": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c03_fnd_follow_ups_hard_03",
+              "g_quick_fd_c03_fnd_follow_ups_hard_04",
+              "g_quick_fd_c03_fnd_follow_ups_hard_05"
+            ],
+            "source": "bank:quick_fd_c03"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_rest_c08_fnd_follow_ups_01",
@@ -43,6 +52,15 @@
           }
         ],
         "fnd_open_ended_questions": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c03_fnd_open_ended_questions_hard_03",
+              "g_quick_fd_c03_fnd_open_ended_questions_hard_04",
+              "g_quick_fd_c03_fnd_open_ended_questions_hard_05"
+            ],
+            "source": "bank:quick_fd_c03"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -133,6 +151,15 @@
       "units": {
         "fnd_a_first_version_iterating": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c01_fnd_a_first_version_iterating_hard_01",
+              "g_quick_fd_c01_fnd_a_first_version_iterating_hard_02",
+              "g_quick_fd_c01_fnd_a_first_version_iterating_hard_03"
+            ],
+            "source": "bank:quick_fd_c01"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_rest_c07_fnd_a_first_version_iterating_01",
@@ -154,6 +181,15 @@
           }
         ],
         "fnd_scoping_an_mvp": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c02_fnd_scoping_an_mvp_12_04",
+              "g_quick_fd_c02_fnd_scoping_an_mvp_12_05",
+              "g_quick_fd_c02_fnd_scoping_an_mvp_12_06"
+            ],
+            "source": "bank:quick_fd_c02"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -204,6 +240,15 @@
           }
         ],
         "fnd_problem_solution_fit": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c02_fnd_problem_solution_fit_12_04",
+              "g_quick_fd_c02_fnd_problem_solution_fit_12_05",
+              "g_quick_fd_c02_fnd_problem_solution_fit_12_06"
+            ],
+            "source": "bank:quick_fd_c02"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -404,6 +449,7 @@
         "sources": [
           "bank:founder_mcq",
           "bank:founder_numeric2",
+          "bank:quick_fd_c01",
           "bank:quick_noncs_c03"
         ],
         "status": "covered"
@@ -421,6 +467,15 @@
           }
         ],
         "fnd_market_segmentation": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_fd_c01_fnd_market_segmentation_medium_01",
+              "g_quick_fd_c01_fnd_market_segmentation_medium_02",
+              "g_quick_fd_c01_fnd_market_segmentation_medium_03"
+            ],
+            "source": "bank:quick_fd_c01"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -570,6 +625,7 @@
       "prove": {
         "evidence": "checked_bank",
         "sources": [
+          "bank:quick_fd_c04",
           "bank:quick_rest_c07",
           "bank:quick_rest_c09"
         ],
@@ -577,6 +633,15 @@
       },
       "units": {
         "fnd_clickable_mockups_figma": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c04_fnd_clickable_mockups_figma_01",
+              "g_quick_fd_c04_fnd_clickable_mockups_figma_02",
+              "g_quick_fd_c04_fnd_clickable_mockups_figma_03"
+            ],
+            "source": "bank:quick_fd_c04"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -588,6 +653,15 @@
           }
         ],
         "fnd_paper_prototypes": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c04_fnd_paper_prototypes_01",
+              "g_quick_fd_c04_fnd_paper_prototypes_02",
+              "g_quick_fd_c04_fnd_paper_prototypes_03"
+            ],
+            "source": "bank:quick_fd_c04"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -758,72 +832,104 @@
   "schema_version": 1,
   "sources": {
     "bank:founder_mcq": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "founder_mcq",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/founder_mcq.jsonl"
     },
     "bank:founder_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "founder_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/founder_numeric.jsonl"
     },
     "bank:founder_numeric2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "founder_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/founder_numeric2.jsonl"
     },
     "bank:numbers_cases": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "numbers_cases",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/numbers_cases.jsonl"
     },
+    "bank:quick_fd_c01": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "quick_fd_c01",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_fd_c01.jsonl"
+    },
+    "bank:quick_fd_c02": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "quick_fd_c02",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_fd_c02.jsonl"
+    },
+    "bank:quick_fd_c03": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "quick_fd_c03",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_fd_c03.jsonl"
+    },
+    "bank:quick_fd_c04": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "quick_fd_c04",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_fd_c04.jsonl"
+    },
     "bank:quick_noncs_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_noncs_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_noncs_c03.jsonl"
     },
     "bank:quick_rest_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c07.jsonl"
     },
     "bank:quick_rest_c08": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c08",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c08.jsonl"
     },
     "bank:quick_rest_c09": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c09",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c09.jsonl"
     },
     "bank:quick_rest_c10": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c10",
       "kind": "bank_family",
       "licence": "project-original",
@@ -973,7 +1079,7 @@
       "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec12/"
     },
     "local:interview:customer_interviews": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_ids": [
         "iscript_01",
         "iscript_02",
@@ -998,7 +1104,7 @@
       "verifier": "bank/scripts/interview/score.py"
     },
     "local:pitch": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "count": 10,
       "kind": "practice_asset",
       "licence": "project-original",
@@ -1006,7 +1112,7 @@
       "verifier": "bank/scripts/pitch/check.py"
     },
     "local:viva": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "count": 12,
       "kind": "practice_asset",
       "licence": "project-original",
@@ -1014,7 +1120,7 @@
       "verifier": "bank/scripts/viva/check.py"
     },
     "mock:goal_founder": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "mock_blueprint",
       "licence": "project-original",
       "path": "bank/mocks/blueprints/goal_founder.json"
@@ -1027,7 +1133,7 @@
       "title": "Practicing a clear product pitch"
     },
     "studio:founder_cases:case_01": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "founder_cases",
       "asset_id": "case_01",
       "kind": "studio_code_asset",
@@ -1039,7 +1145,7 @@
       "verifier": "bank/scripts/founder_cases/check.py"
     },
     "studio:founder_cases:case_05": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "founder_cases",
       "asset_id": "case_05",
       "kind": "studio_code_asset",
@@ -1051,7 +1157,7 @@
       "verifier": "bank/scripts/founder_cases/check.py"
     },
     "studio:founder_cases:case_06": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "founder_cases",
       "asset_id": "case_06",
       "kind": "studio_code_asset",
@@ -1063,7 +1169,7 @@
       "verifier": "bank/scripts/founder_cases/check.py"
     },
     "studio:founder_cases:case_07": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "founder_cases",
       "asset_id": "case_07",
       "kind": "studio_code_asset",
@@ -1075,7 +1181,7 @@
       "verifier": "bank/scripts/founder_cases/check.py"
     },
     "studio:founder_cases:case_12": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "founder_cases",
       "asset_id": "case_12",
       "kind": "studio_code_asset",
@@ -1087,7 +1193,7 @@
       "verifier": "bank/scripts/founder_cases/check.py"
     },
     "studio:founder_cases:case_19": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "founder_cases",
       "asset_id": "case_19",
       "kind": "studio_code_asset",

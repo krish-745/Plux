@@ -4,7 +4,7 @@ import subprocess
 
 from bank.mocks.build import build_form
 from bank.mocks.supply import load_supply
-from kg.packs.build import RELEASE, ROOT
+from kg.packs.build import ROOT, release_info
 
 V37 = "a7034dca"
 GOALS = {"gate": "goal_gate_cs", "quant": "goal_quant"}
@@ -21,7 +21,7 @@ def metadata(form):
 
 
 def compare():
-    supply = load_supply(RELEASE)
+    supply = load_supply(release_info()[1])
     results = {}
     for name, goal in GOALS.items():
         results[name] = []

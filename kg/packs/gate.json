@@ -1,6 +1,6 @@
 {
-  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
-  "bank_version": 51,
+  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
+  "bank_version": 54,
   "cards": {
     "h_gate_cs": {
       "declared_proof": "code",
@@ -19,7 +19,6 @@
       },
       "link_refs": [
         "gate_official_papers",
-        "gate_overflow",
         "gate_syllabus"
       ],
       "prove": {
@@ -1588,6 +1587,15 @@
         ],
         "church_turing_thesis": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c09_church_turing_thesis_hard_01",
+              "g_quick_fd_c09_church_turing_thesis_hard_02",
+              "g_quick_fd_c09_church_turing_thesis_hard_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_rest_c01_church_turing_thesis_01",
@@ -2114,6 +2122,15 @@
           {
             "count": 3,
             "sample_items": [
+              "g_quick_fd_c09_csg_medium_01",
+              "g_quick_fd_c09_csg_medium_02",
+              "g_quick_fd_c09_csg_medium_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
+          {
+            "count": 3,
+            "sample_items": [
               "g_quick_v42_c09_csg_01",
               "g_quick_v42_c09_csg_02",
               "g_quick_v42_c09_csg_03"
@@ -2219,6 +2236,15 @@
           {
             "count": 3,
             "sample_items": [
+              "g_quick_fd_c09_db_architecture_medium_01",
+              "g_quick_fd_c09_db_architecture_medium_02",
+              "g_quick_fd_c09_db_architecture_medium_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
+          {
+            "count": 3,
+            "sample_items": [
               "g_quick_rest_c03_db_architecture_01",
               "g_quick_rest_c03_db_architecture_02",
               "g_quick_rest_c03_db_architecture_03"
@@ -2238,6 +2264,15 @@
           }
         ],
         "dbms_vs_files": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_fd_c09_dbms_vs_files_medium_01",
+              "g_quick_fd_c09_dbms_vs_files_medium_02",
+              "g_quick_fd_c09_dbms_vs_files_medium_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -2472,6 +2507,15 @@
           }
         ],
         "diffie_hellman": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0019",
+              "g_cs_gate_math_0020",
+              "g_cs_gate_math_0021"
+            ],
+            "source": "bank:cs_gate_math"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -2890,6 +2934,15 @@
         ],
         "entropy_information": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0031",
+              "g_cs_gate_math_0032",
+              "g_cs_gate_math_0033"
+            ],
+            "source": "bank:cs_gate_math"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_v42_c12_entropy_information_01",
@@ -3074,6 +3127,15 @@
           }
         ],
         "fermat_euler": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0007",
+              "g_cs_gate_math_0008",
+              "g_cs_gate_math_0009"
+            ],
+            "source": "bank:cs_gate_math"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -3662,6 +3724,15 @@
         ],
         "heap_sort": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0013",
+              "g_cs_gate_ds_0014",
+              "g_cs_gate_ds_0015"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c12_heap_sort_01",
@@ -3844,6 +3915,15 @@
         ],
         "inorder_traversal": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0031",
+              "g_cs_gate_ds_0032",
+              "g_cs_gate_ds_0033"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c12_inorder_traversal_01",
@@ -3863,6 +3943,15 @@
           }
         ],
         "insertion_sort": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0001",
+              "g_cs_gate_ds_0002",
+              "g_cs_gate_ds_0003"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -4232,6 +4321,15 @@
         ],
         "level_order_traversal": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0043",
+              "g_cs_gate_ds_0044",
+              "g_cs_gate_ds_0045"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c13_level_order_traversal_01",
@@ -4404,6 +4502,15 @@
           }
         ],
         "linear_search": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0019",
+              "g_cs_gate_ds_0020",
+              "g_cs_gate_ds_0021"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -5057,6 +5164,15 @@
         ],
         "modular_inverse_crt": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0001",
+              "g_cs_gate_math_0002",
+              "g_cs_gate_math_0003"
+            ],
+            "source": "bank:cs_gate_math"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band3_c12_modular_inverse_crt_medium_01",
@@ -5418,6 +5534,15 @@
         ],
         "open_addressing": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0055",
+              "g_cs_gate_ds_0056",
+              "g_cs_gate_ds_0057"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c17_open_addressing_01",
@@ -5690,6 +5815,15 @@
           }
         ],
         "partial_orders": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0037",
+              "g_cs_gate_math_0038",
+              "g_cs_gate_math_0039"
+            ],
+            "source": "bank:cs_gate_math"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -5991,6 +6125,15 @@
         ],
         "postorder_traversal": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0037",
+              "g_cs_gate_ds_0038",
+              "g_cs_gate_ds_0039"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c19_postorder_traversal_01",
@@ -6010,6 +6153,15 @@
           }
         ],
         "preorder_traversal": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0025",
+              "g_cs_gate_ds_0026",
+              "g_cs_gate_ds_0027"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -6031,6 +6183,15 @@
         ],
         "prim_mst": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0067",
+              "g_cs_gate_ds_0068",
+              "g_cs_gate_ds_0069"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c19_prim_mst_01",
@@ -6050,6 +6211,15 @@
           }
         ],
         "primality_testing": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0013",
+              "g_cs_gate_math_0014",
+              "g_cs_gate_math_0015"
+            ],
+            "source": "bank:cs_gate_math"
+          },
           {
             "count": 6,
             "sample_items": [
@@ -7049,6 +7219,15 @@
         ],
         "rsa_details": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_math_0025",
+              "g_cs_gate_math_0026",
+              "g_cs_gate_math_0027"
+            ],
+            "source": "bank:cs_gate_math"
+          },
+          {
             "count": 8,
             "sample_items": [
               "g_quick_v42_c35_rsa_details_01",
@@ -7204,6 +7383,15 @@
         ],
         "selection_sort": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0007",
+              "g_cs_gate_ds_0008",
+              "g_cs_gate_ds_0009"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_band_c23_selection_sort_01",
@@ -7254,6 +7442,15 @@
           }
         ],
         "separate_chaining": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0061",
+              "g_cs_gate_ds_0062",
+              "g_cs_gate_ds_0063"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -7713,6 +7910,15 @@
           }
         ],
         "stack_applications": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_cs_gate_ds_0049",
+              "g_cs_gate_ds_0050",
+              "g_cs_gate_ds_0051"
+            ],
+            "source": "bank:cs_gate_ds"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -8804,6 +9010,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0049",
+              "g_ai_units1_0050",
+              "g_ai_units1_0051"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_quick_algorithms_x_binary_search_on_answer_01",
               "g_quick_algorithms_x_binary_search_on_answer_02",
               "g_quick_algorithms_x_binary_search_on_answer_03"
@@ -9147,6 +9362,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0061",
+              "g_ai_units1_0062",
+              "g_ai_units1_0063"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_quick_algorithms_x_fast_and_slow_pointers_01",
               "g_quick_algorithms_x_fast_and_slow_pointers_02",
               "g_quick_algorithms_x_fast_and_slow_pointers_03"
@@ -9326,6 +9550,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0007",
+              "g_ai_units1_0008",
+              "g_ai_units1_0009"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_priority_software_x_kadane_s_algorithm_01",
               "g_priority_software_x_kadane_s_algorithm_02",
               "g_priority_software_x_kadane_s_algorithm_03"
@@ -9474,6 +9707,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0043",
+              "g_ai_units1_0044",
+              "g_ai_units1_0045"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_quick_algorithms_x_merge_k_sorted_01",
               "g_quick_algorithms_x_merge_k_sorted_02",
               "g_quick_algorithms_x_merge_k_sorted_03"
@@ -9507,6 +9749,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0031",
+              "g_ai_units1_0032",
+              "g_ai_units1_0033"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_quick_algorithms_x_monotonic_stack_01",
               "g_quick_algorithms_x_monotonic_stack_02",
               "g_quick_algorithms_x_monotonic_stack_03"
@@ -9526,6 +9777,15 @@
           }
         ],
         "x_next_greater_element": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_ai_units1_0025",
+              "g_ai_units1_0026",
+              "g_ai_units1_0027"
+            ],
+            "source": "bank:ai_units1"
+          },
           {
             "count": 6,
             "sample_items": [
@@ -9711,6 +9971,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0001",
+              "g_ai_units1_0002",
+              "g_ai_units1_0003"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_quick_algorithms_x_prefix_sum_01",
               "g_quick_algorithms_x_prefix_sum_02",
               "g_quick_algorithms_x_prefix_sum_03"
@@ -9833,6 +10102,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0055",
+              "g_ai_units1_0056",
+              "g_ai_units1_0057"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_priority_software_x_recursion_and_backtracking_subsets_01",
               "g_priority_software_x_recursion_and_backtracking_subsets_02",
               "g_priority_software_x_recursion_and_backtracking_subsets_03"
@@ -9938,6 +10216,15 @@
           }
         ],
         "x_sliding_window_max": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_ai_units1_0019",
+              "g_ai_units1_0020",
+              "g_ai_units1_0021"
+            ],
+            "source": "bank:ai_units1"
+          },
           {
             "count": 6,
             "sample_items": [
@@ -10118,6 +10405,15 @@
           {
             "count": 6,
             "sample_items": [
+              "g_ai_units1_0037",
+              "g_ai_units1_0038",
+              "g_ai_units1_0039"
+            ],
+            "source": "bank:ai_units1"
+          },
+          {
+            "count": 6,
+            "sample_items": [
               "g_quick_algorithms_x_top_k_01",
               "g_quick_algorithms_x_top_k_02",
               "g_quick_algorithms_x_top_k_03"
@@ -10192,6 +10488,15 @@
           }
         ],
         "x_two_pointers": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_ai_units1_0013",
+              "g_ai_units1_0014",
+              "g_ai_units1_0015"
+            ],
+            "source": "bank:ai_units1"
+          },
           {
             "count": 6,
             "sample_items": [
@@ -10285,15 +10590,6 @@
       "redistributed": false,
       "url": null
     },
-    "gate_overflow": {
-      "access_date": null,
-      "licence": "unclear (403)",
-      "locator": null,
-      "mode": "link_only",
-      "path": "docs/sources/deep-goals/source-map.yaml",
-      "redistributed": false,
-      "url": "https://gateoverflow.in/"
-    },
     "gate_syllabus": {
       "access_date": "2026-11-29",
       "licence": "no terms stated",
@@ -10372,1298 +10668,1330 @@
   "schema_version": 1,
   "sources": {
     "bank:ai_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "ai_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/ai_numeric.jsonl"
     },
     "bank:ai_numeric2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "ai_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/ai_numeric2.jsonl"
     },
+    "bank:ai_units1": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "ai_units1",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/ai_units1.jsonl"
+    },
     "bank:cs_automata": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "cs_automata",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/cs_automata.jsonl"
     },
     "bank:cs_core2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "cs_core2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/cs_core2.jsonl"
     },
+    "bank:cs_gate_ds": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "cs_gate_ds",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/cs_gate_ds.jsonl"
+    },
+    "bank:cs_gate_math": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "cs_gate_math",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/cs_gate_math.jsonl"
+    },
     "bank:cs_logic": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "cs_logic",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/cs_logic.jsonl"
     },
     "bank:cs_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "cs_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/cs_numeric.jsonl"
     },
     "bank:cs_systems": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "cs_systems",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/cs_systems.jsonl"
     },
     "bank:estimation": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "estimation",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/estimation.jsonl"
     },
     "bank:gate_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric.jsonl"
     },
     "bank:gate_numeric2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric2.jsonl"
     },
     "bank:gate_numeric3": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric3",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric3.jsonl"
     },
     "bank:gate_numeric4": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric4",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric4.jsonl"
     },
     "bank:gate_numeric5": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric5",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric5.jsonl"
     },
     "bank:gate_numeric6": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric6",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric6.jsonl"
     },
     "bank:gate_verbal": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_verbal",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_verbal.jsonl"
     },
     "bank:gre_algebra": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gre_algebra",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gre_algebra.jsonl"
     },
     "bank:gre_geometry": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gre_geometry",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gre_geometry.jsonl"
     },
     "bank:mental_maths": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "mental_maths",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/mental_maths.jsonl"
     },
     "bank:mental_maths_sprint": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "mental_maths_sprint",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/mental_maths_sprint.jsonl"
     },
     "bank:priority_remaining": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "priority_remaining",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/priority_remaining.jsonl"
     },
     "bank:priority_software": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "priority_software",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/priority_software.jsonl"
     },
     "bank:probability": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "probability",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/probability.jsonl"
     },
     "bank:proof_problems": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "proof_problems",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/proof_problems.jsonl"
     },
     "bank:quant_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_numeric.jsonl"
     },
     "bank:quant_numeric2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_numeric2.jsonl"
     },
     "bank:quant_numeric3": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_numeric3",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_numeric3.jsonl"
     },
     "bank:quant_units1": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_units1",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_units1.jsonl"
     },
     "bank:quant_units2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_units2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_units2.jsonl"
     },
     "bank:quant_units3": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_units3",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_units3.jsonl"
     },
     "bank:quick_algorithms": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_algorithms",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_algorithms.jsonl"
     },
     "bank:quick_aptitude": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_aptitude",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_aptitude.jsonl"
     },
     "bank:quick_band2_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band2_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band2_c03.jsonl"
     },
     "bank:quick_band2_c04": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band2_c04",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band2_c04.jsonl"
     },
     "bank:quick_band2_c05": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band2_c05",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band2_c05.jsonl"
     },
     "bank:quick_band2_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band2_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band2_c06.jsonl"
     },
     "bank:quick_band2_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band2_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band2_c07.jsonl"
     },
     "bank:quick_band3_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c01.jsonl"
     },
     "bank:quick_band3_c02": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c02",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c02.jsonl"
     },
     "bank:quick_band3_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c03.jsonl"
     },
     "bank:quick_band3_c04": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c04",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c04.jsonl"
     },
     "bank:quick_band3_c05": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c05",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c05.jsonl"
     },
     "bank:quick_band3_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c06.jsonl"
     },
     "bank:quick_band3_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c07.jsonl"
     },
     "bank:quick_band3_c08": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c08",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c08.jsonl"
     },
     "bank:quick_band3_c09": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c09",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c09.jsonl"
     },
     "bank:quick_band3_c10": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c10",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c10.jsonl"
     },
     "bank:quick_band3_c11": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c11",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c11.jsonl"
     },
     "bank:quick_band3_c12": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c12",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c12.jsonl"
     },
     "bank:quick_band3_c13": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c13",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c13.jsonl"
     },
     "bank:quick_band3_c14": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c14",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c14.jsonl"
     },
     "bank:quick_band3_c15": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c15",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c15.jsonl"
     },
     "bank:quick_band3_c16": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c16",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c16.jsonl"
     },
     "bank:quick_band3_c17": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c17",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c17.jsonl"
     },
     "bank:quick_band3_c18": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c18",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c18.jsonl"
     },
     "bank:quick_band_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c01.jsonl"
     },
     "bank:quick_band_c02": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c02",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c02.jsonl"
     },
     "bank:quick_band_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c03.jsonl"
     },
     "bank:quick_band_c04": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c04",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c04.jsonl"
     },
     "bank:quick_band_c05": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c05",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c05.jsonl"
     },
     "bank:quick_band_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c06.jsonl"
     },
     "bank:quick_band_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c07.jsonl"
     },
     "bank:quick_band_c08": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c08",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c08.jsonl"
     },
     "bank:quick_band_c09": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c09",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c09.jsonl"
     },
     "bank:quick_band_c10": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c10",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c10.jsonl"
     },
     "bank:quick_band_c11": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c11",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c11.jsonl"
     },
     "bank:quick_band_c12": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c12",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c12.jsonl"
     },
     "bank:quick_band_c13": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c13",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c13.jsonl"
     },
     "bank:quick_band_c14": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c14",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c14.jsonl"
     },
     "bank:quick_band_c15": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c15",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c15.jsonl"
     },
     "bank:quick_band_c16": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c16",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c16.jsonl"
     },
     "bank:quick_band_c17": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c17",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c17.jsonl"
     },
     "bank:quick_band_c18": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c18",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c18.jsonl"
     },
     "bank:quick_band_c19": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c19",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c19.jsonl"
     },
     "bank:quick_band_c20": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c20",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c20.jsonl"
     },
     "bank:quick_band_c21": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c21",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c21.jsonl"
     },
     "bank:quick_band_c22": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c22",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c22.jsonl"
     },
     "bank:quick_band_c23": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c23",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c23.jsonl"
     },
     "bank:quick_band_c24": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c24",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c24.jsonl"
     },
     "bank:quick_band_c25": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c25",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c25.jsonl"
     },
     "bank:quick_band_c26": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c26",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c26.jsonl"
     },
     "bank:quick_band_c27": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c27",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c27.jsonl"
     },
     "bank:quick_band_c28": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c28",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c28.jsonl"
     },
     "bank:quick_band_c29": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c29",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c29.jsonl"
     },
     "bank:quick_band_c30": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c30",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c30.jsonl"
     },
+    "bank:quick_fd_c09": {
+      "access_date": "2026-12-04",
+      "bank_version": 54,
+      "family": "quick_fd_c09",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_fd_c09.jsonl"
+    },
     "bank:quick_graph_terminology": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_graph_terminology",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_graph_terminology.jsonl"
     },
     "bank:quick_held_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_held_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_held_c01.jsonl"
     },
     "bank:quick_held_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_held_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_held_c03.jsonl"
     },
     "bank:quick_ml": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_ml",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_ml.jsonl"
     },
     "bank:quick_noncs_c02": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_noncs_c02",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_noncs_c02.jsonl"
     },
     "bank:quick_probdist_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_probdist_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_probdist_c01.jsonl"
     },
     "bank:quick_rest_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c01.jsonl"
     },
     "bank:quick_rest_c02": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c02",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c02.jsonl"
     },
     "bank:quick_rest_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c03.jsonl"
     },
     "bank:quick_rest_c04": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c04",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c04.jsonl"
     },
     "bank:quick_systems": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_systems",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_systems.jsonl"
     },
     "bank:quick_v41_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c06.jsonl"
     },
     "bank:quick_v41_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c07.jsonl"
     },
     "bank:quick_v41_c08": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c08",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c08.jsonl"
     },
     "bank:quick_v41_c12": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c12",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c12.jsonl"
     },
     "bank:quick_v41_c15": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c15",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c15.jsonl"
     },
     "bank:quick_v41_c16": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c16",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c16.jsonl"
     },
     "bank:quick_v41_c17": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c17",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c17.jsonl"
     },
     "bank:quick_v41_c19": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c19",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c19.jsonl"
     },
     "bank:quick_v41_c23": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c23",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c23.jsonl"
     },
     "bank:quick_v41_c25": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c25",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c25.jsonl"
     },
     "bank:quick_v41_c26": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c26",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c26.jsonl"
     },
     "bank:quick_v41_c29": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c29",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c29.jsonl"
     },
     "bank:quick_v41_c30": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c30",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c30.jsonl"
     },
     "bank:quick_v41_c32": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v41_c32",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v41_c32.jsonl"
     },
     "bank:quick_v42_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c01.jsonl"
     },
     "bank:quick_v42_c02": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c02",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c02.jsonl"
     },
     "bank:quick_v42_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c03.jsonl"
     },
     "bank:quick_v42_c04": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c04",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c04.jsonl"
     },
     "bank:quick_v42_c05": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c05",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c05.jsonl"
     },
     "bank:quick_v42_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c06.jsonl"
     },
     "bank:quick_v42_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c07.jsonl"
     },
     "bank:quick_v42_c08": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c08",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c08.jsonl"
     },
     "bank:quick_v42_c09": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c09",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c09.jsonl"
     },
     "bank:quick_v42_c10": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c10",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c10.jsonl"
     },
     "bank:quick_v42_c11": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c11",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c11.jsonl"
     },
     "bank:quick_v42_c12": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c12",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c12.jsonl"
     },
     "bank:quick_v42_c13": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c13",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c13.jsonl"
     },
     "bank:quick_v42_c14": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c14",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c14.jsonl"
     },
     "bank:quick_v42_c15": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c15",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c15.jsonl"
     },
     "bank:quick_v42_c16": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c16",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c16.jsonl"
     },
     "bank:quick_v42_c17": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c17",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c17.jsonl"
     },
     "bank:quick_v42_c18": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c18",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c18.jsonl"
     },
     "bank:quick_v42_c19": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c19",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c19.jsonl"
     },
     "bank:quick_v42_c20": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c20",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c20.jsonl"
     },
     "bank:quick_v42_c21": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c21",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c21.jsonl"
     },
     "bank:quick_v42_c22": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c22",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c22.jsonl"
     },
     "bank:quick_v42_c23": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c23",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c23.jsonl"
     },
     "bank:quick_v42_c24": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c24",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c24.jsonl"
     },
     "bank:quick_v42_c25": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c25",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c25.jsonl"
     },
     "bank:quick_v42_c26": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c26",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c26.jsonl"
     },
     "bank:quick_v42_c27": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c27",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c27.jsonl"
     },
     "bank:quick_v42_c28": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c28",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c28.jsonl"
     },
     "bank:quick_v42_c29": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c29",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c29.jsonl"
     },
     "bank:quick_v42_c30": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c30",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c30.jsonl"
     },
     "bank:quick_v42_c31": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c31",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c31.jsonl"
     },
     "bank:quick_v42_c32": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c32",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c32.jsonl"
     },
     "bank:quick_v42_c33": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c33",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c33.jsonl"
     },
     "bank:quick_v42_c34": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c34",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c34.jsonl"
     },
     "bank:quick_v42_c35": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c35",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c35.jsonl"
     },
     "bank:quick_v42_c36": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c36",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c36.jsonl"
     },
     "bank:quick_v42_c37": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c37",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c37.jsonl"
     },
     "bank:quick_v42_c38": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c38",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c38.jsonl"
     },
     "bank:quick_v42_c39": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c39",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c39.jsonl"
     },
     "bank:quick_v42_c40": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c40",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c40.jsonl"
     },
     "bank:quick_v42_c41": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c41",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c41.jsonl"
     },
     "bank:quick_v42_c42": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c42",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c42.jsonl"
     },
     "bank:quick_v42_c43": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c43",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c43.jsonl"
     },
     "bank:quick_v42_c44": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c44",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c44.jsonl"
     },
     "bank:sequences": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "sequences",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/sequences.jsonl"
     },
     "bank:statistics": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "statistics",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/statistics.jsonl"
     },
     "bank:swe_ai_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "swe_ai_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/swe_ai_numeric.jsonl"
     },
     "bank:swe_ai_numeric2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "swe_ai_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/swe_ai_numeric2.jsonl"
     },
     "bank:swe_numeric3": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "swe_numeric3",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/swe_numeric3.jsonl"
     },
     "mock:goal_gate_cs": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "mock_blueprint",
       "licence": "project-original",
       "path": "bank/mocks/blueprints/goal_gate_cs.json"
     },
     "note_gate_aptitude_analytical_and_spatial": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/gate_aptitude/analytical_and_spatial.md",
       "title": "Analytical and Spatial Reasoning"
     },
     "note_gate_aptitude_numerical_and_data": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/gate_aptitude/numerical_and_data.md",
       "title": "Numerical Aptitude and Data Interpretation"
     },
     "note_gate_aptitude_reading_and_reasoning": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/gate_aptitude/reading_and_reasoning.md",
       "title": "Reading Comprehension and Verbal Reasoning"
     },
     "note_gate_aptitude_verbal_mechanics": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/gate_aptitude/verbal_mechanics.md",

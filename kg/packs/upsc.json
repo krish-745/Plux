@@ -1,6 +1,6 @@
 {
-  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
-  "bank_version": 51,
+  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
+  "bank_version": 54,
   "cards": {
     "u_csat": {
       "declared_proof": "code",
@@ -319,64 +319,64 @@
   "schema_version": 1,
   "sources": {
     "bank:gate_numeric6": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_numeric6",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric6.jsonl"
     },
     "bank:gate_verbal": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gate_verbal",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_verbal.jsonl"
     },
     "bank:gre_algebra": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gre_algebra",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gre_algebra.jsonl"
     },
     "bank:mental_maths": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "mental_maths",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/mental_maths.jsonl"
     },
     "bank:mental_maths_sprint": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "mental_maths_sprint",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/mental_maths_sprint.jsonl"
     },
     "bank:quick_band3_c17": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c17",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c17.jsonl"
     },
     "bank:quick_band_c27": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band_c27",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c27.jsonl"
     },
     "bank:quick_v42_c44": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c44",
       "kind": "bank_family",
       "licence": "project-original",
@@ -460,7 +460,7 @@
       "title": "Separating facts from inference"
     },
     "studio:gs_prelims:gs_budget": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_budget",
       "kind": "studio_code_asset",
@@ -472,7 +472,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_cap": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_cap",
       "kind": "studio_code_asset",
@@ -484,7 +484,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_carbon": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_carbon",
       "kind": "studio_code_asset",
@@ -496,7 +496,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_externality": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_externality",
       "kind": "studio_code_asset",
@@ -508,7 +508,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_grant": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_grant",
       "kind": "studio_code_asset",
@@ -520,7 +520,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_powers": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_powers",
       "kind": "studio_code_asset",
@@ -532,7 +532,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_public_good": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_public_good",
       "kind": "studio_code_asset",
@@ -544,7 +544,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:gs_prelims:gs_tax": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "gs_prelims",
       "asset_id": "gs_tax",
       "kind": "studio_code_asset",
@@ -556,7 +556,7 @@
       "verifier": "bank/scripts/gs_prelims/check.py"
     },
     "studio:mains_writing:mains_grant_recusal": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "mains_writing",
       "asset_id": "mains_grant_recusal",
       "kind": "studio_practice_asset",
@@ -569,7 +569,7 @@
       "verifier": "bank/scripts/mains_writing/check.py"
     },
     "studio:mains_writing:mains_water_alert": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "mains_writing",
       "asset_id": "mains_water_alert",
       "kind": "studio_practice_asset",
