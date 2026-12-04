@@ -694,6 +694,14 @@ def board_tap(sid: str, body: BoardTap) -> dict:
     return w.submit_board_tap(sid, body.skill, body.item, body.correct)
 
 
+@app.get("/api/students/{sid}/gaps")
+def gaps(sid: str) -> dict:
+    """X5: skills the student does well on in practice but not in recent exams. Read-only, computed from events."""
+    from prototype.api import practice_gap
+
+    return {"gaps": practice_gap.gaps_for(world(), _sid(sid))}
+
+
 @app.get("/api/students/{sid}/mock")
 def mock_test(sid: str) -> dict:
     """PS 2.4: a timed mock test across this week's topics (mock.py)."""

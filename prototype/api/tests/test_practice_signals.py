@@ -52,3 +52,53 @@ def test_wrong_tap_changes_nothing(client):
 def test_tap_on_unknown_skill_is_404(client):
     r = client.post(f"/api/students/{SID}/board-tap", json={"skill": "no-such", "item": "i", "correct": True})
     assert r.status_code == 404
+
+
+# ---- Part B: the practice-vs-exam gap ----
+
+from experiments.prototype_1_3.schemas import EvidenceEvent  # noqa: E402
+from prototype.api import practice_gap  # noqa: E402
+
+
+def _ev(kind, right, skill="t1", n=[0]):
+    n[0] += 1
+    return EvidenceEvent(event_id=n[0], student_id=SID, node_id=skill, item_id=f"q{n[0]}", signal_type=kind,
+                         raw_score=100.0 if right else 0.0)
+
+
+def _run(practice_right, practice_total, exam_right, exam_total):
+    evs = [_ev("diagnostic_quiz", i < practice_right) for i in range(practice_total)]
+    evs += [_ev("final_exam", i < exam_right) for i in range(exam_total)]
+    return practice_gap.practice_exam_gap(evs)
+
+
+def test_gap_found_at_the_thresholds():
+    # practice 4/5 = 0.80, exam 2/5 = 0.40: both exactly at the line
+    g = _run(4, 5, 2, 5)
+    assert g == [{"skill": "t1", "practice_acc": 0.8, "practice_n": 5, "exam_acc": 0.4, "exam_n": 5}]
+
+
+def test_no_gap_below_the_thresholds():
+    assert _run(3, 5, 0, 5) == []   # practice 0.60 is under 0.80
+    assert _run(4, 4, 0, 5) == []   # only 4 practice answers
+    assert _run(4, 5, 3, 5) == []   # exam 0.60 is over 0.40
+    assert practice_gap.practice_exam_gap([]) == []
+
+
+def test_gap_disappears_when_exam_accuracy_recovers():
+    evs = [_ev("active_exercise", True) for _ in range(6)] + [_ev("final_exam", False) for _ in range(5)]
+    assert len(practice_gap.practice_exam_gap(evs)) == 1
+    evs += [_ev("final_exam", True) for _ in range(5)]  # only the latest 5 exam answers count
+    assert practice_gap.practice_exam_gap(evs) == []
+
+
+def test_board_taps_do_not_count_as_practice():
+    evs = [_ev("board_practice", True) for _ in range(9)] + [_ev("final_exam", False) for _ in range(3)]
+    assert practice_gap.practice_exam_gap(evs) == []
+
+
+def test_gaps_route_and_plan_data(client):
+    r = client.get(f"/api/students/{SID}/gaps")
+    assert r.status_code == 200 and isinstance(r.json()["gaps"], list)
+    from prototype.api import context
+    assert "gaps" in context.plan_of(world(), SID)
