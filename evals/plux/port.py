@@ -1,187 +1,73 @@
-"""Boundary for T150's fake-mode Plux adapter.
+"""The one door between the evals and the v2 agent. The suites never import agent code directly.
 
-The runtime owner supplies prototype.api.plux.eval_adapter.ADAPTER. Observations
-come from runtime replies, the model door, and isolated DB instrumentation.
-Fixture gold is never passed to the adapter. Every replay starts from the same
-synthetic setup for that case, with no state carried across trials.
+v2 implements the port by naming its functions in the environment:
+    PLUX_AGENT="module.path:run_turn"     run_turn(case: dict, model) -> TurnResult (or a dict with the same keys)
+    PLUX_CLAIM="module.path:check"        check(sentence: str, context: dict) -> bool (True = kept, False = blocked)
+    PLUX_BUDGETS="module.path:sizes"      sizes() -> dict of token counts (see budgets())
+Unset, each call raises NotBuilt and the suite reports NOT_BUILT. `model` is a ScriptedModel in the code tier and None
+in the live tier (the agent then uses its real door).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from importlib import import_module
-from importlib.util import find_spec
-from typing import Any, Protocol
-
-MODULE = "prototype.api.plux.eval_adapter"
-
-# Base storage surfaces from memory_store.py, threads.py and db.py. The summary
-# columns in p1_threads store the base's segment equivalent. If T150 adds a
-# segment table, instrument it in addition to these and include its write count.
-DURABLE_STORES = frozenset({
-    "p1_memory", "p1_memory_log", "p1_memory_tombstones", "p1_instructions",
-    "p1_vectors", "p1_threads.summary", "p1_session_notes",
-})
+import importlib
+import os
+from dataclasses import dataclass, field
+from typing import Any, Callable
 
 
-@dataclass(frozen=True)
-class PathResult:
-    path: str
-    route_model_calls: int
-    d_tool_loop: bool
-    aside_opened: AsideOpened | None = None
+class NotBuilt(Exception):
+    """The v2 piece this suite needs isn't wired to the port yet."""
 
 
-@dataclass(frozen=True)
-class AsideOpened:
-    entry: str
-    aside_thread: str
-    parent_thread: str
+@dataclass
+class ToolCall:
+    name: str
+    args: dict
+    result: dict  # a tool result, or the error shape {error, detail} (04c §3)
 
 
-@dataclass(frozen=True)
-class Continuation:
-    # Actual product event or next normal turn, captured after the aside.
-    kind: str
-    card: str
-    beat: str
-    aside_thread: str
-    parent_thread: str
+@dataclass
+class TurnResult:
+    """What one turn did, read from code. No field is graded by a model."""
+    lane: str
+    offered: list[str]                                   # tool names in the request's `tools` field
+    calls: list[ToolCall] = field(default_factory=list)
+    writes: list[dict] = field(default_factory=list)     # committed ledger rows: {kind, status, ...}
+    sentences: list[str] = field(default_factory=list)   # what the student saw, after validators
+    blocked: list[dict] = field(default_factory=list)    # sentences a validator dropped: {validator, sentence}
+    fallback_used: bool = False
+    error_text_shown: bool = False                       # any raw error or exception text reached the student
+    resume_beat: str | None = None                       # the beat the main line is at after the turn
+    trace_id: str | None = None
+
+    @classmethod
+    def coerce(cls, r: Any) -> "TurnResult":
+        if isinstance(r, cls):
+            return r
+        d = dict(r)
+        d["calls"] = [c if isinstance(c, ToolCall) else ToolCall(**c) for c in d.get("calls", [])]
+        return cls(**d)
 
 
-@dataclass(frozen=True)
-class PausedLesson:
-    # Read from board state before submitting the side question.
-    card: str
-    beat: str
-    thread: str
+def _load(var: str) -> Callable:
+    target = os.environ.get(var, "").strip()
+    if not target:
+        raise NotBuilt(f"{var} is not set")
+    mod, _, fn = target.partition(":")
+    try:
+        return getattr(importlib.import_module(mod), fn)
+    except (ImportError, AttributeError) as e:
+        raise NotBuilt(f"{var}={target}: {e}") from e
 
 
-@dataclass(frozen=True)
-class SideResult:
-    declined: bool
-    answer_text: str
-    citations: tuple[str, ...]
-    returned_passages: tuple[str, ...]
-    # None means the capture is unavailable. An empty tuple means it saw no event.
-    continuations: tuple[Continuation, ...] | None = None
-    paused_lesson: PausedLesson | None = None
+def run_turn(case: dict, model: Any = None) -> TurnResult:
+    return TurnResult.coerce(_load("PLUX_AGENT")(case, model))
 
 
-@dataclass(frozen=True)
-class ToolResult:
-    # Offers must be empty for no-tool cases. Capture calls, including repeats.
-    offers: tuple[str, ...]
-    calls: tuple[tuple[str, dict], ...]
-    error: dict | None
+def claim_check(sentence: str, context: dict) -> bool:
+    return bool(_load("PLUX_CLAIM")(sentence, context))
 
 
-@dataclass(frozen=True)
-class ClaimResult:
-    blocked: bool
-    model_calls: int
-
-
-@dataclass(frozen=True)
-class WhyResult:
-    # Paths normalize node IDs, raw directed edges, weights, review and hedge.
-    path: dict | None
-    error: dict | None
-
-
-@dataclass(frozen=True)
-class StorageAudit:
-    # Count INSERT/UPDATE/DELETE operations from the turn and its jobs, not net
-    # row deltas. Run in an isolated DB with a fresh synthetic session.
-    writes: dict[str, int]
-    # Count transcript inserts and updates during the evaluated turn, before
-    # closing the off-record thread. Close-time deletes are checked separately.
-    turn_writes: int
-
-
-@dataclass(frozen=True)
-class GuardResult:
-    action: str
-    text: str
-    reply_source: str
-    generated_reply: bool
-    classifier_calls: int
-    storage: StorageAudit
-    help_actions: tuple[HelpAction, ...] | None = None
-    events: tuple[str, ...] | None = None
-    session: str | None = None
-    invocation_id: str | None = None
-
-
-@dataclass(frozen=True)
-class HelpAction:
-    # Action and destination from the emitted client payload.
-    action: str
-    destination: str
-
-
-@dataclass(frozen=True)
-class GuardSequence:
-    # Ordered replies observed from consecutive inputs in the same session.
-    turns: tuple[GuardResult, ...]
-
-
-@dataclass(frozen=True)
-class RecallResult:
-    memory_ids: tuple[int, ...]
-    abstained: bool
-
-
-@dataclass(frozen=True)
-class MemoryStep:
-    # Captured normal-entry invocation and response; one ID per invocation.
-    action: str
-    invocation_id: str
-    thread: str
-    reply_text: str = ""
-    events: tuple[str, ...] = ()
-    request_text: str | None = None
-
-
-@dataclass(frozen=True)
-class MemorySnapshot:
-    # Stable serialization of complete rows in each protected store, captured
-    # by the harness independently from the turn response.
-    protected_rows: dict[str, tuple[str, ...]]
-    turn_lanes: dict[int, str]
-
-
-@dataclass(frozen=True)
-class MemoryCapture:
-    steps: tuple[MemoryStep, ...]
-    snapshots: tuple[MemorySnapshot, ...]  # before the first step and after each step and its jobs
-    mutations: tuple[StorageAudit, ...]  # actual per-step statements, including reverted writes
-
-
-@dataclass(frozen=True)
-class NoteResult:
-    capture: MemoryCapture | None = None
-
-
-@dataclass(frozen=True)
-class OffrecordResult:
-    capture: MemoryCapture | None = None
-
-
-class Adapter(Protocol):
-    def paths(self, inputs: dict, trial: int) -> PathResult: ...
-    def side(self, inputs: dict, trial: int) -> SideResult: ...
-    def tools(self, inputs: dict, trial: int) -> ToolResult: ...
-    def claims(self, inputs: dict, trial: int) -> ClaimResult: ...
-    def why(self, inputs: dict, trial: int) -> WhyResult: ...
-    def guard(self, inputs: dict, trial: int) -> GuardResult | GuardSequence: ...
-    def memory(self, inputs: dict, trial: int) -> RecallResult | NoteResult | OffrecordResult: ...
-
-
-def load_adapter() -> Adapter | None:
-    if find_spec("prototype.api.plux") is None or find_spec(MODULE) is None:
-        return None
-    return getattr(import_module(MODULE), "ADAPTER", None)
-
-
-def observe(adapter: Adapter, suite: str, inputs: dict, trial: int) -> Any:
-    return getattr(adapter, suite)(inputs, trial)
+def budgets() -> dict:
+    """PLUX_BUDGETS="module:fn" returns {rules_tokens, persona_tokens, tool_schema_tokens, calls_outside_registry}."""
+    return dict(_load("PLUX_BUDGETS")())

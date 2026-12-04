@@ -2469,6 +2469,1141 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_03af419202dc",
+   "title": "gating",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/gating.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_03af419202dc",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a573e4e06c7",
+   "title": "target",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/target.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0a573e4e06c7",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_142f0dc07e59",
+   "title": "build a react app from scratch",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/build-a-react-app-from-scratch.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_142f0dc07e59",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_code_splitting",
+     "w": 0.2
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16f7c5948628",
+   "title": "logger",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/logger.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_16f7c5948628",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1dd4e2ed296a",
+   "title": "config",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/eslint-plugin-react-hooks/lints/config.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1dd4e2ed296a",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f8f23b62b78",
+   "title": "globals",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/eslint-plugin-react-hooks/lints/globals.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f8f23b62b78",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22b6d2af3587",
+   "title": "use server",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/rsc/use-server.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_22b6d2af3587",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24fd3c1ab6c1",
+   "title": "unsupported syntax",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/eslint-plugin-react-hooks/lints/unsupported-syntax.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_24fd3c1ab6c1",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26e267b26147",
+   "title": "components and hooks must be pure",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/rules/components-and-hooks-must-be-pure.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_26e267b26147",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.55
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3116d8be48b2",
+   "title": "isValidElement",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/isValidElement.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3116d8be48b2",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_323269739d17",
+   "title": "compiling libraries",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/compiling-libraries.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_323269739d17",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_367ea457f14b",
+   "title": "cloneElement",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/cloneElement.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_367ea457f14b",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36e8e72d69e4",
+   "title": "Fragment",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/Fragment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_36e8e72d69e4",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37c967da58a7",
+   "title": "setup",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/setup.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_37c967da58a7",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f26b74e2906",
+   "title": "createElement",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/createElement.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3f26b74e2906",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45193ac21517",
+   "title": "add react to an existing project",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/add-react-to-an-existing-project.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_45193ac21517",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b7535de2c0c",
+   "title": "configuration",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/configuration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4b7535de2c0c",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f1fbd385f1b",
+   "title": "memo",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/memo.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5f1fbd385f1b",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_677192cfd75c",
+   "title": "useTransition",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/useTransition.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_677192cfd75c",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d46d797aa47",
+   "title": "server functions",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/rsc/server-functions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6d46d797aa47",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7564e18194ed",
+   "title": "use memo",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/directives/use-memo.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7564e18194ed",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.55
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78620860a039",
+   "title": "incremental adoption",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/react-compiler/incremental-adoption.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_78620860a039",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_code_splitting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d0092e80020",
+   "title": "startTransition",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/startTransition.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7d0092e80020",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7db995bc1d08",
+   "title": "passing props to a component",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/passing-props-to-a-component.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7db995bc1d08",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_824008d66947",
+   "title": "importing and exporting components",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/importing-and-exporting-components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_824008d66947",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_code_splitting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84138ba7d48c",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/react-compiler/introduction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_84138ba7d48c",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94c5daa55c67",
+   "title": "components",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_94c5daa55c67",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.2
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98761424e129",
+   "title": "use client",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/rsc/use-client.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_98761424e129",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c53704414fa",
+   "title": "editor setup",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/editor-setup.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c53704414fa",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e61f658282e",
+   "title": "StrictMode",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/StrictMode.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9e61f658282e",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f5218f12298",
+   "title": "legacy",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/legacy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9f5218f12298",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a270b203108e",
+   "title": "conditional rendering",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/conditional-rendering.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a270b203108e",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.6
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a740c031d806",
+   "title": "compilationMode",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/compilationMode.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a740c031d806",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8158db036fa",
+   "title": "server components",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/rsc/server-components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a8158db036fa",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ssr_ssg",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aaba02bd9413",
+   "title": "understanding your ui as a tree",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/understanding-your-ui-as-a-tree.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_aaba02bd9413",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b284cb43d7d8",
+   "title": "panicThreshold",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/panicThreshold.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b284cb43d7d8",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf0ae93a1cbf",
+   "title": "use no memo",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/directives/use-no-memo.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bf0ae93a1cbf",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1cf4e597e7e",
+   "title": "addTransitionType",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/addTransitionType.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c1cf4e597e7e",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2c98774b5ee",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/react-compiler/debugging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c2c98774b5ee",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9fc8029ce91",
+   "title": "purity",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/eslint-plugin-react-hooks/lints/purity.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c9fc8029ce91",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdd8df4c1625",
+   "title": "cacheSignal",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/cacheSignal.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cdd8df4c1625",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0bb8930b4ce",
+   "title": "gating",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/eslint-plugin-react-hooks/lints/gating.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d0bb8930b4ce",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d58a07ed5e77",
+   "title": "ViewTransition",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/ViewTransition.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d58a07ed5e77",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2414b762513",
+   "title": "javascript in jsx with curly braces",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/javascript-in-jsx-with-curly-braces.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e2414b762513",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2e9e4ab0b27",
+   "title": "directives",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react-compiler/directives.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e2e9e4ab0b27",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.35
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e54c63a6c335",
+   "title": "useOptimistic",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/useOptimistic.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e54c63a6c335",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e60fe2bac558",
+   "title": "describing the ui",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/describing-the-ui.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e60fe2bac558",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efd1740b90e1",
+   "title": "rendering lists",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/learn/rendering-lists.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_efd1740b90e1",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.5
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f44feb82300b",
+   "title": "Children",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/reactjs/react.dev/blob/46a54e0592729712b7640308b53268e84fdc7c9f/src/content/reference/react/Children.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f44feb82300b",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "n_csx19_098b7a_b948c7c3",
+  "course_id": "CSX19",
+  "from_source": "src_098b7aa3e600",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "deadlock_detection_recovery",
+    "w": 0.5
+   },
+   {
+    "skill": "deadlock_prevention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_15dea1_4b34a169",
+  "course_id": "CSX19",
+  "from_source": "src_15dea16c32c8",
+  "title": "Linux system and process inspection exercises",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "process_concept",
+    "w": 0.2
+   },
+   {
+    "skill": "file_operations_access",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_1ca8ac_c3545710",
+  "course_id": "CSX19",
+  "from_source": "src_1ca8ac6c98e3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ipc",
+    "w": 0.5
+   },
+   {
+    "skill": "file_allocation_methods",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_1dac5f_830f51ae",
+  "course_id": "CSX19",
+  "from_source": "src_1dac5f84e85a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "critical_section_problem",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_394130_7e6695dd",
+  "course_id": "CSX19",
+  "from_source": "src_3941307f48ba",
+  "title": "Bidirectional pipes and POSIX shared memory",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ipc",
+    "w": 0.6
+   },
+   {
+    "skill": "process_creation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_5026ea_89901d59",
+  "course_id": "CSX19",
+  "from_source": "src_5026ea04813e",
+  "title": "Pipes, shared memory, and pthread synchronization",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ipc",
+    "w": 0.5
+   },
+   {
+    "skill": "process_creation",
+    "w": 0.25
+   },
+   {
+    "skill": "thread_synchronization",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_6046e3_169b6b77",
+  "course_id": "CSX19",
+  "from_source": "src_6046e37a6039",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "paging",
+    "w": 0.5
+   },
+   {
+    "skill": "disk_scheduling",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_65d7be_7fffb74b",
+  "course_id": "CSX19",
+  "from_source": "src_65d7be0d6fcb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "context_switching",
+    "w": 0.5
+   },
+   {
+    "skill": "process_creation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_8d44a0_d9b226a3",
+  "course_id": "CSX19",
+  "from_source": "src_8d44a0b226bd",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contiguous_allocation",
+    "w": 0.5
+   },
+   {
+    "skill": "paging",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_926549_11bd778f",
+  "course_id": "CSX19",
+  "from_source": "src_9265498023f9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ipc",
+    "w": 0.5
+   },
+   {
+    "skill": "process_concept",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_aba5d4_55d84062",
+  "course_id": "CSX19",
+  "from_source": "src_aba5d4288455",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "process_creation",
+    "w": 0.5
+   },
+   {
+    "skill": "paging",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_b9ca9c_c6643360",
+  "course_id": "CSX19",
+  "from_source": "src_b9ca9c2e90bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "free_space_management",
+    "w": 0.5
+   },
+   {
+    "skill": "disk_scheduling",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_ce8503_4b625abb",
+  "course_id": "CSX19",
+  "from_source": "src_ce85033e4402",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "classic_sync_problems",
+    "w": 0.5
+   },
+   {
+    "skill": "file_operations_access",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_d1e4d4_db5176f5",
+  "course_id": "CSX19",
+  "from_source": "src_d1e4d46434d0",
+  "title": "Process creation, states, and signal scheduling",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "process_creation",
+    "w": 0.4
+   },
+   {
+    "skill": "process_concept",
+    "w": 0.4
+   },
+   {
+    "skill": "priority_round_robin",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx19_f0db83_1d6c91e6",
+  "course_id": "CSX19",
+  "from_source": "src_f0db83342a97",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "context_switching",
+    "w": 0.5
+   },
+   {
+    "skill": "multilevel_queue_scheduling",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

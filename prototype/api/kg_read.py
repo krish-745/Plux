@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
+from kg.teaching_links import links_for_item
 from prototype.api import db, qgen_bank, sources
 from prototype.api.grading import Key, answer_text, parse_key
 
@@ -27,9 +28,9 @@ def preload() -> int:
     global _ROWS
     with db.cursor() as cur:
         cur.execute(
-            """SELECT q.id, q.format, q.question_text, q.difficulty, q.source, s.question_text AS stem_text,
+            """SELECT q.id, q.format, q.question_text, q.difficulty, q.source, n.graph, s.question_text AS stem_text,
                       a.options, a.answer, a.solution, h.nudge, h.step
-               FROM kg_questions q
+               FROM kg_questions q JOIN kg_nodes n ON n.id = q.id
                LEFT JOIN kg_hints h ON h.question_id = q.id
                LEFT JOIN kg_questions s ON s.id = q.stem_id
                LEFT JOIN kg_answers a ON a.question_id = q.id
@@ -81,6 +82,16 @@ def item_public(item_id: str) -> dict | None:
         "gradable": bool(k and k[0].gradable),
         "sources": list(_sources(qid)),  # R4: where the question came from (never the answer)
     }
+
+
+def teaching_sources(item_id: str) -> list[dict] | None:
+    """Public citation metadata for an item already visible to the student."""
+    qid = question_id(item_id)
+    row = _row(qid)
+    if row is None:
+        return None
+    fields = ("source_id", "title", "provenance", "confidence", "page", "url", "licence")
+    return [{field: link[field] for field in fields} for link in links_for_item(row.get("graph"), qid)]
 
 
 def item_reveal(item_id: str) -> dict:

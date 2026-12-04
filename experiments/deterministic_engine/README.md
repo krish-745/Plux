@@ -21,5 +21,25 @@ Setup, from this folder (Python 3.13: ortools has no 3.15 wheel yet):
       | tar -x -C $D --strip-components=2 --include='*.yaml' && echo '{}' > $D/SOURCE.json
     .venv/bin/python -m experiments.prototype_1.full_run --students S028,S026 --weeks 8
 
-Tests are copied as they are on the branch but have not been run here. On the untouched branch, 4 of them already fail (`test_replan::test_failed_core_course_comes_back` and 3 in `test_real_data.py`).
+The default package suite is `python -m pytest` from this directory. It uses synthetic SQLite fixtures.
+The nested prototype's real-data tests need their own inputs and test run.
 Known drift: `experiments/prototype_1` calls OpenRouter directly. CLAUDE.md allows the LLM provider only through LiteLLM.
+
+## Milestone scheduling
+
+Set `FUNDA_MILESTONES=1` to enable experimental scheduling. A `PlanRequest` can carry
+`project`, `internship` and `exam` skill milestones with deadlines relative to the
+first planned term. The existing catalogue milestones use the same admission
+rules. If milestones cannot all fit, the solver considers them in ID order and
+drops a milestone only after proving it conflicts with the constraints already
+admitted. The plan reports the milestone's name, `reason_code` and explanatory note.
+
+`exam_window` and `booking` milestones block all dates from `start_date` through
+`end_date`, inclusive. Each new course item gets one `study_day` within its term on
+an allowed weekday. The date represents a study block, while the course's
+recurring timetable remains in `timeslot`.
+
+With the flag unset or set to `0`, existing requests use the legacy planner and
+serialization. The regression suite compares canonical outputs with the
+pre-change fixtures, exercises missed deadlines and rejects study blocks placed
+on booked days.

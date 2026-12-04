@@ -5995,5 +5995,545 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex32_03e685_e4da0ec6",
+  "course_id": "MEX32",
+  "from_source": "src_03e6850574bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_07dc26_177d08a0",
+  "course_id": "MEX32",
+  "from_source": "src_07dc2697a1cf",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "system_identification_from_data",
+    "w": 0.5
+   },
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_140ded_3baefbd3",
+  "course_id": "MEX32",
+  "from_source": "src_140ded7207eb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "plc_ladder_logic_sequencing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_1755b6_de5c1585",
+  "course_id": "MEX32",
+  "from_source": "src_1755b6ebd02f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.5
+   },
+   {
+    "skill": "servomotor_position_control",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_1958c2_dfccbfe7",
+  "course_id": "MEX32",
+  "from_source": "src_1958c2b78637",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_2e6d51_b6aec546",
+  "course_id": "MEX32",
+  "from_source": "src_2e6d5198119c",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.5
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_37acb3_66b3a2be",
+  "course_id": "MEX32",
+  "from_source": "src_37acb36e29da",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "system_identification_from_data",
+    "w": 0.5
+   },
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_3aefa0_e6af3c2a",
+  "course_id": "MEX32",
+  "from_source": "src_3aefa0caf0e5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "free_decay_damping_natural_frequency",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_4fa2ee_e942d6c5",
+  "course_id": "MEX32",
+  "from_source": "src_4fa2ee9f2170",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_5d7c13_49bead4c",
+  "course_id": "MEX32",
+  "from_source": "src_5d7c13d72eea",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "block_diagram_signal_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_6ca29b_239dd93e",
+  "course_id": "MEX32",
+  "from_source": "src_6ca29be974a3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "system_identification_from_data",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_70aba5_36ded410",
+  "course_id": "MEX32",
+  "from_source": "src_70aba5a67a00",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "bode_diagram_construction",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_7461c6_031ca382",
+  "course_id": "MEX32",
+  "from_source": "src_7461c654f8d3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.5
+   },
+   {
+    "skill": "servomotor_position_control",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_830b2f_79eff836",
+  "course_id": "MEX32",
+  "from_source": "src_830b2f9d17c0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "system_identification_from_data",
+    "w": 0.5
+   },
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_84ce02_e556d041",
+  "course_id": "MEX32",
+  "from_source": "src_84ce02f7b188",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "controllability_test",
+    "w": 0.5
+   },
+   {
+    "skill": "observability_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_89a464_23fa66e0",
+  "course_id": "MEX32",
+  "from_source": "src_89a46462cb5b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_a5566f_2d347340",
+  "course_id": "MEX32",
+  "from_source": "src_a5566f98a6a2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.5
+   },
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_b3771d_bad865fb",
+  "course_id": "MEX32",
+  "from_source": "src_b3771d1970f4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "stiffness_matrix_multi_dof",
+    "w": 0.5
+   },
+   {
+    "skill": "servomotor_position_control",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_bb4109_e37e8697",
+  "course_id": "MEX32",
+  "from_source": "src_bb41096518bd",
+  "title": "SDOF vibration, seismic sensors, and MATLAB simulations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "sdof_forced_transfer_function",
+    "w": 0.4
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.3
+   },
+   {
+    "skill": "motion_sensor_transfer_functions",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_d1ac7f_37587344",
+  "course_id": "MEX32",
+  "from_source": "src_d1ac7f0e01e8",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   },
+   {
+    "skill": "second_order_natural_damping",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_dab53a_c772d4cc",
+  "course_id": "MEX32",
+  "from_source": "src_dab53a3012d2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.5
+   },
+   {
+    "skill": "system_identification_from_data",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_e51369_e55cc0da",
+  "course_id": "MEX32",
+  "from_source": "src_e5136917713b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "natural_frequencies_mode_shapes",
+    "w": 0.5
+   },
+   {
+    "skill": "free_vibration_damping",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex32_fab666_fc5e077e",
+  "course_id": "MEX32",
+  "from_source": "src_fab666f7131f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "nyquist_stability_criterion",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

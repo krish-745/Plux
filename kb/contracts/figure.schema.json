@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "funda/figure.v1",
+  "title": "Cited figure passage",
+  "description": "T223 sibling of passage.v1. Only a reviewed crop can be attached.",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "graph",
+    "provenance",
+    "source_id",
+    "source_sha256",
+    "source_title",
+    "page",
+    "caption",
+    "citation",
+    "image_ref",
+    "licence",
+    "status",
+    "reviewed",
+    "reviewed_by",
+    "skill_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "kind": {
+      "const": "figure"
+    },
+    "graph": {
+      "enum": [
+        "cs",
+        "design",
+        "founder",
+        "me",
+        "econ",
+        "common"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "internal",
+        "external"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "caption": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "citation": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "image_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Opaque crop key used with source_id to locate an asset in the shared T203 store."
+    },
+    "licence": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "internal",
+        "ship",
+        "ship_nc"
+      ]
+    },
+    "reviewed": {
+      "type": "boolean"
+    },
+    "reviewed_by": {
+      "enum": [
+        null,
+        "product-lead",
+        "tech-lead",
+        "tech-1",
+        "tech-2",
+        "tech-3",
+        "tech-pm"
+      ]
+    },
+    "skill_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "passage_id": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Optional associated text passage ID."
+    },
+    "text": {
+      "type": "string"
+    },
+    "note_id": {
+      "type": "null"
+    },
+    "rank": {
+      "type": "number"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reviewed": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reviewed_by": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reviewed_by": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "const": "internal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "licence": {
+            "const": "institute"
+          },
+          "status": {
+            "const": "internal"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ship",
+              "ship_nc"
+            ]
+          },
+          "licence": {
+            "not": {
+              "enum": [
+                "institute",
+                "internal_only",
+                "link_only",
+                "proprietary"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

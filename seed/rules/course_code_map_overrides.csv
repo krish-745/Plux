@@ -1,0 +1,9 @@
+programme,x_code,real_code,note
+econ/econ,HSX37,HS2103,"title differs (Basic vs Introductory Econometrics); same semester 3, 3 credits"
+econ/econ,HSX47,HS3104,"title differs (Debate vs Debates); same semester 5, 4 credits"
+econ/econ,HSX60,HS4108,"two Programming/Coding courses; X-codes follow real-code order (HS4107=HSX59, HS4109=HSX61)"
+econ/econ,HSX62,HS4110,"two Programming/Coding courses; X-codes follow real-code order (HS4109=HSX61, HS4111=HSX63)"
+econ/econ,HSX66,HS4199,"PDF title is the long Project-I wording; semester 7, 6 credits"
+econ/econ,HSX72,HS4206,"title differs (Markets and Derivatives); same semester 8, 4 credits"
+econ/econ,HSX78,HS4299,"Project-II; PDF title wraps over lines, semester 8, 8 credits"
+me/me,MEX17,ME2201,"title differs (Mechanisms vs Machines); same semester 4, 5 credits"

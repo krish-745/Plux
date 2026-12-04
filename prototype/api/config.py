@@ -115,6 +115,54 @@ def _flag(name: str, default: str = "") -> bool:
     return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
+def todos_mode() -> str:
+    """The release catalogue is opt-in. Demo data needs a separate, fake-mode opt-in."""
+    if _flag("P1_TODOS"):
+        return "release"
+    if os.environ.get("P1_TODOS") == "demo" and _flag("LLM_FAKE"):
+        return "demo"
+    return "off"
+
+
+@dataclass(frozen=True)
+class ChallengeSettings:
+    daily_challenge: bool
+    stop_line: bool
+    ghost_run: bool
+    confidence_bet: bool
+    confidence_engine: bool
+    stop_half: bool
+
+
+def get_challenge_settings() -> ChallengeSettings:
+    return ChallengeSettings(
+        daily_challenge=_flag("P1_DAILY_CHALLENGE"),
+        stop_line=_flag("P1_STOP_LINE"),
+        ghost_run=_flag("P1_GHOST_RUN"),
+        confidence_bet=_flag("P1_CONFIDENCE_BET"),
+        confidence_engine=_flag("P1_CONFIDENCE_ENGINE"),
+        stop_half=_flag("P1_STOP_HALF", "1"),
+    )
+
+
+def studio_enabled() -> bool:
+    return _flag("FUNDA_STUDIO")
+
+
+def sharing_enabled() -> bool:
+    """T178: sharing routes are absent unless explicitly enabled."""
+    return _flag("FUNDA_SHARING", "0")
+
+
+def note_uploads_enabled() -> bool:
+    """Student Notebook uploads are an opt-in experiment, off unless explicitly enabled."""
+    return _flag("FUNDA_NOTE_UPLOADS")
+
+
+def board_runtime_enabled() -> bool:
+    return _flag("FUNDA_BOARD_RUNTIME")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str

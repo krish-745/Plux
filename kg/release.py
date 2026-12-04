@@ -34,6 +34,18 @@ NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
 COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
 FAMILY_GATE_RECEIPTS = HERE / "gates" / "family_gate_receipts.json"
+STUDIO_ASSESSMENTS = (
+    "bank/mocks/blueprints/goal_designer.json",
+    "bank/mocks/build.py",
+    "bank/scripts/design_ranges/check.py",
+    "bank/scripts/design_ranges/schema.json",
+    "bank/scripts/design_ranges/tasks.json",
+    "bank/scripts/flows/first_version/harness.py",
+    "bank/scripts/flows/first_version/schema.json",
+    "bank/scripts/flows/first_version_briefs.json",
+    "bank/scripts/framing_cases/check.py",
+    "bank/scripts/framing_cases/cases_*.json",
+)
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
@@ -66,6 +78,13 @@ def bank_sha(graphs, seed=SEED):
                    "gates/held_generated_items.json", "gates/family_gate_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for policy in ("prototype/api/grading.py", "bank/mocks/supply.py", "bank/mocks/build.py"):
+        h.update(f"{policy}\n".encode())
+        h.update((ROOT / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for pattern in STUDIO_ASSESSMENTS:
+        for path in sorted(ROOT.glob(pattern)):
+            h.update(f"{path.relative_to(ROOT)}\n".encode())
+            h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -248,16 +267,19 @@ def latest():
     return vs[-1] if vs else (0, None)
 
 
-def write():
+def write(version=None):
     n, last = latest()
-    m = manifest(n + 1)
+    version = n + 1 if version is None else version
+    if version <= n:
+        raise ValueError(f"new bank version must be greater than v{n}")
+    m = manifest(version)
     previous = json.loads(last.read_text(encoding="utf-8")) if last else None
     if previous and previous.get("bank_sha") == m["bank_sha"] and previous.get("graph_sha") == m["graph_sha"]:
         print(f"bank unchanged since {last.name}: no new release")
         readiness(m)
         return 0
     OUT.mkdir(exist_ok=True)
-    p = OUT / f"bank_v{n + 1}.json"
+    p = OUT / f"bank_v{version}.json"
     p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{p.relative_to(ROOT)}: {m['tiers']}, gates {json.dumps({k: v for k, v in m['gates'].items() if isinstance(v, dict)})}")
     readiness(m)
@@ -271,4 +293,8 @@ def readiness(m):
 
 
 if __name__ == "__main__":
-    sys.exit(write())
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", type=int, help="new bank version, skipping numbers in use on other branches")
+    sys.exit(write(parser.parse_args().version))

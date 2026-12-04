@@ -36,7 +36,11 @@ def facts(delta: PlanDelta) -> dict:
 def option_sentences(topic: str, o: dict) -> str:
     """One T4 offer: the gap with its evidence, then the two options. Tolerates an offer without details."""
     out = []
-    if "required" in o:
+    a = o["A_close_gap"]
+    unavailable = a.get("unavailable_reason")
+    if unavailable:
+        out.append(f"Option A for {topic} has no check or lesson material available.")
+    elif "required" in o:
         lo, hi = o["ci_90"]
         out.append(
             f"Your goal {o['goal']} needs {topic} at {o['required']:.2f}. After {o['n']} assessed results your "
@@ -45,19 +49,19 @@ def option_sentences(topic: str, o: dict) -> str:
         )
     else:
         out.append(f"Your results on {topic} are well below what your goal needs.")
-    a = o["A_close_gap"]
-    line = f"Option A, close the gap: work through {', '.join(a['path'])}"
-    if "path_minutes" in a:
-        line += f" (about {a['path_minutes']} minutes of material)"
-    line += f" and aim for {a['target_level']:.2f}"
-    if "est_strong_results" in a:
-        if a["est_strong_results"] is None:
-            line += f"; even many results at {a['assumed_score']:.0%} would not get there on the current model"
-        else:
-            line += f"; at {a['assumed_score']:.0%} per result that is about {a['est_strong_results']} strong results"
-    if a.get("before_courses"):
-        line += f", before {', '.join(a['before_courses'])}"
-    out.append(line + ".")
+    if not unavailable:
+        line = f"Option A, close the gap: work through {', '.join(a['path'])}"
+        if "path_minutes" in a:
+            line += f" (about {a['path_minutes']} minutes of material)"
+        line += f" and aim for {a['target_level']:.2f}"
+        if "est_strong_results" in a:
+            if a["est_strong_results"] is None:
+                line += f"; even many results at {a['assumed_score']:.0%} would not get there on the current model"
+            else:
+                line += f"; at {a['assumed_score']:.0%} per result that is about {a['est_strong_results']} strong results"
+        if a.get("before_courses"):
+            line += f", before {', '.join(a['before_courses'])}"
+        out.append(line + ".")
     b = o.get("B_pivot")
     if not b or not b.get("goal"):
         out.append("There is no other goal in the catalogue to offer as option B.")
@@ -146,6 +150,7 @@ def core(delta: PlanDelta) -> str:
                 "A": f"Decision recorded: option A (close the gap) for {topic}. "
                 "Its dependents wait until that is done.",
                 "A_DONE": f"The gap on {topic} is closed: option A is complete.",
+                "A_REOPENED": f"The choice for {topic} is open again.",
                 "B": f"Decision recorded: option B (change goal) for {topic}, leaving {goal_id}.",
             }.get(choice, f"Decision recorded for {topic}: {choice}.")
         )

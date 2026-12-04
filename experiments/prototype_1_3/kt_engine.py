@@ -82,8 +82,8 @@ def _gates(s: SkillKTState, calib: Calibration) -> SkillKTState:
         # Lab: two passes on different items, the latest not a miss, and we are sure enough the score is high.
         # A steady student gets there in fewer answers; a right-wrong-right student needs more.
         s.proficiency_demonstrated = (
-            len(s.passed_items) >= 2
-            and s.consecutive_misses == 0
+            len(s.passed_items) >= settings.CONF_DISTINCT_PASSES
+            and s.proof_latest_pass
             and confident_low(s) >= settings.CONF_BAR
         )
     else:
@@ -113,13 +113,14 @@ def proof_line(s: SkillKTState) -> dict | None:
     theta, var, more = s.elo_theta, s.elo_var, None
     for k in range(1, 31):
         theta, var = confident_update(theta, var, 1.0, 0.0, 1.0)
-        if passes + k >= 2 and sigmoid(theta - settings.CONF_Z * math.sqrt(var)) >= settings.CONF_BAR:
+        if (passes + k >= settings.CONF_DISTINCT_PASSES
+                and sigmoid(theta - settings.CONF_Z * math.sqrt(var)) >= settings.CONF_BAR):
             more = k
             break
     if more is None:
         return {"proven": False, "more": None,
                 "words": "Not proven yet: it needs a longer run of steady answers on different questions."}
-    lead = "your latest answer needs to be right, and then " if s.consecutive_misses > 0 else ""
+    lead = "your latest answer needs to be right, and then " if s.proof_checks and not s.proof_latest_pass else ""
     return {"proven": False, "more": more,
             "words": f"Not proven yet: {lead}{more} more steady answer{'s' if more != 1 else ''} on different "
                      f"questions."}
@@ -130,7 +131,7 @@ def confident_update(theta: float, var: float, y: float, d_i: float, dt_days: fl
 
     The uncertainty first grows with the days since the last answer, then shrinks by the answer's information
     p(1-p). The score moves by var * (y - p): big moves while we know little, small ones once we are sure.
-    y is the effective result in [0, 1], so a hinted pass (a lower y) moves it less."""
+    y is the effective result in [0, 1]."""
     var = var + settings.CONF_DRIFT_PER_DAY * max(0.0, dt_days)
     p = sigmoid(theta + d_i)
     var = 1.0 / (1.0 / var + p * (1.0 - p))
@@ -147,9 +148,16 @@ def finish(
     on a stored log. The ladder runs only when the preset has one."""
     d_i = calib.item_difficulty.get(item_id, 0.0) if item_id else 0.0
     right = y_eff >= settings.PASS_AT
+    miss = y_eff < MISS_BELOW
     trusted_proof = settings.ACTIVE["proof_rule"] == "trusted_fast_elo"
+    confident_proof = settings.ACTIVE["proof_rule"] == "confident_elo"
+    eligible = bool(proof and proof.eligible)
+    if confident_proof and proof:
+        # Older D019 metadata allowed low-rung hints in eligible; only strong checks certified no hint.
+        eligible = eligible and (proof.strong if proof.confident_eligible is None else proof.confident_eligible)
+    counts_for_proof = eligible or (confident_proof and miss)
     if trusted_proof:
-        if proof and proof.eligible:
+        if proof and eligible:
             k = settings.ELO_K * (2 / (1 + 0.15 * prev.proof_checks) + 0.5)
             s.elo_theta += k * (y_eff - sigmoid(prev.elo_theta + d_i))
             s.proof_checks += 1
@@ -160,12 +168,18 @@ def finish(
                     s.proof_passed_questions.append(proof.question_id)
                     if item_id:
                         s.passed_items.append(item_id)
-    elif settings.ACTIVE["proof_rule"] == "confident_elo":
-        s.elo_theta, s.elo_var = confident_update(
-            prev.elo_theta, prev.elo_var, y_eff, d_i, t_days - prev.last_timestamp_days
-        )
-        if right and item_id and item_id not in s.passed_items:
-            s.passed_items.append(item_id)
+    elif confident_proof:
+        if counts_for_proof:
+            s.elo_theta, s.elo_var = confident_update(
+                prev.elo_theta, prev.elo_var, y_eff, d_i, t_days - prev.proof_timestamp_days
+            )
+            s.proof_timestamp_days = max(prev.proof_timestamp_days, t_days)
+            s.proof_checks += 1
+            if right or miss:
+                s.proof_latest_pass = right
+            if right and item_id and proof and proof.question_id not in s.proof_passed_questions:
+                s.proof_passed_questions.append(proof.question_id)
+                s.passed_items.append(item_id)
     else:
         s.elo_theta += settings.ELO_K * (y_eff - sigmoid(prev.elo_theta + d_i))
         if right and item_id and item_id not in s.passed_items:
@@ -173,8 +187,8 @@ def finish(
     s.run = s.run + 1 if right else 0
     s.ever_run = s.ever_run or s.run >= settings.WHEEL_SPIN_RUN
     _gates(s, calib)
-    if trusted_proof and not (proof and proof.eligible):
-        return s  # practice without bank eligibility cannot update the proof or its review ladder
+    if (trusted_proof or confident_proof) and not counts_for_proof:
+        return s  # practice that supplies no proof evidence cannot change its review ladder
     ladder = settings.ACTIVE["review_ladder"]
     if ladder and settings.ACTIVE["review_fail"] == "practising" and prev.proficiency_demonstrated and prev.next_review_day is not None:
         # I-502 #3: only a due review changes a proven topic. A pass climbs the ladder; a fail is back to Practising
@@ -269,6 +283,17 @@ def combine_grades(pairs: list[tuple[float, float]]) -> float:
 def project_state_at(state: SkillKTState, current_days: float, calib: Calibration) -> SkillKTState:
     """The belief on `current_days` with no new event. Baseline: time changes nothing (variants replace this)."""
     return state
+
+
+def practice_nudge(state: SkillKTState, w: float) -> SkillKTState:
+    """X5: a correct Board tap adds a little to the score (alpha) and nothing else. Mastery, the run, the passed items,
+    the Elo score, the misses and the proof flags are untouched, so a tap can raise the score but never prove a topic
+    and never lower anything. A wrong tap is not recorded at all, so it never reaches here."""
+    s = state.model_copy(deep=True)
+    s.alpha += w
+    s.predicted_mean = s.alpha / (s.alpha + s.beta)
+    s.lcb_25 = beta_ppf(0.25, s.alpha, s.beta)
+    return s
 
 
 def mark_completed(state: SkillKTState, t_days: float) -> SkillKTState:

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "n_mex24_81dde9_1686c5d2",
+  "course_id": "MEX24",
+  "from_source": "src_81dde92b3259",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "sprue_runner_gate_design",
+    "w": 0.5
+   },
+   {
+    "skill": "nucleation_undercooling",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex24_c678d6_89113146",
+  "course_id": "MEX24",
+  "from_source": "src_c678d651c112",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "solidification_heat_transfer_phase_change",
+    "w": 0.5
+   },
+   {
+    "skill": "mmaw_saw_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

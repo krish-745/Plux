@@ -62,8 +62,15 @@ PRESETS["confident"] = {**PRESETS["d017"], "proof_rule": "confident_elo"}
 ACTIVE: dict = dict(PRESETS["baseline"])
 
 ELO_K = 0.4  # the engine's own K (engine/), as in T020 A1-c
+# Unsourced, pending tech lead. R-028 specifies a weak mock and uses 40% in the demo;
+# T060 proposed the date boundary as an alternative. Neither threshold is a published rule.
+SPRINT_TRIGGERS = ("weak_mock", "days_to_exam")
+WEAK_MOCK_MAX_SCORE = 0.40
+SPRINT_EXAM_WINDOW_DAYS = 10
 ELO_PROVEN = 0.85  # D017 pick 1
-# confident_elo (lab): Proven when the lower edge of the score's confidence band clears CONF_BAR
+# confident_elo: Proven when enough different questions pass, the latest answer is not a miss,
+# and the lower edge of the score's confidence band clears CONF_BAR.
+CONF_DISTINCT_PASSES = 2
 CONF_PRIOR_VAR = 2.0  # how unsure the score starts (logit scale); big, so the first answers move it a lot
 CONF_Z = 1.28  # one-sided 90% confidence (Proof-3, chosen 3 Dec)
 CONF_BAR = 0.75  # Proof-3: the lower edge of P(right on a typical question) must reach this

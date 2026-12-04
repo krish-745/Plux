@@ -184,6 +184,9 @@ def main():
     # drop the weaker copy of notes that repeat the same slides in another deck
     all_notes = [n for notes in nfiles.values() for n in notes]
     _, drop_of = find_duplicates(ntext, [n["id"] for n in all_notes])
+    # ids already in kg/ win: when the weaker copy is an old note and the kept one is new, drop the new one instead
+    old_ids = {n["id"] for f in kg_glob("*/notes/*.json") for n in json.loads(f.read_text(encoding="utf-8"))}
+    drop_of = {(k if d in old_ids and k not in old_ids else d): k for d, k in drop_of.items()}
     for k in nfiles:
         nfiles[k] = [n for n in nfiles[k] if n["id"] not in drop_of]
     for i in drop_of:

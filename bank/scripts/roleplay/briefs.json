@@ -48,6 +48,35 @@
           "What changes if the assumptions change?"
         ]
       }
+    ],
+    "skill_ids": [
+      "expectation_variance"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "states",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Track whether the last toss was a head."
+        }
+      },
+      {
+        "criterion": "equations",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Set E0 = 1 + (E0 + E1)/2 and E1 = 1 + E0/2."
+        }
+      },
+      {
+        "criterion": "answer",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Solving gives six expected tosses."
+        }
+      }
     ]
   },
   {
@@ -98,6 +127,35 @@
           "Why does this step apply here?",
           "What changes if the assumptions change?"
         ]
+      }
+    ],
+    "skill_ids": [
+      "conditional_probability_bayes"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "prior",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Use prior 0.01."
+        }
+      },
+      {
+        "criterion": "false positives",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "False positive probability is 0.05."
+        }
+      },
+      {
+        "criterion": "posterior",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "The positive predictive value is 0.009/(0.009+0.0495), about 15.4%."
+        }
       }
     ]
   },
@@ -150,6 +208,35 @@
           "What changes if the assumptions change?"
         ]
       }
+    ],
+    "skill_ids": [
+      "conditional_probability_bayes"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "first",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "First red probability is 3/5."
+        }
+      },
+      {
+        "criterion": "second",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "After a red, the second red probability is 2/4."
+        }
+      },
+      {
+        "criterion": "result",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Multiply to obtain 3/10."
+        }
+      }
     ]
   },
   {
@@ -200,6 +287,35 @@
           "Why does this step apply here?",
           "What changes if the assumptions change?"
         ]
+      }
+    ],
+    "skill_ids": [
+      "discrete_expectation_linearity"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "indicator",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Define an indicator for each head."
+        }
+      },
+      {
+        "criterion": "linearity",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Sum expectations without requiring independence."
+        }
+      },
+      {
+        "criterion": "result",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Four times one half is two."
+        }
       }
     ]
   },
@@ -252,6 +368,35 @@
           "What changes if the assumptions change?"
         ]
       }
+    ],
+    "skill_ids": [
+      "conditional_probability_bayes"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "complement",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Use the complement of no heads."
+        }
+      },
+      {
+        "criterion": "independence",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Multiply three half probabilities."
+        }
+      },
+      {
+        "criterion": "result",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Subtract 1/8 from one to obtain 7/8."
+        }
+      }
     ]
   },
   {
@@ -301,6 +446,36 @@
           "What specifically interests you?",
           "How would you follow up?"
         ]
+      }
+    ],
+    "skill_ids": [
+      "hot_create_question",
+      "writing_literature_review"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "project",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about a specific recent project in reliable machine learning."
+        }
+      },
+      {
+        "criterion": "fit",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Connect a concrete prior experience to the lab work."
+        }
+      },
+      {
+        "criterion": "plan",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about funding or the application timeline."
+        }
       }
     ]
   },
@@ -352,6 +527,36 @@
           "How would you follow up?"
         ]
       }
+    ],
+    "skill_ids": [
+      "hot_create_question",
+      "writing_literature_review"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "project",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about a specific recent project in robot perception."
+        }
+      },
+      {
+        "criterion": "fit",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Connect a concrete prior experience to the lab work."
+        }
+      },
+      {
+        "criterion": "plan",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about funding or the application timeline."
+        }
+      }
     ]
   },
   {
@@ -401,6 +606,36 @@
           "What specifically interests you?",
           "How would you follow up?"
         ]
+      }
+    ],
+    "skill_ids": [
+      "hot_create_question",
+      "writing_literature_review"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "project",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about a specific recent project in privacy-preserving data analysis."
+        }
+      },
+      {
+        "criterion": "fit",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Connect a concrete prior experience to the lab work."
+        }
+      },
+      {
+        "criterion": "plan",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about funding or the application timeline."
+        }
       }
     ]
   },
@@ -452,6 +687,36 @@
           "How would you follow up?"
         ]
       }
+    ],
+    "skill_ids": [
+      "hot_create_question",
+      "writing_literature_review"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "project",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about a specific recent project in accessible interfaces."
+        }
+      },
+      {
+        "criterion": "fit",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Connect a concrete prior experience to the lab work."
+        }
+      },
+      {
+        "criterion": "plan",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about funding or the application timeline."
+        }
+      }
     ]
   },
   {
@@ -501,6 +766,36 @@
           "What specifically interests you?",
           "How would you follow up?"
         ]
+      }
+    ],
+    "skill_ids": [
+      "hot_create_question",
+      "writing_literature_review"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "project",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about a specific recent project in distributed systems."
+        }
+      },
+      {
+        "criterion": "fit",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Connect a concrete prior experience to the lab work."
+        }
+      },
+      {
+        "criterion": "plan",
+        "anchors": {
+          "0": "Leaves this point unanswered.",
+          "1": "Touches on the point but leaves out the supporting reasoning or concrete example.",
+          "2": "Ask about funding or the application timeline."
+        }
       }
     ]
   }

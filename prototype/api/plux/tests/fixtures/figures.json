@@ -1,0 +1,121 @@
+[
+  {
+    "id": "fig_src_bc3882ab04f9_5fb340ad68b0c71df0b56698b137e35b",
+    "kind": "figure",
+    "graph": "me",
+    "provenance": "internal",
+    "source_id": "src_bc3882ab04f9",
+    "source_sha256": "bc3882ab04f9f96c3d60412c12aedddb21bd0a558f855b7734da5ac2f5926985",
+    "source_title": "MEX25 course material",
+    "page": 1,
+    "pages": [
+      1
+    ],
+    "caption": "Figure from MEX25 course material",
+    "citation": "MEX25 course material, p. 1",
+    "image_ref": "5fb340ad68b0c71df0b56698b137e35b_img.jpg",
+    "licence": "institute",
+    "status": "internal",
+    "reviewed": false,
+    "reviewed_by": null,
+    "skill_ids": [
+      "cfd_grid_generation",
+      "fem_element_types"
+    ]
+  },
+  {
+    "id": "fig_src_9e30e5451afe_54a53f959bb7758332532c1cd5f0ad75",
+    "kind": "figure",
+    "graph": "me",
+    "provenance": "internal",
+    "source_id": "src_9e30e5451afe",
+    "source_sha256": "9e30e5451afe1a0fdbfe92f62b10dd02d674121656c92a3335a34c5cd3ed0a24",
+    "source_title": "MEX13 course material",
+    "page": 1,
+    "pages": [
+      1
+    ],
+    "caption": "Figure from MEX13 course material",
+    "citation": "MEX13 course material, p. 1",
+    "image_ref": "54a53f959bb7758332532c1cd5f0ad75_img.jpg",
+    "licence": "institute",
+    "status": "internal",
+    "reviewed": false,
+    "reviewed_by": null,
+    "skill_ids": [
+      "differential_mass_momentum",
+      "material_derivative_acceleration"
+    ]
+  },
+  {
+    "id": "fig_src_a27e37bbf081_c2ddad56c1553f2499aaf7ef8cef6777",
+    "kind": "figure",
+    "graph": "me",
+    "provenance": "internal",
+    "source_id": "src_a27e37bbf081",
+    "source_sha256": "a27e37bbf08162acb1de33f7e4fe8d06538cdb7f65669f7d99db61a493da8b5f",
+    "source_title": "MEX19 course material",
+    "page": 1,
+    "pages": [
+      1
+    ],
+    "caption": "Figure from MEX19 course material",
+    "citation": "MEX19 course material, p. 1",
+    "image_ref": "c2ddad56c1553f2499aaf7ef8cef6777_img.jpg",
+    "licence": "institute",
+    "status": "internal",
+    "reviewed": false,
+    "reviewed_by": null,
+    "skill_ids": [
+      "castigliano_reciprocity",
+      "strain_energy_bending"
+    ]
+  },
+  {
+    "id": "fig_src_d698a9fa227b_820515db47ded68f5e0b625f4ec7d2c1",
+    "kind": "figure",
+    "graph": "me",
+    "provenance": "internal",
+    "source_id": "src_d698a9fa227b",
+    "source_sha256": "d698a9fa227bea01eb2fb6e4fc9ba3ba7ae74ac073155d63bfc7b3ba7e1395fc",
+    "source_title": "MEX19 course material",
+    "page": 1,
+    "pages": [
+      1
+    ],
+    "caption": "Figure from MEX19 course material",
+    "citation": "MEX19 course material, p. 1",
+    "image_ref": "820515db47ded68f5e0b625f4ec7d2c1_img.jpg",
+    "licence": "institute",
+    "status": "internal",
+    "reviewed": false,
+    "reviewed_by": null,
+    "skill_ids": [
+      "torsion_circular_shafts",
+      "tresca_max_shear_theory"
+    ]
+  },
+  {
+    "id": "fig_src_d6dfc8058a5a_17b9d89b91e10c3efc38193baedee268",
+    "kind": "figure",
+    "graph": "me",
+    "provenance": "internal",
+    "source_id": "src_d6dfc8058a5a",
+    "source_sha256": "d6dfc8058a5a3d14fbdf3fb882d65be8f3c4220df4eb15236a8364e16b7bc7dd",
+    "source_title": "MEX20 course material",
+    "page": 1,
+    "pages": [
+      1
+    ],
+    "caption": "Figure from MEX20 course material",
+    "citation": "MEX20 course material, p. 1",
+    "image_ref": "17b9d89b91e10c3efc38193baedee268_img.jpg",
+    "licence": "institute",
+    "status": "internal",
+    "reviewed": false,
+    "reviewed_by": null,
+    "skill_ids": [
+      "uncertainty_propagation_expression"
+    ]
+  }
+]

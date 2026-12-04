@@ -5987,20 +5987,48 @@
     ],
     "linear_search": [
       "n_csx02_6b7373_91f6f22d",
-      "n_csx02_6b7373_64b0c315"
+      "n_csx02_6b7373_64b0c315",
+      "n_csx03_036950_992d430b",
+      "n_csx03_ecb919_be5cd87c",
+      "n_csx03_9d620c_deffc23a"
     ],
     "binary_search": [
       "n_csx02_6b7373_91f6f22d",
       "n_csx02_6b7373_b60fdee4",
       "n_csx02_6b7373_0e69ce2f",
-      "n_csx02_6b7373_3a61629d"
+      "n_csx02_6b7373_3a61629d",
+      "n_csx03_ecb919_be5cd87c",
+      "n_csx03_ecb919_7f8cbb3d",
+      "n_csx03_615ae0_208a4ac3",
+      "n_csx03_9d620c_deffc23a",
+      "n_csx03_c6f1b1_2fcae3aa",
+      "n_csx03_eb8722_ea6d6e60"
     ],
     "case_analysis": [
       "n_csx02_6b7373_64b0c315",
-      "n_csx02_6b7373_3a61629d"
+      "n_csx02_6b7373_3a61629d",
+      "n_csx03_2c2096_8a7061b6",
+      "n_csx03_49d209_4b81720e",
+      "n_csx03_49d209_82806f73",
+      "n_csx03_49d209_34865862",
+      "n_csx03_49d209_b4e34525",
+      "n_csx03_6e098a_86ddcbc4",
+      "n_csx03_754fb7_8c09b9db",
+      "n_csx03_a5b64e_fbc93eaf",
+      "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_df99f7_d5a182a7",
+      "n_csx03_ecb919_7f8cbb3d",
+      "n_csx03_ecb919_73c510cf"
     ],
     "c_while_do_while": [
-      "n_csx02_6b7373_7bc7f22d"
+      "n_csx02_6b7373_7bc7f22d",
+      "n_csx02_0d7b86_7868436d",
+      "n_csx02_0d7b86_122bcb58",
+      "n_csx02_0d7b86_a7d8dad3",
+      "n_csx02_0d7b86_28a2aada",
+      "n_csx02_0d7b86_ced3e0ca",
+      "n_csx02_0d7b86_6fc7c01a",
+      "n_csx02_0d7b86_f764a3cc"
     ],
     "c_1d_arrays": [
       "n_csx02_6b7373_7bc7f22d",
@@ -6011,6 +6039,25 @@
       "n_csx02_e3d848_e63f11c7",
       "n_csx02_e3d848_308cc64d",
       "n_csx02_e3d848_575c90ac",
+      "n_csx02_3c26d1_9d04e4d9",
+      "n_csx02_74031a_df3fdd69",
+      "n_csx02_ac9ae0_7cb2b3ef",
+      "n_csx02_b655b4_ea501558",
+      "n_csx02_b655b4_91df2811",
+      "n_csx02_b655b4_5952b802",
+      "n_csx02_b655b4_584f560c",
+      "n_csx02_b655b4_4e53cb5e",
+      "n_csx02_b655b4_98dfcaea",
+      "n_csx02_b655b4_52a48334",
+      "n_csx02_efe291_650d96dc",
+      "n_csx02_efe291_04844b68",
+      "n_csx02_efe291_f2667fa1",
+      "n_csx02_efe291_e9394b3d",
+      "n_csx02_efe291_54ba2c2c",
+      "n_csx02_efe291_c584b4b7",
+      "n_csx02_efe291_87b96670",
+      "n_csx02_efe291_9865df1d",
+      "n_csx02_efe291_24b99d93",
       "n_csx03_077c14_6add86a7"
     ],
     "recursion_base_and_recursive_case": [
@@ -6018,88 +6065,422 @@
       "n_csx02_b4f3da_1c0510da",
       "n_csx02_b4f3da_8d4fab9d",
       "n_csx02_b4f3da_348019d6",
-      "n_csx02_b4f3da_dd41e5a1"
+      "n_csx02_b4f3da_dd41e5a1",
+      "n_csx02_3f8fc5_2ea11a75",
+      "n_csx02_3f8fc5_185eb18d",
+      "n_csx02_3f8fc5_32175343",
+      "n_csx02_3f8fc5_39315337",
+      "n_csx02_3f8fc5_a39e264f",
+      "n_csx02_3f8fc5_2739fabe",
+      "n_csx02_74031a_d3765fa6",
+      "n_csx02_ac9ae0_94204791",
+      "n_csx02_e61c36_a6188c06",
+      "n_csx02_e61c36_46767c87",
+      "n_csx02_e61c36_a54b9591",
+      "n_csx02_e61c36_80c54c59",
+      "n_csx02_e61c36_e54a57d3",
+      "n_csx02_e61c36_03793809",
+      "n_csx02_e61c36_4957fc12",
+      "n_csx02_e61c36_753de248",
+      "n_csx02_e61c36_24d04ed3",
+      "n_csx02_e61c36_6a1f152f",
+      "n_csx02_e61c36_d9a847ca",
+      "n_csx02_e61c36_6995b09e",
+      "n_csx02_e61c36_ebeeb25d",
+      "n_csx02_e61c36_e709977c",
+      "n_csx02_e61c36_b3f4c18d",
+      "n_csx02_4c0d41_2168cec9",
+      "n_csx02_6f85ea_bd471827",
+      "n_csx02_a56ee3_6fc53d98",
+      "n_csx03_10dd53_a7a2abf1",
+      "n_csx03_10dd53_d5919d36",
+      "n_csx03_10dd53_e3fa1dae",
+      "n_csx03_3f205d_2f624c79",
+      "n_csx03_82acbf_9dc3f467",
+      "n_csx03_82acbf_f1752f49",
+      "n_csx03_82acbf_e871f39d",
+      "n_csx03_82acbf_3ea04fc0",
+      "n_csx03_82acbf_88ce6523",
+      "n_csx03_82acbf_3556b565",
+      "n_csx03_82acbf_a86cec6c",
+      "n_csx03_82acbf_7e9d311d"
     ],
     "recursion_vs_iteration": [
-      "n_csx02_6b7373_4f4902cb"
+      "n_csx02_6b7373_4f4902cb",
+      "n_csx02_3f8fc5_32175343",
+      "n_csx02_3f8fc5_2bfbd9e6",
+      "n_csx02_e61c36_a64c321f",
+      "n_csx02_e61c36_6995b09e",
+      "n_csx02_6e95dc_1a6d94b2",
+      "n_csx02_96bc95_695fe100",
+      "n_csx02_fc506c_5f1e3ce4",
+      "n_csx03_10dd53_c27d73ed",
+      "n_csx03_82acbf_f1752f49",
+      "n_csx03_82acbf_e177ba66",
+      "n_csx03_82acbf_d9788ce4"
     ],
     "c_2d_arrays": [
       "n_csx02_9d3a8f_00aeaba6",
       "n_csx02_9d3a8f_8b5a0ecb",
       "n_csx02_9d3a8f_d71a2c91",
       "n_csx02_9d3a8f_d3d43c87",
-      "n_csx02_9d3a8f_2e96306a"
+      "n_csx02_9d3a8f_2e96306a",
+      "n_csx02_3c26d1_9299d9c0",
+      "n_csx02_3c26d1_8f43b4bf",
+      "n_csx02_3c26d1_b4336370",
+      "n_csx02_3c26d1_abe0f4f4",
+      "n_csx02_3c26d1_d9410126",
+      "n_csx02_3c26d1_7534fc41",
+      "n_csx02_3c26d1_381c41b7",
+      "n_csx02_3c26d1_d61d84ab"
     ],
     "c_2d_array_pointer_indexing": [
       "n_csx02_9d3a8f_00aeaba6",
       "n_csx02_9d3a8f_8b5a0ecb",
       "n_csx02_9d3a8f_c40264f2",
-      "n_csx02_9d3a8f_dd60ab3a"
+      "n_csx02_9d3a8f_dd60ab3a",
+      "n_csx02_3c26d1_9299d9c0",
+      "n_csx02_3c26d1_331e5873"
     ],
     "c_nested_loops": [
       "n_csx02_9d3a8f_d71a2c91",
-      "n_csx02_9d3a8f_d3d43c87"
+      "n_csx02_9d3a8f_d3d43c87",
+      "n_csx02_0d7b86_b8adab99",
+      "n_csx02_0d7b86_b6dd98f6",
+      "n_csx02_0d7b86_f764a3cc",
+      "n_csx02_ac9ae0_da9d71ca",
+      "n_csx02_ac9ae0_bf8563d6",
+      "n_csx02_efe291_4df1c87e"
     ],
     "c_pointer_array_relation": [
-      "n_csx02_9d3a8f_c40264f2"
+      "n_csx02_9d3a8f_c40264f2",
+      "n_csx02_74031a_ebeedc93",
+      "n_csx02_b655b4_91df2811",
+      "n_csx02_fb1728_a2cbd3a4"
     ],
     "c_arrays_in_functions": [
       "n_csx02_9d3a8f_dd60ab3a",
       "n_csx02_9d3a8f_2e96306a",
       "n_csx02_e3d848_db5000c6",
-      "n_csx02_e3d848_7fc583c3"
+      "n_csx02_e3d848_7fc583c3",
+      "n_csx02_3c26d1_331e5873",
+      "n_csx02_74031a_ebeedc93",
+      "n_csx02_e61c36_e709977c",
+      "n_csx02_e61c36_b3f4c18d",
+      "n_csx02_efe291_2b710772",
+      "n_csx02_efe291_4df1c87e",
+      "n_csx02_fb1728_b8f4685a",
+      "n_csx02_382e81_c3850749"
     ],
     "c_malloc_calloc": [
       "n_csx02_9d3a8f_2c10637b",
       "n_csx02_9d3a8f_cdd7da4c",
-      "n_csx03_077c14_b37fed0b"
+      "n_csx02_fb1728_e446b50a",
+      "n_csx03_077c14_b37fed0b",
+      "n_csx03_add36b_d67489b3",
+      "n_csx03_b30ea8_55a43739",
+      "n_csx03_c1c964_9f4aa676",
+      "n_csx03_c1c964_f3c665c0",
+      "n_csx03_df99f7_03d3451e",
+      "n_csx03_e0ec54_a556ea7b"
     ],
     "c_array_of_pointers": [
       "n_csx02_9d3a8f_2c10637b",
       "n_csx02_9d3a8f_cdd7da4c"
     ],
     "c_free_and_leaks": [
-      "n_csx02_9d3a8f_cdd7da4c"
+      "n_csx02_9d3a8f_cdd7da4c",
+      "n_csx02_fb1728_597c2c6a",
+      "n_csx03_add36b_d67489b3",
+      "n_csx03_b30ea8_3c0441f5",
+      "n_csx03_c1c964_9f4aa676",
+      "n_csx03_d692cc_abc7ffe4",
+      "n_csx03_d692cc_b0933bbf"
     ],
     "c_if_else": [
-      "n_csx02_e3d848_43f8d7e5"
+      "n_csx02_e3d848_43f8d7e5",
+      "n_csx02_72a99f_9dc9470b",
+      "n_csx02_72a99f_6bfd1673",
+      "n_csx02_72a99f_db808977",
+      "n_csx02_72a99f_cb5f3894",
+      "n_csx02_72a99f_d849f3e4",
+      "n_csx02_72a99f_057d0861",
+      "n_csx02_72a99f_64f9b93e",
+      "n_csx02_72a99f_0f4df073",
+      "n_csx02_72a99f_818b86c7",
+      "n_csx02_72a99f_33fafe93",
+      "n_csx02_72a99f_df5e86b9",
+      "n_csx02_72a99f_40cea50a",
+      "n_csx02_b1b626_3bfb1e52",
+      "n_csx02_f565d1_84b0995c"
     ],
     "c_data_types": [
-      "n_csx02_e3d848_6a226bc6"
+      "n_csx02_e3d848_6a226bc6",
+      "n_csx02_099e05_14593280",
+      "n_csx02_099e05_1b080fc0",
+      "n_csx02_099e05_cdb940a5",
+      "n_csx02_5b05e9_43262ae0",
+      "n_csx02_fb1728_32dfdee6",
+      "n_csx02_120998_5adaf406",
+      "n_csx02_224732_9502ad95",
+      "n_csx03_036950_b8931318",
+      "n_csx03_036950_4afa2b8d"
     ],
     "c_scope_lifetime": [
       "n_csx02_b4f3da_395b9242",
-      "n_csx02_b4f3da_be953976"
+      "n_csx02_b4f3da_be953976",
+      "n_csx02_5b05e9_0eef2a4b",
+      "n_csx02_5b05e9_f361cdae",
+      "n_csx02_74031a_ecd18a88",
+      "n_csx02_82ce74_e3ed8b9d",
+      "n_csx02_e61c36_dcc510cb",
+      "n_csx02_0174e1_e41de310",
+      "n_csx03_036950_96b0c050"
     ],
     "recursion_call_stack": [
       "n_csx02_b4f3da_395b9242",
       "n_csx02_b4f3da_dd41e5a1",
-      "n_csx02_b4f3da_fa671c4a"
+      "n_csx02_b4f3da_fa671c4a",
+      "n_csx02_3f8fc5_8d1be0c2",
+      "n_csx02_3f8fc5_74347019",
+      "n_csx02_3f8fc5_03474eec",
+      "n_csx02_3f8fc5_2739fabe",
+      "n_csx02_74031a_d3765fa6",
+      "n_csx02_e61c36_a6188c06",
+      "n_csx02_e61c36_46767c87",
+      "n_csx02_e61c36_5deeb4b1",
+      "n_csx02_e61c36_3e8ffb14",
+      "n_csx02_e61c36_a64c321f",
+      "n_csx02_e61c36_e54a57d3",
+      "n_csx02_e61c36_ebeeb25d",
+      "n_csx02_e61c36_dcc510cb",
+      "n_csx03_10dd53_a7a2abf1",
+      "n_csx03_82acbf_c8214e3a",
+      "n_csx03_82acbf_e871f39d",
+      "n_csx03_82acbf_e177ba66"
     ],
     "c_program_structure": [
-      "n_csx02_b4f3da_cad6c400"
+      "n_csx02_b4f3da_cad6c400",
+      "n_csx02_099e05_f3b6e406",
+      "n_csx02_099e05_89d091c9",
+      "n_csx02_5b05e9_db86e57f",
+      "n_csx02_5b05e9_6082d6bd",
+      "n_csx02_5b05e9_c932430c",
+      "n_csx02_74031a_c0d526fc",
+      "n_csx02_7f626f_ce69d9dc",
+      "n_csx02_2317f3_2cb96920",
+      "n_csx02_42700b_77ff31b7",
+      "n_csx03_036950_96b0c050"
     ],
     "c_formatted_io": [
-      "n_csx02_b4f3da_cad6c400"
+      "n_csx02_b4f3da_cad6c400",
+      "n_csx02_099e05_89d091c9",
+      "n_csx02_099e05_d9f0d8e7",
+      "n_csx02_3c26d1_8f43b4bf",
+      "n_csx02_7f626f_1f9bdb86",
+      "n_csx02_82ce74_1a4f5436",
+      "n_csx02_82ce74_6490d6ff",
+      "n_csx02_fb1728_a2cbd3a4",
+      "n_csx02_0174e1_e41de310",
+      "n_csx02_120998_5adaf406",
+      "n_csx02_2317f3_2cb96920",
+      "n_csx02_23be42_2347979b",
+      "n_csx02_42700b_77ff31b7",
+      "n_csx02_96bc95_695fe100",
+      "n_csx02_b1b626_3bfb1e52",
+      "n_csx03_3a355c_9e74d018",
+      "n_csx03_3a355c_10977674"
     ],
     "c_string_library": [
-      "n_csx02_b4f3da_cad6c400"
+      "n_csx02_b4f3da_cad6c400",
+      "n_csx02_ac9ae0_e3d94d62",
+      "n_csx02_ac9ae0_eeea356b",
+      "n_csx02_4c0d41_2168cec9",
+      "n_csx02_dca8e2_80da8029"
     ],
     "c_function_definition_call": [
       "n_csx02_b4f3da_fa671c4a",
-      "n_csx03_077c14_6add86a7"
+      "n_csx02_3f8fc5_74347019",
+      "n_csx02_5b05e9_db86e57f",
+      "n_csx02_5b05e9_f1f17c4b",
+      "n_csx02_5b05e9_43262ae0",
+      "n_csx02_5b05e9_76bd490a",
+      "n_csx02_5b05e9_7d751609",
+      "n_csx02_5b05e9_8d105f6a",
+      "n_csx02_5b05e9_f09ec906",
+      "n_csx02_74031a_8be6c3c5",
+      "n_csx02_74031a_155e8b4a",
+      "n_csx02_74031a_5324087e",
+      "n_csx02_74031a_9ff8c5b6",
+      "n_csx02_74031a_d3765fa6",
+      "n_csx02_74031a_df3fdd69",
+      "n_csx02_de7718_7ad1b25c",
+      "n_csx02_fb1728_b8f4685a",
+      "n_csx02_6f85ea_bd471827",
+      "n_csx03_077c14_6add86a7",
+      "n_csx03_3a355c_df27a285",
+      "n_csx03_e0ec54_aa2bd7f5"
     ],
     "c_for_loop": [
-      "n_csx02_e3d848_e63f11c7"
+      "n_csx02_e3d848_e63f11c7",
+      "n_csx02_0d7b86_7868436d",
+      "n_csx02_0d7b86_aed729fb",
+      "n_csx02_0d7b86_aa9a1b91",
+      "n_csx02_0d7b86_3959ef14",
+      "n_csx02_0d7b86_b8adab99",
+      "n_csx02_0d7b86_f764a3cc",
+      "n_csx02_efe291_2b710772"
     ],
     "c_type_conversion": [
-      "n_csx02_e3d848_308cc64d"
+      "n_csx02_e3d848_308cc64d",
+      "n_csx02_099e05_cdb940a5",
+      "n_csx02_099e05_c1ebb530",
+      "n_csx02_099e05_1d708ce6",
+      "n_csx02_b655b4_98dfcaea"
     ],
     "c_pass_by_reference": [
-      "n_csx02_e3d848_db5000c6"
+      "n_csx02_e3d848_db5000c6",
+      "n_csx02_5b05e9_10a8ade0",
+      "n_csx02_74031a_d32b059c",
+      "n_csx02_fb1728_b8f4685a"
     ],
     "c_pass_by_value": [
-      "n_csx02_e3d848_835938ba"
+      "n_csx02_e3d848_835938ba",
+      "n_csx02_5b05e9_76bd490a",
+      "n_csx02_5b05e9_10a8ade0",
+      "n_csx02_74031a_8be6c3c5",
+      "n_csx02_74031a_155e8b4a",
+      "n_csx02_74031a_d32b059c",
+      "n_csx02_de7718_7ad1b25c"
+    ],
+    "c_arithmetic_operators": [
+      "n_csx02_099e05_4dd8c5b2",
+      "n_csx02_099e05_444d9b4b",
+      "n_csx02_099e05_c1ebb530",
+      "n_csx02_099e05_907efae5",
+      "n_csx02_099e05_7f507d6b",
+      "n_csx02_099e05_fb2d11eb",
+      "n_csx02_099e05_d9f0d8e7",
+      "n_csx02_0d7b86_28a2aada"
+    ],
+    "c_operator_precedence": [
+      "n_csx02_099e05_b21ab4a2",
+      "n_csx02_099e05_444d9b4b",
+      "n_csx02_099e05_0c22c629",
+      "n_csx02_224732_9502ad95",
+      "n_csx03_777739_a72e8d68",
+      "n_csx03_777739_ce675d81"
+    ],
+    "c_relational_logical_operators": [
+      "n_csx02_099e05_62feb7a3",
+      "n_csx02_099e05_355c9fe7",
+      "n_csx02_72a99f_9dc9470b",
+      "n_csx02_72a99f_0f4df073",
+      "n_csx02_72a99f_6f307c70",
+      "n_csx02_72a99f_40cea50a"
+    ],
+    "c_break_continue": [
+      "n_csx02_0d7b86_6fc7c01a",
+      "n_csx02_0d7b86_9db8201a",
+      "n_csx02_0d7b86_3bb6f143",
+      "n_csx02_0d7b86_b6dd98f6",
+      "n_csx02_72a99f_f3d67b73"
+    ],
+    "c_switch": [
+      "n_csx02_72a99f_62d909b1",
+      "n_csx02_72a99f_f3d67b73"
+    ],
+    "c_file_open_close": [
+      "n_csx02_7f626f_f1215a89",
+      "n_csx02_7f626f_f9f7b338",
+      "n_csx02_7f626f_ef9e54c8",
+      "n_csx02_496130_98321df1"
+    ],
+    "c_file_binary_io": [
+      "n_csx02_7f626f_f1215a89",
+      "n_csx02_7f626f_0913034e",
+      "n_csx02_7f626f_61d37c37"
+    ],
+    "c_error_handling": [
+      "n_csx02_7f626f_fc41f90f"
+    ],
+    "c_file_text_io": [
+      "n_csx02_7f626f_fc41f90f",
+      "n_csx02_7f626f_122a4b28",
+      "n_csx02_7f626f_02067e58",
+      "n_csx02_7f626f_f9f7b338",
+      "n_csx02_7f626f_1f9bdb86",
+      "n_csx02_7f626f_2784170d",
+      "n_csx02_7f626f_ef9e54c8",
+      "n_csx02_7f626f_0913034e",
+      "n_csx02_7f626f_09377943",
+      "n_csx02_7f626f_61d37c37",
+      "n_csx02_496130_98321df1"
+    ],
+    "c_struct_basics": [
+      "n_csx02_7f626f_61d37c37",
+      "n_csx02_de7718_8a314c51",
+      "n_csx02_de7718_9ebb26da",
+      "n_csx02_de7718_d90e7fa9",
+      "n_csx02_de7718_d6ab41bd",
+      "n_csx03_cf525a_0f742fe9",
+      "n_csx03_036950_5d58b761",
+      "n_csx03_3a355c_8d8be302",
+      "n_csx03_e0ec54_eaafd54c"
+    ],
+    "c_enums": [
+      "n_csx02_82ce74_799c837e"
+    ],
+    "c_bitwise_operators": [
+      "n_csx02_82ce74_21778276"
+    ],
+    "c_string_char_arrays": [
+      "n_csx02_ac9ae0_7cb2b3ef",
+      "n_csx02_ac9ae0_5e04a423",
+      "n_csx02_ac9ae0_0e0fff50",
+      "n_csx02_ac9ae0_da9d71ca",
+      "n_csx02_ac9ae0_bf8563d6",
+      "n_csx02_ac9ae0_94204791",
+      "n_csx02_dca8e2_80da8029"
+    ],
+    "c_string_io": [
+      "n_csx02_ac9ae0_5e04a423",
+      "n_csx02_ac9ae0_1d9f87d9"
+    ],
+    "c_pointer_basics": [
+      "n_csx02_b655b4_91df2811",
+      "n_csx02_fb1728_32dfdee6",
+      "n_csx02_fb1728_b21653ab",
+      "n_csx02_fb1728_4b6062b2",
+      "n_csx02_fb1728_76225db8",
+      "n_csx02_fb1728_e446b50a"
+    ],
+    "c_struct_arrays_nesting": [
+      "n_csx02_de7718_6801735a",
+      "n_csx02_de7718_15f266f1",
+      "n_csx02_de7718_d6ab41bd"
+    ],
+    "c_struct_pointers": [
+      "n_csx02_de7718_15f266f1",
+      "n_csx02_de7718_68549786",
+      "n_csx02_a56ee3_6fc53d98",
+      "n_csx03_077c14_b37fed0b",
+      "n_csx03_2ac938_50270596",
+      "n_csx03_3a355c_92485ebf",
+      "n_csx03_3f205d_9f38497e"
+    ],
+    "c_unions": [
+      "n_csx02_de7718_68549786",
+      "n_csx02_23be42_2347979b",
+      "n_csx02_e31fe0_a211d0cb",
+      "n_csx03_cf525a_dc1d413f"
+    ],
+    "c_pointer_arithmetic": [
+      "n_csx02_fb1728_76225db8"
+    ],
+    "c_realloc": [
+      "n_csx02_fb1728_597c2c6a",
+      "n_csx02_c5b5fb_755405e6"
     ],
     "dijkstra": [
       "n_csx03_0667db_51270da2",
@@ -6119,10 +6500,23 @@
       "n_csx03_0667db_0c10e399",
       "n_csx03_0667db_eef406ea",
       "n_csx03_0667db_94b94933",
-      "n_csx03_0667db_8d12f532"
+      "n_csx03_0667db_8d12f532",
+      "n_csx03_582dfb_a480a8f4",
+      "n_csx03_582dfb_d565cbb0",
+      "n_csx03_582dfb_41d03889",
+      "n_csx03_582dfb_4a13c7fb",
+      "n_csx03_582dfb_4e20b7ed",
+      "n_csx03_582dfb_0a5a502e",
+      "n_csx03_582dfb_71ed09c5",
+      "n_csx03_582dfb_3d0b071f",
+      "n_csx03_582dfb_ba7b63a6",
+      "n_csx03_582dfb_d530ed84"
     ],
     "binary_heap": [
-      "n_csx03_0667db_a1322502"
+      "n_csx03_0667db_a1322502",
+      "n_csx03_49d209_4188669c",
+      "n_csx03_49d209_00ae0ce8",
+      "n_csx03_6235d6_31db0878"
     ],
     "big_o": [
       "n_csx03_0667db_a1322502",
@@ -6134,7 +6528,27 @@
       "n_csx03_a12a25_c40e63b7",
       "n_csx03_71739a_423c56ee",
       "n_csx03_71739a_ae0abe5f",
-      "n_csx03_71739a_bd862986"
+      "n_csx03_71739a_bd862986",
+      "n_csx03_036950_a3127b3e",
+      "n_csx03_036950_8e0ab91b",
+      "n_csx03_036950_fd2efee9",
+      "n_csx03_6e098a_86ddcbc4",
+      "n_csx03_6e098a_69e175c6",
+      "n_csx03_6e098a_137ed094",
+      "n_csx03_6e098a_710c63c3",
+      "n_csx03_6e098a_c54b4a4c",
+      "n_csx03_6e098a_c72d6e9a",
+      "n_csx03_6e098a_d8aa3208",
+      "n_csx03_6e098a_477492a2",
+      "n_csx03_a5b64e_fbc93eaf",
+      "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_dee8be_eee90356",
+      "n_csx03_dee8be_fe7e428c",
+      "n_csx03_dee8be_626040ac",
+      "n_csx03_df99f7_d5a182a7",
+      "n_csx03_df99f7_2c0f7ae6",
+      "n_csx03_8a5b6e_cebcb6fa",
+      "n_csx03_bb3b21_1b20eeff"
     ],
     "stack_operations": [
       "n_csx03_077c14_f24afa77",
@@ -6146,10 +6560,17 @@
       "n_csx03_cf525a_17196c7b",
       "n_csx03_cf525a_28587c2c",
       "n_csx03_cf525a_df3e8108",
-      "n_csx03_cf525a_d4be3117"
+      "n_csx03_cf525a_d4be3117",
+      "n_csx03_8c06ae_eeec1c9c",
+      "n_csx03_8c06ae_31c18e08"
     ],
     "ds_classification": [
-      "n_csx03_077c14_f24afa77"
+      "n_csx03_077c14_f24afa77",
+      "n_csx03_036950_49373c15",
+      "n_csx03_3f205d_ac0cebaf",
+      "n_csx03_5256ed_a4822753",
+      "n_csx03_5256ed_47d7ffab",
+      "n_csx03_5256ed_ee9e0c4e"
     ],
     "stack_implementations": [
       "n_csx03_077c14_5a33fa77",
@@ -6162,10 +6583,23 @@
       "n_csx03_cf525a_f5105375",
       "n_csx03_cf525a_df3e8108",
       "n_csx03_cf525a_0f742fe9",
-      "n_csx03_cf525a_dc1d413f"
+      "n_csx03_cf525a_dc1d413f",
+      "n_csx03_8c06ae_9dc1e81a"
     ],
     "array_vs_linked_list": [
-      "n_csx03_077c14_df43da7e"
+      "n_csx03_077c14_df43da7e",
+      "n_csx03_3f205d_ac0cebaf",
+      "n_csx03_3f205d_1bfee832",
+      "n_csx03_50b042_7961e9b7",
+      "n_csx03_50b042_f6221b1a",
+      "n_csx03_50b042_a421c423",
+      "n_csx03_50b042_a5fd929c",
+      "n_csx03_50b042_f261a684",
+      "n_csx03_50b042_9d402ccf",
+      "n_csx03_50b042_a27033d1",
+      "n_csx03_50b042_26a9c642",
+      "n_csx03_e0ec54_1afb4a8d",
+      "n_csx03_b5a94a_0a183598"
     ],
     "stack_applications": [
       "n_csx03_077c14_3e6094f4",
@@ -6180,11 +6614,9 @@
       "n_csx03_cf525a_8dde1fa2",
       "n_csx03_cf525a_cfcb54e3",
       "n_csx03_cf525a_87eb7aa7",
-      "n_csx03_cf525a_4c5b322e"
-    ],
-    "c_struct_pointers": [
-      "n_csx03_077c14_b37fed0b",
-      "n_csx03_2ac938_50270596"
+      "n_csx03_cf525a_4c5b322e",
+      "n_csx03_8c06ae_31c18e08",
+      "n_csx03_8c06ae_c0940d7a"
     ],
     "circular_linked_list": [
       "n_csx03_09eb9e_04e281a4",
@@ -6208,7 +6640,35 @@
       "n_csx03_09eb9e_28d6e394",
       "n_csx03_09eb9e_f0573561",
       "n_csx03_09eb9e_0609dbfd",
-      "n_csx03_09eb9e_de8682e0"
+      "n_csx03_09eb9e_de8682e0",
+      "n_csx03_3f205d_6fcd65aa",
+      "n_csx03_3f205d_181d45a5",
+      "n_csx03_3f205d_513108bc",
+      "n_csx03_3f205d_48d6ce82",
+      "n_csx03_3f205d_52b75d3b",
+      "n_csx03_3f205d_2aadc9eb",
+      "n_csx03_3f205d_afbb1990",
+      "n_csx03_3f205d_2cd88e6c",
+      "n_csx03_50b042_da1acd1d",
+      "n_csx03_d692cc_cc52e18e",
+      "n_csx03_d692cc_0d739ee5",
+      "n_csx03_d692cc_602fcbe8",
+      "n_csx03_d692cc_a2a1bd08",
+      "n_csx03_d692cc_aa25c86c",
+      "n_csx03_d692cc_96d923cc",
+      "n_csx03_d692cc_4261b718",
+      "n_csx03_d692cc_847e705e",
+      "n_csx03_d692cc_8ba6ee46",
+      "n_csx03_d692cc_abc7ffe4",
+      "n_csx03_d692cc_fafeffa5",
+      "n_csx03_d692cc_04980b1d",
+      "n_csx03_d692cc_b0933bbf",
+      "n_csx03_e0ec54_7cea391f",
+      "n_csx03_031f91_75cf1a4c",
+      "n_csx03_06cbf1_c9f292db",
+      "n_csx03_54e2bc_0bff7935",
+      "n_csx03_743836_f873f6b2",
+      "n_csx03_b5a94a_0a183598"
     ],
     "doubly_linked_list": [
       "n_csx03_09eb9e_2c98d41e",
@@ -6243,7 +6703,35 @@
       "n_csx03_e4233f_c399c83e",
       "n_csx03_e4233f_1db7d570",
       "n_csx03_e4233f_1b58ad3a",
-      "n_csx03_e4233f_9c509319"
+      "n_csx03_e4233f_9c509319",
+      "n_csx03_2c2096_4f2cf2fc",
+      "n_csx03_2c2096_dc9339f5",
+      "n_csx03_2c2096_f21db667",
+      "n_csx03_2c2096_74e26647",
+      "n_csx03_2c2096_0ca7a4b7",
+      "n_csx03_2c2096_e1b60584",
+      "n_csx03_2c2096_86178573",
+      "n_csx03_2c2096_562f5a60",
+      "n_csx03_2c2096_660fdb21",
+      "n_csx03_2c2096_18e57672",
+      "n_csx03_2c2096_2597e88f",
+      "n_csx03_2c2096_0b386de2",
+      "n_csx03_2c2096_22dce4f9",
+      "n_csx03_2c2096_a878870d",
+      "n_csx03_2c2096_e8f3a787",
+      "n_csx03_2c2096_3d9ae79e",
+      "n_csx03_2c2096_8a7061b6",
+      "n_csx03_2c2096_38bf958d",
+      "n_csx03_3f205d_d5271200",
+      "n_csx03_3f205d_bd953ca7",
+      "n_csx03_3f205d_da805924",
+      "n_csx03_3f205d_7c52e44b",
+      "n_csx03_50b042_da1acd1d",
+      "n_csx03_e0ec54_7cea391f",
+      "n_csx03_031f91_75cf1a4c",
+      "n_csx03_22c3af_dfe84bea",
+      "n_csx03_743836_f873f6b2",
+      "n_csx03_a02b23_c18e7429"
     ],
     "singly_linked_list": [
       "n_csx03_09eb9e_856872c5",
@@ -6257,7 +6745,46 @@
       "n_csx03_09eb9e_349e2f1a",
       "n_csx03_09eb9e_8a51bc30",
       "n_csx03_09eb9e_da787df0",
-      "n_csx03_cf525a_f5105375"
+      "n_csx03_cf525a_f5105375",
+      "n_csx03_3f205d_d0eeab27",
+      "n_csx03_3f205d_9f38497e",
+      "n_csx03_3f205d_8fa88e61",
+      "n_csx03_3f205d_6d6e398e",
+      "n_csx03_3f205d_505e1e58",
+      "n_csx03_3f205d_1a59324d",
+      "n_csx03_3f205d_e224b50c",
+      "n_csx03_3f205d_6ead1df2",
+      "n_csx03_3f205d_1bc50a7c",
+      "n_csx03_3f205d_57310c08",
+      "n_csx03_3f205d_5eda1829",
+      "n_csx03_3f205d_985b544e",
+      "n_csx03_3f205d_ccce1f33",
+      "n_csx03_3f205d_4f72a605",
+      "n_csx03_3f205d_c977ce84",
+      "n_csx03_3f205d_0e0aad33",
+      "n_csx03_3f205d_7d8d83f6",
+      "n_csx03_3f205d_2f624c79",
+      "n_csx03_3f205d_f366e690",
+      "n_csx03_50b042_7961e9b7",
+      "n_csx03_50b042_da1acd1d",
+      "n_csx03_50b042_a7f2f5eb",
+      "n_csx03_50b042_2c49d4cf",
+      "n_csx03_50b042_e3b34529",
+      "n_csx03_50b042_0379d961",
+      "n_csx03_50b042_2ea6e15d",
+      "n_csx03_e0ec54_eaafd54c",
+      "n_csx03_e0ec54_3d07e10c",
+      "n_csx03_e0ec54_aa2bd7f5",
+      "n_csx03_e0ec54_52db212c",
+      "n_csx03_e0ec54_7cea391f",
+      "n_csx03_e0ec54_a556ea7b",
+      "n_csx03_e0ec54_6d2c2251",
+      "n_csx03_e0ec54_84b1ed61",
+      "n_csx03_e0ec54_a6549a02",
+      "n_csx03_e0ec54_2c0ca673",
+      "n_csx03_e0ec54_e53cf740",
+      "n_csx03_06cbf1_c9f292db",
+      "n_csx03_22c3af_dfe84bea"
     ],
     "tree_terminology": [
       "n_csx03_2ac938_ee61c8f5",
@@ -6268,25 +6795,119 @@
       "n_csx03_2ac938_ed64939a",
       "n_csx03_2ac938_bc1e0ecf",
       "n_csx03_2ac938_cda34089",
-      "n_csx03_2ac938_dcd59329"
+      "n_csx03_2ac938_dcd59329",
+      "n_csx03_add36b_12e8935e",
+      "n_csx03_add36b_33c89dc0",
+      "n_csx03_add36b_5c985188",
+      "n_csx03_add36b_a505a000",
+      "n_csx03_add36b_cd18529b",
+      "n_csx03_add36b_09c68bbb",
+      "n_csx03_add36b_59519f18",
+      "n_csx03_add36b_f44edb12",
+      "n_csx03_add36b_1d4dea35",
+      "n_csx03_b69971_a7d1b7b3",
+      "n_csx03_b69971_5512d030",
+      "n_csx03_b69971_d8eca8af",
+      "n_csx03_b69971_b345a0cb",
+      "n_csx03_b69971_c67f1eeb",
+      "n_csx03_b69971_c5be6d49",
+      "n_csx03_b69971_8bdbbb49",
+      "n_csx03_b69971_825a1863",
+      "n_csx03_b69971_f18ae79f",
+      "n_csx03_b69971_5b6a98c5",
+      "n_csx03_b69971_12069637",
+      "n_csx03_b69971_77163310",
+      "n_csx03_b69971_ab97c92d",
+      "n_csx03_b69971_ff3a2658",
+      "n_csx03_b69971_be75c8a8",
+      "n_csx03_b69971_3458bae7",
+      "n_csx03_b69971_94f2c5f2",
+      "n_csx03_b69971_0ef3bfa6",
+      "n_csx03_b69971_fbca1319",
+      "n_csx03_b69971_bc3bce20",
+      "n_csx03_b69971_c128ffe3",
+      "n_csx03_b69971_0c9a4b32",
+      "n_csx03_b69971_76745019",
+      "n_csx03_b69971_a4c2df9c",
+      "n_csx03_b69971_979c279c",
+      "n_csx03_b69971_23386922",
+      "n_csx03_b69971_e883f318",
+      "n_csx03_b69971_0237b610",
+      "n_csx03_b69971_1f7b2f71",
+      "n_csx03_c1c964_9f4aa676",
+      "n_csx03_e66cf7_3d6ac1ce",
+      "n_csx03_e66cf7_a500185b",
+      "n_csx03_e66cf7_49cc1a7f",
+      "n_csx03_e66cf7_e9b5b029",
+      "n_csx03_e66cf7_9127900a",
+      "n_csx03_e66cf7_75522723",
+      "n_csx03_e66cf7_42ee38ee",
+      "n_csx03_e66cf7_a2a95a30",
+      "n_csx03_248507_aeaf396f"
     ],
     "binary_tree_representation": [
       "n_csx03_2ac938_ed64939a",
       "n_csx03_2ac938_dcd59329",
-      "n_csx03_2ac938_50270596"
+      "n_csx03_2ac938_50270596",
+      "n_csx03_754fb7_3e280080",
+      "n_csx03_754fb7_b62590de",
+      "n_csx03_754fb7_a8cdc26a",
+      "n_csx03_754fb7_23629f41",
+      "n_csx03_754fb7_a2df8343",
+      "n_csx03_754fb7_bc8f6577",
+      "n_csx03_add36b_1d4dea35",
+      "n_csx03_add36b_d67489b3",
+      "n_csx03_c1c964_f3c665c0",
+      "n_csx03_c1c964_cc13b51a",
+      "n_csx03_c1c964_0695c850",
+      "n_csx03_c1c964_f06a5a79",
+      "n_csx03_e66cf7_9127900a",
+      "n_csx03_e66cf7_788bdd01",
+      "n_csx03_e66cf7_a2a95a30",
+      "n_csx03_e66cf7_e17934ee",
+      "n_csx03_a02b23_c18e7429"
     ],
     "preorder_traversal": [
-      "n_csx03_2ac938_e978ed9c"
+      "n_csx03_2ac938_e978ed9c",
+      "n_csx03_c1c964_e49cb580",
+      "n_csx03_c1c964_edbf3836",
+      "n_csx03_e66cf7_700ed2d7",
+      "n_csx03_e66cf7_59dc03c4"
     ],
     "inorder_traversal": [
-      "n_csx03_2ac938_e978ed9c"
+      "n_csx03_2ac938_e978ed9c",
+      "n_csx03_b30ea8_d109f071",
+      "n_csx03_c1c964_e49cb580",
+      "n_csx03_c1c964_edbf3836",
+      "n_csx03_df99f7_45af4817",
+      "n_csx03_e66cf7_700ed2d7",
+      "n_csx03_e66cf7_59dc03c4",
+      "n_csx03_8f9b93_607d791e",
+      "n_csx03_c6f1b1_2fcae3aa",
+      "n_csx03_eb8722_ea6d6e60"
     ],
     "postorder_traversal": [
-      "n_csx03_2ac938_e978ed9c"
+      "n_csx03_2ac938_e978ed9c",
+      "n_csx03_c1c964_e49cb580",
+      "n_csx03_c1c964_edbf3836",
+      "n_csx03_e66cf7_700ed2d7",
+      "n_csx03_e66cf7_59dc03c4",
+      "n_csx03_8f9b93_607d791e"
     ],
     "bst_search_insert": [
       "n_csx03_4aca85_bdbc4b60",
-      "n_csx03_4aca85_45bfb71c"
+      "n_csx03_4aca85_45bfb71c",
+      "n_csx03_036950_992d430b",
+      "n_csx03_b30ea8_e0ba4382",
+      "n_csx03_b30ea8_812f61d9",
+      "n_csx03_b30ea8_19c25e73",
+      "n_csx03_b30ea8_55a43739",
+      "n_csx03_b30ea8_0dcbd615",
+      "n_csx03_c1c964_cc13b51a",
+      "n_csx03_c1c964_0695c850",
+      "n_csx03_c1c964_f06a5a79",
+      "n_csx03_c95a08_3d8a3401",
+      "n_csx03_c95a08_c0f9f370"
     ],
     "avl_rotations": [
       "n_csx03_4aca85_38244400",
@@ -6298,7 +6919,26 @@
       "n_csx03_4aca85_74b58920",
       "n_csx03_4aca85_6b70d26d",
       "n_csx03_4aca85_782843ab",
-      "n_csx03_4aca85_0b92d5e6"
+      "n_csx03_4aca85_0b92d5e6",
+      "n_csx03_c95a08_5f73b701",
+      "n_csx03_c95a08_7c1b9c81",
+      "n_csx03_c95a08_a914154d",
+      "n_csx03_c95a08_b652ef95",
+      "n_csx03_c95a08_c9f482cd",
+      "n_csx03_c95a08_ae222818",
+      "n_csx03_c95a08_c311191a",
+      "n_csx03_df99f7_a3b471d0",
+      "n_csx03_df99f7_a375308a",
+      "n_csx03_df99f7_7b373432",
+      "n_csx03_df99f7_49ac850c",
+      "n_csx03_df99f7_fba97167",
+      "n_csx03_df99f7_4aefabbe",
+      "n_csx03_df99f7_d7194ce1",
+      "n_csx03_df99f7_f06dae8e",
+      "n_csx03_df99f7_7ae15c0c",
+      "n_csx03_df99f7_a95533da",
+      "n_csx03_df99f7_c015e002",
+      "n_csx03_df99f7_91ba47e1"
     ],
     "avl_insert_delete": [
       "n_csx03_4aca85_a4203a2e",
@@ -6306,36 +6946,79 @@
       "n_csx03_4aca85_74b58920",
       "n_csx03_4aca85_6b70d26d",
       "n_csx03_4aca85_782843ab",
-      "n_csx03_4aca85_675ba687"
+      "n_csx03_4aca85_675ba687",
+      "n_csx03_c95a08_c0f9f370",
+      "n_csx03_c95a08_b652ef95",
+      "n_csx03_c95a08_ad95f4af",
+      "n_csx03_c95a08_c9f482cd",
+      "n_csx03_c95a08_ae222818",
+      "n_csx03_c95a08_c311191a",
+      "n_csx03_df99f7_a3b471d0",
+      "n_csx03_df99f7_a375308a",
+      "n_csx03_df99f7_7b373432",
+      "n_csx03_df99f7_d7194ce1",
+      "n_csx03_df99f7_f06dae8e",
+      "n_csx03_df99f7_7ae15c0c",
+      "n_csx03_df99f7_03d3451e",
+      "n_csx03_df99f7_a95533da",
+      "n_csx03_df99f7_91ba47e1",
+      "n_csx03_df99f7_fcfe39a9",
+      "n_csx03_df99f7_2c0f7ae6",
+      "n_csx03_8e6969_20e88a77"
     ],
     "graph_terminology": [
       "n_csx03_a12a25_6c332825",
       "n_csx03_a12a25_0ce28d5f",
-      "n_csx03_a12a25_c40e63b7"
+      "n_csx03_a12a25_c40e63b7",
+      "n_csx03_a5b64e_ed171984",
+      "n_csx03_a5b64e_19f6e283",
+      "n_csx03_a5b64e_5b45a5f5",
+      "n_csx03_d0f5fe_8af22872",
+      "n_csx03_d0f5fe_b893fca3",
+      "n_csx03_ece97b_626265d2",
+      "n_csx03_ece97b_f175bdbd",
+      "n_csx03_ece97b_f1ab87a9",
+      "n_csx03_ece97b_f7723fa8",
+      "n_csx03_ece97b_c8f1deff"
     ],
     "adjacency_matrix": [
       "n_csx03_a12a25_a734bdc4",
-      "n_csx03_a12a25_d1023b64"
+      "n_csx03_a12a25_d1023b64",
+      "n_csx03_d0f5fe_3b9a16bf",
+      "n_csx03_6cddbc_6a886da8"
     ],
     "adjacency_list": [
-      "n_csx03_a12a25_d1023b64"
+      "n_csx03_a12a25_d1023b64",
+      "n_csx03_d0f5fe_3b9a16bf",
+      "n_csx03_6cddbc_6a886da8"
     ],
     "bfs": [
       "n_csx03_a12a25_b2b2a7a1",
       "n_csx03_a12a25_d2d39e71",
-      "n_csx03_a12a25_5d78e57c"
+      "n_csx03_a12a25_5d78e57c",
+      "n_csx03_a5b64e_19f6e283",
+      "n_csx03_d0f5fe_93345ff2",
+      "n_csx03_d0f5fe_109944a1",
+      "n_csx03_d0f5fe_63e47cf0",
+      "n_csx03_abf34c_6bc1650c"
     ],
     "dfs": [
       "n_csx03_a12a25_b2b2a7a1",
       "n_csx03_a12a25_d9ae5bac",
       "n_csx03_a12a25_16a115f7",
-      "n_csx03_a12a25_375b4bad"
+      "n_csx03_a12a25_375b4bad",
+      "n_csx03_a5b64e_19f6e283",
+      "n_csx03_d0f5fe_fc3cb6ec",
+      "n_csx03_d0f5fe_4bfb96c2"
     ],
     "sort_properties": [
       "n_csx03_71739a_efe87746",
       "n_csx03_71739a_245bfb4b",
       "n_csx03_71739a_423c56ee",
-      "n_csx03_71739a_ae0abe5f"
+      "n_csx03_71739a_ae0abe5f",
+      "n_csx03_49d209_a325e1f2",
+      "n_csx03_49d209_34865862",
+      "n_csx03_8e6969_20e88a77"
     ],
     "bubble_sort": [
       "n_csx03_71739a_21f8489b",
@@ -6349,33 +7032,189 @@
       "n_csx03_71739a_2858fc8c",
       "n_csx03_71739a_bd862986"
     ],
-    "c_operator_precedence": [
-      "n_csx03_777739_a72e8d68",
-      "n_csx03_777739_ce675d81"
-    ],
-    "c_struct_basics": [
-      "n_csx03_cf525a_0f742fe9"
-    ],
-    "c_unions": [
-      "n_csx03_cf525a_dc1d413f"
-    ],
     "queue_operations": [
       "n_csx03_cf525a_f7744e2f",
       "n_csx03_cf525a_22023d1e",
       "n_csx03_cf525a_ca26aea7",
       "n_csx03_cf525a_1d04dc46",
-      "n_csx03_cf525a_67bdb68b"
+      "n_csx03_cf525a_67bdb68b",
+      "n_csx03_8c06ae_eeec1c9c",
+      "n_csx03_8c06ae_f6ac6e40",
+      "n_csx03_8c06ae_93a387b2",
+      "n_csx03_a8cb64_73b8e17b",
+      "n_csx03_a8cb64_14e6356f",
+      "n_csx03_a8cb64_a0483392",
+      "n_csx03_a8cb64_6ef706ba",
+      "n_csx03_6235d6_31db0878",
+      "n_csx03_bd16a4_c5fe83b2"
     ],
     "linked_queue": [
       "n_csx03_cf525a_ca26aea7",
-      "n_csx03_cf525a_1d04dc46"
+      "n_csx03_cf525a_1d04dc46",
+      "n_csx03_8c06ae_93a387b2",
+      "n_csx03_a8cb64_db723769",
+      "n_csx03_a8cb64_af5fd443"
     ],
     "circular_queue": [
-      "n_csx03_cf525a_67bdb68b"
+      "n_csx03_cf525a_67bdb68b",
+      "n_csx03_a8cb64_68414a05",
+      "n_csx03_a8cb64_a3649266",
+      "n_csx03_a8cb64_c21214df"
     ],
     "priority_queue_adt": [
       "n_csx03_cf525a_40b130e5",
-      "n_csx03_cf525a_a738a0bd"
+      "n_csx03_cf525a_a738a0bd",
+      "n_csx03_754fb7_b62590de",
+      "n_csx03_754fb7_a8cdc26a",
+      "n_csx03_754fb7_8c09b9db",
+      "n_csx03_a5b64e_1b1decb9",
+      "n_csx03_a8cb64_5b93afae",
+      "n_csx03_a8cb64_809db77a",
+      "n_csx03_a8cb64_af5fd443"
+    ],
+    "adt_interface_vs_implementation": [
+      "n_csx03_036950_fd1d5b81",
+      "n_csx03_036950_a20f3382",
+      "n_csx03_036950_5d58b761",
+      "n_csx03_82f6e1_c1371615",
+      "n_csx03_8c06ae_55a3fe7d"
+    ],
+    "step_counting": [
+      "n_csx03_036950_49373c15",
+      "n_csx03_6e098a_710c63c3",
+      "n_csx03_6e098a_c54b4a4c",
+      "n_csx03_6e098a_c72d6e9a",
+      "n_csx03_6e098a_d8aa3208",
+      "n_csx03_6e098a_477492a2",
+      "n_csx03_e8c796_dda321bd"
+    ],
+    "big_theta": [
+      "n_csx03_036950_f612b1c2",
+      "n_csx03_036950_8e0ab91b",
+      "n_csx03_036950_fd2efee9",
+      "n_csx03_6e098a_69e175c6"
+    ],
+    "big_omega": [
+      "n_csx03_036950_a3127b3e",
+      "n_csx03_036950_8e0ab91b",
+      "n_csx03_6e098a_69e175c6",
+      "n_csx03_bb3b21_1b20eeff"
+    ],
+    "recursion_tracing": [
+      "n_csx03_10dd53_d5919d36",
+      "n_csx03_10dd53_e3fa1dae",
+      "n_csx03_82acbf_3ea04fc0",
+      "n_csx03_82acbf_7e9d311d",
+      "n_csx03_dee8be_eee90356",
+      "n_csx03_dee8be_fe7e428c",
+      "n_csx03_dee8be_626040ac",
+      "n_csx03_12cb13_9a68d281"
+    ],
+    "b_trees": [
+      "n_csx03_1c3fea_cd03b993",
+      "n_csx03_1c3fea_f6ef189d",
+      "n_csx03_1c3fea_be6bc0be",
+      "n_csx03_1c3fea_0a19553b",
+      "n_csx03_1c3fea_d1b27888",
+      "n_csx03_1c3fea_e295b363",
+      "n_csx03_1c3fea_4004a3e7",
+      "n_csx03_1c3fea_085bf9bd",
+      "n_csx03_1c3fea_05880a1f",
+      "n_csx03_1c3fea_9a9164ed",
+      "n_csx03_3a355c_df27a285",
+      "n_csx03_3a355c_8d8be302",
+      "n_csx03_3a355c_9e74d018",
+      "n_csx03_3a355c_f80b3e0d",
+      "n_csx03_3a355c_1e6221a5",
+      "n_csx03_3a355c_e3cad0f3",
+      "n_csx03_3a355c_f30af96a",
+      "n_csx03_3a355c_93db3427",
+      "n_csx03_3a355c_f053bd32",
+      "n_csx03_3a355c_ac0fa865",
+      "n_csx03_3a355c_9526eadc",
+      "n_csx03_3a355c_7a657f19",
+      "n_csx03_3a355c_83a0246d",
+      "n_csx03_3a355c_c80463b6",
+      "n_csx03_3a355c_1ebee2f6",
+      "n_csx03_3a355c_10977674",
+      "n_csx03_3a355c_92485ebf",
+      "n_csx03_3a355c_552132ef",
+      "n_csx03_3a355c_feb92c26",
+      "n_csx03_3a355c_2dc6801a",
+      "n_csx03_abf34c_6bc1650c",
+      "n_csx03_e73722_a912be8f"
+    ],
+    "merge_sort": [
+      "n_csx03_49d209_85a64062",
+      "n_csx03_49d209_bf1b4bbe",
+      "n_csx03_49d209_4b81720e"
+    ],
+    "quick_sort": [
+      "n_csx03_49d209_7144f0b9",
+      "n_csx03_49d209_695e5ac8",
+      "n_csx03_49d209_fc5eccb9",
+      "n_csx03_49d209_75b8f9c8",
+      "n_csx03_49d209_d308d666",
+      "n_csx03_49d209_978c2840",
+      "n_csx03_49d209_a4525ab0",
+      "n_csx03_49d209_a7e70588",
+      "n_csx03_49d209_82806f73"
+    ],
+    "heap_sort": [
+      "n_csx03_49d209_00ae0ce8",
+      "n_csx03_49d209_9bae206b",
+      "n_csx03_49d209_5bea7d12",
+      "n_csx03_49d209_8a9fa74b",
+      "n_csx03_49d209_b4e34525",
+      "n_csx03_96e370_1ca4571c"
+    ],
+    "growth_rate_ordering": [
+      "n_csx03_6e098a_137ed094"
+    ],
+    "space_complexity": [
+      "n_csx03_82acbf_d9788ce4",
+      "n_csx03_a5b64e_fbc93eaf",
+      "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_8a5b6e_cebcb6fa",
+      "n_csx03_96e370_1ca4571c",
+      "n_csx03_bd16a4_c5fe83b2",
+      "n_csx03_d4a537_a15f1198"
+    ],
+    "prim_mst": [
+      "n_csx03_a5b64e_f0a4503b",
+      "n_csx03_a5b64e_1b1decb9",
+      "n_csx03_a5b64e_874835d6",
+      "n_csx03_a5b64e_3d341d7f",
+      "n_csx03_a5b64e_17af8102",
+      "n_csx03_a5b64e_4db6f799"
+    ],
+    "kruskal_mst": [
+      "n_csx03_a5b64e_f0a4503b",
+      "n_csx03_a5b64e_09dd3134",
+      "n_csx03_a5b64e_8529614a",
+      "n_csx03_a5b64e_83b0a584",
+      "n_csx03_a5b64e_f22faf7c",
+      "n_csx03_a5b64e_4db6f799"
+    ],
+    "disjoint_set_union": [
+      "n_csx03_a5b64e_09dd3134"
+    ],
+    "deque": [
+      "n_csx03_a8cb64_519f9bfe",
+      "n_csx03_1f6737_8c65a1a2"
+    ],
+    "bst_delete": [
+      "n_csx03_b30ea8_48630d0b",
+      "n_csx03_b30ea8_73dd84b2",
+      "n_csx03_c1c964_7c6e6d89",
+      "n_csx03_c1c964_31cc1368"
+    ],
+    "recursion_with_explicit_stack": [
+      "n_csx03_12cb13_9a68d281",
+      "n_csx03_e8c796_dda321bd"
+    ],
+    "tree_from_traversals": [
+      "n_csx03_248507_aeaf396f"
     ],
     "phasors": [
       "n_eex02_0ca260_6ad14048",
@@ -6582,6 +7421,11 @@
     "intercultural_neutral_language": [
       "n_hsx01_36ac20_78235bbc"
     ],
+    "statement_of_purpose": [
+      "n_hsx01_9358e7_7532a43f",
+      "n_hsx01_ecd564_77515be0",
+      "n_hsx05_de86ad_1c52c226"
+    ],
     "linear_map_definition": [
       "n_max01_056b15_1ed077b3",
       "n_max01_056b15_14f6ddaa",
@@ -6724,6 +7568,7 @@
       "n_hsx37_cc3e1a_15b513aa",
       "n_hsx37_cc3e1a_1a9e245a",
       "n_hsx37_cc3e1a_55b544ac",
+      "n_hsx39_e83674_c7c227a0",
       "n_csx17_94d330_1d74e1ed",
       "n_csx17_94d330_89fe23a5",
       "n_csx17_94d330_e15eaf32",
@@ -6773,6 +7618,11 @@
       "n_hsx35_9b24ca_8f20582e",
       "n_hsx35_9b24ca_90cfe98b",
       "n_hsx35_9b24ca_6e3535e5",
+      "n_hsx39_1f2b6d_d491994d",
+      "n_hsx39_32869f_effe3481",
+      "n_hsx39_45ef89_93fe319d",
+      "n_hsx39_8222c8_874557b0",
+      "n_hsx39_99c5a2_28dd196a",
       "n_csx17_94d330_66f56f2f"
     ],
     "maximum_likelihood": [
@@ -6912,6 +7762,7 @@
       "n_hsx35_71b499_690431fe",
       "n_hsx35_9b24ca_2aef412a",
       "n_hsx35_9b24ca_99ba97c4",
+      "n_hsx39_9f5105_a11ddc39",
       "n_csx17_94d330_6ce8200e",
       "n_csx17_94d330_72058b1d",
       "n_csx17_94d330_3ac1c3ec",
@@ -6938,6 +7789,8 @@
       "n_max02_f8f489_12d6f5b7",
       "n_max02_f8f489_16848296",
       "n_max02_f8f489_76435d91",
+      "n_hsx39_5d6c59_8facf484",
+      "n_hsx39_9bf158_fe2eba45",
       "n_csx17_94d330_321dd0b9",
       "n_csx17_94d330_acd23544",
       "n_csx17_94d330_9b7b5d79"
@@ -7669,7 +8522,8 @@
       "n_hsx35_9b24ca_8318e120"
     ],
     "variance_two_sided_test": [
-      "n_hsx35_4ac882_47ec2d9b"
+      "n_hsx35_4ac882_47ec2d9b",
+      "n_hsx35_00c466_654a220f"
     ],
     "one_sample_t_test": [
       "n_hsx35_4ac882_47ec2d9b",
@@ -7713,7 +8567,9 @@
       "n_hsx35_9b24ca_070aa5b6"
     ],
     "random_sample_iid": [
-      "n_hsx35_9b24ca_b431cb8c"
+      "n_hsx35_9b24ca_b431cb8c",
+      "n_hsx35_9f153a_df2b7ffe",
+      "n_hsx35_ee1539_563d0ff7"
     ],
     "mse_criterion": [
       "n_hsx35_9b24ca_0a002aad",
@@ -7729,7 +8585,8 @@
     ],
     "mle_properties": [
       "n_hsx35_9b24ca_05073042",
-      "n_hsx35_9b24ca_b99097f9"
+      "n_hsx35_9b24ca_b99097f9",
+      "n_hsx35_9f153a_df2b7ffe"
     ],
     "order_statistics_definition": [
       "n_hsx35_9b24ca_69362f32",
@@ -7739,7 +8596,10 @@
       "n_hsx35_9b24ca_b0206255",
       "n_hsx35_9b24ca_687c2e9d",
       "n_hsx35_9b24ca_6ebe21a2",
-      "n_hsx35_9b24ca_4504a24a"
+      "n_hsx35_9b24ca_4504a24a",
+      "n_hsx35_0d39fa_d3ff37f1",
+      "n_hsx35_5bc457_7b7759dc",
+      "n_hsx35_94b1a3_9faeb994"
     ],
     "sample_min_max_range": [
       "n_hsx35_9b24ca_e04d098c",
@@ -7769,7 +8629,11 @@
       "n_hsx35_9b24ca_fae8e87f",
       "n_hsx35_9b24ca_48f1d58c",
       "n_hsx35_9b24ca_01617e9c",
-      "n_hsx35_9b24ca_31c044cf"
+      "n_hsx35_9b24ca_31c044cf",
+      "n_hsx35_00c466_654a220f",
+      "n_hsx35_0d39fa_d3ff37f1",
+      "n_hsx35_5bc457_7b7759dc",
+      "n_hsx35_ee1539_563d0ff7"
     ],
     "pivotal_quantities": [
       "n_hsx35_9b24ca_8f9a5c11",
@@ -7800,10 +8664,14 @@
       "n_hsx35_9b24ca_9c1b2bfe"
     ],
     "bayes_poisson_exponential_gamma": [
-      "n_hsx35_9b24ca_71556925"
+      "n_hsx35_9b24ca_71556925",
+      "n_hsx35_5b0974_75fa6a36"
     ],
     "null_alternative_hypotheses": [
       "n_hsx35_9b24ca_e9dbed33"
+    ],
+    "bayes_binomial_beta": [
+      "n_hsx35_5b0974_75fa6a36"
     ],
     "positive_normative_economics": [
       "n_hsx36_abe33d_92e4521b"
@@ -7812,7 +8680,13 @@
       "n_hsx36_abe33d_92e4521b",
       "n_hsx36_abe33d_1df3f4d4",
       "n_hsx36_abe33d_5880e6a7",
-      "n_hsx36_abe33d_c0e68509"
+      "n_hsx36_abe33d_c0e68509",
+      "n_hsx41_1c15cd_dcc04f70",
+      "n_hsx41_591ba1_1756f67d",
+      "n_hsx41_74b223_47ea8fdd",
+      "n_hsx41_a0fde2_4b9cd949",
+      "n_hsx41_c66641_59eb7b40",
+      "n_hsx41_d9c59a_9f316c4e"
     ],
     "marginal_utility": [
       "n_hsx36_abe33d_92e4521b",
@@ -7851,7 +8725,9 @@
     "budget_constraint": [
       "n_hsx36_abe33d_375dc6d5",
       "n_hsx36_abe33d_14f1d34c",
-      "n_hsx36_abe33d_b940af3a"
+      "n_hsx36_abe33d_b940af3a",
+      "n_hsx41_5d082c_79e6be39",
+      "n_hsx41_a0fde2_4b9cd949"
     ],
     "income_elasticity_demand": [
       "n_hsx36_abe33d_14f1d34c"
@@ -7911,9 +8787,29 @@
     "elasticity_total_revenue": [
       "n_hsx36_abe33d_3eb31a1f"
     ],
+    "government_and_markets": [
+      "n_hsx36_4e77fd_dfea8acb"
+    ],
+    "alternative_economic_systems": [
+      "n_hsx36_4e77fd_dfea8acb",
+      "n_hsx36_672010_44aef984",
+      "n_hsx36_672010_7c2567ab"
+    ],
+    "price_adjustment_mechanism": [
+      "n_hsx36_fefb28_2829484e"
+    ],
+    "macro_equilibrium": [
+      "n_hsx36_fefb28_2829484e"
+    ],
+    "aggregate_supply": [
+      "n_hsx36_fefb28_2829484e",
+      "n_hsx42_f4f22a_bbdb6280"
+    ],
     "mvn_sample_mean_covariance": [
       "n_hsx37_8a3615_cfd30a75",
-      "n_hsx37_8a3615_09886ea9"
+      "n_hsx37_8a3615_09886ea9",
+      "n_hsx37_cca1c3_1645c5b2",
+      "n_hsx37_fa055d_01409a21"
     ],
     "mvn_density_contours": [
       "n_hsx37_8a3615_09886ea9"
@@ -7929,7 +8825,12 @@
       "n_hsx37_8a3615_93bcdb34",
       "n_hsx37_8a3615_390e51ce",
       "n_hsx37_8a3615_b93d9deb",
-      "n_hsx37_8a3615_d3cc336e"
+      "n_hsx37_8a3615_d3cc336e",
+      "n_hsx43_585e0b_02228439",
+      "n_hsx43_5a2454_80d71d37",
+      "n_hsx43_9aedcc_0d36d5c3",
+      "n_hsx43_db4aa3_9091dfde",
+      "n_hsx43_efea09_573f1e47"
     ],
     "multiple_r2_multicollinearity": [
       "n_hsx37_8a3615_c98a8a1a",
@@ -7971,11 +8872,16 @@
       "n_hsx37_8a3615_cda1e8a9",
       "n_hsx37_8a3615_7a36a3e4",
       "n_hsx37_8a3615_fcb9658b",
-      "n_hsx37_8a3615_e8299e0c"
+      "n_hsx37_8a3615_e8299e0c",
+      "n_hsx37_a41763_7a94d9e2"
     ],
     "simple_regression_inference": [
       "n_hsx37_8a3615_ae1e001e",
-      "n_hsx37_8a3615_f2e20e13"
+      "n_hsx37_8a3615_f2e20e13",
+      "n_hsx37_6f30b0_1ce67106",
+      "n_hsx37_6f30b0_a3222b9e",
+      "n_hsx37_6f30b0_f5fdc575",
+      "n_hsx37_cca1c3_1645c5b2"
     ],
     "pca_population_derivation": [
       "n_hsx37_8a3615_931e1d4b",
@@ -8008,6 +8914,17 @@
       "n_hsx37_8a3615_6de1e38f",
       "n_hsx37_8a3615_f18108cb"
     ],
+    "simple_regression_ols": [
+      "n_hsx37_6f30b0_0890f6f3",
+      "n_hsx37_6f30b0_1ce67106",
+      "n_hsx37_6f30b0_a3222b9e",
+      "n_hsx37_6f30b0_f5fdc575",
+      "n_hsx37_fa055d_01409a21",
+      "n_hsx43_603216_64e28ce9",
+      "n_hsx43_667188_763b2b9c",
+      "n_hsx43_a7fa6b_221ab45b",
+      "n_hsx43_e9df7c_97fe69d4"
+    ],
     "medieval_just_price": [
       "n_hsx38_02366b_62a17972",
       "n_hsx38_6cafe2_fc638cb7",
@@ -8024,6 +8941,7 @@
       "n_hsx38_70d4a1_4f32f377",
       "n_hsx38_cdb2cd_999fae39",
       "n_hsx38_cdb2cd_8cc7f833",
+      "n_hsx38_a2d30c_b42da8df",
       "n_hsx42_f4f22a_2d407339"
     ],
     "mercantilist_state_regulation": [
@@ -8038,7 +8956,9 @@
       "n_hsx38_63cf0a_af6cf80f",
       "n_hsx38_70d4a1_5ea79ad2",
       "n_hsx38_70d4a1_14c12411",
-      "n_hsx38_70d4a1_bc0e16a0"
+      "n_hsx38_70d4a1_bc0e16a0",
+      "n_hsx38_8be826_d02e41a6",
+      "n_hsx38_a2d30c_b42da8df"
     ],
     "mercantilist_bullionism_trade_balance": [
       "n_hsx38_02366b_53fceede",
@@ -8097,7 +9017,8 @@
     "walras_general_equilibrium": [
       "n_hsx38_2ef84d_4d8a817b",
       "n_hsx38_2ef84d_75f0273f",
-      "n_hsx38_7ff53c_1d2cacdd"
+      "n_hsx38_7ff53c_1d2cacdd",
+      "n_hsx38_767138_9be14cb0"
     ],
     "marshall_supply_demand": [
       "n_hsx38_2ef84d_76097e14",
@@ -8110,10 +9031,12 @@
     "time_preference_interest": [
       "n_hsx38_2ef84d_c02e974b",
       "n_hsx38_7ff53c_812dee83",
-      "n_hsx38_cdb2cd_8cc7f833"
+      "n_hsx38_cdb2cd_8cc7f833",
+      "n_hsx38_28af97_f9654132"
     ],
     "pareto_efficiency": [
-      "n_hsx38_2ef84d_f1b4ff40"
+      "n_hsx38_2ef84d_f1b4ff40",
+      "n_hsx38_daf3d9_15f6cb71"
     ],
     "smith_labour_measure_value": [
       "n_hsx38_4593ec_3d3c5a44",
@@ -8140,14 +9063,20 @@
       "n_hsx38_5d5892_5ccf8bf9",
       "n_hsx38_5d5892_6a06b9f9",
       "n_hsx38_671e25_9ade18bd",
-      "n_hsx38_671e25_eeaab6fd"
+      "n_hsx38_671e25_eeaab6fd",
+      "n_hsx38_10cc6e_61aa1220",
+      "n_hsx38_28af97_f9654132",
+      "n_hsx38_9a66db_efc09fc9"
     ],
     "smith_natural_incomes": [
-      "n_hsx38_4fa332_3cce536d"
+      "n_hsx38_4fa332_3cce536d",
+      "n_hsx38_8be826_d02e41a6",
+      "n_hsx38_9a66db_efc09fc9"
     ],
     "petty_political_arithmetic": [
       "n_hsx38_4fa332_cabf892f",
-      "n_hsx38_63cf0a_7fdc6d2c"
+      "n_hsx38_63cf0a_7fdc6d2c",
+      "n_hsx38_3861f6_ea28e1a9"
     ],
     "quesnay_tableau_economique": [
       "n_hsx38_4fa332_15db971a",
@@ -8160,7 +9089,8 @@
     "smith_diamond_water": [
       "n_hsx38_5d5892_8ebe23f6",
       "n_hsx38_671e25_ee2ea19e",
-      "n_hsx38_a7e210_4809c6ae"
+      "n_hsx38_a7e210_4809c6ae",
+      "n_hsx38_10cc6e_61aa1220"
     ],
     "smith_division_of_labour": [
       "n_hsx38_5d5892_8ebe23f6",
@@ -8168,7 +9098,9 @@
     ],
     "smith_role_of_state": [
       "n_hsx38_5d5892_8ebe23f6",
-      "n_hsx38_671e25_bc3190b4"
+      "n_hsx38_671e25_bc3190b4",
+      "n_hsx38_3861f6_ea28e1a9",
+      "n_hsx38_d03898_481f7c36"
     ],
     "ricardo_comparative_advantage": [
       "n_hsx38_5d5892_6a06b9f9",
@@ -8197,13 +9129,27 @@
     "post_keynes_neoclassical_synthesis": [
       "n_hsx38_e5b55b_e1d526b9",
       "n_hsx38_e5b55b_436cc644",
-      "n_hsx38_e5b55b_3e428a8b"
+      "n_hsx38_e5b55b_3e428a8b",
+      "n_hsx38_767138_9be14cb0",
+      "n_hsx38_d03898_481f7c36"
     ],
     "keynes_liquidity_preference": [
       "n_hsx38_fda9be_5bb14b52",
       "n_hsx42_f4f22a_f7753495",
       "n_hsx42_f4f22a_763f0a87",
       "n_hsx42_f4f22a_a08f3901"
+    ],
+    "renewal_process": [
+      "n_hsx39_5d6c59_8facf484"
+    ],
+    "independence_of_events_and_variables": [
+      "n_hsx39_9bf158_fe2eba45"
+    ],
+    "dtmc_stationary_distribution": [
+      "n_hsx39_cc57a0_cda4a602"
+    ],
+    "dtmc_transition_matrix": [
+      "n_hsx39_cc57a0_cda4a602"
     ],
     "big_push_theory": [
       "n_hsx40_1137eb_6cc550a3",
@@ -8212,7 +9158,9 @@
       "n_hsx40_4f79c1_ecd1e6a5",
       "n_hsx40_4f79c1_4a6644a5",
       "n_hsx40_4f79c1_50419369",
-      "n_hsx40_cd6085_2ef43b2d"
+      "n_hsx40_cd6085_2ef43b2d",
+      "n_hsx40_95680e_eb29bdd1",
+      "n_hsx40_ef2230_467f50cb"
     ],
     "coordination_failure_poverty_trap": [
       "n_hsx40_1137eb_6cc550a3",
@@ -8238,7 +9186,11 @@
       "n_hsx40_907787_310effde",
       "n_hsx40_907787_4ab792f7",
       "n_hsx40_cf287b_bf796105",
-      "n_hsx40_cf287b_8a1e32de"
+      "n_hsx40_cf287b_8a1e32de",
+      "n_hsx40_3ed893_1b2fa864",
+      "n_hsx40_546c81_9b04f1bc",
+      "n_hsx40_ad51af_9f7f7988",
+      "n_hsx40_ef2230_467f50cb"
     ],
     "growth_definition_classical_to_sen": [
       "n_hsx40_1137eb_e998dcec",
@@ -8266,15 +9218,21 @@
       "n_hsx40_1137eb_d7a325ee",
       "n_hsx40_3401e3_3d64f10a",
       "n_hsx40_427c87_fa7fc81b",
-      "n_hsx40_cb5f97_c13f02c5"
+      "n_hsx40_cb5f97_c13f02c5",
+      "n_hsx40_ad51af_9f7f7988"
     ],
     "headcount_poverty_ratio": [
       "n_hsx40_1137eb_736335c3",
-      "n_hsx40_427c87_97890a34"
+      "n_hsx40_427c87_97890a34",
+      "n_hsx40_106b64_009424e4",
+      "n_hsx40_7a3e8c_57555e28",
+      "n_hsx40_92fe2e_a5414849"
     ],
     "basic_needs_poverty": [
       "n_hsx40_1137eb_99d16fa2",
-      "n_hsx40_cf287b_11ef8fd4"
+      "n_hsx40_cf287b_11ef8fd4",
+      "n_hsx40_2b1e1d_76ea51b7",
+      "n_hsx40_92fe2e_a5414849"
     ],
     "gini_inequality_measure": [
       "n_hsx40_1137eb_c0a0d644",
@@ -8292,7 +9250,9 @@
       "n_hsx40_6c43e0_ef645f6e",
       "n_hsx40_6c43e0_cd02fc2e",
       "n_hsx40_6c43e0_df844ea5",
-      "n_hsx40_6c43e0_1f86bdc6"
+      "n_hsx40_6c43e0_1f86bdc6",
+      "n_hsx40_106b64_009424e4",
+      "n_hsx40_3fba8e_031ec145"
     ],
     "income_divergence": [
       "n_hsx40_1137eb_805835a8",
@@ -8307,14 +9267,16 @@
       "n_hsx40_cd6085_fb681bec"
     ],
     "education_human_capital": [
-      "n_hsx40_427c87_89f964f4"
+      "n_hsx40_427c87_89f964f4",
+      "n_hsx40_389631_5b126ce6"
     ],
     "kuznets_curve": [
       "n_hsx40_427c87_89f964f4",
       "n_hsx40_427c87_00657acd",
       "n_hsx40_907787_1d821821",
       "n_hsx40_907787_cedda1fd",
-      "n_hsx40_907787_aa0f261d"
+      "n_hsx40_907787_aa0f261d",
+      "n_hsx40_5a6def_a060d0f3"
     ],
     "nutrition_poverty_trap": [
       "n_hsx40_427c87_21b98070",
@@ -8327,11 +9289,18 @@
       "n_hsx40_427c87_586fdf55",
       "n_hsx40_427c87_00657acd",
       "n_hsx40_8f7034_ab09b434",
-      "n_hsx40_b3a4e7_87d7044f"
+      "n_hsx40_b3a4e7_87d7044f",
+      "n_hsx40_640390_f06759aa",
+      "n_hsx40_789c2b_41caf8a1",
+      "n_hsx40_7d86db_0ee7c3f1",
+      "n_hsx40_eb5298_76ccf82b"
     ],
     "todaro_migration_model": [
       "n_hsx40_427c87_4d65b62d",
-      "n_hsx40_8f7034_ab09b434"
+      "n_hsx40_8f7034_ab09b434",
+      "n_hsx40_640390_f06759aa",
+      "n_hsx40_789c2b_41caf8a1",
+      "n_hsx40_eb5298_76ccf82b"
     ],
     "baumol_cost_disease": [
       "n_hsx40_427c87_19bff64d",
@@ -8349,26 +9318,37 @@
       "n_hsx40_6a75c6_f7b4fdb4",
       "n_hsx40_a9a651_9db60347",
       "n_hsx40_a9a651_fcd27e07",
-      "n_hsx40_dd1ed5_83a08f98"
+      "n_hsx40_dd1ed5_83a08f98",
+      "n_hsx40_546c81_9b04f1bc",
+      "n_hsx40_787320_e53cd2f2",
+      "n_hsx40_ba8e93_419b85e8"
     ],
     "role_of_institutions": [
       "n_hsx40_6a75c6_29567933",
       "n_hsx40_6a75c6_fb1b8cc7",
       "n_hsx40_7bc464_587b9ab6",
       "n_hsx40_7bc464_e5f88071",
-      "n_hsx40_a9a651_a7d11ed7"
+      "n_hsx40_a9a651_a7d11ed7",
+      "n_hsx40_1baa3d_fcd1e215",
+      "n_hsx40_2b1e1d_76ea51b7",
+      "n_hsx40_389631_5b126ce6",
+      "n_hsx40_59e17b_ed55a30d",
+      "n_hsx40_ae5a30_6a730715",
+      "n_hsx40_e47161_176f21e6"
     ],
     "property_rights_investment": [
       "n_hsx40_7bc464_ea640ac6",
       "n_hsx40_7bc464_587b9ab6",
       "n_hsx40_7bc464_32bf62ad",
-      "n_hsx40_7bc464_e5f88071"
+      "n_hsx40_7bc464_e5f88071",
+      "n_hsx40_787320_e53cd2f2"
     ],
     "credit_market_imperfections": [
       "n_hsx40_7bc464_587b9ab6"
     ],
     "innovation_endogenous_growth": [
-      "n_hsx40_7bc464_32bf62ad"
+      "n_hsx40_7bc464_32bf62ad",
+      "n_hsx40_9966df_19bbad8a"
     ],
     "neoclassical_convergence": [
       "n_hsx40_7e05d7_573d7467",
@@ -8384,27 +9364,46 @@
     "informal_sector_barriers": [
       "n_hsx40_8f7034_0368d107",
       "n_hsx40_8f7034_ab09b434",
-      "n_hsx40_8f7034_63676455"
+      "n_hsx40_8f7034_63676455",
+      "n_hsx40_7a3e8c_57555e28"
     ],
     "regulation_market_failure": [
       "n_hsx40_a9a651_6ebaae82",
       "n_hsx40_a9a651_a7d11ed7",
       "n_hsx40_a9a651_9db60347",
-      "n_hsx40_a9a651_fcd27e07"
+      "n_hsx40_a9a651_fcd27e07",
+      "n_hsx40_ba8e93_419b85e8"
     ],
     "agriculture_structural_transformation": [
       "n_hsx40_b3a4e7_2f8f7b9c",
       "n_hsx40_b3a4e7_856c2208"
     ],
     "land_inequality_productivity": [
-      "n_hsx40_b3a4e7_7d427952"
+      "n_hsx40_b3a4e7_7d427952",
+      "n_hsx40_7d86db_0ee7c3f1"
+    ],
+    "social_capital_definition": [
+      "n_hsx40_1baa3d_fcd1e215",
+      "n_hsx40_ae5a30_6a730715",
+      "n_hsx40_e47161_176f21e6"
+    ],
+    "growth_terms_of_trade": [
+      "n_hsx40_3fba8e_031ec145"
+    ],
+    "import_substitution_export_orientation": [
+      "n_hsx40_58a1c4_810908b0"
+    ],
+    "inst_nie_rules_of_game": [
+      "n_hsx40_59e17b_ed55a30d"
     ],
     "normal_form_games": [
       "n_hsx41_b8a21c_ce3c649b",
       "n_hsx41_b8a21c_8dec0779",
       "n_hsx41_b8a21c_e627b708",
       "n_hsx41_b8a21c_706b79fb",
-      "n_hsx41_e7e873_9d46d56f"
+      "n_hsx41_e7e873_9d46d56f",
+      "n_hsx41_6ca2cd_31b46932",
+      "n_hsx41_8ede53_5eec6af4"
     ],
     "noncooperative_games_definition": [
       "n_hsx41_b8a21c_ce3c649b"
@@ -8415,7 +9414,16 @@
       "n_hsx41_b8a21c_c3eedd98",
       "n_hsx41_b8a21c_6dee977a",
       "n_hsx41_b8a21c_a60c072a",
-      "n_hsx41_e7e873_2c261a25"
+      "n_hsx41_e7e873_2c261a25",
+      "n_hsx41_005608_d1154233",
+      "n_hsx41_0434f1_951046f9",
+      "n_hsx41_1c15cd_dcc04f70",
+      "n_hsx41_59aca1_cb7914fc",
+      "n_hsx41_74a0b7_e04ae3d5",
+      "n_hsx41_74b223_47ea8fdd",
+      "n_hsx41_d66378_054007b9",
+      "n_hsx41_f81f82_c19ba67b",
+      "n_hsx41_fc718b_7c2edc02"
     ],
     "social_optimum_concept": [
       "n_hsx41_b8a21c_8dec0779"
@@ -8456,13 +9464,16 @@
       "n_hsx41_b8a21c_706b79fb",
       "n_hsx41_b8a21c_161eeb2e",
       "n_hsx41_b8a21c_6dee977a",
-      "n_hsx41_b8a21c_a60c072a"
+      "n_hsx41_b8a21c_a60c072a",
+      "n_hsx41_6ca2cd_31b46932",
+      "n_hsx41_8ede53_5eec6af4"
     ],
     "monopoly_profit_maximisation": [
       "n_hsx41_b8a21c_d04d303b",
       "n_hsx41_b8a21c_8e62e1f9",
       "n_hsx41_b8a21c_bbf5e85a",
-      "n_hsx41_b8a21c_c4f634db"
+      "n_hsx41_b8a21c_c4f634db",
+      "n_hsx41_6c913f_bc637d8d"
     ],
     "monopoly_deadweight_loss": [
       "n_hsx41_b8a21c_8e62e1f9",
@@ -8515,6 +9526,22 @@
     "public_goods_nonrival_nonexcludable": [
       "n_hsx41_f1702f_dd22f2b6"
     ],
+    "transaction_cost_theory": [
+      "n_hsx41_0d1ef9_58c7f1e4",
+      "n_hsx41_6c913f_bc637d8d"
+    ],
+    "shutdown_rule": [
+      "n_hsx41_0d1ef9_58c7f1e4"
+    ],
+    "pure_mixed_strategies": [
+      "n_hsx41_1c15cd_dcc04f70"
+    ],
+    "adverse_selection_game": [
+      "n_hsx41_5d082c_79e6be39"
+    ],
+    "intuitive_criterion": [
+      "n_hsx41_c66641_59eb7b40"
+    ],
     "gdp_definition": [
       "n_hsx42_f4f22a_0cf4b877",
       "n_hsx42_f4f22a_a2c9eac7"
@@ -8530,7 +9557,8 @@
       "n_hsx42_f4f22a_8b037d7e"
     ],
     "open_economy_income_equilibrium": [
-      "n_hsx42_f4f22a_1a42d570"
+      "n_hsx42_f4f22a_1a42d570",
+      "n_hsx42_9b3472_9ac4abe5"
     ],
     "solow_model_steady_state": [
       "n_hsx42_f4f22a_efcb121b",
@@ -8539,7 +9567,8 @@
       "n_hsx42_f4f22a_67b2e571",
       "n_hsx42_f4f22a_c2c0b6d4",
       "n_hsx42_f4f22a_8d584cca",
-      "n_hsx42_f4f22a_81b88754"
+      "n_hsx42_f4f22a_81b88754",
+      "n_hsx42_d92ce1_728ef540"
     ],
     "growth_accounting_empirics": [
       "n_hsx42_f4f22a_efcb121b",
@@ -8586,9 +9615,6 @@
       "n_hsx42_f4f22a_f743e775",
       "n_hsx42_f4f22a_20a508a5"
     ],
-    "aggregate_supply": [
-      "n_hsx42_f4f22a_bbdb6280"
-    ],
     "phillips_curve": [
       "n_hsx42_f4f22a_bbdb6280",
       "n_hsx42_f4f22a_20a508a5"
@@ -8634,23 +9660,43 @@
       "n_hsx42_f4f22a_a148710d",
       "n_hsx42_f4f22a_2366fdc2",
       "n_hsx42_f4f22a_ff8bffe1",
-      "n_hsx42_f4f22a_9c4dd135"
+      "n_hsx42_f4f22a_9c4dd135",
+      "n_hsx42_00253c_b97fc074",
+      "n_hsx42_79f920_d1c7699f"
     ],
     "open_economy_is_curve": [
-      "n_hsx42_f4f22a_3f7283d4"
+      "n_hsx42_f4f22a_3f7283d4",
+      "n_hsx42_00253c_b97fc074",
+      "n_hsx42_79f920_80f64f26",
+      "n_hsx42_79f920_d1c7699f",
+      "n_hsx42_9b3472_9ac4abe5",
+      "n_hsx42_c1e271_d595f253",
+      "n_hsx42_d1d468_c35a5f96",
+      "n_hsx42_d92ce1_728ef540",
+      "n_hsx42_fde376_da161a8e"
     ],
     "fixed_exchange_rate_adjustment": [
       "n_hsx42_f4f22a_9857b404",
       "n_hsx42_f4f22a_55904d2d"
     ],
     "uncovered_interest_parity": [
-      "n_hsx42_f4f22a_a148710d"
+      "n_hsx42_f4f22a_a148710d",
+      "n_hsx42_3bb99d_77161990",
+      "n_hsx42_e3f0d7_8d62abe4"
     ],
     "real_business_cycle_models": [
       "n_hsx42_f4f22a_4619393b",
       "n_hsx42_f4f22a_14f8defd",
       "n_hsx42_f4f22a_5a9d442e",
       "n_hsx42_f4f22a_020fdf4c"
+    ],
+    "unemployment_stylised_facts": [
+      "n_hsx42_79f920_80f64f26",
+      "n_hsx42_c1e271_d595f253",
+      "n_hsx42_fde376_da161a8e"
+    ],
+    "investment_present_value": [
+      "n_hsx42_d1d468_c35a5f96"
     ],
     "unbalanced_panels": [
       "n_hsx43_2a5a2e_792f8154"
@@ -8663,10 +9709,12 @@
     ],
     "clrm_assumptions": [
       "n_hsx43_2a5a2e_2c0b5211",
-      "n_hsx43_2a5a2e_a72679aa"
+      "n_hsx43_2a5a2e_a72679aa",
+      "n_hsx43_a7fa6b_221ab45b"
     ],
     "omitted_variable_bias": [
-      "n_hsx43_2a5a2e_2c0b5211"
+      "n_hsx43_2a5a2e_2c0b5211",
+      "n_hsx43_20a93d_ab543b5b"
     ],
     "functional_form_misspecification": [
       "n_hsx43_2a5a2e_2c0b5211",
@@ -8684,14 +9732,16 @@
       "n_hsx43_2a5a2e_a288485c"
     ],
     "durbin_watson_test": [
-      "n_hsx43_2a5a2e_13f92d11"
+      "n_hsx43_2a5a2e_13f92d11",
+      "n_hsx43_1d6ee3_4af36173"
     ],
     "ar1_error_model": [
       "n_hsx43_2a5a2e_64eb289a"
     ],
     "fgls_estimator": [
       "n_hsx43_2a5a2e_64eb289a",
-      "n_hsx43_2a5a2e_134f55af"
+      "n_hsx43_2a5a2e_134f55af",
+      "n_hsx43_1e3e36_283c636c"
     ],
     "vif_diagnostic": [
       "n_hsx43_2a5a2e_0c568fd1",
@@ -8703,18 +9753,65 @@
     ],
     "dummy_variable_coding": [
       "n_hsx43_2a5a2e_43db59c3",
-      "n_hsx43_a4d601_d1cd4a99"
+      "n_hsx43_a4d601_d1cd4a99",
+      "n_hsx43_f9da9f_c7d516da"
     ],
     "dummy_interaction_terms": [
       "n_hsx43_2a5a2e_43db59c3",
       "n_hsx43_a4d601_d1cd4a99"
     ],
     "gls_estimator": [
-      "n_hsx43_2a5a2e_134f55af"
+      "n_hsx43_2a5a2e_134f55af",
+      "n_hsx43_1e3e36_283c636c",
+      "n_hsx43_bea420_a6d5d42e"
     ],
     "simultaneous_equations_bias": [
       "n_hsx43_a4d601_b81cc0c2",
       "n_hsx43_b7f274_421d137b"
+    ],
+    "sur_model": [
+      "n_hsx43_1e3e36_283c636c"
+    ],
+    "gls_blue": [
+      "n_hsx43_20a93d_ab543b5b"
+    ],
+    "hetero_wls": [
+      "n_hsx43_24992d_ff1ea3a7",
+      "n_hsx43_2868dd_bb276f3f",
+      "n_hsx43_2f63a9_800fa707",
+      "n_hsx43_2faafa_0a9355dc",
+      "n_hsx43_5431f7_6d760da6",
+      "n_hsx43_585e0b_02228439",
+      "n_hsx43_58e60e_a60f4816",
+      "n_hsx43_5a2454_80d71d37",
+      "n_hsx43_6d74c5_e533c459",
+      "n_hsx43_7a6c02_c0be10e7",
+      "n_hsx43_7b3977_5336ab44",
+      "n_hsx43_db4aa3_9091dfde",
+      "n_hsx43_f9da9f_c7d516da"
+    ],
+    "system_estimation_error_components": [
+      "n_hsx43_24992d_ff1ea3a7",
+      "n_hsx43_6d74c5_e533c459"
+    ],
+    "ols_ml_equivalence": [
+      "n_hsx43_2868dd_bb276f3f",
+      "n_hsx43_2f63a9_800fa707",
+      "n_hsx43_2faafa_0a9355dc",
+      "n_hsx43_5431f7_6d760da6",
+      "n_hsx43_58e60e_a60f4816",
+      "n_hsx43_603216_64e28ce9",
+      "n_hsx43_7a6c02_c0be10e7",
+      "n_hsx43_7b3977_5336ab44",
+      "n_hsx43_9aedcc_0d36d5c3",
+      "n_hsx43_e9df7c_97fe69d4",
+      "n_hsx43_efea09_573f1e47"
+    ],
+    "dav_simple_regression": [
+      "n_hsx43_2f63a9_800fa707"
+    ],
+    "violation_consequences": [
+      "n_hsx43_667188_763b2b9c"
     ],
     "data_science_process": [
       "n_csx17_01cc6e_a26304d3",
@@ -8907,6 +10004,19 @@
       "n_csx17_a40ac0_c179f621",
       "n_csx17_a40ac0_5a2a5f1d",
       "n_csx17_a40ac0_6f48e942"
+    ],
+    "group_discussions": [
+      "n_hsx05_304138_6c779ff4",
+      "n_hsx05_5cae6f_ac18c62d"
+    ],
+    "anchoring_adjustment": [
+      "n_hsx05_20d413_0cb67cdc"
+    ],
+    "india_gdp_limits_welfare": [
+      "n_hsx40_5808f7_0afde956"
+    ],
+    "simplex_method": [
+      "n_more_17cbf334b84f62833225"
     ],
     "contingency_table_structure": [
       "note_course_categorical_tables_odds"

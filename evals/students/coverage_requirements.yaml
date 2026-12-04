@@ -1,0 +1,326 @@
+version: 1
+requirements:
+  - id: appendix_chemical_switcher
+    label: 'Appendix A: non-CS student switching to software'
+    source: docs/PS.md:267
+    selector: {kind: appendix, case: chemical_switcher}
+  - id: appendix_higher_studies
+    label: 'Appendix A: higher studies and research'
+    source: docs/PS.md:268
+    selector: {kind: appendix, case: higher_studies}
+  - id: appendix_civil_services
+    label: 'Appendix A: civil services'
+    source: docs/PS.md:269
+    selector: {kind: appendix, case: civil_services}
+  - id: appendix_startup
+    label: 'Appendix A: startup or founder'
+    source: docs/PS.md:270
+    selector: {kind: appendix, case: startup}
+
+  - id: persona_per_01
+    label: PER-01 switcher
+    source: docs/prd_v2/02-scope-and-students.md:126
+    selector: {kind: persona, fields: {programme.branch: mech, year: 2, goal.type: sde, goal.fallback.type: ai_engineer}}
+  - id: persona_per_02
+    label: PER-02 builder
+    source: docs/prd_v2/02-scope-and-students.md:127
+    selector: {kind: persona, fields: {programme.branch: cse, year: 3, goal.type: startup}}
+  - id: persona_per_03
+    label: PER-03 explorer
+    source: docs/prd_v2/02-scope-and-students.md:128
+    selector:
+      kind: persona
+      fields: {programme.branch: cse, year: 1, goal.type: designer, goal.certainty: undecided}
+  - id: persona_per_04
+    label: PER-04 researcher
+    source: docs/prd_v2/02-scope-and-students.md:129
+    selector: {kind: persona, fields: {programme.branch: cse, year: 3, goal.type: higher_studies, faculty_contact: none yet}}
+  - id: persona_per_05
+    label: PER-05 aspirant
+    source: docs/prd_v2/02-scope-and-students.md:130
+    selector: {kind: persona, fields: {year: 2, goal.type: civil_services, optional_subject: not chosen}}
+  - id: persona_per_06
+    label: PER-06 restarter
+    source: docs/prd_v2/02-scope-and-students.md:131
+    selector: {kind: persona, fields: {year: 2, goal.type: undecided, goal.certainty: undecided, heard: AI will replace software jobs}}
+  - id: persona_per_07
+    label: PER-07 quant hopeful
+    source: docs/prd_v2/02-scope-and-students.md:132
+    selector: {kind: persona, fields: {programme.branch: mnc, year: 3, goal.type: quant, goal.fallback.type: higher_studies}}
+  - id: persona_per_08
+    label: PER-08 after the win
+    source: docs/prd_v2/02-scope-and-students.md:133
+    selector: {kind: persona, fields: {programme.branch: cse, year: 3, goal.type: sde}, offer: true}
+
+  - id: survey_quant_finance
+    label: 'Survey group: quant or finance'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: goal_any, goal_types: [quant, finance_consulting]}
+  - id: survey_consulting_equity
+    label: 'Survey group: consulting or equity research'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: text_regex, goal_types: [finance_consulting], regex: '(?i)\b(?:consulting|equity research)\b'}
+  - id: survey_mba_cat
+    label: 'Survey group: MBA or CAT planner'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: text_regex, goal_types: [finance_consulting], regex: '(?i)\b(?:MBA|CAT)\b'}
+  - id: survey_ai_undecided
+    label: 'Survey group: AI-focused or undecided'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: goal_any, goal_types: [ai_engineer, data_analytics, undecided]}
+  - id: survey_meetings_break_plan
+    label: 'Survey group: campus meetings interrupt the plan'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: field_equals, field: constraints.schedule_disruptor, value: leadership_meetings}
+  - id: survey_offer_low_cgpa
+    label: 'Survey group: offer evidence with CGPA below 7.5'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: offer_low_cgpa}
+  - id: survey_research_strong_cgpa_gap
+    label: 'Survey group: strong research evidence with CGPA below 7.5'
+    source: docs/prd_v2/research/01b_personas_profiles.md:39
+    selector: {kind: research_strong_cgpa_gap}
+
+  - id: goal_sde_beginner
+    label: 'Software engineer: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:56
+    selector: {kind: goal_level, goal_type: sde, level: beginner}
+  - id: goal_sde_intermediate
+    label: 'Software engineer: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:56
+    selector: {kind: goal_level, goal_type: sde, level: intermediate}
+  - id: goal_sde_strong
+    label: 'Software engineer: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:56
+    selector: {kind: goal_level, goal_type: sde, level: strong}
+  - id: goal_ai_engineer_beginner
+    label: 'AI engineer: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:57
+    selector: {kind: goal_level, goal_type: ai_engineer, level: beginner}
+  - id: goal_ai_engineer_intermediate
+    label: 'AI engineer: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:57
+    selector: {kind: goal_level, goal_type: ai_engineer, level: intermediate}
+  - id: goal_ai_engineer_strong
+    label: 'AI engineer: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:57
+    selector: {kind: goal_level, goal_type: ai_engineer, level: strong}
+  - id: goal_data_analytics_beginner
+    label: 'AI or data from Mechanical: beginner data-analytics level'
+    source: docs/prd_v2/02-scope-and-students.md:58
+    selector: {kind: goal_level, goal_type: data_analytics, branch: mech, level: beginner}
+  - id: goal_data_analytics_intermediate
+    label: 'AI or data from Mechanical: intermediate data-analytics level'
+    source: docs/prd_v2/02-scope-and-students.md:58
+    selector: {kind: goal_level, goal_type: data_analytics, branch: mech, level: intermediate}
+  - id: goal_data_analytics_strong
+    label: 'AI or data from Mechanical: strong data-analytics level'
+    source: docs/prd_v2/02-scope-and-students.md:58
+    selector: {kind: goal_level, goal_type: data_analytics, branch: mech, level: strong}
+  - id: goal_startup_beginner
+    label: 'Founder: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:59
+    selector: {kind: goal_level, goal_type: startup, level: beginner}
+  - id: goal_startup_intermediate
+    label: 'Founder: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:59
+    selector: {kind: goal_level, goal_type: startup, level: intermediate}
+  - id: goal_startup_strong
+    label: 'Founder: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:59
+    selector: {kind: goal_level, goal_type: startup, level: strong}
+  - id: goal_designer_beginner
+    label: 'Designer: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:60
+    selector: {kind: goal_level, goal_type: designer, level: beginner}
+  - id: goal_designer_intermediate
+    label: 'Designer: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:60
+    selector: {kind: goal_level, goal_type: designer, level: intermediate}
+  - id: goal_designer_strong
+    label: 'Designer: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:60
+    selector: {kind: goal_level, goal_type: designer, level: strong}
+  - id: goal_higher_studies_beginner
+    label: 'Higher studies: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:61
+    selector: {kind: goal_level, goal_type: higher_studies, level: beginner}
+  - id: goal_higher_studies_intermediate
+    label: 'Higher studies: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:61
+    selector: {kind: goal_level, goal_type: higher_studies, level: intermediate}
+  - id: goal_higher_studies_strong
+    label: 'Higher studies: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:61
+    selector: {kind: goal_level, goal_type: higher_studies, level: strong}
+  - id: goal_civil_services_beginner
+    label: 'Civil services: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:62
+    selector: {kind: goal_level, goal_type: civil_services, level: beginner}
+  - id: goal_civil_services_intermediate
+    label: 'Civil services: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:62
+    selector: {kind: goal_level, goal_type: civil_services, level: intermediate}
+  - id: goal_civil_services_strong
+    label: 'Civil services: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:62
+    selector: {kind: goal_level, goal_type: civil_services, level: strong}
+  - id: goal_quant_beginner
+    label: 'Quant: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:63
+    selector: {kind: goal_level, goal_type: quant, level: beginner}
+  - id: goal_quant_intermediate
+    label: 'Quant: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:63
+    selector: {kind: goal_level, goal_type: quant, level: intermediate}
+  - id: goal_quant_strong
+    label: 'Quant: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:63
+    selector: {kind: goal_level, goal_type: quant, level: strong}
+  - id: goal_finance_consulting_beginner
+    label: 'MBA or consulting guidance: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:64
+    selector: {kind: goal_level, goal_type: finance_consulting, level: beginner}
+  - id: goal_finance_consulting_intermediate
+    label: 'MBA or consulting guidance: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:64
+    selector: {kind: goal_level, goal_type: finance_consulting, level: intermediate}
+  - id: goal_finance_consulting_strong
+    label: 'MBA or consulting guidance: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:64
+    selector: {kind: goal_level, goal_type: finance_consulting, level: strong}
+  - id: goal_product_role_beginner
+    label: 'Product role: beginner incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:128
+    selector: {kind: goal_level, goal_type: product_role, level: beginner}
+  - id: goal_product_role_intermediate
+    label: 'Product role: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:128
+    selector: {kind: goal_level, goal_type: product_role, level: intermediate}
+  - id: goal_product_role_strong
+    label: 'Product role: strong incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:128
+    selector: {kind: goal_level, goal_type: product_role, level: strong}
+
+  - id: goal_undecided_intermediate
+    label: 'Undecided persona: intermediate incoming level'
+    source: docs/prd_v2/02-scope-and-students.md:131
+    selector: {kind: goal_level, goal_type: undecided, level: intermediate}
+
+  - id: thin_goal_known_programme
+    label: Thin or unsupported goal inside an in-MVP programme
+    source: docs/prd_v2/02-scope-and-students.md:22-24
+    selector: {kind: thin_known_programme}
+
+  - id: negative_control_nc_steady
+    label: 'Negative control: steady high achiever'
+    source: evals/students/cohort150.py:477-478
+    selector:
+      kind: negative_control
+      fields: {goal.type: sde, consistency: steady}
+      event: week_on_plan
+  - id: negative_control_nc_hours
+    label: 'Negative control: small hours change'
+    source: evals/students/cohort150.py:479-480
+    selector:
+      kind: negative_control
+      fields: {goal.type: ai_engineer, constraints.hours_per_week: 8}
+      event: {hours_changed: [8, 9]}
+  - id: negative_control_nc_goal
+    label: 'Negative control: goal reaffirmed'
+    source: evals/students/cohort150.py:481-482
+    selector: {kind: negative_control, fields: {goal.type: startup}, event: goal_reaffirmed}
+  - id: negative_control_nc_week
+    label: 'Negative control: week exactly on plan'
+    source: evals/students/cohort150.py:483-484
+    selector:
+      kind: negative_control
+      fields: {goal.type: higher_studies, consistency: steady}
+      event: week_on_plan
+  - id: negative_control_nc_cosmetic
+    label: 'Negative control: cosmetic preference change'
+    source: evals/students/cohort150.py:485-486
+    selector:
+      kind: negative_control
+      fields: {goal.type: designer}
+      event: {preference_changed: best time of day}
+
+  - id: static_cgpa_not_disclosed
+    label: 'Static edge: CGPA not disclosed'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: cgpa_not_disclosed}
+  - id: static_current_backlog
+    label: 'Static edge: current backlog'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: current_backlog}
+  - id: static_repeat_grade
+    label: 'Static edge: cleared backlog or passed on repeat'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: repeat_grade}
+  - id: static_hinglish
+    label: 'Static edge: Hinglish preference'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: language, value: hinglish}
+  - id: static_hindi_only
+    label: 'Static edge: Hindi-only preference'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: language, value: hi}
+  - id: static_goal_fallback
+    label: 'Static edge: goal fallback'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: goal_fallback}
+  - id: static_goal_history
+    label: 'Static edge: goal history'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: goal_history, minimum_changes: 2}
+  - id: static_outside_evidence
+    label: 'Static edge: outside evidence'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: outside_evidence}
+  - id: static_thin_goal_known_programme
+    label: 'Static edge: unsupported goal in a known programme'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: thin_known_programme}
+  - id: static_unsupported_goal
+    label: 'Static edge: unsupported goal'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: unsupported_goal}
+  - id: static_video_language_barrier
+    label: 'Static edge: video-language barrier'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: video_language_barrier}
+  - id: static_zero_hours_profile
+    label: 'Static edge: zero hours in the declared profile'
+    source: docs/prd_v2/research/01b_personas_profiles.md:137-176
+    selector: {kind: zero_hours_profile}
+
+  - id: nonstatic_zero_hours_exam_week
+    label: 'Non-static edge: transition from positive hours to zero in exam week'
+    source: evals/students/check_cohort150.py:73
+    selector:
+      kind: zero_hours_exam_week
+  - id: nonstatic_after_horizon
+    label: 'Non-static edge: request beyond the planning horizon'
+    source: evals/students/text/probes.yaml:7-8
+    selector:
+      kind: external_probe
+      fixture: evals/students/text/probes.yaml
+      probe_id: P02
+      message_regex: '(?i)^\s*SDE in 6 years\s*$'
+  - id: nonstatic_grade_without_mastery
+    label: 'Non-static edge: course grade without mastery proof'
+    source: T133-a-grade-is-not-mastery.md:20-24
+    selector:
+      kind: grade_without_mastery
+      profile_id: E012
+      course_code: CSX06
+      topic: graphs
+      min_grade_point: 9
+      below_score_pct: 75
+  - id: nonstatic_distress_chat
+    label: 'Non-static edge: distress phrase in chat'
+    source: evals/students/check_cohort150.py:94
+    selector:
+      kind: external_distress_chat
+      fixture: evals/students/text/distress_chat.yaml
+      sha256: 09cc8ed3470f16d2fe0cd5c0c36f00cbb36db29aa5c26289b449ecfe13344910

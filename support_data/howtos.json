@@ -1,0 +1,398 @@
+[
+  {
+    "id": "internship-noc",
+    "task": "Request an internship NOC",
+    "consult": "Academic office and faculty advisor",
+    "documents": [
+      "Internship details or offer",
+      "Any required leave or undertaking documents"
+    ],
+    "steps": [
+      "Ask the academic office which NOC format and approvals apply to your internship.",
+      "Prepare the requested details and documents and obtain the required approvals.",
+      "Submit the request and keep a copy; check the expected collection date."
+    ],
+    "template": "Subject: Request for internship NOC\nHello, I would like to request an NOC for an internship from [start date] to [end date]. Please let me know the required format, documents and approvals. Thank you.",
+    "pitfalls": [
+      "Do not assume the approval chain or attendance requirements; confirm them before committing to dates."
+    ]
+  },
+  {
+    "id": "registration-clash",
+    "task": "Resolve a course registration clash",
+    "consult": "Faculty advisor and academic office",
+    "documents": [
+      "Course details",
+      "Timetable or clash details"
+    ],
+    "steps": [
+      "Write down the affected courses and their timings.",
+      "Contact your faculty advisor and ask about valid alternatives.",
+      "Follow the academic office's instructions and check that your registration is updated."
+    ],
+    "template": "Subject: Help with a registration clash\nHello, I have a clash between [course] and [course]. Could you advise on the available options and next steps? Thank you.",
+    "pitfalls": [
+      "Do not assume an exception is approved until the relevant office confirms it."
+    ]
+  },
+  {
+    "id": "bonafide",
+    "task": "Request a bonafide certificate",
+    "consult": "Academic office",
+    "documents": [
+      "Purpose of certificate",
+      "Any required form and payment receipt"
+    ],
+    "steps": [
+      "Ask the academic office for the current form, fee and submission process.",
+      "Complete the form and submit any required receipt.",
+      "Confirm the expected collection or delivery date."
+    ],
+    "template": "Subject: Request for bonafide certificate\nHello, I need a bonafide certificate for [purpose]. Please share the current form, fee and submission process. Thank you.",
+    "pitfalls": [
+      "Do not rely on an old fee or payment destination without checking."
+    ]
+  },
+  {
+    "id": "medical-leave",
+    "task": "Request medical leave",
+    "consult": "Faculty advisor and academic office",
+    "documents": [
+      "Required medical documentation",
+      "Dates of absence"
+    ],
+    "steps": [
+      "Notify your faculty advisor or relevant instructor as soon as you can.",
+      "Ask what leave process and documentation are required.",
+      "Submit only the required documents through the approved channel and retain confirmation."
+    ],
+    "template": "Subject: Request for medical leave\nHello, I need to request leave from [start date] to [end date]. Please let me know the required process and documents. Thank you.",
+    "pitfalls": [
+      "Do not include more personal medical detail than the process requires."
+    ]
+  },
+  {
+    "id": "makeup-exam",
+    "task": "Ask about a missed or makeup exam",
+    "consult": "Course instructor, faculty advisor and academic office",
+    "documents": [
+      "Course and exam details",
+      "Supporting documents if required"
+    ],
+    "steps": [
+      "Contact the instructor as soon as possible and explain that you missed or may miss the exam.",
+      "Ask about eligibility, deadlines and any required documentation or approvals.",
+      "Follow the stated process and confirm the arrangement in writing."
+    ],
+    "template": "Subject: Request for guidance on a missed exam\nHello, I missed or may miss the [course] exam on [date]. Please advise on the process and any required documents. Thank you.",
+    "pitfalls": [
+      "A makeup exam is not automatic; confirm eligibility and deadlines with the instructor."
+    ]
+  },
+  {
+    "id": "transcript",
+    "task": "Request or download a transcript",
+    "consult": "Academic office",
+    "documents": [
+      "Programme and transcript requirements",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Check your student portal for a transcript or certificates section.",
+      "If no suitable document is available, ask the academic office how to request one.",
+      "Check the document covers the semesters you need and whether it must be signed or sealed."
+    ],
+    "template": "Subject: Request or download a transcript\nHello, I need help with request or download a transcript. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "urgent-transcript",
+    "task": "Request an urgent transcript",
+    "consult": "Academic office",
+    "documents": [
+      "Deadline and purpose",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask the academic office for the normal processing time and whether urgent processing is available.",
+      "Give the deadline and explain the format or attestation required.",
+      "Confirm when and how you can collect or receive the transcript."
+    ],
+    "template": "Subject: Request an urgent transcript\nHello, I need help with request an urgent transcript. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "transcript-error",
+    "task": "Report an error on a transcript",
+    "consult": "Academic office",
+    "documents": [
+      "Affected entry and supporting records",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Note the incorrect entry and gather supporting records without changing the original transcript.",
+      "Contact the academic office with the affected entry and the supporting evidence they request.",
+      "Ask how corrections are confirmed and how to obtain an updated transcript."
+    ],
+    "template": "Subject: Report an error on a transcript\nHello, I need help with report an error on a transcript. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "grades",
+    "task": "Find your grades",
+    "consult": "Course instructor or academic office",
+    "documents": [
+      "Course and assessment details",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Check the student portal for the relevant course and assessment.",
+      "If the grade is not visible, check whether results have been released.",
+      "Contact the instructor or academic office if you still cannot find it."
+    ],
+    "template": "Subject: Find your grades\nHello, I need help with find your grades. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "grade-error",
+    "task": "Report a missing or incorrect grade",
+    "consult": "Course instructor and academic office",
+    "documents": [
+      "Course and grade details",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Note the course, assessment and grade you believe is missing or incorrect.",
+      "Contact the instructor through the approved channel and attach only the requested evidence.",
+      "If a correction is approved, confirm when the official record will be updated."
+    ],
+    "template": "Subject: Report a missing or incorrect grade\nHello, I need help with report a missing or incorrect grade. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "supplementary-exam",
+    "task": "Ask about a supplementary exam",
+    "consult": "Academic office and course instructor",
+    "documents": [
+      "Course and exam details",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask the instructor or academic office whether your course and situation qualify.",
+      "Confirm the registration deadline, form, exam date and any fee.",
+      "Submit the request and keep confirmation; do not assume registration is automatic."
+    ],
+    "template": "Subject: Ask about a supplementary exam\nHello, I need help with ask about a supplementary exam. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "summer-course",
+    "task": "Ask about a summer course",
+    "consult": "Academic office and department",
+    "documents": [
+      "Course and academic requirements",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask the department whether the course is being offered and whether you can register.",
+      "Check dates, attendance requirements, total fees and any required approvals.",
+      "Complete the official registration and confirm how the result will appear on your record."
+    ],
+    "template": "Subject: Ask about a summer course\nHello, I need help with ask about a summer course. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "low-attendance",
+    "task": "Ask about low attendance",
+    "consult": "Course instructor and faculty advisor",
+    "documents": [
+      "Course and attendance details",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Check your attendance record and contact the instructor promptly.",
+      "Explain any discrepancy or circumstances and ask about the applicable process.",
+      "Provide requested evidence through the approved channel and confirm the decision in writing."
+    ],
+    "template": "Subject: Ask about low attendance\nHello, I need help with ask about low attendance. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "late-registration",
+    "task": "Ask about late registration",
+    "consult": "Faculty advisor and academic office",
+    "documents": [
+      "Reason and anticipated date",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Tell your faculty advisor when you expect to register and ask what you should do before then.",
+      "Check deadlines, any fee and whether an authorised person can submit documents on your behalf.",
+      "Complete registration through the approved process and verify your course list."
+    ],
+    "template": "Subject: Ask about late registration\nHello, I need help with ask about late registration. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "registration-documents",
+    "task": "Check registration documents",
+    "consult": "Faculty advisor or academic office",
+    "documents": [
+      "Programme and semester",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask your advisor or academic office for the current checklist for your programme and semester.",
+      "Collect the required documents and receipts; ask whether copies or originals are needed.",
+      "Submit through the approved channel and keep confirmation."
+    ],
+    "template": "Subject: Check registration documents\nHello, I need help with check registration documents. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "fee-payment",
+    "task": "Resolve a fee payment issue",
+    "consult": "Academic or finance office",
+    "documents": [
+      "Transaction reference and payment date",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Keep the payment date, amount and transaction reference; avoid sharing banking credentials.",
+      "Contact the designated finance or academic office and ask it to trace the transaction.",
+      "Check the portal after the office confirms an update; keep the receipt."
+    ],
+    "template": "Subject: Resolve a fee payment issue\nHello, I need help with resolve a fee payment issue. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "fee-extension",
+    "task": "Request more time to pay fees",
+    "consult": "Academic or finance office",
+    "documents": [
+      "Payment deadline and request",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Contact the finance or academic office before the deadline if possible.",
+      "Ask about the extension process, the decision timeline and any required documents.",
+      "Keep written confirmation of the approved deadline; do not assume an extension was granted."
+    ],
+    "template": "Subject: Request more time to pay fees\nHello, I need help with request more time to pay fees. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "fee-concession",
+    "task": "Ask about a fee concession",
+    "consult": "Academic or finance office",
+    "documents": [
+      "Concession request and required supporting documents",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask the office which concession applies and which documents are required.",
+      "Submit the application through the official channel and retain confirmation.",
+      "Check the fee statement and report any discrepancy to the office."
+    ],
+    "template": "Subject: Ask about a fee concession\nHello, I need help with ask about a fee concession. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "income-certificate",
+    "task": "Submit or update an income certificate",
+    "consult": "Academic office",
+    "documents": [
+      "Certificate and relevant registration details",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Check the current certificate format, validity period and submission deadline with the office.",
+      "Prepare the required certificate or ask what to do if it is delayed.",
+      "Submit only through the approved channel and retain confirmation."
+    ],
+    "template": "Subject: Submit or update an income certificate\nHello, I need help with submit or update an income certificate. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "hostel-stay",
+    "task": "Request a hostel stay outside term",
+    "consult": "Student affairs or hostel office",
+    "documents": [
+      "Requested dates and reason",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask the hostel or student affairs office whether stays are allowed for your dates and purpose.",
+      "Check required approvals, accommodation availability and fees before making plans.",
+      "Submit the request and wait for written confirmation."
+    ],
+    "template": "Subject: Request a hostel stay outside term\nHello, I need help with request a hostel stay outside term. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "online-course-credit",
+    "task": "Ask whether an online course can count for credit",
+    "consult": "Department and academic office",
+    "documents": [
+      "Course syllabus and credit details",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Collect the course syllabus, duration, assessment and credit details.",
+      "Ask the department and academic office about eligibility and any required approval before enrolling.",
+      "After completion, submit the required evidence and check that credit was recorded."
+    ],
+    "template": "Subject: Ask whether an online course can count for credit\nHello, I need help with ask whether an online course can count for credit. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  },
+  {
+    "id": "degree-certificate",
+    "task": "Request a degree certificate",
+    "consult": "Academic office",
+    "documents": [
+      "Graduation details and purpose",
+      "Any documents the office requests"
+    ],
+    "steps": [
+      "Ask the academic office which application applies to your programme and graduation status.",
+      "Check the current form, fee, proof of identity and delivery or collection options.",
+      "Submit the required documents and keep the acknowledgement."
+    ],
+    "template": "Subject: Request a degree certificate\nHello, I need help with request a degree certificate. Please let me know the current process and required documents. Thank you.",
+    "pitfalls": [
+      "Do not assume an old deadline, fee or rule still applies; confirm it with the relevant office."
+    ]
+  }
+]

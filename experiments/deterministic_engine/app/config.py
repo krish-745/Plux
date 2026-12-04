@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 
 
+def milestones_enabled() -> bool:
+    return os.environ.get("FUNDA_MILESTONES") == "1"
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str

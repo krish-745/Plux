@@ -1,0 +1,108 @@
+{
+ "course": {
+  "id": "x_reconciled_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "r_56f682be8625",
+   "title": "Week 7",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/pages/week-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.642 Topics in Mathematics with Applications in Finance, Fall 2024. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "viewing_transformation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_3df74be13eec",
+   "title": "special",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/special.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "bessel_functions",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_95a4f5ddc4fb",
+   "title": "Lecture Notes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/lecture-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.002 Circuits and Electronics, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "instrumentation_amplifier",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_46bc28f2869e",
+   "title": "RLC circuit",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/RLC_circuit",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "active_filters_oscillators",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_ab3ed198a4bc",
+   "title": "Flip-flop (electronics)",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "sequential_intro_ee",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

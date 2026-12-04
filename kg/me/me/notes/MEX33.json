@@ -12929,5 +12929,2717 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex33_001579_69ef7684",
+  "course_id": "MEX33",
+  "from_source": "src_00157980caf1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_03dec7_cf2beaf2",
+  "course_id": "MEX33",
+  "from_source": "src_03dec72b6d96",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_07610d_c68cace6",
+  "course_id": "MEX33",
+  "from_source": "src_07610da6bdd1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "laser_electron_beam_machining",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_0b8aed_84d3879c",
+  "course_id": "MEX33",
+  "from_source": "src_0b8aedc271a0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_0f4a02_af92b837",
+  "course_id": "MEX33",
+  "from_source": "src_0f4a02bb7922",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_109a3a_d85432fc",
+  "course_id": "MEX33",
+  "from_source": "src_109a3adc2eba",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cutting_tool_materials",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_12498c_41ed7cfb",
+  "course_id": "MEX33",
+  "from_source": "src_12498cf3f098",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cutting_tool_materials",
+    "w": 0.8
+   },
+   {
+    "skill": "hard_coatings_wear_resistance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_130a51_77587403",
+  "course_id": "MEX33",
+  "from_source": "src_130a517b7263",
+  "title": "Twist drill bit resharpening lab report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "drill_bit_resharpening",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1422d2_c990c526",
+  "course_id": "MEX33",
+  "from_source": "src_1422d212db66",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "tool_failure_wear_modes",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_15caeb_73626735",
+  "course_id": "MEX33",
+  "from_source": "src_15caebf36c7f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_18e881_3321ec24",
+  "course_id": "MEX33",
+  "from_source": "src_18e88173ea2e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_19b15fd0",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "IR camera setup for turning temperature measurement",
+  "pages": [
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.75
+   },
+   {
+    "skill": "cutting_temperature_causes_control",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_3afc3376",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "Wire EDM process, CAD/CAM, and CNC milling",
+  "pages": [
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123
+  ],
+  "covers": [
+   {
+    "skill": "wedm_surface_grinding_experiment",
+    "w": 0.4
+   },
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.3
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_4e43e03f",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "Dynamometer force measurement and gear geometry",
+  "pages": [
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.65
+   },
+   {
+    "skill": "gear_cutting_machines",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_64cc51db",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "ASA tool geometry, drill resharpening, and indexing",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.25
+   },
+   {
+    "skill": "pawl_ratchet_indexing_mechanism",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_828895a5",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "FDM 3D printing and wire EDM basics",
+  "pages": [
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   102,
+   103,
+   104,
+   105,
+   107
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.45
+   },
+   {
+    "skill": "wedm_surface_grinding_experiment",
+    "w": 0.35
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_8fa4a1c1",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "Gear milling processes and EDM fundamentals",
+  "pages": [
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.55
+   },
+   {
+    "skill": "gear_cutting_machines",
+    "w": 0.35
+   },
+   {
+    "skill": "usm_edm_parameter_experiments",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_b35ed88c",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "Course syllabus, admin notice, and cutting overview",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   12,
+   13,
+   15,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1957a6_fc292088",
+  "course_id": "MEX33",
+  "from_source": "src_1957a6e59792",
+  "title": "CNC milling part programming and dimensioning",
+  "pages": [
+   124,
+   125,
+   126,
+   127,
+   128,
+   129
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.7
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1a5129_946e9605",
+  "course_id": "MEX33",
+  "from_source": "src_1a512913b715",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quick_return_mechanism",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1e6e49_f9e0062c",
+  "course_id": "MEX33",
+  "from_source": "src_1e6e49297fe3",
+  "title": "Turning cutting temperature observation data table",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_1f70eb_6d4fe913",
+  "course_id": "MEX33",
+  "from_source": "src_1f70ebe99d94",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_21208c_ffbb5185",
+  "course_id": "MEX33",
+  "from_source": "src_21208c22a017",
+  "title": "EDM machining parameters and MRR data",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_edm_parameter_experiments",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_23e7a2_97667008",
+  "course_id": "MEX33",
+  "from_source": "src_23e7a2e7fb2f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_290ad9_24c24908",
+  "course_id": "MEX33",
+  "from_source": "src_290ad93938a2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "taylor_tool_life_economics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_2dced8_24b0c13b",
+  "course_id": "MEX33",
+  "from_source": "src_2dced8695560",
+  "title": "Twist drill bit geometry and resharpening",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "drill_bit_resharpening",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_2dd025_6eeeba0a",
+  "course_id": "MEX33",
+  "from_source": "src_2dd025c355bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_2f56e3_97293494",
+  "course_id": "MEX33",
+  "from_source": "src_2f56e3a91b64",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_3279cd_90b20f71",
+  "course_id": "MEX33",
+  "from_source": "src_3279cdbe0106",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_33126b_a6e4cb65",
+  "course_id": "MEX33",
+  "from_source": "src_33126b9ac718",
+  "title": "Wire electrical discharge machining experiment report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "wedm_surface_grinding_experiment",
+    "w": 0.6
+   },
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_3363da_e5b8d6b3",
+  "course_id": "MEX33",
+  "from_source": "src_3363da6ea954",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_33ccec_49e9fbf6",
+  "course_id": "MEX33",
+  "from_source": "src_33ccecb6b719",
+  "title": "Helical gear milling and fabrication experiment",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "gear_cutting_machines",
+    "w": 0.6
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_3804bd_6e99d900",
+  "course_id": "MEX33",
+  "from_source": "src_3804bd157445",
+  "title": "Fused deposition modeling 3D printing experiment",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.85
+   },
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_3c22bb_79795a25",
+  "course_id": "MEX33",
+  "from_source": "src_3c22bb65351b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_3ce22b_72acc1b0",
+  "course_id": "MEX33",
+  "from_source": "src_3ce22bed732b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ecm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_4513bf_dcebc16f",
+  "course_id": "MEX33",
+  "from_source": "src_4513bf9662e5",
+  "title": "Turning cutting forces experimental observations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_45c271_9f37d036",
+  "course_id": "MEX33",
+  "from_source": "src_45c2713cee66",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_469527_08603d84",
+  "course_id": "MEX33",
+  "from_source": "src_4695273c8339",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_46e343_b1125aef",
+  "course_id": "MEX33",
+  "from_source": "src_46e34338c9d0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_492386_03dd44a2",
+  "course_id": "MEX33",
+  "from_source": "src_492386d666e5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.4
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.4
+   },
+   {
+    "skill": "automation_benefits_tradeoffs",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_4cd8f8_7810f8ef",
+  "course_id": "MEX33",
+  "from_source": "src_4cd8f8dab99a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_4e0e0c_4b4194f9",
+  "course_id": "MEX33",
+  "from_source": "src_4e0e0c28d589",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_4fac91_4be43e96",
+  "course_id": "MEX33",
+  "from_source": "src_4fac915f71b1",
+  "title": "Single-point cutting tool grinding experiment",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.8
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_52f1f9_6fa6f815",
+  "course_id": "MEX33",
+  "from_source": "src_52f1f9171ef8",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cutting_tool_materials",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_583266_021e6201",
+  "course_id": "MEX33",
+  "from_source": "src_58326689ab14",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_edm_parameter_experiments",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_5f250d_5534524f",
+  "course_id": "MEX33",
+  "from_source": "src_5f250d5e3840",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6af7a7_b2738467",
+  "course_id": "MEX33",
+  "from_source": "src_6af7a7ed2931",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.25
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.25
+   },
+   {
+    "skill": "fff_modelling_slicing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6bd5bd_098c0b21",
+  "course_id": "MEX33",
+  "from_source": "src_6bd5bdefb540",
+  "title": "Surface grinding mechanism and roughness experiment",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "wedm_surface_grinding_experiment",
+    "w": 0.6
+   },
+   {
+    "skill": "grinding_setting_operations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6be08d_b70d4198",
+  "course_id": "MEX33",
+  "from_source": "src_6be08d90da5b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6da74e_11417cb6",
+  "course_id": "MEX33",
+  "from_source": "src_6da74e629a5a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.5
+   },
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_6f09aa_1d64647a",
+  "course_id": "MEX33",
+  "from_source": "src_6f09aaf588e4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_72e01d_35846694",
+  "course_id": "MEX33",
+  "from_source": "src_72e01d7bfbc0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_74a8dd_b2557e22",
+  "course_id": "MEX33",
+  "from_source": "src_74a8ddad25af",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quick_return_mechanism",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_785604_655148bb",
+  "course_id": "MEX33",
+  "from_source": "src_7856045ddfdf",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_7c545b_399182ec",
+  "course_id": "MEX33",
+  "from_source": "src_7c545b1e5751",
+  "title": "CAD/CAM Creo CNC milling experiment",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cnc_machine_principle",
+    "w": 0.6
+   },
+   {
+    "skill": "milling_setting_operations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_7e9b15_2aa6f9f0",
+  "course_id": "MEX33",
+  "from_source": "src_7e9b15e56214",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_80502f_c12a7bde",
+  "course_id": "MEX33",
+  "from_source": "src_80502fc316fb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_812db5_23b2e333",
+  "course_id": "MEX33",
+  "from_source": "src_812db52afa6d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "taylor_tool_life_economics",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_83ecf7_eef7fbb1",
+  "course_id": "MEX33",
+  "from_source": "src_83ecf7b59e35",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_8867fb_c7c4c847",
+  "course_id": "MEX33",
+  "from_source": "src_8867fbf6ae2d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "merchant_circle_cutting_forces",
+    "w": 0.5
+   },
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_8b86a4_4c29b0cd",
+  "course_id": "MEX33",
+  "from_source": "src_8b86a4c7123b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_8c7549_6bd287dd",
+  "course_id": "MEX33",
+  "from_source": "src_8c7549df3eb4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_8fca52_1cfbd08f",
+  "course_id": "MEX33",
+  "from_source": "src_8fca52091d31",
+  "title": "Turning cutting forces observation data table",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_9278fe_72f3e193",
+  "course_id": "MEX33",
+  "from_source": "src_9278fe3149d8",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_985a19_679bc0c7",
+  "course_id": "MEX33",
+  "from_source": "src_985a194fc967",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cutting_tool_materials",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_9c0578_974b8962",
+  "course_id": "MEX33",
+  "from_source": "src_9c05787c3efe",
+  "title": "Simple compound indexing and helical gear formulas",
+  "pages": [
+   64,
+   65,
+   66,
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "pawl_ratchet_indexing_mechanism",
+    "w": 0.35
+   },
+   {
+    "skill": "gear_cutting_machines",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_9c0578_daaf9513",
+  "course_id": "MEX33",
+  "from_source": "src_9c05787c3efe",
+  "title": "Metal cutting intro, ASA geometry, and drill resharpening",
+  "pages": [
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.25
+   },
+   {
+    "skill": "drill_bit_resharpening",
+    "w": 0.15
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a0c940_bfb32eab",
+  "course_id": "MEX33",
+  "from_source": "src_a0c9407a4590",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a168fa_04e93c8d",
+  "course_id": "MEX33",
+  "from_source": "src_a168fa738809",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a29137_37df3eeb",
+  "course_id": "MEX33",
+  "from_source": "src_a29137e2aad8",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "taylor_tool_life_economics",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a4eee1_fb38cc90",
+  "course_id": "MEX33",
+  "from_source": "src_a4eee14974fa",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_a75ba4_d4d282ae",
+  "course_id": "MEX33",
+  "from_source": "src_a75ba4421715",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "taylor_tool_life_economics",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_ab2844_86329fb9",
+  "course_id": "MEX33",
+  "from_source": "src_ab284456e608",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cutting_tool_materials",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b28ffe_118a061a",
+  "course_id": "MEX33",
+  "from_source": "src_b28ffebc2058",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b36fc3_d80df4d1",
+  "course_id": "MEX33",
+  "from_source": "src_b36fc39185ad",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "thread_cutting_mechanism",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b64600_d1a393a7",
+  "course_id": "MEX33",
+  "from_source": "src_b646002b9456",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b7458b_e6124d86",
+  "course_id": "MEX33",
+  "from_source": "src_b7458bc2c16a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "taylor_tool_life_economics",
+    "w": 0.5
+   },
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_b9f33b_3b5c25c7",
+  "course_id": "MEX33",
+  "from_source": "src_b9f33b0a19c9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_edm_parameter_experiments",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_be124c_db771a7b",
+  "course_id": "MEX33",
+  "from_source": "src_be124c263a72",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_1c5a5678",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "Additive manufacturing workflow from STL to post-processing",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_4a516102",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "FDM advantages, raster angle, build time calculation",
+  "pages": [
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_542a1023",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "Additive manufacturing overview and CAD modelling",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_9c5c43be",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "Stereolithography process, FDM comparison, build time problem",
+  "pages": [
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_a3523819",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "Material/binder jetting, tensile tests, surface roughness",
+  "pages": [
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89
+  ],
+  "covers": [
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.25
+   },
+   {
+    "skill": "fff_printing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_bc2b47a6",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "FDM post-processing and common thermoplastic filament materials",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   },
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_bf154f2a",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "FDM materials, process steps, applications, BAAM, WAAM",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.7
+   },
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_c178d82e",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "AM classification, FDM concepts, PLA versus ABS",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.6
+   },
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c3af1f_fa09b55c",
+  "course_id": "MEX33",
+  "from_source": "src_c3af1f34fd4e",
+  "title": "FDM slicer functions and vat photopolymerization basics",
+  "pages": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "fff_printing",
+    "w": 0.65
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c7191b_a41c6293",
+  "course_id": "MEX33",
+  "from_source": "src_c7191bcb09e0",
+  "title": "Cutting force measurement in turning report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_c92dc2_868e99c0",
+  "course_id": "MEX33",
+  "from_source": "src_c92dc2efc236",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.5
+   },
+   {
+    "skill": "merchant_circle_cutting_forces",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_cbfc2e_0a1c1d42",
+  "course_id": "MEX33",
+  "from_source": "src_cbfc2e06c802",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "primary_secondary_motions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_ccae73_beeec1c7",
+  "course_id": "MEX33",
+  "from_source": "src_ccae739b9092",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   },
+   {
+    "skill": "wedm_surface_grinding_experiment",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_d15472_90877116",
+  "course_id": "MEX33",
+  "from_source": "src_d154727e821e",
+  "title": "Abrasive jet machining principle and setup",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "abrasive_jet_awj_machining",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_d15472_e90ccece",
+  "course_id": "MEX33",
+  "from_source": "src_d154727e821e",
+  "title": "Abrasive jet machining nozzles, MRR, and applications",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "abrasive_jet_awj_machining",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_db41a3_c760c1bb",
+  "course_id": "MEX33",
+  "from_source": "src_db41a373d247",
+  "title": "Turning cutting temperature experimental observations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_e009b1_60c32b94",
+  "course_id": "MEX33",
+  "from_source": "src_e009b13b772b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "plastic_properties_processing",
+    "w": 0.5
+   },
+   {
+    "skill": "grinding_setting_operations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_e0584a_5f8ddee4",
+  "course_id": "MEX33",
+  "from_source": "src_e0584a46426a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_e1b47a_3e1fed88",
+  "course_id": "MEX33",
+  "from_source": "src_e1b47ac3a90f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "merchant_circle_cutting_forces",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_e28de7_be525e1d",
+  "course_id": "MEX33",
+  "from_source": "src_e28de70825d5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "orthogonal_cutting_chip_formation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_e53f46_1c3f3140",
+  "course_id": "MEX33",
+  "from_source": "src_e53f461f3215",
+  "title": "Single-point cutting tool grinding lab report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.8
+   },
+   {
+    "skill": "tool_geometry_ors_asa",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_e7439c_bfd4a700",
+  "course_id": "MEX33",
+  "from_source": "src_e7439c4e6d1e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "laser_electron_beam_machining",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_ea0652_7e7aa47b",
+  "course_id": "MEX33",
+  "from_source": "src_ea0652cffb92",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_edebb0_84b913e4",
+  "course_id": "MEX33",
+  "from_source": "src_edebb0f34231",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "laser_electron_beam_machining",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_f18e81_231cfb01",
+  "course_id": "MEX33",
+  "from_source": "src_f18e8119a164",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "edm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "usm_edm_parameter_experiments",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_f83f30_d2060ec8",
+  "course_id": "MEX33",
+  "from_source": "src_f83f3063d4b2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "usm_principle_parameters_mrr",
+    "w": 0.5
+   },
+   {
+    "skill": "taylor_tool_life_economics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_fb51bd_44ae604c",
+  "course_id": "MEX33",
+  "from_source": "src_fb51bdaeacc8",
+  "title": "IR camera turning temperature measurement report",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.8
+   },
+   {
+    "skill": "cutting_temperature_causes_control",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex33_fc7210_a9324e0e",
+  "course_id": "MEX33",
+  "from_source": "src_fc72109166f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "single_point_tool_grinding_lab",
+    "w": 0.5
+   },
+   {
+    "skill": "turning_forces_temperature_measurement",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

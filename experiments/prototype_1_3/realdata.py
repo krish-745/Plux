@@ -30,7 +30,8 @@ ALIAS_FILE = STUDENTS_DIR.parent / "course_alias.json"
 GOAL_LEVEL = 0.70  # the mock seed's level for a goal topic
 SUPPORT_WEIGHT = 0.5  # a support card counts half of a core card; stretch cards are left out (engine weight 0)
 MIN_PREREQ_LINKS = None  # None: no course-to-course prerequisites are invented (leaf `requires` still apply). An int N: a course needs another when N of its leaves require that course's leaves
-UNKNOWN_GRADE = 0.5  # a course the student says they finished, with no grade shown: a bare pass
+UNKNOWN_GRADE = None  # the course is complete, with no grade on record
+LEGACY_UNKNOWN_GRADE = 0.5  # older profiles stored a bare pass for an undisclosed grade
 READING_MINUTES = 20  # one note
 EXERCISE_MINUTES = 30  # one past question worked through (unused since question_minutes; kept for reference)
 EXERCISE_FLOOR_MINUTES = 10  # a worked exercise with its solution read takes at least this
@@ -278,8 +279,8 @@ def build_seed(
 ) -> dict:
     """A full prototype seed from stream 4's graph: leaves, courses, resources and journey goals.
 
-    Not in the data, so empty or invented here: course CGPA cut-offs, mutex pairs and substitutes (none),
-    milestones (none), and prerequisites between courses (derived, see MIN_PREREQ_LINKS).
+    Academic rules are resolved by the planner at registration time. Keep the legacy first-year gate tagged
+    separately from course prerequisite links, so a different programme never inherits this curriculum's gate.
     """
     cards = load_cards() if cards is None else cards
     idx = GraphIndex(graph)
@@ -322,10 +323,12 @@ def build_seed(
                 credits=c["credits"],
                 semester_offered="Odd" if c["semester"] % 2 else "Even",
                 course_type=COURSE_TYPE.get(c["course_type"], "Open_Elective"),
+                mode=(c.get("mode") or "").strip().casefold() or None,
                 min_cgpa=0.0,
                 semester=c["semester"],
                 weekly_workload_hrs=hours,
                 elective_slot=slots.get(code),
+                first_year_prereqs=sorted(first_year_core - {code}) if c["semester"] >= O.THIRD_YEAR_FIRST_SEM else [],
                 prereqs=sorted(
                     {d for d, n in links.items() if MIN_PREREQ_LINKS is not None and n >= MIN_PREREQ_LINKS}
                     | (first_year_core - {code} if c["semester"] >= O.THIRD_YEAR_FIRST_SEM else set())
@@ -413,6 +416,7 @@ def build_seed(
         ext_skills=ext["ext_skills"],
         ext_goal_targets=ext["ext_goal_targets"],
         programme=graph.get("program", {}).get("program_name"),
+        first_year_courses=sorted(first_year_core),
         note="seed from stream 4's graph; goals from the graph's needs edges (sde, ai), else engine/data/cards.sample.json; invented parts: realdata.py",
         micro=[dict(id=lf, requires=sorted(req[lf])) for lf in leaves],
         courses=courses,
@@ -432,13 +436,39 @@ def load_yaml(path: Path) -> dict:
 
 
 def student_ids(root: Path = STUDENTS_DIR) -> list[str]:
-    return sorted(p.stem for sub in ("profiles", "named") for p in (root / sub).glob("*.yaml"))
+    roots = (root, root / "cohort150")
+    return sorted(
+        {
+            p.stem
+            for cohort_root in roots
+            for sub in ("profiles", "named")
+            for p in (cohort_root / sub).glob("*.yaml")
+        }
+    )
+
+
+def _visible_student_path(sid: str, root: Path) -> tuple[Path, Path]:
+    """Return the app-visible profile and its scoring-only hidden truth, if the id is published."""
+    if sid not in student_ids(root):
+        raise ValueError(f"unknown visible student id: {sid}")
+    for cohort_root in (root, root / "cohort150"):
+        for sub in (("named", "profiles") if sid.startswith("N") else ("profiles", "named")):
+            profile = cohort_root / sub / f"{sid}.yaml"
+            if profile.is_file():
+                return profile, cohort_root / "hidden" / f"{sid}.yaml"
+    raise ValueError(f"unknown visible student id: {sid}")
+
+
+def read_visible_student(sid: str, root: Path = STUDENTS_DIR) -> dict:
+    """Read only a published visible profile; hidden and held-out paths are never app-readable."""
+    profile_path, _ = _visible_student_path(sid, root)
+    return load_yaml(profile_path)
 
 
 def read_student(sid: str, root: Path = STUDENTS_DIR) -> tuple[dict, dict]:
     """(visible profile, hidden truth). The profile is what the app may read; the truth is for scoring only."""
-    sub = "named" if sid.startswith("N") else "profiles"
-    return load_yaml(root / sub / f"{sid}.yaml"), load_yaml(root / "hidden" / f"{sid}.yaml")
+    profile_path, hidden_path = _visible_student_path(sid, root)
+    return load_yaml(profile_path), load_yaml(hidden_path)
 
 
 def load_aliases(path: Path = ALIAS_FILE) -> dict[str, str]:
@@ -467,18 +497,21 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         for lf in c2l.get(cl["card"], []):
             claims[lf] = max(claims.get(lf, 0.0), CLAIM_LEVEL[cl["level"]])
     cg = p["cgpa"]["value"]
+    raw_goal = p["goal"].get("type")
+    hours = c["hours_per_week"]["value"]
     return dict(
         student_id=p["id"],
         programme=p["programme"]["name"],
         year=p["year"],
         cgpa=float(cg) if cg is not None else 0.0,  # not disclosed
         cgpa_known=cg is not None,
-        goal_id=TYPE_GOAL[p["goal"]["type"]],
+        goal_id=TYPE_GOAL.get(raw_goal, ""),
+        declared_goal_raw=raw_goal if raw_goal not in (None, "undecided") else None,
         completed_courses=done,
         self_declared_skills=claims,
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
-        weekly_hours_available=float(c["hours_per_week"]["value"]),
+        weekly_hours_available=float(hours) if hours is not None else 8.0,
         current_semester=p["semester"],
         last_semester=8,
     )

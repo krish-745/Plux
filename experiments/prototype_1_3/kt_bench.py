@@ -172,7 +172,7 @@ def priors_scenario() -> None:
             pairs = [
                 (g, kg.courses[c].teaches[m])
                 for c, g in sorted(prof["completed_courses"].items())
-                if c in kg.courses and kg.courses[c].teaches.get(m, 0) >= 0.5
+                if g is not None and c in kg.courses and kg.courses[c].teaches.get(m, 0) >= 0.5
             ]
             if not pairs:
                 continue

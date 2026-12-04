@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from experiments.prototype_1_3 import narrate as N
+from support_data.safety import model_phone
 
 from prototype.api import db, degraded, kg_read, rag, retrieve, views  # retrieve: R3/L6-L8 hooks (A3); rag: R7a (A4)
 from prototype.api import context, jobs, page, retrieval_port, sources, stream, threads  # Part 2: conversation layer
@@ -1106,6 +1107,8 @@ def _instr(t: Turn, base: str) -> str:
 
 
 def _bad(sentence: str, facts: dict, item_id: str | None) -> list[str]:
+    if model_phone(sentence):
+        return ["model-generated contact number"]
     bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), facts)
     if not bad and CLAIMS_DONE.search(sentence):  # 6.4: only code says a change is done
         bad = ["claims a change was made"]
@@ -1164,8 +1167,7 @@ def _cites_in(text: str, facts: dict) -> list[str]:
 
 
 def words_events(w: World, t: Turn):
-    """Stream the model's reply one checked sentence at a time. Yields ("status"|"sentence", payload) and returns the
-    reply. A sentence that fails a check ends the stream and the template stands in; nothing unchecked is shown."""
+    """Buffer model text until the whole reply passes checks, then emit its sentences."""
     facts, tmpl, actions = t.pending
     checkable = {**facts, "plan_shown": _plan_shown(w, t)}  # 6.4: the checker accepts what the model was shown
     template = reply("words", humanize(tmpl), intent=t.intent, source="template", actions=actions)
@@ -1203,27 +1205,26 @@ def words_events(w: World, t: Turn):
                     if kind == "thinking":
                         if shows_thinking(t):
                             thought.append(piece)
-                            yield ("thinking", piece)
                         continue
                     for s in sp.feed(piece):
                         clean = stream.strip_marks(s)
-                        bad = _bad(clean, checkable, t.item_id)
+                        bad = (["model-generated contact number"] if model_phone(" ".join(raw + [clean]))
+                               else _bad(clean, checkable, t.item_id))
                         if bad:
                             break
                         raw.append(clean)
                         sent.append(humanize(clean))
-                        yield ("sentence", sent[-1])
                     if bad:
                         break
                 if not bad:
                     for s in sp.flush():
                         clean = stream.strip_marks(s)
-                        bad = _bad(clean, checkable, t.item_id)
+                        bad = (["model-generated contact number"] if model_phone(" ".join(raw + [clean]))
+                               else _bad(clean, checkable, t.item_id))
                         if bad:
                             break
                         raw.append(clean)
                         sent.append(humanize(clean))
-                        yield ("sentence", sent[-1])
             finally:
                 it.close()
         res = cs.result
@@ -1231,16 +1232,22 @@ def words_events(w: World, t: Turn):
             level = about["level"] + 1  # one tighter assembly, then the template
             continue
         break
+    if model_phone("".join(thought)):
+        thought = []
+    else:
+        for piece in thought:
+            yield ("thinking", piece)
     if bad or res is None or not res.ok or not sent:
         why = "rejected" if bad else ("empty" if res is not None and res.ok else (res.error_kind if res else "none"))
         llm.note_fallback("reply", why or "error")
         template = out_of_words(template, res)
-        if not sent:  # nothing shown yet: the template streams as sentences; after a partial reply, final replaces it
-            for s in stream.split_all(template["text"]):
-                yield ("sentence", s)
+        for s in stream.split_all(template["text"]):
+            yield ("sentence", s)
         return with_thinking({**template, "detail": {"rejected": bad, "llm_text": " ".join(raw)} if bad else None},
                              res, thought)
     text = " ".join(sent)
+    for sentence in sent:
+        yield ("sentence", sentence)
     r = reply("words", text, intent=t.intent, source="llm", actions=actions, cites=_cites_in(" ".join(raw), facts))
     with_thinking(r, res, thought)
     if t.bodies:  # Part 3 §3.7: a memory counts as used when the reply carries one of its distinctive words
@@ -1281,7 +1288,8 @@ def shows_thinking(t: Turn) -> bool:
 def with_thinking(r: dict, res, thought: list[str]) -> dict:
     """The effort the reply was made at and the thinking the student saw, kept with the reply (shown after a reload)."""
     r["effort"] = (getattr(res, "effort", None) or None) if res is not None else None
-    r["thinking"] = "".join(thought).strip() or None
+    text = "".join(thought).strip()
+    r["thinking"] = text if text and not model_phone(text) else None
     return r
 
 
@@ -1326,7 +1334,6 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
         if r.ok and think and shows_thinking(t):
             piece = ("\n\n" if thought else "") + think
             thought.append(piece)
-            yield ("thinking", piece)
         if not r.ok:
             llm.note_fallback("turn", r.error_kind or "error")
             break
@@ -1345,6 +1352,11 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(res, default=str)[:6000]})
         if ctx.ended:
             break
+    if model_phone("".join(thought)):
+        thought = []
+    else:
+        for piece in thought:
+            yield ("thinking", piece)
     merged = {**facts, "tools": ctx.results, "plan_shown": _plan_shown(w, t)}
     if ctx.voice is not None:  # request_decision ended the turn: the read-back (or the refusal) is the reply
         from prototype.api.speech import lines
@@ -1369,7 +1381,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
             for s in stream.split_all(r2["text"]):
                 yield ("sentence", s)
             return with_thinking(r2, last_call, thought)
-    clean = [stream.strip_marks(s) for s in stream.split_all(text)] if text.strip() else []
+    clean = [stream.strip_marks(s) for s in stream.split_all(text)] if text.strip() and not model_phone(text) else []
     good = []
     for s in clean:
         if _bad(s, merged, t.item_id):
@@ -1513,6 +1525,11 @@ def receipt(tid: str, client_turn_id: str) -> dict | None:
             "latency_ms": row["latency_ms"], "row_id": row["id"], "replayed": True}
 
 
+def _safe_notes_template(passages: list[dict]) -> str:
+    text = rag.template(passages)
+    return rag.NO_NOTES if model_phone(text) else text
+
+
 def side_answer(student, question: str, k: int = 5, practise: bool = False, item_id: str | None = None,
                 qvec: list[float] | tuple[str, str] | bool | None = None) -> dict:
     """rag.answer (A4, R7a) with its passages from retrieval_port, so a side question in the main line searches the
@@ -1535,7 +1552,7 @@ def side_answer(student, question: str, k: int = 5, practise: bool = False, item
     if llm is None:
         note_off("side_question")
     if llm is None or llm.ds.llm_fake:
-        return done(rag.template(ps), "template", ps[:1])
+        return done(_safe_notes_template(ps), "template", ps[:1])
     user = json.dumps({"question": question[:500],
                        "passages": [{"id": f"P{i}", "text": p["text"], "source": (p["sources"] or [{}])[0].get("label")}
                                     for i, p in enumerate(ps, 1)],
@@ -1555,14 +1572,14 @@ def side_answer(student, question: str, k: int = 5, practise: bool = False, item
                                       name="side_answer"))
     except Exception as e:  # noqa: BLE001
         llm.note_fallback("side_question", type(e).__name__)
-        return thought(done(rag.template(ps), "template", ps[:1], fallback=type(e).__name__))
+        return thought(done(_safe_notes_template(ps), "template", ps[:1], fallback=type(e).__name__))
     if not out.get("answerable", True) and not (out.get("text") or "").strip():
         return thought(rag.answer_declined(actions, detail))
     used = rag.check_cites(out.get("cites"), ps)
     text = re.sub(r"\s*\[?(?<![A-Za-z0-9])P\d+(?![A-Za-z0-9])\]?", "", (out.get("text") or "")).strip()
-    if not text or not used:
-        llm.note_fallback("side_question", "no valid citation")
-        return thought(done(rag.template(ps), "template", ps[:1], rejected=out.get("cites")))
+    if not text or not used or model_phone(text):
+        llm.note_fallback("side_question", "model-generated contact number" if model_phone(text) else "no valid citation")
+        return thought(done(_safe_notes_template(ps), "template", ps[:1], rejected=out.get("cites")))
     return thought(done(text, "llm", used))
 
 
@@ -1684,13 +1701,13 @@ def aside(w: World, t: Turn) -> dict:
 
     def fallback_reply(**extra) -> dict:  # the model's words failed: the first passage, or say what we don't have
         if ps:
-            return done(rag.template(ps), "template", ps[:1], **extra)
+            return done(_safe_notes_template(ps), "template", ps[:1], **extra)
         return {**base, "kind": "words", "source": "template", "cites": [], "sources": [], "text": NO_RECORDS,
                 "detail": {**detail, **extra, "declined": True}}
 
     call = None
     if not live:
-        out = done(rag.template(ps), "template", ps[:1])
+        out = done(_safe_notes_template(ps), "template", ps[:1])
     else:
         pv = [{"id": f"P{i}", "text": p["text"], "source": (p["sources"] or [{}])[0].get("label")}
               for i, p in enumerate(ps, 1)]
@@ -1716,6 +1733,9 @@ def aside(w: World, t: Turn) -> dict:
         if not r.ok or got is None:
             llm.note_fallback("side_question", r.error_kind or "error")
             out = out_of_words(fallback_reply(fallback=r.error_kind or "error"), r)
+        elif model_phone(text):
+            llm.note_fallback("side_question", "model-generated contact number")
+            out = fallback_reply(rejected=["model-generated contact number"])
         elif src == "none" or not text or not got.get("answerable", True):
             out = {**base, **rag.answer_declined(actions, detail), "resume": res}
             if not ps:

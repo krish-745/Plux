@@ -12,7 +12,7 @@ topic still has to be checked.
 from __future__ import annotations
 
 from app.planner.transcript_config import CONFIG
-from experiments.prototype_1_3.realdata import UNKNOWN_GRADE
+from experiments.prototype_1_3.realdata import LEGACY_UNKNOWN_GRADE
 
 
 def band(grade: float) -> str:
@@ -26,11 +26,10 @@ def band(grade: float) -> str:
 def lesson_pct(course: str, kg, profile) -> tuple[int, list[str]]:
     """Percent change to a course's lesson minutes, with the reasons. One rule: if any prerequisite grade is low,
     the lesson takes the config's boost longer (once, however many are low: a weak foundation is weak); if none is
-    low and any is high, it takes the config's cut less. A grade the student did not show (stored as UNKNOWN_GRADE)
-    says nothing, so it is not counted."""
+    low and any is high, it takes the config's cut less. Skip unknown grades, including the legacy 0.5 sentinel."""
     c = kg.courses.get(course)
-    graded = {pre: profile.completed_courses[pre] for pre in sorted(c.prereqs if c else [])
-              if pre in profile.completed_courses and profile.completed_courses[pre] != UNKNOWN_GRADE}
+    graded = {pre: grade for pre in sorted(c.prereqs if c else [])
+              if (grade := profile.completed_courses.get(pre)) is not None and grade != LEGACY_UNKNOWN_GRADE}
     low = [p for p, g in graded.items() if band(g) == "low"]
     high = [p for p, g in graded.items() if band(g) == "high"]
     if low:
@@ -48,9 +47,11 @@ def scale_bundle(block: dict, pct: int, why: list[str]) -> dict:
     return {**block, "items": items, "time_change": {"pct": pct, "because": why}}
 
 
-def near_floor(profile) -> bool:
-    """CGPA under floor + margin. A student who did not disclose it is not treated as near (it is a placeholder)."""
-    return bool(profile.cgpa_known) and profile.cgpa < CONFIG.cgpa_floor + CONFIG.near_floor_margin
+def near_floor(profile) -> bool | None:
+    """Whether CGPA is under floor + margin, or None when it was not disclosed."""
+    if not profile.cgpa_known:
+        return None
+    return profile.cgpa < CONFIG.cgpa_floor + CONFIG.near_floor_margin
 
 
 def extra_credit_limit(profile, limit):

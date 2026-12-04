@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "source": "docs/prd_v2/03g-studio-and-deep-goals.md",
+  "rules": {
+    "planted_screens": {
+      "prd_modalities": ["M12", "M13"],
+      "planting_field_skill_ids": {
+        "text_color": ["des_wcag_contrast_ratios"],
+        "target_size": ["des_target_size"],
+        "column_starts": ["des_visual_hierarchy_proximity"],
+        "error_message": ["des_error_identification"],
+        "primary_labels": ["des_visual_hierarchy_proximity"],
+        "status_message": ["des_error_identification"],
+        "back_label": ["des_user_flows"]
+      },
+      "rule": "Each screen gets the sorted union of skill IDs for keys present in its planting object."
+    },
+    "ax": {
+      "prd_modalities": ["M15"],
+      "skill_ids": [
+        "des_tool_and_capability_descriptions",
+        "des_confirm_and_undo",
+        "des_failure_and_hand_off",
+        "des_showing_uncertainty"
+      ],
+      "rule": "Each scenario checks all four scripted dimensions: tool description, confirmation, failure hand-off, and clarification when the target is uncertain."
+    },
+    "founder_cases": {
+      "prd_modalities": ["M18"],
+      "case_skill_ids": {
+        "case_01": ["fnd_problem_statements"],
+        "case_02": ["fnd_market_segmentation"],
+        "case_03": ["fnd_scoping_an_mvp"],
+        "case_04": ["fnd_unit_economics_cac"],
+        "case_05": ["fnd_problem_solution_fit"],
+        "case_06": ["fnd_problem_solution_fit"],
+        "case_07": ["fnd_assumption_mapping"],
+        "case_08": ["fnd_unit_economics_ltv"],
+        "case_10": ["fnd_metrics_activation"],
+        "case_11": ["fnd_burn_rate_and_runway"],
+        "case_12": ["fnd_problem_solution_fit"],
+        "case_13": ["fnd_follow_ups"],
+        "case_15": ["fnd_a_first_version_onboarding"],
+        "case_16": ["fnd_burn_rate_and_runway"],
+        "case_17": ["fnd_a_first_version_iterating"],
+        "case_18": ["fnd_scoping_an_mvp"],
+        "case_19": ["fnd_problem_solution_fit"],
+        "case_20": ["fnd_retention_and_cohorts"]
+      },
+      "unmapped": {
+        "case_09": "Vendor concentration and procurement risk have no matching founder KG unit.",
+        "case_14": "Sales hand-off process has no matching founder KG unit."
+      },
+      "rule": "Map each case to one founder unit only when its decision question directly tests that unit; leave operational topics without a matching unit unmapped."
+    },
+    "flows": {
+      "rule": "Copy the existing KG IDs from each flow's skills field into skill_ids."
+    },
+    "design_framing": {
+      "prd_modalities": ["M18"],
+      "asset_file": "cases.json",
+      "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
+      "rule": "Each case checks one evidence-grounded choice per skill. Open-ended justification requires STU-03."
+    },
+    "gs_prelims": {
+      "prd_modalities": ["M4"],
+      "asset_file": "items.json",
+      "asset_skill_ids": {
+        "gs_powers": ["government_unitary_federal"],
+        "gs_grant": ["unconditional_conditional_grants"],
+        "gs_budget": ["balanced_surplus_deficit_budget"],
+        "gs_tax": ["direct_indirect_taxes"],
+        "gs_public_good": ["national_local_public_goods"],
+        "gs_carbon": ["carbon_pricing_global_warming"],
+        "gs_cap": ["emissions_cap_permit_price"],
+        "gs_externality": ["social_private_costs_benefits"]
+      },
+      "rule": "Tag each known-answer item to the principle or calculation it directly tests."
+    },
+    "mains_writing": {
+      "prd_modalities": ["M23"],
+      "asset_file": "prompts.json",
+      "skill_ids": ["reading_comprehension", "summarisation_precis"],
+      "rule": "Score section structure, word limits and explicit coverage of prompts. Content quality requires STU-03."
+    },
+    "sop_structure": {
+      "prd_rule": "STU-02",
+      "asset_file": "prompts.json",
+      "asset_skill_ids": {
+        "sop_structure_transit": ["statement_of_purpose"],
+        "sop_structure_paper": ["reading_comprehension", "summarisation_precis"]
+      },
+      "rule": "Tag the type of writing requested. Only section structure, word limits and prompted coverage receive code scores."
+    },
+    "rubric_only": {
+      "prd_rule": "STU-03",
+      "never_prove_paths": [
+        "bank/scripts/pitch/panel.json",
+        "bank/scripts/roleplay/briefs.json",
+        "bank/scripts/viva/briefs.json",
+        "bank/scripts/sop/prompts.json",
+        "bank/scripts/mains_writing/prompts.json",
+        "bank/scripts/sop_structure/prompts.json"
+      ],
+      "unmapped": {
+        "bank/scripts/pitch/panel.json:investor_01": "Panel character context, not a learner assessment asset; pitch remains Practised under STU-03.",
+        "bank/scripts/pitch/panel.json:investor_02": "Panel character context, not a learner assessment asset; pitch remains Practised under STU-03.",
+        "bank/scripts/sop/prompts.json": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
+      }
+    }
+  }
+}
