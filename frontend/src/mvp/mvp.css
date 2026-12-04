@@ -1199,3 +1199,6 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 .mv-topics li.now { background: var(--row-up, var(--stock-up)); }
 .mv-topics li.now b { color: var(--text); font-size: 15.5px; font-weight: 700; }
 [data-edition='mvp'] .focus .mv-focus-from { display: block; margin-top: 6px; }
+/* Catch it? (R-224): Plux's own answer is the loudest choice, ringed; the rest sit back, opaque (filter, not opacity). */
+.mv-plant .pill { cursor: default; filter: saturate(0.6) brightness(0.72); }
+.mv-plant .pill.picked { filter: none; outline: 2px solid var(--brand-amber); outline-offset: 3px; }

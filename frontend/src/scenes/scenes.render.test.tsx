@@ -143,6 +143,47 @@ describe('a lesson runs on the original Board', () => {
   }, 20000)
 })
 
+describe('Plux gets quieter, Catch it (R-223, R-224)', () => {
+  const open = async (card: string) => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card={card} />
+      </Mvp.Provider>
+    )
+    await run(30000)
+  }
+
+  it('on an Intermediate card Plux plants one slip; catching it counts, then the student answers', async () => {
+    expect(skill('recursion').proof).toBe('fading')
+    await open('recursion')
+    expect(screen.getByRole('group', { name: 'Catch it?' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Talk me through it' })).toBeTruthy()
+    await click('That’s wrong')
+    await run(4000)
+    expect(screen.queryByRole('group', { name: 'Catch it?' })).toBeNull()
+    expect(screen.getByText(/Caught it/)).toBeTruthy()
+  }, 20000)
+
+  it('a slip that gets through is owned and corrected, and the lesson teaches', async () => {
+    await open('recursion')
+    await click('Looks right')
+    await run(3000)
+    expect(screen.getByText(/I slipped on purpose/)).toBeTruthy()
+  }, 20000)
+
+  it('Talk me through it undoes the quiet; a card still in progress opens with the usual check', async () => {
+    await open('recursion')
+    await click('Talk me through it')
+    await run(4000)
+    expect(screen.queryByRole('group', { name: 'Catch it?' })).toBeNull()
+    expect(screen.getByText(/Before I teach it, one question/)).toBeTruthy()
+    cleanup()
+    expect(skill('bst').proof).toBe('practising')
+    await open('bst')
+    expect(screen.queryByRole('group', { name: 'Catch it?' })).toBeNull()
+  }, 30000)
+})
+
 describe('evidence', () => {
   it('help lowers it, showing makes it weak, and only the bar proves', () => {
     expect(strengthOf(true, 0, false)).toBe('strong')

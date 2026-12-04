@@ -15,7 +15,7 @@ import Sky from './Sky'
 import StepPlayer from './StepPlayer'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { activeSkills, award as prove, journey } from './journey'
+import { activeSkills, award as prove, journey, levelOf } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
@@ -40,7 +40,7 @@ import { collect } from '@/mvp/economy'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
-type Stage = 'none' | 'ask' | 'ladder' | 'sayback'
+type Stage = 'none' | 'ask' | 'ladder' | 'sayback' | 'catch'
 
 
 function createBoard(mvp = false, showTour = true) {
@@ -116,6 +116,10 @@ function createBoard(mvp = false, showTour = true) {
     sVar: false,
     /** LOOP-29: the lesson opens on its own question; a pass skips the teaching. */
     sCheck: false,
+    /* R-223: on an Intermediate+ card Plux stays quiet: it speaks on a miss or when asked. */
+    quiet: false,
+    /* R-224: the one mistake Plux plants for "Catch it?" (an option id), shown on the drawing. */
+    plant: null as { pick: string; label: string } | null,
     sAnswered: false,
     sTries: 0,
     sWalk: -1,
@@ -415,6 +419,8 @@ function createBoard(mvp = false, showTour = true) {
     S.sEvidence = []
     S.sResult = null
     S.earned = 0
+    S.plant = null
+    S.quiet = mvp && quietFor(l.scene.card)
     const id = run
     S.phase = 'loading'
     /* BRD-20, R-139: a cached lesson opens in under 300 ms, with one step named and no wait. */
@@ -442,6 +448,7 @@ function createBoard(mvp = false, showTour = true) {
   /** LOOP-29: every lesson opens with its own short check, on the whole drawing, before any teaching. No help on it:
    *  it asks what the student already knows. */
   async function openCheck() {
+    if (S.quiet && plantFor()) return void catchIt()
     const id = ++run
     S.phase = 'lesson'
     try {
@@ -457,6 +464,95 @@ function createBoard(mvp = false, showTour = true) {
     } catch (e) {
       if (e !== stale) throw e
     }
+  }
+
+  /** The mistake to plant: a wrong option, the first one the drawing can point at (or any wrong one). */
+  function plantFor() {
+    const c = comp()
+    const d = sData() as never
+    const a = sAsk()
+    const right = c.answer(d, a)
+    const pts = c.points?.(d, a) ?? null
+    const wrong = c.options(d, a).filter((o) => o.id !== right)
+    const o = wrong.find((x) => !pts || pts[x.id]?.length) ?? wrong[0]
+    return o ? { pick: o.id, label: o.label } : null
+  }
+  /** R-224, the quiet opener: Plux answers the opening question itself, wrong on purpose, and asks "Catch it?". */
+  async function catchIt() {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(300, id)
+      S.showFocus = true
+      S.drawerOpen = false
+      revealAll()
+      const p = plantFor()!
+      S.plant = p
+      await say('You know this one, so I’ll keep quiet. Watch me.', id, [0, 0.1])
+      const pts = comp().points?.(sData() as never, sAsk())
+      const at = pts?.[p.pick] ?? []
+      const part = comp().parts(sData() as never).find((x) => x.id === at[0])
+      if (part) S.pencil = anchorOf(part)
+      S.sMark = at
+      await wait(LEAD_MS, id)
+      await say(`My answer: ${p.label}. Catch it?`, id, [0.1, 0.2])
+      S.pencil = null
+      S.stage = 'catch'
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** "That's wrong": the slip is caught (M11 proof), then the student places it themselves as the opening check. */
+  async function caught() {
+    if (S.stage !== 'catch') return
+    const id = ++run
+    S.stage = 'none'
+    keepEv({ what: 'Caught the slip', strength: 'strong', right: true })
+    face.current?.feel('right')
+    try {
+      await say('Caught it. Your answer, then.', id, [0.2, 0.25])
+      S.sMark = []
+      S.plant = null
+      S.sCheck = true
+      S.stage = 'ask'
+      S.showSlots = true
+      askScroll()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** "Looks right": the slip got through. Plux owns it, corrects it on the board, and teaches from where it slipped. */
+  async function missedSlip() {
+    if (S.stage !== 'catch' || !S.plant) return
+    const id = ++run
+    const c = comp()
+    const d = sData() as never
+    const a = sAsk()
+    const p = S.plant
+    S.stage = 'none'
+    S.quiet = false
+    keepEv({ what: 'Caught the slip', strength: 'weak', right: false })
+    record('memories', `Missed a planted slip: ${sc().title}`, c.why(d, a, p.pick))
+    face.current?.feel('notYet')
+    try {
+      await say(`I slipped on purpose. ${c.why(d, a, p.pick)}`, id, [0.2, 0.3])
+      S.sMark = c.shows(d, a)
+      await wait(900, id)
+      S.sMark = []
+      S.plant = null
+      S.drawn = new Set()
+      void teachScene(missStart(sc()))
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** Undo the quiet: Plux talks it through, from the usual opening check. */
+  function talkMeThrough() {
+    S.quiet = false
+    S.plant = null
+    S.sMark = []
+    S.stage = 'none'
+    void openCheck()
   }
 
   async function teachScene(from = 0) {
@@ -1163,6 +1259,7 @@ function createBoard(mvp = false, showTour = true) {
     drafting,
     S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
+    caught, missedSlip, talkMeThrough,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
@@ -2257,6 +2354,13 @@ function SaveScene({ card, title }: { card: string; title: string }) {
   )
 }
 
+/** R-223: Intermediate and up (proven, or proven and fading) is where Plux goes quiet. */
+function quietFor(card: string) {
+  const s = activeSkills().find((x) => x.id === card)
+  const lv = s ? levelOf(s, s.proof) : null
+  return lv === 'Intermediate' || lv === 'Advanced'
+}
+
 /** The card's own name ("Search trees"), as the original's step player showed it. */
 const topicOf = (card: string, fallback: string) =>
   Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === card)?.t ?? fallback
@@ -2348,6 +2452,35 @@ function ScenePage({ b }: { b: Board }) {
               ))}
             </div>
           )}
+        </div>
+      )}
+      {S.stage === 'catch' && S.plant && (
+        /* R-224: Plux's answer is an object: marked on the drawing, or picked among the choices when the answer has no
+           place to point at. Then one question, two answers, and the way back to a talked-through lesson. */
+        <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
+          {!points && (
+            <>
+              <p className="mv-scene-q">{ask.prompt}</p>
+              <div className="choices mv-plant" aria-label={`Plux’s answer: ${S.plant.label}`}>
+                {options.map((o) => (
+                  <span key={o.id} className={cx('pill matte', { picked: o.id === S.plant!.pick })}>
+                    {o.label}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
+          <div className="choices">
+            <button className="pill accent" onClick={() => void b.caught()}>
+              That’s wrong
+            </button>
+            <button className="pill ghosted" onClick={() => void b.missedSlip()}>
+              Looks right
+            </button>
+          </div>
+          <button className="pill small ghosted" onClick={b.talkMeThrough}>
+            Talk me through it
+          </button>
         </div>
       )}
       {(S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck && (
