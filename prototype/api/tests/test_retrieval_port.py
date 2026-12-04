@@ -196,6 +196,24 @@ def test_the_turn_vector_reaches_kb_only_when_the_model_keys_match(monkeypatch):
     assert retrieval_port.kb_qv(None) is None
 
 
+def test_ground_embeds_itself_unless_the_caller_says_words_only(monkeypatch):
+    """T120-ALIGN: a turn vector from another model is not a reason for word match; ground() embeds the question
+    (qv None). Only an explicit False (the turn's embedding timed out) or off the record means words only."""
+    from kb import vectors as kbv
+
+    from prototype.api import vectors
+
+    monkeypatch.setenv("RETRIEVAL", "kb")
+    monkeypatch.setattr(kbv, "model_key", lambda *a: "m@4")
+    monkeypatch.setattr(vectors, "model_key", lambda: "other@4")
+    seen = []
+    monkeypatch.setattr(retrieval_port, "_kb_passages",
+                        lambda graphs, text, k, budget, prefer, qv, *, off_record: seen.append((qv, off_record)) or [])
+    for qvec, off in (([0.1, 0.2, 0.3, 0.4], False), (None, False), (False, False), ([0.1, 0.2, 0.3, 0.4], True)):
+        retrieval_port.passages(CS, "flip flop latch clock", 3, qvec=qvec, off_record=off)
+    assert seen == [(None, False), (None, False), (False, False), (False, True)]
+
+
 def test_graph_and_notes_share_the_turn_vector(client, monkeypatch):
     from concurrent.futures import Future
 

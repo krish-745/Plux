@@ -63,6 +63,7 @@ from prototype.api import (
 from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
 from prototype.api.plux.router import router as plux_router
+from prototype.api.plux.agent import TurnIn, TurnOut, run_turn
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import budget as llm_budget
@@ -218,6 +219,133 @@ def _sid(sid: str) -> str:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return sid
+
+
+def _plux_cutover() -> bool:
+    return os.environ.get("PLUX_CUTOVER", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+def _plux_page(body: TurnReq) -> dict:
+    page = body.page.model_dump(exclude_none=True) if body.page else {}
+    for key in ("screen", "topic", "item_id"):
+        value = getattr(body, key)
+        if value is not None:
+            page[key] = value
+    return page
+
+
+def _plux_reply(body: TurnReq, sid: str) -> dict:
+    page = _plux_page(body)
+    lane = "side" if body.mode == "aside" or body.text.lstrip().lower().startswith("/btw") else "main"
+    if lane == "main" and (r := _plux_typed_answer(body, sid)) is not None:
+        return r
+    from prototype.api.modeldoor.door import call_meta
+
+    ctx = {"page": page, "btw": lane == "side", "off_record": body.off_record,
+           "end": bool(page.get("end")) or body.text.strip().lower() == "/end"}
+    if "goal" in page:
+        ctx["goal"] = page["goal"]
+    try:
+        with call_meta(off_record=body.off_record):
+            out = run_turn(TurnIn(student_id=sid, text=body.text, context=ctx, lane=lane, session_id=body.session_id))
+    except Exception:  # noqa: BLE001 - the web app never gets an error for a turn
+        log.exception("plux cutover turn failed")
+        out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=[], fallback_used=True,
+                      sentences=["I'll have that in a moment. Ask me again."])
+    thread_id = body.thread_id or body.session_id or uuid.uuid4().hex[:24]
+    intent = "side_question" if out.lane == "side" else ("roleplay" if out.mode == "roleplay" else "open_question")
+    r = {"thread_id": thread_id, "turn_id": body.client_turn_id or out.turn_id, "kind": "words",
+         "intent": intent, "text": " ".join(out.sentences), "actions": _plux_show_actions(out.shows),
+         "cites": out.cites, "sources": out.sources, "resume": out.resume_beat, "done": True, "source": "agent",
+         "detail": {"calls": out.calls, "shows": out.shows}, "fallback": out.fallback_used,
+         "roleplay": out.roleplay, "latency_ms": out.ms, "auto_ok": True, "context": out.context,
+         "memory_saved": None, "proposal": None, "effort": None, "thinking": None, "route": None,
+         "row_id": None}
+    return _plux_change(r, out, sid, body.text)
+
+
+# The agent's staged plan changes, as the plan engine's change kinds. The other agent kinds (add_review, pin_first,
+# defer, set_minutes, set_steps_done, notebook_*) have no engine change yet: they stay in detail, with no card.
+def _plux_changes(writes: list[dict]) -> tuple[list[tuple[str, dict, str]], list[str]]:
+    mapped, unmapped = [], []
+    for wr in writes:
+        if wr.get("kind") == "change":
+            args = wr.get("args") or {}
+            if wr.get("change") == "change_goal" and args.get("goal"):
+                mapped.append(("change_goal", {"goal_id": str(args["goal"])}, wr.get("why") or "a goal change"))
+            else:
+                unmapped.append(str(wr.get("change")))
+        elif wr.get("kind") == "profile" and (wr.get("fields") or {}).get("hours_per_week") is not None:
+            h = float(wr["fields"]["hours_per_week"])
+            mapped.append(("set_hours", {"hours_per_week": h}, f"plan for {h:g} hours a week"))
+    return mapped, unmapped
+
+
+def _plux_change(r: dict, out, sid: str, text: str) -> dict:
+    """E2E step 7: an agent turn that proposed a plan change gets the Professor's Change card. The committed write
+    (none after a fallback, R08) goes through proposals.create via professor.change_reply, so the reply's text,
+    `actions` (Accept, Reject, Tell me more; or Undo once applied) and `proposal` are the Professor's, and the tap
+    reaches /api/students/{sid}/proposals/{id}/approve. A change the engine refuses says why, with no chips. One card
+    per turn, as in the Professor."""
+    from types import SimpleNamespace
+
+    mapped, unmapped = _plux_changes(out.writes)
+    if unmapped:
+        r["detail"]["unmapped_changes"] = unmapped
+    if not mapped or out.fallback_used:
+        return r
+    kind, payload, reason = mapped[0]
+    t = SimpleNamespace(sid=sid, thread={"id": r["thread_id"]}, text=text, untrusted=False, modality="text",
+                        intent="plan_request")
+    try:
+        c = professor.change_reply(world(), t, kind, payload, reason)
+    except Exception:  # noqa: BLE001 - the reply still stands without its card
+        log.exception("plux cutover change failed")
+        return r
+    r.update(kind=c["kind"], text=c["text"], intent=c["intent"], actions=c["actions"],
+             proposal=c.get("proposal"), source="agent")
+    r["detail"]["change"] = c.get("detail")
+    return r
+
+
+def _plux_typed_answer(body: TurnReq, sid: str) -> dict | None:
+    """6.4's rule, kept under cut-over: a typed "go ahead" / "no" answers the newest open Change card in code, through
+    professor.answer_change (the same path as its buttons), never through the model. With no open card, or by voice,
+    the agent answers (None)."""
+    from types import SimpleNamespace
+
+    text = body.text or ""
+    yes, no = professor.TYPED_YES.search(text), professor.TYPED_NO.search(text)
+    if not (yes or no) or body.off_record or getattr(body, "modality", None) == "speech":
+        return None
+    w = world()
+    if not proposals.open_for(w, sid):
+        return None
+    t = SimpleNamespace(sid=sid, intent="approve_change" if yes else "decline_change")
+    c = professor.answer_change(w, t)
+    thread_id = body.thread_id or body.session_id or uuid.uuid4().hex[:24]
+    return {"thread_id": thread_id, "turn_id": body.client_turn_id or uuid.uuid4().hex[:12], "kind": c["kind"],
+            "intent": c["intent"], "text": c["text"], "actions": c["actions"], "cites": [], "sources": [],
+            "resume": None, "done": True, "source": "rules", "detail": c.get("detail"), "fallback": False,
+            "roleplay": None, "latency_ms": 0, "auto_ok": True, "context": None, "memory_saved": None,
+            "proposal": None, "applied": c.get("applied"), "effort": None, "thinking": None, "route": None,
+            "row_id": None}
+
+
+def _plux_show_actions(shows: list[dict]) -> list[dict]:
+    """The agent's shows the web app can act on, in the actions it already handles (components/funda/actions.ts):
+    ask_choice's options as ask chips, open_lesson as Practise when the card is a topic of the plan's graph. Cards,
+    maps and modality cards have no web handler yet; they stay in detail.shows."""
+    from prototype.api.explain import topic_name
+
+    acts = []
+    for s in shows:
+        d = s.get("data") or {}
+        if s.get("kind") == "choice":
+            acts += [{"type": "ask", "label": o, "payload": {"text": o}} for o in d.get("options") or []]
+        elif s.get("kind") == "lesson" and d.get("card") in world().kg.micro:
+            acts.append({"type": "practise", "label": f"Start {topic_name(d['card'])}", "payload": {"topic": d["card"]}})
+    return acts
 
 
 # ---------------- students and plans ----------------
@@ -697,6 +825,8 @@ def professor_turn(body: TurnReq) -> dict:
         from prototype.api import offrecord
 
         return offrecord.turn(w, sid, body.text, body.off_record_id)
+    if _plux_cutover():
+        return _plux_reply(body, sid)
     try:
         with effort_override(body.effort):
             out = professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
@@ -732,6 +862,24 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
             yield stream.sse("final", r, n + 1)
 
         return StreamingResponse(once(), media_type="text/event-stream",
+                                 headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+    if _plux_cutover():
+        def plux_events():
+            reply = _plux_reply(body, sid)
+            yield stream.sse("ack", {"turn_id": reply["turn_id"], "thread_id": reply["thread_id"],
+                                      "kind": reply["kind"], "intent": reply["intent"]}, 1)
+            yield stream.sse("status", {"code": "thinking"}, 2)
+            n = 2
+            for sentence in stream.split_all(reply["text"]):
+                n += 1
+                yield stream.sse("sentence", {"n": n, "text": sentence}, n)
+            if reply.get("resume"):
+                n += 1
+                yield stream.sse("resume", {"text": reply["resume"]}, n)
+            n += 1
+            yield stream.sse("final", reply, n)
+
+        return StreamingResponse(plux_events(), media_type="text/event-stream",
                                  headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
     if body.thread_id:
         th = threads.get(body.thread_id)

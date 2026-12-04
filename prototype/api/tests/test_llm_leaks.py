@@ -162,7 +162,7 @@ def test_a_search_without_a_floor_is_recorded(client, monkeypatch):
     from prototype.api.engine import world
 
     monkeypatch.setattr(retrieval_port, "floors", lambda model: None)
-    monkeypatch.setattr(retrieval_port, "_cosines", lambda ids, text, qv: ({}, "some-model@768"))
+    monkeypatch.setattr(retrieval_port, "_cosines", lambda ids, qv: ({}, "some-model@768"))  # (ids, query vector) since ae6fbd88
     retrieval_port.passages(world().profile("S028"), "what is recursion", 3)
     assert ("retrieval", "no_floor:some-model@768") in {(d["kind"], d["reason"]) for d in degraded.summary()}
 
