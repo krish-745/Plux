@@ -1,7 +1,7 @@
 """Vectors for kind B retrieval (kg-retrieval-plan step 6; kb/migrations/013_vectors.sql).
 
 - Every model call goes through LiteLLM, configured only by env vars: EMBEDDING_MODEL (e.g.
-  openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 1024), and the
+  openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 768), and the
   provider key LLM_API_KEY / LLM_API_BASE. No model names in code.
 - The vectors are made at build time and written as plain JSON to seed_data/vectors/<model>/ (note parts to
   seed_data/part_vectors/<model>/), apart from the graph
@@ -32,6 +32,7 @@ log = logging.getLogger("kb.vectors")
 SEED_DIR = Path(__file__).resolve().parents[3] / "seed_data" / "vectors"
 PART_SEED_DIR = SEED_DIR.parent / "part_vectors"
 MAX_CHARS = 24_000  # about 6k tokens: under text-embedding-3's 8k input (the longest note is about 11k characters)
+DEFAULT_DIMS = 768  # E10, docs/backend/DECISIONS.md
 Embed = Callable[[list[str]], list[list[float]]]
 building: set[str] = set()  # model keys ensure_background hasn't finished: no vector search on them yet
 
@@ -42,7 +43,7 @@ def model_key(model: str | None = None, dims: int | None = None) -> str:
     model gives the same vectors by any route, so a judge on OpenAI directly finds the seed we made through OpenRouter
     (4.1 197f18a)."""
     model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
-    dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
+    dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or (DEFAULT_DIMS if model else 0))
     model = model.rsplit("/", 1)[-1]
     return f"{model}@{dims}" if model and dims else model
 
@@ -51,7 +52,7 @@ def litellm_embed(model: str | None = None, dims: int | None = None, timeout: fl
     """An Embed that calls EMBEDDING_MODEL through LiteLLM with the LLM_* provider settings. `timeout` (seconds) is for
     the waiting path, which never retries; build-time batches leave it unset."""
     model = model if model is not None else os.environ.get("EMBEDDING_MODEL", "")
-    dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or 0)
+    dims = dims if dims is not None else int(os.environ.get("EMBEDDING_DIMENSIONS") or (DEFAULT_DIMS if model else 0))
     if not model:
         raise RuntimeError("EMBEDDING_MODEL is not set")
     os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # no fetch of the price list (PS section 5)
@@ -258,8 +259,8 @@ def ensure(conn, embed: Embed | None = None, model: str | None = None, stop: Cal
     embedded = embed_missing(conn, model, embed, stop=stop)
     have = conn.execute("SELECT EXISTS (SELECT 1 FROM kg_part_vectors WHERE model = %s)", (model,)).fetchone()[0]
     parts_loaded = 0 if have else load_parts(conn, model)
-    # Part vectors have no seed at 768 yet (3.1 shipped them at 256 only), so embedding ~2.3k parts on every fresh
-    # database would spend money unasked: it runs only with EMBED_PARTS_ON_START=1 or when a part seed was loaded.
+    # Part vectors ship at 768 in seed_data/part_vectors/text-embedding-3-large@768/. Without a loaded seed, embedding
+    # ~2.3k parts on every fresh database would spend money unasked: it runs only with EMBED_PARTS_ON_START=1 or when a part seed was loaded.
     parts_embedded = (embed_missing_parts(conn, model, embed, stop=stop)
                       if parts_loaded or os.environ.get("EMBED_PARTS_ON_START") == "1" else 0)
     return {"model": model, "loaded": loaded, "embedded": embedded, "parts_loaded": parts_loaded,

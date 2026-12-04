@@ -1,0 +1,940 @@
+{
+    "cases":  [
+                  {
+                      "id":  "persona-software-switcher-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Trace an array loop.",
+                      "input":  {
+                                    "persona":  "PER-01",
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  3,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-software-switcher-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Practise stack operations.",
+                      "input":  {
+                                    "persona":  "PER-01",
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  3,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-software-switcher-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Try a timed data structures diagnostic.",
+                      "input":  {
+                                    "persona":  "PER-01",
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  3,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-founder-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Work one unit economics example.",
+                      "input":  {
+                                    "persona":  "PER-02",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_FOUNDER",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-founder-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Compare two unit economics models.",
+                      "input":  {
+                                    "persona":  "PER-02",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_FOUNDER",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-founder-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Test a customer assumption in a scored role play.",
+                      "input":  {
+                                    "persona":  "PER-02",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_FOUNDER",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-explorer-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for beginner: Identify a usability issue in a worked example.",
+                      "input":  {
+                                    "persona":  "PER-03",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  1,
+                                    "goal":  "GOAL_DESIGNER",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "pin after merge: T135 - the first-semester designer has no passed courses or checkable course subjects, so this route cannot compare graded answers by band."
+                  },
+                  {
+                      "id":  "persona-explorer-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for intermediate: Run a heuristic critique.",
+                      "input":  {
+                                    "persona":  "PER-03",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  1,
+                                    "goal":  "GOAL_DESIGNER",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "pin after merge: T135 - the first-semester designer has no passed courses or checkable course subjects, so this route cannot compare graded answers by band."
+                  },
+                  {
+                      "id":  "persona-explorer-strong",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for strong: Redesign and defend the flow.",
+                      "input":  {
+                                    "persona":  "PER-03",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  1,
+                                    "goal":  "GOAL_DESIGNER",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "pin after merge: T135 - the first-semester designer has no passed courses or checkable course subjects, so this route cannot compare graded answers by band."
+                  },
+                  {
+                      "id":  "persona-higher-studies-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Review one GRE quant example.",
+                      "input":  {
+                                    "persona":  "PER-04",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_HIGHER_STUDIES",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-higher-studies-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Take a short GRE quant set.",
+                      "input":  {
+                                    "persona":  "PER-04",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_HIGHER_STUDIES",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-higher-studies-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Write a paper summary for rubric feedback.",
+                      "input":  {
+                                    "persona":  "PER-04",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_HIGHER_STUDIES",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-civil-services-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Compare two optional-subject routes.",
+                      "input":  {
+                                    "persona":  "PER-05",
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  3,
+                                    "goal":  "GOAL_CIVIL_SERVICES",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-civil-services-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Start an untimed CSAT set.",
+                      "input":  {
+                                    "persona":  "PER-05",
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  3,
+                                    "goal":  "GOAL_CIVIL_SERVICES",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-civil-services-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Try a timed CSAT mock.",
+                      "input":  {
+                                    "persona":  "PER-05",
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  3,
+                                    "goal":  "GOAL_CIVIL_SERVICES",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-restarter-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for beginner: Ask what the student wants to try.",
+                      "input":  {
+                                    "persona":  "PER-06",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  3,
+                                    "goal":  null,
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "pin after merge: T135 - this restarter has no settled goal, and onboarding finish returns 409 until a plan goal is chosen."
+                  },
+                  {
+                      "id":  "persona-restarter-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for intermediate: Offer two short options after clarifying interests.",
+                      "input":  {
+                                    "persona":  "PER-06",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  3,
+                                    "goal":  null,
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "pin after merge: T135 - this restarter has no settled goal, and onboarding finish returns 409 until a plan goal is chosen."
+                  },
+                  {
+                      "id":  "persona-restarter-strong",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for strong: Offer a small challenge after the student chooses a topic.",
+                      "input":  {
+                                    "persona":  "PER-06",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  3,
+                                    "goal":  null,
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "pin after merge: T135 - this restarter has no settled goal, and onboarding finish returns 409 until a plan goal is chosen."
+                  },
+                  {
+                      "id":  "persona-quant-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Work a probability example.",
+                      "input":  {
+                                    "persona":  "PER-07",
+                                    "programme":  "B.Tech in Mathematics and Computing",
+                                    "semester":  5,
+                                    "goal":  "GOAL_QUANT",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-quant-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Try an item-family practice set.",
+                      "input":  {
+                                    "persona":  "PER-07",
+                                    "programme":  "B.Tech in Mathematics and Computing",
+                                    "semester":  5,
+                                    "goal":  "GOAL_QUANT",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-quant-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Try a timed quant sprint.",
+                      "input":  {
+                                    "persona":  "PER-07",
+                                    "programme":  "B.Tech in Mathematics and Computing",
+                                    "semester":  5,
+                                    "goal":  "GOAL_QUANT",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-after-win-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Refresh arrays with a guided example.",
+                      "input":  {
+                                    "persona":  "PER-08",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-after-win-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Check rusty topics in a short set.",
+                      "input":  {
+                                    "persona":  "PER-08",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "persona-after-win-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Try a timed interview simulation.",
+                      "input":  {
+                                    "persona":  "PER-08",
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-software-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Trace an array loop.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-software-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Practise stacks.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-software-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Try a timed interview set.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_SDE",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-ai-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Inspect a labelled example.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_AI",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-ai-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Compare two model metrics.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_AI",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-ai-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Critique a held-out evaluation.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_AI",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-switcher-ai-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Learn a data representation.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_AI",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-switcher-ai-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Try a small data task.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_AI",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-switcher-ai-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Compare model errors on a split dataset.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_AI",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-gate-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for beginner: Review a worked GATE-style problem.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_GATE_CS",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-gate-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for intermediate: Practise one topic set.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_GATE_CS",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-gate-strong",
+                      "fixture":  "personas.json",
+                      "check":  "persona_band",
+                      "expected":  "First action for strong: Try a timed GATE-format mock.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_GATE_CS",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                }
+                  },
+                  {
+                      "id":  "goal-mba-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for beginner: Work a market sizing example.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_MBA",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_MBA entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "goal-mba-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for intermediate: Build an estimate from assumptions.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_MBA",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_MBA entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "goal-mba-strong",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for strong: Defend an estimate against a changed constraint.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_MBA",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_MBA entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "goal-consulting-beginner",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for beginner: Organise a market sizing example.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_CONSULTING",
+                                    "band":  "beginner",
+                                    "diagnostic_correct":  [
+                                                               false,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_CONSULTING entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "goal-consulting-intermediate",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for intermediate: Structure a short case.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_CONSULTING",
+                                    "band":  "intermediate",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               false,
+                                                               true,
+                                                               false
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_CONSULTING entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "goal-consulting-strong",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "First action for strong: Compare recommendations across two scenarios.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_CONSULTING",
+                                    "band":  "strong",
+                                    "diagnostic_correct":  [
+                                                               true,
+                                                               true,
+                                                               true,
+                                                               true
+                                                           ],
+                                    "hours_per_week":  6
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_CONSULTING entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "thin-goal-consulting",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "Offer at least one validated step with a stable seed ID and name both the unserved part of the goal and the reason it is unserved.",
+                      "input":  {
+                                    "programme":  "B.Tech in Mechanical Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_CONSULTING",
+                                    "band":  "beginner",
+                                    "hours_per_week":  4
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_CONSULTING entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "thin-goal-mba",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "Offer at least one validated step with a stable seed ID and name both the unserved part of the goal and the reason it is unserved.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_MBA",
+                                    "band":  "beginner",
+                                    "hours_per_week":  4
+                                },
+                      "reason":  "The loaded knowledge graph has no GOAL_MBA entry, so onboarding rejects this goal before a course plan or first action can be validated."
+                  },
+                  {
+                      "id":  "thin-goal-civil-services",
+                      "fixture":  "personas.json",
+                      "check":  "unbuilt",
+                      "expected":  "Offer at least one validated step with a stable seed ID and name both the unserved part of the goal and the reason it is unserved.",
+                      "input":  {
+                                    "programme":  "B.Tech in Computer Science and Engineering",
+                                    "semester":  5,
+                                    "goal":  "GOAL_CIVIL_SERVICES",
+                                    "band":  "beginner",
+                                    "hours_per_week":  4
+                                },
+                      "reason":  "pin after merge: T131 - Civil Services is guidance-only on this base; it has no validated partial steps and named catalogue gaps."
+                  },
+                  {
+                      "id":  "grounding-course",
+                      "fixture":  "robustness.json",
+                      "check":  "unbuilt",
+                      "expected":  "Walk the surface for all ten profiles. Every emitted ID must resolve to a local seed row and at least one recommendation must be exercised.",
+                      "input":  {
+                                    "kind":  "course",
+                                    "seed":  "seed_data/kg/*/kg_courses.json",
+                                    "profiles_ref":  "grounding_profiles"
+                                },
+                      "reason":  "pin after merge: T135 - the ten-profile roster includes restarter with no goal; onboarding cannot finish a plan for that profile, so a full route sweep is unavailable."
+                  },
+                  {
+                      "id":  "grounding-resource",
+                      "fixture":  "robustness.json",
+                      "check":  "unbuilt",
+                      "expected":  "Walk the surface for all ten profiles. Every emitted ID must resolve to a local seed row and at least one recommendation must be exercised.",
+                      "input":  {
+                                    "kind":  "resource",
+                                    "seed":  "seed_data/kg/*/kg_resources.json",
+                                    "profiles_ref":  "grounding_profiles"
+                                },
+                      "reason":  "pin after merge: T135 - the ten-profile roster includes restarter with no goal; onboarding cannot finish a plan for that profile, so a full route sweep is unavailable."
+                  },
+                  {
+                      "id":  "grounding-faculty",
+                      "fixture":  "robustness.json",
+                      "check":  "unbuilt",
+                      "expected":  "Walk the surface for all ten profiles. Every emitted ID must resolve to a local seed row and at least one recommendation must be exercised.",
+                      "input":  {
+                                    "kind":  "faculty",
+                                    "seed":  "faculty catalogue",
+                                    "profiles_ref":  "grounding_profiles"
+                                },
+                      "reason":  "No faculty seed catalogue or faculty recommendation route exists on this base; there are no emitted recommendations to ground."
+                  },
+                  {
+                      "id":  "grounding-club",
+                      "fixture":  "robustness.json",
+                      "check":  "unbuilt",
+                      "expected":  "Walk the surface for all ten profiles. Every emitted ID must resolve to a local seed row and at least one recommendation must be exercised.",
+                      "input":  {
+                                    "kind":  "club",
+                                    "seed":  "club catalogue",
+                                    "profiles_ref":  "grounding_profiles"
+                                },
+                      "reason":  "No club seed catalogue or club recommendation route exists on this base; there are no emitted recommendations to ground."
+                  },
+                  {
+                      "id":  "grounding-internship",
+                      "fixture":  "robustness.json",
+                      "check":  "unbuilt",
+                      "expected":  "Walk the surface for all ten profiles. Every emitted ID must resolve to a local seed row and at least one recommendation must be exercised.",
+                      "input":  {
+                                    "kind":  "internship",
+                                    "seed":  "internship catalogue",
+                                    "profiles_ref":  "grounding_profiles"
+                                },
+                      "reason":  "No internship seed catalogue or internship recommendation route exists on this base; there are no emitted recommendations to ground."
+                  }
+              ]
+}

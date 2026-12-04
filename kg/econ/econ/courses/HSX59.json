@@ -153,9 +153,7 @@
      "id": "prospect_value_function",
      "name": "Prospect theory value function: concave gains, convex losses",
      "source": "syllabus",
-     "requires": [
-      "risk_aversion_concave_utility"
-     ]
+     "requires": []
     },
     {
      "id": "loss_aversion",

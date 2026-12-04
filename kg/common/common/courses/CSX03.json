@@ -20,9 +20,9 @@
       {"id": "adt_interface_vs_implementation", "name": "Separating an ADT's interface from its implementation", "requires": ["c_struct_basics", "c_function_definition_call"]}
     ]},
     {"id": "linked_lists", "name": "Lists and linked structures", "source": "syllabus", "children": [
-      {"id": "singly_linked_list", "name": "Singly linked list: insert, delete, search, reverse", "requires": ["c_struct_pointers", "c_malloc_calloc", "c_free_and_leaks"]},
+      {"id": "singly_linked_list", "name": "Singly linked list: insert, delete, search, reverse", "requires": ["c_malloc_calloc", "c_free_and_leaks"]},
       {"id": "doubly_linked_list", "name": "Doubly linked list", "requires": ["singly_linked_list"]},
-      {"id": "circular_linked_list", "name": "Circular linked list", "requires": ["singly_linked_list"]},
+      {"id": "circular_linked_list", "name": "Circular linked list", "requires": []},
       {"id": "array_vs_linked_list", "name": "Choosing between arrays and linked lists", "requires": ["singly_linked_list", "big_o"]}
     ]},
     {"id": "stacks", "name": "Stacks", "source": "syllabus", "children": [
@@ -32,7 +32,7 @@
     ]},
     {"id": "queues", "name": "Queues", "source": "syllabus", "children": [
       {"id": "queue_operations", "name": "Queue ADT: enqueue, dequeue, front", "requires": ["adt_interface_vs_implementation"]},
-      {"id": "circular_queue", "name": "Circular array queue", "requires": ["queue_operations", "c_1d_arrays"]},
+      {"id": "circular_queue", "name": "Circular array queue", "requires": ["queue_operations"]},
       {"id": "linked_queue", "name": "Linked-list queue", "requires": ["queue_operations", "singly_linked_list"]},
       {"id": "deque", "name": "Double-ended queue", "requires": ["queue_operations"]}
     ]},
