@@ -133,7 +133,26 @@ def skill_and_course_coverage(seed, bank_items):
     return coverage
 
 
-def question_evidence(seed, bank_items):
+def release_manifest_path(release_ref=None):
+    if release_ref is None:
+        _, path = release.latest()
+    else:
+        requested = Path(release_ref)
+        if requested.suffix.lower() == ".json":
+            if requested.is_absolute() or len(requested.parts) > 1:
+                path = requested if requested.is_absolute() else ROOT / requested
+            else:
+                path = release.OUT / requested.name
+        else:
+            path = release.OUT / f"{requested.name}.json"
+    if path is None:
+        raise ValueError("No bank release manifest found")
+    if not path.is_file():
+        raise FileNotFoundError(f"Bank release manifest not found: {path}")
+    return path
+
+
+def question_evidence(seed, bank_items, release_ref=None):
     shared = {"cs": ("cs", "common")}
     bank_question_sources = Counter()
     machine_counts = Counter()
@@ -172,9 +191,7 @@ def question_evidence(seed, bank_items):
                 "priority_units": priority,
                 "priority_with_three": sum(count >= 3 for count in priority.values()),
             }
-    _, manifest_path = release.latest()
-    if manifest_path is None:
-        raise ValueError("No bank release manifest found")
+    manifest_path = release_manifest_path(release_ref)
     pinned = read_json(manifest_path)
     package_sha = release.bank_sha(GRAPHS)
     return {
@@ -306,7 +323,7 @@ def pyq_evidence(seed, bank_items):
     }
 
 
-def collect():
+def collect(release_ref=None):
     seed = load_seed()
     bank_items = {
         question["id"]: (trust, failures, code_key)
@@ -328,7 +345,7 @@ def collect():
     audit_sample = [row for row in audit if row["kind"] in ("course_skill", "goal_skill", "frozen_skill")]
     return {
         "programme_coverage": skill_and_course_coverage(seed, bank_items),
-        "bank": question_evidence(seed, bank_items),
+        "bank": question_evidence(seed, bank_items, release_ref),
         "generated_keys": generated_key_evidence(seed, bank_items),
         "note_citations": note_evidence(seed),
         "question_followup": pyq_evidence(seed, bank_items),
@@ -451,10 +468,11 @@ def render(data):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python -m evals data_quality", description=__doc__)
+    parser = argparse.ArgumentParser(prog="python -m evals.data_quality", description=__doc__)
+    parser.add_argument("--release", help="bank release name or manifest path; defaults to the latest release")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "evals" / "out")
     args = parser.parse_args(argv)
-    evidence = collect()
+    evidence = collect(args.release)
     outcomes = {key: {**row, "owner": OWNERS[key]} for key, row in checks(evidence).items()}
     release_ready = all(row["status"] == "PASS" for row in outcomes.values())
     data = {"release_ready": release_ready, "checks": outcomes, "evidence": evidence}
@@ -464,3 +482,7 @@ def main(argv=None):
     (args.out_dir / "data_quality.md").write_text(report, encoding="utf-8")
     print(report, end="")
     return 0 if release_ready else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

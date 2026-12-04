@@ -1,3 +1,4 @@
+import json
 from copy import deepcopy
 
 import pytest
@@ -114,3 +115,23 @@ def test_dq11_rejects_incomplete_or_stale_evidence(baseline, corruption):
 def test_cycle_detector_distinguishes_loop_from_dag():
     assert data_quality.cyclic_nodes([("a", "b"), ("b", "c"), ("a", "b")]) == 0
     assert data_quality.cyclic_nodes([("a", "b"), ("b", "a"), ("q", "r")]) == 2
+
+
+def test_question_evidence_uses_requested_release_manifest(tmp_path, monkeypatch):
+    manifest_path = tmp_path / "bank_v56.json"
+    manifest_path.write_text(json.dumps({
+        "version": "bank v56",
+        "bank_sha": "test-sha",
+        "go_no_go": {"goals": [{"goal": "goal_test", "units": 2}]},
+        "gates": {},
+    }), encoding="utf-8")
+    seed = {
+        graph: {"kg_questions": [], "kg_edges": [], "kg_goals": []}
+        for graph in data_quality.GRAPHS
+    }
+    monkeypatch.setattr(data_quality.release, "bank_sha", lambda _graphs: "test-sha")
+
+    evidence = data_quality.question_evidence(seed, {}, str(manifest_path))
+
+    assert evidence["release"] == "bank v56"
+    assert evidence["release_goal_units"] == {"goal_test": 2}
