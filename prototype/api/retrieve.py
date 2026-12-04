@@ -465,8 +465,8 @@ def skill_graph(skill: str) -> str | None:
 def door_embedder(call_type: str, timeout_s: float, max_chars: int):
     """kb's embeddings through the app's model door (audit 1 Dec, P1): logged, capped, redacted and counted like every
     other model call. Raises when the door gives nothing back (no model, the cap, a timeout, a wrong size), so kb stores
-    nothing and its word path answers. None when there is no door, or the door is the fake (its vectors are 256 wide,
-    the seed's are not): kb then calls LiteLLM itself, as before, and that is counted."""
+    nothing and its word path answers. None when there is no door, or the door is the fake (its vectors are 768 wide
+    but keyed fake@768, not the seed's model): kb then calls LiteLLM itself, as before, and that is counted."""
     from prototype.api.llm import get_llm
 
     llm = get_llm()

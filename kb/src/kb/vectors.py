@@ -1,7 +1,7 @@
 """Vectors for kind B retrieval (kg-retrieval-plan step 6; kb/migrations/013_vectors.sql).
 
 - Every model call goes through LiteLLM, configured only by env vars: EMBEDDING_MODEL (e.g.
-  openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 1024), and the
+  openrouter/openai/text-embedding-3-large), optional EMBEDDING_DIMENSIONS (cuts the vector, e.g. 768), and the
   provider key LLM_API_KEY / LLM_API_BASE. No model names in code.
 - The vectors are made at build time and written as plain JSON to seed_data/vectors/<model>/ (note parts to
   seed_data/part_vectors/<model>/), apart from the graph
