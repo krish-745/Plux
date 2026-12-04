@@ -690,20 +690,20 @@
           "id": "board-generated-lesson-states",
           "name": "Generated lesson states",
           "src": "04b §A · BRD-20 · R-045, R-139",
-          "design": "partial",
+          "design": "done",
           "wiring": "sample",
           "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
-          "needs": "Show named loading steps, a single repair attempt before the verified stock fallback, and exact replay. Surface prewritten lessons for the next two cards.",
+          "needs": "Drawn in /mvp.",
           "open": "#board/bst"
         },
         {
           "id": "board-new-components",
           "name": "New components",
           "src": "04b §A.3 · BRD-21 · R-140",
-          "design": "partial",
+          "design": "done",
           "wiring": "sample",
           "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
-          "needs": "Stock scenes cover the seven BRD-21 components. Add the R-140 audit kinds (graph traversal, sorting trace, probability tree, confusion matrix) with code-computed answers.",
+          "needs": "Drawn in /mvp.",
           "open": "#board/bst"
         },
         {
@@ -720,20 +720,20 @@
           "id": "board-plux-gets-quieter-catch-it",
           "name": "Plux gets quieter, Catch it",
           "src": "04b §A · BRD-24, BRD-25 · R-223, R-224",
-          "design": "todo",
-          "wiring": "none",
-          "backend": "None yet",
-          "needs": "Draw the quieter coaching state and Catch it correction flow retained in P2.",
-          "open": null
+          "design": "done",
+          "wiring": "sample",
+          "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
+          "needs": "Drawn in /mvp.",
+          "open": "#board/recursion"
         },
         {
           "id": "board-source-chips-and-notebook-pane",
           "name": "Lesson citations and Notebook pane",
           "src": "04b §A · NAV-05 · T221–T222",
-          "design": "partial",
+          "design": "done",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · search_notes; T222 specifies the sources API",
-          "needs": "Give saved lines and Make me notes citations with page or segment links and keep the pane available beside the lesson.",
+          "needs": "Drawn in /mvp.",
           "open": "#board/bst"
         },
         {
@@ -743,7 +743,7 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "wbs/5.36-t170-board-runtime: flagged Board command runtime (T170)",
-          "needs": "Let Plux draw and point in a conversation and let the student ask about the tapped element with scene context attached.",
+          "needs": "Plux draws in conversation (board_write/board_draw tool commands) is still not drawn.",
           "open": "#board/bst"
         },
         {
@@ -753,17 +753,27 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "wbs/5.36-t170-board-runtime: flagged runtime (T170); wbs/6.4-unified-backend: POST /api/students/{sid}/board-tap for light practice.",
-          "needs": "Keep explanation beats ungraded. End a checked beat with one ask and a code-computed answer key. Present a correct tap as practice feedback.",
+          "needs": "A correct practice tap outside a checked beat, shown as practice feedback.",
           "open": "#board/bst"
         },
         {
           "id": "board-reduced-motion-focus",
           "name": "Reduced-motion focus",
           "src": "04b §A · wires delta Board",
-          "design": "partial",
+          "design": "done",
           "wiring": "sample",
           "backend": "None yet",
-          "needs": "Use a stable highlight in reduced motion in place of pointer travel.",
+          "needs": "Drawn in /mvp.",
+          "open": "#board/bst"
+        },
+        {
+          "id": "board-assistant-ui",
+          "name": "Boards drawer and composer on assistant-ui",
+          "src": "Product lead, 5 Dec",
+          "design": "done",
+          "wiring": "sample",
+          "backend": "None yet",
+          "needs": "Drawn in /mvp.",
           "open": "#board/bst"
         }
       ]
