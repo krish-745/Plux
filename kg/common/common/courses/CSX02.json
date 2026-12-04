@@ -44,7 +44,7 @@
     {"id": "c_pointers", "name": "Pointers", "source": "syllabus", "children": [
       {"id": "c_pointer_basics", "name": "Address-of and dereference operators, pointer declaration", "requires": ["c_data_types"]},
       {"id": "c_pointer_arithmetic", "name": "Pointer arithmetic", "requires": ["c_pointer_basics"]},
-      {"id": "c_pass_by_reference", "name": "Passing pointers to functions to modify arguments", "requires": ["c_pointer_basics", "c_pass_by_value"]},
+      {"id": "c_pass_by_reference", "name": "Passing pointers to functions to modify arguments", "requires": ["c_pointer_basics"]},
       {"id": "c_pointer_array_relation", "name": "Relationship between arrays and pointers", "requires": ["c_pointer_arithmetic", "c_1d_arrays"]}
     ]},
     {"id": "c_2d_arrays_pointers", "name": "2D arrays with pointers", "source": "syllabus", "children": [
