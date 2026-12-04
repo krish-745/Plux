@@ -19,6 +19,15 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   Why: one blur everywhere keeps the glass consistent. Mixed values (8, 16, 18px) are a likely reason it looked "very weird".
   <!-- 2026-11-29: "the glassy is very weird rn" → "its a lot less glassy now" -->
 
+- **Every control is a design-system part: `.pill` (accent, matte, `.ghosted` for quiet; `.ghost` is the round icon button), `.tick`, the glass kit, ui-sdk. Never hand-roll a button, checkbox or chip in a screen's CSS.** Check new screens for `<button className="xx-…">` without `pill`.
+  Why: "why does just a guess and other buttons in the diagnostic not use the design system?? cmon bruh silly mistakes".
+  <!-- 2026-12-04 -->
+- **Our own things look like our product: dark matte stock, Allo, the braced mark, amber as the one accent. No skeuomorphic props like stamps or rubber-stamp captions.**
+  <!-- 2026-12-04, the onboarding pass: "it should look and feel like our own products. the stamps and all are super cringe" -->
+- **Never lay a screen out around dev tools** (the riff pager, DialKit). They float over the product; the product's spacing ignores them.
+  Why: "maybe you hardcode and later we run into issues".
+  <!-- 2026-12-04 -->
+
 ## Colour and emphasis
 
 - **Each view has three emphasis levels: one main thing at full strength, supporting things quieter, background things faint. Never put everything at full strength.**
@@ -46,11 +55,24 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
 
 ## Plux
 
-- **Inside the app, Plux appears as the mascot (the ink face in the cap). Never as the logo or wordmark. Never as background decoration.**
-  Why (*inferred*): the logo is for outside the app. Inside it, Plux is a character, and a character used as wallpaper stops being one.
-  <!-- 2026-11-29: "Plux's logo in Plux is super bad and cringe make sure we just use the mascot itself" ; 2026-11-30: "remove the plux thing you did in the background" -->
+- **Inside the app, Plux is the mascot (the ink face in the cap). The braced `{plux}` wordmark appears only as its name tag (`PluxTag`, under the mascot, the mascot overlapping the pill's top a little) and on the pass. Never as a plain logo, never as background decoration, never with an "AI" tag beside it.**
+  Why: the mascot is the character; the braced mark is its name. A logo as wallpaper or an "AI" label is "super bad and cringe".
+  <!-- 2026-11-29: "Plux's logo in Plux is super bad and cringe make sure we just use the mascot itself" ; 2026-11-30: "remove the plux thing you did in the background" ; 2026-12-04: "you're not using the plux branding like the logomark and all with the braces... (and dont write AI like that please)" + the Dot reference -->
+- **Plux is "it". No gendered words for Plux anywhere** (copy, docs, prompts). The AI disclosure is said once, in a sentence ("I'm an AI"), never as a badge.
+  <!-- 2026-12-04: "avoid genered words, nothing is female or something just scrap it" (T235) -->
+- **What Plux is doing shows in its name tag** (`PLUX_STEPS`: Reading, Thinking, …), morphing with the motion primitives, not as a spinner. **When Plux is large, its words go in a `PluxThought` bubble off its upper right, in Allo, sized to its text.**
+  <!-- 2026-12-04: "morph into different things like status of the agent... like claude code does" ; "the bubble width should be according to the text" -->
 
 ## Motion
+
+- **A hand-over between two screens blends them: the first screen's ground mixes in the next one's colour, and the exit uses the system's own transition (the glass toast ripple), so the next screen doesn't arrive as "too different".**
+  <!-- 2026-12-04, splash → hero: "we want the splash screen to be a mixture of that blue and green so it doesn't feel too different" -->
+- **Text Plux says on its own big screen types in softly (ASCII glyphs settling into letters, `TypeOn`), and the controls for answering appear only after the line lands.**
+  <!-- 2026-12-04: "should animate with the motion primitives... soft typing type ascii animation and then the prompt bar should appear" -->
+- **When Plux asks for a fixed answer (a pick, a list, a slider), the composer morphs into that form and back (`src/base/chat` dock, MOTION.md). Free text stays a composer.** Easing follows the taste reference recordings, not defaults.
+  <!-- 2026-12-04: "the chat becomes a eliciation form, but beautiful... thats a much better way for fixed inputs" -->
+- **Nothing visual needs a GPU.** Canvas effects are WebGL 1/2 with a CPU-safe fallback, never WebGPU (PS section 6).
+  <!-- 2026-12-04: "It should run on CPU that's it... if we're not using webGPU to make sure we're super safe" -->
 
 - **A reveal the student is meant to do (tearing a pack, flipping a card) waits for their gesture. It never plays by itself.**
   Why: doing it yourself is the reward.
