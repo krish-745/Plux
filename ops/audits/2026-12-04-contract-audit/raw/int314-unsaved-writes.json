@@ -1,0 +1,182 @@
+[
+ {
+  "write": "Notebook: add/edit/accept/restore a line, capture, make-notes, mix (riff notebook)",
+  "screen": "notebook (riff v1)",
+  "file:line": "frontend/src/riffs/notebook/v1/store.ts:90-170",
+  "stored_in": "localStorage riff-notebook-v1",
+  "backend_route": "POST/GET /api/students/{sid}/notebook, GET .../{block_id}/versions (notebook.py:52-98)",
+  "route_mounted_on_3_14": false,
+  "note": "Router is defined but never include_router'd in main.py and is absent from endpoint-proof, so even a wired UI would 404. Notebook.tsx:12 states nothing calls a server."
+ },
+ {
+  "write": "Notebook: save line / scene / mistake / capture / accept notes (/mvp)",
+  "screen": "notebook + board + arena (mvp)",
+  "file:line": "frontend/src/mvp/notebook.ts:128-253",
+  "stored_in": "valtio + localStorage funda-mvp-v2 (mvp/persist.ts:27)",
+  "backend_route": "same notebook router",
+  "route_mounted_on_3_14": false,
+  "note": "Survives reload on this browser only; no cross-device, no Forget wiring."
+ },
+ {
+  "write": "Onboarding: a PATCH step that fails (422) or finish that fails",
+  "screen": "welcome (riff v4)",
+  "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:116, 576",
+  "stored_in": "none (console.warn only)",
+  "backend_route": "PATCH /api/onboarding/{id}, POST .../finish",
+  "route_mounted_on_3_14": true,
+  "note": "Errors are swallowed; the flow still ends at /mvp#today, but finish 409 'still to answer: ...' means no student U#### is created and sid() stays S028/previous."
+ },
+ {
+  "write": "Onboarding: sharpen for an unmapped lead goal",
+  "screen": "welcome (riff v4)",
+  "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:451 / api.ts:63",
+  "stored_in": "dropped (persist ignores null)",
+  "backend_route": "PATCH step=sharpen choice=keep is accepted by backend",
+  "route_mounted_on_3_14": true,
+  "note": "UI never sends 'keep'; finish can 409 on sharpen."
+ },
+ {
+  "write": "Onboarding: typed CGPA and uploaded/reviewed transcript rows, 'about me' line",
+  "screen": "welcome (riff v4)",
+  "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:499-506, 565",
+  "stored_in": "memory (Profile ref)",
+  "backend_route": "Background.cgpa/grades accepted by PATCH background; transcript/upload routes exist (uploads.py)",
+  "route_mounted_on_3_14": true,
+  "note": "Collected, shown back, never sent."
+ },
+ {
+  "write": "Onboarding: claimed-topic test-out answers",
+  "screen": "welcome (riff v4)",
+  "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:413 (liveCheck=false)",
+  "stored_in": "memory",
+  "backend_route": "check/answer exists",
+  "route_mounted_on_3_14": true,
+  "note": "Sample bank; nothing recorded as proof."
+ },
+ {
+  "write": "Onboarding at #welcome (the app's real entry)",
+  "screen": "welcome (/mvp)",
+  "file:line": "frontend/src/base/OnboardingScreen.tsx",
+  "stored_in": "localStorage funda-onb-v1 + funda-mvp-v2",
+  "backend_route": "POST /api/onboarding + PATCH steps",
+  "route_mounted_on_3_14": true,
+  "note": "Landing CTAs (#welcome) lead to the screen that has no api import; only /riffs/onboarding/v4 saves to the backend."
+ },
+ {
+  "write": "Today: approve/decline a change when no live proposal exists, and any approve/decline outcome",
+  "screen": "today (riff v2)",
+  "file:line": "frontend/src/riffs/today/v2/Rows.tsx:116-122",
+  "stored_in": "valtio today.changes (memory)",
+  "backend_route": "POST proposals/{id}/approve|decline",
+  "route_mounted_on_3_14": true,
+  "note": "Live call is fire-and-forget; a 404/409/refused result still shows 'added'. Sample proposal never calls."
+ },
+ {
+  "write": "Today: dismiss/open a nudge",
+  "screen": "today (riff v2)",
+  "file:line": "frontend/src/riffs/today/v2/api.ts:53",
+  "stored_in": "not done at all",
+  "backend_route": "POST nudges/{id}/{opened|dismissed}",
+  "route_mounted_on_3_14": true,
+  "note": "markNudge never called; nudges are not even rendered."
+ },
+ {
+  "write": "Today/Home: change cards approve, decline, undo, keep (/mvp)",
+  "screen": "today (mvp)",
+  "file:line": "frontend/src/mvp/ChangeCards.tsx:72-84",
+  "stored_in": "valtio log + localStorage funda-mvp-v2",
+  "backend_route": "proposals approve/decline, plan-log put-back/object",
+  "route_mounted_on_3_14": true,
+  "note": "Sample ids; backend never told."
+ },
+ {
+  "write": "Plan: put back a version / object / move a clash",
+  "screen": "plan (riff v1)",
+  "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:170, 508",
+  "stored_in": "valtio plan state (memory, lost on reload)",
+  "backend_route": "POST plan-log/{v}/put-back|object",
+  "route_mounted_on_3_14": true,
+  "note": "putBack/objectTo wrappers (plan/v1/api.ts:51-55) never imported."
+ },
+ {
+  "write": "Arena mock: flag a question, Save mistake, 'added to Notebook'",
+  "screen": "arena (mvp)",
+  "file:line": "frontend/src/mvp/ArenaScreen.tsx:273, 371",
+  "stored_in": "React state / localStorage notebook",
+  "backend_route": "POST /api/items/{item_id}/flag",
+  "route_mounted_on_3_14": true,
+  "note": "Flag is useState only (lost on leaving the room); backend flag route never called."
+ },
+ {
+  "write": "Arena mock result (agreed 'x of y right', level)",
+  "screen": "arena (mvp)",
+  "file:line": "frontend/src/mvp/ArenaScreen.tsx:208",
+  "stored_in": "valtio arena.results (not in persist.ts)",
+  "backend_route": "POST mock/answers persists evidence only for live MCQ mocks",
+  "route_mounted_on_3_14": true,
+  "note": "The results row is memory only and lost on reload; for the paper mock or a sample mock nothing is sent."
+ },
+ {
+  "write": "Arena practice answers and hints",
+  "screen": "arena (mvp)",
+  "file:line": "frontend/src/mvp/ArenaScreen.tsx:719",
+  "stored_in": "valtio arena.tries (memory)",
+  "backend_route": "POST /blocks/{topic}/answers, rapid-fire/answer",
+  "route_mounted_on_3_14": true,
+  "note": "No evidence reaches the plan; rapidAnswer unused."
+ },
+ {
+  "write": "Evidence from cards/practice (levels, proof, coins)",
+  "screen": "today/cards (mvp)",
+  "file:line": "frontend/src/mvp/evidence.ts:47",
+  "stored_in": "localStorage funda-mvp-v2",
+  "backend_route": "POST /blocks/{topic}/answers",
+  "route_mounted_on_3_14": true,
+  "note": "Proof state is computed locally, not by the engine."
+ },
+ {
+  "write": "You: correct / object to / forget a Plux belief, memory edits",
+  "screen": "you (mvp)",
+  "file:line": "frontend/src/mvp/YouMore.tsx:74, 140, 294",
+  "stored_in": "valtio log/memory + localStorage",
+  "backend_route": "POST/PATCH/DELETE /memory/{id}, /memory/forget-all",
+  "route_mounted_on_3_14": true,
+  "note": "Routes exist; none called, so Forget does not forget server memory."
+ },
+ {
+  "write": "Voice choice, journeys, prefs, settings (/mvp)",
+  "screen": "you / voice-pick",
+  "file:line": "frontend/src/mvp/VoicePick.tsx:15",
+  "stored_in": "valtio prefs + localStorage",
+  "backend_route": "onboarding PATCH voice only; no student prefs route called",
+  "route_mounted_on_3_14": true,
+  "note": "Not sent after onboarding."
+ },
+ {
+  "write": "Dock chat 'Keep this', off-the-record, reply feedback",
+  "screen": "dock",
+  "file:line": "frontend/src/agent/agent.ts:91-105; mvp/dock.ts:88",
+  "stored_in": "valtio (memory)",
+  "backend_route": "POST /plux/turn off_record, POST /memory",
+  "route_mounted_on_3_14": true,
+  "note": "Local scripted; Talk turns never carry off_record, so they ARE stored server-side even when the dock was off the record."
+ },
+ {
+  "write": "Admin: edit a catalogue course",
+  "screen": "admin (mvp)",
+  "file:line": "frontend/src/mvp/AdminScreen.tsx:107-118",
+  "stored_in": "React state (memory)",
+  "backend_route": "PATCH /api/admin/edit/course/{code}",
+  "route_mounted_on_3_14": true,
+  "note": "Lost on reload; backend never called. Also time-machine jump/injected events are local log."
+ },
+ {
+  "write": "Talk transcript",
+  "screen": "dock / Just talk",
+  "file:line": "frontend/src/agent/TalkScreen.tsx:35",
+  "stored_in": "server p1_turns (persisted)",
+  "backend_route": "GET /api/threads/{tid}",
+  "route_mounted_on_3_14": true,
+  "note": "Persisted by the backend but never read back: reopening Talk shows the sample TALK script, not the earlier turns (not lost, invisible)."
+ }
+]

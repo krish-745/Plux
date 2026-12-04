@@ -1,0 +1,249 @@
+{
+ "student": "S028",
+ "POST /api/professor/turn (seed a turn)": {
+  "status": 200,
+  "keys": [
+   "actions",
+   "auto_ok",
+   "cites",
+   "context",
+   "detail",
+   "effort",
+   "intent",
+   "kind",
+   "latency_ms",
+   "memory_saved",
+   "proposal",
+   "resume",
+   "route",
+   "row_id",
+   "source",
+   "sources",
+   "text",
+   "thinking",
+   "thread_id",
+   "turn_id"
+  ]
+ },
+ "GET /api/admin/students/{sid}/turns": {
+  "status": 200,
+  "keys": [
+   "next_before",
+   "student_id",
+   "turns"
+  ]
+ },
+ "turns_count": 1,
+ "first_turn_keys": [
+  "answer",
+  "asked",
+  "at",
+  "checks",
+  "cites",
+  "id",
+  "intent",
+  "latency_ms",
+  "memory_used",
+  "model_calls",
+  "source",
+  "sources",
+  "tool_calls",
+  "totals",
+  "turn_id"
+ ],
+ "first_turn_totals": {
+  "calls": 0,
+  "ms": 0,
+  "usd": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "first_turn_id": "372e11d48cd64b6994e153630017ad8a",
+ "GET .../turns?limit=1": {
+  "status": 200,
+  "keys": [
+   "next_before",
+   "student_id",
+   "turns"
+  ]
+ },
+ "GET .../turns/{turn_id}/calls/{call_id} (call 1)": {
+  "status": 404,
+  "keys": [
+   "detail"
+  ]
+ },
+ "GET .../turns?limit=0 (validation)": {
+  "status": 422,
+  "keys": [
+   "detail"
+  ]
+ },
+ "GET .../turns unknown student": {
+  "status": 200,
+  "keys": [
+   "next_before",
+   "student_id",
+   "turns"
+  ]
+ },
+ "GET .../calls/{call_id} bad id": {
+  "status": 404,
+  "keys": [
+   "detail"
+  ]
+ },
+ "POST /api/calendar/week": {
+  "status": 200,
+  "keys": [
+   "days",
+   "week_start"
+  ]
+ },
+ "GET /api/calendar/student/{sid}": {
+  "status": 200,
+  "keys": [
+   "cohort",
+   "days",
+   "exam_blocks",
+   "exam_schedule_known",
+   "exams",
+   "reminders",
+   "slots",
+   "study_holidays",
+   "today",
+   "week_start"
+  ]
+ },
+ "PUT /api/calendar/student/{sid}/settings": {
+  "status": 200,
+  "keys": [
+   "cohort",
+   "days",
+   "exam_blocks",
+   "exam_schedule_known",
+   "exams",
+   "reminders",
+   "slots",
+   "study_holidays",
+   "today",
+   "week_start"
+  ]
+ },
+ "POST /api/calendar/student/{sid}/exams": {
+  "status": 200,
+  "keys": [
+   "course_id",
+   "exam_date",
+   "id"
+  ]
+ },
+ "POST /api/calendar/student/{sid}/slots": {
+  "status": 200,
+  "keys": [
+   "course_id",
+   "end_minute",
+   "id",
+   "kind",
+   "start_minute",
+   "weekday"
+  ]
+ },
+ "PUT /api/admin/calendar/overrides": {
+  "status": 200,
+  "keys": [
+   "cohort",
+   "day",
+   "follows_weekday",
+   "kind",
+   "label",
+   "load",
+   "saved"
+  ]
+ },
+ "GET /api/admin/calendar/overrides": {
+  "status": 200,
+  "keys": "<list len 1>"
+ },
+ "cal_ids": {
+  "exam_id": "07112e5d222a41ebba483cee566a8e98",
+  "slot_id": "0c41e16178ba4962a245672d55446db9"
+ },
+ "llm_calls_rows": 0,
+ "fresh client GET turns": {
+  "status": 200,
+  "keys": [
+   "next_before",
+   "student_id",
+   "turns"
+  ]
+ },
+ "fresh_turns_count": 1,
+ "readback_fresh_client": {
+  "student_calendar_status": 200,
+  "exam_present": true,
+  "slot_present": true,
+  "settings_study_holidays_true": true,
+  "week_keys": [
+   "cohort",
+   "days",
+   "exam_blocks",
+   "exam_schedule_known",
+   "exams",
+   "reminders",
+   "slots",
+   "study_holidays",
+   "today",
+   "week_start"
+  ],
+  "override_present": true,
+  "after_delete_exam_gone": true,
+  "after_delete_slot_gone": true
+ },
+ "DELETE /api/calendar/student/{sid}/exams/{exam_id}": {
+  "status": 200,
+  "keys": [
+   "deleted"
+  ]
+ },
+ "DELETE /api/calendar/student/{sid}/slots/{slot_id}": {
+  "status": 200,
+  "keys": [
+   "deleted"
+  ]
+ },
+ "DELETE /api/admin/calendar/overrides": {
+  "status": 200,
+  "keys": [
+   "deleted"
+  ]
+ },
+ "unmounted_probes": {
+  "GET /api/students/{sid}/notebook": 404,
+  "POST /api/students/{sid}/notebook": 404,
+  "GET /api/students/{sid}/notebook/b1/versions": 404,
+  "GET /api/students/{sid}/uploads": 404,
+  "POST /api/students/{sid}/uploads/consent": 404,
+  "GET /api/students/{sid}/todos": 404,
+  "POST /api/students/{sid}/todos/refresh": 404,
+  "GET /api/students/{sid}/rewards": 404,
+  "POST /api/students/{sid}/rewards/shop/x": 404,
+  "GET /api/students/{sid}/record": 404,
+  "PATCH /api/students/{sid}/record": 404,
+  "GET /api/students/{sid}/studio": 404,
+  "GET /api/students/{sid}/studio/catalog": 404,
+  "GET /api/students/{sid}/source-material": 404,
+  "GET /api/students/{sid}/sources": 404
+ },
+ "paths_containing": {
+  "notebook": [],
+  "upload": [],
+  "todo": [],
+  "reward": [],
+  "studio": [],
+  "record": [
+   "/api/admin/edit/record/{sid}"
+  ],
+  "source": []
+ }
+}

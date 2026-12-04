@@ -1,0 +1,578 @@
+[
+ {
+  "call": "C01",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "steps"
+  ],
+  "verdict": "ok",
+  "evidence": "onboarding.py:202-206 returns {id, steps}; raw/endpoint-proof.json POST /api/onboarding 200 keys [id,steps]"
+ },
+ {
+  "call": "C02",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "semesters",
+   "learn_by",
+   "limits",
+   "voices",
+   "programmes_note",
+   "goals[].mapped",
+   "goals[].mock",
+   "goals[].resources"
+  ],
+  "verdict": "ok",
+  "evidence": "onboarding.py:141-173; raw/endpoint-proof.json 200 keys [goals,learn_by,limits,mapped_goals,programmes,programmes_note,semesters,voices]"
+ },
+ {
+  "call": "C03",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "past_cores[].credits"
+  ],
+  "verdict": "ok",
+  "evidence": "onboarding.py:131-139 returns code,name,semester,credits. endpoint-proof did not pass semester so past_cores itself was not observed at runtime (code evidence only)."
+ },
+ {
+  "call": "C04",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "check",
+   "facts",
+   "reveal",
+   "id"
+  ],
+  "verdict": "ok",
+  "evidence": "onboarding.py:210-224 returns id,student_id,facts,reveal,check,next_step; raw/endpoint-proof.json 200 keys match"
+ },
+ {
+  "call": "C05",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "onboarding.py Who: name 1-40 chars, no digits or @; script.ts:113 parseName rejects @ and digits and >40. Response {saved,next_step} (onboarding.py:433) is not read."
+ },
+ {
+  "call": "C06",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "Consent{adult,store_answers}=true required (onboarding.py:307-310); UI sends true,true."
+ },
+ {
+  "call": "C07",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "Goals{lead:str, others<=2}; unknown lead -> 422 (onboarding.py:328); UI maps unknown to not_sure (api.ts goalsValue). Backend adds lead_mapped, not needed."
+ },
+ {
+  "call": "C08",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "gap",
+  "evidence": "Sharpen{choice}: backend also accepts 'keep' for an unmapped lead (onboarding.py:336-341) but UI never sends it; sharpenValue returns null for a non-mapped pick and persist() drops the save, so an unmapped lead is never sharpened and finish can 409 'still to answer: sharpen'."
+ },
+ {
+  "call": "C09",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "gap",
+  "evidence": "Background{programme,semester,not_passed,grades,cgpa}: UI never sends cgpa or grades although it collects CGPA (Flow.tsx:499-501) and shows transcript rows; not_passed is filtered to codes from live past_cores (api.ts backgroundValue)."
+ },
+ {
+  "call": "C10",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "Claims{levels:{}} accepted (onboarding.py:345-354); empty is valid. Self-rated levels never collected (documented GAP in Flow.tsx:489)."
+ },
+ {
+  "call": "C11",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "Time{hours 1-40, session 10-90, learn_by ids}; UI hours 1-30 (script.ts:311-312), sessions [15,25,45,60] (Cards.tsx:311), learn_by ids short_video|reading|practice = onboarding.py:45."
+ },
+ {
+  "call": "C12",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "Voice ids warm|brief (script.ts:73-76) = onboarding.py:46."
+ },
+ {
+  "call": "C13",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "progress",
+   "say_refs",
+   "summary",
+   "question.sources"
+  ],
+  "verdict": "ok",
+  "evidence": "onboarding.py:577-596 returns done,subject{code,name},progress,question{item_id,format,text,stem,options,sources},say_refs. endpoint-proof only observed 409 (earlier steps unanswered), so the live-question path is code evidence only. Coverage caveat: toCheckItem accepts MCQ only; api.ts:85 states the live bank serves numeric/msq, so the check is skipped (finishLive skips it)."
+ },
+ {
+  "call": "C14",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "sources",
+   "say_refs",
+   "dont_know"
+  ],
+  "verdict": "ok",
+  "evidence": "CheckAnswer{item_id,response,dont_know,seconds<=3600} (onboarding.py:688-693); returns correct,dont_know,answer,sources,say_refs (onboarding.py:726-727). Only 409 observed in endpoint-proof."
+ },
+ {
+  "call": "C15",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "done",
+   "summary"
+  ],
+  "verdict": "ok",
+  "evidence": "raw/endpoint-proof.json check/skip 200 keys [done,summary]"
+ },
+ {
+  "call": "C16",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Never invoked; body {text,step} not compared to a runtime run (endpoint-proof ask 200 keys [resume,sources,text])."
+ },
+ {
+  "call": "C17",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Never invoked; endpoint-proof guide 422: step must match ^(goals|sharpen|time)$ - wrapper types step:string."
+ },
+ {
+  "call": "C18",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "reveal"
+  ],
+  "verdict": "ok",
+  "evidence": "onboarding.py:859 returns {student_id, reveal} (or refusal_response JSONResponse 409/503 which api() throws on). Reveal ignored: the reveal screen is sample. endpoint-proof observed only 409."
+ },
+ {
+  "call": "C19",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "alternatives",
+   "blocks_open",
+   "blocks_total",
+   "changes",
+   "coverage",
+   "day",
+   "minutes",
+   "outside",
+   "progress",
+   "readiness",
+   "reviews_due",
+   "student",
+   "week_minutes",
+   "step.* except topic_name/reason_words/minutes"
+  ],
+  "verdict": "ok",
+  "evidence": "views.today (views.py:406-431) + raw/endpoint-proof.json keys [alternatives,blocks_open,blocks_total,changes,coverage,day,minutes,outside,progress,readiness,reviews_due,step,student,week_minutes]; step is a _block_view with topic_name, reason_words, minutes. Shape fits but the UI renders none of it."
+ },
+ {
+  "call": "C20",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "all"
+  ],
+  "verdict": "unverified",
+  "evidence": "endpoint-proof nudges 200 list len 1 but element keys not recorded; UI declares id,text,status and never renders it. nudges.ready() element keys not read."
+ },
+ {
+  "call": "C21",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "tier",
+   "control",
+   "status",
+   "surprise",
+   "applied_version",
+   "only_you",
+   "decline_reasons"
+  ],
+  "verdict": "ok",
+  "evidence": "proposals.py:103-111 card() has id,kind,payload,reason,tier,status,surprise_words,preview{added,removed,moved,week_changes}. endpoint-proof returned an empty list for S028, so only code evidence."
+ },
+ {
+  "call": "C22",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "(whole body)"
+  ],
+  "verdict": "ok",
+  "evidence": "main.py:619-622 returns {topic: {..., name}}; UI types it Record and never reads it. endpoint-proof 200 body empty ([] observed as keys list)."
+ },
+ {
+  "call": "C23",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "main.py:1250-1254 returns {ok}; status must be opened|dismissed (404 otherwise, endpoint-proof). Wrapper never called, so the UI cannot dismiss a nudge."
+ },
+ {
+  "call": "C24",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "status",
+   "id",
+   "(all)"
+  ],
+  "verdict": "gap",
+  "evidence": "main.py:1198-1203 returns proposal status; UI reads nothing and flips local state even on 404/409/refused (Rows.tsx:121-122). endpoint-proof approve 404 (plausible id absent)."
+ },
+ {
+  "call": "C25",
+  "ui_fields_missing_in_response": [
+   "(no reason UI: always something_else)"
+  ],
+  "response_fields_unused": [
+   "(all)"
+  ],
+  "verdict": "gap",
+  "evidence": "DeclineIn.reason pattern not_enough_time|not_my_goal|rather_choose|something_else (main.py:1208-1215); UI has no reason picker and sends the default, so the decline reason (Part 4 decline_reasons) is always something_else. Result not read."
+ },
+ {
+  "call": "C26",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Never invoked. Backend Choice{choice:str,topic?:str} (main.py:625-633); endpoint-proof 422 'name the topic: no offers are open' for a minimal body."
+ },
+ {
+  "call": "C27",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "blocks",
+   "deferred",
+   "no_material",
+   "no_material_count",
+   "outside",
+   "reviews_due",
+   "version"
+  ],
+  "verdict": "ok",
+  "evidence": "views.week (views.py:183-188) returns minutes (sum, int) and budget_minutes (may be None -> adaptWeek gives undefined, UI falls back to sample). endpoint-proof keys [blocks,budget_minutes,deferred,minutes,...]."
+ },
+ {
+  "call": "C28",
+  "ui_fields_missing_in_response": [
+   "(type fields only)"
+  ],
+  "response_fields_unused": [
+   "completed",
+   "completed_named",
+   "coverage",
+   "excluded",
+   "goal_scope",
+   "options",
+   "standing",
+   "version"
+  ],
+  "verdict": "ok",
+  "evidence": "endpoint-proof keys include version,goal_id,goal,semesters; UI never reads the body."
+ },
+ {
+  "call": "C29",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "main.py:368-371 returns {weeks}; UI never reads it."
+ },
+ {
+  "call": "C30",
+  "ui_fields_missing_in_response": [
+   "next_before"
+  ],
+  "response_fields_unused": [
+   "more",
+   "entries[*] except version/can_put_back"
+  ],
+  "verdict": "gap",
+  "evidence": "UI type PlanLogResponse declares next_before; backend returns {entries, more} (endpoint-proof keys [entries,more]; planlog.py view). Type-only drift, the body is never read."
+ },
+ {
+  "call": "C31",
+  "ui_fields_missing_in_response": [
+   "bar"
+  ],
+  "response_fields_unused": [
+   "completed_courses",
+   "evidence",
+   "goal_topics_untouched",
+   "memory",
+   "readiness",
+   "strength_note",
+   "topics[].for_goal"
+  ],
+  "verdict": "gap",
+  "evidence": "Semantic: UI uses topics[0].name as 'the topic the student is at' (adaptModelTopic). views.model sorts topics by proof-state order, then for_goal, then name (views.py:363), so topics[0] is not today's step; /today step.topic_name is the current one. ProofState 'bar' not in rows."
+ },
+ {
+  "call": "C32",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "main.py:1223-1232 no body; 422 with blocked_by text when not invertible (endpoint-proof 422). Never invoked."
+ },
+ {
+  "call": "C33",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "ObjectIn{note<=300}; returns {ok:true}; endpoint-proof 200. Never invoked."
+ },
+ {
+  "call": "C34",
+  "ui_fields_missing_in_response": [
+   "questions[].why",
+   "questions[].right"
+  ],
+  "response_fields_unused": [
+   "practised",
+   "needs",
+   "difficulty",
+   "question_id",
+   "source",
+   "gradable",
+   "topic",
+   "ready"
+  ],
+  "verdict": "gap",
+  "evidence": "mock.py:42-76 question = item_public + topic,topic_name; no why/right (UI defaults '' and -1, fine). Gap: ArenaScreen.tsx:174 applies the live mock to the paper mock too (mockSet('os-midsem') has mins 25 vs backend MINUTES=20, arena.ts:113), so the paper mock's own questions are overwritten and a 25-minute run is graded as over time (within_time = seconds <= 20*60+30). Also when ready=false questions=[] and why is not shown (ready/why/needs unused)."
+ },
+ {
+  "call": "C35",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "before",
+   "after",
+   "change",
+   "minutes",
+   "of",
+   "progress",
+   "proven_now",
+   "right",
+   "skipped",
+   "within_time",
+   "results[].topic",
+   "results[].sources"
+  ],
+  "verdict": "ok",
+  "evidence": "main.py:715-760 results[] has item_id,topic,topic_name,correct,answer,solution,sources; answers body fields match Answer (item_id,response); max 8 answers (mock.SIZE) and UI only sends live MCQ. UI discards readiness before/after, change card and proven_now. endpoint-proof 200 keys match. Unanswered items return no result (UI keeps right=-1)."
+ },
+ {
+  "call": "C36",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "loop_router.py:131-153 returns done,reason,topic,progress,question (endpoint-proof 200). Never invoked."
+ },
+ {
+  "call": "C37",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "Answer{item_id,response,dont_know,seconds} matches wrapper (loop_router.py:155-160). Never invoked; endpoint-proof 409."
+ },
+ {
+  "call": "C38",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "status",
+   "tool",
+   "show",
+   "resume",
+   "roleplay",
+   "done.lane",
+   "done.cites",
+   "done.sources"
+  ],
+  "verdict": "gap",
+  "evidence": "plux/router.py:19-62: events status,text,tool,show,resume,roleplay,done; UI reads text.delta and done.turn_id/fallback only. (a) session_id=thread id is not a role-play session id and agent.py does not use it, so the turn is not bound to the thread the UI opened; (b) off_record exists in TurnBody and the dock's off-record toggle is never sent, so Talk turns from a student who went off the record are stored; (c) fallback is returned but TalkScreen shows fallback text as a normal reply; (d) cites/sources dropped so answers show no source chips. Stream is read after completion."
+ },
+ {
+  "call": "C39",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "kind",
+   "surface_key",
+   "title",
+   "status",
+   "last_turn_at",
+   "has_summary",
+   "turns"
+  ],
+  "verdict": "ok",
+  "evidence": "threads.py:289-305 returns id,kind,surface_key,title,status,last_turn_at,has_summary,turns; endpoint-proof list len 3. UI reads id only (does not filter status=open)."
+ },
+ {
+  "call": "C40",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "closed_reason",
+   "created_at",
+   "frozen",
+   "kind",
+   "last_day",
+   "last_turn_at",
+   "opened_day",
+   "state",
+   "status",
+   "student_id",
+   "summary",
+   "summary_n",
+   "summary_upto",
+   "surface_key",
+   "title",
+   "wall_idle"
+  ],
+  "verdict": "ok",
+  "evidence": "endpoint-proof POST threads 200 keys include id."
+ },
+ {
+  "call": "C41",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "ok",
+  "evidence": "admin.py:465-470 returns {default, students:[{id,label,tag}]}; endpoint-proof keys [default,students]."
+ },
+ {
+  "call": "C42",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "budget",
+   "degraded",
+   "engine",
+   "explanations",
+   "failed_jobs",
+   "flags",
+   "students",
+   "tracing"
+  ],
+  "verdict": "ok",
+  "evidence": "main.py:1467-1500 llm = {**llm.status(), preflight, capabilities}; llm.status() has model (llm.py:159)."
+ },
+ {
+  "call": "C43",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "explanations",
+   "flags",
+   "tracing",
+   "llm.*(except model)"
+  ],
+  "verdict": "ok",
+  "evidence": "main.py:1494-1499: engine{preset,proof_rule}, budget, degraded, failed_jobs, students[{id,day,version}] all present; endpoint-proof keys match."
+ },
+ {
+  "call": "C44",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "flags[].kind",
+   "flags[].generated"
+  ],
+  "verdict": "ok",
+  "evidence": "flags.py:119-130 rows have student_id,question_id,kind,generated,reason,note,created_at,status; held count present."
+ },
+ {
+  "call": "C45",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "summary(keys shown as text)"
+  ],
+  "verdict": "ok",
+  "evidence": "feedback.py:76-84 returns {summary, rows[{student_id,version,verdict,reason,updated_at}]}."
+ },
+ {
+  "call": "C46",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "cleared_for"
+  ],
+  "verdict": "ok",
+  "evidence": "flags.py:133-135 returns {ok:true, cleared_for}."
+ },
+ {
+  "call": "C47",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "created_at",
+   "effort",
+   "system",
+   "user",
+   "text",
+   "thinking",
+   "error",
+   "error_kind",
+   "reasoning_tokens",
+   "cached",
+   "fake",
+   "attempts",
+   "student_id",
+   "turn_id",
+   "thread_id",
+   "sections",
+   "model_note"
+  ],
+  "verdict": "gap",
+  "evidence": "lab.py:67-80 returns all fields the UI reads (incl. ok, cost_usd), BUT orders ORDER BY id ASC LIMIT 30 from id>0: the OLDEST 30 calls, not the newest. UI reverses that page and titles it 'newest real model calls' (AdminLive.tsx:112-115). endpoint-proof returned an empty list, so no runtime row observed; the response also carries full prompts (system/user/text) to a plain admin page."
+ },
+ {
+  "call": "C48",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [
+   "course_changes_undone",
+   "ok",
+   "seconds",
+   "shadow_jobs_dropped",
+   "upload_notes_removed"
+  ],
+  "verdict": "ok",
+  "evidence": "endpoint-proof POST /api/admin/reset 200 keys [course_changes_undone,ok,seconds,shadow_jobs_dropped,upload_notes_removed]; UI only checks truthiness."
+ },
+ {
+  "call": "C49a",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Duplicate unused wrapper in adminApi.ts; same route as the AdminLive call, shape not exercised from this wrapper."
+ },
+ {
+  "call": "C49b",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Duplicate unused wrapper in adminApi.ts; same route as the AdminLive call, shape not exercised from this wrapper."
+ },
+ {
+  "call": "C49c",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Duplicate unused wrapper in adminApi.ts; same route as the AdminLive call, shape not exercised from this wrapper."
+ },
+ {
+  "call": "C49d",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Duplicate unused wrapper in adminApi.ts; same route as the AdminLive call, shape not exercised from this wrapper."
+ },
+ {
+  "call": "C49e",
+  "ui_fields_missing_in_response": [],
+  "response_fields_unused": [],
+  "verdict": "unverified",
+  "evidence": "Duplicate unused wrapper in adminApi.ts; same route as the AdminLive call, shape not exercised from this wrapper."
+ }
+]

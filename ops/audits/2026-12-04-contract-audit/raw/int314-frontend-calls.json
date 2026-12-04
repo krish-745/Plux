@@ -1,0 +1,1178 @@
+[
+ {
+  "call_id": "C01",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 18,
+  "method": "POST",
+  "path_template": "/api/onboarding",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "id"
+  ],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Opens a draft once per page load; id kept only in a ref (Flow.tsx:106), so a reload starts a new draft.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:344"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C02",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 19,
+  "method": "GET",
+  "path_template": "/api/onboarding/options",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "programmes[].name",
+   "programmes[].covered",
+   "goals[].id",
+   "goals[].name",
+   "goals[].plan_mode",
+   "mapped_goals[].id",
+   "mapped_goals[].name",
+   "mapped_goals[].plan_mode"
+  ],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Loaded once through within(4s). Used only to translate the hardcoded goal/programme ids into backend ids; the pickers still draw from script.ts PROGRAMMES/GOALS.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:109"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C03",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 31,
+  "method": "GET",
+  "path_template": "/api/onboarding/options?semester&programme",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "past_cores[].code",
+   "past_cores[].name",
+   "past_cores[].semester"
+  ],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "pastCoresLive; feeds the Cores card and the not_passed codes.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:475"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C04",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 32,
+  "method": "GET",
+  "path_template": "/api/onboarding/{draft_id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "student_id",
+   "next_step"
+  ],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Only inside finishLive (api.ts:98-102) to decide skip-check vs finish.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/api.ts:99"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C05",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=who",
+  "payload_fields_sent": [
+   "step",
+   "value.name"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "saveStep; failure only console.warn (Flow.tsx:116).",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:385"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C06",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=consent",
+  "payload_fields_sent": [
+   "step",
+   "value.adult",
+   "value.store_answers"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Both values are literal true; the Consent card cannot be submitted unticked (Cards.tsx:85), no decline path.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:398"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C07",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=goals",
+  "payload_fields_sent": [
+   "step",
+   "value.lead",
+   "value.others"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Ids resolved through options; unknown id becomes not_sure.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:447"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C08",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=sharpen",
+  "payload_fields_sent": [
+   "step",
+   "value.choice"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Skipped when sharpenValue returns null (persist drops a null value, Flow.tsx:113).",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:451"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C09",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=background",
+  "payload_fields_sent": [
+   "step",
+   "value.programme",
+   "value.semester",
+   "value.not_passed"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "Sent twice: first with not_passed=[], then with unticked core codes.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:473",
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:487"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C10",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=claims",
+  "payload_fields_sent": [
+   "step",
+   "value.levels"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "levels is always {} (riff asks no self-rated levels).",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:491"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C11",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=time",
+  "payload_fields_sent": [
+   "step",
+   "value.hours_per_week",
+   "value.session_minutes",
+   "value.learn_by"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:544"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C12",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 33,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{draft_id} step=voice",
+  "payload_fields_sent": [
+   "step",
+   "value.voice"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:555"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C13",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 35,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draft_id}/check/next",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "done",
+   "subject.name",
+   "question.item_id",
+   "question.format",
+   "question.text",
+   "question.stem",
+   "question.options"
+  ],
+  "screen": "welcome (riff onboarding/v4) check",
+  "note": "Only the goal rapid-fire uses it (liveCheck); the claimed-topic test-out passes liveCheck=false (Flow.tsx:413) and stays on the sample bank. Non-MCQ questions throw and drop the flow to the sample bank.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:283"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C14",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 37,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draft_id}/check/answer",
+  "payload_fields_sent": [
+   "item_id",
+   "response",
+   "dont_know",
+   "seconds"
+  ],
+  "response_fields_read": [
+   "correct",
+   "answer"
+  ],
+  "screen": "welcome (riff onboarding/v4) check",
+  "note": "response is the option index.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:306"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C15",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 38,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draft_id}/check/skip",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4) check",
+  "note": "Also called by finishLive when next_step==='check'.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:532",
+   "frontend/src/riffs/onboarding/v4/api.ts:101"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C16",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 39,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draft_id}/ask",
+  "payload_fields_sent": [
+   "text",
+   "step"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "askGuide wrapper; never called (side question stays sample).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C17",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 40,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draft_id}/guide",
+  "payload_fields_sent": [
+   "step",
+   "text"
+  ],
+  "response_fields_read": [],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "guide wrapper; never called.",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C18",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/onboarding/v4/api.ts",
+  "line": 41,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draft_id}/finish",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "student_id"
+  ],
+  "screen": "welcome (riff onboarding/v4)",
+  "note": "reveal in the response is ignored (screen shows its own sample reveal). Failure is caught and logged; flow then goes to /mvp#today anyway.",
+  "invoked_from": [
+   "frontend/src/riffs/onboarding/v4/api.ts:102",
+   "frontend/src/riffs/onboarding/v4/Flow.tsx:576"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C19",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 45,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/today",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "step.topic_name",
+   "step.reason_words",
+   "step.minutes"
+  ],
+  "screen": "today (riff today/v2)",
+  "note": "Fetched into today.live.data via adaptToday but nothing renders it (only today.live.proposals is read, Rows.tsx:115).",
+  "invoked_from": [
+   "frontend/src/riffs/today/v2/Today.tsx:134"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C20",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 46,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/nudges",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "id",
+   "text",
+   "status"
+  ],
+  "screen": "today (riff today/v2)",
+  "note": "Fetched, never rendered.",
+  "invoked_from": [
+   "frontend/src/riffs/today/v2/Today.tsx:134"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C21",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 47,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/proposals",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "id",
+   "kind",
+   "payload",
+   "reason",
+   "surprise_words",
+   "preview.added",
+   "preview.removed",
+   "preview.moved",
+   "preview.week_changes"
+  ],
+  "screen": "today (riff today/v2) Ask row",
+  "note": "Only the first proposal is shown (Rows.tsx:115).",
+  "invoked_from": [
+   "frontend/src/riffs/today/v2/Today.tsx:134"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C22",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 48,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/options",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "today (riff today/v2)",
+  "note": "Fetched into today.live.options, never read.",
+  "invoked_from": [
+   "frontend/src/riffs/today/v2/Today.tsx:134"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C23",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 53,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/nudges/{id}/{status}",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "ok"
+  ],
+  "screen": "today (riff today/v2)",
+  "note": "markNudge wrapper; never called.",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C24",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 54,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/proposals/{id}/approve",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "today (riff today/v2) Ask row",
+  "note": "Fire-and-forget; result and errors dropped (.catch(()=>undefined)), local state flips regardless.",
+  "invoked_from": [
+   "frontend/src/riffs/today/v2/Rows.tsx:121"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C25",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 55,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/proposals/{id}/decline",
+  "payload_fields_sent": [
+   "reason(default something_else)"
+  ],
+  "response_fields_read": [],
+  "screen": "today (riff today/v2) Ask row",
+  "note": "No reason picker in the UI; always something_else. Fire-and-forget.",
+  "invoked_from": [
+   "frontend/src/riffs/today/v2/Rows.tsx:121"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C26",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/today/v2/api.ts",
+  "line": 57,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/options/choose",
+  "payload_fields_sent": [
+   "choice",
+   "topic"
+  ],
+  "response_fields_read": [],
+  "screen": "today (riff today/v2)",
+  "note": "chooseOption wrapper; never called.",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C27",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 28,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/week",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "minutes",
+   "budget_minutes",
+   "blocks"
+  ],
+  "screen": "plan (riff plan/v1) Week",
+  "note": "Read at Week.tsx:29-30 (minutes, budget only); blocks stored, not rendered.",
+  "invoked_from": [
+   "frontend/src/riffs/plan/v1/Plan.tsx:202"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C28",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 29,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/semester",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "version",
+   "goal_id",
+   "goal",
+   "semesters"
+  ],
+  "screen": "plan (riff plan/v1)",
+  "note": "Fetched into plan.live.semester, never read.",
+  "invoked_from": [
+   "frontend/src/riffs/plan/v1/Plan.tsx:202"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C29",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 30,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/past",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "weeks"
+  ],
+  "screen": "plan (riff plan/v1)",
+  "note": "Fetched, never read.",
+  "invoked_from": [
+   "frontend/src/riffs/plan/v1/Plan.tsx:202"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C30",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 31,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan-log",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "entries[].version",
+   "entries[].can_put_back",
+   "next_before"
+  ],
+  "screen": "plan (riff plan/v1)",
+  "note": "Fetched, never read (Sheets keeps change cards local).",
+  "invoked_from": [
+   "frontend/src/riffs/plan/v1/Plan.tsx:202"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C31",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 32,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/model",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "topics[0].name",
+   "topics[0].topic",
+   "topics[].state"
+  ],
+  "screen": "plan (riff plan/v1) Today tab",
+  "note": "Only topics[0].name feeds liveTopic (Today.tsx:216).",
+  "invoked_from": [
+   "frontend/src/riffs/plan/v1/Plan.tsx:202"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C32",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 51,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/plan-log/{version}/put-back",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "plan (riff plan/v1)",
+  "note": "putBack never imported; Sheets.tsx:508 keeps it local (file comment says so).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C33",
+  "app": "frontend@3.14",
+  "file": "frontend/src/riffs/plan/v1/api.ts",
+  "line": 55,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/plan-log/{version}/object",
+  "payload_fields_sent": [
+   "note"
+  ],
+  "response_fields_read": [],
+  "screen": "plan (riff plan/v1)",
+  "note": "objectTo never imported.",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C34",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/arenaApi.ts",
+  "line": 60,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/mock",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "questions[].item_id",
+   "questions[].topic_name",
+   "questions[].text|stem",
+   "questions[].options",
+   "questions[].sources[0].label",
+   "questions[].format",
+   "questions[].why"
+  ],
+  "screen": "arena (mvp) timed mock",
+  "note": "Replaces the sample mock questions for BOTH the OA mock and the paper mock (mockSet(paper)).",
+  "invoked_from": [
+   "frontend/src/mvp/ArenaScreen.tsx:174"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C35",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/arenaApi.ts",
+  "line": 61,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/mock/answers",
+  "payload_fields_sent": [
+   "answers[].item_id",
+   "answers[].response",
+   "seconds"
+  ],
+  "response_fields_read": [
+   "results[].item_id",
+   "results[].correct",
+   "results[].answer",
+   "results[].solution",
+   "results[].topic_name"
+  ],
+  "screen": "arena (mvp) timed mock",
+  "note": "Only when the live mock loaded (liveMock). Failure is swallowed: marks nothing right.",
+  "invoked_from": [
+   "frontend/src/mvp/ArenaScreen.tsx:196"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C36",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/arenaApi.ts",
+  "line": 62,
+  "method": "POST",
+  "path_template": "/api/engine2/{sid}/rapid-fire/next",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "arena (mvp) practice",
+  "note": "rapidNext wrapper; never called (ArenaScreen.tsx:688 says wiring is pending).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C37",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/arenaApi.ts",
+  "line": 63,
+  "method": "POST",
+  "path_template": "/api/engine2/{sid}/rapid-fire/answer",
+  "payload_fields_sent": [
+   "item_id",
+   "response",
+   "dont_know",
+   "seconds"
+  ],
+  "response_fields_read": [],
+  "screen": "arena (mvp) practice",
+  "note": "rapidAnswer wrapper; never called.",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C38",
+  "app": "frontend@3.14",
+  "file": "frontend/src/agent/api.ts",
+  "line": 12,
+  "method": "POST",
+  "path_template": "/api/plux/turn",
+  "payload_fields_sent": [
+   "student_id",
+   "text",
+   "session_id(thread id)",
+   "page.screen=talk",
+   "lane=main"
+  ],
+  "response_fields_read": [
+   "text events: delta",
+   "done: turn_id",
+   "done: fallback"
+  ],
+  "screen": "dock / Just talk (TalkScreen)",
+  "note": "Whole body read with response.text() (not streamed); tool/show/status/resume/roleplay/cites/sources events ignored; off_record never sent.",
+  "invoked_from": [
+   "frontend/src/agent/TalkScreen.tsx:37"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C39",
+  "app": "frontend@3.14",
+  "file": "frontend/src/agent/api.ts",
+  "line": 40,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/threads?kind=dock",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "[0].id"
+  ],
+  "screen": "dock / Just talk",
+  "note": "Picks threads[0] regardless of status.",
+  "invoked_from": [
+   "frontend/src/agent/TalkScreen.tsx:26"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C40",
+  "app": "frontend@3.14",
+  "file": "frontend/src/agent/api.ts",
+  "line": 41,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/threads",
+  "payload_fields_sent": [
+   "kind=dock"
+  ],
+  "response_fields_read": [
+   "id"
+  ],
+  "screen": "dock / Just talk",
+  "note": "Only when the list is empty.",
+  "invoked_from": [
+   "frontend/src/agent/TalkScreen.tsx:28"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C41",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/adminApi.ts",
+  "line": 6,
+  "method": "GET",
+  "path_template": "/api/admin/students",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "default",
+   "students[].id",
+   "students[].label",
+   "students[].tag"
+  ],
+  "screen": "admin (mvp) Students tab",
+  "note": "Via liveStudents (adminApi.ts:13).",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:104"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C42",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 25,
+  "method": "GET",
+  "path_template": "/api/admin/status",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "llm.model"
+  ],
+  "screen": "admin (mvp) header tag",
+  "note": "LiveTag: only checks that the call answers, and llm.model typed.",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:143"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C43",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 32,
+  "method": "GET",
+  "path_template": "/api/admin/status",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "llm.model",
+   "engine.preset",
+   "engine.proof_rule",
+   "budget",
+   "degraded",
+   "failed_jobs",
+   "students[].id",
+   "students[].day",
+   "students[].version"
+  ],
+  "screen": "admin (mvp) System tab",
+  "note": "",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:159"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C44",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 59,
+  "method": "GET",
+  "path_template": "/api/admin/flags",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "flags[].student_id",
+   "flags[].question_id",
+   "flags[].reason",
+   "flags[].note",
+   "flags[].status",
+   "held"
+  ],
+  "screen": "admin (mvp) Students tab",
+  "note": "",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:333"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C45",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 60,
+  "method": "GET",
+  "path_template": "/api/admin/feedback",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "summary",
+   "rows[].student_id",
+   "rows[].version",
+   "rows[].verdict",
+   "rows[].reason"
+  ],
+  "screen": "admin (mvp) Students tab",
+  "note": "",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:333"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C46",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 62,
+  "method": "POST",
+  "path_template": "/api/admin/flags/{question_id}/clear",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "ok"
+  ],
+  "screen": "admin (mvp) Students tab",
+  "note": "Clear button; reloads flags.",
+  "invoked_from": [
+   "frontend/src/mvp/AdminLive.tsx:89"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C47",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 101,
+  "method": "GET",
+  "path_template": "/api/admin/lab/calls?limit=30",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "id",
+   "call_type",
+   "model",
+   "ok",
+   "latency_ms",
+   "input_tokens",
+   "output_tokens",
+   "cost_usd"
+  ],
+  "screen": "admin (mvp) Eval lab tab",
+  "note": "",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:165"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C48",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/AdminLive.tsx",
+  "line": 125,
+  "method": "POST",
+  "path_template": "/api/admin/reset",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "admin (mvp) Reset",
+  "note": "Truthiness only. Local sample reset runs alongside it.",
+  "invoked_from": [
+   "frontend/src/mvp/AdminScreen.tsx:348"
+  ],
+  "invoked_by_ui": true,
+  "response_read_by_ui": true
+ },
+ {
+  "call_id": "C49a",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/adminApi.ts",
+  "line": 7,
+  "method": "GET",
+  "path_template": "/api/admin/status",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "(Record)"
+  ],
+  "screen": "admin (mvp)",
+  "note": "Duplicate wrapper in adminApi.ts; never imported (AdminLive.tsx uses base/api.ts directly).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C49b",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/adminApi.ts",
+  "line": 8,
+  "method": "GET",
+  "path_template": "/api/admin/flags",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "(Record)"
+  ],
+  "screen": "admin (mvp)",
+  "note": "Duplicate wrapper in adminApi.ts; never imported (AdminLive.tsx uses base/api.ts directly).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C49c",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/adminApi.ts",
+  "line": 9,
+  "method": "GET",
+  "path_template": "/api/admin/feedback",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "(Record)"
+  ],
+  "screen": "admin (mvp)",
+  "note": "Duplicate wrapper in adminApi.ts; never imported (AdminLive.tsx uses base/api.ts directly).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C49d",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/adminApi.ts",
+  "line": 10,
+  "method": "POST",
+  "path_template": "/api/admin/flags/{question_id}/clear",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "ok"
+  ],
+  "screen": "admin (mvp)",
+  "note": "Duplicate wrapper in adminApi.ts; never imported (AdminLive.tsx uses base/api.ts directly).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "C49e",
+  "app": "frontend@3.14",
+  "file": "frontend/src/mvp/adminApi.ts",
+  "line": 11,
+  "method": "POST",
+  "path_template": "/api/admin/reset",
+  "payload_fields_sent": [],
+  "response_fields_read": [
+   "(Record)"
+  ],
+  "screen": "admin (mvp)",
+  "note": "Duplicate wrapper in adminApi.ts; never imported (AdminLive.tsx uses base/api.ts directly).",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "X01",
+  "app": "frontend@3.14",
+  "file": "frontend/next.config.ts",
+  "line": 16,
+  "method": "rewrite",
+  "path_template": "/api/:path* -> ${FUNDA_API|http://127.0.0.1:8000}/api/:path*",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "(all)",
+  "note": "Only Next rewrite; no route handlers (frontend/app has no route.ts).",
+  "invoked_from": [],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "X02",
+  "app": "frontend@3.14",
+  "file": "frontend/src/api/client.ts",
+  "line": 29,
+  "method": "fetch",
+  "path_template": "(generic api/get/post/liveOr client; sid() from ?sid, localStorage funda.sid, else S028)",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "(all)",
+  "note": "Integration client. No auth: GAP noted in file (sid()).",
+  "invoked_from": [],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "X03",
+  "app": "frontend@3.14",
+  "file": "frontend/src/base/api.ts",
+  "line": 8,
+  "method": "fetch",
+  "path_template": "(generic api/useApi; null on failure)",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "admin",
+  "note": "Second client, swallows all errors into null.",
+  "invoked_from": [],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "N01",
+  "app": "frontend@3.14",
+  "file": "frontend/src/base/hand.ts",
+  "line": 121,
+  "method": "GET",
+  "path_template": "/fonts/EMSTech.svg",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "(all)",
+  "note": "static asset, not backend",
+  "invoked_from": [],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "N02",
+  "app": "frontend@3.14",
+  "file": "frontend/src/studio/AssetsLab.tsx",
+  "line": 33,
+  "method": "GET",
+  "path_template": "/assets/ascii/index.json",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "studio",
+  "note": "static asset, not backend",
+  "invoked_from": [],
+  "invoked_by_ui": true,
+  "response_read_by_ui": false
+ },
+ {
+  "call_id": "N03",
+  "app": "frontend@3.14",
+  "file": "frontend/app/DevFeedback.tsx",
+  "line": 11,
+  "method": "(widget)",
+  "path_template": "http://localhost:4747",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "screen": "(dev)",
+  "note": "dev-only Agentation endpoint; not backend; check it is dropped from the prod build",
+  "invoked_from": [],
+  "invoked_by_ui": false,
+  "response_read_by_ui": false
+ }
+]

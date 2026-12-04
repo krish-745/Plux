@@ -1,0 +1,640 @@
+{
+ "backend": "D:/Professional Work/Business/Adobe_interiit/funda-o-all (3.14-integration + 6.4-unified-backend 07968aa5; 47d8fe7f)",
+ "ops": 189,
+ "rows": [
+  {
+   "id": "A-73",
+   "file:line": "frontend/src/riffs/plan/v1/Week.tsx:78",
+   "ui_element": "Move a clashing session to Sun 11 am (Week 'Move to')",
+   "intended_route": "PROPOSED session reschedule (nearest: POST /api/engine2/{sid}/levers/{kind}, no matching kind)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "calendar routes do not move a session; still no reschedule route"
+  },
+  {
+   "id": "A-82",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:275",
+   "ui_element": "Probe sprint: predict then answer 3 checks for a new goal",
+   "intended_route": "PROPOSED probe-sprint route",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-89",
+   "file:line": "frontend/src/riffs/plan/v1/Degree.tsx:199",
+   "ui_element": "Add a skipped skill back onto the plan",
+   "intended_route": "PROPOSED add-back (nearest: POST /api/engine2/{sid}/levers/{kind}, no matching kind)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "POST /api/students/{sid}/plan-log/{version}/put-back is on the base (not new) and is a plan-change undo, not skill add-back; verdict unchanged, worth a second look by the owner"
+  },
+  {
+   "id": "A-92",
+   "file:line": "frontend/src/riffs/plan/v1/data.ts:140",
+   "ui_element": "Registration rules with dates, eligibility, outside steps",
+   "intended_route": "BRANCH wbs/5.16-t199-real-rules (planner rules)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "calendar routes give term dates, not registration rules/eligibility"
+  },
+  {
+   "id": "A-93",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:26",
+   "ui_element": "New course lands: mapped tags/links, affected plans",
+   "intended_route": "NONE student-side (admin: /api/admin/course-changes)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-94",
+   "file:line": "frontend/src/riffs/plan/v1/data.ts:160",
+   "ui_element": "Deep goal maps, sourced citations and licences",
+   "intended_route": "NONE (sample content; sources API T222)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-95",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:155",
+   "ui_element": "Catalogue source link per step",
+   "intended_route": "PROPOSED sources API (T222)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-129",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1235",
+   "ui_element": "Save a board line / side-question answer to Notebook",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-130",
+   "file:line": "frontend/src/base/LearnBoard.tsx:2071",
+   "ui_element": "Save scene to Notebook at lesson end",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-132",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1069",
+   "ui_element": "Talk: speak to Plux, TTS reply",
+   "intended_route": "PROPOSED POST /api/plux/voice/stt + /tts (contract 3.1)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-133",
+   "file:line": "frontend/src/base/LearnBoard.tsx:1485",
+   "ui_element": "Generated lesson states (named loading steps, repair, verified)",
+   "intended_route": "NONE (Board command runtime T170)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-135",
+   "file:line": "frontend/src/base/LearnBoard.tsx:46",
+   "ui_element": "Plux gets quieter / Catch it correction",
+   "intended_route": "NONE (no route)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-137",
+   "file:line": "frontend/src/riffs/notebook/v1/data.ts:48",
+   "ui_element": "Notebook shelf and blocks filed by skill in syllabus order (course/goal/mix), mastery per skill",
+   "intended_route": "PROPOSED GET /api/students/{sid}/notebook",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-138",
+   "file:line": "frontend/src/riffs/notebook/v1/Notebook.tsx:271",
+   "ui_element": "Add a typed line (quick capture form: 'Add your own line')",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks (T167 branch POST /notebook)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-139",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:80",
+   "ui_element": "Remove a block (Undo toast / uncapture)",
+   "intended_route": "PROPOSED DELETE /api/students/{sid}/notebook/blocks/{id}",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-140",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:85",
+   "ui_element": "Receive saved item from Board/deck/mock/btw (receive)",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks (idempotent on src)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-143",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:114",
+   "ui_element": "Revert an accepted proposal (Undo)",
+   "intended_route": "PROPOSED notebook version restore",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-144",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:8",
+   "ui_element": "History: versions n, what, who, when",
+   "intended_route": "PROPOSED GET /api/students/{sid}/notebook/{block_id}/versions (T167 branch)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-145",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:124",
+   "ui_element": "Restore an earlier version",
+   "intended_route": "PROPOSED POST notebook version restore",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-146",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:138",
+   "ui_element": "Make me notes: draft cited lines, Accept / Decline",
+   "intended_route": "BRANCH POST /api/students/{sid}/notebook/make-notes (T221, branch 6.17)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-147",
+   "file:line": "frontend/src/riffs/notebook/v1/store.ts:160",
+   "ui_element": "Make a mix notebook of 2+ courses/goals",
+   "intended_route": "PROPOSED notebook membership route",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-148",
+   "file:line": "frontend/src/riffs/notebook/v1/data.ts:93",
+   "ui_element": "Cited source blocks, learn-this teaching sources",
+   "intended_route": "BRANCH GET /api/items/{item_id}/teaching-sources + /api/skills/{skill_id}/passage (T221/T222)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-149",
+   "file:line": "frontend/src/mvp/NotebookMore.tsx:19",
+   "ui_element": "One-page export / download for course, goal or mix",
+   "intended_route": "NONE (no export route; local export uses blocks, mastery, past-paper patterns)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-150",
+   "file:line": "frontend/src/mvp/NotebookMore.tsx:19",
+   "ui_element": "Student note uploads (consent, photo review)",
+   "intended_route": "BRANCH wbs/5.38-t175 (gated experiment)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-151",
+   "file:line": "frontend/src/riffs/notebook/v1/Notebook.tsx:53",
+   "ui_element": "Notebook search (skill/course/source filters)",
+   "intended_route": "NONE (agent search_notes searches teaching material only)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-152",
+   "file:line": "frontend/src/mvp/NotebookMore.tsx:19",
+   "ui_element": "Share practice (opt-in submission)",
+   "intended_route": "NONE (contract unverified)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-154",
+   "file:line": "frontend/src/mvp/arena.ts:29",
+   "ui_element": "Arena home: rooms by goal, offer first/also/ask, minutes, past results",
+   "intended_route": "PROPOSED GET /api/students/{sid}/arena/rooms",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-157",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:342",
+   "ui_element": "Save mock mistake to Notebook",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-161",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:536",
+   "ui_element": "Hold-to-talk voice answer",
+   "intended_route": "PROPOSED POST /api/plux/voice/stt",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-162",
+   "file:line": "frontend/src/mvp/arena.ts:168",
+   "ui_element": "Format report: criteria, redline, replay, next rep, level, state done/grading/split",
+   "intended_route": "PROPOSED GET arena report (Phase L.4 open_marks.py)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-164",
+   "file:line": "frontend/src/mvp/ArenaScreen.tsx:8",
+   "ui_element": "Teaching sources + figure holds per graded item, Learn this",
+   "intended_route": "BRANCH GET /api/items/{item_id}/teaching-sources (T216/T221)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-165",
+   "file:line": "frontend/src/mvp/StudioRooms.tsx:213",
+   "ui_element": "Studio game M21: 80-in-8 sprint, ghost, result line",
+   "intended_route": "PROPOSED arena studio attempt route",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-166",
+   "file:line": "frontend/src/mvp/StudioRooms.tsx:465",
+   "ui_element": "Studio sheet M16 (numbers + 'where it comes from' text), canvas M12, pad M7 (textarea answer)",
+   "intended_route": "PROPOSED studio submit + grading route (Phase L.4)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-167",
+   "file:line": "frontend/src/mvp/StudioRooms.tsx:119",
+   "ui_element": "Redo / save report card",
+   "intended_route": "PROPOSED arena result save",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-172",
+   "file:line": "frontend/src/mvp/DockReply.tsx:223",
+   "ui_element": "Undo a capture ('filed under X')",
+   "intended_route": "PROPOSED DELETE notebook block",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "A-192",
+   "file:line": "frontend/src/mvp/AdminParts.tsx:492",
+   "ui_element": "Review queue: 'Add as a case' / 'Not a failure'",
+   "intended_route": "PROPOSED verdict write-back (T208)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-194",
+   "file:line": "frontend/src/mvp/AdminParts.tsx:43",
+   "ui_element": "Human review queues, reviewer sign-off, held keys, figure-crop review",
+   "intended_route": "BRANCH T196/T208/T230/T231 (not on base)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "A-196",
+   "file:line": "frontend/src/mvp/dock.ts:24",
+   "ui_element": "Gender-neutral Hindi/Hinglish language",
+   "intended_route": "NONE (T235 open)",
+   "old_verdict": "missing-route (verified: ok)",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "false positive for missing-route (copy change, T235); no route needed"
+  },
+  {
+   "id": "B-10",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:134",
+   "ui_element": "Grades: PDF/photo transcript upload (file input)",
+   "intended_route": "BRANCH wbs/5.48-t205 upload route (not on base)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-11",
+   "file:line": "frontend/src/riffs/onboarding/v4/Cards.tsx:144",
+   "ui_element": "Transcript review: editable rows (term, course, grade) + Confirm",
+   "intended_route": "BRANCH wbs/5.17-t198 record routes (not on base)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-12",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:423",
+   "ui_element": "Term-by-term academic record (credits, grade, result, backlog)",
+   "intended_route": "BRANCH GET/POST/PATCH /api/students/{sid}/record (T198, not on base)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-15",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:360",
+   "ui_element": "Nothing-to-claim micro-lesson route",
+   "intended_route": "PROPOSED Board micro-lesson + check (T192)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-18",
+   "file:line": "frontend/src/mvp/Unsure.tsx:39",
+   "ui_element": "Not-sure talk (enjoy/tried/afraid) -> 2-3 trial journeys",
+   "intended_route": "PROPOSED trial-journey route (YAP-01/05)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-21",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:388",
+   "ui_element": "This term's courses + timetable slots, clash fixing",
+   "intended_route": "PROPOSED seed timeslot table route",
+   "old_verdict": "missing-route",
+   "now": "partly",
+   "route": "POST/DELETE /api/calendar/student/{sid}/slots store timetable slots; no semester/course pick or clash-fix route (T206)",
+   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:190,205"
+  },
+  {
+   "id": "B-22",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:46",
+   "ui_element": "Institute calendar: term dates, exams, holidays, day-load",
+   "intended_route": "PROPOSED calendar route (T207, branch)",
+   "old_verdict": "missing-route",
+   "now": "served",
+   "route": "GET /api/calendar/student/{sid}; POST /api/calendar/week",
+   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:133,84; mounted main.py:131"
+  },
+  {
+   "id": "B-33",
+   "file:line": "frontend/src/riffs/onboarding/v4/Flow.tsx:482",
+   "ui_element": "First Board lesson / Today warm-up recall after onboarding",
+   "intended_route": "PROPOSED first-lesson route (LOOP-28/29)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-39",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:163",
+   "ui_element": "Set exam date by hand when not published (date input)",
+   "intended_route": "PROPOSED PUT exam date (no route; levers kinds: study_time, credits, minor, offering, skill_score, goal)",
+   "old_verdict": "missing-route",
+   "now": "served",
+   "route": "POST /api/calendar/student/{sid}/exams (add; UI says set, route appends and DELETE .../exams/{exam_id} removes; no PUT)",
+   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:162,176; main.py:131"
+  },
+  {
+   "id": "B-46",
+   "file:line": "frontend/src/mvp/Today.tsx:397",
+   "ui_element": "Save a deck mistake to Notebook",
+   "intended_route": "PROPOSED POST /api/students/{sid}/notebook/blocks",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-49",
+   "file:line": "frontend/src/riffs/today/v2/state.ts:78",
+   "ui_element": "Add own to-do (text)",
+   "intended_route": "PROPOSED create personal to-do route",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-56",
+   "file:line": "frontend/src/riffs/today/v2/data.ts:127",
+   "ui_element": "Pack shelf: bronze/silver/gold charging on proof-days, contents on long press",
+   "intended_route": "NONE (rewards rules T166 stream 5)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-57",
+   "file:line": "frontend/src/mvp/TodayMore.tsx:223",
+   "ui_element": "Open a pack (tap/hold)",
+   "intended_route": "PROPOSED POST open-pack",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-60",
+   "file:line": "frontend/src/riffs/today/v2/data.ts:94",
+   "ui_element": "Comeback: 'what got in the way?' (GOT_IN_WAY chips) -> smaller Today",
+   "intended_route": "PROPOSED comeback reason route (or PLUX turn)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-63",
+   "file:line": "frontend/src/riffs/today/v2/data.ts:86",
+   "ui_element": "Continuity line after first question (sourced, consent-gated)",
+   "intended_route": "NONE (T155 after core gate)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-64",
+   "file:line": "frontend/src/riffs/plan/v1/data.ts:91",
+   "ui_element": "Class recap + ICS booking, calendar week fit labels",
+   "intended_route": "BRANCH calendar contract (T206/T207)",
+   "old_verdict": "missing-route",
+   "now": "partly",
+   "route": "POST /api/calendar/week + GET /api/calendar/student/{sid} give week/day labels; no ICS booking or class recap route",
+   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:84,133"
+  },
+  {
+   "id": "B-101",
+   "file:line": "frontend/src/mvp/YouMore.tsx:234",
+   "ui_element": "'That's wrong' dispute of a belief (text, objection)",
+   "intended_route": "PROPOSED objection/dispute route",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "plan-log/{version}/object (base) is plan-only; still no belief dispute route"
+  },
+  {
+   "id": "B-103",
+   "file:line": "frontend/src/mvp/YouMore.tsx:45",
+   "ui_element": "Correct / dismiss an observation",
+   "intended_route": "PROPOSED observation feedback route",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-109",
+   "file:line": "frontend/src/mvp/you.ts:100",
+   "ui_element": "Pick-ups On/Fewer/Off (how often Plux asks)",
+   "intended_route": "NONE (3-state; memory/pause is boolean)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-118",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:561",
+   "ui_element": "Academic record term by term, credits, eligibility, CGPA runway",
+   "intended_route": "BRANCH wbs/5.17-t198 GET /api/students/{sid}/record (not on base)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-119",
+   "file:line": "frontend/src/riffs/plan/v1/Sheets.tsx:563",
+   "ui_element": "Edit record rows (course, credits, grade, result, backlog)",
+   "intended_route": "BRANCH wbs/5.17-t198 POST/PATCH record",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-120",
+   "file:line": "frontend/src/base/YouScreen.tsx:31",
+   "ui_element": "Lighter week support, expiry, minimal support note",
+   "intended_route": "NONE (T202, no route)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; route absent from app.openapi()"
+  },
+  {
+   "id": "B-122",
+   "file:line": "frontend/src/mvp/economy.ts:29",
+   "ui_element": "Stamps, chalk tiers, shop items with price/limit, balance",
+   "intended_route": "NONE (rewards rules T166 stream 5)",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  },
+  {
+   "id": "B-123",
+   "file:line": "frontend/src/mvp/Rewards.tsx:74",
+   "ui_element": "Buy shop item (hint, second look, pack, freeze, character, theme)",
+   "intended_route": "PROPOSED POST shop/buy; hint cost via POST /api/items/{item_id}/hint",
+   "old_verdict": "missing-route",
+   "now": "still-missing",
+   "route": null,
+   "evidence": "no matching op in the 189-op app; router file exists but is not mounted (notebook.py/uploads.py/todos.py/rewards.py/academic_record.py/studio: no include_router in main.py)"
+  }
+ ],
+ "proof": "raw/int314-backend-newops-proof.json (LLM_FAKE=1; calendar writes read back on a fresh client; deletes verified)",
+ "summary": {
+  "ops_base": 177,
+  "ops_now": 189,
+  "new": [
+   "GET /api/admin/students/{sid}/turns",
+   "GET /api/admin/students/{sid}/turns/{turn_id}/calls/{call_id}",
+   "calendar x10 (T207)"
+  ],
+  "removed": [],
+  "mounted_new_vs_base": "calendar_routes.router and admin_router (main.py:131-132); notebook, uploads, todos, rewards, studio, academic_record, source_material still NOT mounted (probes 404)",
+  "difference_vs_int314": "int314 has 179 ops (base + 2 turns ops); funda-o-all adds the 10 calendar ops",
+  "tickets": "only 04-plan-edits-calendar changes (calendar part served, reschedule/add-back/registration/ICS still open); other 10 unchanged"
+ }
+}

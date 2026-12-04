@@ -1,0 +1,362 @@
+[
+ {
+  "screen": "You/Beliefs",
+  "element": "Skill wall (state, source, strength, claim per skill)",
+  "file": "frontend/src/riffs/you/v1/sections/Beliefs.tsx:45@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/model",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Map views topics[] to Belief{state,source,strength,claim,evidence[]}; \"Plux is sure\" strength tier and sources[].span underline are not in the payload"
+ },
+ {
+  "screen": "You/Beliefs",
+  "element": "Take the check / Settle it / Take a check",
+  "file": "frontend/src/riffs/you/v1/sections/Beliefs.tsx:144@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/blocks/{topic}/answers (nearest; no belief-check route)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Short belief check: questions, scoring, belief re-ink (changed words) result"
+ },
+ {
+  "screen": "You/Beliefs",
+  "element": "That's wrong / Mark disputed for now / Drop the dispute",
+  "file": "frontend/src/riffs/you/v1/sections/Beliefs.tsx:146@1ea453eb",
+  "kind": "write",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "Dispute and undispute a belief; held-out evidence semantics (flags.py is per question, not per belief)"
+ },
+ {
+  "screen": "You/Beliefs",
+  "element": "Prove it / Later (claim made in chat, YOU-11)",
+  "file": "frontend/src/riffs/you/v1/sections/Beliefs.tsx:193@1ea453eb",
+  "kind": "write",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "Claim-offer record, 3-question proof, one offer per claim, Later cost-free"
+ },
+ {
+  "screen": "You/Beliefs",
+  "element": "Reads: sure 17/22, solo 6/9 (R-033, R-127)",
+  "file": "frontend/src/riffs/you/v1/data.ts:137@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/model (nearest)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Aggregates with min-sample thresholds"
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Active / proposed / older memory list",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:47@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/memory",
+  "route_exists_on_base": "yes",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Edit what Plux keeps (Save)",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:22@1ea453eb",
+  "kind": "write",
+  "intended_route": "PATCH /api/students/{sid}/memory/{memory_id}",
+  "route_exists_on_base": "yes",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Forget (one)",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:33@1ea453eb",
+  "kind": "write",
+  "intended_route": "DELETE /api/students/{sid}/memory/{memory_id}",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Receipt only after done (record.ts:160)"
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Keep this / Dont keep (proposed)",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:53@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST .../memory/{memory_id}/confirm | /reject",
+  "route_exists_on_base": "yes",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Still true / Correct it / Forget",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:81@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST .../memory/{memory_id}/confirm + PATCH",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Confirm that \"still true\" is a confirm of an active row and a correction a supersede"
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Forget everything (slide to confirm)",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:100@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/memory/forget-all",
+  "route_exists_on_base": "yes",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Memory On/Paused",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:118@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/memory/pause",
+  "route_exists_on_base": "yes",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Pick-ups On/Fewer/Off",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:124@1ea453eb",
+  "kind": "write",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "Proposal frequency setting (memory proposals) per student"
+ },
+ {
+  "screen": "You/Keeps",
+  "element": "Download",
+  "file": "frontend/src/riffs/you/v1/sections/Keeps.tsx:130@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/memory/export",
+  "route_exists_on_base": "yes",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Proof",
+  "element": "Proof-by-day strip, 12 weeks, rest day",
+  "file": "frontend/src/riffs/you/v1/sections/Proof.tsx:34@1ea453eb",
+  "kind": "read",
+  "intended_route": "none (GET /api/students/{sid}/habits has weekly rollup only)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Proofs per day {date,count,skill,branch} + rest-day flag"
+ },
+ {
+  "screen": "You/Proof",
+  "element": "Day detail: what was proven on a day",
+  "file": "frontend/src/riffs/you/v1/sections/Proof.tsx:68@1ea453eb",
+  "kind": "read",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "proofsOn(day) items {skill, what, branch}"
+ },
+ {
+  "screen": "You/Proof",
+  "element": "Marks earned (jump to last day)",
+  "file": "frontend/src/riffs/you/v1/sections/Proof.tsx:89@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/rewards",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "Marks list with lastDay; router rewards.py exists on base, not in main.py; also on-branch wbs/5.26-t166-rewards"
+ },
+ {
+  "screen": "You/Record",
+  "element": "Academic record by term (grades, credits)",
+  "file": "frontend/src/riffs/you/v1/sections/Record.tsx:44@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/record",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "academic_record.py on base not included in main.py; also wbs/5.17-t198-academic-record"
+ },
+ {
+  "screen": "You/Record",
+  "element": "Grade popover set / Undo",
+  "file": "frontend/src/riffs/you/v1/sections/Record.tsx:29@1ea453eb",
+  "kind": "write",
+  "intended_route": "PATCH /api/students/{sid}/record",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "Response {replan:{status,version,line}}; Undo has no route"
+ },
+ {
+  "screen": "You/Record",
+  "element": "Type a course instead",
+  "file": "frontend/src/riffs/you/v1/sections/Record.tsx:103@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/record",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": ""
+ },
+ {
+  "screen": "You/Record",
+  "element": "Add a term: choose PDF, read, fix rows, Confirm N rows",
+  "file": "frontend/src/riffs/you/v1/sections/Record.tsx:111@1ea453eb",
+  "kind": "write",
+  "intended_route": "none (POST /api/students/{sid}/notebook/uploads and /consent are notebook-only, unmounted)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Result-sheet PDF read: consent, parse, review rows, delete file; PS 5 no outside service"
+ },
+ {
+  "screen": "You/Record",
+  "element": "CGPA runway (typed CGPA, Dont know it)",
+  "file": "frontend/src/riffs/you/v1/sections/Record.tsx:169@1ea453eb",
+  "kind": "write",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "Typed CGPA field; runway/rule list (RULE, STOPS) read"
+ },
+ {
+  "screen": "You/Rewards",
+  "element": "Marks book",
+  "file": "frontend/src/riffs/you/v1/sections/Rewards.tsx:53@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/rewards",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "Wallet, chalk tier, stamps"
+ },
+ {
+  "screen": "You/Rewards",
+  "element": "Shop: buy item",
+  "file": "frontend/src/riffs/you/v1/sections/Rewards.tsx:91@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/rewards/shop/{item}",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "blocked_reason surfaced"
+ },
+ {
+  "screen": "You/Settings",
+  "element": "Language / Tone",
+  "file": "frontend/src/riffs/you/v1/sections/Settings.tsx:31@1ea453eb",
+  "kind": "write",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "Per-student language and tone preference read by Plux (LANG-01/02); not stored anywhere on base"
+ },
+ {
+  "screen": "You/Settings",
+  "element": "Effort (Quick/...) and Model picker",
+  "file": "frontend/src/riffs/you/v1/sections/Settings.tsx:39@1ea453eb",
+  "kind": "write",
+  "intended_route": "GET /api/models (read only)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Effort stored per student and honoured by plux/modeldoor; models list yes, effort write no"
+ },
+ {
+  "screen": "You/Settings",
+  "element": "Let Plux learn your habits switch",
+  "file": "frontend/src/riffs/you/v1/sections/Settings.tsx:46@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/habits/opt-in",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Off/opt-out path to confirm"
+ },
+ {
+  "screen": "You/Settings",
+  "element": "Habits Start over",
+  "file": "frontend/src/riffs/you/v1/sections/Settings.tsx:48@1ea453eb",
+  "kind": "write",
+  "intended_route": "none",
+  "route_exists_on_base": "no",
+  "contract_needed": "Habit rollup reset"
+ },
+ {
+  "screen": "You/Settings",
+  "element": "Lighter week status",
+  "file": "frontend/src/riffs/you/v1/sections/Settings.tsx:53@1ea453eb",
+  "kind": "read",
+  "intended_route": "none (professor.py regex only)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Lighter-week state {until} and its tool"
+ },
+ {
+  "screen": "You/Pass",
+  "element": "Show/hide lines, save image, flip (T)",
+  "file": "frontend/src/riffs/you/v1/state.ts:53@1ea453eb",
+  "kind": "write",
+  "intended_route": "none (local pass face)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Persist which lines are shown, if it must survive reload"
+ },
+ {
+  "screen": "Board",
+  "element": "Boards drawer (grouped thread list, new board)",
+  "file": "frontend/src/base/LearnBoard.tsx:2481@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/threads?kind=board; POST /api/students/{sid}/threads",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Group \"In your plan / Other lessons\" is client side; confirm surface_key"
+ },
+ {
+  "screen": "Board",
+  "element": "Dock composer / side questions (assistant-ui)",
+  "file": "frontend/src/base/LearnBoard.tsx:2017@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/plux/turn (SSE) ; POST /api/threads/{tid}/asides/{turn_id}/save",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Side-answer citations (sources[]) shape"
+ },
+ {
+  "screen": "Board",
+  "element": "Ask about any drawn part (askAbout)",
+  "file": "frontend/src/base/LearnBoard.tsx:1165@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/plux/turn",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Part context chip as turn input (scene part id + text)"
+ },
+ {
+  "screen": "Board",
+  "element": "Catch it / That is wrong / Looks right (R-223, R-224)",
+  "file": "frontend/src/base/LearnBoard.tsx:496@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/board-tap (nearest)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Plant wrong answer, verdict and strong-evidence flag; on-branch(wbs/5.36-t170-board-runtime) for board runtime"
+ },
+ {
+  "screen": "Board",
+  "element": "Generated lesson load steps (write/check/repair/fallback)",
+  "file": "frontend/src/base/LearnBoard.tsx:386@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/board/scenes; POST /api/board/sessions",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "Step events; board/routes.py registers via function, not included in main.py; on-branch(wbs/5.36-t170-board-runtime)"
+ },
+ {
+  "screen": "Board",
+  "element": "Four new checked kinds: graph, sort, probtree, confusion (R-140)",
+  "file": "frontend/src/scenes/checked.ts:1@1ea453eb",
+  "kind": "read",
+  "intended_route": "none (board/stock.py, components.py hold the 7 older kinds)",
+  "route_exists_on_base": "no",
+  "contract_needed": "Scene JSON for 4 kinds + code-computed answers; client checked.ts duplicates the logic"
+ },
+ {
+  "screen": "Board",
+  "element": "Make me notes (draft, Keep, Not now) (NAV-05, NB-09)",
+  "file": "frontend/src/base/LearnBoard.tsx:2341@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST/GET /api/students/{sid}/notebook",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "Cited draft from class notes; notebook.py not in main.py; on-branch(wbs/5.21-t167-notebook)"
+ },
+ {
+  "screen": "Board",
+  "element": "Save a line / saveLine to notebook",
+  "file": "frontend/src/base/LearnBoard.tsx:1385@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/students/{sid}/notebook",
+  "route_exists_on_base": "unmounted",
+  "contract_needed": "on-branch(wbs/5.21-t167-notebook)"
+ },
+ {
+  "screen": "Board",
+  "element": "Flag dialog (Wrong/Confusing/Inappropriate/Something else)",
+  "file": "frontend/src/base/LearnBoard.tsx:2307@1ea453eb",
+  "kind": "write",
+  "intended_route": "POST /api/items/{item_id}/flag",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Flag reasons list vs flags.py kinds"
+ },
+ {
+  "screen": "Plan",
+  "element": "Practice and exam performance gap (status row plan-practice-exam-gap)",
+  "file": "frontend/src/studio/status.json:646@1ea453eb",
+  "kind": "read",
+  "intended_route": "GET /api/students/{sid}/gaps",
+  "route_exists_on_base": "yes",
+  "contract_needed": "Not drawn yet (design todo)"
+ }
+]
