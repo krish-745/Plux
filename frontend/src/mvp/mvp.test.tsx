@@ -2,7 +2,7 @@
 /* /mvp: the change log's rules, and each screen showing what the MVP adds while `/` stays as it was. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import '@/funda/register'
 import HomeScreen from '@/base/HomeScreen'
 import LearnBoard from '@/base/LearnBoard'
@@ -19,8 +19,12 @@ const mvp = (ui: ReactNode) => render(<Mvp.Provider value>{ui}</Mvp.Provider>)
 beforeEach(() => {
   resetAll()
   journey.personaId = 'sde'
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('backend off')))
 })
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 describe('the change log', () => {
   it('Home gets at most three open changes, newest first', () => {
@@ -151,5 +155,14 @@ describe('/mvp screens', () => {
     const before = log.changes.length
     fireEvent.click(screen.getByRole('button', { name: /A weak quiz/ }))
     expect(log.changes.length).toBe(before + 1)
+  })
+  it('Admin shows backend flags with a Clear button, and says so when the backend is off', async () => {
+    location.hash = '#admin'
+    const flag = { student_id: 's01', question_id: 'q-bst-3', reason: 'wrong answer', note: null, status: 'held', created_at: '2026-12-04' }
+    vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(url === '/api/admin/flags' ? Response.json({ flags: [flag], held: 1 }) : new Response('', { status: 503 }))))
+    mvp(<AdminScreen />)
+    expect(await screen.findByText('q-bst-3')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Clear' })).toBeTruthy()
+    expect(await screen.findByText('Sample data, backend off')).toBeTruthy()
   })
 })

@@ -13,6 +13,7 @@ import { useTrack } from '@/base/store'
 import { add, dayLabel, history, log, resetAll } from './log'
 import { AdminClock, EvalLab, JudgePresets, ProofRule, QuestionBank } from './AdminParts'
 import { resetLab } from './evalLab'
+import { BackendStatus, LiveFlags, LiveTag, RecentCalls, resetBackend } from './AdminLive'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
@@ -116,6 +117,7 @@ export default function AdminScreen() {
         <div>
           <small>Admin · sample data</small>
           <h1>Funda admin</h1>
+          <LiveTag />
         </div>
         <a className="pill small" href="#today">
           Open the student view
@@ -129,8 +131,18 @@ export default function AdminScreen() {
         ))}
       </nav>
       {tab === 'presets' && <JudgePresets />}
-      {tab === 'system' && <ProofRule />}
-      {tab === 'evals' && <EvalLab />}
+      {tab === 'system' && (
+        <>
+          <BackendStatus />
+          <ProofRule />
+        </>
+      )}
+      {tab === 'evals' && (
+        <>
+          <RecentCalls />
+          <EvalLab />
+        </>
+      )}
 
       {tab === 'students' && (
       <>
@@ -294,6 +306,8 @@ export default function AdminScreen() {
         )}
       </section>
 
+      <LiveFlags />
+
       <section data-req="ADM-05">
         <h2>Reset</h2>
         <p className="muted">Puts every student, card, point and change back to the seed. Use it before a demo.</p>
@@ -307,6 +321,7 @@ export default function AdminScreen() {
                 setRows(CATALOGUE)
                 setSure(false)
                 setSaved('Everything is back to the seed.')
+                void resetBackend().then((m) => m && setSaved(`Everything is back to the seed. ${m}`))
               }}
             >
               Yes, reset everything

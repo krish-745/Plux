@@ -12,7 +12,11 @@ const config: NextConfig = {
   // second dev mount would lose the sky's WebGL context.
   reactStrictMode: false,
   // Kubai's barrel lists 800+ icons; only the few we import should reach the bundle.
-  experimental: { optimizePackageImports: ['kubai-icons-react'] }
+  experimental: { optimizePackageImports: ['kubai-icons-react'] },
+  // Our own backend (prototype/api, uvicorn on 8000), same origin for the browser. Not an outside call.
+  async rewrites() {
+    return [{ source: '/api/:path*', destination: `${process.env.FUNDA_API ?? 'http://127.0.0.1:8000'}/api/:path*` }]
+  }
 }
 
 export default config
