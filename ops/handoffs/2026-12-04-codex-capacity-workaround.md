@@ -16,3 +16,8 @@ What to do:
 4. **Commit after every step** and push your branch, so a stopped session loses nothing. When you restart a session, tell it what is already committed, uncommitted or mid-merge, so it continues rather than redoes.
 5. **Use high effort, not xhigh**, unless the task needs it. Smaller turns finish before an overload hits.
 6. **If you use several accounts behind a proxy**, share requests across them in turn and rest an account for about 60 s after an overload error. Filling one account first sends every retry back to the overloaded one. Accounts in the same team workspace share one pool, so a second workspace helps more than a second seat.
+
+## Tests: minimal only
+
+7. **No heavy test runs.** Don't run the full suite, `scripts/green-line.sh`, a container test slot, or a sweep. Run only the 1–2 test files that cover your change.
+8. **A Claude session decides which tests are crucial.** That's the coordinator or the Claude session reviewing the work. Codex doesn't pick its own test list. If the ticket or the lane brief doesn't name the tests, ask the Claude session before running anything.

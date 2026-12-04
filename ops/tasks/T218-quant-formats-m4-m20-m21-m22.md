@@ -29,3 +29,4 @@ Run by: general_orch
 **Built (3 Dec):** on `wbs/5.36-quant-formats` (`cdacc43a`, pushed, carries 5.27 `2c7e2a47`): GRE mock, Arena M21, Studio M20/M22 with M20 counting toward mastery, MOCK-01; Plux tests 242 pass. Waits on the DB checks in the queue, then the tech lead's merge.
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
+**Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.

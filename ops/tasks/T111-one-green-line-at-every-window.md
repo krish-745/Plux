@@ -30,3 +30,4 @@ updated: 2026-12-04
 **Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.13-green-line`: the real test DB now runs, exposing 17 failures and 5 errors on the base (T111a report). **Review asked of the tech lead:** assign each failure to its stream owner. tech-pm keeps the green line.
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
+**Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.

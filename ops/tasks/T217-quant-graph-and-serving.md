@@ -31,3 +31,4 @@ Run by: ext_orch
 **Note 2026-12-04 (tech lead):** the three quant mock forms (`bank/mocks/out/quant_form_1.json` to `quant_form_3.json`) were restored on the base as a stopgap (d75190d9, base bdc7dc3d), so `test_quant_mock` and `test_learner_runtime` can load them. The follow-up above still stands: build the forms from the release with the release-backed `build_form`, then drop the restored files.
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
+**Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.

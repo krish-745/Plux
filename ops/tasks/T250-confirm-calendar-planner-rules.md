@@ -19,3 +19,4 @@ updated: 2026-12-04
 **Done when:** Record the reviewed labels and their checks, and make them available for T248. Record the product lead's confirmation or requested changes for each rule, with any follow-up assigned before the T207 merge. The product lead remains the decision-maker for the numbers.
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
+**Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.

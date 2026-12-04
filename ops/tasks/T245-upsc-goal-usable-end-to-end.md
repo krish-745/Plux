@@ -40,3 +40,4 @@ updated: 2026-12-04
 **Note (tech-3, 4 Dec):** All six rows are built on `wbs/3.11-upsc-goal` (625e0321), and the prelims mock builds full 100 + 80 forms. Waiting for tech-1's review of the graph wiring and the tech lead's yes at a merge window. Mains answers stay model-reviewed until people mark them (T196). Check: `kg/tests/test_upsc_goal.py`.
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
+**Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.

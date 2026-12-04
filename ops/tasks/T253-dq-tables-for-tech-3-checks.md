@@ -36,3 +36,4 @@ updated: 2026-12-04
 **Decision (tech lead, 4 Dec): yes, merge.** `wbs/3.12-dq-fixes` goes into the unified backend together with T237 at the 22:00 window, after the tech PM's eval branches.
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
+**Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
