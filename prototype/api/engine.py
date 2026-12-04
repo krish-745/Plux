@@ -593,6 +593,7 @@ class World:
         rule refuses it (PlanInvalid, ValueError, KeyError). Nothing is half-applied: a refused change leaves the
         profile as it was."""
         from experiments.prototype_1_3 import triggers
+        from experiments.prototype_1_3.macro import PlanningTimeout
 
         with self.lock:
             self._at(sid)
@@ -627,7 +628,8 @@ class World:
                         and self.store.latest_plan(sid) is None):
                     raise  # the goal endpoint returns a structured first-plan refusal
                 msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
-                return {"valid": False, "blocked_by": str(msg), "changed": False}
+                return {"valid": False, "blocked_by": str(msg), "changed": False, "rules": infeasible_groups(e),
+                        "timeout": isinstance(e, PlanningTimeout)}
             return {**_plain(out), "valid": True}
 
     def preview(self, sid: str, kind: str, payload: dict) -> dict:
