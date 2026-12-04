@@ -266,6 +266,8 @@ class Store:
                 "elo_theta", "elo_var", "passed_items", "proof_checks", "proof_latest_pass",
                 "proof_timestamp_days", "proficiency_demonstrated", "next_review_day", "review_k",
             )})
+        if e.signal_type == "board_practice":  # X5: light practice only; see kt_engine.practice_nudge
+            return kt.practice_nudge(state, w)
         if e.proof is None:
             return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)
         return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib, proof=e.proof)

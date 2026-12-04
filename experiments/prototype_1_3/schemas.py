@@ -12,7 +12,8 @@ from pydantic import AwareDatetime, BaseModel, Field
 
 from experiments.prototype_1_3 import settings
 
-SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
+SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion",
+                    "board_practice"]
 Domain = Literal["STEM", "Humanities"]
 
 

@@ -622,7 +622,7 @@ def path_ahead(w, sid: str, plan: dict) -> list[dict]:
 
 
 def plan_of(w, sid: str) -> dict:
-    from prototype.api import views
+    from prototype.api import practice_gap, views
 
     v, plan = w.latest(sid)
     sem = str(w.profile(sid).current_semester)
@@ -632,6 +632,7 @@ def plan_of(w, sid: str) -> dict:
             "this_week_topics": [b["micro"] for b in plan.get("week", {}).get("blocks", [])][:12],
             "path_ahead": path_ahead(w, sid, plan),
             "goal_coverage": (plan.get("coverage") or {}).get("level"),
+            "gaps": practice_gap.gaps_for(w, sid),  # X5: good in practice, weak in recent exams
             "completed_courses": len(w.profile(sid).completed_courses),
             "readiness": {k: r.get(k) for k in ("goal", "proven", "practising", "topics", "has_topic_map")},
             "recent_evidence": [{"topic": e.node_id, "score": round(float(e.raw_score), 2),
