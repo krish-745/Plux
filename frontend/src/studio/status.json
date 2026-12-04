@@ -485,7 +485,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
           "needs": "Drawn in /mvp.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=today"
         },
         {
           "id": "plan-trail-extras",
@@ -495,7 +495,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: /api/students/{sid}/plan-log, change explanations and put-back",
           "needs": "Drawn in /mvp.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=today"
         },
         {
           "id": "plan-plan-nodes-and-cards-with-levels",
@@ -505,7 +505,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: /api/students/{sid}/model and the levels/evidence router",
           "needs": "Show four proof words with the evidence that earned them, honest checkability, and goal-specific difficulty bands.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=today"
         },
         {
           "id": "plan-change-cards",
@@ -515,7 +515,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: /api/students/{sid}/plan-log, change explanations and put-back",
           "needs": "Drawn in /mvp.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=week"
         },
         {
           "id": "plan-degree-skills-fork",
@@ -525,7 +525,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: /api/students/{sid}/goal, /options and /options/choose",
           "needs": "Draw all four interest/evidence cases, probe sprint and costed override. Show Stretch, elective options and outside hours for Mechanical to Software.",
-          "open": "#map/goals"
+          "open": "/riffs/plan/v1?d=degree"
         },
         {
           "id": "plan-deep-goal-maps",
@@ -535,7 +535,7 @@
           "wiring": "sample",
           "backend": "wbs/3.4-t041-deep-goal-collect: source collection; wbs/1.18-feature-readiness: pinned release crosswalk",
           "needs": "Goal maps are sample content. Complete mapped journeys, stops, evidence routes, mocks and source/provenance handling.",
-          "open": "#map/goals"
+          "open": "/riffs/plan/v1?d=degree"
         },
         {
           "id": "plan-cpi-runway",
@@ -545,7 +545,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester; T198/T233 academic record work",
           "needs": "Show credits and the SPI required in each remaining term, or the best reachable target when the goal is out of reach.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=degree"
         },
         {
           "id": "plan-exam-view-what-this-paper-asks",
@@ -555,7 +555,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: /api/students/{sid}/mock plus GATE and Quant form routes",
           "needs": "Drawn in /mvp.",
-          "open": "#map/exam"
+          "open": "/riffs/plan/v1?d=semester"
         },
         {
           "id": "plan-three-full-journeys",
@@ -565,17 +565,17 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
           "needs": "Complete the software-switcher, quant and founder journeys end to end. Thinly mapped goals need an explicit partial roadmap.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=today"
         },
         {
           "id": "plan-new-course-lands",
           "name": "New course lands and replans",
           "src": "10b P1, P8 · R-379, R-385 · T219",
-          "design": "todo",
+          "design": "partial",
           "wiring": "none",
           "backend": "wbs/6.4-unified-backend: /api/admin/course-changes preview, apply and revert",
           "needs": "Show mapped course tags/links, recheck affected plans and use the new course on the next question. Explain unmapped courses.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=semester"
         },
         {
           "id": "plan-mock-forms-by-level-band",
@@ -585,7 +585,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: /api/students/{sid}/mock plus GATE and Quant form routes; wbs/5.33-t193-engine-on-bank (T193)",
           "needs": "Show goal-specific mock forms and suppress any level band with no eligible items. Current Plan exam mock is a fixed 25-minute sample.",
-          "open": "#map/exam"
+          "open": "/riffs/plan/v1?d=semester"
         },
         {
           "id": "plan-goal-switch-rehearsal",
@@ -595,7 +595,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: POST /api/plux/turn · rehearse_switch",
           "needs": "Preview carry-over, time cost and fit next to goal options, then leave commitment to the student’s explicit tap.",
-          "open": "#map/goals"
+          "open": "/riffs/plan/v1?d=degree"
         },
         {
           "id": "plan-external-citations-and-licence",
@@ -615,7 +615,7 @@
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
           "needs": "Lead with course and topic cards, roll progress up to the course, and keep the “syllabus not written yet” state.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=semester"
         },
         {
           "id": "plan-registration-rules",
@@ -625,7 +625,7 @@
           "wiring": "sample",
           "backend": "wbs/5.16-t199-real-rules: planner; wbs/3.6-rules-on-base: sourced rules seed",
           "needs": "Show dated eligibility rules and outside steps where rules are unverified. Keep ineligible courses out of the registration list.",
-          "open": "#map/goals"
+          "open": "/riffs/plan/v1?d=semester"
         },
         {
           "id": "plan-catalogue-source-links",
@@ -635,7 +635,7 @@
           "wiring": "sample",
           "backend": "wbs/1.18-feature-readiness: feature-to-asset crosswalk; T222 specifies the sources API",
           "needs": "Give each step a catalogue source link and a route into Board or Studio scaffolding.",
-          "open": "#map"
+          "open": "/riffs/plan/v1?d=semester"
         }
       ]
     },
