@@ -46,6 +46,7 @@ SESSIONS_MAX = 128
 HISTORY_TURNS = 8  # earlier messages passed to the agent (4 exchanges)
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])")
 NO_SOURCES = {"no_node", "low_rank"}  # ground() found nothing it trusts: show no citations rather than near misses
+NO_NOTES_DISCLAIMER = "There's nothing on this in your course notes, so this explanation comes from general knowledge, not from your notes or any source."
 RELATION = re.compile(r"\b(?:link(?:ed|s)?|relat(?:e|ed|es|ion|ionship)|connect(?:ed|s|ion)?|compare[sd]?|"
                       r"difference between|similar(?:ity)?|versus|vs)\b", re.I)
 LINK_HOPS = 3
@@ -737,9 +738,18 @@ def turn(body: TurnBody) -> dict:
     pool = ThreadPoolExecutor(max_workers=1)
     pending = pool.submit(_ground, body.student_id, gtext)
     relation = None
+    no_notes = False
+    try:
+        grounded = pending.result(timeout=90)
+    except Exception as e:  # noqa: BLE001
+        grounded = {"text": gtext, "skills": [], "near": [], "rows": [], "error": type(e).__name__, "ms": 0}
+    no_notes = not grounded.get("rows")
+    if no_notes:
+        page["ask"] = (f"There are no course-note passages for this question. Explain {body.text[:240]} briefly "
+                       "from general knowledge. End with this exact sentence: " + NO_NOTES_DISCLAIMER)
+        page["demo_off_notes"] = True
     if is_relation:
         # Code decides topic B and checks the link before the agent answers, so the chat and the Board agree.
-        grounded = pending.result(timeout=90)
         b = _second_topic(body.text, grounded, board["skill"], set(board.get("words") or []))
         relation = {"a": board["skill"], "a_name": board["name"]}
         if b:
@@ -770,16 +780,23 @@ def turn(body: TurnBody) -> dict:
         log.warning("demo agent turn failed", exc_info=True)
         reply = "I'll have that in a moment. Ask me again."
     ms["agent"] = int((time.monotonic() - t) * 1000)
-    try:
-        grounded = pending.result(timeout=90)
-    except Exception as e:  # noqa: BLE001
-        grounded = {"text": gtext, "skills": [], "near": [], "rows": [], "error": type(e).__name__, "ms": 0}
-    finally:
-        pool.shutdown(wait=False)
+    pool.shutdown(wait=False)
+    agent_rows = _agent_rows(out)
+    if agent_rows:
+        no_notes = False
+    # A no-notes turn is allowed to teach from general knowledge on this demo page.
+    # The normal agent still applies its claim checks. The local flag lets the page
+    # explain why this turn has no citations, and the recovery below supplies a
+    # useful answer if those checks remove every model sentence.
+    if no_notes:
+        if not reply or reply == "I'll have that in a moment. Meanwhile, the lesson is right here, and you can ask me again.":
+            topic = body.text.strip().rstrip("?")
+            reply = f"{topic} is a concept I can explain using its standard definition and a small example. {NO_NOTES_DISCLAIMER}"
+        elif not reply.endswith(NO_NOTES_DISCLAIMER):
+            reply = reply.rstrip() + " " + NO_NOTES_DISCLAIMER
     ms["ground"] = grounded.get("ms", 0)
     # The Board teaches from the notes the chat used: the agent's cited notes, then the rest it searched; ground()'s
     # passages only when the agent read none.
-    agent_rows = _agent_rows(out)
     rows, rows_from = (agent_rows, "agent") if agent_rows else (grounded["rows"], "ground")
 
     scene, scene_info, chosen = None, None, None
@@ -793,6 +810,9 @@ def turn(body: TurnBody) -> dict:
             chosen = {"skill": board["skill"], "name": board["name"], "source": "relation", "via": relation["b"]}
     else:
         cands = _candidates(out, grounded, text=gtext)
+        if no_notes:
+            named = _by_name(_stems(gtext), "", {c["skill"] for c in cands})
+            cands += named
         chosen = _choose(cands)
         if chosen:
             scene, scene_info = _write_scene(chosen["skill"], rows, body.text)
@@ -839,6 +859,7 @@ def turn(body: TurnBody) -> dict:
         "made": made,
         "trace": trace,
         "fallback": bool(out.fallback_used) if out else True,
+        "grounded": not no_notes,
         "lane": out.lane if out else None,
         "ms": ms["total"],
     }

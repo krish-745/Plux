@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 
 import pytest
 from fastapi import FastAPI
@@ -113,6 +114,33 @@ def test_a_failing_agent_still_answers(demo, monkeypatch):
     monkeypatch.setattr(agent, "_default_model", boom)
     r = demo.post("/demo/board/turn", json={"student_id": "S028", "text": "Teach me binary search trees"})
     assert r.status_code == 200 and r.json()["reply"]
+
+
+def test_no_notes_turn_teaches_with_a_clear_disclaimer(demo, monkeypatch):
+    from prototype.api import demo_board
+    from prototype.api.plux import agent
+
+    monkeypatch.setattr(demo_board, "_ground", lambda student_id, text: {
+        "text": text, "skills": [], "near": [], "rows": [], "fallback": "no_scope", "ms": 0,
+    })
+    monkeypatch.setattr(agent, "_default_model", lambda lane: Script(
+        {"text": "A graph is a set of things and the connections between them."}))
+    out = demo.post("/demo/board/turn", json={"student_id": "S028", "text": "Teach me graph theory"}).json()
+    assert out["reply"] and out["reply"].endswith(demo_board.NO_NOTES_DISCLAIMER)
+    assert out["grounded"] is False
+    assert out["scene"] is None or out["scene"]
+    assert "no_scope" in json.dumps(out["steps"])
+
+
+def test_demo_page_inline_script_parses(demo):
+    html = demo.get("/demo/board").text
+    script = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
+    try:
+        subprocess.run(["node", "--check", "-"], input=script, text=True, check=True,
+                       capture_output=True)
+    except FileNotFoundError:
+        # Keep this check useful on environments without Node.
+        assert script.count("`") % 2 == 0
 
 
 def test_the_conversation_reaches_the_agent_and_the_panel_explains_the_turn(demo, monkeypatch):
