@@ -1,7 +1,7 @@
 ---
 id: T273
 type: task
-owner: tech-pm
+owner: tech-3
 status: open
 stream: 2
 approver: product-lead
@@ -12,7 +12,7 @@ updated: 2026-12-05
 ---
 # T273: Voice: speech-to-text, text-to-speech and the voice list (T176)
 
-**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner above is a placeholder: tech-pm assigns it; the suggested owner is in the text. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
+**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner set 2026-12-05 from the suggested owner (tech-pm can change it). Frontend part: product-lead. Backend part: tech-lead or the stream owner named below. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
 
 Area: 07-voice-stt-tts. Draft ticket from the contract audit, not yet in ops/tasks.
 

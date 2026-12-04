@@ -1,7 +1,7 @@
 ---
 id: T279
 type: task
-owner: tech-pm
+owner: product-lead
 status: open
 stream: 2
 approver: product-lead
@@ -12,7 +12,7 @@ updated: 2026-12-05
 ---
 # T279: Frontend wiring defects on 3.14: shape gaps, swallowed errors, local-state flips
 
-**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner above is a placeholder: tech-pm assigns it; the suggested owner is in the text. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
+**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner set 2026-12-05 from the suggested owner (tech-pm can change it). Frontend part: product-lead. Backend part: tech-lead or the stream owner named below. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
 
 Area: 13-frontend-wiring-defects-314. Draft ticket from the contract audit (3.14 report), not yet in ops/tasks. Label: **read** (nothing was run in a browser; the runtime proof in WIRED-314.md section 8 is meant to confirm). `file:line` refer to `origin/wbs/3.14-integration` `c0117537` unless marked `@1ea453eb`.
 

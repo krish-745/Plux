@@ -1,7 +1,7 @@
 ---
 id: T271
 type: task
-owner: tech-pm
+owner: tech-lead
 status: open
 stream: 2
 approver: product-lead
@@ -12,7 +12,7 @@ updated: 2026-12-05
 ---
 # T271: You and memory: disputes, observation feedback, 3-state pick-ups, lighter week
 
-**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner above is a placeholder: tech-pm assigns it; the suggested owner is in the text. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
+**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner set 2026-12-05 from the suggested owner (tech-pm can change it). Frontend part: product-lead. Backend part: tech-lead or the stream owner named below. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
 
 Area: 05-you-memory-pickups-disputes. Draft ticket from the contract audit, not yet in ops/tasks.
 

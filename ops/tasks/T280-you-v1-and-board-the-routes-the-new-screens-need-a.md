@@ -1,7 +1,7 @@
 ---
 id: T280
 type: task
-owner: tech-pm
+owner: tech-lead
 status: open
 stream: 2
 approver: product-lead
@@ -12,7 +12,7 @@ updated: 2026-12-05
 ---
 # T280: You v1 and Board: the routes the new screens need and the base does not have
 
-**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner above is a placeholder: tech-pm assigns it; the suggested owner is in the text. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
+**Source:** contract audit, branch `wbs/2.60-contract-audit-pack`, folder `ops/audits/2026-12-04-contract-audit/` (start with `WIRED-314.md`). Owner set 2026-12-05 from the suggested owner (tech-pm can change it). Frontend part: product-lead. Backend part: tech-lead or the stream owner named below. Target: `frontend/` as integrated on `wbs/3.14-integration`, backend base `wbs/6.4-unified-backend`.
 
 Area: 14-you-v1-and-board-routes. Draft ticket from the contract audit (3.14 report), not yet in ops/tasks. Label: **intended** (the screens are on sample data on 3.14, `@1ea453eb`; no route exists). Source: `raw/int111-new-elements.json` (product lead's newest 1.11 work, You v1 and Board).
 
