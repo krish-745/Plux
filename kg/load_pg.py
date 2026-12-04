@@ -225,7 +225,7 @@ def part_of_weights(child_edges, qfiles):
     return w
 
 
-def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
+def rows(courses, graph, programs, sources, qfiles, nfiles, goals, shared_goals=()):
     """Everything to insert, as plain tuples, so it can be checked without a database."""
     leaf = {n["id"]: n for n in graph["nodes"]}
     progs = defaultdict(set)
@@ -319,7 +319,12 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 edges[(n["id"], c["skill"], "covers")] = c["w"]
     for g in goals:
         for l in g["skills"]:
-            edges[(g["id"], l["skill"], "needs")] = l["w"]
+            if l.get("graph", GRAPH) == GRAPH:
+                edges[(g["id"], l["skill"], "needs")] = l["w"]
+    for g in shared_goals:
+        for l in g["skills"]:
+            if l.get("graph") == GRAPH:
+                edges[(g["id"], l["skill"], "needs")] = l["w"]
 
     # External courses and files (kg/ext.py): a course node each, a resource node per file
     from ext import ext_sources, load_resources
@@ -335,8 +340,10 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False))
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
+            source = (None, None, None) if r.get("reference_only") else (
+                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
-                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s")))
+                                *source, r.get("duration_s")))
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
@@ -516,7 +523,7 @@ EXISTING_CONTENT = {
 }
 
 
-def seed_content_gaps(graph, table, rows, path):
+def seed_content_gaps(graph, table, rows, path, *, removed_resources=(), reference_resources=()):
     """Report missing text and loss of already packaged content by stable ID."""
     id_field, *fields = EXISTING_CONTENT[table]
 
@@ -538,8 +545,32 @@ def seed_content_gaps(graph, table, rows, path):
     for old in _json(path / graph / f"{table}.json"):
         item = row_id(old)
         row = current.get(item, {})
+        if table == "kg_resources" and ((item in removed_resources and item not in current)
+                                        or (item in reference_resources and item in current
+                                            and not any(row.get(k) for k in ("sha256", "solution_sha256", "summary")))):
+            continue
         gaps.update((item, field) for field in fields if populated(old.get(field)) and not populated(row.get(field)))
     return sorted(gaps)
+
+
+def reviewed_resource_exceptions(graph):
+    """Only validated rights decisions may deliberately remove resource content."""
+    root = HERE / graph
+    policy = root / "ext" / "resource_rights.json"
+    from ext import load_resources
+
+    projected = {r["id"]: r for f in load_resources(root).values() for r in f["resources"]}
+    if not policy.exists():
+        return set(), set()
+    rights = _json(policy)
+    removed = {rid for rid in rights if rid not in projected}
+    references = {rid for rid in rights if rid in projected and projected[rid].get("reference_only")}
+    return removed, references
+
+
+def resource_rights_violations(rows, removed, references):
+    return [r["id"] for r in rows if r["id"] in removed or
+            (r["id"] in references and any(r.get(k) for k in ("sha256", "solution_sha256", "summary")))]
 
 
 def export_seed(conn, path=SEED):
@@ -556,7 +587,14 @@ def export_seed(conn, path=SEED):
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
             if table in EXISTING_CONTENT:
-                gaps = seed_content_gaps(g, table, map(json.loads, rws), path)
+                removed, references = reviewed_resource_exceptions(g) if table == "kg_resources" else (set(), set())
+                parsed = [json.loads(row) for row in rws]
+                if table == "kg_resources":
+                    violations = resource_rights_violations(parsed, removed, references)
+                    if violations:
+                        errors.append(f"{g}/{table}: {len(violations)} resources violate reviewed rights")
+                gaps = seed_content_gaps(g, table, parsed, path,
+                                         removed_resources=removed, reference_resources=references)
                 if gaps:
                     examples = ", ".join(f"{item}.{field}" for item, field in gaps[:3])
                     errors.append(f"{g}/{table}: {len(gaps)} missing fields ({examples})")
@@ -592,7 +630,8 @@ def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True):
     graphs = [g for g in SEED_ORDER if g in blocks and (only is None or g in only)]
     if reset:
         for g in reversed(graphs):  # cs and me go before the common they sit on
-            _clear(conn, True, g)
+            if _loaded(conn, g):
+                _clear(conn, True, g)
         _clear_uploads(conn, graphs)
     counts = {}
     for g in graphs:

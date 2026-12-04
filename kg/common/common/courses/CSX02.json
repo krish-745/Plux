@@ -30,21 +30,21 @@
     {"id": "c_functions", "name": "Functions", "source": "syllabus", "children": [
       {"id": "c_function_definition_call", "name": "Function prototype, definition, call and return", "requires": ["c_program_structure"]},
       {"id": "c_pass_by_value", "name": "Passing arguments by value", "requires": ["c_function_definition_call"]},
-      {"id": "c_scope_lifetime", "name": "Variable scope and lifetime: local, global, static", "requires": ["c_function_definition_call"]}
+      {"id": "c_scope_lifetime", "name": "Variable scope and lifetime: local, global, static", "requires": []}
     ]},
     {"id": "c_arrays", "name": "Arrays", "source": "syllabus", "children": [
       {"id": "c_1d_arrays", "name": "Declaring, initialising and indexing 1D arrays", "requires": ["c_for_loop"]},
       {"id": "c_arrays_in_functions", "name": "Passing arrays to functions", "requires": ["c_1d_arrays", "c_pass_by_value"]}
     ]},
     {"id": "c_recursion", "name": "Recursion vs. iteration", "source": "syllabus", "children": [
-      {"id": "recursion_base_and_recursive_case", "name": "Writing a recursive function: base case and recursive case", "requires": ["c_function_definition_call", "c_if_else"]},
+      {"id": "recursion_base_and_recursive_case", "name": "Writing a recursive function: base case and recursive case", "requires": ["c_function_definition_call"]},
       {"id": "recursion_call_stack", "name": "How recursive calls use the call stack", "requires": ["recursion_base_and_recursive_case"]},
       {"id": "recursion_vs_iteration", "name": "Converting between recursion and iteration, and their trade-offs", "source": "syllabus", "requires": ["recursion_call_stack", "c_for_loop"]}
     ]},
     {"id": "c_pointers", "name": "Pointers", "source": "syllabus", "children": [
       {"id": "c_pointer_basics", "name": "Address-of and dereference operators, pointer declaration", "requires": ["c_data_types"]},
       {"id": "c_pointer_arithmetic", "name": "Pointer arithmetic", "requires": ["c_pointer_basics"]},
-      {"id": "c_pass_by_reference", "name": "Passing pointers to functions to modify arguments", "requires": ["c_pointer_basics", "c_pass_by_value"]},
+      {"id": "c_pass_by_reference", "name": "Passing pointers to functions to modify arguments", "requires": ["c_pointer_basics"]},
       {"id": "c_pointer_array_relation", "name": "Relationship between arrays and pointers", "requires": ["c_pointer_arithmetic", "c_1d_arrays"]}
     ]},
     {"id": "c_2d_arrays_pointers", "name": "2D arrays with pointers", "source": "syllabus", "children": [
@@ -54,7 +54,7 @@
     ]},
     {"id": "c_structures", "name": "Structures", "source": "syllabus", "children": [
       {"id": "c_struct_basics", "name": "Defining structures and accessing members", "requires": ["c_data_types"]},
-      {"id": "c_struct_arrays_nesting", "name": "Arrays of structures and nested structures", "requires": ["c_struct_basics", "c_1d_arrays"]},
+      {"id": "c_struct_arrays_nesting", "name": "Arrays of structures and nested structures", "requires": ["c_1d_arrays"]},
       {"id": "c_struct_pointers", "name": "Pointers to structures and the arrow operator", "requires": ["c_struct_basics", "c_pointer_basics"]},
       {"id": "c_unions", "name": "Unions and how they differ from structures", "source": "syllabus", "requires": ["c_struct_basics"]},
       {"id": "c_enums", "name": "Enumerations and their default values"}

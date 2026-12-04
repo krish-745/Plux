@@ -1,8 +1,11 @@
 """T019 (D016): external areas, courses and files. Run: uv run --project kb python -m unittest kg/test_ext_graph.py"""
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from build import build
-from ext import check_resources
+from ext import check_resources, load_resources
 
 
 def course(cid, skills, ctype="Core", sem=3, origin=None, requires=()):
@@ -57,6 +60,47 @@ class Resources(unittest.TestCase):
         self.assertTrue(self.errs(from_source=None, url=None))
         self.assertTrue(self.errs(review={"status": "approved"}))
         self.assertTrue(self.errs(id="R-1"))
+
+
+class ResourceRightsTest(unittest.TestCase):
+    def test_reviewed_links_are_projected_without_rewriting_source(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "ext/resources/example.json"
+            source.parent.mkdir(parents=True)
+            keys = ("open", "closed", "held", "unreviewed")
+            content = res()["x.json"]
+            content["resources"] = [
+                {**content["resources"][0], "id": key, "url": f"https://example.com/{key}",
+                 "licence": "CC-BY-4.0" if key == "unreviewed" else "proprietary", "from_source": None}
+                for key in keys
+            ]
+            source.write_text(json.dumps(content), encoding="utf-8")
+            policy = root / "ext/resource_rights.json"
+            rights = {
+                "open": {"source_url": "https://example.com/open", "disposition": "eligible",
+                         "content_licence": "CC-BY-4.0"},
+                "closed": {"source_url": "https://example.com/closed", "disposition": "link_only",
+                           "url": "https://example.com/", "homepage": True},
+                "held": {"source_url": "https://example.com/held", "disposition": "unverified"},
+            }
+            with self.assertRaisesRegex(ValueError, "missing resource rights decision for open"):
+                load_resources(root)
+            policy.write_text(json.dumps(rights), encoding="utf-8")
+
+            open_link, closed_link, unchanged = load_resources(root)["ext/resources/example.json"]["resources"]
+            self.assertEqual((open_link["id"], open_link["licence"], open_link["reference_only"]),
+                             ("open", "CC-BY-4.0", True))
+            self.assertEqual((closed_link["id"], closed_link["url"], closed_link["role"], closed_link["licence"]),
+                             ("closed", "https://example.com/", "platform", "link_only"))
+            self.assertTrue(closed_link["title"].endswith("(publisher homepage)"))
+            self.assertEqual(unchanged, content["resources"][-1])
+            self.assertEqual(json.loads(source.read_text(encoding="utf-8")), content)
+
+            rights["closed"]["source_url"] = "https://example.com/replaced"
+            policy.write_text(json.dumps(rights), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "no longer matches closed"):
+                load_resources(root)
 
 
 class SameTest(unittest.TestCase):
