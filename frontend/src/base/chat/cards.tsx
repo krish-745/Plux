@@ -9,6 +9,9 @@
  *   progress  a count that fills row by row: Waiting, Adding, done
  *   summary   what Plux would build, as chips to remove or add, then one key (answers the card)
  *   did       what Plux did, doing then done, with Undo
+ *
+ * Any other tool is a plain tool call (ToolCall, assistant-ui's Fallback): one invocation, its request and its result
+ * tucked behind a disclosure.
  */
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import type { ToolCallMessagePartProps } from '@assistant-ui/react'
@@ -343,16 +346,69 @@ export function DidCard({ args }: Card<{ doing: string; done: string }>) {
   )
 }
 
-/** Any card this layer doesn't know: its name, so nothing vanishes silently. */
-export function ToolFallback({ toolName }: Card<unknown>) {
+/** "search_notes" → "Search notes". A tool's name as words, for its header. */
+export const toolWords = (name: string) => {
+  const w = name.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase()
+  return w.charAt(0).toUpperCase() + w.slice(1)
+}
+
+/** A request or result, as the lines a person reads: `key  value` for a flat object, indented JSON for anything deeper. */
+function Payload({ value }: { value: unknown }) {
+  if (value && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every((v) => v === null || typeof v !== 'object')) {
+    const rows = Object.entries(value as Record<string, unknown>)
+    if (!rows.length) return <p className="cht-faint">Nothing</p>
+    return (
+      <dl className="cht-tool-kv">
+        {rows.map(([k, v]) => (
+          <div key={k}>
+            <dt>{toolWords(k)}</dt>
+            <dd>{String(v)}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  return <pre className="cht-tool-pre">{typeof value === 'string' ? value : JSON.stringify(value, null, 2)}</pre>
+}
+
+/**
+ * Tool call: one tool invocation, with its request and result tucked behind a disclosure (assistant-ui's ToolFallback,
+ * in our look). The head names the tool and its state: running (the label shimmers, a spinner), done (a tick and how
+ * long), or didn't work. Opening it shows what Plux sent and what came back. Closed by default: a margin note.
+ */
+export function ToolCall({ toolName, args, result, isError, status }: Card<Record<string, unknown>> & { isError?: boolean }) {
+  const [open, setOpen] = useState(false)
+  const body = useId()
+  const running = result === undefined && status?.type !== 'incomplete'
+  const failed = !!isError || status?.type === 'incomplete'
+  const name = toolWords(toolName)
+  const head = running ? `Using ${name.toLowerCase()}` : failed ? `${name} didn’t work` : `Used ${name.toLowerCase()}`
   return (
-    <div className="cht-card cht-did is-done" role="status">
-      <span className="cht-did-mark" aria-hidden="true">
-        <Icon name="bolt" size={16} />
-      </span>
-      <span className="cht-did-text">{toolName}</span>
-    </div>
+    <section className={cx('cht-calls cht-tool', { finished: !running })} data-state={running ? 'run' : failed ? 'failed' : 'done'} aria-label={head} aria-busy={running}>
+      <button type="button" className="cht-calls-head" aria-expanded={open} aria-controls={body} onClick={() => setOpen((o) => !o)}>
+        <span className="cht-call-mark" aria-hidden="true">
+          {running ? <i className="cht-spin" /> : failed ? <Icon name="close" size={12} /> : <Icon name="check" size={12} />}
+        </span>
+        <span className={cx('cht-calls-title', { 'cht-shine': running })}>{head}</span>
+        <Icon name="chev" size={12} className={cx('cht-caret cht-calls-caret', { open })} />
+      </button>
+      <div id={body} className="cht-calls-body" data-open={open} inert={!open}>
+        <div className="cht-tool-body">
+          <div className="cht-tool-sec">
+            <small>Request</small>
+            <Payload value={args} />
+          </div>
+          <div className="cht-tool-sec">
+            <small>Result</small>
+            {running ? <p className="cht-faint">Waiting</p> : <Payload value={result} />}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
+
+/** Kept for older imports: any tool this layer doesn't draw as a card is a plain tool call. */
+export const ToolFallback = ToolCall
 
 export const TOOL_CARDS = { ask: AskRecord, calls: CallsCard, steps: StepsCard, progress: ProgressCard, summary: SummaryCard, did: DidCard }

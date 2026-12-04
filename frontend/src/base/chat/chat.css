@@ -30,16 +30,26 @@
   font-size: 15px; line-height: 21px; overflow-wrap: anywhere;
 }
 .cht-bubble .cht-text { line-height: 21px; }
-.cht-a { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
-.cht-face { margin-top: 2px; color: var(--paper, #f3ede2); }
+.cht-a { display: flex; flex-direction: column; min-width: 0; max-width: 62ch; }
 .cht-a-body { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+/* A message pair: the student's line and Plux's reply read as one exchange. Replies that follow each other sit close;
+   the next exchange starts after a wider gap. */
+.cht-a + .cht-a { margin-top: -8px; }
+.cht-a + .cht-u { margin-top: 10px; }
+/* Streaming: a soft caret at the end of the line while it is still coming. */
+.cht-caret-live { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.15em; border-radius: 1px; background: var(--accent); animation: cht-caret 900ms ease-in-out infinite; }
 .cht-a-body > :not(.cht-said) { animation: cht-in var(--cht-in) var(--cht-ease) both; }
 /* Words: 280ms each out of a 4px blur, 22ms apart, the stagger capped so a long line is in within a second. */
 .cht-said > span[aria-hidden] { display: inline; animation: cht-word 280ms ease-out both; animation-delay: min(calc(var(--w, 0) * 22ms), 800ms); }
 .cht-text { margin: 0; font-size: 15px; line-height: 22px; text-wrap: pretty; }
 
 /* The action bar: quiet until the message is hovered or focused (assistant-ui's autohide), never a slab. */
-.cht-acts { display: flex; gap: 2px; margin-left: -6px; }
+.cht-acts { display: flex; align-items: center; gap: 2px; margin-left: -6px; }
+.cht-time { padding: 0 8px; color: var(--faint); font: 500 12px/28px var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cht-u .cht-acts { flex-direction: row; }
+/* Feedback: once given, the chosen one stays lit and the other steps back. */
+.cht-rate[data-submitted] { color: var(--accent); }
+.cht-acts:has(.cht-rate[data-submitted]) .cht-rate:not([data-submitted]) { display: none; }
 .cht-u .cht-acts { margin: 0 -6px 0 0; }
 .cht-act {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 10px; color: var(--faint);
@@ -177,6 +187,42 @@
   -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: cht-shine 1.6s linear infinite; /* slop-lint: ok, a running line’s shimmer (the tool-call reference), not emphasis */
 }
 
+/* A plain tool call: the head names it and its state; the request and result sit behind the disclosure. */
+.cht-tool .cht-calls-head { gap: 7px; }
+.cht-tool .cht-call-mark { margin: 0; }
+.cht-tool[data-state='done'] .cht-call-mark { color: var(--accent); }
+.cht-tool[data-state='failed'] .cht-call-mark, .cht-tool[data-state='failed'] .cht-calls-title { color: var(--danger, #e0806c); }
+.cht-tool-body { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0 6px; padding: 6px 0 4px 14px; border-left: 1px solid var(--cht-hair); }
+.cht-tool-sec { display: flex; flex-direction: column; gap: 4px; }
+.cht-tool-sec > small { color: var(--faint); font: 600 12px/16px var(--ui); }
+.cht-tool-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; margin: 0; font-size: 13px; line-height: 18px; }
+.cht-tool-kv > div { display: contents; }
+.cht-tool-kv dt { color: var(--faint); }
+.cht-tool-kv dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+.cht-tool-pre {
+  margin: 0; max-height: 180px; overflow: auto; padding: 8px 10px; border-radius: 10px; background: var(--stock-sunk, rgb(0 0 0 / 0.2)); color: var(--soft);
+  font: 12px/17px var(--mono, ui-monospace, monospace); white-space: pre-wrap; scrollbar-width: thin; scrollbar-color: rgb(var(--paper-rgb) / 0.18) transparent;
+}
+
+/* ---------- The message queue: what's waiting its turn, above the input ---------- */
+.cht-queued {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 24px; align-items: center; gap: 8px; min-height: 32px; margin: 0 0 6px -6px; padding: 0 2px 0 8px;
+  border-radius: 12px; background: var(--cht-tint); color: var(--soft); font: 500 13.5px/18px var(--ui); animation: cht-in var(--cht-in) var(--cht-ease) both;
+}
+.cht-queued-icon { color: var(--faint); }
+.cht-queued-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.cht-queued .cht-act { height: 24px; }
+
+/* ---------- The feedback dialog ---------- */
+.cht-fb { width: min(420px, calc(100vw - 32px)); }
+.cht-fb-reasons { margin-top: 14px; gap: 6px; }
+.cht-fb-note {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px; resize: none; border: 0; outline: 0; border-radius: 12px; background: var(--stock-sunk, rgb(0 0 0 / 0.2));
+  box-shadow: var(--sunk, none); color: var(--text); font: 500 14.5px/20px var(--ui); caret-color: var(--accent);
+}
+.cht-fb-note::placeholder { color: var(--faint); }
+.cht-fb-note:focus-visible { box-shadow: var(--sunk, none), 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+
 /* ---------- Suggestions ---------- */
 .cht-suggest:empty { display: none; }
 .cht-suggest { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -286,6 +332,7 @@
 @keyframes cht-spin { to { rotate: 1turn; } }
 @keyframes cht-shine { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @keyframes cht-land { from { scale: 0.9; opacity: 0.4; } }
+@keyframes cht-caret { 50% { opacity: 0.25; } }
 
 @media (prefers-reduced-motion: reduce) {
   .cht-msg, .cht-a-body > *, .cht-steps-list li, .cht-steps-done, .cht-suggestion, .cht-layer:not(.leaving) :is(.cht-compose > *, .cht-ask-head, .cht-label, .cht-input, .cht-search, .cht-rows > *, .cht-ask-wrap > .cht-bar) { animation-name: cht-fade; animation-delay: 0ms; }
@@ -297,6 +344,7 @@
   .cht-shine { animation: none; background: none; color: var(--soft) !important; }
   .cht-spin { animation-duration: 2s; }
   .cht-calls-body { transition-property: opacity; }
+  .cht-caret-live { animation: none; }
 }
 @keyframes cht-fade { from { opacity: 0; } }
 @keyframes cht-fade-out { to { opacity: 0; } }

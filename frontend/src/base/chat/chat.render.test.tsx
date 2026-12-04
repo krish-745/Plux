@@ -44,4 +44,28 @@ describe('ChatThread', () => {
     await screen.findByText('All set.', { selector: '.tw\\:sr-only' })
     await waitFor(() => expect(screen.getByRole('button', { name: /Checked 2 things/ }).getAttribute('aria-expanded')).toBe('false'))
   })
+
+  it('draws no mascot beside Plux, opens a plain tool call to its request and result, and stamps the time', async () => {
+    const tools: Script = {
+      open: [{ say: 'Hi.' }],
+      reply: () => [{ say: 'Looking.' }, { tool: 'read_syllabus', args: { course: 'Algebra' }, result: { units: 6 } }, { say: 'Six units.' }]
+    }
+    const { container } = render(
+      <ChatProvider script={tools} pace={0}>
+        <ChatThread />
+      </ChatProvider>
+    )
+    fireEvent.change(screen.getByLabelText('Reply to Plux', { selector: 'textarea' }), { target: { value: 'algebra' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByText('Six units.', { selector: '.tw\\:sr-only' })
+    expect(container.querySelector('[data-ic="mascot"]')).toBeNull()
+    const head = screen.getByRole('button', { name: /Used read syllabus/ })
+    expect(head.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(head)
+    expect(head.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByText('Request')).toBeTruthy()
+    expect(screen.getByText('Units')).toBeTruthy()
+    fireEvent.mouseEnter(container.querySelector('.cht-a:last-of-type')!)
+    await waitFor(() => expect(container.querySelector('time.cht-time')).toBeTruthy())
+  })
 })

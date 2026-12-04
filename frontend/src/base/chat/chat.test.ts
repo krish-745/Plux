@@ -1,6 +1,6 @@
 /* The chat layer's rules without a DOM: the script's turns, the helpers that read a conversation, the conversion for assistant-ui. */
 import { describe, expect, it } from 'vitest'
-import { inputBefore, toThreadMessage, typingFor } from './runtime'
+import { inputBefore, streamChunks, toThreadMessage, typingFor } from './runtime'
 import { SAMPLE_ASKS, TERM_CALLS, answerOf, demoScript, labelsOf, pendingAsk } from './script'
 import type { Beat, ChatMsg } from './types'
 
@@ -50,9 +50,9 @@ describe('reading a conversation', () => {
 
 describe('the demo script', () => {
   const answer = (tool: 'ask' | 'calls' | 'summary', id: string, value: unknown) => ({ kind: 'answer' as const, tool, id, value })
-  it('a course name starts the work group, nothing else', () => {
+  it('a course name reads the syllabus (a plain tool call), then starts the work group', () => {
     const beats = demoScript.reply({ kind: 'text', text: 'Data Structures' }, [])
-    expect(tools(beats)).toEqual(['calls'])
+    expect(tools(beats)).toEqual(['read_syllabus', 'calls'])
   })
   it('the work group has a line that fails once and one that waits for the student', () => {
     expect(TERM_CALLS.some((c) => c.fails)).toBe(true)
@@ -86,5 +86,14 @@ describe('the demo script', () => {
   it('is pure: the same input gives the same beats', () => {
     const i = { kind: 'text' as const, text: 'Probability' }
     expect(demoScript.reply(i, [])).toEqual(demoScript.reply(i, []))
+  })
+})
+
+describe('streamChunks', () => {
+  it('streams a line two words at a time and loses nothing', () => {
+    const line = 'Two exams in the next three weeks.'
+    const c = streamChunks(line)
+    expect(c[0]).toBe('Two exams ')
+    expect(c.join('')).toBe(line)
   })
 })

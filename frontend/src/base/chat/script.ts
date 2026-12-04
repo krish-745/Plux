@@ -141,6 +141,7 @@ export const demoScript: Script = {
       return [
         ...(files ? [{ say: `Got ${files === 1 ? 'your file' : `${files} files`}. I read them here; nothing leaves this device.` }] : []),
         { say: 'Let me look at your term.' },
+        { tool: 'read_syllabus', args: { course: input.text.slice(0, 60), from: 'Your notes' }, result: { units: 6, exams: 2, next: 'Midterm, 18 Dec' }, ms: 900 },
         { tool: 'calls', args: { id: 'term', calls: TERM_CALLS } }
       ]
     }
