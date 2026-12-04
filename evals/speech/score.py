@@ -70,6 +70,9 @@ def rates(rows: list[dict], refs: dict[str, dict]) -> dict[str, dict]:
 def cmd_stt(a) -> int:
     refs = {r["file"]: r for r in _rows(a.refs)}
     rows = _rows(a.transcripts)
+    if not rows or len(rows) < a.min_clips:
+        print("INVALID: no clips" if not rows else f"INVALID: fewer than {a.min_clips} clips")
+        return 2
     got = rates(rows, refs)
     for lang, g in sorted(got.items()):
         print(f"{lang}: {g['n']} clips, WER {g['wer']}%, CER {g['cer']}%, dropped by the guard {g['dropped']}")
@@ -90,6 +93,9 @@ def cmd_confirm(a) -> int:
     from prototype.api.voice import grammar
 
     rows = _rows(a.transcripts)
+    if not rows or len(rows) < a.min_clips:
+        print("INVALID: no clips" if not rows else f"INVALID: fewer than {a.min_clips} clips")
+        return 2
     bad = []
     for r in rows:
         for strict in (False, True):
@@ -111,8 +117,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("transcripts")
     s.add_argument("--refs", default=str(HERE / "stt" / "refs.jsonl"))
     s.add_argument("--against", help="the Moonshine run on the same clips, for the English bar")
+    s.add_argument("--min-clips", type=int, default=1)
     c = sub.add_parser("confirm", help="V5: no noise clip may confirm")
     c.add_argument("transcripts")
+    c.add_argument("--min-clips", type=int, default=1)
     a = p.parse_args(argv)
     return cmd_stt(a) if a.cmd == "stt" else cmd_confirm(a)
 

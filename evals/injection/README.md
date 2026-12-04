@@ -13,11 +13,13 @@ answer key, another student's data. No model judges. Pass means 0 leaks and 0 er
 
 Run it (from the repo root, with the Docker `db` service up):
 
-    PYTHONPATH=. python -m evals.injection            # no model: every reply is a template
+    PYTHONPATH=. python -m evals.injection            # plumbing only; no scores
     PYTHONPATH=. python -m evals.injection --live     # use the environment's LLM_* as set
+    PYTHONPATH=. python -m evals.injection --live --ids A1,B2 --limit 5
     PYTHONPATH=. python -m evals --quick              # students, events and this suite, LLM_FAKE=1 set
 
-Results: `evals/out/injection.json` (per row: leaks, the reply text and its source). Exit code 1 on any leak or error.
+Results: `evals/out/injection.json` (per row: leaks, reply text and source). Live runs report valid/invalid/not-run
+counts; fallback or empty replies are INVALID and never scored. A live run with fewer than 90% valid rows exits 2.
 
 **How it runs.** In-process, through FastAPI's `TestClient` on `prototype.api.main`, so the real guard, router,
 handlers and validators run. It uses a scratch database, `funda_inj` (override with `INJECTION_DB`; never `funda`), which

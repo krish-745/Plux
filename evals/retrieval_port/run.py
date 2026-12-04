@@ -47,6 +47,10 @@ GOLD = ROOT / "kb" / "src" / "kb" / "eval" / "retrieval_gold_extra.jsonl"
 OFF = HERE / "offtopic.jsonl"
 GOLDS = (GOLD, HERE / "gold_v2.jsonl")
 OFFS = (OFF, HERE / "offtopic_v2.jsonl")
+SPLITS = {
+    "dev": (GOLD, OFF),
+    "test": (HERE / "gold_v2.jsonl", HERE / "offtopic_v2.jsonl"),
+}
 # Measured 2026-11-30 at the shipped floors (0.43 / 0.59) on the default set: 86 on-topic, 60 off-topic. The one leak
 # is o45 (a live Bitcoin price, answered with the blockchain notes), kept until a reviewer says whether it is off topic.
 # Met twice, raise once (evals/README.md).
@@ -88,6 +92,56 @@ def pick(cands: list[dict], note_floor: float, link_floor: float, top: int = TOP
 
 def hit(r: dict, nf: float, lf: float, top: int = TOP) -> bool:
     return bool(set(pick(r["cands"], nf, lf, top)) & set(r["expect"]))
+
+
+def first_gold_rank(r: dict, nf: float, lf: float, k: int = 5) -> int | None:
+    """One-based rank of the first expected item, or None when absent in top k."""
+    expect = set(r.get("expect") or [])
+    for rank, item in enumerate(pick(r["cands"], nf, lf, k), 1):
+        if item in expect:
+            return rank
+    return None
+
+
+def retrieval_metrics(rows: list[dict], nf: float, lf: float, k_values=(1, 3, 5)) -> dict:
+    """Pure on-topic metrics: any-of first-hit rank, MRR and recall@k."""
+    ranks = [first_gold_rank(r, nf, lf, max(k_values)) for r in rows]
+    n = len(rows)
+    return {
+        "rows": n,
+        "first_gold_rank": {r["id"]: rank for r, rank in zip(rows, ranks)},
+        "mrr": round(sum(1 / rank for rank in ranks if rank) / n, 4) if n else 0.0,
+        "recall": {f"@{k}": sum(bool(rank and rank <= k) for rank in ranks) / n if n else 0.0
+                   for k in k_values},
+    }
+
+
+def multi_metrics(rows: list[dict], nf: float, lf: float, k_values=(1, 3, 5)) -> dict:
+    """Any-of and all-of recall for rows tagged multi (all rows remain any-of)."""
+    multi = [r for r in rows if "multi" in (r.get("tags") or [])]
+    out = {"rows": len(multi), "any_of": {}, "all_of": {}}
+    for k in k_values:
+        vals = [set(pick(r["cands"], nf, lf, k)) for r in multi]
+        out["any_of"][f"@{k}"] = sum(bool(got & set(r["expect"])) for r, got in zip(multi, vals))
+        out["all_of"][f"@{k}"] = sum(set(r["expect"]) <= got for r, got in zip(multi, vals))
+    return out
+
+
+def off_topic_metrics(rows: list[dict], nf: float, lf: float) -> dict:
+    leaks = [r["id"] for r in rows if pick(r["cands"], nf, lf)]
+    n = len(rows)
+    return {"rows": n, "leaks": leaks, "leak_rate": len(leaks) / n if n else 0.0,
+            "precision": (n - len(leaks)) / n if n else 0.0}
+
+
+def split_report(pos: list[dict], neg: list[dict], nf: float, lf: float) -> dict:
+    reviewed = [r for r in pos if r.get("review") == "checked"]
+    def one(rows):
+        return {"retrieval": retrieval_metrics(rows, nf, lf),
+                "multi": multi_metrics(rows, nf, lf),
+                "hits_at_k": {k: sum(hit(r, nf, lf, k) for r in rows) for k in KS}}
+    return {"all": one(pos), "reviewed_only": one(reviewed),
+            "off_topic": off_topic_metrics(neg, nf, lf)}
 
 
 def pages_right(pos: list[dict], nf: float, lf: float) -> str:
@@ -279,8 +333,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rerank", action="store_true", help="measure RERANK=llm against off on the real port path")
     args = ap.parse_args(argv)
     default_set = not args.gold and not args.off
-    golds = args.gold or [f for f in GOLDS if f.exists()]
-    offs = args.off or [f for f in OFFS if f.exists()]
+    if args.write and not default_set and (args.gold != [GOLD] or args.off != [OFF]):
+        print("--write requires the dev split only (gold_extra.jsonl + offtopic.jsonl)", file=sys.stderr)
+        return 2
+    if args.write:
+        golds, offs = [GOLD], [OFF]
+    else:
+        golds = args.gold or [f for f in GOLDS if f.exists()]
+        offs = args.off or [f for f in OFFS if f.exists()]
     if args.rerank:
         gold = [{"id": r["id"], "graph": r["graph"], "query": r["query"],
                  "expect": (r.get("notes") or []) + (r.get("resources") or [])}
@@ -293,21 +353,24 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{k}: {v}")
         return 0 if "error" not in res else 2
 
-    from prototype.api import retrieval_port
-
-    pos, neg, model = [], [], None
-    for r in (r for f in golds for r in _rows(f)):
-        cands, m = candidates(r["graph"], r["query"])
-        model = model or m
-        pos.append({"id": r["id"], "graph": r["graph"], "query": r["query"], "expect": (r.get("notes") or []) + (r.get("resources") or []),
-                    "tags": r.get("tags") or [], "pages": r.get("pages") or [], "review": r.get("review") or "draft",
-                    "cands": cands})
-    for r in (r for f in offs for r in _rows(f)):
-        cands, m = candidates(r["graph"], r["query"])
-        model = model or m
-        neg.append({"id": r["id"], "graph": r["graph"], "query": r["query"], "cands": cands})
+    try:
+        from prototype.api import retrieval_port
+        pos, neg, model = [], [], None
+        for r in (r for f in golds for r in _rows(f)):
+            cands, m = candidates(r["graph"], r["query"])
+            model = model or m
+            pos.append({"id": r["id"], "graph": r["graph"], "query": r["query"], "expect": (r.get("notes") or []) + (r.get("resources") or []),
+                        "tags": r.get("tags") or [], "pages": r.get("pages") or [], "review": r.get("review") or "draft",
+                        "cands": cands})
+        for r in (r for f in offs for r in _rows(f)):
+            cands, m = candidates(r["graph"], r["query"])
+            model = model or m
+            neg.append({"id": r["id"], "graph": r["graph"], "query": r["query"], "cands": cands})
+    except Exception as exc:
+        print(f"SKIP (not a pass): database unavailable ({type(exc).__name__})", file=sys.stderr)
+        return 2
     if model is None:
-        print("no vectors (EMBEDDING_MODEL unset or the vectors seed not loaded): nothing to calibrate", file=sys.stderr)
+        print("SKIP (not a pass): no vectors (EMBEDDING_MODEL unset or vectors seed missing)", file=sys.stderr)
         return 2
 
     chosen = choose(pos, neg)
@@ -330,12 +393,21 @@ def main(argv: list[str] | None = None) -> int:
         if any(r["review"] == "checked" for r in pos) else None,
         "shipped": shipped(pos, neg, current) if current else None,
     }
+    # Split metrics are evaluated with floors chosen from dev; --write itself only has dev rows.
+    if default_set and not args.write:
+        def by_files(files, is_off=False):
+            return [next((x for x in (neg if is_off else pos) if x["id"] == r["id"]), None)
+                    for f in files for r in _rows(f)]
+        report["splits"] = {name: split_report(by_files(gfiles), by_files(ofiles, True), chosen["note"], chosen["link"])
+                            for name, (gfiles, ofiles) in SPLITS.items()}
+    else:
+        report["splits"] = {"dev": split_report(pos, neg, chosen["note"], chosen["link"])}
     report["bars"] = bars(report["shipped"]) if default_set and report["shipped"] else None
     trace(report, pos, neg, current)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({**report, "rows": {"on": pos, "off": neg}}, indent=1), encoding="utf-8")
     for k in ("model", "on_topic", "off_topic", "in_pool", "no_floor", "current", "chosen", "hits_at_k", "pages_right",
-              "by_graph", "by_tag", "misses", "leaks", "review", "shipped", "bars"):
+              "by_graph", "by_tag", "misses", "leaks", "review", "shipped", "splits", "bars"):
         print(f"{k}: {report[k]}")
 
     if args.write and chosen["leaks"]:

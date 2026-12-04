@@ -49,6 +49,8 @@ Every row's expected status depends on its skill's `b_ref`, the median of `kg_qu
 
 Looking up `b_ref` uncovered one more hidden issue in the draft: `S23` uses `bcnf` (`b_ref = 1.67`), so its six passes on difficulties 6 to 8 never reach `proven` before day 30 (cautious mastery stays around 0.44). It currently lands on `practising` without testing a failed due review. Left untouched pending your call.
 
+The scenario runner forwards aggregate-row `difficulty` into `AggregateEvent`; this matters for `S17`, whose paper total is calibrated at its supplied difficulty rather than the skill reference.
+
 ## Doubts and rule conflicts
 
 ### One failed due review versus two (`S23`)

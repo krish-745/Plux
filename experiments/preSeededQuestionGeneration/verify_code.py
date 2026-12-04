@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -736,12 +737,38 @@ def check_reference(ref: Any, gate_mode: str | None = None) -> list[str]:
     return out
 
 
+def reference_citation_status(ref: Any, item: Any = None) -> tuple[str, list[str]]:
+    """Return non-blocking citation metadata for a reference.
+
+    Citation verification is deliberately opt-in: generated records remain
+    ``unverified`` until a quote and the date it was checked are recorded.
+    Exam question references that point only at a domain homepage are weak
+    provenance even when their required licence fields are present.
+    """
+    if not isinstance(ref, dict):
+        return "unverified", []
+    metadata = item if isinstance(item, dict) else {}
+    verified_quote = ref.get("verified_quote", metadata.get("verified_quote"))
+    verified_on = ref.get("verified_on", metadata.get("verified_on"))
+    status = "verified" if verified_quote is True and str(verified_on or "").strip() else "unverified"
+    flags: list[str] = []
+    try:
+        path = urlparse(str(ref.get("url") or "")).path
+    except ValueError:
+        path = ""
+    if (ref.get("qno") is not None or metadata.get("qno") is not None) and path in ("", "/"):
+        flags.append("weak")
+    return status, flags
+
+
 @dataclass
 class VerifyResult:
     ok: bool
     reasons: list[str] = field(default_factory=list)
     code_verified: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    citation_status: str = "unverified"
+    reference_flags: list[str] = field(default_factory=list)
 
 
 def verify_track_b_item(
@@ -759,10 +786,13 @@ def verify_track_b_item(
     reasons: list[str] = []
     verified: list[str] = []
     notes: list[str] = []
+    citation_status, reference_flags = reference_citation_status(ref, item)
+    if reference_flags:
+        notes.extend(f"reference_{flag}" for flag in reference_flags)
 
     reasons += check_shape_base(item)
     if reasons:
-        return VerifyResult(False, reasons)
+        return VerifyResult(False, reasons, citation_status=citation_status, reference_flags=reference_flags)
 
     reasons += check_level_band(item)
     reasons += check_key_adapted(item)
@@ -834,7 +864,14 @@ def verify_track_b_item(
             notes.append(f"similarity {sim:.2f}")
 
     reasons = list(dict.fromkeys(reasons))
-    return VerifyResult(ok=not reasons, reasons=reasons, code_verified=verified, notes=notes)
+    return VerifyResult(
+        ok=not reasons,
+        reasons=reasons,
+        code_verified=verified,
+        notes=notes,
+        citation_status=citation_status,
+        reference_flags=reference_flags,
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -854,14 +891,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         items = parsed["items"] if isinstance(parsed, dict) and "items" in parsed else parsed
 
     passed, rejected, pool = [], [], []
+    citation_counts = {"unverified": 0, "weak": 0}
     for it in items:
         res = verify_track_b_item(it, gate_mode=args.gate, pool_texts=pool)
+        if res.citation_status == "unverified":
+            citation_counts["unverified"] += 1
+        if "weak" in res.reference_flags:
+            citation_counts["weak"] += 1
         if res.ok:
             it_out = shuffle_options(it, seed=7) if it.get("options") else it
-            passed.append({"item": it_out, "verdicts": {"code_verified": res.code_verified}, "notes": res.notes})
+            passed.append({"item": it_out, "verdicts": {"code_verified": res.code_verified}, "notes": res.notes, "citation_status": res.citation_status, "reference_flags": res.reference_flags})
             pool.append(" ".join([it["stem"], *(o["text"] for o in it.get("options") or [])]))
         else:
-            rejected.append({"item": it, "reasons": res.reasons, "notes": res.notes})
+            rejected.append({"item": it, "reasons": res.reasons, "notes": res.notes, "citation_status": res.citation_status, "reference_flags": res.reference_flags})
 
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
@@ -870,7 +912,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         Path(args.rejects).parent.mkdir(parents=True, exist_ok=True)
         Path(args.rejects).write_text("\n".join(json.dumps(r) for r in rejected) + ("\n" if rejected else ""), encoding="utf-8")
 
-    print(json.dumps({"total": len(items), "passed": len(passed), "rejected": len(rejected)}, indent=2))
+    print(json.dumps({"total": len(items), "passed": len(passed), "rejected": len(rejected), "citation": citation_counts}, indent=2))
     return 0
 
 

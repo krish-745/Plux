@@ -11,10 +11,15 @@ prototype 2's own item rules; the skill's reference difficulty and the starting 
 from __future__ import annotations
 
 import argparse
+import datetime as _datetime
 import json
 import os
 import sys
 from dataclasses import replace
+# Python 3.9 has no datetime.UTC, while the prototype modules use it on import.
+if not hasattr(_datetime, "UTC"):
+    _datetime.UTC = _datetime.timezone.utc
+
 from datetime import timedelta
 from pathlib import Path
 
@@ -41,7 +46,8 @@ def run_row(b, row: dict, card09: bool = True) -> str:
         at = at_day(a.get("day", 0)) + timedelta(minutes=k)
         if a.get("aggregate"):
             ev = AggregateEvent(f"e{k}", "gold", at, float(a.get("score", 0.0)), {skill: 1.0},
-                                paper_weight=float(a.get("paper_weight", 1.0)))
+                                paper_weight=float(a.get("paper_weight", 1.0)),
+                                difficulty=a.get("difficulty"))
             obs = evidence.from_aggregate(ev, {skill: s.b_ref}, cfg.c_open, cfg)
             single = False
         else:
@@ -70,23 +76,31 @@ def main() -> int:
     from prototype.api import mastery_p2
 
     b = mastery_p2.Bridge(os.environ["DATABASE_URL"])
-    agree, out, bad = 0, [], []
+    sure_total = sure_pass = all_pass = 0
+    out, bad, unsure_ids = [], [], []
     for row in _rows():
         try:
             got = run_row(b, row, card09=not args.raw)
         except TypeError as e:  # a row shape this runner doesn't know yet
             got = f"error: {e}"
         ok = got == row["expected_status"]
-        agree += ok
-        unsure = bool(row.get("unsure"))
+        unsure = bool(row.get("unsure")) or str(row.get("status", "")).lower() in {"unsure", "uncertain"}
+        if not unsure:
+            sure_total += 1
+            sure_pass += ok
+            all_pass += ok
+        else:
+            unsure_ids.append(row["id"])
         out.append(f"| {row['id']} | {row['expected_status']} | {got} | {'yes' if ok else 'NO'} | "
                    f"{'unsure' if unsure else ''} | {row['story'][:70]} |")
         if not ok and not unsure and row.get("status") == "accepted":
             bad.append(row["id"])
-    print(f"prototype 2 agrees on {agree} of {len(out)} rows\n")
+    print(f"sure-row pass rate: {sure_pass}/{sure_total} ({100 * sure_pass / max(1, sure_total):.1f}%)")
+    print(f"all-row pass rate: {all_pass}/{len(out)} ({100 * all_pass / max(1, len(out)):.1f}%)")
+    print(f"UNSURE {len(unsure_ids)}: {', '.join(unsure_ids) if unsure_ids else '-'}\n")
     print("| row | expected | prototype 2 | agrees | | story |\n| --- | --- | --- | --- | --- | --- |")
     print("\n".join(out))
-    return 1 if (args.strict and bad) else 0
+    return 1 if (args.strict and (bad or unsure_ids)) else 0
 
 
 if __name__ == "__main__":

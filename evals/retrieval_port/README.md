@@ -16,6 +16,8 @@ An on-topic row names the notes or links that answer it. It's a hit when one of 
 
 ## How it's used
 
+The runner keeps a frozen dev/test split (`splits.md`). It reports MRR and recall@1/3/5 from the first gold hit, plus any-of and all-of recall for `multi` rows, separately for all rows and `review: checked` rows. Off-topic leaks and off-topic precision are reported separately. `--write` can only re-choose floors from dev.
+
 You run everything by hand or through the eval runner. Nothing runs inside the app.
 
 1. **Check the rows** (needs the compose db): `python -m evals.retrieval_port.check_gold <gold files> --off <off-topic files>`. It checks that every id exists in a graph the row's student can see, that pages belong to the note, and that no row holds a real course code, an email or a private name. `prototype/api/tests/test_retrieval_gold_files.py` runs the checks that need no database in the normal test suite.
@@ -28,9 +30,9 @@ You run everything by hand or through the eval runner. Nothing runs inside the a
    - for `multi` rows, whether every note made it in.
 
    Then it checks the bars below at the floors the app ships with. It exits 1 if a bar is missed. The full report is in `evals/out/retrieval_port.json`.
-3. **Re-measure the floors:** `python -m evals.retrieval_port --write` writes the chosen floors to `prototype/api/retrieval_floors.json`. It refuses to write when the chosen floors leak on any off-topic row.
+3. **Re-measure the floors:** `python -m evals.retrieval_port --write` writes floors chosen from dev only to `prototype/api/retrieval_floors.json`; it refuses other splits and refuses when the chosen floors leak.
 4. **Compare the LLM re-rank:** `python -m evals.retrieval_port --rerank`. It makes about 150 model calls, so check the key's spend first.
-5. **Run it as a suite:** `retrieval_port` in `evals/suites.py`, through `python -m evals --suite retrieval_port`. It reports SKIP when there's no database or no vectors.
+5. **Run it as a suite:** `retrieval_port` in `evals/suites.py`, through `python -m evals --suite retrieval_port`. Missing DB or vectors prints `SKIP (not a pass)` and exits 2.
 
 ### Langfuse
 
