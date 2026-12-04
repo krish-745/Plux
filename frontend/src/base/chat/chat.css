@@ -174,7 +174,7 @@
 /* The running line's words shimmer: a lighter band moves through the text, never past its edges. */
 .cht-shine {
   background: linear-gradient(90deg, var(--faint) 0%, var(--faint) 35%, var(--text) 50%, var(--faint) 65%, var(--faint) 100%) 0 0 / 250% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: cht-shine 1.6s linear infinite;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: cht-shine 1.6s linear infinite; /* slop-lint: ok, a running line’s shimmer (the tool-call reference), not emphasis */
 }
 
 /* ---------- Suggestions ---------- */
