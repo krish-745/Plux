@@ -30,3 +30,5 @@ on each turn. Judges and we need to see it. The Board demo's "Under the hood" pa
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+
+**Note 2026-12-04 (admin-ui):** Turns tab and `GET /api/admin/students/{sid}/turns` built on `wbs/6.51-t257-admin-turns` (d237cc79); `p1_tool_calls.result` column added. Verified against a fixture turn in the real DB: totals (calls, ms, tokens, cost) equal `llm.llm_calls` sums, tool call and full prompt load. Not verified: live agent turns (no key; LLM_FAKE logs fake calls but with no turn_id on this path), browser view (Chrome extension offline); typecheck clean.
