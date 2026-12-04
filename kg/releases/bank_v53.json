@@ -1,9 +1,9 @@
 {
  "version": "bank v53",
- "bank_sha": "c766861d0eb99de75433b63356578cff1ce1316feb280ddd65b199c9b8dbe57f",
+ "bank_sha": "0d7034386b6696eb5005f664fd9b75f8b1df93dabb81b7c6026882bb6548b3be",
  "tiers": {
-  "machine-checked": 12045,
-  "proposed": 4396
+  "machine-checked": 12280,
+  "proposed": 4368
  },
  "counts": {
   "common": [
@@ -95,37 +95,37 @@
     "source": "pyq",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 120
+    "items": 124
    },
    {
     "source": "pyq",
     "format": "mcq",
     "tier": "proposed",
-    "items": 265
+    "items": 261
    },
    {
     "source": "pyq",
     "format": "msq",
     "tier": "machine-checked",
-    "items": 1
+    "items": 2
    },
    {
     "source": "pyq",
     "format": "msq",
     "tier": "proposed",
-    "items": 10
+    "items": 9
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 6
+    "items": 13
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 262
+    "items": 212
    },
    {
     "source": "pyq",
@@ -137,7 +137,7 @@
     "source": "pyq",
     "format": "short",
     "tier": "proposed",
-    "items": 475
+    "items": 518
    },
    {
     "source": "tutorial",
@@ -211,7 +211,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 1947
+    "items": 1953
    },
    {
     "source": "generated",
@@ -223,7 +223,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 6158
+    "items": 6167
    },
    {
     "source": "pyq",
@@ -241,31 +241,37 @@
     "source": "pyq",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 54
+    "items": 57
    },
    {
     "source": "pyq",
     "format": "mcq",
     "tier": "proposed",
-    "items": 74
+    "items": 71
+   },
+   {
+    "source": "pyq",
+    "format": "msq",
+    "tier": "machine-checked",
+    "items": 2
    },
    {
     "source": "pyq",
     "format": "msq",
     "tier": "proposed",
-    "items": 3
+    "items": 1
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 16
+    "items": 26
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 79
+    "items": 27
    },
    {
     "source": "pyq",
@@ -277,7 +283,7 @@
     "source": "pyq",
     "format": "short",
     "tier": "proposed",
-    "items": 424
+    "items": 466
    }
   ],
   "design": [
@@ -285,7 +291,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 358
+    "items": 370
    },
    {
     "source": "generated",
@@ -297,7 +303,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 155
+    "items": 239
    }
   ],
   "econ": [
@@ -427,7 +433,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 221
+    "items": 239
    },
    {
     "source": "generated",
@@ -439,7 +445,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 223
+    "items": 301
    }
   ],
   "me": [
@@ -519,13 +525,7 @@
     "source": "pyq",
     "format": "msq",
     "tier": "machine-checked",
-    "items": 1
-   },
-   {
-    "source": "pyq",
-    "format": "msq",
-    "tier": "proposed",
-    "items": 1
+    "items": 2
    },
    {
     "source": "pyq",
@@ -585,16 +585,16 @@
  },
  "gates": {
   "G1": {
-   "fail": 2029,
-   "pass": 14412
+   "fail": 1930,
+   "pass": 14718
   },
   "G3": {
-   "fail (both solvers against the key)": 13,
-   "pass": 2248
+   "fail (both solvers against the key)": 12,
+   "pass": 2276
   },
   "G4": {
    "no matching code receipt": 467,
-   "pass": 9808
+   "pass": 10015
   },
   "G2": "not built",
   "G5": "not built",
@@ -605,8 +605,8 @@
  },
  "g3_receipts": {
   "legacy_receipts_matching_historical_bank": 2040,
-  "prompt_bound_receipts": 208,
-  "rejected_or_unmatched_receipts": 11,
+  "prompt_bound_receipts": 236,
+  "rejected_or_unmatched_receipts": 10,
   "quarantined_item_ids": [
    "q_csx02_ese2024_cf66a9_13",
    "q_csx03_quiz2011_434010_a2",
@@ -616,6 +616,7 @@
    "q_csx17_other_1dda4d_1",
    "q_csx17_other_1dda4d_14",
    "q_csx17_other_1dda4d_3",
+   "q_csx26_mse2024_ed2f59_3_b",
    "q_csx59_mse2024_d296ed_2_b",
    "q_hsx42_assignment2023_5e2382_1_2",
    "q_hsx42_assignment2023_be7ab2_2_2",
@@ -626,7 +627,6 @@
    "q_mex17_other_319fae_12_29",
    "q_mex17_other_319fae_12_30",
    "q_mex17_other_319fae_12_32",
-   "q_mex25_mse2023_d42e20_2",
    "q_phx01_tutorial_aba711_4"
   ],
   "prompt_bound_item_ids": [
@@ -761,27 +761,40 @@
    "q_csx02_mse_e20239_10",
    "q_csx02_mse_e20239_11",
    "q_csx02_mse_e20239_13",
+   "q_csx02_mse_e20239_16",
    "q_csx02_mse_e20239_17",
    "q_csx02_mse_e20239_18",
    "q_csx02_mse_e20239_19",
    "q_csx02_mse_e20239_20",
    "q_csx02_mse_e20239_6",
    "q_csx02_mse_e20239_9",
+   "q_csx03_mse2025_512892_19",
+   "q_csx03_mse2025_512892_20",
+   "q_csx03_quiz2011_434010_a19",
    "q_csx03_quiz2011_434010_a21",
    "q_csx03_quiz2011_434010_a22",
    "q_csx03_quiz2011_434010_a25",
    "q_csx03_quiz2011_434010_a26",
+   "q_csx03_quiz2011_434010_a39",
    "q_csx03_quiz2011_434010_a6",
+   "q_csx03_quiz2026_3fbfab_i_6",
+   "q_csx03_quiz2026_3fbfab_ii_2",
    "q_csx06_ese_d3b95f_18",
    "q_csx06_ese_e6af58_10",
    "q_csx06_ese_e6af58_11",
    "q_csx06_ese_e6af58_3",
    "q_csx06_ese_e6af58_9",
    "q_csx09_mse2013_d80f30_2_a",
+   "q_csx09_mse2015_90551b_2",
    "q_csx10_mse_08ea04_a1",
+   "q_csx11_mse_950b79_a11",
    "q_csx11_mse_950b79_a12",
+   "q_csx11_mse_950b79_a2",
+   "q_csx11_mse_950b79_a4",
+   "q_csx11_mse_950b79_a5",
    "q_csx11_mse_950b79_a6",
    "q_csx11_mse_950b79_a7",
+   "q_csx12_ese_5ad988_4_d",
    "q_csx16_mse_2758d1_1_iv",
    "q_csx16_mse_2758d1_1_viii",
    "q_csx17_mse2024_8bff22_1",
@@ -789,6 +802,7 @@
    "q_csx17_mse2024_8bff22_12",
    "q_csx17_mse2024_8bff22_13",
    "q_csx17_mse2024_8bff22_14",
+   "q_csx17_mse2024_8bff22_15",
    "q_csx17_mse2024_8bff22_16",
    "q_csx17_mse2024_8bff22_17",
    "q_csx17_mse2024_8bff22_19",
@@ -816,6 +830,17 @@
    "q_csx17_other_1dda4d_6",
    "q_csx17_other_1dda4d_7",
    "q_csx17_other_1dda4d_9",
+   "q_csx19_ese_fc7618_5",
+   "q_csx19_ese_fc7618_8",
+   "q_csx19_ese_fe54b6_9_a",
+   "q_csx19_ese_fe54b6_9_b",
+   "q_csx20_ese2013_19d33e_1_a_i",
+   "q_csx20_other_3eb3fa_6",
+   "q_csx20_other_3eb3fa_8",
+   "q_csx26_mse2024_ed2f59_3_a",
+   "q_csx31_mse2010_d20da1_6_b",
+   "q_eex02_ese2025_784b41_1_ii",
+   "q_eex02_ese2025_784b41_1_iv",
    "q_eex02_mse_66247f_13",
    "q_eex02_mse_66247f_5",
    "q_hsx01_mse_8d7652_ii_1",
@@ -832,9 +857,12 @@
    "q_hsx35_quiz_c92b4f_7",
    "q_hsx35_quiz_c92b4f_8",
    "q_hsx41_quiz_322434_11",
+   "q_max01_mse2025_7c9981_7",
    "q_max01_quiz2025_cfe22b_2_2",
    "q_max01_quiz2025_cfe22b_3_2",
    "q_max01_quiz2025_cfe22b_4_2",
+   "q_mex25_mse2023_d42e20_2",
+   "q_phx01_ese2024_31de94_5_a",
    "q_phx01_quiz2025_42b02e_2",
    "q_phx01_quiz2025_42b02e_3",
    "q_phx01_quiz2025_42b02e_6"
@@ -3329,6 +3357,87 @@
    "seeds_1000": "not recorded for v52 quick-check pack",
    "seeds_20": "not recorded for v52 quick-check pack"
   },
+  "quick_fd_c01": {
+   "code_key_receipts": 21,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c02": {
+   "code_key_receipts": 27,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 27,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c03": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c04": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c05": {
+   "code_key_receipts": 21,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c06": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c07": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c08": {
+   "code_key_receipts": 27,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 27,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c09": {
+   "code_key_receipts": 15,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
   "quick_graph_terminology": {
    "code_key_receipts": 6,
    "commit": "b12345de",
@@ -4350,6 +4459,9 @@
   "q_csx07_ese_b882ba_1_b",
   "q_csx07_mse2025_457873_7",
   "q_csx07_mse_67c1a7_2",
+  "q_csx07_mse_67c1a7_4",
+  "q_csx07_mse_67c1a7_5",
+  "q_csx07_mse_67c1a7_8",
   "q_csx07_mse_67c1a7_9",
   "q_csx07_mse_7b0d72_6",
   "q_csx10_mse_08ea04_b3",
@@ -4358,8 +4470,15 @@
   "q_csx19_ese_fc7618_12",
   "q_csx19_mse_6e1e59_1_c",
   "q_csx23_ese_a062ac_2",
+  "q_csx26_ese2024_e90d17_4_ii",
+  "q_csx26_ese2024_e90d17_4_iii",
+  "q_csx26_ese2024_e90d17_4_iv",
+  "q_csx26_ese2024_e90d17_4_v",
   "q_csx31_mse2014_2104a3_1_b",
   "q_csx38_mse2014_9bc627_2_a",
+  "q_eex02_mse2025_c467f3_5_i",
+  "q_eex02_mse2025_c467f3_5_ii",
+  "q_eex02_mse2025_c467f3_5_iii",
   "q_eex02_mse_66247f_17_a"
  ],
  "quality_sample": {
@@ -12094,6 +12213,213 @@
   "g_quick_band_c30_dataflow_framework_01": 5,
   "g_quick_band_c30_dataflow_framework_02": 5,
   "g_quick_band_c30_dataflow_framework_03": 5,
+  "g_quick_fd_c01_fnd_a_first_version_iterating_hard_01": 8,
+  "g_quick_fd_c01_fnd_a_first_version_iterating_hard_02": 8,
+  "g_quick_fd_c01_fnd_a_first_version_iterating_hard_03": 8,
+  "g_quick_fd_c01_fnd_a_first_version_iterating_medium_01": 5,
+  "g_quick_fd_c01_fnd_a_first_version_iterating_medium_02": 5,
+  "g_quick_fd_c01_fnd_a_first_version_iterating_medium_03": 5,
+  "g_quick_fd_c01_fnd_early_adopters_medium_01": 5,
+  "g_quick_fd_c01_fnd_early_adopters_medium_02": 5,
+  "g_quick_fd_c01_fnd_early_adopters_medium_03": 5,
+  "g_quick_fd_c01_fnd_getting_users_communities_medium_01": 5,
+  "g_quick_fd_c01_fnd_getting_users_communities_medium_02": 5,
+  "g_quick_fd_c01_fnd_getting_users_communities_medium_03": 5,
+  "g_quick_fd_c01_fnd_market_segmentation_medium_01": 5,
+  "g_quick_fd_c01_fnd_market_segmentation_medium_02": 5,
+  "g_quick_fd_c01_fnd_market_segmentation_medium_03": 5,
+  "g_quick_fd_c01_fnd_prioritising_roadmaps_medium_01": 5,
+  "g_quick_fd_c01_fnd_prioritising_roadmaps_medium_02": 5,
+  "g_quick_fd_c01_fnd_prioritising_roadmaps_medium_03": 5,
+  "g_quick_fd_c01_fnd_saying_no_medium_01": 5,
+  "g_quick_fd_c01_fnd_saying_no_medium_02": 5,
+  "g_quick_fd_c01_fnd_saying_no_medium_03": 5,
+  "g_quick_fd_c02_fnd_doing_things_that_don_t_scale_8_01": 5,
+  "g_quick_fd_c02_fnd_doing_things_that_don_t_scale_8_02": 5,
+  "g_quick_fd_c02_fnd_doing_things_that_don_t_scale_8_03": 5,
+  "g_quick_fd_c02_fnd_mvp_types_landing_page_concierge_wizard_of_oz_12_04": 8,
+  "g_quick_fd_c02_fnd_mvp_types_landing_page_concierge_wizard_of_oz_12_05": 8,
+  "g_quick_fd_c02_fnd_mvp_types_landing_page_concierge_wizard_of_oz_12_06": 8,
+  "g_quick_fd_c02_fnd_mvp_types_landing_page_concierge_wizard_of_oz_8_01": 5,
+  "g_quick_fd_c02_fnd_mvp_types_landing_page_concierge_wizard_of_oz_8_02": 5,
+  "g_quick_fd_c02_fnd_mvp_types_landing_page_concierge_wizard_of_oz_8_03": 5,
+  "g_quick_fd_c02_fnd_pain_vs_nice_to_have_12_04": 8,
+  "g_quick_fd_c02_fnd_pain_vs_nice_to_have_12_05": 8,
+  "g_quick_fd_c02_fnd_pain_vs_nice_to_have_12_06": 8,
+  "g_quick_fd_c02_fnd_pain_vs_nice_to_have_8_01": 5,
+  "g_quick_fd_c02_fnd_pain_vs_nice_to_have_8_02": 5,
+  "g_quick_fd_c02_fnd_pain_vs_nice_to_have_8_03": 5,
+  "g_quick_fd_c02_fnd_problem_solution_fit_12_04": 8,
+  "g_quick_fd_c02_fnd_problem_solution_fit_12_05": 8,
+  "g_quick_fd_c02_fnd_problem_solution_fit_12_06": 8,
+  "g_quick_fd_c02_fnd_problem_solution_fit_8_01": 5,
+  "g_quick_fd_c02_fnd_problem_solution_fit_8_02": 5,
+  "g_quick_fd_c02_fnd_problem_solution_fit_8_03": 5,
+  "g_quick_fd_c02_fnd_scoping_an_mvp_12_04": 8,
+  "g_quick_fd_c02_fnd_scoping_an_mvp_12_05": 8,
+  "g_quick_fd_c02_fnd_scoping_an_mvp_12_06": 8,
+  "g_quick_fd_c02_fnd_scoping_an_mvp_8_01": 5,
+  "g_quick_fd_c02_fnd_scoping_an_mvp_8_02": 5,
+  "g_quick_fd_c02_fnd_scoping_an_mvp_8_03": 5,
+  "g_quick_fd_c03_fnd_collecting_feedback_hard_01": 8,
+  "g_quick_fd_c03_fnd_collecting_feedback_hard_02": 8,
+  "g_quick_fd_c03_fnd_collecting_feedback_hard_03": 8,
+  "g_quick_fd_c03_fnd_collecting_feedback_medium_01": 5,
+  "g_quick_fd_c03_fnd_collecting_feedback_medium_02": 5,
+  "g_quick_fd_c03_fnd_collecting_feedback_medium_03": 5,
+  "g_quick_fd_c03_fnd_follow_ups_hard_03": 8,
+  "g_quick_fd_c03_fnd_follow_ups_hard_04": 8,
+  "g_quick_fd_c03_fnd_follow_ups_hard_05": 8,
+  "g_quick_fd_c03_fnd_follow_ups_medium_01": 5,
+  "g_quick_fd_c03_fnd_follow_ups_medium_02": 5,
+  "g_quick_fd_c03_fnd_follow_ups_medium_06": 5,
+  "g_quick_fd_c03_fnd_open_ended_questions_hard_03": 8,
+  "g_quick_fd_c03_fnd_open_ended_questions_hard_04": 8,
+  "g_quick_fd_c03_fnd_open_ended_questions_hard_05": 8,
+  "g_quick_fd_c03_fnd_open_ended_questions_medium_01": 5,
+  "g_quick_fd_c03_fnd_open_ended_questions_medium_02": 5,
+  "g_quick_fd_c03_fnd_open_ended_questions_medium_06": 5,
+  "g_quick_fd_c03_fnd_the_mom_test_hard_03": 8,
+  "g_quick_fd_c03_fnd_the_mom_test_hard_04": 8,
+  "g_quick_fd_c03_fnd_the_mom_test_hard_05": 8,
+  "g_quick_fd_c03_fnd_the_mom_test_medium_01": 5,
+  "g_quick_fd_c03_fnd_the_mom_test_medium_02": 5,
+  "g_quick_fd_c03_fnd_the_mom_test_medium_06": 5,
+  "g_quick_fd_c04_fnd_clickable_mockups_figma_01": 5,
+  "g_quick_fd_c04_fnd_clickable_mockups_figma_02": 5,
+  "g_quick_fd_c04_fnd_clickable_mockups_figma_03": 5,
+  "g_quick_fd_c04_fnd_clickable_mockups_figma_04": 8,
+  "g_quick_fd_c04_fnd_clickable_mockups_figma_05": 8,
+  "g_quick_fd_c04_fnd_clickable_mockups_figma_06": 8,
+  "g_quick_fd_c04_fnd_paper_prototypes_01": 5,
+  "g_quick_fd_c04_fnd_paper_prototypes_02": 5,
+  "g_quick_fd_c04_fnd_paper_prototypes_03": 5,
+  "g_quick_fd_c04_fnd_paper_prototypes_04": 8,
+  "g_quick_fd_c04_fnd_paper_prototypes_05": 8,
+  "g_quick_fd_c04_fnd_paper_prototypes_06": 8,
+  "g_quick_fd_c04_fnd_recruiting_interviewees_01": 5,
+  "g_quick_fd_c04_fnd_recruiting_interviewees_02": 5,
+  "g_quick_fd_c04_fnd_recruiting_interviewees_03": 5,
+  "g_quick_fd_c04_fnd_recruiting_interviewees_04": 8,
+  "g_quick_fd_c04_fnd_recruiting_interviewees_05": 8,
+  "g_quick_fd_c04_fnd_recruiting_interviewees_06": 8,
+  "g_quick_fd_c04_fnd_shipping_fast_01": 5,
+  "g_quick_fd_c04_fnd_shipping_fast_02": 5,
+  "g_quick_fd_c04_fnd_shipping_fast_03": 5,
+  "g_quick_fd_c04_fnd_shipping_fast_04": 8,
+  "g_quick_fd_c04_fnd_shipping_fast_05": 8,
+  "g_quick_fd_c04_fnd_shipping_fast_06": 8,
+  "g_quick_fd_c05_des_building_palettes_hard_01": 8,
+  "g_quick_fd_c05_des_building_palettes_hard_02": 8,
+  "g_quick_fd_c05_des_building_palettes_hard_03": 8,
+  "g_quick_fd_c05_des_building_palettes_medium_01": 5,
+  "g_quick_fd_c05_des_building_palettes_medium_02": 5,
+  "g_quick_fd_c05_des_building_palettes_medium_03": 5,
+  "g_quick_fd_c05_des_colour_theory_hard_01": 8,
+  "g_quick_fd_c05_des_colour_theory_hard_02": 8,
+  "g_quick_fd_c05_des_colour_theory_hard_03": 8,
+  "g_quick_fd_c05_des_size_and_weight_hard_01": 8,
+  "g_quick_fd_c05_des_size_and_weight_hard_02": 8,
+  "g_quick_fd_c05_des_size_and_weight_hard_03": 8,
+  "g_quick_fd_c05_des_size_and_weight_medium_01": 5,
+  "g_quick_fd_c05_des_size_and_weight_medium_02": 5,
+  "g_quick_fd_c05_des_size_and_weight_medium_03": 5,
+  "g_quick_fd_c05_des_target_size_medium_01": 5,
+  "g_quick_fd_c05_des_target_size_medium_02": 5,
+  "g_quick_fd_c05_des_target_size_medium_03": 5,
+  "g_quick_fd_c05_des_working_in_a_design_tool_styles_medium_01": 5,
+  "g_quick_fd_c05_des_working_in_a_design_tool_styles_medium_02": 5,
+  "g_quick_fd_c05_des_working_in_a_design_tool_styles_medium_03": 5,
+  "g_quick_fd_c06_des_conversation_design_hard_01": 8,
+  "g_quick_fd_c06_des_conversation_design_hard_02": 8,
+  "g_quick_fd_c06_des_conversation_design_hard_03": 8,
+  "g_quick_fd_c06_des_conversation_design_medium_01": 5,
+  "g_quick_fd_c06_des_conversation_design_medium_02": 5,
+  "g_quick_fd_c06_des_conversation_design_medium_03": 5,
+  "g_quick_fd_c06_des_failure_and_hand_off_hard_01": 8,
+  "g_quick_fd_c06_des_failure_and_hand_off_hard_02": 8,
+  "g_quick_fd_c06_des_failure_and_hand_off_hard_03": 8,
+  "g_quick_fd_c06_des_failure_and_hand_off_medium_01": 5,
+  "g_quick_fd_c06_des_failure_and_hand_off_medium_02": 5,
+  "g_quick_fd_c06_des_failure_and_hand_off_medium_03": 5,
+  "g_quick_fd_c06_des_showing_uncertainty_hard_01": 8,
+  "g_quick_fd_c06_des_showing_uncertainty_hard_02": 8,
+  "g_quick_fd_c06_des_showing_uncertainty_hard_03": 8,
+  "g_quick_fd_c06_des_showing_uncertainty_medium_01": 5,
+  "g_quick_fd_c06_des_showing_uncertainty_medium_02": 5,
+  "g_quick_fd_c06_des_showing_uncertainty_medium_03": 5,
+  "g_quick_fd_c06_des_tool_and_capability_descriptions_hard_01": 8,
+  "g_quick_fd_c06_des_tool_and_capability_descriptions_hard_02": 8,
+  "g_quick_fd_c06_des_tool_and_capability_descriptions_hard_03": 8,
+  "g_quick_fd_c06_des_tool_and_capability_descriptions_medium_01": 5,
+  "g_quick_fd_c06_des_tool_and_capability_descriptions_medium_02": 5,
+  "g_quick_fd_c06_des_tool_and_capability_descriptions_medium_03": 5,
+  "g_quick_fd_c07_des_interactive_prototypes_hard_01": 8,
+  "g_quick_fd_c07_des_interactive_prototypes_hard_02": 8,
+  "g_quick_fd_c07_des_interactive_prototypes_hard_03": 8,
+  "g_quick_fd_c07_des_interactive_prototypes_medium_01": 5,
+  "g_quick_fd_c07_des_interactive_prototypes_medium_02": 5,
+  "g_quick_fd_c07_des_interactive_prototypes_medium_03": 5,
+  "g_quick_fd_c07_des_keyboard_navigation_medium_01": 5,
+  "g_quick_fd_c07_des_keyboard_navigation_medium_02": 5,
+  "g_quick_fd_c07_des_keyboard_navigation_medium_03": 5,
+  "g_quick_fd_c07_des_prototyping_transitions_hard_01": 8,
+  "g_quick_fd_c07_des_prototyping_transitions_hard_02": 8,
+  "g_quick_fd_c07_des_prototyping_transitions_hard_03": 8,
+  "g_quick_fd_c07_des_prototyping_transitions_medium_01": 5,
+  "g_quick_fd_c07_des_prototyping_transitions_medium_02": 5,
+  "g_quick_fd_c07_des_prototyping_transitions_medium_03": 5,
+  "g_quick_fd_c07_des_screen_readers_medium_01": 5,
+  "g_quick_fd_c07_des_screen_readers_medium_02": 5,
+  "g_quick_fd_c07_des_screen_readers_medium_03": 5,
+  "g_quick_fd_c07_des_visual_hierarchy_proximity_hard_01": 8,
+  "g_quick_fd_c07_des_visual_hierarchy_proximity_hard_02": 8,
+  "g_quick_fd_c07_des_visual_hierarchy_proximity_hard_03": 8,
+  "g_quick_fd_c07_des_visual_hierarchy_proximity_medium_01": 5,
+  "g_quick_fd_c07_des_visual_hierarchy_proximity_medium_02": 5,
+  "g_quick_fd_c07_des_visual_hierarchy_proximity_medium_03": 5,
+  "g_quick_fd_c08_des_a_case_study_outcome_hard_01": 8,
+  "g_quick_fd_c08_des_a_case_study_outcome_hard_02": 8,
+  "g_quick_fd_c08_des_a_case_study_outcome_hard_03": 8,
+  "g_quick_fd_c08_des_a_case_study_outcome_medium_01": 5,
+  "g_quick_fd_c08_des_a_case_study_outcome_medium_02": 5,
+  "g_quick_fd_c08_des_a_case_study_outcome_medium_03": 5,
+  "g_quick_fd_c08_des_moderated_vs_unmoderated_medium_01": 5,
+  "g_quick_fd_c08_des_moderated_vs_unmoderated_medium_02": 5,
+  "g_quick_fd_c08_des_moderated_vs_unmoderated_medium_03": 5,
+  "g_quick_fd_c08_des_open_ended_questions_hard_01": 8,
+  "g_quick_fd_c08_des_open_ended_questions_hard_02": 8,
+  "g_quick_fd_c08_des_open_ended_questions_hard_03": 8,
+  "g_quick_fd_c08_des_open_ended_questions_medium_01": 5,
+  "g_quick_fd_c08_des_open_ended_questions_medium_02": 5,
+  "g_quick_fd_c08_des_open_ended_questions_medium_03": 5,
+  "g_quick_fd_c08_des_testing_with_prototypes_hard_01": 8,
+  "g_quick_fd_c08_des_testing_with_prototypes_hard_02": 8,
+  "g_quick_fd_c08_des_testing_with_prototypes_hard_03": 8,
+  "g_quick_fd_c08_des_testing_with_prototypes_medium_01": 5,
+  "g_quick_fd_c08_des_testing_with_prototypes_medium_02": 5,
+  "g_quick_fd_c08_des_testing_with_prototypes_medium_03": 5,
+  "g_quick_fd_c08_des_the_mom_test_hard_01": 8,
+  "g_quick_fd_c08_des_the_mom_test_hard_02": 8,
+  "g_quick_fd_c08_des_the_mom_test_hard_03": 8,
+  "g_quick_fd_c08_des_the_mom_test_medium_01": 5,
+  "g_quick_fd_c08_des_the_mom_test_medium_02": 5,
+  "g_quick_fd_c08_des_the_mom_test_medium_03": 5,
+  "g_quick_fd_c09_church_turing_thesis_hard_01": 8,
+  "g_quick_fd_c09_church_turing_thesis_hard_02": 8,
+  "g_quick_fd_c09_church_turing_thesis_hard_03": 8,
+  "g_quick_fd_c09_church_turing_thesis_medium_01": 5,
+  "g_quick_fd_c09_church_turing_thesis_medium_02": 5,
+  "g_quick_fd_c09_church_turing_thesis_medium_03": 5,
+  "g_quick_fd_c09_csg_medium_01": 5,
+  "g_quick_fd_c09_csg_medium_02": 5,
+  "g_quick_fd_c09_csg_medium_03": 5,
+  "g_quick_fd_c09_db_architecture_medium_01": 5,
+  "g_quick_fd_c09_db_architecture_medium_02": 5,
+  "g_quick_fd_c09_db_architecture_medium_03": 5,
+  "g_quick_fd_c09_dbms_vs_files_medium_01": 5,
+  "g_quick_fd_c09_dbms_vs_files_medium_02": 5,
+  "g_quick_fd_c09_dbms_vs_files_medium_03": 5,
   "g_quick_graph_terminology_graph_terminology_01": 3,
   "g_quick_graph_terminology_graph_terminology_02": 3,
   "g_quick_graph_terminology_graph_terminology_03": 6,

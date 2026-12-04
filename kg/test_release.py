@@ -117,9 +117,14 @@ def test_disputed_keys_are_listed_in_the_manifest_and_stamped_as_unservable():
 
     import load_pg
 
-    manifest = release.manifest(39)
+    version, _ = release.latest()
+    manifest = release.manifest(version)
     quarantined = release.g3_serving_quarantine()
-    assert len(quarantined) == 9
+    previous_receipts = json.loads((release.HERE / "gates" / "t123_objective_keys.json").read_text())
+    previous_disputes = {item for item, record in previous_receipts["items"].items()
+                         if record["status"] == "key_disputed"}
+    assert len(previous_disputes) == 9
+    assert quarantined == previous_disputes | {"q_csx26_mse2024_ed2f59_3_b"}
     assert quarantined <= set(manifest["g3_receipts"]["quarantined_item_ids"])
 
     conn = MagicMock()
