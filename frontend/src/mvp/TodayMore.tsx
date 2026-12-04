@@ -10,6 +10,7 @@
  *   Weather      OUT-12: "Slammed this week" drops the day to 5 minutes and names what slips. Undo puts it back.
  */
 import { GlassTicker } from '@/base/glass'
+import { RollingNumber } from '@/base/motion/RollingNumber'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -134,7 +135,7 @@ export function ExamTile() {
   return (
     <span className="m-exam" tabIndex={0} data-req="EXM-02">
       <Icon name="flag" bold size={18} />
-      <b><GlassTicker value={days === null ? '?' : days === 0 ? 'Today' : `${days}d`} /></b>
+      <b>{days === null || days === 0 ? <GlassTicker value={days === null ? '?' : 'Today'} /> : <RollingNumber value={`${days}d`} label={`${days} days`} />}</b>
       <span className="m-pop r-exam-pop">
         {next && (
           <>

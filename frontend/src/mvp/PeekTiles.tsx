@@ -13,6 +13,7 @@ import { ChangeCard } from './ChangeCards'
 import { STEPS } from './OutsideStep'
 import { dayLabel, log, openChanges } from './log'
 import { JOURNEY_NAME, readinessOf } from './readiness'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 const ORDER: Record<Skill['proof'], number> = { fading: 0, practising: 1, proven: 2, claimed: 3, new: 4 }
 /* The pile's colours follow the cards' own: tan to review, blue in practice, green proven. */
@@ -47,7 +48,7 @@ export default function PeekTiles({ coming, next }: { coming: number; next?: { t
           <h2>Changes</h2>
           <More n={changes.length - (first ? 1 : 0)} href="#today/changes" what="changes" />
         </header>
-        {first ? <ChangeCard key={first.id} c={first} compact /> : <p className="mv-peek-empty">Nothing new. When I move something in your plan, it shows up here first.</p>}
+        {first ? <ChangeCard key={first.id} c={first} compact /> : <EmptyState scene="clear" size="inline">Nothing new. When I move something in your plan, it shows up here first.</EmptyState>}
       </section>
 
       <section className="mv-peek-tile" aria-label="Coming up">

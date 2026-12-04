@@ -7,6 +7,7 @@ import SkillCard from '@/base/SkillCard'
 import { useTrack } from '@/base/store'
 import { evidence } from './evidence'
 import { openSkillCard } from './openCard'
+import { Deal } from '@/base/motion/Deal'
 
 /** Proven cards, newest proof first: a card with fresh evidence leads, the rest keep the plan's order. */
 export function recentlyEarned(): Skill[] {
@@ -34,11 +35,12 @@ export default function CardsCollection() {
       {recent.length > 0 && (
         <section aria-label="Recently earned">
           <h3>Recently earned</h3>
-          <ol className="mv-coll-row">
+          {/* The newest cards are dealt in, once, as the collection opens. */}
+          <Deal as="ol" className="mv-coll-row" from="left">
             {recent.map((s) => (
               <Slot key={s.id} s={s} />
             ))}
-          </ol>
+          </Deal>
         </section>
       )}
       {persona().branches.map((b) => {

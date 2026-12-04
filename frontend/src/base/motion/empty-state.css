@@ -1,0 +1,138 @@
+/* EmptyState: one drawn object, one title, one line, one action. Ink lines, one warm accent. */
+.es {
+  --es-ink: rgb(var(--paper-rgb) / 0.5);
+  --es-dim: rgb(var(--paper-rgb) / 0.22);
+  --es-skin: rgb(var(--paper-rgb) / 0.035);
+  --es-amber: var(--brand-amber, var(--warm));
+  --es-in: calc(420ms * var(--m-speed, 1));
+  --es-hover: calc(260ms * var(--m-speed, 1));
+  --es-ease: var(--m-spring-soft, cubic-bezier(0.22, 1, 0.36, 1));
+  display: grid; justify-items: center; gap: 12px; max-width: 340px; margin-inline: auto; padding: 22px 16px; text-align: center;
+}
+.es-art { width: 120px; height: 84px; }
+.es-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.es-art svg :is(rect, path, circle, ellipse) { fill: none; stroke: var(--es-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.es-art svg * { transform-box: fill-box; }
+.es-words { display: grid; justify-items: center; gap: 4px; }
+.es-title { color: var(--text); font-size: 16px; font-weight: 600; text-wrap: balance; }
+.es-line-text { margin: 0; max-width: 34ch; color: var(--soft); font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
+.es-act { margin-top: 10px; }
+
+/* Inline: a small slot in a list or tile. The object shrinks beside its line; no title needed. */
+.es-inline { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 12px; max-width: none; margin: 0; padding: 10px 2px; text-align: left; }
+.es-inline .es-art { width: 52px; height: 36px; }
+.es-inline .es-words { justify-items: start; }
+.es-inline .es-line-text { font-size: 13.5px; }
+.es-inline .es-act { margin-top: 4px; }
+
+/* Shared paint */
+.es-art svg .es-accent { fill: var(--es-amber); stroke: none; }
+.es-art svg .es-accent-line { stroke: var(--es-amber); }
+.es-art svg .es-faint { stroke: var(--es-dim); }
+
+/* tray: a card sinks into a lit tray */
+.es-tray .es-card rect { fill: var(--surface-up, rgb(var(--paper-rgb) / 0.06)); stroke: var(--es-amber); }
+.es-tray .es-card path { stroke: rgb(var(--paper-rgb) / 0.3); }
+.es-tray .es-front { fill: rgb(var(--paper-rgb) / 0.05); }
+.es-art svg .es-glow { stroke: none; opacity: 0.7; }
+
+/* deck: three cards, fanned from their foot */
+.es-deck .es-c { transform-origin: 50% 100%; }
+.es-deck .es-c :is(rect), .es-deck rect.es-c { fill: rgb(var(--paper-rgb) / 0.05); }
+.es-deck .es-c3 rect { fill: rgb(var(--paper-rgb) / 0.08); }
+.es-deck .es-c1 { rotate: -13deg; }
+.es-deck .es-c2 { rotate: 0deg; }
+.es-deck .es-c3 { rotate: 11deg; }
+
+/* trail: a dashed way to a slot that is not filled yet */
+.es-trail .es-path { stroke-dasharray: 2 6; }
+.es-trail .es-slot { stroke-dasharray: 3 3.6; transform-origin: center; }
+.es-trail .es-from { fill: var(--es-skin); }
+
+/* list: rows waiting for ticks */
+.es-list .es-row rect { fill: var(--es-skin); }
+.es-list .es-row path { stroke: var(--es-dim); stroke-width: 3; }
+.es-art svg .es-tick { stroke: var(--es-amber); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* search */
+.es-search .es-lens circle:first-child { fill: rgb(var(--paper-rgb) / 0.04); }
+.es-search .es-lens { transform-origin: 40% 40%; }
+
+/* lock */
+.es-lock .es-body { fill: rgb(var(--paper-rgb) / 0.05); }
+
+/* results: bars with nothing in them yet */
+.es-results .es-bar { stroke-dasharray: 3 3.5; transform-origin: 50% 100%; }
+.es-art svg .es-fill { fill: color-mix(in srgb, var(--es-amber) 22%, transparent); stroke: var(--es-amber); transform-origin: 50% 100%; scale: 1 0; }
+
+/* clear: everything done */
+.es-clear .es-ring { fill: var(--es-skin); }
+.es-art svg .es-tick-on { stroke-dashoffset: 0; }
+.es-art svg .es-echo { fill: none; stroke: var(--es-amber); opacity: 0; transform-origin: center; }
+
+/* ── Entrance: the scene assembles once ── */
+@media (prefers-reduced-motion: no-preference) {
+  .es-words { animation: es-rise var(--es-in) var(--m-out, ease-out) 120ms both; }
+  .es-tray .es-card { animation: es-drop calc(var(--es-in) + 80ms) var(--es-ease) 60ms both; }
+  .es-tray .es-glow { animation: es-glow calc(var(--es-in) + 200ms) ease-out 160ms both; }
+  .es-deck .es-c1 { animation: es-fan1 var(--es-in) var(--es-ease) 40ms both; }
+  .es-deck .es-c3 { animation: es-fan3 var(--es-in) var(--es-ease) 40ms both; }
+  .es-trail .es-path { animation: es-dash 600ms linear both; }
+  .es-trail .es-slot { animation: es-pop var(--es-in) var(--es-ease) 220ms both; }
+  .es-list .es-row { animation: es-slide var(--es-in) var(--es-ease) both; }
+  .es-list .es-r2 { animation-delay: 50ms; }
+  .es-list .es-r3 { animation-delay: 90ms; }
+  .es-search .es-lens { animation: es-lens calc(var(--es-in) + 80ms) var(--es-ease) 40ms both; }
+  .es-lock .es-shackle { animation: es-shut var(--es-in) var(--es-ease) 80ms both; }
+  .es-results .es-bar { animation: es-grow var(--es-in) var(--es-ease) both; }
+  .es-results .es-b2 { animation-delay: 45ms; }
+  .es-results .es-b3 { animation-delay: 80ms; }
+  .es-clear .es-tick-on { animation: es-draw 360ms var(--m-out, ease-out) 140ms both; }
+  .es-clear .es-ring:not(.es-echo) { animation: es-pop var(--es-in) var(--es-ease) both; }
+}
+@keyframes es-rise { from { opacity: 0; translate: 0 4px; } }
+@keyframes es-drop { from { translate: 0 -22px; opacity: 0; } 30% { opacity: 1; } }
+@keyframes es-glow { from { opacity: 0; } 55% { opacity: 1; } }
+@keyframes es-fan1 { from { rotate: 0deg; } }
+@keyframes es-fan3 { from { rotate: 0deg; } }
+@keyframes es-dash { from { stroke-dashoffset: 48; opacity: 0; } 20% { opacity: 1; } }
+@keyframes es-pop { from { scale: 0.6; opacity: 0; } }
+@keyframes es-slide { from { translate: -6px 0; opacity: 0; } }
+@keyframes es-lens { from { translate: 10px 6px; opacity: 0; } }
+@keyframes es-shut { from { translate: 0 -5px; } }
+@keyframes es-grow { from { scale: 1 0.2; opacity: 0; } }
+@keyframes es-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ── Hover: one small gesture that hints at what fills the place ── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .es-tray .es-card, .es-tray .es-glow,
+  .es-deck .es-c, .es-trail .es-slot, .es-trail .es-pulse,
+  .es-search .es-lens, .es-lock .es-shackle, .es-results .es-fill, .es-list .es-r1 path {
+    transition: translate var(--es-hover) var(--es-ease), rotate var(--es-hover) var(--es-ease), scale var(--es-hover) var(--es-ease), opacity var(--es-hover) ease-out, stroke var(--es-hover) ease-out;
+  }
+  .es-art svg .es-tick { transition: stroke-dashoffset 280ms var(--m-out, ease-out); }
+
+  .es-tray:hover .es-card { translate: 0 -7px; }
+  .es-tray:hover .es-glow { opacity: 1; }
+
+  .es-deck:hover .es-c1 { rotate: -17deg; }
+  .es-deck:hover .es-c3 { rotate: 15deg; translate: 2px -5px; }
+
+  .es-trail:hover .es-path { animation: es-march 900ms linear infinite; }
+  .es-trail:hover .es-slot { rotate: 45deg; stroke: var(--es-amber); }
+  .es-trail:hover .es-pulse { scale: 1.5; }
+
+  .es-list:hover .es-tick { stroke-dashoffset: 0; transition-delay: 60ms; }
+  .es-list:hover .es-r1 path { stroke: rgb(var(--paper-rgb) / 0.1); }
+
+  .es-search:hover .es-lens { translate: -26px -4px; rotate: -6deg; }
+
+  .es-lock:hover .es-shackle { animation: es-tug 420ms var(--es-ease); }
+
+  .es-results:hover .es-fill { scale: 1 0.55; }
+
+  .es-clear:hover .es-echo { animation: es-echo 700ms var(--m-out, ease-out); }
+}
+@keyframes es-march { to { stroke-dashoffset: -16; } }
+@keyframes es-tug { 40% { translate: 0 -4px; } }
+@keyframes es-echo { from { opacity: 0.8; scale: 1; } to { opacity: 0; scale: 1.35; } }

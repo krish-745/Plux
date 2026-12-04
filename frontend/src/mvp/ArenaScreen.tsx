@@ -25,6 +25,7 @@ import { GOAL, GRADING_STEPS, HINT_RUNGS, MOCK, OA, mockSet, PRACTICE, REFLEX, R
 import { isSaved, notebook, saveMistake } from './notebook'
 import { StudioRoom, StudioShelf } from './StudioRooms'
 import './places.css'
+import { Deal } from '@/base/motion/Deal'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -103,12 +104,13 @@ function ArenaHome() {
             {more ? 'Hide the others' : `${asked.length} more on request`}
           </button>
         </div>
-        <div className="mv-rooms">
+        {/* The picked rooms are dealt onto the table as Arena opens. */}
+        <Deal className="mv-rooms" from="left">
           {offered.map((r) => (
             <ScenarioCard key={r.id} role={r.role} brief={r.brief} chips={r.chips} primary={false} cap={r.kind !== 'practice'} foot={r.kind === 'practice' ? 'Text, at your pace' : undefined} onStart={() => go(r)} />
           ))}
           {more && asked.map((r) => <ScenarioCard key={r.id} role={r.role} brief={r.brief} chips={r.chips} state="not-offered" onStart={() => go(r)} />)}
-        </div>
+        </Deal>
       </section>
 
       <StudioShelf />

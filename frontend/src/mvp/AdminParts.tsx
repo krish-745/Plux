@@ -14,6 +14,7 @@ import { PRESETS, TRUSTS, coverage, filterBank, leverSuite, proofRules, runPrese
 import { BANK, BASELINES, CALLS, EFFORTS, HELD_OUT, MODELS, ORACLE_LINE, SUITES, decide, lab, passes, ratchet, sampleGrid, winner, type CallId } from './evalLab'
 import { add, dayLabel, log } from './log'
 import './admin-lab.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 const other = (id: PersonaId): PersonaId => (id === 'sde' ? 'pm' : 'sde')
 const KIND_WORD: Record<DiffKind, string> = { proven: 'Proven', slipped: 'Slipped', added: 'Added', removed: 'Removed', earlier: 'Earlier', stashed: 'Stashed', course: 'Course', support: 'Support' }
@@ -68,7 +69,7 @@ export function JudgePresets() {
           ))}
         </div>
         {!r ? (
-          <p className="adm-empty">Pick a preset. The diff, the reasons and the change card the student would get show here.</p>
+          <EmptyState scene="list" title="Pick a preset">The diff, the reasons and the change card the student would get show here.</EmptyState>
         ) : (
           <div className="adm-diff" role="region" aria-label="Before and after">
             <p className="adm-edit">
@@ -240,7 +241,7 @@ export function QuestionBank() {
           </span>
         </div>
         {rows.length === 0 ? (
-          <p className="adm-empty">No item matches both filters.</p>
+          <EmptyState scene="search" title="No match">No item matches both filters. Loosen one.</EmptyState>
         ) : (
           <table className="mv-table plain">
             <thead>
@@ -476,7 +477,7 @@ export function EvalLab() {
           The generator makes hard cases; code runs the product on them and judges. Each failure waits here to become a regression case. {lab.cases} cases in the suite.
         </p>
         {open.length === 0 ? (
-          <p className="adm-empty">Nothing to review. New failures land here after the next generator run.</p>
+          <EmptyState scene="clear" title="Nothing to review">New failures land here after the next generator run.</EmptyState>
         ) : (
           <ul className="adm-queue">
             {open.map((q) => (

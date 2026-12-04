@@ -21,6 +21,7 @@ import { isSaved, notebook, saveDeckMistake } from './notebook'
 import { packsQuiet, rhythm, spend, unopened, packs } from './rhythm'
 import { ProtoPicker, useVariant } from './ProtoPicker'
 import './screens-b.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 /* ── the weekly ring and the one number (NAV-07, ECO-04) ── */
 export function WeekRing({ size = 44 }: { size?: number }) {
@@ -164,13 +165,9 @@ export function DailyDeck() {
         {rest.length > 0 && <span className="b-count">{all.length - rest.length + 1} of {all.length}</span>}
       </p>
       {all.length === 0 ? (
-        <div className="b-ghost-wrap">
-          <div className="b-card b-ghost" aria-hidden="true" />
-          <p className="b-empty">Nothing due today. A new card starts the deck.</p>
-          <a className="pill accent" href="#board">
-            Start a card
-          </a>
-        </div>
+        <EmptyState scene="deck" title="Nothing due today" action={<a className="pill accent" href="#board">Start a card</a>}>
+          A new card starts the deck.
+        </EmptyState>
       ) : top ? (
         variant === 'Stack' ? (
           <div className="b-stack" key={round}>
@@ -410,13 +407,9 @@ export function TodoList() {
   return (
     <section className="b-todos" aria-label="To-dos" data-req="TODO-01 TODO-02 TODO-03 TODO-04">
       {list.length === 0 ? (
-        <div className="b-ghost-wrap">
-          <div className="b-todo b-ghost" aria-hidden="true" />
-          <p className="b-empty">No to-dos right now. When one fits your plan, it shows up here.</p>
-          <a className="pill accent" href="#map">
-            See your plan
-          </a>
-        </div>
+        <EmptyState scene="list" title="No to-dos right now" action={<a className="pill accent" href="#map">See your plan</a>}>
+          When one fits your plan, it shows up here.
+        </EmptyState>
       ) : (
         list.map((t) => <TodoCard key={t.id} t={t} />)
       )}

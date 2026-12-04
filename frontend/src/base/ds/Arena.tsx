@@ -4,8 +4,9 @@
  * Pure components: every state is a prop, so the Studio lab can show them all at once. Copy is sample copy.
  */
 import { GlassSwap } from '@/base/glass/glass-layer'
-import { GlassTicker } from '@/base/glass/glass-ticker'
-import type { ReactNode } from 'react'
+import { RollingNumber } from '@/base/motion/RollingNumber'
+import { EmptyState } from '@/base/motion/EmptyState'
+import type { CSSProperties, ReactNode } from 'react'
 import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { Flag, Keys, Mic, MicOff, Stop, usePageHidden } from './glyphs'
@@ -103,7 +104,7 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
             <circle className="an-ring-track" cx="32" cy="32" r="27" />
             <circle className="an-ring-fill" cx="32" cy="32" r="27" strokeDasharray={c} strokeDashoffset={c * (1 - share)} />
           </svg>
-          <b><GlassTicker value={clock(left)} /></b>
+          <b><RollingNumber value={clock(left)} /></b>
         </span>
         <span className="an-timer-say" aria-live="polite"><GlassSwap>{say}</GlassSwap></span>
       </div>
@@ -113,7 +114,7 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
     return (
       <div className="an an-timer is-bar" data-zone={zone} role="timer" aria-label={label}>
         <span className="an-timer-say" aria-live="polite"><GlassSwap>{say}</GlassSwap></span>
-        <span className="an-timer-face"><GlassTicker value={clock(left)} /></span>
+        <span className="an-timer-face"><RollingNumber value={clock(left)} /></span>
         <span className="an-bar an-sunk" aria-hidden="true">
           <i style={{ scale: `${share} 1` }} />
         </span>
@@ -122,7 +123,7 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
   }
   return (
     <div className="an an-timer is-digits" data-zone={zone} role="timer" aria-label={label}>
-      <span className="an-timer-face an-sunk"><GlassTicker value={clock(left)} /></span>
+      <span className="an-timer-face an-sunk"><RollingNumber value={clock(left)} /></span>
       <span className="an-timer-say" aria-live="polite"><GlassSwap>{say}</GlassSwap></span>
     </div>
   )
@@ -134,7 +135,7 @@ export function TurnCount({ used, cap = 12 }: { used: number; cap?: number }) {
     <span className="an an-level-word" aria-label={`Turn ${used} of ${cap}`}>
       <span className="an-turns" aria-hidden="true">
         {Array.from({ length: cap }, (_, i) => (
-          <i key={i} className={cx({ on: i < used })} />
+          <i key={i} className={cx({ on: i < used })} style={{ '--i': i } as CSSProperties} />
         ))}
       </span>
       Turn {used} of {cap}
@@ -301,7 +302,7 @@ export function CriterionCard({ c }: { c: Criterion }) {
         <span className="an-level-word">
           <span className="an-pips" aria-hidden="true">
             {[1, 2, 3, 4].map((n) => (
-              <i key={n} className={cx({ on: level != null && n <= level })} />
+              <i key={n} className={cx({ on: level != null && n <= level })} style={{ '--i': n - 1 } as CSSProperties} />
             ))}
           </span>
           {a === 'pending' ? 'Grading' : a === 'split' || level == null ? 'No score' : `${LEVELS[level - 1]} ${level}/4`}
@@ -363,10 +364,9 @@ export type Result = { title: string; when: string; state: 'done' | 'grading' | 
 export function PastResults({ results, onOpen }: { results: Result[]; onOpen?: (r: Result) => void }) {
   if (!results.length) {
     return (
-      <div className="an an-empty">
-        <b>No results yet</b>
-        <p>Your first mock lands here with its feedback.</p>
-      </div>
+      <EmptyState scene="results" title="No results yet">
+        Your first mock lands here with its feedback.
+      </EmptyState>
     )
   }
   return (
@@ -380,7 +380,7 @@ export function PastResults({ results, onOpen }: { results: Result[]; onOpen?: (
               <span className="an-level-word">
                 <span className="an-pips" aria-hidden="true">
                   {[1, 2, 3, 4].map((n) => (
-                    <i key={n} className={cx({ on: n <= (r.level ?? 0) })} />
+                    <i key={n} className={cx({ on: n <= (r.level ?? 0) })} style={{ '--i': n - 1 } as CSSProperties} />
                   ))}
                 </span>
                 {r.agreed}

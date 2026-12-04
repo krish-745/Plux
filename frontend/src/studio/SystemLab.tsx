@@ -36,6 +36,7 @@ import SwapText from '@/base/SwapText'
 import Icon from '@/base/Icon'
 import ArenaNotebookLab from './ArenaNotebookLab'
 import LustreLab from './LustreLab'
+import BlocksLab from './BlocksLab'
 
 const EASES = {
   out: 'var(--m-out)',
@@ -199,6 +200,7 @@ export default function SystemLab() {
         </aside>
 
         <div className="ds-main">
+          <BlocksLab />
           <section className="ds-sec">
             <h2>Light</h2>
             <p className="ds-note">One light, from below: the sky&rsquo;s glow catches the lower lip of anything raised. Hover turns the rim up; press tucks the part in and the lip goes dark. Left is the old top-lit rim, right is now.</p>

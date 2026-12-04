@@ -9,6 +9,7 @@ import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { Book, Down, Lock, Undo } from './glyphs'
 import './arena-notebook.css'
+import { EmptyState } from '@/base/motion/EmptyState'
 
 /* ---------- Mastery dot: the engine's, never the notebook's (NB-06) ---------- */
 
@@ -426,28 +427,22 @@ export function CheatSheet({ course, exam, onDownload }: { course: string; exam:
 export function NotebookEmpty({ state = 'empty', onOpen }: { state?: 'empty' | 'closed'; onOpen?: () => void }) {
   if (state === 'closed') {
     return (
-      <div className="an an-empty an-quiet" role="status">
-        <svg viewBox="0 0 96 72" aria-hidden="true">
-          <rect x="30" y="20" width="36" height="44" rx="5" />
-          <path d="M40 20v-4a8 8 0 0 1 16 0v4M48 38v8" />
-        </svg>
-        <b>Closed during the check</b>
-        <p>Your notes open again when it ends.</p>
-      </div>
+      <EmptyState scene="lock" title="Closed during the check" live>
+        Your notes open again when it ends.
+      </EmptyState>
     )
   }
   return (
-    <div className="an an-empty an-quiet" data-enter>
-      <svg viewBox="0 0 96 72" aria-hidden="true">
-        <path d="M14 58h68" />
-        <rect x="22" y="36" width="52" height="22" rx="4" />
-        <rect className="is-card is-drop" x="34" y="12" width="28" height="20" rx="4" />
-      </svg>
-      <b>Nothing saved yet</b>
-      <p>Save a line from any lesson and it files itself here.</p>
-      <button type="button" className="pill small" onClick={onOpen}>
-        Open a lesson
-      </button>
-    </div>
+    <EmptyState
+      scene="tray"
+      title="Nothing saved yet"
+      action={
+        <button type="button" className="pill small" onClick={onOpen}>
+          Open a lesson
+        </button>
+      }
+    >
+      Save a line from any lesson and it files itself here.
+    </EmptyState>
   )
 }

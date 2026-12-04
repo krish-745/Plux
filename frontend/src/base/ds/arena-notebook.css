@@ -95,7 +95,10 @@ body {
 .an-timer[data-zone='over'] :is(.an-timer-face, .an-ring b) { color: var(--soft); }
 .an-turns { display: inline-flex; align-items: center; gap: 3px; }
 .an-turns i { width: 6px; height: 14px; border-radius: 2px; background: var(--an-well); box-shadow: var(--an-sunk); }
-.an-turns i.on { background: var(--soft); box-shadow: none; }
+.an-turns i, .an-pips i { position: relative; }
+/* A filled dash paints its fill on top of the well, so the fill can grow in: turns rise from the foot, pips run left to right. */
+.an-turns i.on::after, .an-pips i.on::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--soft); transform-origin: 50% 100%; }
+.an-pips i.on::after { background: var(--paper); transform-origin: 0 50%; }
 
 /* ---------- Talk control: push to talk, hands-free, interrupt, failed ---------- */
 .an-talk { display: inline-flex; align-items: center; gap: 12px; min-width: 300px; height: 60px; padding: 0 16px 0 8px; border-radius: 80px; }
@@ -188,7 +191,6 @@ body {
 .an-level-word { display: inline-flex; align-items: center; gap: 8px; color: var(--soft); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .an-pips { display: inline-flex; gap: 3px; }
 .an-pips i { width: 12px; height: 6px; border-radius: 3px; background: var(--an-well); box-shadow: var(--an-sunk); }
-.an-pips i.on { background: var(--paper); box-shadow: none; }
 .an-crit blockquote { margin: 0; padding: 0; color: var(--soft); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 .an-crit blockquote::before { content: '“'; color: var(--faint); }
 .an-crit blockquote::after { content: '”'; color: var(--faint); }
@@ -200,7 +202,7 @@ body {
 .an-gradings i.is-wait { color: transparent; }
 .an-gradings i.is-off { color: var(--an-hot); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--an-hot) 50%, transparent); }
 .an-crit.is-split { border-color: var(--an-quiet-line); background: var(--an-quiet-fill); box-shadow: none; }
-.an-crit.is-split .an-pips i.on { background: var(--faint); }
+.an-crit.is-split .an-pips i.on::after { background: var(--faint); }
 .an-crit.is-pending blockquote, .an-crit.is-pending .an-crit-why { opacity: 0.5; }
 .an-report-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
@@ -407,3 +409,11 @@ body {
 
 /* Glyph sizes where a part holds one */
 .an-diff-own svg { width: 16px; height: 16px; flex: none; }
+
+/* Meters count as they appear: each dash fills a beat after the one before it. */
+@media (prefers-reduced-motion: no-preference) {
+  .an-turns i.on::after { animation: an-fill-y calc(240ms * var(--m-speed, 1)) var(--m-out, ease-out) calc(var(--i, 0) * 28ms) both; }
+  .an-pips i.on::after { animation: an-fill-x calc(260ms * var(--m-speed, 1)) var(--m-out, ease-out) calc(120ms + var(--i, 0) * 70ms) both; }
+}
+@keyframes an-fill-y { from { scale: 1 0; } }
+@keyframes an-fill-x { from { scale: 0 1; } }
