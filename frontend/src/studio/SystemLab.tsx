@@ -20,6 +20,7 @@ import {
   GlassDropdownMenuContent,
   GlassDropdownMenuItem,
   GlassDropdownMenuSeparator,
+  GlassBadge,
   GlassDropdownMenuTrigger,
   GlassSelect,
   GlassSlider,
@@ -416,6 +417,21 @@ export default function SystemLab() {
                   /
                 </kbd>{' '}
                 · places <kbd className="ui-kbd">1</kbd>–<kbd className="ui-kbd">6</kbd>
+              </span>
+            </div>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Dock</h2>
+            <p className="ds-note">The ask bar on /mvp. A count with a label says what it counts (a glass badge with the word); the place&rsquo;s resting line says what to ask here; the key presses while &ldquo;/&rdquo; is held.</p>
+            <div className="ds-row">
+              <span className="ds-rung">Count</span>
+              <span className="gl-badge-host">
+                <GlassBadge className="gl-badge">2 changes</GlassBadge>
+              </span>
+              <span className="ds-rung">Ask</span>
+              <span className="ds-kbds">
+                Ask what’s next <kbd className="ui-kbd" data-down={slash ? '' : undefined}>/</kbd>
               </span>
             </div>
           </section>

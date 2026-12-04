@@ -33,6 +33,7 @@
 
 /* ---------- EXM-02 the exam tile in the header ---------- */
 .meters .m-exam { display: inline-flex; align-items: center; gap: 4px; position: relative; outline: none; }
+.meters .m-exam:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .meters .m-exam b { font-variant-numeric: tabular-nums; }
 .m-exam .r-exam-pop { left: -110px; white-space: normal; width: 240px; }
 .m-exam .r-exam-pop small { font-weight: 500; color: var(--soft); }

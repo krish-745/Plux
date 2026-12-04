@@ -4,6 +4,7 @@ import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
+import { GlassBadge } from './glass'
 import { logo } from './logoStore'
 import TabBar, { MVP_TABS } from './TabBar'
 import { cx } from './cx'
@@ -21,6 +22,13 @@ import { notebook } from '@/mvp/notebook'
 
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
+/* The dock's resting line, per place on /mvp: what the student is most likely to ask here. Other places keep the plain line. */
+const RESTING: Record<string, string> = {
+  today: 'Ask what’s next',
+  map: 'Ask about your plan',
+  you: 'Ask about your progress',
+}
+
 export default function TopBar({ screen }: { screen: string }) {
   useTrack(journey, theme, logo, dock, log, notebook)
   const chips = persona().chips
@@ -29,6 +37,8 @@ export default function TopBar({ screen }: { screen: string }) {
   const [open, setOpen] = useState(false)
   const [listening, setListening] = useState(false)
   const [draft, setDraft] = useState('')
+  /* The keycap presses while the student holds "/" (the key that opens the ask bar). */
+  const [slash, setSlash] = useState(false)
   const mvp = useMvp()
   /* Today's subpages (#today/changes…) are their own pages: the professor leaves the centre there (review H2). */
   const subOf = () => (typeof location === 'undefined' ? '' : (location.hash.split('/')[1] ?? ''))
@@ -182,6 +192,7 @@ export default function TopBar({ screen }: { screen: string }) {
       }
       if (e.key === '/' && !field) {
         e.preventDefault()
+        setSlash(true)
         if (mvp && agent.open) return document.getElementById('ag-input')?.focus()
         reveal()
       } else if (e.key === 'v' && !field) {
@@ -192,6 +203,8 @@ export default function TopBar({ screen }: { screen: string }) {
       }
     }
     window.addEventListener('keydown', onKey)
+    const onKeyUp = (e: KeyboardEvent) => e.key === '/' && setSlash(false)
+    window.addEventListener('keyup', onKeyUp)
     window.addEventListener('pointerdown', away)
     window.addEventListener('pointerdown', touch, { capture: true })
     window.addEventListener('pointermove', awake, { passive: true })
@@ -199,6 +212,7 @@ export default function TopBar({ screen }: { screen: string }) {
     awake()
     return () => {
       window.removeEventListener('keydown', onKey)
+      window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('pointerdown', away)
       window.removeEventListener('pointerdown', touch, { capture: true })
       window.removeEventListener('pointermove', awake)
@@ -295,12 +309,15 @@ export default function TopBar({ screen }: { screen: string }) {
           {mvp ? (
             /* On /mvp the places live in the header, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
             <div className="fa-dock-rest" inert={open}>
-              <button type="button" className={cx('fa-tray-btn', { on: tray })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
-                <Icon name="list" bold size={22} />
-                {waiting() > 0 && <span className="fa-badge">{waiting()}</span>}
+              <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
+                <Icon name="bell" bold size={20} />
+                {waiting() > 0 && <GlassBadge className="fa-count">{String(waiting())}</GlassBadge>}
               </button>
               <button type="button" className="fa-ask" onClick={reveal}>
-                Ask me anything <kbd>/</kbd>
+                {RESTING[screen] ?? 'Ask me anything'}
+                <kbd className="ui-kbd" data-down={slash ? '' : undefined}>
+                  /
+                </kbd>
               </button>
             </div>
           ) : (
