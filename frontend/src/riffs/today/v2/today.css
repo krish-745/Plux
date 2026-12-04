@@ -56,8 +56,14 @@ html:has(.td-page) .mascot.centre { visibility: hidden; }
 .td-arrive { animation: td-arrive 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
 @keyframes td-arrive { from { opacity: 0; transform: translateY(8px); } }
 
+/* the hero and the columns share one centred column */
+.td-body-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
+/* snap.ts sets --td-away (0 at the hero, 1 at the columns): the hero fades and sinks back a touch */
+.td-hero { opacity: calc(1 - var(--td-away, 0)); scale: calc(1 - var(--td-away, 0) * 0.03); transform-origin: 50% 100%; }
+.td-body-wrap[style*='--td-away: 1'] .td-hero { pointer-events: none; }
+
 /* ── three columns (the sketch): Waiting on you | This week | Packs ── */
-.td-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; width: min(1180px, 100%); margin-top: 72px; align-items: start; }
+.td-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; width: min(1180px, 100%); margin-top: 36px; align-items: start; }
 .td-colm ul { margin: 0; padding: 0; list-style: none; }
 
 /* the proof object: this week's days, proven ones filled, today ringed */
@@ -108,6 +114,8 @@ button.td-sock-btn { cursor: pointer; }
 .td-body:not(:empty) { display: flex; flex-direction: column; align-items: center; width: 100%; animation: td-swap 320ms var(--ease-settle) both; }
 .td-after { display: flex; flex-direction: column; align-items: center; width: 100%; animation: td-swap 320ms var(--ease-settle) both; }
 .td-main { min-height: 48px; }
+/* nothing to press yet (a warm-up question, its Start still folded): the row takes no room */
+.td-main:not(:has(> .td-foldx.open, > :not(.td-foldx))) { min-height: 0; margin-top: 0; }
 .td-morph { position: relative; overflow: hidden; transition: width 340ms var(--ease-settle), opacity 220ms ease, transform 260ms var(--ease-settle), background-color 300ms ease !important; }
 .td-morph { animation: td-pop 280ms var(--ease-settle) both; }
 @keyframes td-pop { from { opacity: 0; transform: scale(0.92); filter: blur(3px); } }
@@ -260,23 +268,11 @@ button.td-sock-btn { cursor: pointer; }
 .td-change.dim p:first-child { color: var(--faint); text-decoration: line-through; }
 .td-exam { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; padding: 2px 0; }
 @media (prefers-reduced-motion: reduce) { .td-sheet, .td-scrim { transition: none; } }
-.td-cols { min-height: calc(100vh - 88px); }
+/* the columns' section fills the room between the header (88) and the prompt bar's strip (120) and centres its row in it, so the snap's resting place and
+ * the page's very end are the same: the columns in the middle of the room, never pressed up under the header */
+.td-cols { min-height: calc(100vh - 88px - 120px); align-content: center; }
 /* a slammed week's note: one line in the meta row's voice; the list is a small popover */
 .td-slippop { z-index: 150; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; border-radius: 14px; }
 .td-slippop ul { margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.7; color: var(--soft); }
 .td-slippop li::before { content: '·'; margin-right: 8px; color: var(--faint); }
 
-/* ── the absolute end: Plan's page peeks in under the columns (Next.tsx, after agentiquette's chapter end) ── */
-.td-body-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; transform-origin: 50% 100%; will-change: translate, scale, opacity; }
-.td-next { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 14px; width: min(1180px, 100%); height: 400px; margin: 140px 0 -152px; padding: 36px 56px 0; overflow: hidden;
-  border-radius: 32px 32px 0 0; color: var(--text); text-decoration: none; background: var(--face); box-shadow: var(--lit-rest), 0 -18px 48px -24px rgb(0 0 0 / 0.6); will-change: translate; }
-/* 152 px of the peek sits below the document's end, clipped by the page, so the pull's lift never shows ground under it */
-.td-next:focus-visible { outline-offset: 6px; border-radius: 32px 32px 0 0; }
-.td-next-head { display: flex; align-items: center; gap: 10px; color: var(--soft); }
-.td-next-head b { color: var(--text); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
-.td-next-head .td-faint { margin-left: auto; font-size: 13px; }
-.td-next-line { max-width: 56ch; color: var(--soft); font-size: 16px; line-height: 1.5; }
-.td-next-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-.td-next-days > span { padding: 16px 18px; border-radius: 16px; background: var(--well); box-shadow: var(--well-shadow); color: var(--soft); font-size: 14px; line-height: 1.45; }
-.td-next-days b { display: block; margin-bottom: 4px; color: var(--text); font-weight: 650; }
-.td-next.rising { position: relative; z-index: 60; }

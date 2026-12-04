@@ -50,7 +50,6 @@ import { KIND, SCENARIOS, WEEK_CARDS, type Scenario } from './data'
 import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
 import { AGENT_AT, hurry, restart, stage } from './stage'
 import { useSnap } from './snap'
-import Next from './Next'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 export function wheelItems(): WheelItem[] {
@@ -114,7 +113,6 @@ function Page({ run }: { run: number }) {
           <Arrive at={arrive(3)}><Packs /></Arrive>
         </div>
       </div>
-      <Next page={body} />
     </main>
   )
 }
