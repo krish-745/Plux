@@ -11,7 +11,14 @@ import { clock } from "@/lib/admin-a"
 import { api } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
 
-type ToolCall = { name: string; args: unknown; result: unknown; ok: boolean; error?: string | null; ms: number }
+type ToolCall = {
+  name: string
+  args: unknown
+  result: unknown
+  ok: boolean
+  error?: string | null
+  ms: number
+}
 type ModelCall = {
   id: string
   call_type: string
@@ -26,7 +33,13 @@ type ModelCall = {
   reasoning_tokens?: number
   cost_usd: number
 }
-type Source = { label?: string; pages?: (number | string)[]; note?: string; page?: number | string | null; [k: string]: unknown }
+type Source = {
+  label?: string
+  pages?: (number | string)[]
+  note?: string
+  page?: number | string | null
+  [k: string]: unknown
+}
 export type Turn = {
   id: string
   turn_id: string
@@ -42,20 +55,41 @@ export type Turn = {
   checks: Record<string, unknown>
   tool_calls: ToolCall[]
   model_calls: ModelCall[]
-  totals: { calls: number; ms: number; usd: number; input_tokens: number; output_tokens: number }
+  totals: {
+    calls: number
+    ms: number
+    usd: number
+    input_tokens: number
+    output_tokens: number
+  }
 }
-type TurnsPage = { student_id: string; turns: Turn[]; next_before: string | null }
-type CallDetail = { system?: string; user?: string; text?: string; thinking?: string; [k: string]: unknown }
+type TurnsPage = {
+  student_id: string
+  turns: Turn[]
+  next_before: string | null
+}
+type CallDetail = {
+  system?: string
+  user?: string
+  text?: string
+  thinking?: string
+  [k: string]: unknown
+}
 
 const PAGE = 20
-const pretty = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2))
+const pretty = (v: unknown) =>
+  typeof v === "string" ? v : JSON.stringify(v, null, 2)
 const show = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v))
 
 function Json({ label, value }: { label: string; value: unknown }) {
   return (
     <details className="text-xs">
-      <summary className="cursor-pointer select-none text-muted-foreground">{label}</summary>
-      <pre className="mt-1 max-h-60 overflow-auto rounded-md bg-muted p-2 whitespace-pre-wrap">{pretty(value)}</pre>
+      <summary className="cursor-pointer text-muted-foreground select-none">
+        {label}
+      </summary>
+      <pre className="mt-1 max-h-60 overflow-auto rounded-md bg-muted p-2 whitespace-pre-wrap">
+        {pretty(value)}
+      </pre>
     </details>
   )
 }
@@ -66,7 +100,9 @@ function ToolRow({ t }: { t: ToolCall }) {
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{t.name}</span>
         <Badge variant="outline">{t.ok ? "Worked" : "Failed"}</Badge>
-        <span className="text-xs text-muted-foreground tabular-nums">{Math.round(t.ms)} ms</span>
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {Math.round(t.ms)} ms
+        </span>
       </div>
       {t.error && <p className="text-xs text-destructive">{t.error}</p>}
       <Json label="What it was given" value={t.args} />
@@ -75,7 +111,15 @@ function ToolRow({ t }: { t: ToolCall }) {
   )
 }
 
-function CallRow({ sid, turnId, c }: { sid: string; turnId: string; c: ModelCall }) {
+function CallRow({
+  sid,
+  turnId,
+  c,
+}: {
+  sid: string
+  turnId: string
+  c: ModelCall
+}) {
   const [open, setOpen] = React.useState(false)
   const [busy, setBusy] = React.useState(false)
   const [err, setErr] = React.useState<string | null>(null)
@@ -88,7 +132,11 @@ function CallRow({ sid, turnId, c }: { sid: string; turnId: string; c: ModelCall
     setBusy(true)
     setErr(null)
     try {
-      setD(await api<CallDetail>(`admin/students/${sid}/turns/${turnId}/calls/${c.id}`))
+      setD(
+        await api<CallDetail>(
+          `admin/students/${sid}/turns/${turnId}/calls/${c.id}`
+        )
+      )
       setOpen(true)
     } catch (e) {
       setErr(msgOf(e))
@@ -96,7 +144,16 @@ function CallRow({ sid, turnId, c }: { sid: string; turnId: string; c: ModelCall
       setBusy(false)
     }
   }
-  const full = d ? [`SYSTEM\n${d.system ?? ""}`, `MESSAGES\n${d.user ?? ""}`, d.thinking ? `THINKING\n${d.thinking}` : "", `ANSWER\n${d.text ?? ""}`].filter(Boolean).join("\n\n") : ""
+  const full = d
+    ? [
+        `SYSTEM\n${d.system ?? ""}`,
+        `MESSAGES\n${d.user ?? ""}`,
+        d.thinking ? `THINKING\n${d.thinking}` : "",
+        `ANSWER\n${d.text ?? ""}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n")
+    : ""
   return (
     <li className="flex flex-col gap-1.5 rounded-md border p-2 text-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -106,10 +163,18 @@ function CallRow({ sid, turnId, c }: { sid: string; turnId: string; c: ModelCall
         {c.cached && <Badge variant="outline">Cached</Badge>}
         {c.fake && <Badge variant="outline">Fake</Badge>}
         <span className="text-xs text-muted-foreground tabular-nums">
-          {Math.round(c.latency_ms)} ms · {c.input_tokens} in, {c.output_tokens} out
-          {c.reasoning_tokens ? `, ${c.reasoning_tokens} thinking` : ""} · ${c.cost_usd.toFixed(4)}
+          {Math.round(c.latency_ms)} ms · {c.input_tokens} in, {c.output_tokens}{" "}
+          out
+          {c.reasoning_tokens ? `, ${c.reasoning_tokens} thinking` : ""} · $
+          {c.cost_usd.toFixed(4)}
         </span>
-        <Button variant="outline" size="sm" className="ml-auto" onClick={load} disabled={busy}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="ml-auto"
+          onClick={load}
+          disabled={busy}
+        >
           {busy && <Spinner data-icon="inline-start" />}
           {open ? "Hide full prompt" : "Show full prompt"}
         </Button>
@@ -120,7 +185,11 @@ function CallRow({ sid, turnId, c }: { sid: string; turnId: string; c: ModelCall
           {err}
         </p>
       )}
-      {open && d && <pre className="max-h-96 overflow-auto rounded-md bg-muted p-2 text-xs whitespace-pre-wrap">{full}</pre>}
+      {open && d && (
+        <pre className="max-h-96 overflow-auto rounded-md bg-muted p-2 text-xs whitespace-pre-wrap">
+          {full}
+        </pre>
+      )}
     </li>
   )
 }
@@ -160,7 +229,11 @@ function TurnCard({ sid, t }: { sid: string; t: Turn }) {
             {t.sources.map((s, i) => (
               <li key={"s" + i}>
                 {s.label ?? s.note ?? show(s)}
-                {s.pages && s.pages.length ? `, page ${s.pages.join(", ")}` : s.page != null ? `, page ${s.page}` : ""}
+                {s.pages && s.pages.length
+                  ? `, page ${s.pages.join(", ")}`
+                  : s.page != null
+                    ? `, page ${s.page}`
+                    : ""}
               </li>
             ))}
           </ul>
@@ -184,7 +257,8 @@ function TurnCard({ sid, t }: { sid: string; t: Turn }) {
           <ul className="flex flex-col gap-0.5 text-xs">
             {checks.map(([k, v]) => (
               <li key={k}>
-                <span className="font-medium">{k}</span>: <span className="text-muted-foreground">{show(v)}</span>
+                <span className="font-medium">{k}</span>:{" "}
+                <span className="text-muted-foreground">{show(v)}</span>
               </li>
             ))}
           </ul>
@@ -193,7 +267,9 @@ function TurnCard({ sid, t }: { sid: string; t: Turn }) {
       <div className="flex flex-col gap-1.5">
         <h4 className="text-xs font-medium">Model calls</h4>
         {t.model_calls.length === 0 ? (
-          <p className="text-xs text-muted-foreground">No model calls on this turn.</p>
+          <p className="text-xs text-muted-foreground">
+            No model calls on this turn.
+          </p>
         ) : (
           <ul className="flex flex-col gap-1.5">
             {t.model_calls.map((c) => (
@@ -202,7 +278,9 @@ function TurnCard({ sid, t }: { sid: string; t: Turn }) {
           </ul>
         )}
         <p className="text-xs text-muted-foreground tabular-nums">
-          Total: {t.totals.calls} calls, {Math.round(t.totals.ms)} ms, {t.totals.input_tokens} in, {t.totals.output_tokens} out, ${t.totals.usd.toFixed(4)}
+          Total: {t.totals.calls} calls, {Math.round(t.totals.ms)} ms,{" "}
+          {t.totals.input_tokens} in, {t.totals.output_tokens} out, $
+          {t.totals.usd.toFixed(4)}
         </p>
       </div>
     </li>
@@ -220,7 +298,9 @@ export function TurnsTab({ sid }: { sid: string }) {
     setBusy(true)
     setErr(null)
     try {
-      const r = await api<TurnsPage>(`admin/students/${sid}/turns?limit=${PAGE}&before=${encodeURIComponent(before)}`)
+      const r = await api<TurnsPage>(
+        `admin/students/${sid}/turns?limit=${PAGE}&before=${encodeURIComponent(before)}`
+      )
       setOlder((p) => [...p, ...r.turns])
       setNext(r.next_before)
     } catch (e) {
@@ -230,32 +310,43 @@ export function TurnsTab({ sid }: { sid: string }) {
     }
   }
 
-  if (first.error) return <ErrorState error={first.error} onRetry={first.reload} />
+  if (first.error)
+    return <ErrorState error={first.error} onRetry={first.reload} />
   if (!first.data) return <Loading step="Reading the tutor turns…" />
   const turns = [...first.data.turns, ...older]
   const cursor = next === undefined ? first.data.next_before : next
   return (
-    <Section title="Tutor turns, newest first" hint="Each card is one question: what it used, what it checked and what the model was sent.">
-      {turns.length === 0 ? (
-        <Empty>No tutor turns on record for this student.</Empty>
-      ) : (
-        <ol className="flex flex-col gap-3">
-          {turns.map((t) => (
-            <TurnCard key={t.id} sid={sid} t={t} />
-          ))}
-        </ol>
-      )}
-      {err && (
-        <p role="alert" className="text-sm text-destructive">
-          {err}
-        </p>
-      )}
-      {cursor && (
-        <Button variant="outline" className="self-start" onClick={() => more(cursor)} disabled={busy}>
-          {busy && <Spinner data-icon="inline-start" />}
-          Load older
-        </Button>
-      )}
-    </Section>
+    <div className="funda-admin">
+      <Section
+        title="Tutor turns, newest first"
+        hint="Each card is one question: what it used, what it checked and what the model was sent."
+      >
+        {turns.length === 0 ? (
+          <Empty>No tutor turns on record for this student.</Empty>
+        ) : (
+          <ol className="flex flex-col gap-3">
+            {turns.map((t) => (
+              <TurnCard key={t.id} sid={sid} t={t} />
+            ))}
+          </ol>
+        )}
+        {err && (
+          <p role="alert" className="text-sm text-destructive">
+            {err}
+          </p>
+        )}
+        {cursor && (
+          <Button
+            variant="outline"
+            className="self-start"
+            onClick={() => more(cursor)}
+            disabled={busy}
+          >
+            {busy && <Spinner data-icon="inline-start" />}
+            Load older
+          </Button>
+        )}
+      </Section>
+    </div>
   )
 }
