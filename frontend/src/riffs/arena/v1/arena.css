@@ -196,3 +196,6 @@
   .ar1-tool { gap: 6px; padding-block: 4px; }
   .ar1-tool-ic { width: 38px; height: 38px; border-radius: 11px; }
 }
+
+/* the home leaves the dock's room itself (its bottom padding), so the shell's dock spacer would only add a scroll */
+html:not([data-edition='proto']) body:has(.ar1-page)::after { display: none; }

@@ -247,6 +247,8 @@ export default function Arena() {
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={<TopBar screen="arena" />} look={mvpDials.surfaceLook}>
+        {/* Arena is one view and its rooms are sessions: the place peeks (pull to the next place) hold off here */}
+        <span data-peek-hold="start end" hidden />
         {mock ? (
           <MockRoom key={hash} o={mockOpp} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
         ) : practiceOpp ? (
