@@ -56,6 +56,8 @@ The design is for the product as it will be, not for whatever happens to be buil
 
 **Who does the reading:** a Codex Sol drives 1–4 Lunas through the `orchestrate` skill (`~/.claude/skills/orchestrate/SKILL.md`: packets, `launch.sh`, Sol at medium, Luna at high, at most 3 Sols and 4 Lunas per session). One Luna per source (PRD parts, tickets, branches, wires delta), each returning a table with fixed columns and citations. The Sol merges them into the feature table and pings you once. You read the table and decide. Keep using Codex lanes like this through the build whenever a question would change what you design ("what does the agent's memory tool return?", "which ticket owns the transcript upload?"). Their credits are plentiful; yours are not. When Codex is out of quota, use the orchestrate skill's scavenging mode.
 
+**Every side job goes to Codex, never to a Haiku subagent:** research, a reference teardown (agentiquette's chapter end), a "why does X differ from the system" investigation, skill edits, audits, the checklist. Brief it with a packet (`/tmp/<task>/PACKET.md`), launch it, keep designing, read its report when it lands. A Haiku subagent for any of this drew an angry correction on 2026-12-04.
+
 ## 3. Ground it in the design system, then grow the system
 
 The design system (`src/base/`, `src/base/glass/`, `src/base/chat/`, `ui.css`, `base.css` and `look-ascii.css` tokens, the Plux icon set, the Studio at `/mvp#studio/system`) is where every screen starts. Most of a new screen is the same: the colour palette, type, spacing, surfaces, buttons (`.pill`, `.ghost`, glass kit), controls, icons and motion tokens. A new screen that doesn't look like it was always part of the app is wrong (taste.md).
@@ -67,11 +69,14 @@ But the system is rarely ready for what comes next. Onboarding needed a chat lay
 3. **Then build the screen on the system,** anchored on it but not limited by it. Where the screen needs something the system can't express, make it in the screen, and note it for step 4.
 4. **Course-correct after a major build only.** After a whole new page, section or a big revamp (not after every tweak), compare the finished screen with the system. Fold what drifted back in: new parts, changed defaults, tokens the screen invented. Commit that separately ("design system: course-correct after X"). Small builds skip this.
 
+**Before writing any new class, search the system for it.** Badges, counts, tags, status, meters, popovers, sheets and quiet buttons already exist (`SystemLab.tsx`, `GlassLab.tsx`, `ui.css`, `base.css`). A screen-local `.td-badge` beside a `GlassBadge` is the mistake the lead calls out first. When the system truly lacks it, add it there (with a comment saying what it's for), then use it.
+
 ## 3b. Make it designed, not cookie-cutter
 
 The system sets the look; the idea for the screen still has to be new. Before building:
 
-1. **Start from the user's drawings.** The product lead sketches flows and layouts and hands them over. A drawing is the source for the flow and the layout: follow its order, structure and placement, then build on top of it (motion, states, the design system's parts, the details it leaves open). Don't redesign what the drawing already decided; ask if a part of it is unclear.
+1. **Start from the user's drawings.** Phone photos arrive as HEIC and often upside down: `sips -s format png x.HEIC --out x.png`, then `sips -r 180` if the writing is inverted, and read the handwriting before guessing. A sketch that says "like this" beats the reference's look; keep the reference's motion and numbers.
+    The product lead sketches flows and layouts and hands them over. A drawing is the source for the flow and the layout: follow its order, structure and placement, then build on top of it (motion, states, the design system's parts, the details it leaves open). Don't redesign what the drawing already decided; ask if a part of it is unclear.
 2. **Study the references.** The ones the user gave first (recordings, shots, links: watch every frame), then the saved refs (`marked` MCP: `search_refs`), then `design/references/inspiration.md`. Write down, per reference, the one thing it does that ours should (a motion, a reveal, a way of showing state), not its look.
 3. **Name the moment.** Each feature gets one authored moment a judge remembers (the pass filling in, the tool box folding). Say it in a line before drawing anything.
 4. **Two or three real directions** through `prototype` for whatever the drawing leaves open: each pushes a different idea, not three colourways. Built on the design system's parts, desktop only, behind a picker. The user picks or mixes; then build that one properly.
@@ -111,6 +116,8 @@ hc run --bg --outlive-parent --name <lane> --label task=<lane> --cwd /tmp/funda-
 hc keys <lane> down; hc keys <lane> enter    # accept the bypass prompt
 ```
 
+**A single-purpose lane works well for one hard asset** (Plux's 3D turn, the knockout outline): the lead said "that whole session should only do that". Send it numbered asks (`ASK2.md`, `ASK3.md`, …) as the lead's feedback arrives, one file per ask, and tell it which ask comes next and which one is dropped. It reports `<lane> askN done`; look at its frames before relaying.
+
 **The brief** (`/tmp/<lane>/BRIEF.md`) holds:
 - the goal in one line, and the user's own words;
 - the feature table rows it owns;
@@ -141,6 +148,8 @@ hc keys <lane> down; hc keys <lane> enter    # accept the bypass prompt
 
 - **Desktop only.** Design, build and walk at 1280–1920 px. No phone layouts, mobile breakpoints or phone shots, in a screen, a design-system part or a lane's brief.
 - **Riffs are versions.** Copy `vN` to `vN+1` (`src/riffs/<flow>/` and `app/riffs/<flow>/`), add one line to `versions.ts`, and never edit an older version unless the user asks.
+- **Say a few words when you've been quiet.** In a long build, one line on what you're doing now and what's next, then carry on.
+- **The lead's feedback comes in bursts mid-turn.** Fold each message into the work in progress at once, and keep a running list so none is dropped across a compaction.
 - **Small tweaks: edit, don't reshoot.** Screenshot only for a new screen, a merge, or the wrap-up walk.
 - The slop pass (`scripts/slop-hook.sh` and the craft floor) runs once when the build is done, not on every edit.
 - The frontend never calls a model. Samples sit behind the backend contract's shapes. Never reshape the backend to fit a screen.

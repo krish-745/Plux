@@ -23,9 +23,9 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   Why: one blur everywhere keeps the glass consistent. Mixed values (8, 16, 18px) are a likely reason it looked "very weird".
   <!-- 2026-11-29: "the glassy is very weird rn" → "its a lot less glassy now" -->
 
-- **Every control is a design-system part: `.pill` (accent, matte, `.ghosted` for quiet; `.ghost` is the round icon button), `.tick`, the glass kit, ui-sdk. Never hand-roll a button, checkbox or chip in a screen's CSS.** Check new screens for `<button className="xx-…">` without `pill`.
+- **Every control, badge, count, tag, status and meter is a design-system part. Before writing a new class, look in the Studio (`/mvp?dev#studio/system`, `src/studio/SystemLab.tsx`, `GlassLab.tsx`): `GlassBadge` for a corner count, `.pill.small` for a tab, `Count` for a changing number, `.ui-status` for a state, `.ui-pill-meter` for a count with progress. The rest: `.pill` (accent, matte, `.ghosted` for quiet; `.ghost` is the round icon button), `.tick`, the glass kit, ui-sdk. Never hand-roll a button, checkbox or chip in a screen's CSS.** Check new screens for `<button className="xx-…">` without `pill`.
   Why: "why does just a guess and other buttons in the diagnostic not use the design system?? cmon bruh silly mistakes".
-  <!-- 2026-12-04 -->
+  <!-- 2026-12-04 ; again on Today's packs: "why aren't you using our design system?? we already have badges and other stuff" -->
 - **Our own things look like our product: dark matte stock, Allo, the braced mark, amber as the one accent. No skeuomorphic props like stamps or rubber-stamp captions.**
   <!-- 2026-12-04, the onboarding pass: "it should look and feel like our own products. the stamps and all are super cringe" -->
 - **Never lay a screen out around dev tools** (the riff pager, DialKit). They float over the product; the product's spacing ignores them.
@@ -33,6 +33,11 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-12-04 -->
 
 ## Colour and emphasis
+
+- **The ground is /mvp's own (`<div className="app-stage"><Sky /></div>`), never a blue-tinted one. Keep `--c-blue` off large areas.**
+  <!-- 2026-12-04, Today: "use the same background as /mvp#today ... right now everything is TOO much blue" -->
+- **A count with a goal (3/4, 7/12) shows its progress as a green stroke round the tag's own outline (`.ui-pill-meter`), tracing the real rounded rectangle, never an ellipse.**
+  <!-- 2026-12-04: "3/4 7/12 these types of tags should have a progress stroke green" ; "it's literally an ellipse ... why isn't it tracing the actual rounded rectangle" -->
 
 - **Each view has three emphasis levels: one main thing at full strength, supporting things quieter, background things faint. Never put everything at full strength.**
   Why: most things on screen don't need the student's attention.
@@ -50,6 +55,17 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-11-13: "This too I don't like this kind of design... the left line" -->
 - **Check pixel detail at 2x zoom before calling a screen done:** no seams, overlapping strokes, blur or clipped ends.
   Why: the product lead zooms in.
+
+- **Secondary detail sits behind a one-line link and opens in a popover (`.ui-pop`), never as a block on the page.** The page keeps one line ("3 things slip").
+  <!-- 2026-12-04, slammed week: "this is too big isn't there any other way to show this? its really bad ui taste" -->
+- **A row's detail opens in a side sheet from the right (the wires Plan sheet: `Drawer side="end"`, 480 px, 16 px inset, radius 24). Hover fills the whole row, with no hairlines cutting through it.**
+  <!-- 2026-12-04: "it could open a sidebar ... wires for the plan" ; the hover glitch screenshot -->
+- **One line for a subtitle under a hero heading. If it wraps, cut words.**
+  <!-- 2026-12-04: "this whole ... base case ... one line" -->
+- **A state after the moment (a pack opened, a card put back) is simple and centred: the object, then quiet `.pill.small.ghosted` buttons right under it. No glowing buttons.**
+  <!-- 2026-12-04: "the opened state is really bad ... make sure its really simple, centered, and no glowing button" -->
+- **The page never scrolls sideways** (`overflow-x: clip` on /mvp), unless a part needs it.
+  <!-- 2026-12-04: "disable horizontal scrolling on ... any page right.. unless it needs it" -->
 
 ## Icons
 
@@ -70,6 +86,23 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-12-04: "morph into different things like status of the agent... like claude code does" ; "the bubble width should be according to the text" -->
 
 ## Motion
+
+- **When something overlaps a set of objects (Plux over the wheel's cards), its outline is a knockout: a gap cut out of the objects behind it, only where they are. No ring, no dark base, nothing on plain ground. Edges are traced at full resolution, never jagged.**
+  <!-- 2026-12-04: "it's not making the whole border black ... it is just taking some kind of subtraction" ; "it's basically jagged" -->
+- **Plux in 3D turns like a ball: the face rides a sphere and wraps out of sight. Never an extruded slab or a coin.**
+  <!-- 2026-12-04: "it's spinning right now like paper" → "you are making a cuboid-type thing or a pin ... I want it to be like an actual sphere" -->
+- **Loops are seamless: a looping strip never shows the same item twice at once and has no visible seam. Add real content (the week's cards) rather than repeat.**
+  <!-- 2026-12-04: "at the end it's disappearing and on the left it's coming ... it should be seamless" -->
+- **Celebrations are half as loud as a first draft: smaller hop, fewer confetti, softer.**
+  <!-- 2026-12-04: "the agent animation is a little too explosive ... make it 50% less explosive" -->
+- **Things dealt onto a stage come from the screen's centre and break out of their container's clip; nothing pops out of a clipped box.**
+  <!-- 2026-12-04: "it should feel like it has broken its clipping" -->
+- **A scroll between a hero and the sections under it snaps and eases (about 720 ms, ease-in-out) instead of resting halfway.**
+  <!-- 2026-12-04: "it should just snap and it should ease in and snap properly" -->
+- **A pressed prompt bar warms from below: a subtle orange subsurface glow, not a ring.**
+  <!-- 2026-12-04: "when I click on it, it should have a subtle glow ... orangish ... subsurface effect" -->
+- **A reference is copied 1:1 in its motion and numbers, but the lead's sketch decides the parts: their sketch beats the reference's look** (agentiquette's chapter-end pill became a ring on our own nav tile).
+  <!-- 2026-12-04: "make this 1:1 but instead of [the pill] do it like this" (IMG_3054) -->
 
 - **A hand-over between two screens blends them: the first screen's ground mixes in the next one's colour, and the exit uses the system's own transition (the glass toast ripple), so the next screen doesn't arrive as "too different".**
   <!-- 2026-12-04, splash → hero: "we want the splash screen to be a mixture of that blue and green so it doesn't feel too different" -->
