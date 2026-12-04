@@ -155,6 +155,25 @@ describe('chat parts', () => {
     expect(screen.getByRole('button', { name: /Archived/ })).toBeTruthy()
   })
 
+  it('threads group under headings (the Board drawer), switch by index, and can hide archive', async () => {
+    const onSwitch = vi.fn()
+    const boards = [
+      { id: 'bst', title: 'Search trees', last: 'Where does a new key go?', group: 'In your plan' },
+      { id: 'sql', title: 'Databases', last: 'What comes back?', group: 'Other lessons' },
+      { id: 'rec', title: 'Recursion', last: '', group: 'In your plan' }
+    ]
+    render(<ThreadList threads={boards} current="sql" now={SAMPLE_NOW} label="Boards" newLabel="New board" groups={['In your plan', 'Other lessons']} archivable={false} foot="Your own questions show up here." onSwitch={onSwitch} />)
+    const heads = screen.getAllByRole('heading', { level: 5 }).map((h) => h.textContent)
+    expect(heads).toEqual(['In your plan', 'Other lessons'])
+    const plan = screen.getByRole('region', { name: 'In your plan' })
+    expect([...plan.querySelectorAll('.cht-thread-title')].map((t) => t.textContent)).toEqual(['Search trees', 'Recursion'])
+    expect(await screen.findByText('New board')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /^Archive / })).toBeNull()
+    expect(document.querySelector('.cht-thread[data-active] .cht-thread-title')?.textContent).toBe('Databases')
+    fireEvent.click(screen.getByText('Recursion'))
+    await vi.waitFor(() => expect(onSwitch).toHaveBeenCalledWith('rec'))
+  })
+
   it('find marks matches and steps', () => {
     const step = vi.fn()
     const matches = findMatches(SAMPLE_FIND, 'rate')

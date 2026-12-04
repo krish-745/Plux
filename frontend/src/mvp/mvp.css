@@ -1174,3 +1174,13 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 .mv-rail-journeys .t-tabs-glass { display: flex; box-sizing: border-box; width: 100%; max-width: 100%; }
 .mv-rail-journeys .t-tabs-glass > [role='radio'] { flex: 1 1 auto; min-width: 0; padding-inline: 8px; }
 .plan-head .t-tabs-glass, .mv-journeys .t-tabs-glass { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+
+/* ── The Board on assistant-ui (/mvp): the dock's composer, its send key, the side talk, the Boards drawer ── */
+[data-edition='mvp'] .field textarea { display: block; width: 100%; min-width: 0; height: 40px; padding: 9px 0; border: 0; outline: 0; background: none; resize: none; overflow: hidden; color: inherit; font: inherit; font-size: 16px; line-height: 22px; white-space: nowrap; caret-color: var(--accent); }
+[data-edition='mvp'] .field textarea::placeholder { color: var(--faint); }
+[data-edition='mvp'] .dock .end .send-slot { bottom: 0; display: grid; place-items: center; width: var(--tool); height: 56px; transition: opacity 160ms ease, scale 320ms var(--ease-spring); }
+[data-edition='mvp'] .btw .btw-talk { height: auto; }
+[data-edition='mvp'] .btw .btw-talk .cht-log { max-height: 280px; gap: 12px; padding: 10px 2px 6px; }
+[data-edition='mvp'] .boards .cht-threads { margin: 0 4px; }
+/* The side talk sits on solid card stock: the speech bubble behind it never shows through (matte, not glass). */
+[data-edition='mvp'] .btw { background: var(--stock, rgb(var(--ground-rgb))); }

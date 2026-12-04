@@ -8,6 +8,7 @@ import { resetAll } from '@/mvp/log'
 import { isSaved } from '@/mvp/notebook'
 import { strengthOf, verdict } from './arc'
 import LessonsScreen from './LessonsScreen'
+import { STOCK } from './stock'
 
 beforeEach(() => {
   sessionStorage.setItem('funda-board-intro', '1')
@@ -110,14 +111,35 @@ describe('a lesson runs on the original Board', () => {
       </Mvp.Provider>
     )
     await run(30000)
-    const rows = screen.getAllByRole('link').filter((l) => l.classList.contains('board-row'))
-    expect(rows.map((r) => r.getAttribute('href'))).toContain('#board/sql')
-    expect(rows.find((r) => r.getAttribute('aria-current') === 'page')?.getAttribute('href')).toBe('#board/bst')
+    /* The drawer is the chat kit's thread list (assistant-ui): one row per lesson, the open one active. */
+    const list = document.querySelector('.boards .cht-threads')!
+    const rows = [...list.querySelectorAll('.cht-thread')]
+    expect(rows.map((r) => r.querySelector('.cht-thread-last')?.textContent)).toContain(STOCK.find((s) => s.card === 'sql')!.title)
+    expect(list.querySelector('.cht-thread[data-active] .cht-thread-last')?.textContent).toBe(STOCK.find((s) => s.card === 'bst')!.title)
+    expect(list.querySelectorAll('.cht-threads-group-h').length).toBeGreaterThan(0)
     const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLInputElement
     await act(async () => void fireEvent.change(field, { target: { value: 'right of 6' } }))
     await act(async () => void fireEvent.submit(field.form!))
     await run(4000)
     expect(screen.getByText(/First try, no hints/)).toBeTruthy()
+  }, 20000)
+
+  it('keeps a side question in the board’s thread, drawn by the chat kit, and sends with its send key', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLTextAreaElement
+    expect(field.tagName).toBe('TEXTAREA')
+    expect(document.querySelector('.dock .send-slot .cht-key')).toBeTruthy()
+    await act(async () => void fireEvent.change(field, { target: { value: '/btw is a heap the same?' } }))
+    await act(async () => void fireEvent.submit(field.form!))
+    await run(500)
+    const panel = document.querySelector('.btw')!
+    expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain('is a heap the same?')
+    expect(panel.querySelector('.cht-msg.cht-a')?.textContent).toContain('A heap only promises')
   }, 20000)
 })
 

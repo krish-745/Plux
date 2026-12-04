@@ -2,7 +2,8 @@
  * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
  * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
 import Chapters from './Chapters'
 import Count from './Count'
@@ -19,6 +20,7 @@ import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS,
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
 import { toast } from '@/base/glass'
+import { AssistantMessage, SendKey, ThreadList, UserMessage, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -96,6 +98,8 @@ function createBoard(mvp = false, showTour = true) {
     pull: 0,
     leaveOpen: false,
     btw: null as { q: string; a: string } | null,
+    /* /mvp: the board's side talk (side questions, questions that aren't answers) as assistant-ui messages. */
+    talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number }[],
     pointing: null as { x: number; y: number } | null,
     stageBox: { w: 1200, h: 800 },
     earned: 0,
@@ -122,7 +126,9 @@ function createBoard(mvp = false, showTour = true) {
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
-  const inputEl = { current: null as HTMLInputElement | null }
+  const inputEl = { current: null as HTMLInputElement | HTMLTextAreaElement | null }
+  /* /mvp: assistant-ui owns the composer's text; the Board clears it through this once it has taken a line. */
+  const composer = { clear: () => {} }
   const pageEl = { current: null as HTMLElement | null }
   const treeEl = { current: null as SVGSVGElement | null }
   /* Vue's nextTick: run once the DOM has caught up with the store. The component flushes this after each commit. */
@@ -345,6 +351,7 @@ function createBoard(mvp = false, showTour = true) {
     S.btw = null
     S.typing = false
     S.draft = ''
+    composer.clear()
     S.browsing = false
     S.sVar = S.sAnswered = S.sCheck = false
     S.sTries = 0
@@ -994,12 +1001,14 @@ function createBoard(mvp = false, showTour = true) {
     const text = S.draft.trim()
     if (!text) return
     S.draft = ''
+    composer.clear()
     if (text.startsWith('/btw')) {
       const q = text.replace('/btw', '').trim() || 'how is a heap different?'
       S.btw = {
         q,
         a: 'A heap only promises that a parent beats its children. A search tree orders left against right, which is why it can find a key and a heap can’t. (Sample answer in this prototype.)'
       }
+      talk(q, S.btw.a)
       S.transcript.push(`btw: ${q}`)
       return
     }
@@ -1026,7 +1035,13 @@ function createBoard(mvp = false, showTour = true) {
     }
     if (S.stage === 'sayback') return S.scene ? endScene(text) : endLesson()
     S.interject = 'Good question. I’ll answer on this board, then come back here. (Sample reply in this prototype.)'
+    talk(text, S.interject)
     setTimeout(() => (S.interject = ''), 2800)
+  }
+  /** A side question and Plux's answer, kept in the board's thread (assistant-ui messages on /mvp). */
+  function talk(q: string, a: string) {
+    const at = Date.now()
+    S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text: q, at }, { id: `a${at}-${S.talk.length}`, role: 'assistant', text: a, at })
   }
 
   function focusInput() {
@@ -1144,7 +1159,7 @@ function createBoard(mvp = false, showTour = true) {
 
   return {
     drafting,
-    S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
+    S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
@@ -1238,6 +1253,7 @@ export default function LearnBoard({ card }: { card?: string }) {
   )
 
   return (
+    <BoardTalk b={b}>
     <div className={cx('learn', { 'boards-on': S.boardsOpen })}>
       <div className="learn-sky">
         <Sky />
@@ -1255,6 +1271,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <Icon name="flag" />
           </button>
         </header>
+        {mvp ? <LessonRows b={b} /> : (<>
         <button
           className="board-new"
           onClick={() => {
@@ -1264,7 +1281,6 @@ export default function LearnBoard({ card }: { card?: string }) {
         >
           <Icon name="plus" size={16} /> New board
         </button>
-        {mvp ? <LessonRows b={b} /> : (<>
         <h4>Courses</h4>
         <div className="course-row">
           <div>
@@ -1842,8 +1858,19 @@ export default function LearnBoard({ card }: { card?: string }) {
                 <Icon name="close" size={16} />
               </button>
             </header>
-            <p className="q">{S.btw.q}</p>
-            <p>{S.btw.a}</p>
+            {mvp ? (
+              /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
+              <ThreadPrimitive.Root className="cht btw-talk">
+                <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
+                  <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                </ThreadPrimitive.Viewport>
+              </ThreadPrimitive.Root>
+            ) : (
+              <>
+                <p className="q">{S.btw.q}</p>
+                <p>{S.btw.a}</p>
+              </>
+            )}
             <button
               className="pill ghosted small"
               onClick={() => {
@@ -1871,6 +1898,21 @@ export default function LearnBoard({ card }: { card?: string }) {
           <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing })} inert={S.browsing}>
             {/* One element the whole way: the capsule widens, the field opens inside it and the tools slide along. Nothing is swapped out. */}
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
+              {mvp ? (
+                /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
+                <ComposerPrimitive.Root className="field" inert={!S.typing}>
+                  <ComposerPrimitive.Input
+                    ref={(el: HTMLTextAreaElement | null) => {
+                      b.inputEl.current = el
+                    }}
+                    rows={1}
+                    maxRows={1}
+                    placeholder={b.placeholder()}
+                    aria-label="Your message"
+                    tabIndex={S.typing ? 0 : -1}
+                  />
+                </ComposerPrimitive.Root>
+              ) : (
               <form
                 className="field"
                 inert={!S.typing}
@@ -1890,6 +1932,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   tabIndex={S.typing ? 0 : -1}
                 />
               </form>
+              )}
               <button className="tool grow" aria-label="Add a file" data-tip="Add a file" tabIndex={S.typing ? 0 : -1}>
                 <Icon name="plus" bold size={26} />
               </button>
@@ -1918,9 +1961,16 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <PlayMark className="pm" playing={!S.paused} size={24} />
                   </button>
                 )}
+                {mvp ? (
+                  /* The design system's send key (chat kit), in every composer. */
+                  <span className={cx('send-slot', { off: !(S.typing && S.draft) })}>
+                    <SendKey stop={false} />
+                  </span>
+                ) : (
                 <button className={cx('round send', { off: !(S.typing && S.draft) })} aria-label="Send" tabIndex={S.typing && S.draft ? 0 : -1} onClick={b.submit}>
                   <Icon name="send" size={20} />
                 </button>
+                )}
               </span>
               <button className={cx('listen', { on: S.listening })} aria-label="Stop listening" tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
                 <span>Listening</span>
@@ -2029,11 +2079,56 @@ export default function LearnBoard({ card }: { card?: string }) {
         </div>
       </main>
     </div>
+    </BoardTalk>
   )
 }
 
 /* ── scene mode, drawn in the Board's own grammar: the focus line, chalk on the page, the rule, rungs ── */
 type Board = ReturnType<typeof createBoard>
+/**
+ * The Board's assistant-ui runtime (/mvp): an external store over the board's side talk. The dock's composer sends
+ * through it, so a typed line reaches the teaching loop exactly as before (`submit`), and side questions come back as
+ * thread messages the chat kit draws. Nothing is fetched; the answers are the board's own samples.
+ */
+function BoardTalk({ b, children }: { b: Board; children: ReactNode }) {
+  const S = b.S
+  const n = S.talk.length
+  const messages = useMemo<ThreadMessageLike[]>(
+    () => S.talk.map((m) => ({ id: m.id, role: m.role, content: [{ type: 'text', text: m.text }], createdAt: new Date(m.at) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [n]
+  )
+  const runtime = useExternalStoreRuntime<ThreadMessageLike>({
+    messages,
+    convertMessage: (m) => m,
+    onNew: async (m) => {
+      S.draft = m.content.flatMap((p) => (p.type === 'text' ? [p.text] : [])).join(' ')
+      b.submit()
+    }
+  })
+  return (
+    <AssistantRuntimeProvider runtime={runtime}>
+      <DraftSync b={b} />
+      {children}
+    </AssistantRuntimeProvider>
+  )
+}
+
+/** Mirrors the composer's text into the board's store (the dock's widths, the say-back bar read it) and hands the
+ * board a way to clear it. */
+function DraftSync({ b }: { b: Board }) {
+  const text = useAuiState((s) => s.composer.text)
+  const aui = useAui()
+  useEffect(() => {
+    b.S.draft = text
+  }, [text, b])
+  useEffect(() => {
+    b.composer.clear = () => aui.composer().setText('')
+    return () => void (b.composer.clear = () => {})
+  }, [aui, b])
+  return null
+}
+
 const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack' }
 const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
 
@@ -2081,31 +2176,42 @@ const topicOf = (card: string, fallback: string) =>
 /** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
 const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
 
-/** The Boards drawer on /mvp: every checked lesson, grouped by course, the open one marked. */
+/** The Boards drawer on /mvp: every checked lesson is a thread on assistant-ui's thread list (the chat kit's
+ * ThreadList), grouped by whether it's in your plan, the open one marked. A row is the topic you know, with the
+ * lesson's question under it. New board goes back to the blank Board. */
 function LessonRows({ b }: { b: Board }) {
   const S = b.S
-  const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : ''
+  useTrack(journey)
+  const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : undefined
   const mine = new Set(journey.personas[journey.personaId].branches.flatMap((x) => x.skills).map((x) => x.id))
-  const groups = [
-    { t: 'In your plan', rows: STOCK.filter((s) => mine.has(s.card)) },
-    { t: 'Other lessons', rows: STOCK.filter((s) => !mine.has(s.card)) }
-  ].filter((g) => g.rows.length)
+  /* A lesson outside every journey has no topic name: its question is the title, said once. */
+  const threads: ThreadInfo[] = STOCK.map((s) => {
+    const title = topicOf(s.card, s.title)
+    return { id: s.card, title, last: title === s.title ? '' : s.title, group: mine.has(s.card) ? IN_PLAN : OTHER }
+  })
   return (
-    <>
-      {groups.map((g) => (
-        <section key={g.t} aria-label={g.t}>
-          <h4>{g.t}</h4>
-          {g.rows.map((s) => (
-            <a key={s.card} className={cx('board-row', { on: s.card === now })} aria-current={s.card === now ? 'page' : undefined} href={`#board/${s.card}`} onClick={() => (S.boardsOpen = false)}>
-              {s.title}
-            </a>
-          ))}
-        </section>
-      ))}
-      <p className="muted">Boards you start with your own question show up here.</p>
-    </>
+    <ThreadList
+      threads={threads}
+      current={now}
+      now={Date.now()}
+      label="Boards"
+      newLabel="New board"
+      groups={[IN_PLAN, OTHER]}
+      archivable={false}
+      foot="Boards you start with your own question show up here."
+      onSwitch={(id) => {
+        S.boardsOpen = false
+        location.hash = `board/${id}`
+      }}
+      onNew={() => {
+        S.boardsOpen = false
+        if (S.phase !== 'idle') b.exitBoard()
+      }}
+    />
   )
 }
+const IN_PLAN = 'In your plan'
+const OTHER = 'Other lessons'
 
 function ScenePage({ b }: { b: Board }) {
   const S = b.S

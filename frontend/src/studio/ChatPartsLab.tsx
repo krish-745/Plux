@@ -225,6 +225,12 @@ function FindPiece() {
   )
 }
 
+const BOARD_THREADS: ThreadInfo[] = [
+  { id: 'bst', title: 'Search trees', last: 'Where does a new key go?', group: 'In your plan' },
+  { id: 'rec', title: 'Recursion', last: 'What does factorial(4) return?', group: 'In your plan' },
+  { id: 'metrics', title: 'Metrics', last: 'Where is the leak?', group: 'Other lessons' }
+]
+
 function ThreadsPiece() {
   const [threads, setThreads] = useState<ThreadInfo[]>(SAMPLE_THREADS)
   const [current, setCurrent] = useState('th1')
@@ -255,6 +261,17 @@ function ThreadsPiece() {
           ['empty', 'None yet']
         ]}
         onChange={setMode}
+      />
+      <p>Grouped, as the Board's drawer: every board is a thread under a heading, with its own words and no archive.</p>
+      <ThreadList
+        threads={BOARD_THREADS}
+        current="bst"
+        now={SAMPLE_NOW}
+        label="Boards"
+        newLabel="New board"
+        groups={['In your plan', 'Other lessons']}
+        archivable={false}
+        foot="Boards you start with your own question show up here."
       />
     </div>
   )

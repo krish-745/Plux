@@ -21,6 +21,8 @@ export type ContextItem = { id: string; label: string; kind: 'page' | 'card' | '
 
 export type SavedPrompt = { id: string; title: string; text: string; tag?: string }
 
-export type ThreadInfo = { id: string; title: string; last: string; at: number; archived?: boolean }
+/** A chat (or a Board: each board is a thread). `group` files it under a heading when the list is grouped; `at` is
+ * left out for things that were never talked in (a lesson not opened yet), so no time shows. */
+export type ThreadInfo = { id: string; title: string; last: string; at?: number; archived?: boolean; group?: string }
 
 export type FindMessage = { id: string; role: 'user' | 'assistant'; text: string }
