@@ -212,12 +212,14 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
-        if lane == "side" and not tc.cites:
+        cites, sources = _cites(out.sentences, tc.passages)
+        if lane == "side" and not cites:
             out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
             out.sentences = [NO_NOTES]
+            cites, sources = [], []
         out.writes = ledger.commit(tc.staged)
         out.shows = tc.shows
-        out.cites, out.sources = _cites(out.sentences, tc.passages)
+        out.cites, out.sources = cites, sources
     if session:
         if not out.fallback_used:
             session.transcript.append({"who": "character", "text": " ".join(out.sentences)})
