@@ -36,7 +36,8 @@ The design is for the product as it will be, not for whatever happens to be buil
 - [ ] **Decisions:** `ops/decisions/` and the register in `ops/status.md`. Anything that adds, cuts or reshapes a feature here.
 - [ ] **Every branch:** what each live `wbs/*` branch has built or is building for this screen (backend routes, contracts, data, the agent's tools). Use `branch-survey.sh` from the orchestrate skill.
 - [ ] **What we have:** `/mvp`, the latest riff for this flow, and the Studio's design-system parts that already serve it.
-- [ ] **The wires delta:** `/tmp/wires-drift/page/wires-delta.html` (served on :5196 when it's up; it can be stale, so check its date against the PRD and tickets). Its screen-by-screen add/change/remove rows.
+- [ ] **The wires delta:** `frontend/docs/wires-delta.html`, served from `/tmp/wires-drift/page/` on :5196 (it can be stale, so check its date against the PRD and tickets). Its screen-by-screen add/change/remove rows.
+- [ ] **Update the wires page with the result:** a `<screen>-status.html` beside it, as `frontend/docs/onboarding-status.html` does: wires then, built now, backend, and Have / Build now / Design ahead per feature, linked from the delta.
 - [ ] **The result:** one table of features and affordances for this screen, each row with its source and a status: *have*, *build now*, *design ahead*. Show it to the user before the build.
 
 **Design for the maximum.** If the PRD or a ticket asks for a feature, design it, even when no branch has built its backend yet. Sample data stands in behind the backend contract's shapes. The frontend leads; the devs see what it needs and push the backend to meet it. Never drop a feature because nobody built it yet, and never cut one the user asked for.
