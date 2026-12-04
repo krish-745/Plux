@@ -7,6 +7,7 @@ import type { RiffVersion } from 'visual-riffs'
  */
 export const versions: RiffVersion[] = [
   { label: 'Onboarding (pinned)', note: 'The onboarding we go ahead with: lanyard talk on the chat layer\'s parts, no mascot beside replies, streamed text, tool calls you can open, times, feedback.', url: '/riffs/onboarding/v4' },
+  { label: 'Onboarding v5 (wired)', note: 'v4 on the real backend: every answer saved, the test-out and rapid fire on checked questions the server grades, the pass written by the model, and finish makes the student, their starting skills and the first plan.', url: '/riffs/onboarding/v5' },
   { label: 'Today v2', note: 'In the real /mvp shell: the deck as agentiquette\'s wheel with Plux on its top card (hold and drag to spin it till it\'s dizzy), the step under it, then Waiting on you, This week and Packs as chest slots.', url: '/riffs/today/v2' },
   { label: 'Notebook v1', note: 'The wires\' Shelf + Library in the real /mvp shell: everything you kept beside a shelf of books. Hover a book and it slides out and turns its cover to you, its part of the log lighting up; click and it opens beside its contents. Saves from elsewhere sit in the dev bar.', url: '/riffs/notebook/v1' },
   { label: 'Plan v1', note: 'The wires\' Trail at Today v2\'s bar: Today, This week, Semester and Degree, each scrolled through fully before a resisted pull (its pill traces a ring) steps out to the next. Goals, Exams, Every card and History in side sheets.', url: '/riffs/plan/v1' },
