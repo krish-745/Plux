@@ -1,0 +1,529 @@
+{
+ "course": {
+  "id": "x_statsmodels_docs_statsmodels",
+  "name": "statsmodels Documentation (repo)",
+  "item": "statsmodels_docs:statsmodels"
+ },
+ "resources": [
+  {
+   "id": "r_0da4b43f3a16",
+   "title": "mixed linear",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/mixed_linear.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_0da4b43f3a16",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_15f6b6d7d681",
+   "title": "version0.11",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.11.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_15f6b6d7d681",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_16f01cb229bf",
+   "title": "api structure",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/api-structure.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_16f01cb229bf",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_20ef72aad774",
+   "title": "version0.13.0",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.13.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_20ef72aad774",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_235a1f5c12e4",
+   "title": "graphics",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/graphics.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_235a1f5c12e4",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_2bb0d2218d5c",
+   "title": "naming conventions",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/naming_conventions.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_2bb0d2218d5c",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_421c6491c9d4",
+   "title": "version0.6",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.6.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_421c6491c9d4",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_51dda6897b05",
+   "title": "internal",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/internal.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_51dda6897b05",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_533833bd6639",
+   "title": "version0.9",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.9.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_533833bd6639",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_55c968b326db",
+   "title": "version0.8",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.8.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_55c968b326db",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_5a206b4a1e1c",
+   "title": "version0.15.0",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.15.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_5a206b4a1e1c",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_5ef3706fabc7",
+   "title": "api",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/api.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_5ef3706fabc7",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_6cc0055a1c66",
+   "title": "version0.12",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.12.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_6cc0055a1c66",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_718021eeba4a",
+   "title": "emplike",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/emplike.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_718021eeba4a",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_72991b2287c9",
+   "title": "version0.13.2",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.13.2.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_72991b2287c9",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_931af83b472a",
+   "title": "version0.14.0",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.14.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_931af83b472a",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_93f2250208c5",
+   "title": "version0.16.0",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.16.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_93f2250208c5",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_a032cc6b7cfa",
+   "title": "version0.5",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.5.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_a032cc6b7cfa",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_b3aa80c0a29b",
+   "title": "pitfalls",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/pitfalls.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_b3aa80c0a29b",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_defd3b682ea0",
+   "title": "about",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/about.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_defd3b682ea0",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_edfcfe8d887a",
+   "title": "version0.7",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.7.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_edfcfe8d887a",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_f651e97b6d8e",
+   "title": "version0.10",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.10.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_f651e97b6d8e",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_fb76bd5c19be",
+   "title": "old changes",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/old_changes.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_fb76bd5c19be",
+   "covers": [
+    {
+     "skill": "acf_pacf",
+     "w": 0.5
+    },
+    {
+     "skill": "var_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_fbea07956bb5",
+   "title": "version0.14.1",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.14.1.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_fbea07956bb5",
+   "covers": [
+    {
+     "skill": "var_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

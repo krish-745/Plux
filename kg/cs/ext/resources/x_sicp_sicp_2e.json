@@ -292,6 +292,241 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_22ed81d71faa",
+   "title": "Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-35.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_22ed81d71faa",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    },
+    {
+     "skill": "compiler_vs_interpreter",
+     "w": 0.2
+    },
+    {
+     "skill": "universal_tm",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_289160c25f6a",
+   "title": "Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-32.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_289160c25f6a",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    },
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5da2e24657a0",
+   "title": "Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-31.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5da2e24657a0",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    },
+    {
+     "skill": "c_program_structure",
+     "w": 0.2
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f7413ac6f4d",
+   "title": "Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-18.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5f7413ac6f4d",
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.3
+    },
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.3
+    },
+    {
+     "skill": "pattern_matching_adts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1392674da3e",
+   "title": "Chapter 1",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-9.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c1392674da3e",
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.4
+    },
+    {
+     "skill": "higher_order_functions",
+     "w": 0.3
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd1cd9d4518e",
+   "title": "Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-20.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cd1cd9d4518e",
+   "covers": [
+    {
+     "skill": "object_lifecycle_memory",
+     "w": 0.3
+    },
+    {
+     "skill": "immutability_purity",
+     "w": 0.3
+    },
+    {
+     "skill": "oop_multithreading",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d18dd4906334",
+   "title": "Chapter 5",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-30.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d18dd4906334",
+   "covers": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.3
+    },
+    {
+     "skill": "c_program_structure",
+     "w": 0.2
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d76f34bded9b",
+   "title": "Structure and Interpretation of Computer Programs",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-34.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d76f34bded9b",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.3
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f08dd2ffcd27",
+   "title": "Chapter 3",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-19.html",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f08dd2ffcd27",
+   "covers": [
+    {
+     "skill": "object_lifecycle_memory",
+     "w": 0.2
+    },
+    {
+     "skill": "immutability_purity",
+     "w": 0.2
+    },
+    {
+     "skill": "oop_multithreading",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

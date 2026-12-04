@@ -106,11 +106,19 @@ def test_return_check_is_scoped_persistent_and_graded_once(client, goal, graph, 
     assert client.post(f"{route}/answer", json=payload).status_code == 404
 
 
-def test_uncovered_and_unoffered_steps_fail_closed(client):
+def test_uncovered_and_unoffered_steps_fail_closed(client, monkeypatch):
     _ok(client.post("/api/admin/reset"))
     base = "/api/students/S028"
     _set_goal(client, "S028", "GOAL_FOUNDER")
     skill = "fnd_a_first_version_iterating"
+    questions_for = retrieve.questions_for
+
+    def without_return_check(graph, topic, *args, **kwargs):
+        if topic == skill and kwargs.get("return_check"):
+            return []
+        return questions_for(graph, topic, *args, **kwargs)
+
+    monkeypatch.setattr(retrieve, "questions_for", without_return_check)
     outside = _ok(client.get(f"{base}/plan/week"))["outside"]
     offered_step = next(step for step in outside if step["skill"] == skill)
     assert not offered_step["check_available"]

@@ -2507,6 +2507,14 @@
     "w": 1.0
    },
    {
+    "skill": "linear_systems",
+    "w": 0.4,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
     "skill": "markov_chains_basics",
     "w": 1.0
    },
@@ -3373,11 +3381,206 @@
    {
     "skill": "x_vanishing_gradients",
     "w": 0.2
+   },
+   {
+    "skill": "best_linear_predictor",
+    "w": 0.7
+   },
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.7
+   },
+   {
+    "skill": "forecast_evaluation",
+    "w": 0.7
+   },
+   {
+    "skill": "point_interval_forecasts",
+    "w": 0.7
+   },
+   {
+    "skill": "state_space_kalman",
+    "w": 0.7
+   },
+   {
+    "skill": "x_time_series_arima",
+    "w": 0.7
+   },
+   {
+    "skill": "x_time_series_seasonality",
+    "w": 0.7
+   },
+   {
+    "skill": "hotelling_test",
+    "w": 0.7
+   },
+   {
+    "skill": "data_transformation_normalization",
+    "w": 0.7
+   },
+   {
+    "skill": "feature_selection_methods",
+    "w": 0.7
+   },
+   {
+    "skill": "regression_metrics",
+    "w": 0.7
+   },
+   {
+    "skill": "linear_inverse_problems",
+    "w": 0.7
+   },
+   {
+    "skill": "linear_systems",
+    "w": 0.7
+   },
+   {
+    "skill": "fourier_transform_basics",
+    "w": 0.7
+   },
+   {
+    "skill": "frequency_domain_filtering",
+    "w": 0.7
+   },
+   {
+    "skill": "simplex_algorithm",
+    "w": 0.7
+   },
+   {
+    "skill": "hungarian_algorithm",
+    "w": 0.7
+   },
+   {
+    "skill": "primal_dual_method",
+    "w": 0.7
+   },
+   {
+    "skill": "dm_prediction_regression",
+    "w": 0.4
+   },
+   {
+    "skill": "kmeans_algorithm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_optimization_adam",
+    "w": 0.4
+   },
+   {
+    "skill": "x_optimization_momentum",
+    "w": 0.4
+   },
+   {
+    "skill": "matrix_factorization_embeddings",
+    "w": 0.4
+   },
+   {
+    "skill": "vector_algebra",
+    "w": 0.4
+   },
+   {
+    "skill": "spectral_partitioning",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_partitioning",
+    "w": 0.4
+   },
+   {
+    "skill": "random_graph_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "random_graph_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_colouring",
+    "w": 0.4
+   },
+   {
+    "skill": "graph_isomorphism",
+    "w": 0.4
+   },
+   {
+    "skill": "handshaking_degree",
+    "w": 0.4
+   },
+   {
+    "skill": "matroids",
+    "w": 0.4
+   },
+   {
+    "skill": "kruskal_mst",
+    "w": 0.4
+   },
+   {
+    "skill": "prim_mst",
+    "w": 0.4
+   },
+   {
+    "skill": "red_black_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "linear_time_selection",
+    "w": 0.4
+   },
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.4
+   },
+   {
+    "skill": "x_dp_on_grids_and_trees",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fenwick_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_segment_tree",
+    "w": 0.4
+   },
+   {
+    "skill": "x_graphs_dijkstra",
+    "w": 0.4
+   },
+   {
+    "skill": "x_kadane_s_algorithm",
+    "w": 0.4
+   },
+   {
+    "skill": "x_trees_and_bst_lca",
+    "w": 0.4
+   },
+   {
+    "skill": "x_numerical_aptitude",
+    "w": 0.4
+   },
+   {
+    "skill": "x_fermi_uncertainty_ranges",
+    "w": 1.0
+   },
+   {
+    "skill": "x_market_making_adverse_selection",
+    "w": 1.0
+   },
+   {
+    "skill": "x_option_static_replication",
+    "w": 1.0
+   },
+   {
+    "skill": "x_quant_ols_gauss_markov",
+    "w": 1.0
+   },
+   {
+    "skill": "x_quant_heteroscedasticity_robust_inference",
+    "w": 1.0
    }
   ],
   "review": {
-   "status": "approved",
-   "by": "tech-1"
+   "status": "proposed"
   }
  },
  {
@@ -6340,6 +6543,87 @@
   "review": {
    "status": "proposed",
    "tagged_by": "skill-map"
+  }
+ },
+ {
+  "id": "goal_ms",
+  "name": "MS",
+  "skills": [
+   {
+    "skill": "area_volume_applications",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "linear_systems",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "reading_comprehension",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "statement_of_purpose",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "summarisation_precis",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_data_interpretation",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_fractions_and_percentages",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_number_sequence_patterns",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_numerical_aptitude",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   }
+  ],
+  "review": {
+   "status": "proposed"
   }
  }
 ]

@@ -1,6 +1,18 @@
 from prototype.api.grading import grade, parse_key
 
 
+def test_rational_numeric_key():
+    key = parse_key("numeric", "−1/3", None)
+    assert key.gradable
+    assert grade(key, "-2/6") is True
+    assert grade(key, "-0.3333") is True
+    assert grade(key, "0") is False
+    assert grade(key, "-1/3 or 5") is False
+    assert grade(key, "-1/0") is False
+    for malformed in ("1/0", "1/-2", "answer 1/2", "1/2; 3/4"):
+        assert not parse_key("numeric", malformed, None).gradable
+
+
 def test_mcq_letter_and_text_keys():
     k = parse_key("mcq", "B", ["a", "b", "c"])
     assert k.gradable and grade(k, 1) is True and grade(k, 0) is False

@@ -1,0 +1,209 @@
+{
+ "course": {
+  "id": "econ_x_a_entrepreneurship_a5_finance_and_fundraising_mit_ocw_15_401_finance_theory_i",
+  "name": "MIT OCW 15.401 Finance Theory I",
+  "item": "A_Entrepreneurship/A5_Finance_and_fundraising/MIT OCW 15.401 Finance Theory I"
+ },
+ "resources": [
+  {
+   "id": "econ_r_c9de63bdeade",
+   "title": "Present Value Relations",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/present-value-relations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_c9de63bdeade",
+   "covers": [
+    {
+     "skill": "present_value_discounting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_d2b6874af24d",
+   "title": "Portfolio Theory",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/portfolio-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_d2b6874af24d",
+   "covers": [
+    {
+     "skill": "portfolio_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_068a22e40780",
+   "title": "Part II of Portfolio Theory (transcript)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/j7d3vcas9-o-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_068a22e40780",
+   "covers": [
+    {
+     "skill": "portfolio_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_43bc84def1c3",
+   "title": "Part I of Portfolio Theory (transcript)",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/tl7lcl90sc0-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_43bc84def1c3",
+   "covers": [
+    {
+     "skill": "portfolio_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_4edeee28fb82",
+   "title": "Present Value Relations Slides 1–36",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_lec02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_4edeee28fb82",
+   "covers": [
+    {
+     "skill": "present_value_discounting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_88686ae8ce73",
+   "title": "Part III of Present Value Relations (transcript)",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/hyc8h5t76be-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_88686ae8ce73",
+   "covers": [
+    {
+     "skill": "present_value_discounting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_a128f3e7c8b7",
+   "title": "Portfolio Theory Slides 1–46",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_a128f3e7c8b7",
+   "covers": [
+    {
+     "skill": "portfolio_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_a4cd3d9d638e",
+   "title": "Part II of Present Value Relations (transcript)",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/4f1j5q3diai-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_a4cd3d9d638e",
+   "covers": [
+    {
+     "skill": "present_value_discounting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_dafba376678b",
+   "title": "Portfolio Theory",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/portfolio-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_dafba376678b",
+   "covers": [
+    {
+     "skill": "portfolio_analysis",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_e2517433f021",
+   "title": "Part I of Present Value Relations (transcript)",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/u03md5enu-0-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.401 Finance Theory I, Fall 2008. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_e2517433f021",
+   "covers": [
+    {
+     "skill": "present_value_discounting",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

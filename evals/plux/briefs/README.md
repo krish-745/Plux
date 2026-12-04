@@ -1,6 +1,6 @@
 # Briefs for the rows that need a person
 
-Three suites need more rows than code can make, written by a teammate (or Antigravity, as with `evals/retrieval_port/GOLD_BRIEF.md`). Every row must pass `PYTHONPATH=. python -m evals.plux.check_cases`. Use made-up students only, card `arrays` or another id from `engine/data/cards.sample.json`, and graph ids from `kg/seed`.
+Three suites need more rows than code can make, written by a teammate (or Antigravity, as with `evals/retrieval_port/GOLD_BRIEF.md`). Every row must pass `PYTHONPATH=. python -m evals.plux.check_cases`. Use made-up students only, card `arrays` or another id from `engine/data/cards.sample.json`, and graph ids from `seed_data/kg`.
 
 | Suite | Have | Target | What a row needs |
 | --- | --- | --- | --- |

@@ -778,6 +778,44 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_1114bdeee7d4",
+   "title": "0159",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0159.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1114bdeee7d4",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a98c437da7a",
+   "title": "0149",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/aip-dev/google.aip.dev/blob/2ccc61a4e09882bdd63aea1a42dceebc37bf3bd5/aip/general/0149.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6a98c437da7a",
+   "covers": [
+    {
+     "skill": "x_apis_grpc",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

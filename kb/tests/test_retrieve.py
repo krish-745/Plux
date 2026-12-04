@@ -56,7 +56,14 @@ def _graph_of(ids):
 
 @pytest.mark.parametrize("graph", ["cs", "me"])
 def test_questions_and_materials_return_real_rows_for_cs_and_me(graph):
-    skill = _skill_in(graph, "tests")
+    skill = _q("""SELECT DISTINCT s.id FROM kg_skills s
+                 JOIN kg_nodes n ON n.id = s.id AND n.graph = %s
+                 JOIN kg_edges e ON e.dst = s.id AND e.type = 'tests'
+                 JOIN kg_nodes src ON src.id = e.src AND src.kind = 'question' AND src.graph = ANY(%s)
+                 JOIN kg_questions q ON q.id = src.id AND q.kind = 'question' AND NOT q.needs_figure
+                 WHERE q.difficulty IS NULL OR q.difficulty BETWEEN 0 AND 10
+                 ORDER BY s.id LIMIT 1""",
+                 graph, list(retrieve.visible(graph)))[0]["id"]
     qs = retrieve.questions_for(graph, skill, (0, 10), limit=5)
     assert qs and all(q["sources"] and q["graph"] in retrieve.visible(graph) for q in qs)
     assert retrieve.skill_materials(graph, _skill_in(graph, "covers", "note"))["notes"]
@@ -85,6 +92,23 @@ def test_shared_quick_checks_are_visible_in_all_common_graph_scopes():
         assert {row["id"]: row["graph"] for row in rows if row["id"] in expected} == dict.fromkeys(expected, "common")
 
 
+def test_shared_goal_only_returns_skills_visible_to_the_requested_graph():
+    goal = "test_shared_goal"
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'goal', 'common')", (goal,))
+        cur.execute("INSERT INTO kg_goals (id, name) VALUES (%s, 'Shared goal')", (goal,))
+        cur.execute(
+            """INSERT INTO kg_edges (src, dst, type, w)
+               SELECT %s, min(id), 'needs', 1 FROM kg_nodes
+               WHERE kind = 'skill' AND graph IN ('cs', 'common', 'econ') GROUP BY graph""",
+            (goal,),
+        )
+
+        assert {r["graph"] for r in retrieve.goal_skills("cs", goal)} == {"cs", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("econ", goal)} == {"econ", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("common", goal)} == {"common"}
+
+
 def test_graph_has_no_default():
     with pytest.raises(TypeError):
         retrieve.questions_for(skill="dfs")  # type: ignore[call-arg]
@@ -103,8 +127,14 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
         for kind in ("question", "note", "resource"):
             ids = [r["id"] for r in _q("SELECT id FROM kg_nodes WHERE graph = %s AND kind = %s ORDER BY id LIMIT 150", graph, kind)]
             for i, s in sources.sources_of(ids).items():
-                assert set(s) == {"kind", "label", "course_code", "exam", "year", "number", "pages", "url", "licence",
-                                  "graph", "recorded", "from", "doc_sha"}, s
+                required = {"kind", "label", "course_code", "exam", "year", "number", "pages", "url", "licence",
+                            "graph", "recorded", "from", "doc_sha"}
+                optional = {"nc", "attribution"} if kind == "resource" else set()
+                assert required <= s.keys() <= required | optional, s
+                if "nc" in s:
+                    assert isinstance(s["nc"], bool)
+                if "attribution" in s:
+                    assert isinstance(s["attribution"], str) and s["attribution"].strip()
                 assert s["graph"] == graph
                 if not s["recorded"]:
                     assert s["label"].startswith(sources.NOT_RECORDED) or "not recorded" in s["label"], s
@@ -185,14 +215,24 @@ def test_me_never_sees_cs():
 # ---- step 4: page-level citations from note parts ----
 
 def test_cite_pages_names_the_matching_part():
-    note = _q("""SELECT note_id FROM kg_note_parts GROUP BY note_id
-                 HAVING count(DISTINCT pages) > 1 ORDER BY note_id LIMIT 1""")[0]["note_id"]
-    parts = _q("SELECT ord, pages, part_text FROM kg_note_parts WHERE note_id = %s ORDER BY ord", note)
-    whole = _q("SELECT pages, note_text FROM kg_notes WHERE id = %s", note)[0]
-    assert "\n\n".join(p["part_text"] for p in parts) == whole["note_text"]  # parts are slices of the note, in order
-    last = parts[-1]
-    assert retrieve.cite_pages(note, question="", answer=last["part_text"][:400]) == last["pages"]
-    assert retrieve.cite_pages(note, question="zzqx") == list(whole["pages"])  # nothing matches: the whole range
+    note = "test_page_citation"
+    first, last = "Granite forms beneath the surface.", "Basalt forms from cooling lava."
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        document = cur.execute(
+            "INSERT INTO documents (sha256, bucket) VALUES (%s, 'test') RETURNING id", ("f" * 64,)
+        ).fetchone()["id"]
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'note', 'cs')", (note,))
+        cur.execute(
+            "INSERT INTO kg_notes (id, name, document_id, pages, note_text) VALUES (%s, %s, %s, %s, %s)",
+            (note, "Example note", document, [2, 3], f"{first}\n\n{last}"),
+        )
+        cur.executemany(
+            "INSERT INTO kg_note_parts (note_id, ord, pages, part_text) VALUES (%s, %s, %s, %s)",
+            [(note, 0, [2], first), (note, 1, [3], last)],
+        )
+        assert retrieve.cite_pages(note, question="granite", answer=last) == [3]
+        assert retrieve.cite_pages(note, question="granite") == [2]
+        assert retrieve.cite_pages(note, question="zzqx") == [2, 3]
 
 
 def test_every_part_page_is_a_page_of_its_note():
@@ -268,6 +308,27 @@ def test_model_key_ignores_the_provider_route():
     keys = {vectors.model_key(m, 768) for m in ("openrouter/openai/text-embedding-3-large", "openai/text-embedding-3-large",
                                                 "text-embedding-3-large")}
     assert keys == {"text-embedding-3-large@768"}
+
+
+def test_embedding_defaults_to_768_when_dimensions_are_unset_or_empty(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from kb import vectors
+
+    model = "openrouter/openai/text-embedding-3-large"
+    monkeypatch.delenv("EMBEDDING_DIMENSIONS", raising=False)
+    assert vectors.model_key(model) == "text-embedding-3-large@768"
+
+    monkeypatch.setenv("EMBEDDING_DIMENSIONS", "")
+    assert vectors.model_key(model) == "text-embedding-3-large@768"
+    assert vectors.model_key("") == ""
+
+    captured = {}
+    monkeypatch.setitem(sys.modules, "litellm", SimpleNamespace(
+        embedding=lambda **kwargs: captured.update(kwargs) or SimpleNamespace(data=[{"embedding": [0.1]}])
+    ))
+    vectors.litellm_embed(model)(["hello"])
+    assert captured["dimensions"] == 768
 
 
 def test_note_parts_embed_resume_go_stale_and_round_trip(vecs, tmp_path):
@@ -399,10 +460,14 @@ def test_search_rows_match_the_agreed_text():
     s = rows["insertion_sort"]
     assert s["level"] == 3 and s["row_text"].startswith(s["ctx"] + " · ") and s["name"] in s["row_text"]
     # three levels (4.1 ad05f34): a topic holding skills is always an L2, so no skill row loses its L2 names
-    assert not _q("""SELECT 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
+    # Materialise level 2 once so seed-wide checks don't expand the search view per edge.
+    assert not _q("""WITH visible_topics AS MATERIALIZED (
+                         SELECT item_id FROM kg_search_rows WHERE level = 2
+                     )
+                     SELECT 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
                      JOIN kg_nodes t ON t.id = e.dst AND t.kind = 'topic'
-                     WHERE e.type = 'part_of' AND NOT EXISTS (SELECT 1 FROM kg_search_rows r
-                                                              WHERE r.item_id = t.id AND r.level = 2) LIMIT 1""")
+                     WHERE e.type = 'part_of' AND NOT EXISTS (SELECT 1 FROM visible_topics r
+                                                              WHERE r.item_id = t.id) LIMIT 1""")
     two = _q("""SELECT e.src AS skill, array_agg(r.name) AS l2s FROM kg_edges e
                 JOIN kg_search_rows r ON r.item_id = e.dst AND r.level = 2
                 JOIN kg_nodes n ON n.id = e.src AND n.kind = 'skill'
@@ -433,3 +498,20 @@ def test_use_cursor_routes_reads_through_an_app_cursor():
         assert retrieve.skills_under(["cs"], "insertion_sort") == ["insertion_sort"] and calls
     finally:
         db.use_cursor(None)
+
+
+def test_shared_goal_only_returns_skills_visible_to_the_requested_graph():
+    goal = "test_shared_goal"
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'goal', 'common')", (goal,))
+        cur.execute("INSERT INTO kg_goals (id, name) VALUES (%s, 'Shared goal')", (goal,))
+        cur.execute(
+            """INSERT INTO kg_edges (src, dst, type, w)
+               SELECT %s, min(id), 'needs', 1 FROM kg_nodes
+               WHERE kind = 'skill' AND graph IN ('cs', 'common', 'econ') GROUP BY graph""",
+            (goal,),
+        )
+
+        assert {r["graph"] for r in retrieve.goal_skills("cs", goal)} == {"cs", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("econ", goal)} == {"econ", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("common", goal)} == {"common"}

@@ -225,7 +225,7 @@ def part_of_weights(child_edges, qfiles):
     return w
 
 
-def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
+def rows(courses, graph, programs, sources, qfiles, nfiles, goals, shared_goals=()):
     """Everything to insert, as plain tuples, so it can be checked without a database."""
     leaf = {n["id"]: n for n in graph["nodes"]}
     progs = defaultdict(set)
@@ -235,6 +235,19 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     ntext.update(bank_notes()[2])
+    recovered = {note["id"] for path, notes in nfiles.items() if path.startswith("intake/notes/")
+                 for note in notes}
+    if recovered:
+        for graph_name in (GRAPH, "common") if GRAPH in ("cs", "me", "econ") else (GRAPH,):
+            seed_notes = HERE.parent / "seed_data" / "kg" / graph_name / "kg_notes.json"
+            with seed_notes.open(encoding="utf-8") as stream:
+                for line in stream:
+                    if line.startswith("{"):
+                        row = json.loads(line.rstrip().rstrip(","))
+                        if row["id"] in recovered:
+                            ntext[row["id"]] = row["note_text"]
+        if not recovered <= ntext.keys():
+            raise ValueError("Recovered note text is missing from the seed")
     # The raw CS build includes common; load() filters rows already loaded there.
     bank = bank_items(include_common=GRAPH == "cs")
     hint = {r["question_id"]: (r["nudge"], r["step"]) for r in _packaged_rows("kg_hints")}
@@ -319,7 +332,12 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 edges[(n["id"], c["skill"], "covers")] = c["w"]
     for g in goals:
         for l in g["skills"]:
-            edges[(g["id"], l["skill"], "needs")] = l["w"]
+            if l.get("graph", GRAPH) == GRAPH:
+                edges[(g["id"], l["skill"], "needs")] = l["w"]
+    for g in shared_goals:
+        for l in g["skills"]:
+            if l.get("graph") == GRAPH:
+                edges[(g["id"], l["skill"], "needs")] = l["w"]
 
     # External courses and files (kg/ext.py): a course node each, a resource node per file
     from ext import ext_sources, load_resources
@@ -335,8 +353,10 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False))
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
+            source = (None, None, None) if r.get("reference_only") else (
+                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
-                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s")))
+                                *source, r.get("duration_s"), r.get("nc"), r.get("attribution")))
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
@@ -426,7 +446,7 @@ def load(conn, data, sources, reset=False, *, commit=True):
     copy("kg_hints", ("question_id", "nudge", "step"), data.get("hints", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
-    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
+    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s", "nc", "attribution"),
          [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
     if any(WORK.parent.glob("*/04_chunks")):
@@ -497,10 +517,10 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_note_parts", 'SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own}'
                       ' ORDER BY note_id COLLATE "C", ord',
      "note_id, ord, pages, part_text"),
-    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
+    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s, r.nc, r.attribution"
                      ' FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id'
                      ' WHERE r.id IN {own} ORDER BY r.id COLLATE "C"',
-     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
+     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s, nc, attribution"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
                  " WHERE origin = 'upload')"
                  ' ORDER BY type COLLATE "C", src COLLATE "C", dst COLLATE "C"', "src, dst, type, w"),
@@ -516,7 +536,7 @@ EXISTING_CONTENT = {
 }
 
 
-def seed_content_gaps(graph, table, rows, path):
+def seed_content_gaps(graph, table, rows, path, *, removed_resources=(), reference_resources=()):
     """Report missing text and loss of already packaged content by stable ID."""
     id_field, *fields = EXISTING_CONTENT[table]
 
@@ -538,8 +558,32 @@ def seed_content_gaps(graph, table, rows, path):
     for old in _json(path / graph / f"{table}.json"):
         item = row_id(old)
         row = current.get(item, {})
+        if table == "kg_resources" and ((item in removed_resources and item not in current)
+                                        or (item in reference_resources and item in current
+                                            and not any(row.get(k) for k in ("sha256", "solution_sha256", "summary")))):
+            continue
         gaps.update((item, field) for field in fields if populated(old.get(field)) and not populated(row.get(field)))
     return sorted(gaps)
+
+
+def reviewed_resource_exceptions(graph):
+    """Only validated rights decisions may deliberately remove resource content."""
+    root = HERE / graph
+    policy = root / "ext" / "resource_rights.json"
+    from ext import load_resources
+
+    projected = {r["id"]: r for f in load_resources(root).values() for r in f["resources"]}
+    if not policy.exists():
+        return set(), set()
+    rights = _json(policy)
+    removed = {rid for rid in rights if rid not in projected}
+    references = {rid for rid in rights if rid in projected and projected[rid].get("reference_only")}
+    return removed, references
+
+
+def resource_rights_violations(rows, removed, references):
+    return [r["id"] for r in rows if r["id"] in removed or
+            (r["id"] in references and any(r.get(k) for k in ("sha256", "solution_sha256", "summary")))]
 
 
 def export_seed(conn, path=SEED):
@@ -556,7 +600,14 @@ def export_seed(conn, path=SEED):
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
             if table in EXISTING_CONTENT:
-                gaps = seed_content_gaps(g, table, map(json.loads, rws), path)
+                removed, references = reviewed_resource_exceptions(g) if table == "kg_resources" else (set(), set())
+                parsed = [json.loads(row) for row in rws]
+                if table == "kg_resources":
+                    violations = resource_rights_violations(parsed, removed, references)
+                    if violations:
+                        errors.append(f"{g}/{table}: {len(violations)} resources violate reviewed rights")
+                gaps = seed_content_gaps(g, table, parsed, path,
+                                         removed_resources=removed, reference_resources=references)
                 if gaps:
                     examples = ", ".join(f"{item}.{field}" for item, field in gaps[:3])
                     errors.append(f"{g}/{table}: {len(gaps)} missing fields ({examples})")
@@ -585,20 +636,21 @@ def read_seed(path=SEED):
     return graphs
 
 
-def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True):
+def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True, record_release=True):
     """Fill the database from the seed in one transaction: every graph in it, or those named in `only`. Without reset a
     graph already loaded is refused (admin edits); with reset it is replaced. Returns {graph: {table: rows}}."""
     blocks = read_seed(path)
     graphs = [g for g in SEED_ORDER if g in blocks and (only is None or g in only)]
     if reset:
+        _clear_uploads(conn, graphs)  # first: it finds the uploads by their notes' graphs, which _clear deletes
         for g in reversed(graphs):  # cs and me go before the common they sit on
-            _clear(conn, True, g)
-        _clear_uploads(conn, graphs)
+            if _loaded(conn, g):
+                _clear(conn, True, g)
     counts = {}
     for g in graphs:
         _clear(conn, False, g)
         counts[g] = _load_block(conn, blocks[g])
-    stamp(conn, graphs, path)
+    stamp(conn, graphs, path, record_release=record_release)
     if graphs:
         # Searches start before autovacuum has collected statistics for the seed.
         conn.execute("ANALYZE kg_nodes, kg_edges, kg_notes, kg_resources, kg_note_parts")
@@ -877,7 +929,7 @@ def apply_pyq_repairs(conn, path=SEED):
     graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
     seed_sha = release.bank_sha(graphs, path)
     version, latest_path = release.latest()
-    if seed_sha != current["bank_sha"] and (version != 39 or seed_sha != _json(latest_path)["bank_sha"]):
+    if seed_sha != current["bank_sha"] and (version not in (39, 51) or seed_sha != _json(latest_path)["bank_sha"]):
         return 0
 
     repairs = _json(HERE / "gates" / "pyq_repairs_v38.json")
@@ -946,6 +998,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
     repairs = _json(HERE / "gates" / "pyq_repairs_t123.json")
     if not repairs:
         return
+    quarantined = release.serving_quarantine()
     rows = conn.execute(
         """SELECT q.id, n.graph, q.format, q.question_text, s.question_text,
                   q.needs_figure, a.answer, a.options
@@ -955,7 +1008,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
            WHERE q.id = ANY(%s) AND q.bank_version <= 41 AND q.source = 'pyq'
              AND q.kind = 'question'
            ORDER BY q.id FOR UPDATE OF q, a""",
-        (sorted(repairs.keys() - release.serving_quarantine()),),
+        (sorted(repairs),),
     ).fetchall()
     if not rows or not path.is_dir():
         return
@@ -968,6 +1021,12 @@ def apply_t123_pyq_repairs(conn, path=SEED):
                for row in release.read(graph, "kg_answer_grading", path)}
     for item, graph, fmt, question_text, stem_text, needs_figure, answer, options in rows:
         evidence = repairs[item]
+        if item in quarantined:
+            # A historical key normalization can update a held row in place.
+            # Require the serving guard and leave its format and hold intact.
+            if (not needs_figure or evidence["kind"] != "key_normalization"
+                    or evidence["before"]["format"] != evidence["after"]["format"]):
+                continue
         if graph != evidence["graph"] or not conn.execute(
             """SELECT 1 FROM kg_question_sources s JOIN documents d ON d.id = s.document_id
                WHERE s.question_id = %s AND d.sha256 = %s AND s.number = %s""",
@@ -1061,8 +1120,144 @@ def record_bank_release(conn, version, manifest):
                  (version, manifest["bank_sha"], json.dumps(manifest)))
 
 
+def activate_quant_bank(conn, path=SEED):
+    """Upgrade an older seeded DB (v46 or any receipt below the newest release) to the newest release manifest,
+    the way the base pins its release (release.latest()), without replacing live graph or student data."""
+    import release
 
-def stamp(conn, graphs, path=SEED):
+    version, manifest_path = release.latest()
+    if version is None or version < 56 or not path.is_dir():
+        return
+    active = conn.execute("SELECT version, sha FROM bank_releases ORDER BY version DESC LIMIT 1").fetchone()
+    if active is None or active[0] >= version:
+        return
+    prior_path = release.OUT / f"bank_v{active[0]}.json"
+    prior = _json(prior_path) if prior_path.exists() else None
+    if not prior or active[1] != prior["bank_sha"]:
+        return
+    manifest = _json(manifest_path)
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if manifest["bank_sha"] != release.bank_sha(graphs, path):
+        return
+
+    area = "x_l1_quant"
+    topics = release.read("cs", "kg_topics", path)
+    skills = [row for row in release.read("cs", "kg_skills", path) if row["course_id"] == area]
+    edges = release.read("cs", "kg_edges", path)
+    topic_ids = {edge["src"] for edge in edges if edge["dst"] == area and edge["type"] == "part_of"}
+    skill_ids = {row["id"] for row in skills}
+    ids = topic_ids | skill_ids
+
+    def quant_edge(edge):
+        src, dst, kind = edge["src"], edge["dst"], edge["type"]
+        if kind == "needs":
+            return src == "goal_quant"
+        if kind == "requires":
+            return src in skill_ids
+        return kind == "part_of" and (dst in topic_ids or (dst == area and src in topic_ids))
+
+    rows = {
+        "kg_nodes": [row for row in release.read("cs", "kg_nodes", path) if row["id"] in ids],
+        "kg_topics": [row for row in topics if row["id"] in topic_ids],
+        "kg_skills": skills,
+        "kg_edges": [edge for edge in edges if quant_edge(edge)],
+    }
+    with conn.cursor() as cur:
+        for table, _, cols in SEED_TABLES:
+            if table not in rows:
+                continue
+            conflict = ("(src, dst, type) DO UPDATE SET w = EXCLUDED.w"
+                        if table == "kg_edges" else "(id) DO NOTHING")
+            cur.execute(f"INSERT INTO {table} ({cols}) SELECT {cols}"
+                        f" FROM json_populate_recordset(NULL::{table}, %s::json) ON CONFLICT {conflict}",
+                        (json.dumps(rows[table]),))
+    # Later releases may add items (v58 adds 258): load those rows too; the rest keeps its membership.
+    pending = set(manifest["bands"]) - set(prior["bands"])
+    pending -= {i for i, in conn.execute("SELECT id FROM kg_questions WHERE id = ANY(%s)", (sorted(pending),))}
+    touched = []
+    for graph in SEED_ORDER:
+        questions = [q for q in release.read(graph, "kg_questions", path) if q["id"] in pending]
+        if not questions:
+            continue
+        touched.append(graph)
+        ids = {q["id"] for q in questions}
+        add = {"kg_questions": questions}
+        for table in ("kg_answers", "kg_answer_grading", "kg_hints"):
+            add[table] = [row for row in release.read(graph, table, path) if row["question_id"] in ids]
+        add["kg_nodes"] = [row for row in release.read(graph, "kg_nodes", path) if row["id"] in ids]
+        add["kg_edges"] = [row for row in release.read(graph, "kg_edges", path) if row["src"] in ids]
+        _load_block(conn, [(table, cols.split(", "), json.dumps(add[table]), len(add[table]))
+                           for table, _, cols in SEED_TABLES if table in add])
+    if pending:
+        stamp(conn, touched, path, only_ids=pending, record_release=False)
+    conn.execute("UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s", (version, active[0]))
+    record_bank_release(conn, version, manifest)
+
+
+def activate_bank_v51(conn, path=SEED):
+    """Add the signed v51 items to a v37/v38 catalogue without replacing existing rows."""
+    import release
+
+    version, manifest_path = release.latest()
+    if version != 51:
+        return {}
+    active = conn.execute("SELECT version, sha FROM bank_releases ORDER BY version DESC LIMIT 1").fetchone()
+    current = _json(manifest_path)
+    if active == (version, current["bank_sha"]):
+        return {}
+    if active is None or active[0] not in (37, 38):
+        raise ValueError("Existing catalogue needs a verified v37 or v38 receipt before activating v51")
+    previous = _json(release.OUT / f"bank_v{active[0]}.json")
+    if active[1] != previous["bank_sha"]:
+        raise ValueError("The existing bank receipt does not match the packaged upgrade source")
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if release.bank_sha(graphs, path) != current["bank_sha"]:
+        raise ValueError("The packaged seed does not match bank v51")
+
+    old_ids = set(previous["bands"])
+    members = set(current["bands"])
+    if not old_ids <= members:
+        raise ValueError("Bank v51 removes IDs from the active release")
+    additions = members - old_ids
+    existing = dict(conn.execute(
+        "SELECT id, bank_version FROM kg_questions WHERE id = ANY(%s)", (sorted(members),)
+    ))
+    if not old_ids <= existing.keys():
+        raise ValueError("The active bank is missing historical questions")
+    if any(existing[item] != version for item in additions & existing.keys()):
+        raise ValueError("A new bank v51 question ID collides with an existing question")
+    pending = additions - existing.keys()
+    counts = {}
+    for graph in SEED_ORDER:
+        questions = [q for q in release.read(graph, "kg_questions", path) if q["id"] in pending]
+        if not questions:
+            continue
+        ids = {q["id"] for q in questions}
+        rows = {"kg_questions": questions}
+        for table in ("kg_answers", "kg_answer_grading", "kg_hints"):
+            rows[table] = [row for row in release.read(graph, table, path) if row["question_id"] in ids]
+        rows["kg_nodes"] = [row for row in release.read(graph, "kg_nodes", path) if row["id"] in ids]
+        rows["kg_edges"] = [row for row in release.read(graph, "kg_edges", path) if row["src"] in ids]
+        sections = [(table, cols.split(", "), json.dumps(rows[table]), len(rows[table]))
+                    for table, _, cols in SEED_TABLES if table in rows]
+        counts[graph] = _load_block(conn, sections)["kg_questions"]
+    if sum(counts.values()) != len(pending):
+        raise ValueError("The packaged additions do not cover bank v51 membership")
+    if pending:
+        stamp(conn, counts, path, only_ids=pending, record_release=False)
+    conn.execute(
+        """UPDATE kg_questions SET bank_version = %s
+           WHERE id = ANY(%s) AND bank_version IN (37, 38)""",
+        (version, sorted(old_ids)),
+    )
+    if conn.execute("SELECT count(*) FROM kg_questions WHERE id = ANY(%s) AND bank_version = %s",
+                    (sorted(members), version)).fetchone()[0] != len(members):
+        raise ValueError("The active bank could not advance to complete v51 membership")
+    record_bank_release(conn, version, current)
+    return counts
+
+
+def stamp(conn, graphs, path=SEED, *, only_ids=None, record_release=True):
     """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
     seed. bank_version is set only when the seed is the one the latest release was cut from."""
     import release
@@ -1074,27 +1269,48 @@ def stamp(conn, graphs, path=SEED):
            for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
     quarantined = release.serving_quarantine()
     found = [(tier, "needs_figure" in fails or q["id"] in quarantined, version, raw.get(q["id"]), q["id"])
-             for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
+             for g in graphs for q, fails, _, _, tier in release.judge(g, path)
+             if only_ids is None or q["id"] in only_ids]
     with conn.cursor() as cur:
         cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"
                         " WHERE id = %s", found)
-    if version is not None:
+    if record_release and version is not None:
         record_bank_release(conn, version, m)
 
 
 def _clear_uploads(conn, graphs):
-    """A reset gives back exactly the seed (PS section 6): live uploads into these graphs go with their nodes (_clear),
-    and so do their upload rows and documents. A reset of every graph also empties the upload log and the model cache."""
+    """A reset gives back exactly the seed (PS section 6). Every live upload that wrote into one of these graphs is
+    undone whole, in every graph it touched (all or nothing per upload), then its row goes. An upload document is
+    deleted only when nothing references it: kg_question_sources and kg_resources point at documents with no ON DELETE,
+    so deleting a cited one would abort the reset. A reset of every graph also empties the upload log and the model
+    cache."""
     if not conn.execute("SELECT to_regclass('kg_uploads') IS NOT NULL").fetchone()[0]:
         return  # a database from before migration 015
-    if set(graphs) >= set(SEED_ORDER):
-        conn.execute("DELETE FROM kg_uploads")
-        conn.execute("DELETE FROM kg_llm_cache")
+    full = set(graphs) >= set(SEED_ORDER)
+    has_graphs = conn.execute("SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'kg_uploads'"
+                              " AND column_name = 'graphs')").fetchone()[0]
+    if full:
+        ups = conn.execute("SELECT id, document_id FROM kg_uploads").fetchall()
     else:
-        conn.execute("DELETE FROM kg_uploads WHERE graph = ANY(%s)", (list(graphs),))
+        by_graphs = "OR u.graphs && %(g)s::text[]" if has_graphs else ""
+        ups = conn.execute(f"""SELECT u.id, u.document_id FROM kg_uploads u WHERE u.graph = ANY(%(g)s)
+                               {by_graphs}
+                               OR EXISTS (SELECT 1 FROM kg_notes n JOIN kg_nodes k ON k.id = n.id
+                                          WHERE n.document_id = u.document_id AND k.graph = ANY(%(g)s))""",
+                           {"g": list(graphs)}).fetchall()
+    docs = [d for _, d in ups if d]
+    if docs:
+        conn.execute("""DELETE FROM kg_nodes WHERE origin = 'upload'
+                        AND id IN (SELECT id FROM kg_notes WHERE document_id = ANY(%s))""", (docs,))
+    if ups:
+        conn.execute("DELETE FROM kg_uploads WHERE id = ANY(%s)", ([u for u, _ in ups],))
+    if full:
+        conn.execute("DELETE FROM kg_llm_cache")
     conn.execute("""DELETE FROM documents d WHERE d.bucket = 'admin_upload'
                     AND NOT EXISTS (SELECT 1 FROM kg_notes WHERE document_id = d.id)
-                    AND NOT EXISTS (SELECT 1 FROM kg_uploads WHERE document_id = d.id)""")
+                    AND NOT EXISTS (SELECT 1 FROM kg_uploads WHERE document_id = d.id)
+                    AND NOT EXISTS (SELECT 1 FROM kg_question_sources WHERE document_id = d.id)
+                    AND NOT EXISTS (SELECT 1 FROM kg_resources WHERE document_id = d.id)""")
 
 
 def _load_block(conn, sections):

@@ -2221,5 +2221,217 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_hsx38_10cc6e_61aa1220",
+  "course_id": "HSX38",
+  "from_source": "src_10cc6e20118e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "smith_diamond_water",
+    "w": 0.5
+   },
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_28af97_f9654132",
+  "course_id": "HSX38",
+  "from_source": "src_28af972365b4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "time_preference_interest",
+    "w": 0.5
+   },
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_3861f6_ea28e1a9",
+  "course_id": "HSX38",
+  "from_source": "src_3861f6d873ac",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "petty_political_arithmetic",
+    "w": 0.5
+   },
+   {
+    "skill": "smith_role_of_state",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_767138_9be14cb0",
+  "course_id": "HSX38",
+  "from_source": "src_76713863cd84",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "post_keynes_neoclassical_synthesis",
+    "w": 0.5
+   },
+   {
+    "skill": "walras_general_equilibrium",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_8be826_d02e41a6",
+  "course_id": "HSX38",
+  "from_source": "src_8be8260e1b24",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.5
+   },
+   {
+    "skill": "smith_natural_incomes",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_9a66db_efc09fc9",
+  "course_id": "HSX38",
+  "from_source": "src_9a66db85d2d7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "smith_natural_incomes",
+    "w": 0.5
+   },
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_a2d30c_b42da8df",
+  "course_id": "HSX38",
+  "from_source": "src_a2d30c9e2db1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.5
+   },
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_d03898_481f7c36",
+  "course_id": "HSX38",
+  "from_source": "src_d038985c5288",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "post_keynes_neoclassical_synthesis",
+    "w": 0.5
+   },
+   {
+    "skill": "smith_role_of_state",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_daf3d9_15f6cb71",
+  "course_id": "HSX38",
+  "from_source": "src_daf3d9831697",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pareto_efficiency",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

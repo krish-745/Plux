@@ -408,6 +408,48 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_8180326c635e",
+   "title": "best practice questions",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/best-practice-questions.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8180326c635e",
+   "covers": [
+    {
+     "skill": "x_coding_round_dsa",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_913a0e9f610d",
+   "title": "oop",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/yangshun/tech-interview-handbook/blob/e1d28e8886c0b6ff3e50da991ce0e895134ddc59/apps/website/contents/algorithms/oop.md",
+   "licence": "MIT",
+   "from_source": "xsrc_913a0e9f610d",
+   "covers": [
+    {
+     "skill": "x_class_design",
+     "w": 0.7
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

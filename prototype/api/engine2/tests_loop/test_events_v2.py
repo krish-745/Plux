@@ -99,7 +99,7 @@ def test_right_but_not_sure_shows_in_the_students_evidence(client):
     r = client.post(f"/api/students/S026/blocks/{b['topic']}/answers", json={"answers": [
         {"item_id": q["item_id"], "response": 0 if q["format"] != "msq" else [0], "seconds": 20, "confidence": 1}
         for q in qs]}).json()
-    shown = client.get("/api/engine2/S026/evidence").json()["rows"]
+    shown = client.get("/api/admin/engine2/S026/evidence").json()["rows"]
     assert len(shown) == len(qs)
     for row, res in zip(shown, r["results"], strict=True):
         assert row["weight_factor"] == (0.6 if res["correct"] else 1.0), row

@@ -3,7 +3,7 @@
     PYTHONPATH=. python -m evals.plux.check_cases [file ...]
 
 Exit 0 when every row is valid. Checks: unique ids, each suite's required keys, lane and tool names from spec.py, error
-codes from 04c §3, graph ids (card, skill, ids, around.skill) real in kg/seed, and nothing that looks like an email
+codes from 04c §3, graph ids (card, skill, ids, around.skill) real in seed_data/kg, and nothing that looks like an email
 or a roll number (docs/anonymity.md).
 """
 from __future__ import annotations

@@ -22,7 +22,7 @@ Pair = tuple[str, int]
 @dataclass(frozen=True)
 class Group:
     name: str
-    kind: str  # rule | prereq | core | milestone | hours_cap | keep
+    kind: str  # rule | prereq | core | milestone | hours_cap | keep | calendar
     detail: str
     relaxable: bool
     data: dict[str, Any]
@@ -171,7 +171,15 @@ def milestone_groups(p: Problem) -> list[Group]:
 
 def milestone_reachable(p: Problem, skill: str, deadline: int) -> bool:
     """Some eligible offering could meet it. If none can, the milestone is reported, not enforced."""
-    return any(t <= deadline and skill in p.courses[c].skills for c, t in p.pairs)
+    return any(t <= deadline and skill in p.courses[c].skills
+               for c, t in (p.pairs if p.study_days is None else p.study_days))
+
+
+def calendar_groups(p: Problem) -> list[Group]:
+    if p.study_days is None or p.pairs.keys() <= p.study_days.keys():
+        return []
+    return [Group("calendar", "calendar", "Courses need a study day outside exam windows and bookings",
+                  False, {}, _forbid_pairs(lambda b, pair: pair not in p.study_days))]
 
 
 def hours_cap_group(p: Problem) -> Group:
@@ -195,7 +203,7 @@ def keep_groups(p: Problem) -> list[Group]:
 
 def all_groups(p: Problem) -> list[Group]:
     return [*(rule_group(p, r) for r in p.rules), hours_cap_group(p), *core_groups(p), *prereq_groups(p),
-            *milestone_groups(p), *keep_groups(p)]
+            *calendar_groups(p), *milestone_groups(p), *keep_groups(p)]
 
 
 # --- build ---------------------------------------------------------------------------------------

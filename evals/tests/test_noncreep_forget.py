@@ -64,3 +64,47 @@ def test_e3_leaves_the_environment_as_it_found_it(monkeypatch):
     before = dict(os.environ)
     nf.e3_forget()
     assert dict(os.environ) == before
+
+
+def _stores_or_skip():
+    rows = nf.e3_stores()
+    if all(r["status"] == "NOT_BUILT" for r in rows) and "Postgres" in rows[0]["summary"]:
+        pytest.skip(rows[0]["summary"])
+    return {r["row"]: r for r in rows}
+
+
+def test_store_rows_green_on_clean_code():
+    rows = _stores_or_skip()
+    assert {r["status"] for r in rows.values()} <= {"PASS", "NOT_BUILT"}
+    assert rows["e3_turns"]["status"] == "PASS" and rows["e3_door"]["status"] == "PASS"
+
+
+def test_planted_turn_leak_turns_only_the_turns_row_red(monkeypatch):
+    _stores_or_skip()
+    from prototype.api import forget
+
+    monkeypatch.setattr(forget, "_scrub", lambda cur, sid, turn_ids, words: set())
+    rows = {r["row"]: r for r in nf.e3_stores()}
+    assert rows["e3_turns"]["status"] == "FAIL" and rows["e3_turns"]["canary_hits"] == 9
+    assert rows["e3_door"]["status"] == "PASS"
+
+
+def test_planted_door_log_leak_turns_the_door_row_red(monkeypatch):
+    _stores_or_skip()
+    from prototype.api import forget
+
+    monkeypatch.setattr(forget, "_sqlite", lambda sid: {})
+    rows = {r["row"]: r for r in nf.e3_stores()}
+    assert rows["e3_door"]["status"] == "FAIL" and rows["e3_door"]["canary_hits"] == 9
+    assert rows["e3_turns"]["status"] == "PASS"
+
+
+def test_planted_vector_leak_turns_the_vectors_row_red(monkeypatch):
+    rows = _stores_or_skip()
+    if rows["e3_vectors"]["status"] == "NOT_BUILT":
+        pytest.skip(rows["e3_vectors"]["summary"])
+    from prototype.api import vectors
+
+    monkeypatch.setattr(vectors, "forget", lambda cur, sid, ids=None: None)
+    red = {r["row"]: r for r in nf.e3_stores()}
+    assert red["e3_vectors"]["status"] == "FAIL" and red["e3_vectors"]["canary_hits"] == 9

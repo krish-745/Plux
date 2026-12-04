@@ -95,13 +95,8 @@ def test_full_onboarding_reaches_a_valid_first_plan_with_tested_evidence(client)
     claim = next(s["code"] for s in o["subjects"] if s["checkable"] and s["semester"] and s["semester"] >= 3)
     d = _start(client, claims={claim: "comfortable"})
     asked, end = _run_check(client, d, "right")
-    assert 1 <= len(asked) <= 8
-    per = {}
-    for code, _, _ in asked:
-        per[code] = per.get(code, 0) + 1
+    assert len(asked) == end["progress"]["cap"] == 3
     assert asked[0][0] == claim, "a claimed subject is checked first"
-    assert all(n <= 3 for n in per.values())
-    assert all(n == 2 for n in per.values()), "two right answers in a row settle a subject"
     out = _finish(client, d)
     sid = out["student_id"]
     assert sid.startswith("U")
@@ -120,18 +115,18 @@ def test_full_onboarding_reaches_a_valid_first_plan_with_tested_evidence(client)
 def test_dont_know_everywhere_ends_quickly_and_says_so(client):
     d = _start(client, semester=3, claims={})
     asked, end = _run_check(client, d, "dont_know")
-    assert asked and len(asked) <= 8
+    assert len(asked) == 3
     assert all(s["level"] == "needs_work" for s in end["summary"])
     out = _finish(client, d)
     assert all(c["right"] == 0 for c in out["reveal"]["checked"])
 
 
-def test_a_semester_one_student_with_no_claims_has_nothing_to_check(client):
+def test_a_semester_one_student_with_no_claims_checks_their_goal(client):
     d = _start(client, semester=1, claims={})
     asked, end = _run_check(client, d)
-    assert asked == [] and end["summary"] == []
+    assert len(asked) == 3 and end["summary"]
     out = _finish(client, d)
-    assert out["reveal"]["checked"] == [] and out["reveal"]["plan"]["semesters"] >= 1
+    assert out["reveal"]["checked"] and out["reveal"]["plan"]["semesters"] >= 1
 
 
 def test_not_sure_needs_the_sharpen_step_before_finishing(client):

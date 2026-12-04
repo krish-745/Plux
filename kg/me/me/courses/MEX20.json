@@ -235,9 +235,7 @@
      "id": "aliasing_anti_aliasing",
      "name": "Aliasing error and anti-aliasing filtering",
      "source": "syllabus",
-     "requires": [
-      "sampling_rate_nyquist"
-     ]
+     "requires": []
     }
    ]
   },

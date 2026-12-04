@@ -1,0 +1,129 @@
+{
+ "course": {
+  "id": "x_mit_ocw_18_s096_topics_in_mathematics_with_applications_in_finance_fall_2013",
+  "name": "Topics in Mathematics with Applications in Finance",
+  "item": "mit_ocw:18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013"
+ },
+ "resources": [
+  {
+   "id": "r_d602e9653c44",
+   "title": "Case Study 7: Factor Modeling of US Treasury Yields",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_casestudy7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_d602e9653c44",
+   "covers": [
+    {
+     "skill": "feature_extraction_projection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_19ab358867b1",
+   "title": "Projects",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/projects/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_19ab358867b1",
+   "covers": [
+    {
+     "skill": "feature_extraction_projection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_336957312795",
+   "title": "Lecture 10: Regularized Pricing and Risk Models (transcript)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/aga-tak3c3m-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_336957312795",
+   "covers": [
+    {
+     "skill": "feature_extraction_projection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_5339e640646f",
+   "title": "Factor Modeling",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_5339e640646f",
+   "covers": [
+    {
+     "skill": "feature_extraction_projection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_e24e23382d3c",
+   "title": "Lecture 15: Factor Modeling (transcript)",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/ro07evewbce-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_e24e23382d3c",
+   "covers": [
+    {
+     "skill": "feature_extraction_projection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_ef3d563c50f7",
+   "title": "Regularized Pricing and Risk Models",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_ef3d563c50f7",
+   "covers": [
+    {
+     "skill": "feature_extraction_projection",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

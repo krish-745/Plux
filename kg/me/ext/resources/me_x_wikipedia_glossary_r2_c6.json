@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "me_x_wikipedia_glossary_r2_c6",
+  "name": "Wikipedia glossary R2 (C6 - Heat transfer)",
+  "item": "wikipedia:glossary_r2_c6"
+ },
+ "resources": [
+  {
+   "id": "me_r_f75f3a8b005b",
+   "title": "Thermal conduction",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Thermal_conduction",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_f75f3a8b005b",
+   "covers": [
+    {
+     "skill": "conduction_fourier_law_1d",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

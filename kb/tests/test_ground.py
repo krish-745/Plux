@@ -44,6 +44,30 @@ def test_ground_resolves_skills_and_cites_passages(fake_model):
     assert set(r.ms) == {"embed", "nodes", "passages"}
 
 
+def test_resolved_skills_without_material_say_no_scope_and_do_not_widen(fake_model, monkeypatch):
+    """T226: skills resolve, none has linked material -> fallback no_scope, the skill ids kept, no passages, no silent
+    search of the whole graph; widen=True searches it and marks every row out of scope."""
+    monkeypatch.setattr(retrieve, "_scope", lambda cur, graphs, skills: [])
+    r = g.ground("cs", QUERY, record_event=False)
+    assert r.fallback == "no_scope" and r.skills and r.passages == []
+    w = g.ground("cs", QUERY, record_event=False, widen=True)
+    assert w.fallback == "no_scope" and w.skills == r.skills
+    assert w.passages and not any(p["in_scope"] for p in w.passages)
+
+
+def test_no_scope_is_written_to_the_trace(fake_model, monkeypatch):
+    monkeypatch.setattr(retrieve, "_scope", lambda cur, graphs, skills: [])
+    g.ground("cs", QUERY)
+    with db.cursor() as cur:
+        cur.execute("SELECT reason FROM retrieval_events ORDER BY id DESC LIMIT 1")
+        assert cur.fetchone()["reason"] == "no_scope"
+
+
+def test_material_in_scope_is_not_no_scope(fake_model):
+    r = g.ground("cs", QUERY, record_event=False)
+    assert r.fallback is None and r.passages and all(p["in_scope"] for p in r.passages)
+
+
 def test_ground_reuses_the_turn_vector_or_words_only_decision(fake_model, monkeypatch):
     calls = []
     qv = (vectors.model_key(), vectors.to_halfvec(fake_embed([QUERY])[0]))

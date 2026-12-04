@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "answers": [
+    {
+      "kind": "mock",
+      "task_id": "mock:flow-critique",
+      "answer": "Show an empty state that tells shoppers how to add their first item. If the payment fails, show an error message with a chance to retry. Add a confirmation step so shoppers can verify the total.",
+      "reference_band": "high"
+    },
+    {
+      "kind": "mock",
+      "task_id": "mock:flow-critique",
+      "answer": "empty state; payment error; confirmation step",
+      "reference_band": "low"
+    },
+    {
+      "kind": "viva",
+      "task_id": "viva:viva_01:q1",
+      "answer": "I started with a rough map of the first run. After that we tried the flow with new users. My contribution was the redesign of the empty dashboard.",
+      "reference_band": "high"
+    },
+    {
+      "kind": "viva",
+      "task_id": "viva:viva_01:q1",
+      "answer": "The final version looked professional.",
+      "reference_band": "low"
+    },
+    {
+      "kind": "roleplay",
+      "task_id": "roleplay:probability_01",
+      "answer": "I track whether the last toss was a head. I write a recurrence for the expected time from each state. Solving those equations gives six expected tosses from the start.",
+      "reference_band": "high"
+    },
+    {
+      "kind": "roleplay",
+      "task_id": "roleplay:probability_01",
+      "answer": "one head; recurrence; six",
+      "reference_band": "low"
+    }
+  ]
+}

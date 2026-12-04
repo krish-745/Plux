@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from kb import db, sources
+from kb import db, figures, sources
 
 GRAPHS = ("common", "cs", "me", "econ", "founder", "design")
 VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"), "econ": ("econ", "common"),
@@ -80,8 +80,9 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
             """SELECT m.item AS id, max(m.w) AS w, nn.kind, nn.graph
                FROM kg_skill_material m JOIN kg_nodes nn ON nn.id = m.item
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
+               LEFT JOIN kg_resources r ON r.id = nn.id
                WHERE m.skill = %s AND m.type = 'covers' AND nn.kind IN ('note', 'resource')
-                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s)
+                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s) AND r.licence IS DISTINCT FROM 'proprietary'
                GROUP BY m.item, nn.kind, nn.graph ORDER BY max(m.w) DESC NULLS LAST, m.item""",
             (skill, list(visible(graph)), list(visible(graph))),
         )
@@ -141,14 +142,15 @@ def prereqs(graph: str, skill: str, depth: int = 3) -> list[dict]:
 
 
 def goal_skills(graph: str, goal: str) -> list[dict]:
-    """The skills a goal `needs`, with their weights."""
+    """The visible skills a goal `needs`, with their weights."""
     with db.cursor() as cur:
         cur.execute(
             """SELECT e.dst AS id, k.name, ns.graph, e.w AS weight FROM kg_edges e
-               JOIN kg_nodes ng ON ng.id = e.src AND ng.kind = 'goal' AND ng.graph = ANY(%s)
+               JOIN kg_nodes ng ON ng.id = e.src AND ng.kind = 'goal' AND ng.graph = ANY(%(graphs)s)
                JOIN kg_skills k ON k.id = e.dst JOIN kg_nodes ns ON ns.id = e.dst AND ns.kind = 'skill'
-               WHERE e.src = %s AND e.type = 'needs' ORDER BY e.w DESC NULLS LAST, e.dst""",
-            (list(visible(graph)), goal),
+               WHERE e.src = %(goal)s AND e.type = 'needs' AND ns.graph = ANY(%(graphs)s)
+               ORDER BY e.w DESC NULLS LAST, e.dst""",
+            {"graphs": list(visible(graph)), "goal": goal},
         )
         return [{**dict(r), "weight": float(r["weight"] or 0.0), "rank": float(r["weight"] or 0.0)} for r in cur.fetchall()]
 
@@ -174,8 +176,8 @@ def skill_courses(graph: str, skill: str) -> list[dict]:
 
 FTS_CONFIG = "english"  # settled by evals/sources/fts_settle.py on 1.1; the gold-set sweep can override it
 FTS_MODE = "any"        # "any": match any word, ranked by how many match; "all": every word required
-RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer
-KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256)
+RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer; the 768 rerun confirmed k=30 (I-405, "Rerun at 768")
+KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256); k=30 also held in the 768 rerun (I-405, "Rerun at 768")
 POOL = 50               # candidates taken from each list before fusing
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -215,6 +217,8 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
     cur.execute(
         """SELECT v.item_id FROM kg_vectors v JOIN kg_nodes n ON n.id = v.item_id
            WHERE v.model = %s AND n.graph = ANY(%s) AND n.kind = ANY(%s) AND (%s::text[] IS NULL OR v.item_id = ANY(%s))
+             AND (n.kind <> 'resource' OR NOT EXISTS (
+                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence IN ('link_only', 'proprietary')))
            ORDER BY v.embedding <=> %s::halfvec, v.item_id LIMIT %s""",
         (model, list(graphs), list(kinds), within, within, vec, n))
     return [r["item_id"] for r in cur.fetchall()]
@@ -344,6 +348,15 @@ def _scope(cur, graphs: list[str], skills: list[str]) -> list[str]:
     return [r["item"] for r in cur.fetchall()]
 
 
+def scope_of(graph: str | list[str], skills: list[str]) -> list[str]:
+    """The material ids `passages` would search for these skills; empty when none of them has linked material."""
+    graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
+    if not skills:
+        return []
+    with db.cursor() as cur:
+        return _scope(cur, graphs, skills)
+
+
 def _skills_of(graph, hits: list[dict]) -> list[str]:
     """Skill ids from find_nodes rows: a topic or course stands for its skills (skills_under)."""
     ids: list[str] = []
@@ -352,8 +365,70 @@ def _skills_of(graph, hits: list[dict]) -> list[str]:
     return list(dict.fromkeys(ids))
 
 
+def _external_passages(graphs: list[str], text: str, skills: list[str] | None, k: int,
+                       approved_only: bool) -> list[dict]:
+    query = _tsquery(text, FTS_MODE)
+    if not query or not graphs or k < 1:
+        return []
+    with db.cursor() as cur:
+        cur.execute(
+            """WITH needle AS (SELECT to_tsquery('english', %(q)s) AS q)
+               SELECT p.passage, ts_rank_cd(p.tsv, needle.q, 32) AS rank, linked.skills, linked.public_url
+               FROM kg_external_passages p CROSS JOIN needle
+               JOIN LATERAL (
+                   SELECT array_agg(DISTINCT e.dst ORDER BY e.dst) AS skills,
+                          bool_or(NOT coalesce(d.dev_only, false)) AS public_url
+                   FROM documents d JOIN kg_resources r ON r.document_id = d.id AND r.role = 'teach'
+                   JOIN kg_nodes n ON n.id = r.id AND n.graph = p.graph
+                   JOIN kg_edges e ON e.src = r.id AND e.type = 'covers'
+                   WHERE d.sha256 = p.source_sha256 AND e.dst = ANY(p.skill_ids)
+                     AND coalesce(r.licence, '') NOT IN ('link_only', 'internal_only', 'proprietary')
+                     AND (%(skills)s::text[] IS NULL OR e.dst = ANY(%(skills)s))
+                     AND (NOT %(approved)s OR (
+                         p.passage->>'source_review' = 'approved'
+                         AND (p.passage->'approved_skill_ids') ? e.dst))
+               ) linked ON linked.skills IS NOT NULL
+               WHERE p.graph = ANY(%(graphs)s) AND p.tsv @@ needle.q
+                 AND p.passage->>'kind' = 'ext_chunk'
+                 AND p.passage->>'status' IN ('ship', 'ship_nc')
+                 AND p.passage->>'licence' NOT IN ('link_only', 'internal_only', 'proprietary')
+               ORDER BY rank DESC, p.graph, p.id LIMIT %(k)s""",
+            {"q": query, "graphs": graphs, "skills": skills, "k": k, "approved": approved_only},
+        )
+        return [{**row["passage"], "skill_ids": row["skills"], "rank": float(row["rank"]),
+                 "url": row["passage"].get("url") if row["public_url"] else None}
+                for row in cur.fetchall()]
+
+
+def figure_passages(graphs: list[str], *, skill_id: str | None = None, passage_id: str | None = None,
+                    k: int = 1) -> list[dict]:
+    """Look up approved internal figure metadata by an exact skill or passage ID, without an embedding."""
+    if not figures.enabled() or bool(skill_id) == bool(passage_id) or k < 1:
+        return []
+    allowed = list(dict.fromkeys(g for graph in graphs for g in visible(graph)))
+    if not allowed:
+        return []
+    with db.cursor() as cur:
+        cur.execute(
+            """SELECT p.passage
+               FROM kg_external_passages p
+               WHERE p.graph = ANY(%(graphs)s)
+                 AND p.provenance = 'internal'
+                 AND p.passage->>'kind' = 'figure'
+                 AND p.passage->'reviewed' = 'true'::jsonb
+                 AND ((%(skill)s::text IS NOT NULL AND %(skill)s = ANY(p.skill_ids))
+                   OR (%(passage)s::text IS NOT NULL
+                       AND (p.id = %(passage)s OR p.passage->>'passage_id' = %(passage)s)))
+               ORDER BY p.graph, p.id""",
+            {"graphs": allowed, "skill": skill_id, "passage": passage_id},
+        )
+        rows = [r["passage"] for r in cur.fetchall()]
+    return [r for r in rows if figures.reviewed_internal(r)][:k]
+
+
 def passages(graph: str | list[str], text: str, skills: list[str] | None = None, k: int = 5, answer: str = "",
-             keep: int = KEEP_SKILLS, rrf_k: int = RRF_K, text_chars: int = 4000, qv=None) -> list[dict]:
+             keep: int = KEEP_SKILLS, rrf_k: int = RRF_K, text_chars: int = 4000, qv=None, widen: bool = True, *,
+             external_only: bool = False, approved_only: bool = False) -> list[dict]:
     """The notes and resources that answer `text`, best first, each with its Source and the page it cites.
     1. No skills given: find_nodes first (keep the top `keep`; a topic or course stands for its skills).
     2. Widen with one recursive query (_scope), inside the graph rules (cs and me reach common).
@@ -361,9 +436,12 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
        is reused, no new call.
     4. Each note cites the page of its best-matching part (cite_pages: the answer first, then the question; by words:
        on the 38 gold rows part vectors picked the right page less often, 14 of 28 against 17).
-    5. An empty scope falls back to the whole of the visible graphs.
+    5. Skills given but no material linked to them (empty scope): `widen` True searches the whole of the visible graphs,
+       each row marked `in_scope` False; `widen` False returns [] (T226: ground() reports it as `no_scope`).
     `qv` is a (model, vector) the caller already has for this text (the turn's one embedding); without it, it's made here."""
     graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
+    if external_only:
+        return _external_passages(graphs, text or "", skills, k, approved_only)
     if qv is None:  # False: already tried, words only (no second call)
         qv = question_vector(text or "") or False
     q = _tsquery(text or "", FTS_MODE)
@@ -372,6 +450,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
             hits = find_nodes(graph if isinstance(graph, str) else list(graph), text, keep, qv=qv, k=rrf_k)
             skills = _skills_of(graph, hits)
         scope = _scope(cur, graphs, skills) if skills else []
+        if skills and not scope and not widen:
+            return []
         within = scope or None
         words = []
         if q:
@@ -383,7 +463,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                      UNION ALL
                      SELECT x.id, ts_rank_cd(x.tsv, q) FROM kg_resources x JOIN kg_nodes n ON n.id = x.id,
                             to_tsquery('english', %(q)s) q
-                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s) AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
+                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s)
+                       AND coalesce(x.licence, '') NOT IN ('link_only', 'proprietary') AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
                    ORDER BY r DESC, id LIMIT %(n)s""",
                 {"q": q, "g": graphs, "w": within, "n": POOL})
             words = [r["id"] for r in cur.fetchall()]
@@ -393,7 +474,7 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
         rows = {}
         if ids:
             cur.execute("""SELECT n.id, n.kind, n.graph, coalesce(k.name, x.name) AS name, left(k.note_text, %s) AS text,
-                                  x.url, x.licence FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
+                                  x.licence FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
                            LEFT JOIN kg_resources x ON x.id = n.id WHERE n.id = ANY(%s)""", (text_chars, ids))
             rows = {r["id"]: dict(r) for r in cur.fetchall()}
     srcs = sources.sources_of(ids)
@@ -407,6 +488,7 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                 s["label"] = " ".join(x for x in (s["course_code"], "notes") if x) + " · " + sources.pages_text(r["pages"])
         else:
             r.pop("text", None)
+        r["url"] = s["url"]
         out.append({**r, "rank": sc, "in_scope": bool(scope), "sources": [s]})
     return out
 

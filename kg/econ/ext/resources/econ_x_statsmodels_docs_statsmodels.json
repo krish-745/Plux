@@ -1,0 +1,977 @@
+{
+ "course": {
+  "id": "econ_x_statsmodels_docs_statsmodels",
+  "name": "statsmodels Documentation (repo)",
+  "item": "statsmodels_docs:statsmodels"
+ },
+ "resources": [
+  {
+   "id": "econ_r_02fbc69e26f3",
+   "title": "version0.10.1",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.10.1.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_02fbc69e26f3",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_06cdcfb196f7",
+   "title": "regression",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/regression.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_06cdcfb196f7",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_0908f7a87bdb",
+   "title": "large data",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/large_data.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_0908f7a87bdb",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_0da4b43f3a16",
+   "title": "mixed linear",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/mixed_linear.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_0da4b43f3a16",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_0f06241fa09d",
+   "title": "miscmodels",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/miscmodels.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_0f06241fa09d",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_15f6b6d7d681",
+   "title": "version0.11",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.11.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_15f6b6d7d681",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_16f01cb229bf",
+   "title": "api structure",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/api-structure.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_16f01cb229bf",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_20ef72aad774",
+   "title": "version0.13.0",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.13.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_20ef72aad774",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_259849ea73df",
+   "title": "imputation",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/imputation.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_259849ea73df",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_2af39dd47c65",
+   "title": "gee",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/gee.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_2af39dd47c65",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_2bb0d2218d5c",
+   "title": "naming conventions",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/naming_conventions.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_2bb0d2218d5c",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_3431bcad5cdc",
+   "title": "get involved",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/get_involved.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_3431bcad5cdc",
+   "covers": [
+    {
+     "skill": "garch_model",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_421c6491c9d4",
+   "title": "version0.6",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.6.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_421c6491c9d4",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_430dc72a06f4",
+   "title": "test notes",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/test_notes.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_430dc72a06f4",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_4f58c659ace4",
+   "title": "sandbox",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/sandbox.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_4f58c659ace4",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_51cbb88b7861",
+   "title": "index",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/index.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_51cbb88b7861",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_51dda6897b05",
+   "title": "internal",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/internal.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_51dda6897b05",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_533833bd6639",
+   "title": "version0.9",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.9.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_533833bd6639",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_547ec8488bd3",
+   "title": "maintainer notes",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/maintainer_notes.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_547ec8488bd3",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_55c968b326db",
+   "title": "version0.8",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.8.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_55c968b326db",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_5a206b4a1e1c",
+   "title": "version0.15.0",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.15.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_5a206b4a1e1c",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_5e2df02d56de",
+   "title": "missing",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/missing.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_5e2df02d56de",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_5ef3706fabc7",
+   "title": "api",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/api.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_5ef3706fabc7",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_5f91233f6858",
+   "title": "duration",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/duration.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_5f91233f6858",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_61e16fbcfa95",
+   "title": "stats",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/stats.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_61e16fbcfa95",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_6cc0055a1c66",
+   "title": "version0.12",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.12.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_6cc0055a1c66",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_6e67c6e638df",
+   "title": "endog exog",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/endog_exog.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_6e67c6e638df",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_6f46fc79c54a",
+   "title": "multivariate",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/multivariate.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_6f46fc79c54a",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_718021eeba4a",
+   "title": "emplike",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/emplike.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_718021eeba4a",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_7a3d24f62fd3",
+   "title": "ai policy",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/dev/ai-policy.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_7a3d24f62fd3",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_8471a23ebc10",
+   "title": "optimization",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/optimization.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_8471a23ebc10",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_8de7dc651a76",
+   "title": "index",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/datasets/index.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_8de7dc651a76",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_931af83b472a",
+   "title": "version0.14.0",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.14.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_931af83b472a",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_93f2250208c5",
+   "title": "version0.16.0",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.16.0.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_93f2250208c5",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_995c4fef47b2",
+   "title": "faq",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/faq.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_995c4fef47b2",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_9e285bc2b0d5",
+   "title": "contrasts",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/contrasts.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_9e285bc2b0d5",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_a032cc6b7cfa",
+   "title": "version0.5",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.5.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_a032cc6b7cfa",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 0.5
+    },
+    {
+     "skill": "arima_model",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_b3aa80c0a29b",
+   "title": "pitfalls",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/pitfalls.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_b3aa80c0a29b",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_b8885e5c28ef",
+   "title": "distributions",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/distributions.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_b8885e5c28ef",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_e0a26aebf15a",
+   "title": "treatment",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/treatment.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_e0a26aebf15a",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_e2c5c835f900",
+   "title": "example formulas",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/example_formulas.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_e2c5c835f900",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_e314aa66a278",
+   "title": "gam",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/gam.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_e314aa66a278",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_ec80f0b9ef5e",
+   "title": "rlm",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/rlm.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_ec80f0b9ef5e",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_edfcfe8d887a",
+   "title": "version0.7",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.7.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_edfcfe8d887a",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 0.5
+    },
+    {
+     "skill": "arima_model",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_f651e97b6d8e",
+   "title": "version0.10",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.10.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_f651e97b6d8e",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_f8d816431ca0",
+   "title": "statespace",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/statespace.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_f8d816431ca0",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_fb76bd5c19be",
+   "title": "old changes",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/old_changes.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_fb76bd5c19be",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_fbea07956bb5",
+   "title": "version0.14.1",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/release/version0.14.1.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": "xsrc_fbea07956bb5",
+   "covers": [
+    {
+     "skill": "ar_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

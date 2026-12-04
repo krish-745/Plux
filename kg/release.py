@@ -1,9 +1,10 @@
 """A bank release (PRD v2 04f §5): `build.py --release` writes kg/releases/bank_vN.json from seed_data/kg.
 
-The manifest holds the version, the sha of the bank files, item counts per graph, source, format and trust tier, the gate
-report (counts passing and failing each gate that has run; gates not built yet say so), the quality sample's state, the
-27 Nov go/no-go share per deep goal, and each item's difficulty band. Same seed files, same manifest, byte for byte.
-A release whose bank sha equals the latest one is not written again.
+The manifest holds separate fingerprints for the bank files and graph-only seed files and node summaries, item counts
+per graph, source, format and trust tier, the gate report (counts passing and failing each gate that has run; gates not
+built yet say so), the quality sample's state, the 27 Nov go/no-go share per deep goal, and each item's difficulty band.
+Same inputs give the same manifest, byte for byte. A release is not written again when both fingerprints match the
+latest one.
 
 Tiers (04f §5 trust ladder), as far as the gates built so far can grant them:
 - machine-checked: G1 passes and the key was computed by code (a generated family's own check: G4), or two blind solves
@@ -23,11 +24,28 @@ SEED = ROOT / "seed_data" / "kg"
 OUT = HERE / "releases"
 # hints are part of a version, so a replay uses the hints a student saw (T048)
 BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints", "kg_question_sources")
+GRAPH_FILES = (
+    "documents", "kg_courses", "kg_edges", "kg_goals", "kg_nodes", "kg_note_parts", "kg_notes",
+    "kg_programme_slots", "kg_resources", "kg_skills", "kg_topics",
+)
+SUMMARY_FILE = HERE / "node_summaries" / "summaries.jsonl"
 OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
 COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
 FAMILY_GATE_RECEIPTS = HERE / "gates" / "family_gate_receipts.json"
+STUDIO_ASSESSMENTS = (
+    "bank/mocks/blueprints/goal_designer.json",
+    "bank/mocks/build.py",
+    "bank/scripts/design_ranges/check.py",
+    "bank/scripts/design_ranges/schema.json",
+    "bank/scripts/design_ranges/tasks.json",
+    "bank/scripts/flows/first_version/harness.py",
+    "bank/scripts/flows/first_version/schema.json",
+    "bank/scripts/flows/first_version_briefs.json",
+    "bank/scripts/framing_cases/check.py",
+    "bank/scripts/framing_cases/cases_*.json",
+)
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
@@ -60,6 +78,28 @@ def bank_sha(graphs, seed=SEED):
                    "gates/held_generated_items.json", "gates/family_gate_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for policy in ("prototype/api/grading.py", "bank/mocks/supply.py", "bank/mocks/build.py"):
+        h.update(f"{policy}\n".encode())
+        h.update((ROOT / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for pattern in STUDIO_ASSESSMENTS:
+        for path in sorted(ROOT.glob(pattern)):
+            h.update(f"{path.relative_to(ROOT)}\n".encode())
+            h.update(path.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
+def graph_sha(graphs, seed=SEED, summary_file=SUMMARY_FILE):
+    """Fingerprint graph-only seed tables and the separately loaded node summaries."""
+    h = hashlib.sha256()
+    for g in sorted(graphs):
+        for name in GRAPH_FILES:
+            p = seed / g / f"{name}.json"
+            if p.exists():
+                h.update(f"{g}/{name}\n".encode())
+                h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+    if summary_file and summary_file.exists():
+        h.update(b"kg/node_summaries/summaries.jsonl\n")
+        h.update(summary_file.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -174,6 +214,7 @@ def manifest(version):
     return {
         "version": f"bank v{version}",
         "bank_sha": bank_sha(graphs),
+        "graph_sha": graph_sha(graphs),
         "tiers": dict(sorted(sum((Counter({r["tier"]: r["items"]}) for g in counts.values() for r in g), Counter()).items())),
         "counts": counts,
         "gates": {k: dict(sorted(v.items())) for k, v in sorted(gates.items())} | {k: "not built" for k in NOT_BUILT},
@@ -226,15 +267,19 @@ def latest():
     return vs[-1] if vs else (0, None)
 
 
-def write():
+def write(version=None):
     n, last = latest()
-    m = manifest(n + 1)
-    if last and json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == m["bank_sha"]:
+    version = n + 1 if version is None else version
+    if version <= n:
+        raise ValueError(f"new bank version must be greater than v{n}")
+    m = manifest(version)
+    previous = json.loads(last.read_text(encoding="utf-8")) if last else None
+    if previous and previous.get("bank_sha") == m["bank_sha"] and previous.get("graph_sha") == m["graph_sha"]:
         print(f"bank unchanged since {last.name}: no new release")
         readiness(m)
         return 0
     OUT.mkdir(exist_ok=True)
-    p = OUT / f"bank_v{n + 1}.json"
+    p = OUT / f"bank_v{version}.json"
     p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{p.relative_to(ROOT)}: {m['tiers']}, gates {json.dumps({k: v for k, v in m['gates'].items() if isinstance(v, dict)})}")
     readiness(m)
@@ -248,4 +293,8 @@ def readiness(m):
 
 
 if __name__ == "__main__":
-    sys.exit(write())
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", type=int, help="new bank version, skipping numbers in use on other branches")
+    sys.exit(write(parser.parse_args().version))

@@ -75,6 +75,11 @@ class _PlantedLLM:
         pass
 
 
+class _SplitPhoneLLM(_PlantedLLM):
+    def stream(self, kind, msgs):
+        return _Stream(["Call 1. ", "1. ", "2. ", "That is the number."])
+
+
 def test_a_planted_bad_sentence_stops_the_stream_and_the_template_stands_in(client, monkeypatch):
     from prototype.api import professor
 
@@ -88,12 +93,27 @@ def test_a_planted_bad_sentence_stops_the_stream_and_the_template_stands_in(clie
     kinds = [e for e, _ in evs]
     assert kinds[0] == "ack" and kinds[-1] == "final"
     sentences = [d["text"] for e, d in evs if e == "sentence"]
-    assert sentences == ["Your plan moved.", "It moved because of a check."]
     final = evs[-1][1]
     assert final["source"] == "template" and "ZQX99" not in final["text"]
+    assert " ".join(sentences).split() == final["text"].split()
+    assert "Your plan moved." not in sentences
     with db.cursor() as cur:
         cur.execute("SELECT count(*) AS n FROM p1_turns WHERE client_turn_id=%s AND role='professor'", (ctid,))
         assert cur.fetchone()["n"] == 1
+
+
+def test_phone_split_across_model_sentences_is_not_streamed(client, monkeypatch):
+    from prototype.api import professor
+
+    monkeypatch.setattr(professor, "get_llm", lambda: _SplitPhoneLLM())
+    response = client.post("/api/professor/turn/stream", json={
+        "student_id": _sid(40), "text": "why did my plan change?", "client_turn_id": uuid.uuid4().hex,
+    })
+    events = _events(response.content)
+    assert response.status_code == 200
+    sentences = [d["text"] for event, d in events if event == "sentence"]
+    assert "Call 1." not in sentences
+    assert events[-1][1]["source"] == "template"
 
 
 def test_rules_routed_turns_ack_and_speak_fast(client):

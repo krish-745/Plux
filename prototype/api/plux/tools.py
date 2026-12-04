@@ -8,6 +8,9 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from kb import figures
+from psycopg import Error as DatabaseError
+
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
 import logging
@@ -21,7 +24,7 @@ ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
 KINDS = ("add_review", "pin_first", "defer", "set_minutes", "set_steps_done", "change_goal",
          "notebook_add", "notebook_move", "notebook_edit")
-MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11")
+MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11", "M20", "M21", "M22")
 
 S, I, N = "string", "integer", "null"
 
@@ -62,7 +65,7 @@ TOOLS: list[dict] = [
         "options": {"type": "array", "items": {"type": S, "maxLength": 40}, "minItems": 2, "maxItems": 4}},
        "Ask one multiple-choice question about the student's wishes.", "ask_choice"),
     _o({"kind": {"type": S, "enum": list(MODALITIES)}, "card": {"type": [S, N]}},
-       "Start a practice mode such as a mock interview.", "start_modality"),
+       "Start a practice mode.", "start_modality"),
     _o({"card": {"type": S}, "direction": {"type": S, "enum": ["forward", "back"]}},
        "Explain why a card is in the plan and what it leads to.", "explain_path"),
 ]
@@ -76,7 +79,12 @@ AGENT_TOOLS: list[dict] = [
        "rehearse_switch"),
     _o({}, "End the role play when the student asks to stop, in any words.", "end_roleplay"),
 ]
-ALL_TOOLS = TOOLS + AGENT_TOOLS
+FIGURE_TOOL = _o(
+    {"skill_id": {"type": [S, N]}, "passage_id": {"type": [S, N]}},
+    "Attach one reviewed, cited figure. Provide exactly one known skill or passage ID.",
+    "attach_figure",
+)
+ALL_TOOLS = TOOLS + AGENT_TOOLS + [FIGURE_TOOL]
 SCHEMAS = {t["function"]["name"]: t["function"]["parameters"] for t in ALL_TOOLS}
 
 
@@ -148,7 +156,8 @@ class Ctx:
     rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
     ledger: Any = None                         # T228: where memory lives (ledger.StoreLedger in the app)
     passages: dict[str, dict] = field(default_factory=dict)  # T228: this turn's searched passages by id, for cites
-    _vectors: dict[str, Any] = field(default_factory=dict)   # one embedding per text per turn
+    _vectors: dict[str, Any] = field(default_factory=dict)   # one embedding per text per turn (recall)
+    _turn_vector: tuple | None = None                        # the turn's one embedding try (note_vector)
 
     def vector(self, text: str) -> list[float] | None:
         """The text's embedding, made once per turn (None with vectors off): vectors.message_vector, never stored."""
@@ -157,6 +166,24 @@ class Ctx:
 
             self._vectors[text] = vectors.message_vector(self.student_id, text)[0]
         return self._vectors[text]
+
+    def note_vector(self, query: str) -> list[float] | bool | None:
+        """The notes search vector, picked as the Professor's search tool picks it (prototype/api/tools.py
+        search_notes, T120): the student's own words share the turn's one embedding; a reworded query is word match
+        (False), so a turn waits for at most one embedding. A timed-out embedding is False too (no second wait);
+        None (vectors off here) lets ground() embed under its own timeout. Off the record, always False: nothing goes
+        to the embedding door with the student's id."""
+        if self.lane == "offrecord":
+            return False
+        if query.strip() != re.sub(r"^\s*/btw\s*", "", self.text, flags=re.I).strip():
+            return False
+        if self._turn_vector is None:  # one try per turn
+            from prototype.api import vectors
+
+            vec, mode = vectors.message_vector(self.student_id, query)
+            self._vectors.setdefault(query, vec)  # recall of the same words reuses it
+            self._turn_vector = (vec,) if vec else (False if mode == "fts_timeout" else None,)
+        return self._turn_vector[0]
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -228,19 +255,46 @@ def _profile(student_id: str) -> Any:
 
 
 def _search_notes(a: dict, c: Ctx) -> dict:
-    """T228: the decided retrieval, the Professor's: graph first, word and meaning search fused (RRF), floors, cite
-    the best page (retrieval_port.passages over kb). The port falls back to word match itself when vectors are off or
-    kb fails. Each passage carries its `sources` (page cites); the reply cites passages as [id]."""
+    """T228 on T120's one grounding path: retrieval_port.passages, which searches through kb.ground.ground() (graph
+    first, word and meaning search fused, floors, cite the best page), as the Professor and /btw do. The port falls
+    back to word match itself when vectors are off or kb fails. Each passage carries its `sources` (page cites); the
+    reply cites passages as [id], and the done event carries the cited ones (agent._cites). Off the record: no
+    embedding, no retrieval event, no rerank call."""
     from prototype.api import retrieval_port
 
     try:
-        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]))
+        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.note_vector(a["query"]),
+                                        off_record=c.lane == "offrecord")
     except Exception:  # noqa: BLE001 - a failed search is said, not guessed around
         log.warning("plux search_notes failed", exc_info=True)
         return error("timeout", what="notes")
     for n in notes:
         c.passages.setdefault(str(n["id"]), n)
     return {"notes": notes, "untrusted": True}
+
+
+def _attach_figure(a: dict, c: Ctx) -> dict:
+    from prototype.api import engine, retrieval_port
+
+    if not figures.enabled() or any(show["kind"] == "figure" for show in c.shows):
+        return {"none": True}
+    skill_id, passage_id = ((a[field] or "").strip() or None for field in ("skill_id", "passage_id"))
+    if bool(skill_id) == bool(passage_id):
+        return error("blocked", rule_text="provide exactly one skill_id or passage_id")
+    world = engine.current_world()
+    if world is None:
+        return {"none": True}
+    try:
+        student = world.profile(c.student_id)
+        found = retrieval_port.figure_passages(student, skill_id=skill_id, passage_id=passage_id)
+    except (DatabaseError, KeyError):
+        return {"none": True}
+    if not found:
+        return {"none": True}
+    figure = found[0]
+    c.shows.append({"kind": "figure", "data": figure})
+    c.cites.append(figure["id"])
+    return {"figure": figure}
 
 
 def _remember(a: dict, c: Ctx) -> dict:
@@ -309,6 +363,7 @@ def _start_modality(a: dict, c: Ctx) -> dict:
         if "session_id" in r:
             _stage(c, "session", "pending", modality=a["kind"], card=a["card"], session_id=r["session_id"],
                    brief_id=r["brief_id"])
+        if "session_id" in r or "launch_url" in r:
             c.shows.append({"kind": "modality", "data": r})  # a card the student taps to start
         return r
     _stage(c, "session", "started", modality=a["kind"], card=a["card"])
@@ -344,4 +399,4 @@ _RUN = {"update_profile": _update_profile, "propose_change": _propose_change, "s
         "search_notes": _search_notes, "remember": _remember, "recall": _recall, "forget": _forget,
         "show_cards": _show_cards, "open_lesson": _open_lesson, "ask_choice": _ask_choice,
         "start_modality": _start_modality, "explain_path": _explain_path,
-        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay}
+        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay, "attach_figure": _attach_figure}

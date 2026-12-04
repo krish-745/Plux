@@ -402,6 +402,167 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_1e18261fd3b1",
+   "title": "should i use an accessibility overlay",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/should-i-use-an-accessibility-overlay.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1e18261fd3b1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.65
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22ebfe469c65",
+   "title": "check comprehension level",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/check-comprehension-level.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_22ebfe469c65",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34b587acbda1",
+   "title": "accessibility seo",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/accessibility-seo.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_34b587acbda1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41c79a6aabe1",
+   "title": "how to write accessible forms",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/how-to-write-accessible-forms.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_41c79a6aabe1",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_488ef9e4759f",
+   "title": "never use auto play",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/never-use-auto-play.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_488ef9e4759f",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1654ed6adcb",
+   "title": "using firefox for accessibility testing",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/using-firefox-for-accessibility-testing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b1654ed6adcb",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.7
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c06010dc15db",
+   "title": "using caption services with html5 video",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/a11yproject/a11yproject.com/blob/db739f2bdb7cbfcde2f63a6a205b5a3c697c5434/src/posts/using-caption-services-with-html5-video.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c06010dc15db",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.6
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

@@ -394,9 +394,9 @@ class ModelDoor:
                 return None
             if self.s.llm_fake:
                 vecs = [fake_vector(t) for t in texts]
-                self._log(call_type, "fake@256", "", "", digest, "", None, True, None, 0,
+                self._log(call_type, "fake@768", "", "", digest, "", None, True, None, 0,
                           sum(len(t.split()) for t in texts), 0, None, 0.0, False, True, 1, "stop")
-                return EmbedResult(vecs, "fake@256")
+                return EmbedResult(vecs, "fake@768")
             # T156 (E7): every None below is a fallback (the caller searches on word match, or a job retries), so each
             # is counted; the gate counts its own (no_key, breaker_open)
             if not ms.embedding_model:
@@ -840,7 +840,7 @@ def normalise(v: list[float]) -> list[float]:
     return [x / n for x in v] if n else v
 
 
-def fake_vector(text: str, dims: int = 256) -> list[float]:
+def fake_vector(text: str, dims: int = 768) -> list[float]:
     """LLM_FAKE: a deterministic hashed bag of words. Tests the plumbing, never quality."""
     v = [0.0] * dims
     for w in re.findall(r"[a-z0-9]+", (text or "").lower()):

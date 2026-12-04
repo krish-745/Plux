@@ -7,10 +7,11 @@ from dataclasses import dataclass
 from ortools.sat.python import cp_model
 
 from app.config import get_settings
-from app.domain import GoalCoverage, MilestoneStatus, PlanContent, PlanItem, TermSummary
+from app.domain import GoalCoverage, MilestoneReason, MilestoneStatus, PlanContent, PlanItem, TermSummary
 from app.llm.schemas import RuleKind
 from app.planner.model import Built, Group, all_groups, build, milestone_reachable
-from app.planner.problem import Problem
+from app.planner.problem import MilestoneInst, Problem, offering_study_slot
+from app.study_calendar import missed_deadline_reason
 
 
 @dataclass
@@ -34,6 +35,31 @@ def make_solver(time_limit: float | None = None) -> cp_model.CpSolver:
 
 def solve(p: Problem) -> PlanContent | Unsolved:
     groups = all_groups(p)
+    result = _solve_groups(p, groups)
+    if p.study_days is None or not isinstance(result, Unsolved) or result.status != "INFEASIBLE":
+        return result
+
+    # Preserve every non-milestone requirement. Admit milestones by ID and skip
+    # one only after proving it cannot coexist with requirements already admitted.
+    required = [g for g in groups if g.kind != "milestone"]
+    candidates = [g for g in groups if g.kind == "milestone"]
+    if not candidates:
+        return result
+    baseline = _solve_groups(p, required)
+    if isinstance(baseline, Unsolved):
+        return baseline
+    for g in candidates:
+        trial = [*required, g]
+        solver = make_solver()
+        status = solver.Solve(build(p, trial, objective=False).model)
+        if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            required.append(g)
+        elif status != cp_model.INFEASIBLE:
+            return Unsolved(solver.StatusName(status), [], trial)
+    return _solve_groups(p, required)
+
+
+def _solve_groups(p: Problem, groups: list[Group]) -> PlanContent | Unsolved:
     b = build(p, groups)
     solver = make_solver()
     status = solver.Solve(b.model)
@@ -67,6 +93,7 @@ def extract(b: Built, solver: cp_model.CpSolver, status: str) -> PlanContent:
             timeslot=p.pairs[(code, term)], covers=covers,
             serves_goals=sorted(g for g, gap in gaps.items() if c.skills & gap),
             reason="kept" if (code, term) in kept else role, frozen=(code, term) in kept,
+            study_day=p.study_days[(code, term)] if p.study_days is not None else None,
         ))
     terms = []
     for t in p.terms:
@@ -89,6 +116,7 @@ def extract(b: Built, solver: cp_model.CpSolver, status: str) -> PlanContent:
         student_id=p.student_id, goal_ids=sorted(p.goal_skills), start_term=p.start, end_term=p.end,
         items=items, terms=terms, coverage=coverage, milestones=milestone_status(p, items),
         objective=int(solver.ObjectiveValue()), solver_status=status,
+        blocked_windows=p.blocked_windows,
     )
 
 
@@ -98,18 +126,39 @@ def milestone_status(p: Problem, items: list[PlanItem]) -> list[MilestoneStatus]
         deadline = p.start + m.within_terms - 1
         base = {"milestone_id": m.id, "goal_id": m.goal_id, "name": m.name, "skill_id": m.skill_id,
                 "deadline_term": deadline}
+        if p.study_days is not None:
+            base["kind"] = m.kind
         if m.skill_id in p.mastered:
             out.append(MilestoneStatus(**base, status="already_mastered"))
             continue
         met = [i for i in items if i.term <= deadline and m.skill_id in p.courses[i.course_code].skills]
         if met:
             out.append(MilestoneStatus(**base, status="met", met_by=met[0].course_code))
+        elif p.study_days is not None:
+            reason, note = milestone_blocker(p, m, deadline)
+            out.append(MilestoneStatus(**base, status="unreachable", reason_code=reason, note=note))
         else:
             note = why_not_covered(p, m.skill_id)
             if milestone_reachable(p, m.skill_id, deadline):
                 note = "not met within the window"  # unreachable only when no eligible offering exists
             out.append(MilestoneStatus(**base, status="unreachable", note=note))
     return out
+
+
+def milestone_blocker(p: Problem, m: MilestoneInst, deadline: int) -> tuple[MilestoneReason, str]:
+    offerings = [pair for pair in p.pairs if m.skill_id in p.courses[pair[0]].skills]
+    timely = [offering_study_slot(p, pair) for pair in offerings if pair[1] <= deadline]
+    reason = missed_deadline_reason(timely, bool(offerings), p.blocked_windows)
+    if reason == "no_eligible_offering":
+        return reason, why_not_covered(p, m.skill_id)
+    notes = {
+        "insufficient_days": f"No eligible study day by term {deadline}",
+        "constraint_conflict": "Cannot meet the deadline while preserving the other admitted requirements",
+        "conflicts_with_exam_window": "Exam windows block all available study days by the deadline",
+        "conflicts_with_booking": "Bookings block all available study days by the deadline",
+        "conflicts_with_calendar": "Exam windows and bookings together block every timely study day",
+    }
+    return reason, notes[reason]
 
 
 def why_not_covered(p: Problem, skill: str) -> str:

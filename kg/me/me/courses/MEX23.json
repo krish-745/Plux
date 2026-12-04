@@ -129,9 +129,7 @@
      "id": "bolted_joint_external_load",
      "name": "Bolted joint under external tensile load",
      "source": "syllabus",
-     "requires": [
-      "normal_shear_stress"
-     ]
+     "requires": []
     },
     {
      "id": "fillet_weld_stress",

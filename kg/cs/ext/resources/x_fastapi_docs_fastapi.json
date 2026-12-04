@@ -2298,6 +2298,337 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_05ce70438b3a",
+   "title": "migrate from pydantic v1 to pydantic v2",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+   "licence": "MIT",
+   "from_source": "xsrc_05ce70438b3a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a3bb9546f80",
+   "title": "http basic auth",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/security/http-basic-auth.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a3bb9546f80",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_100e076b86ce",
+   "title": "project generation",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/project-generation.md",
+   "licence": "MIT",
+   "from_source": "xsrc_100e076b86ce",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ab125c65801",
+   "title": "websockets",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/websockets.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1ab125c65801",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d04c154caa6",
+   "title": "sql databases",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/sql-databases.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1d04c154caa6",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31e1d81a6e8e",
+   "title": "templates",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/templates.md",
+   "licence": "MIT",
+   "from_source": "xsrc_31e1d81a6e8e",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_339a5bdf073d",
+   "title": "index",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/index.md",
+   "licence": "MIT",
+   "from_source": "xsrc_339a5bdf073d",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b9e589cbc6a",
+   "title": "server sent events",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/server-sent-events.md",
+   "licence": "MIT",
+   "from_source": "xsrc_5b9e589cbc6a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b733200900f",
+   "title": "alternatives",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/alternatives.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7b733200900f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_852907bdae0f",
+   "title": "stream json lines",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/tutorial/stream-json-lines.md",
+   "licence": "MIT",
+   "from_source": "xsrc_852907bdae0f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8834332af09b",
+   "title": "benchmarks",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/benchmarks.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8834332af09b",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9181734adce7",
+   "title": "sse",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/reference/sse.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9181734adce7",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_979f0a7a259b",
+   "title": "settings",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/settings.md",
+   "licence": "MIT",
+   "from_source": "xsrc_979f0a7a259b",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2e41b485879",
+   "title": "environment variables",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/environment-variables.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a2e41b485879",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ceab6dbf056a",
+   "title": "features",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/features.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ceab6dbf056a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2236244fecf",
+   "title": "stream data",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/stream-data.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f2236244fecf",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4c699cd7f5f",
+   "title": "json base64 bytes",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/fastapi/fastapi/blob/a3260d49e97b0072c4c0c161d9f63cc3826584b5/docs/en/docs/advanced/json-base64-bytes.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f4c699cd7f5f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

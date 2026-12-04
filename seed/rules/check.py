@@ -2,6 +2,7 @@
 
     python3 seed/rules/check.py            # fails on any broken row; lists rows still waiting for a person
     python3 seed/rules/check.py --release  # also fails while any row has no verified_by (DQ-06)
+    python3 seed/rules/check.py --evidence # also writes dq_evidence.json for evals/data_quality.py
 
 Standard library only, so the planner, the loader and CI can all run it.
 """
@@ -25,6 +26,9 @@ ELECTIVE_SLOT = re.compile(r"^((DE|IDE|HSS)-[IVX]+|SPEC:.+)$")
 DQ12 = {"credit limit": {"credit_max_sem"}, "minor eligibility": {"minor_cgpa"},
         "online credit": {"online_credit_cap"}, "prerequisite": {"prerequisite"}}
 COURSE = re.compile(r"^[A-Z]{2}\d{4}$")
+# NPTEL's recommended credits by course length (source NC); a split or odd duration has none
+ONLINE_CREDITS = {4: 2, 8: 3, 12: 4}
+MATCH_STATUS = "suggested: needs DAPC earmark (R020)"
 URL = re.compile(r"https?://|www\.|\.ac\.in|\.edu\b", re.I)
 
 
@@ -202,6 +206,50 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
             errors.append(f"elective_syllabus.jsonl lacks {len(missing)} elective codes; rerun syllabus_extract.py")
     syllabus_unchecked = sum(1 for r in syllabi if not r.get("verified_by"))
 
+    # Online courses (online_course.jsonl, NPTEL's list for one semester) and the suggested matches
+    # (online_match.jsonl). Matches are suggestions: the DAPC earmarks a course before it counts (R020).
+    online = load("online_course.jsonl", here) if (here / "online_course.jsonl").exists() else []
+    oids = set()
+    for o in online:
+        oid = o.get("nptel_course_id")
+        for f in ("nptel_course_id", "nptel_id", "title", "discipline", "weeks", "credits", "credits_source", "level",
+                  "semester", "status", "source", "as_of"):
+            if f not in o:
+                errors.append(f"online {oid}: missing {f}")
+        if oid in oids:
+            errors.append(f"online {oid}: duplicate id")
+        oids.add(oid)
+        if not re.fullmatch(r"noc\d{2}-[a-z]+\d+", str(oid)):
+            errors.append(f"online {oid}: bad NPTEL course id")
+        if o.get("status") != "listed":
+            errors.append(f"online {oid}: status {o.get('status')!r} (only 'listed'; approval is the DAPC's)")
+        want = ONLINE_CREDITS.get(o.get("weeks"), NP)
+        if o.get("credits") != want:
+            errors.append(f"online {oid}: {o.get('weeks')} weeks should give credits {want!r}, not {o.get('credits')!r}")
+        for k in (o.get("source"), o.get("credits_source")):
+            if k != NP and k not in sources:
+                errors.append(f"online {oid}: source {k!r} not in sources.csv")
+    matches = load("online_match.jsonl", here) if (here / "online_match.jsonl").exists() else []
+    kinds_by_code: dict[str, set] = {}
+    for c in courses:
+        kinds_by_code.setdefault(c.get("course_code"), set()).add(c.get("course_type"))
+    for m in matches:
+        mid = (m.get("course_code"), m.get("nptel_course_id"))
+        for f in ("course_code", "nptel_course_id", "rank", "score", "confidence", "status", "verdict", "verified_by"):
+            if f not in m:
+                errors.append(f"online match {mid}: missing {f}")
+        if m.get("nptel_course_id") not in oids:
+            errors.append(f"online match {mid}: NPTEL course not in online_course.jsonl")
+        types = kinds_by_code.get(m.get("course_code"))
+        if not types:
+            errors.append(f"online match {mid}: course code not in course_columns.jsonl")
+        elif types == {"Core"}:
+            errors.append(f"online match {mid}: a Core course can't be substituted (R019)")
+        if m.get("status") != MATCH_STATUS or "approved" in json.dumps(m).lower():
+            errors.append(f"online match {mid}: must stay a suggestion ({MATCH_STATUS!r}), never approved")
+        if m.get("verified_by") and m.get("verdict") not in ("good", "weak", "wrong"):
+            errors.append(f"online match {mid}: a checked match needs verdict good, weak or wrong")
+
     # DQ-12
     kinds = {r["kind"] for r in rules}
     for name, need in DQ12.items():
@@ -209,7 +257,8 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
             errors.append(f"DQ-12: no row for {name}")
 
     # Anonymity: no real address anywhere in these tables (sources.csv masks the host)
-    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "open_elective.jsonl", "course_columns.jsonl"):
+    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "open_elective.jsonl", "course_columns.jsonl",
+              "online_course.jsonl", "online_match.jsonl"):
         if not (here / f).exists():
             continue
         for i, line in enumerate((here / f).read_text().splitlines(), 1):
@@ -228,6 +277,9 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
         errors += [f"DQ-06: {w} has no verified_by" for w in waiting]
     if courses:
         waiting_courses[:] = [unchecked, len(courses)]
+    if matches:
+        waiting_online[:] = [len(online), len(matches), len({m["course_code"] for m in matches}),
+                             sum(bool(m.get("verified_by")) for m in matches)]
     if syllabi:
         waiting_syllabi[:] = [syllabus_unchecked, len(syllabi), sum(r.get("status") == "published" for r in syllabi)]
     return errors, waiting
@@ -235,9 +287,58 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
 
 waiting_courses: list[int] = []
 waiting_syllabi: list[int] = []
+waiting_online: list[int] = []
+
+
+RULE_FILES = ("course_columns.jsonl", "course_prereq.jsonl", "core_syllabus.jsonl", "elective_syllabus.jsonl",
+              "minor.jsonl", "open_elective.jsonl", "rule.jsonl")
+
+
+def evidence(here: Path = HERE) -> dict:
+    """Counts the DQ suite can read: one block per check tech-3 owns or shares (DQ-02 to 06, 10, 13, 14)."""
+    sys.path.insert(0, str(here))
+    import course_prereq  # noqa: PLC0415  stdlib only
+
+    columns = load("course_columns.jsonl", here)
+    prereq = load("course_prereq.jsonl", here)
+    with (here / "course_code_map.csv").open(encoding="utf-8", newline="") as f:
+        mapping = list(csv.DictReader(f))
+    with (here / "reconcile.csv").open(encoding="utf-8", newline="") as f:
+        diffs = list(csv.DictReader(f))
+    with (here / "sources.csv").open(encoding="utf-8", newline="") as f:
+        sources = {r["source_key"]: r for r in csv.DictReader(f)}
+    files = {name: load(name, here) for name in RULE_FILES}
+
+    def resolves(row):
+        src = row.get("source") or row.get("clause_ref") or {}
+        keys = [src] if isinstance(src, str) else src if isinstance(src, list) else [src.get("source") or src.get("rule_id")]
+        return bool(keys) and all(k in sources or k in rule_ids for k in keys)
+
+    rule_ids = {r["rule_id"] for r in files["rule.jsonl"]}
+
+    return {
+        "code_map": {"graph_courses": len(mapping), "matched": sum(r["status"] in ("matched", "paired") for r in mapping),
+                     "paired": sum(r["status"] == "paired" for r in mapping)},
+        "prerequisites": course_prereq.check(prereq, columns),
+        "reconcile": {"compared": sum(r["status"] in ("matched", "paired") for r in mapping),
+                      "differences": {f: sum(d["field"] == f for d in diffs) for f in ("title", "semester", "credits")}},
+        "verified": {name: {"rows": len(rows), "verified_by": sum(bool(r.get("verified_by")) for r in rows)}
+                     for name, rows in files.items()},
+        "course_fields": {"rows": len(columns), "mode_stated": sum(r.get("mode") not in (None, NP) for r in columns),
+                          "mode_not_published": sum(r.get("mode") == NP for r in columns)},
+        "as_of": {name: sum(bool(r.get("as_of")) for r in rows) for name, rows in files.items()},
+        "provenance": {
+            "sources": len(sources),
+            "sources_with_locator_licence_as_of": sum(bool(r.get("locator") and r.get("licence") and r.get("as_of"))
+                                                      for r in sources.values()),
+            "rows_with_resolving_source": {name: sum(resolves(r) for r in rows) for name, rows in files.items()},
+        },
+    }
 
 
 def main() -> int:
+    if "--evidence" in sys.argv:
+        (HERE / "dq_evidence.json").write_text(json.dumps(evidence(), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     errors, waiting = check("--release" in sys.argv)
     for e in errors:
         print("FAIL", e)
@@ -251,6 +352,9 @@ def main() -> int:
         if waiting_syllabi:
             u, n, pub = waiting_syllabi
             print(f"INFO elective_syllabus: {pub} of {n} elective codes have a course page; {n - u} of {n} hand-checked")
+        if waiting_online:
+            n, k, codes, done = waiting_online
+            print(f"INFO online: {n} NPTEL courses; {k} suggestions for {codes} 4th-year electives; {done} of {k} hand-checked")
     return 1 if errors else 0
 
 

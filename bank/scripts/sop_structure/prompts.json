@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sop_structure_transit",
+    "skill_ids": ["statement_of_purpose"],
+    "instruction": "Write a 100–150 word statement of purpose for the following fictional applicant. Their experience includes a bus-stop accessibility audit and tabulating boarding delays. They seek a programme with a field methods seminar and want to evaluate service changes. Use four fields in this order, motivation, preparation, research fit and goals. Introduce the accessibility motivation, name evidence from the audit or delay table, connect it to the field methods seminar, and state an evaluation goal. Use at least 12 words per field.",
+    "min_words": 100,
+    "max_words": 150,
+    "min_section_words": 12,
+    "sections": {
+      "motivation": [["accessibility", "accessible"]],
+      "preparation": [["audit", "boarding delays"]],
+      "research fit": [["field methods", "fieldwork methods"]],
+      "goals": [["evaluate", "evaluation"], ["service changes", "changes to service"]]
+    },
+    "reference": {
+      "motivation": "Accessibility started as a practical question for me after I saw riders abandon a boarding attempt. I want to understand which obstacles are preventable.",
+      "preparation": "For a bus stop audit, I tabulated boarding delays and recorded when ramps and shelters were usable. Those notes helped me distinguish waiting from boarding.",
+      "research fit": "The field methods seminar would help me design observations across different times and routes and ask riders about barriers that ordinary counts can miss.",
+      "goals": "I want to evaluate service changes using repeated observations before and after each change. I would then communicate where delays fell and where the remaining barriers warrant another intervention."
+    }
+  },
+  {
+    "id": "sop_structure_paper",
+    "skill_ids": ["reading_comprehension", "summarisation_precis"],
+    "instruction": "Summarise this fictional abstract in 65–95 words. A study examined checkout queues: 20 library desks alternated a self-serve returns tray and the standard counter. Median waiting time fell from six to four minutes. The trials ran only on weekdays. Use four fields in this order, problem, method, result and limitation. Name the checkout queues, the alternating arrangements and number of desks, both wait times, and the weekday limit. Use at least 8 words per field.",
+    "min_words": 65,
+    "max_words": 95,
+    "min_section_words": 8,
+    "sections": {
+      "problem": [["checkout queues", "checkout lines"]],
+      "method": [["20", "twenty"], ["alternated", "alternating"], ["returns tray", "return tray"]],
+      "result": [["six", "6"], ["four", "4"], ["median"]],
+      "limitation": [["weekdays", "weekday"]]
+    },
+    "reference": {
+      "problem": "The study asked whether a change to the returns process shortened checkout queues at library desks.",
+      "method": "At twenty desks, staff alternated between taking returns at the counter and providing a self-serve returns tray.",
+      "result": "With the tray, the median waiting time fell to four minutes from six minutes at the standard counter.",
+      "limitation": "All observations came from weekdays, so the result gives limited guidance about queues during weekend service."
+    }
+  }
+]

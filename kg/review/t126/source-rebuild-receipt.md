@@ -1,0 +1,15 @@
+# T126 source rebuild verification
+
+At `507a376e`, all six graphs (`common`, `cs`, `me`, `econ`, `founder`, `design`) built and loaded in that order into a new disposable database. The deep-goal suite `python -m unittest kg.test_deep_goal_coverage` passed all six tests against that source build. A separate database loaded the packaged seed and rebuilt ME; a query against `kg_edges` found all 30 reviewed prerequisite pairs, with zero missing.
+
+The same deep-goal suite against the unmodified packaged seed failed four of six checks, including missing MS and UPSC goal data and held Founder resources. The source build used a worktree without the extracted text inputs: it is a graph and loader verification, not a complete release or a suitable seed export. A release build must preserve the extracted content and run the release gates.
+
+Further rehearsal used copies of the available graph-specific CS, ME and Economics text inputs and the external resource text inputs. The original chunk directories reconstructed 2,301 note parts; the content-loss check then reported no missing note-part fields. The export still refused 190 missing common answer fields and 64 missing CS answer fields. A preliminary comparison identified 94 candidate option fields with matching question text and, where an answer row exists, matching answer; 160 fields had changed question or answer content. These candidates still require full source, question and answer provenance checks before recovery. No seed was exported.
+
+The content-loss check also initially rejected 209 intentionally suppressed resource summaries. The rights-aware export check now allows only resource removals and reference-only projections validated by the existing rights policy, and rejects held rows or restricted payloads that remain in the database. Unreviewed omissions still fail the loss check.
+
+A disposable, uncommitted merge preview of bank v56 (`493f3d56`) and T126 (`90eca84c`) also built and loaded all six source graphs. The deep-goal, reviewed-prerequisite, rights-export and decision-applier suites passed 21 tests. After rebuilding note parts, the seed content guard found no note-part or rights-policy gaps, but refused 190 missing common and 67 missing CS answer fields against v56. This preview did not export a seed, run the full release gates, or create a merge commit.
+
+`restore_seed_options.py` restored 86 missing option rows in the disposable preview only, after exact checks of the source SHA and source metadata, question text and format, and existing answer. It did not overwrite answer values or existing options. A repeat found zero candidates. The export guard then refused 128 missing common and 43 missing CS answer fields; those still require reconciliation. No answer contents are recorded in this receipt.
+
+On an empty database `build.py --load-seed --reset` initially failed with `load the common graph first`. The seed loader now skips clearing graphs that are not loaded. The command passed on a fresh database and again on the populated database; `test_seed_reset_loads_empty_database` also passed against a disposable Postgres database.

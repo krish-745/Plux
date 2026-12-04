@@ -68,6 +68,32 @@ def test_onboarding_and_goal_switch_matrix(client, programme, scope, required, e
             assert row["resources"] and all(link["url"].startswith("https://") for link in row["resources"])
 
 
+def test_switch_to_goal_with_unpublished_map_returns_catalogue_plan(client):
+    draft = _start(client, semester=4, programme=PROGRAMMES[0][0], claims={})
+    assert client.post(f"/api/onboarding/{draft}/check/skip").status_code == 200
+    sid = _finish(client, draft)["student_id"]
+    path = f"/api/students/{sid}"
+    w = world()
+    goal = "GOAL_HIGHER_STUDIES"
+    assert w.profile(sid).goal_id != goal
+    assert not w.kg.goals[goal].targets
+    note = {"type": "not_published", "rule": "goal_planning_map",
+            "rule_text": "The planning rules for this goal are not published."}
+
+    response = client.post(f"{path}/goal", json={"goal_id": goal})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["notes"] == [note]
+    assert body["plan"]["goal_id"] == goal
+    assert body["plan"]["notes"] == [note]
+    semester = client.get(f"{path}/plan/semester").raise_for_status().json()
+    assert semester["goal_id"] == goal and semester["notes"] == [note]
+    assert any(term["courses"] for term in semester["semesters"])
+    profile = w.profile(sid)
+    assert profile.goal_id == goal
+    assert verify.verify_plan(w.latest(sid)[1], profile, w.kg, w.states(sid), w.buddy.rules) == []
+
+
 @pytest.mark.parametrize("goal", ["GOAL_DESIGNER", "GOAL_FOUNDER", "GOAL_GATE_CS", "GOAL_QUANT"])
 @pytest.mark.parametrize("legacy", [False, True])
 def test_mapped_goal_can_be_selected_directly_during_onboarding(client, goal, legacy, monkeypatch):

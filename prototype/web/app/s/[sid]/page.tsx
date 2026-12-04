@@ -57,6 +57,7 @@ import {
 } from "@/lib/api"
 import type { Nudge } from "@/lib/api"
 import { useApi } from "@/lib/use-api"
+import { api } from "@/lib/api"
 import { focusMove, useScreenActions } from "@/lib/copilot/registry"
 import { cn } from "@/lib/utils"
 
@@ -473,6 +474,7 @@ export default function TodayPage() {
         )}
 
         <NudgeLine sid={sid} />
+        <HabitLine sid={sid} />
 
         <div className="flex flex-col gap-3">
           <h2 className="text-sm font-semibold">What changed in your plan</h2>
@@ -587,5 +589,49 @@ function NudgeLine({ sid }: { sid: string }) {
       <span className="font-medium">The Professor: </span>
       {n.text}
     </button>
+  )
+}
+
+
+type Habits = { opted_in: boolean; weeks: unknown[]; line: string | null; offer?: string | null }
+
+/** T227 / KNW-25: one habit pattern from the last 4 weeks, as a fact plus an offer. Only after the student opts in.
+ *  Today card for now; it moves into the weekly reckoning once that screen exists (follow-up task). */
+function HabitLine({ sid }: { sid: string }) {
+  const { ask } = useStudent()
+  const { data, reload } = useApi<Habits>(`students/${sid}/habits`)
+  const key = `funda-habit-dismissed-${sid}`
+  const [hidden, setHidden] = React.useState<string | null>(null)
+  React.useEffect(() => setHidden(window.localStorage.getItem(key)), [key])
+  if (!data) return null
+  const setOn = async (on: boolean) => {
+    await api(`students/${sid}/habits/opt-in`, { method: "POST", body: { on } })
+    reload()
+  }
+  if (!data.opted_in) {
+    return (
+      <div className="flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm">
+        <span className="text-muted-foreground">Weekly study patterns, from what you do here. Off until you turn it on.</span>
+        <Button size="sm" variant="outline" onClick={() => setOn(true)}>Turn on</Button>
+      </div>
+    )
+  }
+  if (!data.line || hidden === data.line) return null
+  const dismiss = () => {
+    window.localStorage.setItem(key, data.line!)
+    setHidden(data.line)
+  }
+  return (
+    <div className="flex flex-col gap-2 rounded-lg border bg-muted/40 px-4 py-3 text-sm">
+      <p>
+        <span className="font-medium">Plux: </span>
+        {data.line} {data.offer}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" onClick={() => { dismiss(); ask(`${data.line} ${data.offer} Yes, let's do that.`) }}>Yes</Button>
+        <Button size="sm" variant="ghost" onClick={dismiss}>Not now</Button>
+        <Button size="sm" variant="ghost" className="ml-auto text-muted-foreground" onClick={() => setOn(false)}>Turn off patterns</Button>
+      </div>
+    </div>
   )
 }

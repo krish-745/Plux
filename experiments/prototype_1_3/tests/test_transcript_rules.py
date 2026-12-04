@@ -9,7 +9,7 @@ from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3 import transcript_rules as tr
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import KnowledgeGraph, mock_seed
-from experiments.prototype_1_3.realdata import UNKNOWN_GRADE
+from experiments.prototype_1_3.realdata import LEGACY_UNKNOWN_GRADE, UNKNOWN_GRADE
 from experiments.prototype_1_3.schemas import Calibration, StudentProfile
 
 KG = SimpleNamespace(courses={"C": SimpleNamespace(prereqs=["A", "B", "D"])})
@@ -32,6 +32,7 @@ def test_strong_prerequisites_cut_time_only_when_none_is_weak() -> None:
 
 def test_an_unshown_grade_says_nothing() -> None:
     assert tr.lesson_pct("C", KG, prof(A=UNKNOWN_GRADE, B=0.8)) == (0, [])
+    assert tr.lesson_pct("C", KG, prof(A=LEGACY_UNKNOWN_GRADE, B=0.8)) == (0, [])
     assert tr.lesson_pct("nope", KG, prof(A=0.1)) == (0, [])
 
 

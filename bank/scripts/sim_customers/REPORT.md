@@ -2,13 +2,13 @@
 
 | Customer | Level | Role | Follow-up chain |
 | --- | --- | --- | --- |
-| customer_01 | easy | a bakery manager | none |
-| customer_02 | easy | a volunteer coordinator | none |
-| customer_03 | easy | a bicycle mechanic | none |
-| customer_04 | easy | a library assistant | none |
-| customer_05 | medium | a market stallholder | none |
-| customer_06 | medium | a music teacher | none |
-| customer_07 | medium | a community cook | none |
+| customer_01 | easy | a bakery manager | behavior → workaround → cost → decision → dropped |
+| customer_02 | easy | a volunteer coordinator | behavior → workaround → cost → decision → dropped |
+| customer_03 | easy | a bicycle mechanic | behavior → workaround → cost → decision → dropped |
+| customer_04 | easy | a library assistant | behavior → workaround → cost → decision → dropped |
+| customer_05 | medium | a market stallholder | behavior → workaround → cost → decision → dropped |
+| customer_06 | medium | a music teacher | behavior → workaround → cost → decision → dropped |
+| customer_07 | medium | a community cook | behavior → workaround → cost → decision → dropped |
 | customer_08 | hard | a building caretaker | behavior ? workaround ? cost ? decision ? dropped |
 | customer_09 | hard | a freelance illustrator | behavior ? workaround ? cost ? decision ? dropped |
 | customer_10 | hard | a sports club organizer | behavior ? workaround ? cost ? decision ? dropped |

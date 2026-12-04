@@ -9,9 +9,11 @@ import json
 import re
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
+from support_data.safety import model_phone as _model_phone
 
 from . import agent_context, calls, claims, guard, lanes, persona, prompt, roleplay, switch, tools
 from .ledger import DEFAULT, MemoryLedger
@@ -164,6 +166,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 result = tools.error("not_found", tool=name, offered=offered)
             else:
                 result = tools.run(name, args, tc)
+            if name == "attach_figure" and "figure" in result:
+                # Internal figure metadata is sent to the client only via the local show event.
+                result = {"attached": True}
             results.append(result)
             out.calls.append({"name": name, "args": args, "result": result})
             cid = step.get("id") or f"call_{len(out.calls)}"
@@ -185,6 +190,11 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.roleplay = {**session.public(), "grade": closed["grade"]}
         out.ms = int((time.monotonic() - started) * 1000)
         return out
+    # Check the whole reply before sentence splitting: a number split across sentences
+    # must not evade the individual-sentence check or commit staged writes.
+    if not failed and reply and _model_phone(reply):
+        out.blocked.append({"validator": "phone", "sentence": reply})
+        failed = True
     if failed:
         out.fallback_used = True
         out.sentences = [_fallback_line(lane, page)]
@@ -193,7 +203,15 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
-            if LEAK.search(s):
+            leaked = bool(LEAK.search(s))
+            item_id = page.get("item_id")
+            if item_id:
+                from prototype.api.professor import leak
+
+                leaked = leaked or bool(leak(s, item_id))
+            if _model_phone(s):
+                out.blocked.append({"validator": "phone", "sentence": s})
+            elif leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
             elif not claims.check(s, vctx):
                 out.blocked.append({"validator": "claim", "sentence": s})
@@ -206,9 +224,14 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
+        cites, sources = _cites(out.sentences, tc.passages)
+        if lane == "side" and not cites:
+            out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
+            out.sentences = [NO_NOTES]
+            cites, sources = [], []
         out.writes = ledger.commit(tc.staged)
         out.shows = tc.shows
-        out.cites, out.sources = _cites(out.sentences, tc.passages)
+        out.cites, out.sources = cites, sources
     if session:
         if not out.fallback_used:
             session.transcript.append({"who": "character", "text": " ".join(out.sentences)})

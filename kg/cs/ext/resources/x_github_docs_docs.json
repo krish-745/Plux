@@ -6426,6 +6426,90 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_0f5168fb39d0",
+   "title": "index",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0f5168fb39d0",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "public_cloud_services",
+     "w": 0.3
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a43efd28f3bf",
+   "title": "working with pre receive hooks",
+   "role": "teach",
+   "ord": 448,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/working-with-pre-receive-hooks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a43efd28f3bf",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_acb47ec50acb",
+   "title": "reuse namespaces on ghecom",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/administer/reuse-namespaces-on-ghecom.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_acb47ec50acb",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5c4430aa498",
+   "title": "contributing to a project",
+   "role": "teach",
+   "ord": 259,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/exploring-projects-on-github/contributing-to-a-project.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e5c4430aa498",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

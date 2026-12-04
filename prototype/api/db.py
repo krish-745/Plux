@@ -94,6 +94,18 @@ CREATE TABLE IF NOT EXISTS p1_gate_mock (
   result jsonb,
   PRIMARY KEY (student_id, form_id)
 );
+CREATE TABLE IF NOT EXISTS p1_goal_mock (
+  student_id text NOT NULL,
+  goal text NOT NULL,
+  attempt_id uuid NOT NULL,
+  started_at double precision NOT NULL,
+  fingerprint text NOT NULL,
+  responses jsonb NOT NULL DEFAULT '{}'::jsonb,
+  result jsonb,
+  reason text,
+  PRIMARY KEY (student_id, goal)
+);
+ALTER TABLE p1_goal_mock ADD COLUMN IF NOT EXISTS first_section_ended_at double precision;
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
@@ -102,6 +114,32 @@ CREATE TABLE IF NOT EXISTS p1_flags (
   note text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS p1_challenge_days (
+  student_id text NOT NULL,
+  day integer NOT NULL,
+  goal_id text NOT NULL,
+  cards jsonb NOT NULL,
+  results jsonb NOT NULL DEFAULT '{}'::jsonb,
+  judgments jsonb NOT NULL DEFAULT '{}'::jsonb,
+  stopped boolean NOT NULL DEFAULT false,
+  PRIMARY KEY (student_id, day)
+);
+CREATE TABLE IF NOT EXISTS p1_challenge_ghosts (
+  student_id text NOT NULL,
+  day integer NOT NULL,
+  run_id uuid NOT NULL,
+  cards jsonb NOT NULL,
+  card_set text[] NOT NULL,
+  started_at timestamptz NOT NULL,
+  best_seconds double precision,
+  result jsonb,
+  PRIMARY KEY (student_id, run_id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS p1_challenge_ghost_active
+  ON p1_challenge_ghosts (student_id, day) WHERE result IS NULL;
+CREATE INDEX IF NOT EXISTS p1_challenge_ghost_history ON p1_challenge_ghosts (student_id, day);
+CREATE TABLE IF NOT EXISTS p1_shares (token text PRIMARY KEY, student_id text NOT NULL, study_days integer NOT NULL CHECK (study_days >= 0), created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS p1_shares_student ON p1_shares (student_id);
 """
 
 COURSE_SCHEMA = """
@@ -130,19 +168,25 @@ CREATE TABLE IF NOT EXISTS p1_course_availability (
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
+             "p1_outside_vivas", "p1_goal_mock", "p1_shares",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
+             "p1_notebook_versions",  # T167: the student's notebook and version history
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
              "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
              "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
-             "p1_rapid_fire", "p1_rapid_fire_done")  # T153: engine2's rapid-fire check (made on first use)
+             "p1_rapid_fire", "p1_rapid_fire_done",  # T153: engine2's rapid-fire check (made on first use)
+             "p1_reward_purchases", "p1_challenge_days", "p1_challenge_ghosts",
+             "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents")
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
 # The change log and both tables that reference it must be truncated together.
 ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue",
                 "p1_course_changes", "p1_unmapped_topics", "p1_course_availability")
-P1_KEPT = {"p1_note_fts": "word index over kg_notes, re-synced by course_changes.refresh_readers"}
+P1_KEPT = {"p1_course_changes": "emptied by reset.py, after its sets are undone in kg_*",
+           "p1_note_fts": "word index over kg_notes, re-synced by course_changes.refresh_readers",
+           "p1_todo_sources": "T171 release source catalogue, independent of student activity"}
 P2_TABLES = ("p2_attempt_events", "p2_trigger_log", "p2_review_shadow", "p2_shadow_verdicts", "p2_evidence_factors",
              "p2_answer_log", "p2_topic_state", "p2_unit_state", "p2_course_grade", "p2_student",
              "p2_item_param", "p2_item_seed", "p2_item_version", "p2_fsrs_params", "p2_config")  # config refills lazily
@@ -190,15 +234,22 @@ def migrate() -> None:
         from prototype.api import course_changes  # 6.5: the course-data change log (kept on lab reset)
         conn.execute(course_changes.SCHEMA)
         conn.execute(COURSE_SCHEMA)
-        from prototype.api import degraded  # 6.4 audit leaks: p1_degraded
+        from prototype.api import degraded, rewards
 
         conn.execute(degraded.SCHEMA)
+        conn.execute(rewards.SCHEMA)
         for mod in (behaviour, feedback, flags, admin_edit, progress, livesim, outside):  # C2, B3, C1; 2.5 live sim; codex outside checks
             conn.execute(mod.SCHEMA)
+        from prototype.api import outside_work
+
+        conn.execute(outside_work.SCHEMA)
         from prototype.api import context, jobs, threads  # Part 2 (context registers the job handlers)
 
         conn.execute(threads.SCHEMA)
         conn.execute(jobs.SCHEMA)
+        from prototype.api import notebook  # T167
+
+        conn.execute(notebook.SCHEMA)
         from prototype.api import memory_store, vectors  # memory version 2 (Part 3, memory-architecture-v2)
 
         conn.execute(memory_store.SCHEMA)
@@ -206,6 +257,10 @@ def migrate() -> None:
 
         for mod in (proposals, planlog, nudges, tools):
             conn.execute(mod.SCHEMA)
+        from prototype.api import todos
+
+        conn.execute(todos.SCHEMA)
+        todos.seed(conn)
         from prototype.api.speech import spoken  # Part 5
         from prototype.api.voice import pending
 
@@ -238,12 +293,19 @@ def ensure_ready() -> dict:
     """Load missing graphs and activate the packaged bank in the same transaction."""
     migrate()
     loader = _load_pg("cs")
+    import release
+
+    bank_version, _ = release.latest()
     with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:bank-startup'))")
         loaded = {g for g, in conn.execute("SELECT DISTINCT graph FROM kg_nodes")}
         missing = [g for g in GRAPHS if g not in loaded]
-        counts = loader.load_seed(conn, SEED, only=missing, commit=False) if missing else {}
+        # A partial v51 load cannot mark the whole bank active before the upgrade.
+        counts = loader.load_seed(
+            conn, SEED, only=missing, commit=False, record_release=not loaded or bank_version != 51
+        ) if missing else {}
         if len(missing) != len(GRAPHS):
+            conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
             loader.apply_g3_quarantine(conn)
             # Fresh graphs receive the authored notes through load_seed.
             for graph in ("cs", "me", "econ"):
@@ -259,9 +321,13 @@ def ensure_ready() -> dict:
             loader.fill_verified_source_metadata(conn)
             loader.remove_held_generated_items(conn)
             loader.activate_bank_v39(conn, SEED)
+            loader.activate_quant_bank(conn, SEED)
             if added_questions:
                 cs_counts = counts.setdefault("cs", {})
                 cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
+            for graph, added in loader.activate_bank_v51(conn, SEED).items():
+                graph_counts = counts.setdefault(graph, {})
+                graph_counts["kg_questions"] = graph_counts.get("kg_questions", 0) + added
     return counts
 
 

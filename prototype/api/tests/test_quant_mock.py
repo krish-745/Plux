@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from decimal import Decimal
 from fractions import Fraction
 
 from bank.games.market_making.engine import Game
@@ -17,15 +18,24 @@ def _answer(client, path, step, response):
     return client.post(f"{path}/action", json={"type": "answer", "step": step, "response": response})
 
 
-def test_every_form_has_checkable_keys():
+def _right(form, spec):
+    item = form.release.supply.items[spec["id"]]
+    if item.format == "mcq":
+        return min(item.key.correct)
+    if item.key.rational is not None:
+        return str(item.key.rational)
+    return format(Decimal(str(item.key.correct)), "f")
+
+
+def test_every_form_has_checkable_keys(client):
     for form_id in ("1", "2", "3"):
         form = quant_mock._form(form_id)
         actions = []
         for step, spec in enumerate(form.objective):
-            item = quant_mock._items()[spec["id"]]
-            response = ord(item["answer"]) - ord("A") if item["format"] == "mcq" else item["answer"]
+            response = _right(form, spec)
             actions.append({"type": "answer", "step": step, "response": response})
-        scores = quant_mock._objective_score(form, actions)
+        graded = quant_mock._grade(form, actions, full_market=False)
+        scores = quant_mock._objective_score(form, graded["results"])
         assert [part["right"] for part in scores] == [80, 15, 10]
         assert [part["points"] for part in scores] == [80, 15, 10]
 
@@ -56,16 +66,12 @@ def test_quant_mock_plays_through_and_resumes(client, monkeypatch):
         assert state["section"] == (0 if step < 80 else 1 if step < 95 else 2)
         question = state["question"]
         assert set(question) == {"format", "text", "options"}
-        item = quant_mock._items()[form.objective[step]["id"]]
-        if question["format"] == "mcq":
-            response = ord(item["answer"]) - ord("A")
-        else:
-            response = item["answer"]
-            if not answered_fraction and "/" in response:
-                fraction = Fraction(response)
-                assert _answer(client, path, step, "1/0").status_code == 422
-                response = f"{fraction.numerator * 2}/{fraction.denominator * 2}"
-                answered_fraction = True
+        response = _right(form, form.objective[step])
+        if question["format"] == "numeric" and not answered_fraction:
+            fraction = Fraction(response)
+            assert _answer(client, path, step, "1/0").status_code == 422
+            response = f"{fraction.numerator * 2}/{fraction.denominator * 2}"
+            answered_fraction = True
         if step == 1:
             response = (response + 1) % len(question["options"])
             wrong += 1
@@ -113,7 +119,9 @@ def test_quant_mock_plays_through_and_resumes(client, monkeypatch):
             assert client.post(f"{path}/action", json=quote).json() == state
             assert client.get(path).json() == state
     assert state["status"] == "complete"
-    assert set(state) == {"status", "name", "label", "sections", "objective_scores", "market_score"}
+    assert set(state) == {"status", "name", "label", "sections", "objective_scores", "market_score", "wrong_items"}
+    assert len(state["wrong_items"]) == wrong
+    assert all("teaching_sources" in review for review in state["wrong_items"])
     assert state["market_score"] == game.scores()
     sprint, probability, sequences = state["objective_scores"]
     assert (sprint["points"], sprint["right"], sprint["wrong"], sprint["skipped"]) == (
@@ -134,7 +142,7 @@ def test_quant_sprint_expires_and_cannot_be_restarted(client, monkeypatch):
 
     now += 1
     state = client.get(path).json()
-    assert (state["step"], state["section"], state["position"], state["remaining_s"]) == (80, 1, 1, None)
+    assert (state["step"], state["section"], state["position"], state["remaining_s"]) == (80, 1, 1, 1200)
     assert _answer(client, path, 1, 0).status_code == 409
     assert client.post(path).json() == state
     assert _answer(client, path, 80, None).json()["step"] == 81

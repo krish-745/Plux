@@ -58,7 +58,7 @@ def test_a_row_without_a_vector_is_still_found_by_full_text(hybrid):
     row, _ = memory_store.save(sid, _m("metro", "Revises on the metro."))
     with db.cursor() as cur:
         cur.execute("DELETE FROM p1_vectors WHERE student_id=%s", (sid,))
-    got, _ = memory_store.bodies(sid, "metro revision", None, qvec=[0.0] * 256)
+    got, _ = memory_store.bodies(sid, "metro revision", None, qvec=[0.0] * 768)
     assert [g["id"] for g in got] == [row["id"]]
 
 

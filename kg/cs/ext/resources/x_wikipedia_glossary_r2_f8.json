@@ -1,0 +1,69 @@
+{
+ "course": {
+  "id": "x_wikipedia_glossary_r2_f8",
+  "name": "Wikipedia glossary R2 (F8 - Time series and ML for finance)",
+  "item": "wikipedia:glossary_r2_f8"
+ },
+ "resources": [
+  {
+   "id": "r_48321d1bc170",
+   "title": "Random forest",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Random_forest",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_48321d1bc170",
+   "covers": [
+    {
+     "skill": "bias_variance_decomposition",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_c68fa3bb4b19",
+   "title": "Regularization (mathematics)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Regularization_(mathematics)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_c68fa3bb4b19",
+   "covers": [
+    {
+     "skill": "bias_variance_decomposition",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_dd84a030dd61",
+   "title": "Gradient boosting",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Gradient_boosting",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_dd84a030dd61",
+   "covers": [
+    {
+     "skill": "bias_variance_decomposition",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}
