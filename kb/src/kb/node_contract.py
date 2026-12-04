@@ -165,6 +165,31 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
             )
             found.update({row["root_id"]: {"kind": "resource", "url": row["url"], "licence": row["licence"],
                                           "document_id": row["document_id"]} for row in cur.fetchall()})
+        remaining = [node_id for node_id in remaining if node_id not in found]
+        if remaining:
+            # Founder and Designer skills are transcribed from Skill Map rows. Keep
+            # the sheet and hierarchy path as provenance; external resources may
+            # be absent or have rights that make them unsuitable as a locator.
+            cur.execute(
+                """WITH RECURSIVE tree(root_id, node_id, graph, path) AS (
+                     SELECT c.id, c.id, c.graph, ARRAY[c.name]
+                     FROM kg_nodes c JOIN kg_courses course ON course.id = c.id
+                     WHERE c.graph IN ('founder', 'design') AND course.course_type = 'External'
+                     UNION ALL
+                     SELECT t.root_id, child.id, t.graph, t.path || child.name
+                     FROM tree t JOIN kg_edges e ON e.dst = t.node_id AND e.type = 'part_of'
+                     JOIN kg_nodes child ON child.id = e.src AND child.graph = t.graph
+                       AND child.kind IN ('topic', 'skill')
+                   )
+                   SELECT DISTINCT ON (node_id) node_id, graph, path
+                   FROM tree WHERE node_id = ANY(%s) AND cardinality(path) > 1
+                   ORDER BY node_id, cardinality(path) DESC, path""",
+                (remaining,),
+            )
+            sheets = {"founder": "Product-Founder", "design": "Designer"}
+            found.update({row["node_id"]: {"kind": "skill_map", "sheet": sheets[row["graph"]],
+                                           "row": " > ".join(row["path"])}
+                          for row in cur.fetchall()})
     return found
 
 
