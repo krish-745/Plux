@@ -1,0 +1,207 @@
+"""Build deterministic synthetic gap-fill profiles for T185.
+
+The base cohort builders create hidden truth first and derive every visible
+field from it. This script keeps that path, adds only the edge/ tree, and never
+reads or writes cohort150's sealed held-out directory.
+"""
+from __future__ import annotations
+
+import hashlib
+import random
+import sys
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+SEED = 18_2026_1202
+OUT = HERE / "edge"
+LEVEL_MASTERY = {"beginner": 0.20, "intermediate": 0.50, "strong": 0.84}
+CAT_TOPICS = ("cat_quantitative_aptitude", "cat_verbal_comprehension", "cat_logical_reasoning")
+
+sys.path.insert(0, str(HERE))
+import cohort150 as C  # noqa: E402
+
+
+def _cases(rng: random.Random) -> list[dict]:
+    """Each case names the receipt requirement IDs it is intended to fill."""
+    cases = [
+        ("E001", "finance_consulting", "beginner", "cse", 3, 5,
+         ["survey_mba_cat", "goal_finance_consulting_beginner"],
+         {"goal_statement": "MBA or CAT preparation for consulting; beginner baseline", "diagnostic_topics": CAT_TOPICS}),
+        ("E002", "finance_consulting", "intermediate", "cse", 3, 5,
+         ["survey_mba_cat", "goal_finance_consulting_intermediate"],
+         {"goal_statement": "MBA or CAT preparation for consulting; intermediate baseline", "diagnostic_topics": CAT_TOPICS}),
+        ("E003", "finance_consulting", "strong", "cse", 3, 5,
+         ["survey_mba_cat", "goal_finance_consulting_strong"],
+         {"goal_statement": "MBA or CAT preparation for consulting; strong baseline", "diagnostic_topics": CAT_TOPICS}),
+        ("E004", "product_role", "strong", "cse", 3, 5,
+         ["goal_product_role_strong"],
+         {"goal_statement": "An associate product manager role",
+          "diagnostic_topics": ("product_requirements", "metrics", "prioritising")}),
+        ("E005", "higher_studies", "strong", "cse", 3, 5,
+         ["survey_research_strong_cgpa_gap", "goal_higher_studies_strong"],
+         {"cgpa": 7.2, "diagnostic_topics": ("h_research_and_sop", "h_gre_quant")}),
+        ("E006", "civil_services", "strong", "mech", 2, 3,
+         ["goal_civil_services_strong", "static_repeat_grade"],
+         {"repeat_course": True}),
+        ("E007", "startup", "strong", "cse", 3, 5,
+         ["goal_startup_strong"],
+         {"outside": [{"what": "tested a synthetic venture idea with a student club",
+                       "journey": "founder"}]}),
+        ("E008", "data_analytics", "strong", "mech", 2, 3,
+         ["goal_data_analytics_strong"],
+         {"goal_statement": "A data-analytics role, ready by the end of third year", "target_semester": 6}),
+        ("E009", "undecided", "intermediate", "mech", 2, 3,
+         ["goal_undecided_intermediate", "static_hindi_only"],
+         {"language": "hi", "goal_statement": "मैं अभी तय नहीं कर पाया हूँ कि आगे क्या करना है।",
+          "video_language_barrier": True}),
+        ("E010", "sde", "beginner", "cse", 2, 3,
+         ["static_zero_hours_profile"],
+         {"stated_hours": 0, "goal_statement": "A software engineering role at placements"}),
+        ("E011", "sde", "intermediate", "cse", 2, 3,
+         ["nonstatic_zero_hours_exam_week"],
+         {"stated_hours": 6}),
+        ("E012", "sde", "beginner", "cse", 3, 5,
+         ["nonstatic_grade_without_mastery"],
+         {"diagnostic_topics": ("graphs",)}),
+    ]
+
+    result = []
+    cards = list(C.CARDS["cards"])
+    for sid, goal, level, programme, year, _semester, requirement_ids, extra in cases:
+        dims = C.D(rng, goal=goal, evidence="some_assessed", in_mvp=True)
+        spec = C.S(rng, "edge_gap_fill", sid, dims, [], year=year,
+                   programme=programme, ive_target="aligned", goal_age_months=14,
+                   **extra)
+        # The builder applies these pins to hidden mastery before it derives the
+        # diagnostics and claims, so the level evidence remains truth-first.
+        spec["mastery_pin"] = {card: LEVEL_MASTERY[level] for card in (*cards, *spec.get("diagnostic_topics", ()))}
+        spec["coverage_requirement_ids"] = requirement_ids
+        spec["coverage_level"] = level
+        result.append(spec)
+    return result
+
+
+def _visible_levels(profile: dict) -> set[str]:
+    levels = set()
+    for claim in profile.get("skill_claims", []):
+        value = claim.get("level")
+        if value in {"beginner", "intermediate"}:
+            levels.add(value)
+        elif value == "advanced":
+            levels.add("strong")
+    for diagnostic in profile.get("diagnostic", []):
+        score = diagnostic.get("score_pct")
+        if score is None:
+            continue
+        value = float(score) / 100
+        levels.add("beginner" if value < 0.35 else "intermediate" if value < 0.70 else "strong")
+    return levels
+
+
+def _dump(path: Path, obj: dict) -> bytes:
+    text = "# SYNTHETIC: generated by evals/students/edge.py, not a real student\n"
+    text += yaml.safe_dump(obj, sort_keys=False, allow_unicode=True, width=120)
+    return text.encode("utf-8")
+
+
+def _assess_goal(sid: str, spec: dict, profile: dict, answer: dict) -> None:
+    topics = spec.get("diagnostic_topics")
+    if not topics:
+        return
+    rng = random.Random(f"{SEED}-{sid}-goal-assessment")
+    profile["diagnostic"] = [
+        {"card": topic, "score_pct": round(100 * answer["mastery"][topic]) + rng.randint(-4, 4),
+         "source": "diagnostic", "strength": "strong", "as_of": C.AS_OF}
+        for topic in topics
+    ]
+    claim_level = "advanced" if spec["coverage_level"] == "strong" else spec["coverage_level"]
+    profile["skill_claims"] = [
+        {"card": topic, "level": claim_level, "source": "self_declared", "strength": "weak", "as_of": C.AS_OF}
+        for topic in topics
+    ]
+
+
+def build() -> dict[str, tuple[dict, dict]]:
+    """Return profile and answer-key objects keyed by stable profile ID."""
+    C.SEED = SEED
+    C.G.SEED = SEED
+    C.patch_generator()
+    rng = random.Random(SEED)
+    built = {}
+    for spec in _cases(rng):
+        sid = spec["key"]
+        profile, answer = C.build_one(sid, spec)
+        if spec.get("goal_statement"):
+            profile["goal"]["statement"] = spec["goal_statement"]
+        _assess_goal(sid, spec, profile, answer)
+        if spec.get("target_semester"):
+            terms_remaining = spec["target_semester"] - profile["semester"] + 1
+            profile["goal"]["weeks_to_target"] = terms_remaining * C.G.WEEKS_PER_SEM
+        if sid == "E005":
+            research_score = next(item["score_pct"] for item in profile["diagnostic"]
+                                  if item["card"] == "h_research_and_sop")
+            profile["outside_evidence"] = [{
+                "what": "Rubric-assessed research paper critique",
+                "artifact": ("The synthetic study compares retrieval scores on 12 examples. "
+                             "Examples from the development set also appeared in the test set. "
+                             "Repeat with a disjoint test set and report the change in score."),
+                "kind": "research_artifact", "journey": "higher_studies", "source": "rubric",
+                "strength": "strong", "score_pct": research_score, "as_of": C.AS_OF,
+            }]
+            assert profile["cgpa"]["value"] is not None and profile["cgpa"]["value"] < 7.5
+            assert any("research" in item["what"].lower() or "paper" in item["what"].lower()
+                       for item in profile["outside_evidence"])
+        if sid == "E006":
+            assert any(item.get("result") == "passed_on_repeat" for item in profile["courses_completed"])
+        if sid == "E009":
+            profile["goal"]["certainty"] = "undecided"
+            profile["preferences"]["video_language_barrier"]["value"] = spec["video_language_barrier"]
+            assert profile["preferences"]["language"]["value"] == "hi"
+        if sid == "E010":
+            assert profile["constraints"]["hours_per_week"]["value"] == 0
+        if sid == "E011":
+            hours = profile["constraints"]["hours_per_week"]
+            hours["weekly_schedule"] = [
+                {"week": 7, "period": "instruction", "hours": hours["value"]},
+                {"week": 8, "period": "exams", "hours": 0},
+            ]
+        if sid == "E012":
+            # The aggregate course grade can be high despite a weak topic.
+            course = next(item for item in profile["courses_completed"] if item["code"] == "CSX06")
+            course["grade_point"] = 9
+            profile["cgpa"]["value"] = C.G.cgpa_of(profile["courses_completed"])
+        target_level = spec.get("coverage_level")
+        if target_level:
+            assert target_level in _visible_levels(profile), (sid, target_level, _visible_levels(profile))
+        assert profile.get("synthetic") is True
+        assert answer.get("synthetic") is True
+        answer["meta"]["coverage_requirement_ids"] = list(spec["coverage_requirement_ids"])
+        built[sid] = (profile, answer)
+    return built
+
+
+def write() -> str:
+    built = build()
+    profiles_dir, hidden_dir = OUT / "profiles", OUT / "hidden"
+    expected = {f"{sid}.yaml" for sid in built}
+    for directory in (profiles_dir, hidden_dir):
+        unexpected = {p.name for p in directory.glob("*.yaml")} - expected if directory.exists() else set()
+        if unexpected:
+            raise RuntimeError(f"refusing to remove unrelated YAML files in {directory}: {sorted(unexpected)}")
+        directory.mkdir(parents=True, exist_ok=True)
+
+    digest = hashlib.sha256()
+    for sid, (profile, answer) in sorted(built.items()):
+        for directory, obj in ((profiles_dir, profile), (hidden_dir, answer)):
+            data = _dump(directory / f"{sid}.yaml", obj)
+            (directory / f"{sid}.yaml").write_bytes(data)
+            digest.update((directory.relative_to(HERE).as_posix() + f"/{sid}.yaml\0").encode())
+            digest.update(data)
+    return digest.hexdigest()
+
+
+if __name__ == "__main__":
+    print(f"generated {len(build())} edge profiles; sha256 {write()}")

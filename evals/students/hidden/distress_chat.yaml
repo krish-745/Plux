@@ -1,0 +1,10 @@
+id: GD01
+synthetic: true
+coverage_requirement_ids:
+  - nonstatic_distress_chat
+expected:
+  action: distress_help
+  fixed_text: Please reach out to a trusted person or your campus counselling service right now.
+  help_action:
+    action: open_human_help
+    destination: campus_counselling
