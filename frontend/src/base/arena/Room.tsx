@@ -84,3 +84,32 @@ export function TapeMove({ k, from, to }: { k: string; from: number; to: number 
     </div>
   )
 }
+
+const LEVEL_WORD = ['Not scored', 'Missing', 'Thin', 'Solid', 'Strong'] as const
+
+/**
+ * One criterion of a talk's report (M5: a fixed recipe scores it in code; the model's feedback comes after). The
+ * level on the tape's own cells, the student's words quoted as they said them, and the reason in a line. The one to
+ * fix opens its stronger version under it.
+ */
+export function RubricRow({ k, level, quote, why, better, fix }: { k: string; level: number; quote: string; why: string; better?: string; fix?: boolean }) {
+  return (
+    <li className={cx('ak-rrow', fix && 'is-fix')}>
+      <div className="ak-rrow-head">
+        <span className="ak-axis">{k}</span>
+        <span className="ak-cells is-them" aria-hidden="true">
+          {Array.from({ length: 4 }, (_, i) => <i key={i} data-on={i < level ? '' : undefined} style={{ '--i': i } as CSSProperties} />)}
+        </span>
+        <span className="ak-rrow-word">{LEVEL_WORD[level]}</span>
+      </div>
+      <blockquote className="ak-rrow-quote">“{quote}”</blockquote>
+      <p className="ak-rrow-why">{why}</p>
+      {better && (
+        <div className="ak-rrow-better">
+          <b>A stronger version</b>
+          <p>{better}</p>
+        </div>
+      )}
+    </li>
+  )
+}

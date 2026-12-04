@@ -133,3 +133,18 @@
   .ak-vcell-in { animation: none; transform: rotateY(180deg); }
   .ak-cells.is-you > i[data-fresh] { animation: none; }
 }
+
+/* ---------- A talk's report ---------- */
+.ak-rubric { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ak-rrow { --ak-tint: var(--paper); display: grid; gap: 8px; padding: 18px 18px 20px; border-radius: 18px; transition: background-color var(--m-hover) var(--m-out); }
+.ak-rrow.is-fix { --ak-tint: var(--brand-amber); background: var(--stock, #2a2826); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), var(--raised); }
+.ak-rrow-head { display: grid; grid-template-columns: 150px auto 1fr; align-items: center; gap: 16px; }
+.ak-rrow-head .ak-axis { min-width: 0; text-align: start; color: var(--text); }
+.ak-rrow-head .ak-cells > i { width: 22px; }
+.ak-rrow-word { color: var(--soft); font: 600 13.5px/1 var(--ui); }
+.ak-rrow.is-fix .ak-rrow-word { color: var(--brand-amber); }
+.ak-rrow-quote { margin: 4px 0 0; padding: 0; color: var(--text); font: 500 16px/1.45 var(--ui); text-wrap: pretty; }
+.ak-rrow-why { margin: 0; color: var(--faint); font: 500 13.5px/1.4 var(--ui); }
+.ak-rrow-better { margin-top: 10px; padding: 14px 16px; border-radius: 14px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.ak-rrow-better b { color: var(--soft); font: 650 13px/1 var(--ui); }
+.ak-rrow-better p { margin: 8px 0 0; font: 500 15px/1.45 var(--ui); }

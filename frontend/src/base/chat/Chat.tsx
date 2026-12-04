@@ -32,7 +32,8 @@ const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(pr
 export const MORPH_MS = 380
 export const OUT_MS = 140
 
-export function ChatThread({ placeholder = 'Reply to Plux', empty, className }: { placeholder?: string; empty?: ReactNode; className?: string }) {
+/** `files={false}` drops the add-a-file key and its note, for a room where the student only talks or types (an interview). */
+export function ChatThread({ placeholder = 'Reply to Plux', empty, className, files = true }: { placeholder?: string; empty?: ReactNode; className?: string; files?: boolean }) {
   return (
     <ThreadPrimitive.Root className={cx('cht', className)}>
       <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
@@ -42,7 +43,7 @@ export function ChatThread({ placeholder = 'Reply to Plux', empty, className }: 
       </ThreadPrimitive.Viewport>
       <div className="cht-foot-area">
         <Suggestions />
-        <Dock placeholder={placeholder} />
+        <Dock placeholder={placeholder} files={files} />
       </div>
     </ThreadPrimitive.Root>
   )
@@ -362,7 +363,7 @@ const noop = () => {}
  * page leans in towards the dock and a ripple runs out of it (glass-gather), the glass kit's own arrival. Answered, it
  * goes back the same way. Reduced motion: a cross-fade, no resize, no ripple.
  */
-function Dock({ placeholder }: { placeholder: string }) {
+function Dock({ placeholder, files }: { placeholder: string; files: boolean }) {
   const { ask, answer } = useChat()
   const key = ask ? ask.id : 'compose'
   const surface = useRef<HTMLDivElement>(null)
@@ -412,7 +413,7 @@ function Dock({ placeholder }: { placeholder: string }) {
   }, [])
 
   const draw = (spec: AskSpec | null, f: Foot | null, out: boolean) =>
-    spec ? <AskLayer spec={spec} onFoot={out ? noop : onFoot} onAnswer={out ? noop : answer} foot={f} go={out ? noop : () => go.current()} /> : <Compose placeholder={placeholder} />
+    spec ? <AskLayer spec={spec} onFoot={out ? noop : onFoot} onAnswer={out ? noop : answer} foot={f} go={out ? noop : () => go.current()} /> : <Compose placeholder={placeholder} files={files} />
 
   return (
     <div ref={surface} className={cx('cht-dock', { asking: !!ask })} data-kind={ask?.kind ?? 'compose'}>
@@ -428,20 +429,22 @@ function Dock({ placeholder }: { placeholder: string }) {
   )
 }
 
-function Compose({ placeholder }: { placeholder: string }) {
+function Compose({ placeholder, files }: { placeholder: string; files: boolean }) {
   return (
     <ComposerPrimitive.Root className="cht-compose">
       <MessageQueue />
-      <ComposerPrimitive.Attachments components={{ Attachment: ComposerFile }} />
+      {files && <ComposerPrimitive.Attachments components={{ Attachment: ComposerFile }} />}
       <label className="mv-sr" htmlFor="cht-input">
         {placeholder}
       </label>
       <ComposerPrimitive.Input id="cht-input" className="cht-input-text" placeholder={placeholder} rows={1} autoFocus={false} />
       <div className="cht-bar">
-        <ComposerPrimitive.AddAttachment className="cht-icon" aria-label="Add a file" data-tip="Add a file">
-          <Icon name="plus" size={18} />
-        </ComposerPrimitive.AddAttachment>
-        <ComposerNote />
+        {files && (
+          <ComposerPrimitive.AddAttachment className="cht-icon" aria-label="Add a file" data-tip="Add a file">
+            <Icon name="plus" size={18} />
+          </ComposerPrimitive.AddAttachment>
+        )}
+        {files ? <ComposerNote /> : <span className="cht-bar-note" />}
         <SendKey />
       </div>
     </ComposerPrimitive.Root>
