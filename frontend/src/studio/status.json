@@ -886,41 +886,41 @@
       "features": [
         {
           "id": "notebook-course-notebook-slice-a",
-          "name": "Course notebook (slice A)",
+          "name": "Shelf, course, goal and mix notebooks",
           "src": "03 §3.15 NB-01 to NB-04, NB-06; R-178 to R-181, R-185",
-          "design": "partial",
+          "design": "todo",
           "wiring": "sample",
-          "backend": "None yet",
-          "needs": "Keep the course, goal and mix shelves, source filing and browser-persisted blocks. Extend the saved-scene practice view to the pane and close it while a check or mock is active.",
+          "backend": "T167 stream 5: wbs/5.31-t167-keep-notebook@002b29f9 has student blocks. Notebook membership and custom mixes have no route.",
+          "needs": "Follow the /wires shelf and document layout. Derive counts and empty spines from scoped blocks. File by course, unit and skill, or by goal route order. Keep unassigned blocks in Loose.",
           "open": "#notebook/ds"
         },
         {
           "id": "notebook-plux-s-edits-as-a-diff",
           "name": "Plux's edits as a diff",
           "src": "03 §3.15 NB-05; R-182",
-          "design": "done",
+          "design": "todo",
           "wiring": "sample",
-          "backend": "wbs/6.17-source-todos-and-tools: make_notes (T221); backend proposal routes cover plan changes",
-          "needs": "Drawn in /mvp.",
+          "backend": "04h and Q-NB-TOOL specify Notebook proposals. T221 drafts cited notes. Notebook edit apply is pending.",
+          "needs": "Keep the diff beside the target block. Show Accept, Decline, Edit, Cancel and Undo. Require approval before changing student text, and cite every Plux edit.",
           "open": "#notebook/ds"
         },
         {
           "id": "notebook-make-me-notes-cheat-sheet",
-          "name": "Make me notes, cheat sheet",
-          "src": "03 §3.15 NB-08, NB-09; R-184, R-186; T221",
-          "design": "partial",
+          "name": "Make me notes",
+          "src": "03 §3.15 NB-09; R-186; T221",
+          "design": "todo",
           "wiring": "sample",
-          "backend": "wbs/6.17-source-todos-and-tools: make_notes and source_passages (T221)",
-          "needs": "Keep the weak-skill-first draft as one reviewable proposal with a citation on each line. Mark missing class notes and label any outside supplement separately under T220 option B.",
-          "open": "#notebook/ds/sheet"
+          "backend": "T221 stream 6: wbs/6.17-source-todos-and-tools@3b3dcb18 POST /api/students/{sid}/notebook/draft returns status, blocks and missing_skill_ids.",
+          "needs": "Show one weak-skill-first draft, cited line by line, with Accept and file and Decline. Distinguish missing class notes, loading and failed generation.",
+          "open": "#notebook/ds"
         },
         {
           "id": "notebook-cited-source-blocks",
           "name": "Cited source blocks and merged duplicates",
           "src": "03 §3.15 NB-01/NB-02/NB-05; 05b R-179/R-182; T216, T221",
-          "design": "partial",
+          "design": "todo",
           "wiring": "sample",
-          "backend": "T216 teaching-source API; wbs/6.17-source-todos-and-tools: source_passages (T221)",
+          "backend": "T216/T221/T222 streams 4/5/6: wbs/6.17-source-todos-and-tools@3b3dcb18 has item teaching sources and skill passages.",
           "needs": "Make source-backed Board lines, questions, side answers, own text and external excerpts visible as citation blocks. Build links from source IDs, retain provenance/page/licence, merge duplicate sources, and keep official exam papers link-only.",
           "open": "#notebook/ds"
         },
@@ -928,21 +928,101 @@
           "id": "notebook-cited-pane-entry-points",
           "name": "Notebook pane on Board, dock and Arena results",
           "src": "03 §3.14 NAV-05; 03 §3.15; wires-delta T221",
-          "design": "partial",
+          "design": "todo",
           "wiring": "sample",
-          "backend": "None yet",
-          "needs": "Open the Notebook pane beside the Dock and Arena results as well as the Board, and close it while a check or mock is active.",
+          "backend": "Frontend entry points share T167 block storage and engine assessment state.",
+          "needs": "Open the same Notebook beside the Board, Dock and Arena results. Keep it closed during rapid fire, checks and timed mocks.",
           "open": "#notebook"
         },
         {
           "id": "notebook-student-note-uploads",
           "name": "Upload and review student notes",
-          "src": "04d · backend decisions 4 Dec · Phase L.7",
+          "src": "T175; R-219; backend DECISIONS 4 Dec and PLAN L.7",
           "design": "todo",
           "wiring": "none",
-          "backend": "wbs/6.4-unified-backend: kb/migrations/015_uploads.sql; route planned in Phase L.7",
-          "needs": "Draw upload review, source attribution, indexing status and per-student Forget. Refuse exam papers and make the reset outcome visible.",
+          "backend": "Tech-1 / tech lead Phase L.7. wbs/5.38-t175-note-uploads@8bf9b1a9 has a gated T175 experiment. Base has upload schema.",
+          "needs": "Design consent, local upload and photo review, indexing and rejection states, student-source attribution, per-student Forget and reset. Refuse exam papers.",
           "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-capture",
+          "name": "Save from lessons, chat, practice and results",
+          "src": "NB-01, NB-04; R-178, R-181; STU-05",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T167 POST /api/students/{sid}/notebook on wbs/5.31-t167-keep-notebook@002b29f9.",
+          "needs": "Cover typed notes, Board lines and scenes, main and side turns, reviewed wrong or flagged answers and Studio reports. Show saving, saved, duplicate and retry states. Preserve source, skill and author.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-history",
+          "name": "Version history and restore",
+          "src": "NB-05; R-182; T167",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "T167 GET /api/students/{sid}/notebook/{block_id}/versions; POST appends a block version.",
+          "needs": "Show history, selected version, loading and missing history. Restore as a new version and confirm the result.",
+          "open": "#notebook/ds/history"
+        },
+        {
+          "id": "notebook-one-page",
+          "name": "One-page study sheet",
+          "src": "NB-08; R-184; CHT-01",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "Local export uses Notebook blocks, mastery and cited past-paper patterns. No export route needed for this view.",
+          "needs": "Preview and download a local sheet for the selected course, goal or mix. Pick weak skills and sourced past-paper patterns. Show when there's too little material.",
+          "open": "#notebook/ds/sheet"
+        },
+        {
+          "id": "notebook-practice-proof-boundary",
+          "name": "Replay, saved mistakes and the proof boundary",
+          "src": "NB-06, NB-07; R-183, R-185, R-249; T067, T167",
+          "design": "todo",
+          "wiring": "sample",
+          "backend": "Stream 5 engine picker and evidence guard on wbs/6.4-unified-backend. Saved-item exclusion still needs a verified join to T167.",
+          "needs": "Rerender saved scenes and re-ask saved questions as practice without evidence. Bring back a due mistake before a fresh same-family check. Use engine mastery dots and show the indexed lesson fallback.",
+          "open": "#notebook/ds"
+        },
+        {
+          "id": "notebook-learn-this",
+          "name": "Learn this and browse cited sources",
+          "src": "R-039; T216, T220–T223",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "T221/T222 GET /api/items/{item_id}/teaching-sources and GET /api/skills/{skill_id}/passages on wbs/6.17-source-todos-and-tools@3b3dcb18.",
+          "needs": "Open teaching sources after submit and from Arena. Handle no source, failed lookup and link-only material. Label outside supplements and retain citations when saving.",
+          "open": null
+        },
+        {
+          "id": "notebook-search",
+          "name": "Find saved material",
+          "src": "Shelf + Library brief; NB-03; search scope inferred",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "No personal Notebook search route identified. Agent search_notes searches teaching material.",
+          "needs": "Confirm scope for personal search and skill, course and source filters. Distinguish no matches from an empty notebook.",
+          "open": null
+        },
+        {
+          "id": "notebook-privacy",
+          "name": "Notebook privacy and Forget",
+          "src": "NB-06; T167 and T175; You privacy controls",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "T167 wbs/5.31-t167-keep-notebook@002b29f9 adds include_notebook to POST /api/students/{sid}/memory/forget-all. Notebook package export is unconfirmed.",
+          "needs": "Explain the difference between private notes and Plux memory. Keep Notebook by default and offer explicit deletion with progress, failure and result. Confirm whether full Notebook export belongs in You.",
+          "open": null
+        },
+        {
+          "id": "notebook-share-practice",
+          "name": "Share an original question as practice",
+          "src": "DAT-07; R-241; T103 replaces T076",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "Stream 4 bank intake/review lane. A Notebook-facing submission contract is unverified.",
+          "needs": "Design explicit opt-in, anonymous review and decision states. Keep submissions practice-only for the author.",
+          "open": null
         }
       ]
     },
