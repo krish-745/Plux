@@ -36,7 +36,7 @@ export type ShelfBook = {
 }
 
 export type ShelfTone = 'blue' | 'marigold' | 'sand' | 'ink' | 'pistachio' | 'lavender'
-const HEIGHTS = [220, 234, 210, 228, 204, 218, 230]
+const HEIGHTS = [240, 254, 230, 248, 226, 238, 250]
 const THICK = [40, 37, 43, 38, 42, 36, 41]
 const COURSE_TONES: ShelfTone[] = ['blue', 'marigold', 'sand', 'ink']
 /** The cloth a book is bound in: its own, else by kind, else courses take turns by position. */
