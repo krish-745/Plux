@@ -157,9 +157,9 @@ def test_a_relation_question_checks_the_link_instead_of_reteaching(demo, monkeyp
                                                             "notes": [], "path_names": []})
     out = demo.post("/demo/board/turn", json={"text": "How is the job linked to the binary search tree?",
                                               "conversation_id": conv}).json()
-    assert "relates to something else" in json.dumps(asked.seen[0])  # Plux was told to answer the link
     rel = out["relation"]
-    assert rel["a"] == "fcfs_sjf_srtf" and rel["b"] == "bst_search_insert" and rel["linked"] is False
+    assert rel["a"] == "fcfs_sjf_srtf" and rel["b"] and rel["b"] != "fcfs_sjf_srtf" and rel["linked"] is False
+    assert "has no link between them" in json.dumps(asked.seen[0])  # code told Plux before it answered
     assert out["scene"] is None  # no fresh BST lesson
     assert out["board"]["skill"] == "fcfs_sjf_srtf"  # the Board's topic stays
     assert any(m["title"] == "Is there a real link?" and "no link" in m["text"] for m in out["made"])
@@ -170,3 +170,96 @@ def test_link_check_finds_a_prerequisite_path(client):
 
     r = _link("bst_delete", "bst_search_insert")  # bst_delete requires bst_search_insert in the seed graph
     assert r["linked"] and r["path"][0] == "bst_delete" and r["path"][-1] == "bst_search_insert"
+
+
+def test_second_topic_drops_relation_words_and_stopwords_only():
+    from prototype.api.demo_board import STOP, _stems
+
+    words = _stems("How is the job linked to the binary search tree?")
+    assert "bst" in words and not {"link", "linked", "how", "the"} & words
+    assert not {"job", "jobs", "tree", "stack", "call"} & STOP  # no topic words in the stopword list
+
+
+def test_topic_a_ranks_the_skills_behind_a_searched_note_by_the_question(demo, monkeypatch):
+    """A note covers several skills in an order that doesn't know the question (live: circular_linked_list, then
+    scheduling_criteria, which also matches "scheduling" and "cpu"). 'Teach me SJF CPU scheduling' must still draw
+    fcfs_sjf_srtf, and the scene's skill_id must be the topic it teaches."""
+    from types import SimpleNamespace
+
+    from prototype.api import demo_board
+    from prototype.api.plux import agent
+
+    note = "note_course_os_scheduling"
+    monkeypatch.setattr(demo_board, "_covers", lambda ids: {note: ["circular_linked_list", "scheduling_criteria",
+                                                                   "fcfs_sjf_srtf", "priority_round_robin"]} if note in ids else {})
+    searched = SimpleNamespace(shows=[], cites=[], calls=[
+        {"name": "search_notes", "args": {"query": "SJF CPU scheduling"}, "result": {"notes": [{"id": note}]}}])
+    for grounded in ({"skills": ["fcfs_sjf_srtf"], "near": []},   # ground() agrees
+                     {"skills": ["primal_dual"], "near": []},     # ground() went elsewhere: the question's words decide
+                     {"skills": [], "near": []}):                  # ground() found nothing
+        cands = demo_board._candidates(searched, grounded, text="Teach me SJF CPU scheduling")
+        assert demo_board._choose(cands)["skill"] == "fcfs_sjf_srtf", grounded
+    # a covered skill that neither ground() nor the question names falls below ground()'s own pick
+    cands = demo_board._candidates(searched, {"skills": ["fcfs_sjf_srtf"], "near": []}, text="what is this about?")
+    assert [c["skill"] for c in cands][0] == "fcfs_sjf_srtf"
+
+    # the whole turn, with the agent's search returning that note
+    monkeypatch.setattr(demo_board, "_searched_notes", lambda out: [note])
+    monkeypatch.setattr(agent, "_default_model", lambda lane: Script())
+    out = demo.post("/demo/board/turn", json={"text": "Teach me SJF CPU scheduling"}).json()
+    assert out["scene"]["skill_id"] == "fcfs_sjf_srtf" == out["board"]["skill"]
+
+
+def test_topic_b_is_the_skill_named_in_the_question():
+    """Topic B is the skill whose name best matches what the student typed, whatever source offered it; topic A's
+    words alone never pick it. Three pairs, so the rule isn't fitted to one sentence."""
+    from prototype.api.demo_board import _second_topic, _topic_words
+
+    def b_for(a, drew, asked, grounded):
+        b = _second_topic(asked, grounded, a, set(_topic_words(a, drew, [])))
+        return b and b["skill"]
+
+    # ground() and the agent's search offered AVL and binary-tree skills; the student typed "binary search tree"
+    tree_cands = {"skills": ["avl_rotations", "binary_tree_representation"], "near": ["doubly_linked_list"]}
+    b = b_for("fcfs_sjf_srtf", "Teach me SJF CPU scheduling", "how is the job linked to the binary search tree?",
+              tree_cands)
+    assert b and b.startswith("bst_"), b
+    # Board on removing recursion with a stack; "call" is the only word that isn't topic A's
+    assert b_for("recursion_with_explicit_stack", "Teach me how to remove recursion with an explicit stack",
+                 "how does recursion connect to the call stack?",
+                 {"skills": ["stack_operations"], "near": ["stack_implementations"]}) == "recursion_call_stack"
+    # every word the student typed is topic A's own: no guess, Plux asks which topic they mean
+    assert b_for("recursion_call_stack", "How does recursion use the call stack?",
+                 "how does recursion connect to the call stack?", {"skills": ["stack_operations"], "near": []}) is None
+
+
+def test_the_trace_shows_every_model_call_and_tool_in_full_and_no_keys(demo, monkeypatch):
+    from prototype.api.plux import agent
+
+    secret = "sk-demo-test-0123456789abcdef"
+    monkeypatch.setenv("LLM_API_KEY", secret)
+    # the real (fake-mode) door: the agent's call is logged with its system prompt, messages and text
+    out = demo.post("/demo/board/turn", json={"text": f"Teach me BST search and insert {secret}"}).json()
+    tr = out["trace"]
+    assert set(tr) >= {"model_calls", "tools", "ground", "scene"}
+    call = next(c for c in tr["model_calls"] if c["type"] == "turn")
+    assert call["system"] and (call["messages"] or call["user"]) and call["text"]
+    assert tr["ground"]["query"] and "passages" in tr["ground"] and "skills" in tr["ground"]
+    assert secret not in json.dumps(tr)
+
+    # the agent's search: exact args and the full result, each passage with its note id and text
+    monkeypatch.setattr(agent, "_default_model", lambda lane: Script(
+        {"tool": "search_notes", "args": {"query": "binary search tree insert"}, "id": "c1"}))
+    out = demo.post("/demo/board/turn", json={"text": "Teach me binary search trees"}).json()
+    t = out["trace"]["tools"][0]
+    assert t["name"] == "search_notes" and t["args"]["query"] == "binary search tree insert"
+    notes = t["result"].get("notes")
+    assert notes is not None and all(n.get("id") for n in notes)
+    if notes:
+        assert all("text" in n for n in notes)
+        # the scene writer got the notes the agent read, not ground()'s, and the trace says so
+        given = out["trace"]["scene"]["notes_given"]
+        assert given and {g["id"] for g in given} <= {n["id"] for n in notes}
+        assert all(g["from"].startswith("agent") for g in given)
+    page = demo.get("/demo/board").text
+    assert "Under the hood" in page and "innerHTML" not in page

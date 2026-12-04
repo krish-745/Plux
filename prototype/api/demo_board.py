@@ -49,10 +49,12 @@ NO_SOURCES = {"no_node", "low_rank"}  # ground() found nothing it trusts: show n
 RELATION = re.compile(r"\b(?:link(?:ed|s)?|relat(?:e|ed|es|ion|ionship)|connect(?:ed|s|ion)?|compare[sd]?|"
                       r"difference between|similar(?:ity)?|versus|vs)\b", re.I)
 LINK_HOPS = 3
+BACKGROUND = {"kb_rows", "embed_rows", "embed_backfill"}  # the seed's vector jobs run beside a turn; not part of it
 SOURCE_WORDS = {"agent_show": "the agent opened or showed it",
                 "agent_search": "it is behind a note the agent's search returned",
                 "ground": "ground() resolved it from the conversation",
-                "ground_near": "last resort: it sits under ground()'s top nodes"}
+                "ground_near": "last resort: it sits under ground()'s top nodes",
+                "named": "the question names it outright"}
 
 
 def enabled() -> bool:
@@ -170,8 +172,10 @@ def scene_writer(skill_name: str, notes: list[dict], text: str, used: dict, rela
         if repair:
             user["previous_attempt_rejected_because"] = repair
         used["calls"] = used.get("calls", 0) + 1
-        r = llm.door.complete_text(call_type=SCENE_CALL, system=SCENE_SYSTEM,
-                                   user=json.dumps(user, ensure_ascii=False))
+        sent = json.dumps(user, ensure_ascii=False)
+        r = llm.door.complete_text(call_type=SCENE_CALL, system=SCENE_SYSTEM, user=sent)
+        used.setdefault("drafts", []).append({"request": sent, "raw": r.text if r.ok else None,
+                                              "error": None if r.ok else (r.error_kind or "error")})
         if not r.ok:
             used["error"] = r.error_kind or "error"
             return None
@@ -246,7 +250,7 @@ def _ground(student_id: str, text: str) -> dict:
         out["graphs"] = graphs
         g = ground(graphs, text, k=3)
         out.update(skills=list(g.skills), fallback=g.fallback, ms_parts=dict(g.ms), by_meaning=bool(g.query_vector),
-                   nodes=[{"id": n["id"], "kind": n.get("kind")} for n in g.nodes[:6]])
+                   nodes=[{k: n.get(k) for k in ("id", "name", "kind", "level", "graph", "rank")} for n in g.nodes[:20]])
         out["rows"] = [] if g.fallback in NO_SOURCES else retrieval_port._shape(g.passages[:3])
         try:  # the skills under the top nodes (a topic stands for its skills), as ground() scopes its passages
             from kb import retrieve as kb_retrieve
@@ -280,6 +284,19 @@ def _covers(note_ids: list[str]) -> dict[str, list[str]]:
     return out
 
 
+def _agent_rows(out, k: int = 3) -> list[dict]:
+    """The passages the agent's search_notes returned, cited ones first, each with its text."""
+    found: dict[str, dict] = {}
+    for c in (out.calls if out else []):
+        if c["name"] == "search_notes":
+            for n in (c["result"] or {}).get("notes") or []:
+                if n.get("id") and n.get("text") and n["id"] not in found:
+                    found[n["id"]] = n
+    cited = [i for i in (out.cites if out else []) if i in found]
+    order = cited + [i for i in found if i not in cited]
+    return [{**found[i], "_from": "agent cited" if i in cited else "agent searched"} for i in order[:k]]
+
+
 def _searched_notes(out) -> list[str]:
     ids: list[str] = []
     for c in (out.calls if out else []):
@@ -288,8 +305,13 @@ def _searched_notes(out) -> list[str]:
     return list(dict.fromkeys(ids + list(out.cites if out else [])))
 
 
-def _candidates(out, grounded: dict, exclude: set[str] = frozenset()) -> list[dict]:
-    """Every skill the Board could draw, ranked by where it came from, each once."""
+def _candidates(out, grounded: dict, exclude: set[str] = frozenset(), text: str = "") -> list[dict]:
+    """Every skill the Board could draw, ranked by where it came from, each once.
+
+    A note covers several skills, in no order that knows the question. So the skills behind the notes Plux searched
+    are ranked: one ground() also returned first, then by the name words it shares with the question, rarer words
+    counting more ("sjf" over "scheduling"); alias words only break ties. One that neither ground() nor the
+    question names drops below ground()'s own picks."""
     from prototype.api.board.runtime import base_skill_ids
     from prototype.api.board.stock import stock_scenes
 
@@ -300,9 +322,19 @@ def _candidates(out, grounded: dict, exclude: set[str] = frozenset()) -> list[di
             ranked.append((s["data"].get("card"), "agent_show", "open_lesson"))
         elif s["kind"] in ("cards", "map"):
             ranked += [(i, "agent_show", "show_cards") for i in s["data"].get("ids") or []]
-    for note, skills in _covers(_searched_notes(out)).items():
-        ranked += [(k, "agent_search", note) for k in skills[:3]]
+    grounded_ids = list(grounded.get("skills") or []) + list(grounded.get("near") or [])
+    asked = _stems(text)
+    behind = []
+    for n, (note, skills) in enumerate(_covers(_searched_notes(out)).items()):
+        for j, k in enumerate(skills):
+            name, alias = _named(k) if k else (set(), set())
+            hit_n, hit_a = _rarity(asked & name), _rarity(asked & alias)
+            behind.append((k not in grounded_ids, -hit_n, -hit_a, -len(asked & name) / max(1, len(name)), n, j, k,
+                           note))
+    behind.sort(key=lambda t: t[:6])
+    ranked += [(k, "agent_search", note) for weak, nn, na, *_, k, note in behind if not weak or nn or na]
     ranked += [(k, "ground", "") for k in grounded.get("skills") or []]
+    ranked += [(k, "agent_search", note) for weak, nn, na, *_, k, note in behind if weak and not (nn or na)]
     ranked += [(k, "ground_near", "") for k in grounded.get("near") or []]
     seen, cands = set(), []
     for skill, source, via in ranked:
@@ -312,6 +344,119 @@ def _candidates(out, grounded: dict, exclude: set[str] = frozenset()) -> list[di
         cands.append({"skill": skill, "name": _name(skill), "source": source, "via": via,
                       "drawable": skill in base, "stock": skill in stock})
     return cands
+
+
+# A plain English stopword list. No topic words here: words that belong to topic A are dropped per question instead.
+STOP = set("""a about above after again all also am an and any are as at be because been before being below both but
+by can could did do does doing down during each few for from further had has have having he her here hers him his how
+i if in into is it its itself just me more most my no nor not now of off on once only or other our out over own same
+she should so some such than that the their them then there these they this those through to too under until up very
+was we were what when where which while who whom why will with would you your""".split())
+
+
+def _stems(text: str) -> set[str]:
+    """Content words, roughly stemmed. "binary search tree" also counts as "bst", the graph's short name for it."""
+    t = text.lower()
+    t = re.sub(r"binary search trees?", " bst ", t)
+    out = set()
+    for w in re.findall(r"[a-z]{3,}", t):
+        if w in STOP or RELATION.fullmatch(w):
+            continue
+        for suf in ("ing", "ion", "ive", "es", "ed", "s", "e"):
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                w = w[: -len(suf)]
+                break
+        out.add(w)
+    return out
+
+
+_INDEX: dict = {"graph": None, "words": {}}
+
+
+def _word_index() -> dict[str, tuple[set[str], set[str]]]:
+    """skill -> (words of its name, words of its aliases), built once per loaded graph."""
+    from prototype.api.plux import kgdata
+
+    g = kgdata.graph()
+    if _INDEX["graph"] is not g:
+        words: dict[str, tuple[set[str], set[str]]] = {k: (_stems(v or ""), set()) for k, v in g.names.items()}
+        for alias, ids in g.lexicon.items():
+            stems = _stems(alias)
+            for k in ids:
+                words.setdefault(k, (set(), set()))[1].update(stems)
+        _INDEX.update(graph=g, words={k: (n, a - n) for k, (n, a) in words.items()})
+    return _INDEX["words"]
+
+
+def _rarity(words: set[str]) -> float:
+    """How telling these words are: a word few skill names use ("sjf") outweighs one many use ("scheduling")."""
+    import math
+
+    index = _word_index()
+    if "_df" not in _INDEX or _INDEX.get("_df_for") is not index:
+        df: dict[str, int] = {}
+        for name, alias in index.values():
+            for w in name | alias:
+                df[w] = df.get(w, 0) + 1
+        _INDEX.update(_df=df, _df_for=index)
+    n, df = len(index) or 1, _INDEX["_df"]
+    return sum(math.log(1 + n / df.get(w, 1)) for w in words)
+
+
+def _named(skill: str) -> tuple[set[str], set[str]]:
+    """(words of the skill's name, words of its aliases)."""
+    return _word_index().get(skill, (set(), set()))
+
+
+def _topic_words(skill: str, message: str, rows: list[dict]) -> list[str]:
+    """Words that belong to topic A: its skill name and aliases, the message that put it on the Board, and the notes
+    it was drawn from. A follow-up's words that are only A's ("the job" after a scheduling lesson) then can't pick B."""
+    name, alias = _named(skill)
+    words = name | alias | _stems(message)
+    for r in rows[:3]:
+        words |= _stems((r.get("text") or "")[:800])
+    return sorted(words)
+
+
+def _second_topic(text: str, grounded: dict, exclude: str, a_words: set[str] = frozenset()) -> dict | None:
+    """Topic B of a relation question: the drawable skill whose name best matches the words the student typed, among
+    every candidate (ground()'s, then any skill the question names). Name words count 1, alias words 1/2, "bst" (the
+    whole phrase "binary search tree") once more; ties go to the name the question covers best, then source order.
+    Other graphs' x_ skills only when nothing in the student's own graph matches. A skill needs at least one matched
+    word that isn't topic A's; A's words then count half. Relation words and stopwords never count."""
+    a_words = set(a_words)
+    typed = _stems(text)
+    fresh = typed - a_words
+    cands = [c for c in _candidates(None, grounded, exclude={exclude}) if c["drawable"]][:16]
+    cands += _by_name(fresh, exclude, {c["skill"] for c in cands})
+    scored = []
+    for i, c in enumerate(cands):
+        name, alias = _named(c["skill"])
+        hit_n, hit_a = typed & name, typed & alias
+        if not (hit_n | hit_a) & fresh:
+            continue  # only topic A's words match: that's A again, not B
+        weigh = lambda ws: sum(0.5 if w in a_words else 1 for w in ws)  # noqa: E731
+        score = weigh(hit_n) + 0.5 * weigh(hit_a) + ("bst" in fresh & (hit_n | hit_a))
+        if score:
+            scored.append((c["skill"].startswith("x_"), -score, -len(hit_n) / max(1, len(name)), i,
+                           {**c, "words": sorted(hit_n | hit_a)}))
+    # Nothing named: no guess. Plux asks which topic the student means.
+    return min(scored, key=lambda t: t[:4])[4] if scored else None
+
+
+def _by_name(asked: set[str], exclude: str, have: set[str]) -> list[dict]:
+    """Every drawable skill whose name or alias shares a word with the question. ground() ranks by meaning and can
+    miss a short name ("the binary search tree"), so these are candidates too; _second_topic scores them."""
+    from prototype.api.board.runtime import base_skill_ids
+    from prototype.api.board.stock import stock_scenes
+
+    if not asked:
+        return []
+    base, stock = base_skill_ids(), stock_scenes()
+    found = [k for k, (n, a) in _word_index().items()
+             if k in base and k != exclude and k not in have and asked & (n | a)]
+    return [{"skill": k, "name": _name(k), "source": "named", "via": "", "drawable": True, "stock": k in stock}
+            for k in sorted(found)]
 
 
 def _choose(cands: list[dict]) -> dict | None:
@@ -400,6 +545,8 @@ def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None 
                 info["tries"].append({"try": n, "result": "timed out"})
                 break
     info["model_calls"] = used.get("calls", 0)
+    for tr, d in zip(info["tries"], used.get("drafts", [])):
+        tr.update(d)  # the trace shows each try's request and the model's raw script; the panel drops them
     info["ms"] = int((time.monotonic() - t) * 1000)
     if scene is not None:
         info["source"] = "model"
@@ -432,7 +579,7 @@ def _calls_since(mark: int) -> list[dict]:
     return [{"type": r["call_type"], "ms": r.get("latency_ms"), "in": r.get("input_tokens"),
              "out": r.get("output_tokens"), "usd": round(float(r.get("cost_usd") or 0), 5),
              "cached": bool(r.get("cached")), "fake": bool(r.get("fake")), "ok": bool(r.get("ok"))}
-            for r in sorted(rows, key=lambda r: r["id"]) if r["id"] > mark]
+            for r in sorted(rows, key=lambda r: r["id"]) if r["id"] > mark and r["call_type"] not in BACKGROUND]
 
 
 def _call_mark() -> int:
@@ -479,8 +626,8 @@ def _made(history: list[dict], out, grounded: dict, cands: list[dict], chosen: d
     if relation:
         steps.append({"title": "A question about how two topics relate",
                       "text": f"Your message asks how the Board's topic, {relation['a_name']}, relates to something "
-                              "else. Plux was told to answer the link from the notes, and to say plainly if the "
-                              "notes don't link them."})
+                              "else. Code works out the second topic and checks the course graph for a link first; "
+                              "Plux is told what it found, so it explains a real link or says plainly there is none."})
     if out:
         if out.calls:
             for c in out.calls:
@@ -518,8 +665,13 @@ def _made(history: list[dict], out, grounded: dict, cands: list[dict], chosen: d
                     f"Code found no link: no prerequisite path within {LINK_HOPS} steps and no note covering both. "
                     "So the Board draws no lesson; a single-topic lesson would answer the wrong question.")
             steps.append({"title": "Is there a real link?",
-                          "text": f"Topic A is {r['a_name']} (on the Board). Topic B is {r['b_name']} "
-                                  f"({SOURCE_WORDS.get(r['b_source'], r['b_source'])}). {link}",
+                          "text": f"Topic A is {r['a_name']} (on the Board). Topic B is {r['b_name']}: "
+                                  + (f"words that belong to topic A ({', '.join(r['set_aside'])}) were set aside; "
+                                     if r.get("set_aside") else "")
+                                  + (f"its name shares the words {', '.join(r['b_words'])} with your question, among "
+                                     "what ground() found. " if r.get("b_words") else
+                                     "ground()'s first skill for your question. ")
+                                  + f"Code checked the link before Plux answered, and told Plux the result. {link}",
                           "raw": r})
         else:
             steps.append({"title": "Is there a real link?",
@@ -576,10 +728,6 @@ def turn(body: TurnBody) -> dict:
     page: dict = {"screen": "board"}
     if board:
         page.update(topic=board["skill"], board=f"The Board is showing a lesson on {board['name']}.")
-    if is_relation:
-        page["ask"] = (f"The student asks how {board['name']} relates to something else. Search the notes for both. "
-                       "Explain only a link the notes give. If they give none, say so plainly in one or two "
-                       "sentences and don't reteach the other topic.")
 
     # ground() on the conversation: the earlier student message gives a follow-up its topic. A relation question
     # grounds on its own words, which name the second topic.
@@ -588,6 +736,29 @@ def turn(body: TurnBody) -> dict:
     ms: dict = {}
     pool = ThreadPoolExecutor(max_workers=1)
     pending = pool.submit(_ground, body.student_id, gtext)
+    relation = None
+    if is_relation:
+        # Code decides topic B and checks the link before the agent answers, so the chat and the Board agree.
+        grounded = pending.result(timeout=90)
+        b = _second_topic(body.text, grounded, board["skill"], set(board.get("words") or []))
+        relation = {"a": board["skill"], "a_name": board["name"]}
+        if b:
+            relation.update(b=b["skill"], b_name=b["name"], b_source=b["source"], b_words=b.get("words", []),
+                            set_aside=sorted(_stems(body.text) & set(board.get("words") or [])),
+                            **_link(board["skill"], b["skill"]))
+            if relation["linked"]:
+                how = (" → ".join(relation["path_names"]) if relation["path"] else
+                       f"{len(relation['notes'])} note(s) cover both")
+                page["ask"] = (f"The student asks how {board['name']} relates to {b['name']}. The course graph "
+                               f"links them: {how}. Explain that link from the notes, briefly.")
+            else:
+                page["ask"] = (f"The student asks how {board['name']} relates to {b['name']}. The course graph "
+                               "has no link between them. Say so plainly in one or two sentences; don't reteach "
+                               f"{b['name']}.")
+        else:
+            relation.update(linked=False, kind="none", path=[], path_names=[], notes=[])
+            page["ask"] = (f"The student asks how {board['name']} relates to something else, but it's unclear "
+                           "what. Ask which topic they mean, in one sentence.")
     out = None
     t = time.monotonic()
     try:
@@ -606,26 +777,22 @@ def turn(body: TurnBody) -> dict:
     finally:
         pool.shutdown(wait=False)
     ms["ground"] = grounded.get("ms", 0)
-    rows = grounded["rows"]
+    # The Board teaches from the notes the chat used: the agent's cited notes, then the rest it searched; ground()'s
+    # passages only when the agent read none.
+    agent_rows = _agent_rows(out)
+    rows, rows_from = (agent_rows, "agent") if agent_rows else (grounded["rows"], "ground")
 
-    relation = None
     scene, scene_info, chosen = None, None, None
     t = time.monotonic()
-    if is_relation:
-        cands = _candidates(out, grounded, exclude={board["skill"]})
-        b = _choose(cands)
-        relation = {"a": board["skill"], "a_name": board["name"]}
-        if b:
-            relation.update(b=b["skill"], b_name=b["name"], b_source=b["source"], **_link(board["skill"], b["skill"]))
-            if relation["linked"]:
-                spec = {"topic_a": board["name"], "topic_b": b["name"], "kind": relation["kind"],
-                        "path": relation["path_names"], "shared_notes": relation["notes"]}
-                scene, scene_info = _write_scene(board["skill"], rows, body.text, spec)
-                chosen = {"skill": board["skill"], "name": board["name"], "source": "relation", "via": b["skill"]}
-        else:
-            relation.update(linked=False, kind="none", path=[], path_names=[], notes=[])
+    if relation is not None:
+        cands = _candidates(None, grounded, exclude={board["skill"]})
+        if relation.get("linked"):
+            spec = {"topic_a": board["name"], "topic_b": relation["b_name"], "kind": relation["kind"],
+                    "path": relation["path_names"], "shared_notes": relation["notes"]}
+            scene, scene_info = _write_scene(board["skill"], rows, body.text, spec)
+            chosen = {"skill": board["skill"], "name": board["name"], "source": "relation", "via": relation["b"]}
     else:
-        cands = _candidates(out, grounded)
+        cands = _candidates(out, grounded, text=gtext)
         chosen = _choose(cands)
         if chosen:
             scene, scene_info = _write_scene(chosen["skill"], rows, body.text)
@@ -638,18 +805,25 @@ def turn(body: TurnBody) -> dict:
         steps.append({"name": "link_check", "args": {"a": relation["a"], "b": relation.get("b")},
                       "result": {k: relation.get(k) for k in ("linked", "kind", "path", "notes")}})
     steps.append({"name": "board_scene", "args": {"skill": chosen["skill"] if chosen else None},
-                  "result": {**(scene_info or {"source": "none"}),
+                  "result": {**(_slim(scene_info) or {"source": "none"}),
                              "picked_by": chosen["source"] if chosen else None}})
 
     scene_out = None
     if scene is not None:
         scene_out = _scene_payload(scene, STORE.put({"scene": scene, "student_id": body.student_id, "answers": []}))
         if not relation:
-            conv["board"] = {"skill": chosen["skill"], "name": chosen["name"], "title": scene.title}
+            conv["board"] = {"skill": chosen["skill"], "name": chosen["name"], "title": scene.title,
+                             "words": _topic_words(chosen["skill"], body.text, rows)}
     conv["turns"] += [{"role": "student", "text": body.text[:1500]}, {"role": "professor", "text": reply[:1500]}]
     ms["total"] = int((time.monotonic() - started) * 1000)
     calls = _calls_since(mark)
-    made = _made(history, out, grounded, cands, None if relation else chosen, scene_info, relation, calls, ms)
+    made = _made(history, out, grounded, cands, None if relation else chosen, _slim(scene_info), relation, calls, ms)
+    trace = _trace(mark, out, grounded, scene_info, chosen, relation)
+    if trace.get("scene") is not None:
+        trace["scene"]["notes_given"] = [{"id": r["id"], "title": _source(r)["title"], "pages": _source(r)["pages"],
+                                          "from": r.get("_from") or "ground"} for r in rows]
+        trace["scene"]["notes_from"] = ("the notes the agent read" if rows_from == "agent"
+                                        else "ground()'s passages (the agent read no notes)")
 
     return {
         "conversation_id": conv_id,
@@ -659,14 +833,115 @@ def turn(body: TurnBody) -> dict:
         "steps": steps,
         "scene": scene_out,
         "relation": relation,
-        "board": conv["board"],
+        "board": {k: v for k, v in conv["board"].items() if k != "words"} if conv["board"] else None,
         "sources": [_source(r) for r in rows],
         "cites": list(out.cites) if out else [],
         "made": made,
+        "trace": trace,
         "fallback": bool(out.fallback_used) if out else True,
         "lane": out.lane if out else None,
         "ms": ms["total"],
     }
+
+
+# -- "Under the hood": the whole turn, read from the call log and the turn's own records (no extra model calls) ----
+SECRET_ENV = re.compile(r"KEY|SECRET|TOKEN|PASSWORD|PASSWD|CREDENTIAL|DATABASE_URL|DSN", re.I)
+SECRET_TEXT = re.compile(r"\b(?:sk|pk|rk)-[A-Za-z0-9_\-]{12,}|\bBearer\s+[A-Za-z0-9._\-]{12,}|"
+                         r"\b[a-z][a-z0-9+]*://[^\s/:@]+:[^\s/@]+@", re.I)
+
+
+def _redact(v, secrets: list[str]):
+    """Strip anything key-like: the values of secret env vars, provider key shapes, passwords in URLs."""
+    if isinstance(v, str):
+        for x in secrets:
+            v = v.replace(x, "[hidden]")
+        return SECRET_TEXT.sub("[hidden]", v)
+    if isinstance(v, list):
+        return [_redact(x, secrets) for x in v]
+    if isinstance(v, dict):
+        return {k: _redact(x, secrets) for k, x in v.items()}
+    return v
+
+
+def _json(text: str):
+    try:
+        return json.loads(text)
+    except (TypeError, ValueError):
+        return None
+
+
+def _model_calls(mark: int, tool_calls: list[dict]) -> list[dict]:
+    """Every model call this turn, in order, in full. The log keeps each agent round's messages but not the tool
+    calls the model asked for, so those are paired from the agent's own record: round i asked for as many tools as
+    round i+1 has new tool results."""
+    try:
+        from prototype.api.llm import get_llm
+
+        llm = get_llm()
+        rows = llm.door.store.recent_calls(80) if llm else []
+    except Exception:  # noqa: BLE001
+        return []
+    rows = [r for r in sorted(rows, key=lambda r: r["id"]) if r["id"] > mark and r["call_type"] not in BACKGROUND]
+    out, queue = [], list(tool_calls)
+    turns = [r for r in rows if r["call_type"] == "turn"]
+    for r in rows:
+        msgs = _json(r.get("user") or "")
+        item = {"id": r["id"], "type": r["call_type"], "model": r.get("model"), "effort": r.get("effort"),
+                "ms": r.get("latency_ms"), "usd": round(float(r.get("cost_usd") or 0), 5),
+                "tokens": {"in": r.get("input_tokens"), "out": r.get("output_tokens"),
+                           "cached": r.get("cache_read_tokens"), "reasoning": r.get("reasoning_tokens")},
+                "ok": bool(r.get("ok")), "error": r.get("error"), "error_kind": r.get("error_kind"),
+                "attempts": r.get("attempts"), "from_cache": bool(r.get("cached")), "fake": bool(r.get("fake")),
+                "system": r.get("system") or "",
+                "messages": msgs if isinstance(msgs, list) else None,
+                "user": None if isinstance(msgs, list) else r.get("user") or "",
+                "text": r.get("text") or "", "thinking": r.get("thinking") or ""}
+        if r["call_type"] == "turn":
+            i = turns.index(r)
+            item["round"] = i + 1
+            if i + 1 < len(turns) and isinstance(msgs, list):
+                nxt = _json(turns[i + 1].get("user") or "") or []
+                n = sum(1 for m in nxt[len(msgs):] if isinstance(m, dict) and m.get("role") == "tool")
+                item["asked_for"], queue = [{"name": c["name"], "args": c["args"]} for c in queue[:n]], queue[n:]
+            else:
+                item["asked_for"] = []
+        out.append(item)
+    return out
+
+
+def _trace(mark: int, out, grounded: dict, scene_info: dict | None, chosen: dict | None, relation) -> dict:
+    tools = [{"name": c["name"], "args": c["args"], "result": c["result"]} for c in (out.calls if out else [])]
+    ground_trace = {
+        "query": grounded.get("text"), "by_meaning": grounded.get("by_meaning"),
+        "matched_by": "meaning and words" if grounded.get("by_meaning") else "words only (no query vector)",
+        "fallback": grounded.get("fallback"), "error": grounded.get("error"),
+        "embed_wait_ms": grounded.get("embed_wait_ms"), "ms": grounded.get("ms"), "ms_parts": grounded.get("ms_parts"),
+        "graphs": grounded.get("graphs"),
+        "nodes": grounded.get("nodes") or [],
+        "skills": [{"rank": i + 1, "skill": k, "name": _name(k)} for i, k in enumerate(grounded.get("skills") or [])],
+        "near": [{"rank": i + 1, "skill": k, "name": _name(k)} for i, k in enumerate(grounded.get("near") or [])],
+        "passages": [{"rank": i + 1, "id": p.get("id"), "title": _source(p)["title"], "pages": _source(p)["pages"],
+                      "text": p.get("text") or ""} for i, p in enumerate(grounded.get("rows") or [])],
+    }
+    scene = None
+    if scene_info:
+        scene = {"skill": scene_info.get("skill"), "picked_by": chosen and chosen.get("source"),
+                 "source": scene_info.get("source"), "why": scene_info.get("why"),
+                 "cache_hit": scene_info.get("source") == "cached",
+                 "stock_fallback": scene_info.get("source") == "stock",
+                 "tries": scene_info.get("tries") or [], "ms": scene_info.get("ms")}
+    trace = {"model_calls": _model_calls(mark, tools), "tools": tools, "ground": ground_trace, "scene": scene,
+             "relation": relation}
+    secrets = [v for k, v in os.environ.items() if SECRET_ENV.search(k) and v and len(v) >= 8]
+    return _redact(trace, secrets)
+
+
+def _slim(info: dict | None) -> dict | None:
+    """The scene step without each try's full request and raw script (those are in the trace)."""
+    if not info:
+        return info
+    return {**info, "tries": [{k: v for k, v in t.items() if k not in ("request", "raw")}
+                              for t in info.get("tries") or []]}
 
 
 def answer(body: AnswerBody) -> dict:

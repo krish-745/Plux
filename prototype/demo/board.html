@@ -174,6 +174,23 @@ details.made > summary .warnflag { margin-left: auto; color: var(--mar); font-si
 .made li.warn b { color: var(--mar); }
 .made li span { color: var(--soft); text-wrap: pretty; overflow-wrap: anywhere; }
 .made details.raw summary { cursor: pointer; font-size: 11.5px; color: var(--faint); margin-top: 3px; }
+.hood { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgb(0 0 0 / 0.16); }
+.hood summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: baseline; }
+.hood summary::-webkit-details-marker { display: none; }
+.hood summary::before { content: "▸"; color: var(--faint); transition: transform 150ms ease; flex: none; }
+.hood details[open] > summary::before, .hood[open] > summary::before { transform: rotate(90deg); }
+.hood > summary { padding: 10px 14px; font-size: 13.5px; font-weight: 600; }
+.hood > summary .sum { font-weight: 400; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hood-body { padding: 0 14px 14px; display: grid; gap: 10px; }
+.hood h3 { margin: 6px 0 0; font-size: 12px; color: var(--lav); font-weight: 600; letter-spacing: 0.3px; }
+.hood .item { border: 1px solid var(--line); border-radius: 10px; background: rgb(0 0 0 / 0.14); }
+.hood .item > summary { padding: 7px 10px; font: 12px var(--mono); color: var(--text); flex-wrap: wrap; }
+.hood .item > summary .meta { color: var(--faint); font-variant-numeric: tabular-nums; }
+.hood .item.bad > summary { color: var(--mar); }
+.hood .inner { padding: 2px 10px 10px; display: grid; gap: 8px; }
+.hood .lbl { font-size: 11.5px; color: var(--faint); margin-bottom: 2px; }
+.hood pre { margin: 0; padding: 8px 10px; border-radius: 8px; background: rgb(0 0 0 / 0.3); font: 11px/1.45 var(--mono); color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; }
+.hood .role { font: 600 11px var(--mono); color: var(--blue); }
 .made details.raw pre { margin: 4px 0 0; padding: 8px 10px; border-radius: 8px; background: rgb(0 0 0 / 0.3); font: 11px/1.45 var(--mono); color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
 .relation { margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; max-width: 760px; width: 100%; animation: rise 320ms var(--ease-up) both; }
 .relation .topic { border: 1.5px solid var(--line-2); border-radius: 18px; padding: 18px; text-align: center; font-family: var(--board); font-size: 21px; text-wrap: balance; }
@@ -280,6 +297,10 @@ details.call summary::-webkit-details-marker { display: none; }
           <div id="ask"></div>
         </div>
       </div>
+      <details class="hood" id="hood" hidden>
+        <summary>Under the hood <span class="sum" id="hood-sum"></span></summary>
+        <div class="hood-body" id="hood-body"></div>
+      </details>
     </section>
 
     <aside class="chat" aria-label="Chat with Plux">
@@ -858,6 +879,62 @@ function renderTrace(r) {
   });
 }
 
+// "Under the hood": the whole turn. Every string goes in as text, never as HTML.
+const txt = (v) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
+const block = (label, v) => (v === undefined || v === null || v === "" ? null : h("div", {}, h("div", { class: "lbl", text: label }), h("pre", { text: txt(v) })));
+const item = (head, meta, kids, bad) => h("details", { class: `item${bad ? " bad" : ""}` }, h("summary", {}, h("span", { text: head }), meta ? h("span", { class: "meta", text: meta }) : null), h("div", { class: "inner" }, kids));
+const usd = (x) => `$${(x || 0).toFixed(4)}`;
+function modelCall(c) {
+  const head = `${c.round ? `round ${c.round} · ` : ""}${c.type} · ${c.model || "?"}`;
+  const t = c.tokens || {};
+  const meta = `${c.ms ?? "?"} ms · ${usd(c.usd)} · ${t.in ?? "?"} in / ${t.out ?? "?"} out${t.cached ? ` / ${t.cached} cached` : ""}${c.from_cache ? " · from cache" : ""}${c.fake ? " · fake" : ""}${c.ok ? "" : " · failed"}`;
+  const msgs = c.messages ? h("div", {}, h("div", { class: "lbl", text: `Messages sent (${c.messages.length})` }),
+    c.messages.map((m) => h("div", {}, h("div", { class: "role", text: m.role || "?" }), h("pre", { text: txt(m.content ?? m) })))) : block("User message sent", c.user);
+  const asked = c.asked_for && c.asked_for.length ? block("Tool calls the model asked for", c.asked_for.map((x) => `${x.name} ${JSON.stringify(x.args)}`).join("\n")) : null;
+  return item(head, meta, [block("System prompt", c.system), msgs, block("Response", c.text || (asked ? "(no text: this round asked for tools)" : c.type === "turn" ? "(no text)" : "")), block("Thinking", c.thinking), asked,
+    c.ok ? null : block("Error", `${c.error_kind || ""} ${c.error || ""}`), block("Effort and attempts", `effort ${c.effort || "-"}, attempts ${c.attempts ?? "-"}`)], !c.ok);
+}
+function passages(list) {
+  return (list || []).map((n, i) => {
+    const { text, ...rest } = n || {};
+    const head = `${i + 1}. ${rest.id || "?"}${rest.title ? ` · ${rest.title}` : ""}`;
+    const meta = [rest.pages && rest.pages.length ? `p. ${[].concat(rest.pages).join(", ")}` : rest.page ? `p. ${rest.page}` : "", rest.score != null ? `score ${rest.score}` : "", rest.rank != null ? `rank ${rest.rank}` : ""].filter(Boolean).join(" · ");
+    return item(head, meta, [block("Fields", rest), block("Passage text", text)]);
+  });
+}
+function toolCall(t) {
+  const r = t.result || {};
+  const notes = Array.isArray(r.notes) ? r.notes : null;
+  return item(t.name, JSON.stringify(t.args), [block("Arguments", t.args), notes ? h("div", {}, h("div", { class: "lbl", text: `Results (${notes.length})` }), passages(notes)) : null, block("Full result", r)], r.error);
+}
+function renderHood(tr) {
+  const box = $("hood"), body = $("hood-body");
+  if (!tr) { box.hidden = true; return; }
+  const calls = tr.model_calls || [];
+  const cost = calls.reduce((a, c) => a + (c.usd || 0), 0);
+  $("hood-sum").textContent = `${calls.length} model call${calls.length === 1 ? "" : "s"} · ${(tr.tools || []).length} tool call${(tr.tools || []).length === 1 ? "" : "s"} · ${usd(cost)}`;
+  const g = tr.ground || {};
+  const sc = tr.scene;
+  body.replaceChildren(
+    h("h3", { text: "Model calls, in order" }), calls.length ? calls.map(modelCall) : h("div", { class: "lbl", text: "No model calls were logged this turn." }),
+    h("h3", { text: "Tool calls" }), (tr.tools || []).length ? tr.tools.map(toolCall) : h("div", { class: "lbl", text: "The agent called no tools." }),
+    h("h3", { text: "ground()" }),
+    item(`query: ${g.query || ""}`, `${g.matched_by || ""}${g.fallback ? ` · fallback ${g.fallback}` : ""} · ${g.ms ?? "?"} ms`, [
+      block("How it matched", { matched_by: g.matched_by, fallback: g.fallback, error: g.error, embed_wait_ms: g.embed_wait_ms, ms_parts: g.ms_parts, graphs: g.graphs }),
+      block("Nodes it hit, best first", (g.nodes || []).map((n, i) => `${i + 1}. ${n.id} (${n.kind || "?"}${n.level != null ? `, level ${n.level}` : ""}${n.rank != null ? `, rank ${n.rank}` : ""}) ${n.name || ""}`).join("\n")),
+      block("Skills, best first", (g.skills || []).map((x) => `${x.rank}. ${x.skill}  ${x.name}`).join("\n")),
+      block("Skills under the top nodes (near)", (g.near || []).map((x) => `${x.rank}. ${x.skill}  ${x.name}`).join("\n")),
+      h("div", {}, h("div", { class: "lbl", text: `Passages it returned (${(g.passages || []).length})` }), passages(g.passages))]),
+    h("h3", { text: "The scene" }),
+    sc ? item(`${sc.skill || "?"} · ${sc.source || "none"}`, `${sc.cache_hit ? "cache hit · " : ""}${sc.stock_fallback ? "stock fallback · " : ""}${sc.ms ?? 0} ms`, [
+      block("Why", sc.why), block("Picked by", sc.picked_by),
+      block(`Notes given to the scene writer: ${sc.notes_from || ""}`, (sc.notes_given || []).map((n, i) => `${i + 1}. ${n.id} · ${n.title || ""}${n.pages && n.pages.length ? ` · p. ${n.pages.join(", ")}` : ""} (${n.from})`).join("
+") || "none"),
+      ...(sc.tries || []).map((t) => item(`try ${t.try}: ${t.result}`, t.why || "", [block("Request sent to the scene writer", t.request), block("Raw model script", t.raw), block("Validation", t.result === "passed" ? "passed every check" : t.why || t.result), block("Error", t.error)], t.result !== "passed"))])
+      : h("div", { class: "lbl", text: "No scene this turn." }));
+  box.hidden = false;
+}
+
 async function post(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (!res.ok) throw new Error(`${res.status}`);
@@ -892,6 +969,7 @@ async function send(text) {
   for (const x of [sourcesBlock(S.sources, r.cites), madePanel(r.made)]) if (x) extra.append(x);
   addMsg("plux", r.reply, extra);
   renderTrace(r);
+  renderHood(r.trace);
   S.busy = false; $("send").disabled = false;
   if (r.scene) { S.session = r.scene.session_id; S.lastScene = r.scene; play(r.scene); }
   else if (r.relation) { ++S.run; $("ask").replaceChildren(); $("say").replaceChildren(); $("beats").replaceChildren(); relationView(r.relation); }
@@ -906,7 +984,7 @@ $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shift
 $("btn-skip").addEventListener("click", () => { S.fast = true; });
 $("btn-replay").addEventListener("click", () => { if (S.lastScene) play(S.lastScene); });
 $("btn-new").addEventListener("click", () => {
-  S.conv = newConv(); S.lastScene = null; ++S.run; clearBoard(); $("log").replaceChildren(); $("ask").replaceChildren(); $("say").replaceChildren(); $("beats").replaceChildren();
+  S.conv = newConv(); S.lastScene = null; $("hood").hidden = true; $("hood").open = false; ++S.run; clearBoard(); $("log").replaceChildren(); $("ask").replaceChildren(); $("say").replaceChildren(); $("beats").replaceChildren();
   $("title").textContent = "The Board"; $("calls").replaceChildren(h("span", { class: "none", text: "New conversation. Plux starts with no earlier turns." }));
 });
 
