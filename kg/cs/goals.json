@@ -2508,7 +2508,11 @@
    },
    {
     "skill": "linear_systems",
-    "w": 0.4
+    "w": 0.4,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
    },
    {
     "skill": "markov_chains_basics",
@@ -6349,16 +6353,81 @@
   "id": "goal_ms",
   "name": "MS",
   "skills": [
-   {"skill": "area_volume_applications", "w": 1.0},
-   {"skill": "linear_systems", "w": 1.0},
-   {"skill": "reading_comprehension", "w": 1.0},
-   {"skill": "statement_of_purpose", "w": 1.0},
-   {"skill": "summarisation_precis", "w": 1.0},
-   {"skill": "x_data_interpretation", "w": 1.0},
-   {"skill": "x_fractions_and_percentages", "w": 1.0},
-   {"skill": "x_number_sequence_patterns", "w": 1.0},
-   {"skill": "x_numerical_aptitude", "w": 1.0}
+   {
+    "skill": "area_volume_applications",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "linear_systems",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "reading_comprehension",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "statement_of_purpose",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "summarisation_precis",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_data_interpretation",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_fractions_and_percentages",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_number_sequence_patterns",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   },
+   {
+    "skill": "x_numerical_aptitude",
+    "w": 1.0,
+    "review": {
+     "status": "approved",
+     "by": "tech-pm"
+    }
+   }
   ],
-  "review": {"status": "proposed"}
+  "review": {
+   "status": "proposed"
+  }
  }
 ]
