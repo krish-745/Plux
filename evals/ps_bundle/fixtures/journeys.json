@@ -1,0 +1,233 @@
+{
+  "status": "draft, product lead to check",
+  "cases": [
+    {
+      "id": "journey-software-switcher",
+      "check": "unbuilt",
+      "reason": "Full software-switcher replay needs a shared journey adapter with persisted Board return and both plan and proof receipts.",
+      "input": {
+        "persona": "PER-01",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_SDE",
+        "hours_per_week": 8,
+        "replay": [
+          {
+            "action": "assess",
+            "task": "data structures assessment"
+          },
+          {
+            "action": "personalise",
+            "task": "course-backed arrays plan",
+            "receipts": [
+              "plan_before",
+              "proof_before"
+            ]
+          },
+          {
+            "action": "learn",
+            "save": "learning_step"
+          },
+          {
+            "action": "side_question",
+            "message": "What is the difference between a stack and a queue?",
+            "expect": "resume learning_step"
+          },
+          {
+            "action": "restart",
+            "expect": "same student, plan and learning step"
+          },
+          {
+            "action": "practise",
+            "task": "array and stack practice"
+          },
+          {
+            "action": "fork_quiz",
+            "forks": {
+              "strong": {
+                "correct": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "expect": "advance beyond proved material"
+              },
+              "weak": {
+                "correct": [
+                  false,
+                  false,
+                  false,
+                  true
+                ],
+                "expect": "prioritise a targeted repair"
+              }
+            },
+            "receipts": [
+              "plan_after",
+              "proof_after"
+            ]
+          },
+          {
+            "action": "demonstrate_mastery",
+            "task": "timed data structures mock",
+            "expect": "proof is backed by scored evidence"
+          }
+        ]
+      },
+      "expected": "Both branches replay all six stages from identical starting receipts, resume the same step after the detour and restart, and keep distinct plans and evidence-based proof receipts."
+    },
+    {
+      "id": "journey-quant",
+      "check": "unbuilt",
+      "reason": "Full quant replay needs a shared journey adapter with persisted Board return and both plan and proof receipts.",
+      "input": {
+        "persona": "PER-07",
+        "programme": "B.Tech in Mathematics and Computing",
+        "semester": 5,
+        "goal": "GOAL_QUANT",
+        "hours_per_week": 6,
+        "replay": [
+          {
+            "action": "assess",
+            "task": "probability rapid-fire check"
+          },
+          {
+            "action": "personalise",
+            "task": "probability and mental maths plan",
+            "receipts": [
+              "plan_before",
+              "proof_before"
+            ]
+          },
+          {
+            "action": "learn",
+            "save": "learning_step"
+          },
+          {
+            "action": "side_question",
+            "message": "When is an expected value useful?",
+            "expect": "resume learning_step"
+          },
+          {
+            "action": "restart",
+            "expect": "same student, plan and learning step"
+          },
+          {
+            "action": "practise",
+            "task": "timed quant item-family sprint"
+          },
+          {
+            "action": "fork_quiz",
+            "forks": {
+              "strong": {
+                "correct": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "expect": "advance beyond proved material"
+              },
+              "weak": {
+                "correct": [
+                  false,
+                  false,
+                  false,
+                  true
+                ],
+                "expect": "prioritise a targeted repair"
+              }
+            },
+            "receipts": [
+              "plan_after",
+              "proof_after"
+            ]
+          },
+          {
+            "action": "demonstrate_mastery",
+            "task": "market-making proof round",
+            "expect": "proof is backed by scored evidence"
+          }
+        ]
+      },
+      "expected": "Both branches replay all six stages from identical starting receipts, resume the same step after the detour and restart, and keep distinct plans and evidence-based proof receipts."
+    },
+    {
+      "id": "journey-founder",
+      "check": "unbuilt",
+      "reason": "Full founder replay needs a shared journey adapter with persisted Board return and both plan and proof receipts.",
+      "input": {
+        "persona": "PER-02",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_FOUNDER",
+        "hours_per_week": 8,
+        "replay": [
+          {
+            "action": "assess",
+            "task": "unit economics assessment"
+          },
+          {
+            "action": "personalise",
+            "task": "unit economics and customer discovery plan",
+            "receipts": [
+              "plan_before",
+              "proof_before"
+            ]
+          },
+          {
+            "action": "learn",
+            "save": "learning_step"
+          },
+          {
+            "action": "side_question",
+            "message": "What counts as a useful customer interview question?",
+            "expect": "resume learning_step"
+          },
+          {
+            "action": "restart",
+            "expect": "same student, plan and learning step"
+          },
+          {
+            "action": "practise",
+            "task": "hidden-fact customer role play"
+          },
+          {
+            "action": "fork_quiz",
+            "forks": {
+              "strong": {
+                "correct": [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                "expect": "advance beyond proved material"
+              },
+              "weak": {
+                "correct": [
+                  false,
+                  false,
+                  false,
+                  true
+                ],
+                "expect": "prioritise a targeted repair"
+              }
+            },
+            "receipts": [
+              "plan_after",
+              "proof_after"
+            ]
+          },
+          {
+            "action": "demonstrate_mastery",
+            "task": "Founder Day mock",
+            "expect": "proof is backed by scored evidence"
+          }
+        ]
+      },
+      "expected": "Both branches replay all six stages from identical starting receipts, resume the same step after the detour and restart, and keep distinct plans and evidence-based proof receipts."
+    }
+  ]
+}

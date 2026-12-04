@@ -102,7 +102,7 @@ def _door():
 
 def model_key() -> str | None:
     if get_door_settings().llm_fake:
-        return "fake@256"
+        return "fake@768"
     ms = get_memory_settings()
     if not ms.embedding_model:
         return None

@@ -15,7 +15,7 @@
       {"id": "homogeneous_coordinates", "name": "Homogeneous coordinates", "requires": ["matrix_operations"]},
       {"id": "transforms_2d", "name": "2D translation, rotation, scaling and composition", "source": "syllabus", "requires": ["homogeneous_coordinates"]},
       {"id": "transforms_3d", "name": "3D transformations", "source": "syllabus", "requires": ["transforms_2d"]},
-      {"id": "projections_vanishing_points", "name": "Parallel and perspective projection, vanishing points", "source": "syllabus", "requires": ["transforms_3d"]},
+      {"id": "projections_vanishing_points", "name": "Parallel and perspective projection, vanishing points", "source": "syllabus", "requires": []},
       {"id": "viewing_transformation", "name": "Viewing transformation and camera models", "source": "syllabus", "requires": ["projections_vanishing_points"]}
     ]},
     {"id": "rasterization", "name": "Rasterisation algorithms", "source": "syllabus", "children": [
