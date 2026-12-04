@@ -59,12 +59,14 @@ def choose(context: dict, text: str = "", hint: str | None = None) -> str:
     if agent_tools():  # no talk or roleplay route: those are the agent's add-ons (agent.py)
         if page.get("modality_session") and page.get("kind") in ROLEPLAY_KINDS:
             return "main"
-        if context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw"):
+        if (context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw")
+                or (page.get("screen") == "practise" and page.get("item_id"))):
             return "side"
         return "main"
     if phase_l() and page.get("modality_session") and page.get("kind") in ROLEPLAY_KINDS:
         return "roleplay"
-    if context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw"):
+    if (context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw")
+            or (page.get("screen") == "practise" and page.get("item_id"))):
         return "side"
     if phase_l() and (page.get("screen") == "talk" or no_goal(context)):
         return "talk"
