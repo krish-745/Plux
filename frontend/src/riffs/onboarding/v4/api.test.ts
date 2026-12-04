@@ -25,7 +25,7 @@ const OPTS: Options = {
 }
 const CORES = [{ code: 'CEX01', name: 'Engineering Graphics' }, { code: 'CSX03', name: 'Data Structure' }]
 
-describe('onboarding v4 adapters make the bodies the live flow accepted (/tmp/integ/opusa/run-*.txt)', () => {
+describe('onboarding v4 adapters make the bodies the live curl run accepted', () => {
   it('every sample goal id is a live goal id', () => {
     for (const g of GOALS) expect(OPTS.goals.map((x) => x.id)).toContain(g.id)
   })

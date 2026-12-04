@@ -46,7 +46,8 @@ export function Observations() {
   const [fixing, setFixing] = useState('')
   const [draft, setDraft] = useState('')
   const [fixed, setFixed] = useState<Record<string, string>>({})
-  const list = OBS[journey.personaId].filter((o) => !gone.includes(o.id))
+  // a stale or live (non-persona) id has no sample observations: show the empty state instead of crashing
+  const list = (OBS[journey.personaId as keyof typeof OBS] ?? []).filter((o) => !gone.includes(o.id))
   return (
     <section data-req="YOU-03">
       <h3>What I’ve noticed</h3>
