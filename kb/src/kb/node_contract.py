@@ -3,33 +3,83 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 
 from psycopg.rows import dict_row
 
+log = logging.getLogger(__name__)
+
 
 def load_summaries(conn, path: str | Path) -> int:
-    """Import proposed summaries, preserve approvals and return the number of unknown node IDs."""
+    """Import node summaries, preserve approvals, and return the number of unknown node IDs."""
     entries = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     if not entries:
         return 0
+
+    required = {"id", "graph", "summary", "from_note_ids"}
+    allowed = required | {"status", "by"}
+    validated = []
+    for entry in entries:
+        if not isinstance(entry, dict) or not required <= entry.keys() or not entry.keys() <= allowed:
+            raise ValueError("summary row must contain id, graph, summary, from_note_ids, and optional status/by")
+        if any(not isinstance(entry[field], str) or not entry[field].strip() for field in ("id", "graph", "summary")):
+            raise ValueError("summary id, graph, and summary must be non-empty strings")
+        if not isinstance(entry["from_note_ids"], list) or any(
+            not isinstance(note_id, str) for note_id in entry["from_note_ids"]
+        ):
+            raise ValueError("from_note_ids must be a list of strings")
+        has_status, has_by = "status" in entry, "by" in entry
+        if has_status != has_by:
+            raise ValueError("summary status and by must be provided together")
+        status = entry.get("status", "proposed")
+        reviewer = entry.get("by")
+        if not isinstance(status, str) or status not in {"proposed", "approved"}:
+            raise ValueError(f"unsupported summary status: {status!r}")
+        if reviewer is not None and not isinstance(reviewer, str):
+            raise ValueError("summary by must be a string")
+        if status == "approved" and not (reviewer and reviewer.strip()):
+            raise ValueError("approved summaries require a non-empty reviewer")
+        validated.append((entry["id"], entry["graph"], entry["summary"], status,
+                          reviewer.strip() if reviewer and reviewer.strip() else None, entry["from_note_ids"]))
+
     with conn.cursor(row_factory=dict_row) as cur:
-        cur.execute("SELECT id, graph FROM kg_nodes WHERE id = ANY(%s)", ([entry["id"] for entry in entries],))
+        cur.execute("SELECT id, graph FROM kg_nodes WHERE id = ANY(%s)", ([row[0] for row in validated],))
         known = {row["id"]: row["graph"] for row in cur.fetchall()}
-        valid = []
         skipped = 0
-        for entry in entries:
-            graph = known.get(entry["id"])
+        valid = []
+        for row in validated:
+            node_id, graph = row[0], known.get(row[0])
             if graph is None:
                 skipped += 1
                 continue
-            if graph != entry["graph"]:
-                raise ValueError(f"graph mismatch for node {entry['id']}")
-            valid.append((entry["id"], entry["graph"], entry["summary"], entry["from_note_ids"]))
+            if graph != row[1]:
+                raise ValueError(f"graph mismatch for node {node_id}")
+            valid.append(row)
+
+        if valid:
+            cur.execute(
+                "SELECT id, graph, summary, status, reviewed_by, from_note_ids "
+                "FROM kg_node_summaries WHERE id = ANY(%s)",
+                ([row[0] for row in valid],),
+            )
+            existing_approved = {row["id"]: row for row in cur.fetchall() if row["status"] == "approved"}
+            conflicts = [row[0] for row in valid if row[0] in existing_approved and (
+                existing_approved[row[0]]["graph"], existing_approved[row[0]]["summary"],
+                existing_approved[row[0]]["status"], existing_approved[row[0]]["reviewed_by"],
+                existing_approved[row[0]]["from_note_ids"],
+            ) != (row[1], row[2], row[3], row[4], row[5])]
+            if conflicts:
+                log.warning(
+                    "preserved %d conflicting approved node summary record(s): %s",
+                    len(conflicts), ", ".join(conflicts),
+                )
+
         cur.executemany(
-            """INSERT INTO kg_node_summaries (id, graph, summary, status, from_note_ids)
-               VALUES (%s, %s, %s, 'proposed', %s)
+            """INSERT INTO kg_node_summaries (id, graph, summary, status, reviewed_by, from_note_ids)
+               VALUES (%s, %s, %s, %s, %s, %s)
                ON CONFLICT (id) DO UPDATE SET graph = EXCLUDED.graph, summary = EXCLUDED.summary,
+                 status = EXCLUDED.status, reviewed_by = EXCLUDED.reviewed_by,
                  from_note_ids = EXCLUDED.from_note_ids
                WHERE kg_node_summaries.status = 'proposed'""",
             valid,
