@@ -1231,7 +1231,7 @@ goals:
     target: "Deep for GATE; Strong for MS"
     size_days: 2
     cards:
-      h_gate_cs:          {state: proposed, subskills: [engineering maths, general aptitude, the CSE graph's GATE sections], learn: [gate_syllabus, seed, notes_gate_aptitude, hefferon_linear_algebra, levin_discrete_math, ocw_6_042j_mcs, erickson_algorithms, open_data_structures], prove: [gate_mock, seed], prove_extra: [hefferon_linear_algebra, levin_discrete_math], mock: [gate_mock], links: [gate_official_papers, gate_overflow], proof: code, note: "learn and prove for CS topics come from the existing CSE seed"}
+      h_gate_cs:          {state: proposed, subskills: [engineering maths, general aptitude, the CSE graph's GATE sections], learn: [gate_syllabus, seed, notes_gate_aptitude, hefferon_linear_algebra, levin_discrete_math, ocw_6_042j_mcs, erickson_algorithms, open_data_structures], prove: [gate_mock, seed], prove_extra: [hefferon_linear_algebra, levin_discrete_math], mock: [gate_mock], links: [gate_official_papers], proof: code, note: "learn and prove for CS topics come from the existing CSE seed"}
       h_gre_quant:        {state: proposed, learn: [ets_gre_outline, ocw_18_05, lane_online_stats, hefferon_linear_algebra], prove: [gre_quant], proof: code}
       h_research_and_sop: {state: proposed, subskills: [reading a paper, summarising, SOP, faculty match], learn: [keshav_read_paper, ocw_tech_comm, faculty_pages], links: [openstax_writing_guide], prove: [sop_prompts, roleplay_briefs], studio: [M6], proof: kappa}
     mock: {name: "GATE-format mock; GRE quant section", from: [gate_mock, gre_quant]}

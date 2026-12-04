@@ -1,6 +1,6 @@
 {
-  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
-  "bank_version": 55,
+  "bank_sha": "f6f276fade9a33fd6549712da2db752cf422ef66bbaf0da672f75e58a99f50df",
+  "bank_version": 57,
   "cards": {
     "h_gate_cs": {
       "declared_proof": "code",
@@ -19,7 +19,6 @@
       },
       "link_refs": [
         "gate_official_papers",
-        "gate_overflow",
         "gate_syllabus"
       ],
       "prove": {
@@ -463,11 +462,11 @@
         ],
         "beta_gamma": [
           {
-            "count": 6,
+            "count": 12,
             "sample_items": [
+              "g_quant_units1_0049",
               "g_quant_units1_0050",
-              "g_quant_units1_0052",
-              "g_quant_units1_0054"
+              "g_quant_units1_0051"
             ],
             "source": "bank:quant_units1"
           }
@@ -633,11 +632,11 @@
         ],
         "binomial_distribution": [
           {
-            "count": 7,
+            "count": 15,
             "sample_items": [
+              "g_probability_0016",
               "g_probability_0017",
-              "g_probability_0019",
-              "g_probability_0021"
+              "g_probability_0018"
             ],
             "source": "bank:probability"
           },
@@ -1324,7 +1323,7 @@
         ],
         "cache_basics": [
           {
-            "count": 7,
+            "count": 9,
             "sample_items": [
               "g_cs_numeric_0501",
               "g_cs_numeric_0502",
@@ -1380,7 +1379,7 @@
         ],
         "case_analysis": [
           {
-            "count": 8,
+            "count": 9,
             "sample_items": [
               "g_gate_numeric3_0064",
               "g_gate_numeric3_0065",
@@ -1391,7 +1390,7 @@
         ],
         "cayley_hamilton": [
           {
-            "count": 6,
+            "count": 8,
             "sample_items": [
               "g_gate_numeric2_0079",
               "g_gate_numeric2_0080",
@@ -1433,7 +1432,7 @@
         ],
         "central_tendency_variability": [
           {
-            "count": 8,
+            "count": 10,
             "sample_items": [
               "g_gate_numeric2_0085",
               "g_gate_numeric2_0086",
@@ -1910,16 +1909,16 @@
         ],
         "conditional_probability_bayes": [
           {
-            "count": 12,
+            "count": 30,
             "sample_items": [
+              "g_probability_0046",
               "g_probability_0047",
-              "g_probability_0049",
-              "g_probability_0051"
+              "g_probability_0048"
             ],
             "source": "bank:probability"
           },
           {
-            "count": 6,
+            "count": 10,
             "sample_items": [
               "g_proof_problems_0009",
               "g_proof_problems_0010",
@@ -2357,7 +2356,7 @@
         ],
         "delay_throughput": [
           {
-            "count": 6,
+            "count": 8,
             "sample_items": [
               "g_gate_numeric2_0091",
               "g_gate_numeric2_0092",
@@ -2572,13 +2571,22 @@
         ],
         "discrete_expectation_linearity": [
           {
-            "count": 12,
+            "count": 15,
             "sample_items": [
               "g_probability_0091",
               "g_probability_0092",
               "g_probability_0093"
             ],
             "source": "bank:probability"
+          },
+          {
+            "count": 6,
+            "sample_items": [
+              "g_proof_problems_0001",
+              "g_proof_problems_0002",
+              "g_proof_problems_0003"
+            ],
+            "source": "bank:proof_problems"
           }
         ],
         "disjoint_set_union": [
@@ -2614,11 +2622,11 @@
         ],
         "disk_structure": [
           {
-            "count": 7,
+            "count": 8,
             "sample_items": [
               "g_gate_numeric2_0019",
-              "g_gate_numeric2_0021",
-              "g_gate_numeric2_0022"
+              "g_gate_numeric2_0020",
+              "g_gate_numeric2_0021"
             ],
             "source": "bank:gate_numeric2"
           }
@@ -3371,11 +3379,11 @@
         ],
         "functions_discrete": [
           {
-            "count": 18,
+            "count": 21,
             "sample_items": [
               "g_gre_algebra_0023",
-              "g_gre_algebra_0025",
-              "g_gre_algebra_0027"
+              "g_gre_algebra_0024",
+              "g_gre_algebra_0025"
             ],
             "source": "bank:gre_algebra"
           }
@@ -3403,11 +3411,11 @@
         ],
         "geometric_negative_binomial": [
           {
-            "count": 7,
+            "count": 15,
             "sample_items": [
+              "g_probability_0136",
               "g_probability_0137",
-              "g_probability_0139",
-              "g_probability_0141"
+              "g_probability_0138"
             ],
             "source": "bank:probability"
           },
@@ -3645,11 +3653,11 @@
         ],
         "hash_functions": [
           {
-            "count": 7,
+            "count": 9,
             "sample_items": [
+              "g_cs_numeric_0301",
               "g_cs_numeric_0302",
-              "g_cs_numeric_0311",
-              "g_cs_numeric_0312"
+              "g_cs_numeric_0303"
             ],
             "source": "bank:cs_numeric"
           }
@@ -4461,7 +4469,7 @@
         ],
         "linear_systems": [
           {
-            "count": 24,
+            "count": 25,
             "sample_items": [
               "g_gre_algebra_0001",
               "g_gre_algebra_0002",
@@ -4792,11 +4800,11 @@
         ],
         "matrix_inverse": [
           {
-            "count": 3,
+            "count": 9,
             "sample_items": [
+              "g_cs_numeric_0201",
               "g_cs_numeric_0202",
-              "g_cs_numeric_0212",
-              "g_cs_numeric_0222"
+              "g_cs_numeric_0203"
             ],
             "source": "bank:cs_numeric"
           },
@@ -5207,7 +5215,7 @@
         ],
         "multiple_integrals": [
           {
-            "count": 11,
+            "count": 12,
             "sample_items": [
               "g_quant_units3_0049",
               "g_quant_units3_0050",
@@ -5847,7 +5855,7 @@
             "source": "bank:probability"
           },
           {
-            "count": 12,
+            "count": 14,
             "sample_items": [
               "g_proof_problems_0005",
               "g_proof_problems_0006",
@@ -6160,11 +6168,11 @@
         ],
         "probability_axioms": [
           {
-            "count": 23,
+            "count": 45,
             "sample_items": [
               "g_probability_0001",
-              "g_probability_0003",
-              "g_probability_0005"
+              "g_probability_0002",
+              "g_probability_0003"
             ],
             "source": "bank:probability"
           }
@@ -7043,7 +7051,7 @@
         ],
         "riemann_integral": [
           {
-            "count": 6,
+            "count": 9,
             "sample_items": [
               "g_cs_numeric_0801",
               "g_cs_numeric_0802",
@@ -9214,7 +9222,7 @@
         ],
         "x_fractions_and_percentages": [
           {
-            "count": 19,
+            "count": 22,
             "sample_items": [
               "g_gre_algebra_0016",
               "g_gre_algebra_0017",
@@ -9627,9 +9635,11 @@
         ],
         "x_operating_systems_scheduling": [
           {
-            "count": 1,
+            "count": 6,
             "sample_items": [
-              "g_gate_numeric5_0031"
+              "g_gate_numeric5_0031",
+              "g_gate_numeric5_0032",
+              "g_gate_numeric5_0033"
             ],
             "source": "bank:gate_numeric5"
           },
@@ -10321,15 +10331,6 @@
       "redistributed": false,
       "url": null
     },
-    "gate_overflow": {
-      "access_date": null,
-      "licence": "unclear (403)",
-      "locator": null,
-      "mode": "link_only",
-      "path": "docs/sources/deep-goals/source-map.yaml",
-      "redistributed": false,
-      "url": "https://gateoverflow.in/"
-    },
     "gate_syllabus": {
       "access_date": "2026-11-29",
       "licence": "no terms stated",
@@ -10399,7 +10400,7 @@
       }
     ],
     "origin": "project_original",
-    "selection": "generated_v55_only",
+    "selection": "generated_v57_only",
     "sources": [
       "mock:goal_gate_cs"
     ],

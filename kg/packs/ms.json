@@ -1,6 +1,6 @@
 {
-  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
-  "bank_version": 55,
+  "bank_sha": "f6f276fade9a33fd6549712da2db752cf422ef66bbaf0da672f75e58a99f50df",
+  "bank_version": 57,
   "cards": {
     "h_gre_quant": {
       "declared_proof": "code",
@@ -41,7 +41,7 @@
         ],
         "linear_systems": [
           {
-            "count": 24,
+            "count": 25,
             "sample_items": [
               "g_gre_algebra_0001",
               "g_gre_algebra_0002",
@@ -63,7 +63,7 @@
         ],
         "x_fractions_and_percentages": [
           {
-            "count": 19,
+            "count": 22,
             "sample_items": [
               "g_gre_algebra_0016",
               "g_gre_algebra_0017",
@@ -179,9 +179,11 @@
     }
   },
   "mock": {
-    "candidate": "Validated GRE selection",
-    "reason": "The GRE selection is not fully present in the checked seed.",
-    "status": "deferred"
+    "origin": "project_original",
+    "sources": [
+      "local:gre_quant"
+    ],
+    "status": "covered"
   },
   "schema_version": 1,
   "sources": {
@@ -243,7 +245,7 @@
     },
     "local:gre_quant": {
       "access_date": "2026-12-03",
-      "count": 94,
+      "count": 100,
       "item_ids": [
         "g_mental_maths_0001",
         "g_mental_maths_0012",
@@ -273,6 +275,7 @@
         "g_gre_algebra_0003",
         "g_gre_algebra_0007",
         "g_gre_algebra_0009",
+        "g_gre_algebra_0010",
         "g_gre_algebra_0023",
         "g_gre_algebra_0025",
         "g_gre_algebra_0027",
@@ -319,6 +322,11 @@
         "g_gre_geometry_0054",
         "g_gre_geometry_0055",
         "g_gre_geometry_0059",
+        "g_probability_0002",
+        "g_probability_0024",
+        "g_probability_0032",
+        "g_probability_0042",
+        "g_probability_0052",
         "g_probability_0071",
         "g_probability_0079",
         "g_probability_0112",

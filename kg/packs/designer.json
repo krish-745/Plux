@@ -1,6 +1,6 @@
 {
-  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
-  "bank_version": 55,
+  "bank_sha": "f6f276fade9a33fd6549712da2db752cf422ef66bbaf0da672f75e58a99f50df",
+  "bank_version": 57,
   "cards": {
     "case_study": {
       "declared_proof": "kappa",
@@ -1122,7 +1122,7 @@
       }
     ],
     "origin": "project_original",
-    "selection": "generated_v55_only",
+    "selection": "generated_v57_only",
     "sources": [
       "mock:goal_designer"
     ],

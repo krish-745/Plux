@@ -1,6 +1,6 @@
 {
-  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
-  "bank_version": 55,
+  "bank_sha": "f6f276fade9a33fd6549712da2db752cf422ef66bbaf0da672f75e58a99f50df",
+  "bank_version": 57,
   "cards": {
     "linear_algebra": {
       "declared_proof": "code",
@@ -39,7 +39,7 @@
         ],
         "linear_systems": [
           {
-            "count": 24,
+            "count": 25,
             "sample_items": [
               "g_gre_algebra_0001",
               "g_gre_algebra_0002",
@@ -123,11 +123,11 @@
       "units": {
         "binomial_distribution": [
           {
-            "count": 7,
+            "count": 15,
             "sample_items": [
+              "g_probability_0016",
               "g_probability_0017",
-              "g_probability_0019",
-              "g_probability_0021"
+              "g_probability_0018"
             ],
             "source": "bank:probability"
           },
@@ -143,16 +143,16 @@
         ],
         "conditional_probability_bayes": [
           {
-            "count": 12,
+            "count": 30,
             "sample_items": [
+              "g_probability_0046",
               "g_probability_0047",
-              "g_probability_0049",
-              "g_probability_0051"
+              "g_probability_0048"
             ],
             "source": "bank:probability"
           },
           {
-            "count": 6,
+            "count": 10,
             "sample_items": [
               "g_proof_problems_0009",
               "g_proof_problems_0010",
@@ -163,11 +163,11 @@
         ],
         "probability_axioms": [
           {
-            "count": 23,
+            "count": 45,
             "sample_items": [
               "g_probability_0001",
-              "g_probability_0003",
-              "g_probability_0005"
+              "g_probability_0002",
+              "g_probability_0003"
             ],
             "source": "bank:probability"
           }
@@ -196,13 +196,22 @@
       "units": {
         "discrete_expectation_linearity": [
           {
-            "count": 12,
+            "count": 15,
             "sample_items": [
               "g_probability_0091",
               "g_probability_0092",
               "g_probability_0093"
             ],
             "source": "bank:probability"
+          },
+          {
+            "count": 6,
+            "sample_items": [
+              "g_proof_problems_0001",
+              "g_proof_problems_0002",
+              "g_proof_problems_0003"
+            ],
+            "source": "bank:proof_problems"
           }
         ],
         "inclusion_exclusion": [
@@ -227,7 +236,7 @@
             "source": "bank:probability"
           },
           {
-            "count": 12,
+            "count": 14,
             "sample_items": [
               "g_proof_problems_0005",
               "g_proof_problems_0006",
@@ -365,7 +374,7 @@
       "units": {
         "x_fractions_and_percentages": [
           {
-            "count": 19,
+            "count": 22,
             "sample_items": [
               "g_gre_algebra_0016",
               "g_gre_algebra_0017",
@@ -446,11 +455,11 @@
       "units": {
         "x_kelly_sizing": [
           {
-            "count": 16,
+            "count": 26,
             "sample_items": [
-              "g_options_kelly_0027",
-              "g_options_kelly_0030",
-              "g_options_kelly_0036"
+              "g_options_kelly_0003",
+              "g_options_kelly_0006",
+              "g_options_kelly_0009"
             ],
             "source": "bank:options_kelly"
           }
@@ -647,7 +656,7 @@
       }
     ],
     "origin": "project_original",
-    "selection": "generated_v55_only",
+    "selection": "generated_v57_only",
     "sources": [
       "mock:goal_quant"
     ],
