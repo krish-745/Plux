@@ -43,7 +43,7 @@ class FakeTTS:
             raise ValueError(name)
         return name
 
-    def synthesize(self, text, voice_style, lang=None):
+    def synthesize(self, text, voice_style, lang=None, total_steps=8):
         return np.zeros((1, 4410), dtype=np.float32), 0.1
 
 
