@@ -1,4 +1,5 @@
 /** YOU-05: how the Professor sounds, changeable any time. The same choice onboarding asks for (ONB-09). */
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { VOICES, prefs } from './prefs'
@@ -10,14 +11,14 @@ export default function VoicePick() {
   return (
     <section className="mv-voice" data-req="YOU-05" aria-labelledby="mv-voice-h">
       <h3 id="mv-voice-h">How I sound</h3>
-      <div className="mv-voice-opts" role="radiogroup" aria-labelledby="mv-voice-h">
+      <RadioGroup className="mv-voice-opts" aria-labelledby="mv-voice-h" value={prefs.voice} onValueChange={(v) => v && (prefs.voice = v as typeof prefs.voice)}>
         {VOICES.map((v) => (
-          <button key={v.id} role="radio" aria-checked={prefs.voice === v.id} className={cx('mv-voice-opt', { on: prefs.voice === v.id })} onClick={() => (prefs.voice = v.id)}>
+          <Radio key={v.id} value={v.id} className={cx('mv-voice-opt', { on: prefs.voice === v.id })}>
             <b>{v.id}</b>
             <small>{v.line}</small>
-          </button>
+          </Radio>
         ))}
-      </div>
+      </RadioGroup>
       <p className="mv-voice-sample">
         <small>When you miss one:</small> “{SAMPLE[prefs.voice]}”
       </p>

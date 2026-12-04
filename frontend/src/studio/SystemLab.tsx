@@ -88,13 +88,13 @@ const RAMP = [
 ] as const
 const SPACE = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 56]
 
-/** every hand-rolled control in the app, and the ui-sdk part it would move to */
+/** The controls moved to ui-sdk and the ones that retain their own behavior. */
 const PORT = [
-  { where: 'Tabs.tsx', now: 'Hand-rolled tablist', to: 'Tabs', note: 'Arrow keys, activation direction for the stretch' },
-  { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Hand-rolled radio groups', to: 'SegmentedControl / Radio', note: 'Four copies of the same keyboard code' },
-  { where: 'OnboardingScreen', now: 'role=switch, role=checkbox divs', to: 'Switch, Checkbox', note: 'Form and fieldset support for free' },
-  { where: 'CheckSheet, LearnBoard', now: 'role=dialog', to: 'Dialog', note: 'Focus trap, Escape, scroll lock, exit animation' },
-  { where: 'holo OpenCard, Pack', now: 'role=dialog + own motion', to: 'Dialog behaviour, keep the motion', note: 'The flight and tear stay ours; focus and dismissal move' },
+  { where: 'Tabs.tsx', now: 'GlassTabs on /mvp', to: 'Tabs', note: 'Arrow keys and a single tab stop' },
+  { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Radio groups', to: 'Radio', note: 'Arrow keys and selected states' },
+  { where: 'OnboardingScreen, OutsideStep', now: 'SDK controls', to: 'Radio, Switch, Checkbox', note: 'Keyboard selection and form support' },
+  { where: 'CheckSheet, LearnBoard', now: 'SDK dialogs', to: 'Dialog', note: 'The check traps focus. The side question leaves focus in the composer.' },
+  { where: 'holo OpenCard, Pack', now: 'SDK dialogs with custom motion', to: 'Dialog', note: 'The card flies home and the pack waits for the tear.' },
   { where: '.pill buttons', now: '<button className="pill">', to: 'Button', note: 'Pending state from a returned promise' },
   { where: 'Dev strip, Studio', now: 'Done', to: 'Menu (switcher)', note: 'Studio tabs stay links: they navigate' }
 ]
@@ -591,8 +591,7 @@ export default function SystemLab() {
           </section>
 
           <section className="ds-sec">
-            <h2>Moving the app onto ui-sdk</h2>
-            <p className="st-note">What the screens hand-roll today and the part each would use. Nothing here is moved yet except the dev switcher; this is the list to approve.</p>
+            <h2>Controls on ui-sdk</h2>
             <table className="ds-port">
               <thead>
                 <tr>

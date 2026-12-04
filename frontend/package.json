@@ -13,6 +13,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "e2e": "playwright test -c e2e/playwright.config.mts",
+    "shots": "node e2e/shots.mts",
+    "a11y": "node e2e/a11y.mts",
     "assets:ascii": "node tools/ascii-assets/cli.mjs"
   },
   "dependencies": {
@@ -40,6 +43,7 @@
     "voice-glow": "0.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.2.0",

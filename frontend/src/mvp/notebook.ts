@@ -106,6 +106,7 @@ export interface NbVersion {
   what: string
   who: 'you' | 'plux'
   when: string
+  summary?: { text: string; by: Author }
 }
 const VERSIONS: NbVersion[] = [
   { n: 6, what: 'Saved a heap fact from Lecture 15', who: 'you', when: 'Yesterday' },
@@ -120,38 +121,62 @@ export const notebook = proxy({
   /** The text the student typed in Edit, if they saved their own version. */
   edited: '' as string,
   /** What the target said before Accept, for Undo. */
-  undo: null as null | { text: string; by: Author }
+  undo: null as null | { text: string; by: Author; version: number }
 })
 
 const nextVersion = () => (notebook.versions[0]?.n ?? 0) + 1
+const summary = () => notebook.blocks.find((b) => b.id === notebook.proposal.target)
+const originalSummary = START.find((b) => b.id === PROPOSAL.target)!
+
+function recordVersion(what: string, who: NbVersion['who']) {
+  const block = summary()
+  notebook.versions.unshift({
+    n: nextVersion(), what, who, when: 'Just now',
+    summary: block ? { text: block.text, by: block.by } : undefined
+  })
+}
 
 export function accept(text?: string) {
   const p = notebook.proposal
-  const b = notebook.blocks.find((x) => x.id === p.target)
+  const b = summary()
   if (!b || p.state === 'accepted') return
-  notebook.undo = { text: b.text, by: b.by }
+  const current = notebook.versions[0]
+  if (current && !current.summary) current.summary = { text: b.text, by: b.by }
+  notebook.undo = { text: b.text, by: b.by, version: nextVersion() }
   b.text = text ?? after(p.pieces)
   /* Your own edit of its proposal is yours; its accepted words stay its (NB-02's author field). */
   b.by = text ? 'you' : 'plux'
   p.state = 'accepted'
-  notebook.versions.unshift({ n: nextVersion(), what: text ? 'Your edit of the AVL summary' : p.title, who: text ? 'you' : 'plux', when: 'Just now' })
+  recordVersion(text ? 'Your edit of the AVL summary' : p.title, text ? 'you' : 'plux')
 }
 export function undo() {
   const p = notebook.proposal
   const b = notebook.blocks.find((x) => x.id === p.target)
   if (!b || !notebook.undo) return
-  b.text = notebook.undo.text
-  b.by = notebook.undo.by
+  const previous = notebook.undo
+  b.text = previous.text
+  b.by = previous.by
   notebook.undo = null
   p.state = 'proposed'
-  notebook.versions.shift()
+  if (notebook.versions[0]?.n === previous.version) notebook.versions.shift()
+  else recordVersion('Undid the AVL summary edit', 'you')
 }
 export function decline() {
   notebook.proposal.state = 'declined'
 }
-/** Restore an earlier version: in the prototype it rolls back the AVL summary if the accept came after it. */
+/** The prototype versions the AVL summary. A restore keeps both versions and leaves independent saves in place. */
 export function restore(n: number) {
-  if (notebook.versions[0] && notebook.versions[0].n > n && notebook.undo) undo()
+  const current = notebook.versions[0]
+  const version = notebook.versions.find((v) => v.n === n)
+  const block = summary()
+  if (!current || current.n === n || !version || !block) return
+  if (!current.summary) current.summary = { text: block.text, by: block.by }
+  const previous = version.summary ?? originalSummary
+  block.text = previous.text
+  block.by = previous.by
+  notebook.undo = null
+  notebook.proposal.state = previous.text === originalSummary.text && previous.by === originalSummary.by ? 'proposed' : 'accepted'
+  recordVersion(`Restored v${n}`, 'you')
 }
 
 /* ---------- Saving (NB-01, NB-04) ---------- */
@@ -245,7 +270,7 @@ export function acceptNotes() {
       notebook.blocks.push({ id: `n-${l.cite}`, kind: 'text', src, skill: p.skill, by: 'plux', text: l.text, from: 'Plux’s notes · from your class notes', cite: l.cite, fresh: true })
       n++
     }
-  if (n) notebook.versions.unshift({ n: nextVersion(), what: d.title, who: 'plux', when: 'Just now' })
+  if (n) recordVersion(d.title, 'plux')
   notes.draft = null
   return n
 }
