@@ -1,8 +1,8 @@
 ---
 id: T238
 type: task
-owner: tech-1
-status: blocked
+owner: tech-3
+status: doing
 stream: 4
 approver: tech-lead
 links: [T214, T179, T193, T194, T237, SCO-16, 03g]
@@ -31,3 +31,5 @@ updated: 2026-12-04
 **Not in this ticket:** writing the 100 GS and 80 CSAT mock items (T193), and the team-marked mains answers (T196).
 
 **Note (tech-3, 4 Dec):** tech-3 is building this in [T245](T245-upsc-goal-usable-end-to-end.md) on `wbs/3.11-upsc-goal`, so it no longer waits on stream 4. tech-1 reviews the graph wiring. The tech lead confirms the owner change.
+
+**Decision (tech lead, 4 Dec): the graph is named `upsc`.** It's built like `design` and `founder`: outside-only courses, no institute codes, and it sees only itself. UPSC is a Strong goal (PRD 02 SCO-16). Official UPSC papers, keys and text stay links only (PRD 10b P11), and no new data collection (product decision of 3 Dec). The build moves to T245 (tech-3). tech-1 reviews the graph wiring.

@@ -32,3 +32,5 @@ updated: 2026-12-04
 **Check:** `python3 seed/rules/check.py --release --evidence` and `pytest seed/rules` (41 pass). Commits: 7e27513c, c033917e, f24c8c2b..
 
 **Done when:** merged into the base, and the suite reads the evidence file.
+
+**Decision (tech lead, 4 Dec): yes, merge.** `wbs/3.12-dq-fixes` goes into the unified backend together with T237 at the 22:00 window, after the tech PM's eval branches.

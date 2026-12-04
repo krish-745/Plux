@@ -2,7 +2,7 @@
 id: T252
 type: task
 owner: tech-3
-status: review
+status: parked
 stream: 3
 approver: tech-lead
 links: [T239, T240, T213, T230, T237, T033, 10b]
@@ -34,3 +34,5 @@ updated: 2026-12-04
 **Check:** `uv run --project kb --with pytest python -m pytest seed/core_engg -q` (17 pass) and `scripts/base-check.sh wbs/3.11-core-engg-data`.
 
 **Done when:** the tests pass on the base after a merge window, with the tech lead's yes.
+
+**Decision (tech lead, 4 Dec): parked; it does not load.** T239 is decided as no (PRD 10b D2). Keep the branch as it is for reference; don't merge it. Owner change confirmed only for the record.

@@ -55,3 +55,5 @@ Built with Claude subagents (Sonnet and Haiku) and one Antigravity lane, because
 **4 Dec, later:** Antigravity reviewed 20 sampled items and all 15 briefs. It found 1 wrong key and 8 unclear items or briefs. The fixes are in e6f33af3 and 914c7d8c on the branch: exact Black-Scholes inputs, stated conventions, no impossible MCQ options, every brief ending in its question, and wider answer triggers, with tests for each. Every new skill now has 2 or more resources.
 
 **Not in this ticket:** keys for HSX61 and HSX72's own Econ questions (T240), the merged skill graph (T126), and the GRE, M20 and M22 formats (T218, already built on 5.36).
+
+**Owner change confirmed (tech lead, 4 Dec):** tech-3 builds in `kg/` and `bank/` for this ticket, and tech-1 reviews the graph wiring before the merge window. It uses only data already collected (product decision of 3 Dec).

@@ -7,7 +7,7 @@ stream: 4
 approver: tech-lead
 links: [T230, T217, T239, R-023, R-027, R-130, DQ-11, 04f]
 feeds: [2, 5]
-assigned_by: tech-3 (proposed; tech lead confirms)
+assigned_by: tech-3 (proposed; tech lead confirmed 4 Dec)
 updated: 2026-12-04
 ---
 # T240: Questions for the courses that can't prove anything yet
@@ -41,3 +41,5 @@ updated: 2026-12-04
 **Done when:** every course in the table has at least 80% of its units at 2 or more keyed questions on the base, and DQ-11 in `evals/data_quality.py` reports the new counts.
 
 **Skip:** project and internship courses (CSX64 to 67, MEX59 to 61, HSX65, 66, 78). They're proven by milestones, not questions.
+
+**Owner confirmed (tech lead, 4 Dec):** tech-1, as proposed. Questions are written from the data we already have (no new collection, product decision of 3 Dec). Official UPSC, GATE and NIOS papers stay links only (PRD 10b P11).

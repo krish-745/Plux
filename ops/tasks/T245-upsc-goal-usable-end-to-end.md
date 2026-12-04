@@ -34,3 +34,5 @@ updated: 2026-12-04
 **Rules:** no UPSC, NCERT or coaching text copied. Exam papers never go to an outside service. No institute names.
 
 **Check:** `uv run --project kb pytest kg/tests/test_v2_quant_upsc.py`, plus the new bank family tests and `scripts/anonymity-check.sh` on `seed_data/kg/upsc/`. End to end: a civil-services profile's plan cites UPSC skills, and the mock starts.
+
+**Owner change confirmed (tech lead, 4 Dec):** tech-3 builds in `kg/` and `bank/` for this ticket, and tech-1 reviews the graph wiring before the merge window. It uses only data already collected (product decision of 3 Dec).
