@@ -23,6 +23,10 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 - T120 alignment: done (679f1a33).
 - T112 egress: done (f8b82610).
 - The end-to-end journey test (`test_e2e_journey.py`) passes on the agent path: step 7, a plan change by chat, now runs on the fake model with a scripted agent (e00038bc).
+- T161 contract feed: regenerated on the base (61f54d15).
+- T145/T190 labels: the joint labels are merged and G-EDGE AI&DS passes; T190 ships 406 of 494 drafts (843304a5).
+- T191 readiness crosswalk: runs on bank v55 (a178d4d0).
+- Known test gap: 8 eval tests call the `git` binary, which the test image lacks, so they fail there with FileNotFoundError. On a dev machine they pass.
 - Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
 
 ## Knowledge graph data decision
