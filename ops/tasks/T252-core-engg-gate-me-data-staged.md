@@ -20,15 +20,17 @@ updated: 2026-12-04
 
 **Built (4 Dec):**
 1. `collected/`: GATE ME syllabus outline (133 topics, from the official PDF) and paper pattern; 11 PSUs that hire through GATE ME; 8 MIT OCW ME courses, links only.
-2. `goal/`: a `goal_gate_me` proposal with 125 graph skills weighted 1.0, 0.7 or 0.4, a mock blueprint on the official pattern, and 8 syllabus topics that have no skill yet (Laplace transforms, PDEs, complex variables, Fourier series, flywheels and governors, additive manufacturing).
+2. `goal/`: a `goal_gate_me` proposal with 123 graph skills weighted 1.0, 0.7 or 0.4, a mock blueprint on the official pattern, and 10 syllabus topics that have no skill yet (Laplace transforms, PDEs, complex variables, Fourier series, flywheels and governors, additive manufacturing, planar rigid-body dynamics, integral theorems).
 3. `items/core_items.py`: 126 questions over 42 skills in MEX14, MEX18, MEX20, MEX24 and MEX33. Each is a real problem with units. Its key is computed by the formula and again by a different method (finite differences, RK4, bisection, numerical integration), and the generator stops if they disagree.
-4. `resources/`: 96 NPTEL and OCW courses mapped to ME skills (1,440 links). Skills with an outside resource are now MEX14 28/42, MEX20 21/39, MEX24 34/40, MEX33 29/41 and MEX18 33/40, up from 0.
-5. `review/a3.jsonl`: a second model family's check of a sample.
+4. `resources/`: 96 NPTEL and OCW courses mapped to ME skills (1,440 links). **Failed review:** A3 found 16 of 20 sampled links wrong, because courses inherited every skill of a loosely matched course. Not for loading until it's redone with a per-link check.
+5. `review/a3.jsonl`: Antigravity checked 80 sampled rows: 56 agree, 20 disagree, 4 unsure. That led to removing 3 off-syllabus goal skills, fixing 1 duplicate and 2 ambiguous questions, and flagging the resource mapping.
 
 **Thrown out on review:** 135 template questions ("q=(a*b)/c with a=7") and a second batch with wrong keys. A test now fails on the template pattern. GATE CS Compiler and Architecture needed nothing: all 58 skills already have 3 or more keyed items.
 
-**Hand-off to tech-1 (after T239 says yes):** the goal goes to `kg/me/goals.json`, the mock to `bank/mocks/blueprints/`, the items to `bank/families/core_*`, the resources to `kg/me/ext/`, and the PSU rows to `seed/dated`. Leave out rows A3 marks `disagree`. `seed/core_engg/README.md` has the details.
+**Hand-off to tech-1 (after T239 says yes):** the goal goes to `kg/me/goals.json`, the mock to `bank/mocks/blueprints/`, the items to `bank/families/core_*`, and the PSU rows to `seed/dated`. Leave out rows A3 marks `disagree`. `seed/core_engg/README.md` has the details.
 
-**Check:** `uv run --project kb --with pytest python -m pytest seed/core_engg -q` (16 pass) and `scripts/base-check.sh wbs/3.11-core-engg-data`.
+**Open:** redo `resources_me.jsonl` with a per-link check; have a person read the remaining goal weights.
+
+**Check:** `uv run --project kb --with pytest python -m pytest seed/core_engg -q` (17 pass) and `scripts/base-check.sh wbs/3.11-core-engg-data`.
 
 **Done when:** the tests pass on the base after a merge window, with the tech lead's yes.
