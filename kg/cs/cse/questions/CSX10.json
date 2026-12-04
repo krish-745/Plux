@@ -361,7 +361,7 @@
    "number": "B1",
    "marks": 6,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -405,7 +405,7 @@
    "number": "B3",
    "marks": 4,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -427,7 +427,7 @@
    "number": "B4",
    "marks": 4,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

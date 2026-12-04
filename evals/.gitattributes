@@ -1,2 +1,5 @@
 # generated fixtures are compared byte for byte; keep LF on every OS
 * text eol=lf
+survey/survey_summary.pdf binary !eol
+survey/survey_impact.pdf binary !eol
+survey/real_vs_synthetic.pdf binary !eol

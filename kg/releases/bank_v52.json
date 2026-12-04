@@ -1,6 +1,6 @@
 {
  "version": "bank v52",
- "bank_sha": "77a13ffababad8eb4a00bc52889481568800f7c97e8e2e7dff2c6aa02262c32d",
+ "bank_sha": "0accbfccae7845be8758115ea9a9456a2267539fd22cf0fab4bf4cee689b7f53",
  "tiers": {
   "machine-checked": 11787,
   "proposed": 4396
@@ -125,7 +125,7 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 262
+    "items": 257
    },
    {
     "source": "pyq",
@@ -137,7 +137,7 @@
     "source": "pyq",
     "format": "short",
     "tier": "proposed",
-    "items": 475
+    "items": 480
    },
    {
     "source": "tutorial",
@@ -265,7 +265,7 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 79
+    "items": 70
    },
    {
     "source": "pyq",
@@ -277,7 +277,7 @@
     "source": "pyq",
     "format": "short",
     "tier": "proposed",
-    "items": 424
+    "items": 433
    }
   ],
   "design": [
@@ -585,8 +585,8 @@
  },
  "gates": {
   "G1": {
-   "fail": 2029,
-   "pass": 14154
+   "fail": 2009,
+   "pass": 14174
   },
   "G3": {
    "fail (both solvers against the key)": 13,
@@ -616,6 +616,7 @@
    "q_csx17_other_1dda4d_1",
    "q_csx17_other_1dda4d_14",
    "q_csx17_other_1dda4d_3",
+   "q_csx26_mse2024_ed2f59_3_b",
    "q_csx59_mse2024_d296ed_2_b",
    "q_hsx42_assignment2023_5e2382_1_2",
    "q_hsx42_assignment2023_be7ab2_2_2",
@@ -2453,6 +2454,9 @@
   "q_csx07_ese_b882ba_1_b",
   "q_csx07_mse2025_457873_7",
   "q_csx07_mse_67c1a7_2",
+  "q_csx07_mse_67c1a7_4",
+  "q_csx07_mse_67c1a7_5",
+  "q_csx07_mse_67c1a7_8",
   "q_csx07_mse_67c1a7_9",
   "q_csx07_mse_7b0d72_6",
   "q_csx10_mse_08ea04_b3",

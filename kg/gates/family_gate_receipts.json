@@ -882,6 +882,87 @@
     "seeds_1000": "not recorded for v52 quick-check pack",
     "seeds_20": "not recorded for v52 quick-check pack"
   },
+  "quick_fd_c01": {
+    "code_key_receipts": 21,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 21,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c02": {
+    "code_key_receipts": 27,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 27,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c03": {
+    "code_key_receipts": 24,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 24,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c04": {
+    "code_key_receipts": 24,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 24,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c05": {
+    "code_key_receipts": 21,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 21,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c06": {
+    "code_key_receipts": 24,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 24,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c07": {
+    "code_key_receipts": 24,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 24,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c08": {
+    "code_key_receipts": 27,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 27,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c09": {
+    "code_key_receipts": 15,
+    "commit": "803c28ff",
+    "no_network": "not recorded for v53 quick-check pack",
+    "released_items": 15,
+    "seed_zero": "not recorded for v53 quick-check pack",
+    "seeds_1000": "not recorded for v53 quick-check pack",
+    "seeds_20": "not recorded for v53 quick-check pack"
+  },
   "quick_graph_terminology": {
     "code_key_receipts": 6,
     "commit": "b12345de",
