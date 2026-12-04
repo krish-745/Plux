@@ -63,3 +63,14 @@ def test_live_prereq_table_is_clean():
 def test_reconcile_finds_only_title_wording():
     report = rc.build()
     assert report["compared"] == 474 and report["by_field"]["semester"] == 0 and report["by_field"]["credits"] == 0
+
+
+def test_evidence_has_every_block_and_full_provenance():
+    import check
+
+    e = check.evidence()
+    assert set(e) == {"code_map", "prerequisites", "reconcile", "verified", "course_fields", "as_of", "provenance"}
+    assert e["code_map"]["matched"] == e["code_map"]["graph_courses"]
+    assert e["provenance"]["sources_with_locator_licence_as_of"] == e["provenance"]["sources"]
+    assert all(e["provenance"]["rows_with_resolving_source"][f] == e["verified"][f]["rows"] for f in e["verified"])
+    assert all(e["as_of"][f] == e["verified"][f]["rows"] for f in e["verified"])

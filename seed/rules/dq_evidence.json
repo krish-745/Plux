@@ -1,0 +1,79 @@
+{
+ "as_of": {
+  "core_syllabus.jsonl": 256,
+  "course_columns.jsonl": 787,
+  "course_prereq.jsonl": 431,
+  "elective_syllabus.jsonl": 279,
+  "minor.jsonl": 14,
+  "open_elective.jsonl": 320,
+  "rule.jsonl": 337
+ },
+ "code_map": {
+  "graph_courses": 474,
+  "matched": 474
+ },
+ "course_fields": {
+  "mode_not_published": 137,
+  "mode_stated": 650,
+  "rows": 787
+ },
+ "prerequisites": {
+  "background_rows": 24,
+  "cycle_nodes": [],
+  "enforced_not_offered_earlier": [],
+  "enforced_rows": 407,
+  "rows": 431,
+  "unresolved_codes": []
+ },
+ "provenance": {
+  "rows_with_resolving_source": {
+   "core_syllabus.jsonl": 256,
+   "course_columns.jsonl": 787,
+   "course_prereq.jsonl": 431,
+   "elective_syllabus.jsonl": 279,
+   "minor.jsonl": 14,
+   "open_elective.jsonl": 320,
+   "rule.jsonl": 337
+  },
+  "sources": 19,
+  "sources_with_locator_licence_as_of": 19
+ },
+ "reconcile": {
+  "compared": 474,
+  "differences": {
+   "credits": 0,
+   "semester": 0,
+   "title": 6
+  }
+ },
+ "verified": {
+  "core_syllabus.jsonl": {
+   "rows": 256,
+   "verified_by": 0
+  },
+  "course_columns.jsonl": {
+   "rows": 787,
+   "verified_by": 10
+  },
+  "course_prereq.jsonl": {
+   "rows": 431,
+   "verified_by": 0
+  },
+  "elective_syllabus.jsonl": {
+   "rows": 279,
+   "verified_by": 0
+  },
+  "minor.jsonl": {
+   "rows": 14,
+   "verified_by": 14
+  },
+  "open_elective.jsonl": {
+   "rows": 320,
+   "verified_by": 320
+  },
+  "rule.jsonl": {
+   "rows": 337,
+   "verified_by": 337
+  }
+ }
+}
