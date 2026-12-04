@@ -1,0 +1,35 @@
+import { ApiError, get, post } from '@/api/client'
+import { refusalLines, type ChangeSet } from './courseChanges'
+
+export interface Preview {
+  title?: string
+  warnings?: unknown[]
+  mapping?: unknown
+  planner?: { students_to_replan?: unknown[] | number; moved?: unknown[] | number }
+}
+export interface Replan { student_id?: string; sid?: string; status?: string; error?: string }
+export interface Applied { id: number; applied_at?: string; follow_up?: unknown }
+export interface HistoryRow { id: number; title: string; status: string; applied_at?: string }
+export interface CourseHit { code: string; name: string; credits: number | null }
+
+export const history = () => get<HistoryRow[]>('/api/admin/course-changes?graph=cs')
+export const preview = (cs: ChangeSet) => post<Preview>('/api/admin/course-changes/preview', cs)
+export const apply = (cs: ChangeSet) => post<Applied>('/api/admin/course-changes/apply', cs)
+export const revert = (id: number) => post<unknown>(`/api/admin/course-changes/${id}/revert`)
+export const lookupCourses = (q: string) => get<{ rows: CourseHit[] }>(`/api/admin/lookup/courses?q=${encodeURIComponent(q)}`)
+
+/** Lines to show for a failed call. status 0 / non-ApiError means the backend is unreachable. */
+export function errorLines(e: unknown): string[] {
+  if (e instanceof ApiError) {
+    let detail: unknown = `Something went wrong (${e.status}).`
+    try { detail = (JSON.parse(e.body) as { detail?: unknown }).detail ?? detail } catch { /* not JSON */ }
+    return refusalLines(detail)
+  }
+  return ['Backend is off.']
+}
+
+/** Replans from the apply receipt (follow_up.replans, or the list itself), tolerant of shape. */
+export function replansOf(f: unknown): Replan[] {
+  const raw = Array.isArray(f) ? f : (f as { replans?: unknown } | null)?.replans
+  return Array.isArray(raw) ? (raw as Replan[]) : []
+}
