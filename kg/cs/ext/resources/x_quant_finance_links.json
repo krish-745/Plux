@@ -866,6 +866,26 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_qf_44_mit_15_433_fixed_income_duration",
+   "title": "MIT 15.433 Lecture 13: The fixed income market (duration and convexity)",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/resources/1543313fixedincome1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_duration_convexity",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-opus"
+   }
   }
  ]
 }
