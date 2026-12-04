@@ -16,20 +16,27 @@ from prototype.api.speech import config as sc
 
 PROTO = Path(__file__).resolve().parents[2]
 ENV = ("SPEECH", "SPEECH_STT", "SPEECH_TTS", "VOICE", "VOICE_FAKE", "VOICE_URL", "SPEECH_KOKORO_VOICE",
-       "SPEECH_KOKORO_DTYPE", "SPEECH_FAKE", "SPEECH_STT_EN")
+       "SPEECH_KOKORO_DTYPE", "SPEECH_FAKE", "SPEECH_STT_EN", "SPEECH_SUPERTONIC_VOICE", "SPEECH_SUPERTONIC_STEPS",
+       "SPEECH_TTS_DEVICE", "SPEECH_TTS_WHERE", "TTS_URL")
 
-KOKORO = {"engine": "kokoro", "available": True, "fallback_from": None, "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
-          "voice": "af_heart", "dtype": "q8", "languages": ["en"], "rate": 24000, "download_mb": 93}
-INDUS = {"engine": "indus", "available": True, "fallback_from": None, "voice": "inaya", "languages": ["en", "hi"],
+KOKORO = {"engine": "kokoro", "where": "browser", "available": True, "fallback_from": None, "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+          "voice": "af_heart", "dtype": "q8", "device": "wasm", "languages": ["en"], "rate": 24000, "download_mb": 93}
+INDUS = {"engine": "indus", "where": "server", "available": True, "fallback_from": None, "voice": "inaya", "languages": ["en", "hi"],
          "rate": 24000, "format": "audio/L16", "download_mb": 0}
-OFF = {"engine": "off", "available": False, "fallback_from": None, "languages": [], "rate": 24000, "download_mb": 0}
-WHISPER = {"engine": "whisper_hinglish", "model": "MaybeSomeone19/whisper-tiny-hinglish-onnx", "languages": ["en", "hi"],
+OFF = {"engine": "off", "where": None, "available": False, "fallback_from": None, "languages": [], "rate": 24000, "download_mb": 0}
+WHISPER = {"engine": "whisper_hinglish", "model": "MaybeSomeone19/whisper-tiny-hinglish-onnx", "dtype": "q8", "device": "wasm", "languages": ["en", "hi"],
            "script": "roman", "download_mb": 64}
-SWIFT = {"engine": "whisper_swift", "model": "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", "languages": ["en", "hi"],
+SWIFT = {"engine": "whisper_swift", "model": "Hirecentive-D3l/Whisper-Hindi2Hinglish-Swift-ONNX", "dtype": "q8", "device": "wasm", "languages": ["en", "hi"],
          "script": "roman", "download_mb": 107}
-SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small.en", "languages": ["en"],
+SMALL_EN = {"engine": "whisper_small_en", "model": "onnx-community/whisper-small.en", "dtype": "q8", "device": "wasm", "languages": ["en"],
             "script": "latin", "download_mb": 252}
-MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "languages": ["en"],
+TURBO = {"engine": "whisper_turbo", "model": "onnx-community/whisper-large-v3-turbo", "dtype": "q4f16",
+         "device": "webgpu", "languages": ["en", "hi"], "script": "latin", "download_mb": 564, "fallback": SMALL_EN}
+SUPERTONIC = {"engine": "supertonic", "where": "browser", "available": True, "fallback_from": None, "model": "Supertone/supertonic-3",
+              "voice": "F1", "steps": 5, "device": "webgpu", "languages": ["en"], "rate": 44100, "download_mb": 398}
+PARAKEET = {"engine": "parakeet", "model": "ysdede/parakeet-tdt-0.6b-v2-onnx", "dtype": "int8", "device": "wasm",
+            "languages": ["en"], "script": "latin", "download_mb": 661}
+MOONSHINE = {"engine": "moonshine", "model": "onnx-community/moonshine-base-ONNX", "dtype": "q8", "device": "wasm", "languages": ["en"],
              "script": "latin", "download_mb": 63}
 
 
@@ -38,7 +45,11 @@ def env(monkeypatch):
     for k in ENV:
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("VOICE_URL", "http://127.0.0.1:9")  # nothing listens: Indus is down unless VOICE_FAKE=1
+    monkeypatch.setenv("TTS_URL", "http://127.0.0.1:9")  # nor the tts container
+    # these tests describe the browser voice (§5.19); the server voice (§5.20) sets SPEECH_TTS_WHERE=None (the default)
+    monkeypatch.setenv("SPEECH_TTS_WHERE", "browser")
     sc._health.update(at=0.0, ok=False)
+    sc._server.update(at=0.0, body=None)
     sc._warned.clear()
 
     def set_(**kv):
@@ -48,17 +59,62 @@ def env(monkeypatch):
             else:
                 monkeypatch.setenv(k, v)
         sc._health.update(at=0.0, ok=False)
+        sc._server.update(at=0.0, body=None)
 
     return set_
 
 
-def test_the_default_is_whisper_in_and_kokoro_out(env):
+SERVER_SUPERTONIC = {"engine": "supertonic", "where": "server", "available": True, "fallback_from": None,
+                     "model": "Supertone/supertonic-3", "voice": "F1", "steps": 5, "languages": ["en"], "rate": 24000,
+                     "format": "audio/L16", "download_mb": 0}
+
+
+def test_the_default_is_whisper_in_and_supertonic_from_the_server(env):
+    env(SPEECH_TTS_WHERE=None, VOICE_FAKE="1")  # VOICE_FAKE answers for the tts container
     p = sc.payload()
     assert p == {
-        "enabled": True, "fake": False, "stt": WHISPER, "tts": KOKORO, "silence_ms": 700, "confirm_seconds": 20,
-        "credit": "Kokoro-82M by hexgrad, Apache-2.0; speech recognition by Whisper-tiny Hinglish (Abhishek Gautam), MIT",
+        "enabled": True, "fake": False, "stt": WHISPER, "tts": SERVER_SUPERTONIC, "silence_ms": 700,
+        "confirm_seconds": 20,
+        "credit": "Supertonic 3 by Supertone, OpenRAIL-M; speech recognition by Whisper-tiny Hinglish (Abhishek Gautam), MIT",
         "disclosure": "The Professor's voice is generated by a model."}
-    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] == 157  # the card's size with the defaults
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] == 64  # the server voice downloads nothing
+
+
+def test_with_the_server_down_the_same_voice_runs_in_the_browser(env):
+    env(SPEECH_TTS_WHERE=None)  # nothing listens on TTS_URL
+    assert sc.payload()["tts"] == {**SUPERTONIC, "fallback_from": "server"}
+    env(SPEECH_TTS_WHERE=None, SPEECH_TTS="kokoro")
+    assert sc.payload()["tts"] == {**KOKORO, "fallback_from": "server"}
+
+
+def test_kokoro_from_the_server_has_no_steps_and_speaks_at_24k(env):
+    env(SPEECH_TTS_WHERE=None, SPEECH_TTS="kokoro", VOICE_FAKE="1")
+    assert sc.payload()["tts"] == {**SERVER_SUPERTONIC, "engine": "kokoro", "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+                                   "voice": "af_heart", "steps": None}
+
+
+def test_the_server_voice_proxy_sends_engine_voice_and_steps(env):
+    from prototype.api.speech import tts
+
+    env(SPEECH_TTS_WHERE=None, TTS_URL="http://tts:8020", SPEECH_SUPERTONIC_VOICE="m1", SPEECH_SUPERTONIC_STEPS="3")
+    assert tts._request("Hi.", "en", None, None, None) == (
+        "http://tts:8020/tts/stream", {"text": "Hi.", "lang": "en", "engine": "supertonic", "voice": "M1", "steps": 3})
+    assert tts._request("Hi.", "en", "kokoro", None, None)[1]["voice"] == "af_heart"
+    assert tts._request("Hi.", "en", "kokoro", None, None, fresh=True)[1]["fresh"] is True  # the lab times the model
+    assert "fresh" not in tts._request("Hi.", "en", None, None, None)[1]  # students' lines use the server's cache
+    assert tts._request("Hi.", "hi", "indus", None, None) == ("http://127.0.0.1:9/tts/stream", {"text": "Hi.", "lang": "hi"})
+
+
+def test_the_lab_says_any_text_on_the_server_within_limits(client, monkeypatch):
+    monkeypatch.setenv("VOICE_FAKE", "1")
+    sc._server.update(at=0.0, body=None)
+    r = client.post("/api/admin/speech/say", json={"engine": "supertonic", "voice": "F1", "steps": 2, "text": "Hello."})
+    assert r.status_code == 200 and r.headers["content-type"].startswith("audio/L16") and len(r.content) == 9600
+    for bad in ({"engine": "indus", "text": "Hi."}, {"engine": "kokoro", "text": "x" * 401},
+                {"engine": "supertonic", "text": "Hi.", "steps": 11}):
+        assert client.post("/api/admin/speech/say", json=bad).status_code == 422
+    got = client.get("/api/admin/speech/server").json()
+    assert got["up"] is True and set(got["engines"]) == {"kokoro", "supertonic"}
 
 
 def _expected_tts(speech, tts, voice, indus_up):
@@ -66,11 +122,15 @@ def _expected_tts(speech, tts, voice, indus_up):
         return OFF
     if tts == "indus":
         return INDUS if indus_up else {**KOKORO, "fallback_from": "indus"}
-    return KOKORO  # kokoro, and any unknown value
+    if tts == "supertonic":
+        return SUPERTONIC
+    if tts == "kokoro":
+        return KOKORO
+    return SUPERTONIC  # any unknown value gets the default
 
 
-CASES = list(itertools.product(["local", "off"], ["whisper_hinglish", "whisper_swift", "whisper_small_en", "moonshine", "klingon"],
-                               ["kokoro", "indus", "off", "espeak"], ["on", "off"], [True, False]))
+CASES = list(itertools.product(["local", "off"], ["whisper_hinglish", "whisper_swift", "whisper_small_en", "whisper_turbo", "moonshine", "parakeet", "klingon"],
+                               ["kokoro", "supertonic", "indus", "off", "espeak"], ["on", "off"], [True, False]))
 
 
 @pytest.mark.parametrize("speech,stt,tts,voice,indus_up", CASES)
@@ -78,12 +138,13 @@ def test_v1_every_combination(env, speech, stt, tts, voice, indus_up):
     env(SPEECH=speech, SPEECH_STT=stt, SPEECH_TTS=tts, VOICE=voice, VOICE_FAKE="1" if indus_up else "0")
     p = sc.payload()
     assert p["enabled"] is (speech == "local")
-    want = {"moonshine": MOONSHINE, "whisper_swift": SWIFT, "whisper_small_en": SMALL_EN}.get(stt, WHISPER)
+    want = {"moonshine": MOONSHINE, "whisper_swift": SWIFT, "whisper_small_en": SMALL_EN,
+            "whisper_turbo": TURBO, "parakeet": PARAKEET}.get(stt, WHISPER)
     assert p["stt"] == ({} if speech != "local" else want)
     assert p["tts"] == _expected_tts(speech, tts, voice, indus_up)
     assert p["disclosure"] and isinstance(p["credit"], str)
     engine = p["tts"]["engine"]
-    if engine in ("kokoro", "indus"):
+    if engine in ("kokoro", "supertonic", "indus"):
         assert p["credit"].startswith(sc.CREDIT[engine])
 
 
@@ -92,7 +153,7 @@ def test_unknown_values_fall_back_with_one_log_line(env, caplog):
     with caplog.at_level("WARNING"):
         s1, s2 = sc.get_speech_settings(), sc.get_speech_settings()
     assert s1 == s2
-    assert (s1.stt_engine, s1.tts_engine, s1.kokoro_voice, s1.kokoro_dtype) == ("whisper_hinglish", "kokoro",
+    assert (s1.stt_engine, s1.tts_engine, s1.kokoro_voice, s1.kokoro_dtype) == ("whisper_hinglish", "supertonic",
                                                                                 "af_heart", "q8")
     assert len([r for r in caplog.records if "is not one of" in r.message]) == 4  # one per setting, not per call
 
@@ -105,6 +166,34 @@ def test_swift_is_credited_to_oriserve(env):
 def test_small_en_is_credited_to_openai(env):
     env(SPEECH_STT="whisper_small_en")
     assert "Whisper small.en (OpenAI), Apache-2.0" in sc.payload()["credit"]
+
+
+def test_turbo_is_credited_to_openai(env):
+    env(SPEECH_STT="whisper_turbo")
+    assert "Whisper large-v3-turbo (OpenAI), MIT" in sc.payload()["credit"]
+
+
+def test_kokoro_full_precision_is_a_switch(env):
+    env(SPEECH_TTS="kokoro", SPEECH_KOKORO_DTYPE="fp32")
+    tts = sc.payload()["tts"]
+    assert (tts["dtype"], tts["download_mb"]) == ("fp32", 326)
+
+
+def test_turbo_and_full_kokoro_fit_the_speech_budget(env):
+    env(SPEECH_STT="whisper_turbo", SPEECH_TTS="kokoro", SPEECH_KOKORO_DTYPE="fp32")
+    p = sc.payload()
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1200  # the tech lead's 1.2 GB for speech in and out
+    assert p["stt"]["fallback"]["download_mb"] + p["tts"]["download_mb"] <= 1200  # and on a device without WebGPU
+
+
+def test_only_turbo_needs_webgpu_and_it_falls_back_to_a_cpu_model(env):
+    for engine in sc.STT_MODELS:
+        env(SPEECH_STT=engine)
+        stt = sc.payload()["stt"]
+        assert stt["device"] == ("webgpu" if engine == "whisper_turbo" else "wasm")
+        assert ("fallback" in stt) == (engine == "whisper_turbo")
+        if "fallback" in stt:
+            assert stt["fallback"]["device"] == "wasm" and "fallback" not in stt["fallback"]
 
 
 def test_the_old_stt_en_setting_is_ignored(env):
@@ -192,11 +281,19 @@ def test_the_web_lock_carries_every_engine_the_switch_offers():
     by_repo: dict[str, set[str]] = {}
     for repo, _rev, path, _sha in rows:
         by_repo.setdefault(repo, set()).add(path)
-    for model, *_ in sc.STT_MODELS.values():  # every STT switch value works without a rebuild
-        assert {"tokenizer.json", "onnx/encoder_model_quantized.onnx",
-                "onnx/decoder_model_merged_quantized.onnx"} <= by_repo[model], model
+    suffix = {"q8": "_quantized", "q4": "_q4", "q4f16": "_q4f16", "fp32": ""}  # Transformers.js's file name for each dtype
+    for engine, (model, *_, dtype) in sc.STT_MODELS.items():  # every STT switch value has its rows in the lock
+        if engine == "parakeet":  # parakeet.js's layout, not Transformers.js's
+            assert {"vocab.txt", "encoder-model.int8.onnx", "decoder_joint-model.int8.onnx"} <= by_repo[model], model
+            continue
+        x = suffix[dtype]
+        assert {"tokenizer.json", f"onnx/encoder_model{x}.onnx", f"onnx/decoder_model_merged{x}.onnx"} <= by_repo[model], model
+    supertonic = by_repo[sc.SUPERTONIC_MODEL]  # its four ONNX files, configs, licence and every voice the switch takes
+    assert {"LICENSE", "onnx/tts.json", "onnx/unicode_indexer.json"} <= supertonic
+    assert {f"onnx/{n}.onnx" for n in ("duration_predictor", "text_encoder", "vector_estimator", "vocoder")} <= supertonic
+    assert {f"voice_styles/{v}.json" for v in sc.SUPERTONIC_VOICES} <= supertonic
     kokoro = by_repo[sc.KOKORO_MODEL]
-    assert {"config.json", "tokenizer.json", "onnx/model_quantized.onnx"} <= kokoro
+    assert {"config.json", "tokenizer.json"} | {f"onnx/model{suffix[d]}.onnx" for d in sc.KOKORO_DTYPES} <= kokoro
     assert {f"voices/{v}.bin" for v in sc.KOKORO_VOICES} <= kokoro  # every voice the switch accepts is in the image
 
 
@@ -251,3 +348,49 @@ def test_speech_is_on_by_default_until_the_student_turns_it_off(client, monkeypa
     with db.cursor() as cur:
         cur.execute("UPDATE p1_instructions SET speech_chosen=false WHERE student_id=%s", (other,))
     assert client.get(f"/api/students/{other}/speech").json()["speech_on"] is False
+
+
+def test_parakeet_is_credited_with_its_cc_by_attribution(env):
+    env(SPEECH_STT="parakeet")
+    credit = sc.payload()["credit"]
+    assert "Parakeet TDT 0.6B v2 (NVIDIA), CC-BY-4.0" in credit and "parakeet.js" in credit
+
+
+def test_parakeet_and_full_kokoro_fit_the_speech_budget_on_any_cpu(env):
+    env(SPEECH_STT="parakeet", SPEECH_TTS="kokoro", SPEECH_KOKORO_DTYPE="fp32")
+    p = sc.payload()
+    assert p["stt"]["device"] == "wasm" and "fallback" not in p["stt"]  # one model on every device, judges included
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1500  # the 1.5 GB the human set for speech on 2 Dec
+
+
+def test_supertonic_is_a_browser_voice_with_its_own_voice_and_steps(env):
+    env(SPEECH_TTS="supertonic", SPEECH_SUPERTONIC_VOICE="m1", SPEECH_SUPERTONIC_STEPS="40")
+    p = sc.payload()
+    assert (p["tts"]["voice"], p["tts"]["steps"]) == ("M1", 10)  # case-insensitive voice; steps capped at 10
+    assert p["credit"].startswith("Supertonic 3 by Supertone, OpenRAIL-M")
+    env(SPEECH_STT="parakeet")
+    p = sc.payload()
+    assert p["stt"]["download_mb"] + p["tts"]["download_mb"] <= 1500  # Parakeet + Supertonic, per device
+
+
+@pytest.mark.xfail(strict=True, reason="T176: professor._instr adds ROMAN_ONLY only for kokoro; Supertonic (the default "
+                   "voice) speaks English only too. One line in professor.py, the tech lead's path: `in BROWSER_TTS`")
+def test_listening_replies_are_roman_under_supertonic_too(env):
+    from types import SimpleNamespace
+
+    from prototype.api import professor
+
+    env(SPEECH_TTS="supertonic")
+    assert professor._instr(SimpleNamespace(modality="speech"), "B").endswith(professor.ROMAN_ONLY)
+
+
+def test_the_browser_voice_runs_on_webgpu_by_default_and_q8_on_the_cpu(env):
+    env(SPEECH_TTS="kokoro", SPEECH_KOKORO_DTYPE="fp32")
+    assert sc.payload()["tts"]["device"] == "webgpu"
+    env(SPEECH_KOKORO_DTYPE="q8")
+    assert sc.payload()["tts"]["device"] == "wasm"  # q8 has no WebGPU build
+    env(SPEECH_KOKORO_DTYPE="fp32", SPEECH_TTS_DEVICE="wasm")
+    assert sc.payload()["tts"]["device"] == "wasm"
+    env(SPEECH_TTS="supertonic", SPEECH_TTS_DEVICE=None)
+    assert sc.payload()["tts"]["device"] == "webgpu"
+    assert sc.payload()["stt"]["device"] == "wasm"  # speech in stays on the CPU (Parakeet and the Whispers but turbo)

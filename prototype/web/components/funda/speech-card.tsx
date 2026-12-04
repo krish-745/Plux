@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { COPY } from "@/lib/copy"
-import { downloadMb } from "@/lib/speech/client"
+import { browserVoice, downloadMb } from "@/lib/speech/client"
 import { useSpeech } from "@/lib/speech/use-speech"
 
 const C = COPY.speech
@@ -80,7 +80,7 @@ export function SpeechCard({ sid }: { sid: string }) {
             {s.echo === false && <p className="text-xs text-muted-foreground">{C.handsFreeUnavailable}</p>}
             {!s.voiceUp && (
               <p className="text-xs text-muted-foreground">
-                {s.cfg?.tts.engine === "kokoro" ? C.noVoiceDevice : C.noVoice}
+                {browserVoice(s.cfg?.tts) ? C.noVoiceDevice : C.noVoice}
               </p>
             )}
             <Button size="sm" variant="ghost" className="self-start" onClick={() => void s.savePrefs({ speech_on: false })}>
