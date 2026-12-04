@@ -97,7 +97,11 @@ def turn(w, sid: str, text: str, chat_id: str | None = None) -> dict:
             with call_meta(off_record=True):
                 res, _ = llm.messages("turn", msgs)
                 if res.ok:
-                    keep = [s for s in professor.stream.split_all(res.text or "") if not professor._bad(s, card, None)]
+                    from support_data.safety import model_phone
+
+                    raw = res.text or ""
+                    keep = [] if model_phone(raw) else [s for s in professor.stream.split_all(raw)
+                                                       if not professor._bad(s, card, None)]
                     txt = " ".join(keep).strip()
                 if not txt:  # T156: the call failed, or every sentence failed the check: the fixed line, counted
                     llm.note_fallback("turn", ("rejected" if res.ok else (res.error_kind or "error")) + ":off_record")

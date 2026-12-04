@@ -147,6 +147,8 @@ app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
 app.include_router(engine2_router)  # T052: read-only shadow routes
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
+from prototype.api.support import router as support_router
+app.include_router(support_router)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -815,10 +817,24 @@ def _flag_course_change(reply: dict, w) -> dict:
     return reply
 
 
+def _distress_reply(body: TurnReq) -> dict | None:
+    """Use the same no-write safety response on every Professor entry path."""
+    from prototype.api.plux import guard as plux_guard
+
+    hit = plux_guard.check(body.text)
+    if not hit or hit[0] not in ("distress", "support_contacts"):
+        return None
+    return {"kind": "words", "text": hit[1], "intent": hit[0], "source": "rules",
+            "actions": [], "cites": [], "sources": [], "detail": None, "done": True,
+            "turn_id": None, "thread_id": None, "off_record_id": body.off_record_id}
+
+
 @app.post("/api/professor/turn")
 def professor_turn(body: TurnReq) -> dict:
     w = world()
     sid = _sid(body.student_id)
+    if (response := _distress_reply(body)) is not None:
+        return response
     if body.off_record:
         from prototype.api import offrecord
 
@@ -845,6 +861,14 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
 
     w = world()
     sid = _sid(body.student_id)
+    if (response := _distress_reply(body)) is not None:
+        def distress_events():
+            yield stream.sse("ack", {"turn_id": None, "thread_id": None, "kind": "words", "intent": response["intent"]}, 1)
+            yield stream.sse("sentence", {"n": 2, "text": response["text"]}, 2)
+            yield stream.sse("final", response, 3)
+
+        return StreamingResponse(distress_events(), media_type="text/event-stream",
+                                 headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
     if body.off_record:  # T154: one reply, sent as the same events a streamed turn sends; nothing is stored
         from prototype.api import offrecord
 

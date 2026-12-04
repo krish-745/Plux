@@ -1,0 +1,13 @@
+[
+  {
+    "category": "counselling",
+    "office": "Your campus counselling office",
+    "phone": null,
+    "email": "counselling@example.invalid",
+    "hours": null,
+    "scope": "campus",
+    "source": "[Add an official source URL after checking it]",
+    "verified_on": null,
+    "verified_by": null
+  }
+]

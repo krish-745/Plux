@@ -32,6 +32,8 @@ COPY bank/out/priority_software.jsonl bank/out/priority_ai.jsonl bank/out/priori
 COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
+COPY support_data ./support_data
+COPY persona ./persona
 # the real-code -> graph-alias map the seed students need (built by experiments.prototype_1_3.course_alias from git
 # history, so a clean clone can't rebuild it inside the image): shipped as a plain seed file
 COPY prototype/api/seed/course_alias.json ./experiments/prototype_1_3/data/real/course_alias.json

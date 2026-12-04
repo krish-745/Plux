@@ -1,0 +1,11 @@
+# Optional local deployment only. FUNDA_CAMPUS_FILE is an absolute path on the host.
+# Never include the actual file in the build context or submission.
+services:
+  api:
+    environment:
+      FUNDA_CAMPUS_CONTACTS: /run/funda/campus.json
+    volumes:
+      - type: bind
+        source: ${FUNDA_CAMPUS_FILE:?Set FUNDA_CAMPUS_FILE to the private local campus JSON file}
+        target: /run/funda/campus.json
+        read_only: true

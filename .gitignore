@@ -5,6 +5,7 @@
 .DS_Store
 # local Entire state is ignored by .entire/.gitignore
 .anonymity-local
+.t209-local/
 .bias-local
 .coach-local.yaml
 
