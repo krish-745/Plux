@@ -12,26 +12,26 @@ integration_base: origin/wbs/6.4-unified-backend
 
 Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)): `bash scripts/branch-map.sh` prints each branch's date, ahead/behind main and the base, and the frozen-base flag. Update the tables by hand from its output.
 
-## Live branches by stream (4 Dec, base tip `9e518116`)
+## Live branches by stream (5 Dec, base tip `7622ecb5`)
 
-**Refreshed 4 Dec 2026** (base `9e518116`) from `scripts/branch-map.sh --since 2026-11-25` after `git fetch --prune` (tech-pm, [T181](tasks/T181-nobody-works-blind.md)). Next refresh after the 17:00 IST window, only if the base SHA moved. Counts are commits not on 6.4, by ancestry; the last section lists every remote branch.
+**Refreshed 5 Dec 2026** (base `7622ecb5`; tips of single-branch rows re-read, "Fold into" calls and the counts in State are from 4 Dec; branches new since 4 Dec not yet listed) from `scripts/branch-map.sh --since 2026-11-25` after `git fetch --prune` (tech-pm, [T181](tasks/T181-nobody-works-blind.md)). Next refresh after the 17:00 IST window, only if the base SHA moved. Counts are commits not on 6.4, by ancestry; the last section lists every remote branch.
 
 "Fold into" is where the work lands. Nothing merges whole when the table says "port by path".
 
 | Stream | Branch | Tip | State | Fold into, by ticket |
 | --- | --- | --- | --- | --- |
-| 6 tech-lead | `wbs/6.4-unified-backend` | `9e518116` | The base. Merge-1 took `codex/prd-v2-eval-stack` (merge `4acbef08`); the merge gate is open (B-1.6 to B-1.9) | Close the gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
+| 6 tech-lead | `wbs/6.4-unified-backend` | `07968aa5` | The base. Merge-1 took `codex/prd-v2-eval-stack` (merge `4acbef08`); the merge gate is open (B-1.6 to B-1.9) | Close the gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
 | 6 tech-lead | `wbs/6.4-merge-codex` | `a25d2c3f` | Same commit as 6.4 | Retire the alias ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
 | 6 tech-lead | `wbs/6.6-backend-base` | `a084a0de` | 454 commits behind 6.4; its tip is an ancestor of 6.4 | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
 | 6 tech-lead | `wbs/6.5-course-change-pipeline` | `9ca0000c` | Three commits on 6.4 (`41af2eca`, `e30f9fc4`, `6959c0a9`); two commits are still not on 6.4, even as patches (`git cherry`: `a88d6f56`, `9ca0000c`); the tech lead decides what to do with them | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
 | 6 tech-lead | `wbs/6.3-prd-v2-agent-memory` | `67c563f0` | 04i decisions; on 6.4 via B-0.3 | Main, with the PRD catch-up ([T182](tasks/T182-prd-v2-catches-up-with-the-tech-leads-register.md)) |
-| 2 tech-pm | `wbs/2.5-prototype-1-1` | `38d630cd` | Frozen; in 6.4 since Merge-1 | Retire after the merge gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
+| 2 tech-pm | `wbs/2.5-prototype-1-1` | `57087021` | Frozen; in 6.4 since Merge-1 | Retire after the merge gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
 | 2 tech-pm | `wbs/2.7-t089-agent-suite`, `wbs/2.7-t089-try-skeleton` | `1edb26c1`, `0cfcb06e` | Prototype 1.1 base (allowlisted); 21 commits not on 6.4 | Port the suite by path ([T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md)) |
 | 2 tech-pm | `wbs/2.8-t090-judge-compare` | `9754747e` | Prototype 1.1 base (allowlisted); 28 commits not on 6.4 | Port judge and shrinker by path ([T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md)) |
 | 3 tech-3 | `wbs/6.4-plux-agent` | `236bb452` | Plux skeleton on the old line (209 conflicts) | Port by path onto 6.4 ([T108](tasks/T108-port-the-plux-skeleton-onto-the-base.md)) |
-| 3 tech-3 | `wbs/3.5-plux-evals` | `6d03528b` | Merges clean; seed path broken | [T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md) |
+| 3 tech-3 | `wbs/3.5-plux-evals` | `76e07bef` | Merges clean; seed path broken | [T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md) |
 | 3 tech-3 | `wbs/3.1-kb-ingest` (contains `3.1-engine-t2`, which contains `3.1-llm-v2-b`) | `57623385` | Old line, 763 behind 6.4. On 2 Dec: an STT harness and the reflex lane (voice, E14 defers it), and a tool set of 14 typed tools against 04h's 12 | Compare, then pick paths with the tech lead ([T108](tasks/T108-port-the-plux-skeleton-onto-the-base.md)); speech waits for E14 ([T176](tasks/T176-phase-l-voice.md)); the tool change goes to T149 A3 |
-| 3 tech-3 | `wbs/3.6-rules-tables` | `a32f8bdf` | Rule and minor tables, T033 steps 1–4 and 6 | Onto 6.4 for the Adobe cases ([T033](tasks/T033-minors-rules-online-credit.md), [T121](tasks/T121-data-behind-the-adobe-cases.md)) |
+| 3 tech-3 | `wbs/3.6-rules-tables` | `9290e5c1` | Rule and minor tables, T033 steps 1–4 and 6 | Onto 6.4 for the Adobe cases ([T033](tasks/T033-minors-rules-online-credit.md), [T121](tasks/T121-data-behind-the-adobe-cases.md)) |
 | 3 tech-3 | `wbs/3.4-t041-deep-goal-collect`, `wbs/3.3-source-registry`, `wbs/3.2-site-scraper` | `2fdcbc43`, `661e3ea0`, `cee91fb6` | Specs and tooling | [T124](tasks/T124-one-source-path-with-rights-checked.md) |
 | 3 tech-3 | `wbs/3.4-t041-corpus` | `d7f472e0` | Quarantined: sources in Git, rights open | Never merge; [T124](tasks/T124-one-source-path-with-rights-checked.md) |
 | 4 tech-1 | `wbs/4.1-knowledge-graphs` | `c5c0ca1a` | Stream 4 trunk (v34 graphs, newest families); 20 commits not on 6.4 (checked 3 Dec). 6.4 now carries Codex's v35 to v37, a separate lineage | One stream 4 release onto 6.4 ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
@@ -78,17 +78,17 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 
 | Last commit | Branch | Tip | Not on base | Merged |
 | --- | --- | --- | --- | --- |
-| 2026-12-04 | `wbs/3.6-rules-on-base` | `02b9c72e` | 4 | no |
+| 2026-12-04 | `wbs/3.6-rules-on-base` | `7a32516d` | 4 | no |
 | 2026-12-04 | `main` | `ac7c55ea` | 104 | no |
-| 2026-12-04 | `wbs/3.6-rules-tables` | `a32f8bdf` | 12 | no |
-| 2026-12-04 | `wbs/2.30-label-review` | `7bc80611` | 27 | no |
+| 2026-12-04 | `wbs/3.6-rules-tables` | `9290e5c1` | 12 | no |
+| 2026-12-04 | `wbs/2.30-label-review` | `06f9a796` | 27 | no |
 | 2026-12-04 | `wbs/6.29-habit-rollup` | `d82fbc8e` | 1 | no |
-| 2026-12-04 | `wbs/6.4-unified-backend` | `9e518116` | 0 | yes |
-| 2026-12-03 | `wbs/5.1-research` | `9027b28a` | 7 | no |
+| 2026-12-04 | `wbs/6.4-unified-backend` | `07968aa5` | 0 | yes |
+| 2026-12-03 | `wbs/5.1-research` | `3767d182` | 7 | no |
 | 2026-12-03 | `wbs/4.1-course-map-on-base` | `bb065b13` | 15 | no |
-| 2026-12-03 | `wbs/4.4-graphs-all-goals` | `ab5bac04` | 32 | no |
+| 2026-12-03 | `wbs/4.4-graphs-all-goals` | `c94c46db` | 32 | no |
 | 2026-12-03 | `wbs/2.31-figure-review` | `67349ea2` | 99 | no |
-| 2026-12-03 | `wbs/5.48-t205-transcript-upload` | `9035afc6` | 15 | no |
+| 2026-12-03 | `wbs/5.48-t205-transcript-upload` | `75399adc` | 15 | no |
 | 2026-12-03 | `wbs/6.17-source-todos-and-tools` | `3b3dcb18` | 559 | no |
 | 2026-12-03 | `wbs/5.36-quant-formats` | `cdacc43a` | 562 | no |
 | 2026-12-03 | `wbs/2.32-external-coverage-gate` | `7505c228` | 557 | no |
@@ -119,8 +119,8 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-03 | `wbs/3.9-voice` | `f59ddc63` | 1 | no |
 | 2026-12-03 | `wbs/6.16-t149-architecture` | `ce0aae71` | 1 | no |
 | 2026-12-03 | `wbs/4.3-ground-on-base` | `dae99867` | 3 | no |
-| 2026-12-03 | `wbs/6.24-base-test-fixes` | `efb2f428` | 0 | yes |
-| 2026-12-03 | `wbs/3.6-plux-on-base` | `8e12dba2` | 12 | no |
+| 2026-12-03 | `wbs/6.24-base-test-fixes` | `08c5076f` | 0 | yes |
+| 2026-12-03 | `wbs/3.6-plux-on-base` | `cbfd215e` | 12 | no |
 | 2026-12-03 | `wbs/4.5-bank-v55` | `ad0d660a` | 324 | no |
 | 2026-12-03 | `wbs/5.47-canvas-range-grading` | `4110b45b` | 322 | no |
 | 2026-12-03 | `wbs/6.17-codex-test-triage` | `b44f1236` | 0 | yes |
@@ -138,7 +138,7 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-03 | `wbs/1.21-design-ranges` | `8a80513f` | 17 | no |
 | 2026-12-03 | `wbs/1.23-first-version` | `e1162427` | 17 | no |
 | 2026-12-03 | `wbs/6.10b-fallback-test-tag` | `3a280fc3` | 0 | yes |
-| 2026-12-03 | `wbs/2.18-ps-bundle` | `3ced0dd2` | 14 | no |
+| 2026-12-03 | `wbs/2.18-ps-bundle` | `67f03571` | 14 | no |
 | 2026-12-03 | `wbs/4.5-bank-v53` | `4b83a663` | 274 | no |
 | 2026-12-03 | `wbs/5.45-t144-adaptation` | `8faf9411` | 231 | no |
 | 2026-12-03 | `shared/t201-t172-unblock` | `386475ae` | 31 | no |
@@ -152,7 +152,7 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-03 | `wbs/1.20-deep-goal-packs` | `c0ef8e2d` | 271 | no |
 | 2026-12-03 | `wbs/6.16-tune-plan` | `1d7ace10` | 0 | yes |
 | 2026-12-03 | `wbs/2.16-no-creep-forget` | `4e6b4862` | 11 | no |
-| 2026-12-03 | `wbs/2.17-contract-feed` | `705eabd6` | 7 | no |
+| 2026-12-03 | `wbs/2.17-contract-feed` | `21c53bc8` | 7 | no |
 | 2026-12-03 | `wbs/5.38-t175-note-uploads` | `8bf9b1a9` | 6 | no |
 | 2026-12-03 | `wbs/5.34-proof3-eligible-evidence` | `ad8b5f4a` | 9 | no |
 | 2026-12-03 | `wbs/5.40-t184-release-check` | `4a7c1e7c` | 1 | no |
@@ -169,7 +169,7 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-03 | `wbs/2.30-todo-eval` | `1b229ea0` | 1 | no |
 | 2026-12-03 | `wbs/2.23-proof-climb` | `323cee7f` | 7 | no |
 | 2026-12-03 | `wbs/4.8-adobe-case-data` | `e96e25a6` | 7 | no |
-| 2026-12-03 | `wbs/4.5-bank-v51` | `ed284d0d` | 247 | no |
+| 2026-12-03 | `wbs/4.5-bank-v51` | `b12345de` | 247 | no |
 | 2026-12-03 | `wbs/5.31-t167-keep-notebook` | `002b29f9` | 4 | no |
 | 2026-12-03 | `wbs/5.17-t198-academic-record` | `b534f114` | 7 | no |
 | 2026-12-03 | `wbs/5.11-t131-blocked-shape` | `596cc880` | 4 | no |
@@ -218,8 +218,8 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-03 | `wbs/2.11-data-quality-apply` | `39270baa` | 61 | no |
 | 2026-12-03 | `wbs/2.19-egress-ui` | `32b49be2` | 8 | no |
 | 2026-12-03 | `wbs/2.15-eval-registry` | `34637cd3` | 8 | no |
-| 2026-12-03 | `wbs/2.14-adobe8` | `11aa37e4` | 3 | no |
-| 2026-12-03 | `wbs/2.13-green-line` | `6aba1691` | 4 | no |
+| 2026-12-03 | `wbs/2.14-adobe8` | `e41e9601` | 3 | no |
+| 2026-12-03 | `wbs/2.13-green-line` | `ae8c44fd` | 4 | no |
 | 2026-12-03 | `wbs/2.12-harden-image` | `d86f1753` | 8 | no |
 | 2026-12-03 | `wbs/2.10-evals-on-base` | `354061ef` | 6 | no |
 | 2026-12-03 | `wbs/2.9-pin-base` | `e21e7a15` | 4 | no |
@@ -232,7 +232,7 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-03 | `ops/tech-2-l3-question-coverage` | `f634239b` | 14 | no |
 | 2026-12-03 | `wbs/4.2-bank-v38-release` | `f38d564b` | 16 | no |
 | 2026-12-03 | `wbs/2.20-label-packs` | `059f6811` | 1 | no |
-| 2026-12-03 | `wbs/6.4-merge-codex-rest` | `e8765b9a` | 0 | yes |
+| 2026-12-03 | `wbs/6.4-merge-codex-rest` | `903d4263` | 0 | yes |
 | 2026-12-03 | `wbs/5.lab-flexible-proof` | `6dedac67` | 1 | no |
 | 2026-12-03 | `wbs/2.19-plux-eval-sets` | `197c71c6` | 2 | no |
 | 2026-12-02 | `wbs/1.16-orchestrate-skill` | `86a17123` | 7 | no |
@@ -242,7 +242,7 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-02 | `codex/prd-v2-learning-loop` | `1d3e1a6f` | 0 | yes |
 | 2026-12-02 | `wbs/6.6-backend-base` | `a084a0de` | 0 | yes |
 | 2026-12-02 | `wbs/4.1-student-items` | `13435599` | 4 | no |
-| 2026-12-02 | `wbs/3.1-engine-t2` | `b7d2f880` | 43 | no |
+| 2026-12-02 | `wbs/3.1-engine-t2` | `4fb13935` | 43 | no |
 | 2026-12-02 | `wbs/3.1-llm-v2-b` | `b005a296` | 19 | no |
 | 2026-12-02 | `codex/prd-v2-eval-stack` | `5df5de7a` | 0 | yes |
 | 2026-12-02 | `codex/prd-v2-delivery-tracker` | `021837e7` | 0 | yes |
@@ -255,17 +255,17 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-12-01 | `wbs/2.7-t089-agent-suite` | `1edb26c1` | 8 | no |
 | 2026-12-01 | `wbs/2.7-t089-try-skeleton` | `0cfcb06e` | 11 | no |
 | 2026-12-01 | `codex/prd-v2-source-intake` | `7eed9fa8` | 0 | yes |
-| 2026-12-01 | `wbs/1.11-prd-v2-build` | `b07337d0` | 211 | no |
+| 2026-12-01 | `wbs/1.11-prd-v2-build` | `1ea453eb` | 211 | no |
 | 2026-12-01 | `wbs/4.1-base-reconcile` | `e9a6d702` | 0 | yes |
 | 2026-12-01 | `wbs/5.8-engine2-w1` | `03ab78c5` | 0 | yes |
 | 2026-12-01 | `wbs/5.5-t043-grade-rules` | `195714df` | 0 | yes |
-| 2026-12-01 | `wbs/2.5-prototype-1-1` | `38d630cd` | 0 | yes |
+| 2026-12-01 | `wbs/2.5-prototype-1-1` | `57087021` | 0 | yes |
 | 2026-12-01 | `wbs/5.3-t045-level-sweep` | `2ac2dbd3` | 10 | no |
 | 2026-12-01 | `wbs/6.4-plux-agent` | `236bb452` | 1 | no |
 | 2026-12-01 | `wbs/1.13-frontend-all` | `d2d5fe77` | 238 | no |
 | 2026-12-01 | `wbs/5.3-t046-review-timing` | `08c599af` | 7 | no |
 | 2026-11-30 | `wbs/6.5-course-change-pipeline` | `9ca0000c` | 2 | no |
-| 2026-11-30 | `wbs/3.5-plux-evals` | `6d03528b` | 2 | no |
+| 2026-11-30 | `wbs/3.5-plux-evals` | `76e07bef` | 2 | no |
 | 2026-11-30 | `wbs/1.20-local-main-archive` | `8694b383` | 196 | no |
 | 2026-11-30 | `wbs/3.4-t041-deep-goal-collect` | `2fdcbc43` | 0 | yes |
 | 2026-11-30 | `wbs/3.4-t041-corpus` | `d7f472e0` | 1 | no |
