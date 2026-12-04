@@ -1,0 +1,170 @@
+/* Studio: Canvas (Canvas.tsx). A design tool in the room: a window with a file bar, layers, the artboard on a dotted
+ * canvas with rulers, and the inspector. Screen custom properties are prefixed --cv1-. The artboard is a white screen
+ * drawn by our parts; its selection and redlines take a design tool's own blue and red, the room's chrome stays ours. */
+
+.cv1-room { --cv1-sel: #3b82f6; --cv1-red: #f2555a; box-sizing: border-box; height: 100vh; min-height: 680px; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; gap: 20px; padding: 96px 48px 92px; }
+.cv1-room.is-report { height: auto; min-height: 100vh; grid-template-rows: none; align-content: start; padding-top: 112px; }
+/* the room leaves the dock's room itself, so the shell's dock spacer would only add a scroll */
+html:not([data-edition='proto']) body:has(.cv1-room)::after { display: none; }
+
+/* ---------- The window ---------- */
+.cv1-app { display: grid; grid-template-columns: 228px minmax(0, 1fr) 284px; grid-template-rows: 44px minmax(0, 1fr); width: min(1240px, 100%); min-height: 0; overflow: hidden; border-radius: 18px; background: color-mix(in oklab, var(--stock-up, #33302d) 82%, #000); box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px -28px rgb(0 0 0 / 0.7); }
+.cv1-bar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 10px 0 16px; border-bottom: 1px solid var(--line); }
+.cv1-file { display: inline-flex; align-items: center; gap: 8px; color: var(--soft); font: 500 13px/1 var(--ui); }
+.cv1-file i { color: var(--faint); font-style: normal; }
+.cv1-file b { color: var(--text); font-weight: 650; }
+.cv1-tools { display: flex; gap: 2px; }
+.cv1-tool { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 8px 0 10px; border-radius: 9px; color: var(--soft); font: 600 12.5px/1 var(--ui); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.cv1-tool .ui-kbd { scale: 0.9; }
+.cv1-tool.on { background: rgb(var(--paper-rgb) / 0.1); color: var(--text); }
+.cv1-tool:disabled { cursor: default; filter: brightness(0.6); }
+@media (hover: hover) and (pointer: fine) { .cv1-tool:not(:disabled):hover { background: rgb(var(--paper-rgb) / 0.06); color: var(--text); } }
+.cv1-tool:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
+.cv1-zoom { justify-self: end; padding: 0 8px; color: var(--faint); font: 600 12.5px/1 var(--ui); font-variant-numeric: tabular-nums; }
+
+/* ---------- Layers ---------- */
+.cv1-layers { display: flex; flex-direction: column; min-height: 0; padding: 12px 8px; border-right: 1px solid var(--line); }
+.cv1-layers h4, .cv1-sec h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; padding-left: 8px; color: var(--soft); font: 650 12.5px/1 var(--ui); }
+.cv1-sec h4 { padding-left: 0; }
+.cv1-layers h4 span, .cv1-sec h4 span { color: var(--faint); font-weight: 500; }
+.cv1-layers ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.cv1-layer { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 9px; width: 100%; height: 30px; padding-right: 8px; border-radius: 8px; color: var(--soft); font: 500 13px/1 var(--ui); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.cv1-layer.is-hover { background: rgb(var(--paper-rgb) / 0.05); color: var(--text); }
+.cv1-layer.on { background: color-mix(in srgb, var(--cv1-sel) 26%, transparent); color: var(--text); }
+.cv1-layer:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: -2px; }
+.cv1-glyph { display: inline-grid; place-items: center; width: 14px; color: var(--faint); font: 600 12px/1 ui-monospace, 'SF Mono', monospace; }
+.cv1-layer.on .cv1-glyph { color: var(--text); }
+.cv1-layer-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cv1-lint { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 999px; font: 700 10px/1 var(--ui); font-style: normal; background: var(--stock-sunk, #1e1c1b); box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.28); color: var(--soft); transition: background-color 260ms var(--m-out), color 260ms var(--m-out); }
+.cv1-lint[data-state='pass'] { background: var(--paper); box-shadow: none; color: var(--ground); }
+.cv1-lint[data-state='fail'] { background: var(--brand-amber); box-shadow: none; color: #2a1a06; }
+.cv1-plux { display: flex; align-items: flex-start; gap: 10px; margin-top: auto; padding: 12px 8px 4px; border-top: 1px solid var(--line); }
+.cv1-plux .face { flex: none; }
+.cv1-plux p { margin: 2px 0 0; color: var(--soft); font: 500 12.5px/1.4 var(--ui); text-wrap: pretty; }
+
+/* ---------- The canvas ---------- */
+.cv1-stage { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; padding: 20px 0 0 20px; background: var(--stock-sunk, #1e1c1b) radial-gradient(rgb(var(--paper-rgb) / 0.1) 0.8px, transparent 1.2px) 10px 10px / 16px 16px; }
+.cv1-ruler { position: absolute; z-index: 2; background: color-mix(in oklab, var(--stock-up, #33302d) 70%, #000); pointer-events: none; }
+.cv1-ruler.is-x { top: 0; left: 20px; right: 0; height: 20px; border-bottom: 1px solid var(--line); background-image: repeating-linear-gradient(90deg, rgb(var(--paper-rgb) / 0.3) 0 1px, transparent 1px 64px), repeating-linear-gradient(90deg, rgb(var(--paper-rgb) / 0.16) 0 1px, transparent 1px 8px); background-size: 100% 100%, 100% 6px; background-position: 0 0, 0 100%; background-repeat: repeat, repeat-x; } /* slop-lint: ok, a real ruler over the design canvas */
+.cv1-ruler.is-y { top: 0; left: 0; bottom: 0; width: 20px; border-right: 1px solid var(--line); background-image: repeating-linear-gradient(180deg, rgb(var(--paper-rgb) / 0.3) 0 1px, transparent 1px 64px), repeating-linear-gradient(180deg, rgb(var(--paper-rgb) / 0.16) 0 1px, transparent 1px 8px); background-size: 100% 100%, 6px 100%; background-position: 0 0, 100% 0; background-repeat: repeat, repeat-y; } /* slop-lint: ok, a real ruler over the design canvas */
+.cv1-board-wrap { position: relative; padding: 26px 44px 8px; }
+.cv1-measuring { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; margin: 0; color: var(--soft); font: 600 12.5px/1 var(--ui); animation: ak-say-in 220ms var(--m-out) both; }
+
+/* the frame: a white screen drawn by our parts */
+.cv1-frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 344px; padding: 24px; border-radius: 16px; color: #1a1a1a; font-family: var(--ui); text-align: start; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.65); cursor: default; }
+.cv1-frame-name { position: absolute; left: 0; bottom: calc(100% + 7px); color: var(--faint); font: 500 12px/1 var(--ui); white-space: nowrap; }
+.cv1-frame.is-sel .cv1-frame-name { color: var(--cv1-sel); }
+.cv1-l { position: relative; }
+.cv1-title { margin: 0; font: 700 24px/1.2 var(--ui); letter-spacing: -0.015em; color: #1a1a1a; }
+.cv1-body { margin: 0; color: var(--cv1-ink); font: 500 14.5px/1.5 var(--ui); transition: color 260ms var(--m-out); }
+.cv1-field { display: grid; gap: 6px; }
+.cv1-field-k { color: #3a3a3a; font: 600 12.5px/1 var(--ui); }
+.cv1-input { display: flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px #cfcfcf; color: #6b6b6b; font: 500 14px/1 var(--ui); transition: box-shadow 220ms var(--m-out); }
+.cv1-field.is-error .cv1-input { box-shadow: inset 0 0 0 1.5px #c4321c; color: #1a1a1a; }
+.cv1-err { color: #b0281a; font: 600 12.5px/1.35 var(--ui); animation: ak-say-in 220ms var(--m-out) both; }
+.cv1-btn { display: grid; place-items: center; height: var(--cv1-btn-h); border-radius: 8px; background: #2f5fe0; color: #fff; font: 650 14.5px/1 var(--ui); transition: height 260ms var(--m-out); }
+.cv1-link { display: block; padding: 2px 0; color: #2f5fe0; font: 600 14.5px/1.3 var(--ui); text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+
+/* selection and hover, as a design tool draws them */
+.cv1-frame:not(.is-still) .cv1-l { cursor: pointer; }
+.cv1-l.is-hover, .cv1-frame.is-hover { outline: 1px solid var(--cv1-sel); outline-offset: 2px; }
+.cv1-l.is-sel, .cv1-frame.is-sel { outline: 1.5px solid var(--cv1-sel); outline-offset: 2px; }
+.cv1-h { position: absolute; z-index: 3; width: 7px; height: 7px; box-sizing: border-box; border: 1.5px solid var(--cv1-sel); background: #fff; pointer-events: none; }
+.cv1-h.is-tl { left: -6px; top: -6px; } .cv1-h.is-tr { right: -6px; top: -6px; } .cv1-h.is-bl { left: -6px; bottom: -6px; } .cv1-h.is-br { right: -6px; bottom: -6px; }
+
+/* redlines: the space between blocks, and the button's height */
+.cv1-gap { position: relative; display: block; flex: none; transition: height 260ms var(--m-out); }
+.cv1-gap > b { display: none; }
+.cv1-gap.is-on { background: color-mix(in srgb, var(--cv1-red) 16%, transparent); }
+.cv1-gap.is-on::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--cv1-red); }
+.cv1-gap.is-on > b { position: absolute; z-index: 2; left: calc(50% + 6px); top: 50%; translate: 0 -50%; display: grid; place-items: center; height: 16px; padding: 0 5px; border-radius: 4px; background: var(--cv1-red); color: #fff; font: 700 10.5px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.cv1-rl-h { position: absolute; left: -22px; top: 0; bottom: 0; width: 9px; border: 1px solid var(--cv1-red); border-right: 0; pointer-events: none; }
+.cv1-rl-h > b { position: absolute; right: calc(100% + 4px); top: 50%; translate: 0 -50%; display: grid; place-items: center; height: 16px; padding: 0 5px; border-radius: 4px; background: var(--cv1-red); color: #fff; font: 700 10.5px/1 var(--ui); }
+.cv1-grid { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--cv1-red) 10%, transparent) 0 1px, transparent 1px 8px); pointer-events: none; } /* slop-lint: ok, the 8 px layout grid the spacing check measures against */
+
+/* the pins: each check's place on the screen, just outside it on the right */
+.cv1-pin { position: absolute; z-index: 4; right: -36px; top: 50%; margin-top: -11px; animation: cv1-pop 320ms var(--m-out) both; }
+.cv1-pin.is-frame { right: auto; left: -36px; top: 0; margin-top: 0; }
+@keyframes cv1-pop { from { transform: scale(0.4) rotate(-40deg); } }
+
+/* ---------- The inspector ---------- */
+.cv1-inspect { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; scrollbar-width: none; border-left: 1px solid var(--line); }
+.cv1-inspect.is-empty { display: grid; place-items: center; }
+.cv1-inspect.is-empty p { color: var(--faint); font: 500 13px/1 var(--ui); }
+.cv1-ins-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 12px; border-bottom: 1px solid var(--line); }
+.cv1-ins-head > span:last-child { display: grid; gap: 4px; min-width: 0; }
+.cv1-ins-head b { overflow: hidden; color: var(--text); font: 650 14px/1.1 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
+.cv1-ins-head small { color: var(--faint); font: 500 12px/1 var(--ui); }
+.cv1-sec { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.cv1-xywh { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cv1-num { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 7px; background: var(--stock-sunk, #1e1c1b); color: var(--text); font: 600 12.5px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.cv1-num small { color: var(--faint); font-size: 11px; }
+.cv1-inks { display: grid; gap: 3px; }
+.cv1-ink { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; height: 38px; padding: 0 10px 0 4px; border-radius: 9px; color: var(--soft); cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.cv1-ink.on { background: rgb(var(--paper-rgb) / 0.08); color: var(--text); box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.16); }
+@media (hover: hover) and (pointer: fine) { .cv1-ink:not(.on):hover { background: rgb(var(--paper-rgb) / 0.04); } }
+.cv1-ink:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
+.cv1-ink-sw { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #fff; font: 700 13px/1 var(--ui); }
+.cv1-ink code { font: 500 12.5px/1 ui-monospace, 'SF Mono', monospace; }
+.cv1-ink em { color: var(--brand-amber); font: 650 12.5px/1 var(--ui); font-style: normal; font-variant-numeric: tabular-nums; }
+.cv1-ink em[data-pass] { color: var(--good); }
+.cv1-step { display: inline-flex; align-items: center; height: 32px; padding: 0 2px; border-radius: 9px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.cv1-step button { all: unset; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: var(--soft); font: 600 15px/1 var(--ui); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cv1-step button:hover { background: rgb(var(--paper-rgb) / 0.08); color: var(--text); } }
+.cv1-step button:focus-visible { outline: 2px solid var(--brand-amber); }
+.cv1-step input { width: 34px; border: 0; background: none; color: var(--text); font: 650 13.5px/1 var(--ui); text-align: end; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.cv1-step input::-webkit-inner-spin-button, .cv1-step input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.cv1-step input:focus-visible { outline: none; }
+.cv1-step > span { padding: 0 4px 0 3px; color: var(--faint); font: 500 12px/1 var(--ui); }
+.cv1-chips { display: flex; gap: 4px; margin-top: 8px; }
+.cv1-chip { all: unset; display: grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 7px; color: var(--soft); font: 600 12px/1 var(--ui); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.cv1-chip.on { background: rgb(var(--paper-rgb) / 0.12); color: var(--text); box-shadow: none; }
+.cv1-chip:focus-visible { outline: 2px solid var(--brand-amber); }
+.cv1-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; color: var(--soft); font: 500 13px/1 var(--ui); }
+.cv1-ro { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-weight: 600; }
+.cv1-dot { width: 12px; height: 12px; border-radius: 3px; background: #1a1a1a; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.3); }
+.cv1-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: 10px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.cv1-seg button { all: unset; display: grid; place-items: center; height: 30px; border-radius: 8px; color: var(--soft); font: 600 12.5px/1 var(--ui); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.cv1-seg button.on { background: rgb(var(--paper-rgb) / 0.12); color: var(--text); }
+.cv1-seg button:focus-visible { outline: 2px solid var(--brand-amber); }
+.cv1-states { display: grid; gap: 4px; }
+.cv1-state { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 8px; color: var(--soft); font: 500 13px/1 var(--ui); }
+.cv1-state > i { width: 8px; height: 8px; border-radius: 999px; background: rgb(var(--paper-rgb) / 0.3); }
+.cv1-state.is-on { background: rgb(var(--paper-rgb) / 0.06); color: var(--text); }
+.cv1-state.is-on > i { background: #e5533d; }
+.cv1-x { all: unset; display: grid; place-items: center; width: 22px; height: 22px; margin-left: auto; border-radius: 6px; color: var(--faint); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cv1-x:hover { background: rgb(var(--paper-rgb) / 0.08); color: var(--text); } }
+.cv1-add { all: unset; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; color: var(--text); font: 600 13px/1 var(--ui); outline: 1px dashed rgb(var(--paper-rgb) / 0.3); outline-offset: -1px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cv1-add:hover { background: rgb(var(--paper-rgb) / 0.05); } }
+.cv1-add:focus-visible { outline: 2px solid var(--brand-amber); }
+.cv1-said { margin: 10px 0 0; color: var(--soft); font: 500 12.5px/1.4 var(--ui); font-style: italic; }
+.cv1-check { margin-top: auto; border-bottom: 0; border-top: 1px solid var(--line); }
+.cv1-sec.cv1-check { border-top: 0; }
+.cv1-measure { display: flex; align-items: flex-start; gap: 10px; margin: 0; }
+.cv1-measure > span { display: grid; gap: 3px; color: var(--soft); font: 500 13px/1.35 var(--ui); }
+.cv1-measure b { color: var(--brand-amber); font: 650 13px/1.2 var(--ui); }
+.cv1-measure[data-pass] b { color: var(--good); }
+.cv1-measure small { color: var(--faint); font: 500 12px/1.2 var(--ui); }
+.cv1-measure.is-none { color: var(--faint); font: 500 12.5px/1.4 var(--ui); }
+
+/* ---------- The measure pass: the chrome dims, a line runs down the artboard, each pin turns as it's crossed ---------- */
+.cv1-layers, .cv1-inspect, .cv1-bar { transition: filter 360ms var(--m-out); }
+.cv1-room.is-marking :is(.cv1-layers, .cv1-inspect, .cv1-bar) { filter: brightness(0.5) saturate(0.6); }
+.cv1-scan { position: absolute; z-index: 5; left: 8px; right: 8px; top: 0; height: 56px; border-bottom: 2px solid var(--paper); background: linear-gradient(transparent, rgb(var(--paper-rgb) / 0.12)); pointer-events: none; animation: cv1-scan 1700ms cubic-bezier(0.45, 0, 0.3, 1) both; }
+@keyframes cv1-scan { from { top: -56px; } to { top: calc(100% - 50px); } }
+.cv1-room.is-marking .cv1-board-wrap { overflow: hidden; }
+.cv1-frame.is-scan .cv1-pin { animation: cv1-turn 420ms var(--m-out) both; }
+.cv1-frame.is-scan > .cv1-pin { animation-delay: 160ms; }
+.cv1-frame.is-scan [data-layer='body'] > .cv1-pin { animation-delay: 520ms; }
+.cv1-frame.is-scan [data-layer='email'] > .cv1-pin { animation-delay: 880ms; }
+.cv1-frame.is-scan [data-layer='cta'] > .cv1-pin { animation-delay: 1180ms; }
+.cv1-frame.is-scan [data-layer='second'] > .cv1-pin { animation-delay: 1400ms; }
+@keyframes cv1-turn { 0% { transform: perspective(200px) rotateY(180deg) scale(0.7); filter: brightness(0.3); } 50% { filter: brightness(0.3); } 100% { transform: none; filter: none; } }
+
+/* ---------- The report: the screen as handed in, pins and all ---------- */
+.cv1-mini { display: grid; place-items: center; padding: 40px 48px 32px; border-radius: 18px; background: var(--stock-sunk, #1e1c1b) radial-gradient(rgb(var(--paper-rgb) / 0.1) 0.8px, transparent 1.2px) 10px 10px / 16px 16px; box-shadow: var(--sunk); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cv1-pin, .cv1-frame.is-scan .cv1-pin, .cv1-scan, .cv1-err { animation: none; }
+  .cv1-btn, .cv1-gap, .cv1-body { transition: none; }
+}
