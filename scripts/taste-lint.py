@@ -7,6 +7,7 @@ This script only checks the mechanical ones:
   T1  no thick left-border accent stripes (2px or more) on cards, chips or rows
   T2  blur comes from a token, never a raw backdrop-filter blur:
       var(--glass-blur) for glass panes, var(--scrim-blur) for full-screen backdrops
+  T3  no "You're here" chips on a trail or map (src/riffs/): where you are shows by the object itself
 
 Usage:
   scripts/taste-lint.py               lint frontend/ (tracked .css/.tsx/.jsx)
@@ -25,6 +26,8 @@ RULES = [
                 r"|\bborder-l-[2-8]\b")),
     ("T2", "raw glass blur: use var(--glass-blur) (taste.md > Surfaces)",
      re.compile(r"backdrop-?filter\s*:\s*['\"]?blur\(\s*\d", re.I)),
+    ("T3", "you're-here chip: make the object itself the loud one (taste.md > Layout)",
+     re.compile(r">\s*You[’']re here\s*<", re.I)),
 ]
 
 # The tokens' own definitions are allowed, and so is a line marked
@@ -38,6 +41,8 @@ def lint_text(path, text):
         if ALLOW.search(line):
             continue
         for rid, msg, rx in RULES:
+            if rid == "T3" and "src/riffs/" not in path and path != "t":
+                continue
             if rx.search(line):
                 found.append(f"{path}:{n}: {rid} {msg}")
     return found
@@ -56,6 +61,7 @@ def self_test():
         '<div className="border-l-4">': "T1",
         ".b { backdrop-filter: blur(8px); }": "T2",
         "-webkit-backdrop-filter: blur(16px);": "T2",
+        '<span className="pl-here">You’re here</span>': "T3",
     }
     clean = [
         ".a { border-left: 1px solid var(--glass-line); }",
