@@ -595,12 +595,15 @@ function createBoard(mvp = false, showTour = true) {
           for (const k of bt.draw) {
             const p = all.find((x) => x.id === k)
             if (p) S.pencil = anchorOf(p)
+            /* 04b §A.6: with reduced motion the pencil is gone, so the part it would be drawing holds a steady mark. */
+            if (p && stillMotion()) S.sMark = [...(bt.mark ?? []), k]
             await wait(quick ? 90 : 260, id)
             S.drawn = new Set(S.drawn).add(k)
             S.beatFill = ++n / bt.draw.length
             await wait(quick ? 110 : 320, id)
           }
           S.pencil = null
+          S.sMark = bt.mark ?? []
           await talking
         } else {
           /* A line with no tags but a mark still points: at the first marked part, before the first word. */
@@ -2369,6 +2372,9 @@ function SaveScene({ card, title }: { card: string; title: string }) {
     </button>
   )
 }
+
+/** Reduced motion asks for a steady highlight in place of the pencil's travel (04b §A.6). */
+const stillMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** R-223: Intermediate and up (proven, or proven and fading) is where Plux goes quiet. */
 function quietFor(card: string) {

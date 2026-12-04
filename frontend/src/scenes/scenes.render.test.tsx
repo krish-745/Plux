@@ -143,6 +143,37 @@ describe('a lesson runs on the original Board', () => {
   }, 20000)
 })
 
+describe('reduced motion (04b §A.6)', () => {
+  /* Plays the taught part of a lesson and collects every part that was ever marked, with reduced motion on or off. */
+  const markedDuring = async (reduce: boolean) => {
+    const was = globalThis.matchMedia
+    globalThis.matchMedia = ((q: string) => ({ matches: reduce && q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof matchMedia
+    const seen = new Set<string>()
+    try {
+      render(
+        <Mvp.Provider value>
+          <LearnBoard card="bst" />
+        </Mvp.Provider>
+      )
+      await run(30000)
+      await click('Right of 1')
+      for (let t = 0; t < 200; t++) {
+        await run(100)
+        document.querySelectorAll('.mv-scene .sb-part.mark').forEach((el) => seen.add(el.innerHTML))
+      }
+    } finally {
+      cleanup()
+      globalThis.matchMedia = was
+    }
+    return seen.size
+  }
+  it('holds a steady mark on each part being drawn, in place of the pencil travelling', async () => {
+    const moving = await markedDuring(false)
+    const still = await markedDuring(true)
+    expect(still).toBeGreaterThan(moving)
+  }, 60000)
+})
+
 describe('Plux gets quieter, Catch it (R-223, R-224)', () => {
   const open = async (card: string) => {
     render(
