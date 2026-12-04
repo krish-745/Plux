@@ -1,16 +1,15 @@
 /**
  * Stamps and chalk (03d, ECO-02/11/12, R-194, R-196): the week as the unit (weekly by default, never a daily guilt
  * count), the points you can spend apart from the lifetime total that sets your chalk, the marks you've earned (each
- * opens its day in Proof) and the shop: price, its limit, why it can't be bought yet, and where a buy shows.
+ * opens its day in Proof). The shop is its own tab (Shop.tsx).
  */
 import { type CSSProperties, type JSX } from 'react'
-import { toast } from '@/base/glass'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { CHALK, CHALK_NAME, MARKS, SHOP, WEEKS, shortDay, tierOf } from '../data'
-import { blockedReason, buy, record } from '../record'
+import { CHALK, CHALK_NAME, MARKS, WEEKS, shortDay, tierOf } from '../data'
+import { record } from '../record'
 
 /** the weeks kept, as chalk tally marks on the slate: four strokes and a gate, then the rest */
 function Tally({ n, color }: { n: number; color: string }) {
@@ -26,7 +25,7 @@ function Tally({ n, color }: { n: number; color: string }) {
   return <svg className="yr-tally" viewBox={`0 0 ${Math.ceil(n / 5) * 46} 40`} width={Math.ceil(n / 5) * 46} height="40" aria-hidden style={{ '--yr-chalk': color } as CSSProperties}>{marks}</svg>
 }
 
-/** the chalk you've earned: an actual stick on the Board's ledge, and what it takes to reach the next one */
+/** the chalk you've earned: the stick itself, lying tilted on the slate, its name in its own colour, and how far to the next */
 function Chalk() {
   useTrack(record)
   const total = record.points + record.spent
@@ -34,18 +33,13 @@ function Chalk() {
   const from = 100 * t.tier * t.tier
   const toward = t.tier < 10 ? (total - from) / (total - from + t.toNext) : 1
   return (
-    <section className="yr-slate" aria-label="Your chalk" style={{ '--yr-chalk': CHALK[t.tier], '--yr-next': CHALK[Math.min(10, t.tier + 1)] } as CSSProperties}>
-      <div className="yr-ledge" aria-hidden>
-        <span className="yr-stick3d"><i /></span>
-        <span className="yr-dust" />
-      </div>
+    <section className="yr-slate" aria-label={`Your chalk: ${CHALK_NAME[t.tier]}`} data-tip={`${total} points earned in all. Spending never lowers it.`} style={{ '--yr-chalk': CHALK[t.tier], '--yr-next': CHALK[Math.min(10, t.tier + 1)] } as CSSProperties}>
+      <span className="yr-stick3d" aria-hidden><i /></span>
       <div className="yr-slate-t">
-        <span className="yr-h">Your chalk</span>
-        <p className="yr-chalk-name">{CHALK_NAME[t.tier]}</p>
-        <p className="yr-faint num">{total} points earned in all. Your Board writes in it.</p>
+        <p className="yr-chalk-name">{CHALK_NAME[t.tier]} chalk</p>
         {t.tier < 10 && <>
           <span className="yr-next" style={{ '--v': toward } as CSSProperties}><i /></span>
-          <p className="yr-faint num">{t.toNext} more for {CHALK_NAME[t.tier + 1]}. Spending never lowers it.</p>
+          <p className="yr-faint num">{t.toNext} points to {CHALK_NAME[t.tier + 1]}</p>
         </>}
       </div>
     </section>
@@ -66,7 +60,7 @@ function Figures() {
       <div className="yr-figbox">
         <span className="yr-h">Points to spend</span>
         <p className="yr-figrow"><b className="num"><Count value={record.points} /></b></p>
-        <p className="yr-faint">Earned by proof, never by time. Spend them in the shop below.</p>
+        <button type="button" className="yr-link yr-to-shop" onClick={() => (record.jump = 'shop')}>Open the shop<Icon name="chev" size={14} /></button>
       </div>
     </div>
   )
@@ -97,42 +91,12 @@ function Book() {
   )
 }
 
-function Shop() {
-  useTrack(record)
-  return (
-    <div className="yr-shop" role="list" aria-label="Shop">
-      {SHOP.map((it) => {
-        const why = blockedReason(it.id)
-        const got = record.bought.includes(it.id)
-        return (
-          <div key={it.id} role="listitem" className={cx('yr-item', why && 'blocked')}>
-            <b>{it.t}</b>
-            <span className="yr-faint yr-item-limit">{got ? <>Shows on {it.where}: {it.effect.toLowerCase()}</> : it.limit ?? `Shows on ${it.where}`}</span>
-            <button
-              type="button"
-              className="yr-link yr-price"
-              disabled={!!why}
-              data-tip={why ?? undefined}
-              onClick={() => { if (buy(it.id)) toast(`Bought: ${it.t}`, { description: `${it.effect}. On ${it.where}.` }) }}
-            >
-              <span className="num yr-price-t">{it.price}</span> pts
-            </button>
-            <span className="yr-faint yr-item-why">{why ?? ''}</span>
-          </div>
-        )
-      })}
-      <p className="yr-faint yr-shop-note">Hints on cards your goal needs are always free.</p>
-    </div>
-  )
-}
-
 export default function Rewards() {
   return (
     <div className="yr-rewards">
       <Chalk />
       <Figures />
       <section className="yr-sub" aria-labelledby="yr-marks-h"><h3 id="yr-marks-h" className="yr-h">Marks you’ve earned</h3><Book /></section>
-      <section className="yr-sub" aria-labelledby="yr-shop-h"><h3 id="yr-shop-h" className="yr-h">Shop</h3><Shop /></section>
     </div>
   )
 }

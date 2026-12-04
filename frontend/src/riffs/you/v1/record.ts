@@ -10,7 +10,7 @@ import {
   type Effort, type Grade, type ItemId, type Kept, type Lang, type ProofState, type Row, type Sure, type Tone,
 } from './data'
 
-export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'settings'
+export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'shop' | 'settings'
 
 export interface BeliefState {
   state: ProofState
