@@ -446,7 +446,7 @@ EXISTING_CONTENT = {
 }
 
 
-def seed_content_gaps(graph, table, rows, path):
+def seed_content_gaps(graph, table, rows, path, *, removed_resources=(), reference_resources=()):
     """Report missing text and loss of already packaged content by stable ID."""
     id_field, *fields = EXISTING_CONTENT[table]
 
@@ -468,8 +468,32 @@ def seed_content_gaps(graph, table, rows, path):
     for old in _json(path / graph / f"{table}.json"):
         item = row_id(old)
         row = current.get(item, {})
+        if table == "kg_resources" and ((item in removed_resources and item not in current)
+                                        or (item in reference_resources and item in current
+                                            and not any(row.get(k) for k in ("sha256", "solution_sha256", "summary")))):
+            continue
         gaps.update((item, field) for field in fields if populated(old.get(field)) and not populated(row.get(field)))
     return sorted(gaps)
+
+
+def reviewed_resource_exceptions(graph):
+    """Only validated rights decisions may deliberately remove resource content."""
+    root = HERE / graph
+    policy = root / "ext" / "resource_rights.json"
+    from ext import load_resources
+
+    projected = {r["id"]: r for f in load_resources(root).values() for r in f["resources"]}
+    if not policy.exists():
+        return set(), set()
+    rights = _json(policy)
+    removed = {rid for rid in rights if rid not in projected}
+    references = {rid for rid in rights if rid in projected and projected[rid].get("reference_only")}
+    return removed, references
+
+
+def resource_rights_violations(rows, removed, references):
+    return [r["id"] for r in rows if r["id"] in removed or
+            (r["id"] in references and any(r.get(k) for k in ("sha256", "solution_sha256", "summary")))]
 
 
 def export_seed(conn, path=SEED):
@@ -486,7 +510,14 @@ def export_seed(conn, path=SEED):
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
             if table in EXISTING_CONTENT:
-                gaps = seed_content_gaps(g, table, map(json.loads, rws), path)
+                removed, references = reviewed_resource_exceptions(g) if table == "kg_resources" else (set(), set())
+                parsed = [json.loads(row) for row in rws]
+                if table == "kg_resources":
+                    violations = resource_rights_violations(parsed, removed, references)
+                    if violations:
+                        errors.append(f"{g}/{table}: {len(violations)} resources violate reviewed rights")
+                gaps = seed_content_gaps(g, table, parsed, path,
+                                         removed_resources=removed, reference_resources=references)
                 if gaps:
                     examples = ", ".join(f"{item}.{field}" for item, field in gaps[:3])
                     errors.append(f"{g}/{table}: {len(gaps)} missing fields ({examples})")
