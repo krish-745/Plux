@@ -611,7 +611,7 @@ export const GOOEY = {
   /** How heavy the two halves are. Heavier glass is thrown less by a jolt and swings back slower. */
   weight: 6,
   /** The panel opening: speed, and damping (below 1 it overshoots as it lands). */
-  openSpeed: 11,
+  openSpeed: 15,
   openDamping: 1,
   /** Closing replays the opening backwards, at closeSpeed / openSpeed × its pace (equal = the same pace). */
   closeSpeed: 26,
@@ -631,9 +631,9 @@ export const GOOEY = {
   panelJolt: 0,
   triggerSag: 6,
   /** The list: how far open the panel is when the first option appears (0–1), the delay between options and each one's fade (seconds). */
-  itemsAt: 0.85,
-  itemsGap: 0.06,
-  itemsFade: 0.22,
+  itemsAt: 0.55,
+  itemsGap: 0.035,
+  itemsFade: 0.16,
   /**
    * Small controls only: a single icon, or a label of about five letters (up to roughly twice as
    * wide as they are tall). The bridge is as wide as the whole control there, so it gets its own

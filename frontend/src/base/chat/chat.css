@@ -42,8 +42,19 @@
 /* Words: 280ms each out of a 4px blur, 22ms apart, the stagger capped so a long line is in within a second. */
 .cht-said > span[aria-hidden] { display: inline; animation: cht-word 280ms ease-out both; animation-delay: min(calc(var(--w, 0) * 22ms), 800ms); }
 .cht-text { margin: 0; font-size: 15px; line-height: 22px; text-wrap: pretty; }
+/* While a line streams it wraps plainly, so words already shown never jump lines; it settles to pretty once done. */
+.cht-text.live { text-wrap: wrap; }
 
-/* The action bar: quiet until the message is hovered or focused (assistant-ui's autohide), never a slab. */
+/* The action bar. Hover never adds or removes it, so nothing below a message moves: the newest reply keeps it once done;
+   an earlier reply calls it up with a right-click, floating over the gap under the words (ReplyActions); the student's
+   Edit and time sit beside their bubble and only fade. */
+.cht-a { position: relative; }
+.cht-acts-slot { display: contents; }
+.cht-acts-slot.float { display: block; position: absolute; left: -6px; top: calc(100% - 4px); z-index: 2; }
+.cht-acts-slot.float .cht-acts { margin: 0; padding: 3px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); animation: cht-in 160ms var(--cht-ease) both; }
+.cht-u { position: relative; }
+.cht-acts.cht-acts-side { position: absolute; right: calc(100% + 4px); bottom: 0; margin: 0; flex-direction: row-reverse; opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+.cht-u:hover .cht-acts-side, .cht-u:focus-within .cht-acts-side { opacity: 1; pointer-events: auto; }
 .cht-acts { display: flex; align-items: center; gap: 2px; margin-left: -6px; }
 .cht-time { padding: 0 8px; color: var(--faint); font: 500 12px/28px var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cht-u .cht-acts { flex-direction: row; }
@@ -64,6 +75,14 @@
 .cht-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--paper-rgb) / 0.5); animation: cht-dot 1s ease-in-out infinite; }
 .cht-dots i:nth-child(2) { animation-delay: 140ms; }
 .cht-dots i:nth-child(3) { animation-delay: 280ms; }
+/* Past 4 s the dots name the step and the time it has taken (wait.ts). */
+.cht-typing { flex-direction: row; align-items: center; gap: 10px; }
+.cht-waited { color: var(--faint); font: 500 12.5px/1 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; animation: cht-fade 200ms ease-out both; }
+
+/* Jump to latest: a zero-height sticky rail at the log's foot, so it never changes what counts as the bottom. */
+.cht-jump-rail { position: sticky; bottom: 0; flex: none; height: 0; margin-top: -18px; display: flex; justify-content: center; z-index: 2; pointer-events: none; }
+.cht-jump { position: absolute; bottom: 6px; display: inline-flex; align-items: center; gap: 6px; pointer-events: auto; animation: cht-in var(--cht-in) var(--cht-ease) both; }
+.cht-jump-ic { flex: none; rotate: 90deg; }
 
 /* Files */
 .cht-file {
@@ -313,6 +332,14 @@
 .cht-row-mark.dot { border-radius: 50%; }
 .cht-row-mark.box { border-radius: 5px; }
 .cht-row.on .cht-row-mark.dot { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--stock-up, var(--ground)), inset 0 0 0 8px var(--accent); }
+/* a checked answer (Row's mark): the right row in pistachio, a wrong pick on the amber edge; never red */
+.cht-row[data-mark='right'] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-pis) 62%, transparent); }
+.cht-row[data-mark='right'] .cht-row-key { display: grid; place-items: center; background: var(--c-pis); border-color: transparent; color: var(--ink-on-paper); }
+.cht-row[data-mark='wrong'] { box-shadow: inset 0 0 0 1.5px rgb(var(--an-rec-rgb) / 0.55); }
+.cht-row[data-mark='wrong'] .cht-row-key { background: transparent; color: var(--an-rec); border-color: rgb(var(--an-rec-rgb) / 0.5); }
+.cht-row[data-mark]:not(.on) .cht-row-mark { visibility: hidden; }
+.cht-row[data-mark='right'].on .cht-row-mark.dot { border-color: var(--c-pis); box-shadow: inset 0 0 0 3px var(--stock-up, var(--ground)), inset 0 0 0 8px var(--c-pis); }
+.cht-row[data-mark='wrong'].on .cht-row-mark.dot { border-color: var(--an-rec); box-shadow: inset 0 0 0 3px var(--stock-up, var(--ground)), inset 0 0 0 8px var(--an-rec); }
 /* Pick-many rows: the same grid as a radio row, the glass checkbox in the mark's place. */
 .cht-check { grid-template-columns: 20px minmax(0, 1fr) 18px; cursor: pointer; }
 .cht-check-box { display: grid; place-items: center; width: 18px; height: 18px; }

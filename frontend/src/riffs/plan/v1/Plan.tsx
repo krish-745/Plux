@@ -171,7 +171,7 @@ function Page() {
   useEdgeStep({ enabled: !plan.sheet, hasNext: !!next, hasPrev: !!prev, step: (d) => stepTo(body.current, (d === 'next' ? next : prev)!.id, true), key: plan.dist })
 
   return (
-    <main className="pl-page" data-dist={plan.dist}>
+    <main className="pl-page" data-dist={plan.dist} data-peek-hold={[prev && 'start', next && 'end'].filter(Boolean).join(' ') || undefined}>
       <Rail go={go} />
       <div className="pl-stage">
         <div key={plan.dist} ref={body} className={cx('pl-body', plan.came === 'prev' ? 'in-prev' : 'in-next')}>

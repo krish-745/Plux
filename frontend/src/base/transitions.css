@@ -771,3 +771,68 @@ html[data-edition='mvp'] { --digit-dur: var(--m-enter); --digit-ease: var(--m-ou
   html[data-edition='mvp'] .t-digit-group.is-animating .t-digit { animation: lu-fade-in var(--m-enter) linear both !important; }
 }
 @keyframes lu-fade-in { from { opacity: 0; } }
+
+/*
+ * ---------- Changing place (/mvp and its riffs; placeNav.ts) ----------
+ * The old frame is held until the next place has drawn, then: the sky, the bar, the dock and the agent sidebar stay
+ * put; the lit square slides to the new tile; Plux glides on its own 560 ms settle, as it does between /mvp's screens;
+ * the page leaves in --m-exit and the next one comes in from the side its place sits on in the nav, out of the same
+ * 2 px blur, in --m-enter. From the keyboard (1–6) it cuts. Names are set only while a change of place runs.
+ */
+html[data-place-nav] { --place-dir: 1; --place-shift: 12px; --place-blur: var(--m-blur); }
+html[data-place-nav='l'] { --place-dir: -1; }
+/* Back to a place already seen since the page loaded: it is just there, a plain crossfade (placeNav.ts settles its entrances). */
+html[data-place-nav='plain'] { --place-shift: 0px; --place-blur: 0px; }
+html[data-place-nav] .app-stage { view-transition-name: place-sky; }
+html[data-place-nav] header.top { view-transition-name: place-top; }
+html[data-place-nav] .mv-tn-on { view-transition-name: place-on; }
+html[data-place-nav] .mascot { view-transition-name: place-plux; }
+html[data-place-nav] .navp { view-transition-name: place-dock; }
+html[data-place-nav] .ag-side { view-transition-name: place-agent; }
+/* The page: .ag-scroll has no box of its own while the sidebar is shut (display: contents), so its one child is named,
+   or on /mvp the screen inside the page Transition's display: contents wrapper. */
+/* The leaving page and the coming one take different names (placeNav.ts marks the swap with data-place-phase), so
+   each keeps its own size and place instead of one being stretched to the other. */
+html[data-place-nav]:not([data-place-phase]) :is(.ag-scroll > :first-child:not(.pk-host, [style*='contents']), .ag-scroll > [style*='contents'] > :first-child:not(.pk-host)) { view-transition-name: place-page-old; }
+html[data-place-nav][data-place-phase] :is(.ag-scroll > :first-child:not(.pk-host, [style*='contents']), .ag-scroll > [style*='contents'] > :first-child:not(.pk-host)) { view-transition-name: place-page-new; }
+/* /mvp's own page change would play inside the held frame: the view transition does the moving instead. */
+html[data-place-nav] :is(.page-enter-active, .page-enter-active > *, .page-leave-active) { transition: none; }
+html[data-place-nav]::view-transition-group(*) { animation-duration: var(--m-enter); animation-timing-function: var(--m-out); }
+/* The square passes under the bar's icons, not over them. */
+html[data-place-nav]::view-transition-group(place-top),
+html[data-place-nav]::view-transition-group(place-plux),
+html[data-place-nav]::view-transition-group(place-dock),
+html[data-place-nav]::view-transition-group(place-agent) { z-index: 1; }
+html[data-place-nav]::view-transition-group(place-plux) { animation-duration: 560ms; animation-timing-function: var(--ease-settle); }
+html[data-place-nav]::view-transition-old(place-page-old) { animation: place-out var(--m-exit) var(--m-out) both; }
+html[data-place-nav]::view-transition-new(place-page-new) { animation: place-in var(--m-enter) var(--m-out) both; }
+@keyframes place-out { to { opacity: 0; translate: calc(var(--place-dir) * var(--place-shift) * -0.5) 0; } }
+@keyframes place-in { from { opacity: 0; translate: calc(var(--place-dir) * var(--place-shift)) 0; filter: blur(var(--place-blur)); } }
+html[data-place-nav='cut']::view-transition-group(*),
+html[data-place-nav='cut']::view-transition-old(*),
+html[data-place-nav='cut']::view-transition-new(*) { animation: none !important; }
+/* The end-of-page pull: its card already covers the screen and stays as a curtain (peek/curtain.ts) while the place
+   changes under it, so nothing under it animates. It sits over the page and under the bar; the lit square still slides
+   to the new tile (over the curtain, under the icons), and the curtain lifts by itself once the place has drawn. */
+html[data-place-nav='peek'] { --place-shift: 0px; --place-blur: 0px; }
+html[data-place-nav='peek']::view-transition-old(place-page-old),
+html[data-place-nav='peek']::view-transition-new(place-page-new),
+html[data-place-nav='peek']::view-transition-old(root),
+html[data-place-nav='peek']::view-transition-new(root),
+html[data-place-nav='peek']::view-transition-new(place-curtain) { animation: none; }
+html[data-place-nav='peek']::view-transition-old(place-page-old),
+html[data-place-nav='peek']::view-transition-old(root),
+html[data-place-nav='peek']::view-transition-old(place-curtain) { opacity: 0; animation: none; }
+html[data-place-nav='peek']::view-transition-group(place-curtain) { z-index: 1; animation: none; }
+html[data-place-nav='peek']::view-transition-group(place-on) { z-index: 2; }
+/* the curtain waits for this to end before it lifts (placeNav.ts), so it is kept short: the square and Plux in 360 ms */
+html[data-place-nav='peek']::view-transition-group(*),
+html[data-place-nav='peek']::view-transition-group(place-plux) { animation-duration: 360ms; }
+html[data-place-nav='peek']::view-transition-group(place-top),
+html[data-place-nav='peek']::view-transition-group(place-plux),
+html[data-place-nav='peek']::view-transition-group(place-dock),
+html[data-place-nav='peek']::view-transition-group(place-agent) { z-index: 3; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-place-nav] { --place-shift: 0px; --place-blur: 0px; }
+  html[data-place-nav]::view-transition-group(*) { animation-duration: 0s; }
+}

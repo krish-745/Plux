@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SECTIONS, backFacts } from '.'
 import { BELIEFS } from '../data'
 import { blockedReason, buy, cgpa, changed, dispute, finishCheck, forget, pick, nextQ, record, reset, setGrade, startCheck, undoGrade } from '../record'
+import { agent } from '@/agent/agent'
 
 afterEach(cleanup)
 beforeEach(() => reset())
@@ -14,8 +15,8 @@ vi.spyOn(console, 'warn').mockImplementation(() => {})
 vi.spyOn(console, 'error').mockImplementation(() => {})
 
 describe('the sections', () => {
-  it('lists six, each with a title and a body', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['beliefs', 'proof', 'keeps', 'record', 'rewards', 'settings'])
+  it('lists seven, each with a title and a body', () => {
+    expect(SECTIONS.map((s) => s.id)).toEqual(['proof', 'beliefs', 'keeps', 'record', 'rewards', 'shop', 'settings'])
     for (const s of SECTIONS) expect(s.title.length).toBeGreaterThan(0)
   })
   for (const s of SECTIONS) {
@@ -47,10 +48,18 @@ describe('beliefs', () => {
     finishCheck()
     expect(record.beliefs.graphs!.disputed).toBeNull()
   })
-  it('opens a belief and offers That’s wrong', () => {
-    const B = SECTIONS[0]!.Body; render(<B />)
+  it('asks Plux why in the sidebar, and offers That’s wrong on the row', () => {
+    const B = SECTIONS.find((s) => s.id === 'beliefs')!.Body; render(<B />)
+    fireEvent.click(screen.getByText('Recursion'))
+    expect(agent.open).toBe(true)
+    expect(agent.turns.at(-1)?.q).toBe('Why do you think that about Recursion?')
     fireEvent.click(screen.getByText('That’s wrong'))
     expect(screen.getByText('Mark disputed for now')).toBeTruthy()
+  })
+  it('opens a shop item with its price on Buy', () => {
+    const S = SECTIONS.find((s) => s.id === 'shop')!.Body; render(<S />)
+    fireEvent.click(screen.getByText('An extra bronze pack'))
+    expect(screen.getByText('Buy for 150 points')).toBeTruthy()
   })
 })
 

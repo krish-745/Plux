@@ -10,7 +10,7 @@
  *   </ChatProvider>
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { ActionBarPrimitive, AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, QueueItemPrimitive, SuggestionPrimitive, ThreadPrimitive, useAuiState } from '@assistant-ui/react'
+import { ActionBarPrimitive, AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, QueueItemPrimitive, SuggestionPrimitive, ThreadPrimitive, useAuiState, useThreadViewport, useThreadViewportStore } from '@assistant-ui/react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { GlassSwap } from '@/base/glass/glass-layer'
@@ -24,6 +24,7 @@ import type { Source } from './parts/types'
 import { ToolCall, ToolGroup } from './tools'
 import { STREAM_MS, STREAM_WORDS, useChat, useChatMaybe } from './runtime'
 import type { AskSpec } from './types'
+import { arrivedWords, elapsedWords, keyGesture, shouldReattach, waitStage, type Gesture, type Seen } from './wait'
 import './chat.css'
 
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -32,35 +33,145 @@ const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(pr
 export const MORPH_MS = 380
 export const OUT_MS = 140
 
-export function ChatThread({ placeholder = 'Reply to Plux', empty, className }: { placeholder?: string; empty?: ReactNode; className?: string }) {
+/** `files={false}` drops the add-a-file key and its note, for a room where the student only talks or types (an interview). */
+export function ChatThread({ placeholder = 'Reply to Plux', empty, className, files = true }: { placeholder?: string; empty?: ReactNode; className?: string; files?: boolean }) {
   return (
     <ThreadPrimitive.Root className={cx('cht', className)}>
       <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
         <ThreadPrimitive.Empty>{empty && <p className="cht-empty">{empty}</p>}</ThreadPrimitive.Empty>
         <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage, UserEditComposer: EditComposer }} />
         <Typing />
+        <LineBand />
+        <JumpToLatest />
       </ThreadPrimitive.Viewport>
       <div className="cht-foot-area">
         <Suggestions />
-        <Dock placeholder={placeholder} />
+        <Dock placeholder={placeholder} files={files} />
       </div>
     </ThreadPrimitive.Root>
   )
 }
 
 /**
- * Plux's dots, while it is about to say something. No face: Plux's replies are its words alone (the mascot lives in
- * the screen's header, never beside each message). Named for assistive tech.
+ * The reader's own gestures decide when they have left the end (assistant-ui stops following on any upward scroll).
+ * Coming back is by position: a reader scrolling down who comes within one line of the end is followed again
+ * (wait.ts). A `scroll` event only measures; it never says who moved the page.
  */
-export function TypingDots({ show = true }: { show?: boolean }) {
-  if (!show) return null
+export function LineBand() {
+  const el = useThreadViewport((s) => s.element.viewport)
+  const store = useThreadViewportStore()
+  useEffect(() => {
+    if (!el) return
+    let gesture: Gesture = null
+    let lastY: number | null = null
+    let lastTop = el.scrollTop
+    let dragging = false
+    const wheel = (e: WheelEvent) => (gesture = e.deltaY < 0 ? 'up' : e.deltaY > 0 ? 'down' : gesture)
+    const touchstart = (e: TouchEvent) => (lastY = e.touches[0]?.clientY ?? null)
+    const touchmove = (e: TouchEvent) => {
+      const y = e.touches[0]?.clientY ?? null
+      if (y !== null && lastY !== null && y !== lastY) gesture = y > lastY ? 'up' : 'down'
+      lastY = y
+    }
+    const keydown = (e: KeyboardEvent) => {
+      if ((e.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]')) return
+      gesture = keyGesture(e.key, e.shiftKey) ?? gesture
+    }
+    /* The scrollbar: a press on the viewport itself, its direction read off the scroll that follows. */
+    const pointerdown = (e: PointerEvent) => (dragging = e.target === el)
+    const pointerup = () => (dragging = false)
+    const scroll = () => {
+      const top = el.scrollTop
+      if (dragging && top !== lastTop) gesture = top > lastTop ? 'down' : 'up'
+      lastTop = top
+      const s = store.getState()
+      if (s.isAtBottom) return
+      if (shouldReattach(el.scrollHeight - top - el.clientHeight, gesture)) {
+        gesture = null
+        s.scrollToBottom({ behavior: 'instant' })
+      }
+    }
+    el.addEventListener('wheel', wheel, { passive: true })
+    el.addEventListener('touchstart', touchstart, { passive: true })
+    el.addEventListener('touchmove', touchmove, { passive: true })
+    el.addEventListener('keydown', keydown)
+    el.addEventListener('pointerdown', pointerdown)
+    addEventListener('pointerup', pointerup)
+    el.addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      el.removeEventListener('wheel', wheel)
+      el.removeEventListener('touchstart', touchstart)
+      el.removeEventListener('touchmove', touchmove)
+      el.removeEventListener('keydown', keydown)
+      el.removeEventListener('pointerdown', pointerdown)
+      removeEventListener('pointerup', pointerup)
+      el.removeEventListener('scroll', scroll)
+    }
+  }, [el, store])
+  return null
+}
+
+/**
+ * Jump to latest: only when something arrived below the reader since they left the end, just above the composer,
+ * saying what arrived ("Plux is still writing", "New message"), never a bare arrow. It rides on a zero-height sticky
+ * rail, so it never changes what counts as the bottom.
+ */
+export function JumpToLatest() {
+  const atBottom = useThreadViewport((s) => s.isAtBottom)
+  const toBottom = useThreadViewport((s) => s.scrollToBottom)
+  const count = useAuiState((s) => s.thread.messages.length)
+  const last = useAuiState((s) => s.thread.messages.at(-1)?.content.reduce((n, p) => n + (p.type === 'text' ? p.text.length : 1), 0) ?? 0)
+  const writing = useAuiState((s) => s.thread.isRunning)
+  const [left, setLeft] = useState<Seen | null>(null)
+  useEffect(() => setLeft(atBottom ? null : (l) => l ?? { count, last }), [atBottom]) // eslint-disable-line react-hooks/exhaustive-deps
+  const words = left && !atBottom ? arrivedWords(left, { count, last, writing }) : null
   return (
-    <div className="cht-msg cht-a cht-typing" role="status" aria-label="Plux is writing">
+    <span className="cht-jump-rail">
+      {words && (
+        <button type="button" className="pill small cht-jump" onClick={() => toBottom({ behavior: 'instant' })}>
+          <span>{words}</span>
+          <Icon name="arrow" size={12} className="cht-jump-ic" />
+        </button>
+      )}
+    </span>
+  )
+}
+
+/** Time since `on` turned true (ms), read off `performance.now()`; the interval only decides how often the clock is looked at. */
+function useWaited(on: boolean) {
+  const [ms, setMs] = useState(0)
+  useEffect(() => {
+    setMs(0)
+    if (!on) return
+    const t0 = performance.now()
+    const id = window.setInterval(() => setMs(performance.now() - t0), 250)
+    return () => window.clearInterval(id)
+  }, [on])
+  return ms
+}
+
+/**
+ * Plux's dots, while it is about to say something. No face: Plux's replies are its words alone (the mascot lives in
+ * the screen's header, never beside each message). Named for assistive tech. Nothing for the first 400 ms (a quick
+ * beat needs no loader); past 4 s the dots name the step and show the time it has taken. Reduced motion stills the
+ * dots; the time keeps running, because it is information.
+ */
+export function TypingDots({ show = true, step = 'Writing' }: { show?: boolean; step?: string }) {
+  const ms = useWaited(show)
+  const stage = show ? waitStage(ms) : 'none'
+  if (stage === 'none') return null
+  return (
+    <div className="cht-msg cht-a cht-typing" role="status" aria-label={`Plux is ${step.toLowerCase()}`}>
       <span className="cht-dots" aria-hidden="true">
         <i />
         <i />
         <i />
       </span>
+      {stage === 'elapsed' && (
+        <span className="cht-waited" aria-hidden="true">
+          {step} · {elapsedWords(ms)}
+        </span>
+      )}
     </div>
   )
 }
@@ -78,7 +189,8 @@ export function UserMessage() {
       <div className="cht-bubble">
         <MessagePrimitive.Parts components={{ Text: TextPart }} />
       </div>
-      <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="always">
+      {/* Beside the bubble, not under it: it fades in on hover and takes no room, so nothing moves. */}
+      <ActionBarPrimitive.Root className="cht-acts cht-acts-side" hideWhenRunning autohide="never">
         <MessageTime />
         <ActionBarPrimitive.Edit className="cht-act" aria-label="Edit">
           <Icon name="pen" size={14} />
@@ -111,11 +223,35 @@ export function AssistantMessage() {
 export function ReplyActions() {
   const [asking, setAsking] = useState(false)
   const id = useAuiState((s) => s.message.id)
+  const last = useAuiState((s) => s.message.isLast)
   const can = useAuiState((s) => s.thread.capabilities)
+  const slot = useRef<HTMLSpanElement>(null)
+  const [called, setCalled] = useState(false)
+  /* Hover never shows the bar: it sits under the newest reply once that reply is done, and an earlier reply calls it
+     up with a right-click, floating over the gap below so nothing moves. Esc or a click elsewhere puts it away. */
+  useEffect(() => {
+    const msg = slot.current?.closest('.cht-msg')
+    if (!msg || last) return setCalled(false)
+    const open = (e: Event) => {
+      if (window.getSelection()?.toString()) return
+      e.preventDefault()
+      setCalled(true)
+    }
+    msg.addEventListener('contextmenu', open)
+    return () => msg.removeEventListener('contextmenu', open)
+  }, [last])
+  useEffect(() => {
+    if (!called) return
+    const away = (e: Event) => !slot.current?.contains(e.target as Node) && setCalled(false)
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setCalled(false)
+    document.addEventListener('pointerdown', away, true)
+    document.addEventListener('keydown', key)
+    return () => (document.removeEventListener('pointerdown', away, true), document.removeEventListener('keydown', key))
+  }, [called])
+  if (!last && !called && !asking) return <span ref={slot} className="cht-acts-slot" hidden />
   return (
-    <>
-      {/* Quiet until the reply is hovered or focused: the words lead, the actions wait. */}
-      <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="always">
+    <span ref={slot} className={cx('cht-acts-slot', { float: !last })}>
+      <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="never">
         <ActionBarPrimitive.Copy className="cht-act" aria-label="Copy">
           <CopyLabel />
         </ActionBarPrimitive.Copy>
@@ -140,7 +276,7 @@ export function ReplyActions() {
         <MessageTime />
       </ActionBarPrimitive.Root>
       <FeedbackDialog messageId={id} open={asking} onOpenChange={setAsking} />
-    </>
+    </span>
   )
 }
 
@@ -362,7 +498,7 @@ const noop = () => {}
  * page leans in towards the dock and a ripple runs out of it (glass-gather), the glass kit's own arrival. Answered, it
  * goes back the same way. Reduced motion: a cross-fade, no resize, no ripple.
  */
-function Dock({ placeholder }: { placeholder: string }) {
+function Dock({ placeholder, files }: { placeholder: string; files: boolean }) {
   const { ask, answer } = useChat()
   const key = ask ? ask.id : 'compose'
   const surface = useRef<HTMLDivElement>(null)
@@ -412,7 +548,7 @@ function Dock({ placeholder }: { placeholder: string }) {
   }, [])
 
   const draw = (spec: AskSpec | null, f: Foot | null, out: boolean) =>
-    spec ? <AskLayer spec={spec} onFoot={out ? noop : onFoot} onAnswer={out ? noop : answer} foot={f} go={out ? noop : () => go.current()} /> : <Compose placeholder={placeholder} />
+    spec ? <AskLayer spec={spec} onFoot={out ? noop : onFoot} onAnswer={out ? noop : answer} foot={f} go={out ? noop : () => go.current()} /> : <Compose placeholder={placeholder} files={files} />
 
   return (
     <div ref={surface} className={cx('cht-dock', { asking: !!ask })} data-kind={ask?.kind ?? 'compose'}>
@@ -428,20 +564,22 @@ function Dock({ placeholder }: { placeholder: string }) {
   )
 }
 
-function Compose({ placeholder }: { placeholder: string }) {
+function Compose({ placeholder, files }: { placeholder: string; files: boolean }) {
   return (
     <ComposerPrimitive.Root className="cht-compose">
       <MessageQueue />
-      <ComposerPrimitive.Attachments components={{ Attachment: ComposerFile }} />
+      {files && <ComposerPrimitive.Attachments components={{ Attachment: ComposerFile }} />}
       <label className="mv-sr" htmlFor="cht-input">
         {placeholder}
       </label>
       <ComposerPrimitive.Input id="cht-input" className="cht-input-text" placeholder={placeholder} rows={1} autoFocus={false} />
       <div className="cht-bar">
-        <ComposerPrimitive.AddAttachment className="cht-icon" aria-label="Add a file" data-tip="Add a file">
-          <Icon name="plus" size={18} />
-        </ComposerPrimitive.AddAttachment>
-        <ComposerNote />
+        {files && (
+          <ComposerPrimitive.AddAttachment className="cht-icon" aria-label="Add a file" data-tip="Add a file">
+            <Icon name="plus" size={18} />
+          </ComposerPrimitive.AddAttachment>
+        )}
+        {files ? <ComposerNote /> : <span className="cht-bar-note" />}
         <SendKey />
       </div>
     </ComposerPrimitive.Root>

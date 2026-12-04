@@ -10,39 +10,40 @@ import { ModelDown, NotPossible, OverCap } from '@/base/ds/States'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { approve, decline, find, log, NOT_THIS } from './log'
-import { PROOF4, SUBJECT_WORD, dock, sentences, takeNearest, type Subject, type Turn } from './dock'
+import { PROOF4, SUBJECT_WORD, dock, takeNearest, type Subject, type Turn } from './dock'
 import { notebook, uncapture } from './notebook'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Guard, KeepChip, SideAnswer } from './DockMore'
+import { STREAM_CADENCE } from '@/base/chat/wait'
 import './screens-a.css'
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** How long the tool line shows before words arrive, and the gap between sentences. A slow model holds the tool line
- *  longer and says so; the reply still lands inside the turn (R-012). */
+/** How long the tool line shows before words arrive. A slow model holds the tool line longer and says so; the reply
+ *  still lands inside the turn (R-012). Words then arrive one at a time on the chat's even cadence (base/chat/wait.ts). */
 const TOOL_MS = 520
 const SLOW_MS = 2200
-const SENTENCE_MS = 340
 
-/** Streams a turn: which sentences are in, and whether the tool's card has landed. */
-function useStream(t: Turn, still = false) {
+/** Streams a turn by word: how many words are in, and whether the tool's card has landed. `halt` (the reader pressed
+ *  Stop) freezes it where it is: what arrived stays. */
+function useStream(t: Turn, still = false, halt = false) {
   const text = t.kind === 'reply' ? t.r.text : ''
-  const parts = text ? sentences(text) : []
+  const parts = text ? text.split(/\s+/).filter(Boolean) : []
   const slow = t.kind === 'reply' && !t.plain && dock.model === 'slow'
   const waits = t.kind === 'reply' && !t.plain && (!!t.tool || slow)
   const whole = still || reduced() || t.kind !== 'reply'
   const [n, setN] = useState(() => (whole ? parts.length + 1 : 0))
   const [phase, setPhase] = useState<'tool' | 'slow' | 'words'>(() => (waits && !whole ? 'tool' : 'words'))
   useEffect(() => {
-    if (n > parts.length) return
+    if (halt || n > parts.length) return
     const timers: number[] = []
     if (phase === 'tool') {
       if (slow) timers.push(window.setTimeout(() => setPhase('slow'), 900))
       timers.push(window.setTimeout(() => setPhase('words'), slow ? SLOW_MS : TOOL_MS))
-    } else if (phase === 'words') timers.push(window.setTimeout(() => setN((x) => x + 1), n === 0 ? 0 : SENTENCE_MS))
+    } else if (phase === 'words') timers.push(window.setTimeout(() => setN((x) => x + 1), n === 0 ? 0 : STREAM_CADENCE))
     return () => timers.forEach(clearTimeout)
-  }, [n, phase, parts.length, slow])
-  return { parts, n, phase, done: n > parts.length }
+  }, [n, phase, parts.length, slow, halt])
+  return { parts, n, phase, done: n > parts.length || halt }
 }
 
 export default function DockReply({ q, t, about, onClose, onAsk }: { q: string; t: Turn; about: Subject | null; onClose: () => void; onAsk?: (draft: string) => void }) {
@@ -76,9 +77,9 @@ export default function DockReply({ q, t, about, onClose, onAsk }: { q: string; 
 
 /** One turn's body without the dock's frame, for the agent sidebar's conversation. A turn already seen renders whole
  *  (`still`), so reopening the sidebar doesn't stream old answers again. */
-export function TurnBody({ t, still, onAsk, onSurface }: { t: Turn; still?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean }) {
+export function TurnBody({ t, still, halt, onAsk, onSurface }: { t: Turn; still?: boolean; halt?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean }) {
   useTrack(dock)
-  const s = useStream(t, still)
+  const s = useStream(t, still, halt)
   return (
     <div className={cx('fa-reply ag-body', `is-${t.kind}`)} aria-busy={!s.done}>
       {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} onSurface={onSurface} />}

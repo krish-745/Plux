@@ -9,7 +9,7 @@
  *   Reckoning    OUT-13, KNW-25: last week as seven days, what changed, one pattern, "anything outside?".
  *   Weather      OUT-12: "Slammed this week" drops the day to 5 minutes and names what slips. Undo puts it back.
  */
-import { GlassTicker } from '@/base/glass'
+import { GlassTicker, toast } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
@@ -32,7 +32,7 @@ import {
   chargeOf,
   continuityLine,
   countdown,
-  dayFromDate,
+  type Exam,
   downloadIcs,
   icsFor,
   nextExam,
@@ -125,11 +125,50 @@ export function Continuity({ comeback }: { comeback: boolean }) {
 }
 
 /* ── EXM-02: the countdown in the header ── */
+/** Day 0 is a Thursday (log.ts); weeks start on Monday. */
+const weekday = (day: number) => (((day + 3) % 7) + 7) % 7
+const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
+/**
+ * The countdown's popover is one object: the weeks until the exam as day cells, the way Arena and You draw time.
+ * Today is outlined, each dated exam sits on its own day with its short name, days gone are sunk. A course still
+ * missing its date asks right on the calendar: tap its day (no date field), and the toast can undo it.
+ */
+function ExamWeeks({ ask }: { ask: Exam | null }) {
+  const today = log.today
+  const start = today - weekday(today)
+  const last = Math.max(today + 20, ...exams.list.filter((e) => e.day !== null).map((e) => e.day!))
+  const weeks = Math.min(6, Math.ceil((last - start + 1) / 7))
+  const on = (d: number) => exams.list.find((e) => e.day === d)
+  const pick = (d: number) => {
+    if (!ask) return
+    setExamDay(ask.course, d)
+    toast(`${ask.short} ${ask.kind}, ${dayLabel(d)}`, { action: { label: 'Undo', onAction: () => { ask.day = null } } })
+  }
+  return (
+    <div className="r-weeks" data-ask={ask ? '' : undefined} role="grid" aria-label={ask ? `Pick the day of your ${ask.short} ${ask.kind}` : 'The weeks until your exams'}>
+      {WEEK.map((w, i) => <span key={i} className="r-weeks-wd" aria-hidden="true">{w}</span>)}
+      {Array.from({ length: weeks * 7 }, (_, i) => {
+        const d = start + i
+        const e = on(d)
+        const past = d < today
+        const label = `${dayLabel(d)}${e ? `, ${e.short} ${e.kind}` : ''}`
+        return ask && !past && !e ? (
+          <button key={d} type="button" className="r-day" data-today={d === today ? '' : undefined} aria-label={label} data-tip={dayLabel(d)} onClick={() => pick(d)} />
+        ) : (
+          <span key={d} className="r-day" data-past={past ? '' : undefined} data-today={d === today ? '' : undefined} data-exam={e ? '' : undefined} aria-label={label} data-tip={e ? `${e.short} ${e.kind}, ${dayLabel(d)}` : undefined}>
+            {e?.short}
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
 export function ExamTile() {
   useTrack(exams, log)
   const next = nextExam()
   const ask = undated()
-  const [date, setDate] = useState('')
   if (!next && !ask) return null
   const days = next ? next.day! - log.today : null
   return (
@@ -137,35 +176,23 @@ export function ExamTile() {
       <Icon name="flag" bold size={18} />
       <b>{days === null || days === 0 ? <GlassTicker value={days === null ? '?' : 'Today'} /> : <RollingNumber value={`${days}d`} label={`${days} days`} />}</b>
       <span className="m-pop r-exam-pop">
-        {next && (
-          <>
+        {next ? (
+          <span className="r-exam-head">
             <b><GlassTicker value={countdown(next)} /></b>
-            <small>
-              {next.course} {next.t}, {dayLabel(next.day!)}
-            </small>
-            {/* EXM-03: the paper behind the countdown */}
-            <a className="r-exam-link" href="#map/exam">
-              What this paper asks
-            </a>
-          </>
+            <small>{dayLabel(next.day!)} · {next.t}</small>
+          </span>
+        ) : (
+          <span className="r-exam-head"><b>No exam dated yet</b></span>
         )}
-        {ask && (
-          <form
-            className="r-exam-ask"
-            onSubmit={(e) => {
-              e.preventDefault()
-              const d = dayFromDate(date)
-              if (d !== null) setExamDay(ask.course, d)
-            }}
-          >
-            <label htmlFor="r-exam-date">When’s your {ask.short} {ask.kind}?</label>
-            <span>
-              <input id="r-exam-date" type="date" value={date} min="2026-11-12" onChange={(e) => setDate(e.target.value)} />
-              <button className="pill small accent" disabled={!date}>
-                Save
-              </button>
-            </span>
-          </form>
+        <ExamWeeks ask={ask} />
+        {ask ? (
+          <small className="r-exam-ask">When’s your {ask.short} {ask.kind}? Tap its day.</small>
+        ) : null}
+        {next && (
+          /* EXM-03: the paper behind the countdown */
+          <a className="pill small ghosted r-exam-link" href="#map/exam">
+            What this paper asks <Icon name="arrow" size={14} />
+          </a>
         )}
       </span>
     </span>

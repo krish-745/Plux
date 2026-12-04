@@ -38,6 +38,8 @@ The recordings were jump-cut and some were sped up, so read the measurements as 
 | The old layer leaves | 140 ms, opacity + 4 px blur, no travel | `OUT_MS`, `.cht-layer.leaving` |
 | The new layer's rows | 240 ms rise, 100 ms after the morph starts, 40 ms apart | `--cht-row-lag` |
 | Typing before a beat | 360 ms + 7 ms a character, at most 880 ms; a card 280 ms | `typingFor` in `runtime.tsx` |
+| Streaming a line | one word every 60 ms (adaptive sources: 40–120 ms a word) | `STREAM_MS`, `cadenceFor` in `wait.ts` |
+| The dots | nothing under 400 ms; past 4 s the step and the time it has taken | `waitStage` in `wait.ts`, `TypingDots` |
 | A line in the work group | its own `ms` (0.5–0.9 s in the demo); the group folds 420 ms after the last | `CallsCard` |
 | Folding the group | 320 ms, grid row to 0, nothing measured | `.cht-tb-body` |
 | Running label | a lighter band through the words, 1.6 s a pass; 700 ms spinner | `.cht-shine`, `.cht-spin` |
@@ -61,3 +63,15 @@ fades are for full-screen scenes; a chat turn is smaller, so a message lands in 
 - **Reduced motion** turns every arrival into a 200 ms opacity fade, stops the shimmer and the dots, slows the spinner,
   and keeps the fold as an opacity change.
 - **Pace.** `ChatProvider pace` scales every pause; `pace={0}` lands everything at once (tests).
+
+## Scroll and wait (after Chloé Maillot, "Designing the scroll" and "Designing the wait")
+
+The numbers and rules are in `wait.ts`, locked by `wait.test.ts`.
+- **Who scrolled is a gesture, never a `scroll` event.** assistant-ui stops following on any upward scroll; `LineBand`
+  follows again only when a reader scrolling down comes within one line (22 px) of the end.
+- **Following re-aims every time the content grows** (assistant-ui scrolls to the current end on each resize), never a
+  smooth scroll to an end that has since moved.
+- **Jump to latest** shows only when something arrived below the reader, just above the composer, and says what
+  ("Plux is still writing", "New message"). It rides a zero-height sticky rail, so it never moves the bottom.
+- **A line wraps plainly while it streams** and settles to `text-wrap: pretty` once done, so shown words never jump lines.
+- **The reply's actions wait for the turn to end** (`hideWhenRunning`); Stop sits where Send was and keeps what arrived.

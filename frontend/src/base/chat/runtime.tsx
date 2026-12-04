@@ -27,6 +27,7 @@ import {
 import { pendingAsk } from './script'
 import type { Answer, AskSpec, Beat, ChatFile, ChatMsg, Feedback, Input, Part, Script, ToolPart } from './types'
 import { TOOL_CARD_NAMES } from './tool-names'
+import { STREAM_CADENCE } from './wait'
 
 let seq = 0
 
@@ -36,9 +37,9 @@ const WAITS = new Set(['ask', 'calls', 'summary'])
 export const waiting = (msgs: readonly ChatMsg[]) => !!msgs.at(-1)?.parts.some((p) => p.type === 'tool' && WAITS.has(p.name) && p.result === undefined)
 const newId = (p: string) => `${p}${++seq}`
 
-/** A streamed line: a few words every STREAM_MS (scaled by pace), so a line reads as written, not pasted. */
-export const STREAM_MS = 34
-export const STREAM_WORDS = 2
+/** A streamed line: one word every STREAM_MS (scaled by pace), an even cadence ahead of the eye (wait.ts). Words, never characters. */
+export const STREAM_MS = STREAM_CADENCE
+export const STREAM_WORDS = 1
 
 /** A line split into the chunks it streams in: every chunk is `STREAM_WORDS` words with the space after them. */
 export function streamChunks(text: string, per = STREAM_WORDS): string[] {

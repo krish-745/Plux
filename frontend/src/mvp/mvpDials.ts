@@ -14,19 +14,27 @@ import { dock, type ModelState } from './dock'
 import { mvpDials } from './mvpDialState'
 import { devData, setDevData, type DevData } from './worst'
 import { PLACES } from '@/studio/plan'
+import { CHECKPOINTS, OVERALL, checkpoint, drawn } from './checkpoints'
 
-/* The frontend checklist in DialKit: pick a page, open it or its checklist. */
-const PAGES = PLACES.map((p) => p.label)
-const pageOf = (label: string) => PLACES.find((p) => p.label === label)
+/* The frontend checklist in DialKit: pick a page (with how much of it is drawn), open it or its checklist. */
+const PAGES = PLACES.map((p) => `${p.label} · ${drawn(p.views)}%`)
+const pageOf = (label: string) => PLACES[PAGES.indexOf(label)]
+const JUMPS = CHECKPOINTS.map((c) => c.label)
 
 export { mvpDials } from './mvpDialState'
 
 export function MvpDials() {
   const page = useRef(PAGES[0]!)
+  const jump = useRef(JUMPS[0]!)
   const v = useDialKit(
     'Product',
     {
+      Jump: {
+        To: { type: 'select', options: JUMPS, default: JUMPS[0]! },
+        Go: { type: 'action', label: 'Go' }
+      },
       Pages: {
+        Drawn: { type: 'action', label: `${OVERALL}% drawn · checklist` },
         Page: { type: 'select', options: PAGES, default: PAGES[0]! },
         'Open page': { type: 'action', label: 'Open page' },
         'Open checklist': { type: 'action', label: 'Open checklist' },
@@ -77,7 +85,9 @@ export function MvpDials() {
     {
       defaultCollapsed: false,
       onAction: (action) => {
-        if (action.endsWith('Toggle sidebar')) agent.open ? closeAgent() : openAgent()
+        if (action.endsWith('Drawn')) location.hash = 'studio/plan'
+        else if (action.endsWith('Go')) checkpoint(jump.current)?.go()
+        else if (action.endsWith('Toggle sidebar')) agent.open ? closeAgent() : openAgent()
         else if (action.endsWith('Toggle Just talk')) agent.talk = !agent.talk
         else if (action.endsWith('Replay wave')) sweepInto(() => {})
         else if (action.endsWith('Open page') || action.endsWith('Open checklist') || action.endsWith('Next to draw')) {
@@ -105,6 +115,7 @@ export function MvpDials() {
   })
 
   page.current = v.Pages.Page as string
+  jump.current = v.Jump.To as string
 
   useEffect(() => {
     const s = document.documentElement.style

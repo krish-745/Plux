@@ -20,7 +20,7 @@ import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, 
 export interface WheelItem { id: string; word: string; title: string; art: string; tint: Tint; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed'; day?: string }
 
 /* wide: the wheel spans well past the column (agentiquette's spans most of its own) */
-export const STAGE_W = 920
+export const STAGE_W = 644
 export const CARD_W = 64
 export const CARD_H = 86
 /* raised with the width, so the ends turn down about as steeply as before (about 40°) */

@@ -391,7 +391,9 @@ function play(
     if (running === run) running = null
   }
   // (Once the picture is fixed the page under it is changing, and may scroll as it does: its caller ends it.)
-  const scrolled = () => {
+  const scrolled = (e: Event) => {
+    // What is kept is live, not in the picture: it may scroll as it likes.
+    if (options.keep && e.target instanceof Node && options.keep.contains(e.target)) return
     if (!fixed?.()) end()
   }
   const run: Run = { end, gather: from }

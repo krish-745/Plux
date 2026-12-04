@@ -71,8 +71,19 @@ export type GlassSlideToConfirmProps = {
   /** The held thumb's rim mirrors the page around the track: a colourful neighbour lights the rim that faces it, and the icon glows. */
   mirror?: boolean
   disabled?: boolean
+  /**
+   * Where a success comes to rest. `end` (the default): where the thumb stopped, at the end of the track. `center`: once the
+   * track has drawn in, the confirmed pill (its status and the check) glides to the middle of where the track was, so a
+   * slide that stands centred under something ends centred under it too (a match's way in, a page turn out of it).
+   */
+  settle?: 'end' | 'center'
+  /** Called once a success has come to rest, with the slide itself (where to start a page turn from, `sweepInto`). */
+  onSettled?: (slider: HTMLElement) => void
   className?: string
 }
+
+/** A success settling to the middle glides there over this long, after this delay (the track draws in first). */
+const SETTLE = { ms: 520, delay: 140, ease: 'cubic-bezier(0.22, 1, 0.36, 1)' }
 
 /** The thumb is designed 80 units tall; the optics are scaled to the slider's 120-unit lens. */
 const OPTION_UNITS = 80
@@ -208,6 +219,8 @@ export function GlassSlideToConfirm({
   fill = true,
   mirror = false,
   disabled = false,
+  settle = 'end',
+  onSettled,
   className = '',
 }: GlassSlideToConfirmProps) {
   const s = sizes[size]
@@ -254,6 +267,34 @@ export function GlassSlideToConfirm({
 
   // The thumb's marks are driven by springs: a new state starts them. The shimmer is looked at again too.
   useEffect(() => controller.current?.wake(), [state, shimmers])
+
+  // A success settles: to the middle (`settle="center"`, the root glides there; its canvas, track and thumb with it), or
+  // where it is. Either way the caller hears once it rests. Back to idle, the root glides home with the thumb.
+  const settled = useRef(onSettled)
+  settled.current = onSettled
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    if (state !== 'success') {
+      if (root.style.translate) root.style.translate = ''
+      return
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (settle !== 'center') {
+      const id = setTimeout(() => settled.current?.(root), still ? 0 : SETTLE.delay + 220)
+      return () => clearTimeout(id)
+    }
+    const thumb = root.querySelector<HTMLElement>('[data-glass-slide="thumb"]')
+    const status = root.querySelector<HTMLElement>('[data-glass-slide="status"]')
+    const w = root.offsetWidth
+    const pad = thumb?.offsetLeft ?? 4
+    const group = (thumb?.offsetWidth ?? 0) + (status?.offsetWidth ?? 0)
+    const drift = w / 2 - (w - pad - group / 2)
+    root.style.transition = still ? '' : `translate ${SETTLE.ms}ms ${SETTLE.ease} ${SETTLE.delay}ms`
+    root.style.translate = `${drift.toFixed(1)}px`
+    const id = setTimeout(() => settled.current?.(root), still ? 0 : SETTLE.ms + SETTLE.delay)
+    return () => clearTimeout(id)
+  }, [state, settle])
 
   useEffect(() => {
     if (state !== 'success' || !resetAfter) return

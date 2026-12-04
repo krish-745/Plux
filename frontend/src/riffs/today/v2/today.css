@@ -10,7 +10,7 @@
 html:has(.td-page) .mascot.centre { visibility: hidden; }
 
 /* ── the hero: the wheel, Plux on its top card, the step ── */
-.td-hero { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.td-hero { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 52px; }
 .td-hero-stage { position: relative; flex: none; }
 /* only the turning wheel is clipped (agentiquette's side and bottom fades); the dealt cards fly in from the middle
    of the screen above everything and break out of that frame */

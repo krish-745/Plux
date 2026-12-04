@@ -5,8 +5,10 @@ import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
 import { GlassBadge } from './glass'
+import { gatherPage } from './glass/glass-gather'
 import { logo } from './logoStore'
-import TabBar, { MVP_TABS } from './TabBar'
+import TabBar, { MVP_TABS, placeHref } from './TabBar'
+import { goPlace } from './placeNav'
 import { cx } from './cx'
 import { journey, multiplier, nextMultiplier, persona } from './journey'
 import type { MoodId } from './moods'
@@ -29,9 +31,14 @@ const RESTING: Record<string, string> = {
   you: 'Ask about your progress',
 }
 
+/* The dock's starters where a place has its own (the persona's are general). You: what Plux holds about you, and why. */
+const PLACE_CHIPS: Record<string, string[]> = {
+  you: ['What do you think I know?', 'What should I prove next?', 'What do you keep about me?'],
+}
+
 export default function TopBar({ screen }: { screen: string }) {
   useTrack(journey, theme, logo, dock, log, notebook)
-  const chips = persona().chips
+  const chips = PLACE_CHIPS[screen] ?? persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)
@@ -107,6 +114,12 @@ export default function TopBar({ screen }: { screen: string }) {
     const fromText = sel && subjectOfText(sel)
     if (fromText) dock.subject = fromText
     setTray(false)
+    /* On /mvp the kit's ripple, the one a toast lands with, runs out of the bar as it opens. The bar stays live through it. */
+    const bar = input.current?.closest('form')
+    if (mvp && !live.current.open && bar) {
+      const box = bar.getBoundingClientRect()
+      gatherPage({ x: box.left + box.width / 2, y: box.top + box.height / 2 }, { span: Math.max(innerWidth, innerHeight), keep: bar })
+    }
     setOpen(true)
     setFocusN((n) => n + 1)
   }
@@ -183,11 +196,13 @@ export default function TopBar({ screen }: { screen: string }) {
       dock.subject = subjectOf(t)
     }
     const onKey = (e: KeyboardEvent) => {
+      /* a part that used the key (a pick's number keys, a mock's answers) has the last word */
+      if (e.defaultPrevented) return
       const field = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
       const typing = field || (e.target as HTMLElement).isContentEditable
       /* NAV-06: 1 to 6 jump between places. Never with a modifier (Cmd+1 switches browser tabs), never while typing. */
       if (mvp && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && /^[1-6]$/.test(e.key)) {
-        location.hash = MVP_TABS[Number(e.key) - 1]!.id
+        goPlace(placeHref(MVP_TABS[Number(e.key) - 1]!.id), 'key')
         return
       }
       if (e.key === '/' && !field) {

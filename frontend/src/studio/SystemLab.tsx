@@ -3,6 +3,7 @@
  * #studio/system: Plux's design system as it stands, on ui-sdk. The tweaks on the left write CSS variables on this
  * page only, so a radius, a press, a curve or a speed can be judged on every part at once before it becomes a token.
  */
+import AnswerChoices from '@/base/AnswerChoices'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '@ui-sdk/react/button'
 import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field'
@@ -556,6 +557,17 @@ export default function SystemLab() {
                   </figcaption>
                 </figure>
               ))}
+            </div>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Answer choices</h2>
+            <p className="ds-note">A question's answers on the board, each drawn as what it is: a numeral in the board's hand, a fraction, a row of cells, a line of text. Chalk tiles, keys 1–4, dealt in. Without onPick it only shows someone's answer, ringed (Plux's in "Catch it?").</p>
+            <div style={{ display: 'grid', gap: 20 }}>
+              <AnswerChoices choices={[{ id: 'a', label: '6' }, { id: 'b', label: '24' }, { id: 'c', label: '0' }, { id: 'd', label: '25' }]} onPick={() => {}} keys={false} />
+              <AnswerChoices choices={[{ id: 'a', label: '3/20' }, { id: 'b', label: '29/100' }, { id: 'c', label: '7/20' }, { id: 'd', label: '7/10' }]} onPick={() => {}} keys={false} />
+              <AnswerChoices choices={[{ id: 'a', label: '2, 1, 5, 3, 8, 9' }, { id: 'b', label: '2, 5, 1, 8, 3, 9' }, { id: 'c', label: '2, 5, 8, 1, 9, 3' }, { id: 'd', label: '5, 2, 8, 1, 9, 3' }]} onPick={() => {}} keys={false} />
+              <AnswerChoices choices={[{ id: 'a', label: 'Shortest job first' }, { id: 'b', label: 'First come, first served' }]} picked="a" />
             </div>
           </section>
 

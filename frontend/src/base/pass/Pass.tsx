@@ -17,10 +17,12 @@ export interface PassProps {
   /** the card's size in the scene (default 0.62) */
   size?: number
   strapLength?: number
+  /** the strap's swing in from the side on first show (default on); off when the column is too narrow for it */
+  intro?: boolean
   className?: string
 }
 
-export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, className }: PassProps) {
+export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, intro = true, className }: PassProps) {
   const [fonts, setFonts] = useState(false)
   useEffect(() => {
     void fontsReady().then(() => setFonts(true))
@@ -44,6 +46,7 @@ export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62
           strapColor="#161616"
           size={size}
           strapLength={strapLength}
+          intro={intro}
           turned={turned}
           onTurn={onTurn}
           breeze={0.35}

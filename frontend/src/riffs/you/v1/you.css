@@ -2,96 +2,85 @@
    tokens; the page's custom properties are prefixed --yo- so a registered @property elsewhere can't capture them.
    The record's sections style themselves (sections/sections.css, yr-). */
 
-/* the document scrolls under the fixed top bar: the stage fades out before it reaches the nav, so nothing collides
-   with it. --yo-y is the scroll, set by You on scroll; the stage starts at the top of the page */
+/* the same ground as Today and Notebook: the sky dimmed under the page, not at full strength */
+[data-look='ascii'][data-screen='you'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
+
+/* the document scrolls under the fixed top bar: the stage fades out before it reaches the nav */
 .yo-stage { mask-image: linear-gradient(to bottom, transparent calc(var(--yo-y, 0px) + 64px), #000 calc(var(--yo-y, 0px) + 112px)); }
-.yo-main { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 72px; align-items: start; width: min(1640px, 100%); margin-inline: auto; padding: 0 56px 0 40px; color: var(--text); font-family: var(--ui); overflow-y: clip; }
+.yo-main { position: relative; display: grid; grid-template-columns: 320px minmax(0, 1fr); column-gap: 80px; align-items: start; width: min(1480px, 100%); margin-inline: auto; padding: 0 64px 0 48px; color: var(--text); font-family: var(--ui); overflow-y: clip; }
 .yo-main ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
 .yo-main :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; border-radius: 12px; }
 
-/* ── the pass column: the pass hangs from the header; under it, the turn (front) or the rail (back) ── */
-.yo-col { position: sticky; top: 0; display: flex; flex-direction: column; gap: 20px; padding-bottom: 32px; }
-/* the pass hangs into the page from above the fold, its strap running up under the header */
-.yo-hang { position: relative; height: 470px; margin-top: 12px; }
-.yo-pass { position: absolute; inset: -12px -40px 0; }
-.yo-under { animation: yo-under-in 320ms var(--ease-settle) both; }
-@keyframes yo-under-in { from { opacity: 0; translate: 0 6px; } }
-
-.yo-front-under { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.yo-hint { font-size: 13px; color: var(--faint); }
-
-/* the back's rail: Plan's grammar (.lu-rail), one section per row, its live fact at the row's end */
-.yo-rail { display: flex; flex-direction: column; gap: 20px; }
-.yo-secs { display: grid; margin: 0; padding: 0; list-style: none; --rail-round: 16px; }
-.yo-sec { display: flex; align-items: center; gap: 12px; width: 100%; height: var(--rail-row); padding: 0 14px; border: 0; border-radius: 16px; background: none; color: var(--tile-ink-meta); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
-.yo-sec b { font-size: 15px; font-weight: 650; }
-.yo-sec > svg { flex: none; color: var(--tile-ink); transition: color var(--m-hover) var(--m-out), rotate var(--m-pop) var(--m-out); }
-.yo-sec.on { color: var(--paper-ink); }
-.yo-sec.on > svg { color: var(--paper-ink-2); }
-.yo-sec-n { margin-left: auto; font-size: 12.5px; font-weight: 650; color: var(--faint); font-variant-numeric: tabular-nums; }
-.yo-sec.on .yo-sec-n { color: var(--paper-ink-2); }
-@media (hover: hover) and (pointer: fine) {
-  .yo-sec:not(.on):hover { background: var(--tile-hover); color: var(--tile-ink-hi); }
-  .yo-sec:not(.on):hover > svg { color: var(--tile-ink-hi); rotate: -6deg; }
-}
-.yo-sec:active { scale: 0.98; transition: scale var(--m-press) var(--m-out); }
-
-.yo-off { display: flex; flex-direction: column; gap: 2px; }
-.yo-offb { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px; border-radius: var(--tile-r); color: var(--tile-ink-meta); font-size: 14px; font-weight: 550; text-decoration: none; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
-.yo-offb > svg { flex: none; color: var(--tile-ink); }
-.yo-out { margin-left: auto; rotate: -45deg; opacity: 0.7; }
-@media (hover: hover) and (pointer: fine) { .yo-offb:hover { background: var(--tile-hover); color: var(--tile-ink-hi); } }
+/* ── the pass column: the pass, and its turn. Nothing else. ── */
+.yo-col { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 32px; }
+/* the pass lowers in on its strap from under the header: a straight drop, so the card never leaves its canvas */
+.yo-hang { position: relative; width: 100%; height: 500px; }
+/* the drop runs on the scene itself, which mounts once the pass's face is drawn, so it is never spent on an empty box */
+.yo-pass .lanyard { animation: yo-drop 900ms var(--ease-settle) both; }
+@keyframes yo-drop { from { translate: 0 -440px; } }
+/* the canvas runs wider than the column, so a swing or a drag never meets its edge */
+.yo-pass { position: absolute; inset: 0 -72px 0; }
+.yo-turn { gap: 8px; animation: yo-fade 400ms 500ms var(--m-out) both; }
+@keyframes yo-fade { from { opacity: 0; } }
+/* the key that does the same: a small keycap, quieter than the words */
+.yo-key { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 2px; padding: 0 5px; border-radius: 6px; background: rgb(var(--paper-rgb) / 0.08); color: var(--faint); font: 600 11.5px/1 var(--ui); }
 
 /* ── the page ── */
 .yo-stage { position: relative; min-width: 0; padding-top: 112px; }
+/* the mask clips to the stage's box, so the box reaches past the column: rows' rounded hovers sit inside it */
+.yo-stage { margin-inline: -24px; padding-inline: 24px; }
 .yo-leaf { position: relative; display: grid; }
 .yo-leaf > * { grid-area: 1 / 1; min-width: 0; }
-.yo-leaf-old { pointer-events: none; }
 .yo-leaf-top { position: relative; }
-/* the turning edge: one soft line of light riding the sweep, from the pass outwards. Nothing else moves. */
-.yo-edge { position: absolute; top: -40px; bottom: -40px; left: 0; width: 2px; pointer-events: none; background: linear-gradient(transparent, rgb(var(--paper-rgb) / 0.5) 20%, rgb(var(--paper-rgb) / 0.5) 80%, transparent); animation: yo-edge both cubic-bezier(0.65, 0, 0.35, 1); }
-@keyframes yo-edge { from { left: -40px; opacity: 1; } 85% { opacity: 1; } to { left: calc(100% + 40px); opacity: 0; } }
 
-.yo-page { display: flex; flex-direction: column; gap: 40px; padding-bottom: 120px; }
-.yo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; min-height: 76px; }
-.yo-head-t { align-self: flex-start; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.yo-page { display: flex; flex-direction: column; gap: 40px; max-width: 780px; padding-bottom: 200px; }
+.yo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.yo-head-t { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .yo-head-acts { display: flex; align-items: center; gap: 8px; flex: none; }
 .yo-h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; }
-.yo-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.yo-body { animation: yo-body-in 320ms var(--ease-settle) both; }
-@keyframes yo-body-in { from { opacity: 0; translate: 0 8px; filter: blur(3px); } }
+.yo-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--soft); }
+/* a small label over a group */
+.yo-k { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13px; font-weight: 600; color: var(--faint); }
+.yo-k .num { color: var(--soft); font-variant-numeric: tabular-nums; }
 
-/* ── the front: each line of the pass, and whether it's on it. Whitespace, not boxes. ── */
-.yo-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 64px; margin: 0; }
-.yo-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(44px, auto); column-gap: 20px; row-gap: 8px; align-items: center; padding-top: 18px; border-top: 1px solid rgb(var(--paper-rgb) / 0.07); transition: filter var(--m-hover) var(--m-out); }
-.yo-field dt { grid-column: 1; font-size: 13px; font-weight: 600; color: var(--faint); }
-.yo-field-v { grid-column: 1; grid-row: 2; margin: 0; font-size: 17px; line-height: 1.4; color: var(--text); min-width: 0; }
-.yo-field-v b { font-weight: 650; }
-.yo-field-sw { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-/* a line kept off the pass stays readable here, only quieter (filter, never opacity) */
-.yo-field.off .yo-field-v { filter: saturate(0) brightness(0.55); }
-.yo-field.touched .yo-field-v { animation: yo-touch 520ms var(--ease-settle); }
+/* ── the front: one row of lines you can take off; the pass shows the lines themselves ── */
+.yo-on { display: flex; flex-direction: column; gap: 10px; }
+/* each line a row of words: what it is, what it says, and whether it shows. No chips, no switches. */
+.yo-lines { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yo-line { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: baseline; gap: 24px; width: 100%; padding: 16px 14px; margin-inline: -14px; border: 0; border-radius: 16px; transition: background-color 160ms ease; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); box-sizing: content-box; }
+.yo-line-k { font-size: 13.5px; color: var(--faint); }
+.yo-line-v { font-size: 16px; line-height: 1.4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: filter var(--m-hover) var(--m-out); }
+.yo-line-s { font-size: 13px; color: var(--faint); }
+.yo-line.off .yo-line-v { filter: saturate(0) brightness(0.45); text-decoration: line-through 1px rgb(var(--paper-rgb) / 0.3); }
+.yo-line.off .yo-line-s { color: var(--brand-amber); }
+@media (hover: hover) and (pointer: fine) { .yo-line:hover { background: rgb(var(--paper-rgb) / 0.045); } .yo-line:hover .yo-line-s { color: var(--soft); } }
+.yo-line.touched .yo-line-v { animation: yo-touch 420ms var(--ease-settle); }
 @keyframes yo-touch { from { translate: 0 3px; filter: blur(2px); } }
-.yo-teach { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.yo-tags { display: inline-flex; gap: 8px; flex-wrap: wrap; }
-.yo-tag { pointer-events: none; }
-.yo-hand { font-family: var(--hand, var(--ui)); font-size: 19px; color: var(--soft); }
 
-.yo-days { display: inline-flex; align-items: center; gap: 18px; }
-.yo-days-dots { display: inline-flex; gap: 10px; }
-.yo-day { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; color: var(--faint); }
-.yo-day i { width: 9px; height: 9px; border-radius: 50%; background: rgb(var(--paper-rgb) / 0.12); }
-.yo-day.kept i { background: var(--brand-amber); }
-.yo-day.today i { background: none; box-shadow: inset 0 0 0 1.5px var(--brand-amber); }
-.yo-day.today { color: var(--text); }
-.yo-days-n { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.yo-days-n b { color: var(--text); font-weight: 650; }
+/* the one thing worth doing here: a sentence and its button, no card */
+.yo-ask { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.yo-ask p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--soft); }
+.yo-ask b { color: var(--text); font-weight: 650; }
+.yo-ask em { font-style: normal; color: var(--text); }
+.yo-ask .pill { flex: none; }
 
 .yo-rule { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13.5px; color: var(--faint); }
 
+/* ── the back: Plux's side, its parts as tabs ── */
+.yo-back { gap: 28px; }
+.yo-tabs { margin: -8px 0 0 -16px; }
+.yo-tabs .ui-tab { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.yo-tab-dot { display: inline-block; width: 6px; height: 6px; margin-left: 2px; border-radius: 50%; background: var(--brand-amber); }
+.yo-body { display: flex; flex-direction: column; gap: 28px; padding-top: 8px; animation: yo-body-in 320ms var(--ease-settle) both; }
+@keyframes yo-body-in { from { opacity: 0; translate: 0 8px; filter: blur(3px); } }
+
+/* Plux's line: no card, one amber word and the sentence, on the tab it's about */
+.yo-advice { display: flex; align-items: baseline; gap: 14px; }
+.yo-advice-who { flex: none; font: 700 12px/1 var(--ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-amber); }
+.yo-advice p { margin: 0; font-size: 16px; color: var(--text); }
+
 @media (prefers-reduced-motion: reduce) {
-  .yo-under, .yo-body, .yo-field.touched .yo-field-v { animation: none; }
-  .yo-edge { display: none; }
+  .yo-pass .lanyard, .yo-turn, .yo-body, .yo-line.touched .yo-line-v { animation: none; }
 }
 
 /* ── the field: everything Plux knows, one dot per thing (Field.tsx). Matte stock, one shadow. ── */
@@ -102,8 +91,9 @@
 .yf [data-k='grades'] { --yf-c: var(--c-mar); }
 .yf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 .yf-total { display: flex; align-items: baseline; gap: 10px; margin: 0; }
-.yf-total b, .yf-total .count, .yf-total .count * { font-size: 34px; font-weight: 650; letter-spacing: -0.025em; line-height: 1; }
-.yf-total span { font-size: 15px; color: var(--soft); }
+/* the size goes on the number, not into its reels: each reel keeps the line height its window's fade is measured on */
+.yf-total b { font-size: 34px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.25; }
+.yf-total > span { font-size: 15px; color: var(--soft); }
 /* the readout: a fixed slot, so hovering never moves anything */
 .yf-read { display: flex; align-items: center; gap: 8px; height: 20px; min-width: 0; max-width: 60%; margin: 0; font-size: 13.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .yf-read i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--yf-c); }
@@ -141,15 +131,16 @@
 
 @media (prefers-reduced-motion: reduce) { .yf-dot.gone, .yf-dot.fresh { animation: none; } }
 
-/* ── the front: the pass's lines beside a peek at Plux's side ── */
-.yo-front-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.yo-lines { display: flex; flex-direction: column; }
-.yo-line { display: grid; grid-template-columns: 196px minmax(0, 1fr); align-items: center; column-gap: 16px; min-height: 54px; padding: 6px 0; }
-.yo-line + .yo-line { border-top: 1px solid rgb(var(--paper-rgb) / 0.06); }
-.yo-line-k { font-size: 13.5px; font-weight: 600; color: var(--soft); }
-.yo-line-v { min-width: 0; font-size: 15.5px; color: var(--text); transition: filter var(--m-hover) var(--m-out); }
-.yo-line.off .yo-line-v { filter: saturate(0) brightness(0.5); }
-.yo-line.touched .yo-line-v { animation: yo-touch 520ms var(--ease-settle); }
-.yo-lines .yo-rule { margin-top: 18px; }
-.yo-peek .yf { padding-top: 20px; }
-.yf.peek .yf-body { grid-template-columns: auto; }
+
+/* the pass stays planted: no rubber-band overscroll dragging the sticky column */
+html[data-screen='you'], html[data-screen='you'] body { overscroll-behavior-y: none; }
+
+/* the turn: the old side blurs out fast, the new one comes out of a blur (the system's enter, deeper) */
+.yo-side-leave-active { transition: opacity var(--m-exit) var(--m-out), filter var(--m-exit) var(--m-out), scale var(--m-exit) var(--m-out); }
+.yo-side-leave-to { opacity: 0; filter: blur(10px); scale: 0.99; }
+.yo-side-enter-active { transition: opacity 360ms var(--m-out), filter 460ms var(--ease-settle), translate 460ms var(--ease-settle); }
+.yo-side-enter-from { opacity: 0; filter: blur(14px); translate: 0 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .yo-side-enter-active, .yo-side-leave-active { transition: opacity 160ms linear; }
+  .yo-side-enter-from, .yo-side-leave-to { filter: none; translate: none; scale: none; }
+}
