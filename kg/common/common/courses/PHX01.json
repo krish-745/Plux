@@ -19,7 +19,7 @@
     ]},
     {"id": "rigid_body_dynamics", "name": "Rigid body rotation and non-inertial frames", "source": "syllabus", "children": [
       {"id": "angular_velocity_vector", "name": "Vector nature of angular velocity", "source": "syllabus", "requires": ["orthogonal_coordinates"]},
-      {"id": "inertia_tensor_principal_axes", "name": "Inertia tensor and finding principal axes", "source": "syllabus", "requires": ["angular_velocity_vector", "eigenvalues_eigenvectors"]},
+      {"id": "inertia_tensor_principal_axes", "name": "Inertia tensor and finding principal axes", "source": "syllabus", "requires": ["angular_velocity_vector"]},
       {"id": "euler_equations_rigid", "name": "Euler's equations of rigid-body motion", "source": "syllabus", "requires": ["inertia_tensor_principal_axes"]},
       {"id": "gyroscopic_motion", "name": "Gyroscopic motion and its applications", "source": "syllabus", "requires": ["euler_equations_rigid"]},
       {"id": "fictitious_forces", "name": "Accelerated frames and fictitious forces: centrifugal and Coriolis", "source": "syllabus", "requires": ["angular_velocity_vector"]},

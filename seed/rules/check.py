@@ -25,19 +25,20 @@ ELECTIVE_SLOT = re.compile(r"^((DE|IDE|HSS)-[IVX]+|SPEC:.+)$")
 DQ12 = {"credit limit": {"credit_max_sem"}, "minor eligibility": {"minor_cgpa"},
         "online credit": {"online_credit_cap"}, "prerequisite": {"prerequisite"}}
 COURSE = re.compile(r"^[A-Z]{2}\d{4}$")
+# NPTEL's recommended credits by course length (source NC); a split or odd duration has none
 ONLINE_CREDITS = {4: 2, 8: 3, 12: 4}
 MATCH_STATUS = "suggested: needs DAPC earmark (R020)"
 URL = re.compile(r"https?://|www\.|\.ac\.in|\.edu\b", re.I)
 
 
 def load(name: str, here: Path = HERE) -> list[dict]:
-    return [json.loads(line) for line in (here / name).read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [json.loads(line) for line in (here / name).read_text().splitlines() if line.strip()]
 
 
 def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     waiting: list[str] = []
-    sources = {r["source_key"]: r for r in csv.DictReader((here / "sources.csv").open(encoding="utf-8"))}
+    sources = {r["source_key"]: r for r in csv.DictReader((here / "sources.csv").open())}
     minors, rules = load("minor.jsonl", here), load("rule.jsonl", here)
 
     # DQ-14: every source row has a title, a section and a hash or an explicit "not on file"
@@ -204,48 +205,48 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
             errors.append(f"elective_syllabus.jsonl lacks {len(missing)} elective codes; rerun syllabus_extract.py")
     syllabus_unchecked = sum(1 for r in syllabi if not r.get("verified_by"))
 
-    # T033 online courses and suggested matches. A DAPC decision is required before a match counts.
+    # Online courses (online_course.jsonl, NPTEL's list for one semester) and the suggested matches
+    # (online_match.jsonl). Matches are suggestions: the DAPC earmarks a course before it counts (R020).
     online = load("online_course.jsonl", here) if (here / "online_course.jsonl").exists() else []
-    online_ids = set()
-    for row in online:
-        oid = row.get("nptel_course_id")
-        for field in ("nptel_course_id", "nptel_id", "title", "discipline", "weeks", "credits", "credits_source",
-                      "level", "semester", "status", "source", "as_of"):
-            if field not in row:
-                errors.append(f"online {oid}: missing {field}")
-        if oid in online_ids:
+    oids = set()
+    for o in online:
+        oid = o.get("nptel_course_id")
+        for f in ("nptel_course_id", "nptel_id", "title", "discipline", "weeks", "credits", "credits_source", "level",
+                  "semester", "status", "source", "as_of"):
+            if f not in o:
+                errors.append(f"online {oid}: missing {f}")
+        if oid in oids:
             errors.append(f"online {oid}: duplicate id")
-        online_ids.add(oid)
+        oids.add(oid)
         if not re.fullmatch(r"noc\d{2}-[a-z]+\d+", str(oid)):
             errors.append(f"online {oid}: bad NPTEL course id")
-        if row.get("status") != "listed":
-            errors.append(f"online {oid}: status {row.get('status')!r} (only 'listed'; approval is the DAPC's)")
-        expected = ONLINE_CREDITS.get(row.get("weeks"), NP)
-        if row.get("credits") != expected:
-            errors.append(f"online {oid}: {row.get('weeks')} weeks should give credits {expected!r}, not {row.get('credits')!r}")
-        for source in (row.get("source"), row.get("credits_source")):
-            if source != NP and source not in sources:
-                errors.append(f"online {oid}: source {source!r} not in sources.csv")
-
+        if o.get("status") != "listed":
+            errors.append(f"online {oid}: status {o.get('status')!r} (only 'listed'; approval is the DAPC's)")
+        want = ONLINE_CREDITS.get(o.get("weeks"), NP)
+        if o.get("credits") != want:
+            errors.append(f"online {oid}: {o.get('weeks')} weeks should give credits {want!r}, not {o.get('credits')!r}")
+        for k in (o.get("source"), o.get("credits_source")):
+            if k != NP and k not in sources:
+                errors.append(f"online {oid}: source {k!r} not in sources.csv")
     matches = load("online_match.jsonl", here) if (here / "online_match.jsonl").exists() else []
     kinds_by_code: dict[str, set] = {}
-    for course in courses:
-        kinds_by_code.setdefault(course.get("course_code"), set()).add(course.get("course_type"))
-    for match in matches:
-        mid = (match.get("course_code"), match.get("nptel_course_id"))
-        for field in ("course_code", "nptel_course_id", "rank", "score", "confidence", "status", "verdict", "verified_by"):
-            if field not in match:
-                errors.append(f"online match {mid}: missing {field}")
-        if match.get("nptel_course_id") not in online_ids:
+    for c in courses:
+        kinds_by_code.setdefault(c.get("course_code"), set()).add(c.get("course_type"))
+    for m in matches:
+        mid = (m.get("course_code"), m.get("nptel_course_id"))
+        for f in ("course_code", "nptel_course_id", "rank", "score", "confidence", "status", "verdict", "verified_by"):
+            if f not in m:
+                errors.append(f"online match {mid}: missing {f}")
+        if m.get("nptel_course_id") not in oids:
             errors.append(f"online match {mid}: NPTEL course not in online_course.jsonl")
-        types = kinds_by_code.get(match.get("course_code"))
+        types = kinds_by_code.get(m.get("course_code"))
         if not types:
             errors.append(f"online match {mid}: course code not in course_columns.jsonl")
         elif types == {"Core"}:
             errors.append(f"online match {mid}: a Core course can't be substituted (R019)")
-        if match.get("status") != MATCH_STATUS or "approved" in json.dumps(match).lower():
+        if m.get("status") != MATCH_STATUS or "approved" in json.dumps(m).lower():
             errors.append(f"online match {mid}: must stay a suggestion ({MATCH_STATUS!r}), never approved")
-        if match.get("verified_by") and match.get("verdict") not in ("good", "weak", "wrong"):
+        if m.get("verified_by") and m.get("verdict") not in ("good", "weak", "wrong"):
             errors.append(f"online match {mid}: a checked match needs verdict good, weak or wrong")
 
     # DQ-12
@@ -259,7 +260,7 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
               "online_course.jsonl", "online_match.jsonl"):
         if not (here / f).exists():
             continue
-        for i, line in enumerate((here / f).read_text(encoding="utf-8").splitlines(), 1):
+        for i, line in enumerate((here / f).read_text().splitlines(), 1):
             if URL.search(line):
                 errors.append(f"{f}:{i}: looks like a real web address; mask it as <institute-host>/…")
 
@@ -275,6 +276,9 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
         errors += [f"DQ-06: {w} has no verified_by" for w in waiting]
     if courses:
         waiting_courses[:] = [unchecked, len(courses)]
+    if matches:
+        waiting_online[:] = [len(online), len(matches), len({m["course_code"] for m in matches}),
+                             sum(bool(m.get("verified_by")) for m in matches)]
     if syllabi:
         waiting_syllabi[:] = [syllabus_unchecked, len(syllabi), sum(r.get("status") == "published" for r in syllabi)]
     return errors, waiting
@@ -282,6 +286,7 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
 
 waiting_courses: list[int] = []
 waiting_syllabi: list[int] = []
+waiting_online: list[int] = []
 
 
 def main() -> int:
@@ -298,6 +303,9 @@ def main() -> int:
         if waiting_syllabi:
             u, n, pub = waiting_syllabi
             print(f"INFO elective_syllabus: {pub} of {n} elective codes have a course page; {n - u} of {n} hand-checked")
+        if waiting_online:
+            n, k, codes, done = waiting_online
+            print(f"INFO online: {n} NPTEL courses; {k} suggestions for {codes} 4th-year electives; {done} of {k} hand-checked")
     return 1 if errors else 0
 
 

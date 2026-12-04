@@ -80,8 +80,9 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
             """SELECT m.item AS id, max(m.w) AS w, nn.kind, nn.graph
                FROM kg_skill_material m JOIN kg_nodes nn ON nn.id = m.item
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
+               LEFT JOIN kg_resources r ON r.id = nn.id
                WHERE m.skill = %s AND m.type = 'covers' AND nn.kind IN ('note', 'resource')
-                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s)
+                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s) AND r.licence IS DISTINCT FROM 'proprietary'
                GROUP BY m.item, nn.kind, nn.graph ORDER BY max(m.w) DESC NULLS LAST, m.item""",
             (skill, list(visible(graph)), list(visible(graph))),
         )
@@ -141,14 +142,15 @@ def prereqs(graph: str, skill: str, depth: int = 3) -> list[dict]:
 
 
 def goal_skills(graph: str, goal: str) -> list[dict]:
-    """The skills a goal `needs`, with their weights."""
+    """The visible skills a goal `needs`, with their weights."""
     with db.cursor() as cur:
         cur.execute(
             """SELECT e.dst AS id, k.name, ns.graph, e.w AS weight FROM kg_edges e
-               JOIN kg_nodes ng ON ng.id = e.src AND ng.kind = 'goal' AND ng.graph = ANY(%s)
+               JOIN kg_nodes ng ON ng.id = e.src AND ng.kind = 'goal' AND ng.graph = ANY(%(graphs)s)
                JOIN kg_skills k ON k.id = e.dst JOIN kg_nodes ns ON ns.id = e.dst AND ns.kind = 'skill'
-               WHERE e.src = %s AND e.type = 'needs' ORDER BY e.w DESC NULLS LAST, e.dst""",
-            (list(visible(graph)), goal),
+               WHERE e.src = %(goal)s AND e.type = 'needs' AND ns.graph = ANY(%(graphs)s)
+               ORDER BY e.w DESC NULLS LAST, e.dst""",
+            {"graphs": list(visible(graph)), "goal": goal},
         )
         return [{**dict(r), "weight": float(r["weight"] or 0.0), "rank": float(r["weight"] or 0.0)} for r in cur.fetchall()]
 
@@ -174,8 +176,8 @@ def skill_courses(graph: str, skill: str) -> list[dict]:
 
 FTS_CONFIG = "english"  # settled by evals/sources/fts_settle.py on 1.1; the gold-set sweep can override it
 FTS_MODE = "any"        # "any": match any word, ranked by how many match; "all": every word required
-RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer
-KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256)
+RRF_K = 30              # the 2026-11-19 sweep: at large@256, k=30 found 2 more right notes of 42 than k=60, never fewer; the 768 rerun confirmed k=30 (I-405, "Rerun at 768")
+KEEP_SKILLS = 10        # skills kept from the first search; the sweep reached 95% at 6 and 97.6% at 18 (large@256); k=30 also held in the 768 rerun (I-405, "Rerun at 768")
 POOL = 50               # candidates taken from each list before fusing
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -215,6 +217,8 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
     cur.execute(
         """SELECT v.item_id FROM kg_vectors v JOIN kg_nodes n ON n.id = v.item_id
            WHERE v.model = %s AND n.graph = ANY(%s) AND n.kind = ANY(%s) AND (%s::text[] IS NULL OR v.item_id = ANY(%s))
+             AND (n.kind <> 'resource' OR NOT EXISTS (
+                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence IN ('link_only', 'proprietary')))
            ORDER BY v.embedding <=> %s::halfvec, v.item_id LIMIT %s""",
         (model, list(graphs), list(kinds), within, within, vec, n))
     return [r["item_id"] for r in cur.fetchall()]
@@ -395,7 +399,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                      UNION ALL
                      SELECT x.id, ts_rank_cd(x.tsv, q) FROM kg_resources x JOIN kg_nodes n ON n.id = x.id,
                             to_tsquery('english', %(q)s) q
-                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s) AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
+                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s)
+                       AND coalesce(x.licence, '') NOT IN ('link_only', 'proprietary') AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
                    ORDER BY r DESC, id LIMIT %(n)s""",
                 {"q": q, "g": graphs, "w": within, "n": POOL})
             words = [r["id"] for r in cur.fetchall()]
@@ -405,7 +410,7 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
         rows = {}
         if ids:
             cur.execute("""SELECT n.id, n.kind, n.graph, coalesce(k.name, x.name) AS name, left(k.note_text, %s) AS text,
-                                  x.url, x.licence FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
+                                  x.licence FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
                            LEFT JOIN kg_resources x ON x.id = n.id WHERE n.id = ANY(%s)""", (text_chars, ids))
             rows = {r["id"]: dict(r) for r in cur.fetchall()}
     srcs = sources.sources_of(ids)
@@ -419,6 +424,7 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                 s["label"] = " ".join(x for x in (s["course_code"], "notes") if x) + " · " + sources.pages_text(r["pages"])
         else:
             r.pop("text", None)
+        r["url"] = s["url"]
         out.append({**r, "rank": sc, "in_scope": bool(scope), "sources": [s]})
     return out
 

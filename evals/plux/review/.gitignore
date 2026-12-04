@@ -1,0 +1,6 @@
+.blind-salt
+.blind-salt-*
+claims.csv
+claims_hard.csv
+guard.csv
+*.approvals.json

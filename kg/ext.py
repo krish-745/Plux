@@ -10,6 +10,7 @@ pipeline/link.py owns */notes and */questions and deletes what it did not write,
 """
 import json
 import re
+from urllib.parse import urlsplit
 
 ID = re.compile(r"^[a-z0-9_]+$")
 ROLES = {"teach", "practice", "video", "discussion", "platform"}
@@ -18,8 +19,48 @@ MAX_COVERS = 4
 
 
 def load_resources(root):
-    return {p.relative_to(root).as_posix(): json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted(root.glob("*/resources/*.json"))}
+    """Load external rows and apply any graph-specific resource rights decisions."""
+    rfiles = {p.relative_to(root).as_posix(): json.loads(p.read_text(encoding="utf-8"))
+              for p in sorted(root.glob("*/resources/*.json"))}
+    policy = root / "ext" / "resource_rights.json"
+    rights = json.loads(policy.read_text(encoding="utf-8")) if policy.exists() else {}
+    remaining = set(rights)
+    loaded = {}
+    for path, data in rfiles.items():
+        resources = []
+        for resource in data["resources"]:
+            rid = resource["id"]
+            if rid not in rights:
+                if resource.get("licence") == "proprietary":
+                    raise ValueError(f"{policy}: missing resource rights decision for {rid}")
+                resources.append(resource)
+                continue
+            decision = rights[rid]
+            if (rid not in remaining or resource.get("url") != decision["source_url"]
+                    or resource.get("licence") != "proprietary" or resource.get("from_source") is not None):
+                raise ValueError(f"{policy}: resource rights decision no longer matches {rid}")
+            remaining.remove(rid)
+            disposition = decision["disposition"]
+            if disposition in {"conditional", "unverified"}:
+                continue
+            if disposition not in {"eligible", "link_only"}:
+                raise ValueError(f"{policy}: invalid resource rights disposition for {rid}")
+            url = decision.get("url", resource["url"])
+            target = urlsplit(url)
+            if target.scheme != "https" or not target.hostname or target.username is not None:
+                raise ValueError(f"{policy}: invalid external URL for {rid}")
+            reference = {**resource, "url": url, "reference_only": True,
+                         "licence": decision["content_licence"] if disposition == "eligible" else "link_only"}
+            if disposition == "link_only":
+                reference["role"] = "platform"
+            if decision.get("homepage"):
+                reference["title"] += " (publisher homepage)"
+            resources.append(reference)
+        if resources or not data["resources"]:
+            loaded[path] = {**data, "resources": resources}
+    if remaining:
+        raise ValueError(f"{policy}: unknown resource IDs: {', '.join(sorted(remaining))}")
+    return loaded
 
 
 def ext_sources(root):

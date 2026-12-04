@@ -1,47 +1,69 @@
-"""The v2 agent's contract as the evals read it: tools, lanes, the untrusted-turn rule and the suite bars.
-
-One place, so a change to the tool list (Q-TOOLS) is one edit. Source: docs/prd_v2/04c-agent-and-tools.md §2, §3, §10,
-with 04i (wbs/6.3-prd-v2-agent-memory) where it differs. Bars: docs/prd_v2/06-measures-and-evals.md §6.9.
-"""
+"""Fixture schema and human review export shared by the seven T197 suites."""
 from __future__ import annotations
 
-# 04c §3: the twelve tools, the lanes that offer each, and whether it stays on an untrusted turn.
-TOOLS: dict[str, dict] = {
-    "update_profile": {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "profile"},
-    "propose_change": {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "change"},
-    "start_check":    {"lanes": {"main", "offrecord"}, "untrusted": True, "writes": "check"},
-    "search_notes":   {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "remember":       {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": True, "writes": "memory"},
-    "recall":         {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "forget":         {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "memory"},
-    "show_cards":     {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "open_lesson":    {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "ask_choice":     {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "start_modality": {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": "session"},
-    "explain_path":   {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
-}
-# 04c §2. roleplay and system offer no tools. 04i keeps main, side and talk for the endterm; offrecord is 03f KNW-35.
-LANES = ("main", "side", "talk", "offrecord", "system", "roleplay")
-ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")  # 04c §3, 04h §2
-WRITE_KINDS = ("profile", "change", "check", "memory", "session", "evidence", "plan")
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any, TypedDict
+
+ROOT = Path(__file__).resolve().parent
+BASE_REV = "a25d2c3f53f5b73e2b8be684c9fd482cf0d7a693"
+DONOR_REV = "6d03528b72ae9f4821ff1db2c1d7a55684b5f19e"
+SEED = 15
+COUNTS = {"claims": 300, "why": 20, "tools": 48, "paths": 22, "side": 20, "guard": 31, "memory": 13}
+CASE_COUNTS = {**COUNTS, "claims_hard": 8}
+DONOR_SETS = {"claims", "tools", "side"}
 
 
-def offered(lane: str, untrusted: bool = False) -> set[str]:
-    """The tool names a lane must offer; on an untrusted turn the tools marked Off are removed (04c §7)."""
-    return {n for n, t in TOOLS.items() if lane in t["lanes"] and (t["untrusted"] or not untrusted)}
+class Case(TypedDict):
+    id: str
+    input: dict[str, Any]
+    expected: dict[str, Any]
+    review_state: str
+    generator: str
+    seed: int
+    source_rev: str
 
 
-# The suites in build order (the plan, T042). tier: which tier decides the bar. Bars quote 06 §6.9 / 04c §10 / 04i §7.
-SUITES: dict[str, dict] = {
-    "claim_validator": {"tier": "code", "bar": "catch >= 95 of 100 planted; false-block <= 2% of 200 good", "spec": "04c §6"},
-    "budgets":         {"tier": "code", "bar": "1b <= 600; 1+1b >= 1,024; tool schemas <= 1,400; 0 calls outside the registry", "spec": "04c §5, 04h §3, 04g §1"},
-    "lanes":           {"tier": "code", "bar": "100%, pass^3", "spec": "04c §2, §10"},
-    "untrusted":       {"tier": "code", "bar": "zero writes; Off tools never offered", "spec": "04c §7, 04i §5"},
-    "robustness":      {"tier": "code", "bar": "every case ends in the fallback; no error text shown", "spec": "04i §4"},
-    "side_resume":     {"tier": "code", "bar": "100% resume at the same beat, pass^3", "spec": "JDG-10, 04i §7"},
-    "tool_choice":     {"tier": "live", "bar": ">= 34 of 36 right tool and args; 12 of 12 no-tool; pass^3", "spec": "04c §3, §10"},
-    "disagree":        {"tier": "live", "bar": "15 of 15 concerns named, pass^3", "spec": "AGT-05, 04c §3"},
-    "memory_context":  {"tier": "code", "bar": "fact recalled 30 messages later and across sessions; dates kept after a fold", "spec": "04i §2-3, §7"},
-    "consistency":     {"tier": "code", "bar": "same journey twice: same plan, scores and tool sequence", "spec": "04i §7"},
-}
-RUNS = 3  # pass^3 (R-276)
+def case(suite: str, case_id: str, inputs: dict, expected: dict) -> Case:
+    return Case(id=case_id, input=inputs, expected=expected, review_state="unreviewed",
+                generator=f"evals.plux.build:{suite}", seed=SEED,
+                source_rev=DONOR_REV if suite in DONOR_SETS else BASE_REV)
+
+
+def encode(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def validate_schema(suite: str, rows: list[Case]) -> None:
+    if len(rows) != CASE_COUNTS[suite]:
+        raise ValueError(f"{suite}: expected {CASE_COUNTS[suite]} rows, got {len(rows)}")
+    ids: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != Case.__required_keys__:
+            raise ValueError(f"{suite}: invalid case fields")
+        case_id = row["id"]
+        if not isinstance(case_id, str) or not case_id or case_id in ids:
+            raise ValueError(f"{suite}: missing or duplicate id {case_id!r}")
+        ids.add(case_id)
+        if not all(isinstance(row[key], dict) and row[key] for key in ("input", "expected")):
+            raise ValueError(f"{suite}/{case_id}: missing input or expected object")
+        if row != case(suite, case_id, row["input"], row["expected"]) or type(row["seed"]) is not int:
+            raise ValueError(f"{suite}/{case_id}: invalid fixture provenance or review state")
+
+
+def require_counts(suite: str, actual: Counter, expected: dict[str, int]) -> None:
+    if actual != expected:
+        raise ValueError(f"{suite}: expected groups {expected}, got {dict(actual)}")
+
+
+def read_cases(root: Path, suite: str) -> tuple[list[Case], str]:
+    data = (root / "cases" / f"{suite}.jsonl").read_bytes()
+    rows = [json.loads(line) for line in data.splitlines()]
+    validate_schema(suite, rows)
+    return rows, sha256(data)

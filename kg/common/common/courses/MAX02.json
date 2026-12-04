@@ -35,7 +35,7 @@
     ]},
     {"id": "ordinary_differential_equations", "name": "First-order ODEs", "source": "syllabus", "children": [
       {"id": "separable_linear_first_order", "name": "Separable and linear first-order equations", "requires": ["riemann_integral"]},
-      {"id": "exact_equations_integrating_factor", "name": "Exact equations and integrating factors", "source": "syllabus", "requires": ["separable_linear_first_order", "partial_derivatives"]},
+      {"id": "exact_equations_integrating_factor", "name": "Exact equations and integrating factors", "source": "syllabus", "requires": ["partial_derivatives"]},
       {"id": "picard_iteration", "name": "Picard's iteration and existence of solutions", "source": "syllabus", "requires": ["separable_linear_first_order"]}
     ]},
     {"id": "higher_order_linear_odes", "name": "Linear ODEs of n-th order", "source": "syllabus", "children": [
