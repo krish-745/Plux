@@ -743,7 +743,8 @@ def main():
 
     for sub in ("profiles", "hidden", "named"):
         for f in (HERE / sub).glob("*.yaml"):
-            f.unlink()
+            if f.name != "distress_chat.yaml":  # hand-kept T185 gold, not generated (coverage.py DISTRESS_GOLD)
+                f.unlink()
 
     for i, spec in enumerate(specs, 1):
         sid = f"S{i:03d}"
