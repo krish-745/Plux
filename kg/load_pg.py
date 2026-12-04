@@ -26,6 +26,112 @@ GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py
 ROOT = HERE / GRAPH
 assert GRAPH in ("cs", "me", "econ", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
+RULES_DIR = HERE.parent / "seed" / "rules"
+COURSE_COLUMNS = RULES_DIR / "course_columns.jsonl"
+RULES_SOURCES = RULES_DIR / "sources.csv"
+FALLBACK_ALIASES = HERE.parent / "prototype" / "api" / "seed" / "course_alias.json"
+COURSE_TYPE_MAP = {
+    "Core": "Core",
+    "DE": "DE",
+    "IDE": "IDE",
+    "External": "External",
+    "HSS": "IDE",
+    "SPEC": "DE",
+    "minor": "IDE",
+}
+
+
+def map_course_type(raw_type: str) -> str:
+    """Map seed/rules/course_columns.jsonl course_type onto kg_courses.course_type."""
+    if raw_type not in COURSE_TYPE_MAP:
+        raise ValueError(f"unknown course_type {raw_type!r}")
+    return COURSE_TYPE_MAP[raw_type]
+
+
+def _default_alias_fn():
+    """Use pipeline/codes.py to_alias() when the private alias table exists, else the packaged alias map."""
+    try:
+        import codes  # pipeline/codes.py
+    except ImportError:
+        codes = None
+    if codes is not None and codes.ALIASES.is_file():
+        return codes.to_alias
+    if FALLBACK_ALIASES.is_file():
+        tab = json.loads(FALLBACK_ALIASES.read_text(encoding="utf-8"))
+        if codes is not None:
+            return lambda s: codes.rewrite(s, tab)
+        return lambda s: tab.get(s, s)
+    return lambda s: s
+
+
+def _rule_source_locators(sources_path: Path) -> dict[str, str]:
+    if not sources_path.is_file():
+        return {}
+    import csv
+    with sources_path.open(encoding="utf-8", newline="") as fh:
+        return {
+            row["source_key"]: row["locator"]
+            for row in csv.DictReader(fh)
+            if row.get("source_key") and row.get("locator")
+        }
+
+
+def course_columns_by_alias(
+    columns_path: Path | None = None,
+    sources_path: Path | None = None,
+    alias_fn=None,
+) -> tuple[dict[str, dict], list[str]]:
+    """Map seed/rules/course_columns.jsonl rows onto kg_courses aliases via pipeline/codes.py to_alias().
+
+    Returns (by_alias, unmapped_codes). Never invents an alias when none is recorded.
+    """
+    columns_path = COURSE_COLUMNS if columns_path is None else Path(columns_path)
+    sources_path = RULES_SOURCES if sources_path is None else Path(sources_path)
+    if not columns_path.is_file():
+        return {}, []
+    to_alias = _default_alias_fn() if alias_fn is None else alias_fn
+    locators_by_source = _rule_source_locators(sources_path)
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    unmapped: set[str] = set()
+    for line in columns_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        code = row["course_code"]
+        alias = to_alias(code)
+        if alias == code:
+            unmapped.add(code)
+            continue
+        grouped[alias].append(row)
+
+    out: dict[str, dict] = {}
+    for alias, group in sorted(grouped.items()):
+        offers = {r["semester_offered"].strip().lower() for r in group if r.get("semester_offered")}
+        if "both" in offers or {"odd", "even"} <= offers:
+            semester_offered = "both"
+        elif offers:
+            semester_offered = next(iter(offers))
+        else:
+            semester_offered = None
+        modes = [r["mode"].strip() for r in group if r.get("mode")]
+        published_modes = [m for m in modes if m != "not published"]
+        mode = published_modes[0] if published_modes else (modes[0] if modes else None)
+        locs = {
+            locators_by_source.get(r.get("source", ""), r.get("source", ""))
+            for r in group if r.get("source")
+        }
+        dates = [r["as_of"].strip() for r in group if r.get("as_of")]
+        verifiers = [(r.get("verified_by") or "").strip() for r in group]
+        verified_by = ", ".join(sorted(set(verifiers))) if verifiers and all(verifiers) else "proposed"
+        out[alias] = {
+            "mode": mode,
+            "semester_offered": semester_offered,
+            "source_locator": "; ".join(sorted(locs)) if locs else None,
+            "as_of": max(dates) if dates else None,
+            "verified_by": verified_by,
+            "course_type": map_course_type(group[0]["course_type"]) if group[0].get("course_type") else None,
+        }
+    return out, sorted(unmapped)
 
 
 def _text(name):
@@ -248,6 +354,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
 
     # origin (D016): internal or external on every node except skills and goals (None)
     ext_course = {c["course_id"] for c in courses if c.get("origin") == "external"}
+    col_meta, _ = course_columns_by_alias()
     nodes, courses_r, topics_r, skills_r, goals_r = [], [], [], [], []
     for c in courses:
         if c["course_id"] in ext_course:  # an area of new skills: a grouping, not a course anyone takes
@@ -255,9 +362,11 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             topics_r.append((c["course_id"], "area", c["course_name"]))
             continue
         nodes.append((c["course_id"], "course", "internal"))
+        meta = col_meta.get(c["course_id"], {})
         courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
-                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None, c.get("ltpc"),
-                          c.get("summer", False)))
+                          c["semester"], map_course_type(c["course_type"]), c["credits"], has_lab(c.get("ltpc")), None, None,
+                          c.get("ltpc"), c.get("summer", False), meta.get("mode"), meta.get("semester_offered"),
+                          meta.get("source_locator"), meta.get("as_of"), meta.get("verified_by")))
     for n in graph["nodes"]:
         if n["is_leaf"]:
             nodes.append((n["id"], "skill", None))
@@ -332,7 +441,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     for f in load_resources(ROOT).values():
         c = f["course"]
         nodes.append((c["id"], "course", "external"))
-        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False))
+        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False, None, None, None, None, None))
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
@@ -410,7 +519,8 @@ def load(conn, data, sources, reset=False, *, commit=True):
 
     copy("kg_nodes", ("id", "kind", "origin", "graph"), [(*r, GRAPH) for r in data["nodes"]])
     copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab",
-                        "url", "licence", "ltpc", "summer"), data["courses"])
+                        "url", "licence", "ltpc", "summer", "mode", "semester_offered", "source_locator", "as_of",
+                        "verified_by"), data["courses"])
     copy("kg_programme_slots", ("programme", "slot", "course_id", "graph"), [(*r, GRAPH) for r in data.get("slots", [])])
     copy("kg_topics", ("id", "kind", "name"), data["topics"])
     copy("kg_skills", ("id", "name", "aliases", "course_id", "source"), data["skills"])
@@ -466,9 +576,9 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
     ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}'"
                  ' AND origin IS DISTINCT FROM \'upload\' ORDER BY id COLLATE "C"', "id, kind, origin, graph"),
-    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
+    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer, mode, semester_offered, source_locator, as_of, verified_by"
                    ' FROM kg_courses WHERE id IN {own} ORDER BY id COLLATE "C"',
-     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
+     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer, mode, semester_offered, source_locator, as_of, verified_by"),
     ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}'"
                            ' ORDER BY programme COLLATE "C", slot COLLATE "C", course_id COLLATE "C"',
      "programme, slot, course_id, graph"),
