@@ -1,21 +1,44 @@
-// The speech client (Part 5 v4 §5.3, v3): speech to text in a worker; the Professor's voice is Kokoro in a second
-// worker (tts.ts) or Indus streamed from our own API. Audio from the mic never leaves the device; the browser only
+// The speech client (Part 5 v4 §5.3, v3): speech to text in a worker; the Professor's voice is streamed from our own
+// API (Supertonic 3 or Kokoro from the tts container, §5.20, or Indus), or made on this device in a second worker
+// (tts.ts). Audio from the mic never leaves the device; the browser only
 // ever asks for lines the server stored, by reference.
 
-export type SttEngine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "moonshine"
-export type TtsEngine = "kokoro" | "indus" | "off"
+export type SttDevice = "wasm" | "webgpu"
+export type SttEngine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "whisper_turbo" | "moonshine"
+  | "parakeet"
+export type TtsEngine = "kokoro" | "supertonic" | "indus" | "off"
+
+/** Is the voice made in this browser from the web image's files (the TTS worker)? Kokoro and Supertonic are, unless
+ *  the server makes them (`where: "server"`, §5.20); Indus is always the server's. */
+export const browserVoice = (tts?: { engine?: TtsEngine | null; where?: TtsWhere | null } | null) =>
+  !!tts && (tts.engine === "kokoro" || tts.engine === "supertonic") && tts.where !== "server"
+export type TtsWhere = "server" | "browser"
+
+export type SttConfig = {
+  engine?: SttEngine
+  model?: string
+  dtype?: string
+  device?: SttDevice
+  languages?: string[]
+  script?: string
+  download_mb?: number
+  fallback?: SttConfig // the CPU model to use where `device` (WebGPU) isn't there or fails to load
+}
 
 export type SpeechConfig = {
   enabled: boolean
   fake: boolean
-  stt: { engine?: SttEngine; model?: string; languages?: string[]; script?: string; download_mb?: number }
+  stt: SttConfig
   tts: {
     engine: TtsEngine
+    where?: TtsWhere | null // server: streamed from our API as 24 kHz PCM; browser: made in this tab
     available: boolean
-    fallback_from: TtsEngine | null
+    fallback_from: TtsEngine | "server" | null
     model?: string
     voice?: string
     dtype?: string
+    steps?: number // Supertonic's denoising steps
+    device?: SttDevice // webgpu by default for a browser voice; tts.ts uses the CPU where WebGPU isn't there or fails
     languages: string[]
     rate: number
     format?: string
@@ -39,7 +62,27 @@ export type SpeechPrefs = {
 /** What the speech card says the device downloads: speech in, plus Kokoro when it is the voice (Indus runs on our
  *  server). About 157 MB with the defaults. */
 export function downloadMb(cfg: SpeechConfig): number {
-  return (cfg.stt.download_mb ?? 0) + (cfg.tts.engine === "kokoro" ? cfg.tts.download_mb : 0)
+  return (cfg.stt.download_mb ?? 0) + (browserVoice(cfg.tts) ? cfg.tts.download_mb : 0)
+}
+
+/** Can this browser run a WebGPU model with fp16 weights (Whisper turbo q4f16)? An adapter alone isn't enough: without
+ *  shader-f16 the fp16 parts of the model don't load. */
+export async function webgpuF16(): Promise<boolean> {
+  try {
+    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<{ features: Set<string> } | null> } }).gpu
+    const adapter = gpu ? await gpu.requestAdapter() : null
+    return !!adapter && adapter.features.has("shader-f16")
+  } catch {
+    return false
+  }
+}
+
+/** The speech-in model for this device: a WebGPU model where the browser can run it, else its CPU fallback. Call it on
+ *  the config before anything reads cfg.stt, so the download size, the files and the worker all agree. */
+export async function resolveStt(cfg: SpeechConfig): Promise<SpeechConfig> {
+  const fb = cfg.stt.fallback
+  if (!fb || cfg.stt.device !== "webgpu" || cfg.fake || (await webgpuF16())) return cfg
+  return { ...cfg, stt: fb }
 }
 
 /** A transcript, or why the guard dropped the clip (guard.ts). */
@@ -79,13 +122,27 @@ export function loadSpeech(cfg: SpeechConfig, onProgress?: (p: number) => void):
         if (m.id != null) {
           waiting.get(m.id)?.reject(new Error(m.message))
           waiting.delete(m.id)
-        } else reject(new Error(m.message))
+        } else onLoadError(m.message)
       }
     }
-    worker.postMessage({ type: "load", engine: cfg.stt.engine, model: cfg.stt.model, fake: cfg.fake })
+    const load = (s: SttConfig) =>
+      worker!.postMessage({ type: "load", engine: s.engine, model: s.model, dtype: s.dtype, device: s.device ?? "wasm",
+                            fake: cfg.fake })
+    let fellBack = false
+    const onLoadError = (message: string) => {
+      // WebGPU said yes but the model still failed (a driver, memory): use the CPU model rather than no speech
+      if (!fellBack && cfg.stt.fallback) {
+        fellBack = true
+        console.warn(`speech: ${cfg.stt.engine} didn't load on ${cfg.stt.device} (${message}); using ${cfg.stt.fallback.engine}`)
+        load(cfg.stt.fallback)
+      } else reject(new Error(message))
+    }
+    load(cfg.stt)
   })
   ready.catch(() => {
     ready = null
+    worker?.terminate() // a failed load leaves nothing running; the next loadSpeech starts a fresh worker
+    worker = null
   })
   return ready
 }
