@@ -5,6 +5,713 @@
   "version": "0.1.0"
  },
  "paths": {
+  "/api/calendar/week": {
+   "post": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Calendar Week",
+    "description": "Return a preview for explicit inputs; do not infer a student's courses or cohort.",
+    "operationId": "calendar_week_api_calendar_week_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WeekRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Calendar Week Api Calendar Week Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calendar/student/{sid}": {
+   "get": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Student Calendar",
+    "operationId": "student_calendar_api_calendar_student__sid__get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Student Calendar Api Calendar Student  Sid  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calendar/student/{sid}/settings": {
+   "put": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Set Student Calendar",
+    "operationId": "set_student_calendar_api_calendar_student__sid__settings_put",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StudentCalendarSettings"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Set Student Calendar Api Calendar Student  Sid  Settings Put"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calendar/student/{sid}/exams": {
+   "post": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Add Student Exam",
+    "operationId": "add_student_exam_api_calendar_student__sid__exams_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StudentExam"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Add Student Exam Api Calendar Student  Sid  Exams Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calendar/student/{sid}/exams/{exam_id}": {
+   "delete": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Delete Student Exam",
+    "operationId": "delete_student_exam_api_calendar_student__sid__exams__exam_id__delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "exam_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Exam Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Delete Student Exam Api Calendar Student  Sid  Exams  Exam Id  Delete"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calendar/student/{sid}/slots": {
+   "post": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Add Student Slot",
+    "operationId": "add_student_slot_api_calendar_student__sid__slots_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StudentTimeSlot"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Add Student Slot Api Calendar Student  Sid  Slots Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calendar/student/{sid}/slots/{slot_id}": {
+   "delete": {
+    "tags": [
+     "academic calendar"
+    ],
+    "summary": "Delete Student Slot",
+    "operationId": "delete_student_slot_api_calendar_student__sid__slots__slot_id__delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "slot_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Slot Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Delete Student Slot Api Calendar Student  Sid  Slots  Slot Id  Delete"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/calendar/overrides": {
+   "get": {
+    "tags": [
+     "admin calendar"
+    ],
+    "summary": "List Overrides",
+    "operationId": "list_overrides_api_admin_calendar_overrides_get",
+    "parameters": [
+     {
+      "name": "start",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date",
+       "title": "Start"
+      }
+     },
+     {
+      "name": "end",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date",
+       "title": "End"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response List Overrides Api Admin Calendar Overrides Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "admin calendar"
+    ],
+    "summary": "Put Override",
+    "operationId": "put_override_api_admin_calendar_overrides_put",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CalendarOverride"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Put Override Api Admin Calendar Overrides Put"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "admin calendar"
+    ],
+    "summary": "Delete Override",
+    "operationId": "delete_override_api_admin_calendar_overrides_delete",
+    "parameters": [
+     {
+      "name": "day",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date",
+       "title": "Day"
+      }
+     },
+     {
+      "name": "cohort",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "enum": [
+        "all",
+        "other",
+        "first_year",
+        "continuing_ug",
+        "first_year_2026"
+       ],
+       "type": "string",
+       "title": "Cohort"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "enum": [
+        "holiday",
+        "swap",
+        "event",
+        "cancel_holiday",
+        "cancel_swap",
+        "cancel_event"
+       ],
+       "type": "string",
+       "title": "Kind"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Delete Override Api Admin Calendar Overrides Delete"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/record": {
+   "get": {
+    "tags": [
+     "academic record"
+    ],
+    "summary": "Read Record",
+    "operationId": "read_record_api_students__sid__record_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "term",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "exclusiveMinimum": 0
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Term"
+      }
+     },
+     {
+      "name": "course_code",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Course Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecordSnapshot"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "academic record"
+    ],
+    "summary": "Add Record",
+    "operationId": "add_record_api_students__sid__record_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecordAdd"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecordWrite"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "academic record"
+    ],
+    "summary": "Edit Record",
+    "operationId": "edit_record_api_students__sid__record_patch",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecordEdit"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecordWrite"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/onboarding/options": {
    "get": {
     "tags": [
@@ -2020,6 +2727,144 @@
        "text/html": {
         "schema": {
          "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/turns": {
+   "get": {
+    "tags": [
+     "admin console",
+     "admin console"
+    ],
+    "summary": "Turns",
+    "description": "Newest first. `before` is a p1_turns id, for the next page.",
+    "operationId": "turns_api_admin_students__sid__turns_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "before",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Before"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Turns Api Admin Students  Sid  Turns Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/turns/{turn_id}/calls/{call_id}": {
+   "get": {
+    "tags": [
+     "admin console",
+     "admin console"
+    ],
+    "summary": "Call Prompt",
+    "description": "One model call in full: system, messages and answer, as logged.",
+    "operationId": "call_prompt_api_admin_students__sid__turns__turn_id__calls__call_id__get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "turn_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Turn Id"
+      }
+     },
+     {
+      "name": "call_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Call Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Call Prompt Api Admin Students  Sid  Turns  Turn Id  Calls  Call Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
         }
        }
       }
@@ -4731,6 +5576,1681 @@
     }
    }
   },
+  "/api/students/{sid}/todos/schedule/{row_id}": {
+   "get": {
+    "summary": "Schedule",
+    "operationId": "schedule_api_students__sid__todos_schedule__row_id__get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "row_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Row Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Schedule Api Students  Sid  Todos Schedule  Row Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/todos/refresh": {
+   "post": {
+    "summary": "Refresh",
+    "description": "Start or resume Today's to-do list without writing a claim or an assessment result.",
+    "operationId": "refresh_api_students__sid__todos_refresh_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Refresh Api Students  Sid  Todos Refresh Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/todos/{todo_id}/accept": {
+   "post": {
+    "summary": "Accept",
+    "operationId": "accept_api_students__sid__todos__todo_id__accept_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "todo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Todo Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Accept Api Students  Sid  Todos  Todo Id  Accept Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/todos/{todo_id}/skip": {
+   "post": {
+    "summary": "Skip",
+    "operationId": "skip_api_students__sid__todos__todo_id__skip_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "todo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Todo Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Skip"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Skip Api Students  Sid  Todos  Todo Id  Skip Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/todos/{todo_id}/done": {
+   "post": {
+    "summary": "Done",
+    "operationId": "done_api_students__sid__todos__todo_id__done_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "todo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Todo Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Done Api Students  Sid  Todos  Todo Id  Done Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/rewards": {
+   "get": {
+    "summary": "Get Rewards",
+    "operationId": "get_rewards_api_students__sid__rewards_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Rewards Api Students  Sid  Rewards Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/rewards/shop/{item}": {
+   "post": {
+    "summary": "Buy",
+    "operationId": "buy_api_students__sid__rewards_shop__item__post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "item",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Item"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Buy Api Students  Sid  Rewards Shop  Item  Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/challenges/daily": {
+   "get": {
+    "summary": "Daily",
+    "operationId": "daily_api_students__sid__challenges_daily_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Daily Api Students  Sid  Challenges Daily Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/challenges/daily/answers": {
+   "post": {
+    "summary": "Answer Daily",
+    "operationId": "answer_daily_api_students__sid__challenges_daily_answers_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeckAnswer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Answer Daily Api Students  Sid  Challenges Daily Answers Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/challenges/daily/stop": {
+   "post": {
+    "summary": "Stop Daily",
+    "operationId": "stop_daily_api_students__sid__challenges_daily_stop_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DayRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Stop Daily Api Students  Sid  Challenges Daily Stop Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/challenges/ghost/start": {
+   "post": {
+    "summary": "Start Ghost",
+    "operationId": "start_ghost_api_students__sid__challenges_ghost_start_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DayRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Start Ghost Api Students  Sid  Challenges Ghost Start Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/challenges/ghost/finish": {
+   "post": {
+    "summary": "Finish Ghost",
+    "operationId": "finish_ghost_api_students__sid__challenges_ghost_finish_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GhostFinish"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Finish Ghost Api Students  Sid  Challenges Ghost Finish Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/challenges/confidence": {
+   "get": {
+    "summary": "Confidence",
+    "operationId": "confidence_api_students__sid__challenges_confidence_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Confidence Api Students  Sid  Challenges Confidence Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/mock/goals/{goal}": {
+   "get": {
+    "tags": [
+     "goal mocks"
+    ],
+    "summary": "Goal Forms",
+    "description": "Use GRE_QUANT for the two-section GRE Quantitative Reasoning blueprint.",
+    "operationId": "goal_forms_api_students__sid__mock_goals__goal__get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "goal",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Goal"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/mock/goals/{goal}/attempt": {
+   "get": {
+    "tags": [
+     "goal mocks"
+    ],
+    "summary": "Attempt State",
+    "description": "For GRE_QUANT, returns only the current server-timed section.",
+    "operationId": "attempt_state_api_students__sid__mock_goals__goal__attempt_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "goal",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Goal"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "goal mocks"
+    ],
+    "summary": "Start Attempt",
+    "description": "Starts or resumes a goal mock, including GRE_QUANT.",
+    "operationId": "start_attempt_api_students__sid__mock_goals__goal__attempt_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "goal",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Goal"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/mock/goals/{goal}/attempt/answers/{qid}": {
+   "put": {
+    "tags": [
+     "goal mocks"
+    ],
+    "summary": "Save Answer",
+    "operationId": "save_answer_api_students__sid__mock_goals__goal__attempt_answers__qid__put",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "goal",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Goal"
+      }
+     },
+     {
+      "name": "qid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Qid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/prototype__api__goal_mocks__Answer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/mock/goals/{goal}/attempt/submit": {
+   "post": {
+    "tags": [
+     "goal mocks"
+    ],
+    "summary": "Submit Attempt",
+    "operationId": "submit_attempt_api_students__sid__mock_goals__goal__attempt_submit_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "goal",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Goal"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AttemptRef"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/mock/goals/{goal}/attempt/advance": {
+   "post": {
+    "tags": [
+     "goal mocks"
+    ],
+    "summary": "Advance Section",
+    "description": "Finish GRE Quant section 1 early, starting the section 2 clock once.",
+    "operationId": "advance_section_api_students__sid__mock_goals__goal__attempt_advance_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "goal",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Goal"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AttemptRef"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/mock/quant-interview": {
+   "post": {
+    "tags": [
+     "quant interview"
+    ],
+    "summary": "Start Interview",
+    "description": "Offer a seeded probability interview for the Plux role-play turn API.",
+    "operationId": "start_interview_api_students__sid__mock_quant_interview_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Start Interview Api Students  Sid  Mock Quant Interview Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/mental-maths": {
+   "get": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Sprint State",
+    "description": "Read the standalone M21 pool or its current attempt without starting the 8-minute clock.",
+    "operationId": "sprint_state_api_students__sid__arena_mental_maths_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Sprint State Api Students  Sid  Arena Mental Maths Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Start Sprint",
+    "description": "Start or resume the server-timed, forward-only 80-question Arena sprint.",
+    "operationId": "start_sprint_api_students__sid__arena_mental_maths_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Start Sprint Api Students  Sid  Arena Mental Maths Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/arena/mental-maths/action": {
+   "post": {
+    "tags": [
+     "arena"
+    ],
+    "summary": "Sprint Answer",
+    "description": "Answer or skip the current question. Right +1, wrong -1, skipped 0.",
+    "operationId": "sprint_answer_api_students__sid__arena_mental_maths_action_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/prototype__api__quant_mock__Answer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Sprint Answer Api Students  Sid  Arena Mental Maths Action Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/readiness": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Readiness",
+    "operationId": "readiness_api_admin_lab_readiness_get",
+    "parameters": [
+     {
+      "name": "student_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Student Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Readiness Api Admin Lab Readiness Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/snapshot": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Snapshot",
+    "operationId": "snapshot_api_admin_lab_snapshot_get",
+    "parameters": [
+     {
+      "name": "student_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Student Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Snapshot Api Admin Lab Snapshot Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/first-week": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "First Week",
+    "operationId": "first_week_api_admin_lab_first_week_get",
+    "parameters": [
+     {
+      "name": "student_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Student Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response First Week Api Admin Lab First Week Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/presets/{preset}": {
+   "post": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Run Preset",
+    "operationId": "run_preset_api_admin_lab_presets__preset__post",
+    "parameters": [
+     {
+      "name": "preset",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "up",
+        "down",
+        "hours",
+        "course",
+        "goal",
+        "new"
+       ],
+       "type": "string",
+       "title": "Preset"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PresetInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "409": {
+      "description": "The engine blocked the preview"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/lever-suite": {
+   "post": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Lever Suite",
+    "operationId": "lever_suite_api_admin_lab_lever_suite_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LeverSuiteInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Lever Suite Api Admin Lab Lever Suite Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/simulate": {
+   "post": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Simulate",
+    "operationId": "simulate_api_admin_lab_simulate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SimulationInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Simulate Api Admin Lab Simulate Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/simulate/{scenario_id}": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Simulation Result",
+    "operationId": "simulation_result_api_admin_lab_simulate__scenario_id__get",
+    "parameters": [
+     {
+      "name": "scenario_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Scenario Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Simulation Result Api Admin Lab Simulate  Scenario Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/bank": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Bank",
+    "operationId": "bank_api_admin_lab_bank_get",
+    "parameters": [
+     {
+      "name": "graph",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Graph"
+      }
+     },
+     {
+      "name": "skill",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Skill"
+      }
+     },
+     {
+      "name": "trust",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "all",
+        "proposed",
+        "machine-checked",
+        "person-checked",
+        "calibrated"
+       ],
+       "type": "string",
+       "default": "all",
+       "title": "Trust"
+      }
+     },
+     {
+      "name": "figures_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Figures Only"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Bank Api Admin Lab Bank Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/bank/coverage": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Bank Coverage",
+    "operationId": "bank_coverage_api_admin_lab_bank_coverage_get",
+    "parameters": [
+     {
+      "name": "graph",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Graph"
+      }
+     },
+     {
+      "name": "skill",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Skill"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Bank Coverage Api Admin Lab Bank Coverage Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/proof-rule": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Proof Rule",
+    "operationId": "proof_rule_api_admin_lab_proof_rule_get",
+    "parameters": [
+     {
+      "name": "student_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Student Id"
+      }
+     },
+     {
+      "name": "topic",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Topic"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Proof Rule Api Admin Lab Proof Rule Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/admin/cost": {
    "get": {
     "tags": [
@@ -4760,6 +7280,153 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Cost Api Admin Cost Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/notebook": {
+   "post": {
+    "summary": "Save",
+    "operationId": "save_api_students__sid__notebook_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlockSave"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Save Api Students  Sid  Notebook Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "Blocks",
+    "operationId": "blocks_api_students__sid__notebook_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Blocks Api Students  Sid  Notebook Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/notebook/{block_id}/versions": {
+   "get": {
+    "summary": "Versions",
+    "operationId": "versions_api_students__sid__notebook__block_id__versions_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "block_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Block Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Versions Api Students  Sid  Notebook  Block Id  Versions Get"
         }
        }
       }
@@ -7640,6 +10307,63 @@
     }
    }
   },
+  "/api/admin/speech/server": {
+   "get": {
+    "summary": "Admin Speech Server",
+    "description": "The tts container: is it up, which engines it loaded, their threads and load times.",
+    "operationId": "admin_speech_server_api_admin_speech_server_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Admin Speech Server Api Admin Speech Server Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/speech/say": {
+   "post": {
+    "summary": "Admin Speech Say",
+    "operationId": "admin_speech_say_api_admin_speech_say_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ServerSay"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/speech/say": {
    "get": {
     "summary": "Speech Say",
@@ -8185,6 +10909,85 @@
  },
  "components": {
   "schemas": {
+   "AcademicRecordRow": {
+    "properties": {
+     "term": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Term"
+     },
+     "course_code": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Course Code"
+     },
+     "credits": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Credits"
+     },
+     "grade_scale": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Grade Scale"
+     },
+     "grade": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Grade"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "passed",
+       "failed"
+      ],
+      "title": "Result"
+     },
+     "backlog": {
+      "type": "boolean",
+      "title": "Backlog",
+      "default": false
+     },
+     "repeat": {
+      "type": "boolean",
+      "title": "Repeat",
+      "default": false
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "student",
+       "transcript",
+       "admin"
+      ],
+      "title": "Source"
+     },
+     "student_id": {
+      "type": "string",
+      "title": "Student Id"
+     },
+     "revision": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Revision"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "term",
+     "course_code",
+     "credits",
+     "grade_scale",
+     "grade",
+     "result",
+     "source",
+     "student_id",
+     "revision"
+    ],
+    "title": "AcademicRecordRow"
+   },
    "AddCourse": {
     "properties": {
      "op": {
@@ -8532,6 +11335,78 @@
     ],
     "title": "BlockAnswers"
    },
+   "BlockSave": {
+    "properties": {
+     "block_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Block Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "text",
+       "scene",
+       "question",
+       "citation",
+       "own words"
+      ],
+      "title": "Kind"
+     },
+     "source_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Id"
+     },
+     "skill_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Skill Id"
+     },
+     "author": {
+      "type": "string",
+      "enum": [
+       "student",
+       "plux",
+       "verbatim"
+      ],
+      "title": "Author"
+     },
+     "content": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/JsonValue"
+      },
+      "type": "object",
+      "title": "Content"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "author",
+     "content"
+    ],
+    "title": "BlockSave"
+   },
    "BoardTap": {
     "properties": {
      "skill": {
@@ -8556,6 +11431,144 @@
      "correct"
     ],
     "title": "BoardTap"
+   },
+   "CalendarOptions": {
+    "properties": {
+     "cohort": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "other",
+         "first_year"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cohort"
+     },
+     "exam_schedule_known": {
+      "type": "boolean",
+      "title": "Exam Schedule Known",
+      "default": false
+     },
+     "exam_schedule_period": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Exam Schedule Period"
+     },
+     "autumn_semester_2026": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 11.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Autumn Semester 2026"
+     },
+     "commitments": {
+      "items": {
+       "$ref": "#/components/schemas/Commitment"
+      },
+      "type": "array",
+      "title": "Commitments"
+     }
+    },
+    "type": "object",
+    "title": "CalendarOptions",
+    "description": "Facts under constraints['academic_calendar']."
+   },
+   "CalendarOverride": {
+    "properties": {
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "cohort": {
+      "type": "string",
+      "enum": [
+       "all",
+       "other",
+       "first_year",
+       "continuing_ug",
+       "first_year_2026"
+      ],
+      "title": "Cohort",
+      "default": "all"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "holiday",
+       "swap",
+       "event",
+       "cancel_holiday",
+       "cancel_swap",
+       "cancel_event"
+      ],
+      "title": "Kind"
+     },
+     "label": {
+      "type": "string",
+      "enum": [
+       "Holiday",
+       "Class schedule change",
+       "Campus event",
+       "Calendar correction"
+      ],
+      "title": "Label"
+     },
+     "follows_weekday": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "Monday",
+         "Tuesday",
+         "Wednesday",
+         "Thursday",
+         "Friday",
+         "Saturday",
+         "Sunday"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Follows Weekday"
+     },
+     "load": {
+      "type": "string",
+      "enum": [
+       "light",
+       "medium",
+       "heavy"
+      ],
+      "title": "Load",
+      "default": "medium"
+     }
+    },
+    "type": "object",
+    "required": [
+     "day",
+     "kind",
+     "label"
+    ],
+    "title": "CalendarOverride"
    },
    "ChangeSet": {
     "properties": {
@@ -8772,6 +11785,47 @@
     ],
     "title": "Code"
    },
+   "Commitment": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "exam",
+       "makeup_exam",
+       "project"
+      ],
+      "title": "Kind"
+     },
+     "on": {
+      "type": "string",
+      "format": "date",
+      "title": "On"
+     },
+     "course_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Course Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "on"
+    ],
+    "title": "Commitment"
+   },
    "Compact": {
     "properties": {
      "focus": {
@@ -8853,6 +11907,79 @@
     },
     "type": "object",
     "title": "CourseEdit"
+   },
+   "DayRequest": {
+    "properties": {
+     "day": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Day"
+     }
+    },
+    "type": "object",
+    "title": "DayRequest"
+   },
+   "DeckAnswer": {
+    "properties": {
+     "question_id": {
+      "type": "string",
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Question Id"
+     },
+     "response": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Response"
+     },
+     "sure": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sure"
+     },
+     "day": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Day"
+     },
+     "hinted": {
+      "type": "boolean",
+      "title": "Hinted",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "question_id",
+     "response",
+     "day"
+    ],
+    "title": "DeckAnswer"
    },
    "DeclineIn": {
     "properties": {
@@ -8996,6 +12123,29 @@
      "reason"
     ],
     "title": "Flag"
+   },
+   "GhostFinish": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Run Id"
+     },
+     "answers": {
+      "items": {
+       "$ref": "#/components/schemas/Judgment"
+      },
+      "type": "array",
+      "maxItems": 5,
+      "title": "Answers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "answers"
+    ],
+    "title": "GhostFinish"
    },
    "GoalReq": {
     "properties": {
@@ -9176,6 +12326,51 @@
     ],
     "title": "IssuedCheck"
    },
+   "JsonValue": {},
+   "Judgment": {
+    "properties": {
+     "question_id": {
+      "type": "string",
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Question Id"
+     },
+     "response": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Response"
+     },
+     "sure": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sure"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question_id",
+     "response"
+    ],
+    "title": "Judgment"
+   },
    "LeverBody": {
     "properties": {
      "value": {
@@ -9265,6 +12460,97 @@
     "type": "object",
     "title": "LeverBody",
     "description": "`value` is the main number or list: study_time the scale (0.5 is half), offering the new semester,\nskill_score the score (0 to 1), goal the goal id (or a list holding it). credits and minor return 503."
+   },
+   "LeverCase": {
+    "properties": {
+     "student_id": {
+      "type": "string",
+      "title": "Student Id"
+     },
+     "topic": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Topic"
+     },
+     "event_id": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Event Id"
+     },
+     "course": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Course"
+     },
+     "goal_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Goal Id"
+     },
+     "preset": {
+      "type": "string",
+      "enum": [
+       "up",
+       "down",
+       "hours",
+       "course",
+       "goal",
+       "new"
+      ],
+      "title": "Preset"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "student_id",
+     "preset"
+    ],
+    "title": "LeverCase"
+   },
+   "LeverSuiteInput": {
+    "properties": {
+     "cases": {
+      "items": {
+       "$ref": "#/components/schemas/LeverCase"
+      },
+      "type": "array",
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Cases"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "cases"
+    ],
+    "title": "LeverSuiteInput"
    },
    "LiveIn": {
     "properties": {
@@ -9576,6 +12862,65 @@
     "type": "object",
     "title": "PageReq"
    },
+   "PresetInput": {
+    "properties": {
+     "student_id": {
+      "type": "string",
+      "title": "Student Id"
+     },
+     "topic": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Topic"
+     },
+     "event_id": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Event Id"
+     },
+     "course": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Course"
+     },
+     "goal_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Goal Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "student_id"
+    ],
+    "title": "PresetInput"
+   },
    "ProfileEdit": {
     "properties": {
      "goal_id": {
@@ -9798,6 +13143,64 @@
     ],
     "title": "Quote"
    },
+   "RecordAdd": {
+    "properties": {
+     "term": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Term"
+     },
+     "course_code": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Course Code"
+     },
+     "credits": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Credits"
+     },
+     "grade_scale": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Grade Scale"
+     },
+     "grade": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Grade"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "passed",
+       "failed"
+      ],
+      "title": "Result"
+     },
+     "backlog": {
+      "type": "boolean",
+      "title": "Backlog",
+      "default": false
+     },
+     "repeat": {
+      "type": "boolean",
+      "title": "Repeat",
+      "default": false
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "term",
+     "course_code",
+     "credits",
+     "grade_scale",
+     "grade",
+     "result"
+    ],
+    "title": "RecordAdd"
+   },
    "RecordEdit": {
     "properties": {
      "term": {
@@ -9898,6 +13301,60 @@
     ],
     "title": "RecordEdit"
    },
+   "RecordSnapshot": {
+    "properties": {
+     "records": {
+      "items": {
+       "$ref": "#/components/schemas/AcademicRecordRow"
+      },
+      "type": "array",
+      "title": "Records"
+     },
+     "credits_done_by_term": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Credits Done By Term"
+     },
+     "history": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/AcademicRecordRow"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "History"
+     }
+    },
+    "type": "object",
+    "required": [
+     "records",
+     "credits_done_by_term"
+    ],
+    "title": "RecordSnapshot"
+   },
+   "RecordWrite": {
+    "properties": {
+     "row": {
+      "$ref": "#/components/schemas/AcademicRecordRow"
+     },
+     "replan": {
+      "$ref": "#/components/schemas/Replan"
+     }
+    },
+    "type": "object",
+    "required": [
+     "row",
+     "replan"
+    ],
+    "title": "RecordWrite"
+   },
    "Ref": {
     "properties": {
      "ref": {
@@ -9956,6 +13413,28 @@
      "name"
     ],
     "title": "Rename"
+   },
+   "Replan": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "replanned",
+       "unchanged"
+      ],
+      "title": "Status"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "version"
+    ],
+    "title": "Replan"
    },
    "Requires": {
     "properties": {
@@ -10072,6 +13551,53 @@
      "score"
     ],
     "title": "ScoreIn"
+   },
+   "ServerSay": {
+    "properties": {
+     "engine": {
+      "type": "string",
+      "pattern": "^(supertonic|kokoro)$",
+      "title": "Engine"
+     },
+     "voice": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voice"
+     },
+     "steps": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10.0,
+        "minimum": 2.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Steps"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "engine",
+     "text"
+    ],
+    "title": "ServerSay",
+    "description": "Admin > Speech lab only (\u00a75.20): any text, to time the server voice. Never reached by a student's page."
    },
    "SessionIn": {
     "properties": {
@@ -10239,6 +13765,43 @@
     "type": "object",
     "title": "Sim"
    },
+   "SimulationInput": {
+    "properties": {
+     "student_id": {
+      "type": "string",
+      "title": "Student Id"
+     },
+     "days": {
+      "type": "integer",
+      "enum": [
+       1,
+       3,
+       7,
+       30
+      ],
+      "title": "Days"
+     },
+     "persona": {
+      "type": "string",
+      "title": "Persona",
+      "default": "as_profile"
+     },
+     "seed": {
+      "type": "integer",
+      "maximum": 1000000000.0,
+      "minimum": 0.0,
+      "title": "Seed",
+      "default": 0
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "student_id",
+     "days"
+    ],
+    "title": "SimulationInput"
+   },
    "SkillIn": {
     "properties": {
      "id": {
@@ -10273,6 +13836,27 @@
      "name"
     ],
     "title": "SkillIn"
+   },
+   "Skip": {
+    "properties": {
+     "reason": {
+      "type": "string",
+      "enum": [
+       "not_relevant",
+       "no_time",
+       "not_interested",
+       "already_done",
+       "other"
+      ],
+      "title": "Reason"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "reason"
+    ],
+    "title": "Skip"
    },
    "SpeechPrefs": {
     "properties": {
@@ -10377,6 +13961,112 @@
      "value"
     ],
     "title": "Step"
+   },
+   "StudentCalendarSettings": {
+    "properties": {
+     "cohort": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "other",
+         "first_year",
+         "continuing_ug",
+         "first_year_2026"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cohort"
+     },
+     "study_holidays": {
+      "type": "boolean",
+      "title": "Study Holidays",
+      "default": false
+     },
+     "exam_schedule_known": {
+      "type": "boolean",
+      "title": "Exam Schedule Known",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "StudentCalendarSettings"
+   },
+   "StudentExam": {
+    "properties": {
+     "exam_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Exam Date"
+     },
+     "course_id": {
+      "type": "string",
+      "maxLength": 32,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Course Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "exam_date",
+     "course_id"
+    ],
+    "title": "StudentExam"
+   },
+   "StudentTimeSlot": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "class",
+       "free"
+      ],
+      "title": "Kind"
+     },
+     "weekday": {
+      "type": "integer",
+      "maximum": 6.0,
+      "minimum": 0.0,
+      "title": "Weekday"
+     },
+     "start_minute": {
+      "type": "integer",
+      "maximum": 1439.0,
+      "minimum": 0.0,
+      "title": "Start Minute"
+     },
+     "end_minute": {
+      "type": "integer",
+      "maximum": 1440.0,
+      "minimum": 1.0,
+      "title": "End Minute"
+     },
+     "course_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 32,
+        "pattern": "^[A-Za-z0-9_-]+$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Course Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "weekday",
+     "start_minute",
+     "end_minute"
+    ],
+    "title": "StudentTimeSlot"
    },
    "ThreadClose": {
     "properties": {
@@ -10805,6 +14495,77 @@
     "title": "VoiceReq",
     "description": "Part 5 v3 \u00a75.9: what the browser knows about a spoken turn."
    },
+   "WeekRequest": {
+    "properties": {
+     "on": {
+      "type": "string",
+      "format": "date",
+      "title": "On"
+     },
+     "options": {
+      "$ref": "#/components/schemas/CalendarOptions"
+     },
+     "spring_semester": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 12.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spring Semester"
+     },
+     "autumn_semester": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 12.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Autumn Semester"
+     },
+     "spring_courses": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Spring Courses"
+     },
+     "autumn_courses": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Autumn Courses"
+     },
+     "summer_repeats": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Summer Repeats"
+     },
+     "summer_exams": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Summer Exams"
+     }
+    },
+    "type": "object",
+    "required": [
+     "on"
+    ],
+    "title": "WeekRequest"
+   },
    "prototype__api__engine2__loop_router__Answer": {
     "properties": {
      "item_id": {
@@ -10873,6 +14634,67 @@
        {
         "type": "string",
         "maxLength": 80
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Response"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "attempt_id",
+     "response"
+    ],
+    "title": "Answer"
+   },
+   "prototype__api__goal_mocks__Answer": {
+    "properties": {
+     "attempt_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Attempt Id"
+     },
+     "response": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array",
+        "maxItems": 8
+       },
+       {
+        "type": "string",
+        "maxLength": 80
+       },
+       {
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "string",
+           "maxLength": 80
+          },
+          {
+           "items": {
+            "type": "string",
+            "maxLength": 80
+           },
+           "type": "array",
+           "maxItems": 32
+          }
+         ]
+        },
+        "propertyNames": {
+         "maxLength": 80
+        },
+        "type": "object",
+        "maxProperties": 32
        },
        {
         "type": "null"
