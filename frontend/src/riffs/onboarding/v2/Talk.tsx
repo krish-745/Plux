@@ -3,6 +3,8 @@
  * once the student answers, the chat slides left and the lanyard takes the right. Talk only draws; Flow runs the
  * script. Plux's own avatar is Flow's, parked in this column's header.
  */
+import { PluxTag, PLUX_STEPS } from '@/base/PluxTag'
+import TypeOn from './TypeOn'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import Icon from '@/base/Icon'
 
@@ -37,6 +39,8 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
   tail?: ReactNode
 }) {
   const [text, setText] = useState('')
+  /* The hero line types first; the prompt bar and suggestions wait for it. */
+  const [typed, setTyped] = useState(false)
   const field = useRef<HTMLTextAreaElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const form = useRef<HTMLFormElement>(null)
@@ -101,8 +105,8 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
 
   return (
     <div className="v2-talk" data-mode={mode}>
-      <section className="v2-hero" aria-hidden={mode !== 'hero'}>
-        <h1 className="v2-hero-line">{hero}</h1>
+      <section className="v2-hero" aria-hidden={mode !== 'hero'} data-wait={typed ? undefined : ''}>
+        <h1 className="v2-hero-line"><TypeOn text={hero} delay={260} onDone={() => setTyped(true)} /></h1>
         {mode === 'hero' && bar}
         {mode === 'hero' && heroNote && <p className="v2-hero-note" role="alert">{heroNote}</p>}
         {mode === 'hero' && composer.suggestions && (
@@ -121,9 +125,9 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
 
       <section className="v2-chat" aria-hidden={mode !== 'split'}>
         <header className="v2-chat-head">
-          <span className="v2-chat-who">
-            Plux <small>AI</small>
-          </span>
+          {/* Plux itself flies here from the hero (Flow's .v2-plux, data-at='chat') and sits above its name tag, which
+              names what Plux is doing while it writes. */}
+          <PluxTag status={typing ? PLUX_STEPS[msgs.length % PLUX_STEPS.length] : null} size={32} />
         </header>
         <div className="v2-msgs" ref={list} role="log" aria-live="polite">
           {msgs.map((m) => (

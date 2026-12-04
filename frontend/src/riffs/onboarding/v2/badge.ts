@@ -4,15 +4,17 @@
  * happy to show goes here; grades and the record never do.
  */
 
+import { MARK } from './mark'
+
 export interface CardFace {
   name?: string
   /** "B.Tech Mechanical · year 3", under the name. */
   line?: string
   /** One line in Plux's hand. */
   intro?: string
-  /** Small stamps, at most three. */
+  /** What they're into, at most three, printed as plain words. */
   tags?: string[]
-  /** "Can teach" stamp, set by what they claim. Turns solid once proven. */
+  /** What they say they can teach: an amber ring while claimed, filled once proven. */
   teach?: { topic: string; proven: boolean }
   /** Where they're heading, already in display words. */
   heading?: string
@@ -25,12 +27,12 @@ export interface CardFace {
 export const W = 640
 export const H = 900
 
+/* base.css tokens, as numbers (a canvas can't read CSS variables). */
 const PAPER = '#f4f1ec'
-const INK = '#1e1e1e'
-const MUTE = '#8a847c'
-const GHOST = 'rgba(30,30,30,0.08)'
-const STAMP = '#c2452d'
-const WARM = ['#e89a3c', '#d8a25e', '#f2c27b']
+const GROUND = '#1e1e1e'
+const MUTE = 'rgba(244,241,236,0.56)'
+const GHOST = 'rgba(244,241,236,0.07)'
+const AMBER = '#d8a25e'
 
 const F = {
   /* The brand face (base.css): Allo for every printed word, Virgil for Plux's hand, as on the Board. */
@@ -90,212 +92,191 @@ const bar = (x: CanvasRenderingContext2D, l: number, t: number, w: number, h: nu
   x.fill()
 }
 
-/** Paper grain, so the card reads as stock and not as a screen. */
+/** A fine grain, so the card reads as matte stock and not as a screen. */
 function grain(x: CanvasRenderingContext2D, w: number, h: number, alpha: number) {
   let s = 7
   const r = () => ((s = (s * 16807) % 2147483647) / 2147483647)
   for (let i = 0; i < (w * h) / 90; i++) {
-    x.fillStyle = `rgba(30,30,30,${alpha * r()})`
+    x.fillStyle = `rgba(244,241,236,${alpha * r()})`
     x.fillRect(r() * w, r() * h, 1.4, 1.4)
   }
 }
 
-export function front(f: CardFace) {
-  const [c, x] = canvas(W, H)
-  x.fillStyle = PAPER
+/* The card, in the product's own look: a dark matte pane with the warm glow rising from below, the braced wordmark,
+   paper type, and the goal card's dot meter for proof-days. No stamps, no rubber-stamp red. */
+const glow = (x: CanvasRenderingContext2D, strength: number) => {
+  const g = x.createRadialGradient(W / 2, H * 1.08, 20, W / 2, H * 1.08, H * 0.8)
+  g.addColorStop(0, `rgba(216,162,94,${strength})`)
+  g.addColorStop(0.5, `rgba(216,162,94,${strength * 0.25})`)
+  g.addColorStop(1, 'rgba(216,162,94,0)')
+  x.fillStyle = g
   x.fillRect(0, 0, W, H)
+}
 
-  /* The warm band, the same glow that rises under every screen. */
-  const band = x.createLinearGradient(0, 0, W, 190)
-  band.addColorStop(0, WARM[0]!)
-  band.addColorStop(0.55, WARM[1]!)
-  band.addColorStop(1, WARM[2]!)
-  x.fillStyle = band
-  x.fillRect(0, 0, W, 190)
-  /* Slot for the clip. */
-  x.fillStyle = 'rgba(30,30,30,0.85)'
+/** The braced {plux} wordmark, `h` px tall (brace top to brace foot), left edge at `l`, top at `t`. */
+function mark(x: CanvasRenderingContext2D, l: number, t: number, h: number, ink = PAPER) {
+  const k = h / 464
+  x.save()
+  x.translate(l - 23 * k, t + 372 * k)
+  x.scale(k, k)
+  for (const p of MARK) {
+    x.fillStyle = p.amber ? AMBER : ink
+    x.fill(new Path2D(p.d))
+  }
+  x.restore()
+  return 1231 * k
+}
+
+const slot = (x: CanvasRenderingContext2D) => {
+  x.fillStyle = 'rgba(0,0,0,0.55)'
   rounded(x, W / 2 - 54, 26, 108, 18, 9)
   x.fill()
+}
 
-  x.fillStyle = INK
-  x.font = `800 26px ${F.head}`
+export function front(f: CardFace) {
+  const [c, x] = canvas(W, H)
+  x.fillStyle = GROUND
+  x.fillRect(0, 0, W, H)
+  glow(x, 0.3)
+  slot(x)
+
+  mark(x, 44, 78, 40)
   x.textBaseline = 'alphabetic'
-  x.fillText('PLUX', 40, 108)
-  x.font = `600 17px ${F.ui}`
   x.textAlign = 'right'
-  x.fillText('STUDENT PASS', W - 40, 104)
-  x.font = `500 17px ${F.ui}`
-  x.fillStyle = 'rgba(30,30,30,0.7)'
-  if (f.term) x.fillText(f.term.toUpperCase(), W - 40, 130)
+  x.fillStyle = MUTE
+  x.font = `600 18px ${F.ui}`
+  if (f.term) x.fillText(f.term, W - 44, 108)
   x.textAlign = 'left'
 
-  /* Monogram, half on the band. */
-  const cx = 104
-  const cy = 196
-  x.fillStyle = PAPER
-  x.beginPath()
-  x.arc(cx, cy, 70, 0, Math.PI * 2)
-  x.fill()
-  x.fillStyle = f.name ? INK : GHOST
-  x.beginPath()
-  x.arc(cx, cy, 60, 0, Math.PI * 2)
-  x.fill()
+  let y = 290
   if (f.name) {
     x.fillStyle = PAPER
-    x.font = `800 64px ${F.head}`
-    x.textAlign = 'center'
-    x.fillText(f.name[0]!.toUpperCase(), cx, cy + 23)
-    x.textAlign = 'left'
-  }
-
-  let y = 330
-  if (f.name) {
-    x.fillStyle = INK
-    let size = 72
+    let size = 80
     x.font = `800 ${size}px ${F.head}`
-    while (x.measureText(f.name).width > W - 80 && size > 40) x.font = `800 ${(size -= 4)}px ${F.head}`
-    x.fillText(f.name, 40, y)
-  } else bar(x, 40, y - 52, 300, 52)
+    while (x.measureText(f.name).width > W - 88 && size > 40) x.font = `800 ${(size -= 4)}px ${F.head}`
+    x.fillText(f.name, 44, y)
+  } else bar(x, 44, y - 56, 300, 56)
 
-  y += 46
+  y += 48
   if (f.line) {
     x.fillStyle = MUTE
     x.font = `500 24px ${F.ui}`
-    x.fillText(f.line, 40, y)
-  } else bar(x, 40, y - 20, 240, 22)
+    x.fillText(f.line, 44, y)
+  } else bar(x, 44, y - 20, 240, 22)
 
-  /* Plux's line, in its hand. */
-  y += 62
+  /* Plux's line, in its hand, as on the Board. */
+  y += 70
   if (f.intro) {
-    x.fillStyle = INK
-    x.font = `500 29px ${F.hand}`
-    for (const l of wrap(x, f.intro, W - 80, 3)) {
-      x.fillText(l, 40, y)
-      y += 40
+    x.fillStyle = 'rgba(244,241,236,0.9)'
+    x.font = `500 30px ${F.hand}`
+    for (const l of wrap(x, f.intro, W - 88, 3)) {
+      x.fillText(l, 44, y)
+      y += 42
     }
   } else {
-    bar(x, 40, y - 22, W - 120, 24)
-    bar(x, 40, y + 18, W - 220, 24)
-    y += 80
+    bar(x, 44, y - 22, W - 130, 24)
+    bar(x, 44, y + 20, W - 230, 24)
+    y += 84
   }
 
-  /* Stamps. */
-  y += 10
-  let tx = 40
-  x.font = `600 19px ${F.ui}`
-  const tags = f.tags?.length ? f.tags : null
-  for (const t of tags ?? ['', '']) {
-    const w = t ? x.measureText(t).width + 36 : 130
-    if (tx + w > W - 40) break
-    if (t) {
-      x.strokeStyle = INK
-      x.lineWidth = 2
-      rounded(x, tx, y - 6, w, 40, 20)
-      x.stroke()
-      x.fillStyle = INK
-      x.fillText(t, tx + 18, y + 20)
-    } else bar(x, tx, y - 6, w, 40)
-    tx += w + 10
-  }
+  /* What they're into: plain words, not stamps. */
+  y += 8
+  if (f.tags?.length) {
+    x.fillStyle = MUTE
+    x.font = `600 21px ${F.ui}`
+    x.fillText(wrap(x, f.tags.join('  ·  '), W - 88, 1)[0]!, 44, y)
+  } else bar(x, 44, y - 18, 260, 20)
 
-  /* Can-teach stamp: outlined while claimed, inked once proven. */
+  /* Can teach: the goal card's amber ring while claimed, filled once a check proves it. */
   if (f.teach) {
-    x.save()
-    x.translate(W - 150, 690)
-    x.rotate(-0.16)
-    x.strokeStyle = STAMP
-    x.fillStyle = f.teach.proven ? STAMP : 'transparent'
-    x.lineWidth = 4
-    rounded(x, -110, -46, 220, 92, 14)
-    if (f.teach.proven) x.fill()
-    x.stroke()
-    x.setLineDash([2, 5])
-    rounded(x, -100, -36, 200, 72, 10)
-    x.stroke()
-    x.setLineDash([])
-    x.fillStyle = f.teach.proven ? PAPER : STAMP
-    x.textAlign = 'center'
-    x.font = `700 15px ${F.ui}`
-    x.fillText(f.teach.proven ? 'PROVEN · CAN TEACH' : 'CAN TEACH', 0, -10)
+    const ty = 676
+    x.beginPath()
+    x.arc(53, ty - 9, 9, 0, Math.PI * 2)
+    if (f.teach.proven) {
+      x.fillStyle = AMBER
+      x.fill()
+    } else {
+      x.strokeStyle = AMBER
+      x.lineWidth = 3
+      x.stroke()
+    }
+    x.fillStyle = MUTE
+    x.font = `600 18px ${F.ui}`
+    x.fillText(f.teach.proven ? 'Proven, can teach' : 'Can teach', 74, ty - 2)
+    x.fillStyle = PAPER
     let size = 30
-    x.font = `800 ${size}px ${F.head}`
-    const topic = f.teach.topic.toUpperCase()
-    while (x.measureText(topic).width > 180 && size > 16) x.font = `800 ${(size -= 2)}px ${F.head}`
-    x.fillText(topic, 0, 24)
-    x.restore()
-    x.textAlign = 'left'
+    x.font = `700 ${size}px ${F.head}`
+    while (x.measureText(f.teach.topic).width > W - 120 && size > 18) x.font = `700 ${(size -= 2)}px ${F.head}`
+    x.fillText(f.teach.topic, 74, ty + 34)
   }
 
-  /* Footer: where they're heading, and the week's proof-days. */
-  x.strokeStyle = 'rgba(30,30,30,0.14)'
+  /* Footer: where they're heading, and the week's proof-days as the goal card's dots. */
+  x.strokeStyle = 'rgba(244,241,236,0.1)'
   x.lineWidth = 2
   x.beginPath()
-  x.moveTo(40, 770)
-  x.lineTo(W - 40, 770)
+  x.moveTo(44, 770)
+  x.lineTo(W - 44, 770)
   x.stroke()
   x.fillStyle = MUTE
-  x.font = `600 15px ${F.ui}`
-  x.fillText('HEADING FOR', 40, 806)
+  x.font = `600 17px ${F.ui}`
+  x.fillText('Heading for', 44, 808)
   if (f.heading) {
-    x.fillStyle = INK
-    x.font = `700 26px ${F.head}`
-    x.fillText(wrap(x, f.heading, 330, 1)[0]!, 40, 842)
-  } else bar(x, 40, 820, 220, 26)
+    x.fillStyle = PAPER
+    x.font = `700 27px ${F.head}`
+    x.fillText(wrap(x, f.heading, 330, 1)[0]!, 44, 846)
+  } else bar(x, 44, 822, 220, 26)
 
   const target = f.days?.target ?? 5
   const kept = f.days?.kept ?? 0
   x.fillStyle = MUTE
-  x.font = `600 15px ${F.ui}`
   x.textAlign = 'right'
-  x.fillText('PROOF-DAYS', W - 40, 806)
+  x.fillText('Proof-days', W - 44, 808)
   x.textAlign = 'left'
   for (let i = 0; i < 7; i++) {
-    const l = W - 40 - (7 - i) * 26 + 4
-    x.fillStyle = i < kept ? WARM[0]! : i < target ? 'rgba(30,30,30,0.16)' : 'rgba(30,30,30,0.05)'
-    rounded(x, l, 822, 20, 20, 6)
-    x.fill()
+    const cx = W - 44 - (6 - i) * 26 - 9
+    x.beginPath()
+    x.arc(cx, 836, 9, 0, Math.PI * 2)
+    if (i < kept) {
+      x.fillStyle = PAPER
+      x.fill()
+    } else if (i < target) {
+      x.strokeStyle = AMBER
+      x.lineWidth = 2.5
+      x.stroke()
+    } else {
+      x.fillStyle = 'rgba(244,241,236,0.1)'
+      x.fill()
+    }
   }
 
-  grain(x, W, H, 0.05)
+  grain(x, W, H, 0.035)
   return c.toDataURL('image/png')
 }
 
 export function back() {
   const [c, x] = canvas(W, H)
-  const g = x.createRadialGradient(W / 2, H * 1.05, 40, W / 2, H * 1.05, H * 0.95)
-  g.addColorStop(0, WARM[0]!)
-  g.addColorStop(0.45, '#5a3a1c')
-  g.addColorStop(1, INK)
-  x.fillStyle = g
+  x.fillStyle = GROUND
   x.fillRect(0, 0, W, H)
-  x.fillStyle = 'rgba(244,241,236,0.85)'
-  rounded(x, W / 2 - 54, 26, 108, 18, 9)
-  x.fill()
-  x.fillStyle = PAPER
+  glow(x, 0.42)
+  slot(x)
+  const h = 86
+  const w = 1231 * (h / 464)
+  mark(x, (W - w) / 2, H / 2 - h / 2 - 20, h)
+  x.fillStyle = MUTE
   x.textAlign = 'center'
-  x.font = `800 44px ${F.head}`
-  x.fillText('If found,', W / 2, H / 2 - 20)
-  x.fillText('return to Plux.', W / 2, H / 2 + 34)
   x.font = `500 22px ${F.ui}`
-  x.fillStyle = 'rgba(244,241,236,0.6)'
-  x.fillText('Learn it. Prove it.', W / 2, H / 2 + 92)
-  grain(x, W, H, 0.06)
+  x.fillText('Learn it. Prove it.', W / 2, H / 2 + 72)
+  grain(x, W, H, 0.035)
   return c.toDataURL('image/png')
 }
 
-/** The strap's print, read along its length. */
+/** The strap's print, read along its length: the braced wordmark, repeated. */
 export function strap() {
   const [c, x] = canvas(1536, 192)
-  x.fillStyle = INK
+  x.fillStyle = '#161616'
   x.fillRect(0, 0, 1536, 192)
-  x.fillStyle = WARM[0]!
-  x.font = `800 64px ${F.head}`
-  x.textBaseline = 'middle'
-  const word = 'PLUX  ·  LEARN IT  ·  PROVE IT  ·  '
-  let l = 20
-  while (l < 1536) {
-    x.fillText(word, l, 98)
-    l += x.measureText(word).width
-  }
+  const h = 92
+  let l = 40
+  while (l < 1536) l += mark(x, l, (192 - h) / 2, h, 'rgba(244,241,236,0.82)') + 90
   return c.toDataURL('image/png')
 }

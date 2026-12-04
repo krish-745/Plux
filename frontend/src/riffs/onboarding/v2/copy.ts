@@ -6,11 +6,11 @@
 export type Moment = 'celebration' | 'teaching' | 'miss' | 'plan' | 'empty' | 'loading' | 'serious' | 'error' | 'button' | 'label' | 'plux'
 
 export const DECK = {
-  /* the hello (PLX-01) and the name (contract step: who) */
-  hello: { moment: 'plux', text: 'Hi, I’m Plux, an AI. What should I call you?' },
+  /* the hello, the name, and the AI disclosure in passDrop (PLX-01) (contract step: who) */
+  hello: { moment: 'plux', text: 'Hi, I’m Plux. What should I call you?' },
   helloHint: { moment: 'label', text: 'First name or a nickname' },
   nameBad: { moment: 'error', text: 'A first name or a nickname works. No numbers or email.' },
-  passDrop: { moment: 'plux', text: 'Nice to meet you, {name}. That’s your pass. It fills in as we talk.' },
+  passDrop: { moment: 'plux', text: 'Nice to meet you, {name}. I’m an AI, and that’s your pass. It fills in as we talk.' },
 
   /* consent (contract step: consent) */
   consentAsk: { moment: 'plux', text: 'Two quick yeses before I keep anything.' },
@@ -106,14 +106,6 @@ export const DECK = {
   loadToday: { moment: 'loading', text: 'Laying out Today, easy one first' },
 
   /* the pass's captions: what just changed on it */
-  capName: { moment: 'label', text: 'Name on your pass' },
-  capProg: { moment: 'label', text: 'Programme added' },
-  capGoal: { moment: 'label', text: 'Heading for {goal}' },
-  capProven: { moment: 'label', text: 'Proven stamp: {topic}' },
-  capTrying: { moment: 'label', text: 'In progress: {topic}' },
-  capCheck: { moment: 'label', text: 'Checked: {subjects_n} subjects' },
-  capLine: { moment: 'label', text: 'New line on your pass' },
-  capWeek: { moment: 'label', text: 'Proof-days set: {days_n} a week' },
 
   /* composer and edges */
   typeHint: { moment: 'label', text: 'Type, or tap above' },

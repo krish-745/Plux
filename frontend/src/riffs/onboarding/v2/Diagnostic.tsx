@@ -5,12 +5,13 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { DONT, type Q } from '@/mvp/onboard'
+import PluxThought from '@/base/PluxThought'
 
 export interface DiagView {
   q: Q
   /** "Recursion · 2 of 3", or "Warm-up · 4" in rapid fire. */
   where: string
-  /** Plux's line under its face, for this part of the check. */
+  /** What Plux is thinking, in the bubble off its upper right, for this part of the check. */
   say: string
 }
 
@@ -34,7 +35,7 @@ export default function Diagnostic({ view, onAnswer }: { view: DiagView; onAnswe
 
   return (
     <div className="v2-diag">
-      <p className="v2-diag-say" key={view.say}>{view.say}</p>
+      <PluxThought text={view.say} className="v2-diag-think" />
       <section className="v2-diag-q" key={view.q.ask} aria-live="polite">
         <span className="v2-diag-where">{view.where}</span>
         <h2>{view.q.ask}</h2>

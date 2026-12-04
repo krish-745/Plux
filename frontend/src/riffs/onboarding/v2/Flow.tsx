@@ -24,6 +24,7 @@ import Sky from '@/base/Sky'
 import { useDials } from '@/base/dials'
 import { DONT } from '@/mvp/onboard'
 import Splash, { type SplashPhase } from './Splash'
+import { BEAM_GATHER, BEAM_IN } from './Beam'
 import Talk, { type Composer, type Msg } from './Talk'
 import Pass from './Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
@@ -82,7 +83,6 @@ export default function Flow() {
   const [msgs, setMsgs] = useState<Msg[]>([])
   const [typing, setTyping] = useState(false)
   const [face, setFace] = useState<CardFace>({ term: termLabel() })
-  const [changed, setChanged] = useState<string | null>(null)
   const [composer, setComposer] = useState<Omit<Composer, 'onSend'>>({ placeholder: t('helloHint'), off: true })
   const [diag, setDiag] = useState<DiagView | null>(null)
   const [loadSteps, setLoadSteps] = useState<string[] | null>(null)
@@ -159,10 +159,9 @@ export default function Flow() {
     })
   }
 
-  /** The pass changes in front of them, with a caption naming what changed, and Plux notices. */
-  function stamp(patch: Partial<CardFace>, caption: string, mood: 'right' | 'firstTry' | 'saved' = 'saved') {
+  /** The pass changes in front of them, and Plux notices. */
+  function stamp(patch: Partial<CardFace>, mood: 'right' | 'firstTry' | 'saved' = 'saved') {
     setFace((f) => ({ ...f, ...patch }))
-    setChanged(caption)
     guide.current?.feel(mood)
   }
   async function redescribe() {
@@ -220,7 +219,7 @@ export default function Flow() {
     setMode('split')
     setAt('chat')
     await wait(reduced() ? 0 : 700)
-    stamp({ name }, t('capName'), 'right')
+    stamp({ name }, 'right')
     await say(t('passDrop', { name }))
 
     /* consent */
@@ -236,7 +235,7 @@ export default function Flow() {
     )
     if (topic) {
       p.current.teach = topic
-      stamp({ teach: { topic, proven: false } }, t('capTrying', { topic }))
+      stamp({ teach: { topic, proven: false } })
       await say(t('teachOffer', { n: TESTOUT_N, topic }))
       const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
       if (go) {
@@ -245,7 +244,7 @@ export default function Flow() {
         p.current.proof = proof
         const right = answers.filter(isRight).length
         if (proof === 'proven') {
-          stamp({ teach: { topic, proven: true } }, t('capProven', { topic }), 'firstTry')
+          stamp({ teach: { topic, proven: true } }, 'firstTry')
           await say(t('teachProven', { topic }))
         } else if (proof === 'practising') {
           await say(t('teachClose', { right_n: right, n: answers.length, topic }))
@@ -276,7 +275,7 @@ export default function Flow() {
       p.current.planGoal = await ask<string>((done) => <Sharpen onDone={(g) => done(g, goal(g)?.name)} />)
     }
     const heading = goal(planGoalOf(p.current))?.name
-    if (heading) stamp({ heading }, t('capGoal', { goal: heading }))
+    if (heading) stamp({ heading })
     await redescribe()
 
     /* the degree it has to fit */
@@ -291,7 +290,7 @@ export default function Flow() {
     )
     p.current.programme = prog
     p.current.semester = sem
-    stamp({ line: `${programme(prog)?.short} · Semester ${sem}` }, t('capProg'))
+    stamp({ line: `${programme(prog)?.short} · Semester ${sem}` })
     await redescribe()
     if (prog === 'econ') await say(t('progEcon'))
     if (prog === 'other') await say(t('progOther'))
@@ -330,7 +329,7 @@ export default function Flow() {
         const right = answers.filter(isRight).length
         gap = gapOf(answers)
         rapidN = rows.length
-        stamp({}, t('capCheck', { subjects_n: rows.length }))
+        stamp({})
         await say(gap ? t('checkDone', { right_n: right, asked_n: answers.length, gap }) : t('checkClean', { right_n: right, asked_n: answers.length }))
         await ask<void>((done) => (
           <>
@@ -348,7 +347,7 @@ export default function Flow() {
     ))
     Object.assign(p.current, { hours, session, learnBy })
     const days = daysFor(hours, session)
-    stamp({ days: { kept: 0, target: days } }, t('capWeek', { days_n: days }))
+    stamp({ days: { kept: 0, target: days } })
     await redescribe()
 
     /* the voice: heard, not described */
@@ -367,7 +366,6 @@ export default function Flow() {
     if (about) {
       p.current.about = about
       await redescribe()
-      setChanged(t('capLine'))
       guide.current?.feel('right')
       await say(t('aboutKept'))
     }
@@ -416,30 +414,31 @@ export default function Flow() {
         begin()
         return
       }
-      /* The field rises from the bottom edge and streams for a beat, then pulls in and collapses into Plux's centre;
-         Plux resolves out of the collapse, so the light becomes the character. */
+      /* Wait for the light's first frame (at most 0.9 s) so nothing starts while the shader compiles. */
       await Promise.race([wait(900), new Promise<void>((r) => (drawn.current.done ? r() : (drawn.current.wake = r)))])
       if (!live) return
-      /* The beam swoops up from the bottom left (820 ms, flow.css v2-swoop). Plux starts coming in before it lands,
-         so the two arrive together rather than in turn. */
+      /* The streams rise from both bottom corners and curve in to the point (Beam: each head lands by BEAM_IN). */
       setPhase('in')
-      await wait(560)
+      await wait(BEAM_IN - 60)
       if (!live || skipped.current) return
+      /* They drain into the point and it flares. */
+      setPhase('gather')
+      await wait(BEAM_GATHER - 80)
+      if (!live || skipped.current) return
+      /* Only now does Plux pop out of the light. */
       setRise('up')
-      await wait(300)
+      await wait(340)
       if (!live || skipped.current) return
       setRise('done')
       setPhase('hold')
-      /* Plux emotes with the beam still pouring into it; then the beam converges into Plux as the grin ends. */
       guide.current?.feel('firstTry', 950)
-      await wait(620)
+      await wait(950)
       if (!live || skipped.current) return
-      setPhase('gather')
-      await wait(520)
-      if (!live || skipped.current) return
+      /* The delight carries into the hero: the liquid glass toast's ripple runs out of Plux and the ground goes with
+         it (flow.css, .v2-splash[data-phase='out']). */
       setPhase('out')
       setAt('hero')
-      await wait(300)
+      await wait(520)
       if (!live || skipped.current) return
       begin()
     }
@@ -491,7 +490,7 @@ export default function Flow() {
           typing={typing}
           composer={{ ...composer, onSend }}
           renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
-          aside={face.name ? <Pass face={face} changed={changed} /> : null}
+          aside={face.name ? <Pass face={face} /> : null}
           tail={loadSteps && <Loader steps={loadSteps} onDone={() => loaded.current?.()} />}
         />
       )}
