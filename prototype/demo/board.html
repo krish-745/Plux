@@ -928,8 +928,7 @@ function renderHood(tr) {
     h("h3", { text: "The scene" }),
     sc ? item(`${sc.skill || "?"} · ${sc.source || "none"}`, `${sc.cache_hit ? "cache hit · " : ""}${sc.stock_fallback ? "stock fallback · " : ""}${sc.ms ?? 0} ms`, [
       block("Why", sc.why), block("Picked by", sc.picked_by),
-      block(`Notes given to the scene writer: ${sc.notes_from || ""}`, (sc.notes_given || []).map((n, i) => `${i + 1}. ${n.id} · ${n.title || ""}${n.pages && n.pages.length ? ` · p. ${n.pages.join(", ")}` : ""} (${n.from})`).join("
-") || "none"),
+      block(`Notes given to the scene writer: ${sc.notes_from || ""}`, (sc.notes_given || []).map((n, i) => `${i + 1}. ${n.id} · ${n.title || ""}${n.pages && n.pages.length ? ` · p. ${n.pages.join(", ")}` : ""} (${n.from})`).join("\n") || "none"),
       ...(sc.tries || []).map((t) => item(`try ${t.try}: ${t.result}`, t.why || "", [block("Request sent to the scene writer", t.request), block("Raw model script", t.raw), block("Validation", t.result === "passed" ? "passed every check" : t.why || t.result), block("Error", t.error)], t.result !== "passed"))])
       : h("div", { class: "lbl", text: "No scene this turn." }));
   box.hidden = false;
