@@ -8,12 +8,12 @@ links: []
 
 # Replace the unified semester planner with Prototype 2
 
-Tech lead, use the semester planner from `wbs/5.1-research` at `d6bc00bf75dfe4fd8837bdf81b35d67adf600f66` as the single semester-planning implementation on `wbs/6.4-unified-backend`. The unified branch was inspected at `09e76139`. The source commit contains the latest rule changes. The planner also depends on code and seed data already present on the research branch, so use the pinned checkout as the reference for the full port.
+Tech lead, use the semester planner from `wbs/5.1-research` at `d6bc00bf75dfe4fd8837bdf81b35d67adf600f66` as the single semester-planning implementation on `wbs/6.4-unified-backend`. The unified branch was inspected at `9055672d`. The source commit contains the latest rule changes. The planner also depends on code and seed data already present on the research branch, so use the pinned checkout as the reference for the full port.
 
 ## Replace the active planning paths
 
 1. In the unified FastAPI path, trace `GET /api/students/{sid}/plan/semester` through `prototype/api/main.py` and `prototype/api/engine.py`. The current engine builds a `Buddy` from `experiments/prototype_1_3/orchestrator.py`, whose `_solve` calls the old macro solver. Route plan creation and recalculation through one adapter around `experiments/prototype_2/semester.py` and its solver and verifier in `experiments/prototype_1/{macro,backlog,graph,verify,ordinance,rules,schemas}.py`.
-2. Route the other live semester-planning calls through the same adapter. Check onboarding, placements, transcript and grade edits, regeneration, and plan history/apply/undo. Trace `app/service.py` and its `app/planner` calls separately. Preserve the FastAPI contracts and plan history, and make the calendar and weekly views consume the accepted semester plan. Keep existing practice, mastery, and review callers working.
+2. Route the other live semester-planning calls through the same adapter. Check onboarding, placements, transcript and grade edits, regeneration, and plan history/apply/undo. Trace `app/service.py` and its `app/planner` calls separately. Preserve the FastAPI contracts and plan history, and make the calendar and weekly views consume the accepted semester plan. Keep the unified T207 institute calendar, including cohort dates, personal exam dates and admin overrides, wired through `prototype/api/calendar_routes.py` and `prototype/api/calendar_student.py`. Keep existing practice, mastery, and review callers working.
 3. Retire the old semester solver, rule and verifier wiring once all active callers have moved. Check imports before deleting shared modules. A timed-out or blocked solve must return its status and reasons. Show those reasons to the student and keep any previously accepted plan until a valid replacement can be applied.
 
 ## Move the PostgreSQL inputs
