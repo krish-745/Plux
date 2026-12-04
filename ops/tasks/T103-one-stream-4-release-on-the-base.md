@@ -2,14 +2,14 @@
 id: T103
 type: task
 owner: tech-1
-status: open
+status: done
 stream: 4
 approver: tech-pm
 plan: [B-1.4]
 replaces: [T030, T076, T071]
 links: [D013, D014, T104, T105, T125, T126]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T103: One stream 4 release on the base: graphs, bank and seed in one manifest
 
@@ -39,3 +39,5 @@ updated: 2026-12-02
 3 Dec: product lead signed bank v51 (ed284d0d) as the one stream-4 release; merge at the tech lead window. ops/handoffs/2026-12-03-product-lead-stream4-signoff.md
 
 The [v38 verification handoff](../handoffs/2026-12-03-tech-1-t103.md) preserves the earlier comparison and links the branch audit.
+
+4 Dec: closed at the tech lead's direction after verifying that the T120 merge (`0b0298d2`) brought signed v51 (`ed284d0d`) into 6.4 with its manifest unchanged. The base now also contains v53. The 72/86 retrieval gate on the merged release and the live upgrade of an existing database remain unverified.
