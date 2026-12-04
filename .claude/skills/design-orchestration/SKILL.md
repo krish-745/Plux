@@ -57,6 +57,15 @@ But the system is rarely ready for what comes next. Onboarding needed a chat lay
 3. **Then build the screen on the system,** anchored on it but not limited by it. Where the screen needs something the system can't express, make it in the screen, and note it for step 4.
 4. **Course-correct after a major build only.** After a whole new page, section or a big revamp (not after every tweak), compare the finished screen with the system. Fold what drifted back in: new parts, changed defaults, tokens the screen invented. Commit that separately ("design system: course-correct after X"). Small builds skip this.
 
+## 3b. Make it designed, not cookie-cutter
+
+The system sets the look; the idea for the screen still has to be new. Before building:
+
+1. **Study the references.** The ones the user gave first (recordings, shots, links: watch every frame), then the saved refs (`marked` MCP: `search_refs`), then `design/references/inspiration.md`. Write down, per reference, the one thing it does that ours should (a motion, a reveal, a way of showing state), not its look.
+2. **Name the moment.** Each feature gets one authored moment a judge remembers (the pass filling in, the tool box folding). Say it in a line before drawing anything.
+3. **Two or three real directions** through `prototype`: each pushes a different idea, not three colourways. Built on the design system's parts, desktop only, behind a picker. The user picks or mixes; then build that one properly.
+4. **Every state and the worst data** (`break-ui`) before calling it done. A flow that only works on the happy path is a mock-up.
+
 ## 4. Which skill, when
 
 Load a skill by reading its `SKILL.md` when its moment comes; don't load them all up front.
