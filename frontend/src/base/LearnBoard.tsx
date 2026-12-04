@@ -173,7 +173,6 @@ function createBoard(mvp = false, showTour = true) {
      the board shrinks under the hand, and past the catch the chapters take its place until one is picked. */
   let heldPause = false
   function browse(scrolled = false) {
-    if (S.scene) return
     if (S.browsing || (S.phase !== 'lesson' && S.phase !== 'done')) return
     letGo()
     heldPause = S.paused
@@ -569,6 +568,46 @@ function createBoard(mvp = false, showTour = true) {
     S.sMark = []
     S.stage = 'none'
     void openCheck()
+  }
+
+  /** A generated lesson's chapters, for the pull-back view: the arc's seven steps, each with a line from what Plux says
+   *  in it (the opening chapters) or what it asks of the student (the rest). */
+  function sceneChapters() {
+    const scene = sc()
+    const said = (i: number) => {
+      const bt = scene.beats[i]
+      const t = bt ? plain(parseFocus(bt.say).text) : ''
+      return (/^[^.?!]*[.?!]/.exec(t)?.[0] ?? t).trim()
+    }
+    const lines = [said(0) || 'Where this turns up, and today’s one question.', said(1) || 'The drawing goes on the board, a part at a time.', said(2) || scene.rule.replace(/\*/g, ''), sAsk().prompt, 'Through it a line at a time, with Plux.', scene.variant.title ?? 'A fresh one, on your own.', 'One line, in your own words, so it stays.']
+    return ARC.map((t, i) => ({ t, d: lines[i]!, mins: CHAPTERS[i]?.mins ?? 1 }))
+  }
+  /** Which chapters of a generated lesson open: the one you're on, and any of the first four already reached (they
+   *  re-teach from there). The later ones carry on only from where they are. */
+  const sceneOpenable = (i: number) => i === S.beatAt || (i <= FIRST_QUESTION && i <= jumpLimit())
+  /** Jumping back in a generated lesson: the board keeps what the earlier beats drew and teaches on from that chapter. */
+  function jumpScene(to: number) {
+    if (!sceneOpenable(to) || to > FIRST_QUESTION) return
+    const beats = sc().beats
+    const from = Math.min(to, beats.length - 1)
+    S.browsing = false
+    S.paused = false
+    S.stage = 'none'
+    S.sAnswered = false
+    S.sCheck = false
+    S.sVar = false
+    S.showScaffold = false
+    S.showSlots = false
+    S.showRule = false
+    S.sWalk = -1
+    S.sMark = []
+    S.plant = null
+    S.dim = false
+    S.lit = false
+    S.drawn = new Set(beats.slice(0, from).flatMap((x) => x.draw ?? []))
+    face.current?.react('nod')
+    if (to <= 2) nextTick(() => pageEl.current?.scrollTo({ top: 0 }))
+    void teachScene(from)
   }
 
   async function teachScene(from = 0) {
@@ -1014,7 +1053,7 @@ function createBoard(mvp = false, showTour = true) {
 
   /** Jumping to a chapter puts the board where that chapter starts and teaches on from there. Your words and notes stay. */
   function jump(to: number) {
-    if (S.scene) return
+    if (S.scene) return jumpScene(to)
     if (to < 0 || to >= BEATS.length || to > jumpLimit()) return
     const said = S.transcript
     const got = S.reached
@@ -1295,7 +1334,7 @@ function createBoard(mvp = false, showTour = true) {
     drafting,
     onLoadStep,
     S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
-    INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
+    INTRO, BEATS, LEAVE, jumpLimit, sceneChapters, sceneOpenable, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     caught, missedSlip, talkMeThrough, askAbout,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
@@ -1959,7 +1998,7 @@ export default function LearnBoard({ card }: { card?: string }) {
           </section>
         )}
 
-        {inLesson && !S.scene && (
+        {inLesson && (
           <p className={cx('pull-hint glass', { pulling: S.pull > 0 })} style={{ '--pull': S.pull } as CSSProperties} aria-hidden="true">
             <Icon name="book" size={16} />
             Keep going for chapters
@@ -1967,7 +2006,12 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         <Transition name="chap">
-          {S.browsing && <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} />}
+          {S.browsing &&
+            (S.scene && b.X.loaded ? (
+              <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} list={b.sceneChapters()} openable={b.sceneOpenable} thumb={(i) => <SceneThumb b={b} i={i} />} />
+            ) : (
+              <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} />
+            ))}
         </Transition>
 
         {/* The guide, its words and the dock stay at the bottom left. */}
@@ -2503,6 +2547,28 @@ function LessonRows({ b }: { b: Board }) {
 const sameWords = (a: string, b: string) => {
   const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
   return n(a) === n(b)
+}
+/** A chapter of a generated lesson, from above: the lesson's own drawing as it stands when that chapter ends, or its
+ *  words where the chapter is talk (the opening, saying it back). */
+function SceneThumb({ b, i }: { b: Board; i: number }) {
+  const scene = b.sc()
+  const c = b.comp()
+  const variant = i === 5
+  const data = (variant ? scene.variant.data : scene.data) as never
+  const ask = b.sAsk()
+  const parts = c.parts(data)
+  const beats = scene.beats
+  const drawn = new Set(i >= 3 ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : beats.slice(0, i + 1).flatMap((x) => x.draw ?? []))
+  if (i === 6 || !drawn.size)
+    return (
+      <span className="snap-words">
+        <small>{i === 6 ? 'In your own words' : 'Today’s focus'}</small>
+        <strong>{i === 6 ? 'Say the rule back in one line.' : <mark>{scene.title}</mark>}</strong>
+        {i === 6 && <i className="snap-line" />}
+      </span>
+    )
+  const lit = new Set(i === 4 ? c.shows(scene.data as never, ask) : [])
+  return <SceneView parts={parts} shown={drawn} marked={new Set()} lit={lit} taps={[]} title={`${c.name}: ${variant ? 'on your own' : scene.title}`} />
 }
 const IN_PLAN = 'In your plan'
 const OTHER = 'Other lessons'

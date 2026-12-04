@@ -24,7 +24,7 @@ export const KINDS: { k: Kind; word: string; sub: string }[] = [
 ]
 /** which part of the field each section is about */
 export const LIGHTS: Record<SectionId, Kind[]> = {
-  beliefs: ['proof', 'said'], proof: ['proof'], keeps: ['said', 'noticed'], record: ['grades'], rewards: ['proof'], settings: ['noticed'],
+  beliefs: ['proof', 'said'], proof: ['proof'], keeps: ['said', 'noticed'], record: ['grades'], rewards: ['proof'], shop: ['proof'], settings: ['noticed'],
 }
 const ROWS = 8
 /** the kinds' colours as numbers, for the pass's canvas back (base.css: --c-pis, --brand-amber, --c-lav, --c-mar) */

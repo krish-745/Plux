@@ -6,7 +6,7 @@ import { proxy } from 'valtio'
 import type { CardFace } from '@/base/pass/badge'
 
 export type Side = 'front' | 'back'
-export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'settings'
+export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'shop' | 'settings'
 
 /** a line on the pass the student can show or keep off it */
 export type Field = 'line' | 'intro' | 'tags' | 'teach' | 'heading' | 'term' | 'days'

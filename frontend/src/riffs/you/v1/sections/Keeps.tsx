@@ -11,29 +11,44 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { KEEP_GROUPS, STILL_TRUE, type Kept } from '../data'
+import { explain } from '../explain'
 import { answerStillTrue, decline, download, edit, forget, forgetAll, keep, record } from '../record'
 
-function Fact({ k }: { k: Kept }) {
+const ICON: Record<string, string> = { Goals: 'flag', 'About you': 'user', 'How you like to learn': 'bulb', 'Coming up': 'calendar', 'This semester': 'book', Changed: 'cycle' }
+
+/** one fact, as one of Today's rows. A tap asks Plux where it heard it (the sidebar answers); Edit and Forget wait at
+ *  the row's end and come up with it. */
+function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
   const [editing, setEditing] = useState(false)
   const [v, setV] = useState(k.fact)
+  const where = () => {
+    onPick()
+    explain(`Where did you hear “${k.fact.length > 48 ? `${k.fact.slice(0, 47).trimEnd()}…` : k.fact}”?`,
+      `${k.from}, ${k.day}.${k.replaces ? ` It replaced “${k.replaces}”.` : ''} I use it when I plan your week. Change it or tell me to forget it, and the plan follows.`,
+      [`${k.from}, ${k.day}`])
+  }
+  if (editing) return (
+    <li className="yr-t on editing">
+      <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); edit(k.id, v); setEditing(false) }}>
+        <input className="yr-input" value={v} onChange={(e) => setV(e.target.value)} aria-label="Edit what Plux keeps" autoFocus />
+        <button type="submit" className="pill small matte accent">Save</button>
+        <button type="button" className="yr-link" onClick={() => (setV(k.fact), setEditing(false))}>Cancel</button>
+      </form>
+    </li>
+  )
   return (
-    <li className={cx('yr-fact', editing && 'editing')}>
-      {editing ? (
-        <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); edit(k.id, v); setEditing(false) }}>
-          <input className="yr-input" value={v} onChange={(e) => setV(e.target.value)} aria-label="Edit what Plux keeps" autoFocus />
-          <button type="submit" className="pill small matte accent">Save</button>
-          <button type="button" className="pill small ghosted" onClick={() => (setV(k.fact), setEditing(false))}>Cancel</button>
-        </form>
-      ) : (
-        <>
-          <p className="yr-fact-t">{k.replaces ? <><s className="yr-faint">{k.replaces}</s> <Icon name="arrow" size={13} /> {k.fact}</> : k.fact}</p>
-          <p className="yr-fact-from"><span>{k.from}</span><span className="num">{k.day}</span></p>
-          <span className="yr-fact-acts">
-            <button type="button" className="yr-link" onClick={() => setEditing(true)}>Edit</button>
-            <button type="button" className="yr-link" onClick={() => forget(k.id)}>Forget</button>
-          </span>
-        </>
-      )}
+    <li className={cx('yr-t has-quick', on && 'on')}>
+      <button type="button" className="yr-t-main" aria-pressed={on} onClick={where}>
+        <span className="yr-t-ic"><Icon name={ICON[k.group] ?? 'quotes'} size={18} /></span>
+        <span className="yr-t-text">
+          <span className="yr-t-title wrap">{k.replaces ? <><s className="yr-faint">{k.replaces}</s> <Icon name="arrow" size={13} /> {k.fact}</> : k.fact}</span>
+          <span className="yr-t-meta">{k.from} · <span className="num">{k.day}</span></span>
+        </span>
+      </button>
+      <span className="yr-t-quick">
+        <button type="button" className="yr-link" onClick={() => setEditing(true)}>Edit</button>
+        <button type="button" className="yr-link" onClick={() => forget(k.id)}>Forget</button>
+      </span>
     </li>
   )
 }
@@ -137,6 +152,7 @@ export default function Keeps() {
   useTrack(record)
   const active = record.kept.filter((k) => k.status !== 'proposed')
   const waiting = record.kept.length - active.length
+  const [on, setOn] = useState<string | null>(null)
   const groups = KEEP_GROUPS.map((g) => ({ g, rows: active.filter((k) => k.group === g) })).filter((x) => x.rows.length)
   return (
     <div className="yr-keeps">
@@ -148,7 +164,7 @@ export default function Keeps() {
         {groups.length ? groups.map(({ g, rows }) => (
           <section key={g} className="yr-group" aria-labelledby={`yr-g-${g}`}>
             <h3 id={`yr-g-${g}`} className="yr-h">{g}</h3>
-            <ul>{rows.map((k) => <Fact key={k.id + k.fact} k={k} />)}</ul>
+            <ul className="yr-list">{rows.map((k) => <Fact key={k.id + k.fact} k={k} on={on === k.id} onPick={() => setOn(k.id)} />)}</ul>
           </section>
         )) : <p className="yr-empty">I keep nothing about you right now. I start again from your next chat{record.paused ? ', once memory is on' : ''}.</p>}
       </div>

@@ -27,6 +27,8 @@
 
 /* ── the page ── */
 .yo-stage { position: relative; min-width: 0; padding-top: 112px; }
+/* the mask clips to the stage's box, so the box reaches past the column: rows' rounded hovers sit inside it */
+.yo-stage { margin-inline: -24px; padding-inline: 24px; }
 .yo-leaf { position: relative; display: grid; }
 .yo-leaf > * { grid-area: 1 / 1; min-width: 0; }
 .yo-leaf-top { position: relative; }
@@ -44,15 +46,14 @@
 /* ── the front: one row of lines you can take off; the pass shows the lines themselves ── */
 .yo-on { display: flex; flex-direction: column; gap: 10px; }
 /* each line a row of words: what it is, what it says, and whether it shows. No chips, no switches. */
-.yo-lines { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.yo-lines li + li { border-top: 1px solid rgb(var(--paper-rgb) / 0.06); }
-.yo-line { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: baseline; gap: 24px; width: 100%; padding: 14px 12px; margin-inline: -12px; border: 0; border-radius: 12px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); box-sizing: content-box; }
+.yo-lines { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yo-line { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: baseline; gap: 24px; width: 100%; padding: 16px 14px; margin-inline: -14px; border: 0; border-radius: 16px; transition: background-color 160ms ease; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); box-sizing: content-box; }
 .yo-line-k { font-size: 13.5px; color: var(--faint); }
 .yo-line-v { font-size: 16px; line-height: 1.4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: filter var(--m-hover) var(--m-out); }
 .yo-line-s { font-size: 13px; color: var(--faint); }
 .yo-line.off .yo-line-v { filter: saturate(0) brightness(0.45); text-decoration: line-through 1px rgb(var(--paper-rgb) / 0.3); }
 .yo-line.off .yo-line-s { color: var(--brand-amber); }
-@media (hover: hover) and (pointer: fine) { .yo-line:hover { background: var(--tile-hover); } .yo-line:hover .yo-line-s { color: var(--soft); } }
+@media (hover: hover) and (pointer: fine) { .yo-line:hover { background: rgb(var(--paper-rgb) / 0.045); } .yo-line:hover .yo-line-s { color: var(--soft); } }
 .yo-line.touched .yo-line-v { animation: yo-touch 420ms var(--ease-settle); }
 @keyframes yo-touch { from { translate: 0 3px; filter: blur(2px); } }
 
