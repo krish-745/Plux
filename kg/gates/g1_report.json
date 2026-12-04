@@ -362,10 +362,45 @@
         }
       }
     },
+    "generated": {
+      "total": 668,
+      "passing": 668,
+      "failing": 0,
+      "rules": {
+        "schema": {
+          "count": 0,
+          "ids": []
+        },
+        "mcq_options": {
+          "count": 0,
+          "ids": []
+        },
+        "mcq_key": {
+          "count": 0,
+          "ids": []
+        },
+        "msq_key": {
+          "count": 0,
+          "ids": []
+        },
+        "numeric_answer": {
+          "count": 0,
+          "ids": []
+        },
+        "needs_figure": {
+          "count": 0,
+          "ids": []
+        },
+        "answer_in_text": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
     "pyq": {
       "total": 1378,
-      "passing": 583,
-      "failing": 795,
+      "passing": 642,
+      "failing": 736,
       "rules": {
         "schema": {
           "count": 0,
@@ -820,72 +855,38 @@
           ]
         },
         "numeric_answer": {
-          "count": 259,
+          "count": 202,
           "ids": [
-            "q_chx02_ese2025_19fdfc_12",
-            "q_chx02_mse2026_b4689d_1",
-            "q_chx02_mse2026_b4689d_10_a",
             "q_chx02_mse2026_b4689d_10_b",
-            "q_chx02_mse2026_b4689d_2",
             "q_chx02_mse2026_b4689d_3",
             "q_chx02_mse2026_b4689d_5",
             "q_chx02_mse2026_b4689d_6",
-            "q_chx02_mse2026_b4689d_7",
-            "q_chx02_mse2026_b4689d_8",
-            "q_chx02_mse2026_b4689d_9_b",
             "q_chx02_other_0d9bf9_p1",
             "q_chx02_other_0d9bf9_p3",
-            "q_chx02_quiz2026_831852_1",
-            "q_chx02_quiz2026_831852_3_a",
             "q_chx02_quiz2026_831852_4",
-            "q_chx02_quiz2026_831852_5_b",
-            "q_csx02_ese2024_cf66a9_39",
-            "q_csx03_mse2025_512892_19",
-            "q_csx03_mse2025_512892_6",
-            "q_csx03_quiz2026_3fbfab_ii_2",
             "q_csx24_ese2017_c682f0_1_a",
             "q_csx24_ese2017_c682f0_1_b",
             "q_csx24_ese2017_c682f0_1_c",
             "q_csx24_ese2017_c682f0_1_d",
             "q_csx24_ese2017_c682f0_8_b",
-            "q_csx24_mse2015_54a6d2_1",
-            "q_csx24_mse2015_54a6d2_4",
             "q_csx24_mse2015_54a6d2_5",
             "q_eex02_ese2025_416bc1_14",
             "q_eex02_ese2025_416bc1_15",
             "q_eex02_ese2025_416bc1_16",
             "q_eex02_ese2025_416bc1_17",
-            "q_eex02_ese2025_784b41_1_ii",
-            "q_eex02_ese2025_784b41_1_iii",
-            "q_eex02_ese2025_784b41_1_iv",
-            "q_eex02_ese2025_784b41_1_ix",
-            "q_eex02_ese2025_784b41_1_v",
             "q_eex02_ese2025_784b41_1_vii",
-            "q_eex02_ese2025_784b41_1_viii",
             "q_eex02_ese2025_784b41_1_x",
-            "q_eex02_ese2025_784b41_1_xi",
-            "q_eex02_ese2025_784b41_1_xiii",
-            "q_eex02_ese2025_784b41_1_xiv",
-            "q_eex02_ese2025_784b41_2_i",
-            "q_eex02_ese2025_784b41_3_iv",
-            "q_eex02_mse2025_7ad569_3",
             "q_eex02_mse2025_7ad569_4_a",
             "q_eex02_mse2025_7ad569_4_b",
             "q_eex02_mse2025_7ad569_4_c",
             "q_eex02_mse2025_7ad569_5_a",
-            "q_eex02_mse2025_7ad569_5_b",
-            "q_eex02_mse2025_7ad569_5_c",
             "q_eex02_mse2025_c467f3_1",
-            "q_eex02_mse2025_c467f3_2_ii",
             "q_eex02_mse2025_c467f3_3_ii",
             "q_eex02_mse2025_c467f3_5_i",
             "q_eex02_mse2025_c467f3_5_ii",
             "q_eex02_mse2025_c467f3_5_iii",
             "q_eex02_mse2025_c467f3_5_iv",
-            "q_eex02_mse2025_c467f3_7",
             "q_eex02_mse2026_53f85b_1",
-            "q_eex02_mse_66247f_1",
-            "q_eex02_mse_66247f_17_b",
             "q_eex02_mse_66247f_8",
             "q_eex02_mse_66247f_9",
             "q_eex02_quiz2025_350efa_a6",
@@ -898,19 +899,9 @@
             "q_eex02_quiz2025_350efa_b9",
             "q_eex02_quiz_857198_1",
             "q_eex02_quiz_857198_3",
-            "q_max01_ese2022_d6a862_1_a",
-            "q_max01_ese2022_d6a862_1_j",
-            "q_max01_ese2022_d6a862_2_a",
-            "q_max01_ese2022_d6a862_2_c",
-            "q_max01_ese2025_d21d57_4",
-            "q_max01_ese2025_d21d57_5",
-            "q_max01_ese2025_d21d57_6",
-            "q_max01_ese2025_d21d57_7",
-            "q_max01_ese2025_d21d57_8",
             "q_max01_mse2025_7c9981_4",
             "q_max01_mse2025_7c9981_5",
             "q_max01_mse2025_7c9981_6",
-            "q_max01_mse2025_7c9981_7",
             "q_max01_mse2025_7c9981_8",
             "q_mex04_ese2024_e8dd3c_3_a",
             "q_mex04_ese2024_e8dd3c_3_b",
@@ -967,7 +958,6 @@
             "q_mex04_mse2026_b9f5c8_3_e",
             "q_mex04_mse2026_b9f5c8_4_e",
             "q_mex04_mse2026_b9f5c8_4_g",
-            "q_mex04_mse_489910_2_f",
             "q_mex04_other_2b738b_1_1",
             "q_mex04_other_2b738b_1_10",
             "q_mex04_other_2b738b_1_11",
@@ -1062,31 +1052,18 @@
             "q_mex04_quiz_9531b4_2_c",
             "q_mex04_quiz_9531b4_2_d",
             "q_phx01_ese2010_e44831_3",
-            "q_phx01_ese2010_e44831_7",
-            "q_phx01_ese2010_e44831_8",
             "q_phx01_ese2010_e44831_9",
             "q_phx01_ese2024_31de94_1",
-            "q_phx01_ese2024_31de94_5_a",
-            "q_phx01_ese_bf418d_1",
-            "q_phx01_ese_bf418d_4",
             "q_phx01_mse2013_5ca106_3_a",
-            "q_phx01_mse2013_5ca106_5_b_i",
-            "q_phx01_mse2013_5ca106_5_b_ii",
-            "q_phx01_mse2013_5ca106_7_b",
             "q_phx01_mse2023_d33045_2_b",
             "q_phx01_mse2023_d33045_3_a",
-            "q_phx01_mse2023_d33045_4_a",
-            "q_phx01_mse2023_d33045_4_b",
-            "q_phx01_mse2023_d33045_5",
             "q_phx01_mse_bd9222_2",
-            "q_phx01_mse_bd9222_3",
             "q_phx01_mse_bd9222_6"
           ]
         },
         "needs_figure": {
-          "count": 413,
+          "count": 408,
           "ids": [
-            "q_csx03_ese2014_024187_1e",
             "q_csx17_ese2022_cdff1d_10",
             "q_csx17_ese2022_cdff1d_14",
             "q_csx17_ese2022_cdff1d_3",
@@ -1094,10 +1071,6 @@
             "q_eex02_ese2025_416bc1_14",
             "q_eex02_ese2025_416bc1_15",
             "q_eex02_ese2025_416bc1_16",
-            "q_eex02_mse2025_c467f3_5_i",
-            "q_eex02_mse2025_c467f3_5_ii",
-            "q_eex02_mse2025_c467f3_5_iii",
-            "q_eex02_mse_66247f_17_a",
             "q_mex03_quiz_e8bb33_16",
             "q_mex03_quiz_e8bb33_20",
             "q_mex03_quiz_e8bb33_21",
@@ -1814,8 +1787,8 @@
       }
     },
     "generated": {
-      "total": 3319,
-      "passing": 3318,
+      "total": 7863,
+      "passing": 7862,
       "failing": 1,
       "rules": {
         "schema": {
@@ -1852,8 +1825,8 @@
     },
     "pyq": {
       "total": 838,
-      "passing": 655,
-      "failing": 183,
+      "passing": 741,
+      "failing": 97,
       "rules": {
         "schema": {
           "count": 0,
@@ -1975,142 +1948,52 @@
           ]
         },
         "msq_key": {
-          "count": 3,
-          "ids": [
-            "q_csx11_mse_950b79_a2",
-            "q_csx11_mse_950b79_a4",
-            "q_csx26_mse2024_ed2f59_3_b"
-          ]
+          "count": 0,
+          "ids": []
         },
         "numeric_answer": {
-          "count": 85,
+          "count": 22,
           "ids": [
-            "q_csx06_ese2025_7618c3_10",
-            "q_csx06_ese2025_7618c3_6",
-            "q_csx07_ese2019_fce636_1",
-            "q_csx07_ese2019_fce636_11",
-            "q_csx07_mse2011_594b30_11",
-            "q_csx07_mse2011_594b30_12",
-            "q_csx07_mse_67c1a7_1",
-            "q_csx07_mse_7b0d72_2",
-            "q_csx07_mse_7b0d72_8",
-            "q_csx07_mse_7b0d72_9",
-            "q_csx07_mse_bf2d6a_1_a",
-            "q_csx07_quiz2025_9bbfbe_12",
-            "q_csx09_mse2013_d80f30_4",
-            "q_csx09_mse2015_90551b_2",
-            "q_csx09_mse2015_90551b_6_e",
-            "q_csx10_mse_08ea04_b1",
-            "q_csx10_mse_08ea04_b3",
-            "q_csx10_mse_08ea04_b4",
             "q_csx10_mse_08ea04_b5",
-            "q_csx12_ese2025_354119_23_i",
-            "q_csx12_ese2025_354119_23_ii",
-            "q_csx12_ese_5ad988_3_b",
-            "q_csx12_ese_5ad988_4_d",
-            "q_csx12_mse2023_c32fb4_5_a",
             "q_csx13_mse2023_f5735f_2_b",
-            "q_csx13_mse2023_f5735f_3_b",
-            "q_csx16_mse_2758d1_2_i_b",
             "q_csx16_mse_2758d1_2_iii_b",
-            "q_csx19_ese_fc7618_11",
-            "q_csx19_ese_fc7618_14",
             "q_csx19_ese_fc7618_15",
-            "q_csx19_ese_fc7618_3",
-            "q_csx19_ese_fc7618_4",
-            "q_csx19_ese_fc7618_5",
-            "q_csx19_ese_fc7618_7",
-            "q_csx19_ese_fc7618_8",
             "q_csx19_ese_fe54b6_2",
-            "q_csx19_ese_fe54b6_5",
-            "q_csx19_ese_fe54b6_6",
-            "q_csx19_ese_fe54b6_9_a",
-            "q_csx19_ese_fe54b6_9_b",
             "q_csx19_mse2013_61c680_3_a",
-            "q_csx19_mse2013_61c680_3_b",
             "q_csx19_mse_6e1e59_3_b",
             "q_csx19_mse_6e1e59_6",
-            "q_csx20_ese2013_19d33e_1_a_i",
             "q_csx20_ese2013_19d33e_1_b",
             "q_csx20_ese2013_19d33e_4_b",
-            "q_csx20_ese2013_19d33e_4_c",
-            "q_csx20_ese2013_19d33e_6_b",
             "q_csx20_ese2013_19d33e_7_a",
-            "q_csx20_mse2012_fc045f_1_a",
-            "q_csx20_mse2012_fc045f_4_b",
-            "q_csx20_mse2016_1244c4_1",
-            "q_csx20_mse2016_1244c4_3",
             "q_csx20_mse2016_1244c4_5",
-            "q_csx20_mse2016_bfb8cc_1_b",
-            "q_csx20_mse2016_bfb8cc_1_d",
             "q_csx20_mse2016_bfb8cc_2_b",
-            "q_csx20_other_3eb3fa_10",
             "q_csx20_other_3eb3fa_11",
             "q_csx20_other_3eb3fa_13",
-            "q_csx20_other_3eb3fa_14",
-            "q_csx20_other_3eb3fa_15",
-            "q_csx20_other_3eb3fa_16",
-            "q_csx20_other_3eb3fa_5",
-            "q_csx26_ese2024_e90d17_4_i",
             "q_csx26_ese2024_e90d17_4_ii",
             "q_csx26_ese2024_e90d17_4_iv",
-            "q_csx26_ese2024_e90d17_5_iii",
-            "q_csx26_mse2024_ed2f59_1_e",
-            "q_csx26_mse2024_ed2f59_3_a",
-            "q_csx28_ese2025_81be9e_2_a",
-            "q_csx28_ese2025_81be9e_2_b",
-            "q_csx28_ese2025_81be9e_2_c",
-            "q_csx28_ese2025_81be9e_3",
             "q_csx28_ese2025_81be9e_4",
-            "q_csx28_ese2025_81be9e_5",
             "q_csx28_ese2025_81be9e_6",
-            "q_csx31_mse2010_d20da1_6_b",
-            "q_csx31_mse2010_d20da1_6_c",
-            "q_csx32_ese2025_8e9407_8",
             "q_csx35_ese_41f10f_2_b",
             "q_csx35_ese_41f10f_4_c",
             "q_csx38_ese2014_d78467_2_c"
           ]
         },
         "needs_figure": {
-          "count": 36,
+          "count": 13,
           "ids": [
             "q_csx07_ese2017_4f7412_1_b",
-            "q_csx07_ese2017_4f7412_5_a",
             "q_csx07_ese2017_4f7412_7_a",
-            "q_csx07_ese2017_4f7412_8_b",
             "q_csx07_ese2019_fce636_10",
             "q_csx07_ese2019_fce636_4",
             "q_csx07_ese2019_fce636_5",
-            "q_csx07_ese_b882ba_1_a",
-            "q_csx07_ese_b882ba_1_b",
             "q_csx07_mse2011_594b30_8",
-            "q_csx07_mse2025_457873_7",
-            "q_csx07_mse_67c1a7_2",
-            "q_csx07_mse_67c1a7_4",
-            "q_csx07_mse_67c1a7_5",
-            "q_csx07_mse_67c1a7_8",
-            "q_csx07_mse_67c1a7_9",
-            "q_csx07_mse_7b0d72_6",
             "q_csx10_mse_08ea04_a13",
-            "q_csx10_mse_08ea04_b3",
             "q_csx11_mse_950b79_a8",
-            "q_csx12_mse2023_c32fb4_4",
-            "q_csx12_mse_eb3623_1_a",
             "q_csx12_mse_eb3623_1_b",
             "q_csx12_mse_eb3623_1_c",
-            "q_csx19_ese_fc7618_12",
-            "q_csx19_mse_6e1e59_1_c",
             "q_csx20_ese2013_19d33e_1_c",
             "q_csx20_ese2013_19d33e_7_d",
-            "q_csx20_mse2016_bfb8cc_2_d",
-            "q_csx23_ese_a062ac_2",
-            "q_csx26_ese2024_e90d17_4_ii",
-            "q_csx26_ese2024_e90d17_4_iii",
-            "q_csx26_ese2024_e90d17_4_iv",
-            "q_csx26_ese2024_e90d17_4_v",
-            "q_csx31_mse2014_2104a3_1_b",
-            "q_csx38_mse2014_9bc627_2_a"
+            "q_csx20_mse2016_bfb8cc_2_d"
           ]
         },
         "answer_in_text": {
@@ -2159,8 +2042,8 @@
   },
   "design": {
     "generated": {
-      "total": 443,
-      "passing": 442,
+      "total": 620,
+      "passing": 619,
       "failing": 1,
       "rules": {
         "schema": {
@@ -2618,8 +2501,8 @@
   },
   "founder": {
     "generated": {
-      "total": 371,
-      "passing": 371,
+      "total": 542,
+      "passing": 542,
       "failing": 0,
       "rules": {
         "schema": {
@@ -2874,8 +2757,8 @@
     },
     "pyq": {
       "total": 666,
-      "passing": 239,
-      "failing": 427,
+      "passing": 240,
+      "failing": 426,
       "rules": {
         "schema": {
           "count": 0,
@@ -2919,10 +2802,8 @@
           ]
         },
         "msq_key": {
-          "count": 1,
-          "ids": [
-            "q_mex25_mse2023_d42e20_2"
-          ]
+          "count": 0,
+          "ids": []
         },
         "numeric_answer": {
           "count": 268,

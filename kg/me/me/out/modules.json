@@ -492,8 +492,7 @@
     ],
     "requires_micro": [
       "c_for_loop",
-      "c_function_definition_call",
-      "c_if_else"
+      "c_function_definition_call"
     ],
     "sections": [
       {
@@ -525,8 +524,7 @@
     ],
     "requires_micro": [
       "c_1d_arrays",
-      "c_data_types",
-      "c_pass_by_value"
+      "c_data_types"
     ],
     "sections": [
       {
@@ -821,8 +819,7 @@
     "requires_micro": [
       "big_o",
       "c_free_and_leaks",
-      "c_malloc_calloc",
-      "c_struct_pointers"
+      "c_malloc_calloc"
     ],
     "sections": [
       {
@@ -886,7 +883,6 @@
     ],
     "requires_micro": [
       "adt_interface_vs_implementation",
-      "c_1d_arrays",
       "singly_linked_list"
     ],
     "sections": [
@@ -1491,7 +1487,6 @@
       "transformers"
     ],
     "requires_micro": [
-      "ac_power",
       "circuit_elements",
       "phasors"
     ],
@@ -2474,7 +2469,6 @@
       "moment_of_inertia"
     ],
     "requires_micro": [
-      "eigenvalues_eigenvectors",
       "orthogonal_coordinates"
     ],
     "sections": [
@@ -3393,8 +3387,7 @@
       "second_moment_of_mass"
     ],
     "requires_micro": [
-      "angular_velocity_vector",
-      "eigenvalues_eigenvectors"
+      "angular_velocity_vector"
     ],
     "sections": [
       {
@@ -3674,7 +3667,6 @@
       "vapour_compression_cop"
     ],
     "requires_micro": [
-      "enthalpy_definition",
       "entropy_generation_increase",
       "entropy_property_reversible",
       "steam_tables_use"
@@ -6122,7 +6114,6 @@
     ],
     "requires_micro": [
       "flexure_composite_pure_bending",
-      "normal_shear_stress",
       "torsion_circular_shafts"
     ],
     "sections": [
@@ -6869,7 +6860,6 @@
       "cfd_solution_schemes_solvers"
     ],
     "requires_micro": [
-      "differential_mass_momentum",
       "fem_mesh_quality",
       "forced_convection_internal",
       "linear_systems",
@@ -7232,7 +7222,6 @@
     ],
     "requires_micro": [
       "carnot_cycle_efficiency",
-      "enthalpy_definition",
       "psychrometric_chart_reading"
     ],
     "sections": [
@@ -8900,7 +8889,6 @@
       "vehicle_coordinate_systems"
     ],
     "requires_micro": [
-      "dry_friction",
       "equilibrium_equations",
       "work_variable_force_power"
     ],
@@ -9126,7 +9114,6 @@
     ],
     "requires_micro": [
       "coordinate_coupling_two_dof",
-      "equilibrium_equations",
       "euler_equations_application",
       "roll_center_analysis"
     ],
@@ -9968,8 +9955,7 @@
       "vapour_compression_cop"
     ],
     "requires_micro": [
-      "brayton_cycle_efficiency",
-      "enthalpy_definition"
+      "brayton_cycle_efficiency"
     ],
     "sections": [
       {

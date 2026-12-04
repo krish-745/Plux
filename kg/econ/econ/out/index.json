@@ -20603,7 +20603,6 @@
       "c_relational_logical_operators"
     ],
     "c_pass_by_reference": [
-      "c_pass_by_value",
       "c_pointer_basics"
     ],
     "c_pass_by_value": [
@@ -20625,9 +20624,6 @@
     "c_runtime_debugging": [
       "c_compile_errors"
     ],
-    "c_scope_lifetime": [
-      "c_function_definition_call"
-    ],
     "c_string_char_arrays": [
       "c_1d_arrays"
     ],
@@ -20640,8 +20636,7 @@
       "c_string_char_arrays"
     ],
     "c_struct_arrays_nesting": [
-      "c_1d_arrays",
-      "c_struct_basics"
+      "c_1d_arrays"
     ],
     "c_struct_basics": [
       "c_data_types"
@@ -20760,11 +20755,7 @@
       "binomial_distribution",
       "chi_square_distribution"
     ],
-    "circular_linked_list": [
-      "singly_linked_list"
-    ],
     "circular_queue": [
-      "c_1d_arrays",
       "queue_operations"
     ],
     "classification_bayes_rule": [
@@ -21309,8 +21300,7 @@
       "nash_equilibrium"
     ],
     "exact_equations_integrating_factor": [
-      "partial_derivatives",
-      "separable_linear_first_order"
+      "partial_derivatives"
     ],
     "exchange_rate_domestic_prices": [
       "foreign_exchange_demand_supply"
@@ -21768,8 +21758,7 @@
       "carbon_tax"
     ],
     "inertia_tensor_principal_axes": [
-      "angular_velocity_vector",
-      "eigenvalues_eigenvectors"
+      "angular_velocity_vector"
     ],
     "inflation_causes": [
       "aggregate_supply",
@@ -22293,9 +22282,6 @@
     "non_state_actors": [
       "cc_policy_process_elements"
     ],
-    "nonlinear_pricing_tariffs": [
-      "monopoly_profit_maximisation"
-    ],
     "nonlinear_trend_stock_price": [
       "linear_trend_stock_price"
     ],
@@ -22482,9 +22468,6 @@
     "personal_taxes": [
       "interest_tax_deduction"
     ],
-    "persuasion_negotiation": [
-      "advanced_vocabulary"
-    ],
     "ph_conductivity_measurement": [
       "conductance_kohlrausch"
     ],
@@ -22647,9 +22630,6 @@
     "projection_solids": [
       "projection_planes"
     ],
-    "projections_vanishing_points": [
-      "transforms_3d"
-    ],
     "property_bargaining_theory": [
       "nash_equilibrium"
     ],
@@ -22658,9 +22638,6 @@
     ],
     "proportional_odds_assumption": [
       "ordinal_response_analysis"
-    ],
-    "prospect_value_function": [
-      "risk_aversion_concave_utility"
     ],
     "public_good_vertical_summation": [
       "demand_curve"
@@ -22754,8 +22731,7 @@
       "pn_diode_zener"
     ],
     "recursion_base_and_recursive_case": [
-      "c_function_definition_call",
-      "c_if_else"
+      "c_function_definition_call"
     ],
     "recursion_call_stack": [
       "recursion_base_and_recursive_case"
@@ -23002,8 +22978,7 @@
     ],
     "singly_linked_list": [
       "c_free_and_leaks",
-      "c_malloc_calloc",
-      "c_struct_pointers"
+      "c_malloc_calloc"
     ],
     "skill_upgradation_decent_work": [
       "education_training_investment"
@@ -23227,9 +23202,6 @@
     ],
     "thevenin_norton": [
       "superposition_source_transformation"
-    ],
-    "three_phase_circuits": [
-      "ac_power"
     ],
     "time_dilation_length_contraction": [
       "lorentz_transformation"

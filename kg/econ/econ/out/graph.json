@@ -67060,11 +67060,6 @@
     {
       "from": "c_pass_by_reference",
       "type": "requires",
-      "to": "c_pass_by_value"
-    },
-    {
-      "from": "c_pass_by_reference",
-      "type": "requires",
       "to": "c_pointer_basics"
     },
     {
@@ -67103,11 +67098,6 @@
       "to": "c_compile_errors"
     },
     {
-      "from": "c_scope_lifetime",
-      "type": "requires",
-      "to": "c_function_definition_call"
-    },
-    {
       "from": "c_string_char_arrays",
       "type": "requires",
       "to": "c_1d_arrays"
@@ -67136,11 +67126,6 @@
       "from": "c_struct_arrays_nesting",
       "type": "requires",
       "to": "c_1d_arrays"
-    },
-    {
-      "from": "c_struct_arrays_nesting",
-      "type": "requires",
-      "to": "c_struct_basics"
     },
     {
       "from": "c_struct_basics",
@@ -67366,16 +67351,6 @@
       "from": "ci_variance_proportion",
       "type": "requires",
       "to": "chi_square_distribution"
-    },
-    {
-      "from": "circular_linked_list",
-      "type": "requires",
-      "to": "singly_linked_list"
-    },
-    {
-      "from": "circular_queue",
-      "type": "requires",
-      "to": "c_1d_arrays"
     },
     {
       "from": "circular_queue",
@@ -68383,11 +68358,6 @@
       "to": "partial_derivatives"
     },
     {
-      "from": "exact_equations_integrating_factor",
-      "type": "requires",
-      "to": "separable_linear_first_order"
-    },
-    {
       "from": "exchange_rate_domestic_prices",
       "type": "requires",
       "to": "foreign_exchange_demand_supply"
@@ -69196,11 +69166,6 @@
       "from": "inertia_tensor_principal_axes",
       "type": "requires",
       "to": "angular_velocity_vector"
-    },
-    {
-      "from": "inertia_tensor_principal_axes",
-      "type": "requires",
-      "to": "eigenvalues_eigenvectors"
     },
     {
       "from": "inflation_causes",
@@ -70193,11 +70158,6 @@
       "to": "cc_policy_process_elements"
     },
     {
-      "from": "nonlinear_pricing_tariffs",
-      "type": "requires",
-      "to": "monopoly_profit_maximisation"
-    },
-    {
       "from": "nonlinear_trend_stock_price",
       "type": "requires",
       "to": "linear_trend_stock_price"
@@ -70538,11 +70498,6 @@
       "to": "interest_tax_deduction"
     },
     {
-      "from": "persuasion_negotiation",
-      "type": "requires",
-      "to": "advanced_vocabulary"
-    },
-    {
       "from": "ph_conductivity_measurement",
       "type": "requires",
       "to": "conductance_kohlrausch"
@@ -70853,11 +70808,6 @@
       "to": "projection_planes"
     },
     {
-      "from": "projections_vanishing_points",
-      "type": "requires",
-      "to": "transforms_3d"
-    },
-    {
       "from": "property_bargaining_theory",
       "type": "requires",
       "to": "nash_equilibrium"
@@ -70871,11 +70821,6 @@
       "from": "proportional_odds_assumption",
       "type": "requires",
       "to": "ordinal_response_analysis"
-    },
-    {
-      "from": "prospect_value_function",
-      "type": "requires",
-      "to": "risk_aversion_concave_utility"
     },
     {
       "from": "public_good_vertical_summation",
@@ -71056,11 +71001,6 @@
       "from": "recursion_base_and_recursive_case",
       "type": "requires",
       "to": "c_function_definition_call"
-    },
-    {
-      "from": "recursion_base_and_recursive_case",
-      "type": "requires",
-      "to": "c_if_else"
     },
     {
       "from": "recursion_call_stack",
@@ -71518,11 +71458,6 @@
       "to": "c_malloc_calloc"
     },
     {
-      "from": "singly_linked_list",
-      "type": "requires",
-      "to": "c_struct_pointers"
-    },
-    {
       "from": "skill_upgradation_decent_work",
       "type": "requires",
       "to": "education_training_investment"
@@ -71936,11 +71871,6 @@
       "from": "thevenin_norton",
       "type": "requires",
       "to": "superposition_source_transformation"
-    },
-    {
-      "from": "three_phase_circuits",
-      "type": "requires",
-      "to": "ac_power"
     },
     {
       "from": "time_dilation_length_contraction",

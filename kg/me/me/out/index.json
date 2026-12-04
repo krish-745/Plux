@@ -24089,9 +24089,6 @@
       "plane_stress_plane_strain",
       "stress_equilibrium_equations"
     ],
-    "aliasing_anti_aliasing": [
-      "sampling_rate_nyquist"
-    ],
     "aliasing_antialiasing": [
       "bresenham"
     ],
@@ -24266,9 +24263,6 @@
     "blasius_flat_plate_solution": [
       "prandtl_boundary_layer_equations"
     ],
-    "bolted_joint_external_load": [
-      "normal_shear_stress"
-    ],
     "boundary_layer_separation": [
       "prandtl_boundary_layer_equations"
     ],
@@ -24383,7 +24377,6 @@
       "c_relational_logical_operators"
     ],
     "c_pass_by_reference": [
-      "c_pass_by_value",
       "c_pointer_basics"
     ],
     "c_pass_by_value": [
@@ -24405,9 +24398,6 @@
     "c_runtime_debugging": [
       "c_compile_errors"
     ],
-    "c_scope_lifetime": [
-      "c_function_definition_call"
-    ],
     "c_string_char_arrays": [
       "c_1d_arrays"
     ],
@@ -24420,8 +24410,7 @@
       "c_string_char_arrays"
     ],
     "c_struct_arrays_nesting": [
-      "c_1d_arrays",
-      "c_struct_basics"
+      "c_1d_arrays"
     ],
     "c_struct_basics": [
       "c_data_types"
@@ -24526,9 +24515,6 @@
     "cfd_discretisation_methods": [
       "partial_derivatives"
     ],
-    "cfd_governing_equations_boundary_conditions": [
-      "differential_mass_momentum"
-    ],
     "cfd_grid_generation": [
       "fem_mesh_quality"
     ],
@@ -24567,11 +24553,7 @@
     "circuit_diagram_reading": [
       "graphic_symbols_actuators_valves"
     ],
-    "circular_linked_list": [
-      "singly_linked_list"
-    ],
     "circular_queue": [
-      "c_1d_arrays",
       "queue_operations"
     ],
     "clamping_principles": [
@@ -25026,8 +25008,7 @@
       "eulerian_angles_definition"
     ],
     "exact_equations_integrating_factor": [
-      "partial_derivatives",
-      "separable_linear_first_order"
+      "partial_derivatives"
     ],
     "exergy_destruction": [
       "availability_reversible_work"
@@ -25115,7 +25096,6 @@
       "fem_second_order_1d_bvp"
     ],
     "fem_lmm_pm_incompressibility": [
-      "fem_velocity_pressure_formulation",
       "lagrange_multipliers"
     ],
     "fem_mesh_quality": [
@@ -25521,8 +25501,7 @@
       "mach_number_regimes"
     ],
     "inertia_tensor_principal_axes": [
-      "angular_velocity_vector",
-      "eigenvalues_eigenvectors"
+      "angular_velocity_vector"
     ],
     "inorder_traversal": [
       "binary_tree_representation",
@@ -26001,9 +25980,6 @@
     "pelton_wheel_work": [
       "integral_momentum_equation"
     ],
-    "persuasion_negotiation": [
-      "advanced_vocabulary"
-    ],
     "pert_cpm_critical_path": [
       "beta_gamma"
     ],
@@ -26156,9 +26132,6 @@
     "projection_solids": [
       "projection_planes"
     ],
-    "projections_vanishing_points": [
-      "transforms_3d"
-    ],
     "psychrometric_chart_reading": [
       "humidity_ratio_relative"
     ],
@@ -26188,9 +26161,6 @@
     "quarter_car_suspension_model": [
       "free_vibration_damping",
       "sdof_equation_of_motion"
-    ],
-    "quasi_static_rollover_rigid": [
-      "equilibrium_equations"
     ],
     "quasi_static_rollover_suspended": [
       "quasi_static_rollover_rigid",
@@ -26270,8 +26240,7 @@
       "pn_diode_zener"
     ],
     "recursion_base_and_recursive_case": [
-      "c_function_definition_call",
-      "c_if_else"
+      "c_function_definition_call"
     ],
     "recursion_call_stack": [
       "recursion_base_and_recursive_case"
@@ -26472,8 +26441,7 @@
     ],
     "singly_linked_list": [
       "c_free_and_leaks",
-      "c_malloc_calloc",
-      "c_struct_pointers"
+      "c_malloc_calloc"
     ],
     "slip_systems_crss": [
       "dislocation_edge_screw_burgers",
@@ -26770,9 +26738,6 @@
     "thread_cutting_mechanism": [
       "simple_compound_gear_train_ratio"
     ],
-    "three_phase_circuits": [
-      "ac_power"
-    ],
     "tidal_wave_energy": [
       "wave_equation"
     ],
@@ -26807,9 +26772,6 @@
     "total_least_squares": [
       "eigenvalues_eigenvectors",
       "linear_regression_least_squares"
-    ],
-    "traction_limited_acceleration": [
-      "dry_friction"
     ],
     "transformers": [
       "magnetic_circuits",
@@ -26891,9 +26853,6 @@
     ],
     "usuf_energy_equation": [
       "first_law_control_volume"
-    ],
-    "vapour_compression_cop": [
-      "enthalpy_definition"
     ],
     "variation_of_parameters": [
       "determinants",

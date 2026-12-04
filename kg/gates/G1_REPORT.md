@@ -6,23 +6,24 @@ Read-only checks of every question and stem. Stems may have no format; objective
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | common | assignment | 175 | 14 | 161 | 0 | 0 | 0 | 0 | 157 | 128 | 0 |
 | common | derived | 727 | 723 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
-| common | pyq | 1378 | 583 | 795 | 0 | 251 | 174 | 8 | 259 | 413 | 0 |
+| common | generated | 668 | 668 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| common | pyq | 1378 | 642 | 736 | 0 | 251 | 174 | 8 | 202 | 408 | 0 |
 | common | tutorial | 183 | 84 | 99 | 0 | 0 | 0 | 0 | 30 | 77 | 0 |
 | common | unspecified | 185 | 100 | 85 | 0 | 0 | 0 | 0 | 0 | 85 | 0 |
 | cs | derived | 908 | 905 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
-| cs | generated | 3319 | 3318 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| cs | pyq | 838 | 655 | 183 | 0 | 64 | 41 | 3 | 85 | 36 | 0 |
+| cs | generated | 7863 | 7862 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| cs | pyq | 838 | 741 | 97 | 0 | 64 | 41 | 0 | 22 | 13 | 0 |
 | cs | unspecified | 145 | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| design | generated | 443 | 442 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| design | generated | 620 | 619 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | econ | assignment | 347 | 304 | 43 | 0 | 0 | 0 | 0 | 32 | 11 | 0 |
 | econ | generated | 261 | 261 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | econ | pyq | 386 | 292 | 94 | 0 | 58 | 54 | 1 | 22 | 16 | 0 |
 | econ | tutorial | 142 | 114 | 28 | 0 | 0 | 0 | 0 | 8 | 20 | 0 |
 | econ | unspecified | 154 | 144 | 10 | 6 | 0 | 0 | 0 | 0 | 4 | 0 |
-| founder | generated | 371 | 371 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| founder | generated | 542 | 542 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | me | assignment | 234 | 101 | 133 | 0 | 0 | 0 | 0 | 77 | 69 | 0 |
 | me | generated | 270 | 270 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| me | pyq | 666 | 239 | 427 | 0 | 16 | 11 | 1 | 268 | 233 | 0 |
+| me | pyq | 666 | 240 | 426 | 0 | 16 | 11 | 0 | 268 | 233 | 0 |
 | me | tutorial | 182 | 78 | 104 | 0 | 0 | 0 | 0 | 61 | 82 | 0 |
 | me | unspecified | 103 | 89 | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
 
@@ -73,8 +74,7 @@ Read-only checks of every question and stem. Stems may have no format; objective
 - common/pyq: `q_mex03_quiz_e8bb33_33`
 - common/pyq: `q_mex03_quiz_e8bb33_6`
 - common/pyq: `q_mex03_quiz_f24281_19`
-- cs/pyq: `q_csx11_mse_950b79_a2`
-- cs/pyq: `q_csx11_mse_950b79_a4`
+- econ/pyq: `q_hsx41_quiz_83962b_9`
 
 ### numeric_answer
 

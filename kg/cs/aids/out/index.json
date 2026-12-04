@@ -24494,7 +24494,6 @@
       "c_relational_logical_operators"
     ],
     "c_pass_by_reference": [
-      "c_pass_by_value",
       "c_pointer_basics"
     ],
     "c_pass_by_value": [
@@ -24516,9 +24515,6 @@
     "c_runtime_debugging": [
       "c_compile_errors"
     ],
-    "c_scope_lifetime": [
-      "c_function_definition_call"
-    ],
     "c_string_char_arrays": [
       "c_1d_arrays"
     ],
@@ -24531,8 +24527,7 @@
       "c_string_char_arrays"
     ],
     "c_struct_arrays_nesting": [
-      "c_1d_arrays",
-      "c_struct_basics"
+      "c_1d_arrays"
     ],
     "c_struct_basics": [
       "c_data_types"
@@ -24644,11 +24639,7 @@
       "logic_gates",
       "multi_qubit_gates"
     ],
-    "circular_linked_list": [
-      "singly_linked_list"
-    ],
     "circular_queue": [
-      "c_1d_arrays",
       "queue_operations"
     ],
     "class_np": [
@@ -25424,8 +25415,7 @@
       "preferential_attachment"
     ],
     "exact_equations_integrating_factor": [
-      "partial_derivatives",
-      "separable_linear_first_order"
+      "partial_derivatives"
     ],
     "exceptions": [
       "c_error_handling",
@@ -25952,8 +25942,7 @@
       "zipf_heaps_laws"
     ],
     "inertia_tensor_principal_axes": [
-      "angular_velocity_vector",
-      "eigenvalues_eigenvectors"
+      "angular_velocity_vector"
     ],
     "influence_maximization": [
       "cascades_threshold_models",
@@ -26944,9 +26933,6 @@
     "permutations_combinations": [
       "sum_product_rules"
     ],
-    "persuasion_negotiation": [
-      "advanced_vocabulary"
-    ],
     "peterson_hardware_sync": [
       "critical_section_problem"
     ],
@@ -27333,8 +27319,7 @@
       "step_counting"
     ],
     "recursion_base_and_recursive_case": [
-      "c_function_definition_call",
-      "c_if_else"
+      "c_function_definition_call"
     ],
     "recursion_call_stack": [
       "recursion_base_and_recursive_case"
@@ -27682,8 +27667,7 @@
     ],
     "singly_linked_list": [
       "c_free_and_leaks",
-      "c_malloc_calloc",
-      "c_struct_pointers"
+      "c_malloc_calloc"
     ],
     "small_signal_amplifiers": [
       "bjt_operation_biasing",
@@ -28084,9 +28068,6 @@
     ],
     "threat_attack_taxonomy": [
       "cia_triad"
-    ],
-    "three_phase_circuits": [
-      "ac_power"
     ],
     "thresholding_region_segmentation": [
       "histogram_enhancement"

@@ -72,7 +72,7 @@ def bank_sha(graphs, seed=SEED):
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     for pattern in STUDIO_ASSESSMENTS:
         for path in sorted(ROOT.glob(pattern)):
-            h.update(f"{path.relative_to(ROOT)}\n".encode())
+            h.update(f"{path.relative_to(ROOT).as_posix()}\n".encode())
             h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
