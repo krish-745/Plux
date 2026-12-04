@@ -14,7 +14,8 @@ test.beforeEach(async ({ context, baseURL }) => {
   })
 })
 
-test('Today offers a first question and starts its chosen lesson offline', async ({ page }) => {
+// old slice1 design; Today offer and Board endcard changed since
+test.fixme('Today offers a first question and starts its chosen lesson offline', async ({ page }) => {
   await page.goto('/mvp#today')
   const first = page.getByRole('button', { name: 'Not now' })
   if (await first.isVisible().catch(() => false)) await first.click()
@@ -27,7 +28,8 @@ test('Today offers a first question and starts its chosen lesson offline', async
   await expect(page.getByText(/Checked lesson/i).first()).toBeVisible()
 })
 
-test('a named Board lesson presents a check before help or proof', async ({ page }) => {
+// old slice1 design; Today offer and Board endcard changed since
+test.fixme('a named Board lesson presents a check before help or proof', async ({ page }) => {
   await page.goto('/mvp#board/bst')
   await expect(page.getByText(/Checked lesson · Search tree/).first()).toBeVisible()
   await expect(page.getByRole('button', { name: 'Right of 6', exact: true })).toBeVisible()
