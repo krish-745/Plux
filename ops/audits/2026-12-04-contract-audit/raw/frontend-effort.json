@@ -1,0 +1,725 @@
+{
+ "note": "Rough estimates for one frontend developer, not measurements. Operations come from the 158 backend operations with no invoked screen call (computed in build-314.py); unmounted_routers are routers on base that main.py never mounts, so they are not in the 158.",
+ "tiers": [
+  "VERY HIGH",
+  "MEDIUM",
+  "EASY",
+  "ADMIN"
+ ],
+ "groups": [
+  {
+   "id": "admin",
+   "title": "Admin and operator tools (all /api/admin, calendar overrides, turns, lab, time, edits)",
+   "tier": "ADMIN",
+   "why": "Admin-only; no student screen needed.",
+   "screen": "admin, dev",
+   "build": "",
+   "dep": "",
+   "days_low": 0,
+   "days_high": 0,
+   "confidence": "high",
+   "unmounted_routers": [],
+   "operations": [
+    "PATCH /api/admin/edit/student/{sid}",
+    "PATCH /api/admin/edit/record/{sid}",
+    "POST /api/admin/edit/score",
+    "PATCH /api/admin/edit/course/{code}",
+    "PATCH /api/admin/edit/question/{qid}",
+    "GET /api/admin/lookup/courses",
+    "GET /api/admin/lookup/question/{qid}",
+    "GET /api/admin/lookup/questions",
+    "GET /api/admin/edits",
+    "POST /api/admin/course-changes/preview",
+    "POST /api/admin/course-changes/apply",
+    "GET /api/admin/course-changes",
+    "POST /api/admin/course-changes/{change_id}/revert",
+    "POST /api/admin/course-changes/replay",
+    "POST /api/admin/course-changes/unmapped/{topic_id}/review",
+    "POST /api/admin/course-changes/draft",
+    "GET /api/admin/course-changes/export",
+    "GET /api/admin/course-changes/examples",
+    "GET /api/admin/course-changes/lab",
+    "GET /api/admin/patterns",
+    "GET /api/admin/patterns/{sid}",
+    "GET /api/admin/attention",
+    "GET /api/admin/journey/{sid}",
+    "POST /api/admin/journey/{sid}/fast-forward",
+    "POST /api/admin/twins",
+    "GET /api/admin/checks",
+    "POST /api/admin/checks/run",
+    "GET /api/admin/situations",
+    "POST /api/admin/situations/{key}/run",
+    "GET /api/admin/onboarding",
+    "GET /api/admin/coverage",
+    "GET /api/admin/coverage.csv",
+    "GET /api/admin/overview",
+    "GET /api/admin/feed",
+    "GET /api/admin/time/personas",
+    "GET /api/admin/time/scenarios",
+    "POST /api/admin/time/scenarios",
+    "GET /api/admin/time/scenarios/{sid}",
+    "DELETE /api/admin/time/scenarios/{sid}",
+    "POST /api/admin/time/compare",
+    "GET /api/admin/time/presets",
+    "POST /api/admin/live/{sid}",
+    "GET /api/admin/live/{sid}",
+    "POST /api/admin/live/{sid}/undo",
+    "GET /api/admin/digest/student/{sid}",
+    "GET /api/admin/digest/cohort",
+    "GET /api/admin/digest/scenario/{scenario_id}",
+    "GET /api/admin/lab/course-topics",
+    "GET /api/admin/lab/last-call",
+    "GET /api/admin/lab/tools",
+    "GET /api/admin/lab/passages",
+    "GET /api/admin/lab/plan",
+    "GET /api/admin/lab/plan-diff",
+    "GET /api/admin/lab/goals",
+    "POST /api/admin/lab/assess",
+    "GET /api/admin/lab/students",
+    "GET /api/admin/cost",
+    "GET /api/admin/students/{sid}/conversation",
+    "PATCH /api/admin/students/{sid}/memory/{memory_id}",
+    "GET /api/admin/plan-log-stats",
+    "POST /api/admin/score",
+    "GET /api/admin/students/{sid}/turns",
+    "GET /api/admin/students/{sid}/turns/{turn_id}/calls/{call_id}",
+    "GET /api/admin/calendar/overrides",
+    "PUT /api/admin/calendar/overrides",
+    "DELETE /api/admin/calendar/overrides"
+   ]
+  },
+  {
+   "id": "internal",
+   "title": "Internal and debug (engine2 shadow views, health, simulation, clock, student list)",
+   "tier": "ADMIN",
+   "why": "Debug or test helpers; the shipped student screens should never call them.",
+   "screen": "dev",
+   "build": "",
+   "dep": "",
+   "days_low": 0,
+   "days_high": 0,
+   "confidence": "high",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /engine2/{sid}/levels",
+    "GET /engine2/{sid}/evidence",
+    "GET /engine2/{sid}/state",
+    "GET /engine2/{sid}/next",
+    "GET /engine2/shadow",
+    "GET /api/health",
+    "GET /api/students",
+    "POST /api/students/{sid}/clock/advance",
+    "POST /api/sim/{sid}/week"
+   ]
+  },
+  {
+   "id": "calendar",
+   "title": "Calendar: exams, study slots, settings, week view",
+   "tier": "MEDIUM",
+   "why": "A new section with a form (add and delete exams and slots, settings) inside the Plan screens, with loading, empty and error states.",
+   "screen": "map, plan-trail, today-week (Plan)",
+   "build": "A week grid fed by the calendar routes; forms to add or delete an exam and a study slot; a holiday toggle in settings.",
+   "dep": "Routes already mounted and proven (calendar probes 2xx). Nothing to wait for.",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/calendar/week",
+    "GET /api/calendar/student/{sid}",
+    "PUT /api/calendar/student/{sid}/settings",
+    "POST /api/calendar/student/{sid}/exams",
+    "DELETE /api/calendar/student/{sid}/exams/{exam_id}",
+    "POST /api/calendar/student/{sid}/slots",
+    "DELETE /api/calendar/student/{sid}/slots/{slot_id}"
+   ]
+  },
+  {
+   "id": "chat",
+   "title": "Professor chat: turns, streaming, threads, history",
+   "tier": "VERY HIGH",
+   "why": "Streaming text and thread handling are a new flow with many states, and the dock screen has to be rebuilt around them.",
+   "screen": "dock (Professor), you",
+   "build": "A chat panel that reads the answer as it streams, shows sources and thinking, keeps threads (open, close, save an aside), and loads old conversations.",
+   "dep": "None on the backend (routes 2xx). Needs a design for the stream states.",
+   "days_low": 5,
+   "days_high": 8,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/students/{sid}/history",
+    "POST /api/professor/turn",
+    "POST /api/professor/turn/stream",
+    "GET /api/students/{sid}/conversation",
+    "GET /api/threads/{tid}",
+    "POST /api/threads/{tid}/close",
+    "POST /api/threads/{tid}/compact",
+    "POST /api/threads/{tid}/asides/{turn_id}/save"
+   ]
+  },
+  {
+   "id": "grounding",
+   "title": "Ground an answer in the student's notes",
+   "tier": "MEDIUM",
+   "why": "A new small panel with states; the product call on ungrounded answers is still open.",
+   "screen": "dock (Professor)",
+   "build": "A 'from your notes / not from your notes' label with a list of the events behind it.",
+   "dep": "Product decision on ungrounded answers (T229).",
+   "days_low": 1,
+   "days_high": 2,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/ground",
+    "GET /api/ground/events"
+   ]
+  },
+  {
+   "id": "speech",
+   "title": "Speech and voice: say, tts, speech settings, spoken position, pending voice actions",
+   "tier": "VERY HIGH",
+   "why": "Audio playback, microphone and confirm-by-voice are a new flow and need new design.",
+   "screen": "voice-pick, dock",
+   "build": "Play a spoken answer, record the student's voice, show what was heard, confirm or cancel a voice action, remember how far the speech got.",
+   "dep": "T207 voice work on the backend tip (e9133b1d) was not probed; re-check the routes first.",
+   "days_low": 5,
+   "days_high": 8,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/speech/config",
+    "GET /api/students/{sid}/speech/tts",
+    "GET /api/speech/tts",
+    "GET /api/students/{sid}/speech/say",
+    "GET /api/speech/say",
+    "GET /api/students/{sid}/speech",
+    "POST /api/students/{sid}/speech",
+    "POST /api/students/{sid}/speech/spoken-upto",
+    "POST /api/students/{sid}/voice/pending/{pid}/confirm",
+    "POST /api/students/{sid}/voice/pending/{pid}/cancel"
+   ]
+  },
+  {
+   "id": "memory-edit",
+   "title": "Memory: list, add, edit, remove, confirm, pin, reject",
+   "tier": "MEDIUM",
+   "why": "A new section in You with a list, an edit form and several states.",
+   "screen": "you (Memory)",
+   "build": "A memory list where the student can add, edit, delete, confirm, pin or reject a line.",
+   "dep": "Routes mounted and proven (2xx or expected 404).",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/students/{sid}/memory",
+    "POST /api/students/{sid}/memory",
+    "PATCH /api/students/{sid}/memory/{memory_id}",
+    "DELETE /api/students/{sid}/memory/{memory_id}",
+    "POST /api/students/{sid}/memory/{memory_id}/confirm",
+    "POST /api/students/{sid}/memory/{memory_id}/reject",
+    "POST /api/students/{sid}/memory/{memory_id}/pin"
+   ]
+  },
+  {
+   "id": "memory-privacy",
+   "title": "Memory privacy buttons: export, pause, forget all",
+   "tier": "EASY",
+   "why": "Three buttons in an existing section; a confirm dialog for forget-all.",
+   "screen": "you (Memory, Settings)",
+   "build": "Export, Pause memory and Forget all buttons with a confirm step.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/memory/forget-all",
+    "POST /api/students/{sid}/memory/pause",
+    "GET /api/students/{sid}/memory/export"
+   ]
+  },
+  {
+   "id": "change-notes",
+   "title": "Change cards: explain and give feedback",
+   "tier": "EASY",
+   "why": "Labels and a thumbs control on the existing change card.",
+   "screen": "today-changes, changes-tray",
+   "build": "A 'why did this change' text and a feedback control on each change card.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/changes/{version}/feedback",
+    "GET /api/students/{sid}/changes/{version}",
+    "GET /api/students/{sid}/changes/{version}/explanation"
+   ]
+  },
+  {
+   "id": "plan-log",
+   "title": "Plan log: object to a change, put it back",
+   "tier": "MEDIUM",
+   "why": "New actions with undo states on the change tray; request shape was not fully verified.",
+   "screen": "changes-tray, plan-trail",
+   "build": "An 'object' action and a 'put back' action with a result message.",
+   "dep": "None.",
+   "days_low": 1,
+   "days_high": 2,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/plan-log/{version}/put-back",
+    "POST /api/students/{sid}/plan-log/{version}/object"
+   ]
+  },
+  {
+   "id": "item-help",
+   "title": "Question help: hint and flag",
+   "tier": "EASY",
+   "why": "Two small buttons on the check sheet.",
+   "screen": "check-sheet, cards-review",
+   "build": "A Hint button and a Flag button on each question.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/items/{item_id}/flag",
+    "POST /api/items/{item_id}/hint"
+   ]
+  },
+  {
+   "id": "blocks",
+   "title": "Lesson blocks: open a block, send answers",
+   "tier": "MEDIUM",
+   "why": "A new answer flow inside a lesson with several states (loading, wrong, done, locked).",
+   "screen": "lessons, check-sheet",
+   "build": "Open a block for a topic, show its questions, send answers, show the result.",
+   "dep": "None.",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/students/{sid}/blocks/{topic}",
+    "POST /api/students/{sid}/blocks/{topic}/answers"
+   ]
+  },
+  {
+   "id": "board-taps",
+   "title": "Board: catch it, that is wrong, looks right",
+   "tier": "VERY HIGH",
+   "why": "The Board screen is new and also needs routes that are still to be agreed (ticket 14).",
+   "screen": "board",
+   "build": "The board taps and the generated lesson steps.",
+   "dep": "Ticket 14 (new routes) and T278 (mount board).",
+   "days_low": 5,
+   "days_high": 8,
+   "confidence": "low",
+   "unmounted_routers": [
+    "board (`mount_board`): 3 routes, flag board_runtime_enabled",
+    "Board: four new checked kinds, catch-it taps: no route yet (ticket 14)"
+   ],
+   "operations": [
+    "POST /api/students/{sid}/board-tap"
+   ]
+  },
+  {
+   "id": "progress",
+   "title": "Progress, gaps and ready next",
+   "tier": "EASY",
+   "why": "Read-only lists that fit a label or card in an existing screen.",
+   "screen": "today, you",
+   "build": "A 'ready next' row, a progress number and a gaps list.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/students/{sid}/ready-next",
+    "GET /api/students/{sid}/gaps",
+    "GET /api/students/{sid}/progress"
+   ]
+  },
+  {
+   "id": "habits",
+   "title": "Habits and pick-ups",
+   "tier": "EASY",
+   "why": "One list and one toggle in an existing section.",
+   "screen": "you (Settings, Keeps)",
+   "build": "A habits list and an opt-in toggle.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/habits/opt-in",
+    "GET /api/students/{sid}/habits"
+   ]
+  },
+  {
+   "id": "profile-goal",
+   "title": "Profile, goal, reject a course, choose an option, start a session",
+   "tier": "MEDIUM",
+   "why": "Edit forms inside You and Plan, with checks and error states; some response shapes are unverified.",
+   "screen": "you (Settings), plan-trail, fork",
+   "build": "Forms to change the goal and profile, a way to drop a course, and an option picker.",
+   "dep": "None.",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/sessions",
+    "POST /api/students/{sid}/reject-course",
+    "POST /api/students/{sid}/goal",
+    "POST /api/students/{sid}/options/choose",
+    "POST /api/students/{sid}/profile",
+    "GET /api/goals"
+   ]
+  },
+  {
+   "id": "models",
+   "title": "Model and effort picker",
+   "tier": "EASY",
+   "why": "A read-only list for a picker in settings.",
+   "screen": "you (Settings)",
+   "build": "A model and effort picker.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/models"
+   ]
+  },
+  {
+   "id": "past-papers",
+   "title": "Past papers for a topic",
+   "tier": "EASY",
+   "why": "One list on a topic sheet.",
+   "screen": "lessons, check-sheet",
+   "build": "A 'past papers' list on a topic.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/topics/{skill_id}/past-papers"
+   ]
+  },
+  {
+   "id": "outside",
+   "title": "Outside skills: mini-check",
+   "tier": "MEDIUM",
+   "why": "A small check flow with questions and a result.",
+   "screen": "you",
+   "build": "Add an outside skill, take a short check, show the result.",
+   "dep": "None.",
+   "days_low": 1,
+   "days_high": 2,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/outside/{skill}/check",
+    "POST /api/students/{sid}/outside/{skill}/check/answer",
+    "POST /api/students/{sid}/outside/{skill}"
+   ]
+  },
+  {
+   "id": "mock-gate",
+   "title": "Gate mock test",
+   "tier": "VERY HIGH",
+   "why": "A timed test player is a whole new screen with save, resume and submit.",
+   "screen": "arena, you",
+   "build": "A test player: start a form, answer each position, save, submit, show the score.",
+   "dep": "None on the backend (404 only for an unseen form).",
+   "days_low": 4,
+   "days_high": 6,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/students/{sid}/mock/gate",
+    "GET /api/students/{sid}/mock/gate/{form_id}",
+    "POST /api/students/{sid}/mock/gate/{form_id}",
+    "PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position}",
+    "POST /api/students/{sid}/mock/gate/{form_id}/submit"
+   ]
+  },
+  {
+   "id": "mock-quant",
+   "title": "Quant mock test",
+   "tier": "MEDIUM",
+   "why": "Same player as the gate mock, so mostly reuse, plus actions.",
+   "screen": "arena",
+   "build": "The quant variant of the test player with its actions.",
+   "dep": "The gate mock player (mock-gate).",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/students/{sid}/mock/quant",
+    "GET /api/students/{sid}/mock/quant/{form_id}",
+    "POST /api/students/{sid}/mock/quant/{form_id}",
+    "POST /api/students/{sid}/mock/quant/{form_id}/action"
+   ]
+  },
+  {
+   "id": "engine2-plan",
+   "title": "Fit band, plan or blocked, levers",
+   "tier": "MEDIUM",
+   "why": "A new section on the plan screens with a blocked state and lever controls.",
+   "screen": "plan-trail, map",
+   "build": "A fit band, a 'blocked because' message and lever buttons.",
+   "dep": "None.",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/engine2/{sid}/fit-band",
+    "POST /api/engine2/{sid}/levers/{kind}",
+    "GET /api/engine2/{sid}/plan-or-blocked"
+   ]
+  },
+  {
+   "id": "engine2-rapid",
+   "title": "Rapid fire practice",
+   "tier": "VERY HIGH",
+   "why": "A whole timed practice flow with answer and next.",
+   "screen": "arena",
+   "build": "A rapid-fire round: next question, answer, streak, end screen.",
+   "dep": "None.",
+   "days_low": 3,
+   "days_high": 5,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/engine2/{sid}/rapid-fire/next",
+    "POST /api/engine2/{sid}/rapid-fire/answer"
+   ]
+  },
+  {
+   "id": "onboarding-extras",
+   "title": "Onboarding extras: ask, guide, say",
+   "tier": "MEDIUM",
+   "why": "Extra steps inside onboarding with free text and read-aloud.",
+   "screen": "welcome, unsure",
+   "build": "An 'ask a question' box, a guide step and a read-aloud button in onboarding.",
+   "dep": "None.",
+   "days_low": 1,
+   "days_high": 2,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/onboarding/{draft_id}/say",
+    "POST /api/onboarding/{draft_id}/guide",
+    "POST /api/onboarding/{draft_id}/ask"
+   ]
+  },
+  {
+   "id": "howtos",
+   "title": "How-to guides",
+   "tier": "EASY",
+   "why": "A help list and one page.",
+   "screen": "you, landing",
+   "build": "A help list and a guide page.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 1,
+   "confidence": "med",
+   "unmounted_routers": [],
+   "operations": [
+    "GET /api/howtos",
+    "GET /api/howtos/{guide_id}"
+   ]
+  },
+  {
+   "id": "nudges",
+   "title": "Nudges: set a status",
+   "tier": "EASY",
+   "why": "One button on a nudge card.",
+   "screen": "today",
+   "build": "Done / dismiss buttons on a nudge.",
+   "dep": "None.",
+   "days_low": 0.5,
+   "days_high": 0.5,
+   "confidence": "low",
+   "unmounted_routers": [],
+   "operations": [
+    "POST /api/students/{sid}/nudges/{nid}/{status}"
+   ]
+  },
+  {
+   "id": "u-notebook",
+   "title": "Notebook: save, versions",
+   "tier": "MEDIUM",
+   "why": "The screen exists but saves only in the browser; the routes exist on base but are unmounted.",
+   "screen": "notebook",
+   "build": "Replace the browser-only save with the server routes, show versions and save errors.",
+   "dep": "T278 (mount) and T267 (notebook).",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "med",
+   "unmounted_routers": [
+    "notebook: 3 routes"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-todos",
+   "title": "To-dos and rewards (marks book, shop)",
+   "tier": "MEDIUM",
+   "why": "Existing To-do and You screens; routes are on base but unmounted.",
+   "screen": "today-todos, todo, you (Rewards)",
+   "build": "Load to-dos, refresh, show the marks book and the shop.",
+   "dep": "T278 (mount).",
+   "days_low": 2,
+   "days_high": 4,
+   "confidence": "med",
+   "unmounted_routers": [
+    "todos: 5 routes",
+    "rewards: 2 routes"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-challenges",
+   "title": "Challenges",
+   "tier": "MEDIUM",
+   "why": "A section with several states; routes are on base but unmounted.",
+   "screen": "today",
+   "build": "A challenges list with start and finish.",
+   "dep": "T278 (mount).",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "low",
+   "unmounted_routers": [
+    "challenges: 6 routes"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-record",
+   "title": "Academic record: grades and courses",
+   "tier": "MEDIUM",
+   "why": "A section with edit states; routes are on base but unmounted. The PDF import part is in uploads.",
+   "screen": "you (Record)",
+   "build": "Terms and grades table, grade edit with undo, add a course by typing.",
+   "dep": "T278 (mount).",
+   "days_low": 2,
+   "days_high": 3,
+   "confidence": "med",
+   "unmounted_routers": [
+    "academic_record: 3 routes"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-uploads",
+   "title": "Note uploads and consent (also add a term from a PDF)",
+   "tier": "VERY HIGH",
+   "why": "File upload, consent and read-back are a new flow; the route is off by default (flag).",
+   "screen": "notebook, you (Record)",
+   "build": "Choose a file, consent, progress, fix the rows, confirm.",
+   "dep": "T278 (mount) and the FUNDA_NOTE_UPLOADS flag.",
+   "days_low": 4,
+   "days_high": 6,
+   "confidence": "low",
+   "unmounted_routers": [
+    "uploads: 3 routes, flag note_uploads_enabled"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-studio",
+   "title": "Studio rooms",
+   "tier": "VERY HIGH",
+   "why": "A whole new room screen; routes are on base but unmounted and behind a flag.",
+   "screen": "arena-studio-room, studio",
+   "build": "Pick from the catalog, open a room, work in it.",
+   "dep": "T278 (mount) and the FUNDA_STUDIO flag.",
+   "days_low": 5,
+   "days_high": 8,
+   "confidence": "low",
+   "unmounted_routers": [
+    "studio: 8 routes, flag studio_enabled"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-goal-mocks",
+   "title": "Goal mocks and quant interview, mental maths",
+   "tier": "VERY HIGH",
+   "why": "New screens for goal mocks, interviews and mental maths; routes unmounted.",
+   "screen": "arena",
+   "build": "A goal mock screen, an interview round and a mental-maths round.",
+   "dep": "T278 (mount).",
+   "days_low": 6,
+   "days_high": 10,
+   "confidence": "low",
+   "unmounted_routers": [
+    "goal_mocks + canvas_routes: 7 routes",
+    "quant_mock interview and arena routers: 8 routes"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-you-v1",
+   "title": "You v1 and Board elements with no route anywhere",
+   "tier": "VERY HIGH",
+   "why": "The backend route does not exist yet; the contract is still to be agreed (ticket 14).",
+   "screen": "you (Beliefs, Proof, Settings), board",
+   "build": "Dispute a belief, proof-by-day strip, pick-up levels, language and tone, new board kinds.",
+   "dep": "Ticket 14 (agree the routes) first.",
+   "days_low": 6,
+   "days_high": 10,
+   "confidence": "low",
+   "unmounted_routers": [
+    "16 elements with no route (int111-new-elements.json)"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-source",
+   "title": "Source material (not on base)",
+   "tier": "VERY HIGH",
+   "why": "The route file is on a different branch and not on base; the contract is still to be merged.",
+   "screen": "notebook",
+   "build": "Show the sources a note came from.",
+   "dep": "Merge of wbs/6.17-source-todos-and-tools.",
+   "days_low": 3,
+   "days_high": 5,
+   "confidence": "low",
+   "unmounted_routers": [
+    "source_material: not on base"
+   ],
+   "operations": []
+  },
+  {
+   "id": "u-admin-unmounted",
+   "title": "Admin lab and outside work (unmounted)",
+   "tier": "ADMIN",
+   "why": "Admin-only.",
+   "screen": "admin",
+   "build": "",
+   "dep": "T278 (mount).",
+   "days_low": 0,
+   "days_high": 0,
+   "confidence": "high",
+   "unmounted_routers": [
+    "admin_lab: 10 routes",
+    "outside_work: 2 routes"
+   ],
+   "operations": []
+  }
+ ]
+}

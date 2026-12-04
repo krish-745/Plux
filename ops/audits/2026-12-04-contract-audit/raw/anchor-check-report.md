@@ -66,7 +66,7 @@ The first run also flagged 68 anchors that were checker limits, not errors (pare
 - `actions.ts:127` (verified-B.json): in range in 1 of 2 same-named files
 - `actions.ts:135` (verified-B.json): in range in 1 of 2 same-named files
 - `api.ts:593` (verified-B.json): in range in 1 of 2 same-named files
-- `api.ts:63` (13-frontend-wiring-defects-314.md, int314-unsaved-writes.json): in range in 3 of 7 same-named files
+- `api.ts:63` (13-frontend-wiring-defects-314.md, int314-unsaved-writes.json): in range in 4 of 8 same-named files
 - `base/App.tsx:70` (int314-sample-vs-wired.json): in range in 2 of 2 same-named files
 - `config.py:148` (12-mount-unmounted-routers.md): in range in 3 of 12 same-named files
 - `config.py:157` (12-mount-unmounted-routers.md): in range in 2 of 12 same-named files
@@ -270,7 +270,7 @@ The first run also flagged 68 anchors that were checker limits, not errors (pare
 - `script.ts:28` (int314-sample-vs-wired.json): in range in 4 of 4 same-named files
 - `script.ts:73` (int314-sample-vs-wired.json): in range in 4 of 4 same-named files
 - `state.ts:53` (14-you-v1-and-board-routes.md): in range in 6 of 6 same-named files
-- `state.ts:77` (int314-sample-vs-wired.json): in range in 4 of 6 same-named files
+- `state.ts:77` (int314-sample-vs-wired.json): in range in 5 of 6 same-named files
 - `store.ts:114-130` (01-notebook.md, contracts-A.md): in range in 1 of 2 same-named files
 - `store.ts:160-168` (01-notebook.md, contracts-A.md): in range in 1 of 2 same-named files
 - `store.ts:80-82` (01-notebook.md, contracts-A.md): in range in 1 of 2 same-named files
