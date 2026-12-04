@@ -53,7 +53,8 @@ WHY_NOT = {"evidence": "This follows from your answers, so it changes again as y
 def inputs_of(w, sid: str) -> dict:
     """The inputs a change can alter: hours, goal, rejected courses, option choices."""
     p = w.profile(sid)
-    _, plan = w.latest(sid)
+    latest = w.store.latest_plan(sid)  # none before the first plan: the first goal choice builds it
+    plan = latest[1] if latest else {}
     return {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id,
             "locked_out_nodes": sorted(p.locked_out_nodes or []), "decisions": dict(plan.get("decisions") or {})}
 

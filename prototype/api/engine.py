@@ -592,6 +592,7 @@ class World:
         rule refuses it (PlanInvalid, ValueError, KeyError). Nothing is half-applied: a refused change leaves the
         profile as it was."""
         from experiments.prototype_1_3 import triggers
+        from experiments.prototype_1_3.macro import PlanningTimeout
 
         with self.lock:
             self._at(sid)
@@ -623,7 +624,8 @@ class World:
                     raise  # an unexpected engine error, not a refusal
                 self.store.update_profile(before)  # a refused change leaves no trace on the profile
                 msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
-                return {"valid": False, "blocked_by": str(msg), "changed": False}
+                return {"valid": False, "blocked_by": str(msg), "changed": False, "rules": infeasible_groups(e),
+                        "timeout": isinstance(e, PlanningTimeout)}
             return {**_plain(out), "valid": True}
 
     def preview(self, sid: str, kind: str, payload: dict) -> dict:

@@ -508,6 +508,10 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     before = planlog.inputs_of(w, sid)
     out = w.apply(sid, kind, payload)
     if not out.get("valid"):
+        if kind == "change_goal" and out.get("timeout"):  # the planner ran out of time: 503 blocked, not a 422
+            raise PlanningTimeout(out["blocked_by"])
+        if kind == "change_goal" and out.get("rules"):  # no valid plan exists: the blocked answer, not a 422
+            raise RulesInfeasible(out["rules"])
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
     ctl, _ = control.decide(kind, "student_ui")
     planlog.record(w, sid, out, origin="student_ui", kind=kind, control=ctl, before=before, payload=payload)

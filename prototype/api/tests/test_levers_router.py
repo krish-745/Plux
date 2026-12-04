@@ -20,6 +20,17 @@ PRE = "CEX01"
 DEPENDANT, OTHER = "CSX21", "CSX10"
 
 
+def reset_and_register(client):
+    """Reset to the seed, then register S014 for CSX10 and CSX21. The seed profiles carry no registration (T140)."""
+    assert client.post("/api/admin/reset").status_code == 200
+    w = world()
+    with w.lock:
+        p = w.profile(SID)
+        w.store.update_profile(p.model_copy(update={"registered_courses": [OTHER, DEPENDANT]}))
+        w.admin_replan([SID], "test fixture: S014 registered for CSX10 and CSX21")
+    return w
+
+
 def week_minutes(plan: dict, course: str) -> dict[str, int]:
     return {b["micro"]: round(sum(i["minutes"] for i in b["items"])) for b in plan["week"]["blocks"]
             if b.get("course") == course}
@@ -122,8 +133,7 @@ def test_score_lever_low_then_stronger_evidence(client) -> None:
 
 def test_offering_lever_valid_and_blocked(client, record_property) -> None:
     def replay():
-        assert client.post("/api/admin/reset").status_code == 200
-        w = world()
+        w = reset_and_register(client)
         sem = w.profile(SID).current_semester
         before = w.latest(SID)
         path = f"/api/engine2/{SID}/levers/offering"
@@ -172,8 +182,7 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
         return profile, ledger, (plan[0], json.loads(plan[1])) if plan else None
 
     def replay():
-        assert client.post("/api/admin/reset").status_code == 200
-        w = world()
+        w = reset_and_register(client)
         profile = w.profile(SID)
         semester = profile.current_semester
         assert DEPENDANT in profile.registered_courses and semester < profile.last_semester

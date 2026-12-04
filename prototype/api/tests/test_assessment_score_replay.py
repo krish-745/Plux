@@ -222,6 +222,7 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
     dependent = "cache_basics"
     route = f"/api/students/{LEARNER}/blocks/{SKILL}"
+    proof_rule = world().preset == "d019"
 
     def replay(score):
         assert client.post("/api/admin/reset").status_code == 200
@@ -234,10 +235,12 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
                 block = client.get(route).raise_for_status().json()
                 done = {q["item_id"] for q in block["questions"] if q["done"]}
                 _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude=done)
-        assert w.states(LEARNER)[SKILL].proficiency_demonstrated
         events, (_, proven_plan) = _read_stored_result()
-        assert len(events) == 9 and len(w.states(LEARNER)[SKILL].proof_passed_questions) == 3
-        assert SKILL not in {block["micro"] for block in proven_plan["week"]["blocks"]}
+        assert len(events) == 9
+        if proof_rule:  # the d019 proof rule only; d017 has no proof state (T140)
+            assert w.states(LEARNER)[SKILL].proficiency_demonstrated
+            assert len(w.states(LEARNER)[SKILL].proof_passed_questions) == 3
+            assert SKILL not in {block["micro"] for block in proven_plan["week"]["blocks"]}
         event = events[-1]
         edit_path = "/api/admin/edit/score"
         edit = {"student_id": LEARNER, "event_id": event.event_id}
@@ -257,10 +260,11 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         violations = verify.verify_plan(plan, profile, w.kg, states, w.buddy.rules)
         assert violations == [] and w.buddy.llm is None
         card = client.get(f"/api/students/{LEARNER}/changes/{version}").raise_for_status().json()
-        assert f"event {event.event_id} to {score}" in card["reason"]
+        if proof_rule or version != baseline[0][1][0]:  # d017 may keep the plan: the card is then the older version's
+            assert f"event {event.event_id} to {score}" in card["reason"]
         assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
         assert _read_stored_result() == (stored, (version, plan))
-        if score == 10:
+        if score == 10 and proof_rule:
             practice = client.get(route).raise_for_status().json()
             assert practice["support"] == "guided" and practice["reason_words"]
         topics = [block["micro"] for block in plan["week"]["blocks"]]
@@ -273,14 +277,16 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
     weak, strong = replay(10), replay(95)
     assert weak == replay(10) and strong == replay(95)
     assert weak["snapshot_sha256"] == strong["snapshot_sha256"]
-    assert not weak["proven"] and strong["proven"] and weak["mastery"] < strong["mastery"]
-    assert SKILL in weak["week_topics"] and SKILL not in strong["week_topics"]
-    weak_topics, strong_topics = weak["week_topics"], strong["week_topics"]
-    # The weak plan can fit both cards when it schedules the prerequisite first.
-    weak_position = len(weak_topics)
-    if dependent in weak_topics:
-        weak_position = weak_topics.index(dependent)
-        assert weak_topics.index(SKILL) < weak_position
-    assert strong_topics.index(dependent) < weak_position
+    assert weak["mastery"] < strong["mastery"]
+    if proof_rule:  # the proof crossing moves the dependent only under d019; d017 shows the mastery gap alone (T140)
+        assert not weak["proven"] and strong["proven"]
+        assert SKILL in weak["week_topics"] and SKILL not in strong["week_topics"]
+        weak_topics, strong_topics = weak["week_topics"], strong["week_topics"]
+        # The weak plan can fit both cards when it schedules the prerequisite first.
+        weak_position = len(weak_topics)
+        if dependent in weak_topics:
+            weak_position = weak_topics.index(dependent)
+            assert weak_topics.index(SKILL) < weak_position
+        assert strong_topics.index(dependent) < weak_position
     record_property("adobe_5", weak)
     record_property("adobe_6", strong)
