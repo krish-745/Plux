@@ -35,3 +35,5 @@ updated: 2026-12-04
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
 
 **Note 2026-12-05 (tech-pm orchestrator):** Base moved to `7622ecb5`. `ops/branches.md` header set to 5 Dec / `7622ecb5` and the tips of 23 single-branch rows re-read from origin; the hand-written "Fold into" cells and State counts are untouched (4 Dec). 65 branches new since 4 Dec are listed in the last section of `ops/branches.md` with "Fold into: not triaged" (tech-pm to triage).
+
+**Note 2026-12-05 (tech-pm):** Triaged 65 newly listed branches by local remote-ref ancestry and last-commit age; merge candidates: none confirmed.
