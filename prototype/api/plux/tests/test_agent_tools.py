@@ -653,3 +653,21 @@ def test_compose_and_env_example_ship_the_agent_on_and_lanes_off():
     assert "PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}" in compose
     assert "PLUX_LANES_L: ${PLUX_LANES_L:-0}" in compose
     assert "# PLUX_AGENT_TOOLS=1" in env and "# PLUX_LANES_L=0" in env
+
+
+def test_a_side_answer_stands_only_on_notes_searched_this_turn(on, monkeypatch):
+    """T120-ALIGN: the side lane's citation check reads the turn's searched passages (Ctx.passages, T228)."""
+    from prototype.api import retrieval_port
+
+    note = {"id": "n_heap", "text": "The root is the smallest element.", "sources": [{"label": "Notes p. 7"}]}
+    monkeypatch.setattr(retrieval_port, "passages", lambda *a, **kw: [note])
+    monkeypatch.setattr(tools, "_profile", lambda sid: {})
+    monkeypatch.setattr(tools.Ctx, "note_vector", lambda self, q: False)
+    cited = turn("/btw what is a heap", model=Script(
+        {"tool": "search_notes", "args": {"query": "what is a heap", "card": None}},
+        {"text": "The root is the smallest element [n_heap]."}))
+    assert cited.lane == "side" and not any(b["validator"] == "citation" for b in cited.blocked)
+    assert cited.cites == ["n_heap"] and cited.sources == note["sources"]
+
+    bare = turn("/btw what is a heap", model=Script({"text": "A heap is a tree."}))
+    assert any(b["validator"] == "citation" for b in bare.blocked)

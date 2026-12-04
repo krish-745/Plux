@@ -212,7 +212,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
-        if lane == "side" and not tc.cites:
+        if lane == "side" and not tc.passages:  # T228/T120-ALIGN: no note came back from search_notes this turn
             out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
             out.sentences = [NO_NOTES]
         out.writes = ledger.commit(tc.staged)
