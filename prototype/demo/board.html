@@ -611,9 +611,9 @@ async function say(cmd, id) {
   for (const { el: sp } of spans) {
     box.append(sp);
     if (sp.dataset.target) { const a = sp.dataset.action; if (a === "circle" || a === "underline") mark(sp.dataset.target, a); else point(sp.dataset.target); }
-    if (sp.textContent.trim()) { $("face").classList.add("bob"); setTimeout(() => $("face").classList.remove("bob"), 90); await wait(70, id); }
+    if (sp.textContent.trim()) { $("face").classList.add("bob"); setTimeout(() => $("face").classList.remove("bob"), 90); await wait(cmd.perWord || 70, id); }
   }
-  await wait(650 + Math.min(1600, text.length * 12), id);
+  await wait(cmd.tail ?? (650 + Math.min(1600, text.length * 12)), id);
 }
 
 async function runCommand(cmd, id, beatIndex) {
@@ -1083,8 +1083,45 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
   }
 
   // speak the chat reply and each Board line, in order; a new turn or a new conversation stops everything
-  if (typeof addMsg === "function") { const o = addMsg; addMsg = function (who, text, extra) { const m = o.apply(this, arguments); if (who === "plux") speak(text); return m; }; }
-  if (typeof say === "function") { const o = say; say = function (cmd, id) { if (cmd && cmd.text) speak(cmd.text); return o.apply(this, arguments); }; }
+  // When the Board plays, the voice reads the Board lines (the strip) and the strip waits for it; the chat reply stays
+  // text. A turn with no Board scene reads the chat reply aloud instead.
+  V.plays = 0; V.wav = new Map(); V.chain = Promise.resolve();
+  function wavFor(text) {            // one request at a time, in Board order, so the first line is ready first
+    if (!V.wav.has(text)) { const p = V.chain.then(() => fetchWav(text)).catch(() => null); V.chain = p; V.wav.set(text, p); }
+    return V.wav.get(text);
+  }
+  if (typeof play === "function") { const o = play; play = function (scene) {
+    V.plays++; stopSpeech(); V.wav = new Map(); V.chain = Promise.resolve();
+    if (V.up && V.on && scene && scene.beats) for (const b of scene.beats) for (const c of b.commands || []) if (c.command === "board_say" && c.text) wavFor(clean(c.text));
+    return o.apply(this, arguments);
+  }; }
+  if (typeof addMsg === "function") { const o = addMsg; addMsg = function (who, text, extra) {
+    const m = o.apply(this, arguments);
+    if (who === "plux") { const before = V.plays; setTimeout(() => { if (V.plays === before) speak(text); }, 0); }
+    return m;
+  }; }
+  if (typeof say === "function") { const o = say; say = async function (cmd, id) {
+    const t = cmd && cmd.text ? clean(cmd.text) : "";
+    if (!t || !V.up || !V.on || S.fast) return o.apply(this, arguments);
+    const gen = V.gen, blob = await wavFor(t);
+    if (!blob || gen !== V.gen || id !== S.run) return o.apply(this, arguments);
+    const url = URL.createObjectURL(blob), a = new Audio(url); V.audio = a;
+    const dur = await new Promise((res) => { a.onloadedmetadata = () => res(a.duration); a.onerror = () => res(0); });
+    let ok = true; try { await a.play(); } catch { ok = false; chip.textContent = "tap Speaker to allow sound"; }
+    if (!ok || !isFinite(dur) || dur <= 0) { URL.revokeObjectURL(url); return o.apply(this, arguments); }
+    chip.textContent = "speaking…";
+    const words = cmd.text.split(/\s+/).filter(Boolean).length || 1;
+    const ended = new Promise((res) => { a.onended = res; a.onerror = res; });
+    try {
+      await o.call(this, { ...cmd, perWord: Math.max(40, Math.round((dur * 1000 * 0.92) / words)), tail: 0 }, id);
+      while (!a.ended && !a.paused && id === S.run && !S.fast) await Promise.race([ended, new Promise((r) => setTimeout(r, 100))]);
+    } finally {
+      if (!a.ended) { try { a.pause(); } catch {} }
+      if (V.audio === a) V.audio = null;
+      URL.revokeObjectURL(url); if (chip.textContent === "speaking…") chip.textContent = "";
+    }
+    if (id === S.run && !S.fast) await new Promise((r) => setTimeout(r, 250));
+  }; }
   if (typeof thinking === "function") { const o = thinking; thinking = function () { stopSpeech(); return o.apply(this, arguments); }; }
   const nb = document.getElementById("btn-new"); if (nb) nb.addEventListener("click", stopSpeech);
   const rp = document.getElementById("btn-replay"); if (rp) rp.addEventListener("click", stopSpeech, true);
