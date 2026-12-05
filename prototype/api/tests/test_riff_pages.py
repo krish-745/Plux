@@ -69,3 +69,24 @@ def test_packs_charge_and_open_only_when_ready(client):
     finally:
         riff_pages.proof_days = orig
         w.set_clock(SID, 0)
+
+
+def test_deck_follows_the_challenge_flag_and_reveals_after_an_answer(client, monkeypatch):
+    monkeypatch.delenv("P1_DAILY_CHALLENGE", raising=False)
+    off = client.get(f"{URL}/deck")
+    assert off.status_code == 403 and off.json()["detail"]["reason"] == "disabled"
+    monkeypatch.setenv("P1_DAILY_CHALLENGE", "1")
+    try:
+        deck = client.get(f"{URL}/deck")
+        assert deck.status_code == 200, deck.text
+        body = deck.json()
+        assert all(c["topic_name"] for c in body["cards"])
+        mcq = next((c for c in body["cards"] if c["format"] == "mcq"), None)
+        if mcq is not None:
+            sent = client.post(f"{URL}/deck/answer", json={"question_id": mcq["question_id"], "day": body["day"], "response": 0})
+            assert sent.status_code == 200, sent.text
+            assert "answer" in sent.json()["reveal"] and "correct" in sent.json()["result"]
+        assert client.post(f"{URL}/deck/answer", json={"question_id": "nope", "day": body["day"], "response": 0}).status_code in (409, 422)
+    finally:
+        with db.cursor() as cur:
+            cur.execute("TRUNCATE p1_challenge_days")

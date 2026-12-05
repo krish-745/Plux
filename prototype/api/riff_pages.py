@@ -191,7 +191,10 @@ def goals_overview(w, sid: str) -> dict:
     for gid, goal in w.kg.goals.items():
         targets = list(goal.targets)
         scope = goal_graphs.plan_scope(w.kg, gid)
+        total = sum(goal.weights.get(t, 1.0) for t in targets)
+        share = sum(goal.weights.get(t, 1.0) for t in targets if t in states and states[t].proficiency_demonstrated)
         out.append({"id": gid, "name": goal.name, "lead": gid == p.goal_id, "own": gid in own,
+                    "ready": round(100 * share / total) if total else 0,
                     "proven": sum(1 for t in targets if t in states and states[t].proficiency_demonstrated),
                     "of": len(targets), "mapped": scope["mapped"], "plan_mode": scope["plan_mode"]})
     out.sort(key=lambda g: (own.index(g["id"]) if g["own"] else len(own), g["name"]))

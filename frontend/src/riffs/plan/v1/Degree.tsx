@@ -13,9 +13,21 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
 import { act, plan, runwayOf } from './state'
+import { liveTerms } from './live'
 import { Ask, Head, TrailCard } from './parts'
 import { Tally } from './Today'
 import './degree.css'
+
+/** The lead goal and how ready the student is for it: the server's own count (live), or the sample's. */
+function leadGoal() {
+  const g = plan.live?.goals
+  if (g?.live) {
+    const lead = g.goals!.find((x) => x.lead) ?? g.goals![0]!
+    return { t: lead.name, ready: lead.ready, proven: lead.proven, of: lead.of, more: g.goals!.filter((x) => x.own && x.id !== lead.id).length }
+  }
+  const lead = GOALS.find((x) => x.id === plan.lead)!
+  return { t: lead.t, ready: FORECAST.ready, proven: lead.proven, of: lead.of, more: GOALS.length - 1 }
+}
 
 /** the SPI scale a tile's height spans */
 const LO = 6.5
@@ -27,19 +39,21 @@ export default function DegreeDist() {
   const r = runwayOf()
   const known = plan.cgpa != null
   const need = r && !r.already ? r.need : null
-  const lead = GOALS.find((g) => g.id === plan.lead)!
+  const lg = leadGoal()
+  const lead = { t: lg.t }
+  const terms = plan.live?.degree.live ? liveTerms(plan.live.degree) : TERMS
 
   return (
     <>
-      <Head title="Your degree, to the cup" sub={<><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
-        <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lead.t}<span className="pd-more">and {GOALS.length - 1} more goals</span></button>
+      <Head title="Your degree, to the cup" sub={plan.live?.goals.live ? <><b>{lg.ready}% ready</b> for {lead.t} now: {lg.proven} of {lg.of} cards proven.</> : <><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
+        <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lead.t}{lg.more > 0 && <span className="pd-more">and {lg.more} more {lg.more === 1 ? 'goal' : 'goals'}</span>}</button>
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'runway' })}>CPI runway</button>
       </Head>
 
       <div className="pd-row" style={{ '--pd-target': lvl(plan.target) } as CSSProperties}>
         <div className="pd-terms">
           {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}</span></span>}
-          {TERMS.map((t, i) => {
+          {terms.map((t, i) => {
             const cards = t.cards.map((id) => stop(id)).filter((c) => !!c)
             const proven = cards.filter((c) => c.state === 'proven').length
             const spi = t.spi ?? (t.state === 'ahead' ? need : null)
@@ -81,13 +95,15 @@ export default function DegreeDist() {
 
 /** the cup: how ready you are for your lead goal, what the job is like, and (only if asked) what comes after */
 function Goal() {
-  const lead = GOALS.find((g) => g.id === plan.lead)!
+  const lg = leadGoal()
+  const lead = { t: lg.t }
+  const live = !!plan.live?.goals.live
   return (
     <div className="pd-goal">
-      <button type="button" className="pd-cup-btn" onClick={() => act.open({ k: 'goals' })} aria-label={`${lead.t}: ${FORECAST.ready}% ready`}><Cup ready={FORECAST.ready} /></button>
+      <button type="button" className="pd-cup-btn" onClick={() => act.open({ k: 'goals' })} aria-label={`${lead.t}: ${lg.ready}% ready`}><Cup ready={lg.ready} /></button>
       <b className="pd-goal-t">{lead.t}</b>
-      <span className="pd-goal-n">{FORECAST.ready}% ready</span>
-      <div className="pd-goal-links">
+      <span className="pd-goal-n">{lg.ready}% ready</span>
+      {!live && <div className="pd-goal-links">
         <Popover>
           <PopoverTrigger className="pl-link">What the job is like</PopoverTrigger>
           <PopoverContent className="ui-pop pl-pop pd-facts" side="left" sideOffset={12}>
@@ -108,7 +124,7 @@ function Goal() {
             <button type="button" className="pl-link" onClick={() => toast(`${NEXT_GOAL} is on your goals`, { description: 'Exploring, not your lead' })}>Add {NEXT_GOAL} as a goal</button>
           </PopoverContent>
         </Popover>
-      </div>
+      </div>}
     </div>
   )
 }

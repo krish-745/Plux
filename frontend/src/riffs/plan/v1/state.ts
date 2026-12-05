@@ -5,6 +5,7 @@
 import { proxy } from 'valtio/vanilla'
 import { runway, TERMS_LEFT } from '@/mvp/planRules'
 import type { LivePlan } from './api'
+import { liveDays, liveVersions, type LiveVersion } from './live'
 import { DAYS, EXAM_DAYS, GOALS, RECORD, SKIPS, VERSIONS, type Dist, type Scenario, type Version } from './data'
 
 export type Sheet =
@@ -57,7 +58,12 @@ export const act = {
   lead(id: string) { plan.lead = id; plan.switching = null },
 }
 
+/** The planner answered for the week: the screen then shows its days, an empty day stays free, and the demo days (dev bar) are off. */
+export const liveWeek = (s: { live: LivePlan | null }) => (s.live?.days.live ? s.live : null)
+
 export const days = (s = plan) => {
+  const lw = liveWeek(s)
+  if (lw) return liveDays(lw.days)
   const base = s.scenario === 'exam' ? EXAM_DAYS : DAYS
   return base.map((d) => {
     let sessions = d.sessions
@@ -72,7 +78,8 @@ export const weekMinutes = (s = plan) => days(s).reduce((a, d) => a + d.sessions
 export const fmtMin = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`)
 
 /** the student's own moves become plan versions after the fixture history */
-export function versions(s = plan): Version[] {
+export function versions(s = plan): (Version | LiveVersion)[] {
+  if (s.live?.log.live) return liveVersions(s.live.log.entries as never)
   const out = VERSIONS.map((v) => (v.tier === 'proposed' ? { ...v, tier: s.proposal === 'accepted' ? ('applied' as const) : v.tier } : v)).filter((v) => !(v.tier === 'proposed' && s.proposal === 'declined'))
   let n = VERSIONS.length + 1
   for (const id of s.added) {
@@ -87,5 +94,15 @@ export function versions(s = plan): Version[] {
 /** OUT-14: the SPI each remaining term needs; null CGPA means the plan asks for it (T132) */
 export function runwayOf(s = plan) {
   if (s.cgpa == null) return null
+  const d = s.live?.degree
+  if (d?.live) return runway(s.cgpa, d.credits_done ?? 0, s.target, d.terms!.filter((t) => t.state !== 'done').map((t) => ({ n: t.n, credits: t.credits })))
   return runway(s.cgpa, RECORD.done, s.target, TERMS_LEFT)
+}
+
+/** The planner answered: keep its answers, and take the student's own CPI from the record (unknown stays unknown, so the plan asks). */
+export function applyLive(live: LivePlan) {
+  plan.live = live
+  if (live.degree.live) plan.cgpa = live.degree.cpi ?? null
+  const lead = live.goals.goals?.find((g) => g.lead)
+  if (lead) plan.lead = lead.id
 }

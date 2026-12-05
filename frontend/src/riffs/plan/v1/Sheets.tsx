@@ -11,6 +11,7 @@
  *   Goals       three goals side by side, interest beside evidence; a lead switch shows its cost before it happens
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { FormEvent } from 'react'
 import { proxy } from 'valtio/vanilla'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
@@ -28,6 +29,9 @@ import {
   type By, type Move, type ProofState, type Version,
 } from './data'
 import { act, days, fmtMin, plan, runwayOf, versions, type Sheet } from './state'
+import { addExam, deleteExam, objectTo, putBack as putBackLive, reloadPlan, switchGoal } from './api'
+import { liveTerms, type LiveVersion } from './live'
+import { ApiError } from '@/api/client'
 import { TrailCard } from './parts'
 import './sheets.css'
 
@@ -196,6 +200,100 @@ function DaySheet({ i }: { i: number }) {
         </section>
       )}
       {plan.clashMoved && d.d === 'Sat' && <p className="pls-line"><Icon name="check" size={15} />Search trees moved to Sun, 11 am. <Link onClick={() => (plan.clashMoved = false)}>Undo</Link></p>}
+    </>
+  )
+}
+
+/** Goals from the server: the student's own first, then the rest of the catalogue. Evidence only (proven cards); interest and switch costs have no source yet. */
+function LiveGoalsSheet() {
+  useTrack(plan)
+  const goals = plan.live!.goals.goals!
+  const lead = goals.find((g) => g.lead)
+  const own = goals.filter((g) => g.own)
+  const rest = goals.filter((g) => !g.own && g.mapped)
+  const to = goals.find((g) => g.id === plan.switching)
+  const [busy, setBusy] = useState(false)
+  const make = () => {
+    if (!to) return
+    setBusy(true)
+    switchGoal(to.id)
+      .then((r) => { if (r.changed === false) toast(`${to.name} is already your lead`); else toast(`${to.name} is your lead`, { description: 'Your plan was rebuilt around it' }) })
+      .then(() => { plan.switching = null; return reloadPlan() })
+      .catch((e) => toast(e instanceof ApiError && e.status === 409 ? `${to.name} can’t be planned right now` : 'Couldn’t change your goal. Try again.'))
+      .finally(() => setBusy(false))
+  }
+  const card = (g: (typeof goals)[number]) => (
+    <article key={g.id} className={cx('pls-goal', g.lead && 'is-lead', plan.switching === g.id && 'is-picked')}>
+      <header className="pls-goal-h"><b>{g.name}</b><span className="pls-faint">{g.lead ? <span className="pls-role"><Icon name="flag" size={13} />Your lead</span> : g.own ? 'Exploring' : 'In the catalogue'}</span></header>
+      <div className="pls-goal-part">
+        <span className="pls-label">Evidence</span>
+        <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>
+        {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
+      </div>
+      <footer className="pls-goal-f">
+        {g.lead ? <span className="pls-line tight"><Icon name="check" size={14} />{g.ready}% ready</span>
+          : <button type="button" className={cx('pill small', plan.switching === g.id ? 'picked' : 'ghosted')} aria-expanded={plan.switching === g.id} onClick={() => (plan.switching = plan.switching === g.id ? null : g.id)}>Make it my lead</button>}
+      </footer>
+    </article>
+  )
+  return (
+    <>
+      <div className="pls-goals">{own.map(card)}</div>
+      {to && (
+        <section key={to.id} className="pls-sec pls-rise" aria-label="What the switch would change">
+          <H aside={lead ? `from ${lead.name}` : undefined}>Making {to.name} your lead</H>
+          <p className="pls-note">Your plan is rebuilt around it, and the change goes in History, where you can put it back.</p>
+          <div className="pls-row">
+            <button type="button" className="pill small accent" disabled={busy} onClick={make}>Yes, make it my lead</button>
+            <button type="button" className="pill small ghosted" onClick={() => (plan.switching = null)}>{lead ? `Keep ${lead.name}` : 'Not now'}</button>
+          </div>
+        </section>
+      )}
+      {rest.length > 0 && <section className="pls-sec"><H>Other goals in the catalogue</H><div className="pls-goals">{rest.map(card)}</div></section>}
+    </>
+  )
+}
+
+/** Exams from the calendar: the student's own dated exams, add one for a course this term, remove one. */
+function LiveExamsSheet() {
+  useTrack(plan)
+  const exams = plan.live!.exams.list
+  const courses = (plan.live!.semester.semesters ?? []).find((x) => x.current)?.courses ?? []
+  const [course, setCourse] = useState('')
+  const [date, setDate] = useState('')
+  const save = (ev: FormEvent) => {
+    ev.preventDefault()
+    if (!course || !date) return
+    addExam(course, date).then(() => { setDate(''); toast(`${course}: ${date}`); return reloadPlan() }).catch(() => toast('Couldn’t save that date. Try again.'))
+  }
+  const left = (iso: string) => Math.round((new Date(`${iso}T12:00:00`).getTime() - Date.now()) / 86400000)
+  return (
+    <>
+      <section className="pls-sec">
+        <H>Your exam dates</H>
+        {exams.length === 0 ? <p className="pls-faint">No exam has a date yet, so there’s no countdown.</p> : (
+          <ul className="pls-asked">
+            {exams.map((e) => (
+              <li key={e.id}>
+                <b className="pls-asked-t">{e.course_id}</b>
+                <span className="pls-faint">{e.exam_date}{left(e.exam_date) >= 0 ? ` · in ${left(e.exam_date)} days` : ' · done'}</span>
+                <button type="button" className="pls-link" onClick={() => deleteExam(e.id).then(() => reloadPlan()).catch(() => toast('Couldn’t remove it. Try again.'))}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <form className="pls-row wrap" onSubmit={save}>
+        <label className="pls-faint">Course
+          <select value={course} onChange={(e) => setCourse(e.target.value)} aria-label="Course">
+            <option value="">Pick one</option>
+            {courses.map((c) => <option key={c.code} value={c.code}>{c.code} {c.name}</option>)}
+          </select>
+        </label>
+        <label className="pls-faint">Date <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Exam date" /></label>
+        <button type="submit" className="pill small accent" disabled={!course || !date}>Add the date</button>
+      </form>
+      <p className="pls-faint">Only dates you add count here. Until the institute publishes one, there is no countdown.</p>
     </>
   )
 }
@@ -417,15 +515,18 @@ function HistorySheet({ focus }: { focus?: number }) {
   useTrack(plan)
   const all = [...versions()].reverse()
   const nodes: Node[] = []
-  if (plan.scenario === 'course') nodes.push({ k: 'added' })
+  const on = !!plan.live?.log.live
+  /* live: only the plan's own log, newest first. The sample's stale proposal, refused change and added course are fixtures. */
+  if (!on && plan.scenario === 'course') nodes.push({ k: 'added' })
   all.forEach((x, i) => {
     nodes.push({ k: 'v', x })
     /* the stale proposal and the refused change sit beside today's proposal, where they happened */
-    if (x.tier === 'proposed' || (i === 0 && !all.some((y) => y.tier === 'proposed'))) nodes.push({ k: 'stale' }, { k: 'blocked' })
+    if (!on && (x.tier === 'proposed' || (i === 0 && !all.some((y) => y.tier === 'proposed')))) nodes.push({ k: 'stale' }, { k: 'blocked' })
   })
-  const first = focus != null ? `v${focus}` : nodeId(nodes.find((n) => n.k === 'v' && n.x.tier === 'proposed') ?? nodes[0]!)
+  const first = focus != null ? `v${focus}` : nodes.length ? nodeId(nodes.find((n) => n.k === 'v' && n.x.tier === 'proposed') ?? nodes[0]!) : ''
   const [sel, setSel] = useState(first)
-  const cur = nodes.find((n) => nodeId(n) === sel) ?? nodes[0]!
+  const cur = nodes.find((n) => nodeId(n) === sel) ?? nodes[0]
+  if (!cur) return <p className="pls-faint">Nothing has changed yet. Your plan is as it started.</p>
   return (
     <div className="pls-hist">
       <ol className="pls-trail" aria-label="How your plan has changed">
@@ -497,16 +598,44 @@ function MoveRow({ m }: { m: Move }) {
   )
 }
 const REASONS = ['It doesn’t fit my week', 'I know this one already', 'The order is wrong']
-function VersionDetail({ x }: { x: Version }) {
+function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
   useTrack(plan)
   const [open, setOpen] = useState(false)
-  const back = plan.putBack.includes(x.v)
-  const obj = plan.objected[x.v]
+  const live0 = !!plan.live?.log.live
+  const back = live0 ? !!x.putBack : plan.putBack.includes(x.v)
+  const obj = live0 ? x.objection ?? undefined : plan.objected[x.v]
   const who = WHO[x.by]
-  // GAP: put-back and object stay local-only. The cards show SAMPLE versions (VERSIONS), so posting would hit whatever live
-  // plan-log version shares the number. Wire putBack/objectTo (api.ts) once the cards are built from GET /plan-log entries.
-  const putBackVersion = () => { plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } }) }
-  const object = (r: string) => { plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
+  const live = !!plan.live?.log.live
+  const putBackVersion = () => {
+    if (live) {
+      const call = putBackLive(plan.live!.log, x.v)
+      if (!call) return toast('This change can’t be put back.')
+      call.then(() => reloadPlan()).then(() => toast(`Put back as it was before v${x.v}`)).catch(() => toast('This change can’t be put back.'))
+      return
+    }
+    plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } })
+  }
+  const object = (r: string) => {
+    if (live) {
+      objectTo(plan.live!.log, x.v, r)?.then(() => reloadPlan()).then(() => { setOpen(false); toast('Plux reads this before its next change') }).catch(() => toast('Couldn’t save that. Try again.'))
+      return
+    }
+    plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
+  /* live: the plan-log says whether a change can be put back, and why not when it can't; nothing is undone locally */
+  const liveFoot = back ? <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}.</p>
+    : obj ? <p className="pls-line"><Icon name="quotes" size={15} />You objected: {obj}.</p>
+    : (
+      <div className="pls-row">
+        {x.canPutBack ? <button type="button" className="pill small ghosted" onClick={putBackVersion}>Put it back</button> : x.whyNot ? <p className="pls-faint">{x.whyNot}</p> : null}
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger className="pill small ghosted">Object</PopoverTrigger>
+          <PopoverContent className="ui-pop pls-pop" side="bottom" align="start" sideOffset={8}>
+            <span className="pls-faint">What’s wrong with it?</span>
+            {REASONS.map((r) => <button key={r} type="button" className="pls-pop-i" onClick={() => object(r)}>{r}</button>)}
+          </PopoverContent>
+        </Popover>
+      </div>
+    )
   return (
     <>
       <span className="pls-who"><Icon name={who.icon} size={14} />{x.tier === 'proposed' ? `${who.word} proposes, ${x.when.toLowerCase()}` : `${who.word}, ${x.when}`}<span className="pls-faint"> · v{x.v}</span></span>
@@ -521,7 +650,7 @@ function VersionDetail({ x }: { x: Version }) {
           <button type="button" className="pill small accent" onClick={() => { plan.proposal = 'accepted'; toast('Timed sets are on Thursdays', { action: { label: 'Undo', onAction: () => (plan.proposal = 'proposed') } }) }}>Accept</button>
           <button type="button" className="pill small ghosted" onClick={() => { plan.proposal = 'declined'; toast('Left as it was', { action: { label: 'Undo', onAction: () => (plan.proposal = 'proposed') } }) }}>Not now</button>
         </div>
-      ) : x.by !== 'You' && x.v > 1 && (
+      ) : live0 ? liveFoot : x.by !== 'You' && x.v > 1 && (
         back ? <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}. <Link onClick={() => (plan.putBack = plan.putBack.filter((n) => n !== x.v))}>Undo</Link></p>
         : obj ? <p className="pls-line"><Icon name="quotes" size={15} />You objected: {obj}. <Link onClick={() => { delete plan.objected[x.v] }}>Undo</Link></p>
         : (
@@ -569,8 +698,9 @@ function RunwaySheet() {
           </li>
         ))}
       </ul>
-      <p className="pls-faint">CPI {plan.cgpa} now, {RECORD.done} of {RECORD.total} credits done.</p>
-      <Cite>{RECORD.source}</Cite>
+      {plan.live?.degree.live
+        ? <><p className="pls-faint">CPI {plan.cgpa} now, {plan.live.degree.credits_done} credits done and {plan.live.degree.credits_planned_ahead} planned ahead.</p><Cite>Your record, edited on You</Cite></>
+        : <><p className="pls-faint">CPI {plan.cgpa} now, {RECORD.done} of {RECORD.total} credits done.</p><Cite>{RECORD.source}</Cite></>}
       <section className="pls-sec">
         <span className="ui-status" data-state="idle">{RULE.t}: {RULE.value}, not checked yet</span>
         <Cite held>{RULE.source}</Cite>
@@ -581,13 +711,15 @@ function RunwaySheet() {
 
 /* ── every term ── */
 function TermsSheet({ term }: { term?: string }) {
+  useTrack(plan)
+  const terms = plan.live?.degree.live ? liveTerms(plan.live.degree) : TERMS
   return (
     <ol className="pls-list">
-      {TERMS.map((t) => (
+      {terms.map((t) => (
         <li key={t.n} className={cx('pls-term', t.n === term && 'on')} ref={(el) => { if (el && t.n === term) el.scrollIntoView({ block: 'center' }) }}>
           <div className="pls-row between">
             <b className="pls-term-n">{t.n}</b>
-            <span className={cx('ui-status')} data-state={t.state === 'done' ? 'done' : t.state === 'now' ? 'needs' : 'idle'}>{t.state === 'done' ? `SPI ${t.spi}` : t.state === 'now' ? 'You’re here' : 'Provisional'}<span className="pls-faint"> · {t.credits} credits</span></span>
+            <span className={cx('ui-status')} data-state={t.state === 'done' ? 'done' : t.state === 'now' ? 'needs' : 'idle'}>{t.state === 'done' ? (t.spi ? `SPI ${t.spi}` : 'SPI not given') : t.state === 'now' ? 'You’re here' : 'Provisional'}<span className="pls-faint"> · {t.credits} credits</span></span>
           </div>
           <ul className="pls-courses">
             {t.courses.map((c) => <li key={c.code}><span className="pls-code">{c.code}</span>{c.t}{c.kind !== 'Compulsory' && <span className="pls-faint"> · {c.kind === 'Slot' ? 'a slot to pick' : 'elective'}</span>}</li>)}
@@ -721,9 +853,9 @@ function body(s: NonNullable<Sheet>) {
     case 'card': return <CardSheet id={s.id} />
     case 'course': return <CourseSheet code={s.code} />
     case 'day': return <DaySheet i={s.i} />
-    case 'goals': return <GoalsSheet />
+    case 'goals': return plan.live?.goals.live ? <LiveGoalsSheet /> : <GoalsSheet />
     case 'probe': return <ProbeSheet />
-    case 'exams': return <ExamsSheet start={s.paper} />
+    case 'exams': return plan.live?.exams.live ? <LiveExamsSheet /> : <ExamsSheet start={s.paper} />
     case 'cards': return <CardsSheet />
     case 'history': return <HistorySheet focus={s.v} />
     case 'runway': return <RunwaySheet />
