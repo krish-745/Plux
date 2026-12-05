@@ -9,8 +9,13 @@ import SwapText from '@/base/SwapText'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
-import { ALTS, CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
-import { act, dayDone, dealt, left, proofDays, stepOf, today } from './state'
+import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
+import { act, altsOf, boardHref, dayDone, dealt, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { isStored, isUnsent, notebook } from '@/mvp/notebook'
+import { goPlace } from '@/base/placeNav'
+import MathText from '@/base/MathText'
+import { liveLine, noStepWords } from './live'
+import { reloadStep } from './api'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
@@ -31,6 +36,13 @@ interface View {
   after?: ReactNode
 }
 
+/** Said only once the notebook holds it (NB-04, NB-10). A reminder of an old mistake saves nothing. */
+function savedWords(card: Card) {
+  if (card.id.startsWith('rm-')) return ''
+  const src = `item-${card.live?.questionId ?? card.id}`
+  return isStored(src) ? ' Saved to your notebook.' : isUnsent(src) ? ' Not saved yet. Trying again.' : ''
+}
+
 const nextLabel = () => (dayDone(today) ? 'Finish' : 'Next')
 
 /* ── the step ── */
@@ -41,7 +53,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   const lead = {
     open: idle,
     node: (
-      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => v && act.time(Number(v))}>
+      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => { if (!v) return; act.time(Number(v)); if (liveOn(s)) void reloadStep(Number(v)) }}>
         <SegmentedControlIndicator className="ui-seg-ind" />
         {TIMES.map((m) => {
           const capped = (s.scenario === 'slammed' || s.why === 'Too hard') && m > 5
@@ -66,13 +78,13 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       <>
         <p className="td-meta">
           <button className="td-link" aria-expanded={why} onClick={() => setWhy(!why)}>Why this</button>
-          {s.scenario === 'slammed' ? slips : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
+          {s.scenario === 'slammed' && !liveOn(s) ? slips : liveOn(s) ? <span>{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
           <button className="td-link" aria-expanded={alts} onClick={() => setAlts(!alts)}>Something else</button>
         </p>
         <div className={cx('td-fold', why && 'open')}><div><p className="td-note td-why"><b>{st.rule}.</b> {st.why}</p></div></div>
         <div className={cx('td-fold', alts && 'open')}>
           <div className="td-alts">
-            {ALTS.map((a) => (
+            {altsOf(s).map((a) => (
               <button key={a.id} className={cx('td-alt', s.alt?.id === a.id && 'on')} onClick={() => { act.alt(s.alt?.id === a.id ? null : a); setAlts(false) }}>
                 <span>{a.title}</span><span className="td-faint">{a.min} min · {a.rule}</span>
               </button>
@@ -83,6 +95,9 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
     ),
   }
 
+  if (stepNone(s) && !dayDone(s)) {
+    return { title: st.title, subKey: 'none', sub: noStepWords(liveOn(s) ? s.live.today : undefined), lead: undefined, primary: { label: 'Next card', onClick: () => act.next(), hidden: !dealt(s).length }, meta: undefined }
+  }
   if (dayDone(s)) {
     const choc = dealt(s).find((c) => c.optional && !(c.id in s.deck))
     return { title: 'That’s today.', subKey: 'stop', sub: `${proofDays(s)} of ${WEEK.target} proof-days this week. Plux stops asking until tomorrow.`, lead, meta,
@@ -94,10 +109,10 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   }
   if (s.started) {
     return { title: st.title, subKey: 'run', sub: `On the Board, ${st.min} min. Come back when it’s done.`, lead, meta,
-      primary: { label: 'I’m done', onClick: () => { act.finish(); toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
+      primary: { label: 'I’m done', onClick: () => { act.finish(); if (!liveOn(s)) toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
-  return { title: st.title, subKey: `idle-${s.scenario}`, sub: CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
+  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => { act.start(); if (liveOn(s) || st.topic) void goPlace(boardHref(st.topic)) } } }
 }
 
 /* ── a card ── */
@@ -105,12 +120,13 @@ function Options({ card }: { card: Card }) {
   const q = card.q!
   const a = today.deck[card.id]
   const picked = today.picked[card.id]
+  const right = today.verdict[card.id]?.right || q.right
   return (
     <>
-      <p className="td-q">{q.ask}</p>
+      <p className="td-q"><MathText text={q.ask} /></p>
       <div className="td-opts">
         {q.options.map((o) => (
-          <button key={o} disabled={!!a} className={cx('pill ghosted matte', picked === o && 'picked', a && o === q.right && 'is-right', picked === o && a === 'wrong' && 'is-wrong')} onClick={() => act.answer(card, o)}>{o}</button>
+          <button key={o} disabled={!!a || (!!card.live && !!picked)} className={cx('pill ghosted matte', picked === o && 'picked', a && o === right && 'is-right', picked === o && a === 'wrong' && 'is-wrong')} onClick={() => act.answer(card, o)}><MathText text={o} /></button>
         ))}
       </div>
     </>
@@ -140,7 +156,7 @@ function Comeback() {
   )
 }
 
-function useCardView(card: Card, watched: boolean, setWatched: (b: boolean) => void): View {
+function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void): View {
   const a = today.deck[card.id]
   const k = KIND[card.kind]
   const intro = <><span className="td-kind" style={{ color: k.tint }}>{k.word}{card.optional ? ', optional' : ''}.</span> {card.line}</>
@@ -149,10 +165,12 @@ function useCardView(card: Card, watched: boolean, setWatched: (b: boolean) => v
 
   if (card.q && (card.kind !== 'checkin' || watched)) {
     const q = card.q
-    const verdict = a && <><b>{a === 'right' ? 'Right.' : a === 'wrong' ? `Not quite. It’s ${q.right}.` : `It’s ${q.right}.`}</b> {q.says}{a === 'wrong' ? ' Saved to your notebook.' : ''}</>
+    const said = today.verdict[card.id]
+    const right = said?.right || q.right
+    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> <MathText text={said?.says || q.says} />{a === 'wrong' ? savedWords(card) : ''}</>
     const after = a && card.kind === 'warm' ? <Comeback /> : null
     const sub = a ? verdict : card.kind === 'checkin' ? <>Ticked isn’t tested. One question makes it count.</> : intro
-    return { ...base, subKey: a ? `${card.id}-v` : `${card.id}-${watched ? 'w' : 'i'}`, sub, body: <Options card={card} />, after, primary: a ? askWhy(card, q.right) : { label: 'Next', hidden: true } }
+    return { ...base, subKey: a ? `${card.id}-v` : `${card.id}-${watched ? 'w' : 'i'}`, sub, body: <Options card={card} />, after, primary: a ? askWhy(card, right) : { label: 'Next', hidden: true } }
   }
   if (card.kind === 'teach') {
     return { ...base, subKey: a ? `${card.id}-sent` : base.subKey, sub: a ? <>Filed. Plux reads it before your next {card.title} check.</> : intro, body: <Teach card={card} />, primary: a ? next : { label: 'Next', hidden: true } }
@@ -162,7 +180,7 @@ function useCardView(card: Card, watched: boolean, setWatched: (b: boolean) => v
   }
   if (card.kind === 'quest') {
     return { ...base, subKey: a ? `${card.id}-${a}` : base.subKey, sub: a ? (a === 'done' ? <>On your plan. {card.due}.</> : <>Left for later.</>) : intro, body: !a && <p className="td-faint">{card.due}</p>,
-      primary: a ? next : { label: 'Add to plan', onClick: () => act.mark(card.id, 'done') },
+      primary: a ? next : { label: 'Add to plan', onClick: () => act.addToPlan(card) },
       secondary: !a && <button className="td-link" onClick={() => act.mark(card.id, 'later')}>Not now</button> }
   }
   /* the check-in, before the student says they watched it */
@@ -199,15 +217,15 @@ function useIdleNext(answered: boolean, id: string | undefined) {
 }
 
 export default function Play() {
-  useTrack(today)
+  useTrack(today, notebook)
   const [why, setWhy] = useState(false)
   const [alts, setAlts] = useState(false)
   const [watchedId, setWatchedId] = useState<string | null>(null)
   const card = dealt(today).find((c) => c.id === today.sel)
   useIdleNext(!!card?.q && !!today.deck[card.id], card?.id)
   const step = useStepView(why, setWhy, alts, setAlts)
-  const cv = useCardView(card ?? dealt(today)[0]!, !!card && watchedId === card.id, (b) => setWatchedId(b && card ? card.id : null))
-  const v = card ? cv : step
+  const cv = card ? cardView(card, watchedId === card.id, (b) => setWatchedId(b ? card.id : null)) : null
+  const v = cv ?? step
   return (
     <AutoHeight className="td-playbox">
       <div className="td-play">

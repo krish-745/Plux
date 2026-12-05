@@ -39,7 +39,7 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
   return (await res.json()) as T
 }
 
-/** Where a student with no record starts: onboarding v4, the final one (tech lead, 6 Dec). */
+/** Where a student with no record starts: the wired onboarding. */
 export const ONBOARDING_HREF = '/riffs/onboarding/v4'
 
 /* The remembered student (funda.sid) can outlive its record: a fresh database, a reset, or an id from another server.

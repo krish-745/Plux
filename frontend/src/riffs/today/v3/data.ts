@@ -21,7 +21,7 @@ export const SCENARIOS: { id: Scenario; word: string }[] = [
 export interface Q { ask: string; options: string[]; right: string; says: string }
 
 /** The step, chosen by rule for the minutes you have (HOME-01, HOME-08). */
-export interface Step { id: string; title: string; why: string; rule: string; min: number }
+export interface Step { id: string; title: string; why: string; rule: string; min: number; /** the live topic id, for the Board and the pack */ topic?: string }
 export function stepFor(min: number): Step {
   if (min <= 5) return { id: 's5', title: 'Keep your Recursion card', why: 'It fades in 2 days, and Search trees stands on it.', rule: 'Keeps a card from fading', min: 5 }
   if (min <= 15) return { id: 's10', title: 'Finish Search trees', why: 'You’re halfway. One walk-through left, then a 2-minute check.', rule: 'Finishes what you started', min: 10 }
@@ -47,7 +47,7 @@ export const KIND: Record<Kind, { word: string; icon: string; art: string; tint:
   checkin: { word: 'Check-in', icon: 'checked-doc', art: 'exam', tint: 'lav' },
 }
 
-export interface Card { id: string; kind: Kind; art?: string; title: string; line: string; q?: Q; source?: string; due?: string; optional?: boolean }
+export interface Card { id: string; kind: Kind; art?: string; title: string; line: string; q?: Q; source?: string; due?: string; optional?: boolean; /** the topic a quest card adds to the plan (a topic id or its name) */ topic?: string; /** a card from the live deck: its answer is graded by the server */ live?: { questionId: string }; /** the skill it checks, so a miss is filed under it and comes back first when it is due */ skill?: string; /** a saved mistake shown as a reminder: it is dealt just before this card */ before?: string }
 export const DECK: Card[] = [
   { id: 'd-mis', kind: 'recall', title: 'Recursion', line: 'You missed this on Monday. Asked again, as practice.', q: { ask: 'f(0) = 0 and f(n) = n + f(n − 1). What is f(3)?', options: ['3', '5', '6', 'Don’t know'], right: '6', says: '3 + 2 + 1 + 0 = 6.' } },
   { id: 'd-recap', kind: 'recap', title: 'CS 201, this morning', line: 'Heaps, from today’s lecture.', q: { ask: 'In a min-heap, where is the smallest key?', options: ['At a leaf', 'At the root', 'Anywhere', 'Don’t know'], right: 'At the root', says: 'Every parent is smaller than its children, so the root wins.' } },
@@ -63,7 +63,7 @@ export const EXAM_DECK: Card[] = [
 ]
 /** This week's other days, round the wheel with today: Monday to Thursday behind you, the weekend ahead. Sunday meets
  * Monday at the wheel's seam, so the loop reads as the week going round. Sample cards on the same course. */
-export type WeekDay = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Sat' | 'Sun'
+export type WeekDay = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun'
 export interface WeekCard { id: string; day: WeekDay; kind: Kind; title: string; art: string }
 export const WEEK_CARDS: WeekCard[] = [
   { id: 'wk-mon-1', day: 'Mon', kind: 'recap', title: 'CS 201: Arrays', art: 'stack' },
@@ -105,7 +105,7 @@ export const SLIPS = ['Graphs starts next week, not this one', 'Saturday’s pra
 /* ── to-dos (TODO-01..04): at most three from Plux, plus campus, the outside step and your own ── */
 export type TodoType = 'plux' | 'campus' | 'outside' | 'own'
 export const TYPE_WORD: Record<TodoType, string> = { plux: 'From Plux', campus: 'On campus', outside: 'Outside step', own: 'Yours' }
-export interface Todo { id: string; type: TodoType; kind: string; t: string; path: string[]; source: string; where: string; when: string; check: string; q?: Q }
+export interface Todo { id: string; /** the server's to-do id, for a live card */ liveId?: number; /** its status on the server */ liveStatus?: string; type: TodoType; kind: string; t: string; path: string[]; source: string; where: string; when: string; check: string; q?: Q }
 export const TODOS: Todo[] = [
   { id: 'td-read', type: 'plux', kind: 'Read', t: 'Section 6.2 of Open Data Structures', path: ['Backend engineer', 'Data structures', 'Search trees'], source: 'Open Data Structures, free', where: 'Anywhere, 20 min', when: 'Before Sunday', check: 'A 2-minute check on Search trees', q: { ask: 'Which walk prints a search tree’s keys in sorted order?', options: ['Pre-order', 'In-order', 'Level order', 'Don’t know'], right: 'In-order', says: 'Left, node, right: smallest first.' } },
   { id: 'td-club', type: 'campus', kind: 'Join', t: 'The coding club’s mock round', path: ['Backend engineer', 'Interviews', 'Mock rounds'], source: 'Coding club notice board', where: 'LHC 104, 6 pm', when: 'Saturday', check: 'Two lines on what they asked' },

@@ -10,6 +10,7 @@
  * restyled every element under it on every scroll event, and Plux's cut then forced that style pass mid-frame.
  */
 import { useEffect, type RefObject } from 'react'
+import { inOverlay } from '@/base/overlay'
 
 const GLIDE = 720
 /* ease-in-out with a soft landing: quick through the middle, slow into the stop (cubic-bezier(0.65, 0, 0.35, 1)) */
@@ -77,6 +78,7 @@ export function useSnap(cols: RefObject<HTMLElement | null>, run: number) {
       return null
     }
     const onWheel = (e: WheelEvent) => {
+      if (inOverlay(e)) return
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return
       const now = performance.now()
       /* a gesture starts after a pause: only its first tick may glide, so a long scroll is never caught halfway */

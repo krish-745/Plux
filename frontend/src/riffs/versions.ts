@@ -6,7 +6,6 @@ import type { RiffVersion } from 'visual-riffs'
  * app/riffs/onboarding/vN), changes only the copy, and appends one line here. Workflow: frontend/CLAUDE.md, "Riffs".
  */
 export const versions: RiffVersion[] = [
-  /* onboarding v4 is the final onboarding again (tech lead, 6 Dec): its front end is kept over v5's */
   { label: 'Onboarding (pinned)', note: 'The onboarding we go ahead with: lanyard talk on the chat layer\'s parts, no mascot beside replies, streamed text, tool calls you can open, times, feedback.', url: '/riffs/onboarding/v4' },
   { label: 'Notebook v2 (pinned)', note: 'Notebook v1 on PRD v2 section 3.15: remove asks first and keeps history, units in each course, a side pane beside the Board, closed during checks, a failed save marked Not saved yet, and Download my notebook.', url: '/riffs/notebook/v2' },
   { label: 'Cards v2', note: 'The whole card system from the design system (src/base/cards): the skill card, task cards on paper with a frame and clay emblem per kind, sealed Plux packs that charge on proof-days and tear open, and the Arena rooms as places with their own scenes. No art means two things.', url: '/riffs/cards/v2' },
@@ -17,7 +16,9 @@ export const versions: RiffVersion[] = [
 ]
 
 /** Archived 6 Dec 2026 (product lead): superseded versions. Their routes moved to frontend/archive/routes and no longer
-    open; their code stays in src/riffs because current versions still import parts of it. */
+    open; their code stays in src/riffs because current versions still import parts of it. Onboarding v4 came back as the
+    live onboarding and v5 was archived (6 Dec, tech-3 with the tech lead's call): v4 holds the round-4 work (transcript
+    upload, maths in the check, typed CGPA, the in-place hand-off to Today) and v5 was an earlier wired copy. */
 export const archived: RiffVersion[] = [
   { label: 'Onboarding v5 (wired)', note: 'v4 on the real backend: every answer saved, the test-out and rapid fire on checked questions the server grades, the pass written by the model, and finish makes the student, their starting skills and the first plan.', url: '/riffs/onboarding/v5' },
   { label: 'Today v2 (pinned)', note: 'In the real /mvp shell: the deck as agentiquette\'s wheel with Plux on its top card (hold and drag to spin it till it\'s dizzy), the step under it, then Waiting on you, This week and Packs as chest slots.', url: '/riffs/today/v2' },

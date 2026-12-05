@@ -8,6 +8,7 @@
  * so it never scrolls the page you just landed on. The hush is module-level: it outlives the remount a step causes.
  */
 import { useEffect, useRef } from 'react'
+import { inOverlay } from './overlay'
 
 export const STEP = { armMs: 300, edge: 4, need: 160, decay: 240, hush: 700, hushCap: 1600, letGo: 320 }
 export type StepDir = 'next' | 'prev'
@@ -59,7 +60,7 @@ export function useEdgeStep({ enabled = true, hasNext, hasPrev, step, key }: Edg
       const now = performance.now()
       if (hushed(now)) return e.preventDefault()
       if (!cb.current.enabled || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return
-      if ((e.target as HTMLElement | null)?.closest?.('[role="dialog"], .ui-sheet')) return
+      if (inOverlay(e)) return
       const want: StepDir = e.deltaY > 0 ? 'next' : 'prev'
       const here = at()
       if (here !== sinceAt) (sinceAt = here), (since = here ? now : 0)

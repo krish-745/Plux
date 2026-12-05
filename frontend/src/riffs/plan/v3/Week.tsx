@@ -14,14 +14,27 @@ import { cx } from '@/base/cx'
 import { findSkill } from '@/base/journey'
 import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
-import { act, days, fmtMin, plan, weekMinutes } from './state'
+import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
+import { ApiError } from '@/api/client'
+import { approvePlanProposal, declinePlanProposal, reloadPlan } from './api'
 import { Ask, Head } from './parts'
 import './week.css'
 
 /** px per minute of a session: 5 min is a one-line block, 30 min stands tall */
 const PX = 4.4
 const FLOOR_H = 230
-/** the dark ink each course's pastel takes, as on the card faces */
+/** room a stack keeps above its blocks for the day's total, and the smallest block that still reads as one */
+const HEAD = 30
+const MIN_H = 18
+/** px per minute that lets the tallest day fit the floor, never above PX */
+function scaleFor(ds: { sessions: { m: number }[] }[]) {
+  let px = PX
+  for (const d of ds) {
+    const total = d.sessions.reduce((a, s) => a + s.m, 0)
+    if (total > 0) px = Math.min(px, (FLOOR_H - HEAD - 10 - 4 * d.sessions.length) / total)
+  }
+  return Math.max(px, 0.2)
+}
 /** each session takes its task kind's look: the kind's bright field and clay emblem */
 const TASK: Record<Sess['kind'], TaskKind> = { review: 'recall', practice: 'checkin', new: 'quest', revision: 'recap' }
 /** a skill's bare creature at a fixed size; nothing when the skill has no art */
@@ -35,19 +48,50 @@ const KIND: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practi
 
 function Budget() {
   useTrack(plan)
-  const m = weekMinutes()
-  const v = Math.min(1, m / BUDGET.min)
+  // live only when /plan/week answered (adaptWeek leaves these undefined otherwise), so offline keeps the sample
+  const m = plan.live?.week.minutes ?? weekMinutes()
+  const budget = plan.live?.week.budget_minutes ?? BUDGET.min
+  const v = Math.min(1, m / budget)
   return (
-    <div className="ui-progress ui-meter pl-budget" data-tone={m > BUDGET.min ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
+    <div className="ui-progress ui-meter pl-budget" data-tone={m > budget ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
       <span className="ui-progress-label">Planned this week</span>
-      <span className="ui-progress-value">{fmtMin(m)} of {fmtMin(BUDGET.min)}</span>
+      <span className="ui-progress-value">{fmtMin(m)} of {fmtMin(budget)}</span>
       <div className="ui-progress-track"><div className="ui-progress-ind" /></div>
+    </div>
+  )
+}
+
+/** Plux's open question, from the live proposals: its own words, answered on the server, then the plan is read again. */
+function LiveProposal() {
+  useTrack(plan)
+  const p = plan.live?.proposals.list[0]
+  const [done, setDone] = useState<'yes' | 'no' | null>(null)
+  const [busy, setBusy] = useState(false)
+  if (!p) return null
+  const pv = p.preview ?? {}
+  const list = (xs?: string[]) => (xs ?? []).slice(0, 3).join(', ')
+  const q = p.kind === 'revert' ? `Put back an earlier change${p.payload?.version != null ? ` (v${p.payload.version})` : ''}?` : pv.added?.length ? `Add ${list(pv.added)} to your week?` : pv.removed?.length ? `Take ${list(pv.removed)} out of your week?` : pv.moved?.length ? `Move ${list(pv.moved)}?` : `${(p.kind ?? 'A change to your plan').replace(/_/g, ' ')}?`
+  const decide = (yes: boolean) => {
+    if (busy) return
+    setBusy(true)
+    void (yes ? approvePlanProposal(p.id) : declinePlanProposal(p.id))
+      .then(() => { setDone(yes ? 'yes' : 'no'); return reloadPlan() })
+      .catch((e) => toast('Couldn’t save that', { description: e instanceof ApiError ? `${e.status}: ${e.body.slice(0, 160)}` : 'the server didn’t answer' }))
+      .finally(() => setBusy(false))
+  }
+  return (
+    <div className="pl-week-note">
+      <Ask q={q} why={[p.reason, p.surprise_words ? `Note: ${p.surprise_words}.` : ''].filter(Boolean).join(' ')}
+        yes={<button type="button" className="pill small accent" onClick={() => decide(true)}>{p.kind === 'revert' ? 'Put it back' : 'Add it'}</button>}
+        no={<button type="button" className="pill small ghosted" onClick={() => decide(false)}>Not now</button>}
+        done={done === 'yes' ? (p.kind === 'revert' ? 'Put back' : 'Added to your plan') : done === 'no' ? 'Left as it was' : null} />
     </div>
   )
 }
 
 function Proposal() {
   useTrack(plan)
+  if (liveWeek(plan)) return <LiveProposal />
   if (plan.scenario === 'exam') {
     return (
       <div className="pl-ask pl-week-note">
@@ -92,12 +136,26 @@ function Clash() {
   )
 }
 
+/** What the live week leaves out, from the planner's own lists. */
+function liveLeft() {
+  const w = plan.live!
+  const out: typeof LEFT = []
+  const later = w.days.unscheduled ?? []
+  if (later.length) out.push({ icon: 'clock', t: 'Left for later', body: `${later.slice(0, 3).map((x) => x.name).join(', ')}${later.length > 3 ? ` and ${later.length - 3} more` : ''} wait for next week. This one is full.` })
+  if (w.week.noMaterial) out.push({ icon: 'book', t: 'No material yet', body: `${w.week.noMaterial} topics have no notes or papers yet, so they get no sessions.` })
+  if (w.week.outside.length) out.push({ icon: 'rocket', t: 'Outside your courses', body: `${w.week.outside.length} steps sit outside your courses. A person checks those, not a quiz.` })
+  return out
+}
+
 function LeftOut() {
+  useTrack(plan)
+  const left = liveWeek(plan) ? liveLeft() : LEFT
+  if (!left.length) return null
   return (
     <Popover>
-      <PopoverTrigger className="pl-link pw-left-link">{LEFT.length} things this week leaves out</PopoverTrigger>
+      <PopoverTrigger className="pl-link pw-left-link">{left.length} {left.length === 1 ? 'thing' : 'things'} this week leaves out</PopoverTrigger>
       <PopoverContent className="ui-pop pl-pop pw-left-pop" side="bottom" align="end" sideOffset={8}>
-        {LEFT.map((l) => (
+        {left.map((l) => (
           <div key={l.t} className="pw-left">
             <span className="pl-left-h"><Icon name={l.icon} size={15} />{l.t}</span>
             <p className="pl-note">{l.body}</p>
@@ -108,9 +166,9 @@ function LeftOut() {
   )
 }
 
-function Block({ s, day, k, clash, dim }: { s: Sess; day: number; k: number; clash?: boolean; dim?: boolean }) {
+function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number; px: number; clash?: boolean; dim?: boolean }) {
   const open = () => (s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
-  const h = s.m * PX
+  const h = Math.max(MIN_H, s.m * px)
   const kind: TaskKind = s.added ? 'quest' : TASK[s.kind]
   const size = h < 30 ? 'short' : h < 60 ? 'mid' : 'tall'
   return (
@@ -137,27 +195,32 @@ function Shape() {
   useTrack(plan)
   const ds = days()
   const [hi, setHi] = useState<string | null>(null)
-  const share = BUDGET.min / 7
+  const lw = liveWeek(plan)
+  const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
+  const share = budgetMin / 7
+  const px = scaleFor(ds)
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
-  const courses = [...COURSES.map((c) => ({ code: c.code, t: c.t, lead: c.topics.find((x) => x.card)?.card })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal', lead: 'timed' as string | undefined }] : [])]
+  const courses = lw
+    ? [...new Set(ds.flatMap((d) => d.sessions.map((s) => s.course)))].map((code) => ({ code, t: code === 'Goal' ? 'Your goal' : 'Your courses', lead: undefined as string | undefined }))
+    : [...COURSES.map((c) => ({ code: c.code, t: c.t, lead: c.topics.find((x) => x.card)?.card })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal', lead: 'timed' as string | undefined }] : [])]
   let k = 0
   return (
     <>
       <div className="pw-shape" style={{ '--pw-floor': `${FLOOR_H}px` } as CSSProperties}>
         <div className="pw-stacks">
-          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(BUDGET.min)}</span></span>
+          <span className="pw-share" style={{ bottom: Math.min(FLOOR_H - 4, share * px) }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budgetMin)}</span></span>
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
-              <div key={d.d} className={cx('pw-stack', i === 0 && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
-                {total > 0 && <span className="pw-total">{fmtMin(total)}{d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
-                {d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
-                  <span className="pw-blk pw-ghost k-elite" style={{ height: 20 * PX } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
+              <div key={d.d} className={cx('pw-stack', (d.d === 'Today' || (!lw && i === 0)) && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
+                {total > 0 && <span className="pw-total">{fmtMin(total)}{!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
+                {!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
+                  <span className="pw-blk pw-ghost k-elite" style={{ height: Math.max(MIN_H, 20 * px) } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
                     <span className="pw-top"><img className="pw-emb" src={kindArt('elite')} alt="" draggable={false} /><span className="pw-coin"><Creature id="timed" s={30} /></span></span>
                     <span className="pw-txt"><b>Timed sets?</b><span>20 min</span></span>
                   </span>
                 )}
-                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
+                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} px={px} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
                   : <span className="pw-free">Free</span>}
               </div>
             )
@@ -165,7 +228,7 @@ function Shape() {
         </div>
         <div className="pw-foots">
           {ds.map((d, i) => (
-            <div key={d.d} className={cx('pw-foot', i === 0 && 'now')}>
+            <div key={d.d} className={cx('pw-foot', (d.d === 'Today' || (!lw && i === 0)) && 'now')}>
               <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
               <div className="pw-weather">
                 {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
@@ -182,7 +245,7 @@ function Shape() {
           return (
             <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': COURSE_TINT[c.code] } as CSSProperties}
               onMouseEnter={() => setHi(c.code)} onFocus={() => setHi(c.code)} onBlur={() => setHi(null)}
-              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : act.open({ k: 'course', code: c.code }))}>
+              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : liveWeek(plan) ? undefined : act.open({ k: 'course', code: c.code }))}>
               <i aria-hidden="true">{c.lead && <Creature id={c.lead} s={26} />}</i><b>{c.t}</b><span>{m ? fmtMin(m) : 'Nothing this week'}</span>
             </button>
           )
@@ -192,7 +255,7 @@ function Shape() {
   )
 }
 
-const LEFT = [
+const LEFT: { icon: string; t: string; body: string }[] = [
   { icon: 'clock', t: 'Left for later', body: 'Heaps’ second set moves to next week. Five hours is full.' },
   { icon: 'book', t: 'No material yet', body: 'CS 215 has no notes or papers uploaded, so it gets no sessions.' },
   { icon: 'rocket', t: 'Outside your courses', body: 'Your deployed project: 2 hours on Sunday. A person checks it, not a quiz.' },

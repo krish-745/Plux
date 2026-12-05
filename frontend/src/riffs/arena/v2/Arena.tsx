@@ -15,6 +15,8 @@
  * check glides to the middle, and the room is made ready in front of you as a studio is (Entering: three steps under
  * the border beam, then it opens out to the edges). Every room is full screen, no bar, nav or dock (lead, 5 Dec).
  */
+import LoadError from '@/api/LoadError'
+import { noteHit, noteMiss } from '@/api/client'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -35,6 +37,8 @@ import '@/mvp/holo/pack.css'
 import './arena.css'
 import './studio/full.css'
 import { useEffect, useState, type CSSProperties } from 'react'
+import { lockNotebook, unlockNotebook } from '@/mvp/notebook-lock'
+import { NotebookPane } from '@/riffs/notebook/v2/Pane'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
 import { placeSeen } from '@/base/placeNav'
@@ -44,6 +48,9 @@ import Icon from '@/base/Icon'
 import { ENTER, Entering, type EnteringPhase } from '@/base/Entering'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
+import { SkillCoin, skill } from '@/base/cards'
+import { live } from '@/base/placeKeep'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
 import { Mvp } from '@/mvp/edition'
@@ -53,7 +60,6 @@ import AgentLayer from '@/agent/AgentLayer'
 import { agent } from '@/agent/agent'
 import ArenaScreen from '@/mvp/ArenaScreen'
 import { EnterKey, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
-import { SkillCoin, skill } from '@/base/cards'
 import type { MoodId } from '@/base/moods'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
@@ -63,13 +69,21 @@ import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
-import { GOALS, OFFERS, PLAYED, ROOMS, ROOM_SKILLS, STUDIO, UPCOMING, axesFor, type GoalId } from './data'
-import { live } from '@/base/placeKeep'
+import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, type GoalId } from './data'
+import { axesLive, loadHome, playedOf, type ApiHome } from './api'
+import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
   prof: 'arena/room/prof', trees: 'arena/practice/trees', sprint: 'arena/studio/game',
+  rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
+}
+const builtOffer = (o: (typeof OFFERS)[GoalId]): (typeof OFFERS)[GoalId] => {
+  const ok = (id: string) => !!ROUTE[id]
+  const first = o.first.filter(ok), also = o.also.filter(ok), ask = o.ask.filter(ok)
+  const next = ok(o.next) ? o.next : first[0] ?? also[0] ?? ask[0] ?? o.next
+  return { next, first: first.filter((x) => x !== next), also: also.filter((x) => x !== next), ask: ask.filter((x) => x !== next) }
 }
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 
@@ -183,7 +197,7 @@ function usePluxToRing() {
 
 const TICK_WORD: Record<PlayedMatch['state'], string> = { counted: 'Counted', practice: 'Practice', split: 'Split', grading: 'Grading' }
 
-function Jumbotron({ o, onOpen }: { o: Opponent; onOpen: (m: PlayedMatch) => void }) {
+function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedMatch[]; onOpen: (m: PlayedMatch) => void }) {
   const counted = PLAYED.filter((m) => m.state === 'counted').length
   const ticks = [...PLAYED].reverse()
   const line = (copy: boolean) => (
@@ -237,17 +251,22 @@ function Jumbotron({ o, onOpen }: { o: Opponent; onOpen: (m: PlayedMatch) => voi
       </div>
       {/* the ring of LEDs under it: every match, newest first */}
       <div className="ar1-tron-band">
-        <div className="ar1-tron-roll">
-          {line(false)}
-          {line(true)}
-        </div>
+        {PLAYED.length ? (
+          <div className="ar1-tron-roll">
+            {line(false)}
+            {line(true)}
+          </div>
+        ) : (
+          <span className="ar1-tron-run"><span className="ar1-tron-tick">Nothing played yet. Your record starts with your first match.</span></span>
+        )}
       </div>
     </section>
   )
 }
 
-function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string) => void; onStudio: (id: string) => void }) {
-  const offer = OFFERS[goal]
+function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
+  /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
+  const offer = hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
   const [bell, setBell] = useState<Bell>('idle')
@@ -255,8 +274,9 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
   const [open, setOpen] = useState<PlayedMatch | null>(null)
 
   const o = ROOMS[pick] ?? ROOMS[offer.next]!
-  const axes = axesFor(goal, o)
-  const up = UPCOMING[goal]
+  const axes = axesLive(goal, o, home.levels)
+  const up = home.upcoming
+  const PLAYED = playedOf(home.played)
 
   const groups = [
     { word: 'Up next', items: [ROOMS[offer.next]!] },
@@ -303,10 +323,10 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
         <div className="ar1-side">
           <header className="ar1-head">
             <h1>Who do you want to face?</h1>
-            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
-            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
+            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
           </div>
           {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
           <nav className="ar1-studio" aria-labelledby="ar1-studio">
@@ -336,13 +356,13 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
         <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
           {/* the record hangs over the ring like an arena's screen cube (lead, 5 Dec: WWE's big screens): played on the
               left face, the cells in the middle, counted on the right, and every match running on the band under it */}
-          <Jumbotron o={o} onOpen={setOpen} />
+          <Jumbotron o={o} played={PLAYED} onOpen={setOpen} />
           <Ring
             bell={bell}
             referee={{ call, mood }}
             you={{ label: 'You', tip: 'Your levels, from your graded rounds' }}
             them={{ id: o.id, tint: TINT(o.tint), label: o.title, tip: o.who }}
-            foot={<EnterKey o={o} onEnter={go} onSettled={() => onEnter(o.id)} disabled={bell !== 'idle'} rules={o.rules} />}
+            foot={<EnterKey o={o} onEnter={go} onSettled={(el) => onEnter(o.id, el)} disabled={bell !== 'idle'} rules={o.rules} />}
           >
             <Tape axes={axes} tint={o.tint} scan={`${goal}:${o.id}`} />
           </Ring>
@@ -364,20 +384,35 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
 export default function Arena() {
   useTrack(mvpDials)
   const hash = useHash()
-  const [goal, setGoal] = useState<GoalId>('backend')
+  /* NB-06: the notebook is closed during rapid fire and the GATE and Quant checks */
+  useEffect(() => { const r = hash === 'arena/rapid' ? 'rapid-fire' : /^arena\/(gate|quant)/.test(hash) ? 'check' : null; if (r) { lockNotebook(r); return unlockNotebook } }, [hash])
+  /* the record, read from the server each time the page is the home (and once on a direct link into a room) */
+  const [home, setHome] = useState<ApiHome | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [pickedGoal, setPickedGoal] = useState<GoalId | null>(null)
   const room = hash.startsWith('arena/')
-  const mock = hash.startsWith('arena/mock')
+  const read = () => {
+    setFailed(false)
+    loadHome().then((h) => { noteHit('arena record'); fresh.levels = null; setHome(h) }).catch(() => { noteMiss('arena record'); setFailed(true) })
+  }
+  useEffect(read, [room])
+  const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'
+  const setGoal = setPickedGoal
+  const levels = home?.levels ?? {}
+  const mock = hash.startsWith('arena/mock') || hash === 'arena/paper/oa' || hash === 'arena/practice/oa'
   const talkId = hash.startsWith('arena/room/') ? hash.split('/')[2]! : null
   const talkOpp = talkId ? ROOMS[talkId] : undefined
-  const talkAxes = talkOpp ? axesFor(goal, talkOpp) : []
+  const talkAxes = talkOpp ? axesLive(goal, talkOpp, levels) : []
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
-  const practiceOpp = hash.startsWith('arena/practice/') ? ROOMS[hash.split('/')[2]!] : undefined
+  const practiceOpp = hash.startsWith('arena/practice/') && hash !== 'arena/practice/oa' ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
+  /* rooms only /mvp draws (rapid fire, GATE, Quant, a report) don't read the record, so they open without waiting for it */
+  const plain = room && !mock && !practiceOpp && !game && !ws && !(talkOpp && talkAxis)
   /* a room is a workspace you sit in, a match as much as a studio: full screen, no header, nav or dock (the lead's
      ask, 5 Dec) */
-  const studio = room
+  const studio = !!room
   useEffect(() => {
     const d = document.documentElement.dataset
     if (!studio) return void delete d.studio
@@ -385,10 +420,10 @@ export default function Arena() {
     agent.open = false
     return () => void delete d.studio
   }, [studio])
-  const sprintAxes = axesFor(goal, ROOMS.sprint!)
+  const sprintAxes = axesLive(goal, ROOMS.sprint!, levels)
   const sprintAxis = hardest(sprintAxes) ?? sprintAxes[0]!
-  const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
-  const mockAxes = axesFor(goal, mockOpp)
+  const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' || hash === 'arena/paper/osmid' ? 'osmid' : 'oa']!
+  const mockAxes = axesLive(goal, mockOpp, levels)
   const mockAxis = hardest(mockAxes) ?? mockAxes[0]!
   useDials(true)
   useEffect(() => {
@@ -408,16 +443,16 @@ export default function Arena() {
     const route = ROUTE[id]
     const o = ROOMS[id]
     if (!route || !o) {
-      toast('This room opens in the next riff')
+      toast('This room isn’t open yet. The others are.')
       return
     }
-    open({ route, title: o.title, icon: o.icon, tint: o.tint, steps: ROOM_STEPS[id] ?? ['Setting up'], room: o.id })
+    open({ route, title: o.title, icon: o.icon, tint: o.tint, steps: ROOM_STEPS[id] ?? ['Setting up'] })
   }
 
   /* a studio is made ready in front of you (Entering): the page goes behind the scrim, the frame runs its steps under
      the border beam, then opens out to the edges and you are in (lead, 5 Dec: "it should feel like an experience").
      No lean or ripple on the way in. */
-  type Way = { route: string; title: string; icon: string; tint: Opponent['tint']; steps: readonly string[]; room?: string }
+  type Way = { route: string; title: string; icon: string; tint: Opponent['tint']; steps: readonly string[] }
   const [opening, setOpening] = useState<(Way & { at: number; phase: EnteringPhase }) | null>(null)
   const openStudio = (id: string) => {
     const route = STUDIO_ROUTE[id]
@@ -443,25 +478,32 @@ export default function Arena() {
 
   return (
     <Mvp.Provider value>
+      <LoadError what="your Arena record" onRetry={read} />
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
-        {mock ? (
-          <MockRoom key={hash} o={mockOpp} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
+        {plain ? (
+          <ArenaScreen />
+        ) : !home ? (
+          failed
+            ? <Notice title="Your record didn’t load." line="The server couldn’t be reached, so nothing here would be true. Nothing was lost." onRetry={read} onLeave={() => { location.hash = '' }} />
+            : <Loading steps={[{ label: 'Reading your record', secs: 1 }]} />
+        ) : mock ? (
+          <MockRoom key={hash} o={mockOpp} goal={goal} levels={levels} paper={hash === 'arena/mock/os-midsem' || hash === 'arena/paper/osmid' ? 'os-midsem' : undefined} axis={mockAxis} onLeave={() => (location.hash = '')} />
         ) : practiceOpp ? (
-          <PracticeRoom key={hash} o={practiceOpp} onLeave={() => (location.hash = '')} />
+          <PracticeRoom key={hash} o={practiceOpp} room={hash.split('/')[2]!} onLeave={() => (location.hash = '')} />
         ) : game ? (
-          <SprintRoom key={hash} o={ROOMS.sprint!} axis={sprintAxis} onLeave={() => (location.hash = '')} />
+          <SprintRoom key={hash} o={ROOMS.sprint!} goal={goal} levels={levels} axis={sprintAxis} onLeave={() => (location.hash = '')} />
         ) : ws === 'sheet' ? (
           <SheetRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'canvas' ? (
           <CanvasRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'pad' ? (
-          <PadRoom key={hash} goal={goal} onLeave={leave} />
+          <PadRoom key={hash} goal={goal} upcoming={home.upcoming} onLeave={leave} />
         ) : ws === 'talk' ? (
           <PitchRoom key={hash} goal={goal} onLeave={leave} />
         ) : talkOpp && talkAxis ? (
-          <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
-        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} onStudio={openStudio} />}
+          <TalkRoom key={hash} o={talkOpp} room={talkId!} goal={goal} levels={levels} axis={talkAxis} onLeave={() => (location.hash = '')} />
+        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} onStudio={openStudio} home={home} />}
         {/* Arena's view never scrolls (lead, 5 Dec): the next place's card waits just under the screen and the first
             scroll pulls it up (peek-places.css). A room is a session: the pulls hold off there. The
             marker goes after the page: first, it was taken for the page and the cards were seated above the room. */}
@@ -469,6 +511,7 @@ export default function Arena() {
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
       {opening && <Entering art={<Icon name={opening.icon} size={28} />} title={opening.title} steps={opening.steps} at={opening.at} phase={opening.phase} tint={TINT(opening.tint)} />}
+      <NotebookPane />
       <GlassPills />
       <Toaster />
     </Mvp.Provider>
