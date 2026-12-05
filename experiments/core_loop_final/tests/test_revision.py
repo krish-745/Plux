@@ -152,8 +152,8 @@ def test_core_loop_plans_from_the_learners_stored_state():
 
 def test_course_topics_come_from_the_knowledge_graph_in_postgres():
     psycopg = pytest.importorskip("psycopg")
-    from experiments.core_loop_final.revision import course_topics
     from experiments.core_loop_final.planner.store import KG
+    from experiments.core_loop_final.revision import course_topics
 
     url = os.environ.get("CORE_LOOP_TEST_DB") or os.environ.get("DATABASE_URL") \
         or "postgresql://funda:funda@127.0.0.1:5434/funda"
@@ -171,3 +171,86 @@ def test_course_topics_come_from_the_knowledge_graph_in_postgres():
         out = plan([exam("e1", row[0], 20)], topics, {}, every_day(600, 25), NOW)
         e = by_exam(out, "e1")
         assert set(e["topics"]["learn"]) == set(topics[row[0]])
+
+
+def test_a_topic_is_never_learned_before_its_prerequisite():
+    from experiments.core_loop_final.revision import _prerequisites_first
+    pre = {"a": ["c"], "b": ["a"], "c": []}
+    assert _prerequisites_first(["b", "a", "c"], pre) == ["c", "a", "b"]
+    assert _prerequisites_first(["x", "y"], {"x": ["y"], "y": ["x"]}) == ["x", "y"], "a cycle still ends"
+    out = plan([exam("e1", "C1", 10)], {"C1": ["b", "a", "c"]}, {}, every_day(30), NOW, prerequisites=pre)
+    first_day = {s["skill_id"]: day for day, s in sessions(out) if s["kind"] == "learn"}
+    assert first_day["c"] <= first_day["a"] <= first_day["b"]
+
+
+def test_stuck_topics_are_flagged_and_today_is_listed():
+    stuck = SkillState("l", "s", status="practising")
+    stuck.stuck = True  # set after init: the stuck detector's field may not be on SkillState yet
+    states = {"s": stuck}
+    out = plan([exam("e1", "C1", 5)], {"C1": ["s", "t"]}, states, every_day(120), NOW)
+    learn = {s["skill_id"]: s for _, s in sessions(out) if s["kind"] == "learn"}
+    assert learn["s"].get("stuck") is True and "stuck" not in learn["t"]
+    assert out["today"] == out["days"][0]["sessions"] and out["days"][0]["date"] == NOW.date().isoformat()
+
+
+def test_availability_comes_from_the_weekly_plan_row():
+    from experiments.core_loop_final.revision import availability_from
+    row = {"weekly_minutes": 700, "day_overrides": {"2026-12-02": 0}}
+    out = availability_from(row, date(2026, 12, 1), date(2026, 12, 3))
+    assert out == {date(2026, 12, 1): 100, date(2026, 12, 2): 0, date(2026, 12, 3): 100}
+    assert availability_from(None, date(2026, 12, 1), date(2026, 12, 3)) == {}
+
+
+def test_the_core_loop_plans_from_the_saved_timetable():
+    store = MemoryStore()
+    store.save_skill(proven("faded", 60), None)
+    loop = CoreLoop(store)
+    topics = lambda ids: {"C1": ("faded", "new")}  # noqa: E731
+    with pytest.raises(ValueError):
+        loop.revision_plan_for("l", NOW, topics, availability=every_day(120))
+    with pytest.raises(ValueError):
+        loop.save_exam_timetable("l", [exam("e1", "C9", 10)], "A", NOW, known_courses={"C1"})
+    saved = loop.save_exam_timetable("l", [exam("e1", "C1", 10)], "B", NOW, known_courses={"C1"})
+    assert saved["target_grade"] == "B" and saved["exams"][0]["course_id"] == "C1"
+    assert loop.exam_timetable("l") == saved
+    out = loop.revision_plan_for("l", NOW, topics, availability=every_day(120))
+    assert out["target_grade"] == "B" and out["target_grade_source"] == "saved"
+    assert out["exams"][0]["topics"] == {"learn": ["new"], "revise": ["faded"], "safe": []}
+    assert loop.revision_plan_for("l", NOW, topics, availability=every_day(120),
+                                  target_grade="C")["target_grade_source"] == "request"
+
+
+def test_saved_weekly_hours_are_used_when_no_availability_is_sent():
+    store = MemoryStore()
+    if not hasattr(store, "save_availability"):
+        pytest.skip("this store keeps no weekly hours (the weekly-plan bridge adds them)")
+    loop = CoreLoop(store)
+    loop.save_exam_timetable("l", [exam("e1", "C1", 10)], None, NOW)
+    topics = lambda ids: {"C1": ("a",)}  # noqa: E731
+    with pytest.raises(ValueError):
+        loop.revision_plan_for("l", NOW, topics)
+    store.save_availability("l", "a1", NOW - timedelta(days=1), 840, {})
+    assert loop.revision_plan_for("l", NOW, topics)["days"][0]["available_minutes"] == 120
+
+
+def test_exam_days_are_counted_in_the_learners_timezone():
+    from zoneinfo import ZoneInfo
+    ist = ZoneInfo("Asia/Kolkata")
+    # 01:00 on 8 Dec in India is still 7 Dec in UTC: the 7th must stay a study day for it.
+    e = Exam(id="e1", course_id="C1", starts_at=datetime(2026, 12, 8, 1, tzinfo=ist),
+             ends_at=datetime(2026, 12, 8, 3, tzinfo=ist))
+    now = datetime(2026, 12, 6, 9, tzinfo=ist)
+    avail = {date(2026, 12, 6): 0, date(2026, 12, 7): 60}
+    out = plan([e], {"C1": ["a"]}, {}, avail, now)
+    assert [d["date"] for d in out["days"] if d["sessions"]] == ["2026-12-07"]
+    with pytest.raises(ValueError):
+        plan([e], {"C1": ["a"]}, {}, avail, now.replace(tzinfo=None))
+
+
+def test_short_time_still_revises_what_the_learner_already_knows():
+    states = {f"p{i}": proven(f"p{i}", 60) for i in range(3)}
+    course = {"C1": sorted(states) + [f"n{i}" for i in range(30)]}
+    out = plan([exam("e1", "C1", 4)], course, states, every_day(60), NOW)
+    revised = {s["skill_id"] for _, s in sessions(out) if s["kind"] == "revise"}
+    assert revised == set(states), "cheap revision of proven topics comes before learning that cannot all fit"
+    assert by_exam(out, "e1")["shortfall_minutes"] > 0

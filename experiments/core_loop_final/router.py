@@ -8,10 +8,12 @@ lets the base's job worker run it.
 from __future__ import annotations
 
 import hashlib
-from datetime import UTC, datetime
+from contextlib import contextmanager
+from datetime import UTC, date, datetime
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from . import nightly, scheduler
 from .catalogue import PgCatalogue, prerequisites
@@ -79,12 +81,50 @@ class ResourceEventIn(BaseModel):
     event_id: str | None = None
 
 
+class ExamIn(BaseModel):
+    id: str = Field(min_length=1)
+    course_id: str = Field(min_length=1)
+    starts_at: datetime
+    ends_at: datetime
+
+
+class ExamTimetableIn(BaseModel):
+    exams: list[ExamIn] = Field(min_length=1)
+    target_grade: Literal["A", "B", "C"] | None = None
+
+
+class RevisionPlanIn(BaseModel):
+    target_grade: Literal["A", "B", "C"] | None = None
+    available_minutes_by_date: dict[date, Annotated[int, Field(ge=0)]] | None = None
+    at: datetime | None = None
+
+
 _TRIGGERS = (LOCKED, EXPERT_SKIP, LAPSE, STUCK, SCAFFOLD, PRIMER, NONE, ON_REQUEST)
 
 
 def _now(at: datetime | None) -> datetime:
     at = at or datetime.now(UTC)
     return at if at.tzinfo else at.replace(tzinfo=UTC)
+
+
+@contextmanager
+def _kg():
+    """The knowledge graph on its own connection: KG reads tuple rows, the core loop's store reads dict rows."""
+    import psycopg
+    from psycopg.rows import tuple_row
+
+    from experiments.core_loop_final.planner.store import KG
+
+    from .store import database_url
+
+    with psycopg.connect(database_url(), row_factory=tuple_row) as kg_conn:
+        yield KG(kg_conn)
+
+
+def _local(at: datetime) -> datetime:
+    """A time in the academic calendar's timezone; a naive time is taken to be local already."""
+    from experiments.core_loop_final.planner.calendar_plan import TIMEZONE
+    return at.replace(tzinfo=TIMEZONE) if at.tzinfo is None else at.astimezone(TIMEZONE)
 
 
 @router.post("/items")
@@ -218,6 +258,48 @@ def weekly_answer(learner_id: str, body: WeeklyAnswerIn):
                                           preset_override=body.preset_override,
                                           planning_options=body.planning_options)
         except (KeyError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+
+@router.put("/{learner_id}/exams")
+def save_exams(learner_id: str, body: ExamTimetableIn):
+    """Replace the learner's exam timetable. Times without a zone are the academic calendar's local time (what a
+    student types). Courses must have topics in the KG."""
+    from .revision import Exam
+
+    try:
+        exams = [Exam(id=e.id, course_id=e.course_id, starts_at=_local(e.starts_at), ends_at=_local(e.ends_at))
+                 for e in body.exams]
+    except ValidationError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    with connect() as conn, _kg() as kg:
+        known = {c for c in {e.course_id for e in exams} if kg.course_skills(c)}
+        try:
+            out = _loop(conn).save_exam_timetable(learner_id, exams, body.target_grade, _now(None),
+                                                  known_courses=known)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        conn.commit()
+        return out
+
+
+@router.get("/{learner_id}/exams")
+def get_exams(learner_id: str):
+    with connect() as conn:
+        return _loop(conn).exam_timetable(learner_id)
+
+
+@router.post("/{learner_id}/revision-plan")
+def revision_plan(learner_id: str, body: RevisionPlanIn):
+    """Day-by-day revision plan for the learner's saved exams. Read-only."""
+    from .revision import course_topics
+
+    with connect() as conn, _kg() as kg:
+        try:
+            return _loop(conn).revision_plan_for(
+                learner_id, _local(_now(body.at)), lambda ids: course_topics(kg, ids), prereqs_fn=kg.prereqs,
+                availability=body.available_minutes_by_date, target_grade=body.target_grade)
+        except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
 

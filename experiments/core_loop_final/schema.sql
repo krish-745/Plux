@@ -205,3 +205,20 @@ CREATE TABLE IF NOT EXISTS cl_resource_event (
   at          TIMESTAMPTZ NOT NULL
 );
 CREATE INDEX IF NOT EXISTS cl_resource_event_learner ON cl_resource_event (learner_id, skill_id, at);
+
+-- Exam timetable per learner (replaced as a whole on each save) and the revision target grade.
+CREATE TABLE IF NOT EXISTS cl_exam (
+  learner_id text NOT NULL,
+  exam_id    text NOT NULL,
+  course_id  text NOT NULL,
+  starts_at  timestamptz NOT NULL,
+  ends_at    timestamptz NOT NULL,
+  updated_at timestamptz NOT NULL,
+  PRIMARY KEY (learner_id, exam_id),
+  CHECK (ends_at > starts_at)
+);
+CREATE TABLE IF NOT EXISTS cl_revision_target (
+  learner_id   text PRIMARY KEY,
+  target_grade text NOT NULL CHECK (target_grade IN ('A','B','C')),
+  updated_at   timestamptz NOT NULL
+);

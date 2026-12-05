@@ -59,6 +59,8 @@ class MemoryStore:
         self.availability_events: dict[tuple[str, str], dict] = {}
         self.week_sessions: dict[tuple[str, str], dict] = {}
         self._resource_events: dict[str, ResourceEvent] = {}  # by event_id
+        self.exams: dict[str, dict[str, dict]] = {}  # learner_id -> exam_id -> row
+        self.revision_targets: dict[str, dict] = {}  # learner_id -> {"target_grade", "updated_at"}
 
     def migrate(self):
         pass
@@ -283,6 +285,26 @@ class MemoryStore:
 
 
 # ================================================================================================ postgres
+
+    def save_exams(self, learner_id: str, exams: list[dict], updated_at: datetime) -> list[dict]:
+        self.exams[learner_id] = {e["id"]: {"learner_id": learner_id, "exam_id": e["id"], "course_id": e["course_id"],
+                                            "starts_at": e["starts_at"], "ends_at": e["ends_at"],
+                                            "updated_at": updated_at} for e in exams}
+        return self.load_exams(learner_id)
+
+    def load_exams(self, learner_id: str) -> list[dict]:
+        rows = [{"id": r["exam_id"], "course_id": r["course_id"], "starts_at": r["starts_at"], "ends_at": r["ends_at"]}
+                for r in self.exams.get(learner_id, {}).values()]
+        return sorted(rows, key=lambda r: (r["starts_at"], r["id"]))
+
+    def save_revision_target(self, learner_id: str, target_grade: str, updated_at: datetime) -> None:
+        self.revision_targets[learner_id] = {"target_grade": target_grade, "updated_at": updated_at}
+
+    def load_revision_target(self, learner_id: str) -> str | None:
+        row = self.revision_targets.get(learner_id)
+        return row["target_grade"] if row else None
+
+
 def database_url() -> str:
     url = os.environ.get("DATABASE_URL", "")
     if not url.startswith(("postgresql://", "postgres://")):
@@ -631,3 +653,24 @@ class PgStore:
     def unlock(self, name: str) -> None:
         with self.conn.transaction():
             self.conn.execute("SELECT pg_advisory_unlock(hashtext(%s))", (name,))
+
+    def save_exams(self, learner_id: str, exams: list[dict], updated_at: datetime) -> list[dict]:
+        self.conn.execute("DELETE FROM cl_exam WHERE learner_id=%s", (learner_id,))
+        for e in exams:
+            self.conn.execute("INSERT INTO cl_exam (learner_id,exam_id,course_id,starts_at,ends_at,updated_at)"
+                              " VALUES (%s,%s,%s,%s,%s,%s)",
+                              (learner_id, e["id"], e["course_id"], e["starts_at"], e["ends_at"], updated_at))
+        return self.load_exams(learner_id)
+
+    def load_exams(self, learner_id: str) -> list[dict]:
+        return self._q("SELECT exam_id AS id,course_id,starts_at,ends_at FROM cl_exam WHERE learner_id=%s"
+                       " ORDER BY starts_at, exam_id COLLATE \"C\"", (learner_id,))
+
+    def save_revision_target(self, learner_id: str, target_grade: str, updated_at: datetime) -> None:
+        self.conn.execute("INSERT INTO cl_revision_target (learner_id,target_grade,updated_at) VALUES (%s,%s,%s)"
+                          " ON CONFLICT (learner_id) DO UPDATE SET target_grade=EXCLUDED.target_grade,"
+                          " updated_at=EXCLUDED.updated_at", (learner_id, target_grade, updated_at))
+
+    def load_revision_target(self, learner_id: str) -> str | None:
+        r = self._one("SELECT target_grade FROM cl_revision_target WHERE learner_id=%s", (learner_id,))
+        return r["target_grade"] if r else None

@@ -8,9 +8,11 @@ target grade. For each exam every topic falls in one group:
   revise  proven, but FSRS says recall at the exam's start will be below the target
   safe    proven and predicted to stay above the target
 
-Days are shared out between exams by need: each exam's remaining minutes over the days left before it, and the
-day before an exam goes to that exam first. After that, every planned topic is checked with FSRS: the planned
-sessions are replayed as reviews and recall is predicted at the exam's start. A topic still below the target gets
+Revision is placed first, backwards from each exam (the latest free slot before it), so faded topics the learner
+already proved are never crowded out by new learning. Learning then shares out the days by need: each exam's
+remaining minutes over the days left before it, and the day before an exam goes to that exam first.
+After that, every planned topic is checked with FSRS: the planned sessions are replayed as reviews and recall is
+predicted at the exam's start. A topic still below the target gets
 a follow-up on the latest free day before the exam (latest keeps it freshest), up to MAX_FOLLOW_UPS.
 
 The target grade sets the recall aimed for (GRADE_TARGETS). It is a planning setting, not a grade prediction:
@@ -56,7 +58,7 @@ class Exam(BaseModel):
 
 
 def course_topics(kg, course_ids: Iterable[str]) -> dict[str, tuple[str, ...]]:
-    """Each course's topics from the knowledge graph (prototype_2.store.KG.course_skills, read from Postgres)."""
+    """Each course's topics from the knowledge graph (planner.store.KG.course_skills, read from Postgres)."""
     return {c: kg.course_skills(c) for c in sorted(set(course_ids))}
 
 
@@ -78,7 +80,8 @@ def _with_sessions(history: Sequence, days: Iterable[date], tz) -> list:
 
 def plan(exams: Sequence[Exam], topics: Mapping[str, Sequence[str]], states: Mapping[str, SkillState],
          availability: Mapping[date, int], now: datetime, *, target_grade: str = "A",
-         weights: Sequence[float] = DEFAULT_WEIGHTS) -> dict:
+         weights: Sequence[float] = DEFAULT_WEIGHTS,
+         prerequisites: Mapping[str, Sequence[str]] | None = None) -> dict:
     if target_grade not in GRADE_TARGETS:
         raise ValueError(f"target grade must be one of {', '.join(GRADE_TARGETS)}, not {target_grade!r}")
     ids = [e.id for e in exams]
@@ -88,12 +91,18 @@ def plan(exams: Sequence[Exam], topics: Mapping[str, Sequence[str]], states: Map
     if missing:
         raise ValueError(f"no topics given for course(s): {', '.join(missing)}")
     target = GRADE_TARGETS[target_grade]
+    if now.tzinfo is None:
+        raise ValueError("now needs a timezone")
+    # Day maths happen in now's timezone (the learner's), so an exam's day and today's day agree.
+    exams = [e.model_copy(update={"starts_at": e.starts_at.astimezone(now.tzinfo),
+                                  "ends_at": e.ends_at.astimezone(now.tzinfo)}) for e in exams]
     past = sorted(e.id for e in exams if e.starts_at <= now)
     upcoming = sorted((e for e in exams if e.starts_at > now), key=lambda e: (e.starts_at, e.id))
 
     # 1. Sort each exam's topics into learn / revise / safe.
     groups: dict[str, dict[str, list[str]]] = {}
     queues: dict[str, list[dict]] = {}
+    revisions: dict[str, list[dict]] = {}
     for e in upcoming:
         learn, revise, safe = [], [], []
         for sk in sorted(set(topics[e.course_id])):
@@ -105,9 +114,13 @@ def plan(exams: Sequence[Exam], topics: Mapping[str, Sequence[str]], states: Map
             (revise if r is None or r < target else safe).append((r or 0.0, sk))
         groups[e.id] = {"learn": sorted(sk for _, sk in learn), "revise": sorted(sk for _, sk in revise),
                         "safe": sorted(sk for _, sk in safe)}
-        # Weakest first; learning before revision so revision lands nearer the exam.
-        queues[e.id] = ([{"skill_id": sk, "kind": "learn", "minutes": LEARN_MINUTES} for _, sk in sorted(learn)]
-                        + [{"skill_id": sk, "kind": "revise", "minutes": REVISE_MINUTES} for _, sk in sorted(revise)])
+        # Learning: weakest first, but never before its prerequisites. A stuck topic is flagged so the session
+        # opens with a worked example or a prerequisite. Revision (faded proven topics, weakest recall first) is
+        # placed separately, backwards from the exam, so it is never crowded out by learning.
+        ordered = _prerequisites_first([sk for _, sk in sorted(learn)], prerequisites or {})
+        queues[e.id] = [{"skill_id": sk, "kind": "learn", "minutes": LEARN_MINUTES,
+                         **({"stuck": True} if getattr(states.get(sk), "stuck", False) else {})} for sk in ordered]
+        revisions[e.id] = [{"skill_id": sk, "kind": "revise", "minutes": REVISE_MINUTES} for _, sk in sorted(revise)]
 
     # 2. Each day's free minutes, less the time spent sitting exams that day.
     last_day = max((e.starts_at.date() for e in upcoming), default=now.date())
@@ -123,7 +136,17 @@ def plan(exams: Sequence[Exam], topics: Mapping[str, Sequence[str]], states: Map
         planned[d].append({"exam_id": e.id, "course_id": e.course_id, **task})
         free[d] -= task["minutes"]
 
-    # 3. Share each day out by need; the eve of an exam belongs to that exam first.
+    # 3. Revision first: a faded topic the learner already proved is the cheapest marks to save. Each exam, in date
+    # order, takes the latest free slot before it (late keeps recall high on the day); none left -> unplaced.
+    for e in upcoming:
+        for task in revisions[e.id]:
+            slot = next((d for d in reversed(days) if d < e.starts_at.date() and free[d] >= task["minutes"]), None)
+            if slot is None:
+                queues[e.id].append(task)
+            else:
+                place(slot, e, task)
+
+    # 4. Learning: share each day out by need; the eve of an exam belongs to that exam first.
     for d in days:
         given = {e.id: 0 for e in upcoming}
         while True:
@@ -137,7 +160,7 @@ def plan(exams: Sequence[Exam], topics: Mapping[str, Sequence[str]], states: Map
             place(d, e, task)
             given[e.id] += task["minutes"]
 
-    # 4. Check each planned topic with FSRS at the exam's start; add follow-ups where it falls short.
+    # 5. Check each planned topic with FSRS at the exam's start; add follow-ups where it falls short.
     def session_days(sk: str, before: date) -> list[date]:
         return [d for d in days if d < before and any(s["skill_id"] == sk for s in planned[d])]
 
@@ -172,11 +195,36 @@ def plan(exams: Sequence[Exam], topics: Mapping[str, Sequence[str]], states: Map
 
     return {
         "target_grade": target_grade, "target_recall": target, "assumptions": list(ASSUMPTIONS),
-        "past_exams": past, "exams": exams_out,
+        "past_exams": past, "exams": exams_out, "today": planned.get(now.date(), []),
         "days": [{"date": d.isoformat(), "available_minutes": int(availability.get(d, 0)),
                   "exam_minutes": exam_minutes[d], "planned_minutes": sum(s["minutes"] for s in planned[d]),
                   "sessions": planned[d]} for d in days],
     }
+
+
+def _prerequisites_first(order: list[str], prerequisites: Mapping[str, Sequence[str]]) -> list[str]:
+    """Keep `order`, except a topic waits until its prerequisites in the same list are placed. A cycle is broken
+    by taking the earliest waiting topic."""
+    todo, done, out = list(order), set(), []
+    inside = set(order)
+    while todo:
+        ready = next((sk for sk in todo if all(p in done or p not in inside for p in prerequisites.get(sk, ()))),
+                     todo[0])
+        todo.remove(ready)
+        done.add(ready)
+        out.append(ready)
+    return out
+
+
+def availability_from(row: Mapping | None, start: date, end: date) -> dict[date, int]:
+    """Free minutes per day from the weekly-plan availability row (cl_week_availability): an even share of
+    weekly_minutes, replaced by any day_overrides entry (ISO date -> minutes)."""
+    if row is None:
+        return {}
+    daily = int(row["weekly_minutes"]) // 7
+    overrides = {date.fromisoformat(str(k)[:10]): int(v) for k, v in (row.get("day_overrides") or {}).items()}
+    return {start + timedelta(days=i): overrides.get(start + timedelta(days=i), daily)
+            for i in range((end - start).days + 1)}
 
 
 def _need(e: Exam, d: date, days, free, queues, given) -> tuple:

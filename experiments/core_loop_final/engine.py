@@ -477,6 +477,69 @@ class CoreLoop:
         return plan(exams, topics, states, availability, now, target_grade=target_grade,
                     weights=self.v.fsrs_weights)
 
+    def save_exam_timetable(self, learner_id: str, exams, target_grade: str | None, now: datetime,
+                            known_courses: set[str] | None = None) -> dict:
+        """Replace the learner's exam timetable (and target grade, when given). known_courses: courses the
+        knowledge graph has topics for; an exam on any other course is refused."""
+        from .revision import GRADE_TARGETS
+        ids = [e.id for e in exams]
+        if not exams:
+            raise ValueError("the timetable needs at least one exam")
+        if len(ids) != len(set(ids)):
+            raise ValueError("exam ids must be unique")
+        if target_grade is not None and target_grade not in GRADE_TARGETS:
+            raise ValueError(f"target grade must be one of {', '.join(GRADE_TARGETS)}, not {target_grade!r}")
+        if known_courses is not None:
+            unknown = sorted({e.course_id for e in exams} - set(known_courses))
+            if unknown:
+                raise ValueError(f"no topics in the knowledge graph for course(s): {', '.join(unknown)}")
+        with self.store.transaction():
+            self.store.save_exams(learner_id, [{"id": e.id, "course_id": e.course_id, "starts_at": e.starts_at,
+                                                "ends_at": e.ends_at} for e in exams], now)
+            if target_grade is not None:
+                self.store.save_revision_target(learner_id, target_grade, now)
+        return self.exam_timetable(learner_id)
+
+    def exam_timetable(self, learner_id: str) -> dict:
+        with self.store.transaction():
+            exams = self.store.load_exams(learner_id)
+            grade = self.store.load_revision_target(learner_id)
+        return {"exams": [{"id": e["id"], "course_id": e["course_id"], "starts_at": e["starts_at"].isoformat(),
+                           "ends_at": e["ends_at"].isoformat()} for e in exams], "target_grade": grade}
+
+    def revision_plan_for(self, learner_id: str, now: datetime, topics_fn, *, availability=None,
+                          target_grade: str | None = None, prereqs_fn=None) -> dict:
+        """The revision plan from everything stored about the learner: the saved timetable and target grade, skill
+        states (mastery, FSRS card, stuck), the weekly-plan availability and the knowledge graph's prerequisites.
+        topics_fn(course_ids) -> {course: skills} (revision.course_topics over the KG). Arguments override the
+        stored target and availability. prereqs_fn(skill) -> prerequisite skills, default the loop's prereq_fn;
+        pass the KG's (planner.store.KG.prereqs) so ids match the course topics. Read-only."""
+        from .revision import Exam, availability_from, plan
+        with self.store.transaction():
+            rows = self.store.load_exams(learner_id)
+            stored_grade = self.store.load_revision_target(learner_id)
+            # Saved weekly hours come with the weekly-plan bridge; a store without them needs `availability`.
+            saved = getattr(self.store, "latest_availability", None)
+            saved_time = saved(learner_id, now) if saved else None
+            states = {st.skill_id: st for st in self.store.load_skills(learner_id)}
+        if not rows:
+            raise ValueError("no exam timetable saved for this learner")
+        exams = [Exam(**r) for r in rows]
+        topics = topics_fn(sorted({e.course_id for e in exams}))
+        if availability is None:
+            last = max(e.starts_at.date() for e in exams)
+            availability = availability_from(saved_time, now.date(), last) if last >= now.date() else {}
+            if saved_time is None:
+                raise ValueError("no study time known: send available_minutes_by_date or set weekly availability")
+        skills = sorted({sk for c in topics.values() for sk in c})
+        prereqs_fn = prereqs_fn or getattr(self, "prereq_fn", None)
+        prereqs = {sk: list(prereqs_fn(sk)) for sk in skills} if prereqs_fn else {}
+        grade = target_grade or stored_grade or "A"
+        out = plan(exams, topics, states, availability, now, target_grade=grade, weights=self.v.fsrs_weights,
+                   prerequisites=prereqs)
+        out["target_grade_source"] = "request" if target_grade else "saved" if stored_grade else "default"
+        return out
+
 
 def _stable(value):
     if hasattr(value, "model_dump"):
