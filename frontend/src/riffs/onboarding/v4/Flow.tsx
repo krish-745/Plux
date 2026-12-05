@@ -43,6 +43,8 @@ import {
    flashed brown. Pin the app's default before the first paint. */
 theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
+import { post } from '@/api/client'
+import { confirmRows, toEditRows, uploadFailed, uploadTranscript, type EditRow, type UploadOut } from './transcript'
 import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
 import type { CardFace } from '@/base/pass/badge'
@@ -65,10 +67,10 @@ type Logged = { v: unknown; said?: string }
 const typingFor = (s: string) => (reduced() ? 80 : Math.min(1100, Math.max(420, s.length * 16)))
 
 /** Sample transcript rows for the upload path: the riff reads no file (T205 reads it server-side, once wired). */
-const SAMPLE_ROWS = [
-  { term: 1, course: 'Calculus', grade: 'A' },
-  { term: 1, course: 'Programming and Data Structures', grade: 'A-' },
-  { term: 2, course: 'Discrete Mathematics', grade: 'B' }
+const SAMPLE_ROWS: EditRow[] = [
+  { id: 0, term: 1, code: 'Calculus', name: '', credits: null, grade: 'AB', raw: '', noGrade: false, low: false, notes: [] },
+  { id: 1, term: 1, code: 'Programming and Data Structures', name: '', credits: null, grade: 'BB', raw: '', noGrade: false, low: false, notes: [] },
+  { id: 2, term: 2, code: 'Discrete Mathematics', name: '', credits: null, grade: 'BC', raw: '', noGrade: false, low: false, notes: [] }
 ]
 const RAPID_SECS = 60
 const LESSON_MINS = 3
@@ -105,6 +107,8 @@ export default function Flow() {
   const [loadSteps, setLoadSteps] = useState<string[] | null>(null)
   const p = useRef<Profile>({ ...EMPTY })
   const draftId = useRef<string | null>(null)
+  /** the transcript the student picked; read after finish, when the student id exists */
+  const keptFile = useRef<File | null>(null)
   /* The live onboarding options (goal ids, programmes), loaded once; null when the backend is down. */
   const optsP = useRef<Promise<Options | null> | null>(null)
   const getOpts = () => (optsP.current ??= within(loadOptions()))
@@ -340,6 +344,35 @@ export default function Flow() {
 
   /* ── the script ───────────────────────────────────────────────────────── */
 
+  /** After finish: send the kept file (the student agreed, Grades card), show the rows to check, save the confirmed ones.
+   *  A failed read, an empty one or the "type" route offers the CGPA instead; nothing is saved before Confirm. */
+  async function readTranscript(studentId: string, file: File) {
+    let out: UploadOut | null = null
+    let why = ''
+    try { out = await uploadTranscript(studentId, file, p.current.semester ?? undefined) } catch (e) { why = uploadFailed(e); console.warn('[funda] onboarding transcript read', e) }
+    const rows = out && out.route !== 'type' ? toEditRows(out.rows) : []
+    if (!rows.length) {
+      await say(why ? t('readFailed', { why }) : t('readEmpty'))
+      const typeIt = await ask<boolean>((done) => <Offer go={t('gradesType')} later={t('gradesSkip')} onPick={(g) => done(g, g ? t('gradesType') : t('gradesSkip'))} />)
+      if (!typeIt) return
+      await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
+      const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
+      p.current.cgpa = cgpa
+      if (cgpa !== 'unknown') await post(`/api/students/${encodeURIComponent(studentId)}/profile`, { cgpa }).catch((e) => console.warn('[funda] onboarding cgpa save', e))
+      await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
+      return
+    }
+    await say(t('readSaid', { file_name: file.name, rows_n: rows.length }))
+    const checked = await ask<EditRow[]>((done) => <Review rows={rows} onDone={(r) => done(r, t('readGo'))} />)
+    try {
+      const saved = await confirmRows(studentId, checked)
+      await say(t('readKept', { rows_n: saved.saved.length }))
+    } catch (e) {
+      console.warn('[funda] onboarding transcript confirm', e)
+      await say(t('readSaveFailed'))
+    }
+  }
+
   async function conversation(run = runRef.current) {
     if (!draftId.current) {
       try { draftId.current = (await startDraft()).id } catch { /* sample flow remains usable while the API is down */ }
@@ -493,17 +526,22 @@ export default function Flow() {
 
     /* grades: optional, never on the pass */
     await say(t('gradesAsk'))
-    const [way, file] = await ask<['upload' | 'type' | 'skip', string | undefined]>((done) => (
-      <Grades onPick={(w, f) => done([w, f], w === 'upload' ? f : w === 'type' ? t('gradesType') : t('gradesSkip'))} />
+    const [way, file] = await ask<['upload' | 'type' | 'skip', File | undefined]>((done) => (
+      <Grades onPick={(w, f) => done([w, f], w === 'upload' ? f?.name ?? '' : w === 'type' ? t('gradesType') : t('gradesSkip'))} />
     ))
     if (way === 'type') {
       await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
       const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
       p.current.cgpa = cgpa
       await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
+    } else if (way === 'upload' && file && draftId.current) {
+      /* live: the file is read once the student exists (the route needs the id), see readTranscript below */
+      keptFile.current = file
+      await say(t('readLater', { file_name: file.name }))
     } else if (way === 'upload') {
-      await say(t('readSaid', { file_name: file ?? 'the file', rows_n: SAMPLE_ROWS.length }))
-      await ask<void>((done) => <Review rows={SAMPLE_ROWS} onDone={() => done(undefined, t('readGo'))} />)
+      /* backend down: sample rows only, labelled as such */
+      await say(t('readSaid', { file_name: file?.name ?? 'the file', rows_n: SAMPLE_ROWS.length }))
+      await ask<void>((done) => <Review sample rows={SAMPLE_ROWS} onDone={() => done(undefined, t('readGo'))} />)
       await say(t('readKept', { rows_n: SAMPLE_ROWS.length }))
     }
 
@@ -574,7 +612,10 @@ export default function Flow() {
     await ask<void>((done) => <One label={t('finishGo')} onClick={() => done(undefined, t('finishGo'))} />)
     if (draftId.current) {
       await saving.current
-      try { rememberStudent(await finishLive(draftId.current)) } catch (e) { console.warn('[funda] onboarding finish: sample reveal kept', e) }
+      let made: string | null = null
+      try { made = rememberStudent(await finishLive(draftId.current)) } catch (e) { console.warn('[funda] onboarding finish: sample reveal kept', e) }
+      if (made && keptFile.current) await readTranscript(made, keptFile.current)
+      keptFile.current = null
       alive(run)
     }
     const subject = gap ?? p.current.teach ?? (planGoalOf(p.current) ? goal(planGoalOf(p.current))?.name : null) ?? 'the basics'

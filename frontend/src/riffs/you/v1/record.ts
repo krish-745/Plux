@@ -12,6 +12,8 @@ import {
 } from './data'
 import { buyLive, loadRecord, loadRewards, more, patchGrade, toRewards } from './api-more'
 import { cleared, refused } from './errors'
+import { sid } from '@/api/client'
+import { confirmRows, fileTooBig, toEditRows, uploadFailed, uploadTranscript, type EditRow } from '@/riffs/onboarding/v4/transcript'
 
 export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'shop' | 'settings'
 
@@ -28,7 +30,16 @@ export interface BeliefState {
 }
 export type CheckStep = { id: string; i: number; picked: (number | null)[] } | null
 
-export interface ImportFlow { step: 'idle' | 'consent' | 'reading' | 'review' | 'done'; rows: typeof IMPORT_READ; fixed: Record<string, Grade>; saved: number }
+export interface ImportFlow {
+  step: 'idle' | 'consent' | 'reading' | 'review' | 'done'
+  rows: typeof IMPORT_READ
+  fixed: Record<string, Grade>
+  saved: number
+  /** live read: the rows the backend proposed, editable (onboarding/v4/transcript.ts); empty while the view is sample */
+  edit: EditRow[]
+  /** a failed read or save, said plainly; the student can pick another file or type the course */
+  error: string | null
+}
 
 function seedBeliefs(): Record<string, BeliefState> {
   const out: Record<string, BeliefState> = {}
@@ -62,7 +73,7 @@ const init = () => ({
   rows: ROWS.map((r) => ({ ...r, revs: [...r.revs] })) as Row[],
   term: 'Sem 4' as string,
   replan: null as { rowId: string; was: Grade | null; line: string } | null,
-  importFlow: { step: 'idle', rows: IMPORT_READ, fixed: {}, saved: 0 } as ImportFlow,
+  importFlow: { step: 'idle', rows: IMPORT_READ, fixed: {}, saved: 0, edit: [], error: null } as ImportFlow,
   cgpaKnown: true,
   cgpaTyped: null as number | null,
   /* rewards */
@@ -244,14 +255,57 @@ async function undoLive(r: Row, was: Grade | null) {
 }
 export function importStep(step: ImportFlow['step']) {
   record.importFlow.step = step
+  record.importFlow.error = null
+  if (step === 'idle') record.importFlow.edit = []
   if (step === 'reading') feel('looking')
-  if (step === 'reading') setTimeout(() => { if (record.importFlow.step === 'reading') record.importFlow.step = 'review' }, 1400)
+  // sample view only: a live view reads the student's own file (importPick) and never shows the sample rows
+  if (step === 'reading' && !more.record.live) setTimeout(() => { if (record.importFlow.step === 'reading') record.importFlow.step = 'review' }, 1400)
+}
+/** Live: send the picked PDF or photo (the student agreed on the consent step) and show the proposed rows. */
+export async function importPick(file: File) {
+  const f = record.importFlow
+  if (fileTooBig(file)) { f.error = uploadFailed({ status: 413 }); return }
+  f.error = null
+  f.step = 'reading'
+  feel('looking')
+  try {
+    const out = await uploadTranscript(sid(), file)
+    const rows = out.route === 'type' ? [] : toEditRows(out.rows)
+    if (!rows.length) { f.error = out.message || 'I found no course rows in that file. You can type a course instead.'; f.step = 'consent'; return }
+    f.edit = rows
+    f.step = 'review'
+  } catch (e) {
+    console.warn('[funda] you transcript read', e)
+    f.error = uploadFailed(e)
+    f.step = 'consent'
+  }
+}
+export function importEdit(id: number, patch: Partial<EditRow>) {
+  record.importFlow.edit = record.importFlow.edit.map((r) => (r.id === id ? { ...r, ...patch } : r))
+}
+export function importDrop(id: number) {
+  record.importFlow.edit = record.importFlow.edit.filter((r) => r.id !== id)
+}
+async function confirmLive() {
+  const f = record.importFlow
+  try {
+    const out = await confirmRows(sid(), f.edit)
+    f.saved = out.saved.length
+    f.edit = []
+    f.step = 'done'
+    await reloadRecord()
+    feel('proven')
+  } catch (e) {
+    console.warn('[funda] you transcript confirm', e)
+    f.error = 'I couldn’t save those rows. Nothing was changed; try again.'
+  }
 }
 export function importFix(code: string, g: Grade) {
   record.importFlow.fixed[code] = g
 }
 export function importConfirm() {
   const f = record.importFlow
+  if (more.record.live) { void confirmLive(); return }
   for (const x of f.rows) {
     const g = f.fixed[x.code] ?? x.grade
     const r = record.rows.find((y) => y.code === x.code)
