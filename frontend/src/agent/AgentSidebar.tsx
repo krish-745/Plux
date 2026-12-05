@@ -103,7 +103,7 @@ export default function AgentSidebar() {
       <OffRecord onBack={dropOffRecord} />
       <AssistantRuntimeProvider runtime={runtime}>
         <ThreadPrimitive.Root className="cht ag-cht">
-          <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
+          <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux" turnAnchor="top">
             <ThreadPrimitive.Empty>
               <p className="cht-empty">Ask about anything on the page. I’ll show you what I change.</p>
             </ThreadPrimitive.Empty>

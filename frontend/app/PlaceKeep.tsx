@@ -19,6 +19,8 @@ import { LOAD } from './kept.gen'
    to skip the hidden copies. */
 /* the shared bar: browser only, as the places are (theme.ts reads the document when it loads) */
 const TopBar = dynamic(() => import('@/base/TopBar'), { ssr: false })
+/* the one agent sidebar, loaded on its own so the places' list stays light to import */
+const SharedAgent = dynamic(() => import('./SharedAgent'), { ssr: false })
 const hold = () => <div style={{ position: 'fixed', inset: 0, background: '#121815' }} />
 /* Each place's latest riff (the nav's target, placeHref), generated from versions.ts by scripts/gen-kept.mjs before
    every dev start and build, so a new riff version is kept as soon as it's appended (placekeep.test.ts checks it). */
@@ -92,6 +94,13 @@ export default function PlaceKeep({ children }: { children: ReactNode }) {
           </Activity>
         ))}
       </KeptPlace>
+      {/* the agent sidebar, Plux's pointer and Talk: one for every place, so its conversation, its scroll and a half-typed
+          message stay where they are while the place changes */}
+      {live && (
+        <Mvp.Provider value>
+          <SharedAgent />
+        </Mvp.Provider>
+      )}
       {homed && createPortal(
           <Mvp.Provider value>
             <TopBar screen={screen.current} />
