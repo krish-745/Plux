@@ -12,6 +12,7 @@
  *
  * Everything here is pure or a small valtio store, and has tests (`dock.test.ts`).
  */
+import { captureExternal } from '@/riffs/notebook/v1/api'
 import { proxy } from 'valtio/vanilla'
 import { activeSkills, PERSONAS, type Proof, type Skill } from '@/base/journey'
 import { add } from './log'
@@ -232,6 +233,8 @@ export function turn(raw: string, subject: Subject | null = dock.subject): Turn 
   const note = captureText(raw)
   if (note) {
     const b = capture(note)
+    // the live notebook keeps it too (offline: only the local copy above)
+    void captureExternal(note, b.skill ?? null).catch(() => {})
     return { kind: 'captured', text: 'Filed.', block: b.id, where: b.skill ?? 'Loose notes' }
   }
   dock.asked += 1
