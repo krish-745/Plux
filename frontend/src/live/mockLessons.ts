@@ -6,6 +6,7 @@
  *
  * Lines use the backend's focus tags: `<f ref="example.node:8">left</f>`.
  */
+import { PATTERN_SCRIPTS } from './mockComposed'
 import type { BackendComponent } from './types'
 
 type Raw = Record<string, unknown> & { command: string }
@@ -238,7 +239,7 @@ export const MOCK_SCRIPTS: Script[] = [
 ]
 
 /** Lessons with no check: the mock plays them as explain lessons (src/live/mock.ts). */
-export const MOCK_EXPLAIN: Script[] = [DNS]
+export const MOCK_EXPLAIN: Script[] = [DNS, ...PATTERN_SCRIPTS]
 
 /** Words that pick a lesson from what the student typed, when the mock stands in for the agent. */
 export const MOCK_TOPICS: [RegExp, string][] = [
