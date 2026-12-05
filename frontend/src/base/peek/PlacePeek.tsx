@@ -76,11 +76,14 @@ function pageSlot() {
   const scroll = document.querySelector<HTMLElement>('.ag-scroll')
   if (!scroll) return null
   let holder = scroll
-  let first = holder.firstElementChild
+  /* the cards themselves are never the page: a place that swaps its page (Arena leaving a room) has React put the new
+     one after them, and taking the card for the page pushed the place off screen under it */
+  const lead = (h: Element) => [...h.children].find((c) => !c.classList.contains('pk-host')) ?? null
+  let first = lead(holder)
   /* the shell sometimes wraps the page in a display: contents element */
   while (first instanceof HTMLElement && first.style.display === 'contents' && first.firstElementChild) {
     holder = first
-    first = holder.firstElementChild
+    first = lead(holder)
   }
   return first instanceof HTMLElement ? { holder, page: first } : null
 }
