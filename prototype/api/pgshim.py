@@ -18,6 +18,7 @@ thread never holds a lock that a reset's DROP TABLE would wait on. Writes stay o
 
 from __future__ import annotations
 
+import time
 import re
 import threading
 from typing import Any, Iterable
@@ -128,7 +129,14 @@ class PgConn:
             c.execute(f"CREATE SCHEMA IF NOT EXISTS {schema}")
             if ddl:
                 c.execute(f"SET search_path TO {schema}")
-                c.execute(ddl)
+                for attempt in range(4):  # CREATE TABLE IF NOT EXISTS races when two connections start together
+                    try:
+                        c.execute(ddl)
+                        break
+                    except (psycopg.errors.UniqueViolation, psycopg.errors.DuplicateTable, psycopg.errors.DuplicateObject):
+                        if attempt == 3:
+                            raise
+                        time.sleep(0.2 * (attempt + 1))
 
     def _conn(self) -> psycopg.Connection:
         c = getattr(self._local, "c", None)

@@ -11,11 +11,16 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 
 - The brief and the rubric: `docs/PS.md`.
 - Reading list and patterns: `docs/reading/design.md`.
-- Inspiration and reference products: `references/inspiration.md`.
-- The product itself: whatever the team has agreed so far. There's no spec yet, so ask before assuming a screen or feature exists.
+- The product lead's taste rules: `references/taste.md`. Read it before building or restyling any screen.
+- The anti-slop floor: `../impeccable/reference/craft-floor.md`. Read it yourself, unprompted, before any UI edit; nobody needs to type `/impeccable`. Its Refuse list (no eyebrows, gradient text, glow or hard shadows, icon-heading-text card grids, hero-metric templates) applies on top of `references/taste.md`; our taste and the committed look win where they differ. Never run impeccable's `scripts/impeccable` launcher (it downloads a binary); `scripts/slop-hook.sh` runs its mechanical checks after every UI edit instead.
+- Direction before polish (brand, type, colour, three real options, and `pnpm shots:diff` to review the change): `references/direction.md`.
+- Inspiration and reference products: `references/inspiration.md` (the reference learning app's core tabs, AI video call and newer features first).
+- Copy: the `copy-voice` skill and `scripts/copy-lint.py`.
+- The product itself: whatever the team has agreed so far (`docs/product.md`; PRD v2 in `docs/prd_v2/` is a draft until the product lead agrees it, D008). Ask before assuming a screen or feature exists.
 
 ## Checklist for every screen
 
+- **Desktop only.** Funda is a desktop app: design for 1280–1920 px wide windows. No phone layouts, no mobile breakpoints, no touch-first variants, no phone shots in a walk.
 - **The student can act here,** not just read.
 - **Objects, not chat.** Plans, gaps, changes and beliefs are things on screen. Chat steers them; it never replaces them. Context comes from what's selected.
 - **Agent changes are visible and reversible:** a diff, a highlight, one-tap undo. Ask for confirmation only on high-stakes changes (goals, constraints, sharing).
@@ -27,6 +32,8 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 - **No guilt, no traps.** No streak nag, no "wait, don't go".
 - **Bundled, not fetched.** Fonts, icons and scripts ship with the app (PS section 5).
 - **Show it to a judge in 30 seconds,** or simplify.
+- **One framework across tabs.** Every core tab shares the header, type and spacing system before any tab gets its own polish.
+- **Sessions have a shape.** A voice check, mock or Just talk has an opener, free turns and a close that code triggers. Mistakes cost nothing mid-session; feedback comes after. Waits get a thinking pose, not a spinner.
 
 ## Craft rules
 

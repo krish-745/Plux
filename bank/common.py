@@ -15,8 +15,10 @@ REQUIRED = ("id", "family", "format", "question_text", "answer", "solution", "te
 # Each family's questions load into one graph (D016: founder and design stand alone; Quant lives in cs, on common).
 FAMILY_GRAPH = {"numbers_cases": "founder", "founder_mcq": "founder", "design_mcq": "design", "design_cases": "design",
                 "me_numeric": "me", "econ_numeric": "econ",
+                "core_mex14": "me", "core_mex18": "me", "core_mex20": "me", "core_mex24": "me", "core_mex33": "me",
                 "me_numeric2": "me", "econ_numeric2": "econ", "founder_numeric": "founder",
-                "founder_numeric2": "founder", "design_numeric": "design"}  # any other family is cs
+                "founder_numeric2": "founder", "design_numeric": "design", "csat_numeric": "upsc",
+                "upsc_gs_mcq": "upsc", "csat_verbal": "upsc"}  # any other family is cs
 
 
 def graph_of(family: str) -> str:
@@ -27,8 +29,9 @@ def graph_of(family: str) -> str:
 def leaf_skills(graph: str = "cs") -> frozenset:
     ids = set()
     for g in ((graph, "common") if graph in ("cs", "me", "econ") else (graph,)):  # these three sit on common
-        rows = json.loads((ROOT / "seed_data" / "kg" / g / "kg_skills.json").read_text(encoding="utf-8"))
-        ids |= {s["id"] for s in rows}
+        path = ROOT / "seed_data" / "kg" / g / "kg_skills.json"
+        if path.exists():  # a graph not seeded yet (upsc before its first export) has no leaves
+            ids |= {s["id"] for s in json.loads(path.read_text(encoding="utf-8"))}
     return frozenset(ids)
 
 
@@ -52,7 +55,7 @@ def item_graph(item: dict) -> str:
         return graph_of(family)
     if skills and skills <= leaf_skills("cs"):
         return "cs"
-    owners = [graph for graph in ("me", "econ", "founder", "design") if skills <= leaf_skills(graph)]
+    owners = [graph for graph in ("me", "econ", "founder", "design", "upsc") if skills <= leaf_skills(graph)]
     if skills and len(owners) == 1:
         return owners[0]
     raise ValueError("tests must target leaf skills in a single graph")

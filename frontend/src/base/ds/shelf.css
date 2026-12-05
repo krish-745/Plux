@@ -1,0 +1,379 @@
+/* The shelf (Shelf.tsx). Matte card stock, the system's rim and raised shadows; one accent (amber) for "coming back".
+ * Books stand a few degrees turned, so each shows its side board as well as its spine: they have volume. Turning out is
+ * the moment the student watches, so it takes 560 ms on --ease-settle; turning back is shorter (420 ms). Opening swings
+ * the cover past square so its inside and the first page, both written on, face you. Everything that moves is transform. */
+.ds-shelf {
+  /* The room kept at the end for a turning cover doesn't count toward the shelf's width in a layout: it hangs over. */
+  --reach: calc(var(--cover) - var(--spine));
+  --spine: 40px;
+  --cover: 158px;
+  --gap: 10px;
+  /* The resting turn: enough to show the side board, not so much that the titles stop reading. */
+  --lean: -13deg;
+  /* How far the open cover reaches left of its hinge; the open book steps right by this so it never covers its neighbour. */
+  --ajar: calc(var(--cover) * 0.66);
+  --turn-in: 560ms;
+  --turn-out: 420ms;
+  position: relative;
+  display: grid;
+  justify-items: start;
+  width: max-content;
+  margin-right: calc(-1 * var(--reach));
+  font-family: var(--ui);
+}
+.ds-shelf-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  /* Room at the end for a cover to turn out into, so the shelf never changes width while you browse. */
+  padding: 40px calc(var(--cover) - var(--spine)) 0 10px;
+  perspective: 1100px;
+  perspective-origin: 50% 30%;
+  transition: padding var(--turn-in) var(--ease-settle);
+}
+/* A book is open: one more cover's reach at the end, for the swung-open cover. */
+.ds-shelf:has(.ds-book[data-face]) .ds-shelf-board { width: calc(100% - 10px); transition-duration: calc(var(--turn-in) * 0.75); }
+.ds-shelf:has(.ds-book[data-open]) .ds-shelf-row { padding-right: calc(var(--cover) - var(--spine) + var(--ajar)); }
+.ds-shelf-board {
+  /* Ends just past the last book; the room kept for a turning cover isn't shelf. It slides out with the books. */
+  justify-self: start;
+  width: calc(100% - var(--cover) + var(--spine) + 18px);
+  transition: width calc(var(--turn-in) * 0.75) var(--ease-settle);
+  height: 12px;
+  margin-top: -1px;
+  border-radius: 4px;
+  background: var(--rim), var(--stock);
+  /* Where the books stand: a contact shadow along the top of the board. */
+  box-shadow: var(--raised), inset 0 3px 4px -1px rgb(0 0 0 / 0.45);
+}
+
+/* ---------- One book ---------- */
+.ds-book {
+  position: relative;
+  flex: none;
+  width: var(--spine);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform var(--turn-out) var(--ease-settle);
+}
+.ds-book:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 4px; border-radius: var(--r-xs); }
+/* The books after the turned one step aside by the cover's extra width.
+ * They move a beat quicker than the turn, so the swinging cover never rides over them. */
+.ds-book[data-face] ~ :is(.ds-book, .ds-shelf-add) { transform: translateX(calc(var(--cover) - var(--face-spine, var(--spine)) - var(--gap))); transition-duration: calc(var(--turn-in) * 0.75); }
+.ds-book[data-open][data-face] ~ :is(.ds-book, .ds-shelf-add) { transform: translateX(calc(var(--cover) - var(--face-spine, var(--spine)) - var(--gap) + var(--ajar))); }
+.ds-book[data-face] { z-index: 2; }
+/* The cover is wider than the spine: keep the pointer on this book while it's over the cover. */
+.ds-book[data-face]::after { content: ''; position: absolute; inset: 0 calc(var(--spine) - var(--cover)) 0 0; }
+
+.ds-book-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 100% 50%;
+  transform: rotateY(var(--lean));
+  transition: transform var(--turn-out) var(--ease-settle);
+}
+.ds-book[data-face] .ds-book-3d {
+  transform: translateX(calc(-1 * var(--spine))) translate3d(0, -6px, 36px) rotateY(-90deg);
+  transition-duration: var(--turn-in);
+}
+.ds-book[data-open][data-face] .ds-book-3d { transform: translateX(calc(var(--ajar) - var(--spine))) translate3d(0, -6px, 36px) rotateY(-90deg); }
+/* The open book, when another one is turned out: pulled up a little, like a book you've half taken. */
+.ds-book[data-open]:not([data-face]) .ds-book-3d { transform: translateY(-14px) rotateY(var(--lean)); }
+
+/* ---------- Spine (the front face) ---------- */
+.ds-book-spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0 20px;
+  border-radius: 6px 6px 3px 3px;
+  /* Laminated cloth over a rounded spine: dark at both edges, a crisp highlight where the curve catches the light, a
+   * softer bloom beside it, light falling from above. */
+  background:
+    linear-gradient(90deg, transparent 20%, rgb(255 255 255 / 0.2) 27%, rgb(255 255 255 / 0.05) 33%, transparent 44%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), transparent 28%, transparent 70%, rgb(0 0 0 / 0.16)),
+    linear-gradient(90deg, rgb(0 0 0 / 0.34), rgb(255 255 255 / 0.06) 28%, rgb(255 255 255 / 0.01) 62%, rgb(0 0 0 / 0.36)),
+    var(--cloth);
+  box-shadow: var(--raised), inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  backface-visibility: hidden;
+  transition: filter 150ms ease-out;
+}
+/* The cloth: the cards' own tints (Today's deck, Plan's cards), at card strength so a book reads as one of our objects,
+ * with the tint's ink for its title. A touch of the stock keeps it matte. */
+:is(.ds-book, .ds-book-card) { --tone: var(--stock-up); --tint: 30%; --book-ink: rgb(var(--paper-rgb) / 0.82); --cloth: color-mix(in oklab, var(--tone) var(--tint), var(--stock-up)); }
+:is(.ds-book, .ds-book-card)[data-tone='blue'] { --tone: var(--c-blue); --tint: 82%; --book-ink: var(--c-blue-ink); }
+:is(.ds-book, .ds-book-card)[data-tone='paper'] { --tone: var(--note); --tint: 82%; --book-ink: color-mix(in srgb, var(--c-mar) 58%, #000); }
+:is(.ds-book, .ds-book-card)[data-tone='pistachio'] { --tone: var(--c-pis); --tint: 82%; --book-ink: var(--c-pis-ink); }
+:is(.ds-book, .ds-book-card)[data-tone='lavender'] { --tone: var(--c-lav); --tint: 82%; --book-ink: var(--c-lav-ink); }
+:is(.ds-book, .ds-book-card)[data-tone='marigold'] { --tone: var(--c-mar); --tint: 82%; --book-ink: var(--c-mar-ink); }
+:is(.ds-book, .ds-book-card)[data-tone='sand'] { --tone: color-mix(in oklab, var(--c-mar) 30%, var(--paper)); --tint: 82%; --book-ink: color-mix(in srgb, var(--c-mar) 58%, #000); }
+:is(.ds-book, .ds-book-card)[data-tone='ink'] { --tone: var(--stock-sunk); --tint: 70%; }
+/* Head and tail bands, pressed into the cloth. */
+.ds-book-spine::before,
+.ds-book-spine::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 4px;
+  border-block: 1px solid rgb(0 0 0 / 0.3);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.07);
+}
+.ds-book-spine::before { top: 10px; }
+.ds-book-spine::after { bottom: 8px; }
+@media (hover: hover) {
+  .ds-book:not([data-face]):hover .ds-book-spine { filter: brightness(1.12); }
+}
+.ds-spine-title,
+.ds-spine-code {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-spine-title { max-height: calc(var(--h) - 94px); margin-top: auto; color: var(--book-ink); font: 700 var(--t-small) / 1 var(--ui); letter-spacing: -0.005em; }
+.ds-book[data-open] .ds-spine-title { color: var(--book-ink); }
+/* The code on a paper label, like a school notebook's. */
+.ds-spine-label {
+  display: flex;
+  justify-content: center;
+  width: calc(100% - 14px);
+  margin-top: 12px;
+  padding: 5px 0;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--paper) 80%, var(--tone));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 1px rgb(0 0 0 / 0.3);
+}
+.ds-spine-code { color: rgb(30 28 27 / 0.76); font: 700 var(--t-micro) / 1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+/* A saved mistake comes back in the deck soon: the system's "needs you" diamond. */
+.ds-spine-due {
+  position: absolute;
+  top: 19px;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border-radius: 1.5px;
+  background: var(--brand-amber);
+}
+.ds-book:has(.ds-spine-due) .ds-book-spine { padding-top: 36px; }
+.ds-book:has(.ds-spine-due) .ds-spine-title { max-height: calc(var(--h) - 106px); }
+.ds-book-new { position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 3; transition: opacity 150ms ease-out; }
+.ds-book[data-face] .ds-book-new { opacity: 0; }
+
+/* ---------- Cover (hinged on the spine's right edge, its side showing while the book stands) ---------- */
+.ds-book-cover,
+.ds-book-page {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+.ds-book-cover {
+  width: var(--cover);
+  transform-style: preserve-3d;
+  transition: transform var(--turn-out) var(--ease-settle);
+}
+.ds-book[data-face] .ds-book-cover { transition-duration: var(--turn-in); }
+/* Open: the cover swings past square, so its written inside faces you beside the first page. */
+.ds-book[data-open][data-face] .ds-book-cover { transform: rotateY(-18deg); transition-delay: calc(var(--turn-in) * 0.4); }
+
+.ds-cover-front,
+.ds-cover-inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  border-radius: 3px 10px 10px 3px;
+  /* A laminated board: a broad sheen lying across it, which sweeps over as the book turns to you. */
+  background:
+    linear-gradient(115deg, transparent 34%, rgb(255 255 255 / 0.13) 44%, rgb(255 255 255 / 0.03) 52%, transparent 62%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 35%, rgb(0 0 0 / 0.14)),
+    var(--cloth);
+  background-size: 300% 100%, auto, auto;
+  background-position: 100% 0, 0 0, 0 0;
+  transition: background-position var(--turn-out) var(--ease-settle);
+}
+.ds-book[data-face] .ds-cover-front { background-position: 15% 0, 0 0, 0 0; transition-duration: calc(var(--turn-in) * 1.4); }
+.ds-cover-front {
+  gap: 6px;
+  padding: 14px 14px 14px 22px;
+  box-shadow: var(--raised-hi), inset 0 1px 0 rgb(255 255 255 / 0.16), inset -1px 0 0 rgb(255 255 255 / 0.06);
+  text-align: left;
+}
+/* The hinge groove, a finger's width in from the spine. */
+.ds-cover-front::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 9px;
+  width: 3px;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.06));
+}
+.ds-cover-label {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 2px;
+  padding: 9px 11px 10px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--paper) 84%, var(--tone));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.3);
+}
+.ds-cover-label .ds-cover-code { color: rgb(30 28 27 / 0.6); }
+.ds-cover-label .ds-cover-title { color: rgb(30 28 27 / 0.92); }
+/* Standing, the cover is the book's side board: shaded, its words not yet shown. */
+.ds-cover-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.5));
+  transition: opacity 200ms ease-out calc(var(--turn-out) * 0.3);
+  pointer-events: none;
+}
+.ds-cover-front > * { opacity: 0; transition: opacity 140ms ease-out; }
+.ds-book[data-face] .ds-cover-front::before { opacity: 0; transition-delay: 0ms; }
+.ds-book[data-face] .ds-cover-front > * { opacity: 1; transition: opacity 200ms ease-out calc(var(--turn-in) * 0.35); }
+
+/* The inside of the cover: the book's name and its skills, written in, like the front page of a school notebook. */
+.ds-cover-inside {
+  gap: 7px;
+  padding: 18px 16px;
+  text-align: left;
+  transform: rotateY(180deg);
+  border-radius: 10px 3px 3px 10px;
+  background: color-mix(in oklab, var(--tone) 6%, var(--stock-sunk));
+  box-shadow: var(--sunk);
+}
+.ds-inside-title { margin-bottom: 4px; color: var(--soft); font: 700 var(--t-small) / 1.2 var(--ui); }
+.ds-inside-skill { color: var(--faint); font: 550 var(--t-caption) / 1.3 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-cover-inside i { display: block; height: 2px; margin-top: 6px; border-radius: 1px; background: var(--line); }
+.ds-cover-inside i:nth-of-type(2n) { width: 64%; }
+
+/* The first page, behind the cover. Only drawn while the book is turned out; edge-on it would show as a sliver. */
+.ds-book-page {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: calc(var(--cover) - 6px);
+  overflow: hidden;
+  text-align: left;
+  padding: 20px 16px;
+  border-radius: 2px 8px 8px 2px;
+  background: color-mix(in oklab, var(--tone) 5%, var(--stock-sunk));
+  box-shadow: var(--sunk);
+  backface-visibility: hidden;
+  opacity: 0;
+  transition: opacity 160ms ease-out calc(var(--turn-out) * 0.55), transform var(--turn-out) var(--ease-settle);
+}
+.ds-book[data-face] .ds-book-page { opacity: 1; transform: rotateY(90deg) translateZ(-1px); transition: opacity 120ms ease-out, transform var(--turn-in) var(--ease-settle); }
+.ds-book[data-open][data-face] .ds-book-page { transform: rotateY(90deg) translateZ(-2px); }
+.ds-book-page > i { display: block; height: 2px; border-radius: 1px; background: var(--line); }
+.ds-book-page > i:nth-child(2n) { width: 72%; }
+/* Writing on the page: a skill in a heavier hand, its line under it, the odd rule between. */
+.ds-page-line { display: grid; gap: 3px; }
+.ds-page-line b { color: var(--soft); font: 650 var(--t-micro) / 1.25 var(--ui); }
+.ds-page-line span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--faint);
+  font: 500 var(--t-micro) / 1.4 var(--ui);
+}
+.ds-page-line i { display: block; width: 58%; height: 2px; margin-top: 8px; border-radius: 1px; background: color-mix(in oklab, var(--brand-amber) 40%, var(--line)); }
+
+.ds-cover-code { color: var(--faint); font: 600 var(--t-caption) / 1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.ds-cover-title { color: var(--text); font: 750 var(--t-body) / 1.2 var(--ui); letter-spacing: -0.015em; text-wrap: balance; }
+.ds-cover-peek { display: grid; align-content: start; gap: 8px; margin-top: 8px; min-height: 0; overflow: hidden; }
+.ds-cover-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--faint);
+  font: 500 var(--t-caption) / 1.35 var(--ui);
+  text-wrap: pretty;
+}
+.ds-cover-line { color: var(--faint); }
+.ds-cover-line b { color: rgb(var(--paper-rgb) / 0.84); font-weight: 650; }
+/* On a tinted cover the writing takes the tint's ink, like a card's. */
+.ds-cover-front .ds-cover-line { color: color-mix(in oklab, var(--book-ink) 72%, transparent); }
+.ds-cover-front .ds-cover-line b { color: var(--book-ink); }
+.ds-cover-front .ds-cover-count { color: color-mix(in oklab, var(--book-ink) 80%, transparent); }
+.ds-cover-foot { display: grid; gap: 8px; margin-top: auto; }
+.ds-cover-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ds-cover-dots { display: flex; gap: 5px; }
+.ds-cover-dots .an-mastery i { width: 9px; height: 9px; }
+.ds-cover-count { color: var(--soft); font: 600 var(--t-caption) / 1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.ds-cover-due { font-size: var(--t-caption); }
+
+/* ---------- One book standing alone, cover out (ShelfBookStand) ---------- */
+.ds-shelf-one { margin-right: 0; }
+/* Off the shelf: no board, and the cover's left edge sits on the part's left edge. */
+.ds-shelf-one .ds-shelf-row { padding: 0 var(--reach) 0 0; }
+.ds-shelf-one .ds-book { cursor: default; pointer-events: none; }
+.ds-shelf-one .ds-book[data-face] .ds-book-3d { transform: translateX(calc(-1 * var(--spine))) rotateY(-90deg); }
+.ds-shelf-one .ds-book-new { display: none; }
+
+/* ---------- A blank notebook lying flat at the end: pick it up to start a new mix ---------- */
+.ds-shelf-add {
+  display: flex;
+  flex: none;
+  align-self: flex-end;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform var(--turn-out) var(--ease-settle);
+}
+.ds-add-book {
+  --tone: var(--c-lav);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 16px 0 14px;
+  border-radius: 3px 3px 6px 6px;
+  /* The spine of a lying book: rounded top to bottom, banded at both ends, a stack of pages showing at the right. */
+  background:
+    linear-gradient(180deg, transparent 18%, rgb(255 255 255 / 0.18) 28%, rgb(255 255 255 / 0.04) 38%, transparent 50%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.01) 45%, rgb(0 0 0 / 0.32)),
+    color-mix(in oklab, var(--tone) 24%, var(--stock-up));
+  box-shadow: var(--raised), inset 0 1px 0 rgb(255 255 255 / 0.1), inset 6px 0 0 -2px rgb(0 0 0 / 0.22), inset -6px 0 0 -2px rgb(0 0 0 / 0.22);
+  color: var(--soft);
+  font: 650 var(--t-caption) / 1 var(--ui);
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  transition: transform 260ms var(--ease-settle), color 150ms ease-out, box-shadow 260ms var(--ease-settle);
+}
+.ds-add-book svg { color: var(--brand-amber); }
+@media (hover: hover) {
+  .ds-shelf-add:hover .ds-add-book { transform: translateY(-5px) rotate(-4deg); color: var(--text); box-shadow: var(--raised-hi), inset 0 1px 0 rgb(255 255 255 / 0.12), inset 6px 0 0 -2px rgb(0 0 0 / 0.22), inset -6px 0 0 -2px rgb(0 0 0 / 0.22); }
+}
+.ds-shelf-add:active .ds-add-book { transform: translateY(-2px) rotate(-2deg); transition-duration: 120ms; }
+.ds-shelf-add:focus-visible { outline: none; }
+.ds-shelf-add:focus-visible .ds-add-book { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-book,
+  .ds-book-3d,
+  .ds-book-cover,
+  .ds-add-book,
+  .ds-shelf-add,
+  .ds-shelf-row { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}

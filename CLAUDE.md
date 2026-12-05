@@ -2,6 +2,15 @@
 
 Our Inter IIT Tech Meet 15.0 entry for Adobe's "Personalised Learning Buddy for Students" (`docs/PS.md`). What we build is defined in `docs/product.md` (v0.2, open to proposals through D008); the team keeps shaping it with students.
 
+## The final branch: `v2-final`
+
+**From 5 Dec (tech lead): `v2-final` is the one branch that holds the final product (backend, new frontend, wiring, data, submission files).** Every agent and every person works toward it:
+
+- Start new work from `origin/v2-final`, not `wbs/6.4-unified-backend` or `main`. `wbs/6.4-unified-backend` is already fully inside `v2-final` and is no longer a landing target.
+- Finished work merges into `v2-final`. Fetch first, merge on top of the newest `v2-final`, never force-push, and never undo someone else's merge there.
+- If your branch was cut from 6.4 or main, merge `origin/v2-final` into it before asking for the merge.
+- Where an older line below or in `ops/` says "base" or names 6.4 as the base, read it as `v2-final`.
+
 ## Where truth lives
 
 | Where | What | Who changes it |

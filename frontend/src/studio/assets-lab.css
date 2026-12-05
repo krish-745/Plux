@@ -1,0 +1,21 @@
+/* #studio/assets (AssetsLab.tsx). Tiles are the raised material; the art sits in a sunk well, the way it sits on the page. */
+.al > .st-note:first-child { margin-top: 16px; }
+.al-h { display: flex; align-items: baseline; gap: 10px; margin: 32px 0 12px; font-size: 15px; font-weight: 700; }
+.al-h small { color: var(--faint); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.al code { font: 600 13px/1 ui-monospace, monospace; padding: 2px 6px; border-radius: 6px; background: var(--stock-sunk, rgb(0 0 0 / 0.3)); }
+
+.al-mark { display: flex; align-items: center; gap: 40px; padding: 22px 24px; border-radius: var(--r-card); background: var(--stock-sunk, var(--row)); box-shadow: var(--sunk, none); width: fit-content; }
+
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.al-tile { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid transparent; background: linear-gradient(var(--stock, var(--row)), var(--stock, var(--row))) padding-box, var(--rim, transparent) border-box; box-shadow: var(--raised, none); outline: none; }
+.al-tile.back:focus-visible { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper), var(--raised-hi, none); }
+.al-well { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--stock-sunk, rgb(0 0 0 / 0.25)); box-shadow: var(--sunk, none); overflow: hidden; }
+.al-art { width: 82%; height: 82%; object-fit: contain; }
+/* The studio shows every asset in every look, so it overrides the ASCII-only display rules in assets.css. */
+.al .back-drift { display: block; position: absolute; pointer-events: none; aspect-ratio: 420 / 180; }
+.al-back { left: 5%; width: 90%; top: 50%; translate: 0 -50%; }
+.al-badge { position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 80px; font-size: 11.5px; font-weight: 700; color: var(--ink-on-paper, #1a1612); background: var(--paper); }
+.al-tile figcaption { display: grid; gap: 3px; padding: 12px 14px 14px; }
+.al-tile figcaption b { font: 600 13px/1.3 ui-monospace, monospace; }
+.al-tile figcaption span { color: var(--soft); font-size: 13.5px; line-height: 1.35; text-wrap: pretty; }
+.al-tile figcaption small { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }

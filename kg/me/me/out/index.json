@@ -25809,6 +25809,9 @@
       "c_function_definition_call",
       "c_struct_basics"
     ],
+    "aero_drag_coefficient_frontal_area": [
+      "aero_drag_force"
+    ],
     "aero_drag_force": [
       "bernoulli_streamline_energy"
     ],
@@ -25821,9 +25824,6 @@
     "airy_stress_function": [
       "plane_stress_plane_strain",
       "stress_equilibrium_equations"
-    ],
-    "aliasing_anti_aliasing": [
-      "sampling_rate_nyquist"
     ],
     "aliasing_antialiasing": [
       "bresenham"
@@ -25858,6 +25858,9 @@
     "array_vs_linked_list": [
       "big_o",
       "singly_linked_list"
+    ],
+    "artificial_neuron_network": [
+      "supervised_learning_tasks"
     ],
     "assembly_line_balancing": [
       "time_study_standard_time"
@@ -25999,9 +26002,6 @@
     "blasius_flat_plate_solution": [
       "prandtl_boundary_layer_equations"
     ],
-    "bolted_joint_external_load": [
-      "normal_shear_stress"
-    ],
     "boundary_layer_separation": [
       "prandtl_boundary_layer_equations"
     ],
@@ -26116,7 +26116,6 @@
       "c_relational_logical_operators"
     ],
     "c_pass_by_reference": [
-      "c_pass_by_value",
       "c_pointer_basics"
     ],
     "c_pass_by_value": [
@@ -26138,9 +26137,6 @@
     "c_runtime_debugging": [
       "c_compile_errors"
     ],
-    "c_scope_lifetime": [
-      "c_function_definition_call"
-    ],
     "c_string_char_arrays": [
       "c_1d_arrays"
     ],
@@ -26153,8 +26149,7 @@
       "c_string_char_arrays"
     ],
     "c_struct_arrays_nesting": [
-      "c_1d_arrays",
-      "c_struct_basics"
+      "c_1d_arrays"
     ],
     "c_struct_basics": [
       "c_data_types"
@@ -26256,11 +26251,11 @@
     "ceramic_bonding_brittleness": [
       "bond_types_metallic_bonding"
     ],
+    "cfd_boundary_conditions_flow": [
+      "navier_stokes_newtonian_flow"
+    ],
     "cfd_discretisation_methods": [
       "partial_derivatives"
-    ],
-    "cfd_governing_equations_boundary_conditions": [
-      "differential_mass_momentum"
     ],
     "cfd_grid_generation": [
       "fem_mesh_quality"
@@ -26297,14 +26292,13 @@
     "chirality_in_biology": [
       "stereo_regio_chemistry"
     ],
+    "ci_combustion_stages": [
+      "ic_engine_classification"
+    ],
     "circuit_diagram_reading": [
       "graphic_symbols_actuators_valves"
     ],
-    "circular_linked_list": [
-      "singly_linked_list"
-    ],
     "circular_queue": [
-      "c_1d_arrays",
       "queue_operations"
     ],
     "clamping_principles": [
@@ -26445,6 +26439,9 @@
     ],
     "crystal_field_theory": [
       "coordination_compounds"
+    ],
+    "csg_boolean_operations": [
+      "geometric_model_types"
     ],
     "csg_solids": [
       "tree_terminology"
@@ -26694,6 +26691,9 @@
     "energy_conversion_chain_limits": [
       "carnot_cycle_efficiency"
     ],
+    "engine_combustion_injection": [
+      "ic_engine_classification"
+    ],
     "engine_efficiencies_sfc": [
       "mep_torque_power"
     ],
@@ -26714,6 +26714,9 @@
     ],
     "epicyclic_torque_train_value": [
       "epicyclic_gear_train_tabular"
+    ],
+    "epitaxial_growth_thin_layers": [
+      "micro_manufacturing_definition_need"
     ],
     "equilibrium_equations": [
       "free_body_diagrams",
@@ -26759,8 +26762,7 @@
       "eulerian_angles_definition"
     ],
     "exact_equations_integrating_factor": [
-      "partial_derivatives",
-      "separable_linear_first_order"
+      "partial_derivatives"
     ],
     "exergy_destruction": [
       "availability_reversible_work"
@@ -26771,6 +26773,9 @@
     "factor_of_safety_design": [
       "tresca_max_shear_theory",
       "von_mises_distortion_energy"
+    ],
+    "failure_report_standards": [
+      "failure_analysis_objectives_background"
     ],
     "failure_theory_comparison_survivability": [
       "max_stress_criterion_lamina",
@@ -26848,7 +26853,6 @@
       "fem_second_order_1d_bvp"
     ],
     "fem_lmm_pm_incompressibility": [
-      "fem_velocity_pressure_formulation",
       "lagrange_multipliers"
     ],
     "fem_mesh_quality": [
@@ -26871,6 +26875,9 @@
     ],
     "fem_single_variable_2d": [
       "gradient_divergence_curl"
+    ],
+    "fem_solid_model_creation": [
+      "cad_2d_3d_transformations"
     ],
     "fem_static_structural": [
       "fem_mesh_quality",
@@ -26902,6 +26909,9 @@
     ],
     "fem_velocity_pressure_formulation": [
       "cfd_governing_equations_boundary_conditions"
+    ],
+    "fem_weak_and_bilinear_forms": [
+      "fem_second_order_1d_bvp"
     ],
     "fem_weighted_residual_galerkin": [
       "fem_weak_and_bilinear_forms"
@@ -26939,6 +26949,9 @@
     "first_law_closed_applications": [
       "first_law_closed_energy_balance"
     ],
+    "first_law_closed_energy_balance": [
+      "heat_boundary_work"
+    ],
     "first_law_control_volume": [
       "first_law_closed_energy_balance"
     ],
@@ -26955,6 +26968,9 @@
     ],
     "flexure_composite_pure_bending": [
       "area_moment_of_inertia"
+    ],
+    "fluid_coupling_torque_converter": [
+      "hydraulic_machine_classification"
     ],
     "fluidity_risers_chills_chaplets": [
       "solidification_heat_transfer_phase_change"
@@ -27010,6 +27026,9 @@
     ],
     "fuel_air_flow_measurement": [
       "venturi_orifice_discharge"
+    ],
+    "function_generation_synthesis": [
+      "kinematic_pair_types"
     ],
     "functionals_extremum_principles": [
       "variational_operator_variation"
@@ -27254,8 +27273,7 @@
       "mach_number_regimes"
     ],
     "inertia_tensor_principal_axes": [
-      "angular_velocity_vector",
-      "eigenvalues_eigenvectors"
+      "angular_velocity_vector"
     ],
     "inorder_traversal": [
       "binary_tree_representation",
@@ -27463,6 +27481,9 @@
     "lu_decomposition_inversion": [
       "gauss_elimination_pivoting"
     ],
+    "lubricant_additives": [
+      "lubricant_types_properties"
+    ],
     "lumped_capacitance_biot": [
       "conduction_fourier_law_1d"
     ],
@@ -27506,12 +27527,18 @@
     "matrix_rank": [
       "elementary_row_operations"
     ],
+    "max_strain_criterion_lamina": [
+      "orthotropic_stress_strain_indicial"
+    ],
     "max_stress_criterion_lamina": [
       "rankine_max_normal_stress"
     ],
     "maximum_likelihood": [
       "critical_points_hessian_test",
       "point_estimation_unbiased"
+    ],
+    "measurement_standards_traceability": [
+      "static_accuracy_precision"
     ],
     "mechanism_buckling": [
       "linear_stability_equilibrium"
@@ -27577,6 +27604,9 @@
     "moist_air_enthalpy": [
       "humidity_ratio_relative"
     ],
+    "molecular_diffusion_mechanism": [
+      "binary_species_composition"
+    ],
     "mollier_diagram_reading": [
       "steam_tables_use"
     ],
@@ -27641,6 +27671,9 @@
     "normal_tangential_components": [
       "rectilinear_motion_kinematics"
     ],
+    "notch_bend_flexure_behaviour": [
+      "elastic_plastic_deformation"
+    ],
     "npsh_cavitation_pumps": [
       "centrifugal_pump_head_power"
     ],
@@ -27652,6 +27685,9 @@
     ],
     "nurbs_curves": [
       "cad_bspline_curves"
+    ],
+    "nyquist_stability_criterion": [
+      "block_diagram_signal_flow"
     ],
     "observability_test": [
       "matrix_rank",
@@ -27684,6 +27720,9 @@
     ],
     "organometallic_chemistry": [
       "coordination_compounds"
+    ],
+    "orthogonal_cutting_chip_formation": [
+      "cutting_tool_materials"
     ],
     "orthographic_to_isometric": [
       "isometric_scale_views"
@@ -27719,6 +27758,9 @@
     "particle_newton_second_law": [
       "free_body_diagrams"
     ],
+    "pascal_pressure_variation": [
+      "fluid_density_specific_weight"
+    ],
     "pde_physical_behaviour": [
       "pde_classification_elliptic_parabolic_hyperbolic"
     ],
@@ -27733,9 +27775,6 @@
     ],
     "pelton_wheel_work": [
       "integral_momentum_equation"
-    ],
-    "persuasion_negotiation": [
-      "advanced_vocabulary"
     ],
     "pert_cpm_critical_path": [
       "beta_gamma"
@@ -27772,9 +27811,15 @@
       "orthotropic_stress_strain_indicial",
       "plane_stress_plane_strain"
     ],
+    "plane_stress_plane_strain": [
+      "stress_tensor_cauchy"
+    ],
     "plane_surface_centre_of_pressure": [
       "area_moment_of_inertia",
       "centroids"
+    ],
+    "plant_cost_of_generation": [
+      "load_capacity_factors"
     ],
     "plastic_deformation_flow_stress": [
       "tensile_yield_uts_elongation"
@@ -27795,6 +27840,9 @@
     ],
     "pn_diode_zener": [
       "kirchhoff_laws"
+    ],
+    "point_defects_vacancies_interstitials": [
+      "bond_types_metallic_bonding"
     ],
     "point_estimation_unbiased": [
       "sampling_distributions"
@@ -27889,9 +27937,6 @@
     "projection_solids": [
       "projection_planes"
     ],
-    "projections_vanishing_points": [
-      "transforms_3d"
-    ],
     "psychrometric_chart_reading": [
       "humidity_ratio_relative"
     ],
@@ -27921,9 +27966,6 @@
     "quarter_car_suspension_model": [
       "free_vibration_damping",
       "sdof_equation_of_motion"
-    ],
-    "quasi_static_rollover_rigid": [
-      "equilibrium_equations"
     ],
     "quasi_static_rollover_suspended": [
       "quasi_static_rollover_rigid",
@@ -28003,8 +28045,7 @@
       "pn_diode_zener"
     ],
     "recursion_base_and_recursive_case": [
-      "c_function_definition_call",
-      "c_if_else"
+      "c_function_definition_call"
     ],
     "recursion_call_stack": [
       "recursion_base_and_recursive_case"
@@ -28177,6 +28218,9 @@
     "shaft_whirling_critical_speed": [
       "sdof_forced_transfer_function"
     ],
+    "sheet_bending_deep_drawing_spinning": [
+      "plastic_deformation_flow_stress"
+    ],
     "sheet_development_cutting": [
       "surface_development"
     ],
@@ -28205,8 +28249,7 @@
     ],
     "singly_linked_list": [
       "c_free_and_leaks",
-      "c_malloc_calloc",
-      "c_struct_pointers"
+      "c_malloc_calloc"
     ],
     "slip_systems_crss": [
       "dislocation_edge_screw_burgers",
@@ -28377,6 +28420,9 @@
     "stiffness_matrix_multi_dof": [
       "coordinate_coupling_two_dof"
     ],
+    "stirling_cryocooler": [
+      "cryocooler_classification_applications"
+    ],
     "strain_compatibility_relations": [
       "strain_tensor_components"
     ],
@@ -28442,6 +28488,12 @@
     "system_identification_from_data": [
       "sdof_forced_transfer_function"
     ],
+    "system_internal_external_forces": [
+      "particle_newton_second_law"
+    ],
+    "system_reliability_models": [
+      "reliability_availability_mtbf"
+    ],
     "tableau_basics": [
       "data_driven_decisions"
     ],
@@ -28456,6 +28508,9 @@
     ],
     "tds_property_relations": [
       "maxwell_relations"
+    ],
+    "technical_draft_revision": [
+      "technical_grammar_style_editing"
     ],
     "technical_grammar_style_editing": [
       "sentence_construction_agreement"
@@ -28503,9 +28558,6 @@
     "thread_cutting_mechanism": [
       "simple_compound_gear_train_ratio"
     ],
-    "three_phase_circuits": [
-      "ac_power"
-    ],
     "tidal_wave_energy": [
       "wave_equation"
     ],
@@ -28541,8 +28593,8 @@
       "eigenvalues_eigenvectors",
       "linear_regression_least_squares"
     ],
-    "traction_limited_acceleration": [
-      "dry_friction"
+    "transfer_lines_buffer_storage": [
+      "automation_strategies_integration"
     ],
     "transformers": [
       "magnetic_circuits",
@@ -28624,9 +28676,6 @@
     ],
     "usuf_energy_equation": [
       "first_law_control_volume"
-    ],
-    "vapour_compression_cop": [
-      "enthalpy_definition"
     ],
     "variation_of_parameters": [
       "determinants",

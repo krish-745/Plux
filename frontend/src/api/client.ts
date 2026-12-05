@@ -1,0 +1,117 @@
+/**
+ * Integration first draft (wbs/3.14-integration): one tiny client for every screen.
+ * Same origin: next.config.ts rewrites /api/* to the backend (FUNDA_API, default 127.0.0.1:8000). No outside calls.
+ */
+
+/** Seeded dev student (matches /api/admin/students default). 'demo' is not a student and 404s. */
+export const DEFAULT_SID = 'S028'
+
+/** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet. */
+export function sid(): string {
+  if (typeof window === 'undefined') return DEFAULT_SID
+  const fromUrl = new URLSearchParams(window.location.search).get('sid')
+  try {
+    if (fromUrl) localStorage.setItem('funda.sid', fromUrl)
+    return fromUrl ?? localStorage.getItem('funda.sid') ?? DEFAULT_SID
+  } catch {
+    return fromUrl ?? DEFAULT_SID
+  }
+}
+
+export class ApiError extends Error {
+  constructor(public status: number, public path: string, public body: string) {
+    super(`${status} ${path}`)
+  }
+}
+
+export async function api<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
+  const { json, ...rest } = init ?? {}
+  const res = await fetch(path, {
+    ...rest,
+    headers: { ...(json !== undefined ? { 'content-type': 'application/json' } : {}), ...(rest.headers ?? {}) },
+    body: json !== undefined ? JSON.stringify(json) : rest.body
+  })
+  if (!res.ok) {
+    const body = await res.text()
+    if (res.status === 404) forgetUnknownStudent(body)
+    throw new ApiError(res.status, path, body)
+  }
+  return (await res.json()) as T
+}
+
+/** Where a student with no record starts: the wired onboarding. */
+export const ONBOARDING_HREF = '/riffs/onboarding/v5'
+
+/* The remembered student (funda.sid) can outlive its record: a fresh database, a reset, or an id from another server.
+   Every call then 404s "unknown student <id>" and each page shows a load error. When the backend says the student we are
+   showing doesn't exist, forget the id and start onboarding instead. Not on onboarding, the admin console, the lab or the
+   Studio, which pick students on purpose. Exported for tests. */
+export function forgetUnknownStudent(body: string, loc: Pick<Location, 'pathname' | 'search' | 'hash' | 'assign'> | null =
+  typeof window === 'undefined' ? null : window.location): boolean {
+  if (!loc) return false
+  const m = /unknown student ([A-Za-z0-9_-]+)/.exec(body)
+  if (!m) return false
+  let current = new URLSearchParams(loc.search).get('sid')
+  if (!current) { try { current = localStorage.getItem('funda.sid') } catch { current = null } }
+  if (!current || m[1] !== current) return false
+  if (/^\/(riffs\/onboarding|lab|studio)/.test(loc.pathname) || loc.hash.startsWith('#admin')) return false
+  try { localStorage.removeItem('funda.sid') } catch { /* storage blocked: the redirect alone starts over */ }
+  loc.assign(ONBOARDING_HREF)
+  return true
+}
+
+export const get = <T>(path: string) => api<T>(path)
+export const post = <T>(path: string, json?: unknown) => api<T>(path, { method: 'POST', json: json ?? {} })
+
+/* Which calls fell back to sample data, by label. OfflineNotice (api/OfflineNotice.tsx) reads this so a miss is
+   never silent: the screen says it is showing a sample. A later success under the same label clears it. */
+const misses = new Set<string>()
+const listeners = new Set<() => void>()
+let snapshot: readonly string[] = []
+const publish = () => { snapshot = [...misses]; listeners.forEach((l) => l()) }
+export const missed = { get: () => snapshot, subscribe: (l: () => void) => (listeners.add(l), () => void listeners.delete(l)), clear: () => { misses.clear(); publish() } }
+
+/* NEXT_PUBLIC_STRICT_LIVE=1 (read once, default off): a failed live call never falls back to sample data. liveOr throws
+   LiveError instead, the miss is recorded as usual, and each demo-path page shows <LoadError> (api/LoadError.tsx). */
+let strict = process.env.NEXT_PUBLIC_STRICT_LIVE === '1'
+export const strictLive = () => strict
+/** For tests only: flip strict mode without a rebuild. */
+export const setStrictLive = (on: boolean) => { strict = on }
+
+/* Strict mode: callers that used `void liveOr(...)` were written for a sample that now never comes; their rejection is
+   already recorded in `missed` and shown by <LoadError>, so it is not also an "Uncaught (in promise)". */
+if (typeof window !== 'undefined') {
+  window.addEventListener('unhandledrejection', (e) => { if (e.reason instanceof LiveError) e.preventDefault() })
+}
+
+export class LiveError extends Error {
+  constructor(public label: string, public cause?: unknown) {
+    super(`live call failed: ${label}`)
+  }
+}
+
+/** Record a fallback (or failed live call) that does not go through liveOr, so the notice, the load error and the dev badge see it. */
+export function noteMiss(label: string) {
+  if (!misses.has(label)) { misses.add(label); publish() }
+}
+/** The page-local call under this label answered after all. */
+export function noteHit(label: string) {
+  if (misses.delete(label)) publish()
+}
+
+/** Live data when the backend answers, the screen's sample data when it doesn't (strict mode: throws LiveError instead). Logs the miss and records it for the notice. */
+export async function liveOr<T>(load: () => Promise<T>, sample: T, label: string): Promise<{ data: T; live: boolean }> {
+  try {
+    const data = await load()
+    noteHit(label)
+    return { data, live: true }
+  } catch (e) {
+    noteMiss(label)
+    if (strict) {
+      console.warn(`[funda] ${label}: live call failed (strict)`, e)
+      throw new LiveError(label, e)
+    }
+    console.warn(`[funda] ${label}: using sample data`, e)
+    return { data: sample, live: false }
+  }
+}

@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { adaptDeck, adaptPacks, adaptTodos, dayLabels, liveExams, liveStep, noStepWords, proofWeek, weekCards, type RawDays } from './live'
+
+describe('Today v2 live adapters', () => {
+  it('reads the step from the planner, and nothing when none is open', () => {
+    expect(liveStep({ step: { topic: 'bst', topic_name: 'Search trees', reason_words: 'next in your courses', why: 'It comes next.', minutes: 20 } })).toMatchObject({ title: 'Search trees', rule: 'Next in your courses', min: 20 })
+    expect(liveStep({ step: null })).toBeNull()
+    expect(noStepWords({ holiday_off: true })).toMatch(/holiday/)
+  })
+
+  it('draws only multiple-choice deck cards, with the server’s answers kept for the server', () => {
+    const d = adaptDeck({ day: 3, cards: [
+      { question_id: 'q1', topic: 't1', topic_name: 'Recursion', kind: 'recall', format: 'mcq', text: 'f(3)?', options: ['3', '6'] },
+      { question_id: 'q2', topic: 't2', kind: 'practice', format: 'numeric', text: 'x?' },
+      { question_id: 'q3', topic: 't3', kind: 'chocolate', format: 'mcq', text: 'hard?', options: ['a'] },
+    ], results: [{ question_id: 'q1', correct: true }] })
+    expect(d.cards.map((c) => c.id)).toEqual(['dk-q1', 'dk-q3'])
+    expect(d.cards[0]!.q!.options.at(-1)).toBe('Don’t know')
+    expect(d.cards[0]!.q!.right).toBe('')
+    expect(d.cards[1]!.optional).toBe(true)
+    expect(d.answered).toEqual({ 'dk-q1': 'right' })
+    expect(d.day).toBe(3)
+    expect(adaptDeck({}).cards).toEqual([])
+  })
+
+  it('shows to-dos only when the list is ready', () => {
+    expect(adaptTodos({ status: 'disabled' })).toEqual([])
+    const t = adaptTodos({ status: 'ready', coming_up: [{ id: 7, status: 'accepted', action: 'Read chapter 6', minutes: 20, by: '2026-12-10', why: { goal: 'Backend engineer', card: 'Trees' }, source: { citation: 'Open Data Structures' } }] })
+    expect(t[0]).toMatchObject({ id: 'td-7', liveId: 7, liveStatus: 'accepted', t: 'Read chapter 6', when: 'By 2026-12-10' })
+  })
+
+  it('turns packs, week days and exams into what the screen draws', () => {
+    expect(adaptPacks({ packs: [{ tier: 'bronze', word: 'Bronze', every: 'x', have: 1, need: 2, ready: false, contents: ['a'] }] })[0]).toMatchObject({ tier: 'bronze', have: 1 })
+    const days: RawDays = { today: '2026-12-04', days: [
+      { on: '2026-12-03', d: 'Thu', date: '3', label: null, sessions: [{ id: 'a', t: 'Heaps', kind: 'new', m: 20 }] },
+      { on: '2026-12-04', d: 'Today', date: 'Fri 4', label: null, sessions: [] },
+      { on: '2026-12-05', d: 'Sat', date: '5', label: { word: 'Fest', kind: 'event' }, sessions: [] },
+    ] }
+    const w = weekCards(days)
+    expect(w.todayIdx).toBe(1)
+    expect(w.cards.map((c) => c.day)).toEqual(['Thu', 'Sat'])
+    expect(w.cards[1]!.title).toBe('Fest')
+    expect(dayLabels(days)).toEqual({ 2: { word: 'Fest', kind: 'event' } })
+    const e = liveExams({ today: '2026-12-04', exams: [{ id: 'b', exam_date: '2026-12-14', course_id: 'CS 210' }, { id: 'a', exam_date: '2026-12-07', course_id: 'CS 201' }, { id: 'old', exam_date: '2026-11-01', course_id: 'X' }] })
+    expect(e.map((x) => [x.course, x.inDays])).toEqual([['CS 201', 3], ['CS 210', 10]])
+  })
+
+  it('counts this week’s proof days from the heatmap, by weekday', () => {
+    expect(proofWeek({ heatmap: [{ day: 10, checks: 2 }, { day: 11, checks: 0 }, { day: 12, checks: 1 }, { day: 5, checks: 3 }] }, 12, 4)).toEqual([2, 4])
+  })
+})

@@ -4,6 +4,12 @@
 !engine/data/**
 !experiments/kg/**
 !experiments/prototype_1_3/**
+!experiments/core_loop_final/*.py
+!experiments/core_loop_final/schema.sql
+!experiments/core_loop_final/data/lkt_weights.json
+!engine/fsrs.py
+!engine/review.py
+!engine/types.py
 !kg/**
 !seed_data/**
 !support_data/**
@@ -11,6 +17,7 @@
 !kb/migrations/**
 !kb/src/**
 !bank/mocks/*.py
+!bank/mocks/out/*.json
 !bank/mocks/blueprints/*.json
 !bank/common.py
 !bank/families/gre_quant/*.py

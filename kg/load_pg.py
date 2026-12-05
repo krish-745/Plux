@@ -24,8 +24,114 @@ except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without
 HERE = Path(__file__).resolve().parent
 GRAPH = os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
 ROOT = HERE / GRAPH
-assert GRAPH in ("cs", "me", "econ", "founder", "design", "common"), GRAPH  # also guards the graph name pasted into the seed queries
+assert GRAPH in ("cs", "me", "econ", "founder", "design", "upsc", "common"), GRAPH  # also guards the graph name pasted into the seed queries
 TEXT = WORK / "06_text"
+RULES_DIR = HERE.parent / "seed" / "rules"
+COURSE_COLUMNS = RULES_DIR / "course_columns.jsonl"
+RULES_SOURCES = RULES_DIR / "sources.csv"
+FALLBACK_ALIASES = HERE.parent / "prototype" / "api" / "seed" / "course_alias.json"
+COURSE_TYPE_MAP = {
+    "Core": "Core",
+    "DE": "DE",
+    "IDE": "IDE",
+    "External": "External",
+    "HSS": "IDE",
+    "SPEC": "DE",
+    "minor": "IDE",
+}
+
+
+def map_course_type(raw_type: str) -> str:
+    """Map seed/rules/course_columns.jsonl course_type onto kg_courses.course_type."""
+    if raw_type not in COURSE_TYPE_MAP:
+        raise ValueError(f"unknown course_type {raw_type!r}")
+    return COURSE_TYPE_MAP[raw_type]
+
+
+def _default_alias_fn():
+    """Use pipeline/codes.py to_alias() when the private alias table exists, else the packaged alias map."""
+    try:
+        import codes  # pipeline/codes.py
+    except ImportError:
+        codes = None
+    if codes is not None and codes.ALIASES.is_file():
+        return codes.to_alias
+    if FALLBACK_ALIASES.is_file():
+        tab = json.loads(FALLBACK_ALIASES.read_text(encoding="utf-8"))
+        if codes is not None:
+            return lambda s: codes.rewrite(s, tab)
+        return lambda s: tab.get(s, s)
+    return lambda s: s
+
+
+def _rule_source_locators(sources_path: Path) -> dict[str, str]:
+    if not sources_path.is_file():
+        return {}
+    import csv
+    with sources_path.open(encoding="utf-8", newline="") as fh:
+        return {
+            row["source_key"]: row["locator"]
+            for row in csv.DictReader(fh)
+            if row.get("source_key") and row.get("locator")
+        }
+
+
+def course_columns_by_alias(
+    columns_path: Path | None = None,
+    sources_path: Path | None = None,
+    alias_fn=None,
+) -> tuple[dict[str, dict], list[str]]:
+    """Map seed/rules/course_columns.jsonl rows onto kg_courses aliases via pipeline/codes.py to_alias().
+
+    Returns (by_alias, unmapped_codes). Never invents an alias when none is recorded.
+    """
+    columns_path = COURSE_COLUMNS if columns_path is None else Path(columns_path)
+    sources_path = RULES_SOURCES if sources_path is None else Path(sources_path)
+    if not columns_path.is_file():
+        return {}, []
+    to_alias = _default_alias_fn() if alias_fn is None else alias_fn
+    locators_by_source = _rule_source_locators(sources_path)
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    unmapped: set[str] = set()
+    for line in columns_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        code = row["course_code"]
+        alias = to_alias(code)
+        if alias == code:
+            unmapped.add(code)
+            continue
+        grouped[alias].append(row)
+
+    out: dict[str, dict] = {}
+    for alias, group in sorted(grouped.items()):
+        offers = {r["semester_offered"].strip().lower() for r in group if r.get("semester_offered")}
+        if "both" in offers or {"odd", "even"} <= offers:
+            semester_offered = "both"
+        elif offers:
+            semester_offered = next(iter(offers))
+        else:
+            semester_offered = None
+        modes = [r["mode"].strip() for r in group if r.get("mode")]
+        published_modes = [m for m in modes if m != "not published"]
+        mode = published_modes[0] if published_modes else (modes[0] if modes else None)
+        locs = {
+            locators_by_source.get(r.get("source", ""), r.get("source", ""))
+            for r in group if r.get("source")
+        }
+        dates = [r["as_of"].strip() for r in group if r.get("as_of")]
+        verifiers = [(r.get("verified_by") or "").strip() for r in group]
+        verified_by = ", ".join(sorted(set(verifiers))) if verifiers and all(verifiers) else "proposed"
+        out[alias] = {
+            "mode": mode,
+            "semester_offered": semester_offered,
+            "source_locator": "; ".join(sorted(locs)) if locs else None,
+            "as_of": max(dates) if dates else None,
+            "verified_by": verified_by,
+            "course_type": map_course_type(group[0]["course_type"]) if group[0].get("course_type") else None,
+        }
+    return out, sorted(unmapped)
 
 
 def _text(name):
@@ -261,6 +367,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals, shared_goals=
 
     # origin (D016): internal or external on every node except skills and goals (None)
     ext_course = {c["course_id"] for c in courses if c.get("origin") == "external"}
+    col_meta, _ = course_columns_by_alias()
     nodes, courses_r, topics_r, skills_r, goals_r = [], [], [], [], []
     for c in courses:
         if c["course_id"] in ext_course:  # an area of new skills: a grouping, not a course anyone takes
@@ -268,9 +375,11 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals, shared_goals=
             topics_r.append((c["course_id"], "area", c["course_name"]))
             continue
         nodes.append((c["course_id"], "course", "internal"))
+        meta = col_meta.get(c["course_id"], {})
         courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
-                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None, c.get("ltpc"),
-                          c.get("summer", False)))
+                          c["semester"], map_course_type(c["course_type"]), c["credits"], has_lab(c.get("ltpc")), None, None,
+                          c.get("ltpc"), c.get("summer", False), meta.get("mode"), meta.get("semester_offered"),
+                          meta.get("source_locator"), meta.get("as_of"), meta.get("verified_by")))
     for n in graph["nodes"]:
         if n["is_leaf"]:
             nodes.append((n["id"], "skill", None))
@@ -350,7 +459,7 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals, shared_goals=
     for f in load_resources(ROOT).values():
         c = f["course"]
         nodes.append((c["id"], "course", "external"))
-        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False))
+        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False, None, None, None, None, None))
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
             source = (None, None, None) if r.get("reference_only") else (
@@ -430,7 +539,8 @@ def load(conn, data, sources, reset=False, *, commit=True):
 
     copy("kg_nodes", ("id", "kind", "origin", "graph"), [(*r, GRAPH) for r in data["nodes"]])
     copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab",
-                        "url", "licence", "ltpc", "summer"), data["courses"])
+                        "url", "licence", "ltpc", "summer", "mode", "semester_offered", "source_locator", "as_of",
+                        "verified_by"), data["courses"])
     copy("kg_programme_slots", ("programme", "slot", "course_id", "graph"), [(*r, GRAPH) for r in data.get("slots", [])])
     copy("kg_topics", ("id", "kind", "name"), data["topics"])
     copy("kg_skills", ("id", "name", "aliases", "course_id", "source"), data["skills"])
@@ -475,7 +585,7 @@ def load(conn, data, sources, reset=False, *, commit=True):
 # Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
 SEED = HERE.parent / "seed_data" / "kg"
-SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
+SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design", "upsc")
 # Sort text keys bytewise in every export, regardless of the database's locale.
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
@@ -486,9 +596,9 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
     ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}'"
                  ' AND origin IS DISTINCT FROM \'upload\' ORDER BY id COLLATE "C"', "id, kind, origin, graph"),
-    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
+    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer, mode, semester_offered, source_locator, as_of, verified_by"
                    ' FROM kg_courses WHERE id IN {own} ORDER BY id COLLATE "C"',
-     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
+     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer, mode, semester_offered, source_locator, as_of, verified_by"),
     ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}'"
                            ' ORDER BY programme COLLATE "C", slot COLLATE "C", course_id COLLATE "C"',
      "programme, slot, course_id, graph"),
@@ -566,6 +676,45 @@ def seed_content_gaps(graph, table, rows, path, *, removed_resources=(), referen
     return sorted(gaps)
 
 
+def goal_seed_gaps(source_goals, exported):
+    """Report goals or needs edges lost while exporting the graphs currently loaded."""
+    loaded = set(exported)
+    gaps = []
+    nodes = {graph: {row["id"] for row in tables.get("kg_nodes", [])}
+             for graph, tables in exported.items()}
+    goals = {graph: {row["id"] for row in tables.get("kg_goals", [])}
+             for graph, tables in exported.items()}
+    edges = {graph: {(row["src"], row["dst"], row["type"])
+                     for row in tables.get("kg_edges", [])}
+             for graph, tables in exported.items()}
+    for owner, declared in source_goals.items():
+        if owner not in loaded:
+            continue
+        for goal in declared:
+            goal_id = goal["id"]
+            if goal_id not in nodes[owner]:
+                gaps.append(f"{owner}/kg_nodes: missing goal node {goal_id}")
+            if goal_id not in goals[owner]:
+                gaps.append(f"{owner}/kg_goals: missing goal {goal_id}")
+            for link in goal["skills"]:
+                target_graph = link.get("graph", owner)
+                # The edge trigger assigns cross-graph edges to the non-common end.
+                edge_graph = target_graph if owner == "common" else owner
+                if edge_graph in loaded and (goal_id, link["skill"], "needs") not in edges[edge_graph]:
+                    gaps.append(f"{edge_graph}/kg_edges: missing needs edge {goal_id}->{link['skill']}")
+    return gaps
+
+
+def source_goal_files():
+    """Read declared goals by owning graph for the structural seed export guard."""
+    result = {}
+    for graph in SEED_ORDER:
+        path = HERE / graph / "goals.json"
+        if path.exists():
+            result[graph] = _json(path)
+    return result
+
+
 def reviewed_resource_exceptions(graph):
     """Only validated rights decisions may deliberately remove resource content."""
     root = HERE / graph
@@ -590,15 +739,18 @@ def export_seed(conn, path=SEED):
     """Write every loaded graph to `path`/<graph>/<table>.json, in SEED_ORDER. Returns {graph: {table: rows}}."""
     counts = {}
     payloads = {}
+    exported = {}
     errors = []
     for g in SEED_ORDER:
         if not _loaded(conn, g):
             continue
         counts[g] = {}
+        exported[g] = {}
         for table, query, _ in SEED_TABLES:
             # live uploads (origin 'upload', kb/src/kb/ingest) are admin data, never part of the seed
             query = query.format(g=g, own=f"(SELECT id FROM kg_nodes WHERE graph = '{g}' AND origin IS DISTINCT FROM 'upload')")
             rws = [r for (r,) in conn.execute(f"SELECT row_to_json(t)::text FROM ({query}) t")]
+            exported[g][table] = [json.loads(row) for row in rws]
             if table in EXISTING_CONTENT:
                 removed, references = reviewed_resource_exceptions(g) if table == "kg_resources" else (set(), set())
                 parsed = [json.loads(row) for row in rws]
@@ -614,6 +766,7 @@ def export_seed(conn, path=SEED):
             text = "[\n" + ",\n".join(rws) + "\n]\n" if rws else "[]\n"
             payloads[path / g / f"{table}.json"] = text.encode("utf-8")
             counts[g][table] = len(rws)
+    errors.extend(goal_seed_gaps(source_goal_files(), exported))
     if errors:
         raise ValueError("Seed export has incomplete content. Restore the extracted text and existing answers first.\n"
                          + "\n".join(errors))

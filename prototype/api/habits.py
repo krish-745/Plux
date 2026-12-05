@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS p1_instructions (
   updated_at    timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS habits_on boolean NOT NULL DEFAULT false;
+ALTER TABLE p1_instructions ADD COLUMN IF NOT EXISTS habits_reset_at timestamptz;
 """  # p1_instructions is memory_store's table; this only adds the opt-in column
 
 
@@ -216,7 +217,15 @@ def _rows(sid: str, cur) -> tuple[list[dict], list[dict], float]:
                 (sid,))
     evs = list(cur.fetchall())
     cur.execute("SELECT id, planned_minutes, started_at, ended_at FROM p1_sessions WHERE student_id=%s", (sid,))
-    return evs, list(cur.fetchall()), now
+    ses = list(cur.fetchall())
+    # "Start learning over" (You page): the rollup reads only what happened after the student's reset
+    cur.execute("SELECT habits_reset_at FROM p1_instructions WHERE student_id=%s", (sid,))
+    r = cur.fetchone()
+    cut = r["habits_reset_at"] if r else None
+    if cut is not None:
+        evs = [e for e in evs if (_when(e.get("created_at")) or cut) >= cut]
+        ses = [x for x in ses if (_when(x.get("started_at")) or cut) >= cut]
+    return evs, ses, now
 
 
 def for_student(sid: str, conn=None) -> dict | None:
@@ -256,6 +265,16 @@ class OptIn(BaseModel):
 def post_opt_in(sid: str, body: OptIn) -> dict:
     set_opt_in(sid, body.on)
     return {"ok": True, "opted_in": body.on}
+
+
+@router.post("/{sid}/habits/reset")
+def post_reset(sid: str) -> dict:
+    """"Start learning over": the habit view reads only what happens from now. The events themselves are kept."""
+    with db.cursor() as cur:
+        _ensure(cur)
+        cur.execute("INSERT INTO p1_instructions (student_id, habits_reset_at) VALUES (%s, now()) "
+                    "ON CONFLICT (student_id) DO UPDATE SET habits_reset_at=now()", (sid,))
+    return {"ok": True}
 
 
 @router.get("/{sid}/habits")

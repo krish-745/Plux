@@ -1,0 +1,8 @@
+{
+ "note": "calls with no matching route today (dynamic or not built yet); remove an entry when it is fixed",
+ "allow": [
+  "frontend/src/base/api.test.ts api /api/x",
+  "frontend/src/riffs/notebook/v1/api.ts post /api/students/X/notebook/consent",
+  "prototype/web/components/funda/actions.ts post /api/students/X/X"
+ ]
+}

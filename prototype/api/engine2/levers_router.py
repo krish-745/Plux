@@ -20,19 +20,19 @@ from experiments.prototype_1_3 import macro
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from experiments.prototype_1_3.outcomes import blocked_answer, planning_answer
 from prototype.api import admin
+from prototype.api.engine2 import rule_levers
 from prototype.api.engine import World, world
 
 router = APIRouter(prefix="/api/engine2", tags=["engine2"])
 
 KINDS = ("study_time", "credits", "minor", "offering", "skill_score", "goal")
-CREDITS_NOT_WIRED = "the rule table's minimum remaining credits and elective slots are not published (T033)"
-MINOR_NOT_WIRED = "the 'minor_cgpa' rule for minor eligibility is not published (T033)"
 STRONG_EVIDENCE = 3  # answers recorded when the source says "stronger evidence" (case 6); one answer otherwise
 
 
 class LeverBody(BaseModel):
     """`value` is the main number or list: study_time the scale (0.5 is half), offering the new semester,
-    skill_score the score (0 to 1), goal the goal id (or a list holding it). credits and minor return 503."""
+    skill_score the score (0 to 1), goal the goal id (or a list holding it), credits the ceiling on remaining credits
+    (with elective_slots for the open electives left), minor the CGPA to try."""
     value: float | int | str | list[str] | None = None
     elective_slots: int | None = None  # credits
     course: str | None = None  # offering
@@ -40,6 +40,7 @@ class LeverBody(BaseModel):
     skill: str | None = None  # skill_score: a micro-topic id
     source: str = "admin edit"  # skill_score: say "stronger evidence" for case 6
     goal: str | None = None  # accepted and ignored: a prototype student always has a goal
+    minor: str | None = None  # minor: a minor id or title to look at (default: every minor open to the programme)
 
 
 def refusal_response(body: dict) -> JSONResponse:
@@ -267,16 +268,20 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
     if kind not in KINDS:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
     w = _known(sid)
-    if kind in ("credits", "minor"):
-        reason = CREDITS_NOT_WIRED if kind == "credits" else MINOR_NOT_WIRED
-        return JSONResponse(status_code=503, content=blocked_answer("missing_source", reason, None))
     with w.lock:
         before_v, before = w.latest(sid)
         cid = admin._copy(w, sid, "lv")
         try:
             base = w.latest(cid)[1]
             try:
-                words = _apply(w, cid, kind, body)
+                if kind == "credits":
+                    words, extra = rule_levers.credits(w, cid, body.value, body.elective_slots)
+                elif kind == "minor":
+                    words, extra = rule_levers.minor(w, cid, body.value, body.minor)
+                else:
+                    words, extra = _apply(w, cid, kind, body), {}
+            except rule_levers.RuleBlocked as e:
+                return refusal_response(blocked_answer(e.blocked_by, e.text, e.nearest))
             except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
                 return planning_blocked(error)
             except PlanInvalid as e:
@@ -288,7 +293,7 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
             after_v, after = w.latest(cid)
             changes = diff_plans(base, after)
             return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
-                    "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
+                    "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {}), **extra}
         except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
             return planning_blocked(error)
         finally:

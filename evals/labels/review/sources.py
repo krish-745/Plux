@@ -272,5 +272,54 @@ def image_bytes(repo: Path, entry: dict, path: str) -> tuple[bytes, str]:
     return out.stdout, IMAGE_TYPES[suffix]
 
 
-LOADERS = {"figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
+# ---------- T236 / T126 graph proposals (summaries, prerequisite links, goal weights) ----------
+
+def t126_items(repo: Path, entry: dict) -> list[dict]:
+    import csv, io
+    sha = resolve(repo, entry["ref"])
+    base = "kg/review/t126/"
+    which = entry["part"]
+    items = []
+    if which == "weights":
+        page = show(repo, sha, base + "index.html")
+        data = re.search(r'<script[^>]*id="weight-data"[^>]*>(.*?)</script>', page, re.S)
+        for row in json.loads(data.group(1)):
+            items.append({"key": f"weight:{row['goal']}:{row['skill']}", "type": "weight", "view": record(
+                f"{row['skill']} for goal {row['goal']}: weight {row['weight']}",
+                [("Skill", row["skill"]), ("Goal", row["goal"]), ("Proposed weight (0 to 1)", row["weight"]),
+                 ("Question", "How much does this skill matter for the goal? If the number is wrong, press 2 and write the right one in the note.")],
+                badges=["goal weight", row["graph"]])})
+        return items
+    rows = csv.DictReader(io.StringIO(show(repo, sha, base + "source-30-30.csv").lstrip("﻿")))
+    for row in rows:
+        if row["kind"] != which:
+            continue
+        if which == "summary":
+            view = record(row["name"], [("Proposed summary", row["proposed"]), ("Context", row["context"]), ("Skill id", row["id"])],
+                          badges=["summary", row["graph"]])
+        else:
+            view = record(f"{row['name']} needs {row['required_skill_id']} first",
+                          [("Topic", row["name"]), ("Must be learned first", row["required_skill_id"]),
+                           ("Proposed link", row["proposed"]), ("Context", row["context"]),
+                           ("Question", "Must a student learn the first before this topic? Reject if it is an application, backwards, or only related.")],
+                          badges=["prerequisite", row["graph"]])
+        items.append({"key": f"{which}:{row['graph']}:{row['id']}", "type": which, "view": view})
+    return items
+
+
+def edge_sheet_items(repo: Path, entry: dict) -> list[dict]:
+    import csv, io
+    sha = resolve(repo, entry["ref"])
+    rows = csv.DictReader(io.StringIO(show(repo, sha, entry["path"]).lstrip("﻿")))
+    items = []
+    for r in rows:
+        view = record(f"To learn \"{r['source_name']}\", do you need \"{r['required_name']}\" first?",
+                      [("Topic to learn", r["source_name"]), ("About it", r["source_summary"]),
+                       ("Needed first?", r["required_name"]), ("About it", r["required_summary"])],
+                      badges=[r["programme"], "prerequisite link"])
+        items.append({"key": f"{r['programme']}|{r['edge_id']}", "type": "edge", "view": view})
+    return items
+
+
+LOADERS = {"edge_sheet": edge_sheet_items, "t126": t126_items, "figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
            "blocked": blocked}

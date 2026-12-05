@@ -1,0 +1,4 @@
+{"id":"T221-founder","goal_id":"GOAL_FOUNDER","skill_id":"fnd_tam_sam_som","graph":"founder","card_id":"f_market_sizing","tool":"learn_this","message":"What should I learn before trying this market sizing item again?"}
+{"id":"T221-designer","goal_id":"GOAL_DESIGNER","skill_id":"des_research_planning","graph":"design","card_id":"d_ux_research","tool":"source_passages","message":"Show the citations for planning UX research."}
+{"id":"T221-quant","goal_id":"GOAL_QUANT","skill_id":"conditional_probability_bayes","graph":"cs","card_id":"q_combinatorics_ev","tool":"make_notes","message":"Make me notes on conditional probability."}
+{"id":"T221-upsc","goal_id":"GOAL_CIVIL_SERVICES","skill_id":"u_gs_prelims","graph":"common","card_id":"u_gs_prelims","tool":"learn_this","message":"What can I read before trying this UPSC prelims item again?"}

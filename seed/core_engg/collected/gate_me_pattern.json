@@ -1,0 +1,78 @@
+{
+  "paper": "ME",
+  "paper_name": "Mechanical Engineering",
+  "exam": "GATE",
+  "edition": "2027",
+  "mode": "Computer Based Test (CBT)",
+  "language": "English",
+  "duration_minutes": 180,
+  "duration_hours": 3,
+  "pwd_compensatory_minutes": 60,
+  "total_questions": 65,
+  "total_marks": 100,
+  "question_types": [
+    "MCQ",
+    "MSQ",
+    "NAT"
+  ],
+  "abilities_tested": [
+    "Recall",
+    "Comprehension",
+    "Application",
+    "Analysis and Synthesis"
+  ],
+  "question_mark_values": [
+    1,
+    2
+  ],
+  "sections": [
+    {
+      "name": "General Aptitude",
+      "questions": 10,
+      "marks": 15
+    },
+    {
+      "name": "Subject (Engineering Mathematics + Core Mechanical Engineering)",
+      "questions": 55,
+      "marks": 85,
+      "subsections": [
+        {
+          "name": "Engineering Mathematics",
+          "marks": 13,
+          "questions": null,
+          "note": "Official pattern page specifies marks (13) and combined Subject question count (55), not a separate question count."
+        },
+        {
+          "name": "Core Mechanical Engineering",
+          "marks": 72,
+          "questions": null,
+          "note": "Official pattern page specifies marks (72) and combined Subject question count (55), not a separate question count."
+        }
+      ]
+    }
+  ],
+  "question_mark_split_implied": {
+    "general_aptitude_1_mark": 5,
+    "general_aptitude_2_mark": 5,
+    "subject_1_mark": 25,
+    "subject_2_mark": 30,
+    "unverified": true,
+    "note": "Uniquely implied by 10 questions/15 marks and 55 questions/85 marks with 1- and 2-mark items, but not explicitly printed on the official pattern page."
+  },
+  "negative_marking": {
+    "MCQ": {
+      "one_mark_wrong_deduction": "1/3",
+      "two_mark_wrong_deduction": "2/3"
+    },
+    "MSQ": {
+      "wrong_deduction": 0,
+      "partial_marking": false
+    },
+    "NAT": {
+      "wrong_deduction": 0
+    }
+  },
+  "source_url": "https://gate2027.iitm.ac.in/question_paper_pattern",
+  "as_of": "2026-12-04",
+  "status": "proposed"
+}

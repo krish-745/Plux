@@ -168,28 +168,46 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     }
 
 
+def _reviews_due(w: World, sid: str, wk: dict) -> list:
+    """The plan's reviews plus CoreLoop's FSRS reviews due now (core_loop_runtime), once each, plan order first."""
+    from prototype.api import core_loop_runtime
+
+    return list(dict.fromkeys([*(wk.get("reviews_due") or []), *core_loop_runtime.due_topics(w, sid)]))
+
+
 def week(w: World, sid: str) -> dict:
     from prototype.api.assessment_formats import assessment_formats
 
+    from prototype.api import calendar_student
     v, plan = w.latest(sid)
     wk = plan.get("week", {})
     profile = w.profile(sid)
     graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
-    outside_steps = pts.outside_steps(wk, sid, w.clock(sid))
+    calendar_week = calendar_student.week(w, sid)
+    calendar_week["day_targets"] = calendar_student.day_budgets(
+        calendar_week, int(wk.get("budget_minutes") or wk.get("budget") or 0))
+    selected, calendar_deferred = w.calendar_blocks(sid, wk, calendar_week)
+    calendar_week["schedule"] = calendar_student.allocate_sessions(
+        calendar_week, calendar_week["day_targets"], selected, calendar_week["slots"])
+    in_exams = any(day["phase"] == "EXAM_WINDOW" for day in calendar_week["days"])
+    outside_steps = [] if in_exams else pts.outside_steps(wk, sid, w.clock(sid))
     if profile.goal_id in outside.CHECK_GOALS:
         available = outside.available_skills(w, sid, outside_steps)
         for step in outside_steps:
             step["check_available"] = step["skill"] in available
-    blocks = [_block_view(w, b, graphs) for b in wk.get("blocks", [])]
+    blocks = [_block_view(w, b, graphs) for b in selected]
     return {
+        "calendar": calendar_week,
+        "calendar_deferred": calendar_deferred,
+        "exam_week": in_exams,
         "version": v,
         "budget_minutes": wk.get("budget_minutes") or wk.get("budget"),
         "minutes": sum(b["minutes"] for b in blocks),
         "blocks": blocks,
-        "reviews_due": wk.get("reviews_due", []),
+        "reviews_due": _reviews_due(w, sid, wk),
         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
         "no_material_count": len(wk.get("no_material") or []),
-        "deferred": wk.get("deferred", []),
+        "deferred": list(dict.fromkeys([*(wk.get("deferred") or []), *calendar_deferred])),
         "outside": outside_steps,
         **({"assessment_formats": formats} if (formats := assessment_formats(profile.goal_id, sid)) else {}),
     }
@@ -222,7 +240,7 @@ def semester_eligibility(w: World, profile: StudentProfile, plan: dict) -> dict:
 
 
 def semester(w: World, sid: str) -> dict:
-    from prototype.api import goal_graphs, programmes
+    from prototype.api import calendar_student, goal_graphs, programmes
 
     v, plan = w.latest(sid)
     names = kg_read.course_names()
@@ -271,6 +289,7 @@ def semester(w: World, sid: str) -> dict:
                      "programme_scope": programme_coverage, "programme_note": programme_note},
         "standing": plan.get("standing"),
         "options": plan.get("options", {}),
+        "timeline": calendar_student.term_timeline(w, sid),
     }
 
 
@@ -374,7 +393,10 @@ def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:
 
     held = flags.held_questions(sid)
     evs = w.store.events(sid)[-limit:]
-    return [{"held": kg_read.question_id(e.item_id) in held, "event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
+    from prototype.api import calendar_student
+
+    anchor = calendar_student.student_anchor(w, sid)  # `day` counts from the student's start; `date` is that day on the calendar
+    return [{"date": calendar_student.date_of_day(w, sid, e.timestamp_days, anchor=anchor), "held": kg_read.question_id(e.item_id) in held, "event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
              "score": e.raw_score, "attempts": e.attempts, "day": round(e.timestamp_days, 2)} for e in reversed(evs)]
 
 
@@ -417,10 +439,19 @@ def today(w: World, sid: str, minutes: int = 30) -> dict:
     fit = [b for b in open_blocks if b["minutes"] <= minutes] or open_blocks
     step = fit[0] if fit else None
     alts = [b for b in fit[1:3]]
+    calendar_today = next((d for d in wk["calendar"]["days"] if d["on"] == wk["calendar"]["today"]), None)
+    holiday = calendar_today and calendar_today["holiday"]
+    holiday_off = bool(holiday and not wk["calendar"]["study_holidays"])
+    if holiday_off:
+        step, alts = None, []
     hist = history(w, sid)
     changes = [change_card(w, sid, h["version"]) for h in hist[:3] if not h["initial"] or len(hist) == 1]
     return {
         "student": student_card(w, sid),
+        "calendar": calendar_today,
+        "calendar_reminders": wk["calendar"].get("reminders", []),
+        "holiday_off": holiday_off,
+        "exam_week": wk["exam_week"],
         "day": round(w.clock(sid), 2),
         "minutes": minutes,
         "step": step,

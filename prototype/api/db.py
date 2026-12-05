@@ -20,7 +20,7 @@ from prototype.api.config import ROOT, get_p1_settings
 
 QGEN_MIGRATIONS = ROOT / "app" / "qgen" / "migrations"  # question_candidates and friends (tech-3's qgen)
 MIGRATIONS = ROOT / "kb" / "migrations"  # tech-1's graph schema (4.1); stream 3's v1 tables are in experiments/kb-v1-ingest
-GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # load order: programme graphs sit on common
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design", "upsc")  # load order: programme graphs sit on common
 
 
 SEED = ROOT / "seed_data" / "kg"  # every graph as plain JSON (seed_data/kg/<graph>/<table>.json), in load order (tech-1's kg-retrieval-plan step 2)
@@ -138,8 +138,58 @@ CREATE TABLE IF NOT EXISTS p1_challenge_ghosts (
 CREATE UNIQUE INDEX IF NOT EXISTS p1_challenge_ghost_active
   ON p1_challenge_ghosts (student_id, day) WHERE result IS NULL;
 CREATE INDEX IF NOT EXISTS p1_challenge_ghost_history ON p1_challenge_ghosts (student_id, day);
+CREATE TABLE IF NOT EXISTS p1_arena_runs (
+  id uuid PRIMARY KEY,
+  student_id text NOT NULL,
+  room text NOT NULL,
+  kind text NOT NULL,               -- mock | paper | practice | talk | sprint | studio
+  title text NOT NULL,
+  state text NOT NULL,              -- counted | practice | live (a sprint still running)
+  score integer,
+  out_of integer,
+  headline text NOT NULL DEFAULT '',
+  axes jsonb NOT NULL DEFAULT '{}'::jsonb,   -- {axis: {level 0..4, note}}, set by the room's own recipe
+  detail jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  finished_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS p1_arena_runs_student ON p1_arena_runs (student_id, finished_at);
 CREATE TABLE IF NOT EXISTS p1_shares (token text PRIMARY KEY, student_id text NOT NULL, study_days integer NOT NULL CHECK (study_days >= 0), created_at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS p1_shares_student ON p1_shares (student_id);
+CREATE TABLE IF NOT EXISTS p1_calendar_overrides (
+  day date NOT NULL,
+  cohort text NOT NULL DEFAULT 'all',
+  kind text NOT NULL,
+  label text NOT NULL,
+  follows_weekday text,
+  PRIMARY KEY (day, cohort, kind)
+);
+ALTER TABLE p1_calendar_overrides ADD COLUMN IF NOT EXISTS load text NOT NULL DEFAULT 'medium';
+CREATE TABLE IF NOT EXISTS p1_calendar_settings (
+  student_id text PRIMARY KEY,
+  anchor_date date NOT NULL,
+  cohort text,
+  study_holidays boolean NOT NULL DEFAULT false
+);
+ALTER TABLE p1_calendar_settings ADD COLUMN IF NOT EXISTS exam_schedule_known boolean NOT NULL DEFAULT false;
+ALTER TABLE p1_calendar_settings ADD COLUMN IF NOT EXISTS exam_schedule_period text;
+CREATE TABLE IF NOT EXISTS p1_calendar_exams (
+  student_id text NOT NULL,
+  id text NOT NULL,
+  exam_date date NOT NULL,
+  course_id text NOT NULL,
+  PRIMARY KEY (student_id, id)
+);
+CREATE TABLE IF NOT EXISTS p1_calendar_slots (
+  student_id text NOT NULL,
+  id text NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('class', 'free')),
+  weekday integer NOT NULL CHECK (weekday BETWEEN 0 AND 6),
+  start_minute integer NOT NULL CHECK (start_minute BETWEEN 0 AND 1439),
+  end_minute integer NOT NULL CHECK (end_minute BETWEEN 1 AND 1440 AND end_minute > start_minute),
+  course_id text,
+  PRIMARY KEY (student_id, id)
+);
 """
 
 COURSE_SCHEMA = """
@@ -170,15 +220,16 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
              "p1_outside_vivas", "p1_goal_mock", "p1_shares",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
-             "p1_notebook_versions",  # T167: the student's notebook and version history
+             "p1_notebook_versions", "p1_notebook_mixes",  # T167: the student's notebook and version history
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
              "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
              "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
              "p1_rapid_fire", "p1_rapid_fire_done",  # T153: engine2's rapid-fire check (made on first use)
-             "p1_reward_purchases", "p1_challenge_days", "p1_challenge_ghosts",
-             "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents")
+             "p1_reward_purchases", "p1_pack_opens", "p1_challenge_days", "p1_challenge_ghosts", "p1_arena_runs",
+             "p1_you_settings", "p1_you_disputes",  # the You page: the student's own settings and disputes
+             "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents", "p1_calendar_overrides", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots")
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
 # The change log and both tables that reference it must be truncated together.
@@ -238,6 +289,9 @@ def migrate() -> None:
 
         conn.execute(degraded.SCHEMA)
         conn.execute(rewards.SCHEMA)
+        from prototype.api import riff_pages
+
+        conn.execute(riff_pages.SCHEMA)
         for mod in (behaviour, feedback, flags, admin_edit, progress, livesim, outside):  # C2, B3, C1; 2.5 live sim; codex outside checks
             conn.execute(mod.SCHEMA)
         from prototype.api import outside_work
@@ -266,6 +320,9 @@ def migrate() -> None:
 
         conn.execute(spoken.SCHEMA)
         conn.execute(pending.SCHEMA)
+        from prototype.api import core_loop_runtime  # the live learning engine's cl_* tables
+
+        core_loop_runtime.migrate(conn)
         vectors.migrate(conn)  # pgvector; a database without it means vectors are off, nothing else changes
         for f in sorted(QGEN_MIGRATIONS.glob("*.sql")):  # 6.4: the question bank lives in the same database
             conn.execute(f.read_text(encoding="utf-8"))

@@ -6,6 +6,7 @@ import "@fontsource-variable/jetbrains-mono"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
+import { DevAgentation } from "@/components/dev-agentation"
 
 export const metadata: Metadata = {
   title: "Funda",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeProvider>
           {children}
           <Toaster position="bottom-left" />
+          <DevAgentation />
         </ThemeProvider>
       </body>
     </html>

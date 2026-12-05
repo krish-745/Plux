@@ -1,0 +1,280 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wires, Then and Now</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the warm glow rises from below like the app's own sky. Shifts first, then screen by screen, then the calls. */
+:root{
+  --bg:#f3f1ee; --ink:#1d1f2b; --soft:#555a6e; --faint:#8b8fa0; --card:#fbfaf8; --line:#e3e0da;
+  --glow:#f6b27a; --glow2:#f0d3a8; --accent:#3d55c4;
+  --add:#2f7d55; --add-bg:#e4f2ea; --chg:#3d55c4; --chg-bg:#e6eafa; --bad:#b4442f; --bad-bg:#f8e5df; --mov:#8a5a12; --mov-bg:#f6ecd8; --ask:#6b4bb0; --ask-bg:#eee8f8;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --f-body:Inter,ui-sans-serif,system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12131c; --ink:#ecebf2; --soft:#a9abbd; --faint:#73768a; --card:#1b1c28; --line:#2a2c3b;
+  --glow:#b8683a; --glow2:#5a3a35; --accent:#8fa2ff;
+  --add:#7fd3a4; --add-bg:#1b3328; --chg:#9fb0ff; --chg-bg:#222a4a; --bad:#f3a08c; --bad-bg:#3d221c; --mov:#e7c27d; --mov-bg:#3a2f18; --ask:#c6aef5; --ask-bg:#2e2545; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12131c; --ink:#ecebf2; --soft:#a9abbd; --faint:#73768a; --card:#1b1c28; --line:#2a2c3b;
+  --glow:#b8683a; --glow2:#5a3a35; --accent:#8fa2ff;
+  --add:#7fd3a4; --add-bg:#1b3328; --chg:#9fb0ff; --chg-bg:#222a4a; --bad:#f3a08c; --bad-bg:#3d221c; --mov:#e7c27d; --mov-bg:#3a2f18; --ask:#c6aef5; --ask-bg:#2e2545; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);margin:0}
+body::after{content:"";position:fixed;inset:auto 0 0 0;height:55vh;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 90% at 50% 120%,color-mix(in oklab,var(--glow) 55%,transparent),color-mix(in oklab,var(--glow2) 25%,transparent) 45%,transparent 75%)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding-block:48px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:700}
+h2{font-size:26px;font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.lede{max-width:64ch;color:var(--soft);font-size:17px;margin-top:14px}
+.meta{font:12px/1.5 var(--f-mono);color:var(--faint);margin-top:14px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+section{margin-top:56px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head p{color:var(--soft);max-width:60ch}
+
+/* shifts */
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.shift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.shift h3{font-size:17px}
+.shift p{color:var(--soft);font-size:14px}
+.touches{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.touches span{font:11px/1 var(--f-mono);color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:5px 8px}
+
+/* filter */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);padding-block:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.bar button{font:500 13px/1 var(--f-body);color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;transition:background .15s,color .15s}
+.bar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (hover:hover){.bar button:hover{color:var(--ink)}}
+.bar .count{margin-left:auto;font:12px var(--f-mono);color:var(--faint)}
+
+/* screens */
+.screen{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.screen>header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:18px 20px 14px}
+.screen>header .vars{font:12px var(--f-mono);color:var(--faint);margin-top:4px}
+.screen>header .verdict{color:var(--soft);font-size:14px;margin-top:8px;max-width:62ch}
+.open{font:500 13px var(--f-body);white-space:nowrap}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 20px;border-top:1px solid var(--line)}
+.row .what b{font-weight:600}
+.row .what p{color:var(--soft);font-size:14px}
+.row .src{font:11px var(--f-mono);color:var(--faint);margin-top:3px}
+.k{font:600 11px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:6px 7px;text-align:center;justify-self:start}
+.k.add{color:var(--add);background:var(--add-bg)}.k.chg{color:var(--chg);background:var(--chg-bg)}.k.bad{color:var(--bad);background:var(--bad-bg)}.k.mov{color:var(--mov);background:var(--mov-bg)}
+.dots{display:flex;gap:10px;font:11px var(--f-mono);color:var(--faint);white-space:nowrap}
+.dots span{display:inline-flex;align-items:center;gap:4px}
+.dots i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid var(--faint)}
+.dots i.y{background:var(--add);border-color:var(--add)}.dots i.p{background:linear-gradient(90deg,var(--faint) 50%,transparent 50%)}.dots i.x{background:var(--bad);border-color:var(--bad)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:10px}
+.legend .dots{color:var(--soft)}
+
+/* calls */
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.call{border:1px dashed color-mix(in oklab,var(--ask) 50%,var(--line));border-radius:14px;padding:16px;background:color-mix(in oklab,var(--ask-bg) 45%,var(--card))}
+.call .who{font:11px var(--f-mono);color:var(--ask);text-transform:uppercase;letter-spacing:.06em}
+.call p{margin-top:6px}
+.call .opts{color:var(--soft);font-size:14px;margin-top:6px}
+.note{margin-top:18px;border-radius:14px;padding:16px 18px;background:var(--bad-bg);color:var(--ink)}
+.note b{color:var(--bad)}
+@media (max-width:640px){.row{grid-template-columns:1fr}.dots{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Wires, then and now</h1>
+    <p class="lede">The wires were drawn on 1 December against the product as it was then. Since then the PRD, 80 new tickets and the backend decisions have moved. This page lists, screen by screen, what the next wires round needs to add, change or take out. Nothing on the wires has been touched yet.</p>
+    <p class="meta">wires base 8aaff527 · main ad30eca3 · backend 6.4 3bf9450 · 4 research lanes, every row cites a doc, ticket or file line</p>
+    <p class="meta">The live frontend checklist is in the Studio: <a href="http://localhost:5190/mvp?dev#studio/plan">/mvp?dev#studio/plan</a> (source: frontend/src/studio/status.json).</p>
+  </header>
+
+  <section>
+    <div class="sec-head"><h2>Seven shifts that cut across screens</h2><p>Most of the rows below come from one of these.</p></div>
+    <div class="shifts">
+      <div class="shift"><h3>Teach first, goal second</h3><p>Onboarding now opens on a skill you could teach a junior and a 3-question test-out. The goal comes after proof; fit band, when-then and the trail come after the first lesson.</p><div class="touches"><span>Onboarding</span><span>Today</span><span>Plan</span></div></div>
+      <div class="shift"><h3>Real academic data</h3><p>Pick programme and semester, courses pre-fill, the timetable fills itself, the institute calendar loads on its own, and a transcript upload proposes rows you confirm. A missing CGPA is "unknown", never zero.</p><div class="touches"><span>Onboarding</span><span>Today</span><span>Plan</span><span>You</span></div></div>
+      <div class="shift"><h3>One agent with tools</h3><p>Every typed message goes to one Plux agent with 14 tools. Talk and role-play are tools, not routes. <code>/btw</code> stays a separate side route. Role-play always shows End.</p><div class="touches"><span>Agent</span><span>Dock</span><span>Arena</span></div></div>
+      <div class="shift"><h3>Everything cites a source</h3><p>Steps come from the catalogue with a source link. Board lessons, to-dos, notes and Arena items carry citation chips; code builds the links. Figures wait for human-reviewed crops.</p><div class="touches"><span>Board</span><span>Notebook</span><span>Today</span><span>Arena</span></div></div>
+      <div class="shift"><h3>Honest gaps</h3><p>Unverified rules say so. Dates show "not published" instead of a guess. A level with no item supply isn't shown. Missing class notes stay empty.</p><div class="touches"><span>Plan</span><span>Today</span><span>Arena</span><span>Notebook</span></div></div>
+      <div class="shift"><h3>Proof means code-scored checks</h3><p>Proven needs independent, unhinted, code-scored checks. Grades shape the plan but never prove a card. Rubric-scored open work stays Practised until calibrated.</p><div class="touches"><span>Plan</span><span>You</span><span>Arena</span><span>Admin</span></div></div>
+      <div class="shift"><h3>Six places, one rail</h3><p>Today, Plan, Board, Arena, Notebook, You in one left rail, the dock under every place, one badge at most (the changes tray), and <code>/</code>, <code>1</code>–<code>6</code>, <code>Esc</code>. The wires' frame picker is a lab tool, not a choice.</p><div class="touches"><span>All screens</span></div></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="sec-head"><h2>Screen by screen</h2><p>Each row says whether it is on the wires now, built in /mvp, and backed by a backend contract.</p></div>
+    <div class="legend">
+      <span class="dots"><span><i class="y"></i>yes</span><span><i class="p"></i>partial</span><span><i></i>no</span><span><i class="x"></i>wires contradict it</span></span>
+      <span>W wires · M /mvp · B backend</span>
+    </div>
+    <div class="bar" role="toolbar" aria-label="Filter rows">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="add" aria-pressed="false">Add</button>
+      <button type="button" data-f="chg" aria-pressed="false">Change</button>
+      <button type="button" data-f="bad" aria-pressed="false">Wrong now</button>
+      <button type="button" data-f="mov" aria-pressed="false">Moved or held</button>
+      <button type="button" data-f="missing" aria-pressed="false">Not on wires</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Calls the wires need</h2><p>Undecided in the PRD or tickets, and a wire would have to pick one.</p></div>
+    <div class="calls">
+      <div class="call"><div class="who">product lead</div><p>Where does the habit opt-in live?</p><p class="opts">T227 needs consent before Today shows a weekly pattern, but names no screen. Onboarding's when-then step, or a one-time ask on the first weekly reckoning.</p></div>
+      <div class="call"><div class="who">product + tech lead</div><p>What does Plux say when your notes have nothing?</p><p class="opts">T229 proposes a general answer with an "ungrounded" label and no citations. Still a proposal.</p></div>
+      <div class="call"><div class="who">product lead</div><p>Does Market floor move under Studio → Game?</p><p class="opts">The wires show it as an Arena room marked Fixture; T218 makes M20 count for mastery and pairs it with M22 proof problems.</p></div>
+      <div class="call"><div class="who">product lead</div><p>Transcript: photos and PDFs, or one of them?</p><p class="opts">T205 leaves demo scope open.</p></div>
+      <div class="call"><div class="who">product lead</div><p>Figure items: describe the figure in words, or show the image?</p><p class="opts">T203. Decides whether crop review is on the demo path.</p></div>
+      <div class="call"><div class="who">tech lead</div><p>How does the app see Board lesson progress?</p><p class="opts">04b defines in-process Board calls; the 1 Dec contract lists Board routes as "not today".</p></div>
+      <div class="call"><div class="who">tech lead</div><p>Which goals have mock forms in every band?</p><p class="opts">T193 has Quant and GATE forms so far. Arena Home's level picker depends on it.</p></div>
+      <div class="call"><div class="who">product lead</div><p>External sources for every goal, or only deep goals?</p><p class="opts">T220 is open, and decides how many citation chips the wires should show.</p></div>
+    </div>
+    <div class="note"><b>Found on the way, in /mvp (this branch):</b> Admin's "Grades entered" event says "I raised the evidence on the cards it feeds". Decision 10b says grades shape the plan and never move proof. The fix is one line of copy and behaviour in <code>frontend/src/mvp/AdminScreen.tsx:76</code>.</div>
+  </section>
+</div>
+
+<script>
+const S=[
+{id:'onboarding',name:'Onboarding',vars:'Talk · Build',verdict:'The biggest rewrite. The flow order is now wrong, and four new steps for real academic data are missing.',rows:[
+['bad','Teach-a-junior opener','Start on a skill the student could teach plus a 3-question test-out; pick the goal after proof. Wires go name → goal → check.','03c §3.1 · onboarding.tsx:40-65','x','y','p'],
+['bad','Test-out on the claimed topic','The test-out follows the student\'s claim; the wires ask fixed Recursion and Big-O items.','R-021 · onboarding.tsx:105-124','x','p','p'],
+['add','Programme, year, semester','Academic context first, so past terms and this term\'s courses can be proposed.','T206','n','p','y'],
+['add','Course pick, timetable fills itself','Core courses pre-selected, electives and backlogs chosen, slots auto-filled, clashes fixed by hand.','T206','n','n','y'],
+['bad','Institute calendar auto-loads','Term dates, exams, holidays and swapped days load with no student input. Wires say "connect your calendar later in Settings".','T207 · onboarding.tsx:133','x','p','y'],
+['add','Transcript upload or type','Upload proposes rows; review, edit, fill missing terms; nothing is saved before Confirm. The file is deleted after reading.','T205 · T198','n','n','y'],
+['add','Unknown CGPA state','A missing CGPA stays "unknown" and is asked for, never treated as zero.','T132','n','n','y'],
+['chg','Goal rapid fire','3–8 adaptive questions that stop once another answer can\'t change week one. Wires have a fixed 3-question quiz.','R-020','p','y','p'],
+['add','First question at the front door','A recall question is waiting on open; answer it or "Not now", no score.','03 §3 line 45','n','y','n'],
+['chg','When-then and weekly target','After first proof: a preferred moment (not a clock slot) and 2–7 proof-days a week.','03d WHEN-01','p','y','p'],
+['add','Fit band and trail, after the first lesson','Shown once the student has a reason to care, not in the handoff.','03c §3.1','n','p','p'],
+['chg','"I\'m not sure yet" trials','Keep the 2–3 non-binding trial journeys, but in the new order.','YAP-01','y','y','n'],
+]},
+{id:'today',name:'Today',vars:'Deck on desk · Fold · Tonight · Week · Lamp',verdict:'Mostly right in shape. The data behind it is now real: timetable, calendar, sourced to-dos, verified dates.',rows:[
+['add','Class recap after a lecture','Two questions on the class that just ended, driven by the timetable. Wires show one fixed CS 201 card.','03c · T206','p','n','y'],
+['chg','To-dos from real sources','Up to three learn, practise or prepare actions from graph resources and the calendar; accepted or declined, checked on return.','R-038 · T171 · T219','p','y','p'],
+['bad','Dates: verified or "not published"','No invented countdowns. Wires hard-code December dates.','T194 · fixtures/today.ts:96-100','x','p','p'],
+['add','Calendar labels and exam weather','Holiday, exam and event labels; exam windows shrink the load and pause new topics.','T207 · 03c','p','p','y'],
+['chg','Plan fits the actual week','Steps sit around class slots and free time; a timetable edit replans the next request.','T206 · T207','n','p','y'],
+['bad','Comeback without a gap count','Warm up on a likely-pass card, ask the reason once, then a smaller Today. Never show days away. Wires say "Nine days away".','03d CMB · fixtures/today.ts:105','x','y','y'],
+['chg','Weekly reckoning, habit opt-in','Planned, proven, changed, and one pattern only after consent. Wires show a static "3 of 3".','T227','p','y','p'],
+['chg','Deck rules','3–5 cards; a recall pass keeps proof; no "counts double" chocolate card in the fixed economy.','03d DLY · fixtures/today.ts:48','p','y','y'],
+['chg','Proof-day streak and freezes','Rolling proof-days, not attendance; exam, rest and weather days count as kept.','03d · R-035 · T166','p','y','y'],
+['chg','Rewards pay for proof only','Packs charge on proof; a pack never holds something the goal needs.','T166','p','y','y'],
+['chg','One number on Today','Proofs this week plus the ring. Points, tiers and stamps live on You.','NAV-07','p','y','n'],
+]},
+{id:'plan',name:'Plan',vars:'Trail · Atlas · Deck · Term board · Questions',verdict:'Needs a course-and-topic spine, registration rules, and an honest proof rule.',rows:[
+['chg','Week cards by course and topic','The week leads with course/topic cards; progress rolls micro-topic → topic → course, with a "syllabus not written yet" state.','10b:32','p','p','p'],
+['add','Registration-aware courses','Non-CS students see only CS courses they may register for; unknown rules are marked unverified, never registrable.','10b:31 · T199','n','p','p'],
+['bad','Proven means code-scored checks','Fixture samples count course completion or a reviewed PR as proof. Not any more.','10b:33 · fixtures/plan.ts:34','x','p','p'],
+['add','Three full journeys','Software switcher (the lead demo), quant and founder end to end; thin goals get a partial roadmap.','10b:19,22','p','p','p'],
+['chg','Mechanical → software preset','Stretch fit, electives, outside steps with hours; interest beside evidence.','10b:34','p','p','n'],
+['add','New course lands','A mapped new course gets tags and links, plans are rechecked, the next question uses it; unmapped ones say why.','10b:14,21 · T219','n','n','p'],
+['add','Academic record, by term','Courses, credits, results and where each came from, kept apart from chat.','10b:16 · T198','p','p','p'],
+['chg','Mock forms by level band','Goal-specific forms; no level shown where a band has no items.','T193','p','p','p'],
+['chg','Catalogue-led steps with a source link','Steps come from the catalogue with Board/Studio scaffolding, not arbitrary web picks.','10b:18','p','p','p'],
+['chg','Left out, version history, goal ending','Keep: Add it back, plan diffs, the cup and letter, the next-goal handoff.','05b · plan-parts.tsx','y','y','p'],
+]},
+{id:'board',name:'Board',vars:'Ask the board · New kinds · Explainers · Saved & named',verdict:'Close. Two fixes: explain primitives are never graded, and lessons cite sources.',rows:[
+['bad','Explain primitives are never graded','The Explainers variant says all seven kinds end on a graded ask. Only checked components may.','04b:56-69 · board.tsx:177','x','p','n'],
+['add','Source chips on lessons','A lesson cites the page or video segment it used; code builds the link.','04b:50,116','n','p','p'],
+['add','Generated lesson, then fallback','Validate the command list, repair once, else a verified stock lesson; exact replays cached.','04b:93-99','p','p','n'],
+['add','Live drawing in conversation','Write, draw, mark, point and zoom while talking; no graded ask, no evidence.','04b:99','p','p','n'],
+['add','Focus tags move the pencil','The pencil reaches a line before the voice does; replayable, stripped from speech.','04b:72-87','p','p','n'],
+['chg','Computed answers, one ask per beat','The server owns answer keys; each graded beat ends on one ask.','04b:48,111','p','y','n'],
+['chg','Notebook pane with citations','Make me notes from cited chunks beside the lesson.','T221','p','y','p'],
+['add','Named loading steps, reduced motion','Loading names its step; reduced motion turns pointer travel into instant highlights.','04b:128','p','p','n'],
+['chg','New checked kinds','Graph traversal, sorting trace, probability tree, confusion matrix.','04b:56-69','y','p','n'],
+['chg','Tap a drawing to ask','Ask about exactly that element and the scene\'s current state.','04b:89','y','p','n'],
+]},
+{id:'agent',name:'Agent',vars:'Sidebar · Receipts · Margin · Talk · Palette',verdict:'The model underneath changed: one agent, tools, receipts that must not over-promise.',rows:[
+['chg','One agent, typed messages','Every message goes to one tool-using agent; talk and role-play are tools. Fixtures still preview routing.','DECISIONS §6 · T201','p','p','p'],
+['add','Tool calls shown as receipts','14 tools (propose_change, learn_this, source_passages, rehearse_switch, end_roleplay…). The wires show no tool registry.','DECISIONS:130 · T225','n','p','p'],
+['add','Role-play End, always visible','A persistent End control, plus the existing exact-word stop.','DECISIONS:131','n','p','y'],
+['chg','/btw stays outside the agent','Side questions stay a separate call. Palette already shows it.','DECISIONS:130','y','p','y'],
+['add','Goal switch talked through first','A respectful rehearsal before the proposal; committing stays the student\'s tap.','DECISIONS:105 · 04c','p','p','p'],
+['add','Explain this order','Forward plan path now; the "why not that" path waits.','T201 · 04c:52','p','p','p'],
+['chg','Graph-first citations','Find skills first, retrieve inside them, cite the best page.','04d · T228','p','p','x'],
+['bad','Forget and off the record can\'t over-promise','Receipts can\'t say "forgotten everywhere" until the cascade passes; T200 found the log still keeps it.','T200 · T228','x','p','x'],
+['add','Ungrounded answer label','If T229 lands: a general answer, labelled, with no citations.','T229 (open)','n','p','n'],
+['mov','Cited figures','P2 and flag-off until a person reviews each crop.','T223','n','n','p'],
+['chg','Full context, 50K ceiling','Profile, plan, memory, habits and session, refreshed from the database.','04i:35,51','p','p','y'],
+]},
+{id:'arena-home',name:'Arena · Home',vars:'Pre-match · Fight card · Season · Lobby · Rival',verdict:'Built around goal formats now, with Studio inside it.',rows:[
+['chg','Goal formats and band coverage','Home leads with the goal\'s real formats and only shows bands that have items.','05:60-68 · T193','p','p','p'],
+['bad','M20 marked Fixture','T218 makes market-making count for mastery.','T218:24-29 · lobby:52-56','x','n','p'],
+['bad','Reset sample data','Reset is admin-wide, not a student control.','10b:20 · home:49-54','x','n','y'],
+['chg','Studio is a tab in Arena','Canvas, Sheet, Game and Pad rooms live here.','03g:31-41 · T195','y','y','p'],
+['chg','Rival is your own best','A personal ghost; no peer ranking.','03d:155','y','p','p'],
+['chg','Ranked, Scrims, Arcade','Filter by proof, practice and fixture status.','03g:43-48','y','p','p'],
+]},
+{id:'arena-room',name:'Arena · Room',vars:'Call · Call + board · Customer · Market floor · Mock hall · Practice desk · Sprint',verdict:'New formats arrive; role-play gets a cap and a visible End.',rows:[
+['add','M22 proof problem','1–4 written problems; code checks the answer, a rubric reads the reasoning.','03g:65 · T218','n','n','p'],
+['add','GRE Quant mock and interview','Beyond the generic Quant test.','T218:12-22','p','n','p'],
+['chg','Role-play cap and End','12 turns or 15 minutes; End always on screen.','T195 · DECISIONS:119,131','p','p','y'],
+['mov','Market floor → Studio Game','Scores P&L and inventory; sits under Studio with M22.','03g:41,63 · T218','y','n','p'],
+['add','Every item names its source','Each item links its teaching source; external answers gated.','T192 · T216 · T221','p','p','p'],
+['add','Figure items held','A figure-required item waits until a reviewed figure is attached.','05:65 · T223','n','n','p'],
+['chg','M4 by goal','A blueprint per goal; no level without supply.','T193','p','p','p'],
+['chg','Studio task mix','Canvas, Sheet, Game, Pad, all code-scored.','03g · T195','p','p','p'],
+]},
+{id:'arena-report',name:'Arena · Report',vars:'Replay · Card · Redline · Next rep',verdict:'Keep the four; mark what is code-scored versus model feedback.',rows:[
+['chg','Code scores move proof','Fixed-code scores move proof; model feedback comes after and moves nothing.','10b:15 · 03g:26-29','p','p','y'],
+['chg','Rubric work stays Practised','Open work holds at Practised until 20–30 human-marked answers calibrate it.','03g:28 · T195','p','p','p'],
+['bad','M20 result says Fixture','Remove; mastery per T218.','T218','x','n','p'],
+['add','Reports for every format','Mock, sprint, customer, market, Quant and Studio each get a report.','03g:55-66','p','p','p'],
+['chg','Save wrong or flagged, after submit','Only after the mock ends.','05b:106','y','y','y'],
+]},
+{id:'notebook',name:'Notebook',vars:'Shelf · Library · Binder · Ask · Margin',verdict:'In good shape. Make citations and honest empties the visible spine.',rows:[
+['chg','Cited source blocks','Board lines, questions, side answers and own text saved with their source; duplicates merged.','05b:103-105 · T221','y','p','p'],
+['add','External citations and licence rules','Cite pages with provenance; official exam papers link-only.','03g:75-85 · T216 · T220','p','p','p'],
+['chg','Make me notes, cited','Weak skills first, cites class notes, Accept to file.','05b:111 · T221','y','p','p'],
+['chg','Honest empty state','Missing class notes stay empty; nothing invented.','05b:111 · T229','y','p','p'],
+['chg','Filing never proves','Code files by skill; notes never move mastery.','05b:105,110','y','y','p'],
+['chg','Notebook is a place and a pane','Pane opens on Board, the dock and Arena results.','NAV-05','y','p','p'],
+]},
+{id:'you',name:'You',vars:'Ledger · Specimen · Check-in · Passport · Term',verdict:'Gains a whole new section (the academic record) and a careful support flow.',rows:[
+['add','Academic record, term by term','Course, credits, grade scale, result, backlog or repeat, and where each row came from. Editable.','T198 · 03f:50','n','n','p'],
+['add','Credits left, eligibility, CGPA runway','Worked out from the record and sourced rules.','T198 · T199','n','p','p'],
+['add','Lighter week, when the student says so','Offer once when the student mentions a hard time; never inferred, no generic button. Half minutes, reviews only, streak frozen.','T202','n','p','p'],
+['add','End or extend, with expiry','End early or extend once; it expires by day 14, shown on the plan card.','T202:55','n','n','n'],
+['add','Support contacts and campus how-tos','Sourced national and campus contacts; guided admin tasks.','T209','n','p','n'],
+['chg','Minimal, expiring note','Store only the lighter-week expiry, deleted then. Declined means nothing kept.','T202:56-57','x','p','p'],
+['chg','Grades plan, never prove','Keep the careful fixture line; the /mvp simulator contradicts it.','10b:16-17,33','p','x','p'],
+['chg','What Plux thinks you know','Each skill, its proof word, the belief and why; "That\'s wrong" starts a 60-second check.','YOU-10','y','y','p'],
+]},
+{id:'admin',name:'Admin',vars:'Console · Bench',verdict:'The four-case queue becomes eight human review queues, plus rules and coverage.',rows:[
+['add','Human review, eight queues','Dated data, studio, key repairs, packs, labels, drafts, answer keys, figure crops.','T208','n','n','n'],
+['add','Reviewer and sign-off','Only a named human signs an asset; agents never label.','T208 · T196','n','n','n'],
+['add','Held answer keys','795 held keys by reason; accept the repair or keep hidden.','T208 · T230','n','p','n'],
+['add','Figure crop review','Check crop match and logos; 23 stay held.','T231','n','n','n'],
+['add','Sourced academic rules and gaps','Credit limits, minors, online credits, prerequisites, each dated; missing rules named.','T199','p','p','n'],
+['add','External coverage funnel','Collected → held → linked → indexed → licensed.','T224','n','n','n'],
+['add','Edit a student\'s record','The next request reads it and replans.','T198','n','n','p'],
+['chg','Eval cases with human labels','Safety, memory and off-record, path, side question, tools and claims.','T196 · T197','p','p','p'],
+]},
+];
+const K={add:'Add',chg:'Change',bad:'Wrong now',mov:'Moved'};
+const D={y:'y',p:'p',n:'',x:'x'};
+const T={y:'yes',p:'partial',n:'no',x:'contradicts'};
+let f='all';try{f=localStorage.getItem('wd-f')||'all'}catch(e){}
+function dot(l,v){return `<span title="${l}: ${T[v]}"><i class="${D[v]}"></i>${l}</span>`}
+function render(){
+  let n=0;const host=document.getElementById('list');
+  host.innerHTML=S.map(s=>{
+    const rows=s.rows.filter(r=>f==='all'||(f==='missing'?(r[4]==='n'||r[4]==='x'):r[0]===f));
+    n+=rows.length; if(!rows.length) return '';
+    return `<article class="screen" id="${s.id}"><header><div><h3>${s.name}</h3><div class="vars">${s.vars}</div><p class="verdict">${s.verdict}</p></div><a class="open" href="http://localhost:5194/wires?s=${s.id}" target="_blank" rel="noopener">Open in wires ↗</a></header><div class="rows">${rows.map(r=>`<div class="row"><span class="k ${r[0]}">${K[r[0]]}</span><div class="what"><b>${r[1]}</b><p>${r[2]}</p><div class="src">${r[3]}</div></div><div class="dots">${dot('W',r[4])}${dot('M',r[5])}${dot('B',r[6])}</div></div>`).join('')}</div></article>`;
+  }).join('');
+  document.getElementById('count').textContent=n+' rows';
+  document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+}
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;try{localStorage.setItem('wd-f',f)}catch(e){}render()});
+render();
+</script>

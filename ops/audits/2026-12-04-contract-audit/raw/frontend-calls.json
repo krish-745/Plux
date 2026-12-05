@@ -1,0 +1,1459 @@
+[
+ {
+  "app": "frontend",
+  "file": "frontend/src/base/hand.ts",
+  "line": 121,
+  "method": "GET",
+  "path_template": "/fonts/EMSTech.svg",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "static font asset, not backend"
+ },
+ {
+  "app": "frontend",
+  "file": "frontend/app/DevFeedback.tsx",
+  "line": 11,
+  "method": "(widget)",
+  "path_template": "http://localhost:4747",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "dev-only agentation endpoint, dropped in prod build; not backend"
+ },
+ {
+  "app": "frontend",
+  "file": "frontend/src/mvp/holo/shots/flip.mjs",
+  "line": 17,
+  "method": "GET",
+  "path_template": "http://127.0.0.1:${PORT}/json/list",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "Chrome DevTools screenshot script; tooling, not backend"
+ },
+ {
+  "app": "frontend",
+  "file": "frontend/src/mvp/holo/shots/hover.mjs",
+  "line": 17,
+  "method": "GET",
+  "path_template": "http://127.0.0.1:${PORT}/json/list",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "Chrome DevTools screenshot script; tooling, not backend"
+ },
+ {
+  "app": "frontend",
+  "file": "frontend/src/mvp/holo/shots/pack.mjs",
+  "line": 17,
+  "method": "GET",
+  "path_template": "http://127.0.0.1:${PORT}/json/list",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "Chrome DevTools screenshot script; tooling, not backend"
+ },
+ {
+  "app": "frontend",
+  "file": "frontend/scripts/shots.mjs",
+  "line": 39,
+  "method": "GET",
+  "path_template": "http://127.0.0.1:${PORT}/json/list",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "tooling"
+ },
+ {
+  "app": "frontend",
+  "file": "frontend/next.config.ts",
+  "line": 0,
+  "method": "-",
+  "path_template": "(none)",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "no rewrites, no proxy, no NEXT_PUBLIC_*, no app/api routes; output standalone. ZERO frontend->backend calls in frontend/"
+ },
+ {
+  "app": "onboarding-branch",
+  "file": "frontend/src/riffs/onboarding/v4/script.ts",
+  "line": 6,
+  "method": "GET",
+  "path_template": "/api/onboarding/options",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "comment only; \"samples until wired\". No call. Branch adds no fetch/api route vs prd-v2-build."
+ },
+ {
+  "app": "onboarding-branch",
+  "file": "frontend/src/riffs/notebook/v1/Notebook.tsx",
+  "line": 12,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/notebook",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "comment only: \"nothing here calls a server\""
+ },
+ {
+  "app": "onboarding-branch",
+  "file": "frontend/src/riffs/today/v2/data.ts",
+  "line": 2,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/today",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "comment only; sample data shaped like contract"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/api/[...path]/route.ts",
+  "line": 11,
+  "method": "GET|POST|PATCH|DELETE",
+  "path_template": "/api/{path...} -> ${API_URL||http://127.0.0.1:8000}/api/{path...}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "proxy route handler; forwards body/search; 90s timeout, 180s for professor/turn/stream and */tts; SSE+audio passthrough; env API_URL. Proxy only, no own data."
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/api.ts",
+  "line": 553,
+  "method": "GET|POST|PATCH|DELETE",
+  "path_template": "/api/${path}",
+  "payload_fields_sent": [
+   "JSON body"
+  ],
+  "response_fields_read": [],
+  "note": "base client api()/post()/del(); same-origin /api; detail errors read"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/api.ts",
+  "line": 593,
+  "method": "POST (SSE)",
+  "path_template": "/api/professor/turn/stream",
+  "payload_fields_sent": [
+   "body: Turn request incl client_turn_id"
+  ],
+  "response_fields_read": [
+   "event: ack|status|sentence|final",
+   "final=Turn"
+  ],
+  "note": "fetch stream parser; no EventSource"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/use-api.ts",
+  "line": 42,
+  "method": "GET",
+  "path_template": "/api/{path}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "useApi hook, generic; per-call paths below"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/page.tsx",
+  "line": 22,
+  "method": "GET",
+  "path_template": "/api/students",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/mock/page.tsx",
+  "line": 46,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/mock",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/mock/page.tsx",
+  "line": 86,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/mock/answers",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/page.tsx",
+  "line": 293,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/today?minutes={minutes}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "refreshOnFocus"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/page.tsx",
+  "line": 580,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/nudges",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/page.tsx",
+  "line": 602,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/habits",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/page.tsx",
+  "line": 608,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/habits/opt-in",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/plan/page.tsx",
+  "line": 86,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/semester",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/plan/page.tsx",
+  "line": 155,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/week",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/plan/page.tsx",
+  "line": 211,
+  "method": "GET",
+  "path_template": "/api/goals",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/plan/page.tsx",
+  "line": 277,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/options",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx",
+  "line": 111,
+  "method": "POST",
+  "path_template": "/api/items/{item_id}/flag",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx",
+  "line": 252,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/blocks/{topic}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx",
+  "line": 262,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/sessions",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx",
+  "line": 305,
+  "method": "POST",
+  "path_template": "/api/items/{item_id}/hint",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx",
+  "line": 359,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/blocks/{topic}/answers",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/practise/[topic]/page.tsx",
+  "line": 393,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/blocks/{topic}/answers",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/you/page.tsx",
+  "line": 89,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/model",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/s/[sid]/you/page.tsx",
+  "line": 90,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/progress",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 116,
+  "method": "PATCH",
+  "path_template": "/api/onboarding/{id}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 151,
+  "method": "GET",
+  "path_template": "/api/onboarding/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 189,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/speech",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 209,
+  "method": "GET",
+  "path_template": "/api/onboarding/options?{query}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 225,
+  "method": "POST",
+  "path_template": "/api/onboarding",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 461,
+  "method": "GET",
+  "path_template": "/api/onboarding/options?semester={sem}&programme={programme}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 799,
+  "method": "POST",
+  "path_template": "/api/onboarding/{id}/check/next",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 817,
+  "method": "POST",
+  "path_template": "/api/onboarding/{id}/check/answer",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 835,
+  "method": "POST",
+  "path_template": "/api/onboarding/{id}/check/skip",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 1101,
+  "method": "POST",
+  "path_template": "/api/onboarding/{id}/finish",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 1297,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draftId}/guide",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/app/start/page.tsx",
+  "line": 1388,
+  "method": "POST",
+  "path_template": "/api/onboarding/{draftId}/ask",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-coverage.tsx",
+  "line": 57,
+  "method": "GET",
+  "path_template": "/api/admin/coverage",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-coverage.tsx",
+  "line": 163,
+  "method": "GET",
+  "path_template": "/api/admin/coverage.csv",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "anchor download href"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-data.tsx",
+  "line": 52,
+  "method": "GET",
+  "path_template": "/api/admin/lookup/courses?q={q} | admin/lookup/questions?q={q}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-data.tsx",
+  "line": 95,
+  "method": "PATCH",
+  "path_template": "/api/admin/edit/course/{code}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-data.tsx",
+  "line": 211,
+  "method": "GET",
+  "path_template": "/api/admin/lookup/question/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-data.tsx",
+  "line": 232,
+  "method": "PATCH",
+  "path_template": "/api/admin/edit/question/{id}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-data.tsx",
+  "line": 423,
+  "method": "GET",
+  "path_template": "/api/admin/edits?limit=100",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-edit.tsx",
+  "line": 64,
+  "method": "GET",
+  "path_template": "/api/students",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-edit.tsx",
+  "line": 65,
+  "method": "GET",
+  "path_template": "/api/goals",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-edit.tsx",
+  "line": 91,
+  "method": "PATCH",
+  "path_template": "/api/admin/edit/student/{sid}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-edit.tsx",
+  "line": 166,
+  "method": "POST",
+  "path_template": "/api/admin/edit/score",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-edit.tsx",
+  "line": 245,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/clock/advance",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-edit.tsx",
+  "line": 259,
+  "method": "POST",
+  "path_template": "/api/sim/{sid}/week",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-live.tsx",
+  "line": 92,
+  "method": "GET",
+  "path_template": "/api/admin/live/{sid}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-live.tsx",
+  "line": 105,
+  "method": "POST",
+  "path_template": "/api/admin/live/{sid}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-live.tsx",
+  "line": 120,
+  "method": "POST",
+  "path_template": "/api/admin/live/{sid}/undo",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-onboarding.tsx",
+  "line": 22,
+  "method": "GET",
+  "path_template": "/api/admin/onboarding",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-overview.tsx",
+  "line": 46,
+  "method": "GET",
+  "path_template": "/api/admin/attention",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-overview.tsx",
+  "line": 119,
+  "method": "GET",
+  "path_template": "/api/admin/feed?after={cursor}&limit=50",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-overview.tsx",
+  "line": 182,
+  "method": "GET",
+  "path_template": "/api/admin/overview",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-overview.tsx",
+  "line": 183,
+  "method": "GET",
+  "path_template": "/api/admin/digest/cohort",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-shell.tsx",
+  "line": 53,
+  "method": "GET",
+  "path_template": "/api/admin/status",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-speech-models.tsx",
+  "line": 20,
+  "method": "GET",
+  "path_template": "/api/speech/config",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-student.tsx",
+  "line": 89,
+  "method": "POST",
+  "path_template": "/api/admin/journey/{sid}/fast-forward",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-student.tsx",
+  "line": 293,
+  "method": "GET",
+  "path_template": "/api/admin/patterns/{sid}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-student.tsx",
+  "line": 349,
+  "method": "GET",
+  "path_template": "/api/admin/journey/{sid}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-student.tsx",
+  "line": 350,
+  "method": "GET",
+  "path_template": "/api/admin/digest/student/{sid}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-students.tsx",
+  "line": 27,
+  "method": "GET",
+  "path_template": "/api/admin/patterns",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-system.tsx",
+  "line": 40,
+  "method": "GET",
+  "path_template": "/api/admin/status",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/a-system.tsx",
+  "line": 45,
+  "method": "POST",
+  "path_template": "/api/admin/reset",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-checks.tsx",
+  "line": 76,
+  "method": "GET",
+  "path_template": "/api/admin/checks",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-checks.tsx",
+  "line": 85,
+  "method": "POST",
+  "path_template": "/api/admin/checks/run",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-cost.tsx",
+  "line": 32,
+  "method": "GET",
+  "path_template": "/api/admin/cost?days_per_week={dpw}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-situations.tsx",
+  "line": 24,
+  "method": "GET",
+  "path_template": "/api/admin/situations",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-situations.tsx",
+  "line": 32,
+  "method": "POST",
+  "path_template": "/api/admin/situations/{id}/run",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time-detail.tsx",
+  "line": 98,
+  "method": "GET",
+  "path_template": "/api/admin/digest/scenario/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time-detail.tsx",
+  "line": 117,
+  "method": "GET",
+  "path_template": "/api/admin/time/scenarios/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time-detail.tsx",
+  "line": 125,
+  "method": "DELETE",
+  "path_template": "/api/admin/time/scenarios/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time-detail.tsx",
+  "line": 277,
+  "method": "POST",
+  "path_template": "/api/admin/time/compare",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time.tsx",
+  "line": 22,
+  "method": "GET",
+  "path_template": "/api/admin/students",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time.tsx",
+  "line": 23,
+  "method": "GET",
+  "path_template": "/api/admin/time/personas",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time.tsx",
+  "line": 42,
+  "method": "POST",
+  "path_template": "/api/admin/time/scenarios",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time.tsx",
+  "line": 118,
+  "method": "GET",
+  "path_template": "/api/admin/time/scenarios",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-time.tsx",
+  "line": 130,
+  "method": "DELETE",
+  "path_template": "/api/admin/time/scenarios/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-twins.tsx",
+  "line": 53,
+  "method": "GET",
+  "path_template": "/api/admin/students",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/admin/b-twins.tsx",
+  "line": 65,
+  "method": "POST",
+  "path_template": "/api/admin/twins?student={chosen}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/actions.ts",
+  "line": 34,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/plan-log/{version}/put-back",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/actions.ts",
+  "line": 52,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/proposals/{pid}/approve",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/actions.ts",
+  "line": 71,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/{reject-course|goal|options/choose}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/actions.ts",
+  "line": 140,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/proposals/{id}/decline",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/change-card.tsx",
+  "line": 101,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/changes/{version}/explanation",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/feedback-bar.tsx",
+  "line": 24,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/changes/{version}/feedback",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 20,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/memory",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 47,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/memory/pause",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 71,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/memory/{id}/confirm",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 74,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/memory/{id}/reject",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 99,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/memory",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 137,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/memory/forget-all",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 170,
+  "method": "PATCH",
+  "path_template": "/api/students/{sid}/memory/{id}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 198,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/memory/{id}/pin",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/memory-panel.tsx",
+  "line": 209,
+  "method": "DELETE",
+  "path_template": "/api/students/{sid}/memory/{id}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/past-papers.tsx",
+  "line": 19,
+  "method": "GET",
+  "path_template": "/api/topics/{topic}/past-papers?student_id={sid}&limit=6",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/past-weeks.tsx",
+  "line": 152,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/past",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/path-view.tsx",
+  "line": 102,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/week",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/pending-changes.tsx",
+  "line": 21,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/proposals",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/plan-log.tsx",
+  "line": 23,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan-log?limit=40",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/plan-log.tsx",
+  "line": 110,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/plan-log/{version}/object",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 187,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/speech/spoken-upto",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 335,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/threads",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 337,
+  "method": "GET",
+  "path_template": "/api/threads/{id}?limit=60",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 338,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/proposals",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 343,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/nudges",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 484,
+  "method": "POST",
+  "path_template": "/api/professor/turn",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 503,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/voice/pending/{id}/{confirm|cancel}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 529,
+  "method": "POST",
+  "path_template": "/api/threads/{id}/asides/{dbId}/save",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 537,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/threads?limit=12",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 803,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/nudges/{id}/opened",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/professor-dock.tsx",
+  "line": 815,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/nudges/{id}/dismissed",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/progress-bits.tsx",
+  "line": 131,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/outside/{skill}",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/ready-next.tsx",
+  "line": 14,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/ready-next",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/shell.tsx",
+  "line": 44,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/nudges",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/shell.tsx",
+  "line": 122,
+  "method": "GET",
+  "path_template": "/api/students",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/shell.tsx",
+  "line": 123,
+  "method": "GET",
+  "path_template": "/api/admin/status",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/stage-b-card.tsx",
+  "line": 40,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/plan/semester",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/components/funda/stage-b-card.tsx",
+  "line": 75,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/profile",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/use-speech.ts",
+  "line": 118,
+  "method": "GET",
+  "path_template": "/api/speech/config",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/use-speech.ts",
+  "line": 129,
+  "method": "GET",
+  "path_template": "/api/students/{sid}/speech",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/use-speech.ts",
+  "line": 167,
+  "method": "POST",
+  "path_template": "/api/students/{sid}/speech",
+  "payload_fields_sent": [
+   "(body, see call site)"
+  ],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/player.ts",
+  "line": 27,
+  "method": "GET",
+  "path_template": "/api/onboarding/{id}/say?{q} | students/{sid}/speech/{tts|say}?{q} | speech/{tts|say}?{q}",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "via api()/post()/useApi"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/client.ts",
+  "line": 57,
+  "method": "GET",
+  "path_template": "/speech/manifest.json | model file urls",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "same-origin static speech models, not backend"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/models.ts",
+  "line": 20,
+  "method": "GET",
+  "path_template": "/speech/manifest.json | model file urls",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "same-origin static speech models, not backend"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/lib/speech/models.ts",
+  "line": 88,
+  "method": "GET",
+  "path_template": "/speech/manifest.json | model file urls",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "same-origin static speech models, not backend"
+ },
+ {
+  "app": "prototype/web",
+  "file": "prototype/web/next.config.ts",
+  "line": 0,
+  "method": "-",
+  "path_template": "(headers only)",
+  "payload_fields_sent": [],
+  "response_fields_read": [],
+  "note": "COOP/COEP + CSP connect-src self; no rewrites; no NEXT_PUBLIC_*; API_URL only in route.ts"
+ }
+]

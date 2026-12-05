@@ -20,4 +20,4 @@
 - **Toggle labels describe the ON state.** Avoid "Don't…" or "Disable…".
 - **Placeholders** give an example in the expected format ("e.g. CS201").
 - **Plurals:** build whole strings with `Intl.PluralRules` or explicit forms, not `n === 1 ? '' : 's'` glued onto a word.
-- **Funda's voice:** the Professor speaks in short, plain sentences, never shames, and never invents urgency (`design`, PRN-08).
+- **Plux's voice:** short, plain sentences; she never shames and never invents urgency (`design`, PRN-08). One `!` per screen, only in a celebration (CPY-07). Write and score copy with the `copy-voice` skill, and run `scripts/copy-lint.py`.

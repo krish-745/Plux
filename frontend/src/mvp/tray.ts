@@ -1,0 +1,62 @@
+/**
+ * The changes tray (NAV-03, NAV-04, R-189): everything Plux changed or proposed today, newest first, each with Accept or
+ * Undo. It reads the stores that already hold those changes (the plan's log, the notebook's proposal, kept memories)
+ * and adds nothing of its own, so the tray and the places can never disagree. Pure apart from the actions it calls.
+ */
+import { journey } from '@/base/journey'
+import { approve, decline, keep, log, NOT_THIS, redo, undo, type Change } from './log'
+import { accept as nbAccept, decline as nbDecline, notebook, undo as nbUndo } from './notebook'
+
+export type TrayKind = 'plan' | 'notebook' | 'memory'
+export type TrayState = 'waiting' | 'done' | 'undone' | 'settled'
+export interface TrayItem {
+  id: string
+  kind: TrayKind
+  title: string
+  why: string
+  /** Waiting for a yes, done by Plux and undoable, taken back, or settled by the student. */
+  state: TrayState
+  /** What the settled state says ("You approved"). */
+  said?: string
+  href?: string
+}
+export const KIND_WORD: Record<TrayKind, string> = { plan: 'Plan', notebook: 'Notebook', memory: 'Memory' }
+
+const planState = (c: Change): TrayState => (c.state === 'proposed' ? 'waiting' : c.state === 'applied' ? 'done' : c.state === 'undone' ? 'undone' : 'settled')
+const SAID: Partial<Record<Change['state'], string>> = { approved: 'You approved', declined: 'You said not this' }
+
+/** Today's changes, newest first. */
+export function trayItems(): TrayItem[] {
+  const plan = log.changes
+    .filter((c) => c.persona === journey.personaId && c.day === log.today)
+    .map<TrayItem>((c) => ({ id: c.id, kind: 'plan', title: c.title, why: c.why, state: planState(c), said: SAID[c.state], href: c.href }))
+    .reverse()
+  const p = notebook.proposal
+  const nb: TrayItem[] = journey.personaId === 'sde' ? [{ id: `nb-${p.id}`, kind: 'notebook', title: p.title, why: p.why, state: p.state === 'proposed' || p.state === 'editing' ? 'waiting' : p.state === 'accepted' ? 'done' : 'settled', said: p.state === 'declined' ? 'You declined' : undefined, href: '#notebook' }] : []
+  const mem = log.memories.filter((m) => m.persona === journey.personaId && m.day === log.today).map<TrayItem>((m) => ({ id: m.id, kind: 'memory', title: m.what, why: m.detail, state: 'done' })).reverse()
+  /* What waits for a yes comes first; then the rest, newest first. */
+  const all = [...plan, ...nb, ...mem]
+  return [...all.filter((x) => x.state === 'waiting'), ...all.filter((x) => x.state !== 'waiting')]
+}
+/** NAV-04: one badge at most, and only for what waits for a yes. */
+export const waiting = () => trayItems().filter((x) => x.state === 'waiting').length
+
+export function trayAccept(it: TrayItem) {
+  if (it.kind === 'plan') approve(it.id)
+  else if (it.kind === 'notebook') nbAccept()
+}
+export function trayDecline(it: TrayItem) {
+  if (it.kind === 'plan') decline(it.id, NOT_THIS[2]!)
+  else if (it.kind === 'notebook') nbDecline()
+}
+export function trayUndo(it: TrayItem) {
+  if (it.kind === 'plan') undo(it.id)
+  else if (it.kind === 'notebook') nbUndo()
+  else log.memories = log.memories.filter((m) => m.id !== it.id)
+}
+export function trayRedo(it: TrayItem) {
+  if (it.kind === 'plan') redo(it.id)
+}
+export function trayKeep(it: TrayItem) {
+  if (it.kind === 'plan') keep(it.id)
+}

@@ -1,4 +1,4 @@
-"""The Professor's tools (Part 4 §4.2, decision PC-11). A fixed list of seven, the same bytes on every call; the
+"""The Professor's tools (Part 4 §4.2, decision PC-11). Fixed definitions, the same bytes on every call; the
 executor refuses in code instead of removing a tool (Manus), and every result is a fact from records.
 
 Tiers: read (always allowed) · propose · write (the student's own notes, through the memory gate) · UI.
@@ -23,6 +23,10 @@ from experiments.prototype_1_3.outcomes import blocked_answer
 from prototype.api import copilot, db
 
 RESULT_TOKENS = 1500
+SOURCE_TOOL_INSTRUCTION = (
+    "For ‘learn this’ on a served item, use learn_this. For evidence about a skill, use source_passages and cite "
+    "the returned passages. For ‘make me notes’, use make_notes; present its citation blocks as one draft."
+)
 TAB_LABEL = {"week": "See this week", "semester": "See your semesters", "history": "See plan history"}
 KINDS = ["change_goal", "choose_option", "reject_course", "set_hours"]
 
@@ -40,10 +44,12 @@ CREATE TABLE IF NOT EXISTS p1_tool_calls (
   at         timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS p1_tool_calls_student ON p1_tool_calls (student_id, id);
+ALTER TABLE p1_tool_calls ADD COLUMN IF NOT EXISTS result jsonb;  -- T254: what the tool returned (already capped by _cut)
 """
 TABLES = ("p1_tool_calls",)
 
-TIER = {"search_notes": "read", "look_up": "read", "recall": "read", "check_change": "read",
+TIER = {"search_notes": "read", "learn_this": "read", "source_passages": "read", "make_notes": "propose",
+        "look_up": "read", "recall": "read", "check_change": "read",
         "propose_change": "propose", "remember": "write", "show": "ui",
         "list_open": "read", "request_decision": "propose"}  # the last two only on speech turns (Part 5 v3 §5.7)
 
@@ -79,9 +85,20 @@ DEFINITIONS = sorted([
          "type": {"type": "string", "enum": ["about", "learning", "goals", "pointers"]},
          "name": {"type": "string"}, "description": {"type": "string"}, "body": {"type": "string"}},
          "required": ["type", "name", "description", "body"]}},
-    {"name": "search_notes", "description": "Search the student's course notes. Returns up to 4 passages with ids "
-     "N1..N4 and their source.",
+    {"name": "search_notes", "description": "Search study material by query. Returns up to four excerpts with "
+     "citation ids. Use source_passages to retrieve provenance and citations for an exact skill.",
      "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "learn_this", "description": "Find teaching sources for a served practice or mock item. Cite their "
+     "titles and provenance. A link-only source provides a URL.",
+     "input_schema": {"type": "object", "properties": {"item_id": {"type": "string"}}, "required": ["item_id"]}},
+    {"name": "source_passages", "description": "Find cited passages for one exact skill id. Internal notes are "
+     "included when available. External text is available only when external grounding is enabled.",
+     "input_schema": {"type": "object", "properties": {"skill_id": {"type": "string"}}, "required": ["skill_id"]}},
+    {"name": "make_notes", "description": "Draft a Notebook proposal when the student requests notes. Each block "
+     "cites the original passage. This tool only drafts.",
+     "input_schema": {"type": "object", "properties": {"skill_ids": {"type": "array", "items": {"type": "string"},
+                                                                      "minItems": 1, "maxItems": 12}},
+                      "required": ["skill_ids"]}},
     {"name": "show", "description": "Open something on screen, or put a button for it in the reply. 'tab' and "
      "'source' work only when the page's can_show lists them. Ends the turn.",
      "input_schema": {"type": "object", "properties": {
@@ -133,6 +150,7 @@ class Ctx:
     proposal: dict | None = None
     ended: bool = False
     passages: list = field(default_factory=list)
+    notebook_draft: dict | None = None
     modality: str = "text"
     focused: dict | None = None
     voice: dict | None = None  # a pending decision request_decision made
@@ -184,10 +202,10 @@ def run(ctx: Ctx, name: str, args: dict) -> dict:
     ms = int((time.monotonic() - t0) * 1000)
     try:
         with db.cursor() as cur:
-            cur.execute("INSERT INTO p1_tool_calls (turn_id, thread_id, student_id, name, args, ok, error, ms) "
-                        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+            cur.execute("INSERT INTO p1_tool_calls (turn_id, thread_id, student_id, name, args, ok, error, ms, result) "
+                        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                         (ctx.turn_key, (ctx.thread or {}).get("id"), ctx.sid, name, Jsonb(args or {}),
-                         "error" not in out, out.get("error") if isinstance(out, dict) else None, ms))
+                         "error" not in out, out.get("error") if isinstance(out, dict) else None, ms, Jsonb(out, dumps=lambda v: json.dumps(v, default=str))))
     except Exception:  # noqa: BLE001 - the log never breaks a turn
         pass
     ctx.results.setdefault(name, []).append(out)
@@ -256,6 +274,39 @@ def _preview_change(ctx: Ctx, kind: str, payload: dict) -> dict:
 
 class _Impl:
     @staticmethod
+    def learn_this(ctx: Ctx, item_id: str) -> dict:
+        from prototype.api import source_material
+
+        return {"teaching_sources": source_material.learn_this(
+            item_id, source_material.profile_graphs(ctx.w.profile(ctx.sid)), limit=4)}
+
+    @staticmethod
+    def source_passages(ctx: Ctx, skill_id: str) -> dict:
+        from prototype.api import source_material
+
+        rows = source_material.source_passages(skill_id, source_material.profile_graphs(ctx.w.profile(ctx.sid)),
+                                               limit=3)
+        ctx.passages.extend(row for row in rows if row["text"])
+        for row in rows:
+            ctx.sources.extend(row["sources"])
+        return {"passages": [{**row, "text": row["text"][:500]} for row in rows]}
+
+    @staticmethod
+    def make_notes(ctx: Ctx, skill_ids: list[str]) -> dict:
+        from prototype.api import source_material
+
+        if not isinstance(skill_ids, list) or not 1 <= len(skill_ids) <= 12 or not all(
+            isinstance(skill, str) and 0 < len(skill) <= 160 for skill in skill_ids
+        ):
+            return {"error": "make_notes requires one to twelve exact skill ids"}
+        draft = source_material.notes_draft(skill_ids, source_material.profile_graphs(ctx.w.profile(ctx.sid)))
+        if draft["status"] == "proposed":
+            ctx.notebook_draft = draft
+        # The Notebook endpoint provides the full draft. Keep model tool results within their token budget.
+        return {**draft, "blocks": [{**row, "content": {**row["content"], "text": row["content"]["text"][:300]}}
+                                    for row in draft["blocks"][:4]], "skill_ids": skill_ids}
+
+    @staticmethod
     def search_notes(ctx: Ctx, query: str) -> dict:
         from prototype.api import retrieval_port
 
@@ -263,12 +314,12 @@ class _Impl:
         qvec = None
         if ctx.query_vector is not None:
             qvec = (ctx.query_vector() or False) if text == ctx.request_text else False
-        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), text, 4, qvec=qvec)
+        ps = retrieval_port.study_passages(ctx.w.profile(ctx.sid), text, 4, qvec=qvec)
         ctx.passages += ps
         for p in ps:
             ctx.sources += p.get("sources") or []
         return {"passages": [{"id": f"N{i}", "text": p["text"], "source": (p.get("sources") or [{}])[0].get("label")}
-                             for i, p in enumerate(ps, 1)]} if ps else {"passages": [], "note": "no notes match"}
+                             for i, p in enumerate(ps, 1)]} if ps else {"passages": [], "note": "no study material matches"}
 
     @staticmethod
     def look_up(ctx: Ctx, what: str, id: str | None = None) -> dict:  # noqa: A002

@@ -10,7 +10,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
 
 from experiments.prototype_1_3.orchestrator import PlanInvalid
-from prototype.api import db, notebook
+from prototype.api import db, notebook, source_material
 from prototype.api.engine import world
 from prototype.api.gate_mock import _student
 from prototype.api.quant_mock import Quote, _scenarios
@@ -85,18 +85,20 @@ def _save_report_card(conn, sid, project_id, task, report):
     """Save the code-authored card in the same transaction as project completion."""
     block_id = uuid5(NAMESPACE_URL, f"funda:studio:{project_id}")
     with conn.cursor() as cur:
-        notebook._lock_student(cur, sid)
-        cur.execute("""INSERT INTO p1_notebook_versions
-                       (student_id, block_id, version, kind, source_id, author, content)
-                       VALUES (%s, %s, 1, 'scene', %s, 'verbatim', %s) ON CONFLICT DO NOTHING""",
-                    (sid, block_id, task.id, Jsonb({"title": task.title, "report": report,
-                                                  "studio_project_id": str(project_id)})))
+        notebook.save_scene_once(cur, sid, block_id, task.id,
+                                 {"title": task.title, "report": report, "studio_project_id": str(project_id)})
 
 
 @router.get("/tasks")
 def tasks(sid: str) -> dict:
     with _student(sid):
-        return {"tasks": [task.public() for task in TASKS.values()]}
+        return {"tasks": [
+            {**task.public(), **({"prep_sources": [
+                {key: row[key] for key in ("source_id", "source_title", "citation", "licence", "url", "provenance")}
+                for skill in task.prep_skills for row in source_material.learning_links(skill)[:2]
+            ]} if task.prep_skills else {})}
+            for task in TASKS.values()
+        ]}
 
 
 @router.get("/projects")

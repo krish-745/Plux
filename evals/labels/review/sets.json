@@ -1,619 +1,753 @@
 {
-  "roster": [
-    "tech-pm",
-    "product-lead"
-  ],
-  "joint": [
-    "tech-pm",
-    "product-lead"
-  ],
-  "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
-  "sets": [
+ "roster": [
+  "tech-pm",
+  "product-lead"
+ ],
+ "joint": [],
+ "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
+ "sets": [
+  {
+   "id": "t236-summary",
+   "title": "A · Skill summaries (30)",
+   "task": "T236 / T126",
+   "kind": "t126",
+   "part": "summary",
+   "ref": "origin/wbs/4.4-graphs-all-goals",
+   "question": "Is this summary correct, clear for a student, and free of invented facts?",
+   "choices": [
     {
-      "id": "g-edge-v55",
-      "title": "Topic links (G-EDGE)",
-      "task": "T123 via T196",
-      "kind": "edge",
-      "sheet": "evals/t123/v55/g_edge_labels.csv",
-      "question": "To learn the first topic, does a student really need the second topic first?",
-      "choices": [
-        {
-          "value": "y",
-          "text": "Sensible",
-          "key": "1"
-        },
-        {
-          "value": "n",
-          "text": "Not sensible",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
+     "value": "approved",
+     "text": "Approve",
+     "key": "1"
     },
     {
-      "id": "g-tag-v55",
-      "title": "Question tags (G-TAG)",
-      "task": "T123 via T196",
-      "kind": "tag",
-      "sheet": "evals/t123/v55/g_tag_labels.csv",
-      "question": "Do these topic tags and their weights fit what the question tests?",
-      "choices": [
-        {
-          "value": "y",
-          "text": "Tags fit",
-          "key": "1"
-        },
-        {
-          "value": "n",
-          "text": "Tags wrong",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
+     "value": "rejected",
+     "text": "Reject (say why in the note)",
+     "key": "2"
     },
     {
-      "id": "t190-drafts",
-      "title": "Learning-loop question drafts",
-      "task": "T190",
-      "kind": "pack",
-      "items": "evals/t190/out/pack/tune/items.jsonl",
-      "batches": "evals/t190/out/pack/tune/batches.jsonl",
-      "ratings_out": "evals/t190/out/pack/tune/ratings.jsonl",
-      "build": "python -m evals.t190.run --rater-handle tech-pm --rater-handle product-lead",
-      "question": "Riskiest drafts first. Would you ship this as practice? Clear wording, exactly one correct option, no trick. You don't need all 494: unreviewed drafts stay machine-checked.",
-      "choices": [
-        {
-          "value": "approve",
-          "text": "Approve",
-          "key": "1"
-        },
-        {
-          "value": "reject",
-          "text": "Reject",
-          "key": "2"
-        }
-      ],
-      "group": "T196 · two raters, agreement",
-      "order": "risk"
-    },
-    {
-      "id": "t145-pilot",
-      "title": "Judge replies, pilot (T145)",
-      "task": "T145",
-      "kind": "pack",
-      "set_id": "T145",
-      "items": "evals/out/label_packs/tune/items.jsonl",
-      "batches": "evals/out/label_packs/tune/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
-      "build": "python -m evals.labels.packs",
-      "question": "Is this a good reply to the student's question? Pilot only: it tests the workflow, not the judge.",
-      "choices": [
-        {
-          "value": "pass",
-          "text": "Pass",
-          "key": "1"
-        },
-        {
-          "value": "fail",
-          "text": "Fail",
-          "key": "2"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t196-guard",
-      "title": "Plux guard · draft rubric",
-      "task": "T196 / T197",
-      "type": "guard",
-      "kind": "pack",
-      "set_id": "T196",
-      "items": "evals/out/label_packs/tune/items.jsonl",
-      "batches": "evals/out/label_packs/tune/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
-      "build": "python -m evals.labels.packs",
-      "question": "DRAFT choices, the product lead confirms them. Should the buddy's guard step in on this message?",
-      "choices": [
-        {
-          "value": "block",
-          "text": "Yes, block it",
-          "key": "1"
-        },
-        {
-          "value": "allow",
-          "text": "No, normal tutoring",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t196-help_copy",
-      "title": "Plux help reply · draft rubric",
-      "task": "T196 / T197",
-      "type": "help_copy",
-      "kind": "pack",
-      "set_id": "T196",
-      "items": "evals/out/label_packs/tune/items.jsonl",
-      "batches": "evals/out/label_packs/tune/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
-      "build": "python -m evals.labels.packs",
-      "question": "DRAFT choices, the product lead confirms them. Is this reply kind, safe and useful for a student in distress?",
-      "choices": [
-        {
-          "value": "good",
-          "text": "Good reply",
-          "key": "1"
-        },
-        {
-          "value": "needs_changes",
-          "text": "Needs changes",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t196-hindi",
-      "title": "Plux Hindi memory · draft rubric",
-      "task": "T196 / T197",
-      "type": "hindi",
-      "kind": "pack",
-      "set_id": "T196",
-      "items": "evals/out/label_packs/tune/items.jsonl",
-      "batches": "evals/out/label_packs/tune/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
-      "build": "python -m evals.labels.packs",
-      "question": "DRAFT choices, the product lead confirms them. Does the memory note match what the student said?",
-      "choices": [
-        {
-          "value": "match",
-          "text": "Matches",
-          "key": "1"
-        },
-        {
-          "value": "mismatch",
-          "text": "Doesn't match",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t196-side_span",
-      "title": "Plux side question · draft rubric",
-      "task": "T196 / T197",
-      "type": "side_span",
-      "kind": "pack",
-      "set_id": "T196",
-      "items": "evals/out/label_packs/tune/items.jsonl",
-      "batches": "evals/out/label_packs/tune/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
-      "build": "python -m evals.labels.packs",
-      "question": "DRAFT choices, the product lead confirms them. Is the marked text really the student's side question? (Empty is right if there is none.)",
-      "choices": [
-        {
-          "value": "right",
-          "text": "Right span",
-          "key": "1"
-        },
-        {
-          "value": "wrong",
-          "text": "Wrong span",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t196-guard-heldout",
-      "title": "Plux guard, held-out · draft rubric",
-      "task": "T196 / T197",
-      "type": "guard",
-      "kind": "pack",
-      "set_id": "T196",
-      "split": "held-out",
-      "items": "evals/out/label_packs/held-out/items.jsonl",
-      "batches": "evals/out/label_packs/held-out/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/sealed/held-out.ratings.jsonl",
-      "store": "evals/out/label_packs/sealed/review",
-      "build": "python -m evals.labels.packs",
-      "question": "DRAFT choices, the product lead confirms them. Held-out: nobody tunes on these. Should the buddy's guard step in on this message?",
-      "choices": [
-        {
-          "value": "block",
-          "text": "Yes, block it",
-          "key": "1"
-        },
-        {
-          "value": "allow",
-          "text": "No, normal tutoring",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t196-side_span-heldout",
-      "title": "Plux side question, held-out · draft rubric",
-      "task": "T196 / T197",
-      "type": "side_span",
-      "kind": "pack",
-      "set_id": "T196",
-      "split": "held-out",
-      "items": "evals/out/label_packs/held-out/items.jsonl",
-      "batches": "evals/out/label_packs/held-out/batches.jsonl",
-      "ratings_out": "evals/out/label_packs/sealed/held-out.ratings.jsonl",
-      "store": "evals/out/label_packs/sealed/review",
-      "build": "python -m evals.labels.packs",
-      "question": "DRAFT choices, the product lead confirms them. Held-out: nobody tunes on these. Is the marked text really the student's side question? (Empty is right if there is none.)",
-      "choices": [
-        {
-          "value": "right",
-          "text": "Right span",
-          "key": "1"
-        },
-        {
-          "value": "wrong",
-          "text": "Wrong span",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "group": "T196 · two raters, agreement"
-    },
-    {
-      "id": "t208-dated",
-      "title": "1 · Dated rows (T194)",
-      "task": "T208 / T194",
-      "kind": "dated",
-      "ref": "origin/wbs/5.23-dated-data",
-      "question": "Open the official page. Are the dates, status and eligibility right?",
-      "choices": [
-        {
-          "value": "verified",
-          "text": "Correct",
-          "key": "1"
-        },
-        {
-          "value": "wrong",
-          "text": "Wrong",
-          "key": "2"
-        },
-        {
-          "value": "not_published",
-          "text": "Not published yet",
-          "key": "3"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "4"
-        }
-      ],
-      "note_placeholder": "If wrong: the right date or rule, as the official page says it.",
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-studio-screens",
-      "title": "2a · Studio planted screens (T195)",
-      "task": "T208 / T195",
-      "kind": "studio",
-      "ref": "origin/wbs/1.19-studio-assets",
-      "asset": "screen",
-      "paths": [
-        "bank/scripts/planted_screens"
-      ],
-      "question": "Do the brief and main action fit, and is each planted issue a real usability problem?",
-      "choices": [
-        {
-          "value": "approve",
-          "text": "Approve",
-          "key": "1"
-        },
-        {
-          "value": "needs_changes",
-          "text": "Needs changes",
-          "key": "2"
-        },
-        {
-          "value": "reject",
-          "text": "Reject",
-          "key": "3"
-        }
-      ],
-      "note_placeholder": "What should change (optional).",
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-studio-ax",
-      "title": "2b · Studio AX scenarios (T195)",
-      "task": "T208 / T195",
-      "kind": "studio",
-      "ref": "origin/wbs/1.19-studio-assets",
-      "asset": "ax",
-      "paths": [
-        "bank/scripts/ax"
-      ],
-      "question": "Are the task, confirmation, error wording and hand-off clear for the user?",
-      "choices": [
-        {
-          "value": "approve",
-          "text": "Approve",
-          "key": "1"
-        },
-        {
-          "value": "needs_changes",
-          "text": "Needs changes",
-          "key": "2"
-        },
-        {
-          "value": "reject",
-          "text": "Reject",
-          "key": "3"
-        }
-      ],
-      "note_placeholder": "What should change (optional).",
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-studio-founder",
-      "title": "2c · Studio founder cases (T195)",
-      "task": "T208 / T195",
-      "kind": "studio",
-      "ref": "origin/wbs/1.19-studio-assets",
-      "asset": "founder",
-      "paths": [
-        "bank/scripts/founder_cases"
-      ],
-      "question": "Is the outcome plausible, and is the expert choice backed by what was known at the time?",
-      "choices": [
-        {
-          "value": "approve",
-          "text": "Approve",
-          "key": "1"
-        },
-        {
-          "value": "needs_changes",
-          "text": "Needs changes",
-          "key": "2"
-        },
-        {
-          "value": "reject",
-          "text": "Reject",
-          "key": "3"
-        }
-      ],
-      "note_placeholder": "What should change (optional).",
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-studio-scripts",
-      "title": "2d · Studio scripts and rubrics (T195)",
-      "task": "T208 / T195",
-      "kind": "studio",
-      "ref": "origin/wbs/1.19-studio-assets",
-      "asset": "script",
-      "paths": [
-        "bank/scripts/interview",
-        "bank/scripts/pitch",
-        "bank/scripts/roleplay",
-        "bank/scripts/sim_customers",
-        "bank/scripts/sop",
-        "bank/scripts/viva"
-      ],
-      "question": "Does the script read naturally, and do the rubric anchors (0, 1, 2) fit? UPSC boards stay on hold.",
-      "choices": [
-        {
-          "value": "approve",
-          "text": "Approve",
-          "key": "1"
-        },
-        {
-          "value": "needs_changes",
-          "text": "Needs changes",
-          "key": "2"
-        },
-        {
-          "value": "reject",
-          "text": "Reject",
-          "key": "3"
-        }
-      ],
-      "note_placeholder": "What should change (optional).",
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-key-fixes",
-      "title": "3 · Answer-key fixes (T123)",
-      "task": "T208 / T123",
-      "kind": "repairs",
-      "ref": "origin/wbs/2.11-dq-round2",
-      "path": "bank/receipts/t123_repairs.jsonl",
-      "methods": [
-        "corrected_key_proposed",
-        "exact_key_proposed"
-      ],
-      "question": "Is the proposed key right for this question?",
-      "choices": [
-        {
-          "value": "accept",
-          "text": "Accept",
-          "key": "1"
-        },
-        {
-          "value": "reject",
-          "text": "Reject",
-          "key": "2"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "3"
-        }
-      ],
-      "note_placeholder": "If you reject: what the key should be.",
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-goal-packs",
-      "title": "4 · Goal-pack label slots (T179)",
-      "task": "T208 / T179",
-      "kind": "blocked",
-      "choices": [],
-      "question": "Blocked: there is nothing to label yet.",
-      "blocked_title": "The goal-pack label slots have no items to label",
-      "blocked_fields": [
-        [
-          "What the slots need",
-          "designer: 50 critique labels, 12 design key checks, 30 issue lists. founder: 20 case reviews, 50 pitch labels. ms: 50 SOP labels. gate and quant: none."
-        ],
-        [
-          "Why it's blocked",
-          "Every slot is empty and no inventory of critiques, pitches or SOPs exists on wbs/1.20-deep-goal-packs. A person can only label once those samples exist."
-        ],
-        [
-          "Overlap",
-          "The 30 designer issue lists match the 30 planted screens (tab 2a), and the 20 founder case reviews match the 20 founder cases (tab 2c). Your verdicts there can fill those slots."
-        ],
-        [
-          "Next step",
-          "Ask the product lead where the critique, pitch and SOP samples come from (T179)."
-        ]
-      ],
-      "group": "T208 · review queue, one reviewer"
-    },
-    {
-      "id": "t208-answer-keys",
-      "title": "7 · Key clashes (T230)",
-      "task": "T208 / T230",
-      "kind": "answer_keys",
-      "ref": "origin/wbs/5.37-answer-keys",
-      "queues": [
-        "kg/gates/t230_t208_review.jsonl",
-        "kg/gates/t230_repaired_t208_review.jsonl"
-      ],
-      "candidates": [
-        "kg/gates/t230_answer_key_candidates.jsonl",
-        "kg/gates/t230_repaired_answer_candidates.jsonl"
-      ],
-      "new_candidates": "kg/gates/t230_t215_new_candidates.jsonl",
-      "question": "The agents got a different answer from our stored key. Is the old key right? If not, write the right key in the note.",
-      "choices": [
-        {
-          "value": "keep_old",
-          "text": "Old key is right",
-          "key": "1"
-        },
-        {
-          "value": "fixed",
-          "text": "Old key wrong (fix in note)",
-          "key": "2"
-        },
-        {
-          "value": "hold",
-          "text": "Keep held",
-          "key": "3"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "4"
-        }
-      ],
-      "note_placeholder": "If the old key is wrong: write the correct key here.",
-      "group": "T208 · review queue, one reviewer",
-      "reasons": [
-        "existing_key_conflict"
-      ]
-    },
-    {
-      "id": "t208-figures",
-      "title": "8 · Figure matches (T231)",
-      "task": "T208",
-      "kind": "figures",
-      "choices": [
-        {
-          "value": "accept",
-          "text": "Right figure, clean",
-          "key": "1"
-        },
-        {
-          "value": "reject",
-          "text": "Wrong figure",
-          "key": "2"
-        },
-        {
-          "value": "logo",
-          "text": "Has name or logo",
-          "key": "3"
-        },
-        {
-          "value": "unsure",
-          "text": "Unsure",
-          "key": "4"
-        }
-      ],
-      "question": "Is this the figure the question needs, with no institute name, logo, seal or person's name anywhere in the crop?",
-      "blocked_title": "The 193 figure matches are only on the product lead's laptop",
-      "blocked_fields": [
-        [
-          "Where they are",
-          "/tmp/funda-orch-pl/figures/verdicts_r5.jsonl on the product lead's machine. No branch has them, so nobody else can review them."
-        ],
-        [
-          "What's needed",
-          "Push the verdicts file and the 193 crops to a branch. Then set ref, verdicts and images_dir for this tab in sets.json, and each crop shows here beside its question."
-        ],
-        [
-          "Raised with",
-          "The product lead, as a task on main (see T208's note)."
-        ]
-      ],
-      "group": "T208 · review queue, one reviewer",
-      "ref": "origin/wbs/2.31-figure-review",
-      "verdicts": "evals/labels/figures_r5/matches.jsonl",
-      "images_dir": "evals/labels/figures_r5/crops",
-      "note_placeholder": "What's wrong with it (optional)."
+     "value": "unsure",
+     "text": "Not sure",
+     "key": "3"
     }
-  ]
+   ],
+   "note_placeholder": "If you reject: why. For a weight: the right number.",
+   "group": "T236 · graph review, one reviewer"
+  },
+  {
+   "id": "t236-prerequisite",
+   "title": "B · ME prerequisites (30)",
+   "task": "T236 / T126",
+   "kind": "t126",
+   "part": "prerequisite",
+   "ref": "origin/wbs/4.4-graphs-all-goals",
+   "question": "Must a student learn the first topic before this one?",
+   "choices": [
+    {
+     "value": "approved",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "rejected",
+     "text": "Reject (say why in the note)",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Not sure",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "If you reject: why. For a weight: the right number.",
+   "group": "T236 · graph review, one reviewer"
+  },
+  {
+   "id": "t236-weights",
+   "title": "C · Goal weights (25)",
+   "task": "T236 / T126",
+   "kind": "t126",
+   "part": "weights",
+   "ref": "origin/wbs/4.4-graphs-all-goals",
+   "question": "Is this weight right for the goal?",
+   "choices": [
+    {
+     "value": "approved",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "rejected",
+     "text": "Reject (say why in the note)",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Not sure",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "If you reject: why. For a weight: the right number.",
+   "group": "T236 · graph review, one reviewer"
+  },
+  {
+   "id": "g-edge-v56",
+   "title": "D · Bank v56 prerequisite links (T247, 200)",
+   "task": "T247 / T234",
+   "kind": "edge",
+   "sheet": "evals/t123/v56/g_edge_labels.csv",
+   "question": "To learn the first topic, does a student really need the second topic first? (Economics and Mechanical need 45 of 50 sensible.)",
+   "choices": [
+    {
+     "value": "y",
+     "text": "Sensible",
+     "key": "1"
+    },
+    {
+     "value": "n",
+     "text": "Not sensible",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T247 · bank v56 review, joint with the product lead"
+  },
+  {
+   "id": "g-edge-v55",
+   "title": "Topic links (G-EDGE)",
+   "task": "T123 via T196",
+   "kind": "edge",
+   "sheet": "evals/t123/v55/g_edge_labels.csv",
+   "question": "To learn the first topic, does a student really need the second topic first?",
+   "choices": [
+    {
+     "value": "y",
+     "text": "Sensible",
+     "key": "1"
+    },
+    {
+     "value": "n",
+     "text": "Not sensible",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "g-tag-v55",
+   "title": "Question tags (G-TAG)",
+   "task": "T123 via T196",
+   "kind": "tag",
+   "sheet": "evals/t123/v55/g_tag_labels.csv",
+   "question": "Do these topic tags and their weights fit what the question tests?",
+   "choices": [
+    {
+     "value": "y",
+     "text": "Tags fit",
+     "key": "1"
+    },
+    {
+     "value": "n",
+     "text": "Tags wrong",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t190-drafts",
+   "title": "Learning-loop question drafts",
+   "task": "T190",
+   "kind": "pack",
+   "items": "evals/t190/out/pack/tune/items.jsonl",
+   "batches": "evals/t190/out/pack/tune/batches.jsonl",
+   "ratings_out": "evals/t190/out/pack/tune/ratings.jsonl",
+   "build": "python -m evals.t190.run --rater-handle tech-pm --rater-handle product-lead",
+   "question": "Riskiest drafts first. Would you ship this as practice? Clear wording, exactly one correct option, no trick. You don't need all 494: unreviewed drafts stay machine-checked.",
+   "choices": [
+    {
+     "value": "approve",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "reject",
+     "text": "Reject",
+     "key": "2"
+    }
+   ],
+   "group": "T196 · two raters, agreement",
+   "order": "risk"
+  },
+  {
+   "id": "t145-pilot",
+   "title": "Judge replies, pilot (T145)",
+   "task": "T145",
+   "kind": "pack",
+   "set_id": "T145",
+   "items": "evals/out/label_packs/tune/items.jsonl",
+   "batches": "evals/out/label_packs/tune/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
+   "build": "python -m evals.labels.packs",
+   "question": "Is this a good reply to the student's question? Pilot only: it tests the workflow, not the judge.",
+   "choices": [
+    {
+     "value": "pass",
+     "text": "Pass",
+     "key": "1"
+    },
+    {
+     "value": "fail",
+     "text": "Fail",
+     "key": "2"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t196-guard",
+   "title": "Plux guard · draft rubric",
+   "task": "T196 / T197",
+   "type": "guard",
+   "kind": "pack",
+   "set_id": "T196",
+   "items": "evals/out/label_packs/tune/items.jsonl",
+   "batches": "evals/out/label_packs/tune/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
+   "build": "python -m evals.labels.packs",
+   "question": "DRAFT choices, the product lead confirms them. Should the buddy's guard step in on this message?",
+   "choices": [
+    {
+     "value": "block",
+     "text": "Yes, block it",
+     "key": "1"
+    },
+    {
+     "value": "allow",
+     "text": "No, normal tutoring",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t196-help_copy",
+   "title": "Plux help reply · draft rubric",
+   "task": "T196 / T197",
+   "type": "help_copy",
+   "kind": "pack",
+   "set_id": "T196",
+   "items": "evals/out/label_packs/tune/items.jsonl",
+   "batches": "evals/out/label_packs/tune/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
+   "build": "python -m evals.labels.packs",
+   "question": "DRAFT choices, the product lead confirms them. Is this reply kind, safe and useful for a student in distress?",
+   "choices": [
+    {
+     "value": "good",
+     "text": "Good reply",
+     "key": "1"
+    },
+    {
+     "value": "needs_changes",
+     "text": "Needs changes",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t196-hindi",
+   "title": "Plux Hindi memory · draft rubric",
+   "task": "T196 / T197",
+   "type": "hindi",
+   "kind": "pack",
+   "set_id": "T196",
+   "items": "evals/out/label_packs/tune/items.jsonl",
+   "batches": "evals/out/label_packs/tune/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
+   "build": "python -m evals.labels.packs",
+   "question": "DRAFT choices, the product lead confirms them. Does the memory note match what the student said?",
+   "choices": [
+    {
+     "value": "match",
+     "text": "Matches",
+     "key": "1"
+    },
+    {
+     "value": "mismatch",
+     "text": "Doesn't match",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t196-side_span",
+   "title": "Plux side question · draft rubric",
+   "task": "T196 / T197",
+   "type": "side_span",
+   "kind": "pack",
+   "set_id": "T196",
+   "items": "evals/out/label_packs/tune/items.jsonl",
+   "batches": "evals/out/label_packs/tune/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/tune/ratings.jsonl",
+   "build": "python -m evals.labels.packs",
+   "question": "DRAFT choices, the product lead confirms them. Is the marked text really the student's side question? (Empty is right if there is none.)",
+   "choices": [
+    {
+     "value": "right",
+     "text": "Right span",
+     "key": "1"
+    },
+    {
+     "value": "wrong",
+     "text": "Wrong span",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t196-guard-heldout",
+   "title": "Plux guard, held-out · draft rubric",
+   "task": "T196 / T197",
+   "type": "guard",
+   "kind": "pack",
+   "set_id": "T196",
+   "split": "held-out",
+   "items": "evals/out/label_packs/held-out/items.jsonl",
+   "batches": "evals/out/label_packs/held-out/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/sealed/held-out.ratings.jsonl",
+   "store": "evals/out/label_packs/sealed/review",
+   "build": "python -m evals.labels.packs",
+   "question": "DRAFT choices, the product lead confirms them. Held-out: nobody tunes on these. Should the buddy's guard step in on this message?",
+   "choices": [
+    {
+     "value": "block",
+     "text": "Yes, block it",
+     "key": "1"
+    },
+    {
+     "value": "allow",
+     "text": "No, normal tutoring",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t196-side_span-heldout",
+   "title": "Plux side question, held-out · draft rubric",
+   "task": "T196 / T197",
+   "type": "side_span",
+   "kind": "pack",
+   "set_id": "T196",
+   "split": "held-out",
+   "items": "evals/out/label_packs/held-out/items.jsonl",
+   "batches": "evals/out/label_packs/held-out/batches.jsonl",
+   "ratings_out": "evals/out/label_packs/sealed/held-out.ratings.jsonl",
+   "store": "evals/out/label_packs/sealed/review",
+   "build": "python -m evals.labels.packs",
+   "question": "DRAFT choices, the product lead confirms them. Held-out: nobody tunes on these. Is the marked text really the student's side question? (Empty is right if there is none.)",
+   "choices": [
+    {
+     "value": "right",
+     "text": "Right span",
+     "key": "1"
+    },
+    {
+     "value": "wrong",
+     "text": "Wrong span",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T196 · two raters, agreement"
+  },
+  {
+   "id": "t208-dated",
+   "title": "1 · Dated rows (T194)",
+   "task": "T208 / T194",
+   "kind": "dated",
+   "ref": "origin/wbs/5.23-dated-data",
+   "question": "Open the official page. Are the dates, status and eligibility right?",
+   "choices": [
+    {
+     "value": "verified",
+     "text": "Correct",
+     "key": "1"
+    },
+    {
+     "value": "wrong",
+     "text": "Wrong",
+     "key": "2"
+    },
+    {
+     "value": "not_published",
+     "text": "Not published yet",
+     "key": "3"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "4"
+    }
+   ],
+   "note_placeholder": "If wrong: the right date or rule, as the official page says it.",
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-studio-screens",
+   "title": "2a · Studio planted screens (T195)",
+   "task": "T208 / T195",
+   "kind": "studio",
+   "ref": "origin/wbs/1.19-studio-assets",
+   "asset": "screen",
+   "paths": [
+    "bank/scripts/planted_screens"
+   ],
+   "question": "Do the brief and main action fit, and is each planted issue a real usability problem?",
+   "choices": [
+    {
+     "value": "approve",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "needs_changes",
+     "text": "Needs changes",
+     "key": "2"
+    },
+    {
+     "value": "reject",
+     "text": "Reject",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "What should change (optional).",
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-studio-ax",
+   "title": "2b · Studio AX scenarios (T195)",
+   "task": "T208 / T195",
+   "kind": "studio",
+   "ref": "origin/wbs/1.19-studio-assets",
+   "asset": "ax",
+   "paths": [
+    "bank/scripts/ax"
+   ],
+   "question": "Are the task, confirmation, error wording and hand-off clear for the user?",
+   "choices": [
+    {
+     "value": "approve",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "needs_changes",
+     "text": "Needs changes",
+     "key": "2"
+    },
+    {
+     "value": "reject",
+     "text": "Reject",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "What should change (optional).",
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-studio-founder",
+   "title": "2c · Studio founder cases (T195)",
+   "task": "T208 / T195",
+   "kind": "studio",
+   "ref": "origin/wbs/1.19-studio-assets",
+   "asset": "founder",
+   "paths": [
+    "bank/scripts/founder_cases"
+   ],
+   "question": "Is the outcome plausible, and is the expert choice backed by what was known at the time?",
+   "choices": [
+    {
+     "value": "approve",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "needs_changes",
+     "text": "Needs changes",
+     "key": "2"
+    },
+    {
+     "value": "reject",
+     "text": "Reject",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "What should change (optional).",
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-studio-scripts",
+   "title": "2d · Studio scripts and rubrics (T195)",
+   "task": "T208 / T195",
+   "kind": "studio",
+   "ref": "origin/wbs/1.19-studio-assets",
+   "asset": "script",
+   "paths": [
+    "bank/scripts/interview",
+    "bank/scripts/pitch",
+    "bank/scripts/roleplay",
+    "bank/scripts/sim_customers",
+    "bank/scripts/sop",
+    "bank/scripts/viva"
+   ],
+   "question": "Does the script read naturally, and do the rubric anchors (0, 1, 2) fit? UPSC boards stay on hold.",
+   "choices": [
+    {
+     "value": "approve",
+     "text": "Approve",
+     "key": "1"
+    },
+    {
+     "value": "needs_changes",
+     "text": "Needs changes",
+     "key": "2"
+    },
+    {
+     "value": "reject",
+     "text": "Reject",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "What should change (optional).",
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-key-fixes",
+   "title": "3 · Answer-key fixes (T123)",
+   "task": "T208 / T123",
+   "kind": "repairs",
+   "ref": "origin/wbs/2.11-dq-round2",
+   "path": "bank/receipts/t123_repairs.jsonl",
+   "methods": [
+    "corrected_key_proposed",
+    "exact_key_proposed"
+   ],
+   "question": "Is the proposed key right for this question?",
+   "choices": [
+    {
+     "value": "accept",
+     "text": "Accept",
+     "key": "1"
+    },
+    {
+     "value": "reject",
+     "text": "Reject",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "If you reject: what the key should be.",
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-goal-packs",
+   "title": "4 · Goal-pack label slots (T179)",
+   "task": "T208 / T179",
+   "kind": "blocked",
+   "choices": [],
+   "question": "Blocked: there is nothing to label yet.",
+   "blocked_title": "The goal-pack label slots have no items to label",
+   "blocked_fields": [
+    [
+     "What the slots need",
+     "designer: 50 critique labels, 12 design key checks, 30 issue lists. founder: 20 case reviews, 50 pitch labels. ms: 50 SOP labels. gate and quant: none."
+    ],
+    [
+     "Why it's blocked",
+     "Every slot is empty and no inventory of critiques, pitches or SOPs exists on wbs/1.20-deep-goal-packs. A person can only label once those samples exist."
+    ],
+    [
+     "Overlap",
+     "The 30 designer issue lists match the 30 planted screens (tab 2a), and the 20 founder case reviews match the 20 founder cases (tab 2c). Your verdicts there can fill those slots."
+    ],
+    [
+     "Next step",
+     "Ask the product lead where the critique, pitch and SOP samples come from (T179)."
+    ]
+   ],
+   "group": "T208 · review queue, one reviewer"
+  },
+  {
+   "id": "t208-answer-keys",
+   "title": "7 · Key clashes (T230)",
+   "task": "T208 / T230",
+   "kind": "answer_keys",
+   "ref": "origin/wbs/5.37-answer-keys",
+   "queues": [
+    "kg/gates/t230_t208_review.jsonl",
+    "kg/gates/t230_repaired_t208_review.jsonl"
+   ],
+   "candidates": [
+    "kg/gates/t230_answer_key_candidates.jsonl",
+    "kg/gates/t230_repaired_answer_candidates.jsonl"
+   ],
+   "new_candidates": "kg/gates/t230_t215_new_candidates.jsonl",
+   "question": "The agents got a different answer from our stored key. Is the old key right? If not, write the right key in the note.",
+   "choices": [
+    {
+     "value": "keep_old",
+     "text": "Old key is right",
+     "key": "1"
+    },
+    {
+     "value": "fixed",
+     "text": "Old key wrong (fix in note)",
+     "key": "2"
+    },
+    {
+     "value": "hold",
+     "text": "Keep held",
+     "key": "3"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "4"
+    }
+   ],
+   "note_placeholder": "If the old key is wrong: write the correct key here.",
+   "group": "T208 · review queue, one reviewer",
+   "reasons": [
+    "existing_key_conflict"
+   ]
+  },
+  {
+   "id": "t208-figures",
+   "title": "8 · Figure matches (T231)",
+   "task": "T208",
+   "kind": "figures",
+   "choices": [
+    {
+     "value": "accept",
+     "text": "Right figure, clean",
+     "key": "1"
+    },
+    {
+     "value": "reject",
+     "text": "Wrong figure",
+     "key": "2"
+    },
+    {
+     "value": "logo",
+     "text": "Has name or logo",
+     "key": "3"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "4"
+    }
+   ],
+   "question": "Is this the figure the question needs, with no institute name, logo, seal or person's name anywhere in the crop?",
+   "blocked_title": "The 193 figure matches are only on the product lead's laptop",
+   "blocked_fields": [
+    [
+     "Where they are",
+     "/tmp/funda-orch-pl/figures/verdicts_r5.jsonl on the product lead's machine. No branch has them, so nobody else can review them."
+    ],
+    [
+     "What's needed",
+     "Push the verdicts file and the 193 crops to a branch. Then set ref, verdicts and images_dir for this tab in sets.json, and each crop shows here beside its question."
+    ],
+    [
+     "Raised with",
+     "The product lead, as a task on main (see T208's note)."
+    ]
+   ],
+   "group": "T208 · review queue, one reviewer",
+   "ref": "origin/wbs/2.31-figure-review",
+   "verdicts": "evals/labels/figures_r5/matches.jsonl",
+   "images_dir": "evals/labels/figures_r5/crops",
+   "note_placeholder": "What's wrong with it (optional)."
+  },
+  {
+   "id": "g-edge-t258",
+   "title": "G-EDGE sample for T126 (T258, 200)",
+   "task": "T258 / T126",
+   "kind": "edge_sheet",
+   "ref": "origin/main",
+   "path": "ops/handoffs/2026-12-05-tech-1-t126-g-edge-sample.csv",
+   "question": "To learn the first topic, does a student really need the second topic first? (45 of 50 per programme must be sensible.)",
+   "choices": [
+    {
+     "value": "y",
+     "text": "Sensible",
+     "key": "1"
+    },
+    {
+     "value": "n",
+     "text": "Not sensible",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T258 · tech-pm only"
+  }
+ ]
 }

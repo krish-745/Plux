@@ -27,6 +27,8 @@ CONN_R = ["comes before", "before you", "opens", "feeds"]  # "A conn B": B requi
 # what the experiment added (A3): more wording, matched on stems
 EXTRA_F = ["depends on", "relies on", "based on", "built on", "need", "first need", "rely on", "depend on"]
 EXTRA_R = ["prerequisite for", "needed for", "before", "open", "feed"]
+# tech-3's O7 review (T150, 3 Dec): two more wordings, found in the dev half's misses
+EXTRA_R += ["first makes", "is needed for"]
 
 # Names too common to count as a claim by themselves (04c stop list idea). A surface that names more than
 # MAX_IDS skills is also dropped: it is ambiguous, so it can't show which skill the sentence means.
@@ -35,6 +37,10 @@ STOP = {"graph", "tree", "set", "function", "functions", "algorithm", "algorithm
         "concepts", "theory"}
 MAX_IDS = 2
 MIN_LEN = 4
+# O7 review: a name cut short ("Assembly language programming" for "... basics") still names its skill. The first 2 or
+# more words of a name count when they are 10+ characters, aren't a full name already, and point to at most MAX_IDS
+# skills.
+PREFIX_WORDS, PREFIX_CHARS = 2, 10
 REFRESH_S = 300  # a course change adds skills and edges; reload the graph at most this often
 
 
@@ -81,6 +87,15 @@ class Claims:
             for f in names:
                 if len(f) >= MIN_LEN and f not in STOP:
                     surf.setdefault(f, set()).add(s["id"])
+        pre: dict[str, set[str]] = {}
+        for s in skills:
+            for name in {_short(s["name"]), s["name"]} | {str(a) for a in (s.get("aliases") or [])}:
+                w = name.lower().split()
+                for k in range(PREFIX_WORDS, len(w)):
+                    p = " ".join(w[:k]).rstrip(",:")
+                    if len(p) >= PREFIX_CHARS and p not in surf and p not in STOP:
+                        pre.setdefault(p, set()).add(s["id"])
+        surf.update(pre)
         self.surf = {k: v for k, v in surf.items() if len(v) <= MAX_IDS}
         order = sorted(self.surf, key=len, reverse=True)
         self.rx = re.compile(r"(?<![\w])(" + "|".join(re.escape(x) for x in order) + r")(?![\w])", re.I) if order else None
@@ -96,8 +111,10 @@ class Claims:
             if ids1 == ids2:
                 continue
             toks = [stem(x) for x in re.findall(r"[a-z']+", sentence[e1:s2].lower())]
-            fwd = any(_has(toks, p) for p in _F)
-            rev = any(_has(toks, p) for p in _R)
+            # when wording for both directions matches ("is needed for" holds "need"), the longer phrase decides
+            f = max((len(p) for p in _F if _has(toks, p)), default=0)
+            r = max((len(p) for p in _R if _has(toks, p)), default=0)
+            fwd, rev = f > 0 and f >= r, r > 0 and r >= f
             if not fwd and not rev:
                 continue
             backed = None

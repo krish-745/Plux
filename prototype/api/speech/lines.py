@@ -35,6 +35,12 @@ LINES: dict[str, str] = {
     "voice.not_heard": "Sorry, I didn't catch that.",
     "voice.say_confirm": "Say confirm, or tap Confirm. Say cancel to stop.",
     "voice.say_yes": "Say yes, or tap Confirm. Say cancel to stop.",
+    # the reflex lane (PRD v2 R-101): plays as the student stops talking, true whatever the answer is. Wording is the
+    # product lead's to change (VOX-07); keys mirror web/lib/speech/reflex.ts
+    "reflex.one_moment": "Okay, one moment.",
+    "reflex.thinking": "Hmm, let me think about that.",
+    "reflex.got_it": "Got it. Give me a second.",
+    "reflex.let_me_see": "Right, let me see.",
     "move.opening": "Opening it now.",
     "move.staying": "Okay, staying here.",
     "nudge.dismissed": "Okay, later.",

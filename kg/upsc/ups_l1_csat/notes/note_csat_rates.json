@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_csat_rates",
+    "course_id": "ups_l1_csat",
+    "from_source": "xsrc_5e9417755864",
+    "title": "Work and travel rates",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_rates_work_time",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/csat_rates.md"
+  }
+]

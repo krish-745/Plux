@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent  # the code; the graphs are in its subfolders
-GRAPHS = ("cs", "me", "econ", "founder", "design", "common")  # founder and design: standalone goal graphs (D016)
+GRAPHS = ("cs", "me", "econ", "founder", "design", "upsc", "common")  # founder, design, upsc: standalone goal graphs (D016, T245)
 # common: kg/common alone, as its own Postgres graph that cs and me load on top of (load it first)
 ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph; --graph sets it on the command line
 COMMON = HERE / "common"  # the first year and the IDE/HSS pool: one copy that cs and me both read
@@ -749,7 +749,7 @@ def main(argv):
         print(f"  levels: {z['topics']} L2 topics, {z['share_inside']:.0%} hold 3 to 8 micro-topics, "
               f"{len(z['one_item'])} hold one, {len(z['over'])} hold more than 8")
     if load_db or export:
-        from load_pg import SEED, export_seed, load, rows
+        from load_pg import SEED, course_columns_by_alias, export_seed, load, rows
 
         with db_conn() as conn:
             if load_db:
@@ -759,6 +759,9 @@ def main(argv):
                 shared_goals = json.loads(common_goals_path.read_text(encoding="utf-8")) if gname in ("cs", "econ") and common_goals_path.exists() else []
                 data = rows(courses, graph, every, sources, qfiles, nfiles, goals, shared_goals=shared_goals)
                 loaded = load(conn, data, sources + xsources, reset, commit=not export)
+                _, unmapped = course_columns_by_alias()
+                if unmapped:
+                    print(f"course_columns without alias ({len(unmapped)}): {', '.join(unmapped)}")
             if export:
                 counts = export_seed(conn)
         if load_db:

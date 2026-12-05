@@ -14,6 +14,7 @@ import { ErrorState, Loading } from "@/components/funda/states"
 import { ColumnChart, LineChart, StatTile, fmt } from "@/components/admin/charts"
 import { DigestCard, Empty, PageHead, Section, Tip } from "@/components/admin/a-shared"
 import { EditTab } from "@/components/admin/a-edit"
+import { TurnsTab } from "@/components/admin/a-turns"
 import { LiveJourney } from "@/components/admin/a-live"
 import { dayPoints, hourBins } from "@/components/admin/a-students"
 import {
@@ -31,7 +32,7 @@ import {
 import { dayLabel, post } from "@/lib/api"
 import { refreshAll, useApi } from "@/lib/use-api"
 
-const TABS = ["journey", "onboarding", "behaviour", "edit"] as const
+const TABS = ["journey", "onboarding", "behaviour", "turns", "edit"] as const
 
 function List({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null
@@ -371,6 +372,7 @@ export function StudentView() {
           <TabsTrigger value="journey">Journey</TabsTrigger>
           <TabsTrigger value="onboarding">Onboarding</TabsTrigger>
           <TabsTrigger value="behaviour">Behaviour</TabsTrigger>
+          <TabsTrigger value="turns">Turns</TabsTrigger>
           <TabsTrigger value="edit">Edit</TabsTrigger>
         </TabsList>
         <TabsContent value="journey">
@@ -381,6 +383,9 @@ export function StudentView() {
         </TabsContent>
         <TabsContent value="behaviour">
           <BehaviourTab sid={sid} synthetic={d.synthetic} />
+        </TabsContent>
+        <TabsContent value="turns">
+          <TurnsTab sid={sid} />
         </TabsContent>
         <TabsContent value="edit">
           <EditTab

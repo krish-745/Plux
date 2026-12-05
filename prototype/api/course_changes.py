@@ -1489,6 +1489,22 @@ def _refused(e: Refused):
     raise HTTPException(422, {"message": "Nothing was changed.", "errors": e.errors})
 
 
+def _log_edit(change_id: int, title: str, what: str, status: str, follow_up: dict | None) -> None:
+    """T256: every apply and undo from the admin console leaves a row in the admin edit log (p1_admin_edits). Source
+    'course-changes' keeps reset from trying to restore it: reset undoes the change sets themselves."""
+    try:
+        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version")}
+              for sid, r in ((follow_up or {}).get("replans") or {}).items() if isinstance(r, dict)][:300]
+        with db.cursor() as cur:
+            cur.execute("INSERT INTO p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
+                        "VALUES ('course-changes','course',%s,%s,NULL,%s,%s,%s,%s)",
+                        (f"change {change_id}", what, Jsonb({"change_id": change_id, "title": title}), Jsonb(rp), status, title))
+    except Exception:  # noqa: BLE001 - the log never breaks a change that is already committed
+        import logging
+
+        logging.getLogger(__name__).exception("course change edit-log write failed")
+
+
 @router.post("/preview")
 def preview_route(cs: ChangeSet) -> dict:
     """Dry run: every check and every write, then rolled back. Shows what apply would do."""
@@ -1502,7 +1518,9 @@ def preview_route(cs: ChangeSet) -> dict:
 def apply_route(cs: ChangeSet) -> dict:
     """Apply a change set: one transaction, one log row, then caches, notes index, re-embed job, planner, re-plans."""
     try:
-        return apply(cs)
+        out = apply(cs)
+        _log_edit(out["id"], cs.title, f"Course change applied: {cs.title}", "applied", out.get("follow_up"))
+        return out
     except Refused as e:
         _refused(e)
 
@@ -1520,7 +1538,9 @@ def list_route(graph: str | None = None, limit: int = 50) -> list[dict]:
 @router.post("/{change_id}/revert")
 def revert_route(change_id: int) -> dict:
     try:
-        return revert(change_id)
+        out = revert(change_id)
+        _log_edit(change_id, str(change_id), f"Course change {change_id} undone", "reverted", out.get("follow_up"))
+        return out
     except Refused as e:
         _refused(e)
 

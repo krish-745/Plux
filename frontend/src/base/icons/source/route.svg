@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="plan path journey" data-waive-radius="the two U-turns are true half circles, like a road">
+  <circle cx="5.5" cy="18" r="2.5"/>
+  <path d="M8 18H15.5A3.25 3.25 0 0 0 15.5 11.5H8.5A3.25 3.25 0 0 1 8.5 5H16"/>
+  <circle cx="18.5" cy="5" r="2.5"/>
+</svg>

@@ -1,0 +1,92 @@
+[
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Calculus",
+    "topic": "Mean value theorems and indeterminate forms",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "No skill explicitly covers mean-value theorems or L’Hôpital-style indeterminate limits.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Differential Equations",
+    "topic": "Laplace transform solutions of ODEs",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "The catalog has ODE solvers but no Laplace-transform skill.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Differential Equations",
+    "topic": "Heat, wave, and harmonic PDE solutions",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "No catalog skill explicitly teaches heat/wave/harmonic PDE solution methods.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Complex Variables",
+    "topic": "Analytic functions and Cauchy-Riemann conditions",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "No catalog skill explicitly covers complex analytic functions or Cauchy-Riemann conditions.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Complex Variables",
+    "topic": "Complex Taylor and Laurent series",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "No catalog skill explicitly covers complex Laurent/Taylor series.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Calculus",
+    "topic": "Fourier series representations",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "The catalog has discrete Fourier transform skills but no skill explicitly teaching Fourier series representations.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Applied Mechanics and Design",
+    "subject": "Theory of Machines",
+    "topic": "Flywheel sizing and centrifugal governor characteristics",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "No skill explicitly covers flywheel energy sizing or centrifugal governor characteristics.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Materials, Manufacturing and Industrial Engineering",
+    "subject": "Additive Manufacturing",
+    "topic": "Principles of engineering additive manufacturing process families",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "Catalog only covers process selection, not additive-manufacturing process families.",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Engineering Mathematics",
+    "subject": "Calculus",
+    "topic": "Applications of divergence, curl, and planar integral theorems",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "The only candidate skill was continuum tensor-field calculus, which goes beyond the GATE syllabus (A3 review, 4 Dec).",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  },
+  {
+    "section": "Applied Mechanics and Design",
+    "subject": "Engineering Mechanics",
+    "topic": "Planar kinematics and dynamics of rigid bodies",
+    "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+    "reason": "The only candidate skill was 3D Euler rigid-body equations, which go beyond planar GATE mechanics (A3 review, 4 Dec).",
+    "as_of": "2026-12-04",
+    "status": "proposed"
+  }
+]

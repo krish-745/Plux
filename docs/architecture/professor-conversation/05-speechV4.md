@@ -311,3 +311,250 @@ The user reported that in onboarding (`/start`) "the voice doesn't work and we c
 - `web/e2e/onboarding-voice.mjs` goes through all of onboarding by voice and passes 17 of 17. It covers consent, name, semester, goal, a claim, the whole check by "I don't know" and "next", hours, tone, "build my plan", and the speech choice carrying over.
 - `api/tests/test_onboarding_voice.py`: refs resolve only for their own draft, and finish skips taken ids.
 - `tests/onboard-voice.test.mjs` has 9 cases.
+
+## 5.16 Spoken replies that stalled after two sentences (2026-11-30)
+
+The user reported that a 5–6 sentence spoken reply said two sentences, went quiet, then said the rest. Measured with `web/e2e/voice-gaps.mjs`: the player's own per-line timings, recorded only with the `funda.debug.voice` flag, and a real spoken turn through the fake mic.
+
+**Cause.**
+- The player prepared only one line ahead, and only at the moment a line started (`Player.next`). A line that arrived while another was playing, or a burst of lines arriving together (the tool-loop path sends a reply's sentences all at once), was only made when its turn came.
+- Kokoro makes each line all at once, at about real time on this laptop, so that meant seconds of silence.
+- Before: two lines queued 2 ms apart, then **4.7 s** of silence between them.
+
+**Fix** (`web/lib/speech/player.ts`, `voice-split.ts`, `use-speech.ts`):
+
+| Change | Effect |
+| --- | --- |
+| Every queued line is handed to the voice worker as soon as it arrives, up to 6 ahead, in queue order. The worker still makes one at a time, so there's no extra load | the worker never idles while there's text to say |
+| Each line goes to the voice in pieces of at most about 50 characters, cut at commas, semicolons and dashes, then before "and/but/because/so". The stored text and its refs are unchanged | the first piece sounds sooner; any silence that remains falls between sentences, not inside one |
+| The voice model starts loading when the student presses the mic or turns on hands-free, not on the reply's first line | first sound went from 7.2 s to 3.3 s on a 6-line reply |
+
+**After, on this machine:**
+- The 4.7 s stall is gone.
+- A 6-line, roughly 52 s answer plays with 0–1.5 s between sentences.
+- The voice runs at 1.13× real time in headless Chrome, so some silence between sentences is unavoidable here. The probe's bar is 300 ms when the device is faster than real time, and otherwise 2 s, to guard against the old stall.
+
+**Tried and rejected:**
+- 8 WASM threads for the voice. That measured slower (1.88×) than onnxruntime's default of 4.
+- 40-character pieces. No better, because each call has a fixed cost.
+
+**The next step** if this isn't enough: Kokoro on WebGPU (fp32 build, about 326 MB), or Indus on the server.
+
+## 5.17 Whisper large-v3-turbo in, Kokoro full precision out (2026-12-02)
+
+The tech lead set a 1.2 GB budget for speech in and out together. Research this day (Svarah, AI4Bharat's Indian-accented English set): base-size Whisper misses about 14 words in 100, medium and large about 7–8. So speech in moves up to the largest Whisper that fits.
+
+| Switch | Build | Download |
+| --- | --- | --- |
+| `SPEECH_STT=whisper_turbo` | `onnx-community/whisper-large-v3-turbo` q4 (encoder 425 MB + merged decoder 334 MB), `language: "en"` | 760 MB |
+| `SPEECH_KOKORO_DTYPE=fp32` | Kokoro-82M `onnx/model.onnx` | 326 MB |
+| **Together** | | **~1.09 GB** (test: `test_turbo_and_full_kokoro_fit_the_speech_budget`) |
+
+- **Why q4.** The q8 turbo is 1,085 MB, which leaves no room for the voice. q4f16 (564 MB) needs WebGPU, and our workers run on WASM (CPU).
+- **What changed.** `STT_MODELS` entries carry a dtype, sent to the worker in the load message. `models.ts` picks each model's ONNX files by dtype. The older models and Kokoro q8 stay in the image as `.env` switches, and the code defaults are unchanged.
+- **Risks to measure.** Turbo's encoder is about 5x small.en's compute, and small.en already took about 1.2 s per segment. Kokoro fp32 on WASM is likely slower than q8, which already ran at 1.13x real time (§5.16). The fallback is `.env`: `SPEECH_STT=whisper_small_en` or `SPEECH_KOKORO_DTYPE=q8`, then `docker compose up -d`.
+
+**Measured on 2026-12-02** (Apple M4, Chrome, `explain.wav`, model already loaded; Whisper encodes a full 30 s window, so the cost per ask hardly depends on how long the student spoke):
+
+| Model | Device | Per ask | Transcript |
+| --- | --- | --- | --- |
+| Whisper small.en q8 | CPU (WASM) | 3.1–3.7 s | "…with the **called** stack" |
+| Whisper turbo q4 | CPU (WASM) | 18.3–19.5 s | right |
+| Whisper turbo q4 | WebGPU | 6.6–7.9 s | right |
+| Whisper turbo q4f16 (not in the image) | WebGPU | 5.6–6.9 s | right |
+| Whisper small.en q8 | WebGPU | 37 s | garbage, a loop of random words: q8 is not safe on WebGPU |
+
+In the app, the first ask took 19–24 s from release to transcript.
+
+| Kokoro, one 6.8 s sentence, CPU (WASM) | Load | Time to make it ÷ time to play it |
+| --- | --- | --- |
+| q8 | 9.7 s | 0.98–1.21 |
+| fp32 | 14.0 s | 0.50–0.53 |
+
+So fp32 is about twice as fast as q8 on CPU, at the cost of a longer first load. Turbo on CPU is too slow for a live conversation on this machine, and a student laptop will be slower still.
+
+- **Image sizes after the change:** web 3.5 GB, api 1.3 GB, pgvector 0.67 GB, adminer 0.17 GB. That's about 5.6 GB, over the PS's 5 GB limit.
+- **Caching:** a real Chrome profile cached all 1,088 MB (11.8 GB quota).
+
+**Decision (2026-12-02, after the numbers above): turbo on WebGPU, small.en on CPU.** `whisper_turbo` now ships the q4f16 build (564 MB) in place of q4. The config marks it `device: "webgpu"` with `fallback`: whisper_small_en.
+- `resolveStt()` in `lib/speech/client.ts` swaps in the fallback before anything reads `cfg.stt`, so the download size, Admin > System and the worker agree. It does this when the browser has no WebGPU adapter with `shader-f16`.
+- If turbo still fails to load on WebGPU, `loadSpeech` loads the fallback in the same worker.
+- Speech budget: 564 + 326 = ~0.89 GB on WebGPU, and 252 + 326 = ~0.58 GB on CPU.
+- The image size question (above 5 GB) is left for the submission build.
+
+**Checked in the app (2026-12-02, M4, Chrome, `/s/S024`, fake mic with `explain.wav`):**
+
+| Browser | Models it fetched | Release to transcript |
+| --- | --- | --- |
+| WebGPU on | turbo `encoder_model_q4f16` + `decoder_model_merged_q4f16`, Kokoro `model.onnx` | 5.9 s, words right |
+| WebGPU off (`--disable-features=WebGPU`) | small.en `*_quantized`, Kokoro `model.onnx` | 3.3 s ("called stack") |
+
+The first ask on a fresh profile was slower (23.5 s and 8.9 s), because of the one-time GPU setup and the voice model loading at the same moment.
+
+Two bugs found and fixed on the way:
+- **A failed STT load looped.** The dock's effect depended on the whole `speech` object, so a failed load retried on every render and spawned a new worker each time, until the tab crashed. Now it doesn't retry after an error, and `loadSpeech` terminates the worker on failure.
+- **The API must be rebuilt along with the web image whenever `STT_MODELS` changes.** A stale API served q4 file names that the image no longer had.
+
+Open: in both paths, a second hold-to-talk in the same session gave no transcript within 120 s. It happened while every reply was failing (the OpenRouter key was over its limit), so it's unconfirmed until the key works.
+
+## 5.18 The reflex lane (PRD v2 R-101, 2026-12-02)
+
+A short fixed line plays the moment the student stops talking, while speech-to-text and the model work. The lines are `tpl:reflex.*` in `api/speech/lines.py`: "Okay, one moment.", "Hmm, let me think about that.", "Got it. Give me a second.", "Right, let me see." The product lead owns the wording (VOX-07).
+
+- **When.** Hold to talk: on release, if the guard keeps the clip and it has at least 1.2 s of voice. Shorter clips are commands like "confirm", which answer with their own line. Hands-free: when the draft is sent with at least 4 words. A hold that already played a reflex doesn't play a second one at send.
+- **Ready in advance.** The next line is made when the mic is pressed (`primeReflex`, after any barge-in stop). The lines rotate and never repeat back to back (`lib/speech/reflex.ts`, `tests/reflex.test.mjs`).
+- **Measured** with `web/e2e/reflex.mjs` (5 holds each): release to first sound p50 **61 ms** on WebGPU and **70 ms** on CPU, against the 1.5 s bar. `speech-egress.mjs`: 0 requests to other hosts.
+- **Not covered by a probe:** the hands-free path is unit-tested only.
+- **Probe gotcha.** `explain.wav` is 6 s of speech and then 20 s of silence. A second hold in the same session records the silence, and the guard rightly drops it. That was the "second hold gives no transcript" in §5.17, so it wasn't a product bug. `reflex.mjs` loops `ask.wav` instead.
+
+## 5.19 Parakeet, Supertonic 3, WebGPU and the speech lab (2026-12-03)
+
+The judging machine has no GPU (linux/arm64, 8 cores), so speech-to-text has to be fast on a CPU. The speech budget is 1.5 GB per device.
+
+**What changed**
+- **Speech to text: Parakeet TDT 0.6B v2 int8** (NVIDIA, CC-BY-4.0; ONNX by ysdede; 661 MB) through parakeet.js 1.4.4 (MIT). Set with `SPEECH_STT=parakeet`. It runs on the CPU on every device.
+- **A second voice: Supertonic 3** (Supertone, OpenRAIL-M weights, 398 MB). Set with `SPEECH_TTS=supertonic`. The browser code (`lib/speech/supertonic.ts`) is a port of Supertone's MIT helper; their repo was archived in Sept 2026.
+- **The voice runs on WebGPU by default** (`SPEECH_TTS_DEVICE=webgpu`). Without WebGPU, or if loading fails, it uses the CPU (`lib/speech/tts.ts`).
+- **Image sets** (`SPEECH_MODELS`, a build arg):
+  - `lean` (the default): Parakeet + Kokoro fp32.
+  - `lean-supertonic`: Parakeet + Supertonic.
+  - `all`: every model.
+  - `none`: no models.
+- **Admin > Speech lab** (`/admin/speech`): try any model in the image, on CPU or GPU, and time it. `e2e/speech-bench.mjs` drives it.
+
+**Gotchas**
+- **parakeet.js 1.4.4 ignores `wasmPaths`** and points onnxruntime-web at jsDelivr. The page's CSP blocked it ("Failed to fetch", with no request on the network). The STT worker now rewrites that URL to `/speech/ort-parakeet/` (`offline-fetch.ts`). That folder must hold the **jsep** build, because its default bundle loads that build.
+- **parakeet.js takes every core by default** (10 on an M4). Capping it at 4 threads cut a 3 s question from 1.3–1.6 s to 0.8–1.0 s.
+- **The voice worker caches lines by text.** The lab passes `fresh` so its timings measure the model, not the cache.
+
+**Measured on an M4, Chrome, the browser path.** Timings are per question; RTF is how long the audio took to make divided by how long it plays.
+
+| Model | CPU | WebGPU |
+| --- | --- | --- |
+| Parakeet, 3 s question | 0.8–1.0 s (native sherpa-onnx: 0.12 s) | 1.8–2.1 s (int8 runs mostly off the GPU) |
+| Whisper small.en, 3 s question | 6.0–6.3 s | n/a (q8 gives garbage on WebGPU) |
+| Kokoro fp32 voice | RTF 1.1–1.3 | RTF 0.25–0.3 |
+| Kokoro q8 voice | RTF 1.6–1.8 | n/a |
+| Supertonic 3 voice, 5 steps | RTF 0.66–0.75 (native: 0.3) | RTF 0.05 (0.3–0.45 s a line) |
+
+- **Reflex line** (release to first sound): p50 60 ms on GPU, 62 ms on CPU only.
+- **Egress:** 0 requests to other hosts.
+
+**Image size (arm64), lean:**
+
+| Image | Size |
+| --- | --- |
+| web | 2.44 GB, of which 1.08 GB is speech |
+| api | 1.30 GB |
+| db | 0.67 GB |
+| adminer | 0.17 GB |
+| **Stack** | **about 4.57 GB** |
+
+With `all`, the web image is 5.2 GB, so `all` is for testing only.
+
+**Open**
+- **CPU voices run slower than real time in the browser.** On a GPU-less machine, Kokoro's RTF is above 1, so the pieces of a line arrive with gaps between them.
+- **The fix is to make the voice on the server, natively,** as the 6.2 demo spike did, streamed sentence by sentence. Native Supertonic runs at RTF 0.3 on 4 threads.
+
+## 5.20 The voice moves to the server (2026-12-03)
+
+**Why.** In the browser, on a laptop without a GPU, Kokoro ran slower than real time (RTF 0.6–1.3, depending on the run). The student heard gaps between the pieces of a line. Each browser also downloaded 0.3–0.4 GB and waited for the model to load. The 6.2 voice demo spike (`origin/wbs/6.2-voice-tts-demo`, `professor/voice-tts-demo/`) had none of this, because it:
+- made the voice on the server, natively;
+- loaded each model once, with a warm-up line;
+- streamed the reply a sentence at a time, cutting the first piece early at a comma.
+
+We took all three. We did **not** take its speech input, Chrome's `SpeechRecognition`, which sends the student's audio to the browser maker's servers (PS §5). Our speech input stays Parakeet, in the browser.
+
+**What changed**
+- **A new `tts` container** (`prototype/tts/`) runs Supertonic 3 and Kokoro-82M on onnxruntime alone, with no PyTorch.
+  - It uses the same model files and SHA-256s as the web lock, fetched at build.
+  - It loads and warms up both engines at start, with 4 threads each (`TTS_THREADS_*`) and compose `cpus: 8`, like the judging machine.
+  - `POST /tts/stream` returns 24 kHz 16-bit PCM, one sentence per chunk, which is the same contract as Indus's `voice` container.
+  - The 64 MB cache and the 503-after-5-s rule are as before.
+- **API settings.**
+  - `SPEECH_TTS_WHERE=server` is the default, and `SPEECH_TTS=supertonic` is now the default voice.
+  - If the container is down, the same voice runs in the browser, provided the image has it (`fallback_from: "server"`). Otherwise the line shows as captions.
+- **Playground endpoints:** `GET /api/admin/speech/server` and `POST /api/admin/speech/say`, which takes any text up to 400 characters and has `fresh` set so it times the model, not the cache.
+- **Browser.** `ServerSource` (formerly `IndusSource`) fetches lines ahead, one at a time and in order. While line n plays, line n+1 is already arriving. Fetching each line only when its turn came had left 0.5–0.8 s of silence between lines.
+- **Web image.** `SPEECH_MODELS=lean` now carries Parakeet only. `lean-kokoro` and `lean-supertonic` add a browser voice as a fallback.
+- **Admin > Speech lab** offers "Supertonic 3, voice F1/M1, on the server" and "Kokoro-82M, on the server", with the server's threads and load time.
+
+**Measured on an M4, Chrome with WebGPU off, Docker on Linux arm64** (the judges' platform). Times are per line, from `e2e/speech-bench.mjs`.
+
+| Voice | First sound | Whole line (6–8 s of audio) | RTF |
+| --- | --- | --- | --- |
+| Supertonic 3 F1, server | 0.40–0.67 s | 1.2–1.5 s | 0.18–0.23 |
+| Supertonic 3 M1, server | 0.36–0.59 s | 1.1–1.3 s | 0.17–0.19 |
+| Kokoro af_heart, server | 0.49–1.1 s | 1.7–2.5 s | 0.34–0.41 |
+| Supertonic 3 F1, browser CPU | 1.2–1.7 s, plus 5.4 s to load | 2.3–2.9 s | 0.36–0.42 |
+| Kokoro fp32, browser CPU | 1.8–2.5 s, plus 6.0 s to load | 3.5–4.4 s | 0.58–0.69 |
+
+- **Gaps** (`e2e/voice-gaps.mjs`): the longest silence inside a spoken reply is 53 ms, against a 300 ms bar. Before the fetch-ahead fix, it was 0.5–0.8 s.
+  - The script now reports the wait between the reflex line and the reply on its own line (3.2–3.4 s, the model writing) and doesn't hold it to the bar.
+- **Parakeet, re-timed** (CPU-only Chrome, after the voice moved off the browser): 0.37–0.76 s for a 3 s question and 3.2–3.9 s for the 26 s clip (RTF 0.12–0.25). The first load takes 8.8 s.
+- **Reflex line:** p50 66 ms.
+- **Egress:** 0 requests to other hosts. The `tts` container's `egress_check.py` shows no connections.
+
+**Image sizes, arm64**
+
+| Image | Unpacked on disk | `docker image ls` | Compressed |
+| --- | --- | --- | --- |
+| web (lean, Parakeet only) | 1.14 GB | 1.82 GB | 0.62 GB |
+| tts | 1.16 GB | 2.04 GB | 0.82 GB |
+| api | 0.96 GB | 1.30 GB | 0.29 GB |
+| db | 0.48 GB | 0.67 GB | 0.16 GB |
+| adminer | 0.11 GB | 0.17 GB | 0.05 GB |
+| **Stack** | **3.85 GB** | 6.0 GB | 1.94 GB |
+
+On Docker's containerd store, `docker image ls` adds the compressed layers to the unpacked ones, so it counts each image about twice. The organisers haven't said which measure the 5 GB limit uses (`docs/organiser-answers.md`). The stack is under 5 GB unpacked and compressed, and over it only by the `ls` figure. If that figure turns out to be the one that counts, dropping Kokoro from `tts` (`TTS_ENGINES=supertonic` and its model rows) saves about 0.4 GB.
+
+**Licences**
+- Supertonic 3 weights are OpenRAIL-M; their LICENSE ships in the image, and their use restrictions apply.
+- Kokoro-82M is Apache-2.0.
+- kokoro-onnx is MIT. Its phonemiser, espeak-ng, is GPL-3.0 and ships as a separate shared library (espeakng-loader).
+
+**Open**
+- The voice is English only.
+- The CPU cost is on our server: one line at a time per voice. With several students at once, a line waits up to 5 s and then shows as captions.
+
+**Trimmed to the final pick (2026-12-03, later).** The judged build is Parakeet in the browser and Supertonic 3 on the server, so the images now carry only what those two use:
+
+| Cut | Where | Saved, unpacked |
+| --- | --- | --- |
+| scipy: Supertonic's 44.1 kHz to 24 kHz resampling is now an FFT in numpy (`_resample`, tested on a 440 Hz tone) | tts image | 0.14 GB |
+| Transformers.js's runtime (`public/speech/ort/`): lean has no Whisper, Moonshine or browser voice | web image | 0.02 GB |
+| The hands-free detector's unused runtimes (jsep, jspi, asyncify) and the old Silero model: MicVAD loads only `onnxruntime-web/wasm` and model v5 | web image | 0.07 GB |
+
+| Image | Unpacked | `docker image ls` |
+| --- | --- | --- |
+| web (lean) | 0.98 GB | 1.56 GB |
+| tts (Supertonic only) | 0.68 GB | 1.17 GB |
+| api | 0.98 GB | 1.30 GB |
+| db, adminer | 0.59 GB | 0.84 GB |
+| **Stack** | **3.23 GB** | **4.87 GB** |
+
+The voice is unchanged: first sound 0.40 to 0.56 s at 5 steps, 554 MB of RAM. Speech alone (Parakeet's files and the tts image) is now about 1.35 GB unpacked. A second pass removed what the bundler and base packages left behind: the speech runtimes the bundler also copies into `.next/static/media` (45 MB; the app loads them from `/speech/`), sharp (46 MB; no page uses `next/image`) and onnxruntime's model-conversion helpers in tts (9 MB). Each is deleted in the build stage, since deleting in a later layer saves nothing. Checked after: Parakeet transcribes both clips, the server voice speaks, hands-free passes `e2e/hands-free-states.mjs`, and no request leaves for another host. The stack is now under 5 GB by every reading. What's left is npm, yarn and corepack in the Node base image (24 MB), which only a different base image would remove.
+
+## 5.21 Voice on the base (T176, Voice-1, 2026-12-03)
+
+Voice-1 (DECISIONS §6, 2 Dec) put voice back in scope; which models ship is still the tech lead's call, with this work as the input. Branch `wbs/3.9-voice`, from `wbs/6.4-unified-backend`, carries §5.19 and §5.20 by path: Parakeet in the browser, Supertonic 3 in the `tts` container. Only four files had changed on both sides (`main.py`, `compose.yaml`, `.env.example` and the dock), and each took only the speech hunks.
+
+**Egress with voice on and off** (`prototype/api/tests/test_egress_voice.py`, on test_egress's socket guard):
+
+| Check | Result |
+| --- | --- |
+| Voice on, a stand-in tts on loopback: config, prefs, fixed lines, the voice stream, the lab, a spoken turn | Only loopback contacted; audio streams through the proxy |
+| Voice on, compose's `tts` host name | `tts` is the only host tried beyond the database |
+| Voice off (`SPEECH=off`) | The voice server is never contacted |
+| A planted call to an outside host | Caught: the test fails |
+| Images | Weights pinned by commit and SHA-256; `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`; no network library in the voice server |
+| Browser, `e2e/speech-egress.mjs`, warm and cold cache | 0 of about 78 requests to other hosts; Parakeet heard the question; the reply played as 2 server voice lines |
+| Inside the tts container, and again with `--network none` | 5.45 s of speech, no connections |
+
+Also on the base: hands-free passes `e2e/hands-free-states.mjs`, and the reflex line starts 65 ms after the mic is released (p50 of 5, bar 1.5 s).
+
+**For the tech lead:**
+- `professor._instr` adds "Roman script only" for Kokoro alone; Supertonic speaks English only too, so a Devanagari reply would stay silent. One line in `professor.py` (`in BROWSER_TTS`). The test is a strict expected failure until then.
+- The base's own `test_egress_no_outbound` fails on the untouched base too: the code now makes a `probe` model call that the test's fake provider doesn't know, so the turn falls back to notes and the route check fails. Not voice.
+- `test_egress.py`'s allowed hosts don't list `tts`; the voice test adds it for itself.
+- T176 says off by default. The base already shipped speech on (`SPEECH=local`, `SPEECH_DEFAULT_ON=on`) before this work; `SPEECH=off` turns every control off. Which default ships is the tech lead's call.

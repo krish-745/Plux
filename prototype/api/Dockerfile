@@ -19,14 +19,21 @@ COPY app ./app
 COPY engine/data ./engine/data
 COPY experiments/kg ./experiments/kg
 COPY experiments/prototype_1_3 ./experiments/prototype_1_3
+# The live learning engine (CoreLoop) and the three shared engine modules it imports; no simulation or tests
+COPY experiments/core_loop_final/__init__.py experiments/core_loop_final/config.py experiments/core_loop_final/core.py experiments/core_loop_final/engine.py experiments/core_loop_final/items.py experiments/core_loop_final/mastery.py experiments/core_loop_final/models.py experiments/core_loop_final/nightly.py experiments/core_loop_final/reviews.py experiments/core_loop_final/store.py experiments/core_loop_final/schema.sql ./experiments/core_loop_final/
+COPY experiments/core_loop_final/data/lkt_weights.json ./experiments/core_loop_final/data/
+COPY engine/fsrs.py engine/review.py engine/types.py ./engine/
 COPY kg ./kg
 # the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data
 COPY seed/dated/loader.py seed/dated/*.jsonl ./seed/dated/
+# the academic rule release the planner reads (credit caps, minor eligibility); without it every rule is "not published"
+COPY seed/rules/rule.jsonl seed/rules/minor.jsonl ./seed/rules/
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 # Server-only release-backed forms and level policy.
 COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/gre.py bank/mocks/supply.py ./bank/mocks/
+COPY bank/mocks/out/*.json ./bank/mocks/out/
 COPY bank/mocks/blueprints ./bank/mocks/blueprints
 COPY bank/common.py ./bank/common.py
 COPY bank/families/gre_quant ./bank/families/gre_quant

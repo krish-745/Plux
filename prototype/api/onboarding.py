@@ -548,12 +548,14 @@ def _answers_for(subject: D.Subject, cs: dict) -> list[tuple[D.Item, bool, bool]
 
 
 def _advance(subs: list[D.Subject], cs: dict, claims: dict, weights: dict,
-             seed: str) -> tuple[D.Subject | None, D.Item | None]:
+             seed: str, seen: frozenset[str] = frozenset()) -> tuple[D.Subject | None, D.Item | None]:
     if len(cs["asked"]) >= diagnostic.CHECK_SIZE:
         return None, None
-    used_questions = {kg_read.question_id(a["item_id"]) for a in cs["asked"]}
+    # `seen`: questions the chat's test-out already asked (onboarding_v4), never asked twice
+    used_questions = {kg_read.question_id(a["item_id"]) for a in cs["asked"]} | set(seen)
     used_topics = {a["micro"] for a in cs["asked"]}
     candidates = [(s, i) for s in subs for i in s.items if i.question_id not in used_questions]
+    candidates = kg_read.prefer_short(candidates, key=lambda row: row[1].item_id)  # short questions at onboarding
     if not candidates:
         return None, None
     subject, first = min(candidates, key=lambda row: (
@@ -584,7 +586,9 @@ def check_next(draft_id: str) -> dict:
     if cs.get("done"):
         return {"done": True, "progress": _progress(subs, cs), "summary": summary(subs, cs)}
     goal = w.kg.goals.get(_plan_goal(facts) or "")
-    s, item = _advance(subs, cs, _claims(w, facts), goal.weights if goal else {}, goal.id if goal else "")
+    seen = frozenset(kg_read.question_id(a["item_id"])
+                     for a in (((facts.get("testout") or {}).get("value") or {}).get("asked") or []))
+    s, item = _advance(subs, cs, _claims(w, facts), goal.weights if goal else {}, goal.id if goal else "", seen)
     if item is None:
         cs["done"], cs["current"] = True, None
         _save(draft_id, check_state=cs)
@@ -729,7 +733,8 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
 
 @router.post("/{draft_id}/check/skip")
 def check_skip(draft_id: str) -> dict:
-    """The student would rather not be checked now. Claims stay "you said", nothing is recorded as tested."""
+    """The student would rather not be checked now. The rest of the check is skipped: claims stay "you said", and answers
+    already given stay as placement evidence (build_profile reads them). `finish` works after this."""
     d = _open(draft_id)
     w = world()
     subs, cs = _state(w, d["facts"] or {}, d["check_state"] or {})
@@ -797,8 +802,9 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
         student_id=student_id,
         programme=bg.get("programme") or w.kg.programme,
         year=(sem + 1) // 2,
-        cgpa=float(bg["cgpa"]) if v2 and bg.get("cgpa") is not None else 0.0,
-        cgpa_known=bool(v2 and bg.get("cgpa") is not None),  # v1: asked in Stage B
+        # a CGPA the student typed counts in both versions (the chat asks it; v1's form leaves it to Stage B)
+        cgpa=float(bg["cgpa"]) if bg.get("cgpa") is not None else 0.0,
+        cgpa_known=bg.get("cgpa") is not None,
         goal_id=goal,
         completed_courses={c: (round(bg_grades[c] / 10.0, 3) if c in bg_grades else R.UNKNOWN_GRADE)
                            for c in passed if c in w.kg.courses},
@@ -809,7 +815,9 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
         last_semester=8,
     ).model_dump(mode="json")
     answers = []
-    for a in cs.get("asked", []):
+    # the chat's test-out (onboarding_v4) is placement evidence too, written before the check's answers
+    testout = ((facts.get("testout") or {}).get("value") or {}).get("asked") or []
+    for a in [*testout, *cs.get("asked", [])]:
         r = w.kg.resources.get(a["item_id"])
         answers.append({**a, "expected_minutes": float(r.minutes) if r else 5.0})
     return profile, answers
@@ -853,6 +861,9 @@ def finish(draft_id: str) -> dict:
                        control="log_only")  # Part 4 §4.7.3: the first plan is in the log
         finish_guide(w, sid, draft_id, facts)  # Part 4 §4.4: close the guide's thread, keep what they told it
         rv = reveal(w, sid, facts, subs, cs)
+        from prototype.api import onboarding_v4
+
+        rv["pass"] = onboarding_v4.pass_facts(w, facts)  # the You page's pass front, read back by GET /pass
         with db.cursor() as cur:
             cur.execute("UPDATE p1_onboarding SET student_id=%s, check_state=%s, reveal=%s, finished_at=now() "
                         "WHERE id=%s", (sid, Jsonb(cs), Jsonb(rv), draft_id))
@@ -1233,6 +1244,10 @@ def finish_guide(w: World, sid: str, draft_id: str, facts: dict) -> None:
                                         "description": "Learns best by " + " and ".join(how) + ".",
                                         "body": "You learn best by " + " and ".join(how) + "."},
                                   origin="stated", actor="code")
+        about = ((facts.get("about") or {}).get("value") or {}).get("text")
+        if about:  # the chat's own line for the pass (onboarding_v4), kept as they said it
+            memory_store.save(sid, {"type": "about", "name": "in-their-words", "description": about[:120],
+                                    "body": f"In your words: {about[:120]}"}, origin="stated", actor="code")
     except Exception:  # noqa: BLE001 - finishing onboarding never fails on the guide
         import logging
 

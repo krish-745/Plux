@@ -1,0 +1,406 @@
+[
+  {
+    "subject": "Agriculture",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 152,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Animal Husbandry and Veterinary Science",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 10,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Anthropology",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 1800,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Botany",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 36,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Chemistry",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 169,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Civil Engineering",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 155,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Commerce and Accountancy",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 255,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Economics",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 272,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Electrical Engineering",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 142,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Geography",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 1260,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Geology",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 76,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "History",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 636,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Law",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 263,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Management",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 30,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Mathematics",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 839,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Mechanical Engineering",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 184,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Medical Science",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 199,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Philosophy",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 380,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Physics",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 181,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Political Science and International Relations",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 2378,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Psychology",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 197,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Public Administration",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 521,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Sociology",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 1836,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Statistics",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 6,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Zoology",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 69,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Assamese Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 1,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Bengali Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 2,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Bodo Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Dogri Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Gujarati Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 43,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Hindi Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 288,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Kannada Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 77,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Kashmiri Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Konkani Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Maithili Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 10,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Malayalam Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 104,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Manipuri Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 4,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Marathi Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 5,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Nepali Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Odia Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Punjabi Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 30,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Sanskrit Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 36,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Santhali Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+  },
+  {
+    "subject": "Literature of Sindhi Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 2,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Tamil Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 35,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Telugu Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 24,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of Urdu Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 14,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  },
+  {
+    "subject": "Literature of English Language",
+    "papers": 2,
+    "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "chosen_by": 54,
+    "report_year": "2023-24",
+    "chosen_by_exam_year": 2022,
+    "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf"
+  }
+]

@@ -1,0 +1,533 @@
+{
+  "generated": "2026-12-05 01:15:23",
+  "db": "funda_persist_proof",
+  "students": {
+    "write": "S028",
+    "isolation": "S026",
+    "forget_all": "S013"
+  },
+  "scenarios": [
+    {
+      "operation": "POST /api/students/{sid}/blocks/{topic}/answers (practice answers, evidence, replan)",
+      "steps": [
+        "POST 8 answers for S028 topic algorithm_specification",
+        "repeat the identical POST",
+        "edge cases: unknown student, unknown item, bad payload, topic not in plan",
+        "'Just show me' answer: no evidence, p1_shown row"
+      ],
+      "expected": [
+        "recorded answers become evidence_log rows, show in history/progress/plan, survive restart; repeat is not double counted; bad payloads rejected; other student untouched"
+      ],
+      "observed": [
+        "[A/write] OK 200 on answers",
+        "[A/db] OK evidence_log rows added == recorded",
+        "[A/readback] OK GET progress reflects write",
+        "[A/isolation] OK other student's evidence and history untouched",
+        "[A/edge] FAIL repeat does not double-count evidence :: status 200, rows 8->16",
+        "[A/edge] OK unknown student 404",
+        "[A/edge] OK item not in block 400",
+        "[A/edge] OK bad payload 422",
+        "[A/edge] OK topic not in plan 409",
+        "[A/edge] OK rejected payloads wrote nothing",
+        "[A/write] OK shown answer 200 and recorded 0",
+        "[A/db] OK p1_shown row stored",
+        "[A/isolation] OK p1_shown not stored for other student",
+        "[B/restart] OK evidence_log count unchanged",
+        "[B/restart] OK p1_shown row survives",
+        "[B/restart] OK history identical",
+        "[B/restart] OK progress identical",
+        "[B/restart] OK week plan identical",
+        "GET history after first submit unchanged=True (a block submit only adds a plan version when a replan trigger fires)"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "FAIL: repeat does not double-count evidence"
+    },
+    {
+      "operation": "POST /api/students/{sid}/mock/answers (mock test submission) and /api/sim/{sid}/week (simulated week)",
+      "steps": [
+        "POST sim week strong for S013",
+        "GET mock for S013: ready=True questions=8"
+      ],
+      "expected": [
+        "simulated week adds evidence rows and plan-log entries that persist; graded mock produces exam evidence rows that persist; repeat not double-counted"
+      ],
+      "observed": [
+        "[A/write] OK sim week 200",
+        "[A/db] OK sim week added evidence rows",
+        "[A/edge] OK bad quality 422, unknown student 404",
+        "[A/write] OK mock submit 200",
+        "[A/db] OK mock evidence rows added",
+        "[A/edge] OK repeat mock submit does not double-count",
+        "[A/edge] OK oversize answers rejected 422",
+        "[A/edge] OK unknown student 404",
+        "[B/restart] OK mock evidence survives"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    },
+    {
+      "operation": "POST/PATCH/DELETE /api/students/{sid}/memory, pin, confirm, reject, pause, forget-all",
+      "steps": [
+        "add memory with unicode description and 600-char body",
+        "limits: body 601, description 151, empty, bad type",
+        "repeat identical add",
+        "edit then pin",
+        "proposed memories: confirm one, reject one",
+        "isolation: B reads/edits/deletes A's memory ids",
+        "missing ids",
+        "pause on then off",
+        "update then delete a memory; delete leaves no row, no content in log",
+        "forget-all on a third student only"
+      ],
+      "expected": [
+        "each write is visible via GET memory/export, stored in p1_memory exactly, logged; delete removes the row and its content; other students isolated"
+      ],
+      "observed": [
+        "[A/write] OK add 200",
+        "[A/readback] OK GET lists new memory",
+        "[A/db] OK p1_memory row exact (unicode, 600-char body)",
+        "[A/db] OK log row 'add'",
+        "[A/readback] OK export includes it",
+        "[A/edge] OK body 601 chars 422",
+        "[A/edge] OK description 151 chars 422",
+        "[A/edge] OK empty description 422",
+        "[A/edge] OK bad type 422",
+        "[A/edge] OK unknown student 404",
+        "[A/edge] OK repeat add keeps exactly one active row",
+        "[A/write] OK patch 200",
+        "[A/readback] OK GET shows edited description",
+        "[A/db] OK p1_memory row has edited description",
+        "[A/write] OK pin 200",
+        "[A/db] OK pinned stored",
+        "[A/readback] OK GET shows pinned",
+        "[A/write] OK two proposed memories created",
+        "[A/readback] OK GET lists them under proposed",
+        "[A/write] OK confirm and reject 200",
+        "[A/db] OK confirmed row active, rejected row rejected",
+        "[A/readback] OK GET: confirmed active, rejected in neither list",
+        "[A/isolation] OK B list lacks A's memories",
+        "[A/isolation] OK B patch A's id 404",
+        "[A/isolation] OK B pin A's id 404",
+        "[A/isolation] OK B delete A's id 404",
+        "[A/isolation] OK B confirm/reject A's id 404",
+        "[A/isolation] OK A's row intact after B's attempts",
+        "[A/edge] OK patch/delete/pin/confirm/reject unknown id all 404",
+        "[A/db] OK pause stored in p1_instructions",
+        "[A/readback] OK GET paused true",
+        "[A/edge] OK speech write does not clear memory pause (shared row)",
+        "[A/readback] OK GET paused false",
+        "[A/write] OK add for delete test 200",
+        "[A/write] OK delete 200",
+        "[A/readback] OK GET no longer lists it",
+        "[A/db] OK p1_memory row gone",
+        "[A/db] OK no content left in p1_memory_log after forget",
+        "[A/edge] OK export no longer holds it",
+        "[A/edge] OK repeat delete 404",
+        "[A/edge] OK patch deleted id 404",
+        "[A/write] OK forget-all 200",
+        "[A/db] OK C has no memory rows left",
+        "[A/readback] OK GET C empty",
+        "[A/isolation] OK A's memories untouched by C's forget-all",
+        "[A/edge] OK forget-all repeat is harmless",
+        "[B/restart] OK edited+pinned memory present",
+        "[B/restart] OK confirmed memory present",
+        "[B/restart] OK rejected memory still absent",
+        "[B/restart] OK deleted memory still absent",
+        "[B/restart] OK paused false",
+        "[B/restart] OK C still empty",
+        "[B/restart] OK tombstones kept",
+        "[B/restart] OK B still has no A memory",
+        "[B/restart] OK active id set identical"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    },
+    {
+      "operation": "POST /api/students/{sid}/threads, /api/threads/{tid}/close|compact, /asides/{turn}/save, POST /api/professor/turn",
+      "steps": [
+        "open dock thread twice",
+        "send a unicode turn, a 4000-char turn, a 4001-char turn, an off-record turn",
+        "side question then save the aside",
+        "compact, close, repeat close, reopen"
+      ],
+      "expected": [
+        "thread open is resumable, a turn is stored in p1_turns and shown by conversation/thread view; close persists; aside save writes a note; off-record turn stored nowhere"
+      ],
+      "observed": [
+        "[A/write] OK open 200",
+        "[A/edge] OK second open resumes same thread",
+        "[A/db] OK p1_threads row open",
+        "[A/readback] OK GET /threads lists it",
+        "[A/isolation] OK B's thread list lacks it",
+        "[A/edge] OK bad kind 422, unknown student 404, bad board 422",
+        "[A/edge] OK missing thread 404 on GET/close/compact",
+        "[A/write] OK turn 200",
+        "[A/write] OK 4000-char turn 200",
+        "[A/edge] OK 4001-char turn 422",
+        "[A/edge] OK unknown student turn 404",
+        "[A/write] OK off-record turn 200",
+        "[A/db] OK student turn stored exactly in p1_turns",
+        "[A/db] FAIL 4000-char turn stored in full (API accepts 4000) :: stored length 1500; professor.MAX_IN clips input silently to 1500",
+        "[A/db] OK professor reply row stored",
+        "[A/readback] OK GET conversation shows the turn",
+        "[A/readback] OK GET thread view shows the turn",
+        "[A/isolation] OK B's conversation lacks A's text",
+        "[A/edge] OK off-record text stored nowhere (p1_turns, memory, conversation)",
+        "[A/write] OK aside turn 200",
+        "[A/write] OK aside save 200",
+        "[A/db] OK note turn (kind='note') stored in p1_turns",
+        "[A/edge] OK unknown aside 404",
+        "[A/write] OK compact 200",
+        "[A/write] OK close 200",
+        "[A/db] OK p1_threads status closed",
+        "[A/readback] OK GET thread shows closed",
+        "[A/edge] OK repeat close harmless",
+        "[A/edge] OK bad close reason 422",
+        "[A/edge] OK reopen after close gives a new thread",
+        "[A/readback] OK GET conversation of an unclosed dock shows the turn",
+        "[B/restart] OK closed thread still closed",
+        "[B/restart] OK turn count identical",
+        "[B/restart] OK open dock conversation (student C) still shows its turn",
+        "[B/restart] OK thread view still shows turn",
+        "[B/restart] OK off-record still stored nowhere"
+      ],
+      "persisted": "partial",
+      "restart_survives": "yes",
+      "verdict": "FAIL: 4000-char turn stored in full (API accepts 4000)"
+    },
+    {
+      "operation": "POST /api/students/{sid}/speech and /speech/spoken-upto (voice prefs and barge-in marker)",
+      "steps": [
+        "set prefs, then a partial update",
+        "spoken-upto on a real professor turn, then on an unknown turn id"
+      ],
+      "expected": [
+        "prefs stored per student (partial update keeps other fields), spoken_upto lands on the professor turn row; unknown turn not reported as saved"
+      ],
+      "observed": [
+        "[A/write] OK set 200",
+        "[A/readback] OK GET shows all fields from both writes",
+        "[A/db] OK p1_instructions row matches",
+        "[A/isolation] OK B unchanged (defaults)",
+        "[A/edge] OK bad lang / mode 422",
+        "[A/edge] OK unknown student rejected (no orphan p1_instructions row)",
+        "[A/edge] OK empty body is harmless",
+        "[A/write] OK spoken-upto 200",
+        "[A/db] OK reply jsonb holds spoken_upto=42",
+        "[A/isolation] OK B cannot set A's turn marker",
+        "[A/edge] FAIL unknown turn id: not reported ok when nothing was updated :: 200 {\"ok\":true}",
+        "[A/edge] OK unknown student spoken-upto 404",
+        "[B/restart] OK prefs identical after restart",
+        "[B/restart] OK spoken_upto survives"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "FAIL: unknown turn id: not reported ok when nothing was updated"
+    },
+    {
+      "operation": "POST /api/students/{sid}/nudges/{nid}/{status} (opened / dismissed)",
+      "steps": [
+        "GET nudges: 1 ready"
+      ],
+      "expected": [
+        "status change stored; dismissed nudge leaves the ready list; other student cannot change it; bad status 404"
+      ],
+      "observed": [
+        "[A/edge] OK bad status 404",
+        "[A/isolation] OK B cannot mark A's nudge",
+        "[A/write] OK dismiss 200",
+        "[A/db] OK status dismissed in p1_nudges",
+        "[A/readback] OK GET no longer lists it",
+        "[A/edge] OK repeat dismiss idempotent 200",
+        "[A/edge] OK missing nudge id 404",
+        "[B/restart] OK still dismissed after restart"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    },
+    {
+      "operation": "POST /api/students/{sid}/profile, /goal, /reject-course, plan-log put-back and object, clock advance",
+      "steps": [
+        "profile: hours, then cgpa and headroom",
+        "goal change",
+        "reject a course then put it back via plan-log",
+        "object to a log entry (real and non-existent version)",
+        "clock advance"
+      ],
+      "expected": [
+        "each change bumps plan version, appears in plan-log, changes the matching GET (students goal, semester plan, clock) and survives restart"
+      ],
+      "observed": [
+        "[A/write] OK hours update 200",
+        "[A/db] OK engine.students profile holds hours 11",
+        "[A/write] OK cgpa/headroom update 200",
+        "[A/db] OK profile_json holds cgpa 8.1",
+        "[A/edge] OK cgpa 11 / hours 0 -> 422",
+        "[A/edge] OK unknown student profile 404",
+        "[A/readback] FAIL a GET route returns the profile fields (grades/cgpa/headroom) :: no GET /profile; fields only visible through plan effects and plan-log",
+        "[A/write] OK goal change GOAL_AI->GOAL_SDE 200",
+        "[A/readback] OK GET /students shows new goal",
+        "[A/edge] OK unknown goal 422",
+        "[A/write] OK reject 200",
+        "[A/readback] OK course gone from semester plan",
+        "[A/readback] OK plan-log has the reject entry",
+        "[A/write] OK put-back 200 (creates a proposal that needs approval)",
+        "[A/readback] OK put-back proposal listed as open",
+        "[A/write] OK approve put-back 200",
+        "[A/readback] OK course is back after approved put-back",
+        "[A/db] OK plan_meta marks the original as reverted",
+        "[A/edge] OK put-back of an already reverted change is refused (not a second proposal)",
+        "[A/edge] OK reject unknown course 404",
+        "[A/write] OK object 200",
+        "[A/db] OK objection row stored",
+        "[A/edge] FAIL objection on non-existent version is rejected (no orphan row) :: status 200, orphan p1_plan_meta rows 1",
+        "[A/write] OK advance 200",
+        "[A/db] OK p1_clock moved by 3",
+        "[A/edge] OK days 0 / 121 -> 422",
+        "[A/edge] OK unknown student advance 404",
+        "[B/restart] OK goal identical",
+        "[B/restart] OK semester plan identical",
+        "[B/restart] OK week plan identical",
+        "[B/restart] OK clock identical",
+        "[B/restart] OK plan_meta rows identical",
+        "[B/restart] OK profile_json identical",
+        "[B/restart] OK plan-log reachable",
+        "options available for S026: [] (options/choose not exercised when empty)"
+      ],
+      "persisted": "partial",
+      "restart_survives": "yes",
+      "verdict": "FAIL: a GET route returns the profile fields (grades/cgpa/headroom); objection on non-existent version is rejected (no orphan row)"
+    },
+    {
+      "operation": "POST /api/students/{sid}/proposals/{pid}/approve|decline, voice/pending/{pid}/confirm|cancel",
+      "steps": [
+        "create proposal set_hours: proposed",
+        "voice pending: confirm and cancel",
+        "pending.request -> {'status': 'refused', 'say_tpl': 'voice.not_on_screen'}"
+      ],
+      "expected": [
+        "approve applies the plan change once; decline stores reason and a goals memory; voice confirm uses the same path; others 404"
+      ],
+      "observed": [
+        "[A/readback] OK GET proposals lists it",
+        "[A/isolation] OK B cannot approve A's proposal (404)",
+        "[A/write] OK approve 200",
+        "[A/db] OK p1_proposals status applied",
+        "[A/readback] OK no longer listed as open",
+        "[A/edge] OK repeat approve adds no plan version",
+        "[A/edge] OK decline after apply refused (404)",
+        "[A/write] OK decline 200",
+        "[A/db] OK declined with reason stored",
+        "[A/db] OK decline wrote a goals memory",
+        "[A/edge] OK repeat decline 404",
+        "[A/edge] OK missing proposal 404",
+        "[A/edge] OK bad decline reason 422",
+        "[A/edge] OK voice confirm/cancel unknown id 404",
+        "[B/restart] OK proposal rows identical",
+        "[B/restart] OK plan_versions count identical",
+        "pending.request created no current pending row; confirm path n/a"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    },
+    {
+      "operation": "POST /api/students/{sid}/changes/{version}/feedback and /api/items/{id}/flag",
+      "steps": [
+        "feedback on version 3",
+        "flag a question"
+      ],
+      "expected": [
+        "feedback upserts one row per (student, version) and shows in the change card; flag stored per student/question"
+      ],
+      "observed": [
+        "[A/write] OK feedback 200",
+        "[A/db] OK row stored with unicode reason",
+        "[A/readback] OK GET change card carries the feedback",
+        "[A/edge] OK second write updates the same row (one row, new verdict)",
+        "[A/edge] OK bad verdict 422, version 1 422, future version 404, unknown student 404",
+        "[A/write] OK flag 200",
+        "[A/db] OK p1_flag_events row for A",
+        "[A/edge] FAIL flag by unknown student rejected (no orphan p1_flags row) :: status 200, orphan p1_flags rows 1",
+        "[A/edge] OK flag on missing item 404",
+        "[B/restart] OK feedback row identical",
+        "[B/restart] OK flag rows identical",
+        "[B/restart] OK change card still carries feedback"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "FAIL: flag by unknown student rejected (no orphan p1_flags row)"
+    },
+    {
+      "operation": "POST /api/students/{sid}/sessions, /habits/opt-in, /outside/{skill}/check and /check/answer",
+      "steps": [
+        "start session, repeat, end session",
+        "habits opt-in",
+        "outside claim then check"
+      ],
+      "expected": [
+        "session rows stored (and only for real students), habits opt-in readable, outside claim stored"
+      ],
+      "observed": [
+        "[A/write] OK session start 200",
+        "[A/db] OK p1_sessions row",
+        "[A/edge] OK repeat start keeps one row",
+        "[A/db] OK ended_at set",
+        "[A/isolation] OK B cannot end/alter A's session",
+        "[A/edge] FAIL unknown student session rejected (no orphan row) :: status 200; orphan rows 1",
+        "[A/edge] OK short session id 422",
+        "[A/write] OK opt-in 200",
+        "[A/readback] OK GET habits opted_in true",
+        "[A/isolation] OK B not opted in",
+        "[A/edge] FAIL unknown student opt-in rejected (no orphan p1_instructions row) :: status 200, orphan rows 1",
+        "[A/db] OK p1_outside claim row stored",
+        "[A/isolation] OK B has no claim",
+        "[A/write] OK check answer 200/422",
+        "[A/isolation] OK B cannot answer A's attempt (404)",
+        "[A/db] OK check row has correct set",
+        "[A/edge] OK repeat check keeps one claim row",
+        "[B/restart] OK session/outside row counts identical",
+        "[B/restart] OK habits opt-in survives",
+        "outside skill under test: x_big_o for S028",
+        "outside check on x_big_o: 200 {\"status\":\"question\",\"attempt_id\":\"e01f4738-525f-4d68-99c4-b27f69624466\",\"question\":{\"format\":\"numeric\",\"text\":\"Consider"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "FAIL: unknown student session rejected (no orphan row); unknown student opt-in rejected (no orphan p1_instructions row)"
+    },
+    {
+      "operation": "POST/PUT /api/students/{sid}/mock/gate/{form} and /mock/quant/{form} (timed mock attempts)",
+      "steps": [
+        "start GATE form 1",
+        "quant mock: start, one action, read back"
+      ],
+      "expected": [
+        "start is resumable, each saved answer is visible on the next GET, an attempt resumes after restart, other student has own attempt"
+      ],
+      "observed": [
+        "[A/write] OK start 200",
+        "[A/edge] OK second start resumes the same attempt",
+        "[A/db] OK p1_gate_mock one row",
+        "[A/write] OK save answer 200",
+        "[A/readback] OK GET shows the saved response",
+        "[A/db] OK responses jsonb non-empty",
+        "[A/edge] OK same answer twice is idempotent",
+        "[A/edge] OK wrong attempt id 409, bad position 422, extra field 422",
+        "[A/isolation] OK B's attempt is separate (status ready)",
+        "[A/isolation] OK B cannot write into A's attempt",
+        "[A/edge] OK bad form id 422, unknown student 404",
+        "[A/write] OK submit 200",
+        "[A/db] OK result stored",
+        "[A/edge] OK second submit does not change the stored result",
+        "[A/write] OK quant start 200",
+        "[A/db] OK p1_quant_mock one row",
+        "[A/readback] OK GET quant reflects the action",
+        "[A/edge] OK identical retry is safe (200 same state or 409)",
+        "[B/restart] OK gate attempt identical after restart",
+        "[B/restart] OK quant attempt identical after restart",
+        "GATE forms regenerated into a temp dir (route is 404 'disabled' without GATE_DRAFT_FORMS_DIR)",
+        "quant first action: 200 {\"name\":\"Quant Online Test Form 1\",\"label\":\"reported format\",\"sections\":[{\"name\":\"Mental Maths Sprin"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    },
+    {
+      "operation": "POST /api/engine2/{sid}/rapid-fire/next|answer and /levers/{kind}",
+      "steps": [
+        "rapid-fire next for S026: 200"
+      ],
+      "expected": [
+        "rapid-fire answer is stored and survives restart; wrong item 409; unknown student 404"
+      ],
+      "observed": [
+        "[A/write] OK answer 200",
+        "[A/edge] OK answer for a different item 409",
+        "[A/edge] OK unknown student 404",
+        "[A/edge] OK lever is a what-if: wrote no plan version for the student",
+        "[A/edge] OK unknown lever 404",
+        "[B/restart] OK evidence rows identical after restart",
+        "lever study_time what-if: 200 {\"ok\":true,\"kind\":\"study_time\",\"card\":\"Edit: study time x0.8 (11 to 8.8 hours a week). Plan: week 66"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    },
+    {
+      "operation": "POST/PATCH /api/onboarding (draft, steps, check, finish) creating a new student",
+      "steps": [
+        "create draft, patch steps",
+        "skip check, finish",
+        "check/next and answer on a third draft (stage A check)"
+      ],
+      "expected": [
+        "draft facts persist per step and reload by id, finish creates a student visible in /api/students with a plan; unknown draft 404; invalid values 422; restart keeps both"
+      ],
+      "observed": [
+        "[A/db] OK p1_onboarding row created",
+        "[A/write] OK patch consent 200",
+        "[A/write] OK patch who 200",
+        "[A/write] OK patch background 200",
+        "[A/write] OK patch goals 200",
+        "[A/write] OK patch time 200",
+        "[A/write] OK patch voice 200",
+        "[A/write] OK patch claims 200",
+        "[A/readback] OK GET draft holds all patched facts",
+        "[A/db] OK facts in p1_onboarding row",
+        "[A/edge] OK re-patching a step replaces its value",
+        "[A/edge] OK invalid values 422 (digit name, semester 9, consent refused, unknown step)",
+        "[A/edge] OK bad values did not change the stored name",
+        "[A/edge] OK unknown draft GET/PATCH 404",
+        "[A/edge] OK finish before the check refused 409",
+        "[A/edge] OK empty body PATCH 422",
+        "[A/isolation] OK second draft is empty (no leak from first)",
+        "[A/write] OK finish 200",
+        "[A/readback] OK GET /students lists the new student",
+        "[A/db] OK engine.students row stored",
+        "[A/readback] OK new student has a semester plan",
+        "[A/readback] OK draft now points at the student",
+        "[A/db] OK p1_plan_meta init row",
+        "[A/edge] OK finish twice creates no second student",
+        "[A/edge] OK patching a finished draft refused",
+        "[A/write] OK check answer 200",
+        "[A/db] OK check_state records the answer",
+        "[A/edge] OK answer for another item rejected",
+        "[B/restart] OK new student still listed",
+        "[B/restart] OK plan identical",
+        "[B/restart] OK draft identical",
+        "[B/restart] OK second draft still empty",
+        "[B/restart] OK check_state identical after restart",
+        "check/next: 200 {\"done\":false,\"subject\":{\"code\":\"CSX03\",\"name\":\"Data Structure\"},\"progress\":{\"asked\":0,\"cap\":8,\"subj"
+      ],
+      "persisted": "yes",
+      "restart_survives": "yes",
+      "verdict": "PASS"
+    }
+  ],
+  "features_without_a_write_route": [
+    {
+      "feature": "notebook blocks / versions / lines",
+      "evidence": "no notebook route in prototype/api; status.json cites T167 POST /api/students/{sid}/notebook only on unmerged branch wbs/5.31-t167-keep-notebook"
+    },
+    {
+      "feature": "notes / sources upload (student's own notes, files)",
+      "evidence": "no UploadFile or upload route; prototype/api/sources.py only reads; T222 sources API is a spec"
+    },
+    {
+      "feature": "settings / profile read-back",
+      "evidence": "POST /profile exists but no GET returns grades, cgpa, headroom"
+    },
+    {
+      "feature": "academic record",
+      "evidence": "status.json cites GET/POST/PATCH /record only on unmerged branch wbs/5.17-t198; no route here"
+    },
+    {
+      "feature": "voice audio upload / recording",
+      "evidence": "no audio upload route; speech routes set prefs, mark spoken-upto and stream TTS only"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ Ratchet rules:
 - **Give the agent a score and a bar, and let it iterate.** Code verifiers come first.
 - **Prompts and tool descriptions climb in two phases.** First to a perfect eval score. Then shrink to a third of the tokens while the score stays perfect.
 - **Cases come from real failures** pulled from Entire sessions and agent transcripts.
-- **Taste goes to fresh eyes.** For UI, visuals, lesson scripts and copy, one blind Opus reviewer scores each category out of 10 against reference products. It sees only a small context pack (the artifact, references, the rubric, a few named files and a few brain facts), never the conversation, earlier scores or the target. Its findings drive the next round. A climb passes after two rounds in a row with different lenses, with a cap of 8 rounds. It runs as a subagent in the local Claude Code session, with no cloud sessions. `/advisor` can help the session doing the fixes, but it never scores, because it sees everything.
+- **Taste goes to fresh eyes.** For UI, visuals, lesson scripts and copy, one blind Opus reviewer scores each category out of 10 against reference products. It sees only a small context pack (the artifact, references, the rubric, a few named files and a few brain facts), never the conversation, earlier scores or the target. Its findings drive the next round. A climb passes after two rounds in a row with different lenses, with a cap of 8 rounds. It runs as a subagent in the local Claude Code session, with no cloud sessions.
 - **A fresh-eyes climb ends with a person and students,** never with the score alone. The round log goes in the PR, and every bar and its date go in `evals/<stream>/README.md`.
 
 ## Hill climbs: how a single climb runs
@@ -87,8 +87,6 @@ It never gets:
 - the target score (in the video, telling reviewers the target bent their scores)
 
 It runs in fresh context every round. It's read-only, so it can't change anything.
-
-**Not the advisor.** `/advisor opus` sees the whole session, so it's the wrong tool for scoring. It can help the session doing the fixes (approach, bugs, missed constraints). Scores come only from `fresh-eyes`.
 
 **One reviewer means more noise, so:**
 - **Vary the lens across rounds:** student, designer, judge, then the student again.

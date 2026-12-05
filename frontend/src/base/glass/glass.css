@@ -1,0 +1,40 @@
+/*
+ * Liquid Glass on Funda's tokens. glass.tw.css (generated) carries the kit's own layout classes; this file is where
+ * the glass meets our look. Glass is for controls only. Cards, panes and the Board stay matte card stock (taste.md).
+ */
+
+/* The kit's components speak our type. */
+:where([data-glass-host], [data-slot='toast-region'].glass-toasts, .glass-demo) {
+  font-family: var(--ui);
+  font-variation-settings: 'ROND' var(--rond-label, 60);
+  letter-spacing: normal;
+}
+
+/* Clear glass works out its own tone from what lies behind it; the label follows so it always reads. */
+.pill[data-glass-host][data-glass-tone='light']:not(.danger) { color: var(--ground); }
+.pill[data-glass-host][data-glass-tone='dark']:not(.danger) { color: var(--text); }
+
+/* Once the glass draws, it owns the press: our matte press (scale .97, shadow tucked) would fight its swell. */
+:where([data-look='ascii']) .pill[data-glass-ready]:active { scale: none; box-shadow: none; }
+
+/* Disabled glass reads as unavailable, not as a faint key. */
+.pill[data-glass-host]:is(:disabled, [data-disabled], [aria-disabled='true']) { opacity: 0.5; }
+
+/* Toasts: the stack rises above the dock, in our ink. */
+.glass-toasts { color: var(--text); z-index: 150; }
+.glass-toasts [data-slot='toast-title'] { font-weight: 700; font-size: var(--t-small); }
+.glass-toasts [data-slot='toast-description'] { color: var(--soft); font-size: var(--t-caption); }
+.glass-toasts [data-glass-toast][data-glass-tone='light'] [data-slot='toast-description'] { color: rgb(var(--ground-rgb) / 0.72); }
+
+/* Keyboard focus: the app's amber ring, on every glass control. */
+[data-glass-host]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-host] { transition: none; }
+}
+
+/* GlassPills' slot: the glass's own box over the host's padding box, under the label, never in the way. */
+.glass-slot { position: absolute; inset: 0; z-index: -2; display: block; pointer-events: none; border-radius: inherit; }
+
+/* A segmented control sizes to its options, even as a grid child (Plan's paper picker, Notebook's views). */
+[role='radiogroup'][data-glass-host] { justify-self: start; max-width: 100%; }

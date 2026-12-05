@@ -1,0 +1,168 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g11_essay_answer_writing_and_language_",
+  "name": "Wikipedia glossary R2 (G11 - Essay answer writing and language papers)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_f55c9c2f0eac",
+   "title": "Argumentation theory",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Argumentation_theory",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f55c9c2f0eac",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e72482ed02e2",
+   "title": "Eighth Schedule to the Constitution of India",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Eighth_Schedule_to_the_Constitution_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e72482ed02e2",
+   "covers": [
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1835af5e8bbc",
+   "title": "English grammar",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/English_grammar",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1835af5e8bbc",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dcf96dba425a",
+   "title": "Essay",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Essay",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dcf96dba425a",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4c38790e516f",
+   "title": "Rhetoric",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Rhetoric",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4c38790e516f",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dd095fb95ac3",
+   "title": "Thesis statement",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Thesis_statement",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dd095fb95ac3",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f3a10f3bf437",
+   "title": "Translation",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Translation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3a10f3bf437",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}
