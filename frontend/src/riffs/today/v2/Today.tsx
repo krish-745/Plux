@@ -51,7 +51,7 @@ import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
 import { AGENT_AT, hurry, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
-import { loadToday } from './api'
+import { reloadToday } from './live'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 export function wheelItems(): WheelItem[] {
@@ -133,9 +133,7 @@ export default function Today() {
   }
   useDials(true)
   useEffect(() => {
-    let alive = true
-    void loadToday(undefined, today.min).then((live) => { if (alive) today.live = live })
-    return () => { alive = false }
+    void reloadToday({ first: true })
   }, [])
   useEffect(() => {
     const d = document.documentElement.dataset

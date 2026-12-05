@@ -12,7 +12,8 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TODOS, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, proofs, today, waitingCount, weekProof } from './state'
-import { DECLINE_REASONS, approveProposal, declineProposal, loadToday, markNudge, proposalText, type DeclineReason, type Nudge, type Proposal } from './api'
+import { reloadToday } from './live'
+import { DECLINE_REASONS, approveProposal, declineProposal, markNudge, proposalText, type DeclineReason, type Nudge, type Proposal } from './api'
 
 interface RowProps {
   id: string
@@ -189,11 +190,8 @@ function NudgeCard({ n }: { n: Nudge }) {
   )
 }
 
-/** Reads Today again after a write, so the step and the asks show what the server now holds. */
-async function refresh() {
-  const next = await loadToday(undefined, today.min)
-  today.live = next
-}
+/** Reads Today again after a write, so the step and the asks show what the server now holds (live.ts). */
+const refresh = () => reloadToday()
 
 function AddOwn() {
   const [t, setT] = useState('')

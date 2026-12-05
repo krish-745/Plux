@@ -39,9 +39,10 @@ export function stepOf(s: Pick<TodayState, 'min' | 'alt' | 'scenario' | 'why'> &
   if (s.alt) return s.alt
   /* live: /today's step (or its "no step today"), on the normal day; the dev bar's other days stay sample */
   const live = s.live?.data.step
-  if (live && s.scenario === 'normal') return live
-  if (s.scenario === 'exam') return { id: 'sx', title: 'Revise Graphs for CS 210', why: 'Mid-sem on 14 Dec. Graphs is your shakiest topic on it.', rule: 'Exam week: revision only', min: Math.min(s.min, 30) }
   const cap = s.scenario === 'slammed' || s.why === 'Too hard' ? 5 : 30
+  /* live.ts asks /today for the capped minutes; a block that still runs longer is started for the cap only */
+  if (live && s.scenario === 'normal') return live.min > cap ? { ...live, min: cap } : live
+  if (s.scenario === 'exam') return { id: 'sx', title: 'Revise Graphs for CS 210', why: 'Mid-sem on 14 Dec. Graphs is your shakiest topic on it.', rule: 'Exam week: revision only', min: Math.min(s.min, 30) }
   return stepFor(Math.min(s.min, cap))
 }
 
