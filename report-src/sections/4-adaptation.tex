@@ -6,6 +6,10 @@ Plux records each plan update as a version linked to the event that triggered
 it. Students can compare versions, see why the plan changed and undo changes.
 
 \subsection{Triggers and plan versions}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataPlan}
+\caption{Plan-change latency from p50 to p95 by trigger (simulation, one machine, no model). Goal switches are 1,148 ms slower at p50 than no-trigger turns.}\label{fig:planlat}
+\end{figure*}
+
 Table~\ref{tab:triggers} lists the seven triggers for plan changes. When Plux
 reruns the planner (Section~\ref{sec:pers}), it freezes past semesters and
 re-solves the remaining ones. Each new version records its parent, the trigger,
