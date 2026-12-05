@@ -23,7 +23,7 @@ import {
   fetchMock, fetchPaper, given, isClosedPaper, paperAfter409, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
   toMockQuestions, type Grades, type LiveQ, type Picks,
 } from '@/mvp/arenaApi'
-import { isSaved, notebook, saveMistake } from '@/mvp/notebook'
+import { isKept, keepMistake, notebook, unkeep } from '@/mvp/notebook'
 import type { ApiLevel } from './api'
 import type { GoalId } from './data'
 import { Loading, Notice, useMoved } from './Wait'
@@ -200,7 +200,8 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
   /* what it changed: the server's level on each axis this run scored, before it and now */
   const moves = useMoved(goal, ['Problem solving', 'Speed'], levels, true)
   const moved = !!moves?.some((x) => x.to > x.from)
-  const unsave = (id: string) => { notebook.blocks = notebook.blocks.filter((b) => b.src !== id) }
+  const unsave = (id: string) => { void unkeep(id) }
+  const keepOne = (q: LiveQ) => { void keepMistake(q, typeof answers[q.id] === 'number' ? (answers[q.id] as number) : undefined).then((w) => { if (w) toast(w) }) }
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end">
@@ -230,7 +231,7 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
             <h2>Keep what went wrong</h2>
             <ul>
               {keep.map((q) => {
-                const saved = isSaved(q.id)
+                const saved = isKept(q.id)
                 const yours = pickText(q, answers[q.id])
                 return (
                   <li key={q.id} className={cx('ar1-keep-row', saved && 'is-saved')}>
@@ -238,10 +239,10 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
                       <b>{q.q}</b>
                       <small>{yours == null ? 'No answer' : `You: ${yours}`} · Right: {rightText(q) ?? 'not shown'}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
                     </span>
-                    {/* GAP: saveMistake (notebook.ts, localStorage) takes an option index: no Save for a typed answer or an unknown key */}
+                    {/* GAP: Save takes an option index: no Save for a typed answer or an unknown key */}
                     {q.format !== 'mcq' || q.right < 0 ? null : saved
                       ? <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}><Icon name="check" size={14} /> Saved · Undo</button>
-                      : <button type="button" className="pill small" onClick={() => saveMistake(q, typeof answers[q.id] === 'number' ? (answers[q.id] as number) : undefined)}>Save</button>}
+                      : <button type="button" className="pill small" onClick={() => keepOne(q)}>Save</button>}
                   </li>
                 )
               })}
