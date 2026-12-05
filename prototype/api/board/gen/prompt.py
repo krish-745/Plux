@@ -124,11 +124,14 @@ EXPLAIN_RULES = """This card has no checked component, so it is an explain lesso
 
 
 def messages(card: Card, *, level: str = "beginner", language: str = "en", seed: int = 0,
-             goal: str | None = None) -> tuple[list[dict], str]:
+             goal: str | None = None, mode: str | None = None,
+             prefix: list[dict] | None = None) -> tuple[list[dict], str]:
     """The scene call's messages and the lesson mode. The system block is stable per (mode, candidates) so the
     provider's prefix cache can reuse it; the card and student go in the user block."""
     picks = candidates(card)
-    mode = "checked" if picks else "explain"
+    mode = mode or ("checked" if picks else "explain")
+    if mode == "explain":
+        picks = []
     names = picks + EXPLAIN if picks else EXPLAIN
     system = RULES.replace("{catalogue}", catalog.prompt_catalogue(names) + "\n\n" + catalog.prompt_blocks()).replace(
         "{mode_rules}", CHECKED_RULES if mode == "checked" else EXPLAIN_RULES)
@@ -138,6 +141,12 @@ def messages(card: Card, *, level: str = "beginner", language: str = "en", seed:
             + (f"Checked components that fit, best first: {', '.join(picks)}. Use one of them for the graded beats.\n"
                if picks else "")
             + f"Variation seed: {seed} (pick different numbers or examples for different seeds).")
+    if prefix:
+        lines = "\n".join(json.dumps({"beat": i, "name": b["name"], "cmd": c}, separators=(",", ":"))
+                          for i, b in enumerate(prefix) for c in b["commands"])
+        user += (f"\n\nBeats 0-{len(prefix) - 1} are already on the Board, written by code. Don't repeat them; "
+                 f"keep their ids and build on them. Your first line is beat {len(prefix)} (a header line is "
+                 f"optional).\n{lines}")
     return [{"role": "system", "content": system}, {"role": "user", "content": user}], mode
 
 

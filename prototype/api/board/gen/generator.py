@@ -99,14 +99,17 @@ class SceneRun:
 
     def __init__(self, card: prompt.Card, *, level: str = "beginner", language: str = "en", seed: int = 0,
                  goal: str | None = None, cache=None, stream_fn: Callable | None = None,
-                 complete_fn: Callable | None = None, clock: Callable[[], float] = time.monotonic):
+                 complete_fn: Callable | None = None, clock: Callable[[], float] = time.monotonic,
+                 prefix: list[dict] | None = None, mode: str | None = None, session_id: str | None = None):
         ensure_call_type()
         self.card, self.level, self.language, self.seed, self.goal = card, level, language, seed, goal
         self.cache = cache
         self.stream_fn = stream_fn or _door_stream
         self.complete_fn = complete_fn or _door_complete
         self.clock = clock
-        self.session_id = uuid.uuid4().hex[:16]
+        self.session_id = session_id or uuid.uuid4().hex[:16]
+        self.prefix = prefix or []  # beats code already put on screen (the hybrid opener); the model continues
+        self.mode = mode
         self.compiled: CompiledScene | None = None
         self.draft: dict | None = None
         self.stats = Stats()
@@ -161,9 +164,17 @@ class SceneRun:
 
     def _generate(self) -> Iterator[dict]:
         self.msgs, mode = prompt.messages(self.card, level=self.level, language=self.language, seed=self.seed,
-                                          goal=self.goal)
+                                          goal=self.goal, mode=self.mode, prefix=self.prefix)
         self.stats.mode = mode
         self.sc = StreamCompiler(self.card.skill_id, mode=mode)
+        for beat in self.prefix:  # replay the opener's beats so its ids, targets and checks are on the Board
+            self.sc.open_beat(beat["name"])
+            for raw in beat["commands"]:
+                self.sc.command(raw)
+            self.sc.close_beat()
+            self.raw_beats.append({"name": beat["name"], "commands": list(beat["commands"])})
+        self.emitted = len(self.prefix)
+        self.started = self.started or bool(self.prefix)
         parser = LineParser()
         stream = self.stream_fn(self.msgs)
         try:
