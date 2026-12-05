@@ -1,0 +1,21 @@
+/* Cards v2 page layout only; every card's look lives in src/base/cards/cards.css. */
+.cards-v2 { min-height: 100vh; color: var(--paper); font-family: var(--ui); padding: 0 56px 140px; box-sizing: border-box; }
+.cards-v2 > section { position: relative; max-width: 1360px; margin: 0 auto; }
+.cards-v2 h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 36px; font-size: 17px; font-weight: 660; font-variation-settings: 'ROND' var(--rond-label); }
+.cards-v2 h2 span { font-size: 13px; font-weight: 450; color: var(--faint); }
+.cards-v2 h3 { margin: 56px 0 28px; font-size: 13px; font-weight: 600; color: var(--soft); }
+.c2-top { display: grid; grid-template-columns: 400px 1fr; align-items: center; gap: 72px; min-height: 92vh; padding-top: 72px; box-sizing: border-box; }
+.c2-hero { display: grid; justify-items: center; }
+.c2-cap, .c2-note { margin: 22px 0 0; font-size: 12px; color: var(--faint); }
+.c2-note { margin-top: 36px; font-size: 13px; color: var(--soft); }
+.c2-row { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+.c2-row.tight { gap: 16px; }
+.c2-pick { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 14px; }
+.c2-pick > span { font-size: 12px; color: var(--faint); white-space: nowrap; transition: color 160ms ease-out; }
+.c2-pick[aria-pressed='true'] > span { color: var(--paper); }
+.c2-pick:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 6px; border-radius: 12px; }
+.c2-sec { padding-top: 96px; }
+.c2-deck { display: grid; grid-template-columns: repeat(5, 200px); gap: 40px 28px; }
+.c2-packs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 72px; min-height: 420px; }
+.c2-again { margin-left: auto; align-self: center; }
+.c2-rooms { display: grid; grid-template-columns: repeat(6, 196px); gap: 44px 28px; }
