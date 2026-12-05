@@ -41,8 +41,8 @@
 .pl-body { display: flex; flex-direction: column; width: 100%; min-width: 0; padding-bottom: 72px; }
 .pl-body.in-next { animation: pl-in 520ms var(--m-out) both; transform-origin: 50% 30vh; }
 .pl-body.in-prev { animation: pl-in-prev 520ms var(--m-out) both; transform-origin: 50% calc(100% - 50vh); }
-@keyframes pl-in { from { opacity: 0; scale: 1.08; filter: blur(8px); } }
-@keyframes pl-in-prev { from { opacity: 0; scale: 0.92; filter: blur(8px); } }
+@keyframes pl-in { from { opacity: 0; scale: 1.08; } }
+@keyframes pl-in-prev { from { opacity: 0; scale: 0.92; } }
 
 /* the end of a distance: one quiet line, what's next and that scrolling on gets there */
 .pl-end { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; align-self: center; margin-top: 96px; padding: 10px 18px; border: 0; border-radius: var(--tile-r); background: none; color: var(--tile-ink); font: inherit; font-size: var(--t-small); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
