@@ -2,10 +2,13 @@
  * Notebook riff v1 on the backend (T259, T267): prototype/api/notebook.py, mounted at /api/students/{sid}/notebook.
  *   GET  ''                    latest version of each block, oldest block first
  *   POST ''                    no block_id: a new block at v1; with block_id: the next version of that block (an edit)
- *   GET  /{block_id}/versions  every version of one block, oldest first
+ *   GET  /history              every version of every block, oldest first (the History list, one GET)
+ *   GET  /{block_id}/versions  every version of one block, oldest first (the re-check before an edit)
+ *   DELETE /{block_id}         takes one block out, with all its versions
+ * Rows saved by the tech lead's riffs-all page carry `content.ui` and `content.what`; both are read here.
  * No React and no toast here, so the adapters test plainly. The store decides what the screen does with a refusal.
  */
-import { ApiError, get, post, sid } from '@/api/client'
+import { ApiError, api, get, post, sid } from '@/api/client'
 import { BOOKS, type BookId, type Blk, type By, type Kind, type SceneId, type Version } from './data'
 
 /** One row as notebook.py `_COLUMNS` returns it. */
@@ -57,7 +60,7 @@ export function toSave(b: Blk): Save {
  */
 export function fromRow(r: Row, now = Date.now()): Blk {
   const c = r.content ?? {}
-  const ck = str(c.kind) as Kind | undefined
+  const ck = (str(c.kind) ?? str(c.ui)) as Kind | undefined
   const kind: Kind = ck && KINDS.includes(ck) ? ck : r.kind === 'own words' ? 'own' : KINDS.includes(r.kind as Kind) ? (r.kind as Kind) : 'text'
   const home = str(c.home)
   const b: Blk = {
@@ -69,7 +72,7 @@ export function fromRow(r: Row, now = Date.now()): Blk {
     by: AUTHOR_IN[r.author] ?? 'saved',
     // content.text is the router's convention (tests, uploads); studio's report card saves a scene as {title, report}.
     text: str(c.text) ?? str(c.title) ?? str(c.line) ?? str(c.q) ?? '',
-    from: str(c.from) ?? 'Saved',
+    from: str(c.from) ?? (str(c.filename) ? `Uploaded ${str(c.filename)}` : 'Saved'),
     at: minutesAgo(r.created_at, now),
   }
   if (str(c.cite)) b.cite = str(c.cite)
@@ -87,50 +90,73 @@ export function fromRow(r: Row, now = Date.now()): Blk {
  * file, a studio card's report), only the words changed. Never from the screen's Blk, which drops what it can't show.
  */
 export function editSave(r: Row, text: string): Save {
-  return { block_id: r.block_id, kind: r.kind as Save['kind'], source_id: r.source_id, skill_id: r.skill_id, author: 'student', content: { ...(r.content ?? {}), text } }
+  // `what` is a History label (riffs-all rows set it); copied from v1 it would call this edit a save, so it is dropped.
+  const { what: _what, ...content } = r.content ?? {}
+  return { block_id: r.block_id, kind: r.kind as Save['kind'], source_id: r.source_id, skill_id: r.skill_id, author: 'student', content: { ...content, text } }
 }
 
+const short = (t: string) => (t.length > 48 ? `${t.slice(0, 47)}…` : t)
 export type LiveVersion = Version & { blk: string }
 const whenOf = (iso: string, now: number) => {
   const m = minutesAgo(iso, now)
   return m < 2 ? 'Just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`
 }
-const short = (t: string) => (t.length > 48 ? `${t.slice(0, 47)}…` : t)
 
 /**
- * Every block's versions as one notebook-wide history, newest first. The server numbers versions per block; the
- * screen's History numbers the whole notebook, so `n` is made here, in created_at order.
+ * Every version row as one notebook-wide history, newest first. The server numbers versions per block; the screen's
+ * History numbers the whole notebook, so `n` is made here, in created_at order. A row's own `what` wins.
  */
-export function historyOf(perBlock: Row[][], now = Date.now()): LiveVersion[] {
-  const all = perBlock.flat().sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.version - b.version)
+export function historyOf(rows: Row[], now = Date.now()): LiveVersion[] {
+  const all = [...rows].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.version - b.version)
   return all
     .map((r, i) => {
       const b = fromRow(r, now)
-      const what = r.version > 1 ? `Edited “${short(b.text)}” (v${r.version})` : b.kind === 'own' ? `Added your own line “${short(b.text)}”` : `Saved “${short(b.text)}”`
+      const what = str(r.content?.what) ?? (r.version > 1 ? `Edited “${short(b.text)}” (v${r.version})` : b.kind === 'own' ? `Added your own line “${short(b.text)}”` : `Saved “${short(b.text)}”`)
       return { n: i + 1, what, who: b.by, when: whenOf(r.created_at, now), book: b.home, blk: r.block_id }
     })
     .reverse()
 }
 
-export const listRows = (student = sid()) => get<Row[]>(`/api/students/${student}/notebook`)
-export const saveRow = (body: Save, student = sid()) => post<Row>(`/api/students/${student}/notebook`, body)
-export const versionRows = (blockId: string, student = sid()) => get<Row[]>(`/api/students/${student}/notebook/${blockId}/versions`)
+export const listRows = (student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook`)
+export const saveRow = (body: Save, student = sid()) => post<Row>(`/api/students/${encodeURIComponent(student)}/notebook`, body)
+export const versionRows = (blockId: string, student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}/versions`)
+export const historyRows = (student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/history`)
+export const deleteRow = (blockId: string, student = sid()) => api<{ deleted: string }>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}`, { method: 'DELETE' })
 
-/** Versions for each block; a block whose versions fail keeps its latest row, so one miss never blanks the history. */
-export async function loadHistory(rows: Row[], student = sid()) {
-  const per = await Promise.all(rows.map((r) => versionRows(r.block_id, student).catch(() => [r])))
-  return historyOf(per)
+/** The backend can't be reached at all: the only case where the sample stands in for the notebook. */
+export const DOWN = Symbol('down')
+/**
+ * The list GET, telling "unreachable" apart from "answered with an error". liveOr (client.ts) can't: it samples on
+ * every throw, so a 404 or 500 would show fake notes to a real student. Unreachable is a network error, a 502/503/504,
+ * or an error with no content-type: Next's dev proxy answers a dead backend with a bare 500 and no headers, while
+ * uvicorn always sends one. Any other error throws ApiError, and the store stays live with an error line.
+ */
+export async function listOrDown(student = sid()): Promise<Row[] | typeof DOWN> {
+  const path = `/api/students/${student}/notebook`
+  let res: Response
+  try {
+    res = await fetch(path)
+  } catch (e) {
+    console.warn('[funda] notebook: backend unreachable, using sample data', e)
+    return DOWN
+  }
+  if (res.ok) return (await res.json()) as Row[]
+  if ([502, 503, 504].includes(res.status) || !res.headers.get('content-type')) {
+    console.warn(`[funda] notebook: backend unreachable (${res.status}), using sample data`)
+    return DOWN
+  }
+  throw new ApiError(res.status, path, await res.text())
 }
 
 /** The words a refused or failed write shows: the server's own detail when it sent one. */
-export function whyNot(e: unknown) {
+export function whyNot(e: unknown, verb = 'Not saved') {
   if (e instanceof ApiError) {
     let detail = e.body
     try {
       const d = JSON.parse(e.body)?.detail
       detail = typeof d === 'string' ? d : Array.isArray(d) ? d.map((x) => x?.msg).filter(Boolean).join('; ') : e.body
     } catch {}
-    return `Not saved (${e.status})${detail ? `: ${detail}` : ''}`
+    return `${verb} (${e.status})${detail ? `: ${detail}` : ''}`
   }
-  return 'Not saved: the server didn’t answer'
+  return `${verb}: the server didn’t answer`
 }
