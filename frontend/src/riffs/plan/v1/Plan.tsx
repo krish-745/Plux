@@ -77,6 +77,7 @@ function offFact(k: (typeof OFF)[number]['k']) {
     return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
   }
   if (k === 'cards') return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
+  if (plan.live?.log.versions) return null // GAP: live waiting proposals are on GET /proposals, not loaded here
   return plan.proposal === 'proposed' ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
 }
 
@@ -200,7 +201,7 @@ export default function Plan() {
   useDials(true)
   useEffect(() => {
     let alive = true
-    void loadPlan().then((live) => { if (alive) plan.live = live })
+    void loadPlan().then((live) => { if (alive) { plan.live = live; if (live.cgpa !== undefined) plan.cgpa = live.cgpa } })
     return () => { alive = false }
   }, [])
   useEffect(() => {

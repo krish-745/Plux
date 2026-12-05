@@ -11,8 +11,8 @@ import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
-import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
-import { act, days, fmtMin, plan, weekMinutes } from './state'
+import { BUDGET, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
+import { act, courses as termCourses, days, fmtMin, liveWeek, plan, tintOf, weekMinutes } from './state'
 import { Ask, Head } from './parts'
 import './week.css'
 
@@ -40,6 +40,8 @@ function Budget() {
 
 function Proposal() {
   useTrack(plan)
+  // GAP: open proposals come from GET /api/students/{sid}/proposals (not loaded here); on a live week the sample one is hidden
+  if (liveWeek()) return null
   if (plan.scenario === 'exam') {
     return (
       <div className="pl-ask pl-week-note">
@@ -85,6 +87,9 @@ function Clash() {
 }
 
 function LeftOut() {
+  useTrack(plan)
+  const LEFT = plan.live?.week.left ?? SAMPLE_LEFT
+  if (!LEFT.length) return null
   return (
     <Popover>
       <PopoverTrigger className="pl-link pw-left-link">{LEFT.length} things this week leaves out</PopoverTrigger>
@@ -105,7 +110,7 @@ function Block({ s, day, k, clash, dim }: { s: Sess; day: number; k: number; cla
   const h = s.m * PX
   return (
     <button type="button" className={cx('pw-blk', s.added && 'added', clash && 'clash', h < 52 && 'short', dim && 'dim')} data-c={s.course}
-      style={{ height: h, '--pl-tint': COURSE_TINT[s.course] ?? 'var(--soft)', '--pl-ink': INK[s.course] ?? 'var(--ground)', '--pw-k': k } as CSSProperties}
+      style={{ height: h, '--pl-tint': tintOf(s.course) ?? 'var(--soft)', '--pl-ink': INK[s.course] ?? 'var(--ground)', '--pw-k': k } as CSSProperties}
       onClick={open} aria-label={`${s.t}, ${s.course}, ${KIND[s.kind]}, ${s.m} min${s.at ? ` at ${s.at}` : ''}`}>
       <b>{s.t}</b>
       <span>{s.m} min{s.at && h >= 52 ? ` · ${s.at}` : ''}</span>
@@ -117,21 +122,23 @@ function Shape() {
   useTrack(plan)
   const ds = days()
   const [hi, setHi] = useState<string | null>(null)
-  const share = BUDGET.min / 7
+  const budget = plan.live?.week.budget_minutes ?? BUDGET.min
+  const share = budget / 7
+  const ghost = !liveWeek() && plan.proposal === 'proposed' && plan.scenario !== 'exam'
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
-  const courses = [...COURSES.map((c) => ({ code: c.code, t: c.t })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal' }] : [])]
+  const courses = [...termCourses().map((c) => ({ code: c.code, t: c.t })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal' }] : [])]
   let k = 0
   return (
     <>
       <div className="pw-shape" style={{ '--pw-floor': `${FLOOR_H}px` } as CSSProperties}>
         <div className="pw-stacks">
-          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(BUDGET.min)}</span></span>
+          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budget)}</span></span>
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
-              <div key={d.d} className={cx('pw-stack', i === 0 && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
-                {total > 0 && <span className="pw-total">{fmtMin(total)}{d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
-                {d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
+              <div key={d.d} className={cx('pw-stack', d.d === 'Today' && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
+                {total > 0 && <span className="pw-total">{fmtMin(total)}{d.d === 'Thu' && ghost && <em> +20?</em>}</span>}
+                {d.d === 'Thu' && ghost && (
                   <span className="pw-blk pw-ghost" style={{ height: 20 * PX, '--pl-tint': COURSE_TINT.Goal ?? 'var(--soft)' } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
                     <b>Timed sets?</b><span>20 min</span>
                   </span>
@@ -144,7 +151,7 @@ function Shape() {
         </div>
         <div className="pw-foots">
           {ds.map((d, i) => (
-            <div key={d.d} className={cx('pw-foot', i === 0 && 'now')}>
+            <div key={d.d} className={cx('pw-foot', d.d === 'Today' && 'now')}>
               <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
               <div className="pw-weather">
                 {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
@@ -159,7 +166,7 @@ function Shape() {
         {courses.map((c) => {
           const m = mins(c.code)
           return (
-            <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': COURSE_TINT[c.code] } as CSSProperties}
+            <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': tintOf(c.code) } as CSSProperties}
               onMouseEnter={() => setHi(c.code)} onFocus={() => setHi(c.code)} onBlur={() => setHi(null)}
               onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : act.open({ k: 'course', code: c.code }))}>
               <i aria-hidden="true" /><b>{c.t}</b><span>{m ? fmtMin(m) : 'Nothing this week'}</span>
@@ -171,7 +178,7 @@ function Shape() {
   )
 }
 
-const LEFT = [
+const SAMPLE_LEFT = [
   { icon: 'clock', t: 'Left for later', body: 'Heaps’ second set moves to next week. Five hours is full.' },
   { icon: 'book', t: 'No material yet', body: 'CS 215 has no notes or papers uploaded, so it gets no sessions.' },
   { icon: 'rocket', t: 'Outside your courses', body: 'Your deployed project: 2 hours on Sunday. A person checks it, not a quiz.' },

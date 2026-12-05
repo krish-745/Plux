@@ -12,7 +12,8 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
-import { act, plan, versions } from './state'
+import { act, courses, plan, tintOf, versions } from './state'
+import { isLive } from './api'
 import { Head } from './parts'
 import { Tally } from './Today'
 import './semester.css'
@@ -49,8 +50,15 @@ function Topic({ t, state, card, code }: { t: string; state: ProofState; card?: 
 
 export default function SemesterDist() {
   useTrack(plan)
+  const sem = plan.live?.semester ?? null
+  // GAP: /plan/semester has no week placement for topics, no exam dates and no term calendar (months, "today" week), and
+  // feeds is cut to 6 names. Live courses show as rows with no placed topics; the ruler, today line and electives stay sample.
   const rows: Row[] = [
-    ...COURSES.map((c): Row => {
+    ...(sem ? courses().map((c): Row => ({
+      key: c.code, code: c.code, t: c.t, tint: tintOf(c.code) ?? 'var(--soft)', open: () => act.open({ k: 'course', code: c.code }),
+      sub: `${c.cr} credits · ${c.kind.toLowerCase()}`,
+      bar: <span className="ps-none">{c.syllabus ? 'Its topics aren’t placed on weeks yet.' : 'Its topics can’t be placed until the syllabus is written.'}</span>,
+    })) : COURSES.map((c): Row => {
       const proven = c.topics.filter((x) => x.state === 'proven').length
       return {
         key: c.code, code: c.code, t: c.t, tint: COURSE_TINT[c.code]!, open: () => act.open({ k: 'course', code: c.code }),
@@ -65,7 +73,7 @@ export default function SemesterDist() {
         </> : <span className="ps-none">Its topics can’t be placed until the syllabus is written.</span>,
         after: c.code === 'CS 205' ? <Undated /> : undefined,
       }
-    }),
+    })),
     ...(plan.scenario === 'course' ? [{
       key: 'CS 216', code: 'CS 216', t: 'Database lab', sub: <span className="ps-new">Added today</span>, tint: 'var(--brand-amber)', added: true, open: () => act.open({ k: 'added' }),
       bar: <span className="ps-none">Not mapped to cards yet. Nothing on your plan moved.</span>,
@@ -79,7 +87,7 @@ export default function SemesterDist() {
 
   return (
     <>
-      <Head title="Sem 5, the stretch you’re in" sub={<>Week {SEM.weekNow} of {SEM.weeks}. Two exams left with a date, one without.</>}>
+      <Head title={sem ? `Sem ${sem.n}, the stretch you’re in` : 'Sem 5, the stretch you’re in'} sub={sem ? <>{sem.courses.length} courses, {sem.credits} credits.</> : <>Week {SEM.weekNow} of {SEM.weeks}. Two exams left with a date, one without.</>}>
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'registration' })}>Sem 6 registration · {REGISTRATION.opens}</button>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
       </Head>
@@ -146,7 +154,7 @@ function Electives() {
 
 /** the plan's changes: a mark on the ruler on the day each landed; its popover says what, and opens the full change */
 function Changes() {
-  const vs = versions().filter((v) => VERSION_AT[v.v] != null)
+  const vs = versions().filter((v) => !isLive(v) && VERSION_AT[v.v] != null) // live versions have no date to place (GAP)
   return (
     <>
       {vs.map((v) => (

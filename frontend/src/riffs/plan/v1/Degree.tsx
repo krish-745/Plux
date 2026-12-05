@@ -11,8 +11,8 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
-import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
-import { act, plan, runwayOf } from './state'
+import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop } from './data'
+import { act, plan, runwayOf, setCgpa, terms } from './state'
 import { Ask, Head, TrailCard } from './parts'
 import { Tally } from './Today'
 import './degree.css'
@@ -39,7 +39,7 @@ export default function DegreeDist() {
       <div className="pd-row" style={{ '--pd-target': lvl(plan.target) } as CSSProperties}>
         <div className="pd-terms">
           {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}</span></span>}
-          {TERMS.map((t, i) => {
+          {terms().map((t, i) => {
             const cards = t.cards.map((id) => stop(id)).filter((c) => !!c)
             const proven = cards.filter((c) => c.state === 'proven').length
             const spi = t.spi ?? (t.state === 'ahead' ? need : null)
@@ -132,23 +132,30 @@ function Cup({ ready }: { ready: number }) {
 /** T132: with no CGPA the plan can't draw the heights, so it asks */
 function AskCgpa() {
   const [v, setV] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
   const n = Number(v)
   const ok = v !== '' && n > 0 && n <= 10
-  const save = () => {
-    if (!ok) return
-    plan.cgpa = n
-    toast(`CGPA ${n} saved`, { description: 'Each term now shows the SPI it needs', action: { label: 'Undo', onAction: () => (plan.cgpa = null) } })
+  // live: POST /profile {cgpa}, and the screen changes only on success (setCgpa); offline it stays local
+  const save = async () => {
+    if (!ok || busy) return
+    setBusy(true); setErr(null)
+    const r = await setCgpa(n)
+    setBusy(false)
+    if (r.ok) toast(`CGPA ${n} saved`, { description: 'Each term now shows the SPI it needs' })
+    else setErr(r.error)
   }
   return (
     <div className="pd-ask">
       <Ask
         q="What’s your CGPA so far?"
         why="Without it the plan can’t work out the SPI each term needs. You can change it later on You."
-        yes={<form className="pd-cgpa" onSubmit={(e) => (e.preventDefault(), save())}>
+        yes={<form className="pd-cgpa" onSubmit={(e) => { e.preventDefault(); void save() }}>
           <input className="ui-input pd-cgpa-in" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={v} onChange={(e) => setV(e.target.value)} />
-          <button type="submit" className="pill accent small" disabled={!ok}>Save</button>
+          <button type="submit" className="pill accent small" disabled={!ok || busy}>Save</button>
         </form>}
       />
+      {err && <p className="pl-note" role="alert">{err}</p>}
     </div>
   )
 }

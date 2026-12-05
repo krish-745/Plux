@@ -212,11 +212,14 @@ function Tonight() {
 
 export default function TodayDist() {
   useTrack(plan)
-  // model.topics[0] by name (adaptModelTopic); null offline, so the sample shows
-  const liveTopic = plan.live?.model.topic ?? null
+  // C31: today's step (/today step, else plan/week blocks[0]); null offline, so the sample shows; '' = live, no step today
+  const here = plan.live?.here ?? null
+  const sub = here == null ? <>You’re at <b>Recursion</b>, and Search trees stands on it.</>
+    : here ? <>You’re at <b>{here}</b>.</> : <>Nothing is on your plan for today.</>
+  // GAP: the trail below (cards, notes, tonight's step) is still the sample: /model has no trail order or "stands on" links
   return (
     <>
-      <Head title="Today on your trail" sub={<>You’re at <b>{liveTopic ?? 'Recursion'}</b>, and Search trees stands on it.</>} />
+      <Head title="Today on your trail" sub={sub} />
       <div className="pl-today">
         <Trail />
         <Tonight />
