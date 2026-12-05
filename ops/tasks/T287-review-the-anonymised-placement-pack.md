@@ -42,3 +42,5 @@ The anonymiser and its leak scanner live outside this repo, in the scraper proje
 - Items 1 to 4 each have a reviewer handle and a date in a note below.
 - The anonymity check passes on the branch, or an exemption with a reason is committed.
 - The product lead has said yes, and the four files are on main (or the call to keep them off main is noted here).
+
+**Note 2026-12-05 (tech-pm):** anonymity-check on wbs/3.15-placement-data flags 12 lines (blogs_and_insights.json 10, companies.json 2). Read by an agy helper: all are public YouTube/NPTEL creators or a school-chain name (Sri Chaitanya Educational Institutions), none a personal identifier. Still needs an exemption note or an allowlist; reviewer handles and the product lead yes are open.
