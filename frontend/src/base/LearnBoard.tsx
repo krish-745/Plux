@@ -40,7 +40,7 @@ import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
-import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, makeNotes, notebook, notes, saveLine, saveScene } from '@/mvp/notebook'
+import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLine, saveScene, saveSide } from '@/mvp/notebook'
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
@@ -1391,7 +1391,7 @@ export default function LearnBoard({ card }: { card?: string }) {
       live = false
     }
   }, [card, b])
-  useTrack(S, journey)
+  useTrack(S, journey, notebook)
   // Run what the script asked to do once the DOM caught up (Vue's nextTick).
   useLayoutEffect(() => b.flush())
 
@@ -1434,11 +1434,17 @@ export default function LearnBoard({ card }: { card?: string }) {
   const guideSize = b.guideSize()
   const inLesson = phase === 'lesson' || phase === 'done'
   const ink = (n: { x: number; y: number }, i: number) => wobble(n.x, n.y, 30, i + 2)
-  const saveBtn = (key: string, text: string) => (
-    <button className={cx(mvp ? 'pill small ghosted mv-save' : 'save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
-      <Icon name={S.saved.has(key) ? 'check' : 'plus'} size={13} /> {S.saved.has(key) ? 'Saved' : 'Save to notes'}
-    </button>
-  )
+  /* "Saved" is said once the notebook holds the line (NB-10); until then it is "Not saved yet" and retries. */
+  const saveBtn = (key: string, text: string) => {
+    const src = `board-${key}`
+    const kept = mvp ? isStored(src) : S.saved.has(key)
+    const unsent = mvp && isUnsent(src)
+    return (
+      <button className={cx(mvp ? 'pill small ghosted mv-save' : 'save', { on: kept })} onClick={() => (b.save(key, text), mvp && saveLine(src, text, BOARD_SKILL))}>
+        <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notes'}
+      </button>
+    )
+  }
 
   return (
     <BoardTalk b={b}>
@@ -2051,7 +2057,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 className="pill ghosted small"
                 onClick={() => {
                   b.save('btw', S.btw!.q + ': ' + S.btw!.a)
-                  if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
+                  if (mvp) saveSide(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL)
                   S.btw = null
                 }}
               >
@@ -2172,7 +2178,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <MakeNotes card={b.X.loaded.scene.card} />
           ) : (
             <>
-              <h4>From the class notes</h4>
+              <h4>From the class notes · example</h4>
               <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
             </>
           )}
@@ -2356,7 +2362,7 @@ function MakeNotes({ card }: { card: string }) {
   const kept = lines.length > 0 && lines.every((l) => isSaved(`notes-${l.cite}`))
   return (
     <section className="mv-make-notes" aria-label="Make me notes">
-      <h4>From your class notes</h4>
+      <h4>From your class notes{sources.length ? ` · ${sources.map((x) => x.where).join(', ')}` : ''}</h4>
       {!lines.length ? (
         <p className="muted">No class notes for this topic. Add a Notebook page for Plux to draft from.</p>
       ) : kept ? (
