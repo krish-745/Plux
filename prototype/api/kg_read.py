@@ -55,6 +55,27 @@ def key_for(qid: str) -> tuple[Key, dict] | None:
     return parse_key(r["format"], r["answer"], r["options"]), r
 
 
+# Onboarding asks short questions: a long passage in the first minutes loses the student. 300 characters of question,
+# shared passage and options together covers about two thirds of the bank; longer questions stay for practice.
+SHORT_CHARS = 300
+
+
+def question_chars(item_id: str) -> int:
+    """How much the student reads for one question: its text, its shared passage (stem) and its options."""
+    r = _row(question_id(item_id))
+    if r is None:
+        return 10**9
+    options = r["options"] or []
+    return (len(r["question_text"] or "") + len(r["stem_text"] or "")
+            + sum(len(str(o)) for o in (options if isinstance(options, list) else [options])))
+
+
+def prefer_short(items: list, key=lambda item: item.item_id, need: int = 1) -> list:
+    """The short questions when there are at least `need` of them; otherwise all, so a subject is never left unasked."""
+    short = [item for item in items if question_chars(key(item)) <= SHORT_CHARS]
+    return short if len(short) >= need else list(items)
+
+
 @lru_cache(maxsize=8192)
 def _sources(qid: str) -> tuple:
     r = _row(qid)
