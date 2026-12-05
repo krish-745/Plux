@@ -1,10 +1,51 @@
-% 10-llm-split: budget 2 columns = 1 pages
+% 10-llm-split: budget 1 page
 \section{LLM versus deterministic split}
-\covers{Engineering 10\%}
-\slot{The split}{table: LLM proposes, code validates}
+\label{sec:split}
+
+Our rule is short: \textbf{the model proposes, code decides}. Anything that
+must be right every time, or must give the same answer on a re-run, is code.
+Anything that needs language is the model. Table~\ref{tab:split} shows where
+each job sits.
+
 \begin{table}[t]\centering
-\caption{What the LLM proposes and what code decides.}
-\placeholder{\columnwidth}{6cm}{Table: What the LLM proposes and what code decides}
+\caption{What the model does and what code decides.}
+\label{tab:split}
+\begin{tabular}{@{}p{0.47\columnwidth}p{0.47\columnwidth}@{}}
+\toprule
+Model (proposes) & Code (decides) \\
+\midrule
+Conversation, explanations, hints & Credits, prerequisites, offerings,
+eligibility, clashes, weekly hours \\
+Understanding free text: goals, rules, claims, filled into fixed schemas &
+Checking those schemas; one retry, then a clarifying question \\
+Routing a turn; answering side questions & Which tools a lane may use;
+staging and applying writes \\
+Generating practice questions (offline) & Item checks, vote counting,
+release to the bank \\
+Summaries of old turns; suggesting memories & Summary caps and identifier
+checks; the memory gate \\
+Reranking retrieved passages & Diagnostic item choice, stop rule, grading \\
+& Mastery scores, proof thresholds, review dates \\
+& Plan search, validation, conflict explanation \\
+\bottomrule
+\end{tabular}
 \end{table}
-\slot{Justification}{why each item sits on its side}
-\reserve{2}
+
+\subsection{Why this split}
+\begin{itemize}
+  \item \textbf{Rules are not opinions.} A plan that breaks a prerequisite is
+  wrong, however well it is explained. Constraint checks are exact and cheap in
+  code, and they never drift between runs.
+  \item \textbf{Mastery has to be auditable.} A student or a teacher can ask why
+  a skill is marked proven. Code can show the evidence events and the threshold;
+  a model can only give a plausible story.
+  \item \textbf{Grading must not be persuadable.} Answers are graded by code
+  against a key the model never sees before the student answers. So a student
+  can't talk the grader into a pass.
+  \item \textbf{Language is where models are strong.} Understanding ``I want
+  something with less maths next sem'' and explaining a trade-off kindly are
+  jobs no rule set does well. The model does them, but its output becomes
+  schema fields that code checks.
+  \item \textbf{Failures stay small.} When a model call times out, code still
+  has a valid plan and the next step to show. Only the wording is lost.
+\end{itemize}

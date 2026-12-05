@@ -29,6 +29,8 @@
 % ---- skeleton helpers (remove once a section has real prose) ----
 \newcommand{\covers}[1]{{\color{gray}\textit{Rubric: #1}\par}\medskip}
 \newcommand{\slot}[2]{\subsection{#1}{\color{gray}[#2]\par}\vspace{1.2em}}
+% \todo{what is missing}: red marker for a claim the repo can't back yet. Remove all before submitting.
+\newcommand{\todo}[1]{{\color{red!75!black}\textbf{[TODO: #1]}}\typeout{FUNDA-TODO: #1}}
 % \placeholder{width}{height}{label}: dashed box where a figure or table will go.
 \newcommand{\placeholder}[3]{\begin{tikzpicture}
   \draw[gray!60,dashed,rounded corners=2pt] (0,0) rectangle (#1-2pt,#2);

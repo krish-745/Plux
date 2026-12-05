@@ -1,11 +1,44 @@
-% 08-mastery: budget 3 columns = 1.5 pages
+% 08-mastery: budget 1.5 pages
 \section{Mastery evaluation}
-\covers{Mastery Evaluation 15\%}
-\slot{Adaptive diagnostic}{short, adaptive, when it stops}
+\label{sec:mastery}
+
+\subsection{Adaptive diagnostic}
+Placement is short and adaptive. For each subject, Plux keeps a belief over
+the student's ability on a grid of 81 points and models each question with a
+guessing floor that depends on its format. It always asks the question that
+tells it the most, on a topic not yet asked. A subject stops after two
+questions if both answers agree and after three if they don't. The whole
+placement asks at most eight questions across at most four subjects. Each
+answer is stored as a diagnostic evidence event, so placement feeds the same
+belief as everything else and never sets mastery directly
+(Figure~\ref{fig:mastery}).
+
 \begin{figure}[t]\centering
-\placeholder{\columnwidth}{6cm}{Figure: The mastery loop}
-\caption{The mastery loop: diagnose, teach, test, decide.}
+\placeholder{\columnwidth}{6cm}{Figure: the mastery loop (TikZ, to draw)}
+\caption{The mastery loop: place, teach, test, decide, review.}
+\label{fig:mastery}
 \end{figure}
-\slot{Question generation}{how questions are made and checked}
-\slot{Grading and reliability}{grading method and its agreement checks}
-\reserve{3}
+
+\subsection{Question generation}
+Questions come from past papers, tutorials and assignments in the knowledge
+base, plus a generated set. Generation runs offline, never during a student's
+session. Each generated item first passes code checks: format, answer key,
+options, numeric answers, no answer leak, anonymity, licence and
+near-duplicates. Then a model answers it blind, without the key, and a checklist
+judge reviews it, with code counting the votes. Only items marked verified or
+reviewed reach the live bank.
+\todo{judge agreement with human labels (kappa)}
+
+\subsection{Grading and reliability}
+Grading is code. The answer key never goes to the client or the model before
+the student answers. Multiple-choice, numeric (with a tolerance) and short
+exact answers are graded against the key, and an item that can't be graded
+records no evidence at all. So grading is the same on every run, and the model
+can't be talked into a pass.
+
+The proof rule (Section~\ref{sec:learning}) is the main defence against false
+mastery. In simulation with synthetic students of known true skill, the
+previous rule falsely marked 6.7\% of skills as proven (standard deviation
+0.7 points over three seeds). We replaced it with the current, stricter
+confidence-bound rule on 3~December. \todo{false-proof rate of the current
+rule from its simulation run}

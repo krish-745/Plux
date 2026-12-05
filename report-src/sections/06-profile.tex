@@ -1,11 +1,70 @@
-% 06-profile: budget 3 columns = 1.5 pages
+% 06-profile: budget 1.5 pages
 \section{Student profile and evidence}
-\covers{Personalisation 15\%}
-\slot{Profile representation}{fields and skill estimates}
-\slot{Evidence sources}{where each item comes from}
-\slot{Reliability weighting}{how each source is weighted and how updates are applied}
+\label{sec:profile}
+
+\subsection{Profile representation}
+A profile has two parts. The \textbf{record} holds the facts: programme,
+semester, CGPA, courses taken and their grades, backlogs, weekly hours, goals,
+interests and the student's own rules. The \textbf{belief} holds, for each
+skill, Plux's estimate of whether the student has mastered it, with how sure
+it is. The belief is never edited directly. It is recomputed from an
+append-only log of evidence events, so every number can be traced to the events
+behind it.
+
+\subsection{Evidence sources}
+Each event records where it came from:
+\begin{itemize}
+  \item \textbf{Self-report} from onboarding: ``I know recursion''. This is
+  treated as a claim, not as evidence.
+  \item \textbf{Course grades} from the transcript, once verified.
+  \item \textbf{Diagnostic answers} from placement.
+  \item \textbf{Practice answers} in lessons and exercises.
+  \item \textbf{Projects} graded against a rubric.
+  \item \textbf{Timed mock tests and exams} in the Arena.
+\end{itemize}
+Chat messages do not write evidence. \todo{confirm no chat path writes evidence}
+
+\subsection{Reliability weighting}
+Sources differ in how much they can be trusted, so each carries a base weight
+(Table~\ref{tab:weights}). Self-reports and grades set the starting belief: a
+verified grade starts from a stronger prior than a self-rating, which in turn
+beats the cohort average. Tested answers then update the belief.
+
+\begin{table}[t]\centering
+\caption{Base weight by evidence source.}
+\label{tab:weights}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Source & Weight & Can prove? \\
+\midrule
+Practice tap in a lesson & 0.3 & never \\
+Diagnostic question & 1.2 & yes \\
+Active exercise & 1.8 & yes \\
+Graded project & 3.3 & yes \\
+Final exam or mock & 5.0 & yes \\
+Module completed & 0 & never \\
+Self-report & prior only & never \\
+Course grade & prior only & never alone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each event's weight is adjusted before use. It rises with the assessment's
+share of the course mark, and it falls with repeated attempts (by a factor of
+$e^{-0.15(k-1)}$ on the $k$-th try) and on very slow answers. An answer that is
+both very fast and wrong is cut to 30\%, since it is likely a guess. The score
+is then adjusted for item difficulty, and the weighted result updates a Beta
+belief on the skill: weight times score adds to the pass side, and weight times
+the remainder to the fail side. A hidden-Markov step lets the skill be learned
+between attempts and fade slowly with time (Figure~\ref{fig:update}).
+
 \begin{figure}[t]\centering
-\placeholder{\columnwidth}{6cm}{Figure: How one piece of evidence updates the profile, weighted by its source's reliability}
-\caption{How one piece of evidence updates the profile, weighted by its source's reliability.}
+\placeholder{\columnwidth}{6cm}{Figure: one evidence update (TikZ, to draw)}
+\caption{How one answer updates a skill: weight by source, adjust for attempts,
+time and difficulty, update the belief, then test the proof rule.}
+\label{fig:update}
 \end{figure}
-\reserve{3}
+
+The weights come from simulation on synthetic students with known true skill
+(Section~\ref{sec:eval}), not from real learning data. We say so in the product,
+and we will re-fit them once real students use it.

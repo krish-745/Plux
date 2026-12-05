@@ -1,16 +1,99 @@
-% 04-architecture: budget 5 columns = 2.5 pages
+% 04-architecture: budget 2.5 pages
 \section{Architecture}
-\covers{Engineering 10\%}
-\slot{Overview}{system diagram: services, stores, LLM gateway}
+\label{sec:arch}
+
+\subsection{Overview}
+Plux runs as one Docker Compose project on a single machine
+(Figure~\ref{fig:arch}). \texttt{docker compose up} starts five services:
+\begin{itemize}
+  \item \textbf{db}: PostgreSQL 16 with pgvector. It is the only store: the
+  course graph, the question bank, student state, plans, memory and the log of
+  model calls all live here.
+  \item \textbf{api}: a Python FastAPI service. It holds the planning engine, the
+  mastery engine, the conversation agent and the \emph{model door}, the one
+  module that is allowed to call a language model.
+  \item \textbf{web}: the student-facing app (Today, Notebook, Plan, Arena, You
+  and onboarding).
+  \item \textbf{adminer}: a database viewer for administrators.
+  \item \textbf{tts}: a local text-to-speech engine on CPU, with no port open to
+  the outside.
+\end{itemize}
+All ports bind to localhost. The only outbound network call is to the language
+model provider, made by the model door through LiteLLM. Local model-cost maps
+and offline model hubs stop libraries from reaching out on their own.
+\todo{the root compose file and the web build still need updating to the v2
+front end before this list is final}
+
 \begin{figure*}[t]\centering
-\placeholder{\textwidth}{7.5cm}{Figure: Plux architecture}
-\caption{Plux architecture: services, stores and the single LiteLLM gateway.}
+\placeholder{\textwidth}{7.5cm}{Figure: Plux architecture (TikZ, to draw)}
+\caption{Plux architecture. Five services on one host; every model call
+leaves through the model door and LiteLLM.}
+\label{fig:arch}
 \end{figure*}
-\slot{Core models}{LLM and embedding models, why these}
-\slot{Data flow}{from catalogue and evidence to plan and answer}
-\slot{Handling a conversation request}{one request end to end: intent, retrieval, tools, validation, reply}
+
+\subsection{Core models}
+\begin{itemize}
+  \item \textbf{Chat and reasoning:} a GPT-5-class model
+  (\texttt{gpt-5.6-terra}) at low reasoning effort by default, raised per call
+  type where a call needs it. Output caps follow the effort level: 1,200 tokens
+  at low, 4,000 at medium, 8,000 at high.
+  \item \textbf{Embeddings:} \texttt{text-embedding-3-large} cut to 768
+  dimensions. Course, note and question vectors are computed once and shipped
+  in the seed data, so a fresh install doesn't need to re-embed.
+\end{itemize}
+Both are set only through environment variables (\texttt{LLM\_MODEL},
+\texttt{EMBEDDING\_MODEL}, \texttt{EMBEDDING\_DIMENSIONS}), and keys come only
+from the environment. We chose a small-effort default because most turns are
+short and grounded: the model phrases and routes, and code does the
+reasoning that has to be right (Section~\ref{sec:split}).
+\todo{one line on why this model: quality and cost numbers from the model
+comparison}
+
+\subsection{Data flow}
+Data moves in three stages:
+\begin{enumerate}
+  \item \textbf{Catalogue to graph.} Course pages, rules and notes are parsed
+  into a course graph: courses, prerequisites, offerings, eligibility rules and
+  the skills each course covers (Section~\ref{sec:kb}). Each fact keeps its
+  source.
+  \item \textbf{Evidence to profile.} Onboarding answers, diagnostic and
+  practice results, grades and chat claims are written as \emph{evidence
+  events}. The mastery engine turns them into a belief about each skill,
+  weighting each source by how reliable it is (Section~\ref{sec:profile}).
+  \item \textbf{Profile to plan and reply.} The planner reads the profile, the
+  goal and the graph and builds a plan that the validator then checks against
+  every rule (Section~\ref{sec:plans}). The agent explains the plan and answers
+  questions, quoting only facts the graph holds.
+\end{enumerate}
+
+\subsection{Handling a conversation request}
+\label{sec:request}
+Each chat message is one \texttt{POST} to the turn endpoint and streams back
+as server-sent events (Figure~\ref{fig:request}). Five steps run in order:
+
+\begin{enumerate}
+  \item \textbf{Guard.} Fixed patterns catch abuse, distress and questions about
+  whether the buddy is an AI. These get fixed, safe replies without any model
+  call.
+  \item \textbf{Lane.} The turn is routed to a lane (plan, lesson, practice,
+  side question, and so on). Each lane has its own list of allowed tools.
+  \item \textbf{Context.} Code assembles the context for this call within a
+  fixed token budget (Section~\ref{sec:memory}). Anything typed by the student
+  or retrieved from documents is marked as data, not instructions.
+  \item \textbf{Tool loop.} The model may call tools: look up a course, read the
+  plan, propose a change. It gets at most four rounds within a 20-second
+  deadline. Writes are only \emph{staged}; code applies them after checking.
+  \item \textbf{Validate and reply.} Every sentence is checked before it streams.
+  A claims check blocks a reply that names a course or a prerequisite the graph
+  doesn't have. The client receives \texttt{ack}, then one \texttt{sentence}
+  event per checked sentence, then \texttt{final} and \texttt{done}.
+\end{enumerate}
+\todo{confirm the v2 front end calls the Plux turn endpoint (cut-over flag on
+by default; one design doc says the older endpoint)}
+
 \begin{figure}[t]\centering
-\placeholder{\columnwidth}{7cm}{Figure: One request end to end}
-\caption{One request end to end: intent, retrieval, tool calls, deterministic validation, reply.}
+\placeholder{\columnwidth}{7cm}{Figure: one request end to end (TikZ, to draw)}
+\caption{One request end to end. Only the tool loop calls the model; the
+guard, budgets, staging and checks are code.}
+\label{fig:request}
 \end{figure}
-\reserve{5}

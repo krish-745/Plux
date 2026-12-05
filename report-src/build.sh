@@ -20,8 +20,15 @@ pages="$(grep -o 'FUNDA-MAIN-PAGES=[0-9]*' "$build/main.log" | tail -1 | cut -d=
 echo "main content pages: ${pages:-?} (limit $max_pages)"
 [ -n "$pages" ] && [ "$pages" -le "$max_pages" ] || { echo "FAIL: main content over $max_pages pages"; exit 1; }
 
+todos="$(grep -c '^FUNDA-TODO:' "$build/main.log" || true)"
+echo "open TODOs in the PDF: $todos"
+grep '^FUNDA-TODO:' "$build/main.log" | sed 's/^FUNDA-TODO:/  -/' || true
+[ "${SUBMIT:-0}" = 1 ] && [ "$todos" != 0 ] && { echo "FAIL: SUBMIT=1 needs zero TODOs"; exit 1; }
+
 cp "$build/main.pdf" "$out/${code}_endterm_report.pdf"
 echo "wrote report/${code}_endterm_report.pdf"
+python "$here/check_pdf.py" "$out/${code}_endterm_report.pdf" || { echo "FAIL: coverage or forbidden-term check"; exit 1; }
+[ -f "$root/.anonymity-local" ] || echo "WARN: no .anonymity-local, so institute terms are not checked"
 
 # Scoped anonymity check: member names (team.yaml) and private terms (.anonymity-local)
 # must not appear in the report sources. Run scripts/anonymity-check.sh before the submission push too.

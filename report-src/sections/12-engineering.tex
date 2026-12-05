@@ -1,8 +1,63 @@
-% 12-engineering: budget 3 columns = 1.5 pages
+% 12-engineering: budget 1.5 pages
 \section{Engineering quality and trade-offs}
-\covers{Engineering 10\%}
-\slot{Latency and token cost}{measured figures}
-\slot{Robustness and safety}{timeouts, rate limits, re-run consistency, off-topic and prompt injection}
-\slot{Scalability}{TODO}
-\slot{Key trade-offs}{learning effectiveness vs time, academic load and content complexity}
-\reserve{3}
+\label{sec:eng}
+
+\subsection{Latency and token cost}
+Every model call goes through one module, the model door, which logs its
+tokens, cost and time. Defaults keep cost down: low reasoning effort,
+output caps by effort, input caps per call type (Table~\ref{tab:ctx}), a
+daily cap of 500 model calls and 5,000 embedding calls, and precomputed
+embeddings in the seed. The first screen and the next step come from code,
+so they never wait on a model.
+\todo{median and p95 latency per call type, and cost per student, from a
+real-model run}
+
+\subsection{Robustness and safety}
+\begin{itemize}
+  \item \textbf{Timeouts and rate limits.} The door retries on rate limits,
+  timeouts and provider errors, up to twice, and honours \texttt{Retry-After}.
+  A circuit breaker opens for 30 seconds after five failures in a minute. A
+  turn has a 20-second deadline.
+  \item \textbf{Graceful failure.} With no model, or with the breaker open,
+  Plux falls back to template text. The plan, the grading and the next step
+  are code, so they still work. If embeddings time out (2.5 seconds), memory
+  search falls back to word matching.
+  \item \textbf{Same result on re-runs.} Plans, grades and mastery are
+  computed by code from stored state, so the same state gives the same plan.
+  \todo{report the re-run check}
+  \item \textbf{Prompt injection and off-topic requests.} Student text and
+  retrieved documents are marked as data, never as instructions. Tools are
+  allow-listed per lane, writes are staged and checked by code, and every
+  outgoing sentence is validated. Abuse and distress get fixed replies with no
+  model call. Personal data is redacted before any provider call.
+  \todo{injection eval result}
+  \item \textbf{Network.} The only outbound call is to the model provider,
+  through LiteLLM. Every service binds to localhost.
+\end{itemize}
+
+\subsection{Scalability}
+State lives in PostgreSQL, and the API keeps nothing between requests except
+caches it can rebuild, so more API workers can run behind one database. The
+planner is the heaviest step. It works one student at a time with a time limit,
+and it reports a timeout instead of returning a partial plan. Graph queries
+are indexed recursive SQL with no separate graph database. A per-student token
+budget is designed but not yet enforced. \todo{load test numbers}
+
+\subsection{Key trade-offs}
+\begin{itemize}
+  \item \textbf{Learning effectiveness versus time.} A stricter proof rule
+  means fewer false proofs but more questions per skill. We chose the stricter
+  rule, because a false ``proven'' costs the student more later than a few
+  extra questions now.
+  \item \textbf{Academic load versus progress.} The planner can reach a goal
+  faster by stacking credits, but it caps extra credits near a CGPA cut-off and
+  keeps weekly minutes within the student's hours. A slower plan that holds up
+  beats a fast one that gets dropped, which is what the survey showed.
+  \item \textbf{Content complexity versus coverage.} We track mastery at the
+  skill level, small enough for one short question, rather than at the course
+  level. That makes proof precise and lets one skill count across courses, but
+  it means many more items to write and check.
+  \item \textbf{Model versus code.} Code for rules and scores costs flexibility
+  in wording. The model for language costs certainty, so its output is always
+  checked (Section~\ref{sec:split}).
+\end{itemize}
