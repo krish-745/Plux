@@ -23,6 +23,7 @@ import { createPortal } from 'react-dom'
 import { toast } from '@/base/glass'
 import Toaster from '@/base/glass/Toaster'
 import { placeHref } from '@/base/places'
+import { goPlace } from '@/base/placeNav'
 import Guide, { type GuideHandle } from '@/base/Guide'
 import { GATHER, gatherPage } from '@/base/glass/glass-gather'
 import Sky from '@/base/Sky'
@@ -592,9 +593,12 @@ export default function Flow() {
     alive(run)
     guide.current?.settle(null)
     setStage('out')
-    await wait(reduced() ? 0 : 900)
-    /* Onward to Today where it lives now: its pinned version (places.ts), not the old /mvp screen. */
-    window.location.assign(placeHref('today'))
+    /* Today's code loads while the glow rises over the screen, so the hold under it is short. */
+    const ready = import('@/riffs/today/v2/Today').catch(() => {})
+    await Promise.all([wait(reduced() ? 0 : 900), ready])
+    /* Onward to Today where it lives now (its pinned version, places.ts), in place: the glow stays over the swap, then
+       rises off the top to show Today (placeNav.ts 'sweep', transitions.css). A reload here flashed a blank page. */
+    void goPlace(placeHref('today'), 'sweep')
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */

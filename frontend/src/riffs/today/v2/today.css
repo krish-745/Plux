@@ -54,6 +54,8 @@ html:has(.td-page) .mascot.centre { visibility: hidden; }
 
 /* agentiquette's rise-in, on the stage clock (--d); hurry() speeds these up */
 .td-arrive { animation: td-arrive 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+/* held at their start until the page is warm and the opening's clock starts (stage.ts) */
+.td-page:not([data-ready]) .td-arrive { animation-play-state: paused; }
 @keyframes td-arrive { from { opacity: 0; transform: translateY(8px); } }
 
 /* the hero and the columns share one centred column */

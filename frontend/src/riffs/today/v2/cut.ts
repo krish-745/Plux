@@ -16,6 +16,9 @@
 export const GAP = 6
 const GRID = 150
 const READ_MS = 120
+/** at rest (the last trace matched the one before, no beat playing) it is traced less often: each trace is a read back
+    from the GPU, which stalls the frame it lands in */
+const READ_REST_MS = 360
 /** how often the transforms are read again while nothing is animating (a WAAPI bob sends no events) */
 const REREAD_MS = 250
 
@@ -36,6 +39,8 @@ export interface Cut {
   moving: number
   /** bumped when the traced outline really changes */
   outV: number
+  /** the last trace changed nothing */
+  still: boolean
   /** the shape the current mask picture was drawn for, and the translation it was drawn at */
   shape: string
   ref: { x: number; y: number }
@@ -43,7 +48,7 @@ export interface Cut {
 }
 
 export function makeCut(fig: HTMLElement, turn: HTMLElement, face: HTMLElement, size: number): Cut {
-  const c: Cut = { fig, turn, face, size, base: null, outline: [], readAt: -1e9, key: '', at: null, mats: null, moving: 0, outV: 0, shape: '', ref: { x: 0, y: 0 }, pos: '' }
+  const c: Cut = { fig, turn, face, size, base: null, outline: [], readAt: -1e9, key: '', at: null, mats: null, moving: 0, outV: 0, still: false, shape: '', ref: { x: 0, y: 0 }, pos: '' }
   const guide = (e: Event) => (e.target as Element | null)?.matches?.('.gd, .gd-in')
   fig.addEventListener('animationstart', (e) => guide(e) && c.moving++)
   const end = (e: Event) => {
@@ -228,10 +233,11 @@ export function paintCut(c: Cut, now: number, on: boolean, seen: HTMLCanvasEleme
   const gd = src?.parentElement?.parentElement
   if (!on || !src || !gd || !src.width) return (set(c, bob, ''), place(c, bob, 0, 0), void (c.shape = ''))
   /* while it turns its outline changes (the cap, the slight narrowing): trace it about every other frame */
-  if (now - c.readAt > (seen && seen !== src ? 30 : READ_MS)) {
+  if (now - c.readAt > (seen && seen !== src ? 30 : c.still && !c.moving ? READ_REST_MS : READ_MS)) {
     c.readAt = now
     const o = readOutline(seen ?? src, c.size)
-    if (o && !sameOutline(o, c.outline)) (c.outline = o), c.outV++
+    c.still = !!o && sameOutline(o, c.outline)
+    if (o && !c.still) (c.outline = o), c.outV++
   }
   const S = c.size
   const h = S / 2

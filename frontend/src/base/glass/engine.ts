@@ -1767,17 +1767,37 @@ function createEngine(): GlassEngine | null {
   // or a hover asks for the same few again and again, and asking touches the DOM.
   const ABSOLUTE = /^(?:#[0-9a-f]{3,8}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)|black|white|transparent)$/i
   const resolved = new Map<string, Rgba>()
+  /** the one span colours the canvas can't read are measured on (see resolveColor) */
+  let colorProbe: HTMLSpanElement | null = null
   const resolveColor = (css: string): Rgba => {
     if (!probe) return [1, 1, 1, 1]
     const fixed = ABSOLUTE.test(css) && !/currentcolor/i.test(css)
     const known = fixed ? resolved.get(css) : undefined
     if (known) return [known[0], known[1], known[2], known[3]]
-    const span = document.createElement('span')
-    span.style.color = css
-    // Measured on <body>, never inside a host whose children are observed.
-    document.body.appendChild(span)
-    const computed = getComputedStyle(span).color
-    span.remove()
+    // A colour the canvas can read itself (no var(), no currentColor) never touches the page. Anything else is
+    // read off one span kept on <body> for good: adding a span and taking it away again changed <body>'s
+    // children, which (under the page's :has() rules) restyled all ~3,000 elements of a place on every call,
+    // 20 to 30 ms each, many times in a glass's first frame.
+    let computed = ''
+    if (!/var\(|currentcolor/i.test(css)) {
+      probe.fillStyle = '#010203'
+      probe.fillStyle = css
+      const got = String(probe.fillStyle)
+      if (got !== '#010203' || /^#010203$/i.test(css.trim())) computed = got
+    }
+    if (!computed) {
+      // Measured on <body>, never inside a host whose children are observed.
+      if (!colorProbe?.isConnected) {
+        colorProbe = document.createElement('span')
+        colorProbe.setAttribute('aria-hidden', 'true')
+        colorProbe.dataset.glassSkip = ''
+        colorProbe.style.cssText = 'position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;contain:strict'
+        document.body.appendChild(colorProbe)
+      }
+      colorProbe.style.color = ''
+      colorProbe.style.color = css
+      computed = getComputedStyle(colorProbe).color
+    }
     probe.clearRect(0, 0, 1, 1)
     probe.fillStyle = computed
     probe.fillRect(0, 0, 1, 1)

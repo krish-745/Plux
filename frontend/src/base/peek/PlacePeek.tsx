@@ -43,7 +43,8 @@ export function studying(url: URL) {
 
 /** A page that steps through parts of its own (Plan's Today, This week, Semester, Degree) marks which edges are still
     its own: data-peek-hold="end", "start" or "start end". The card waits for the last part's end and the first's start. */
-const held = (side: 'end' | 'start') => !!document.querySelector(`[data-peek-hold~="${side}"]`)
+const held = (side: 'end' | 'start') =>
+  [...document.querySelectorAll(`[data-peek-hold~="${side}"]`)].some((el) => !el.closest('[data-keep]')?.matches('[style*="none"]'))
 
 /** Whichever way the card went, what opens starts at its top (the lead, 5 Dec: a pull back up lands at the top of the
     page, not its end). Held there for a few frames: a canvas that measures itself late grows the page under it. */
@@ -75,11 +76,14 @@ function pageSlot() {
   const scroll = document.querySelector<HTMLElement>('.ag-scroll')
   if (!scroll) return null
   let holder = scroll
-  let first = holder.firstElementChild
+  /* the cards themselves are never the page: a place that swaps its page (Arena leaving a room) has React put the new
+     one after them, and taking the card for the page pushed the place off screen under it */
+  const lead = (h: Element) => [...h.children].find((c) => !c.classList.contains('pk-host')) ?? null
+  let first = lead(holder)
   /* the shell sometimes wraps the page in a display: contents element */
   while (first instanceof HTMLElement && first.style.display === 'contents' && first.firstElementChild) {
     holder = first
-    first = holder.firstElementChild
+    first = lead(holder)
   }
   return first instanceof HTMLElement ? { holder, page: first } : null
 }

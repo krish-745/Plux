@@ -12,8 +12,8 @@
  *
  * The way in is the authored moment, the bell. The slide is pulled: the spotlight comes up, the page around the ring
  * dims, Plux says Touch gloves. Then Go: the tape's two sides lunge at the spine and recoil, the ropes twang, the slide's
- * check glides to the middle, and the design system's page turn (sweepInto) rings out of it into the room. Rooms are
- * /mvp's (#arena/...).
+ * check glides to the middle, and the room is made ready in front of you as a studio is (Entering: three steps under
+ * the border beam, then it opens out to the edges). Every room is full screen, no bar, nav or dock (lead, 5 Dec).
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -42,7 +42,7 @@ import TopBar from '@/base/TopBar'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
 import { ENTER, Entering, type EnteringPhase } from '@/base/Entering'
-import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, sweepInto, toast } from '@/base/glass'
+import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
@@ -83,6 +83,17 @@ const STUDIO_STEPS: Record<string, readonly string[]> = {
   canvas: ['Laying out the sign-up screen', 'Marking what’s broken', 'Setting out your pens'],
   pad: ['Opening a clean page', 'Setting the 150-word line', 'Writing both prompts'],
   talk: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
+}
+/** The rooms are made ready the same way (lead, 5 Dec: every room opens like the Studio's workspaces). */
+const ROOM_STEPS: Record<string, readonly string[]> = {
+  oa: ['Picking five questions', 'Loading the test cases', 'Starting the clock'],
+  osmid: ['Opening the past paper', 'Setting its format', 'Starting the clock'],
+  tech: ['Finding your interviewer', 'Reading your backend notes', 'Choosing the first question'],
+  trees: ['Pulling trees from past papers', 'Ordering them easy to hard', 'Setting out the board'],
+  viva: ['Reading your chat app', 'Writing the examiner’s questions', 'Warming up the mic'],
+  pitch: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
+  prof: ['Reading the lab’s papers', 'Writing your questions', 'Warming up the mic'],
+  sprint: ['Shuffling 80 sums', 'Setting your ghost', 'Starting the clock'],
 }
 
 const TINT = (t: Opponent['tint']) => (t === 'paper' ? 'var(--note)' : `var(--c-${t})`)
@@ -283,7 +294,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
 
   const plux = usePluxToRing()
 
-  /* the bell: the slide waits on Touch gloves, then Go (the clash); the page turns once its check rests in the middle */
+  /* the bell: the slide waits on Touch gloves, then Go (the clash); the room is made ready once its check rests in the middle */
   const go = () => new Promise<void>((done) => {
     setBell('set')
     setTimeout(() => { setBell('go'); done() }, BELL.set)
@@ -380,8 +391,9 @@ export default function Arena() {
   const leave = () => (location.hash = '')
   /* rooms only /mvp draws (rapid fire, GATE, Quant, a report) don't read the record, so they open without waiting for it */
   const plain = room && !mock && !practiceOpp && !game && !ws && !(talkOpp && talkAxis)
-  /* a studio is a workspace you sit in: full screen, no header, nav or dock (the lead's ask, 5 Dec) */
-  const studio = !!ws
+  /* a room is a workspace you sit in, a match as much as a studio: full screen, no header, nav or dock (the lead's
+     ask, 5 Dec) */
+  const studio = !!room
   useEffect(() => {
     const d = document.documentElement.dataset
     if (!studio) return void delete d.studio
@@ -407,26 +419,32 @@ export default function Arena() {
   }, [])
   useEffect(() => { scrollTo(0, 0) }, [room])
 
-  /* the way in: the design system's page turn, a ring out of the slide's Go (resting in the middle), the room behind it */
-  const enter = (id: string, from: Element) => {
+  /* the way in, once the slide's Go has settled: the room is made ready in front of you, as a studio is (below) */
+  const enter = (id: string) => {
     const route = ROUTE[id]
-    if (!route) {
+    const o = ROOMS[id]
+    if (!route || !o) {
       toast('This room opens in the next riff')
       return
     }
-    sweepInto(() => (location.hash = route), { from })
+    open({ route, title: o.title, icon: o.icon, tint: o.tint, steps: ROOM_STEPS[id] ?? ['Setting up'] })
   }
 
   /* a studio is made ready in front of you (Entering): the page goes behind the scrim, the frame runs its steps under
      the border beam, then opens out to the edges and you are in (lead, 5 Dec: "it should feel like an experience").
      No lean or ripple on the way in. */
-  const [opening, setOpening] = useState<{ id: string; at: number; phase: EnteringPhase } | null>(null)
+  type Way = { route: string; title: string; icon: string; tint: Opponent['tint']; steps: readonly string[] }
+  const [opening, setOpening] = useState<(Way & { at: number; phase: EnteringPhase }) | null>(null)
   const openStudio = (id: string) => {
     const route = STUDIO_ROUTE[id]
-    if (!route || opening) return
-    const steps = STUDIO_STEPS[id] ?? ['Setting up']
+    const t = STUDIO.find((x) => x.id === id)
+    if (route && t) open({ route, title: t.what, icon: t.icon, tint: t.tint, steps: STUDIO_STEPS[id] ?? ['Setting up'] })
+  }
+  function open(way: Way) {
+    if (opening) return
+    const { route, steps } = way
     const at = (ms: number, f: () => void) => setTimeout(f, ms)
-    setOpening({ id, at: 0, phase: 'work' })
+    setOpening({ ...way, at: 0, phase: 'work' })
     const lead = 600
     steps.forEach((_, i) => i && at(lead + i * ENTER.step, () => setOpening((o) => o && { ...o, at: i })))
     const ready = lead + steps.length * ENTER.step
@@ -443,8 +461,6 @@ export default function Arena() {
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
-        {/* Arena is one view and its rooms are sessions: the place peeks (pull to the next place) hold off here */}
-        <span data-peek-hold="start end" hidden />
         {plain ? (
           <ArenaScreen />
         ) : !home ? (
@@ -468,12 +484,13 @@ export default function Arena() {
         ) : talkOpp && talkAxis ? (
           <TalkRoom key={hash} o={talkOpp} room={talkId!} goal={goal} levels={levels} axis={talkAxis} onLeave={() => (location.hash = '')} />
         ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} onStudio={openStudio} home={home} />}
+        {/* Arena's view never scrolls (lead, 5 Dec): the next place's card waits just under the screen and the first
+            scroll pulls it up (peek-places.css). A room is a session: the pulls hold off there. The
+            marker goes after the page: first, it was taken for the page and the cards were seated above the room. */}
+        {room && <span data-peek-hold="start end" hidden />}
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
-      {opening && (() => {
-        const t = STUDIO.find((x) => x.id === opening.id)!
-        return <Entering art={<Icon name={t.icon} size={28} />} title={t.what} steps={STUDIO_STEPS[t.id] ?? ['Setting up']} at={opening.at} phase={opening.phase} tint={TINT(t.tint)} />
-      })()}
+      {opening && <Entering art={<Icon name={opening.icon} size={28} />} title={opening.title} steps={opening.steps} at={opening.at} phase={opening.phase} tint={TINT(opening.tint)} />}
       <GlassPills />
       <Toaster />
     </Mvp.Provider>

@@ -221,7 +221,9 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
       card.style.transform = `translate3d(0, ${n}px, 0) scale(${(cardScale + (1 - cardScale) * 0.45 * share).toFixed(5)})`
       for (const el of chrome) el.style.translate = ride(dir * e)
     }
-    if (start) for (const el of chrome) el.toggleAttribute('data-shown', R > 0.5)
+    /* the pill shows near the end, or once the card is coming (a page that never scrolls, as Arena, has no scroll to
+       show it by) */
+    for (const el of chrome) el.toggleAttribute('data-shown', (!start && approach > 0.92) || R > 0.5)
     if (!going) setStage(R > 0.5 ? 'pull' : 'rest')
   }
 
@@ -360,7 +362,8 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
   let lastWheel = performance.now()
   let lastDir = 0
   /* when the page came to rest at this edge (0: it isn't there) */
-  let edgeSince = 0
+  /* a page that opens at this edge (one that never scrolls, as Arena) has rested there since it opened */
+  let edgeSince = toEnd() <= 2 ? performance.now() : 0
   let atEnd = false
   let ticks: Tick[] = []
   const armedAt = performance.now() + PEEK.ARM_MS

@@ -98,29 +98,52 @@ function isClean(source: Drawable, key = '') {
 /**
  * Tests every image, canvas and video under `root` once, ahead of a picture, so the picture does not pay for it: each
  * test is a read back from the GPU, and a page's first picture paid for all of them at once. Nothing is painted.
+ *
+ * Done in slices, inside the browser's idle time (a few ms each, as a game spreads its warm-up over frames): run as one
+ * block it was a 100 to 150 ms freeze of its own, right as a place's opening played.
  */
 export function warmSources(root: Element) {
+  const jobs: (() => void)[] = []
   for (const el of root.querySelectorAll('img, canvas, video')) {
     if (el.closest('[data-glass-skip]')) continue
-    if (el instanceof HTMLCanvasElement) {
-      if (el.width && el.height) isClean(el)
-    } else if (el instanceof HTMLImageElement) {
-      const src = el.currentSrc || el.src
-      if (src && el.complete && el.naturalWidth) isClean(el, src)
-    } else if (el instanceof HTMLVideoElement) {
-      if (el.readyState >= 2) isClean(el, el.currentSrc)
-    }
+    jobs.push(() => {
+      if (!el.isConnected) return
+      if (el instanceof HTMLCanvasElement) {
+        if (el.width && el.height) isClean(el)
+      } else if (el instanceof HTMLImageElement) {
+        const src = el.currentSrc || el.src
+        if (src && el.complete && el.naturalWidth) isClean(el, src)
+      } else if (el instanceof HTMLVideoElement) {
+        if (el.readyState >= 2) isClean(el, el.currentSrc)
+      }
+    })
   }
   // Icons are turned into images, which load a moment later: made now, they are ready for the first picture.
   const scratch = document.createElement('canvas').getContext('2d')
-  if (!scratch) return
   const cacheKey = document.documentElement.className
-  for (const svg of root.querySelectorAll('svg')) {
-    if (svg.parentElement?.closest('svg, [data-glass-skip]')) continue
-    const rect = svg.getBoundingClientRect()
-    if (isEmpty(rect) || rect.bottom < 0 || rect.top > innerHeight || rect.right < 0 || rect.left > innerWidth) continue
-    drawSvg(scratch, svg, getComputedStyle(svg).color, { x: 0, y: 0, w: rect.width, h: rect.height }, undefined, cacheKey)
+  if (scratch)
+    for (const svg of root.querySelectorAll('svg')) {
+      if (svg.parentElement?.closest('svg, [data-glass-skip]')) continue
+      jobs.push(() => {
+        if (!svg.isConnected) return
+        const rect = svg.getBoundingClientRect()
+        if (isEmpty(rect) || rect.bottom < 0 || rect.top > innerHeight || rect.right < 0 || rect.left > innerWidth) return
+        drawSvg(scratch, svg, getComputedStyle(svg).color, { x: 0, y: 0, w: rect.width, h: rect.height }, undefined, cacheKey)
+      })
+    }
+  inIdleSlices(jobs)
+}
+
+/** Runs `jobs` a few at a time while the browser is idle, leaving each frame its time; without idle callbacks, ~4 ms per task. */
+function inIdleSlices(jobs: (() => void)[]) {
+  let i = 0
+  const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : null
+  const slice = (deadline?: IdleDeadline) => {
+    const until = performance.now() + 4
+    while (i < jobs.length && (deadline ? deadline.timeRemaining() > 2 : performance.now() < until)) jobs[i++]!()
+    if (i < jobs.length) idle ? idle(slice, { timeout: 1000 }) : setTimeout(slice, 16)
   }
+  slice()
 }
 
 const waiting = new WeakMap<HTMLImageElement, Set<() => void>>()
