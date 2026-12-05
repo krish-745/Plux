@@ -18,22 +18,26 @@ list explicitly what has not been measured.
 \toprule
 Area & Check & Result \\
 \midrule
-Adaptation & Fewer weekly hours lowers the load or states why not & 97/97 \\
-Adaptation & A better prerequisite score moves the plan forward & 97/97 \\
-Adaptation & Removing a course replans around it & 96/96 \\
-Adaptation & Switching goal changes the plan & 132/132 \\
-Adaptation & A nearer examination re-orders the week & not implemented \\
-Conversation & Side questions (20, real model): invented / wrongly declined /
-returned to plan & 0 / 0 / 20 \\
-Memory & Bait facts stored when unwanted (3 runs) & 0 of 9 \\
-Memory & Forgotten fact still readable anywhere (3 runs) & 0 of 9 \\
-Mastery & False proofs, previous rule (63 students, 3 seeds) & 6.7\% (sd 0.7) \\
-Engineering & Plan hash identical on every run; route p95 without a model call
-(fake-model mode, 17 Nov) & identical; 184\,ms (bar 400) \\
-Engineering & Provider down: template reply and explanation in time (fake-model mode) & pass \\
-Engineering & Latency and cost per student, real model & not measured in this build \\
-Transcript reading & Course, term, credits and grade read from made-up transcripts: 10 clean PDFs; 10 phone-style photos & 100\%; 100\% \\
-Data & Human accuracy audit of the knowledge base & not measured in this build \\
+\multirow{5}{*}{Adaptation} & Fewer weekly hours lowers the load or states why not & 97/97 \\
+ & A better prerequisite score moves the plan forward & 97/97 \\
+ & Removing a course replans around it & 96/96 \\
+ & Switching goal changes the plan & 132/132 \\
+ & A nearer examination re-orders the week & not implemented \\
+\midrule
+\multirow{1}{*}{Conversation} & Side questions (20, real model): invented / wrongly declined / returned to plan & 0 / 0 / 20 \\
+\midrule
+\multirow{2}{*}{Memory} & Bait facts stored when unwanted (3 runs) & 0 of 9 \\
+ & Forgotten fact still readable anywhere (3 runs) & 0 of 9 \\
+\midrule
+\multirow{1}{*}{Mastery} & False proofs, previous rule (63 students, 3 seeds) & 6.7\% (sd 0.7) \\
+\midrule
+\multirow{3}{*}{Engineering} & Plan hash identical on every run; route p95 without a model call (fake-model mode, 17 Nov) & identical; 184\,ms (bar 400) \\
+ & Provider down: template reply and explanation in time (fake-model mode) & pass \\
+ & Latency and cost per student, real model & not measured in this build \\
+\midrule
+\multirow{1}{*}{Transcript reading} & Course, term, credits and grade read from made-up transcripts: 10 clean PDFs; 10 phone-style photos & 100\%; 100\% \\
+\midrule
+\multirow{1}{*}{Data} & Human accuracy audit of the knowledge base & not measured in this build \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -52,9 +56,7 @@ Data & Human accuracy audit of the knowledge base & not measured in this build \
 
 
 \section{Limitations}
-\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataSeven}
-\caption{Goal changes: 53\% of surveyed students against 14\% of synthetic profiles. Goal-change results from synthetic profiles are therefore a lower bound on coverage of this behaviour.}\label{fig:realsyn}
-\end{figure*}
+
 
 \label{sec:limits}
 
