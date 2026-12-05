@@ -167,7 +167,7 @@ export function guessSkill(text: string) {
 }
 
 /* Make me notes (NB-09, R-186): weak skills first, then the rest in order; every line a class note; no notes, say so. */
-export interface DraftPart { skill: string; mastery: Mastery; lines: { text: string; cite: string; label: string }[]; saved: number }
+export interface DraftPart { skill: string; mastery: Mastery; lines: { text: string; cite: string; label: string; src?: { id: string; label: string; title: string; line: string } }[]; saved: number }
 export function draft(order: string[], blocks: Blk[]): DraftPart[] {
   const weak = (m: Mastery) => (m === 'proven' ? 1 : 0)
   return order

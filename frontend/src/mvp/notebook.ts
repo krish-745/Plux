@@ -6,6 +6,7 @@
 import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
+import { deleteRow, saveExternal, type External } from '@/riffs/notebook/v1/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
 export interface NbBlock {
@@ -121,7 +122,9 @@ export const notebook = proxy({
   /** The text the student typed in Edit, if they saved their own version. */
   edited: '' as string,
   /** What the target said before Accept, for Undo. */
-  undo: null as null | { text: string; by: Author; version: number }
+  undo: null as null | { text: string; by: Author; version: number },
+  /** Lines kept in the student's live notebook from other screens: source → block id on the server. Never persisted. */
+  live: {} as Record<string, string>
 })
 
 const nextVersion = () => (notebook.versions[0]?.n ?? 0) + 1
@@ -199,6 +202,44 @@ export function saveMistake(q: MockQ, yours: number | undefined) {
   return true
 }
 export const isSaved = (id: string) => notebook.blocks.some((b) => b.src === id)
+/** Kept either way: in the live notebook, or (backend down) in this offline store. */
+export const isKept = (id: string) => id in notebook.live || isSaved(id)
+
+/**
+ * Keep a line for real. Live first (POST /notebook); only when the backend can't be reached does it land in this
+ * offline store, which the screens below the notebook never show as the student's. Returns the toast words, or null
+ * when nothing was kept. `offline` runs the old local save.
+ */
+export async function keepLive(b: External, offline: () => boolean): Promise<string | null> {
+  if (isKept(b.src)) return null
+  const r = await saveExternal(b)
+  if (r.state === 'offline') return offline() ? 'Kept on this device. Your notebook can’t be reached, so it isn’t saved there yet.' : null
+  if (r.state === 'refused') return r.why
+  notebook.live[b.src] = r.blockId
+  return r.state === 'already' ? 'Already in your notebook.' : 'Kept in your notebook.'
+}
+/** A mock-review mistake, kept live (see keepLive). The option index is the student's pick; none means no answer. */
+export function keepMistake(q: MockQ, yours: number | undefined) {
+  return keepLive(
+    { kind: 'question', src: q.id, skill: q.skill, by: 'saved', text: q.q, yours: yours == null ? 'No answer' : q.options[yours], right: q.options[q.right], options: q.options, answer: q.right, from: 'From your mock · just now' },
+    () => saveMistake(q, yours)
+  )
+}
+/** Take back what keepLive kept: DELETE on the server, or the offline block. */
+export async function unkeep(src: string): Promise<boolean> {
+  const id = notebook.live[src]
+  if (id) {
+    try {
+      await deleteRow(id)
+    } catch {
+      return false
+    }
+    delete notebook.live[src]
+    return true
+  }
+  notebook.blocks = notebook.blocks.filter((b) => b.src !== src)
+  return true
+}
 
 /** Quick capture from the dock (NAV-02, NB-01): the student's own words, filed by code under the skill they name, or
  *  Loose when they name none. Never proof (NB-06). */

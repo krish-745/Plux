@@ -12,11 +12,11 @@ import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
 import {
-  DOWN, deleteRow, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, saveRow, toSave, versionRows, whyNot,
+  DOWN, deleteRow, draftRows, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, saveRow, toSave, versionRows, whyNot,
   type Row, type Save,
 } from './api'
 import {
-  BOOKS, INCOMING, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, mixOrder,
+  BOOKS, INCOMING, PROPOSALS, SKILLS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
 } from './data'
 
@@ -28,7 +28,8 @@ export interface NbState {
   props: Record<string, PropState>
   undo: Record<string, { text: string; by: By; skill: string | null }>
   mixes: Book[]
-  draft: null | { book: BookId; title: string; parts: DraftPart[] }
+  /** `saves` is set on a live draft: the server's cited passages, saved as blocks only on Accept. */
+  draft: null | { book: BookId; title: string; parts: DraftPart[]; saves?: Save[] }
   tick: number
   status: NbStatus
   /** Why the notebook didn't load, when status is failed. */
@@ -282,15 +283,57 @@ export function restore(n: number) {
 }
 
 /* Make me notes (NB-09) */
-export function makeNotes(book: Book) {
-  // GAP: the draft cites sample class notes; the live route (POST /notebook/draft, wbs/6.17) isn't on the base.
-  if (state.status !== 'sample') return say('Make me notes isn’t on the server yet.')
+const draftTitle = (book: Book) => (book.kind === 'goal' ? `Notes for your ${book.title} route` : book.kind === 'mix' ? `One set across ${book.title}` : `Notes for ${book.title}`)
+/** The real skill ids the student already keeps lines under in this book (the sample books' own skill names are not ids). */
+const keptSkillIds = (book: Book) => [...new Set(inBook(state, book).map((b) => b.skill).filter((k): k is string => !!k && !SKILLS.some((x) => x.id === k)))].slice(0, 12)
+/**
+ * Live: POST /notebook/draft for the skills this book keeps. The reply is verbatim, cited class-note passages; they are
+ * shown for Accept or Decline and saved as blocks only on Accept. Sample: the fixture draft.
+ */
+export async function makeNotes(book: Book) {
+  if (!ready(state)) return say(NOT_READY())
+  if (state.status === 'live') {
+    const ids = keptSkillIds(book)
+    if (!ids.length) return say('Keep a line under a skill in this book first. Make me notes drafts from the class notes for the skills you keep.')
+    let d
+    try {
+      d = await draftRows(ids)
+    } catch (e) {
+      return say(whyNot(e, 'No draft'))
+    }
+    const have = new Set(state.blocks.map((b) => String(rows.get(b.id)?.content?.passage_id ?? '')))
+    const fresh = d.blocks.filter((b) => !have.has(String(b.content.passage_id ?? '')))
+    if (d.status === 'no_notes' || !fresh.length) return say(d.blocks.length ? 'Every passage is already in your notebook.' : 'There are no class notes for those skills yet, so nothing was made up.')
+    const home = book.kind === 'mix' ? undefined : book.id
+    const saves: Save[] = fresh.map((b) => {
+      const cite = typeof b.content.citation === 'string' ? b.content.citation : undefined
+      return {
+        kind: 'citation', source_id: b.source_id ?? null, skill_id: b.skill_id ?? null, author: 'verbatim',
+        content: { ...b.content, from: 'Drafted from your class notes', ...(cite ? { cite } : {}), ...(home ? { home } : {}) },
+      }
+    })
+    const parts: DraftPart[] = ids.filter((k) => saves.some((x) => x.skill_id === k)).map((k) => ({
+      skill: k,
+      // GAP: the draft route carries no mastery; 'new' is a neutral dot, not a claim.
+      mastery: 'new',
+      saved: state.blocks.filter((b) => b.skill === k).length,
+      lines: saves.filter((x) => x.skill_id === k).map((x) => {
+        const label = String(x.content.citation ?? 'Class notes')
+        const text = String(x.content.text ?? '')
+        return { text, cite: String(x.content.passage_id ?? ''), label, src: { id: String(x.content.passage_id ?? label), label, title: label, line: text } }
+      }),
+    }))
+    feel('note')
+    set({ ...state, draft: { book: book.id, title: draftTitle(book), parts, saves } })
+    return
+  }
   feel('note')
-  set({ ...state, draft: { book: book.id, title: book.kind === 'goal' ? `Notes for your ${book.title} route` : book.kind === 'mix' ? `One set across ${book.title}` : `Notes for ${book.title}`, parts: draft(book.order, state.blocks) } })
+  set({ ...state, draft: { book: book.id, title: draftTitle(book), parts: draft(book.order, state.blocks) } })
 }
-export function acceptNotes() {
+export function acceptNotes(): void | Promise<void> {
   const d = state.draft
   if (!d) return
+  if (d.saves) return acceptLive(d.saves)
   let tick = state.tick
   const add: Blk[] = []
   for (const p of d.parts)
@@ -304,6 +347,19 @@ export function acceptNotes() {
   set({ ...state, tick, draft: null, blocks: [...state.blocks, ...add], versions })
   feel(add.length ? 'proven' : 'bored')
   say(add.length ? `${add.length} cited lines filed under their skills` : 'Every line was already in your notebook', add.length ? () => set(before) : undefined)
+}
+/** Accept, live: each passage goes through the same save route as any block; one refusal stops the rest and keeps what landed. */
+async function acceptLive(saves: Save[]) {
+  const made: Row[] = []
+  for (const body of saves) {
+    const row = await liveSave(body)
+    if (!row) break
+    made.push(row)
+  }
+  if (made.length) set({ ...state, draft: made.length === saves.length ? null : state.draft, blocks: [...state.blocks, ...made.map((r) => ({ ...fromRow(r), fresh: true }))], versions: historyOf(hist) })
+  if (!made.length) return
+  feel('proven')
+  say(`${made.length} cited line${made.length > 1 ? 's' : ''} filed under their skills`, () => void Promise.all(made.map((r) => remove(r.block_id))))
 }
 export const declineNotes = () => (feel('sheepish'), set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
 

@@ -136,3 +136,6 @@
 /* Taking a book down: every other book, the mix book and the line under the shelf drop away before the page turns. */
 .nbr-lib :is(.ds-book, .ds-shelf-add, .nbr-peek, .nbr-key) { transition-property: transform, opacity, translate; }
 .nbr-lib.is-leaving :is(.ds-book:not([data-face]), .ds-shelf-add, .nbr-peek, .nbr-key) { opacity: 0; translate: 0 10px; transition: opacity 200ms ease-in, translate 200ms ease-in, transform var(--turn-out) var(--ease-settle); }
+
+/* Live: Restore has no route yet, so the button is hidden rather than offered and refused. */
+.nbr-history[data-live] .an-ver .pill { display: none; }

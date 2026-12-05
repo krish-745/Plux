@@ -160,3 +160,47 @@ export function whyNot(e: unknown, verb = 'Not saved') {
   }
   return `${verb}: the server didn’t answer`
 }
+
+/* ── Saves from other screens (the Arena mock review, the dock) ──────────────────────────────────────────────────── */
+
+/** What a screen outside the notebook hands over to keep. `home` is left to the server's default book. */
+export type External = Pick<Blk, 'kind' | 'src' | 'skill' | 'by' | 'text' | 'from'> & Partial<Pick<Blk, 'yours' | 'right' | 'options' | 'answer' | 'home'>>
+export type Kept =
+  | { state: 'saved'; blockId: string }
+  | { state: 'already'; blockId: string }
+  /** The backend can't be reached: the caller keeps the line in its own offline store. */
+  | { state: 'offline' }
+  /** The backend answered and refused: nothing was kept, `why` is its words. */
+  | { state: 'refused'; why: string }
+
+const unreachable = (e: unknown) => !(e instanceof ApiError) || [502, 503, 504].includes(e.status)
+
+/**
+ * Keep one line in the student's live notebook (POST /notebook). The same `src` twice keeps one block, as the notebook
+ * screen does. Nothing is written when the backend is down; the caller falls back to its offline store then.
+ */
+export async function saveExternal(b: External, student = sid()): Promise<Kept> {
+  try {
+    const all = await listOrDown(student)
+    if (all === DOWN) return { state: 'offline' }
+    const held = all.find((r) => r.source_id === b.src)
+    if (held) return { state: 'already', blockId: held.block_id }
+    const blk: Blk = { id: `ext-${b.src}`, home: BOOKS[0]!.id, at: 0, ...b }
+    const row = await saveRow(toSave(blk), student)
+    return { state: 'saved', blockId: row.block_id }
+  } catch (e) {
+    if (unreachable(e)) return { state: 'offline' }
+    return { state: 'refused', why: whyNot(e) }
+  }
+}
+/** The dock's quick capture ("add to my notebook: …"), as a live save. Filed by skill when a skill is named, else Loose. */
+export const captureExternal = (text: string, skill: string | null = null, student = sid()) => {
+  const id = `dock-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+  return saveExternal({ kind: 'own', src: id, skill, by: 'you', text: text.trim(), from: 'You · in the dock' }, student)
+}
+
+/** Draft notes for skills (POST /notebook/draft): verbatim, cited passages as unsaved blocks. Saving is a separate act. */
+export interface DraftBlock { kind: string; skill_id?: string | null; source_id?: string | null; author: string; content: Record<string, unknown> }
+export interface NotesDraft { status: 'proposed' | 'no_notes'; blocks: DraftBlock[]; missing_skill_ids: string[] }
+export const draftRows = (skillIds: string[], student = sid()) =>
+  post<NotesDraft>(`/api/students/${encodeURIComponent(student)}/notebook/draft`, { skill_ids: skillIds })
