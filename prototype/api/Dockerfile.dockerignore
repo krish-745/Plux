@@ -33,10 +33,7 @@
 !bank/scripts/flows/first_version/harness.py
 !bank/scripts/flows/first_version/schema.json
 !bank/scripts/flows/first_version_briefs.json
-!seed/dated/loader.py
-!seed/dated/*.jsonl
-!seed/rules/rule.jsonl
-!seed/rules/minor.jsonl
+!seed/**
 !prototype/__init__.py
 !prototype/api/**
 !seed_data/**

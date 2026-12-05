@@ -26,9 +26,8 @@ COPY engine/fsrs.py engine/review.py engine/types.py ./engine/
 COPY kg ./kg
 # the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data
-COPY seed/dated/loader.py seed/dated/*.jsonl ./seed/dated/
-# the academic rule release the planner reads (credit caps, minor eligibility); without it every rule is "not published"
-COPY seed/rules/rule.jsonl seed/rules/minor.jsonl ./seed/rules/
+# the whole seed folder (7 MB): dated items, the rule release, the academic calendar and the course catalogue the api reads
+COPY seed ./seed
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 # Server-only release-backed forms and level policy.
