@@ -97,3 +97,41 @@ text.sb-text { fill: var(--soft); }
 .mv-scene [data-ask]:focus-visible .ink, .mv-scene [data-ask]:focus-visible rect { stroke: var(--brand-amber); stroke-width: 3px; }
 /* A generated lesson's chapter, from above (Chapters' thumbnail): its own drawing, fitted to the small board. */
 .ch-board .sb-board { width: 388px; max-height: 252px; }
+
+/*
+ * The canvas is one fixed stage (a scene on the Board): title on top, a main area that holds the drawing, and the
+ * student's controls in a foot. It never scrolls. The drawing is scaled to the room it has (StageFit), and a walk-through
+ * opens a second column in the same main area: the drawing steps aside and shrinks, the steps arrive beside it, and
+ * putting it away closes the column and the drawing grows back. Nothing is added under the fold.
+ */
+.page.stage { overflow: hidden; scroll-behavior: auto; padding: 88px 40px 124px; }
+.cv { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.cv > .focus { flex: none; width: 100%; margin: 0 auto 10px; }
+.cv-main {
+  flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 0fr; column-gap: 0; align-items: stretch;
+  transition: grid-template-columns var(--m-trail, 420ms) var(--m-out, cubic-bezier(0.16, 1, 0.3, 1)), column-gap var(--m-trail, 420ms) var(--m-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+/* Walking, the two columns are one pair about the centre line: the drawing (with its controls) hugs it from the left,
+   the steps hug it from the right, both from the same top line. */
+.cv.walking .cv-main { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+.cv-art, .cv-walk { min-width: 0; min-height: 0; }
+.cv-group { display: grid; gap: 18px; justify-items: center; align-content: start; width: 100%; margin-inline: auto; }
+.cv.walking .cv-group { width: min(100%, 640px); margin-left: auto; margin-right: 0; }
+.cv-group > * { margin: 0; }
+.cv-group .lv-stage, .cv-group .mv-scene, .cv-group .rule { margin-top: 0; }
+.cv-group .mv-scene-ask, .cv-group .mv-help { width: min(640px, 100%); }
+.cv-group .ans-tile { min-height: 64px; padding-block: 12px; }
+.cv-group .mv-scene-q { font-size: 18px; }
+.cv-group .choices { align-items: center; }
+.cv-art .mv-scene .sb-board { max-height: none; }
+/* The drawing keeps its colour while it is walked: the step on show lights its row, the others step back. */
+.cv.walking .mv-scene.dim { filter: none; }
+.cv.walking .mv-scene .sb-part:not(.lit) { opacity: 0.55; }
+.cv-walk { margin-top: 4px; opacity: 0; transition: opacity 200ms ease-out; pointer-events: none; }
+.cv.walking .cv-walk { opacity: 1; transition: opacity 280ms ease-out 180ms; pointer-events: auto; }
+.cv-next { margin-top: 18px; font-family: var(--ui); }
+.cv .scaffold { max-width: none; width: 400px; margin: 0; font-size: calc(26px * var(--board-scale)); line-height: 1.3; }
+.cv .scaffold .notyet { margin-bottom: 12px; }
+.cv .rung { min-height: 0; padding: 10px 0 10px 16px; border-left: 2px solid rgb(var(--paper-rgb) / 0.14); transition: border-color 200ms ease, color 200ms ease; }
+.cv .rung.now { border-left-color: var(--accent); }
+.cv .rung.done { border-left-color: rgb(var(--paper-rgb) / 0.3); }
