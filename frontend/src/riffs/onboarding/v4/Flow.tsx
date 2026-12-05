@@ -35,7 +35,7 @@ import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
 import {
-  answerCheck, backgroundValue, checkAnswerBody, finishLive, goalsValue, nextCheck, options as loadOptions, pastCoresLive, rememberStudent, saveStep,
+  answerCheck, answerTestout, backgroundValue, checkAnswerBody, finishLive, goalsValue, nextCheck, nextTestout, options as loadOptions, pastCoresLive, rememberStudent, saveStep, saveTeach, teachableLive, teachCode,
   sharpenValue, skipCheck, startDraft, toCheckItem, within, type Options, type PastCore
 } from './api'
 
@@ -265,8 +265,9 @@ export default function Flow() {
   }
 
   /** A run of questions on the left, Plux large beside them. Returns the answers. */
-  /** `liveCheck` false keeps it on the sample bank (the test-out: the draft's check is the goal's, not the topic's). */
-  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean, liveCheck = true): Promise<Answer[]> {
+  /** `route` picks the live source: 'check' is the draft's check, 'testout' the strength's test-out (needs the teach
+   *  step saved first), null stays on the samples. Each question falls back to its sample alone and asks live again next. */
+  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean, route: 'check' | 'testout' | null = 'check'): Promise<Answer[]> {
     const again = replayed()
     if (again) return again.v as Answer[]
     const r = runRef.current
@@ -275,24 +276,25 @@ export default function Flow() {
     setStage('diag')
     guide.current?.settle('asking')
     let line = t('checkFirst')
-    let live = liveCheck && Boolean(draftId.current)
+    const nextLive = route === 'testout' ? nextTestout : nextCheck
+    const answerLive = route === 'testout' ? answerTestout : answerCheck
     for (let n = 0; n < queue.length; n++) {
       let item = queue[n]!
-      if (live && draftId.current) {
+      let live = false
+      if (route && draftId.current) {
         try {
           await saving.current
-          const next = await nextCheck(draftId.current)
+          const next = await nextLive(draftId.current)
           alive(r)
           if (next.done) break
           const subject = typeof next.subject === 'object' && next.subject ? (next.subject as Record<string, unknown>).name : undefined
           const backendItem = next.question && typeof next.question === 'object' ? toCheckItem(next.question as Record<string, unknown>, subject ? String(subject) : undefined) : null
-          // GAP: the live bank serves numeric items, which Diagnostic (multiple choice only) can't show; finishLive skips the check
-          if (!backendItem) throw new Error('backend check question is not multiple choice')
+          if (!backendItem) throw new Error('backend check question has no gradable shape')
           item = backendItem
+          live = true
         } catch (e) {
           if (e === ABORT) throw e
-          /* The sample bank remains the fallback when the live check is unavailable. */
-          live = false
+          /* This question uses its sample; the next one tries the backend again. */
         }
       }
       setDiag({ q: item, where: label(n, item), say: line })
@@ -304,13 +306,12 @@ export default function Flow() {
       let shown = ''
       if (live && draftId.current) {
         try {
-          const result = await answerCheck(draftId.current, checkAnswerBody(item, pick, dontKnow, (Date.now() - askedAt) / 1000))
+          const result = await answerLive(draftId.current, checkAnswerBody(item, pick, dontKnow, (Date.now() - askedAt) / 1000))
           alive(r)
           correct = result.correct === true
-          shown = typeof result.answer === 'string' ? result.answer : ''
+          shown = typeof result.answer === 'string' ? result.answer : typeof result.answer === 'number' ? String(result.answer) : ''
         } catch (e) {
           if (e === ABORT) throw e
-          live = false
         }
       }
       const scoredItem = correct === undefined ? item : { ...item, right: correct ? pick : shown }
@@ -411,7 +412,16 @@ export default function Flow() {
       await say(t('teachOffer', { n: TESTOUT_N, topic }))
       const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
       if (go) {
-        const answers = await check(testoutQueue(topic), (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }), undefined, false)
+        /* Live when the topic is one the backend can test out (GET /teachable, then POST /teach); else the samples. */
+        let route: 'testout' | null = null
+        if (draftId.current) {
+          try {
+            const code = teachCode(topic, await within(teachableLive(draftId.current)))
+            alive(run)
+            if (code) { await saveTeach(draftId.current, code); route = 'testout' }
+          } catch (e) { if (e === ABORT) throw e }
+        }
+        const answers = await check(testoutQueue(topic), (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }), undefined, route)
         const proof = testoutProof(answers)
         p.current.proof = proof
         const right = answers.filter(isRight).length
@@ -500,6 +510,8 @@ export default function Flow() {
       await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
       const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
       p.current.cgpa = cgpa
+      // the typed CGPA rides the background step (0 to 10); "not sure" sends nothing
+      if (typeof cgpa === 'number') await save('background', backgroundValue(progName, sem, p.current.notPassed, liveCores, opts, cgpa))
       await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
     } else if (way === 'upload') {
       await say(t('readSaid', { file_name: file ?? 'the file', rows_n: SAMPLE_ROWS.length }))
