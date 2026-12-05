@@ -64,14 +64,36 @@ export interface LiveMock {
   /** Why the live mock is closed (GET /mock `why`), when the server said so. */
   why: string | null
   loading: boolean
+  /** The past-paper room these questions came from (GET /arena/paper/{room}), null for the OA mock. */
+  room?: string | null
 }
 
 /**
- * C34: only the scheduled mock (`#arena/mock`) is the live one. A paper mock (`#arena/mock/os-midsem`) plays its own
- * questions on its own clock and is never posted, so it can't be graded against the server's 20-minute clock.
- * GAP: no route serves a past paper's mock (backend), so the paper mock stays on the sample.
+ * C34: only the scheduled mock (`#arena/mock`) is the OA mock (GET /mock, POST /mock/answers, the server's clock).
+ * A paper mock (`#arena/mock/os-midsem`) is a past paper on its own route and its own clock (GET /arena/paper/{room},
+ * POST .../submit, recorded as practice), so it is never graded against the OA mock's minutes.
  */
 export const isLivePaper = (paper?: string) => paper == null || paper === '' || paper === 'oa'
+/** The server's past-paper room for a paper mock's hash, or null when there is none. */
+const PAPER_ROOM: Record<string, string> = { 'os-midsem': 'osmid' }
+export const paperRoom = (paper?: string): string | null => (paper ? (PAPER_ROOM[paper] ?? null) : null)
+
+export interface PaperEnvelope { room?: string; title?: string; minutes: number; questions: Array<Record<string, unknown>>; ready: boolean; why: string | null }
+export interface PaperGrading { right: number; of: number; results: Array<{ item_id: string; correct: boolean | null; answer: string | null; answer_index: number; solution: string | null }> }
+const paperUrl = (room: string) => `${base()}/arena/paper/${encodeURIComponent(room)}`
+export const fetchPaper = (room: string) => get<PaperEnvelope>(paperUrl(room))
+/** A paper takes picks only (its route serves mcq): a typed answer or a blank is sent as null. */
+export const submitPaper = (room: string, qs: LiveQ[], picks: Picks, seconds: number) =>
+  post<PaperGrading>(`${paperUrl(room)}/submit`, {
+    answers: qs.map((q) => ({ item_id: q.id, response: typeof picks[q.id] === 'number' ? (picks[q.id] as number) : null })),
+    seconds: Math.max(0, Math.round(seconds))
+  })
+/** The paper's marking in the OA mock's shape, so one grader puts both into the questions. */
+export const paperGrading = (out: PaperGrading): MockGrading => ({
+  right: out.right,
+  of: out.of,
+  results: out.results.map((r) => ({ item_id: r.item_id, correct: r.correct === true, answer: r.answer, solution: r.solution, answer_index: r.answer_index }))
+})
 
 /**
  * Load the live mock once. The fetched questions apply only until `lock()` (the student pressed Start), so the
@@ -79,11 +101,27 @@ export const isLivePaper = (paper?: string) => paper == null || paper === '' || 
  */
 export function useLiveMock(paper?: string): LiveMock & { lock: () => void } {
   const sample = mockSet(paper)
-  const [state, setState] = useState<LiveMock>(() => ({ set: sample, qs: asLive(sample.qs), live: false, why: null, loading: isLivePaper(paper) }))
+  const room = paperRoom(paper)
+  const [state, setState] = useState<LiveMock>(() => ({ set: sample, qs: asLive(sample.qs), live: false, why: null, loading: isLivePaper(paper) || !!room }))
   const locked = useRef(false)
   useEffect(() => {
-    if (!isLivePaper(paper)) return
     let alive = true
+    if (room) {
+      // a past paper: its own questions and its own minutes; with the server down it stays the sample and posts nothing
+      liveOr(() => fetchPaper(room), null, 'arena paper').then(({ data, live }) => {
+        if (!alive || locked.current) return
+        const qs = live ? toMockQuestions(data) : []
+        if (live && data?.ready !== false && qs.length) {
+          setState({ set: { ...sample, mins: data?.minutes ?? sample.mins }, qs, live: true, why: null, loading: false, room })
+        } else {
+          setState((s) => ({ ...s, loading: false, why: live ? (data?.why ?? 'This paper has no questions code can mark yet.') : null }))
+        }
+      })
+      return () => {
+        alive = false
+      }
+    }
+    if (!isLivePaper(paper)) return
     liveOr(fetchMock, null, 'arena mock').then(({ data, live }) => {
       if (!alive || locked.current) return
       const qs = live ? toMockQuestions(data) : []
@@ -110,7 +148,7 @@ export function mockAnswers(qs: LiveQ[], picks: Picks): MockAnswer[] {
   })
 }
 
-export interface MockResult { item_id: string; correct: boolean; answer?: string | null; solution?: string | null; topic_name?: string }
+export interface MockResult { item_id: string; correct: boolean; answer?: string | null; solution?: string | null; topic_name?: string; answer_index?: number }
 export interface MockGrading { results?: MockResult[]; right?: number; of?: number; within_time?: boolean; minutes?: number }
 
 /** The option index the server's answer text names: "B. text" (grading.answer_text), else the option with that text. */
@@ -129,10 +167,11 @@ export function gradeMock(qs: LiveQ[], picks: Picks, grading: MockGrading | null
   const byId = new Map((grading?.results ?? []).map((r) => [r.item_id, r]))
   return qs.map((q) => {
     const r = byId.get(q.id)
-    // GAP: unanswered items get no result, so their answer stays unknown (backend: no route reveals an item's key).
+    // GAP (backend): POST /mock/answers returns no result for a blank, so its answer stays unknown here. The past-paper
+    // route does return one (with answer_index), so a paper's blanks show their answer.
     if (!r) return q
     const pick = picks[q.id]
-    let right = q.format === 'numeric' ? -1 : answerIndex(r.answer, q.options)
+    let right = q.format === 'numeric' ? -1 : typeof r.answer_index === 'number' && r.answer_index >= 0 ? r.answer_index : answerIndex(r.answer, q.options)
     if (q.format === 'mcq' && r.correct && typeof pick === 'number') right = pick
     if (!r.correct && right === pick) right = -1 // never mark a wrong pick as right
     return { ...q, right, answer: r.answer ?? null, why: r.solution ?? q.why }
@@ -194,7 +233,7 @@ export function submitError(e: unknown): string {
   if (e instanceof ApiError) {
     const d = detailOf(e.body)
     if (e.status === 409) return `Funda can't mark this mock yet. ${d ?? 'It isn’t open for you.'}`
-    if (e.status === 400) return `Funda didn't accept these answers. ${d ?? ''} Reload the mock to get the current questions.`.replace('  ', ' ')
+    if (e.status === 400 || e.status === 403) return `Funda didn't accept these answers. ${d ?? ''} Reload the mock to get the current questions.`.replace('  ', ' ')
     return `Funda couldn't mark it (error ${e.status}).${d ? ` ${d}` : ''} Your answers are still here. Try again.`
   }
   return 'Funda isn’t answering, so nothing was marked. Your answers are still here. Try again.'
@@ -203,9 +242,10 @@ export function submitError(e: unknown): string {
 export const fetchMock = () => get<MockEnvelope>(`${base()}/mock`)
 export const submitMock = (answers: MockAnswer[], seconds: number) => post<MockGrading>(`${base()}/mock/answers`, { answers, seconds })
 
-/** Post the live mock. Refuses a sample: a sample question is never posted. */
-export function submitLive(mock: Pick<LiveMock, 'live' | 'qs'>, picks: Picks, seconds: number): Promise<MockGrading> {
+/** Post the live mock, or a past paper to its own route. Refuses a sample: a sample question is never posted. */
+export function submitLive(mock: Pick<LiveMock, 'live' | 'qs' | 'room'>, picks: Picks, seconds: number): Promise<MockGrading> {
   if (!mock.live) return Promise.reject(new Error('sample mock: nothing to post'))
+  if (mock.room) return submitPaper(mock.room, mock.qs, picks, seconds).then(paperGrading)
   return submitMock(mockAnswers(mock.qs, picks), Math.max(0, Math.round(seconds)))
 }
 
@@ -315,4 +355,78 @@ export function writeError(e: unknown): string {
     return `Not saved (error ${e.status}).${d ? ` ${d}` : ''}`
   }
   return 'Not saved: Funda isn’t answering. Try again.'
+}
+
+/* =====================================================================================
+   The Arena record (GET /arena) and the practice desk (GET /arena/practice/{room}, .../check, .../finish,
+   POST /api/items/{id}/hint). The v1 page reads the same routes (riffs/arena/v1/api.ts).
+   ===================================================================================== */
+
+export interface ArenaRun { id: string; room: string; title: string; state: string; headline: string; at: string }
+export const fetchArena = () => get<{ played?: ArenaRun[] }>(`${base()}/arena`)
+
+/** "Today", "Yesterday", "3 days ago" from a run's own time. */
+export function whenSaid(iso: string, now = Date.now()): string {
+  const days = Math.floor((now - new Date(iso).getTime()) / 86_400_000)
+  if (!Number.isFinite(days) || days <= 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  if (days < 14) return `${days} days ago`
+  return `${Math.floor(days / 7)} weeks ago`
+}
+
+/** The server's record as Past results, newest first. A run still open (`live`) isn't a result yet. */
+export function toPastResults(played: ArenaRun[] | undefined): Array<{ id: string; room: string; title: string; when: string; state: 'done'; agreed: string }> {
+  return (played ?? [])
+    .filter((r) => r.state !== 'live')
+    .slice()
+    .reverse()
+    .map((r) => ({ id: r.id, room: r.room, title: r.title, when: whenSaid(r.at), state: 'done' as const, agreed: r.state === 'counted' ? r.headline : `${r.headline} Practice.` }))
+}
+
+export interface DeskQ { item_id: string; text: string; stem: string | null; options: string[]; skill: string; source: string }
+export interface DeskCheck { item_id: string; correct: boolean | null; shown: boolean; answer: string | null; answer_index: number; solution: string | null }
+export interface DeskTry { item_id: string; response: number | null; shown: boolean; hints: number }
+const desk = (room: string) => `${base()}/arena/practice/${encodeURIComponent(room)}`
+export const fetchDesk = (room: string) => get<{ room: string; title: string; questions: DeskQ[] }>(desk(room))
+/** One answer (or a reveal, `shown`), graded on the server. Only the fields its model takes: an int or null. */
+export const checkDesk = (room: string, item_id: string, response: number | null, shown: boolean) =>
+  post<DeskCheck>(`${desk(room)}/check`, { item_id, response: shown ? null : response, shown })
+export const finishDesk = (room: string, tries: DeskTry[]) =>
+  post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${desk(room)}/finish`, {
+    tries: tries.map((t) => ({ item_id: t.item_id, response: t.shown ? null : t.response, shown: t.shown, hints: Math.max(0, Math.min(3, t.hints)) }))
+  })
+export const deskHint = (item_id: string, rung: 1 | 2) => post<{ rung: number; text: string }>(`/api/items/${encodeURIComponent(item_id)}/hint`, { rung, student_id: sid() })
+
+/** A desk question as the practice room plays it: the key stays on the server (right -1) until a check comes back. */
+export const deskQuestions = (qs: DeskQ[] | undefined) =>
+  (qs ?? [])
+    .filter((q) => q.text && Array.isArray(q.options) && q.options.length > 0)
+    .map((q) => ({ id: q.item_id, skill: q.skill, q: q.stem ? `${q.stem}\n\n${q.text}` : q.text, options: q.options, right: -1, why: '', source: q.source, hints: ['', ''] as [string, string] }))
+
+/** A desk call that failed, said plainly: the server's refusal, or that it isn't answering. Nothing on screen changed. */
+export function deskError(e: unknown, what: 'checked' | 'shown' | 'saved'): string {
+  if (e instanceof ApiError) {
+    const d = detailOf(e.body)
+    if (e.status === 403 || e.status === 409) return `Not ${what}. ${d ?? 'This desk isn’t open.'} Go back to Arena and open the desk again.`
+    return `Not ${what} (error ${e.status}).${d ? ` ${d}` : ''} Try again.`
+  }
+  return `Not ${what}: Funda isn’t answering. Your answer is still here. Try again.`
+}
+
+/**
+ * Review fix 2 (round 3): a past paper answers a submit with 409 once its run is closed ("open this room first"). After a
+ * send, that most likely means an earlier send was marked and its reply got lost. So it isn't "can't mark": read the
+ * record again and say what it holds.
+ */
+export const isClosedPaper = (e: unknown, room: string | null | undefined) => !!room && e instanceof ApiError && e.status === 409
+export async function paperAfter409(room: string, since: number): Promise<string> {
+  try {
+    const { played } = await fetchArena()
+    // the record is oldest first; a minute of slack for the server's clock against this one
+    const run = (played ?? []).filter((r) => r.room === room && r.state !== 'live' && new Date(r.at).getTime() >= since - 60_000).at(-1)
+    if (run) return `It was already marked: ${run.headline} It’s in your record in Arena.`
+  } catch {
+    /* the record didn't load either: say what we know */
+  }
+  return 'This paper may already be marked: the server has no open paper for you. Go back to Arena to see your record.'
 }

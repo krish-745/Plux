@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/api/client'
 import { MOCK } from './arena'
-import { answerRapid, asLive, detailOf, gradeMock, gradesOf, isLivePaper, isRight, markLive, mockAnswers, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, toMockQuestions, toRapidStep, writeError, type LiveQ } from './arenaApi'
+import { answerRapid, asLive, detailOf, gradeMock, gradesOf, isLivePaper, isRight, paperGrading, paperRoom, deskError, deskQuestions, isClosedPaper, paperAfter409, toPastResults, checkDesk, finishDesk, markLive, mockAnswers, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, toMockQuestions, toRapidStep, writeError, type LiveQ } from './arenaApi'
 
 const envelope = {
   minutes: 20,
@@ -32,6 +32,11 @@ describe('the live mock as questions', () => {
     expect(isLivePaper('oa')).toBe(true)
     expect(isLivePaper('os-midsem')).toBe(false)
   })
+  it('round 3: the OS paper hash maps to the server’s paper room; anything else has none', () => {
+    expect(paperRoom('os-midsem')).toBe('osmid')
+    expect(paperRoom(undefined)).toBeNull()
+    expect(paperRoom('oa')).toBeNull()
+  })
 })
 
 describe('the answers it posts', () => {
@@ -53,6 +58,29 @@ describe('the answers it posts', () => {
     const [url, init] = fetch.mock.calls[0]!
     expect(String(url)).toMatch(/\/api\/students\/[^/]+\/mock\/answers$/)
     expect(JSON.parse(init.body)).toEqual({ answers: [{ item_id: 'a', response: 0 }, { item_id: 'n', response: '14' }], seconds: 62 })
+  })
+})
+
+describe('round 3: a past paper', () => {
+  const qs = toMockQuestions({ questions: [{ item_id: 'p1', format: 'mcq', text: 'Pick', options: ['x', 'y'], skill: 'Paging' }] })
+  it('posts to its own route, picks only, whole seconds', async () => {
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ right: 1, of: 1, results: [{ item_id: 'p1', correct: true, answer: 'B. y', answer_index: 1, solution: null }] }), { status: 200 }))
+    vi.stubGlobal('fetch', fetch)
+    const g = await submitLive({ live: true, qs, room: 'osmid' }, { p1: 1 }, 30.4)
+    const [url, init] = fetch.mock.calls[0]!
+    expect(String(url)).toMatch(/\/arena\/paper\/osmid\/submit$/)
+    expect(JSON.parse(init.body)).toEqual({ answers: [{ item_id: 'p1', response: 1 }], seconds: 30 })
+    expect(gradeMock(qs, { p1: 1 }, g)[0]!.right).toBe(1)
+  })
+  it('a wrong pick takes the right option from the server’s index, and a null correct is wrong', () => {
+    const g = paperGrading({ right: 0, of: 1, results: [{ item_id: 'p1', correct: null, answer: 'y', answer_index: 1, solution: 's' }] })
+    expect(g.results![0]!.correct).toBe(false)
+    const graded = gradeMock(qs, { p1: 0 }, g)
+    expect(graded[0]!.right).toBe(1)
+    expect(rightText(graded[0]!)).toBe('y')
+  })
+  it('a 403 (not served here) asks for a reload', () => {
+    expect(submitError(new ApiError(403, '/x', JSON.stringify({ detail: 'that question was not served in this room' })))).toMatch(/not served.*Reload/)
   })
 })
 
@@ -150,5 +178,47 @@ describe('rapid fire', () => {
     await answerRapid(q, '14', { dontKnow: true })
     expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ item_id: 'q1', response: '14', dont_know: false, seconds: 7 })
     expect(JSON.parse(fetch.mock.calls[1]![1].body)).toEqual({ item_id: 'q1', response: null, dont_know: true, seconds: 0 })
+  })
+})
+
+describe('round 3: the desk and the record', () => {
+  it('a desk question keeps its key on the server and joins its stem', () => {
+    expect(deskQuestions([{ item_id: 'x', text: 'Q', stem: 'S', options: ['a', 'b'], skill: 'BST', source: 'T' }, { item_id: 'y', text: 'no options', stem: null, options: [], skill: '', source: '' }]))
+      .toEqual([{ id: 'x', skill: 'BST', q: 'S\n\nQ', options: ['a', 'b'], right: -1, why: '', source: 'T', hints: ['', ''] }])
+  })
+  it('check and finish send only the fields the server takes; a shown try sends no response; hints are 0 to 3', async () => {
+    const fetch = vi.fn().mockImplementation(async () => new Response('{}', { status: 200 }))
+    vi.stubGlobal('fetch', fetch)
+    await checkDesk('trees', 'x', 1, true)
+    await finishDesk('trees', [{ item_id: 'x', response: 1, shown: true, hints: 5 }])
+    expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ item_id: 'x', response: null, shown: true })
+    expect(JSON.parse(fetch.mock.calls[1]![1].body)).toEqual({ tries: [{ item_id: 'x', response: null, shown: true, hints: 3 }] })
+  })
+  it('a 409 or 403 on the desk says to reopen it; a dropped line keeps the answer', () => {
+    expect(deskError(new ApiError(409, '/x', JSON.stringify({ detail: 'open this room first' })), 'checked')).toMatch(/^Not checked\. open this room first.*open the desk again/)
+    expect(deskError(new TypeError('fetch failed'), 'saved')).toMatch(/isn’t answering.*still here/)
+  })
+  it('the record as Past results: newest first, an open run left out, practice said', () => {
+    const out = toPastResults([
+      { id: 'a', room: 'oa', title: 'OA', state: 'counted', headline: '6 of 8 right.', at: '2026-12-01T00:00:00Z' },
+      { id: 'b', room: 'osmid', title: 'Paper', state: 'practice', headline: '0 of 5 right.', at: '2026-12-02T00:00:00Z' },
+      { id: 'c', room: 'sprint', title: 'Sprint', state: 'live', headline: '', at: '2026-12-03T00:00:00Z' }
+    ])
+    expect(out.map((r) => [r.id, r.agreed])).toEqual([['b', '0 of 5 right. Practice.'], ['a', '6 of 8 right.']])
+  })
+})
+
+describe('review fix 2: a closed paper', () => {
+  it('only a 409 on a paper counts as closed', () => {
+    const e = new ApiError(409, '/x', '{}')
+    expect(isClosedPaper(e, 'osmid')).toBe(true)
+    expect(isClosedPaper(e, null)).toBe(false)
+    expect(isClosedPaper(new ApiError(403, '/x', '{}'), 'osmid')).toBe(false)
+  })
+  it('a record that doesn’t load, or an older run, says it may already be marked', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('fetch failed')))
+    expect(await paperAfter409('osmid', Date.now())).toMatch(/may already be marked/)
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ played: [{ id: 'o', room: 'osmid', title: 'P', state: 'practice', headline: 'old.', at: '2026-11-01T00:00:00Z' }] }), { status: 200 })))
+    expect(await paperAfter409('osmid', Date.now())).toMatch(/may already be marked/)
   })
 })

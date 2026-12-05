@@ -5,8 +5,9 @@
  * streamed words, the composer and SendKey), so an interview reads like talking to Plux, in a different hat.
  *
  * Voice is drawn ahead (Voice-1): holding the talk key "says" the sample answer, as /mvp does; nothing listens (PS §5).
- * Mistakes cost nothing mid-session; the report comes after: a fixed rubric scores each criterion in code, the
- * student's own words quoted, the one to fix with a stronger version, what it changed, and one next step.
+ * Mistakes cost nothing mid-session; the report comes after: the server scores each criterion by a fixed recipe
+ * (POST /arena/talk/{room}/score), the student's own words quoted, the one to fix with a stronger version, what it
+ * changed (the server's level before and after), and one next step. The interviewer's lines are still the script.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
@@ -16,23 +17,22 @@ import { PluxTag } from '@/base/PluxTag'
 import { ChatProvider, ChatThread, useChat, type ChatMsg, type Script } from '@/base/chat'
 import { StepLoader } from '@/base/ds/States'
 import { Cells, Clock, OpponentCard, RubricRow, TapeMove, type CellState, type Opponent } from '@/base/arena'
-import { REFLEX, SCRIPT } from '@/mvp/arena'
+import { scoreTalk, type ApiCriterion, type ApiLevel } from './api'
+import type { GoalId } from './data'
+import { Notice, useMoved } from './Wait'
+import { REFLEX, sessionOf } from '@/mvp/arena'
+
+type Line = { them: string; you: string }
 
 const SCORING = [{ label: 'Plux steps back out of the part', secs: 1 }, { label: 'Scoring each criterion', secs: 1 }, { label: 'Finding your words for each', secs: 1 }]
 
-/** what the fixed recipe scored, with the student's words; one to fix */
-const REPORT = [
-  { k: 'Problem solving', level: 3, quote: 'Then a token bucket per key in Redis, refilled every second, so short bursts are fine.', why: 'Picked a real design and placed it.' },
-  { k: 'Trade-offs', level: 2, quote: 'Sliding window is more exact, I think. The bucket is cheaper and allows bursts.', why: 'Named the option, not what each one costs.', fix: true,
-    better: 'A bucket allows bursts up to its size and costs one counter; a sliding window is exact but keeps a log per key. For shared team keys I’d pick the bucket and size it to the team.' },
-  { k: 'Clarity', level: 3, quote: 'First, is the limit per user or per API key?', why: 'Asked before designing.' },
-  { k: 'Edge cases', level: 2, quote: 'We could just let requests through? Or keep a small local count on each server.', why: 'Found the fallback; didn’t say what failing open risks.' },
-]
+type Scored = { headline: string; criteria: ApiCriterion[] }
 
 const studentTurns = (msgs: readonly ChatMsg[]) => msgs.filter((m) => m.role === 'user').length
-const ROUNDS = SCRIPT.length - 1
 
-function script(): Script {
+/* each room plays its own script (the viva asks about your project, the pitch is a pitch), not the rate limiter's */
+function script(SCRIPT: Line[]): Script {
+  const ROUNDS = SCRIPT.length - 1
   return {
     open: [{ say: SCRIPT[0]!.them }],
     suggestions: (msgs) => {
@@ -48,12 +48,34 @@ function script(): Script {
   }
 }
 
-export default function TalkRoom({ o, axis, onLeave }: { o: Opponent; axis: { k: string; you: number }; onLeave: () => void }) {
-  const s = useMemo(script, [])
+export default function TalkRoom({ o, room, goal, levels, axis, onLeave }: { o: Opponent; room: string; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void }) {
+  const [round, setRound] = useState(0)
+  return <Round key={round} o={o} room={room} goal={goal} levels={levels} axis={axis} onLeave={onLeave} again={() => setRound((n) => n + 1)} />
+}
+
+function Round({ o, room, goal, levels, axis, onLeave, again }: { o: Opponent; room: string; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
+  const sc = sessionOf(room).script
+  const s = useMemo(() => script(sc), [sc])
   const [phase, setPhase] = useState<'live' | 'scoring' | 'done'>('live')
+  const [scored, setScored] = useState<Scored | 'failed' | null>(null)
+  const turns = useRef<{ who: 'you' | 'them'; text: string }[]>([])
+  const send = () => {
+    setScored(null)
+    scoreTalk(room, turns.current).then(setScored).catch(() => setScored('failed'))
+  }
+  /* what was said, read off the thread when the round ends, then sent to be scored */
+  const end = (msgs: readonly ChatMsg[]) => {
+    turns.current = msgs.map((m) => ({ who: m.role === 'user' ? 'you' as const : 'them' as const, text: m.parts.map((p) => (p.type === 'text' ? p.text : '')).join(' ').trim() })).filter((t) => t.text)
+    setPhase('scoring')
+    send()
+  }
   return (
     <ChatProvider script={s}>
-      {phase === 'done' ? <Report o={o} axis={axis} onLeave={onLeave} /> : <Live o={o} phase={phase} onEnd={() => setPhase('scoring')} onScored={() => setPhase('done')} onLeave={onLeave} />}
+      {phase === 'done' && scored && scored !== 'failed'
+        ? <Report o={o} scored={scored} goal={goal} levels={levels} axis={axis} onLeave={onLeave} again={again} />
+        : phase === 'done' && scored === 'failed'
+          ? <Notice title="Your round didn’t get scored." line="The server couldn’t be reached. What you said is still here." onRetry={send} onLeave={onLeave} />
+          : <Live o={o} sc={sc} phase={phase === 'scoring' ? 'scoring' : 'live'} ready={scored !== null} onEnd={end} onScored={() => setPhase('done')} onLeave={onLeave} />}
     </ChatProvider>
   )
 }
@@ -68,10 +90,11 @@ function useClock(total: number) {
   return left
 }
 
-function Live({ o, phase, onEnd, onScored, onLeave }: { o: Opponent; phase: 'live' | 'scoring'; onEnd: () => void; onScored: () => void; onLeave: () => void }) {
+function Live({ o, sc, phase, ready, onEnd, onScored, onLeave }: { o: Opponent; sc: Line[]; phase: 'live' | 'scoring'; ready: boolean; onEnd: (msgs: readonly ChatMsg[]) => void; onScored: () => void; onLeave: () => void }) {
   const chat = useChat()
   const left = useClock(o.mins * 60)
   const n = studentTurns(chat.msgs)
+  const ROUNDS = sc.length - 1
   const over = n >= ROUNDS && !chat.running && !chat.typing
   const [held, setHeld] = useState(false)
   const [step, setStep] = useState(0)
@@ -80,14 +103,16 @@ function Live({ o, phase, onEnd, onScored, onLeave }: { o: Opponent; phase: 'liv
 
   useEffect(() => {
     if (!over || phase !== 'live') return
-    const t = setTimeout(onEnd, 1200)
+    const t = setTimeout(() => onEnd(chat.msgs), 1200)
     return () => clearTimeout(t)
   }, [over, phase])
   useEffect(() => {
     if (phase !== 'scoring') return
-    const a = setTimeout(() => setStep(1), 700), b = setTimeout(() => setStep(2), 1400), c = setTimeout(onScored, 2200)
-    return () => [a, b, c].forEach(clearTimeout)
+    const a = setTimeout(() => setStep(1), 700), b = setTimeout(() => setStep(2), 1400)
+    return () => [a, b].forEach(clearTimeout)
   }, [phase])
+  /* the report opens once the server has answered (or said it couldn't), never before */
+  useEffect(() => { if (phase === 'scoring' && ready) onScored() }, [phase, ready])
 
   /* the talk key: hold it (or Space) and the scripted voice says the sample answer when let go */
   const room = useRef<HTMLElement>(null)
@@ -144,30 +169,31 @@ function Live({ o, phase, onEnd, onScored, onLeave }: { o: Opponent; phase: 'liv
   )
 }
 
-function Report({ o, axis, onLeave }: { o: Opponent; axis: { k: string; you: number }; onLeave: () => void }) {
-  const solid = REPORT.filter((r) => r.level >= 3).length
-  const fix = REPORT.find((r) => r.fix)!
+function Report({ o, scored, goal, levels, axis, onLeave, again }: { o: Opponent; scored: Scored; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
+  const REPORT = scored.criteria
+  const fix = REPORT.find((r) => r.fix) ?? null
+  const moves = useMoved(goal, REPORT.filter((r) => r.level > 0).map((r) => r.k), levels, true)
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end is-talk">
         <OpponentCard o={o} w={84} live={false} />
-        <h1>Solid on {solid} of {REPORT.length}. {fix.k} is the one to fix.</h1>
+        <h1>{scored.headline}</h1>
         <p className="ar1-end-sub">Scored by a fixed rubric, your own words beside each. Practice: it counts a little, never alone.</p>
         <ol className="ak-rubric">
-          {REPORT.map((r) => <RubricRow key={r.k} {...r} />)}
+          {REPORT.map((r) => <RubricRow key={r.k} k={r.k} level={r.level} quote={r.quote} why={r.why} better={r.better} fix={r.fix} />)}
         </ol>
         <div className="ar1-end-row">
           <div className="ar1-end-block">
             <h2>What it changed</h2>
-            <TapeMove k={axis.k} from={axis.you} to={axis.you} />
-            <p>Practice moves a level slowly. A timed set on {fix.k.toLowerCase()} would move it faster.</p>
+            {moves === null ? <p className="ar1-end-sub">Reading your levels</p> : moves.length ? moves.map((x) => <TapeMove key={x.k} k={x.k} from={x.from} to={x.to} />) : <TapeMove k={axis.k} from={axis.you} to={axis.you} />}
+            <p>{fix ? `Practice moves a level slowly. A timed set on ${fix.k.toLowerCase()} would move it faster.` : 'Practice moves a level slowly.'}</p>
           </div>
           <div className="ar1-end-block">
             <h2>Next</h2>
-            <p className="ar1-next">Redo turn 3: say what each option costs.</p>
+            <p className="ar1-next">{fix ? `Say it again with ${fix.k.toLowerCase()} in it.` : 'Run it again and see what holds.'}</p>
             <div className="ar1-end-acts">
-              <button type="button" className="pill small" onClick={() => toast('Turn 3, again')}>Redo turn 3</button>
-              <button type="button" className="pill small ghosted" onClick={() => toast('Rate limiting, Notebook')}><Icon name="book" size={14} /> Learn this</button>
+              <button type="button" className="pill small" onClick={again}>Go again</button>
+              <button type="button" className="pill small ghosted" onClick={() => toast(`${fix?.k ?? 'This round'}, Notebook`)}><Icon name="book" size={14} /> Learn this</button>
             </div>
           </div>
         </div>
