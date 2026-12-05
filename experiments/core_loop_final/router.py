@@ -52,6 +52,21 @@ class AnswerIn(BaseModel):
     active_ms: int | None = None
 
 
+class WeeklyPlanIn(BaseModel):
+    event_id: str
+    event: dict = Field(default_factory=dict)
+    week_options: dict | None = None
+    spent_minutes: int | None = None
+    today_spent_minutes: int | None = None
+    session_history: list[dict] | None = None
+    preset_override: str | None = None
+    planning_options: dict | None = None
+
+
+class WeeklyAnswerIn(WeeklyPlanIn):
+    answer: AnswerIn
+
+
 class ResourceEventIn(BaseModel):
     learner_id: str
     skill_id: str
@@ -122,6 +137,12 @@ def due_reviews(learner_id: str):
         return _loop(conn).due_reviews(learner_id, _now(None))
 
 
+@router.get("/{learner_id}/preview/{skill_id}")
+def preview_question(learner_id: str, skill_id: str):
+    with connect() as conn:
+        return _loop(conn).preview_question(learner_id, skill_id, _now(None)).__dict__
+
+
 @router.get("/{learner_id}/resources")
 def resources(learner_id: str, skill_id: str, on_request: bool = False):
     """Learning resources for a skill now. Writes one 'shown' event per resource per day."""
@@ -148,6 +169,54 @@ def resource_event(body: ResourceEventIn):
             raise HTTPException(422, str(exc)) from exc
         conn.commit()
         return {"event_id": event_id, "logged": logged}
+
+
+@router.post("/{learner_id}/weekly-plan")
+def weekly_plan(learner_id: str, body: WeeklyPlanIn):
+    """Run the CoreLoop bridge using verified Prototype 2 calendar/course facts in the same database."""
+    from psycopg.rows import tuple_row
+    from experiments.prototype_2.engine import Engine
+    from experiments.prototype_2.onboarding import Onboarding
+    from experiments.prototype_2.weekly import WeekOptions
+
+    with connect() as conn:
+        conn.row_factory = tuple_row  # P2 reads tuples; PgStore's own reads explicitly request dict rows.
+        loop = _loop(conn)
+        onboarding = Onboarding(Engine(conn))
+        options = WeekOptions.model_validate(body.week_options) if body.week_options is not None else None
+        try:
+            return loop.plan_week(onboarding, learner_id, _now(None), event_id=body.event_id,
+                                  event=body.event, week_options=options, spent_minutes=body.spent_minutes,
+                                  today_spent_minutes=body.today_spent_minutes, session_history=body.session_history,
+                                  preset_override=body.preset_override, planning_options=body.planning_options)
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+
+@router.post("/{learner_id}/weekly-answer")
+def weekly_answer(learner_id: str, body: WeeklyAnswerIn):
+    """Record a completed learning event and replan in one transaction, preserving the original answer API."""
+    from psycopg.rows import tuple_row
+    from experiments.prototype_2.engine import Engine
+    from experiments.prototype_2.onboarding import Onboarding
+    from experiments.prototype_2.weekly import WeekOptions
+
+    if body.answer.event_id != body.event_id:
+        raise HTTPException(422, "answer event_id must match the replanning event_id")
+    e = AnswerEvent(learner_id=learner_id, **{**body.answer.model_dump(), "at": _now(body.answer.at),
+                                               "hint_kinds": tuple(body.answer.hint_kinds)})
+    with connect() as conn:
+        conn.row_factory = tuple_row
+        loop = _loop(conn)
+        onboarding = Onboarding(Engine(conn))
+        try:
+            options = WeekOptions.model_validate(body.week_options) if body.week_options is not None else None
+            return loop.answer_and_replan(onboarding, e, week_options=options,
+                                          session_history=body.session_history,
+                                          preset_override=body.preset_override,
+                                          planning_options=body.planning_options)
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
 
 
 @router.post("/admin/nightly")

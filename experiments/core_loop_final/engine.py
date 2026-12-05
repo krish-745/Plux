@@ -474,3 +474,4 @@ def _stable(value):
     if hasattr(value, "__dict__"):
         return value.__dict__
     return value
+

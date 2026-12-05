@@ -258,11 +258,11 @@ Phase 1 is unaffected: the weekly imports sit inside the weekly functions, so on
    `COPY experiments/academics_goal_split ./experiments/academics_goal_split`.
 5. **Product decision:** whether this split replaces the base's fixed 60/40 split
    (`experiments/prototype_1_3/micro.py`, `ACADEMIC_SHARE`). That is the product lead's call.
-6. **Routes:** on this branch the weekly bridge is Python only (`CoreLoop.plan_week`, `CoreLoop.answer_and_replan`);
-   `router.py` has no weekly routes yet. Either call these methods from the base's week view (`views.week`, about
-   line 171), or add `POST /api/core-loop/{sid}/weekly-plan` and `/weekly-answer` routes first. A newer draft of the
-   weekly bridge with those routes exists but is not committed on this branch; commit it before phase 2 if it is
-   wanted. Wiring the plan into the app is backend and frontend work.
+6. **Routes:** `router.py` already has `POST /api/core-loop/{sid}/weekly-plan` (plan or re-plan the week from an
+   event) and `POST /api/core-loop/{sid}/weekly-answer` (record an answer and re-plan in one transaction), plus
+   `GET /api/core-loop/{sid}/preview/{skill_id}`. They import Prototype 2 inside the handler, so they only work after
+   step 1. Policy flags are described in [README.md](README.md) ("Weekly planning candidate policies"). Wiring the plan
+   into the base's week view (`views.week`, about line 171) is backend and frontend work.
 
 **Check:** inside the base, `experiments/academics_goal_split`, `experiments/prototype_2/tests` and
-`prototype/api/engine2/tests` pass, and `CoreLoop.plan_week` returns a plan for a seeded student.
+`prototype/api/engine2/tests` pass, and `POST /api/core-loop/{sid}/weekly-plan` returns a plan for a seeded student.

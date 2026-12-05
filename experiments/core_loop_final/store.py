@@ -162,9 +162,6 @@ class MemoryStore:
                if e.learner_id == learner_id and (skill_ids is None or e.skill_id in skill_ids)]
         return sorted(out, key=lambda e: (e.at, e.event_id))
 
-    def answer_rows(self, learner_id: str) -> list[dict]:
-        return sorted((r for r in self.log if r.get("learner_id") == learner_id), key=lambda r: r["at"])
-
     def skill_evidence(self, learner_id: str, skill_id: str) -> dict:
         rows = [r for r in self.log if r.get("learner_id") == learner_id and r.get("skill_id") == skill_id]
         clean = [r for r in rows if r.get("first_correct") is not None and not r.get("hints", 0)
@@ -190,6 +187,9 @@ class MemoryStore:
         ms = sum((r.get("active_ms") or 0) for r in self.log if r.get("learner_id") == learner_id
                  and start <= r.get("at") < end)
         return (ms + 59999) // 60000
+
+    def answer_rows(self, learner_id: str) -> list[dict]:
+        return sorted((r for r in self.log if r.get("learner_id") == learner_id), key=lambda r: r["at"])
 
     def get_week_plan(self, learner_id: str, week_start: str):
         return self.week_plans.get((learner_id, week_start))
@@ -452,14 +452,13 @@ class PgStore:
                          " RETURNING id", vals)["id"]
 
     def log_resource_event(self, ev: ResourceEvent) -> bool:
-        row = self._one("INSERT INTO cl_resource_event"
-                        " (event_id, learner_id, skill_id, resource_id, trigger, action, at)"
+        row = self._one("INSERT INTO cl_resource_event (event_id, learner_id, skill_id, resource_id, trigger, action, at)"
                         " VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (event_id) DO NOTHING RETURNING event_id",
                         (ev.event_id, ev.learner_id, ev.skill_id, ev.resource_id, ev.trigger, ev.action, ev.at))
         return row is not None
 
     def resource_events(self, learner_id: str, skill_ids: list[str] | None = None) -> list[ResourceEvent]:
-        sql = ("SELECT event_id, learner_id, skill_id, resource_id, trigger, action, at FROM cl_resource_event"
+        sql =("SELECT event_id, learner_id, skill_id, resource_id, trigger, action, at FROM cl_resource_event"
                " WHERE learner_id = %s")
         args: list = [learner_id]
         if skill_ids is not None:
@@ -467,10 +466,6 @@ class PgStore:
             args.append(list(skill_ids))
         sql += " ORDER BY at, event_id"
         return [ResourceEvent(**r) for r in self._q(sql, args)]
-
-    def answer_rows(self, learner_id: str) -> list[dict]:
-        return self._q("SELECT event_id,skill_id,item_id,at,mode,stage,first_correct,final_correct,hints,revealed,"
-                       "active_ms,first_exposure FROM cl_answer_log WHERE learner_id=%s ORDER BY at,id", (learner_id,))
 
     def skill_evidence(self, learner_id: str, skill_id: str) -> dict:
         r = self._one(
@@ -500,6 +495,10 @@ class PgStore:
         r = self._one("SELECT coalesce(sum(active_ms), 0) AS ms FROM cl_answer_log"
                       " WHERE learner_id=%s AND at >= %s AND at < %s", (learner_id, start, end))
         return (r["ms"] + 59999) // 60000
+
+    def answer_rows(self, learner_id: str) -> list[dict]:
+        return self._q("SELECT event_id,skill_id,item_id,at,mode,stage,first_correct,final_correct,hints,revealed,"
+                       "active_ms,first_exposure FROM cl_answer_log WHERE learner_id=%s ORDER BY at,id", (learner_id,))
 
     def get_week_plan(self, learner_id: str, week_start: str):
         r = self._one("SELECT payload FROM cl_week_plan WHERE learner_id=%s AND week_start=%s",

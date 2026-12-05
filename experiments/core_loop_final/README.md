@@ -165,3 +165,44 @@ actions come from the client with an `event_id`; repeating it is a no-op.
   needs stream-4 confirmation.
 - Coverage: 54 of 58 sim-bank skills have material. The count was given, not re-checked against the bank.
 - Without a catalogue (`CoreLoop(store)` with no `catalogue=`), recommendations are always empty.
+
+## Weekly planning candidate policies
+
+`CoreLoop.plan_week(..., planning_options=...)` is the bridge entry point. The HTTP route is
+`POST /api/core-loop/{learner_id}/weekly-plan`; its `WeeklyPlanIn` accepts a `planning_options` object.
+The bridge sends CoreLoop learning evidence to Prototype 2's `weekly._build`, alongside the existing
+semester plan, course-to-skill graph, and date-specific academic calendar. The weekly planner retains its
+minute budget, due-work reservations, and academic safety locks.
+
+Pass a `PlanningPolicyOptions` payload from `experiments.core_loop_final.planning_policy`. Its flags are
+independent: `enable_credit_goal_horizon_scaling` enables the verified credit projection candidate,
+`enable_personalized_exam_urgency` lets dated assessments alter the daily split, and
+`enable_synergy_scoring` enables task-level overlap priority. `courses` supplies bounded priority signals
+to the weekly scheduler's weighted round-robin; it gives every active course an initial turn. An adaptive
+`variant` can use exam urgency even when the credit flag is off. The existing
+Prototype 2 split remains the default when `planning_options` is omitted.
+
+### Inputs to audit before enabling
+
+Prototype 2 already carries `SemesterConstraints.cpi`, `goal_cpi_target`, `spi_last`, and `semester`;
+course catalogue and enrollment records carry course `credits` and grade history. Those records do not
+by themselves certify the aggregate `completed_cpi_credits` and `remaining_cpi_credits`, standard CPI
+rules, or repeat treatment required by `StudentAcademicProjection`. Set `data_quality="verified"`,
+`standard_weighted_cpi_rules=True`, and `repeats_resolved=True` only after checking those facts for the
+institution. Leave the projection absent or unverified otherwise; the candidate reports the reason and
+uses semester leverage when available.
+
+`WeekOptions.items[]` accepts actual `id`, `kind`, `minutes`, `course_id`, and `due_on` (also `exam_date`)
+for weekly commitments. Dated exam commitments can populate `AssessmentSignal.due_on` with verified
+quality. Exam `weightage`, topic mastery/confidence, and remaining preparation work are not inferred from
+a course name. Career goal `deadline` and verified task/skill overlap also need explicit, sourced inputs.
+`CourseSignal` fields (`credits`, mastery/confidence, backlog/repeat, workload, assessments) likewise
+need a checked source; missing values remain neutral. `SynergySignal.id` must match the candidate's
+canonical task/skill key.
+
+The weekly bridge additionally needs the matching Prototype 2 `weekly.py`, `onboarding.py`, `semester.py`,
+`calendar_plan.py`, schema, and knowledge graph data. That planner cutover and its tests have not been
+verified in the unified-backend checkout. The current backend decision keeps Prototype 1 live and
+Prototype 2 in shadow. These policies have synthetic unit coverage; no policy improvement or student
+outcome has been shown. Keep them experimental until the input audit, replay comparisons, and real-student
+validation are complete.
