@@ -100,7 +100,8 @@ export async function loadPass() {
   const c = await liveOr(() => get<CardApi[]>('/api/students'), null, 'you: pass')
   const me = c.data?.find((s) => s.id === sid())
   if (me) {
-    if (me.name) you.over.name = me.name
+    /* a simulated student has no name: show its id, never the sample's name */
+    you.over.name = me.name || me.id
     if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
     if (me.goal) you.over.heading = me.goal
   }

@@ -56,6 +56,7 @@ import { record } from './record'
 import { CHALK, tierOf } from './data'
 import { advice, HEX, LIGHTS, useDots } from './Field'
 import { act, face, FIELDS, full, you, type Field, type SectionId, type Side } from './state'
+import { loadYou } from './api'
 
 /* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
@@ -256,6 +257,8 @@ export default function You() {
     if (url.s && SECTIONS.some((s) => s.id === url.s)) you.section = url.s
   }
   useDials(true)
+  /* the pass front is the first thing on screen: load the real student now, not when the pass is turned over */
+  useEffect(loadYou, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
