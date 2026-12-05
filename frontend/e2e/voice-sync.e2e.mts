@@ -12,7 +12,8 @@ import { expect, test } from '@playwright/test'
 
 type Ev = { what: string; at: number; t: number; seq: number | null; audio: number | null; n?: number; char?: number; chars?: number; duration?: number; cut?: boolean }
 
-test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
+/* Sound without a click, and Chrome's fake mic (a tone) with no permission prompt. */
+test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } })
 
 test('caption words and pointer cues sit on the clip’s real duration', async ({ page }) => {
   await page.addInitScript(() => {
@@ -70,4 +71,35 @@ test('caption words and pointer cues sit on the clip’s real duration', async (
   expect(sw.p95).toBeLessThanOrEqual(60)
   expect(sw.max).toBeLessThanOrEqual(100)
   expect(sc.max).toBeLessThanOrEqual(100)
+})
+
+test.describe('push to talk', () => {
+  test('holding Space stops Plux at once, and release sends a turn with mode "ptt"', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('funda.voice.synth', '1')
+      localStorage.setItem('funda.debug.voice', '1')
+      // the model is 0.66 GB and never in git: the e2e stands in its transcript
+      localStorage.setItem('funda.voice.fakeStt', 'why does seven go left')
+      sessionStorage.setItem('funda-board-intro', '1')
+    })
+    await page.goto('/mvp#board/bst')
+    type W = { __fundaVoice: { connect(l: unknown): void; player: { speaking: boolean } }; __sent: unknown[] }
+    await page.waitForFunction(() => !!(window as unknown as Partial<W>).__fundaVoice)
+    await page.evaluate(() => {
+      const w = window as unknown as W
+      w.__sent = []
+      w.__fundaVoice.connect({ send: (m: unknown) => w.__sent.push(m), conversationId: () => null })
+    })
+    const sent = () => page.evaluate(() => (window as unknown as W).__sent)
+    /* Wait until Plux is speaking a line, then talk over it. */
+    await expect.poll(() => page.evaluate(() => (window as unknown as W).__fundaVoice.player.speaking), { timeout: 60_000 }).toBe(true)
+    await page.keyboard.down('Space')
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __fundaVoice: { state: { phase: string } } }).__fundaVoice.state.phase)).toBe('recording')
+    await page.waitForTimeout(1200)
+    await page.keyboard.up('Space')
+    await expect.poll(sent, { timeout: 15_000 }).toContainEqual({ type: 'turn', text: 'why does seven go left', conversation_id: null, voice: true, mode: 'ptt' })
+    const first = (await sent())[0] as { type: string; spoken_upto_ms: number }
+    expect(first.type).toBe('interrupt')
+    expect(first.spoken_upto_ms).toBeGreaterThan(0)
+  })
 })
