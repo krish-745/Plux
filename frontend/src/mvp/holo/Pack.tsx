@@ -12,7 +12,7 @@
  * Reduced motion: no flight in, no tear to watch, no confetti; a press or Enter opens it and the card fades in under a
  * "Proven" stamp. Nothing happens without input.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { proxy, ref } from 'valtio'
 import { useTrack } from '@/base/store'
@@ -24,7 +24,9 @@ import { mountPack } from './pouch'
 import { holoOf, sidesOf } from './skill'
 import { sound, startSound } from './sfx'
 
-type Packed = { skill: Skill; home: Element | null; n: number; done: () => void }
+/** A pack from the design system (src/base/cards/Pack.tsx): its own card, skin and print instead of a journey skill's. */
+export type PackCard = { front: ReactNode; back?: ReactNode; label: string; mark: string; series: string; count?: string; skin: string; look: string; emboss?: string; colors?: string[]; onTorn?: (close: () => void) => void }
+type Packed = { skill: Skill | null; card?: PackCard; home: Element | null; n: number; done: () => void }
 export const packed = proxy({ card: null as Packed | null })
 let count = 0
 
@@ -33,10 +35,10 @@ let count = 0
  * screen behind); without one it fades out. Resolves once the pack has gone: the card put back, or the screen left.
  * While a pack or a card is already open it does nothing and resolves at once.
  */
-export function openPack(skill: Skill, opts: { home?: Element | null } = {}): Promise<void> {
+export function openPack(skill: Skill | null, opts: { home?: Element | null; card?: PackCard } = {}): Promise<void> {
   if (packed.card || opened.card) return Promise.resolve()
   return new Promise((done) => {
-    packed.card = ref({ skill, home: opts.home ?? null, n: ++count, done })
+    packed.card = ref({ skill, card: opts.card, home: opts.home ?? null, n: ++count, done })
   })
 }
 /** the pack's layer goes, and whoever is waiting on it hears so */
@@ -82,18 +84,24 @@ function Show({ p }: { p: Packed }) {
   useEffect(() => {
     if (!stage.current || !fx.current) return
     const s = p.skill
+    const c = p.card
     const m = mountPack({
       root: stage.current,
       fx: fx.current,
-      mark: s.t,
-      series: PROOF_WORD.proven,
+      mark: c ? c.mark : s!.t,
+      series: c ? c.series : PROOF_WORD.proven,
+      count: c?.count,
+      skin: c?.skin,
+      look: c?.look,
       reduce,
       say,
-      colors: colorsOf(s),
-      emboss: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ART[artFor(s.id, s.art)]!.map((k) => `<path d="${k.d}"/>`).join('')}</svg>`,
+      colors: c ? c.colors : colorsOf(s!),
+      emboss: c ? c.emboss : `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ART[artFor(s!.id, s!.art)]!.map((k) => `<path d="${k.d}"/>`).join('')}</svg>`,
       onOpen: (slot, out) => {
         setTorn(true)
-        openCard(slot, { ...sidesOf(s), ...holoOf(s), bare: true, home: p.home, kick: out.kick, mouth: out.mouth, onClose: close })
+        if (c?.onTorn) return c.onTorn(close)
+        const sides = c ? { front: c.front, back: c.back, label: c.label, foil: 'none' as const, edge: 'transparent' } : { ...sidesOf(s!), ...holoOf(s!) }
+        openCard(slot, { ...sides, bare: true, home: p.home, kick: out.kick, mouth: out.mouth, onClose: close })
       }
     })
     m.hit.focus({ preventScroll: true })
@@ -125,7 +133,7 @@ function Show({ p }: { p: Packed }) {
   return (
     <>
       <Dialog open modal={!torn} dismissible={false} onDismissAttempt={(details) => details.reason === 'escape-key' && skip.current()}>
-        <DialogContent inline className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} aria-label={`A new card: ${p.skill.t}`} initialFocus={() => stage.current?.querySelector<HTMLElement>('.pk-hit') ?? null}>
+        <DialogContent inline className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} aria-label={`A new card: ${p.card ? p.card.label : p.skill!.t}`} initialFocus={() => stage.current?.querySelector<HTMLElement>('.pk-hit') ?? null}>
           <div className="pk-backdrop" aria-hidden="true" />
           <Drift id="pack-drift" on={!torn} className={torn ? 'pk-drift torn' : 'pk-drift'} />
           <div ref={stage} className="pk-stage" />

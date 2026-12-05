@@ -21,10 +21,12 @@ export interface PassProps {
   intro?: boolean
   /** the chalk their points earned (economy CHALK, #rrggbb): the monogram's colour; default white */
   chalk?: string
+  /** the card can be pulled anywhere on the page, not only inside its column (default on) */
+  roam?: boolean
   className?: string
 }
 
-export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, intro = true, chalk, className }: PassProps) {
+export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, intro = true, chalk, roam = true, className }: PassProps) {
   const [fonts, setFonts] = useState(false)
   useEffect(() => {
     void fontsReady().then(() => setFonts(true))
@@ -51,6 +53,7 @@ export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62
           intro={intro}
           turned={turned}
           onTurn={onTurn}
+          roam={roam}
           breeze={0.35}
         />
       )}

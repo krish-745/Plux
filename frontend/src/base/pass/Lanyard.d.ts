@@ -26,6 +26,8 @@ export interface LanyardProps {
   turned?: boolean
   /** Funda: called whenever the card turns, by a tap or by `turned`. */
   onTurn?: (turned: boolean) => void
+  /** Funda: paint on a window-sized layer so the card can be pulled anywhere on the page; the container still frames where it hangs. */
+  roam?: boolean
   className?: string
   style?: CSSProperties
 }

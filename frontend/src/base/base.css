@@ -118,6 +118,9 @@
 * { box-sizing: border-box; }
 html, body, #app { min-height: 100%; margin: 0; }
 html { height: 100%; }
+/* the page never shows the browser's scrollbar (lead, 6 Dec): it still scrolls by wheel, trackpad and keys */
+html, body { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 body { background: var(--bg); color: var(--text); font: 16px/24px var(--ui); letter-spacing: 0.3px; -webkit-font-smoothing: antialiased; }
 button, input, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; padding: 0; transition: transform var(--press) ease, background var(--press) ease, color var(--press) ease, opacity var(--press) ease, box-shadow var(--press) ease; }
