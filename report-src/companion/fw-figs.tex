@@ -1,0 +1,90 @@
+﻿% Framework figures for the Plux visual companion. Styles come from figures.tex.
+\newcommand{\fwKano}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[->,greyline,thick] (0,0) -- (145,0) node[below left] {Feature execution $\rightarrow$};
+  \draw[->,greyline,thick] (0,-35) -- (0,48) node[above right] {Satisfaction};
+  \draw[greyline!45,dashed] (0,0) -- (140,0);
+  \draw[codeline,very thick] (4,-29) .. controls (30,-19) and (70,-2) .. (136,29);
+  \draw[llmline,very thick] (4,-34) .. controls (38,-33) and (72,-7) .. (136,-5);
+  \draw[storeline,very thick] (4,2) .. controls (72,2) and (102,10) .. (136,38);
+  \node[anchor=west,text=codeline] at (88,23) {Performance};
+  \node[anchor=west,text=llmline] at (92,-12) {Basic};
+  \node[anchor=west,text=storeline] at (93,44) {Delight};
+  \node[code,text width=34mm] at (32,27) {Reasons shown};
+  \node[code,text width=34mm] at (69,12) {Replan};
+  \node[llm,text width=34mm] at (30,-20) {Valid plan};
+  \node[llm,text width=34mm] at (88,-27) {Proof gate};
+  \node[store,text width=35mm] at (107,55) {Review reminders};
+  \node[anchor=west,text=greyline] at (2,-43) {Illustrative hypotheses; validate with learners};
+\end{tikzpicture}}
+
+\newcommand{\fwHeart}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[codeline] (0,0) rectangle (160,11);
+  \node[anchor=west,text=white] at (3,5.5) {Dimension};
+  \node[anchor=west,text=white] at (39,5.5) {Goal};
+  \node[anchor=west,text=white] at (82,5.5) {Signal};
+  \node[anchor=west,text=white] at (123,5.5) {Metric};
+  \foreach \row/\dim/\goal/\sig/\met in {
+    1/Happiness/Trust the plan/Positive feedback/Feedback themes,
+    2/Engagement/Practise actively/Practice attempts/Active practice days,
+    3/Adoption/Start a plan/First valid plan/Plan creation rate,
+    4/Retention/Return to learn/Return sessions/Returning learners,
+    5/Task success/Show mastery/Proof gate passed/Proof completion rate} {
+    \pgfmathsetmacro{\yy}{-\row*16}
+    \fill[greyc] (0,\yy) rectangle (160,\yy+15);
+    \node[anchor=west,text=codeline,font=\normalsize\bfseries] at (3,\yy+7.5) {\dim};
+    \node[anchor=west,text width=39mm] at (39,\yy+7.5) {\goal};
+    \node[anchor=west,text width=37mm] at (82,\yy+7.5) {\sig};
+    \node[anchor=west,text width=34mm] at (123,\yy+7.5) {\met};
+  }
+\end{tikzpicture}}
+
+\newcommand{\fwJobs}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box=greyc,text width=143mm,align=left,inner sep=6mm] at (75,44) {\textbf{Switcher student} \quad A learner changes direction while existing commitments remain.};
+  \node[llm,text width=41mm,minimum height=27mm] (trigger) at (22,5) {\textbf{Trigger}\\ A new goal disrupts the old plan};
+  \node[code,text width=41mm,minimum height=27mm] (job) at (75,5) {\textbf{Job}\\ Find a valid next path and understand why};
+  \node[store,text width=41mm,minimum height=27mm] (out) at (128,5) {\textbf{Outcome}\\ Move forward with confidence};
+  \draw[arr] (trigger) -- (job); \draw[arr] (job) -- (out);
+  \node[anchor=west,text width=145mm,align=left] at (0,-23) {\textbf{Progress sought:} turn a changed goal into an actionable plan that can adapt as evidence grows.};
+\end{tikzpicture}}
+
+\newcommand{\fwJourney}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[greyc,rounded corners=3pt] (0,-26) rectangle (160,43);
+  \node[anchor=west,text=greyline] at (3,37) {Illustrative emotion};
+  \draw[storeline,very thick] (16,8) .. controls (28,20) and (39,22) .. (48,14) .. controls (58,5) and (69,-5) .. (80,0) .. controls (92,5) and (101,20) .. (112,19) .. controls (125,18) and (136,27) .. (144,29);
+  \foreach \xx/\yy/\lab in {16/8/Plan,48/14/Do,80/0/Prove,112/19/Adapt,144/29/Review} {
+    \fill[white,draw=storeline,thick] (\xx,\yy) circle (2.4mm);
+    \node[font=\normalsize\bfseries,anchor=north] at (\xx,-13) {\lab};
+  }
+  \node[anchor=north,text width=29mm,align=center] at (16,-21) {Choose a path};
+  \node[anchor=north,text width=29mm,align=center] at (48,-21) {Practise};
+  \node[anchor=north,text width=29mm,align=center] at (80,-21) {Face the gate};
+  \node[anchor=north,text width=29mm,align=center] at (112,-21) {Replan};
+  \node[anchor=north,text width=29mm,align=center] at (144,-21) {Return later};
+\end{tikzpicture}}
+
+\newcommand{\fwPyramid}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[codeline!10] (80,59) -- (20,4) -- (140,4) -- cycle;
+  \node[code,text width=115mm,minimum height=13mm] at (80,53) {\textbf{Answer: Plux turns learning into an adaptive plan}};
+  \node[llm,text width=40mm,minimum height=20mm] (r1) at (29,24) {\textbf{Reason 1}\\ Plans are valid};
+  \node[llm,text width=40mm,minimum height=20mm] (r2) at (80,24) {\textbf{Reason 2}\\ Progress needs proof};
+  \node[llm,text width=40mm,minimum height=20mm] (r3) at (131,24) {\textbf{Reason 3}\\ Learning can adapt};
+  \node[anchor=north,text width=44mm,align=center] at (29,0) {Evidence: plan verifier};
+  \node[anchor=north,text width=44mm,align=center] at (80,0) {Evidence: proof gate};
+  \node[anchor=north,text width=44mm,align=center] at (131,0) {Evidence: replan and review};
+\end{tikzpicture}}
+
+\newcommand{\fwScqa}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[greyline!40,line width=3pt] (12,24) -- (144,24);
+  \node[code,text width=31mm,minimum height=33mm] (s) at (18,0) {\textbf{Situation}\\ Students pursue changing goals};
+  \node[llm,text width=31mm,minimum height=33mm] (c) at (59,0) {\textbf{Complication}\\ Plans and mastery drift};
+  \node[box,text width=31mm,minimum height=33mm] (q) at (100,0) {\textbf{Question}\\ How can learning stay on track?};
+  \node[store,text width=31mm,minimum height=33mm] (ans) at (141,0) {\textbf{Answer}\\ Plux plans and adapts with proof};
+  \foreach \xx in {18,59,100,141} \fill[codeline] (\xx,24) circle (2mm);
+  \draw[arr] (s) -- (c); \draw[arr] (c) -- (q); \draw[arr] (q) -- (ans);
+\end{tikzpicture}}

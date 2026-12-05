@@ -1,0 +1,65 @@
+% Engineering infographics for the visual companion.
+\newcommand{\archRequest}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[codec,rounded corners=4mm] (0,25) rectangle (164,55);
+\fill[llmc,rounded corners=4mm] (0,-12) rectangle (164,18);
+\node[anchor=west,text=codeline] at (3,50) {\bfseries CODE};
+\node[anchor=west,text=llmline] at (3,13) {\bfseries MODEL};
+\node[box,text width=23mm] (request) at (16,35) {Student\\ request};
+\node[code,text width=27mm] (decide) at (53,35) {Select task\\ and context};
+\node[code,text width=26mm] (check) at (119,35) {Check claims\\ and reply};
+\node[llm,text width=31mm] (propose) at (86,1) {Propose language\\ for the task};
+\node[box,text width=18mm] (reply) at (150,35) {Checked\\ reply};
+\draw[arr] (request) -- (decide); \draw[arr] (decide) -- (propose);
+\draw[arr] (propose) -- (check); \draw[arr] (check) -- (reply);
+\end{tikzpicture}}
+\newcommand{\archGuard}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[code,text width=27mm] (choose) at (16,35) {Code decides\\ the task};
+\node[llm,text width=27mm] (model) at (57,35) {Model proposes\\ language};
+\node[code,text width=27mm] (verify) at (99,35) {Verifier checks\\ the proposal};
+\node[box,text width=24mm] (out) at (146,35) {Checked\\ response};
+\node[box=greyc,text width=49mm] (fallback) at (78,3) {Template response\\ when model unavailable};
+\node[box=greyc,text width=25mm] (reject) at (140,3) {Rejected\\ claims withheld};
+\draw[arr] (choose) -- (model); \draw[arr] (model) -- (verify);
+\draw[arr] (verify) -- node[lbl,above]{pass} (out);
+\draw[arr] (model.south) |- node[lbl,pos=.25,left]{unavailable} (fallback.west);
+\draw[arr] (verify.south) -- node[lbl,right]{fail} (reject.north west);
+\end{tikzpicture}}
+\newcommand{\archBreaker}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[code,circle,minimum size=30mm,text width=25mm] (closed) at (20,35) {\bfseries Closed\\ calls pass};
+\node[box=greyc,circle,minimum size=30mm,text width=25mm] (open) at (82,35) {\bfseries Open\\ fallback};
+\node[llm,circle,minimum size=30mm,text width=25mm] (half) at (144,35) {\bfseries Half-open\\ one probe};
+\draw[arr] (closed) -- node[lbl,above,text width=26mm]{provider\\ failures} (open);
+\draw[arr] (open) -- node[lbl,above,text width=24mm]{wait ends} (half);
+\draw[arr] (half.south) .. controls (144,-2) and (20,-2) .. node[lbl,below]{probe succeeds} (closed.south);
+\draw[arr] (half.north) .. controls (144,65) and (82,65) .. node[lbl,above]{probe fails} (open.north);
+\node[code,text width=50mm] at (82,-10) {Model door controls the call};
+\end{tikzpicture}}
+\newcommand{\archTrust}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[codec,rounded corners=4mm] (0,0) rectangle (103,55);
+\fill[llmc,rounded corners=4mm] (108,0) rectangle (164,55);
+\draw[greyline,densely dashed,line width=1pt] (105.5,-3) -- (105.5,58);
+\node[text=codeline,anchor=west] at (3,50) {\bfseries PLUX};
+\node[text=llmline,anchor=east] at (161,50) {\bfseries PROVIDER};
+\node[box,text width=23mm] (text) at (16,30) {Student\\ text};
+\node[code,text width=27mm] (door) at (62,30) {Model door\\ redacts};
+\node[llm,text width=24mm] (model) at (137,30) {Model\\ proposes};
+\node[code,text width=27mm] (checked) at (62,8) {Validate\\ output};
+\draw[arr] (text) -- (door);
+\draw[arr] (door) -- node[lbl,above,text width=26mm]{only outbound\\ path via LiteLLM} (model);
+\draw[arr] (model.south) |- node[lbl,pos=.75,below]{response} (checked.east);
+\node[anchor=north,text=greyline] at (105.5,-4) {\bfseries External boundary};
+\end{tikzpicture}}
+\newcommand{\archStack}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[store,text width=36mm] (evidence) at (22,62) {\bfseries Evidence log\\ sourced events};
+\node[code,text width=36mm] (belief) at (60,42) {\bfseries Belief\\ recomputed per skill};
+\node[store,text width=36mm] (plan) at (98,22) {\bfseries Plan\\ built and verified};
+\node[llm,text width=36mm] (explain) at (140,2) {\bfseries Explanation\\ checked sentences};
+\draw[arr] (evidence) -- (belief); \draw[arr] (belief) -- (plan); \draw[arr] (plan) -- (explain);
+\node[store,text width=23mm] (graph) at (20,8) {Course graph\\ facts};
+\draw[arr] (graph) -- (explain);
+\end{tikzpicture}}
