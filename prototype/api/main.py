@@ -678,6 +678,8 @@ def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
     except PlanInvalid:
         blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
         return JSONResponse(blocked, status_code=409)
+    except _Blocked as refused:  # a published rule refused the goal: same blocked answer, not a 200
+        return JSONResponse({"error": "blocked", "detail": refused.args[0]["detail"]}, status_code=409)
     if out.get("changed"):  # memory v2 (Part 3 §3.8): goals memories learned before the change ask "Still true?"
         from prototype.api import memory_store
 
@@ -715,6 +717,10 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
+class _Blocked(Exception):
+    """A goal change a rule refused; carries the blocked answer to the goal route."""
+
+
 def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
     where an inverse exists. Every change gets a change-log row."""
@@ -727,6 +733,8 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     before = planlog.inputs_of(w, sid)
     out = w.apply(sid, kind, payload)
     if not out.get("valid"):
+        if kind == "change_goal" and out.get("error") == "blocked":  # the goal route's structured refusal (409)
+            raise _Blocked(out)
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
     origin = "student_ui"
     if out.get("triggers") == ["INIT"]:
