@@ -165,11 +165,15 @@ export function LiveTimeMachine({ sid }: { sid: string }) {
   const [run, setRun] = useState<Scenario | null>(null)
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const [polls, setPolls] = useState(0)
   useEffect(() => {
     if (!run || run.state !== 'running' && run.state !== 'queued') return
-    const t = setTimeout(() => { scenario(run.id).then(setRun, (e) => setMsg(errorText(e))) }, 1500)
+    /* A failed poll says so and tries again (every 1.5 s, then every 5 s), so the status never sticks at "running". */
+    const t = setTimeout(() => {
+      scenario(run.id).then((r) => { setMsg(''); setRun(r) }, (e) => { setMsg(`Couldn’t check the run, trying again. ${errorText(e)}`); setPolls((n) => n + 1) })
+    }, polls ? 5000 : 1500)
     return () => clearTimeout(t)
-  }, [run])
+  }, [run, polls])
   useEffect(() => { if (run && run.state !== 'running' && run.state !== 'queued') void list.reload() }, [run?.state]) // eslint-disable-line react-hooks/exhaustive-deps
   async function start() {
     setBusy(true)

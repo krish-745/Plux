@@ -32,8 +32,11 @@ export const reset = () => post<Record<string, unknown>>('/api/admin/reset')
 
 export const liveStudents = (sample: AdminStudents) => liveOr(students, sample, 'admin students')
 
-/** Nothing answered: the fetch failed, or the dev proxy said the backend is unreachable (502, 503, 504). */
-export const isOff = (e: unknown) => !(e instanceof ApiError) || [502, 503, 504].includes(e.status)
+const isJson = (body: string) => { try { JSON.parse(body); return true } catch { return false } }
+/** Nothing usable answered: the fetch failed; a gateway said the backend is unreachable (502, 503, 504); or a 500 with a
+ *  plain-text body, which is how the Next dev proxy answers when uvicorn is down (proxy-request.js) and also how an
+ *  uncaught backend crash looks, so the two can't be told apart. */
+export const isOff = (e: unknown) => !(e instanceof ApiError) || [502, 503, 504].includes(e.status) || (e.status === 500 && !isJson(e.body))
 /** What to show for a failed call: the backend's own refusal and status, or "off" when nothing answered. */
 export function errorText(e: unknown): string {
   if (e instanceof ApiError && !isOff(e)) {
@@ -44,7 +47,7 @@ export function errorText(e: unknown): string {
     } catch { /* not JSON */ }
     return `The backend answered ${e.status}${detail ? `: ${detail}` : '.'}`
   }
-  return 'Backend off, so this part is empty.'
+  return 'Backend off or crashed, so this part is empty.'
 }
 
 /* ── C47: recent model calls ── */

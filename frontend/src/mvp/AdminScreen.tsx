@@ -273,7 +273,10 @@ export default function AdminScreen() {
             </button>
           ))}
         </div>
-        {isPersona(liveSid) ? <p className="muted">Select a live student above to run the backend’s time machine.</p> : <LiveTimeMachine sid={liveSid} />}
+        {/* Only a live student from the list: never a stale or default id the admin didn't see. key: a new student starts clean. */}
+        {liveStudentData?.students.some((x) => x.id === liveSid) && !isPersona(liveSid)
+          ? <LiveTimeMachine key={liveSid} sid={liveSid} />
+          : <p className="muted">Select a live student above to run the backend’s time machine.</p>}
       </section>
 
       </>

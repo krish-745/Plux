@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/api/client'
-import { errorText, newestFirst, recentCalls, rowStats, startScenario, type Call } from './adminApi'
+import { errorText, isOff, newestFirst, recentCalls, rowStats, startScenario, type Call } from './adminApi'
 import { clearOne, resetBackend } from './AdminLive'
 
 type Route = (url: string, init?: RequestInit) => Response
@@ -40,10 +40,13 @@ describe('admin live calls', () => {
     expect(f).toHaveBeenCalledTimes(1)
   })
   it('an error says what the backend answered, and "off" when nothing did', () => {
-    expect(errorText(new ApiError(500, '/x', 'Internal Server Error'))).toBe('The backend answered 500.')
+    // the Next dev proxy answers a down uvicorn with a plain-text 500; an uncaught crash looks the same
+    expect(errorText(new ApiError(500, '/x', 'Internal Server Error'))).toBe('Backend off or crashed, so this part is empty.')
+    expect(isOff(new ApiError(500, '/x', 'Internal Server Error'))).toBe(true)
+    expect(errorText(new ApiError(500, '/x', JSON.stringify({ detail: 'db locked' })))).toBe('The backend answered 500: db locked')
     expect(errorText(new ApiError(422, '/x', JSON.stringify({ detail: 'unknown persona z' })))).toBe('The backend answered 422: unknown persona z')
-    expect(errorText(new ApiError(503, '/x', ''))).toMatch(/^Backend off/)
-    expect(errorText(new TypeError('fetch failed'))).toMatch(/^Backend off/)
+    expect(errorText(new ApiError(503, '/x', ''))).toMatch(/^Backend off or crashed/)
+    expect(errorText(new TypeError('fetch failed'))).toMatch(/^Backend off or crashed/)
   })
 })
 
@@ -57,9 +60,24 @@ describe('admin writes on a non-2xx', () => {
     expect(await clearOne('q1')).toBe('Cleared q1')
   })
   it('Reset says the backend did not reset when it refused', async () => {
-    stub(() => new Response('boom', { status: 500 }))
-    expect(await resetBackend()).toEqual({ ok: false, line: 'The backend did not reset. The backend answered 500.' })
+    stub(() => new Response(JSON.stringify({ detail: 'locked' }), { status: 500 }))
+    expect(await resetBackend()).toEqual({ ok: false, line: 'The backend did not reset. The backend answered 500: locked' })
+    stub(() => new Response('Internal Server Error', { status: 500 }))
+    expect((await resetBackend()).line).toBe('The backend did not reset. Backend off or crashed, so this part is empty.')
     stub(() => Response.json({ ok: true }))
     expect((await resetBackend()).ok).toBe(true)
+  })
+})
+
+describe('course changes go to the course’s own graph', () => {
+  it('reads the graph and sends the edit there; an unknown graph leaves the set alone', async () => {
+    const { courseGraph, inGraph, history } = await import('./courseChangesApi')
+    const f = stub((url) => (url.startsWith('/api/admin/lab/course-topics') ? Response.json({ code: 'CSX02', graph: 'common', topics: [] }) : Response.json([])))
+    expect(await courseGraph('CSX02')).toBe('common')
+    const set = { graph: 'cs', title: 'Edit course CSX02', ops: [{ op: 'set_course', id: 'CSX02', credits: 3 }] }
+    expect(inGraph(set, 'common').graph).toBe('common')
+    expect(inGraph(set, null)).toBe(set)
+    await history()
+    expect(f.mock.calls.at(-1)?.[0]).toBe('/api/admin/course-changes')
   })
 })
