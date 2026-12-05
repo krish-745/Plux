@@ -14,6 +14,7 @@ import ChalkArt from './ChalkArt'
 import { actionLabel, barFor, cardAction, nextCheck } from './cardAction'
 import { evidence, evidenceFor } from './evidence'
 import { CardTags } from './PlainCard'
+import { boardHref } from '@/live/href'
 
 const STRENGTH = { strong: 'Strong', medium: 'Medium', weak: 'Weak' } as const
 
@@ -106,7 +107,7 @@ export default function CardBack({ skill, proof = skill.proof }: { skill: Skill;
 
       <footer className="mv-cb-foot">
         <small>{nextCheck(skill, proof)}</small>
-        <a href="#board" className={cx('pill small mv-cb-go', act.due ? 'accent' : '')}>
+        <a href={boardHref(skill.id)} className={cx('pill small mv-cb-go', act.due ? 'accent' : '')}>
           {actionLabel(skill, proof)}
         </a>
       </footer>

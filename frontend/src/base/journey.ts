@@ -120,7 +120,7 @@ const PERSONAS_SEED: Record<PersonaId, Persona> = {
     later: [
       { id: 'tonight', mood: 'tonight', t: 'Tonight’s cards', s: 'Six, all from yesterday', href: 'board', say: 'Six cards, then sleep. I’ll keep them short.' },
       { id: 'midsem', mood: 'deadline', t: 'OS mid-sem in 19 days', s: 'I’ve started saving time', href: 'map', say: 'Nineteen days. Scheduling starts this week.' },
-      { id: 'shaky', mood: 'notYet', t: 'Recursion is fading', s: 'Review it to keep the card', href: 'board', say: 'The base case is where it goes wrong. Ten minutes fixes it.' },
+      { id: 'shaky', mood: 'notYet', t: 'Recursion is fading', s: 'Review it to keep the card', href: 'board/recursion', say: 'The base case is where it goes wrong. Ten minutes fixes it.' },
       { id: 'moved', mood: 'replan', t: 'I moved Databases up', s: 'You said backend, so it’s first', href: 'map', say: 'Backend roles test SQL early, so I moved it to Sem 5. You can undo that.' }
     ],
     branches: [
@@ -175,7 +175,7 @@ const PERSONAS_SEED: Record<PersonaId, Persona> = {
     later: [
       { id: 'tonight', mood: 'tonight', t: 'Tonight’s cards', s: 'Six, all from yesterday', href: 'board', say: 'Six cards, then sleep. I’ll keep them short.' },
       { id: 'talks', mood: 'deadline', t: 'Five interviews by Friday', s: 'You’ve done two', href: 'map', say: 'Two down. I can give you a script for the next three.' },
-      { id: 'shaky', mood: 'notYet', t: 'Metrics is fading', s: 'Review it to keep the card', href: 'board', say: 'You keep reaching for signups. Retention is the one that tells you.' },
+      { id: 'shaky', mood: 'notYet', t: 'Metrics is fading', s: 'Review it to keep the card', href: 'board/metrics', say: 'You keep reaching for signups. Retention is the one that tells you.' },
       { id: 'moved', mood: 'replan', t: 'I moved Prototyping back', s: 'Customers come first', href: 'map', say: 'You haven’t talked to enough people to know what to build. You can undo that.' }
     ],
     branches: [

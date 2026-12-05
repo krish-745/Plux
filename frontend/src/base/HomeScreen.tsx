@@ -32,7 +32,7 @@ import { comeback, todaysDeck } from '@/mvp/deck'
 import { Continuity, PackShelf, Reckoning, StopDay, Weather } from '@/mvp/TodayMore'
 import { chargePacks, dayDone, isComeback, rhythm, weather } from '@/mvp/rhythm'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
-import { stockFor } from '@/scenes/stock'
+import { boardHref } from '@/live/href'
 
 /* MVP only: the face that goes with each rule. */
 const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shared: 'asking', next: 'listening' } as const
@@ -73,7 +73,7 @@ export default function HomeScreen() {
   const chosen = ranked[other ?? 0] ?? ranked[0]
   const ruled = chosen && { ...wordsFor(chosen), id: `${chosen.id}-${chosen.minutes}`, mood: MOOD_OF[chosen.why] as MoodId, label: base.label }
   const now = mvp && ruled && !calendarSlot ? ruled : base
-  const startHref = mvp && chosen && stockFor(chosen.id) ? `#board/${chosen.id}` : '#board'
+  const startHref = mvp && chosen ? boardHref(chosen.id) : '#board'
   const alternatives = ranked.filter((r) => r !== chosen).slice(0, 2)
   const extra = mvp && !calendarSlot ? addOn(ranked, chosen, minutes) : undefined
   const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
@@ -230,7 +230,7 @@ export default function HomeScreen() {
             ) : (
               <>
               {extra && (
-                <a className="mv-else-btn mv-addon" href={stockFor(extra.id) ? `#board/${extra.id}` : '#board'}>
+                <a className="mv-else-btn mv-addon" href={boardHref(extra.id)}>
                   + Start {extra.t}
                 </a>
               )}
