@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CheatSheet, NotebookEmpty, VersionHistory } from '@/base/ds/Notebook'
-import { Roster } from '@/riffs/arena/v2/Roster'
+import { Roster } from '@/base/arena'
 import { PastResults } from '@/base/ds/Arena'
 import { SECTIONS } from '.'
 import { record, reset } from '../record'

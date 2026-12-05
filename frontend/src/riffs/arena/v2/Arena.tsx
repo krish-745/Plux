@@ -52,9 +52,8 @@ import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import { agent } from '@/agent/agent'
 import ArenaScreen from '@/mvp/ArenaScreen'
-import { EnterKey, Ring, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
-import { SkillCoin, roomArt, skill } from '@/base/cards'
-import { Roster } from './Roster'
+import { EnterKey, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
+import { SkillCoin, skill } from '@/base/cards'
 import type { MoodId } from '@/base/moods'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
@@ -218,7 +217,7 @@ function Jumbotron({ o, onOpen }: { o: Opponent; onOpen: (m: PlayedMatch) => voi
           <div className="ar1-tron-screen" key={o.id}>
             <small>Next opponent</small>
             <span className="ar1-tron-opp">
-              <span className="ar1-tron-ic ar2-tron-scene"><img src={roomArt(o.id)} alt="" draggable={false} /></span>
+              <span className="ar1-tron-ic"><Icon name={o.icon} size={22} /></span>
               <b>{o.title}</b>
             </span>
             <span className="ar1-tron-meta ar2-tron-meta">
@@ -469,7 +468,7 @@ export default function Arena() {
         {room && <span data-peek-hold="start end" hidden />}
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
-      {opening && <Entering art={opening.room ? <img className="ar2-enter-scene" src={roomArt(opening.room)} alt="" draggable={false} /> : <Icon name={opening.icon} size={28} />} title={opening.title} steps={opening.steps} at={opening.at} phase={opening.phase} tint={TINT(opening.tint)} />}
+      {opening && <Entering art={<Icon name={opening.icon} size={28} />} title={opening.title} steps={opening.steps} at={opening.at} phase={opening.phase} tint={TINT(opening.tint)} />}
       <GlassPills />
       <Toaster />
     </Mvp.Provider>
