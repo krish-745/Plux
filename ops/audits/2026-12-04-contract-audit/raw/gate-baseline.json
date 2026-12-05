@@ -4232,6 +4232,351 @@
     }
    }
   },
+  "/api/admin/students/{sid}/onboarding": {
+   "get": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Student Onboarding",
+    "description": "Dev tools: what onboarding saved for this student (answers, reveal) and the profile the engine plans from.",
+    "operationId": "student_onboarding_api_admin_students__sid__onboarding_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Student Onboarding Api Admin Students  Sid  Onboarding Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}": {
+   "delete": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Student Delete",
+    "description": "Dev tools: delete an onboarded student and everything saved for them. Seed students are refused (409).",
+    "operationId": "student_delete_api_admin_students__sid__delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Student Delete Api Admin Students  Sid  Delete"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/dev/nudge": {
+   "post": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Dev Nudge",
+    "description": "Dev tools: put a nudge in Today's Waiting on you. The usual per-session limits apply (409 when they refuse).",
+    "operationId": "dev_nudge_api_admin_students__sid__dev_nudge_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevNudge"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Dev Nudge Api Admin Students  Sid  Dev Nudge Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/dev/proposal": {
+   "post": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Dev Proposal",
+    "description": "Dev tools: a proposal as Plux would make it, so it waits for the student on Today.",
+    "operationId": "dev_proposal_api_admin_students__sid__dev_proposal_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevProposal"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Dev Proposal Api Admin Students  Sid  Dev Proposal Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/dev/arena-run": {
+   "post": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Dev Arena Run",
+    "description": "Dev tools: a counted run that sets Arena levels per axis (0..4), so the tape and record can be checked.",
+    "operationId": "dev_arena_run_api_admin_students__sid__dev_arena_run_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevArenaRun"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Dev Arena Run Api Admin Students  Sid  Dev Arena Run Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/dev/arena-runs": {
+   "delete": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Dev Arena Clear",
+    "description": "Dev tools: remove only the runs dev tools made.",
+    "operationId": "dev_arena_clear_api_admin_students__sid__dev_arena_runs_delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Dev Arena Clear Api Admin Students  Sid  Dev Arena Runs Delete"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/students/{sid}/dev/clear-today": {
+   "post": {
+    "tags": [
+     "admin console"
+    ],
+    "summary": "Dev Clear Today",
+    "description": "Dev tools: empty Waiting on you. Rows are marked, not deleted, so the logs stay whole.",
+    "operationId": "dev_clear_today_api_admin_students__sid__dev_clear_today_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Dev Clear Today Api Admin Students  Sid  Dev Clear Today Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/admin/checks": {
    "get": {
     "tags": [
@@ -5637,6 +5982,94 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Lab Evidence Engine2  Sid  Evidence Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/engine2/{sid}/levels": {
+   "get": {
+    "tags": [
+     "engine2-levels"
+    ],
+    "summary": "Lab Levels",
+    "operationId": "lab_levels_api_engine2__sid__levels_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Lab Levels Api Engine2  Sid  Levels Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/engine2/{sid}/evidence": {
+   "get": {
+    "tags": [
+     "engine2-levels"
+    ],
+    "summary": "Lab Evidence",
+    "operationId": "lab_evidence_api_engine2__sid__evidence_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Lab Evidence Api Engine2  Sid  Evidence Get"
         }
        }
       }
@@ -14384,6 +14817,58 @@
     "type": "object",
     "title": "DeclineIn"
    },
+   "DevArenaRun": {
+    "properties": {
+     "axes": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "maxProperties": 12,
+      "minProperties": 1,
+      "title": "Axes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "axes"
+    ],
+    "title": "DevArenaRun"
+   },
+   "DevNudge": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "DevNudge"
+   },
+   "DevProposal": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "pattern": "^(set_hours|reject_course|choose_option)$",
+      "title": "Kind"
+     },
+     "payload": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Payload"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind"
+    ],
+    "title": "DevProposal"
+   },
    "DisputeIn": {
     "properties": {
      "yours": {
@@ -14890,11 +15375,22 @@
        }
       ],
       "title": "Goal"
+     },
+     "minor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Minor"
      }
     },
     "type": "object",
     "title": "LeverBody",
-    "description": "`value` is the main number or list: study_time the scale (0.5 is half), offering the new semester,\nskill_score the score (0 to 1), goal the goal id (or a list holding it). credits and minor return 503."
+    "description": "`value` is the main number or list: study_time the scale (0.5 is half), offering the new semester,\nskill_score the score (0 to 1), goal the goal id (or a list holding it), credits the ceiling on remaining credits\n(with elective_slots for the open electives left), minor the CGPA to try."
    },
    "LeverCase": {
     "properties": {

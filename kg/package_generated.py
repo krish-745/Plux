@@ -28,7 +28,7 @@ def checked_items(family):
     if not items or sorted(items, key=lambda i: i["id"]) != sorted(fresh, key=lambda i: i["id"]):
         raise ValueError(f"{family}: regenerate the stored questions and run the family checks")
     errors = [error for item in items for error in check_item(item)]
-    errors.extend(check_spread(items))
+    errors.extend(check_spread(items, need=1 if family.startswith("core_") else 2))
     if errors:
         raise ValueError(f"{family}: {errors[:5]}")
     return items

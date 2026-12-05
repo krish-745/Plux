@@ -16,7 +16,7 @@ from prototype.api.config import ROOT
 
 GRAPHS = db.GRAPHS
 VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"),
-           "econ": ("econ", "common"), "founder": ("founder",), "design": ("design",)}
+           "econ": ("econ", "common"), "founder": ("founder",), "design": ("design",), "upsc": ("upsc",)}
 
 # Foreign-key indexes S3 asks for, for tech-1. IF NOT EXISTS, so migrate() can run it every start.
 SCHEMA = """
@@ -42,7 +42,7 @@ _ECON = re.compile(r"\beconomics\b|^\s*econ\s*$", re.I)
 
 ENGINE_GOALS = {"GOAL_SDE": "goal_software_engineer", "GOAL_AI": "goal_ai_engineer", "GOAL_FOUNDER": "goal_founder",
                 "GOAL_DESIGNER": "goal_designer", "GOAL_GATE_CS": "goal_gate_cs",
-                "GOAL_QUANT": "goal_quant"}  # the engine's goal ids -> the graph's goal nodes
+                "GOAL_QUANT": "goal_quant", "GOAL_CIVIL_SERVICES": "goal_upsc"}  # the engine's goal ids -> the graph's goal nodes
 
 
 @lru_cache(maxsize=64)

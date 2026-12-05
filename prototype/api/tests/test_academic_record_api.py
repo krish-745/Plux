@@ -283,3 +283,23 @@ def test_examination_check_in_chat_writes_no_academic_marks(api):
     assert api.get(RECORD).json() == before.json()
     assert w.store.events(SID) == evidence
     assert memory_store.rows(SID, ("active", "pending")) == memories
+
+
+def test_a_grade_edit_moves_the_cgpa_and_the_degree_page(api):
+    from experiments.prototype_1_3.academic_record import record_cpi
+
+    degree = f"/api/students/{SID}/plan/degree"
+    rows = api.get(RECORD).json()["records"]
+    row = max(rows, key=lambda r: r["grade"] / r["grade_scale"])
+    start = api.get(degree).json()["cpi"]
+    low = api.patch(ADMIN, json={"term": row["term"], "course_code": row["course_code"],
+                                 "expected_revision": row["revision"], "grade": 4})
+    assert low.status_code == 200, low.text
+    latest = world().store.latest_academic_record(SID)
+    lowered = api.get(degree).json()["cpi"]
+    assert lowered < start and lowered == record_cpi(latest) == world().profile(SID).cgpa
+    # the student's own edit goes through the same path and brings it back
+    back = api.patch(RECORD, json={"term": row["term"], "course_code": row["course_code"],
+                                   "expected_revision": low.json()["row"]["revision"], "grade": row["grade"]})
+    assert back.status_code == 200, back.text
+    assert api.get(degree).json()["cpi"] == record_cpi(world().store.latest_academic_record(SID))

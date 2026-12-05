@@ -1,0 +1,32 @@
+{
+ "course_id": "ups_l1_mains_writing",
+ "course_name": "Essay and answer writing",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_writing",
+   "name": "Writing",
+   "children": [
+    {
+     "id": "ups_answer_structure",
+     "name": "Structuring a mains answer"
+    },
+    {
+     "id": "ups_essay_writing",
+     "name": "Essay planning and argument",
+     "requires": [
+      "ups_answer_structure"
+     ]
+    },
+    {
+     "id": "ups_precis_grammar",
+     "name": "Precis, grammar and the language papers"
+    }
+   ]
+  }
+ ]
+}

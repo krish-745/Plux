@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_climatology_1",
+    "course_id": "ups_l1_geography",
+    "from_source": "xsrc_79da9abc6bd5",
+    "title": "Indian monsoon mechanism",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_climatology",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_climatology_1.md"
+  }
+]

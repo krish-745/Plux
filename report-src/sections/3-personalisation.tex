@@ -1,0 +1,210 @@
+% 3-personalisation: Personalisation (15%), budget 2.8 pages
+\section{Personalisation}
+\label{sec:pers}
+
+Our personalisation strategy has two parts: an accurate, explainable estimate of
+what each student can do, and a plan that serves the student's goal within the
+programme's rules, the semester calendar and the hours the student actually has.
+This section describes the profile, how evidence updates it, and how plans are
+built and validated.
+
+\subsection{Profile representation}
+A profile has two parts. The \emph{record} holds facts: programme, semester,
+CGPA, completed courses and grades, backlogs, weekly hours, goals, interests,
+preferred formats and the student's own rules (for example, no classes before
+nine). The \emph{belief} holds, for each skill, an estimate of mastery together
+with its uncertainty. The belief is never edited directly: it is recomputed from
+an append-only log of evidence events, so every number shown to the student can
+be traced to the events that produced it.
+
+\subsection{Evidence and reliability weighting}
+Evidence differs in how far it can be trusted. A student's statement ``I know
+recursion'' is a claim; a timed examination answer is a measurement. Plux
+encodes this difference in two ways. Self-reports and course grades enter only
+as \emph{priors}: a verified grade starts the belief with more weight than a
+self-rating, which in turn outweighs the cohort average. Tested answers then
+update the belief, each scaled by a source weight $w_s$
+(Table~\ref{tab:weights}).
+
+\begin{table}[t]\centering
+\caption{Evidence sources and their reliability weights.}
+\label{tab:weights}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Source & $w_s$ & Can prove? \\
+\midrule
+Practice tap in a lesson & 0.3 & never \\
+Diagnostic question & 1.2 & yes \\
+Active exercise & 1.8 & yes \\
+Graded project & 3.3 & yes \\
+Examination or mock & 5.0 & yes \\
+Module completed & 0 & never \\
+Self-report, course grade & prior & never alone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weights and the Beta belief below drive the plan: they set priors, order the
+week and detect struggle and divergence. Once a student has answered practice
+questions on a skill, the core loop of Section~\ref{sec:mastery} keeps its own
+score for that skill and alone decides whether it is proven and when it returns
+for review; the planner reads that verdict in place of its own. A proof that the
+belief reached from placement or an examination answer is kept as history until
+the core loop has seen the skill.
+
+A prior is a Beta distribution whose mean is the starting estimate and whose
+total weight is how firmly the system holds it. Plux seeds each skill as
+\begin{equation}
+\alpha_0 = \tau\, m_0, \qquad \beta_0 = \tau\,(1-m_0),
+\label{eq:prior}
+\end{equation}
+with three cases. A verified course grade $g$ gives $\tau = 3.0$ and
+$m_0 = \tfrac12\, g + \tfrac12\,\bar m$, where $\bar m$ is the cohort mean for the
+skill, so a grade is trusted but pulled towards what students usually achieve.
+A self-reported level $\ell$ gives the looser $\tau = 2.0$ and $m_0 = \ell$. A
+student who says nothing starts at the cohort mean with $\tau = 2.0$. Because
+$\tau$ is the pseudo-count behind the mean, a grade-based prior moves less under
+the first few answers than a self-report does, and neither can reach the proof
+line without tested answers. The hidden-Markov layer starts at a mastery
+probability of 0.55 by default, or at the grade clipped to $[0.30, 0.80]$ when a
+grade is known.
+
+For an answer with raw score $y \in [0,1]$ on the student's $k$-th attempt, the
+effective weight is
+\begin{equation}
+w = w_s\Bigl(1+\tfrac{a}{100}\Bigr)\,\gamma,
+\label{eq:weight}
+\end{equation}
+where $a$ is the assessment's share of the course mark and $\gamma = 0.3$ when an
+answer is both very fast (under 15\% of the expected time) and wrong (a score
+under 0.5, a likely guess), $\gamma = 1$ otherwise. The score itself is reduced
+for extra attempts and slow answers,
+\begin{equation}
+y_{\text{eff}} = y\,e^{-0.15(k-1)}\,\rho,\qquad
+\rho = e^{-0.10\max(0,\,r-1.5)},
+\end{equation}
+with $r$ the ratio of the time taken to the expected time, and corrected for the
+item's difficulty $b_i$,
+\begin{equation}
+\tilde y = \sigma\bigl(\operatorname{logit}(y_{\text{eff}}) - b_i\bigr).
+\end{equation}
+The skill's Beta belief is then updated as
+\begin{equation}
+\alpha \leftarrow \alpha + w\,\tilde y, \qquad
+\beta \leftarrow \beta + w\,(1-\tilde y),
+\end{equation}
+after forgetting, which pulls an idle skill's mean towards a retained floor of
+0.30 with a half-life of 60 days. A hidden-Markov step allows a skill to be
+learned between attempts. Figure~\ref{fig:update} traces one update. The
+weights were chosen in simulation on synthetic students of known skill, not
+fitted to real learning data; we state this in the product and will refit them
+once real usage exists.
+
+\begin{figure}[t]\centering
+\figUpdate
+\caption{One evidence update: weight by source (Eq.~\ref{eq:weight}), correct
+for difficulty and update the Beta belief; the proof decision itself is made by
+the core loop of Section~\ref{sec:mastery}.}
+\label{fig:update}
+\end{figure}
+
+\subsection{Plan generation}
+Plans are computed, not written. The language model's role ends before planning
+begins: it converts free text such as ``a lighter load next semester, nothing
+before nine'' into schema fields whose values must be identifiers that exist in
+the graph. Code validates those fields; a failed parse is retried once, after
+which Plux asks a clarifying question. A vague goal likewise triggers a
+clarifying question rather than a guess.
+
+The planner then formulates the remaining semesters as a constraint
+satisfaction problem and solves it with the CP-SAT solver of Google OR-Tools.
+Let $x_{c,t} \in \{0,1\}$ indicate that course $c$ is taken in term $t$. Every
+academic rule is a named group of constraints, for example
+\begin{align}
+\textstyle\sum_{c} \mathrm{cr}_c\, x_{c,t} &\le C_t &&\forall t, \\
+x_{c,t} &\le \textstyle\sum_{t'<t} x_{p,t'} &&\forall (p \to c),\ t, \\
+x_{c,t} &= 0 &&\text{if } c \notin \mathrm{Offered}(t)\cup\mathrm{Eligible},
+\end{align}
+for credit caps, prerequisites, and offerings and eligibility (year, semester,
+minimum CGPA). Further groups cover core courses, one course per elective slot,
+contact hours, the online-credit allowance, open-elective limits, mutually
+exclusive course pairs, a lock on the semester already registered, and a cap on
+extra credits for students near a CGPA cut-off. Since 5~December, minors count towards the ordinary credit caps.
+
+Each rule above is a named literal that the solver may assume true. If the
+model is infeasible, Plux searches for a minimal conflicting set of those names
+and drops, in order, a student rule or a programme preference; an institute rule
+is never dropped (Section~\ref{sec:adapt}). Among the feasible plans the solver
+maximises one objective. Let $U$ be the target skills of the goal that are not
+yet proven and not locked out by the student, $w_k$ the weight of skill $k$ in
+the goal, and $d_{c,k}$ the share of skill $k$ that course $c$ teaches. The value
+of a course is
+\begin{equation}
+v_c = \sum_{k \in U} w_k\, d_{c,k} \;+\; \mathbb{1}[c \in \mathcal{G}],
+\label{eq:value}
+\end{equation}
+where $\mathcal{G}$ lists the courses the goal names outright. With $n$ planned
+terms, $t_0$ the first of them, $i_c$ the position of $c$ in code order and
+integer scaling by 100, the objective is
+\begin{equation}
+\max \sum_{c,t} \Bigl( 100\, v_c\,(n+1)\cdot 10 \;-\; 10\,(t - t_0) \;-\; i_c \Bigr)\, x_{c,t}.
+\label{eq:objective}
+\end{equation}
+The three terms are lexicographic in effect. Coverage of unmet goal skills
+dominates, because a single step in $v_c$ outweighs any difference in timing;
+among plans of equal coverage, the second term prefers earlier terms, so
+prerequisites and wanted courses are not postponed without reason; and the last
+term breaks ties by course code so that the same facts always give the same
+plan. The solver runs on one worker with a fixed seed and a fixed search
+budget, which is what makes a plan reproducible and a diff meaningful.
+
+The solution fixes courses by term, which is the semester level. The weekly
+level is composed from it by code, not by the solver. For the current term,
+Plux takes the courses planned in it and the student's weekly hours, and spends
+the minutes in a fixed order: short checks first, since other topics wait on
+them, which include the reviews the core loop has put due; then repair paths
+opened by a struggle trigger; then paths that close a gap the student chose to
+close; then lessons. Lessons go first to the topics of the current term's
+courses, up to a fixed share of the week (60\% by default), then to the goal's
+topics, and time that one side leaves unused passes to the other. Repairs take at
+most half of the time on their side. A topic that
+does not fit is left out with a stated reason: it waits on a check, it waits on
+a struggling prerequisite, it has no time left this week, or the catalogue has no
+material for it. Interests only reorder what is already scheduled. Because the
+week is a function of the current state and the semester plan alone, it is
+rebuilt after every event without calling the solver.
+
+\subsection{Validation against all constraints}
+A solver can be correct while the surrounding code is not, so every plan is
+re-checked by an independent verifier that recomputes each rule from the stored
+facts (Algorithm~\ref{alg:plan}). It checks the semester window, unknown or
+duplicate courses, courses already passed or rejected, offerings, CGPA
+eligibility, per-semester and total credit caps, contact hours, the online
+allowance, prerequisites, programme and slot rules, and the weekly minutes
+against the student's available hours. A plan with any violation is rejected
+and never shown, and every course in a displayed plan is a real course code from
+the knowledge base. Figure~\ref{fig:validate} shows the flow.
+
+\begin{algorithm}[t]
+\caption{Plan, verify, explain}
+\label{alg:plan}
+\begin{algorithmic}[1]
+\Require profile $P$, goal $G$, graph $K$, student rules $R_u$
+\State $(G, R_u) \gets$ \Call{ParseAndCheck}{text} \Comment{model, then code}
+\State $M \gets$ \Call{BuildModel}{$P, G, K, R_u$} \Comment{named groups}
+\State $x \gets$ \Call{Solve}{$M$}
+\If{$x$ infeasible}
+  \State \Return \Call{Repair}{$M$} \Comment{Algorithm~\ref{alg:nearest}}
+\EndIf
+\State $V \gets$ \Call{Verify}{$x, P, K$} \Comment{from scratch}
+\If{$V \neq \emptyset$} \State \Return reject \EndIf
+\State store new version with diff; \Return \Call{Explain}{$x$}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]\centering
+\figValidate
+\caption{Code builds the plan and an independent verifier accepts or rejects
+it; the model only interprets the request and words the explanation.}
+\label{fig:validate}
+\end{figure}

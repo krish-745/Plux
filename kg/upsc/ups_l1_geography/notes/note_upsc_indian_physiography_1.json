@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_indian_physiography_1",
+    "course_id": "ups_l1_geography",
+    "from_source": "xsrc_702a61e0141f",
+    "title": "Himalayan divisions and evolution",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_indian_physiography",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_indian_physiography_1.md"
+  }
+]

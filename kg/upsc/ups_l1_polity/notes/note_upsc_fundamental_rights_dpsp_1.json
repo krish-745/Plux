@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_fundamental_rights_dpsp_1",
+    "course_id": "ups_l1_polity",
+    "from_source": "xsrc_85eb2397f36b",
+    "title": "Fundamental Rights and Article 32",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_fundamental_rights_dpsp",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_fundamental_rights_dpsp_1.md"
+  }
+]

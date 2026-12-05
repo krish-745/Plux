@@ -95,6 +95,10 @@ def verify_plan(
             v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}{credit_ref}")
         if hrs_cap is not None and load_hr > hrs_cap + 1e-9:
             v.append(f"semester {s}: {load_hr} contact hours a week over the cap of {hrs_cap}{hours_ref}")
+    if profile.max_remaining_credits is not None:
+        left = sum(kg.courses[c].credits for c in placed if c in kg.courses)
+        if left > profile.max_remaining_credits + 1e-9:
+            v.append(f"{left:g} credits planned, over the remaining-credits ceiling of {profile.max_remaining_credits:g}")
     if online := registration.online_cap:
         planned = sum(kg.courses[c].credits for c in placed if c in kg.courses and kg.courses[c].mode == "online")
         cap = ordinance.to_graph_credits(online.row["value"])

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_budget_deficits_2",
+    "course_id": "ups_l1_economy",
+    "from_source": "xsrc_5ed5d0b34347",
+    "title": "Budget process and parliamentary control",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_budget_deficits",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_budget_deficits_2.md"
+  }
+]

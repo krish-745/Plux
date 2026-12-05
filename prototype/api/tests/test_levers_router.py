@@ -4,11 +4,8 @@ Seed students only (S-ids from evals/students/profiles); the hidden truth is nev
 from __future__ import annotations
 
 import json
-from types import SimpleNamespace
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 from ortools.sat.python import cp_model
 
 from app.planner.transcript_config import CONFIG
@@ -159,17 +156,6 @@ def test_offering_lever_valid_and_blocked(client, record_property) -> None:
     record_property("adobe_4", first)
 
 
-def _missing_credit_source(client, sid=SID):
-    response = client.post(f"/api/engine2/{sid}/levers/credits", json={"value": 2, "elective_slots": 0})
-    assert response.status_code == 503
-    body = response.json()
-    assert body["error"] == "blocked" and set(body) == {"error", "detail"}
-    assert body["detail"]["blocked_by"] == "missing_source"
-    assert "not published" in body["detail"]["rule_text"]
-    assert "T033" in body["detail"]["rule_text"] and body["detail"]["nearest"] is None
-    return body
-
-
 def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkeypatch, record_property) -> None:
     sid = COURSE_SID
 
@@ -221,7 +207,6 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
             assert timeout["detail"]["blocked_by"] == "planning_timeout" and timeout["detail"]["nearest"] is None
             assert persisted(w) == baseline
 
-        missing = _missing_credit_source(client, sid)
         assert persisted(w) == baseline
         first = client.post(goal_path, json={"goal_id": profile.goal_id})
         assert first.status_code == 200, first.text
@@ -246,8 +231,8 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
         assert REGISTERED_COURSE in plan["semesters"][str(semester)]
         assert move_registered_course().json() == placement and persisted(w) == stored
         return receipt(
-            baseline, (stored, empty, conflict, timeout, missing, placement), conflict["detail"]["rule_text"],
-            verifier_violations=violations, missing_source=missing["detail"], conflict=conflict["detail"],
+            baseline, (stored, empty, conflict, timeout, placement), conflict["detail"]["rule_text"],
+            verifier_violations=violations, conflict=conflict["detail"],
             timeout=timeout["detail"], nearest=placement["detail"]["nearest"],
             scope="Synthetic conflicting cap, injected timeout and the runtime’s missing-source response.",
         )
@@ -257,33 +242,64 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
     record_property("adobe_8", first)
 
 
-def test_credits_lever_needs_the_rule_rows(client, record_property) -> None:
+def _unchanged(w, sid, before) -> bool:
+    return (w.profile(sid), w.latest(sid)) == before
+
+
+def test_credits_lever_replans_within_the_rules_or_refuses_with_the_best_option(client, record_property) -> None:
     w = world()
-    before = (w.profile(SID), w.latest(SID))
-    body = _missing_credit_source(client)
-    assert _missing_credit_source(client) == body
-    assert (w.profile(SID), w.latest(SID)) == before
-    record_property("adobe_2", receipt(before, body, body["detail"]["rule_text"]))
+    before = (w.profile(GRADE_SID), w.latest(GRADE_SID))
+    path = f"/api/engine2/{GRADE_SID}/levers/credits"
+    total = levers_router.rule_levers.plan_credits(w, before[1][1])  # latest() is (version, plan)
 
+    fits = client.post(path, json={"value": total})
+    assert fits.status_code == 200, fits.text
+    ok = fits.json()
+    assert ok["limits"]["remaining_credits"]["rule"] == "REMAINING_CREDITS"
+    assert "unsourced, needs confirmation" in ok["limits"]["remaining_credits"]["source"]
+    assert ok["card"].startswith("Edit: remaining credits limited to")
 
-@pytest.mark.parametrize(("kind", "payload", "rule"), [
-    ("credits", {"value": 2, "elective_slots": 0}, "minimum remaining credits and elective slots"),
-    ("minor", {"value": "Computing"}, "minor_cgpa"),
-])
-def test_unpublished_levers_return_a_blocked_reply_without_planning(monkeypatch, kind, payload, rule) -> None:
-    monkeypatch.setattr(levers_router, "world", lambda: SimpleNamespace(student_ids={SID}))
-    app = FastAPI()
-    app.include_router(levers_router.router)
-    with TestClient(app) as client:
-        response = client.post(f"/api/engine2/{SID}/levers/{kind}", json=payload)
-
-    assert response.status_code == 503
-    body = response.json()
+    refused = client.post(path, json={"value": 5})
+    assert refused.status_code == 409, refused.text
+    body = refused.json()
     assert body["error"] == "blocked" and set(body) == {"error", "detail"}
     detail = body["detail"]
-    assert set(detail) == {"blocked_by", "rule_text", "nearest"}
-    assert detail["blocked_by"] == "missing_source" and detail["nearest"] is None
-    assert all(text in detail["rule_text"] for text in (rule, "not published", "T033"))
+    assert "REMAINING_CREDITS" in detail["blocked_by"]  # the solver names the ceiling; programme rules may or may not join it
+    assert "unsourced, needs confirmation" in detail["rule_text"] and detail["nearest"]
+    assert client.post(path, json={"value": 5}).json() == body  # deterministic
+    assert _unchanged(w, GRADE_SID, before)  # a preview writes nothing
+
+    slots = client.post(path, json={"elective_slots": 0})
+    assert slots.status_code == 200, slots.text
+    assert slots.json()["limits"]["elective_slots"]["asked"] == 0
+    assert "open elective slots left" in slots.json()["card"]
+    assert client.post(path, json={}).status_code == 422
+    assert client.post(path, json={"value": -1}).status_code == 422
+    assert _unchanged(w, GRADE_SID, before)
+    record_property("adobe_2", receipt(before, (ok, body), detail["rule_text"]))
+
+
+def test_cgpa_lever_probe(client, record_property) -> None:
+    w = world()
+    before = (w.profile(GRADE_SID), w.latest(GRADE_SID))
+    path = f"/api/engine2/{GRADE_SID}/levers/minor"
+    high = client.post(path, json={"value": 9, "minor": "business-studies"})
+    low = client.post(path, json={"value": 6.5, "minor": "business-studies"})
+    assert high.status_code == low.status_code == 200, (high.text, low.text)
+    up, down = high.json()["eligibility"], low.json()["eligibility"]
+    assert [m["eligible"] for m in up["minors"]] == [True]
+    assert [m["eligible"] for m in down["minors"]] == [False]
+    reason = down["minors"][0]["reason"]
+    assert "CGPA_BELOW_MIN (6.5 < 7.5)" in reason and "R012" in reason
+    assert low.json()["card"].startswith("Edit: CGPA ") and "not eligible" in low.json()["card"]
+    assert up["cgpa_after"] == 9 and down["cgpa_after"] == 6.5
+    every = client.post(path, json={"value": 6.5}).json()["eligibility"]
+    assert every["eligible_count"] == 0 and every["minors"]
+    assert client.post(path, json={"value": 11}).status_code == 422
+    assert client.post(path, json={"value": "Computing"}).status_code == 422
+    assert client.post(path, json={"value": 8, "minor": "nonsense"}).status_code == 422
+    assert _unchanged(w, GRADE_SID, before)
+    record_property("adobe_3", receipt(before, (high.json(), low.json()), reason))
 
 
 def test_errors_and_the_plan_route(client) -> None:

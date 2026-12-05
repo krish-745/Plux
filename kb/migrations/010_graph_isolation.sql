@@ -1,6 +1,6 @@
 -- Graphs can't merge (kg-retrieval-plan step 1). The loader already keeps them apart; this makes Postgres refuse any edge
 -- that breaks the rules, from Adminer edits or a future loader bug too:
---   founder, design: both ends in the edge's graph;
+--   founder, design, upsc: both ends in the edge's graph;
 --   cs, me: each end in that graph or in common, never in the other department's graph;
 --   common: both ends in common.
 -- An edge's graph is the graph of its non-common end (common when both ends are in it). A trigger fills graph,
@@ -45,6 +45,6 @@ ALTER TABLE kg_edges ADD CONSTRAINT kg_edges_dst_graph_fkey FOREIGN KEY (dst, ds
 ALTER TABLE kg_edges DROP CONSTRAINT IF EXISTS kg_edges_graph_check;
 ALTER TABLE kg_edges ADD CONSTRAINT kg_edges_graph_check CHECK (
     src_graph IN (graph, 'common') AND dst_graph IN (graph, 'common')
-    AND (graph NOT IN ('founder', 'design') OR (src_graph = graph AND dst_graph = graph)));
+    AND (graph NOT IN ('founder', 'design', 'upsc') OR (src_graph = graph AND dst_graph = graph)));
 
 CREATE INDEX IF NOT EXISTS kg_edges_graph_idx ON kg_edges (graph);

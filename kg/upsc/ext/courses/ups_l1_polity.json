@@ -1,0 +1,84 @@
+{
+ "course_id": "ups_l1_polity",
+ "course_name": "Polity, Constitution and governance",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_constitution",
+   "name": "The Constitution",
+   "children": [
+    {
+     "id": "ups_constitution_making",
+     "name": "Making of the Constitution and its sources"
+    },
+    {
+     "id": "ups_fundamental_rights_dpsp",
+     "name": "Fundamental rights, directive principles and duties",
+     "requires": [
+      "ups_constitution_making"
+     ]
+    },
+    {
+     "id": "ups_basic_structure",
+     "name": "Amendment and the basic structure doctrine",
+     "requires": [
+      "ups_fundamental_rights_dpsp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_institutions",
+   "name": "Institutions",
+   "children": [
+    {
+     "id": "ups_parliament_legislation",
+     "name": "Parliament and how a bill becomes law",
+     "requires": [
+      "ups_constitution_making"
+     ]
+    },
+    {
+     "id": "ups_executive_judiciary",
+     "name": "Executive, judiciary and judicial review",
+     "requires": [
+      "ups_constitution_making"
+     ]
+    },
+    {
+     "id": "ups_federalism",
+     "name": "Centre-state relations and local government",
+     "requires": [
+      "ups_constitution_making"
+     ]
+    },
+    {
+     "id": "ups_constitutional_bodies",
+     "name": "Constitutional and statutory bodies"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_governance",
+   "name": "Governance",
+   "children": [
+    {
+     "id": "ups_rti_accountability",
+     "name": "Transparency, RTI and citizen charters"
+    },
+    {
+     "id": "ups_civil_services_role",
+     "name": "The role of the civil services"
+    },
+    {
+     "id": "ups_comparative_politics",
+     "name": "Comparing political systems"
+    }
+   ]
+  }
+ ]
+}

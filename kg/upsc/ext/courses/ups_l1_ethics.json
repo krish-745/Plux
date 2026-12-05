@@ -1,0 +1,57 @@
+{
+ "course_id": "ups_l1_ethics",
+ "course_name": "Ethics, integrity and aptitude",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_theory",
+   "name": "Ethical theory",
+   "children": [
+    {
+     "id": "ups_normative_ethics",
+     "name": "Normative ethics: consequences, duties, virtues"
+    },
+    {
+     "id": "ups_moral_thinkers",
+     "name": "Moral thinkers and their ideas",
+     "requires": [
+      "ups_normative_ethics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_public_ethics",
+   "name": "Ethics in public life",
+   "children": [
+    {
+     "id": "ups_integrity_probity",
+     "name": "Integrity, probity and transparency"
+    },
+    {
+     "id": "ups_whistleblowing",
+     "name": "Whistleblowing and conflicts of interest",
+     "requires": [
+      "ups_integrity_probity"
+     ]
+    },
+    {
+     "id": "ups_emotional_intelligence",
+     "name": "Empathy and emotional intelligence"
+    },
+    {
+     "id": "ups_ethics_case_studies",
+     "name": "Working through an ethics case study",
+     "requires": [
+      "ups_normative_ethics",
+      "ups_integrity_probity"
+     ]
+    }
+   ]
+  }
+ ]
+}

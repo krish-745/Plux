@@ -16,9 +16,9 @@ import re
 
 from kb import db, figures, sources
 
-GRAPHS = ("common", "cs", "me", "econ", "founder", "design")
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design", "upsc")
 VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"), "econ": ("econ", "common"),
-           "founder": ("founder",), "design": ("design",)}
+           "founder": ("founder",), "design": ("design",), "upsc": ("upsc",)}
 
 
 def visible(graph: str) -> tuple[str, ...]:

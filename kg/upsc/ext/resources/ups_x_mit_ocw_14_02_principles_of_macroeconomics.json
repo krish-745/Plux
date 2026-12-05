@@ -1,0 +1,701 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_14_02_principles_of_macroeconomics",
+  "name": "MIT OCW 14.02 Principles of Macroeconomics",
+  "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_823602310949",
+   "title": "Lecture 10: Quiz 1 Review transcript",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-10-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_823602310949",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6d08f194ee0a",
+   "title": "Lecture 11: The IS-LM-PC Model transcript",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-11-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d08f194ee0a",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c01be0d56720",
+   "title": "Lecture 12: IS-LM-PC Model continued transcript",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-12-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c01be0d56720",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_531bb87b463c",
+   "title": "Lecture 13: The Facts of Growth transcript",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-13-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_531bb87b463c",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_055a1e6575ab",
+   "title": "Lecture 14: Saving, Capital Accumulation, and Output transcript",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-14-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_055a1e6575ab",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_35cdd18c4059",
+   "title": "Lecture 15: Technological Progress and Growth transcript",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-15-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_35cdd18c4059",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7eb279e8aa05",
+   "title": "Lecture 16: Convergence and Cross-Country Variation transcript",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-16-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7eb279e8aa05",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8f6b774498fe",
+   "title": "Lecture 17: Introduction to Open Economy transcript",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-17-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f6b774498fe",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_527d9b2cfc9b",
+   "title": "Lecture 18: Quiz 2 Review transcript",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-18-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_527d9b2cfc9b",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_928f478a1edb",
+   "title": "Lecture 19: The Goods Market in the Open Economy transcript",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-19-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_928f478a1edb",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6694ea64e711",
+   "title": "Lecture 1: Introduction to 14.02 Principles of Macroeconomics transcript",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-1-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6694ea64e711",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e4fb3743967b",
+   "title": "Lecture 20: The Mundell-Fleming Model transcript",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-20-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e4fb3743967b",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_abebfe77eded",
+   "title": "Lecture 21: Exchange Rate Regimes transcript",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-21-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_abebfe77eded",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bc57f0a0e02a",
+   "title": "Lecture 22: Financial Markets and Expectations transcript",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-22-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bc57f0a0e02a",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c7df19360f3d",
+   "title": "Lecture 23: Asset Pricing transcript",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-23-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c7df19360f3d",
+   "covers": [
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3272d3b29c5a",
+   "title": "Lecture 24: IS-LM and Expectations transcript",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-24-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3272d3b29c5a",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_33cc7cd73882",
+   "title": "Lecture 25: Quiz 3 Review transcript",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-25-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_33cc7cd73882",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_aa5a6c2afdeb",
+   "title": "Lecture 2: Basic Macroeconomic Concepts transcript",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-2-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa5a6c2afdeb",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_56f04332fb34",
+   "title": "Lecture 3: The Goods Market transcript",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-3-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_56f04332fb34",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4f785b9b9b77",
+   "title": "Lecture 4: The Financial Market transcript",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-4-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f785b9b9b77",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6f9eaa25ceb3",
+   "title": "Lecture 5: IS-LM Model transcript",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-5-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f9eaa25ceb3",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_97475df082cc",
+   "title": "Lecture 6: IS-LM, continued transcript",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-6-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_97475df082cc",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_511908faa37b",
+   "title": "Lecture 7: An Extended IS-LM Model transcript",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-7-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_511908faa37b",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f79847ec1316",
+   "title": "Lecture 8: The Labor Market transcript",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-8-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f79847ec1316",
+   "covers": [
+    {
+     "skill": "ups_national_income",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a1c9d884e02a",
+   "title": "Lecture 9: The Phillips Curve and Inflation transcript",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/1402-sp23-lecture-9-v2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a1c9d884e02a",
+   "covers": [
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_inflation_money",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9caad93daff4",
+   "title": "Quiz 01",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/mit14_02_s23_quiz1_no_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9caad93daff4",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e6eb4c8ea612",
+   "title": "Quiz 01 Solutions",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/mit14_02_s23_quiz1_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e6eb4c8ea612",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f8ac78f8fb76",
+   "title": "Quiz 02 with solutions",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/mit14_02_s23_quiz2_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8ac78f8fb76",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c5ea34a0a036",
+   "title": "Quiz 03",
+   "role": "practice",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/mit14_02_s23_quiz3_no_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c5ea34a0a036",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3ff6fbe8ae45",
+   "title": "Quiz 03 Solutions",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/resources/mit14_02_s23_quiz3_solutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ff6fbe8ae45",
+   "covers": [
+    {
+     "skill": "ups_external_sector",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_is_lm_policy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

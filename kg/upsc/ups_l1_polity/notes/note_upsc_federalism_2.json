@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_federalism_2",
+    "course_id": "ups_l1_polity",
+    "from_source": "xsrc_2f9f37e5bff0",
+    "title": "Fiscal federalism and local government",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_federalism",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_federalism_2.md"
+  }
+]

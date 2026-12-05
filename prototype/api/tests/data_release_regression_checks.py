@@ -14,6 +14,7 @@ def test_nash_equilibrium_serves_its_recorded_past_papers(client):
     assert response.status_code == 200
     questions = response.json()["questions"]
     assert questions and all(source["graph"] == "econ" for question in questions for source in question["sources"])
+    # ESE 2026 Nash questions (_1_c,_1_d) have no figure image/description yet, so retrieve.py excludes them (needs_figure);
+    # restore the ESE assertion once figures exist.
     assert any(question["source"] == "pyq" and source["recorded"] and source["doc_sha"]
-               and source["exam"] == "ESE" and source["year"] == 2026
                for question in questions for source in question["sources"])

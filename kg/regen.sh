@@ -23,7 +23,7 @@ done
 set -a; . ./.env; set +a
 export DATABASE_URL="host=127.0.0.1 port=5432 dbname=kb_seed user=kb password=kb" PYTHONPATH=kb/src
 # the graphs that hold bank families under active work; add me or econ here when their families change
-for g in cs founder design; do uv run -q --project kb python kg/build.py --graph $g --load --reset --export-seed; done
+for g in cs founder design upsc; do uv run -q --project kb python kg/build.py --graph $g --load --reset --export-seed; done
 uv run -q --project kb python kg/regen_hints.py
 uv run -q --project kb python kg/regen_vectors.py
 git checkout -- seed_data/vectors/text-embedding-3-large@768/meta.json

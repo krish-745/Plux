@@ -1,0 +1,880 @@
+{
+ "course": {
+  "id": "ups_x_wikibooks_world_history",
+  "name": "Wikibooks - World History",
+  "url": "https://en.wikibooks.org/",
+  "licence": null,
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_e0b86e2a0030",
+   "title": "World History",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/World_History",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e0b86e2a0030",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1786afee7221",
+   "title": "World History/A New Millennium",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikibooks.org/wiki/World_History/A_New_Millennium",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1786afee7221",
+   "covers": [
+    {
+     "skill": "ups_migration_diaspora",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_216c913b76bb",
+   "title": "World History/Age of Discovery & Imperialism",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/World_History/Age_of_Discovery_&_Imperialism",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_216c913b76bb",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e79f6c64038f",
+   "title": "World History/Ancient Civilizations",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/World_History/Ancient_Civilizations",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e79f6c64038f",
+   "covers": [
+    {
+     "skill": "ups_ancient_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c438db256c0a",
+   "title": "World History/Ancient Greece and Alexander the Great",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/World_History/Ancient_Greece_and_Alexander_the_Great",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c438db256c0a",
+   "covers": [
+    {
+     "skill": "ups_ancient_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6c5d91c73a8b",
+   "title": "World History/Ancient Kingdoms of Africa",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/World_History/Ancient_Kingdoms_of_Africa",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6c5d91c73a8b",
+   "covers": [
+    {
+     "skill": "ups_ancient_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a03c52be6ef2",
+   "title": "World History/AP World History Standard",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/World_History/AP_World_History_Standard",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a03c52be6ef2",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4187c4c8c2a0",
+   "title": "World History/Big Geography",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/World_History/Big_Geography",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4187c4c8c2a0",
+   "covers": [
+    {
+     "skill": "ups_migration_diaspora",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_27ac52e08deb",
+   "title": "World History/Causes and course of the First World War",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/World_History/Causes_and_course_of_the_First_World_War",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_27ac52e08deb",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_84f6ecbb7aab",
+   "title": "World History/Causes and course of the Second World War",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/World_History/Causes_and_course_of_the_Second_World_War",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_84f6ecbb7aab",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0a5814be71a3",
+   "title": "World History/Changes in East Asia",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/World_History/Changes_in_East_Asia",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0a5814be71a3",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ecfe0ad57ff7",
+   "title": "World History/Changes in Eurasia - Mongol Conquest and Aftermath",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/World_History/Changes_in_Eurasia_-_Mongol_Conquest_and_Aftermath",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ecfe0ad57ff7",
+   "covers": [
+    {
+     "skill": "ups_medieval_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3ceb80a289b7",
+   "title": "World History/Civilization and Empires in the Indian Subcontinent",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/World_History/Civilization_and_Empires_in_the_Indian_Subcontinent",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3ceb80a289b7",
+   "covers": [
+    {
+     "skill": "ups_ancient_india",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_medieval_india",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_10b2f0e71090",
+   "title": "World History/Conflicts",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/World_History/Conflicts",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_10b2f0e71090",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d6ea247eb81b",
+   "title": "World History/Consequences of the Second World War",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/World_History/Consequences_of_the_Second_World_War",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d6ea247eb81b",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_cce8b2c1af96",
+   "title": "World History/Effects of the First World War",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/World_History/Effects_of_the_First_World_War",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cce8b2c1af96",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_921432027991",
+   "title": "World History/Exam Prep",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/World_History/Exam_Prep",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_921432027991",
+   "covers": [
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_mcq_technique",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_30f4f07a3f06",
+   "title": "World History/Major Figures",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/World_History/Major_Figures",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_30f4f07a3f06",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f5803a46ebb1",
+   "title": "World History/Middle Eastern Empires",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/World_History/Middle_Eastern_Empires",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f5803a46ebb1",
+   "covers": [
+    {
+     "skill": "ups_medieval_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_fe1ac5919f0b",
+   "title": "World History/Napoleonic Europe and Reactionism",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/World_History/Napoleonic_Europe_and_Reactionism",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fe1ac5919f0b",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_67b8f5db9b8c",
+   "title": "World History/Operation: Blank Check",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/World_History/Operation:_Blank_Check",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_67b8f5db9b8c",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bec0b53e6f3e",
+   "title": "World History/Precolumbian History of the Americas",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikibooks.org/wiki/World_History/Precolumbian_History_of_the_Americas",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bec0b53e6f3e",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ce950bdc6cb2",
+   "title": "World History/Prologue",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/World_History/Prologue",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ce950bdc6cb2",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4372e47f7eef",
+   "title": "World History/Religious Wars in Europe",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/World_History/Religious_Wars_in_Europe",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4372e47f7eef",
+   "covers": [
+    {
+     "skill": "ups_medieval_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dd98b3a097d0",
+   "title": "World History/Revolution, Change, and philosophy",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/World_History/Revolution,_Change,_and_philosophy",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dd98b3a097d0",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_aaa075ece0f8",
+   "title": "World History/Samo's Empire",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/World_History/Samo's_Empire",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_aaa075ece0f8",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_097a0513a4b3",
+   "title": "World History/Technology",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikibooks.org/wiki/World_History/Technology",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_097a0513a4b3",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_83e4ed18bdc0",
+   "title": "World History/The Age of Imperialism, Part II",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Age_of_Imperialism,_Part_II",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_83e4ed18bdc0",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b66f53a2f6d2",
+   "title": "World History/The Cold War",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Cold_War",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b66f53a2f6d2",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5193cb616551",
+   "title": "World History/The Collapse of Imperialism - Freedom, Change, and Revolution",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Collapse_of_Imperialism_-_Freedom,_Change,_and_Revolution",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5193cb616551",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_fafb6f942c41",
+   "title": "World History/The First Chinese Dynasties",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_First_Chinese_Dynasties",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fafb6f942c41",
+   "covers": [
+    {
+     "skill": "ups_ancient_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2cd89e07891c",
+   "title": "World History/The Industrial Revolution",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Industrial_Revolution",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2cd89e07891c",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_612188a0be02",
+   "title": "World History/The Interwar Years",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Interwar_Years",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_612188a0be02",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_af03d469c2e6",
+   "title": "World History/The Middle Ages in Europe",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Middle_Ages_in_Europe",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_af03d469c2e6",
+   "covers": [
+    {
+     "skill": "ups_medieval_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_38319acb9691",
+   "title": "World History/The Renaissance in Europe",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Renaissance_in_Europe",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_38319acb9691",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_959edd6359a5",
+   "title": "World History/The Rise of Dictatorship and Totalitarianism",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Rise_of_Dictatorship_and_Totalitarianism",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_959edd6359a5",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a53ecc1331dc",
+   "title": "World History/The Rise of Dictatorship and Totalitarianism/Quick Quiz",
+   "role": "practice",
+   "ord": 37,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Rise_of_Dictatorship_and_Totalitarianism/Quick_Quiz",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a53ecc1331dc",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f6cf83a0f847",
+   "title": "World History/The Rise of Nationalism and the Nation-state",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Rise_of_Nationalism_and_the_Nation-state",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f6cf83a0f847",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b595d80350a6",
+   "title": "World History/The Roman Empire",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Roman_Empire",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b595d80350a6",
+   "covers": [
+    {
+     "skill": "ups_ancient_india",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d6fcafae62d6",
+   "title": "World History/The Russian Revolution",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Russian_Revolution",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d6fcafae62d6",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_18e0d7fc315d",
+   "title": "World History/The Unification of China",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_Unification_of_China",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_18e0d7fc315d",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1688b8675c20",
+   "title": "World History/The World Economy",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://en.wikibooks.org/wiki/World_History/The_World_Economy",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1688b8675c20",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_726fd12116cf",
+   "title": "World History/World Religions",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://en.wikibooks.org/wiki/World_History/World_Religions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_726fd12116cf",
+   "covers": [
+    {
+     "skill": "ups_world_history_revolutions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}
