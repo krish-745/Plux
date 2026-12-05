@@ -1,0 +1,116 @@
+/* Studio: Sheet. A spreadsheet on the app's matte stock: the book is raised, the grid is drawn in hairlines, the
+   cells the student owns are the brighter ones. Screen custom properties are prefixed --sh1-. */
+
+/* one view: the room is the window's height and leaves the dock's room itself */
+.ar1-room.sh1-room { --sh1-row: 30px; --sh1-colh: 26px; box-sizing: border-box; align-content: start; min-height: 0; height: 100vh; padding: 88px 48px 96px; }
+html:not([data-edition='proto']) body:has(.sh1-room)::after { display: none; }
+
+.sh1-body { display: grid; grid-template-columns: minmax(0, 1fr) 248px; align-items: start; gap: 32px; width: min(1240px, 100%); margin-top: 22px; }
+
+/* ---------- the book: formula bar, grid, foot ---------- */
+.sh1-book { position: relative; display: grid; border-radius: var(--r-lg); background: var(--stock, #2a2826); box-shadow: var(--raised); overflow: hidden; }
+.sh1-book::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--rim); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+.sh1-fbar { display: grid; grid-template-columns: 64px 28px minmax(0, 1fr); align-items: center; height: 42px; padding: 0 10px; border-bottom: 1px solid var(--line); }
+.sh1-addr { display: grid; place-items: center; height: 26px; border-radius: var(--r-xs); background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); color: var(--text); font: 650 var(--t-caption)/1 var(--ui); font-variant-numeric: tabular-nums; }
+.sh1-fx { justify-self: center; color: var(--faint); font: italic 600 var(--t-caption)/1 Georgia, serif; }
+.sh1-fin { all: unset; box-sizing: border-box; width: 100%; height: 30px; padding: 0 10px; border-radius: var(--r-xs); color: var(--text); font: 500 var(--t-small)/30px var(--mono, ui-monospace, monospace); }
+.sh1-fin:focus { background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.sh1-fin.is-formula { color: var(--c-blue); }
+.sh1-fin::placeholder { color: var(--faint); font-family: var(--ui); }
+.sh1-fin[readonly] { color: var(--soft); font-family: var(--ui); }
+.sh1-fmark { padding: 0 10px; color: var(--soft); font: 600 var(--t-small)/1 var(--ui); }
+
+.sh1-gridwrap { outline: none; }
+.sh1-gridwrap:focus-visible .sh1-cell.on { box-shadow: inset 0 0 0 2px var(--brand-amber); }
+
+/* ---------- the grid ---------- */
+.sh1-grid { --sh1-a: minmax(200px, 1.1fr); display: grid; grid-template-columns: 40px var(--sh1-a) 150px minmax(220px, 1.6fr) 72px; grid-auto-rows: var(--sh1-row); font: 500 var(--t-small)/1 var(--ui); user-select: none; }
+.sh1-corner, .sh1-colh, .sh1-rowh { display: grid; place-items: center; background: rgb(var(--paper-rgb) / 0.03); color: var(--faint); font: 600 var(--t-micro)/1 var(--ui); font-variant-numeric: tabular-nums; }
+.sh1-corner, .sh1-colh { height: var(--sh1-colh); }
+.sh1-colh { border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+.sh1-corner { border-bottom: 1px solid var(--line); }
+.sh1-rowh { border-bottom: 1px solid rgb(var(--paper-rgb) / 0.05); }
+.sh1-colh.on, .sh1-rowh.on { background: rgb(var(--paper-rgb) / 0.09); color: var(--text); }
+.sh1-grid > .sh1-corner { grid-row: 1; }
+
+.sh1-cell { position: relative; display: flex; align-items: center; min-width: 0; padding: 0 10px; border-left: 1px solid rgb(var(--paper-rgb) / 0.05); border-bottom: 1px solid rgb(var(--paper-rgb) / 0.05); color: var(--soft); cursor: cell; white-space: nowrap; }
+.sh1-v { overflow: hidden; text-overflow: ellipsis; }
+.sh1-cell.is-head { color: var(--faint); font: 650 var(--t-caption)/1 var(--ui); background: rgb(var(--paper-rgb) / 0.02); }
+.sh1-cell.is-how { color: var(--faint); font: 500 var(--t-caption)/1 var(--mono, ui-monospace, monospace); }
+.sh1-cell.is-input { color: var(--text); background: rgb(var(--paper-rgb) / 0.035); }
+.sh1-cell.is-val { font: 600 var(--t-small)/1 var(--ui); font-variant-numeric: tabular-nums; }
+.sh1-cell.is-num { justify-content: flex-end; }
+.sh1-cell.is-err .sh1-v { color: var(--brand-amber); font-weight: 650; }
+.sh1-cell.is-spare, .sh1-cell.is-last, .sh1-rowh:nth-last-child(-n + 5) { filter: brightness(0.7); }
+.sh1-ph { color: var(--faint); font: italic 500 var(--t-caption)/1 var(--ui); filter: brightness(0.85); }
+
+/* the active cell, with the fill handle at its corner */
+.sh1-cell.on { z-index: 2; box-shadow: inset 0 0 0 2px var(--brand-amber); background: rgb(var(--paper-rgb) / 0.06); }
+.sh1-handle { position: absolute; right: -4px; bottom: -4px; width: 7px; height: 7px; border-radius: 2px; background: var(--brand-amber); box-shadow: 0 0 0 1.5px var(--stock, #2a2826); }
+.sh1-in { all: unset; box-sizing: border-box; width: 100%; height: 100%; color: var(--text); font: 600 var(--t-small)/1 var(--mono, ui-monospace, monospace); caret-color: var(--brand-amber); }
+
+/* a formula's references: each one boxed in its own tint, as a sheet colours them */
+.sh1-cell[data-ref] { box-shadow: inset 0 0 0 1.5px var(--sh1-ref); background: color-mix(in srgb, var(--sh1-ref) 10%, transparent); }
+.sh1-cell.on[data-ref] { box-shadow: inset 0 0 0 2px var(--brand-amber); }
+
+/* a comment's mark: the folded corner */
+.sh1-noted { position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent var(--brand-amber) transparent transparent; }
+.sh1-dd { position: absolute; right: 8px; color: var(--faint); }
+.sh1-cell:has(.sh1-dd) .sh1-v { padding-right: 16px; }
+
+/* the ripple: a changed number runs through every cell that reads it, nearest first */
+.sh1-cell[data-flash]::after { content: ''; position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; animation: sh1-wash 640ms var(--m-out) both; animation-delay: calc(var(--sh1-d, 0) * 120ms); }
+.sh1-cell[data-flash] .sh1-v { animation: sh1-take 520ms var(--m-out) both; animation-delay: calc(var(--sh1-d, 0) * 120ms); }
+@keyframes sh1-wash { 0% { opacity: 0; } 18% { opacity: 0.16; } 100% { opacity: 0; } }
+@keyframes sh1-take { 0% { transform: translateY(5px); filter: blur(1px); } 100% { transform: none; filter: none; } }
+
+/* pins drop on as code checks each place */
+.sh1-pin { position: absolute; z-index: 3; left: -11px; top: 50%; translate: 0 -50%; animation: sh1-pin 320ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@keyframes sh1-pin { from { transform: translateY(-8px) scale(0.6); filter: blur(2px); } }
+.sh1-room[data-phase='marking'] .sh1-cell:not(.on):not(:has(.sh1-pin)) { filter: brightness(0.72); transition: filter 240ms var(--m-out); }
+
+/* ---------- the foot ---------- */
+.sh1-foot { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 12px 0 0; border-top: 1px solid var(--line); background: rgb(var(--paper-rgb) / 0.02); }
+.sh1-tab { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 16px; background: var(--stock, #2a2826); border-right: 1px solid var(--line); color: var(--text); font: 600 var(--t-caption)/1 var(--ui); box-shadow: inset 0 2px 0 var(--brand-amber); }
+.sh1-stat { display: inline-flex; align-items: center; gap: 8px; color: var(--faint); font: 500 var(--t-caption)/1 var(--ui); }
+.sh1-stat > i { font-style: normal; }
+.sh1-stat .is-err { color: var(--brand-amber); }
+
+/* ---------- the side: Plux's comment, the keys, the live line ---------- */
+.sh1-side { display: grid; gap: 22px; padding-top: 42px; }
+.sh1-note { position: relative; display: grid; gap: 10px; margin: 0; padding: 14px 16px 16px; border-radius: var(--r-md); background: var(--stock-up, #33302d); box-shadow: var(--raised); }
+.sh1-note::before { content: ''; position: absolute; left: -6px; top: 20px; width: 12px; height: 12px; rotate: 45deg; border-radius: 2px; background: var(--stock-up, #33302d); }
+.sh1-note figcaption { display: flex; align-items: center; gap: 8px; font: 650 var(--t-small)/1 var(--ui); }
+.sh1-note figcaption span { color: var(--faint); font-weight: 600; }
+.sh1-note p { margin: 0; color: var(--soft); font: 500 var(--t-small)/1.45 var(--ui); text-wrap: pretty; }
+.sh1-keys { display: grid; gap: 9px; margin: 0; padding: 0 4px; }
+.sh1-keys > div { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 8px; }
+.sh1-keys dt { color: var(--soft); font: 600 var(--t-caption)/1 var(--ui); }
+.sh1-keys dd { margin: 0; color: var(--faint); font: 500 var(--t-caption)/1.3 var(--ui); }
+.sh1-live { margin: 0; padding: 0 4px; color: var(--soft); font: 500 var(--t-small)/1.45 var(--ui); }
+.sh1-live b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- the report's copy: the sheet as handed in, smaller ---------- */
+.sh1-room.is-report { padding-top: 88px; }
+.sh1-room.is-report .ak-report { gap: 20px; }
+.sh1-room.is-report .ak-report-head { gap: 8px; }
+.sh1-room.is-report .ak-report-head h1 { font-size: var(--t-display); }
+.sh1-room.is-report .ak-report-saved { margin-top: 10px; }
+.sh1-room.is-report .ak-report-acts { margin-top: 14px; }
+.sh1-grid.is-mini { --sh1-row: 23px; --sh1-colh: 20px; --sh1-a: minmax(150px, 1fr); grid-template-columns: 28px var(--sh1-a) 92px minmax(110px, 1fr) 0; overflow: hidden; border-radius: var(--r-md); background: var(--stock, #2a2826); box-shadow: var(--raised); font-size: var(--t-caption); }
+.sh1-grid.is-mini .sh1-cell { padding: 0 8px; cursor: default; }
+.sh1-grid.is-mini .sh1-cell.is-val { font-size: var(--t-caption); }
+.sh1-grid.is-mini .sh1-cell.is-how, .sh1-grid.is-mini .sh1-cell.is-head { font-size: var(--t-micro); }
+.sh1-grid.is-mini .sh1-cell.is-spare { padding: 0; border: 0; }
+.sh1-grid.is-mini .sh1-colh:last-of-type { visibility: hidden; }
+.sh1-grid.is-mini .sh1-pin { left: auto; right: 4px; width: 18px; height: 18px; font-size: var(--t-micro); animation: none; }
+.sh1-grid.is-mini .sh1-cell:has(.sh1-pin).is-num { padding-right: 28px; }
+.sh1-room.is-report .ak-report-checks { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.sh1-room.is-report .ak-report-checks li { align-self: start; padding: 8px 0; }
+.sh1-room.is-report .ak-report-checks em { display: none; }
+.sh1-room.is-report .ak-report-side h2:not(:first-child) { margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sh1-cell[data-flash]::after, .sh1-cell[data-flash] .sh1-v, .sh1-pin { animation: none; }
+}
