@@ -298,3 +298,13 @@ export function studentFor(personaId: string, list: LiveStudent[]) {
   const words = PERSONA_WORDS[personaId]
   return list.find((s) => s.persona === personaId) ?? (words ? list.find((s) => words.test(s.persona) || words.test(s.label)) : undefined) ?? list[0] ?? null
 }
+
+/** GET /api/board/scenes: the lessons the backend writes live, as {skill_id, title}. Empty when it is down. */
+export async function liveScenes(): Promise<{ skill_id: string; title: string }[]> {
+  try {
+    const r = await withTimeout(fetch(`${bases().api}/api/board/scenes`), 2000, null)
+    return r?.ok ? ((await r.json()) as { skill_id: string; title: string }[]) : []
+  } catch {
+    return []
+  }
+}

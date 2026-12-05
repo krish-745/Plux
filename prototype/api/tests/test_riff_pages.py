@@ -25,7 +25,7 @@ def test_plan_days_is_seven_days_and_repeatable(client):
     assert len(body["days"]) == 7
     assert sum(1 for d in body["days"] if d["d"] == "Today") == 1
     placed = sum(s["m"] for d in body["days"] for s in d["sessions"])
-    assert placed <= (body["minutes"] or 0) + 1
+    assert placed == body["minutes"] <= body["planned_minutes"]  # minutes are the ones on the days, not the whole kept week
     for d in body["days"]:
         for s in d["sessions"]:
             assert s["kind"] in ("review", "practice", "new", "revision") and s["m"] > 0

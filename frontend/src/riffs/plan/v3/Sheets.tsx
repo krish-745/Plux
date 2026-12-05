@@ -32,9 +32,9 @@ import {
 } from './data'
 import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
 import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
-import { liveTerms, type LiveVersion } from './live'
+import { liveDeck, liveTerms, type LiveVersion } from './live'
 import { ApiError } from '@/api/client'
-import { Face, TrailCard } from './parts'
+import { Face, LiveCard, TrailCard } from './parts'
 import './sheets.css'
 
 type K = NonNullable<Sheet>['k']
@@ -497,6 +497,34 @@ function ExamsSheet({ start }: { start?: string }) {
 /* ── every card: real faces by course, filtered by proof on a rail, re-dealt on each pick ── */
 type Filter = 'all' | 'proven' | 'practising' | 'review_due' | 'not_started'
 const inFilter = (s: ProofState, f: Filter) => f === 'all' || s === f || (f === 'not_started' && s === 'you_said_so')
+/** the student's own cards: every topic the model holds, those for their goal first */
+function LiveCardsSheet() {
+  const [f, setF] = useState<Filter>('all')
+  const deck = liveDeck(plan.live!.model.topics)
+  const n = (x: Filter) => deck.filter((c) => inFilter(c.state, x)).length
+  const groups = [
+    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.forGoal && inFilter(c.state, f)) },
+    { k: 'other', t: 'Other topics', ids: deck.filter((c) => !c.forGoal && inFilter(c.state, f)) },
+  ].filter((g) => g.ids.length)
+  return (
+    <>
+      <div className="pls-row between">
+        <RailX label="Show cards" pitch={124} value={f} onChange={setF} items={[
+          { v: 'all', t: 'All', n: n('all') }, { v: 'proven', t: 'Proven', n: n('proven') }, { v: 'practising', t: 'In progress', n: n('practising') },
+          { v: 'review_due', t: 'Shaky', n: n('review_due') }, { v: 'not_started', t: 'Not started', n: n('not_started') },
+        ]} />
+      </div>
+      <p className="pls-faint">{n('proven')} of {deck.length} proven. A card is proven by a check, never by saying so.</p>
+      {groups.length ? groups.map((g) => (
+        <section key={g.k} className="pls-sec">
+          <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
+          <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} />)}</div>
+        </section>
+      )) : <p className="pls-note">None right now.</p>}
+    </>
+  )
+}
+
 function CardsSheet() {
   const [f, setF] = useState<Filter>('all')
   const n = (x: Filter) => STOPS.filter((s) => inFilter(s.state, x)).length
@@ -898,7 +926,7 @@ function body(s: NonNullable<Sheet>) {
     case 'goals': return plan.live?.goals.live ? <LiveGoalsSheet /> : <GoalsSheet />
     case 'probe': return <ProbeSheet />
     case 'exams': return plan.live?.exams.live ? <LiveExamsSheet /> : <ExamsSheet start={s.paper} />
-    case 'cards': return <CardsSheet />
+    case 'cards': return plan.live?.model.live ? <LiveCardsSheet /> : <CardsSheet />
     case 'history': return <HistorySheet focus={s.v} />
     case 'runway': return <RunwaySheet />
     case 'terms': return <TermsSheet term={s.term} />

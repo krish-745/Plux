@@ -6,7 +6,7 @@ import { proxy } from 'valtio/vanilla'
 import { activeSkills, findSkill, type Skill } from '@/base/journey'
 import type { LiveToday } from './api'
 import { adaptPacks, liveAlts, liveStep, proofWeek, todoStatus, type RawPack } from './live'
-import { addTopicToPlan, answerCard, endSession, openPackApi, reloadToday, startSession, todoAccept, todoDone, todoSkip } from './api'
+import { addTopicToPlan, answerCard, endSession, openPackApi, reloadToday, startSession, todoAccept, todoCreate, todoDone, todoSkip } from './api'
 import { mistakeFor, pullMistakes, saveItemMistake } from '@/mvp/notebook'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
@@ -25,7 +25,7 @@ export const today = proxy({
   picked: {} as Record<string, string>,
   todos: Object.fromEntries(TODOS.map((t) => [t.id, 'open'])) as Record<string, TodoState>,
   skipWhy: {} as Record<string, string>,
-  own: [] as string[],
+  own: [] as { t: string; id?: number }[],
   changes: Object.fromEntries(CHANGES.map((c) => [c.id, c.tier])) as Record<string, ChangeState>,
   packs: Object.fromEntries(PACKS.map((p) => [p.tier, p.have >= p.need ? 'ready' : 'charging'])) as Record<Tier, 'charging' | 'ready' | 'open'>,
   examDate: null as string | null,
@@ -143,7 +143,26 @@ export const act = {
     const t = todosOf(today).find((x) => x.id === id)
     if (t?.liveId && liveOn(today)) void liveTodo(t.liveId, id, st, why)
   },
-  addOwn(t: string) { if (t.trim()) today.own.push(t.trim()) },
+  /** Add your own to-do: shown at once, saved to the server when it is reachable; a refusal takes it back and says so. */
+  addOwn(t: string) {
+    const text = t.trim()
+    if (!text) return
+    const item: { t: string; id?: number } = proxy({ t: text })
+    today.own.push(item)
+    if (liveOn(today)) void liveOwnAdd(item)
+  },
+  removeOwn(item: { t: string; id?: number }) {
+    const i = today.own.indexOf(item)
+    if (i < 0) return
+    today.own.splice(i, 1)
+    today.row = null
+    if (item.id !== undefined && liveOn(today)) {
+      void todoSkip(item.id, 'Something else').catch(() => {
+        today.own.splice(Math.min(i, today.own.length), 0, item)
+        say('Couldn’t remove that to-do. It is back on your list. Try again.')
+      })
+    }
+  },
   change(id: string, st: ChangeState) { today.changes[id] = st },
   openPack(t: Tier) {
     today.packs[t] = 'open'
@@ -239,6 +258,17 @@ async function liveAdd(card: Card) {
   }
 }
 
+/** Save a to-do the student wrote; if the server says no, take it off the list and say why. */
+async function liveOwnAdd(item: { t: string; id?: number }) {
+  try {
+    item.id = (await todoCreate(item.t)).todo.id
+  } catch {
+    const i = today.own.indexOf(item)
+    if (i >= 0) today.own.splice(i, 1)
+    say('Couldn’t save your to-do, so it was not added. Try again.')
+  }
+}
+
 /** A live to-do: take it on, skip it or finish it. A refused move (the plan moved on) puts the row back. */
 async function liveTodo(liveId: number, id: string, st: TodoState, why?: string) {
   try {
@@ -258,5 +288,6 @@ export function applyLive(live: LiveToday) {
   void pullMistakes(`${today.scenario}-${live.deck.day ?? 'sample'}`).then((got) => { if (got) armReminders(true) })
   for (const [id, a] of Object.entries(live.deck.answered)) if (!(id in today.deck)) today.deck[id] = a
   for (const c of live.todos.cards) if (!(c.id in today.todos) || today.todos[c.id] === 'open') today.todos[c.id] = todoStatus(c.liveStatus)
+  for (const o of live.todos.own) if (!today.own.some((x) => x.id === o.id)) today.own.push({ t: o.t, id: o.id })
   for (const p of live.packs.list) if (today.packs[p.tier] !== 'open') today.packs[p.tier] = p.have >= p.need ? 'ready' : 'charging'
 }

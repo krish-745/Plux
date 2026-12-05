@@ -24,7 +24,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from experiments.prototype_1_3 import realdata as R
-from prototype.api import admin_edit, admin_turns, behaviour, course_changes, db, feedback, flags, patterns, reasons, views
+from prototype.api import admin_edit, admin_turns, behaviour, course_changes, db, feedback, flags, goal_graphs, patterns, reasons, views
 from prototype.api.config import ROOT
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
@@ -930,6 +930,7 @@ def _question_counts(w: World) -> dict[str, set[str]]:
 
 
 def _coverage(w: World) -> dict:
+    # Not cached: a cache keyed on counts went stale when a student changed goal (rows no longer summed to the cohort).
     per = _question_counts(w)
     ids = w.student_ids
     by_goal: dict[str, list[str]] = {}
@@ -946,7 +947,8 @@ def _coverage(w: World) -> dict:
             if n < 3:
                 gaps.append({"goal": g.id, "goal_name": g.name, "topic": t, "topic_name": topic_name(t), "questions": n,
                              "students_on_goal": len(studs)})
-        rows.append({"programme": "CSE and Mechanical", "goal": g.id, "goal_name": g.name, "has_map": bool(g.targets),
+        rows.append({"programme": "CSE and Mechanical", "goal": g.id, "goal_name": g.name,
+                     "has_map": goal_graphs.plan_scope(w.kg, g.id)["mapped"],  # one definition, as /api/goals
                      "students": len(studs), "plans_made": plans, "topics": len(g.targets), "topics_by_questions": buckets,
                      "tag": "Simulated" if all(w.is_seed(s) for s in studs) else "Mixed"})
     rows.sort(key=lambda r: (-r["students"], r["goal"]))

@@ -136,7 +136,11 @@ def plan_days(w, sid: str) -> dict:
         days.append({"on": d["on"], "d": "Today" if d["on"] == today else WEEKDAYS[on.weekday()],
                      "date": f"{WEEKDAYS[on.weekday()]} {on.day}" if d["on"] == today else str(on.day),
                      "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "sessions": placed[d["on"]]})
-    return {"version": wk["version"], "today": today, "budget_minutes": wk["budget_minutes"], "minutes": wk["minutes"],
+    # `minutes` is what sits on the days (from today on); late in the week less fits than the week's kept blocks, the
+    # rest are in `unscheduled`. `planned_minutes` is the week's kept blocks.
+    placed_minutes = sum(s["m"] for d in days for s in d["sessions"])
+    return {"version": wk["version"], "today": today, "budget_minutes": wk["budget_minutes"], "minutes": placed_minutes,
+            "planned_minutes": wk["minutes"],
             "exam_week": wk["exam_week"], "schedule_status": schedule.get("status") or "scheduled", "days": days,
             "unscheduled": [{"topic": t, "name": topic_name(t)} for t in unscheduled]}
 

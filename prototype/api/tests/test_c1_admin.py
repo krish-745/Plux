@@ -368,3 +368,10 @@ def test_idle_polls_stay_cheap_after_a_lot_has_happened(base):
         t[name] = round((time.perf_counter() - t0) / 3, 3)
     print("IDLE POLL SECONDS", t)
     assert t["feed"] < 1.0 and t["overview"] < 2.0, t
+
+
+def test_one_definition_of_a_mapped_goal(base):
+    mapped = {g["id"]: g["mapped"] for g in base.get("/api/goals").json()}
+    cov = {r["goal"]: r["has_map"] for r in base.get("/api/admin/coverage").json()["rows"]}
+    lab = {g["id"]: g["has_topic_map"] for g in base.get("/api/admin/lab/goals").json()}
+    assert mapped == cov == lab

@@ -18,7 +18,7 @@ from prototype.api.config import ROOT
 
 from . import catalog
 
-PROMPT_VERSION = "scene-blocks-1"
+PROMPT_VERSION = "scene-blocks-2"
 
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "tree": ("binary search tree", "bst", "search tree", "avl", "heap"),
@@ -116,11 +116,11 @@ Rules:
 4. One component per slot. To show a second one, board_clear the slot first (keep what stays), or start with a split layout. Every board_write needs an id.
 5. One idea per lesson. Short lines, numerals, everyday words. No markdown, links, or angle brackets except <f> tags: write comparisons in words ("more than 3", not "> 3").
 {mode_rules}
-6. Use 3 to 6 beats and at most 8 commands per beat. Keep it under 5 minutes."""
+6. Use 5 to 7 beats and at most 8 commands per beat. Every beat has at least one board_say, and most have two: Plux talks the student through each step like a tutor, never a silent beat. Every beat also acts on the drawing: board_point or board_mark a part while it is said (use <f> tags), or draw or write next to it. A beat that only writes text is too thin. Keep it under 5 minutes.\n7. Beat names come only from the list below; any other name is rejected."""
 
-CHECKED_RULES = """Beats, in order: "placement" (draw a checked component, one board_say, then board_ask), then 1-3 of "why", "build", "rule", "your_turn" (your_turn ends with its own board_ask), then "transfer": board_clear keeping the component, board_variant with new numbers whose answer differs from placement, board_ask on that component.
+CHECKED_RULES = """Beats, in order: "placement" (draw a checked component, one board_say, then board_ask), then 2-4 of "why", "build", "rule", "your_turn" (include a "rule" beat with a style "rule" board_write) (your_turn ends with its own board_ask), then "transfer": board_clear keeping the component, board_variant with new numbers whose answer differs from placement, board_ask on that component.
 A graded beat (placement, your_turn, transfer) ends with exactly one board_ask; other beats have none."""
-EXPLAIN_RULES = """This card has no checked component, so it is an explain lesson: no board_ask anywhere. Beats, in order: "why" (draw a compose of blocks, then say why it matters), 1-3 of "build", "rule", then "say_back" (a board_say asking the student to explain it back in one sentence)."""
+EXPLAIN_RULES = """This card has no checked component, so it is an explain lesson: no board_ask anywhere. Beats, in order: "why" (draw a compose of blocks, then say why it matters), 2-4 of "build", "rule" (include a "rule" beat with a style "rule" board_write), then "say_back" (a board_say asking the student to explain it back in one sentence)."""
 
 
 def messages(card: Card, *, level: str = "beginner", language: str = "en", seed: int = 0,
