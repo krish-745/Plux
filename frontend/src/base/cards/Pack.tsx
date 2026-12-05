@@ -10,7 +10,7 @@ import { proxy } from 'valtio'
 import { useTrack } from '../store'
 import PackLayer, { openPack } from '@/mvp/holo/Pack'
 import OpenCardLayer from '@/mvp/holo/OpenCard'
-import { SkillCard, skillArt, PROOF_WORD, type Proof } from './SkillCard'
+import { SkillCard, skillArt, PROOF_WORD, type Detail, type Proof } from './SkillCard'
 import type { SetCard } from './set'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
@@ -29,7 +29,7 @@ const STOCK = '#1d2338'
 const METAL: Record<Tier, string> = { bronze: '#c8875a', silver: '#c9d0d8', gold: '#e0b25c' }
 
 /** The card out of a torn pack: the skill card itself, full size, the one you click to turn over. */
-const reveal = proxy({ card: null as null | { c: SetCard; proof: Proof; close: () => void; n: number } })
+const reveal = proxy({ card: null as null | { c: SetCard; proof: Proof; detail?: Detail; close: () => void; n: number } })
 let seq = 0
 
 function Reveal() {
@@ -50,7 +50,7 @@ function Reveal() {
   }
   return (
     <div className={`kp-reveal${out ? ' out' : ''}`} role="dialog" aria-label={`A new card: ${r.c.name}`}>
-      <div className="kp-reveal-card"><SkillCard key={r.n} c={r.c} proof={r.proof} w={340} /></div>
+      <div className="kp-reveal-card"><SkillCard key={r.n} c={r.c} proof={r.proof} detail={r.detail} w={340} /></div>
       <p className="kp-reveal-cap">Click the card to turn it over</p>
       <button type="button" className="pill kp-reveal-done" onClick={done}>Keep it</button>
     </div>
@@ -59,13 +59,13 @@ function Reveal() {
 
 export const PackLayers = () => <><PackLayer /><OpenCardLayer /><Reveal /></>
 
-/** Opens the pouch with this skill card inside. `home` is the shelf slot it came from. */
-export function openSkillPack(tier: Tier, c: SetCard, proof: Proof, home?: Element | null) {
+/** Opens the pouch with this skill card inside. `home` is the shelf slot it came from; `detail` is the student's own (detailOf). */
+export function openSkillPack(tier: Tier, c: SetCard, proof: Proof, home?: Element | null, detail?: Detail) {
   return openPack(null, {
     home: home ?? null,
     card: {
       front: null,
-      onTorn: (close) => { reveal.card = { c, proof, close, n: ++seq } },
+      onTorn: (close) => { reveal.card = { c, proof, detail, close, n: ++seq } },
       label: `${c.name}, ${PROOF_WORD[proof]}`,
       mark: `${TIER_WORD[tier]} pack`,
       series: c.name,
@@ -78,22 +78,30 @@ export function openSkillPack(tier: Tier, c: SetCard, proof: Proof, home?: Eleme
   })
 }
 
+/** The pouch alone, still, for a screen's own shelf (Today's 2×2): the same print as the tear. */
+export function PackPouch({ tier, done, need, card, h = 172 }: { tier: Tier; done: number; need: number; card: SetCard; h?: number }) {
+  const ready = done >= need
+  return (
+    <span className={`kp-pouch pk-funda t-${tier}`} style={{ '--kp-h': `${h}px` } as CSSProperties} aria-hidden="true">
+      <span className="pk-skin pk-front" style={{ '--pack': STOCK } as CSSProperties}>
+        <span className="pk-series">{ready ? 'Ready' : `${done} of ${need} days`}</span>
+        <b className="pk-mark">{TIER_WORD[tier]} pack</b>
+        {card.art ? <span className="pk-emboss"><img src={skillArt(card)} alt="" draggable={false} /></span> : null}
+        <span className="pk-foot pk-l">plux</span>
+        <span className="pk-foot pk-r">1 card</span>
+      </span>
+    </span>
+  )
+}
+
 /** The pouch on a shelf: the same print, still. Charging rests dim with its proof-days; ready lifts and opens on click. */
 export function Pack({ tier, done, need, card, proof = 'proven', h = 200 }: { tier: Tier; done: number; need: number; card: SetCard; proof?: Proof; h?: number }) {
   const ready = done >= need
   return (
-    <div className={`kp-hold t-${tier}${ready ? ' ready' : ''}`} style={{ '--kp-h': `${h}px` } as CSSProperties}>
+    <div className={`kp-hold t-${tier}${ready ? ' ready' : ''}`}>
       <button type="button" className="kp-shelf" disabled={!ready} onClick={(e) => void openSkillPack(tier, card, proof, e.currentTarget)}
         aria-label={ready ? `${TIER_WORD[tier]} pack, ready. Open it` : `${TIER_WORD[tier]} pack, ${done} of ${need} proof-days`}>
-        <span className={`kp-pouch pk-funda t-${tier}`} aria-hidden="true">
-          <span className="pk-skin pk-front" style={{ '--pack': STOCK } as CSSProperties}>
-            <span className="pk-series">{ready ? 'Ready' : `${done} of ${need} days`}</span>
-            <b className="pk-mark">{TIER_WORD[tier]} pack</b>
-            {card.art ? <span className="pk-emboss"><img src={skillArt(card)} alt="" draggable={false} /></span> : null}
-            <span className="pk-foot pk-l">plux</span>
-            <span className="pk-foot pk-r">1 card</span>
-          </span>
-        </span>
+        <PackPouch tier={tier} done={done} need={need} card={card} h={h} />
       </button>
       <p className="kp-holds">{TIER_HOLDS[tier]}</p>
     </div>

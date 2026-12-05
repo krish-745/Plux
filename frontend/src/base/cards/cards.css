@@ -187,7 +187,7 @@ body:has(.kp-reveal) .pk-drift { opacity: 0; transition: opacity 300ms ease-out;
 .kp-hold.ready .kp-shelf { animation: kp-float 3.2s ease-in-out infinite; }
 .kp-hold.ready .kp-shelf:hover { animation-play-state: paused; }
 @keyframes kp-float { 50% { transform: translateY(-6px) rotate(-1deg); } }
-.kp-holds { margin: 0; max-width: calc(var(--kp-h) * 0.95); font-size: 12px; line-height: 1.4; color: var(--faint); text-align: center; }
+.kp-holds { margin: 0; max-width: 220px; font-size: 12px; line-height: 1.4; color: var(--faint); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .kp-hold.ready .kp-shelf { animation: none; } }
 
 /* ── Arena rooms: places, with their own scene, standing on the Board's chalkboard. The skills they test show as their creatures ── */

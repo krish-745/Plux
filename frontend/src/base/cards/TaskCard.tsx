@@ -25,7 +25,8 @@ const PACK_ONLY = new Set<TaskKind>(['boss', 'cosmetic', 'freeze', 'monthrecap',
 export const kindArt = (k: TaskKind) => `/assets/cards/${PACK_ONLY.has(k) ? 'items' : 'kinds'}/${k}.webp`
 
 export type Task = { kind: TaskKind; title: string; line?: string; skill?: SetCard; mins?: number; note?: string; optional?: boolean }
-export type TaskSize = 'full' | 'deck'
+/** `mini` is the face alone, the kind's field and its emblem, for 48 to 72px places (Today's wheel); its title lives beside it. */
+export type TaskSize = 'full' | 'deck' | 'mini'
 
 const box = (top: number, side: number, height: number) => ({ top: `${top}%`, left: `${side}%`, right: `${side}%`, height: `${height}%` })
 
@@ -62,8 +63,8 @@ export function TaskCard({ t, size = 'full', w, onOpen, still, children }: { t: 
         glare={0.3}
         popLift={full ? 28 : 12}
         window={box(2.6, 3.6, 94.8)}
-        popBox={full ? box(9, 6, 56) : box(10, 4, 62)}
-        over={<Over t={t} size={size} />}
+        popBox={full ? box(9, 6, 56) : size === 'mini' ? box(14, 2, 70) : box(10, 4, 62)}
+        over={size === 'mini' ? undefined : <Over t={t} size={size} />}
         onOpen={onOpen}
         alt={`${KIND_WORD[t.kind]}: ${t.title}${right ? `, ${right}` : ''}`}
       >
