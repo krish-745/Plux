@@ -11,7 +11,7 @@ import { DAYS, FACE, type Belief, type Branch, type KeepGroup, type Kept, type P
 import { loadPass, loadPrefs } from './api-prefs'
 import { cleared, refused } from './errors'
 import { decline, download, edit, forget, forgetAll, keep, record, type BeliefState } from './record'
-import { live, type LiveProof } from './state'
+import { live, you, type LiveProof } from './state'
 
 /* ── backend shapes (prototype/api/views.py model(), evidence(); engine2/levels_router.py; memory_store.py) ── */
 export interface ApiTopic {
@@ -155,6 +155,25 @@ export function toKept(m: ApiMemoryList): { kept: Kept[]; ids: Record<string, nu
   return { kept, ids, pinned, replacing }
 }
 
+/* ── the pass, from the record (lead, 6 Dec) ── */
+/** Can teach: the strongest proven skill; else the one they rate themselves highest on (goal skills first), still on their word */
+export function teachOf(topics: ApiTopic[]): { topic: string; proven: boolean } | null {
+  const proven = topics.filter((t) => t.state === 'proven').sort((a, b) => (b.bar?.value ?? 0) - (a.bar?.value ?? 0))
+  if (proven[0]) return { topic: proven[0].name, proven: true }
+  const said = topics
+    .filter((t) => t.state === 'you_said_so' && (t.claimed_level ?? 0) > 0)
+    .sort((a, b) => (b.claimed_level ?? 0) - (a.claimed_level ?? 0) || Number(b.for_goal) - Number(a.for_goal))
+  return said[0] ? { topic: said[0].name, proven: false } : null
+}
+/** In Plux's words: one thing Plux keeps about them, pinned first, how they learn before the rest */
+const INTRO_ORDER: ApiMemory['type'][] = ['learning', 'about', 'goals']
+export function introOf(active: ApiMemory[]): string | null {
+  const rows = active
+    .filter((r) => INTRO_ORDER.includes(r.type))
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || INTRO_ORDER.indexOf(a.type) - INTRO_ORDER.indexOf(b.type))
+  return rows[0]?.description ?? null
+}
+
 /* ── loaders ── */
 const underTest = () => typeof process !== 'undefined' && !!process.env?.VITEST
 
@@ -174,6 +193,8 @@ export async function loadModel() {
     live.names = names
     live.beliefs = list
   }
+  const teach = teachOf(m.data.topics)
+  if (teach) you.over.teach = teach
   const p = toProof(m.data.evidence)
   live.heat = p.heat
   live.proofs = p.proofs
@@ -189,6 +210,8 @@ export async function loadMemory() {
   live.replacing = replacing
   record.kept = kept
   record.paused = m.data.paused
+  const intro = introOf(m.data.active)
+  if (intro) you.over.intro = intro
   // GAP: no "still true?" route; the sample ask only shows for sample fact k3, so it hides on live memory
   live.from.memory = true
 }
