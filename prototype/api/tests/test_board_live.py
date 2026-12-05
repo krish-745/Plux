@@ -313,6 +313,7 @@ def test_next_two_cards_are_made_ahead_and_served_from_cache(live, monkeypatch):
     monkeypatch.setattr(mod, "SCENES", cache)
     monkeypatch.setattr(mod, "PREGEN", Pregen(cache, FakeRun))
     monkeypatch.setattr(mod, "WARM_IN_FAKE", True)
+    monkeypatch.setattr(mod, "hybrid_card", lambda skill: None)  # this test is the make-ahead's own
     FakeRun.calls = []
     script(mod, monkeypatch, [{"text": REPLY}])
     with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
@@ -373,3 +374,126 @@ def test_g5_one_component_per_slot():
                                              "data": {"component": "stack", "function": "sum", "n": 3}})
     with pytest.raises(SceneRejected, match="G5"):
         validate_scene(draft, expected_skill="recursion_call_stack")
+
+
+# -- the hybrid lesson: code beat 0 now, the model's beats join (gen/hybrid.py) -------------------------------------
+
+class HeldStream:
+    """The model's stream: nothing arrives until `go` is set (or it fails, if `boom`)."""
+
+    def __init__(self, text: str, go, boom: bool = False) -> None:
+        from prototype.api.board.gen.tests.test_gen import FakeStream
+
+        self.inner, self.go, self.boom = FakeStream(text), go, boom
+
+    def __iter__(self):
+        assert self.go.wait(10), "the test never let the model go"
+        if self.boom:
+            raise RuntimeError("the model broke")
+        yield from self.inner
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+
+@pytest.fixture()
+def hybrid(live, monkeypatch):
+    """A model that may be asked (the fake door), its stream under the test's control, nothing cached."""
+    import threading
+
+    from prototype.api.board.gen import generator
+    from prototype.api.board.gen.cache import SceneCache
+
+    mod, tc = live
+    monkeypatch.setenv("LLM_FAKE", "1")
+    monkeypatch.setattr(mod, "WARM_IN_FAKE", True)
+    monkeypatch.setattr(mod, "SCENES", SceneCache(None))
+    go = threading.Event()
+
+    def model(text: str, boom: bool = False) -> None:
+        monkeypatch.setattr(generator, "_door_stream", lambda msgs: HeldStream(text, go, boom))
+
+    yield mod, tc, go, model
+    go.set()
+
+
+def _say_a_card(mod, monkeypatch, skill: str) -> None:
+    monkeypatch.setattr(mod, "GROUND", lambda sid, text: {"skills": [skill], "near": [], "ms": 0})
+    script(mod, monkeypatch, [{"text": REPLY}])
+
+
+def _settled(mod, skill: str | None = None) -> bool:
+    """The hybrid thread is over; with `skill`, also: its scene was cached."""
+    import threading
+
+    for _ in range(100):
+        if not any(t.name == "board-live-hybrid" for t in threading.enumerate()):
+            break
+        time.sleep(0.1)
+    else:
+        return False
+    return skill is None or mod.has_lesson(skill)
+
+
+def _rule(beat: dict) -> bool:
+    """The model's own beat 1 in CONTINUE_BST says 'a fork'; the stock lesson never does."""
+    return any("a fork" in c.get("text", "") for c in beat["commands"])
+
+
+def _open_bst(ws) -> str:
+    events = turn(ws, "Teach me binary search tree insert")
+    assert [e["index"] for e in events if e["type"] == "beat"] == [0]  # beat 0 is code, out before any model beat
+    return next(e for e in events if e["type"] == "scene_start")["session_id"]
+
+
+def test_hybrid_a_scene_whole_by_the_answer_is_swapped_in(hybrid, monkeypatch):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_BST
+
+    mod, tc, go, model = hybrid
+    model(CONTINUE_BST)
+    _say_a_card(mod, monkeypatch, "bst_search_insert")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        session = _open_bst(ws)
+        go.set()
+        assert _settled(mod, "bst_search_insert")  # whole, lints passed, cached
+        ws.send_json({"type": "answer", "session_id": session, "beat": 0, "response": "x"})
+        got = collect(ws, until="beat")
+        assert got[-1]["index"] == 1 and _rule(got[-1]["beat"])
+        ws.send_json({"type": "answer", "session_id": session, "beat": 2, "response": "x"})  # the model's question
+        graded = collect(ws, until="graded")[-1]
+    assert (graded["beat"], graded["done"]) == (2, True)
+
+
+def test_hybrid_a_scene_that_finishes_late_is_only_cached(hybrid, monkeypatch):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_BST
+
+    mod, tc, go, model = hybrid
+    model(CONTINUE_BST)
+    _say_a_card(mod, monkeypatch, "bst_search_insert")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        session = _open_bst(ws)
+        ws.send_json({"type": "answer", "session_id": session, "beat": 0, "response": "x"})  # the model is not done
+        got = collect(ws, until="beat")
+        assert got[-1]["index"] == 1 and not _rule(got[-1]["beat"])  # the stock lesson plays on
+        go.set()
+        assert _settled(mod, "bst_search_insert")
+    assert mod.lesson_for("bst_search_insert")[1] == "cache"  # the next open is the model's lesson
+
+
+@pytest.mark.parametrize("cut", [False, True], ids=["failed", "cut"])
+def test_hybrid_a_failed_or_cut_model_never_reaches_the_student(hybrid, monkeypatch, cut):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_SLA
+
+    mod, tc, go, model = hybrid
+    model("\n".join(CONTINUE_SLA.splitlines()[:3]) + "\n" if cut else "", boom=not cut)
+    _say_a_card(mod, monkeypatch, "adjacency_matrix")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        go.set()
+        events = turn(ws, "What is this matrix for graphs?")
+        assert [e["beat"]["name"] for e in events if e["type"] == "beat"] == ["why", "build", "say_back"]  # the code lesson
+        assert _settled(mod)
+    assert not mod.has_lesson("adjacency_matrix")  # nothing half-written is cached
+    assert mod.lesson_for("adjacency_matrix")[1] == "explain"

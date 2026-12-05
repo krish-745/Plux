@@ -1,0 +1,17 @@
+[
+  {"name": "layout", "value": {"command": "board_layout", "template": "split"}},
+  {"name": "draw a compose", "value": {"command": "board_draw", "id": "fig", "slot": "main", "data": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s1", "text": "Compare the key"}, {"type": "step", "id": "s2", "text": "Go left or right", "state": "now"}]}}},
+  {"name": "draw a checked tree", "value": {"command": "board_draw", "id": "ex", "slot": "main", "data": {"component": "tree", "keys": [8, 3, 10], "insert": 5}}},
+  {"name": "draw a checked graph", "value": {"command": "board_draw", "id": "g", "slot": "left", "data": {"component": "graph", "nodes": ["A", "B", "C"], "edges": [["A", "B"], ["B", "C"]], "start": "A", "order": "bfs", "visit": 2}}},
+  {"name": "say with a focus tag on a block", "value": {"command": "board_say", "text": "Start at <f ref=\"fig.s1\">the key</f>."}},
+  {"name": "write near", "value": {"command": "board_write", "id": "rule", "near": "fig", "kind": "text", "content": "Smaller goes left.", "style": "rule"}},
+  {"name": "point at a block", "value": {"command": "board_point", "target": "fig.s2", "hold_ms": 600}},
+  {"name": "mark an arrow", "value": {"command": "board_mark", "target": "fig.s2", "style": "arrow", "from": "fig.s1"}},
+  {"name": "zoom reset", "value": {"command": "board_zoom", "reset": true}},
+  {"name": "ask", "value": {"command": "board_ask", "component_id": "ex", "ask": "choose"}},
+  {"name": "variant", "value": {"command": "board_variant", "component_id": "ex", "data": {"component": "tree", "keys": [20, 12, 30], "insert": 25}}},
+  {"name": "clear keeping one", "value": {"command": "board_clear", "region": "all", "keep": ["ex"]}},
+  {"name": "cite", "value": {"command": "board_cite", "citation_id": "note:12"}},
+  {"name": "checkpoint", "value": {"command": "board_checkpoint", "name": "after_rule"}}
+]

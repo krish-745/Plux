@@ -37,6 +37,7 @@ from pydantic import BaseModel, Field
 from . import live_events as lev
 from .gen.cache import Pregen, SceneCache
 from .gen.generator import SceneRun
+from .gen.hybrid import Handoff, opening, stream
 from .live_tools import LIVE_TOOLS, MAX_LIVE_COMMANDS, TOOL_DEFS, LiveBoard, explain_lesson, run_live_tool
 from .runtime import CompiledScene, Proposer, base_skill_ids
 from .stock import stock_scenes
@@ -135,6 +136,7 @@ class Lesson:
     conversation_id: str
     cursor: int = 0                                   # the beat waiting for an answer; len(beats) when done
     answers: list[dict] = field(default_factory=list)
+    handoff: Handoff | None = None                    # until the hold after beat 0 (gen/hybrid.py)
 
     @property
     def done(self) -> bool:
@@ -546,15 +548,24 @@ def _may_generate() -> bool:
         return False
 
 
-def warm(skill: str) -> list[str]:
+def hybrid_card(skill: str) -> Any:
+    """The card to open as a hybrid lesson (code beat 0 now, the model's scene written beside it) when a model may be
+    asked and no scene is cached yet; else None."""
+    from .gen import prompt
+
+    return prompt.cards().get(skill) if _may_generate() and SCENES.get(scene_key(skill)) is None else None
+
+
+def warm(skill: str, own: bool = True) -> list[str]:
     """DECISIONS 9 + orchestrator (5 Dec): lessons are made ahead. After a card is picked, its model scene (if not yet
     cached) and the next 2 cards' are written in the background by lane D's generator on the `scene` call type, door
-    cache on, and served from the cache next time. Never on the turn's path. Returns the skills scheduled."""
+    cache on, and served from the cache next time. Never on the turn's path. `own=False`: the card's own scene is
+    already being written by its hybrid lesson. Returns the skills scheduled."""
     from .gen import prompt
 
     if not _may_generate():
         return []
-    want = ([] if SCENES.get(scene_key(skill)) is not None else [skill]) + next_cards(skill)
+    want = ([skill] if own and SCENES.get(scene_key(skill)) is None else []) + next_cards(skill)
     cards = [prompt.cards()[k] for k in want if k in prompt.cards()]
     if not cards:
         return []
@@ -899,15 +910,23 @@ class Turn:
             self.picked = False
             return
         scene, source = got
+        card = hybrid_card(skill)
+        if card is not None:
+            scene, source = opening(card)[0], "model"
         session_id = uuid4().hex
         lesson = Lesson(scene, self.chan.student_id, source, self.conv_id)
+        if card is not None:
+            lesson.handoff = Handoff()
+            threading.Thread(target=stream, args=(card, lesson.handoff),
+                             kwargs={"cache": SCENES, "session_id": session_id},
+                             daemon=True, name="board-live-hybrid").start()
         LESSONS.put(session_id, lesson)
         self.conv.board = {"skill": skill, "name": _name(skill), "session_id": session_id}
         self.emit("tool", name="pick_lesson", args={"skill": skill}, result_summary=f"{source} lesson, picked by {why}")
         self.emit("scene_start", session_id=session_id, skill_id=skill, title=scene.title, source=source,
                   beats=len(scene.beats))
         send_beats(self.chan, self, self.id, session_id, lesson, voice=self.req.voice)
-        ahead = warm(skill)
+        ahead = warm(skill, own=card is None)
         if ahead:
             self.emit("tool", name="make_ahead", args={"skill": skill}, result_summary=f"writing {', '.join(ahead)}")
 
@@ -917,6 +936,8 @@ def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, 
     answer) or at the end. Every say line obeys the rule; a long board_say splits and its focus follows the split."""
     emit = turn.emit if turn else (lambda kind, **d: chan.emit(turn_id, kind, **d))
     while not lesson.done:
+        if lesson.cursor == 1 and lesson.handoff is not None:  # the hold after beat 0
+            join_model(lesson)
         index = lesson.cursor
         beat = lesson.scene.beats[index]
         commands, says = [], []
@@ -939,6 +960,16 @@ def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, 
         if beat.check is not None:
             return
         lesson.cursor += 1
+
+
+def join_model(lesson: Lesson) -> bool:
+    """The hold after beat 0 of a hybrid lesson: the model's scene replaces the code lesson only if it is whole by now
+    (its beat 0 is the code's own). Else the code lesson plays to its end; the student never waits on the model."""
+    scene = lesson.handoff.take() if lesson.handoff is not None else None
+    lesson.handoff = None
+    if scene is not None:
+        lesson.scene = scene
+    return scene is not None
 
 
 def _say_with_seq(chan: Channel, turn: Turn | None, turn_id: str, conv_id: str | None, seq: int, text: str,
@@ -979,7 +1010,8 @@ def answer(chan: Channel, session_id: str, beat: int, response: Any, voice: bool
                                                         else f"{float(ex.value):.3g}")
     name = lesson.scene.beats[beat].payload["name"]
     lesson.answers.append({"beat": name, "correct": correct})
-    lesson.cursor = len(lesson.scene.beats) if correct and name == "placement" else lesson.cursor + 1
+    joined = beat == 0 and lesson.handoff is not None and join_model(lesson)
+    lesson.cursor = len(lesson.scene.beats) if correct and name == "placement" and not joined else lesson.cursor + 1
     feedback = f"Yes, {label}." if correct else f"Not this time. It's {label}."
     seq = next_seq()
     chan.emit(turn_id, "graded", session_id=session_id, beat=beat, correct=correct, answer=right,

@@ -18,7 +18,7 @@ from prototype.api.config import ROOT
 
 from . import catalog
 
-PROMPT_VERSION = "scene-ndjson-3"
+PROMPT_VERSION = "scene-blocks-1"
 
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "tree": ("binary search tree", "bst", "search tree", "avl", "heap"),
@@ -52,7 +52,7 @@ FAMILY_IDIOM = {
     "design": "Design: show it, then the rule that judges it.",
     "founder": "Founders: a small company's numbers, then the decision they drive.",
 }
-EXPLAIN = [s.name for s in catalog.SPECS if s.tier == "explain"]
+EXPLAIN = ["compose"]  # the model composes blocks; legacy explain kinds stay for code-built openers only
 
 
 @dataclass(frozen=True)
@@ -120,17 +120,20 @@ Rules:
 
 CHECKED_RULES = """Beats, in order: "placement" (draw a checked component, one board_say, then board_ask), then 1-3 of "why", "build", "rule", "your_turn" (your_turn ends with its own board_ask), then "transfer": board_clear keeping the component, board_variant with new numbers whose answer differs from placement, board_ask on that component.
 A graded beat (placement, your_turn, transfer) ends with exactly one board_ask; other beats have none."""
-EXPLAIN_RULES = """This card has no checked component, so it is an explain lesson: no board_ask anywhere. Beats, in order: "why" (draw a primitive, then say why it matters), 1-3 of "build", "rule", then "say_back" (a board_say asking the student to explain it back in one sentence)."""
+EXPLAIN_RULES = """This card has no checked component, so it is an explain lesson: no board_ask anywhere. Beats, in order: "why" (draw a compose of blocks, then say why it matters), 1-3 of "build", "rule", then "say_back" (a board_say asking the student to explain it back in one sentence)."""
 
 
 def messages(card: Card, *, level: str = "beginner", language: str = "en", seed: int = 0,
-             goal: str | None = None) -> tuple[list[dict], str]:
+             goal: str | None = None, mode: str | None = None,
+             prefix: list[dict] | None = None) -> tuple[list[dict], str]:
     """The scene call's messages and the lesson mode. The system block is stable per (mode, candidates) so the
     provider's prefix cache can reuse it; the card and student go in the user block."""
     picks = candidates(card)
-    mode = "checked" if picks else "explain"
+    mode = mode or ("checked" if picks else "explain")
+    if mode == "explain":
+        picks = []
     names = picks + EXPLAIN if picks else EXPLAIN
-    system = RULES.replace("{catalogue}", catalog.prompt_catalogue(names)).replace(
+    system = RULES.replace("{catalogue}", catalog.prompt_catalogue(names) + "\n\n" + catalog.prompt_blocks()).replace(
         "{mode_rules}", CHECKED_RULES if mode == "checked" else EXPLAIN_RULES)
     user = (f"Card: skill_id \"{card.skill_id}\", \"{card.name}\" (course {card.course_id}).\n"
             f"Family idiom: {FAMILY_IDIOM.get(card.family, FAMILY_IDIOM['common'])}\n"
@@ -138,6 +141,12 @@ def messages(card: Card, *, level: str = "beginner", language: str = "en", seed:
             + (f"Checked components that fit, best first: {', '.join(picks)}. Use one of them for the graded beats.\n"
                if picks else "")
             + f"Variation seed: {seed} (pick different numbers or examples for different seeds).")
+    if prefix:
+        lines = "\n".join(json.dumps({"beat": i, "name": b["name"], "cmd": c}, separators=(",", ":"))
+                          for i, b in enumerate(prefix) for c in b["commands"])
+        user += (f"\n\nBeats 0-{len(prefix) - 1} are already on the Board, written by code. Don't repeat them; "
+                 f"keep their ids and build on them. Your first line is beat {len(prefix)} (a header line is "
+                 f"optional).\n{lines}")
     return [{"role": "system", "content": system}, {"role": "user", "content": user}], mode
 
 
