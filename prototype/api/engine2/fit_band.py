@@ -4,8 +4,8 @@ band = (goal weight of the skills some course in the student's programme teaches
 The goal's outside material (founder and design graphs) is never taught by a course, so it counts in the total and
 never in the covered part. A skill counts as taught at depth 0.5 or more, the same cut the planner and onboarding use.
 
-The band also changes the plan's shape: each uncovered skill the goal weighs 0.7 or more becomes an outside step,
-with minutes from the shortest learning resource on file (30 when none), and the sum is stated as extra hours.
+Each uncovered skill the goal weighs 0.7 or more gets sourced actions when available. Otherwise it keeps the
+shortest-resource estimate (30 minutes when none). The sum is stated as extra hours.
 The engine's own weekly plan is not touched here; the steps are an overlay the app shows beside it (see loop_router).
 """
 
@@ -20,7 +20,7 @@ SHOWN_STEPS = 12
 
 
 def compute(courses: dict, targets: dict[str, float], ext: dict[str, float], minutes_for: Callable[[str], float],
-            weekly_hours: float | None = None) -> dict:
+            weekly_hours: float | None = None, *, actions_for: Callable[[str], list[dict]] | None = None) -> dict:
     """courses: the student's programme's catalogue ({code: obj with .teaches}); targets: skill -> weight for the
     goal's course-taught skills; ext: the goal's outside skills -> weight."""
     taught = {m for c in courses.values() for m, d in c.teaches.items() if d >= TAUGHT_AT}
@@ -32,7 +32,13 @@ def compute(courses: dict, targets: dict[str, float], ext: dict[str, float], min
     covered = {m for m in allw if m in taught and m not in ext}
     got = sum(allw[m] for m in covered)
     missing = sorted((m for m in allw if m not in covered and allw[m] >= STEP_MIN_WEIGHT), key=lambda m: (-allw[m], m))
-    steps = [{"skill": m, "weight": round(allw[m], 3), "minutes": int(minutes_for(m) or DEFAULT_STEP_MINUTES)} for m in missing]
+    steps = []
+    for skill in missing:
+        actions = actions_for(skill) if actions_for else []
+        if not actions:
+            minutes = minutes_for(skill)
+            actions = [{"minutes": int(minutes or DEFAULT_STEP_MINUTES), "default": not minutes}]
+        steps.extend({"skill": skill, "weight": round(allw[skill], 3), **action} for action in actions)
     hours = round(sum(s["minutes"] for s in steps) / 60.0, 1)
     band = round(got / total, 3)
     return {"band": band, "percent": round(band * 100), "covered_n": len(covered), "total_n": len(allw),
@@ -53,13 +59,13 @@ def words(r: dict, goal_name: str) -> str:
 def _minutes_for(kg) -> Callable[[str], float]:
     def f(micro: str) -> float:
         ms = [r.minutes for r in kg.resources_for(micro) if getattr(r, "minutes", None)]
-        return min(ms) if ms else DEFAULT_STEP_MINUTES
+        return min(ms, default=0)
     return f
 
 
 def for_student(w, profile) -> dict:
     """The band for one student's programme and goal, in the engine's world `w`."""
-    from prototype.api import programmes
+    from prototype.api import programmes, source_material
     from prototype.api.explain import goal_name, topic_name
 
     kg = w.kg
@@ -70,7 +76,8 @@ def for_student(w, profile) -> dict:
     seed = getattr(kg, "seed", None) or {}
     own = programmes.key(profile.programme)
     known = own in seed.get("programmes_loaded", (programmes.MAIN,))
-    r = compute(programmes.view(kg, profile.programme).courses, targets, ext, _minutes_for(kg), profile.weekly_hours_available)
+    r = compute(programmes.view(kg, profile.programme).courses, targets, ext, _minutes_for(kg), profile.weekly_hours_available,
+                actions_for=lambda skill: source_material.outside_steps(skill, profile.preferred_modalities))
     for s in r["outside_steps"]:
         s["name"] = topic_name(s["skill"])
     gname = goal_name(profile.goal_id)

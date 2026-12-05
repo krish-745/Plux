@@ -1,0 +1,5 @@
+{
+  "weights": [-0.25880366430301516, -0.9223939265596001, -0.2580847869196857, 0.12215488555675484, 0.2817806704857934, 0.38597762544591757, -0.5727765128124546, 0.1350458907854978, -0.05671497784888026],
+  "features": ["intercept", "b", "log1p_skill_wins", "log1p_skill_fails", "skill_trace", "log1p_learner_wins", "log1p_learner_fails", "learner_trace", "first_on_skill"],
+  "source": "Pooled fit on 3,000 XES3G5M calibration learners (727,163 first tries; each learner-skill's first 21). experiments/knowledge_tracing_study/xes3g5m_coldstart/results/results.json meta.lkt_coef, commit 5ac0bb0a. Replaced only by a nightly refit on Funda answers that wins on held-out learners."
+}

@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, JsonValue
+from pydantic import BaseModel, Field, JsonValue
 
 from prototype.api import db
 
@@ -42,6 +42,27 @@ class BlockSave(BaseModel):
     skill_id: str | None = None
     author: Literal["student", "plux", "verbatim"]
     content: dict[str, JsonValue]
+
+
+class NotesRequest(BaseModel):
+    skill_ids: list[str] = Field(min_length=1, max_length=12)
+
+
+class NotesDraft(BaseModel):
+    status: Literal["proposed", "no_notes"]
+    blocks: list[BlockSave]
+    missing_skill_ids: list[str]
+
+
+@router.post("/draft", response_model_exclude_none=True)
+def draft(sid: str, request: NotesRequest) -> NotesDraft:
+    """Build a cited Notebook proposal. Saving a block is a separate student action."""
+    from prototype.api import source_material
+    from prototype.api.engine import world
+
+    return NotesDraft.model_validate(
+        source_material.notes_draft(request.skill_ids, source_material.profile_graphs(world().profile(sid))),
+    )
 
 
 def _lock_student(cur, sid: str) -> None:
