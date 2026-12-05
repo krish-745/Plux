@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest'
-import { CARD_H, CARD_W, STAGE_H, STAGE_W, arcPoint } from './Wheel'
+import { CARD_H, CARD_W, STAGE_H, STAGE_W, arcPoint, loopSlots } from './Wheel'
 import { wheelItems } from './Today'
 import { act } from './state'
 import { SCENARIOS } from './data'
@@ -28,12 +28,13 @@ function visible(a: number) {
     }
   return best
 }
-function twice(n: number) {
+function twice(n: number, cards = n) {
   for (let a0 = 0; a0 < PITCH; a0 += 1) {
     const ids = new Set<number>()
     for (let m = -20; m <= 20; m++) {
       if (visible(a0 + m * PITCH) <= 0.12) continue
       const id = ((m % n) + n) % n
+      if (id >= cards) continue
       if (ids.has(id)) return true
       ids.add(id)
     }
@@ -49,6 +50,12 @@ describe('the wheel loops the week without a seam', () => {
     expect(new Set(wheelItems().map((x) => x.id)).size).toBe(n)
     expect(n * PITCH).toBeGreaterThan(seen + CARD_W)
     expect(twice(n)).toBe(false)
+  })
+  it.each([1, 2, 3, 5, 8, 10, 11, 14])('a week of %i cards fills the loop with gaps, not repeats', (cards) => {
+    const slots = loopSlots(cards)
+    expect(slots).toBeGreaterThanOrEqual(cards)
+    expect(slots * PITCH).toBeGreaterThan(seen + CARD_W)
+    expect(twice(slots, cards)).toBe(false)
   })
   it('keeps today first, then the weekend, then Monday to Thursday', () => {
     const w = wheelItems()

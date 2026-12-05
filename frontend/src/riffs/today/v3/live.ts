@@ -1,0 +1,129 @@
+/**
+ * Today riff v3: the adapters (copied from v2) from the backend's answers to the shapes the screen draws (Step, Card, Todo, Pack,
+ * WeekCard). Pure: no fetch, no store. A live answer that is empty stays empty (an empty deck is an empty deck, never
+ * the sample); the sample only shows while the backend has not answered at all (state.ts, api.ts `live`).
+ */
+import type { Card, Kind, Pack, Step, Tier, Todo, WeekCard, WeekDay } from './data'
+
+/* ── raw shapes (only the fields read here) ── */
+export type RawBlock = { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number }
+export type RawToday = { step?: RawBlock | null; alternatives?: RawBlock[]; holiday_off?: boolean; exam_week?: boolean; calendar_reminders?: { kind?: string; message?: string }[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; status?: string }
+export type RawDeckCard = { question_id: string; topic: string; topic_name?: string; kind: 'recall' | 'chocolate' | 'practice'; format?: string; text?: string; stem?: string | null; options?: string[] | null }
+export type RawDeck = { day?: number; status?: string; cards?: RawDeckCard[]; results?: { question_id: string; correct: boolean }[] }
+export type RawTodoCard = { id: number; kind?: string; status?: string; title?: string; action?: string; minutes?: number; by?: string; why?: { goal?: string; card?: string }; source?: { label?: string; citation?: string }; check?: string }
+export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
+export type RawPack = { tier: Tier; word: string; every: string; have: number; need: number; ready: boolean; contents: string[] }
+export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string }[] }
+export type RawDays = { today?: string; days?: RawDay[] }
+export type RawCalendar = { today?: string; exams?: { id: string; exam_date: string; course_id: string }[]; days?: { on: string }[] }
+
+const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
+
+/** The step for the minutes asked: the planner's first open block. null when there is nothing open (a holiday, or every check done). */
+export function liveStep(raw: RawToday | undefined): Step | null {
+  const b = raw?.step
+  if (!b) return null
+  return { id: `blk-${b.topic ?? 'step'}`, title: b.topic_name ?? b.topic ?? 'Your step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Next on your plan'), min: b.minutes ?? 0, topic: b.topic }
+}
+
+export const liveAlts = (raw: RawToday | undefined): Step[] =>
+  (raw?.alternatives ?? []).map((b) => ({ id: `blk-${b.topic ?? ''}`, title: b.topic_name ?? b.topic ?? 'Another step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Another way in'), min: b.minutes ?? 0, topic: b.topic }))
+
+/** What the page says when no step is open. */
+export const noStepWords = (raw: RawToday | undefined) =>
+  raw?.holiday_off ? 'Today is a holiday, so nothing is asked of you.' : 'Every check on this week’s plan is done.'
+
+/** The line under the step: the calendar's own reminder when there is one, else the week's numbers. */
+export function liveLine(raw: RawToday | undefined): string {
+  const r = raw?.calendar_reminders?.[0]?.message
+  if (r) return r
+  if (raw?.blocks_total) return `${raw.blocks_open ?? 0} of ${raw.blocks_total} blocks are still open this week.`
+  return 'Nothing is planned yet.'
+}
+
+const KINDS: Record<RawDeckCard['kind'], { kind: Kind; line: (t: string) => string }> = {
+  recall: { kind: 'recall', line: (t) => `${t} is due a refresh. Asked again, as practice.` },
+  practice: { kind: 'recall', line: (t) => `A practice question on ${t}.` },
+  chocolate: { kind: 'chocolate', line: () => 'A hard one. Optional.' },
+}
+
+/** The deck's cards. Only multiple-choice cards can be drawn as buttons, so the rest are left out (the server still counts them). */
+export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: Record<string, 'right' | 'wrong'>; day: number | null } {
+  const results = new Map((raw?.results ?? []).map((r) => [r.question_id, r.correct]))
+  const cards: Card[] = []
+  const answered: Record<string, 'right' | 'wrong'> = {}
+  for (const c of raw?.cards ?? []) {
+    if (c.format !== 'mcq' || !c.options?.length) continue
+    const name = c.topic_name ?? c.topic
+    const k = KINDS[c.kind] ?? KINDS.practice
+    const ask = [c.stem, c.text].filter(Boolean).join(' ')
+    cards.push({ id: `dk-${c.question_id}`, kind: k.kind, title: name, line: k.line(name), optional: c.kind === 'chocolate', q: { ask, options: [...c.options, 'Don’t know'], right: '', says: '' }, live: { questionId: c.question_id }, topic: c.topic, skill: c.topic })
+    const r = results.get(c.question_id)
+    if (r !== undefined) answered[`dk-${c.question_id}`] = r ? 'right' : 'wrong'
+  }
+  return { cards, answered, day: raw?.day ?? null }
+}
+
+const TODO_TYPE: Record<string, Todo['type']> = { Join: 'campus', Visit: 'campus', Attend: 'campus', Meet: 'campus' }
+/** A to-do card as the row draws it. The planner gives a title, an action, minutes and a date; the rest is said plainly. */
+export function adaptTodos(raw: RawTodos | undefined): Todo[] {
+  if (raw?.status !== 'ready') return []
+  return (raw.coming_up ?? []).map((c) => ({
+    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: c.kind ?? 'To do', t: c.action ?? c.title ?? 'A step outside',
+    path: [c.why?.goal, c.why?.card].filter((x): x is string => !!x), source: c.source?.citation ?? c.source?.label ?? 'Your plan',
+    where: `Anywhere, ${c.minutes ?? 20} min`, when: c.by ? `By ${c.by}` : 'This week', check: `A 2-minute check on ${c.why?.card ?? 'it'}`,
+  }))
+}
+export const todoStatus = (s?: string): 'open' | 'added' | 'skipped' | 'proven' =>
+  s === 'accepted' ? 'added' : s === 'skipped' ? 'skipped' : s === 'done' ? 'proven' : 'open'
+/** The to-do skip reasons the server takes, for the words the sheet offers. */
+export const SKIP_REASON: Record<string, 'not_relevant' | 'no_time' | 'not_interested' | 'already_done' | 'other'> = {
+  'Not this week': 'no_time', 'Not my goal': 'not_relevant', 'Already done': 'already_done', 'Something else': 'other',
+}
+
+export const adaptPacks = (raw: { packs?: RawPack[] } | undefined): Pack[] =>
+  (raw?.packs ?? []).map((p) => ({ tier: p.tier, word: p.word, every: p.every, have: p.have, need: p.need, contents: p.contents }))
+
+const SHORT: WeekDay[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const SESSION_KIND: Record<string, Kind> = { review: 'recall', practice: 'checkin', new: 'recap', revision: 'recall' }
+const ART_BY_KIND: Record<Kind, string> = { step: 'rocket', warm: 'chai', recall: 'loop', recap: 'book', teach: 'pencil', insider: 'megaphone', chocolate: 'bolt', quest: 'flag', checkin: 'exam' }
+
+/** This week's other days as wheel cards: up to two sessions a day, and a Free card for a day with none. Today is the deck's. */
+export function weekCards(raw: RawDays | undefined): { cards: WeekCard[]; todayIdx: number } {
+  const days = raw?.days ?? []
+  const cards: WeekCard[] = []
+  let todayIdx = 4
+  days.forEach((d, i) => {
+    const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
+    if (d.on === raw?.today) { todayIdx = i; return }
+    const ss = d.sessions.slice(0, 2)
+    if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
+    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind] }) }
+  })
+  return { cards, todayIdx }
+}
+
+/** The proof-days of this week, by weekday index (0 = Monday): days the student passed a check, from the heatmap. */
+export function proofWeek(progress: { heatmap?: { day: number; checks: number }[] } | undefined, clockDay: number | undefined, weekdayIdx: number): number[] {
+  if (!progress?.heatmap || clockDay === undefined) return []
+  const monday = Math.floor(clockDay) - weekdayIdx
+  return progress.heatmap.filter((h) => h.checks > 0 && h.day >= monday && h.day <= Math.floor(clockDay)).map((h) => h.day - monday)
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** The student's own dated exams, soonest first, with days to go from the calendar's today. */
+export function liveExams(cal: RawCalendar | undefined): { id: string; course: string; what: string; when: string; inDays: number }[] {
+  if (!cal?.today) return []
+  const t0 = new Date(`${cal.today}T12:00:00`).getTime()
+  return (cal.exams ?? []).map((e) => {
+    const d = new Date(`${e.exam_date}T12:00:00`)
+    return { id: e.id, course: e.course_id, what: 'Exam', when: `${SHORT[(d.getDay() + 6) % 7]} ${d.getDate()} ${MONTHS[d.getMonth()]}`, inDays: Math.round((d.getTime() - t0) / 86400000) }
+  }).filter((e) => e.inDays >= 0).sort((a, b) => a.inDays - b.inDays)
+}
+
+/** The calendar's word for each day of the week (0 = Monday): a fest, an exam, a holiday. */
+export function dayLabels(raw: RawDays | undefined): Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> {
+  const out: Record<number, { word: string; kind: 'event' | 'exam' | 'holiday' }> = {}
+  ;(raw?.days ?? []).forEach((d, i) => { if (d.label) out[i] = d.label })
+  return out
+}
