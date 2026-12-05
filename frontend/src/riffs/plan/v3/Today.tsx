@@ -164,7 +164,7 @@ function Trail() {
 }
 
 /** The student's own trail: this week's blocks in plan order, each card in its topic's proof state. Done ones sit behind you, the first open one is large. */
-function LiveTrail() {
+export function LiveTrail() {
   useTrack(plan)
   const [ref, w] = useWidth<HTMLDivElement>(700)
   const lv = plan.live!
@@ -311,10 +311,12 @@ export default function TodayDist() {
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
-      {plan.live?.today.live && !plan.live.week.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
+      {plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
       <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
-        {plan.live?.week.live ? <LiveTrail /> : !(hideUnbuilt && plan.live?.today.live) && <Trail />}
+        {/* The sample trail with its art, as before (lead, 6 Dec): the live trail (LiveTrail) drew the student's topics as
+            big blank cards, so it stays off until each topic has its card. */}
+        {!(hideUnbuilt && plan.live?.today.live) && <Trail />}
         <Tonight />
       </div>
     </>
