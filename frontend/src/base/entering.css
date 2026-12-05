@@ -1,0 +1,52 @@
+/* Entering (Entering.tsx): the way into a place being made for you. Built on the motion tokens (--m-out, --m-enter,
+   --m-rise, --m-blur, --m-step) at the scale of a choreographed moment (ui-craft motion: 500 ms and up, only where the
+   student is watching). The frame is card stock (--stock), the radius the card's, the light the border beam's. */
+.en { --en-w: 380px; --en-h: 232px; --en-r: 24px; --en-move: cubic-bezier(0.65, 0, 0.35, 1); position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; pointer-events: auto; }
+.en[data-inline] { position: absolute; z-index: 5; }
+
+/* in: the page goes behind the scrim, dimmed and blurred with the system's own scrim blur */
+.en-scrim { position: absolute; inset: 0; background: rgb(10 13 12 / 0.72); -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); animation: en-fade 420ms var(--m-out) both; }
+.en[data-inline] .en-scrim { border-radius: inherit; }
+
+/* the door: the frame's own surface, which opens out to the edges on 'open' */
+.en-door { position: absolute; inset: 0; background: var(--stock, #2a2826); clip-path: inset(calc(50% - var(--en-h) / 2) calc(50% - var(--en-w) / 2) round var(--en-r)); opacity: 0; transition: clip-path var(--en-open, 640ms) var(--en-move), opacity 120ms linear; }
+
+/* the frame rises out of the motion blur, a beat after the scrim */
+.en-frame { position: relative; width: var(--en-w); height: var(--en-h); animation: en-rise 620ms var(--m-out) 140ms both; }
+.en-beam, .en-card { width: 100%; height: 100%; border-radius: var(--en-r); }
+.en-card { display: grid; justify-items: center; align-content: center; gap: 10px; padding: 24px; box-sizing: border-box; background: var(--stock, #2a2826); box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); color: var(--paper); }
+
+/* inside: the object, its name, the step, the pips — dealt in one after another out of the blur */
+.en-art { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 4px; border-radius: var(--r-md, 14px); background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); color: var(--en-tint, var(--paper)); animation: en-in 520ms var(--m-out) 380ms both; }
+.en-art svg { width: 28px; height: 28px; }
+.en-title { font: 700 var(--t-title, 22px)/1.15 var(--display, var(--ui)); letter-spacing: -0.02em; text-wrap: balance; text-align: center; animation: en-in 520ms var(--m-out) 460ms both; }
+/* a fixed slot: the step swaps inside it and nothing below moves */
+.en-line { display: grid; place-items: center; height: 22px; animation: en-in 520ms var(--m-out) 540ms both; }
+.en-step { grid-area: 1 / 1; white-space: nowrap; animation: en-step var(--m-enter) var(--m-out) both; }
+.en-step[data-state='done'] { color: var(--text); }
+.en-pips { display: flex; gap: 6px; margin-top: 10px; animation: en-in 520ms var(--m-out) 620ms both; }
+.en-pips > i { width: 18px; height: 3px; border-radius: 3px; background: rgb(var(--paper-rgb) / 0.14); transition: background-color var(--m-enter) var(--m-out); }
+.en-pips > i[data-on='now'] { background: rgb(var(--paper-rgb) / 0.4); }
+.en-pips > i[data-on=''] { background: var(--en-tint, var(--brand-amber)); }
+
+/* open: the door opens out to the edges; what was in the frame rushes past into a motion blur */
+.en[data-phase='open'] .en-door, .en[data-phase='out'] .en-door { opacity: 1; clip-path: inset(0 round 0); }
+.en[data-inline][data-phase='open'] .en-door, .en[data-inline][data-phase='out'] .en-door { clip-path: inset(0 round var(--en-r)); }
+.en[data-phase='open'] .en-frame, .en[data-phase='out'] .en-frame { animation: en-through var(--en-open, 640ms) var(--en-move) both; }
+
+/* out: the whole thing lets go in a blur and the place is there */
+.en[data-phase='out'] { pointer-events: none; animation: en-leave 420ms var(--m-out) both; }
+
+@keyframes en-fade { from { opacity: 0; } }
+@keyframes en-rise { from { opacity: 0; translate: 0 calc(var(--m-rise) * 3); scale: 0.95; filter: blur(calc(var(--m-blur) * 4)); } }
+@keyframes en-in { from { opacity: 0; translate: 0 calc(var(--m-rise) * 2); filter: blur(calc(var(--m-blur) * 2)); } }
+@keyframes en-step { from { opacity: 0; translate: 0 var(--m-rise); filter: blur(calc(var(--m-blur) * 2)); } }
+@keyframes en-through { to { opacity: 0; scale: 1.6; filter: blur(14px); } }
+@keyframes en-leave { to { opacity: 0; filter: blur(10px); scale: 1.03; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .en-frame, .en-art, .en-title, .en-line, .en-pips, .en-step { animation: en-fade 160ms linear both; }
+  .en-door { transition: opacity 160ms linear; clip-path: none; }
+  .en[data-phase='open'] .en-frame, .en[data-phase='out'] .en-frame { animation: none; opacity: 0; transition: opacity 160ms linear; }
+  .en[data-phase='out'] { animation: en-fade 200ms linear reverse both; }
+}

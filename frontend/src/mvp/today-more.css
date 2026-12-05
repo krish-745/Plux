@@ -53,14 +53,8 @@ button.r-day { cursor: pointer; transition: background-color var(--m-hover) var(
 @media (hover: hover) and (pointer: fine) { button.r-day:hover { background: rgb(var(--paper-rgb) / 0.55); } }
 button.r-day:active { transform: scale(0.92); }
 button.r-day:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
-.r-exam-link { justify-self: start; gap: 6px; }
-.r-exam-ways { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -6px; }
-/* the weeks, folded until asked for: the row grows open, the grid comes up out of a soft blur */
-.r-exam-more { display: grid; grid-template-rows: 0fr; margin-block: -7px; transition: grid-template-rows var(--m-trail) var(--m-out), margin var(--m-trail) var(--m-out); }
-.r-exam-more > span { min-height: 0; overflow: hidden; visibility: hidden; opacity: 0; filter: blur(4px); translate: 0 -4px; transition: opacity var(--m-pop) var(--m-out), filter var(--m-pop) var(--m-out), translate var(--m-trail) var(--m-out), visibility 0s linear var(--m-trail); }
-.r-exam-more[data-open] { grid-template-rows: 1fr; margin-block: 0; }
-.r-exam-more[data-open] > span { overflow: visible; visibility: visible; opacity: 1; filter: none; translate: none; transition-delay: 60ms, 60ms, 60ms, 0s; } /* open, the days' tips may reach past the fold */
-@media (prefers-reduced-motion: reduce) { .r-exam-more, .r-exam-more > span { transition: opacity 120ms linear; filter: none; translate: none; } }
+.r-exam-ask { color: var(--soft); font: 500 var(--t-caption)/1.35 var(--ui); }
+.r-exam-link { justify-self: start; gap: 6px; margin-left: -6px; }
 
 /* ---------- PACK-01 to 09 the shelf ---------- */
 .r-packs { display: grid; justify-items: center; gap: 22px; width: min(920px, calc(100vw - 48px)); margin: 0 auto; padding-bottom: 140px; grid-column: 1 / -1; }
@@ -131,4 +125,3 @@ button.r-day:focus-visible { outline: 2px solid var(--brand-amber); outline-offs
 
 .r-offer .r-chips, .r-week .r-chips { justify-content: flex-start; }
 /* hovered, the popover softens what's just around it: a subtle blur that fades out a little way from its edge, never the whole page */
-.m-exam .r-exam-pop::before { --feather: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent), linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent); content: ''; position: absolute; inset: -32px; z-index: -1; border-radius: 52px; pointer-events: none; -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); -webkit-mask: var(--feather); -webkit-mask-composite: source-in; mask: var(--feather); mask-composite: intersect; }

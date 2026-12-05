@@ -5,7 +5,7 @@ import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
 import { GlassBadge } from './glass'
-import { gatherPage, warmGather } from './glass/glass-gather'
+import { warmGather } from './glass/glass-gather'
 import { logo } from './logoStore'
 import TabBar, { MVP_TABS, placeHref } from './TabBar'
 import { goPlace } from './placeNav'
@@ -123,13 +123,7 @@ export default function TopBar({ screen }: { screen: string }) {
     const fromText = sel && subjectOfText(sel)
     if (fromText) dock.subject = fromText
     setTray(false)
-    /* On /mvp the kit's ripple, the same one a toast lands with (its own span, not the whole screen: a field the size of
-       the window took a third of a second to paint on the keypress), runs out of the bar as it opens. The bar stays live. */
-    const bar = input.current?.closest('form')
-    if (mvp && !live.current.open && bar) {
-      const box = bar.getBoundingClientRect()
-      gatherPage({ x: box.left + box.width / 2, y: box.top + box.height / 2 }, { keep: bar })
-    }
+    /* the bar just opens: no lean or ripple on the page behind it (lead, 5 Dec) */
     setOpen(true)
     setFocusN((n) => n + 1)
   }

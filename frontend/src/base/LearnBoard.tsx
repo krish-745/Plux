@@ -2,6 +2,7 @@
  * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
  * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
  */
+import { ENTER, Entering } from './Entering'
 import { placeHref } from './places'
 import { goPlace } from './placeNav'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
@@ -828,11 +829,11 @@ function createBoard(mvp = false, showTour = true) {
     try {
       for (let i = 0; i < steps.length; i++) {
         S.loadingAt = i
-        await wait(760, id)
+        await wait(ENTER.step, id)
       }
       S.loadingAt = steps.length
       face.current?.react('cheer')
-      await wait(460, id)
+      await wait(380 + ENTER.open, id)
       S.phase = 'guess'
     } catch (e) {
       if (e !== stale) throw e
@@ -1710,41 +1711,16 @@ export default function LearnBoard({ card }: { card?: string }) {
             )}
           </section>
         ) : phase === 'loading' ? (
+          /* the way into a lesson: the same Entering as an Arena studio, inside the board's own frame */
           <section className="loading">
-            <div className="named">
-              <ul>
-                {S.loadingSteps.map((s, i) => (
-                  <li key={s} className={cx({ done: i < S.loadingAt, now: i === S.loadingAt })}>
-                    <span className="tick">
-                      {i < S.loadingAt && (
-                        <span className="t-success-check" data-state="in">
-                          {mvp ? (
-                            <Icon name="check" size={14} />
-                          ) : (
-                          <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M6 13l4 4 8-9" />
-                          </svg>
-                          )}
-                        </span>
-                      )}
-                    </span>
-                    <span className={cx({ 't-shimmer': i === S.loadingAt })} data-text={s}>
-                      {s}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {S.drawingOut && (
-                <p className="drawing-out" role="status">
-                  Drawing it out.
-                </p>
-              )}
-              {S.loadingAt >= 1 && (
-                <div className="cover pop-in">
-                  <Dim name={(S.scene && ART[b.X.loaded?.scene.kind ?? 'tree']) || 'tree'} size={92} />
-                </div>
-              )}
-            </div>
+            <Entering
+              inline
+              art={<Dim name={(S.scene && b.X.loaded && ART[b.X.loaded.scene.kind]) || 'tree'} size={44} />}
+              title={S.scene && b.X.loaded ? topicOf(b.sc().card, b.sc().title) : (card && stockFor(card) ? topicOf(card, stockFor(card)!.title) : 'Your lesson')}
+              steps={S.drawingOut ? [...S.loadingSteps, 'Drawing it out'] : S.loadingSteps}
+              at={S.loadingAt}
+              phase={S.loadingAt >= S.loadingSteps.length && S.loadingSteps.length > 0 ? 'open' : 'work'}
+            />
           </section>
         ) : phase === 'guess' ? (
           <section className="guess">

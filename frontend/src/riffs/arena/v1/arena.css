@@ -24,11 +24,6 @@
 .ar1-roster { flex: 0 1 auto; min-height: 0; margin: -4px -6px 0; padding: 4px 6px 12px; overflow-y: auto; scrollbar-width: none; mask: linear-gradient(#000 calc(100% - 20px), transparent); }
 .ar1-roster::-webkit-scrollbar { display: none; }
 .ar1-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-/* the record sits up top on the right, level with the question: the title, then the cells with their readout under */
-.ar1-played { display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px; margin-bottom: 72px; }
-.ar1-played h2 { display: grid; gap: 6px; margin: 5px 0 0; font: 650 var(--t-body)/1.2 var(--ui); text-align: end; }
-.ar1-played h2 > span { color: var(--faint); font: 500 var(--t-caption)/1 var(--ui); }
-.ar1-played .ak-record { width: 336px; }
 .ar1-stage > .ak-ring-wrap { --ak-ring-h: 318px; width: min(100%, 820px); align-self: center; margin-block: auto; }
 
 /* ---------- The Studio: five workspaces as cells, under the roster ---------- */
@@ -215,4 +210,41 @@ html[data-edition='mvp'][data-plux-out] header.top:not(.no-m) { padding-right: c
 @media (prefers-reduced-motion: reduce) {
   html[data-plux-out] .mascot { transition: opacity 120ms linear; transform: none; }
   .ar1-stage[data-plux='ring'] .ak-ref-call { animation: none; }
+}
+
+/* ── The screen cube over the ring (Jumbotron in Arena.tsx; lead, 5 Dec, after WWE's hung screens): three faces, the
+   sides angled away, hung on two cables from the top of the page, with a lit band running every match under it.
+   The faces are screens, so they carry a faint LED pitch; nothing else on the page does. ── */
+.ar1-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ar1-tron { --tron-face: #0c1210; --tron-edge: rgb(var(--paper-rgb) / 0.1); position: relative; display: grid; justify-items: center; gap: 6px; align-self: center; width: min(100%, 600px); margin: 4px 0 28px; animation: ar1-tron-lower 720ms var(--m-out) both; }
+/* the cables it hangs from */
+.ar1-tron::before, .ar1-tron::after { content: ''; position: absolute; bottom: 100%; width: 2px; height: 120px; background: linear-gradient(rgb(var(--paper-rgb) / 0), rgb(var(--paper-rgb) / 0.22)); }
+.ar1-tron::before { left: 30%; }
+.ar1-tron::after { right: 30%; }
+.ar1-tron-box { display: flex; align-items: stretch; justify-content: center; perspective: 900px; }
+.ar1-tron-face { position: relative; display: grid; place-content: center; padding: 12px 16px; background: radial-gradient(circle at 1px 1px, rgb(var(--paper-rgb) / 0.05) 0.6px, transparent 1px) 0 0 / 3px 3px, var(--tron-face); border: 1px solid var(--tron-edge); box-shadow: 0 10px 24px rgb(0 0 0 / 0.4); }
+.ar1-tron-main { z-index: 1; padding: 12px 18px 10px; border-radius: var(--r-md); }
+.ar1-tron-main .ak-record { width: 336px; }
+.ar1-tron-l, .ar1-tron-r { justify-items: center; gap: 2px; width: 96px; text-align: center; }
+.ar1-tron-l { margin-right: -2px; border-radius: var(--r-md) 0 0 var(--r-md); transform: rotateY(28deg); transform-origin: right center; }
+.ar1-tron-r { margin-left: -2px; border-radius: 0 var(--r-md) var(--r-md) 0; transform: rotateY(-28deg); transform-origin: left center; }
+.ar1-tron-face small { color: var(--faint); font: 600 var(--t-micro)/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.ar1-tron-face > b { color: var(--paper); font: 800 34px/1 var(--display, var(--ui)); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ar1-tron-r > b { color: var(--brand-amber); }
+/* the band under the cube: every match, newest first, rolling slowly; a hover holds it */
+.ar1-tron-band { position: relative; width: 82%; height: 26px; overflow: hidden; border-radius: 6px; background: var(--tron-face); border: 1px solid var(--tron-edge); mask: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+.ar1-tron-roll { display: flex; width: max-content; height: 100%; animation: ar1-tron-roll 60s linear infinite; }
+.ar1-tron-band:hover .ar1-tron-roll { animation-play-state: paused; }
+.ar1-tron-run { display: flex; align-items: center; }
+.ar1-tron-tick { display: inline-flex; align-items: center; gap: 6px; padding: 0 22px; color: var(--soft); font: 500 var(--t-caption)/1 var(--ui); white-space: nowrap; }
+.ar1-tron-tick > b { color: var(--paper); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: var(--t-micro); }
+.ar1-tron-tick[data-state='split'] > b { color: var(--brand-amber); }
+.ar1-tron-tick[data-state='grading'] > b { color: var(--faint); }
+.ar1-tron-tick + .ar1-tron-tick::before { content: ''; width: 4px; height: 4px; margin-right: 18px; border-radius: 50%; background: rgb(var(--paper-rgb) / 0.25); order: -1; }
+@keyframes ar1-tron-lower { from { opacity: 0; translate: 0 -36px; } }
+@keyframes ar1-tron-fade { from { opacity: 0; } }
+@keyframes ar1-tron-roll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ar1-tron { animation: ar1-tron-fade 160ms linear both; }
+  .ar1-tron-roll { animation: none; }
 }
