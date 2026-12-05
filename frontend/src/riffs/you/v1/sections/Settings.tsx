@@ -10,7 +10,8 @@ import { GlassSelect, GlassSwitch } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { CONTACTS, EFFORTS, HABITS, HOWTOS, LANGS, LANG_SAMPLE, TONES, TONE_SAMPLE, listedModels, type Effort, type Lang, type Tone } from '../data'
-import { record, resetHabits } from '../record'
+import { record } from '../record'
+import { resetHabitsK, savePref } from '../api-prefs'
 import { loadHabits, loadHowtos, loadModels, more, setHabitsOptIn, underTest } from '../api-more'
 
 function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange: (v: T) => void }) {
@@ -50,20 +51,20 @@ export default function Settings() {
         <h3 id="yr-voice" className="yr-h">How Plux talks</h3>
         <div className="yr-pref">
           <span className="yr-pref-t"><b>Language</b><span>Lessons, cards and checks stay in English.</span></span>
-          <Seg label="Language" value={record.lang} options={LANGS} onChange={(v: Lang) => (record.lang = v)} />
+          <Seg label="Language" value={record.lang} options={LANGS} onChange={(v: Lang) => { record.lang = v; void savePref('lang', v) }} />
         </div>
         <div className="yr-pref">
           <span className="yr-pref-t"><b>Tone</b><span className="yr-sample-line">“{record.lang === 'English' ? TONE_SAMPLE[record.tone] : LANG_SAMPLE[record.lang]}”</span></span>
-          <Seg label="Tone" value={record.tone} options={TONES} onChange={(v: Tone) => (record.tone = v)} />
+          <Seg label="Tone" value={record.tone} options={TONES} onChange={(v: Tone) => { record.tone = v; void savePref('tone', v) }} />
         </div>
         <div className="yr-pref">
           <span className="yr-pref-t"><b>How long it thinks</b><span className="num">Replies take {effort.hint} on {record.effort}.</span></span>
-          <Seg label="Effort" value={record.effort} options={EFFORTS.map((e) => e.id)} onChange={(v: Effort) => (record.effort = v)} />
+          <Seg label="Effort" value={record.effort} options={EFFORTS.map((e) => e.id)} onChange={(v: Effort) => { record.effort = v; void savePref('effort', v) }} />
         </div>
         {picker && (
           <div className="yr-pref">
             <span className="yr-pref-t"><b>Model</b><span>Only listed when there’s more than one.</span></span>
-            <GlassSelect className="yr-model" label="Model" options={models.map((m) => ({ value: m, label: m }))} value={record.model} onValueChange={(m) => m && (record.model = m)} />
+            <GlassSelect className="yr-model" label="Model" options={models.map((m) => ({ value: m, label: m }))} value={record.model} onValueChange={(m) => { if (m) { record.model = m; void savePref('model', m) } }} />
           </div>
         )}
       </section>
@@ -77,7 +78,7 @@ export default function Settings() {
           </span>
           <GlassSwitch size="sm" label="" checked={record.habits} onChange={(on) => void switchHabits(on)} />
         </div>
-        <span className="yr-acts"><button type="button" className="yr-link" disabled={!record.habits || record.habitsReset} onClick={resetHabits}>Start learning over</button></span>
+        <span className="yr-acts"><button type="button" className="yr-link" disabled={!record.habits || record.habitsReset} onClick={() => void resetHabitsK()}>Start learning over</button></span>
       </section>
 
       <section className="yr-prefs" aria-labelledby="yr-help">

@@ -14,6 +14,7 @@ import { KEEP_GROUPS, STILL_TRUE, type Kept } from '../data'
 import { explain } from '../explain'
 import { answerStillTrue, record } from '../record'
 import { live } from '../state'
+import { savePref } from '../api-prefs'
 import { declineK, downloadK, editK, forgetAllK, forgetK, keepK, loadYou, pauseK, pinK } from '../api'
 
 const ICON: Record<string, string> = { Goals: 'flag', 'About you': 'user', 'How you like to learn': 'bulb', 'Coming up': 'calendar', 'This semester': 'book', Changed: 'cycle' }
@@ -142,7 +143,7 @@ function HowIRemember() {
       </div>
       <div className="yr-pref">
         <span className="yr-pref-t"><b>Bring things back up</b><span>I check in on what you mentioned, like an exam you were worried about.</span></span>
-        <SegmentedControl className="ui-seg" aria-label="Bring things back up" value={record.pickUps} onValueChange={(v) => v && (record.pickUps = v as 'On' | 'Fewer' | 'Off')}>
+        <SegmentedControl className="ui-seg" aria-label="Bring things back up" value={record.pickUps} onValueChange={(v) => { if (v) { record.pickUps = v as 'On' | 'Fewer' | 'Off'; void savePref('pick_ups', v) } }}>
           <SegmentedControlIndicator className="ui-seg-ind" />
           {['On', 'Fewer', 'Off'].map((x) => <SegmentedControlItem key={x} value={x} className="ui-seg-item">{x}</SegmentedControlItem>)}
         </SegmentedControl>

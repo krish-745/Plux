@@ -13,9 +13,10 @@ import { useTrack } from '@/base/store'
 import { CLAIM, PROOF_WORD, READS, STOPS, SURE_WORD } from '../data'
 import { beliefOf, beliefs, live } from '../state'
 import { loadYou } from '../api'
+import { disputeK, undisputeK } from '../api-prefs'
 import { explain } from '../explain'
 import {
-  cancelCheck, claimLater, claimPick, claimStart, dispute, nextQ, pick, record, startCheck, undispute,
+  cancelCheck, claimLater, claimPick, claimStart, nextQ, pick, record, startCheck,
 } from '../record'
 
 const name = (id: string) => live.names[id] ?? STOPS.find((s) => s.id === id)?.t ?? id
@@ -88,13 +89,13 @@ function Row({ id, on, onPick }: { id: string; on: boolean; onPick: () => void }
               {b.check
                 ? <button type="button" className="pill small matte accent" onClick={() => { setArguing(false); startCheck(id) }}>Take the check</button>
                 : <span className="yr-faint">No check for this yet, so it stays your word.</span>}
-              <button type="button" className="yr-link" onClick={() => { dispute(id); setArguing(false) }}>Mark disputed for now</button>
+              <button type="button" className="yr-link" onClick={() => { void disputeK(id); setArguing(false) }}>Mark disputed for now</button>
               <button type="button" className="yr-link" onClick={() => setArguing(false)}>Never mind</button>
             </>
           ) : st.disputed ? (
             <>
               {b.check && <button type="button" className="pill small matte accent" onClick={() => startCheck(id)}>Settle it</button>}
-              <button type="button" className="yr-link" onClick={() => undispute(id)}>Drop the dispute</button>
+              <button type="button" className="yr-link" onClick={() => void undisputeK(id)}>Drop the dispute</button>
             </>
           ) : (
             <>
