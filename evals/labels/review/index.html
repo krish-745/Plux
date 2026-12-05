@@ -127,9 +127,9 @@ textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top:
 .sealed { color: var(--maroon); background: var(--butter); border-radius: var(--pill); padding: 1px 8px; font-size: 11px; font-weight: 600; }
 @media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--g100); } main { padding: 20px 16px 120px; } .edge { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-.grid8 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 10px; }
+.grid8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .gcard { display: flex; flex-direction: column; padding: 10px; }
-.gbody { max-height: 38vh; overflow: auto; font-size: 14px; margin-bottom: 8px; }
+.gbody { max-height: 24vh; overflow: auto; font-size: 14px; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -147,7 +147,7 @@ textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top:
 <script>
 "use strict";
 const TOKEN = "__TOKEN__";
-const GA = "asdfhjkl", GR = "qweryuio";
+const GA = "asdfhjklg;", GR = "qweryuiotp", LANES = 10;
 const state = { grid: true, slots: [], session: null, set: null, items: [], i: 0, onlyOpen: false, batch: false, totals: {} };
 const $ = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -382,16 +382,23 @@ async function saveBatch() {
   if (start + BATCH < state.items.length) go(start + BATCH); else { renderMain(); setStatus("", "Saved. End of the set"); }
 }
 function fillSlots() {
-  state.slots = state.slots.filter(it => it && !it.label);
-  for (const it of state.items) { if (state.slots.length >= 8) break; if (!it.label && !state.slots.includes(it)) state.slots.push(it); }
+  // Lane k holds questions k, k+10, k+20 ...: its next question shows only when the one before is done.
+  state.slots = [];
+  for (let k = 0; k < LANES; k++) {
+    let cur = null;
+    for (let i = k; i < state.items.length; i += LANES) if (!state.items[i].label) { cur = state.items[i]; break; }
+    state.slots.push(cur);
+  }
 }
 function renderGrid(main, s) {
   fillSlots();
-  main.append($("div", { class: "ask" }, "8 panels. Approve: A S D F H J K L. Reject: Q W E R Y U I O (same column = same panel). Flags are hints only."));
+  main.append($("div", { class: "ask" }, "10 sections. Approve: A S D F H J K L G ; · Reject: Q W E R Y U I O T P (same position = same section). Answer one and only that section moves on. Flags are hints only."));
   const wrap = $("div", { class: "grid8" });
   state.slots.forEach((it, k) => {
+    const lane = state.items.filter((_, i) => i % LANES === k), d = lane.filter(x => x.label).length;
+    if (!it) return wrap.append($("div", { class: "card gcard" }, $("div", { class: "bnum" }, `Section ${k + 1}`), $("p", { class: "empty" }, "Section finished.")));
     wrap.append($("div", { class: "card gcard" },
-      $("div", { class: "bnum" }, `${GA[k].toUpperCase()} approve · ${GR[k].toUpperCase()} reject`),
+      $("div", { class: "bnum" }, `Section ${k + 1} · question ${state.items.indexOf(it) + 1} · ${d} of ${lane.length} done · ${GA[k].toUpperCase()} approve · ${GR[k].toUpperCase()} reject`),
       $("div", { class: "gbody" }, itemView(it.view)),
       $("div", { class: "row" },
         $("button", { class: "pill accent small", onclick: () => gridAnswer(k, "1") }, "Approve ", $("span", { class: "kbd" }, GA[k].toUpperCase())),
@@ -399,7 +406,7 @@ function renderGrid(main, s) {
         $("button", { class: "pill ghost small", onclick: () => gridAnswer(k, "3") }, "Can't answer"))));
   });
   main.append(wrap);
-  if (!state.slots.length) main.append($("p", { class: "empty" }, "All done in this set."));
+  if (state.slots.every(x => !x)) main.append($("p", { class: "empty" }, "All done in this set."));
 }
 async function gridAnswer(k, label) {
   const it = state.slots[k]; if (!it) return;
@@ -415,7 +422,7 @@ function renderMain() {
   if (!total) return main.append($("p", { class: "empty" }, "This set has no items. Build it first: ", $("code", {}, s.build || "")));
   const it = state.items[state.i];
   main.append($("div", { class: "tools" },
-    s.correction ? $("label", {}, $("input", { type: "checkbox", checked: state.grid, onchange: e => { state.grid = e.target.checked; renderMain(); } }), " Grid: 8 panels ") : null,
+    s.correction ? $("label", {}, $("input", { type: "checkbox", checked: state.grid, onchange: e => { state.grid = e.target.checked; renderMain(); } }), " Grid: 10 sections ") : null,
     $("label", {}, $("input", { type: "checkbox", checked: state.batch, onchange: e => { state.batch = e.target.checked; renderMain(); } }), " Batch: 10 per screen "),
     $("label", {}, $("input", { type: "checkbox", checked: state.onlyOpen, onchange: e => { state.onlyOpen = e.target.checked; } }), " Skip labelled items when moving"),
     state.items.some(x => x.view.flagged) ? $("label", {}, $("input", { type: "checkbox", checked: state.flagFirst, onchange: e => { state.flagFirst = e.target.checked; reorder(); } }), " Helper-flagged first (hints only, never a check) ") : null,
