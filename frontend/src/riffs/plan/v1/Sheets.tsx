@@ -689,7 +689,7 @@ function RunwaySheet() {
   return (
     <>
       <p className="pls-big">{r.already ? `You’re at ${plan.cgpa}, already past ${plan.target}.` : r.need == null ? `${plan.target} is out of reach with the credits left.` : <>An SPI of <span key={`${plan.target}`} className="lu-num">{r.need}</span> each term gets you to {plan.target}.</>}</p>
-      <RailX label="Target CPI" pitch={112} value={String(plan.target)} onChange={(v) => (plan.target = Number(v))} items={['7.5', '8', '8.5'].map((t) => ({ v: t, t: `Aim for ${t}` }))} />
+      <RailX label="Target CPI" pitch={112} value={String(plan.target)} onChange={(v) => { plan.target = Number(v); plan.targetEstimated = false }} items={['7.5', '8', '8.5'].map((t) => ({ v: t, t: `Aim for ${t}` }))} />
       <ul className="pls-list">
         {r.terms.map((t) => (
           <li key={t.n} className="pls-row between">

@@ -33,6 +33,8 @@ export const plan = proxy({
   objected: {} as Record<number, string>,
   cgpa: RECORD.cpi as number | null,
   target: RECORD.target,
+  /** the target is our guess (CGPA + 0.5) until the student sets one on the runway */
+  targetEstimated: false,
   electivePick: null as string | null,
   examDate: null as string | null,
   probe: {} as Record<string, { pred?: number; ans?: number }>,
@@ -102,5 +104,12 @@ export function runwayOf(s = plan) {
 /** The planner answered: keep its answers, and take the student's own CPI from the record (unknown stays unknown, so the plan asks). */
 export function applyLive(live: LivePlan) {
   plan.live = live
-  if (live.degree.live) plan.cgpa = live.degree.cpi ?? null
+  if (live.degree.live) {
+    plan.cgpa = live.degree.cpi ?? null
+    // /plan/degree carries no target: a guess a half point up, capped at 10, unless the student already set their own
+    if (plan.cgpa != null && (plan.targetEstimated || plan.target === RECORD.target)) {
+      plan.target = Math.min(10, Math.round((plan.cgpa + 0.5) * 10) / 10)
+      plan.targetEstimated = true
+    }
+  }
 }
