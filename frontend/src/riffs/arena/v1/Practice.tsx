@@ -121,7 +121,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
   return (
     <main className="ar1-room">
       <header className="ar1-bar">
-        <button type="button" className="pill small ghosted" onClick={() => { onLeave(); toast(log.length ? `Kept ${log.length} tr${log.length > 1 ? 'ies' : 'y'} in your practice log` : 'Left the desk') }}>
+        <button type="button" className="pill small ghosted" onClick={() => { onLeave(); toast('Left the desk. A desk is saved when you finish it.') }}>
           <Icon name="arrow" size={14} style={{ rotate: '180deg' }} /> Leave
         </button>
         <div className="ar1-bar-mid">
@@ -208,7 +208,7 @@ function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQue
             <p className="ar1-next">{weak ? `${weak.skill} once more, then the timed mock.` : 'You’re ready for the timed mock.'}</p>
             <div className="ar1-end-acts">
               <button type="button" className="pill small" onClick={() => (location.hash = 'arena/mock')}>Sit the mock</button>
-              {weak && <button type="button" className="pill small ghosted" onClick={() => toast(`${weak.source}, opened`)}><Icon name="book" size={14} /> Learn this</button>}
+              {weak && <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>}
             </div>
           </div>
         </div>

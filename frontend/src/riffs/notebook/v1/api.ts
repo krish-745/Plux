@@ -24,6 +24,35 @@ const BY: Record<ApiBlockRow['author'], By> = { student: 'you', plux: 'plux', ve
 
 export const listBlocks = () => get<ApiBlockRow[]>(base())
 export const listHistory = () => get<ApiBlockRow[]>(`${base()}/history`)
+
+/** The one upload call. A file goes as multipart; the server's own words for each refusal come back as a line to show. */
+export interface UploadOut { id: string; filename: string; media_type: string; text: string; message: string | null }
+export class UploadError extends Error {
+  constructor(public code: 'consent' | 'off' | 'big' | 'type' | 'utf8' | 'down', line: string) { super(line) }
+}
+export async function uploadNote(file: File, onProgress?: (done: number) => void): Promise<UploadOut> {
+  const form = new FormData()
+  form.append('file', file)
+  return new Promise<UploadOut>((resolve, reject) => {
+    const x = new XMLHttpRequest()
+    x.open('POST', `${base()}/uploads`)
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total)
+    x.onerror = () => reject(new UploadError('down', 'The server could not be reached. Nothing was uploaded.'))
+    x.onload = () => {
+      if (x.status === 201) return resolve(JSON.parse(x.responseText) as UploadOut)
+      const s = x.status
+      if (s === 428) return reject(new UploadError('consent', 'Uploads need your OK first.'))
+      if (s === 404) return reject(new UploadError('off', 'Uploads are switched off on this server.'))
+      if (s === 413) return reject(new UploadError('big', 'That file is too big for the server (192 KB).'))
+      if (s === 415) return reject(new UploadError('type', 'Only text notes (.txt, .md) and photos (PNG, JPEG, WebP) can be uploaded.'))
+      if (s === 422) return reject(new UploadError('utf8', 'That text file is not UTF-8, so it could not be read.'))
+      reject(new UploadError('down', 'The upload did not go through. Try again.'))
+    }
+    x.send(form)
+  })
+}
+export const giveConsent = (consented: boolean) => post<{ consented: boolean }>(`${base()}/consent`, { consented })
+
 export const deleteBlock = (id: string) => api<{ deleted: string }>(`${base()}/${id}`, { method: 'DELETE' })
 
 const str = (v: unknown) => (typeof v === 'string' ? v : undefined)
@@ -63,7 +92,7 @@ export function fromRow(r: ApiBlockRow): Blk {
     skill: r.skill_id,
     home: str(c.home) ?? BOOKS[0]!.id,
     by: BY[r.author],
-    text: str(c.text) ?? '',
+    text: str(c.text) || (upload ? `${upload}: no text was read from this file` : ''),
     from: str(c.from) ?? (upload ? `Uploaded ${upload}` : 'Saved'),
     at: minutesAgo(r.created_at),
     cite: str(c.cite),

@@ -266,7 +266,7 @@ function Report({ v, checks, onLeave, again }: { v: Venture; checks: ApiStudioCh
         next={next}
         acts={<>
           <button type="button" className="pill small" onClick={again}>Pitch it again</button>
-          <button type="button" className="pill small ghosted" onClick={() => toast('Pitching, opened in the Notebook')}><Icon name="book" size={14} /> Learn this</button>
+          <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
         </>}
         onLeave={onLeave}
       />

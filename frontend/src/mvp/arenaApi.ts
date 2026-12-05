@@ -1,7 +1,7 @@
 import { get, post, sid } from '@/api/client'
 import type { MockQ } from './arena'
 
-export interface MockEnvelope { minutes?: number; questions?: Array<Record<string, unknown>>; ready?: boolean; why?: string }
+export interface MockEnvelope { minutes?: number; questions?: Array<Record<string, unknown>>; ready?: boolean; why?: string; practised?: number; needs?: number }
 export interface MockAnswer { item_id: string; response: number | string | null; hints?: number; shown?: boolean }
 
 /** The live mock as the screen's MockQ list. The screen only has option buttons, so only questions with options are kept. */

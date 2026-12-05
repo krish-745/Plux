@@ -38,7 +38,7 @@ function useClock(total: number, on: boolean) {
   return left
 }
 
-interface Loaded { minutes: number; qs: MockQ[]; ready: boolean; why: string | null }
+interface Loaded { minutes: number; qs: MockQ[]; ready: boolean; why: string | null; practised?: number; needs?: number }
 
 /** The OA mock is the server's own (GET /mock, POST /mock/answers); the OS paper is a timed set of past-paper questions. */
 export default function MockRoom({ o, goal, levels, paper, onLeave }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; paper?: string; axis: { k: string; you: number }; onLeave: () => void }) {
@@ -51,12 +51,16 @@ export default function MockRoom({ o, goal, levels, paper, onLeave }: { o: Oppon
     const done = (x: Loaded) => alive && setSet(x)
     const fail = () => alive && setSet('failed')
     if (isPaper) loadPaper('osmid').then((p) => done({ minutes: p.minutes, qs: paperQuestions(p.questions), ready: p.ready, why: p.why })).catch(fail)
-    else fetchMock().then((m) => done({ minutes: m.minutes ?? 20, qs: toMockQuestions(m, []), ready: m.ready !== false, why: m.why ?? null })).catch(fail)
+    else fetchMock().then((m) => done({ minutes: m.minutes ?? 20, qs: toMockQuestions(m, []), ready: m.ready !== false, why: m.why ?? null, practised: m.practised, needs: m.needs })).catch(fail)
     return () => { alive = false }
   }, [isPaper, again])
   if (set === 'loading') return <Loading steps={GETTING} />
   if (set === 'failed') return <Notice title="The mock didn’t load." line="The server couldn’t be reached. Nothing was started and nothing was marked." onRetry={() => setAgain((n) => n + 1)} onLeave={onLeave} />
-  if (!set.ready) return <Notice title="Not open yet." line={set.why ?? 'There is nothing fresh to ask yet.'} onLeave={onLeave} />
+  if (!set.ready) {
+    const left = set.needs != null && set.practised != null ? Math.max(0, set.needs - set.practised) : null
+    const line = (set.why ?? 'There is nothing fresh to ask yet.') + (left ? ` Practise ${left} more on Today and it opens.` : '')
+    return <Notice title="Not open yet." line={line} go={{ href: '/riffs/today/v2', label: 'Practise on Today' }} onLeave={onLeave} />
+  }
   if (!set.qs.length) return <Notice title="Nothing to ask yet." line="None of this mock’s questions can be marked by code right now." onLeave={onLeave} />
   return <Live o={o} goal={goal} levels={levels} isPaper={isPaper} minutes={set.minutes} first={set.qs} onLeave={onLeave} />
 }
@@ -201,8 +205,8 @@ function Result({ qs, isPaper, goal, levels, answers, flags, onLeave }: { qs: Mo
               <h2>Next</h2>
               <p className="ar1-next">Two minutes on {worst.skill.toLowerCase()}, before tomorrow’s step.</p>
               <div className="ar1-end-acts">
-                <button type="button" className="pill small" onClick={() => toast(`Added to tomorrow: ${worst.skill}`)}>Add to my plan</button>
-                <button type="button" className="pill small ghosted" onClick={() => toast(`${worst.source}, opened`)}><Icon name="book" size={14} /> Learn this</button>
+                <a className="pill small" href="/riffs/today/v2">See your plan on Today</a>
+                <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
               </div>
             </div>
           )}

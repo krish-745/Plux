@@ -178,7 +178,7 @@ function Report({ o, scored, goal, levels, axis, onLeave, again }: { o: Opponent
       <section className="ar1-end is-talk">
         <OpponentCard o={o} w={84} live={false} />
         <h1>{scored.headline}</h1>
-        <p className="ar1-end-sub">Scored by a fixed rubric, your own words beside each. Practice: it counts a little, never alone.</p>
+        <p className="ar1-end-sub">Scored by the server with a fixed rubric (the interviewer’s lines are scripted; the score is not), your own words beside each. Practice: it counts a little, never alone.</p>
         <ol className="ak-rubric">
           {REPORT.map((r) => <RubricRow key={r.k} k={r.k} level={r.level} quote={r.quote} why={r.why} better={r.better} fix={r.fix} />)}
         </ol>
@@ -193,7 +193,7 @@ function Report({ o, scored, goal, levels, axis, onLeave, again }: { o: Opponent
             <p className="ar1-next">{fix ? `Say it again with ${fix.k.toLowerCase()} in it.` : 'Run it again and see what holds.'}</p>
             <div className="ar1-end-acts">
               <button type="button" className="pill small" onClick={again}>Go again</button>
-              <button type="button" className="pill small ghosted" onClick={() => toast(`${fix?.k ?? 'This round'}, Notebook`)}><Icon name="book" size={14} /> Learn this</button>
+              <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
             </div>
           </div>
         </div>

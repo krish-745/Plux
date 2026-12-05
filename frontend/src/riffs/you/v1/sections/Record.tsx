@@ -100,7 +100,7 @@ function Import() {
   const f = record.importFlow
   if (f.step === 'idle') return (
     <div className="yr-import idle">
-      <button type="button" className="pill small matte" onClick={() => importStep('consent')}><Icon name="plus" size={14} />Add a term</button>
+      <button type="button" className="pill small matte" disabled data-tip="Reading a transcript file is coming. The rows it would show here are a preview, so it is switched off."><Icon name="plus" size={14} />Add a term from a transcript (coming)</button>
       <button type="button" className="yr-link" onClick={() => addTypedRow(record.term)}>Type a course instead</button>
     </div>
   )
@@ -174,9 +174,9 @@ function Standing() {
       </div>
       <div className="yr-figbox">
         <span className="yr-h">Credits</span>
-        <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num">of {CREDITS.total}</span></p>
+        <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num" data-tip="The degree total is a preview figure: no route gives it yet.">of {CREDITS.total} (preview)</span></p>
         <span className="yr-bar" style={{ '--v': done / CREDITS.total } as CSSProperties}><i /></span>
-        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
+        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included. Preview: the total and the terms ahead aren’t from your record yet.</p>
       </div>
     </div>
   )
