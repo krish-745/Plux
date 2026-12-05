@@ -8,7 +8,7 @@
  \foreach \x in {0,30,60,90,120}{\node[below,font=\normalsize]at(\x,0){\x};}
  \draw[dashed,tealc,line width=0.7pt](0,0.9)--(121,0.9);
  \node[tealc,font=\normalsize,anchor=south east,fill=white,inner sep=1pt]at(121,0.9){review is due when recall reaches 90\%};
- \draw[gray!70,line width=1.3pt]plot coordinates{\dataNoReview};
+ \begin{scope}\clip(0,-0.01)rectangle(121,1.2);\draw[gray!70,line width=1.3pt]plot coordinates{\dataNoReview};\end{scope}
  \foreach \s in {A,B,C,D,E,F,G}{\draw[tealc,line width=1.6pt]plot coordinates{\csname dataSaw\s\endcsname};}
  \foreach \x in {0,1,4,11,25,55,115}{\fill[tealc](\x,1)circle(0.9mm);\draw[maroonc,-{Latex}](\x,1.1)--(\x,1.03);}
  \node[maroonc,font=\normalsize\bfseries,anchor=south]at(0,1.11){First learned};

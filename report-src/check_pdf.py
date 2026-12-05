@@ -8,7 +8,7 @@ import pypdf
 
 text = " ".join(p.extract_text() or "" for p in pypdf.PdfReader(sys.argv[1]).pages)
 text = unicodedata.normalize("NFKC", text)  # undo fi/fl/ff ligatures
-flat = re.sub(r"\s+", " ", text).lower()
+flat = re.sub(r"\s+", " ", text.replace(chr(0x2010), "-").replace(chr(0x2011), "-")).lower()
 
 # Guideline s1.4 and the rubric, phrased as the report should say them.
 REQUIRED = [
