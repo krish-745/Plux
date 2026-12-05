@@ -137,6 +137,47 @@ describe('the live mock (#arena/mock)', () => {
   })
 })
 
+describe('review fix 2: a paper submit after a lost reply', () => {
+  const PAPER = { room: 'osmid', minutes: 25, ready: true, why: null, questions: [{ item_id: 'p1', format: 'mcq', text: 'Which avoids convoy?', stem: null, options: ['FCFS', 'RR'], skill: 'Scheduling', source: 'PYQ' }] }
+  const closed = () => json({ detail: 'open this room first; nothing was served' }, 409)
+
+  it('v1: a 409 reads the record and says it was already marked, not "can’t mark"', async () => {
+    const calls = server({
+      'GET .*/arena/paper/osmid$': () => json(PAPER),
+      'POST .*/arena/paper/osmid/submit$': closed,
+      'GET .*/arena$': () => json({ levels: {}, played: [{ id: 'r', room: 'osmid', title: 'OS mid-sem paper', state: 'practice', headline: '1 of 1 right.', at: new Date().toISOString() }] })
+    })
+    render(<V1Mock o={ROOMS.osmid!} goal="backend" levels={{}} paper="os-midsem" axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
+    fireEvent.click(await screen.findByRole('radio', { name: /RR$/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: /Submit/ })))
+    const alert = await screen.findByRole('alert')
+    await waitFor(() => expect(alert.textContent).toMatch(/already marked: 1 of 1 right\./))
+    expect(alert.textContent).not.toMatch(/can't mark|can’t mark/)
+    expect(calls.some((c) => c.method === 'GET' && /\/arena$/.test(c.url))).toBe(true)
+  })
+
+  it('/mvp: with no run in the record it says the paper may already be marked', async () => {
+    server({ 'GET .*/arena/paper/osmid$': () => json(PAPER), 'POST .*/arena/paper/osmid/submit$': closed, 'GET .*/arena$': () => json({ played: [] }) })
+    go('arena/mock/os-midsem')
+    mvp(<ArenaScreen />)
+    await screen.findByText((_, el) => el?.tagName === 'LI' && /^1\s*questions$/.test(el.textContent ?? ''))
+    fireEvent.click(screen.getByRole('button', { name: /Start/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /RR$/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Submit' })))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/may already be marked/)
+    expect(arena.results).toHaveLength(0)
+  })
+
+  it('a 409 on the OA mock still says the server’s why (it isn’t a paper)', async () => {
+    server({ 'GET .*/mock$': () => json(LIVE), 'POST .*/mock/answers$': () => json({ detail: 'unlocks once you’ve practised 3 topics' }, 409) })
+    render(<V1Mock o={ROOMS.oa!} goal="backend" levels={{}} axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
+    await screen.findByText('Which is linear?')
+    fireEvent.click(screen.getByRole('button', { name: /^Next/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: /Submit/ })))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/can't mark this mock yet\. unlocks once/)
+  })
+})
+
 describe('practice and past results on the server (round 3)', () => {
   const DESK = { room: 'trees', title: 'Practice: trees', questions: [{ item_id: 't1', text: 'Which traversal is sorted?', stem: null, options: ['Pre', 'In'], skill: 'BST', source: 'Tutorial' }] }
 

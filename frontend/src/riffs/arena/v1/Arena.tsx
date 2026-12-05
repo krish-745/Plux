@@ -238,6 +238,8 @@ export default function Arena() {
   const game = hash === 'arena/studio/game'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
+  /* rooms only /mvp draws (rapid fire, GATE, Quant, a report) don't read the record, so they open without waiting for it */
+  const plain = room && !mock && !practiceOpp && !game && !ws && !(talkOpp && talkAxis)
   /* a studio is a workspace you sit in: full screen, no header, nav or dock (the lead's ask, 5 Dec) */
   const studio = !!ws
   useEffect(() => {
@@ -281,7 +283,9 @@ export default function Arena() {
       <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
         {/* Arena is one view and its rooms are sessions: the place peeks (pull to the next place) hold off here */}
         <span data-peek-hold="start end" hidden />
-        {!home ? (
+        {plain ? (
+          <ArenaScreen />
+        ) : !home ? (
           failed
             ? <Notice title="Your record didn’t load." line="The server couldn’t be reached, so nothing here would be true. Nothing was lost." onRetry={read} onLeave={() => { location.hash = '' }} />
             : <Loading steps={[{ label: 'Reading your record', secs: 1 }]} />

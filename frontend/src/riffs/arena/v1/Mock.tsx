@@ -20,7 +20,7 @@ import { toast } from '@/base/glass'
 import { AskRow, numberKey, rove } from '@/base/chat'
 import { Cells, Clock, FlagKey, TapeMove, Verdict, type CellState, type Opponent } from '@/base/arena'
 import {
-  fetchMock, fetchPaper, given, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
+  fetchMock, fetchPaper, given, isClosedPaper, paperAfter409, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
   toMockQuestions, type Grades, type LiveQ, type Picks,
 } from '@/mvp/arenaApi'
 import { isSaved, notebook, saveMistake } from '@/mvp/notebook'
@@ -75,6 +75,7 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
   const [failed, setFailed] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const inFlight = useRef(false)
+  const opened = useRef(Date.now())
   const [at, setAt] = useState(0)
   const [answers, setAnswers] = useState<Picks>({})
   const [flags, setFlags] = useState<string[]>([])
@@ -98,7 +99,7 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
       setGrades(gradesOf(grading))
       setPhase('done')
     } catch (e) {
-      setFailed(submitError(e))
+      setFailed(isClosedPaper(e, room) ? await paperAfter409(room!, opened.current) : submitError(e))
     } finally {
       inFlight.current = false
       setSending(false)

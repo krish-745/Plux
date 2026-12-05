@@ -412,3 +412,21 @@ export function deskError(e: unknown, what: 'checked' | 'shown' | 'saved'): stri
   }
   return `Not ${what}: Funda isn’t answering. Your answer is still here. Try again.`
 }
+
+/**
+ * Review fix 2 (round 3): a past paper answers a submit with 409 once its run is closed ("open this room first"). After a
+ * send, that most likely means an earlier send was marked and its reply got lost. So it isn't "can't mark": read the
+ * record again and say what it holds.
+ */
+export const isClosedPaper = (e: unknown, room: string | null | undefined) => !!room && e instanceof ApiError && e.status === 409
+export async function paperAfter409(room: string, since: number): Promise<string> {
+  try {
+    const { played } = await fetchArena()
+    // the record is oldest first; a minute of slack for the server's clock against this one
+    const run = (played ?? []).filter((r) => r.room === room && r.state !== 'live' && new Date(r.at).getTime() >= since - 60_000).at(-1)
+    if (run) return `It was already marked: ${run.headline} It’s in your record in Arena.`
+  } catch {
+    /* the record didn't load either: say what we know */
+  }
+  return 'This paper may already be marked: the server has no open paper for you. Go back to Arena to see your record.'
+}

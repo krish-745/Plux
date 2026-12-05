@@ -28,7 +28,7 @@ import './places.css'
 import { Deal } from '@/base/motion/Deal'
 import { ApiError, liveOr } from '@/api/client'
 import { answerRapid, gateForms, gateRead, gateSave, gateStart, gateSubmit, marksText, quantAct, quantForms, quantPlayable, quantRead, quantStart, rapidNext, toRapidStep, writeError, type GateForm, type GateState, type QuantState, type RapidStep, type RapidVerdict } from './arenaApi'
-import { given, gradeMock, gradesOf, isRight, markLive, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, isLivePaper, paperRoom, useLiveMock, checkDesk, deskError, fetchArena, toPastResults, deskHint, deskQuestions, fetchDesk, finishDesk, type DeskCheck, type DeskTry, type Grades, type LiveQ, type Picks } from './arenaApi'
+import { given, gradeMock, gradesOf, isRight, markLive, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, isLivePaper, paperRoom, useLiveMock, checkDesk, deskError, fetchArena, isClosedPaper, paperAfter409, toPastResults, deskHint, deskQuestions, fetchDesk, finishDesk, type DeskCheck, type DeskTry, type Grades, type LiveQ, type Picks } from './arenaApi'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -220,7 +220,9 @@ function MockRoom({ paper }: { paper?: string }) {
   const q = MOCK[at]!
   const done = MOCK.filter((x) => given(answers[x.id])).length
 
+  const opened = useRef(Date.now())
   function start() {
+    opened.current = Date.now()
     mock.lock() // the questions can't change under a running test
     setPhase('live')
   }
@@ -239,7 +241,7 @@ function MockRoom({ paper }: { paper?: string }) {
         qs = gradeMock(MOCK, answers, grading)
         gradesNow = gradesOf(grading)
       } catch (e) {
-        setFailed(submitError(e))
+        setFailed(isClosedPaper(e, mock.room) ? await paperAfter409(mock.room!, opened.current) : submitError(e))
         return
       } finally {
         inFlight.current = false

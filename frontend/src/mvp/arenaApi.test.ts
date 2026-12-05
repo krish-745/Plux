@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/api/client'
 import { MOCK } from './arena'
-import { answerRapid, asLive, detailOf, gradeMock, gradesOf, isLivePaper, isRight, paperGrading, paperRoom, deskError, deskQuestions, toPastResults, checkDesk, finishDesk, markLive, mockAnswers, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, toMockQuestions, toRapidStep, writeError, type LiveQ } from './arenaApi'
+import { answerRapid, asLive, detailOf, gradeMock, gradesOf, isLivePaper, isRight, paperGrading, paperRoom, deskError, deskQuestions, isClosedPaper, paperAfter409, toPastResults, checkDesk, finishDesk, markLive, mockAnswers, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, toMockQuestions, toRapidStep, writeError, type LiveQ } from './arenaApi'
 
 const envelope = {
   minutes: 20,
@@ -205,5 +205,20 @@ describe('round 3: the desk and the record', () => {
       { id: 'c', room: 'sprint', title: 'Sprint', state: 'live', headline: '', at: '2026-12-03T00:00:00Z' }
     ])
     expect(out.map((r) => [r.id, r.agreed])).toEqual([['b', '0 of 5 right. Practice.'], ['a', '6 of 8 right.']])
+  })
+})
+
+describe('review fix 2: a closed paper', () => {
+  it('only a 409 on a paper counts as closed', () => {
+    const e = new ApiError(409, '/x', '{}')
+    expect(isClosedPaper(e, 'osmid')).toBe(true)
+    expect(isClosedPaper(e, null)).toBe(false)
+    expect(isClosedPaper(new ApiError(403, '/x', '{}'), 'osmid')).toBe(false)
+  })
+  it('a record that doesn’t load, or an older run, says it may already be marked', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('fetch failed')))
+    expect(await paperAfter409('osmid', Date.now())).toMatch(/may already be marked/)
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ played: [{ id: 'o', room: 'osmid', title: 'P', state: 'practice', headline: 'old.', at: '2026-11-01T00:00:00Z' }] }), { status: 200 })))
+    expect(await paperAfter409('osmid', Date.now())).toMatch(/may already be marked/)
   })
 })
