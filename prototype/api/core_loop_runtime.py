@@ -23,6 +23,7 @@ P1_LEARNING_ENGINE=d017 turns all of this off (rollback): no overlay, the practi
 from __future__ import annotations
 
 import hashlib
+import math
 import logging
 import os
 import threading
@@ -65,7 +66,17 @@ CREATE TABLE IF NOT EXISTS cl_attempt (
     result      jsonb
 );
 CREATE UNIQUE INDEX IF NOT EXISTS cl_attempt_one_open ON cl_attempt (learner_id, skill_id) WHERE answered_at IS NULL;
+-- What the host said about a topic when CoreLoop first asked on it: a proof from onboarding placement or the old
+-- engine is carried as history (never re-certified by CoreLoop, never invented as an FSRS card).
+CREATE TABLE IF NOT EXISTS cl_carry (
+    learner_id  text NOT NULL,
+    skill_id    text NOT NULL,
+    host_proven boolean NOT NULL,
+    at          timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (learner_id, skill_id)
+);
 """
+CARRY_DROP = (3, 0.5)  # a carried proof gives way after this many CoreLoop answers with a mastery score under this
 HOLDOUT_SHARE = 4  # one family in four is kept for the certifying check, when a topic has at least three families
 SEP = "::"
 
@@ -101,13 +112,11 @@ def _loop():
 def now_for(w, sid: str) -> datetime:
     """The student's simulated clock (World.clock, in days) as an aware UTC time, anchored on the calendar's day 0,
     so the time machine and the calendar move CoreLoop's reviews too."""
-    from prototype.api import calendar_student
-
     clock = w.clock(sid)
-    try:
-        anchor = calendar_student.settings(sid, clock)["anchor_date"]
-    except Exception:  # noqa: BLE001  (no calendar row yet: today is day `clock`)
-        anchor = date.today() - timedelta(days=int(clock))
+    with db.cursor() as cur:  # read only: the calendar writes its own row (and picks the cohort) on first use
+        cur.execute("SELECT anchor_date FROM p1_calendar_settings WHERE student_id=%s", (sid,))
+        r = cur.fetchone()
+    anchor = r["anchor_date"] if r else date.today() - timedelta(days=math.floor(clock))
     return datetime.combine(anchor, time(9, 0), tzinfo=UTC) + timedelta(days=clock)
 
 
@@ -180,16 +189,35 @@ def resource_of(item_id: str) -> str:
 # ---------------------------------------------------------------------------------------------------- one learning state
 _gen: dict[str, int] = {}
 _views: dict[str, tuple[tuple, dict]] = {}
+_learners: set[str] | None = None  # students with any CoreLoop row; everyone else costs no query on a read
+_learners_lock = threading.Lock()
+
+
+def _known(sid: str) -> bool:
+    global _learners
+    if _learners is None:
+        with _learners_lock:
+            if _learners is None:
+                try:
+                    with db.cursor() as cur:
+                        cur.execute("SELECT learner_id FROM cl_skill_state UNION SELECT learner_id FROM cl_carry")
+                        _learners = {r["learner_id"] for r in cur.fetchall()}
+                except Exception:  # noqa: BLE001  (an old database without the tables)
+                    return False
+    return sid in _learners
 
 
 def touched(sid: str) -> None:
-    """An answer changed this student's CoreLoop state: drop the cached projection."""
+    """This student's CoreLoop state changed: drop the cached projection."""
+    _known(sid)
+    if _learners is not None:
+        _learners.add(sid)
     _gen[sid] = _gen.get(sid, 0) + 1
 
 
 def views_for(w, sid: str) -> dict[str, dict]:
     """CoreLoop's view of every topic this student has answered on, keyed by topic."""
-    if not enabled():
+    if not enabled() or not _known(sid):
         return {}
     now = now_for(w, sid)
     key = (_gen.get(sid, 0), now.date())
@@ -197,8 +225,12 @@ def views_for(w, sid: str) -> dict[str, dict]:
     if hit and hit[0] == key:
         return hit[1]
     try:
-        with _loop() as (loop, _):
+        with _loop() as (loop, conn):
             out = {v["skill_id"]: v for v in loop.states(sid, now)}
+            for r in conn.execute("SELECT skill_id, host_proven FROM cl_carry WHERE learner_id=%s", (sid,)).fetchall():
+                out.setdefault(r["skill_id"], {"skill_id": r["skill_id"], "status": "new", "answers": 0, "lapses": 0,
+                                               "mastery_score": 0.0, "review_due_at": None, "review_due_now": False,
+                                               "pending": None})["carried"] = r["host_proven"]
     except Exception:  # noqa: BLE001  (tables missing in an old test DB: the host state stands)
         log.warning("core loop states unavailable", exc_info=True)
         out = {}
@@ -207,8 +239,10 @@ def views_for(w, sid: str) -> dict[str, dict]:
 
 
 def overlay(w, sid: str, states: dict) -> dict:
-    """The host's planning states with CoreLoop's verdict on every topic it has seen. `proficiency_demonstrated`
-    follows CoreLoop's proof (lapsed or not yet certified means not proven), and a proven topic's next review is
+    """The host's planning states with CoreLoop's verdict on every topic it has asked on. Proven means CoreLoop
+    certified it, or the topic was already proven when CoreLoop first asked (onboarding placement, the old engine)
+    and CoreLoop has not since seen clear evidence against it (CARRY_DROP) or a lapse. Nothing else certifies: the
+    old engine's own proof rule no longer moves a topic CoreLoop has seen. A proven topic's next review is
     CoreLoop's FSRS date."""
     cl = views_for(w, sid)
     if not cl:
@@ -216,9 +250,11 @@ def overlay(w, sid: str, states: dict) -> dict:
     out = dict(states)
     for topic, v in cl.items():
         s = out.get(topic)
-        if s is None or not v["answers"] and v["status"] == "new":
+        if s is None:
             continue
-        upd = {"proficiency_demonstrated": v["status"] == "proven"}
+        n, bar = CARRY_DROP
+        carried = bool(v.get("carried")) and not v["lapses"] and not (v["answers"] >= n and v["mastery_score"] < bar)
+        upd = {"proficiency_demonstrated": v["status"] == "proven" or carried}
         if v["status"] == "proven" and v["review_due_at"]:
             upd["next_review_day"] = round(_clock_days(w, sid, datetime.fromisoformat(v["review_due_at"])), 3)
         out[topic] = s.model_copy(update=upd)
@@ -285,7 +321,11 @@ def status() -> dict:
     try:
         with _loop() as (loop, conn):
             n = conn.execute("SELECT count(*) AS n, count(DISTINCT skill_id) AS t FROM cl_item WHERE active").fetchone()
-            out.update(items=n["n"], topics=n["t"], versions={"items": loop.v.item_version, "fsrs": loop.v.fsrs_version,
+            f = conn.execute("SELECT count(*) FILTER (WHERE fam >= 3) AS provable, count(*) FILTER (WHERE fam < 2)"
+                             " AS thin FROM (SELECT skill_id, count(DISTINCT family) AS fam FROM cl_item WHERE active"
+                             " GROUP BY skill_id) x").fetchone()
+            # provable: enough families for two clean practice families plus a held-out confirm; thin: one family
+            out.update(items=n["n"], topics=n["t"], provable_topics=f["provable"], thin_topics=f["thin"], versions={"items": loop.v.item_version, "fsrs": loop.v.fsrs_version,
                        "lkt": loop.v.lkt_version, "gate": loop.v.gate_version, "irt_allowed": loop.v.irt_allowed})
     except Exception as e:  # noqa: BLE001
         out["error"] = type(e).__name__
@@ -310,6 +350,8 @@ def _need_on():
 def _allowed(w, sid: str, topic: str) -> bool:
     from prototype.api import views
 
+    if topic in views_for(w, sid):  # already asking on it: a pending confirm or review stays reachable
+        return True
     wk = views.week(w, sid)
     return topic in {b["topic"] for b in wk["blocks"]} or topic in set(wk.get("reviews_due") or [])
 
@@ -343,8 +385,11 @@ def next_question(sid: str, topic: str) -> dict:
     if not _allowed(w, sid, topic):
         raise HTTPException(409, "that topic isn't in this week's plan or due a review; reload the week")
     now = now_for(w, sid)
+    host = w.states(sid).get(topic)
     with _loop() as (loop, conn):
         conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (f"cl:{sid}",))
+        conn.execute("INSERT INTO cl_carry (learner_id, skill_id, host_proven) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
+                     (sid, topic, bool(host and host.proficiency_demonstrated)))
         row = conn.execute("SELECT * FROM cl_attempt WHERE learner_id=%s AND skill_id=%s AND answered_at IS NULL",
                            (sid, topic)).fetchone()
         if row:
@@ -354,6 +399,7 @@ def next_question(sid: str, topic: str) -> dict:
             # the question left the bank since it was issued: close it without evidence
             conn.execute("UPDATE cl_attempt SET answered_at=%s, result=%s WHERE attempt_id=%s",
                          (now, Jsonb({"stale": True}), row["attempt_id"]))
+        touched(sid)
         d = loop.next_question(sid, topic, now)
         if d.item_id is None:
             return {"attempt_id": None, "topic": topic, "mode": d.mode, "reason": d.reason, "question": None}
@@ -471,10 +517,12 @@ def answer(sid: str, attempt_id: str, body: AttemptAnswer) -> dict:
 def reset_learners(sids: list[str] | None = None) -> None:
     """Lab reset: clear CoreLoop's learner state, issued questions and answer log (all, or these students)."""
     with db.cursor() as cur:
-        for t in ("cl_attempt", "cl_skill_state", "cl_answer_log", "cl_learner"):
+        for t in ("cl_attempt", "cl_carry", "cl_skill_state", "cl_answer_log", "cl_learner"):
             if sids is None:
                 cur.execute(f"DELETE FROM {t}")
             else:
                 cur.execute(f"DELETE FROM {t} WHERE learner_id = ANY(%s)", (sids,))
+    global _learners
     _gen.clear()
     _views.clear()
+    _learners = None

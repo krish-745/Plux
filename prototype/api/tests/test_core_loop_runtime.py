@@ -73,6 +73,36 @@ def test_core_loop_is_live_and_proves_a_topic_through_one_question_at_a_time(cli
     assert topic in views.proven_set(world(), sid), "the planner, Today, Plan and You read CoreLoop's proof"
 
 
+def test_a_proof_from_before_core_loop_is_carried_not_undone(client):
+    """A topic proven before CoreLoop first asks on it (onboarding placement, the old engine) stays proven while
+    CoreLoop works on it; one practice answer must not un-prove it."""
+    from prototype.api import db, views
+    from prototype.api.main import world
+
+    w = world()
+    with db.cursor() as cur:
+        cur.execute("SELECT DISTINCT skill_id FROM cl_item WHERE active")
+        banked = {r["skill_id"] for r in cur.fetchall()}
+    for s in client.get("/api/students").json():
+        sid = s["id"]
+        r = client.get(f"/api/students/{sid}/plan/week")
+        if r.status_code != 200:
+            continue
+        week = {b["topic"] for b in r.json()["blocks"]} | set(r.json().get("reviews_due") or [])
+        topic = next((t for t in sorted(views.proven_set(w, sid) & banked & week)), None)
+        if topic:
+            break
+    else:
+        import pytest
+
+        pytest.skip("no seed student has a proven topic in this week's plan with banked questions")
+    nx = client.post(f"/api/students/{sid}/blocks/{topic}/next").json()
+    assert nx["question"] is not None, nx
+    client.post(f"/api/students/{sid}/attempts/{nx['attempt_id']}/answer",
+                json={"response": _right(nx["question"]["item_id"]), "seconds": 30})
+    assert topic in views.proven_set(w, sid), "the earlier proof is carried as history"
+
+
 def test_shown_answers_never_count_and_off_plan_topics_are_refused(client, monkeypatch):
     sid, topic = _student_with_bank(client)
     nx = client.post(f"/api/students/{sid}/blocks/{topic}/next").json()
