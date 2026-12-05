@@ -52,7 +52,7 @@ import { SECTIONS } from './sections'
 import UnderTabs from './Tabs'
 import { record } from './record'
 import { advice, HEX, LIGHTS, useDots } from './Field'
-import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
+import { act, face, FIELDS, full, you, type Field, type SectionId, type Side } from './state'
 
 /* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
@@ -136,9 +136,9 @@ function FrontPage() {
           })}
         </ul>
       </section>
-      {!FULL.teach.proven && (
+      {!full().teach.proven && (
         <section className="yo-ask">
-          <p>Your pass says you can teach <b>{FULL.teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
+          <p>Your pass says you can teach <b>{full().teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
           <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it</button>
         </section>
       )}
@@ -149,9 +149,10 @@ function FrontPage() {
 
 /** a line of the pass as plain words */
 function line(k: Field): string {
-  const v = FULL[k]
-  if (k === 'teach') return FULL.teach.topic
-  if (k === 'days') return `${FULL.days.kept} of ${FULL.days.target} proof-days this week`
+  const F = full()
+  const v = F[k]
+  if (k === 'teach') return F.teach.topic
+  if (k === 'days') return `${F.days.kept} of ${F.days.target} proof-days this week`
   if (Array.isArray(v)) return v.join(', ')
   return String(v)
 }

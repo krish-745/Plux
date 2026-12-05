@@ -42,12 +42,18 @@ export const you = proxy({
   shown: { line: true, intro: true, tags: true, teach: true, heading: true, term: true, days: true } as Record<Field, boolean>,
   /** the field the student last changed, so the pass and its row can both answer */
   touched: null as Field | null,
+  /** what the server knows of the student, laid over the sample pass (name, course line, goal, this week) */
+  over: {} as Partial<typeof FULL>,
 })
+
+/** the pass's lines: the sample, with whatever the server filled in */
+export const full = (): Required<CardFace> => ({ ...FULL, ...you.over })
 
 /** the face the pass draws: only what the student chose to show */
 export function face(): CardFace {
-  const f: CardFace = { name: FULL.name }
-  for (const { k } of FIELDS) if (you.shown[k]) (f as Record<string, unknown>)[k] = FULL[k]
+  const all = full()
+  const f: CardFace = { name: all.name }
+  for (const { k } of FIELDS) if (you.shown[k]) (f as Record<string, unknown>)[k] = all[k]
   return f
 }
 

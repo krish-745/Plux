@@ -8,6 +8,8 @@
 import { api, get, liveOr, post, sid } from '@/api/client'
 import type { Skill } from '@/base/journey'
 import { DAYS, FACE, type Belief, type Branch, type KeepGroup, type Kept, type ProofState, type Source, type Sure } from './data'
+import { loadPass, loadPrefs } from './api-prefs'
+import { cleared, refused } from './errors'
 import { decline, download, edit, forget, forgetAll, keep, record, type BeliefState } from './record'
 import { live, type LiveProof } from './state'
 
@@ -196,18 +198,25 @@ let started = false
 export function loadYou() {
   if (started || underTest()) return
   started = true
-  void loadModel()
+  void loadModel().then(() => loadPrefs())
+  void loadPass()
   void loadMemory()
 }
 
 /* ── memory actions: live ids call the route then re-read (PATCH and confirm change ids); sample ids stay local ── */
 const idOf = (k: string) => live.memIds[k]
+/** each memory action in the refusal line's words ("Couldn't save …") */
+const SAID: Record<string, string> = { confirm: 'Couldn’t keep that.', reject: 'Couldn’t drop that.', edit: 'Couldn’t save your edit.', forget: 'Couldn’t forget that.', 'forget-all': 'Couldn’t forget everything.', pin: 'Couldn’t change the pin.', pause: 'Couldn’t change Remember new things.' }
+/** the pause switch sits in How I remember; every other action is on a row at the top of Keeps */
+const AT = (label: string) => (label === 'pause' ? 'keeps' : 'memory') as 'keeps' | 'memory'
 async function act(label: string, run: () => Promise<unknown>): Promise<boolean> {
   try {
     await run()
+    cleared(AT(label))
     return true
   } catch (e) {
     console.warn(`[funda] you: ${label} failed`, e)
+    refused(SAID[label] ?? 'Couldn’t save that.', e, AT(label))
     return false
   } finally {
     await loadMemory()
@@ -228,11 +237,12 @@ export async function declineK(k: string) {
   if (live.replacing[k]) return
   await act('reject', () => post(`${base()}/memory/${id}/reject`))
 }
-export async function editK(k: string, fact: string) {
+/** true once the edit is saved (sample: at once); false leaves the editor open with what was typed */
+export async function editK(k: string, fact: string): Promise<boolean> {
   const id = idOf(k)
-  if (id == null) return edit(k, fact)
-  if (!fact.trim()) return
-  await act('edit', () => api(`${base()}/memory/${id}`, { method: 'PATCH', json: { description: fact.trim().slice(0, 150) } }))
+  if (id == null) { edit(k, fact); return true }
+  if (!fact.trim()) return false
+  return act('edit', () => api(`${base()}/memory/${id}`, { method: 'PATCH', json: { description: fact.trim().slice(0, 150) } }))
 }
 export async function forgetK(k: string) {
   const id = idOf(k)
