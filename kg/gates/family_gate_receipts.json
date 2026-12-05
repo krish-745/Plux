@@ -95,6 +95,55 @@
     "seeds_1000": "pass",
     "seeds_20": "pass"
   },
+  "csat_verbal": {
+    "commit": "d6b5faac81e89e24521b7f5f721edfec209747a6",
+    "gate_test": "kg/tests/test_upsc_goal.py::test_hand_written_items_carry_two_blind_solve_receipts",
+    "no_network": "not_applicable",
+    "released_items": 47,
+    "seed_zero": "not_applicable",
+    "seeds_1000": "not_applicable",
+    "seeds_20": "not_applicable"
+  },
+  "core_mex14": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 23,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex18": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 24,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex20": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 27,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex24": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 24,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex33": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 27,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
   "design_cases": {
     "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
     "no_network": "pass",
@@ -1990,5 +2039,14 @@
     "seed_zero": "pass",
     "seeds_1000": "pass",
     "seeds_20": "pass"
+  },
+  "upsc_gs_mcq": {
+    "commit": "d6b5faac81e89e24521b7f5f721edfec209747a6",
+    "gate_test": "kg/tests/test_upsc_goal.py::test_hand_written_items_carry_two_blind_solve_receipts",
+    "no_network": "not_applicable",
+    "released_items": 126,
+    "seed_zero": "not_applicable",
+    "seeds_1000": "not_applicable",
+    "seeds_20": "not_applicable"
   }
 }
