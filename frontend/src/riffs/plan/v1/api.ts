@@ -38,7 +38,7 @@ export async function loadPlan() {
     liveOr(() => get<RawPlanDays>(`${base}/plan/days`), {}, 'plan/days'),
     liveOr(() => get<RawDegree>(`${base}/plan/degree`), {}, 'plan/degree'),
     liveOr(() => get<RawGoals>(`${base}/goals/overview`), {}, 'goals/overview'),
-    liveOr(() => get<{ step?: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
+    liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
     liveOr(() => get<RawProposal[]>(`${base}/proposals`), [], 'proposals'),
     liveOr(() => get<{ today?: string; exams?: CalExam[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
   ])
@@ -88,6 +88,6 @@ let stepAsk = 0
 /** The step for another amount of time (the 5, 10 or 30 minute pick on Today); the latest pick wins. */
 export async function reloadStep(minutes: number) {
   const mine = ++stepAsk
-  const r = await liveOr(() => get<{ step?: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
+  const r = await liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
   if (mine === stepAsk && r.live && plan.live) plan.live = { ...plan.live, today: { step: r.data.step ?? null, live: true } }
 }

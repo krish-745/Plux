@@ -14,6 +14,10 @@ import { cx } from '@/base/cx'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
 import { act, plan } from './state'
 import { reloadStep } from './api'
+import { goPlace } from '@/base/placeNav'
+
+/** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
+const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
 import { curveV, faceH, Head, TrailCard, useWidth, type Pt } from './parts'
 import './today.css'
 
@@ -212,14 +216,14 @@ function Tonight() {
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>
-        <button type="button" className="pill matte accent pl-start" onClick={() => toast(`Opens the Board: ${st.t}`, { description: `${plan.mins} min` })}>Start · {plan.mins} min</button>
+        <button type="button" className="pill matte accent pl-start" onClick={() => board(st.card)}>Start · {plan.mins} min</button>
       </div>
     </aside>
   )
 }
 
 /** Tonight from the planner: the step for the minutes picked (the plan's first open block that fits), or nothing when none is open. */
-function LiveTonight({ step }: { step: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }) {
+function LiveTonight({ step }: { step: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }) {
   return (
     <aside className="pl-tonight" aria-label="Tonight">
       <header className="pl-tonight-h">
@@ -236,7 +240,7 @@ function LiveTonight({ step }: { step: { topic_name?: string; reason_words?: str
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>
-        {step && <button type="button" className="pill matte accent pl-start" onClick={() => toast(`Opens the Board: ${step.topic_name}`, { description: `${step.minutes} min` })}>Start · {step.minutes} min</button>}
+        {step && <button type="button" className="pill matte accent pl-start" onClick={() => board(step.topic)}>Start · {step.minutes} min</button>}
       </div>
     </aside>
   )
