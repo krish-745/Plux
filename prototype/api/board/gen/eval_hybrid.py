@@ -57,6 +57,7 @@ def main() -> None:
             "skill": skill, "family": cards[skill].family, "opener": events[0].get("opener"),
             "source": stats["source"], "complete": stats["complete"], "model_complete": run.complete,
             "first_try": run.first_try_pass and run.complete, "rejected": run.rejected, "repairs": run.repairs,
+            "fallback": run.fallback,
             "rendered": all(e["type"] != "error" for e in events), "composes_sent": composes,
             "overlaps": overlaps(events), "first_beat_ms": stats["first_beat_ms"],
             "model_join_ms": stats["model_join_ms"], "total_ms": int((time.monotonic() - t0) * 1000),

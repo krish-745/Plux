@@ -562,7 +562,7 @@ def prompt_catalogue(names: list[str]) -> str:
 
 BLOCK_NOTES = {
     "node": "a box with a short label", "edge": "an arrow or line between two items",
-    "label": "a title, caption or note; `near` puts it under a block", "badge": "a number chip under a block",
+    "label": "a title, caption or note; `near` puts it under a block", "badge": "a number chip under a block; value is digits and + - . , / % : only (unit in unit, words in a label)",
     "step": "a numbered step chip", "cell": "one table cell at row, col", "bar": "one column on an axis",
     "axis": "the axis line with its label (axis template)", "tick": "a dated mark on a timeline axis",
     "bracket": "groups 2-6 neighbouring blocks with a short note", "highlight": "a glow on one block",

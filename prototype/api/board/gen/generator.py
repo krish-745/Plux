@@ -110,6 +110,8 @@ class SceneRun:
         self.session_id = session_id or uuid.uuid4().hex[:16]
         self.prefix = prefix or []  # beats code already put on screen (the hybrid opener); the model continues
         self.mode = mode
+        self.bad_beat: tuple | None = None
+        self.renamed: dict[tuple, str] = {}
         self.compiled: CompiledScene | None = None
         self.draft: dict | None = None
         self.stats = Stats()
@@ -234,7 +236,8 @@ class SceneRun:
             self.stats.first_try_pass = False
             if repairing:
                 raise _Abort(f"repair failed: {exc}") from exc
-            if self.sc.is_cue(cmd) or str(exc).startswith("G3"):
+            explain_ask = self.sc.mode == "explain" and isinstance(cmd, dict) and cmd.get("command") == "board_ask"
+            if self.sc.is_cue(cmd) or str(exc).startswith("G3") or explain_ask:  # an ask in explain mode: dropped
                 self.stats.dropped += 1
                 return
             yield from self._repair(raw, str(exc))
@@ -244,13 +247,17 @@ class SceneRun:
         if beat is None or name is None or cmd is None:
             raise SceneRejected("L1: a line needs beat, name and cmd")
         current = len(self.raw_beats) - 1
+        name = self.renamed.get((beat, name), name)
         if beat == current + 1:
             if sc.open is not None:
                 yield from self._close()
             try:
                 sc.open_beat(name)
-            except SceneRejected as exc:
-                raise _Abort(f"beat: {exc}") from exc
+            except SceneRejected:
+                self.bad_beat = (beat, name)  # repaired like any line; its later lines follow the new name
+                raise
+            if self.bad_beat and self.bad_beat[0] == beat:
+                self.renamed[self.bad_beat] = name
             self.raw_beats.append({"name": name, "commands": []})
         elif beat == current and self.raw_beats[current]["name"] == name:
             if sc.open is None:

@@ -84,6 +84,14 @@ def test_the_finished_hybrid_lesson_is_cached_and_replays_whole(tmp_path):
     assert '"template": "compare"' in json.dumps(events)
 
 
+def test_an_ask_in_explain_mode_is_dropped_not_repaired():
+    say = L(2, "say_back", {"command": "board_say", "text": "Say what an SLA is in one line."})
+    ask = L(2, "say_back", {"command": "board_ask", "component_id": "sla", "ask": "choose"})
+    events, stats = run(SLA, CONTINUE_SLA.replace(say, ask + "\n" + say))
+    assert stats["complete"] and stats["source"] == "model"
+    assert stats["run"].dropped == 1 and stats["run"].repairs == 0
+
+
 def test_every_card_has_a_compiling_opener():
     from prototype.api.board.gen.compile import compile_draft
 
