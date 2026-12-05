@@ -15,6 +15,7 @@ import { cx } from '@/base/cx'
 import { t } from './copy'
 import type { ApiReveal } from './api'
 import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, parseGradePoint, pastCores, resultWords, type SubjectResult } from './script'
+import { hideUnbuilt } from '@/base/demoFlags'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
 
@@ -129,11 +130,13 @@ export function Grades({ onPick }: { onPick: (way: 'upload' | 'type' | 'skip', f
   return (
     <Card label="Grades">
       <div className="v2-row">
+        {!hideUnbuilt && (
         <label className="pill matte v2-file">
           <Icon name="snap" size={18} />
           {t('gradesUpload')}
           <input type="file" accept="application/pdf,image/*" onChange={(e) => e.target.files?.[0] && onPick('upload', e.target.files[0].name)} />
         </label>
+        )}
         <button type="button" className="pill matte" onClick={() => onPick('type')}>{t('gradesType')}</button>
         <Quiet onClick={() => onPick('skip')}>{t('gradesSkip')}</Quiet>
       </div>
