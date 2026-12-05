@@ -47,50 +47,26 @@
 @media (hover: hover) and (pointer: fine) { .fa-subject button:hover { color: var(--text); background: rgb(255 255 255 / 0.08); } }
 
 /* ── The changes tray (NAV-03) ── */
-.fa-tray { position: absolute; z-index: 3; display: grid; gap: 12px; padding: 16px 16px 14px; border-radius: var(--r-card); background: var(--ink); border: 1px solid var(--row-line); box-shadow: var(--drop), 0 24px 60px rgb(0 0 0 / 0.35); text-align: left; white-space: normal; overscroll-behavior: contain; }
-.fa-tray-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 0 4px; }
+.fa-tray { position: absolute; z-index: 3; display: grid; gap: 8px; padding: 14px 10px 10px; border-radius: var(--r-card); box-shadow: var(--raised); text-align: left; white-space: normal; overflow: hidden; overscroll-behavior: contain; }
+.fa-tray-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 4px 0 10px; }
 .fa-tray-head h2 { font-size: var(--t-lead); line-height: 22px; font-weight: 800; letter-spacing: -0.01em; outline: none; }
 .fa-tray-head small { display: block; margin-top: 2px; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
-.fa-tray-list { display: grid; gap: 8px; overflow-y: auto; min-height: 0; padding: 2px; margin: -2px; }
-.fa-tray-empty { padding: 18px 4px 6px; color: var(--soft); font-size: var(--t-body); text-wrap: pretty; }
-/* Each change is an object: paper while it waits for the student, quieter once it's settled. */
-.fa-tray-item { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--row); }
-.fa-tray-item.is-waiting { background: var(--paper); color: var(--ground); box-shadow: var(--drop); }
-.fa-tray-kind { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-md); background: rgb(255 255 255 / 0.06); color: var(--soft); }
-.fa-tray-item.is-waiting .fa-tray-kind { background: rgb(0 0 0 / 0.06); color: var(--ground); }
-.fa-tray-copy { min-width: 0; display: grid; gap: 2px; }
-.fa-tray-copy small { font-size: var(--t-caption); font-weight: 700; color: var(--faint); }
-.fa-tray-item.is-waiting .fa-tray-copy small { color: #9a4f12; }
-.fa-tray-copy b { font-size: var(--t-body); line-height: 20px; font-weight: 700; overflow-wrap: anywhere; text-wrap: pretty; }
-.fa-tray-copy p { font-size: var(--t-small); line-height: 19px; color: var(--soft); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.fa-tray-item.is-waiting .fa-tray-copy p { color: #3f3f3f; }
-.fa-tray-item.is-undone .fa-tray-copy b, .fa-tray-item.is-settled .fa-tray-copy b { color: var(--soft); }
-.fa-tray-acts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.fa-tray-acts:empty { display: none; }
-.fa-tray-item.is-waiting .pill.small.ghosted { color: var(--ground); border-color: rgb(0 0 0 / 0.18); }
-.fa-tray-item.is-waiting .pill.small.accent { background: var(--ground); color: var(--paper); border-color: var(--ground); box-shadow: none; }
+/* The list is the scroller: the wheel stays in it, even at its ends. */
+.fa-tray-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 2px; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.fa-tray .es { padding: 12px 10px 8px; }
+.fa-tray .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Sheet: rises out of the dock, like a reply. */
 .fa-tray--sheet { bottom: calc(100% + 16px); left: 50%; translate: -50% 0; width: min(520px, calc(100vw - 32px)); max-height: min(64dvh, 560px); grid-template-rows: auto minmax(0, 1fr); transform-origin: 50% 100%; animation: fa-sheet-in 260ms var(--ease-settle) both; }
-.fa-tray--sheet .fa-tray-item { animation: fa-rise 240ms var(--ease-settle) both; animation-delay: calc(min(var(--i), 5) * 40ms + 60ms); }
 /* Ledger: the day as a timeline down the right edge. */
 .fa-tray--ledger { position: fixed; top: 96px; right: 20px; bottom: 112px; width: min(420px, calc(100vw - 32px)); grid-template-rows: auto minmax(0, 1fr); animation: fa-ledger-in 280ms var(--ease-settle) both; }
-.fa-tray--ledger .fa-tray-list { gap: 0; }
-.fa-tray--ledger .fa-tray-item { position: relative; background: transparent; box-shadow: none; padding: 12px 6px 14px; border-radius: 0; }
-.fa-tray--ledger .fa-tray-item + .fa-tray-item { box-shadow: inset 0 1px 0 var(--row-line); }
-.fa-tray--ledger .fa-tray-item.is-waiting { color: var(--text); }
-.fa-tray--ledger .fa-tray-item.is-waiting .fa-tray-kind { background: var(--primary); color: var(--primary-ink); }
-.fa-tray--ledger .fa-tray-item.is-waiting .fa-tray-copy small { color: var(--warm, #e0a35c); }
-.fa-tray--ledger .fa-tray-item.is-waiting .fa-tray-copy p { color: var(--soft); }
-.fa-tray--ledger .fa-tray-item.is-waiting .pill.small.ghosted { color: var(--text); border-color: var(--glass-line); }
-.fa-tray--ledger .fa-tray-item.is-waiting .pill.small.accent { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
 
 @keyframes fa-sheet-in { from { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(4px); } }
 @keyframes fa-ledger-in { from { opacity: 0; transform: translateX(24px); } }
 @keyframes fa-rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes fa-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .fa-tray--sheet, .fa-tray--ledger, .fa-tray--sheet .fa-tray-item { animation-name: fa-fade; }
+  .fa-tray--sheet, .fa-tray--ledger { animation-name: fa-fade; }
 }
 
 /* ── The dock's reply states (R-042, R-011, R-012, R-271) ── */
