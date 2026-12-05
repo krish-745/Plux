@@ -5,6 +5,7 @@
  */
 
 import type { Mastery } from '@/base/ds/Notebook'
+import { hideUnbuilt } from '@/base/demoFlags'
 export type { Mastery }
 export { MASTERY_WORD } from '@/base/ds/Notebook'
 
@@ -43,7 +44,8 @@ export const SKILLS: Skill[] = [
   { id: 'Caching', course: null, mastery: 'new' },
 ]
 export const skillOf = (id: string | null) => (id ? SKILLS.find((s) => s.id === id) : undefined)
-export const masteryOf = (id: string) => skillOf(id)?.mastery ?? 'new'
+/* the sample proof states are not this student's: in the demo build every skill reads Not started (hideUnbuilt) */
+export const masteryOf = (id: string): Mastery => (hideUnbuilt ? 'new' : skillOf(id)?.mastery ?? 'new')
 
 // GAP: books, skills, mastery and exam lines are sample. The notebook router stores blocks only; the student's own
 // courses, goal route and mastery would come from their plan and engine routes (a product call: which books show).

@@ -12,6 +12,7 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, liveOn, proofDays, proofs, todosOf, today, waitingCount } from './state'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday, whyFailed } from './api'
 import { proofWeek } from './live'
 
@@ -133,6 +134,7 @@ function TodoRow({ t }: { t: Todo }) {
  *  shown and the answer stays local, so a student never approves a change they didn't see. */
 function Ask() {
   useTrack(today)
+  const [busy, setBusy] = useState(false)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
   const live = today.live?.proposals?.[0]
   /* the planner answered and has no question open: no question is shown, never the sample's */
@@ -141,7 +143,6 @@ function Ask() {
   const st = today.changes[key] ?? 'proposed'
   const text = live ? proposalText(live) : null
   const what = text?.what ?? c.what
-  const [busy, setBusy] = useState(false)
   /* A live answer is posted and awaited: the card changes only from the server's reply (a reload of Today); a refusal
      leaves it open and says why. The sample's answer stays local (nothing to save). */
   const decide = async (next: 'approved' | 'declined') => {
@@ -203,7 +204,7 @@ export function Waiting() {
             <p className="td-note">Only on this page for now: it isn’t saved to your plan and goes when you leave.</p>
           </Row>
         ))}
-        <AddOwn />
+        {!hideUnbuilt && <AddOwn />}
       </ul>
       <ul className="td-list td-list-quiet">
         <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : 'Changes undone'}

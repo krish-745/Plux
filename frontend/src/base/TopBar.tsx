@@ -14,6 +14,7 @@ import { journey, multiplier, nextMultiplier, persona } from './journey'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
+import { hideUnbuilt } from './demoFlags'
 import ChangesTray, { TrayPicker, type TrayLook } from '@/mvp/ChangesTray'
 import { useMvp } from '@/mvp/edition'
 import { SUBJECT_WORD, dock, readDevFlags, subjectOf, subjectOfText } from '@/mvp/dock'
@@ -253,8 +254,8 @@ export default function TopBar({ screen }: { screen: string }) {
         </a>
         {mvp && <TabBar screen={screen} top />}
         <div className="meters">
-          {mvp && <ExamTile />}
-          <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
+          {mvp && !hideUnbuilt && <ExamTile />}
+          {!hideUnbuilt && <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
             <Icon name="flame" bold size={18} />
             <Count value={journey.streak} />
             <span className="m-pop">
@@ -275,11 +276,11 @@ export default function TopBar({ screen }: { screen: string }) {
                 ))}
               </span>
             </span>
-          </span>
-          <span title="Points to spend on deeper chapters" onPointerEnter={() => feel_('right')}>
+          </span>}
+          {!hideUnbuilt && <span title="Points to spend on deeper chapters" onPointerEnter={() => feel_('right')}>
             <Icon name="bolt" bold size={18} />
             <Count value={String(journey.points)} />
-          </span>
+          </span>}
         </div>
       </header>
 
@@ -331,10 +332,10 @@ export default function TopBar({ screen }: { screen: string }) {
           {mvp ? (
             /* On /mvp the places live in the header, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
             <div className="fa-dock-rest" inert={open}>
-              <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
+              {!hideUnbuilt && <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
                 <Icon name="bell" bold size={20} />
                 {waiting() > 0 && <GlassBadge className="fa-count">{String(waiting())}</GlassBadge>}
-              </button>
+              </button>}
               <button type="button" className="fa-ask" onClick={reveal}>
                 {RESTING[screen] ?? 'Ask me anything'}
                 <kbd className="ui-kbd" data-down={slash ? '' : undefined}>

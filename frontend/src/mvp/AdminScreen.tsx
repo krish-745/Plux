@@ -31,11 +31,13 @@ const TABS = [
   { id: 'evals', t: 'Eval lab' }
 ] as const
 type Tab = (typeof TABS)[number]['id']
+/** The demo build drops the tabs that hold only sample data (the judge presets run on sample personas; the catalogue tab is the sample bank). */
+const SHOWN = hideUnbuilt ? TABS.filter((x) => x.id !== 'presets' && x.id !== 'catalogue') : TABS
 /** The part of the hash after `#admin/`, kept live. */
 function useTab(): Tab {
   const read = (): Tab => {
     const t = location.hash.slice(1).split('/')[1]
-    return TABS.some((x) => x.id === t) ? (t as Tab) : 'students'
+    return SHOWN.some((x) => x.id === t) ? (t as Tab) : 'students'
   }
   const [tab, setTab] = useState(read)
   useEffect(() => {
@@ -162,7 +164,7 @@ export default function AdminScreen() {
         </a>
       </header>
       <nav className="adm-tabs" aria-label="Admin">
-        {TABS.map((t) => (
+        {SHOWN.map((t) => (
           <a key={t.id} href={`#admin/${t.id}`} className={cx('adm-tab', { on: tab === t.id })} aria-current={tab === t.id ? 'page' : undefined}>
             {t.t}
           </a>
@@ -188,13 +190,13 @@ export default function AdminScreen() {
       {tab === 'system' && (
         <>
           <BackendStatus />
-          <ProofRule />
+          {!hideUnbuilt && <ProofRule />}
         </>
       )}
       {tab === 'evals' && (
         <>
           <RecentCalls />
-          <EvalLab />
+          {!hideUnbuilt && <EvalLab />}
         </>
       )}
 
@@ -213,7 +215,7 @@ export default function AdminScreen() {
             </tr>
           </thead>
           <tbody>
-            {[...STUDENTS.map((s) => ({ id: s.id as string, label: s.name })), ...(liveStudentData?.students ?? []).filter((s) => !isPersona(s.id))].map((s) => (
+            {[...(hideUnbuilt ? [] : STUDENTS).map((s) => ({ id: s.id as string, label: s.name })), ...(liveStudentData?.students ?? []).filter((s) => !isPersona(s.id))].map((s) => (
               <tr key={s.id} className={cx({ on: selected(s.id) })}>
                 <td>{isPersona(s.id) ? s.label : s.id}</td>
                 {/* Live rows: readiness from GET /api/admin/lab/readiness, plan changes from GET /api/admin/journey/{sid}, per row on demand.
@@ -238,6 +240,7 @@ export default function AdminScreen() {
             ))}
           </tbody>
         </table>
+        {!hideUnbuilt && (
         <details className="mv-ev">
           <summary>Plan history for {personaName()}, with reasons (sample)</summary>
           <ul>
@@ -248,6 +251,7 @@ export default function AdminScreen() {
             ))}
           </ul>
         </details>
+        )}
       </section>
 
       <section data-req="ADM-04">
@@ -255,6 +259,7 @@ export default function AdminScreen() {
         <p className="muted">
           It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward with a simulated student, then inject what happened.
         </p>
+        {!hideUnbuilt && <>
         <p className="adm-sample" role="note">Sample: the clock, the jump and the injected events below change the sample personas in this browser only.</p>
         <AdminClock />
         <div className="mv-row">
@@ -276,6 +281,7 @@ export default function AdminScreen() {
             </button>
           ))}
         </div>
+        </>}
         {/* Only a live student from the list: never a stale or default id the admin didn't see. key: a new student starts clean. */}
         {liveStudentData?.students.some((x) => x.id === liveSid) && !isPersona(liveSid)
           ? <LiveTimeMachine key={liveSid} sid={liveSid} />

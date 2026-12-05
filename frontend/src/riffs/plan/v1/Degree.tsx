@@ -14,6 +14,7 @@ import { toast } from '@/base/glass'
 import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
 import { act, plan, runwayOf, sampleOnly, SAMPLE_WHY } from './state'
 import { saveCgpa } from './api'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { ApiError } from '@/api/client'
 import { liveTerms } from './live'
 import { Ask, Head, TrailCard } from './parts'
@@ -88,7 +89,7 @@ export default function DegreeDist() {
       {!known && <AskCgpa />}
 
       {plan.live?.degree.live ? (
-        <p className="pl-faint" role="note"><b>Preview.</b> “Left out on purpose” and the note to yourself are sample content, so they are hidden while your own degree is showing.</p>
+        hideUnbuilt ? null : <p className="pl-faint" role="note"><b>Preview.</b> “Left out on purpose” and the note to yourself are sample content, so they are hidden while your own degree is showing.</p>
       ) : (
         <div className="pd-end">
           <LeftOut />

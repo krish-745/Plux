@@ -17,8 +17,8 @@ const BASE = '/api/onboarding'
 
 /** How long one call may take before the screen moves on (T262: a hung backend must not stall the flow). */
 export const TIMEOUT_MS = 6000
-/** finish builds the student and the first plan (about 2 s warm), so it gets longer. */
-export const FINISH_TIMEOUT_MS = 12000
+/** finish builds the student and the first plan (about 2 s warm, 12 s or more when the model writes the pass or the API is busy), so it gets longer. */
+export const FINISH_TIMEOUT_MS = 30000
 
 async function call<T>(method: string, path: string, body?: unknown, ms = TIMEOUT_MS): Promise<T> {
   const ctl = new AbortController()

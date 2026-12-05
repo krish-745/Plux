@@ -58,6 +58,7 @@ import {
   type NbState,
 } from './store'
 import { SceneArt } from './scenes'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { giveConsent, uploadNote, UploadError } from './api'
 import { shrinkPhoto } from './compress'
 
@@ -202,7 +203,7 @@ function Peek({ book }: { book: Book | null }) {
   const s = useNb()
   if (!book) {
     return (
-      <p className="nbr-key">
+      hideUnbuilt ? null : <p className="nbr-key">
         <span className="ui-status" data-state="needs" /> A saved mistake comes back soon
       </p>
     )
@@ -409,7 +410,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       <header className="nbr-head">
         <h1>{book.title}</h1>
         <p>
-          {kind} · {f.count} kept{book.exam ? ` · ${book.exam}` : ''}
+          {kind} · {f.count} kept{book.exam && !hideUnbuilt ? ` · ${book.exam}` : ''}
         </p>
         {waitsUnder && view === 'pages' && !find && (
           <button type="button" className="nbr-waits" onClick={() => document.getElementById(`blk-${rewrite!.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
@@ -623,7 +624,7 @@ function OnePage({ book }: { book: Book }) {
     <CheatSheet
       course={book.title}
       exam={book.exam?.split(' in ')[0] ?? 'Next exam'}
-      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: PAPER[x.skill] }))}
+      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: hideUnbuilt ? undefined : PAPER[x.skill] }))}
       misses={misses.map((b) => ({ q: b.text, right: b.right ?? '' }))}
       onDownload={download}
     />
@@ -732,7 +733,7 @@ export default function NotebookRiff() {
       <GlassPills />
       <Toaster />
       <LoadError what="your notebook" onRetry={() => void hydrate()} />
-      <Dev />
+      {!hideUnbuilt && <Dev />}
     </Mvp.Provider>
   )
 }

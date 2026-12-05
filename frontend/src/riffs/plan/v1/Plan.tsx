@@ -169,7 +169,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
         ))}
       </ul>
       <div className="pl-off" aria-label="Off the trail">
-        {OFF.map((o) => (
+        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards')).map((o) => (
           <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
             <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
           </button>
@@ -287,9 +287,9 @@ export default function Plan() {
       <Toaster />
       <OfflineNotice />
       <LoadError what="your plan" onRetry={() => setTries((n) => n + 1)} />
-      <div className="pl-dev" aria-label="Riff controls">
+      {!hideUnbuilt && <div className="pl-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
-      </div>
+      </div>}
     </Mvp.Provider>
   )
 }

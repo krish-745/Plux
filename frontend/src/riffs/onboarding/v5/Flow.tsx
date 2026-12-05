@@ -660,6 +660,8 @@ export default function Flow() {
       localStorage.setItem('funda.sid', rv.student_id) // the key sid() reads, so every page after this shows them
       localStorage.setItem('funda-student-id', rv.student_id)
       localStorage.setItem('funda.sid', rv.student_id) // the key api/client.ts sid() reads: Today opens as this student
+      /* the pass's own words (intro, tags, what they can teach) have no route yet: You v1 reads them from here */
+      setFace((f) => { try { localStorage.setItem(`funda.pass.${rv.student_id}`, JSON.stringify({ intro: f.intro, tags: f.tags, teach: f.teach })) } catch { /* private mode */ } return f })
     } catch {
       /* private mode: the id is still on screen */
     }
