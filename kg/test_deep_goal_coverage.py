@@ -58,13 +58,6 @@ PACK_UNITS = {
         "area_volume_applications", "linear_systems", "x_data_interpretation", "statement_of_purpose",
         "reading_comprehension", "summarisation_precis",
     },
-    "upsc": {
-        "government_unitary_federal", "unconditional_conditional_grants", "balanced_surplus_deficit_budget",
-        "direct_indirect_taxes", "national_local_public_goods", "carbon_pricing_global_warming",
-        "emissions_cap_permit_price", "social_private_costs_benefits", "x_numerical_aptitude",
-        "x_analytical_reasoning", "x_data_interpretation", "x_speed_arithmetic", "x_fractions_and_percentages",
-        "reading_comprehension", "summarisation_precis",
-    },
 }
 
 PACK_GOALS = {
@@ -73,12 +66,10 @@ PACK_GOALS = {
     "gate": ("cs", "goal_gate_cs"),
     "ms": ("cs", "goal_ms"),
     "quant": ("cs", "goal_quant"),
-    "upsc": ("common", "goal_upsc"),
 }
 VISIBLE = {
     "designer": {"design"}, "founder": {"founder"},
     "gate": {"cs", "common"}, "quant": {"cs", "common"}, "ms": {"cs", "common"},
-    "upsc": {"cs", "econ", "common"},
 }
 
 
@@ -120,7 +111,7 @@ class DeepGoalCoverage(unittest.TestCase):
             self.assertIsNotNone(goal, f"{pack}: missing source goal {goal_id}")
             linked = {link["skill"] for link in goal["skills"]}
             self.assertLessEqual(unit_ids, linked, f"{pack}: pack units not linked: {sorted(unit_ids - linked)}")
-            if pack in ("ms", "upsc"):
+            if pack in ("ms",):
                 self.assertEqual(linked, unit_ids, f"{pack}: goal may contain only existing pack skill units")
             for skill_id in unit_ids:
                 self.assertIn(skill_id, self.owners, f"{pack}: unresolved skill {skill_id}")
@@ -136,21 +127,10 @@ class DeepGoalCoverage(unittest.TestCase):
             self.assertIn(self.owners.get(link["skill"]), VISIBLE["gate"], link["skill"])
 
     def test_new_goal_weights_and_edges_remain_proposed(self):
-        for goal_id in ("goal_quant", "goal_ms", "goal_upsc"):
+        for goal_id in ("goal_quant", "goal_ms"):
             goal = self.source_goals.get(goal_id)
             self.assertIsNotNone(goal, f"missing source goal {goal_id}")
             self.assertEqual((goal.get("review") or {}).get("status"), "proposed", goal_id)
-
-    def test_upsc_is_a_common_shared_pool_goal(self):
-        goal = self.source_goals.get("goal_upsc")
-        self.assertIsNotNone(goal)
-        self.assertEqual({link["skill"] for link in goal["skills"]}, PACK_UNITS["upsc"])
-        self.assertEqual({self.owners.get(link["skill"]) for link in goal["skills"]}, VISIBLE["upsc"])
-        for link in goal["skills"]:
-            self.assertEqual(link.get("graph"), self.owners[link["skill"]], link["skill"])
-        self.assertEqual({self.owners.get(link["skill"]) for link in goal["skills"]} & {"founder", "design", "me"}, set())
-        for graph, expected in (("cs", {"cs", "common"}), ("econ", {"econ", "common"}), ("common", {"common"})):
-            self.assertEqual({row["graph"] for row in retrieve.goal_skills(graph, "goal_upsc")}, expected)
 
     def test_graph_edges_stay_within_graph_or_shared_pool(self):
         leaked = self.conn.execute(

@@ -87,6 +87,14 @@
     "seeds_1000": "pass",
     "seeds_20": "pass"
   },
+  "csat_numeric": {
+    "commit": "8e32c50e87bca8ff83ebdd59ee02336579f2e924",
+    "no_network": "pass",
+    "released_items": 48,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
   "design_cases": {
     "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
     "no_network": "pass",
@@ -317,6 +325,14 @@
     "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
     "no_network": "pass",
     "released_items": 30,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_finance": {
+    "commit": "8e32c50e87bca8ff83ebdd59ee02336579f2e924",
+    "no_network": "pass",
+    "released_items": 153,
     "seed_zero": "pass",
     "seeds_1000": "pass",
     "seeds_20": "pass"

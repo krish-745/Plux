@@ -4,8 +4,8 @@ import unittest
 from kg.load_pg import goal_seed_gaps, source_goal_files
 
 
-TARGETS = {"goal_ms", "goal_quant", "goal_upsc"}
-MINIMUM = {"goal_ms": 9, "goal_quant": 241, "goal_upsc": 15}
+TARGETS = {"goal_ms", "goal_quant"}  # goal_upsc moved to its own graph (kg/upsc, tested in kg/tests/test_upsc_goal.py)
+MINIMUM = {"goal_ms": 9, "goal_quant": 241}
 
 
 class GoalSeedExportTests(unittest.TestCase):
@@ -16,7 +16,6 @@ class GoalSeedExportTests(unittest.TestCase):
         declared = {goal["id"]: len(goal["skills"])
                     for goals in source.values() for goal in goals}
         self.assertEqual(declared["goal_ms"], MINIMUM["goal_ms"])
-        self.assertEqual(declared["goal_upsc"], MINIMUM["goal_upsc"])
         self.assertGreaterEqual(declared["goal_quant"], MINIMUM["goal_quant"])
 
         exported = {}
@@ -39,24 +38,23 @@ class GoalSeedExportTests(unittest.TestCase):
 
         self.assertEqual(goal_seed_gaps(source, exported), [])
 
-        for graph, goal_id in (("cs", "goal_ms"), ("common", "goal_upsc")):
+        for graph, goal_id in (("cs", "goal_ms"),):
             for table in ("kg_nodes", "kg_goals"):
                 exported[graph][table] = [row for row in exported[graph][table] if row["id"] != goal_id]
         for graph in exported:
             exported[graph]["kg_edges"] = [
                 edge for edge in exported[graph]["kg_edges"]
-                if not (edge["src"] in {"goal_ms", "goal_upsc"}
+                if not (edge["src"] in {"goal_ms"}
                         or (edge["src"] == "goal_quant" and edge["dst"] == "linear_systems"))
             ]
         gaps = goal_seed_gaps(source, exported)
         missing_goal_links = sum(len(goal["skills"]) for goals in source.values() for goal in goals
-                                 if goal["id"] in {"goal_ms", "goal_upsc"})
+                                 if goal["id"] in {"goal_ms"})
         missing_goal_links += sum(link["skill"] == "linear_systems"
                                   for goals in source.values() for goal in goals if goal["id"] == "goal_quant"
                                   for link in goal["skills"])
-        self.assertEqual(len(gaps), missing_goal_links + 4)
+        self.assertEqual(len(gaps), missing_goal_links + 2)
         self.assertIn("cs/kg_nodes: missing goal node goal_ms", gaps)
-        self.assertIn("common/kg_goals: missing goal goal_upsc", gaps)
         self.assertTrue(any("missing needs edge goal_quant->linear_systems" in gap for gap in gaps))
 
 
