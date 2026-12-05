@@ -27,13 +27,14 @@ import random
 import re
 import time
 from datetime import date
+from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
-from prototype.api import db, grading, kg_read
+from prototype.api import arena_studio, db, grading, kg_read
 from prototype.api.engine import world
 from prototype.api.studio import marking
 
@@ -479,7 +480,7 @@ def talk_score(sid: str, room: str, body: Talk) -> dict:
 
 SPRINT_N = 80
 SPRINT_SECONDS = 480
-SPRINT_GRACE = 5  # seconds of slack for the network at the clock's edge
+SPRINT_GRACE = 10  # seconds of slack: the client clock starts after its count-in, the server's at the start call
 
 
 def sprint_items(seed: int, n: int = SPRINT_N) -> list[dict]:
@@ -598,3 +599,36 @@ def sprint_finish(sid: str, run: UUID) -> dict:
                      run_id=run)
     return {"run_id": rid, "score": score, "right": right, "wrong": wrong, "reached": reached, "ticks": ticks,
             "accuracy": round(acc, 3), "headline": head, "ghost": ghost, "past_ghost": past}
+
+
+# ---------------------------------------------------------------------------------------------- Studio hand-in
+
+STUDIO_WS = {"sheet": "Sheet", "canvas": "Canvas", "pad": "Pad", "talk": "Talk"}
+
+
+class Handin(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    goal: Literal["backend", "quant", "founder"] = "backend"
+    text: str = Field("", max_length=24_000)  # the Pad's page, or the Talk's pitch
+    answers: list[str] = Field(default_factory=list, max_length=8)  # the Talk's replies to the panel
+    cells: dict[str, str] = Field(default_factory=dict, max_length=80)  # the Sheet, as typed
+    spec: dict[str, str | int | float | bool] = Field(default_factory=dict, max_length=12)  # the Canvas
+
+
+@router.post("/studio/{ws}/handin")
+def studio_handin(sid: str, ws: str, body: Handin) -> dict:
+    """What a Studio room handed in, checked again by code here. Practised: it is recorded and moves no level."""
+    _sid(sid)
+    if ws not in STUDIO_WS:
+        raise HTTPException(404, "no such workspace")
+    if any(len(k) > 4 or len(v) > 600 for k, v in body.cells.items()):
+        raise HTTPException(422, "a sheet cell is too long")
+    if any(len(a) > 4000 for a in body.answers):
+        raise HTTPException(422, "an answer is too long")
+    checks = (arena_studio.pad(body.text) if ws == "pad" else arena_studio.canvas(body.spec) if ws == "canvas"
+              else arena_studio.pitch(body.goal, body.text, body.answers) if ws == "talk" else arena_studio.sheet(body.cells))
+    passed = sum(1 for c in checks if c["pass"])
+    rid = record_run(sid, room=ws, kind="studio", state="practice", title=f"Studio: {STUDIO_WS[ws]}",
+                     headline=f"{passed} of {len(checks)} checks pass.", score=passed, of=len(checks),
+                     detail={"recipe": arena_studio.__name__, "checks": [{"id": c["id"], "pass": c["pass"]} for c in checks]})
+    return {"run_id": rid, "status": "Practised", "evidence_weight": 0, "checks": checks, "passed": passed}
