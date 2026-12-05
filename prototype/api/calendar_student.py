@@ -41,6 +41,72 @@ def settings(student_id: str, clock: float, default_cohort: str = "other") -> di
         return config
 
 
+# Day 0 and the real date.
+#
+# A student's engine clock counts days since their own start (`p1_clock.now_days`). The calendar anchor
+# (`p1_calendar_settings.anchor_date`) is the real date of day 0, written once as (real today - floor(clock)) and never
+# moved by the admin lab's advance. So `date_of_day(day) = anchor + floor(day)`, and a student who joined today has
+# today's real date. `pin_anchor` writes that row when a student joins, so day 0 is the join date and not whenever the
+# calendar is first read.
+
+
+def pin_anchor(student_id: str, clock: float, profile) -> None:
+    today = datetime.now(calendar.TIMEZONE).date()
+    settings(student_id, clock, _profile_cohort(profile, today))
+
+
+def date_of_day(w, sid: str, day: float, *, anchor: date | None = None) -> str:
+    """The calendar date (ISO) of a clock day for this student."""
+    if anchor is None:
+        clock = w.clock(sid)
+        anchor = settings(sid, clock, _profile_cohort(w.profile(sid), datetime.now(calendar.TIMEZONE).date()))["anchor_date"]
+    return (anchor + timedelta(days=floor(day))).isoformat()
+
+
+def student_anchor(w, sid: str) -> date:
+    clock = w.clock(sid)
+    return settings(sid, clock, _profile_cohort(w.profile(sid), datetime.now(calendar.TIMEZONE).date()))["anchor_date"]
+
+
+_SPAN_KINDS = {"exam_mid": "mid_sem_exam", "break": "mid_sem_break", "exam_makeup": "makeup_exam",
+               "exam_end": "end_sem_exam", "vacation": "vacation"}
+
+
+def term_timeline(w, sid: str) -> dict:
+    """The student's current term as dates and week numbers (week 1 = the week the term starts), from the academic
+    calendar rows for their cohort: teaching, exams, breaks."""
+    clock = w.clock(sid)
+    profile = w.profile(sid)
+    config = settings(sid, clock, _profile_cohort(profile, datetime.now(calendar.TIMEZONE).date()))
+    today = config["anchor_date"] + timedelta(days=floor(clock))
+    iso = today.isoformat()
+    term = (calendar.SPRING if iso < calendar._summer_registration
+            else calendar.SUMMER if iso < calendar._autumn_anchor else calendar.AUTUMN)
+    rows = [r for r in calendar._term_rows(term) if calendar._row_applies(r, config["cohort"])]
+    starts = [r for r in rows if r["kind"] == "term_start"]
+    ends = [r for r in rows if r["kind"] == "term_end"]
+    if not starts:
+        return {"term": term, "label": calendar.TERMS[term]["label"], "today": iso, "term_start": None, "spans": []}
+    start = date.fromisoformat(starts[0]["start_date"])
+
+    def wk(d: str) -> int:
+        return (date.fromisoformat(d) - start).days // 7 + 1
+
+    spans = []
+    if ends:
+        spans.append({"kind": "teaching", "label": "Teaching", "start": start.isoformat(), "end": ends[0]["start_date"],
+                      "start_week": 1, "end_week": wk(ends[0]["start_date"])})
+    for r in rows:
+        if r["kind"] in _SPAN_KINDS and r["start_date"] >= start.isoformat():
+            spans.append({"kind": _SPAN_KINDS[r["kind"]], "label": r["label"], "start": r["start_date"], "end": r["end_date"],
+                          "start_week": wk(r["start_date"]), "end_week": wk(r["end_date"]),
+                          "tentative": r["tentative"]})
+    last = max((s["end"] for s in spans if s["kind"] != "vacation"), default=start.isoformat())
+    return {"term": term, "label": calendar.TERMS[term]["label"], "today": iso, "term_start": start.isoformat(),
+            "term_end": ends[0]["start_date"] if ends else None, "week_now": wk(iso), "weeks": wk(last),
+            "spans": spans}
+
+
 def week(w, sid: str, *, at_clock: float | None = None, aligned: bool = True) -> dict:
     current_clock = w.clock(sid)
     clock = current_clock if at_clock is None else at_clock
@@ -341,10 +407,19 @@ def adjust_week(blocks: list[dict], budget: int, calendar_week: dict,
         if goal:
             goal_used += minutes
     if not selected and original_blocks and budget > 0:
-        # D08: never an empty Today in an exam or fest week (a new student has no revision blocks yet):
-        # keep the shortest planned block as it is
-        keep = min(original_blocks, key=_block_minutes)
-        selected, selected_ids = [keep], {keep.get("micro")}
+        # D08: never an empty Today in an exam or fest week. A new student has no revision blocks yet (and often no
+        # known exam schedule, so the institute's default window applies): keep a light week of the planned blocks,
+        # course blocks first in plan order, up to the exam-window share of the budget, and at least one block
+        light = max(0, int(budget * CALENDAR_RULES["day_weights"]["exam_window"]))
+        ordered = sorted(enumerate(original_blocks), key=lambda row: (
+            0 if row[1].get("reason") in ("COURSE_PATH", "BRIDGE_VERIFY") or row[1].get("course") else 1, row[0]))
+        for _, block in ordered:
+            minutes = _block_minutes(block)
+            if selected and used + minutes > light:
+                continue
+            selected.append(block)
+            selected_ids.add(block.get("micro"))
+            used += minutes
     deferred = [block.get("micro") for block in original_blocks if block.get("micro") not in selected_ids]
     return selected, deferred
 

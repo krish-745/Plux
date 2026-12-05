@@ -473,10 +473,31 @@ def tone_of(sid: str) -> str:
     except Exception:  # noqa: BLE001
         return ""
     blob = json.dumps((r or {}).get("facts", {}).get("voice") or {})
+    base = ""
     for k, line in TONES.items():
         if f'"{k}"' in blob:
-            return line
-    return ""
+            base = line
+            break
+    return " ".join(x for x in (base, you_prefs_line(sid)) if x)
+
+
+_PREF_TONE = {"Warm": "Be warm and encouraging.", "Crisp": "Be crisp: short, direct, no padding.",
+              "Strict": "Be strict: hold the student to the standard and say plainly what is missing."}
+_PREF_LANG = {"English": "Reply in English.", "Hinglish": "Reply in Hinglish (Hindi and English mixed, Roman script).",
+              "Hindi": "Reply in Hindi."}
+_PREF_EFFORT = {"Quick": "Keep answers short and quick.", "Deep": "Go deeper: give the reasoning step by step."}
+
+
+def you_prefs_line(sid: str) -> str:
+    """The student's own You-page settings (tone, language, effort) as fixed sentences; the model only reads them."""
+    try:
+        from prototype.api import you_prefs
+
+        s = you_prefs._settings(sid)
+    except Exception:  # noqa: BLE001 - a settings read never fails a turn
+        return ""
+    return " ".join(x for x in (_PREF_TONE.get(s.get("tone") or ""), _PREF_LANG.get(s.get("lang") or ""),
+                                _PREF_EFFORT.get(s.get("effort") or "")) if x)
 
 
 def memory_lines(sid: str) -> list[str]:

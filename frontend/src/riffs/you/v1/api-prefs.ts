@@ -93,7 +93,9 @@ export async function resetHabitsK(): Promise<boolean> {
 }
 
 /** the front of the pass: name, course line and goal from GET /api/students, this week's proof-days from rewards.
- *  Tags, the intro and what you can teach come from the onboarding chat, which no route returns yet (sample). */
+ *  Tags, the intro and what you can teach are what onboarding's finish saved: GET /api/students/{sid}/pass (the sample
+ *  stays when a student has none, e.g. one that was never onboarded here). */
+interface PassApi { intro: string; tags: string[]; teach: { code: string; topic: string } | null }
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
@@ -103,6 +105,20 @@ export async function loadPass() {
     if (me.name) you.over.name = me.name
     if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
     if (me.goal) you.over.heading = me.goal
+  }
+  try {
+    /* what onboarding wrote for this student's pass (Flow.tsx at finish): the only copy of the intro, tags and teach line */
+    const kept = JSON.parse(localStorage.getItem(`funda.pass.${sid()}`) ?? 'null') as { intro?: string; tags?: string[]; teach?: { topic: string; proven: boolean } } | null
+    if (kept?.intro) you.over.intro = kept.intro
+    if (kept?.tags?.length) you.over.tags = kept.tags.slice(0, 3)
+    if (kept?.teach) you.over.teach = kept.teach
+  } catch { /* nothing kept, or private mode: the sample lines stay */ }
+  /* the server copy (onboarding finish saves it) wins: it works on any device */
+  const p = await liveOr(() => get<PassApi>(`/api/students/${encodeURIComponent(sid())}/pass`), null, 'you: pass lines')
+  if (p.data) {
+    if (p.data.intro) you.over.intro = p.data.intro
+    if (p.data.tags.length) you.over.tags = p.data.tags
+    if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
   }
   const r = await loadRewards()
   if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }

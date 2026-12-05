@@ -58,7 +58,7 @@ function Figures() {
       <div className="yr-figbox">
         <span className="yr-h">Weeks kept in a row</span>
         <p className="yr-figrow"><b className="num">{w.kept}</b><Tally n={w.kept} color={CHALK[t.tier]!} /></p>
-        <p className="yr-faint num">{w.thisWeek} of {w.target} proof-days this week · best run {WEEKS.best} · {record.freezes} freeze held</p>
+        <p className="yr-faint num">{w.thisWeek} of {w.target} proof-days this week{more.week.kept == null ? ` · best run ${WEEKS.best} (preview)` : ''} · {record.freezes} freeze held</p>
       </div>
       <div className="yr-figbox">
         <span className="yr-h">Points to spend</span>

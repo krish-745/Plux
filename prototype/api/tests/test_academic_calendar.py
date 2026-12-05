@@ -147,7 +147,7 @@ def test_exam_period_defers_new_goal_work_and_limits_minutes():
     selected, deferred = adjust_week(blocks, 60, info, revision_blocks=revision)
     assert [b["micro"] for b in selected] == ["review"]
     assert deferred == ["goal", "degree"]
-    assert adjust_week(blocks, 60, info)[0] == []
+    assert adjust_week(blocks, 60, info)[0] == [blocks[1]]  # D08: no revision yet, so a light week of course blocks (36 of 60 min)
     info["days"][0]["phase"] = "UNKNOWN"
     assert adjust_week(blocks, 60, info) == (blocks, [])
 

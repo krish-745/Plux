@@ -604,6 +604,65 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
             "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
 
 
+@app.get("/api/students/{sid}/pass")
+def pass_front(sid: str) -> dict:
+    """The You page's pass front (intro, tags, what they can teach), as onboarding's finish saved it."""
+    _sid(sid)
+    with db.cursor() as cur:
+        cur.execute("SELECT reveal FROM p1_onboarding WHERE student_id = %s", (sid,))
+        r = cur.fetchone()
+    p = ((r or {}).get("reveal") or {}).get("pass")
+    if p is None:
+        raise HTTPException(404, "no pass was written for this student")
+    return p
+
+
+CHECK_SIZE = 3  # a 60-second check: a few short questions
+
+
+def _check_items(w, topic: str) -> list:
+    """Trusted, gradable multiple-choice items for one topic: the same pool onboarding's check draws from."""
+    if topic not in w.kg.micro:
+        raise HTTPException(404, "no such topic")
+    pool = sorted(onboarding.trusted_items_by_micro(w).get(topic, []), key=lambda i: i.item_id)
+    pool = [i for i in pool if (pub := kg_read.item_public(i.item_id)) and pub["gradable"] and pub["format"] == "mcq"]
+    if not pool:
+        raise HTTPException(404, "no check for this topic yet")
+    return kg_read.prefer_short(pool, need=CHECK_SIZE)[:CHECK_SIZE]
+
+
+@app.get("/api/students/{sid}/topics/{topic}/check")
+def topic_check(sid: str, topic: str) -> dict:
+    """A short gradable check for one topic. Questions only: the answers come back after grading."""
+    w = world()
+    _sid(sid)
+    return {"topic": topic, "topic_name": explain.topic_name(topic),
+            "questions": [kg_read.item_public(i.item_id) for i in _check_items(w, topic)]}
+
+
+@app.post("/api/students/{sid}/topics/{topic}/check/answers")
+def topic_check_answers(sid: str, topic: str, body: BlockAnswers) -> dict:
+    """Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the
+    student where they stand and writes no evidence."""
+    w = world()
+    _sid(sid)
+    items = {i.item_id for i in _check_items(w, topic)}
+    if len(body.answers) > len(items):
+        raise HTTPException(422, f"this check has {len(items)} questions; got {len(body.answers)} answers")
+    results, seen = [], set()
+    for a in body.answers:
+        if a.item_id not in items:
+            raise HTTPException(400, f"{a.item_id} isn't in this check")
+        qid = kg_read.question_id(a.item_id)
+        if qid in seen:
+            continue
+        seen.add(qid)
+        k = kg_read.key_for(qid)
+        correct = None if (k is None or a.shown) else grading.grade(k[0], a.response)
+        results.append({"item_id": a.item_id, "correct": correct, "shown": a.shown, **kg_read.item_reveal(a.item_id)})
+    return {"topic": topic, "results": results, "right": sum(1 for r in results if r["correct"]), "of": len(items)}
+
+
 class HintReq(BaseModel):
     rung: int = Field(1, ge=1, le=3)
     student_id: str | None = None  # p1.1 C2
@@ -680,6 +739,11 @@ def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
     except PlanInvalid:
         blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
         return JSONResponse(blocked, status_code=409)
+    except _Blocked as refused:  # the planner refused the goal: the same blocked answer as above, never a 200
+        detail = refused.args[0]["detail"]
+        if detail["blocked_by"] == "solver_unknown":  # out of time: 503, named as the raised timeout is
+            return levers_router.planning_blocked(PlanningTimeout())
+        return levers_router.refusal_response({"error": "blocked", "detail": detail})
     if out.get("changed"):  # memory v2 (Part 3 §3.8): goals memories learned before the change ask "Still true?"
         from prototype.api import memory_store
 
@@ -703,6 +767,29 @@ def choose(sid: str, body: Choice) -> dict:
     return _ui_change(sid, "choose_option", {"choice": body.choice, "topic": body.topic})
 
 
+class PlanAdd(BaseModel):
+    topic: str = Field(min_length=1, max_length=200)  # a topic id, or its name as the screen shows it
+
+
+@app.post("/api/students/{sid}/plan/add")
+def plan_add(sid: str, body: PlanAdd) -> dict:
+    """"Add to plan": the student names a topic and it joins their declared topics (`set_interests`), so the week puts
+    it in the earliest free lesson slot, prerequisites first. Applies at once like any tap: a change-log row when the
+    week moves. A topic already on the plan, or already first in line, answers `changed: false` and no new version."""
+    w = world()
+    sid = _sid(sid)
+    want = body.topic.strip().lower()
+    topic = next((t for t in w.kg.micro if t.lower() == want), None) or next(
+        (t for t, m in w.kg.micro.items() if str(m.get("name") or "").lower() == want), None)
+    if topic is None:
+        raise HTTPException(422, f"unknown topic {body.topic!r}")
+    have = list(w.profile(sid).interests)
+    if topic in have:
+        return {"changed": False, "already": True, "topic": topic, "topic_name": explain.topic_name(topic)}
+    out = _ui_change(sid, "set_interests", {"micro_ids": [*have, topic]})
+    return {**out, "topic": topic, "topic_name": explain.topic_name(topic), "already": False}
+
+
 @app.post("/api/students/{sid}/profile")
 def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     """Stage B of onboarding: grades for passed courses and limits, asked later from the Plan tab."""
@@ -717,6 +804,10 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
+class _Blocked(Exception):
+    """A goal change a rule refused; carries the blocked answer to the goal route."""
+
+
 def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
     where an inverse exists. Every change gets a change-log row."""
@@ -729,6 +820,8 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     before = planlog.inputs_of(w, sid)
     out = w.apply(sid, kind, payload)
     if not out.get("valid"):
+        if kind == "change_goal" and out.get("error") == "blocked":  # the goal route's structured refusal (409)
+            raise _Blocked(out)
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
     origin = "student_ui"
     if out.get("triggers") == ["INIT"]:

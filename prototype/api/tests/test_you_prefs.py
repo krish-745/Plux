@@ -26,7 +26,14 @@ def test_settings_roundtrip_and_validation(client):
     assert body["tone"] == "Crisp" and body["lang"] == "Hinglish" and body["pick_ups"] == "Fewer"
     assert client.put(f"/api/students/{SID}/you/settings", json={"tone": "Shouty"}).status_code == 422
     assert client.get("/api/students/NOPE/you/settings").status_code == 404
+    # Plux reads them: the S1 "how to talk" block carries the student's tone, language and effort as fixed sentences
+    from prototype.api import context
+
+    client.put(f"/api/students/{SID}/you/settings", json={"effort": "Deep"})
+    line = context.tone_of(SID)
+    assert "crisp" in line.lower() and "Hinglish" in line and "step by step" in line
     _clean()
+    assert context.you_prefs_line(SID) == ""
 
 
 def test_disputes_roundtrip(client):

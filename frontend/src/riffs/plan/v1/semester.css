@@ -74,3 +74,4 @@
 .ps-over { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .ps-today { position: absolute; left: calc(var(--ps-today) * 100%); top: 26px; bottom: 8px; width: 2px; translate: -1px 0; border-radius: 2px; background: color-mix(in oklab, var(--brand-amber) 75%, transparent); }
 .ps-today b { position: absolute; top: -26px; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: var(--r-pill); font-size: var(--t-caption); font-weight: 650; color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); }
+.ps-preview { margin: 0 0 10px; font-size: var(--t-caption); color: var(--faint); max-width: 70ch; }

@@ -12,7 +12,8 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, liveOn, proofDays, proofs, todosOf, today, waitingCount } from './state'
-import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday } from './api'
+import { hideUnbuilt } from '@/base/demoFlags'
+import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday, whyFailed } from './api'
 import { proofWeek } from './live'
 
 interface RowProps {
@@ -74,7 +75,14 @@ function liveChanges() {
 function undo(c: { id: string; version: number }) {
   if (!c.version) return act.change(c.id, today.changes[c.id] === 'undone' ? 'applied' : 'undone')
   if (today.changes[c.id] === 'undone') return
-  putBackVersion(c.version).then(() => { act.change(c.id, 'undone'); return reloadToday(today.min) }).catch(() => toast('That change can’t be put back.'))
+  /* a put-back is a proposal: it applies at once only when nothing surprising moves. Otherwise it waits for a Yes in
+     the "Plux asks" card above, and nothing is marked undone until then. */
+  putBackVersion(c.version).then(async (r) => {
+    const waits = (r as { status?: string } | undefined)?.status === 'proposed'
+    if (!waits) act.change(c.id, 'undone')
+    await reloadToday(today.min)
+    if (waits) toast('Waiting for your OK', { description: 'Answer the question at the top of Waiting on you.' })
+  }).catch(() => toast('That change can’t be put back.'))
 }
 
 /* ── waiting on you ── */
@@ -126,6 +134,7 @@ function TodoRow({ t }: { t: Todo }) {
  *  shown and the answer stays local, so a student never approves a change they didn't see. */
 function Ask() {
   useTrack(today)
+  const [busy, setBusy] = useState(false)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
   const live = today.live?.proposals?.[0]
   /* the planner answered and has no question open: no question is shown, never the sample's */
@@ -134,13 +143,20 @@ function Ask() {
   const st = today.changes[key] ?? 'proposed'
   const text = live ? proposalText(live) : null
   const what = text?.what ?? c.what
-  const decide = (next: 'approved' | 'declined') => {
-    if (live) {
-      void (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id))
-        .then(() => reloadToday(today.min))
-        .catch(() => { act.change(key, 'proposed'); toast('Couldn’t save that. Try again.') })
-    }
-    act.change(key, next)
+  /* A live answer is posted and awaited: the card changes only from the server's reply (a reload of Today); a refusal
+     leaves it open and says why. The sample's answer stays local (nothing to save). */
+  const decide = async (next: 'approved' | 'declined') => {
+    if (!live) return act.change(key, next)
+    if (busy) return
+    setBusy(true)
+    try {
+      await (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id))
+      await reloadToday(today.min)
+      act.change(key, next)
+      toast(next === 'approved' ? 'Added to your plan' : 'Not added')
+    } catch (e) {
+      toast('Couldn’t save that', { description: whyFailed(e) })
+    } finally { setBusy(false) }
   }
   return (
     <div className={cx('td-ask', st !== 'proposed' && 'done')}>
@@ -148,8 +164,8 @@ function Ask() {
       {st === 'proposed' ? <>
         <p className="td-faint">{text ? (text.why || 'Plux suggests this change.') : `${c.why} From ${c.source.toLowerCase()}.`}</p>
         <div className="td-ask-acts">
-          <button className="pill small accent" onClick={() => decide('approved')}>Yes, add it</button>
-          <button className="pill small ghosted" onClick={() => decide('declined')}>No</button>
+          <button className="pill small accent" disabled={busy} onClick={() => void decide('approved')}>Yes, add it</button>
+          <button className="pill small ghosted" disabled={busy} onClick={() => void decide('declined')}>No</button>
         </div>
       </> : live ? null : <button className="td-link" onClick={() => act.change(key, 'proposed')}>Undo</button>}
     </div>
@@ -185,10 +201,10 @@ export function Waiting() {
         {s.own.map((o, i) => (
           <Row key={o + i} id={`own-${i}`} icon="pen" title={o} meta="Yours · no date yet" kicker="Yours" heading={o}
             foot={<button className="td-link" onClick={() => { s.own.splice(i, 1); today.row = null }}>Remove</button>}>
-            <p className="td-note">Plux finds it a slot when you give it a date.</p>
+            <p className="td-note">Only on this page for now: it isn’t saved to your plan and goes when you leave.</p>
           </Row>
         ))}
-        <AddOwn />
+        {!hideUnbuilt && <AddOwn />}
       </ul>
       <ul className="td-list td-list-quiet">
         <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : 'Changes undone'}

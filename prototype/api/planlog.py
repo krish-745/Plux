@@ -54,7 +54,8 @@ WHY_NOT = {"evidence": "This follows from your answers, so it changes again as y
 def inputs_of(w, sid: str) -> dict:
     """The profile and plan inputs needed by the change log and its inverses."""
     p = w.profile(sid)
-    _, plan = w.latest(sid)
+    latest = w.store.latest_plan(sid)  # None before the first plan (Adobe case 8: a goal pick makes the first plan)
+    plan = latest[1] if latest else {}
     snapshot = {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id, "goal_ids": p.goal_ids,
                 "locked_out_nodes": sorted(p.locked_out_nodes or []), "decisions": dict(plan.get("decisions") or {})}
     if p.placement_requests:

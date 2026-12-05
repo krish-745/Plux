@@ -182,7 +182,10 @@ def test_autumn_calendar_rules_cover_every_day_and_keep_source_facts():
         assert total and revised / total >= CALENDAR_RULES["exam_revision_share"]
         # D08: a new student (no revision blocks yet) still gets something on an exam-window day
         fresh, _ = calendar_student.adjust_week(_class_blocks(), 210, context, revision_blocks=[])
-        assert fresh
+        assert fresh  # D08: a light week of planned blocks, never empty and never past the exam-window share
+        assert sum(calendar_student._block_minutes(block) for block in fresh) <= max(
+            int(210 * calendar_student.CALENDAR_RULES["day_weights"]["exam_window"]),
+            min(calendar_student._block_minutes(block) for block in _class_blocks()))
 
 
 def test_every_exam_block_has_a_preparation_and_recovery_ramp():
