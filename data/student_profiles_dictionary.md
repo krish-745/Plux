@@ -33,6 +33,9 @@ Most evidence fields are `{value, source, strength, as_of}`: `source` says where
 | constraints.eligibility[] | Eligibility cut-offs the student is near, e.g. a minor needing min_cgpa 7.5. |
 | constraints.not_same_semester[] | Pairs of skills that must not share a semester. |
 | preferences | resource_style, ai_use, motivation, step_length, video_language_barrier, language, voice_style. |
-| edge_tags[] | Optional, only on C145-C154: why the profile exists (backlog, goal_change, near_cutoff, interest_evidence_conflict, undecided). |
 | outside_evidence[] | Evidence from outside the institute, e.g. an internship offer, with the journey it supports. |
 | catalogue_ref | Where the course catalogue came from. Not student data. |
+
+## Edge-case tags
+
+See `data/profile_edge_tags.csv` (one row per profile id, tags separated by `;`: backlog, goal_change, near_cutoff, interest_evidence_conflict, out_of_programme, undecided_goal, no_cgpa). Derived by `data/tools/make_edge_tags.py` from the profile fields, so no profile record carries a tag.

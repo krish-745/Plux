@@ -46784,9 +46784,6 @@
         "strength": "weak",
         "as_of": "2026-11-29"
       }
-    ],
-    "edge_tags": [
-      "backlog"
     ]
   },
   {
@@ -47130,10 +47127,6 @@
         "strength": "weak",
         "as_of": "2026-11-29"
       }
-    ],
-    "edge_tags": [
-      "backlog",
-      "near_cutoff"
     ]
   },
   {
@@ -47543,11 +47536,7 @@
       "source": "self_declared",
       "strength": "weak",
       "as_of": "2026-11-29"
-    },
-    "edge_tags": [
-      "backlog",
-      "goal_change"
-    ]
+    }
   },
   {
     "id": "C148",
@@ -47838,10 +47827,7 @@
       }
     },
     "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
-    "outside_evidence": [],
-    "edge_tags": [
-      "near_cutoff"
-    ]
+    "outside_evidence": []
   },
   {
     "id": "C149",
@@ -48295,9 +48281,6 @@
         "strength": "weak",
         "as_of": "2026-11-29"
       }
-    ],
-    "edge_tags": [
-      "near_cutoff"
     ]
   },
   {
@@ -48606,11 +48589,7 @@
       }
     },
     "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
-    "outside_evidence": [],
-    "edge_tags": [
-      "near_cutoff",
-      "goal_change"
-    ]
+    "outside_evidence": []
   },
   {
     "id": "C151",
@@ -48956,11 +48935,7 @@
       }
     },
     "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
-    "outside_evidence": [],
-    "edge_tags": [
-      "goal_change",
-      "undecided"
-    ]
+    "outside_evidence": []
   },
   {
     "id": "C152",
@@ -49354,9 +49329,6 @@
         "strength": "weak",
         "as_of": "2026-11-29"
       }
-    ],
-    "edge_tags": [
-      "interest_evidence_conflict"
     ]
   },
   {
@@ -49743,11 +49715,7 @@
       "source": "self_declared",
       "strength": "weak",
       "as_of": "2026-11-29"
-    },
-    "edge_tags": [
-      "interest_evidence_conflict",
-      "backlog"
-    ]
+    }
   },
   {
     "id": "C154",
@@ -50087,10 +50055,6 @@
       }
     },
     "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
-    "outside_evidence": [],
-    "edge_tags": [
-      "goal_change",
-      "near_cutoff"
-    ]
+    "outside_evidence": []
   }
 ]
