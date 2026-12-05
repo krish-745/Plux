@@ -124,6 +124,7 @@ button.td-sock-btn { cursor: pointer; }
 .td-foldx { display: grid; grid-template-columns: 0fr; opacity: 0; margin-right: -8px; transition: grid-template-columns 360ms var(--ease-settle), opacity 200ms ease, margin-right 360ms var(--ease-settle); }
 .td-foldx > div { min-width: 0; overflow: hidden; }
 .td-foldx.open { grid-template-columns: 1fr; opacity: 1; margin-right: 0; }
+.td-keep { display: flex; justify-content: center; margin-top: 12px; }
 .td-why { max-width: 46ch; margin: 14px auto 0 !important; }
 @keyframes td-swap { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
 .td-h1 { margin: 0; font: var(--page-title); letter-spacing: var(--page-title-track); text-wrap: balance; }

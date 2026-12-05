@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTrack } from '@/base/store'
 import { dock } from '@/mvp/dock'
 import { mvpDials } from '@/mvp/mvpDialState'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { agent } from './agent'
 import VoiceRoom, { ORB_LOOKS, useCall, type CallReply, type Exchange } from './VoiceRoom'
 import { TURN_MAX, holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
@@ -19,11 +20,17 @@ export const TALK: Exchange[] = [
 ]
 
 /** One live turn, bound to the thread the screen opened and sent off the record when the dock says so. */
+/** The live answers of this call, for the Save controls on the end screen. */
+const kept: { id: string; text: string; cites: string[] }[] = []
+const hash = (x: string) => { let h = 5381; for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h.toString(36) }
+
 export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal): Promise<CallReply> {
   const offRecord = dock.offRecord
   // Off the record, the turn names no thread: nothing should tie it to a stored conversation.
   const threadId = offRecord ? undefined : ((await thread) ?? undefined)
   const reply = await pluxTurn(text, { threadId, offRecord, signal })
+  /* NB-01: only a real answer, on the record, can be kept; a stand-in line or an off-the-record turn never is */
+  if (!reply.fallback && !offRecord) kept.push({ id: reply.turnId ?? `t${reply.text.length}-${hash(reply.text)}`, text: reply.text, cites: reply.sources.map((x) => x.label) })
   return { text: reply.text, fallback: reply.fallback, sources: reply.sources }
 }
 
@@ -38,6 +45,7 @@ export default function TalkScreen() {
   const [holdOff, setHoldOff] = useState<string | null>(holdOffLine('loading'))
   const thread = useRef<Promise<string | null>>(Promise.resolve(null))
   useEffect(() => {
+    kept.length = 0
     let alive = true
     const speech = speechConfig()
     // POST /threads is open-or-resume: it returns the open dock thread, never a closed one from the list.
@@ -83,6 +91,9 @@ export default function TalkScreen() {
         end={
           <>
             <p>Nothing in your plan changed.</p>
+            {isLive && kept.slice(-3).map((k) => (
+              <SaveToNotebook key={k.id} item={{ source: `plux-${k.id}`, skill: null, kind: 'citation', author: 'plux', text: k.text, from: 'Plux · in Talk', extra: { cite: k.cites.join(' · '), cites: k.cites } }} />
+            ))}
             <a className="pill small accent" href="#map" onClick={leave}>
               Open your plan
             </a>

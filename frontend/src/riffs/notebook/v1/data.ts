@@ -146,9 +146,11 @@ export const START: Blk[] = [
 export function fileBook(book: Book, blocks: Blk[], books: Book[]) {
   const order = book.kind === 'mix' ? mixOrder(book.of ?? [], books) : book.order
   const inOrder = new Set(order)
-  const sections = order.map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill).sort((a, b) => b.at - a.at) }))
   const homes = book.kind === 'mix' ? new Set(book.of) : new Set([book.id])
-  const loose = blocks.filter((b) => (!b.skill || (!skillOf(b.skill) && !inOrder.has(b.skill))) && homes.has(b.home))
+  /* a skill the sample syllabus doesn't list (a live student's own topic) gets its own section after the listed ones, never Loose */
+  const extra = [...new Set(blocks.filter((b) => b.skill && !skillOf(b.skill) && !inOrder.has(b.skill) && homes.has(b.home)).map((b) => b.skill!))]
+  const sections = [...order, ...extra].map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill && (inOrder.has(skill) || homes.has(b.home))).sort((a, b) => b.at - a.at) }))
+  const loose = blocks.filter((b) => !b.skill && homes.has(b.home))
   const count = sections.reduce((n, s) => n + s.blocks.length, 0) + loose.length
   return { order, sections, loose, count }
 }
