@@ -54,8 +54,11 @@ import PackLayer from '@/mvp/holo/Pack'
 import OpenCardLayer from '@/mvp/holo/OpenCard'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
-import { DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
+import { DISTS as ALL_DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { act, applyLive, plan } from './state'
+/* demo build: the Semester view is a labelled sample layout, so it is left off the trail */
+const DISTS = hideUnbuilt ? ALL_DISTS.filter((d) => d.id !== 'semester') : ALL_DISTS
 import TodayDist from './Today'
 import WeekDist from './Week'
 import SemesterDist from './Semester'
