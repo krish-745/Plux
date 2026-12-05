@@ -54,6 +54,26 @@ def test_photo_upload_is_kept_local_behind_the_ocr_stub(upload_client):
     assert saved.status_code == 201
     assert saved.json()["media_type"] == "image/png"
     assert saved.json()["text"] == ""
+    assert "No model is configured" in saved.json()["message"]  # no LLM_MODEL here: a clear message, not a crash
+
+
+def test_photo_without_pillow_goes_to_the_model_as_it_is(upload_client, monkeypatch):
+    from kb.ingest import model, read
+
+    client = upload_client
+    client.post("/api/students/S026/notebook/consent", json={"consented": True})
+    seen = []
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    monkeypatch.setattr(read, "image_png", lambda raw: (_ for _ in ()).throw(ImportError("no PIL")))
+    monkeypatch.setattr(model, "complete", lambda messages, max_tokens=0: (seen.append(messages), {"text": " Typed from a photo "})[1])
+    saved = client.post("/api/students/S026/notebook/uploads", files={"file": ("n.jpg", b"jpegbytes", "image/jpeg")})
+    assert saved.status_code == 201
+    assert saved.json()["text"] == "Typed from a photo" and saved.json()["message"] is None
+    assert seen[0][0]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
+
+    monkeypatch.setattr(model, "complete", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no vision")))
+    failed = client.post("/api/students/S026/notebook/uploads", files={"file": ("n.jpg", b"jpegbytes", "image/jpeg")})
+    assert failed.status_code == 201 and "can't read images" in failed.json()["message"]
 
 
 def test_upload_type_and_size_limits_are_typed(upload_client):

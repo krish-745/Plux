@@ -28,6 +28,7 @@ from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    arena,
     calendar_routes,
     academic_record,
     admin_lab,
@@ -36,6 +37,7 @@ from prototype.api import (
     notebook,
     outside_work,
     rewards,
+    riff_pages,
     sharing,
     todos,
     uploads,
@@ -44,6 +46,7 @@ from prototype.api import (
     digest,
     behaviour,
     habits,
+    you_prefs,
     db,
     explain,
     gate_mock,
@@ -160,6 +163,7 @@ app.include_router(onboarding_v4.router)  # the chat onboarding (frontend riff o
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(habits.router)  # T227 (G-5): weekly habit rollup, opt-in
+app.include_router(you_prefs.router)  # You page: the student's own settings and disputes
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
@@ -183,6 +187,7 @@ app.include_router(todos.router)  # T171 to-dos: own, accept, skip, done
 app.include_router(rewards.router)  # T166 points, shop, packs
 app.include_router(challenges.router)  # T166 challenges
 app.include_router(goal_mocks.router)  # goal-specific mock forms
+app.include_router(arena.router)  # the Arena page: record, practice, papers, talk rubrics, the sprint
 app.include_router(quant_mock.interview_router)  # quant interview
 app.include_router(quant_mock.arena_router)  # mental-maths arena
 app.include_router(admin_lab.router)
@@ -269,6 +274,7 @@ def _sid(sid: str) -> str:
 
 
 app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
+app.include_router(riff_pages.router, dependencies=[Depends(_sid)])  # Plan v1 and Today v2 riff read models
 
 
 def _plux_cutover() -> bool:
@@ -804,6 +810,11 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
     out = w.submit_mock(sid, graded, exam=within)  # over time: ordinary practice weight
     planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
     right = sum(1 for r in results if r["correct"])
+    try:
+        arena.record_mock(sid, right=right, of=len(body.answers), answered=len(results), seconds=body.seconds,
+                          minutes=mock.MINUTES, within=within)
+    except Exception:  # noqa: BLE001 - the record is a convenience; the graded mock and its evidence stand
+        log.warning("arena: could not record the mock run", exc_info=True)
     return {"results": results, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
             "within_time": within, "skipped": len(body.answers) - len(results), "before": before, "after": views.readiness(w, sid),
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None,
