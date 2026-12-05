@@ -456,7 +456,7 @@ function createBoard(mvp = false, showTour = true) {
   const sc = () => X.loaded!.scene
   const comp = () => componentOf<unknown>(sc().kind)
   const sData = () => (S.sVar ? sc().variant.data : sc().data)
-  const sAsk = () => (S.sVar ? sc().variant.ask : sc().beats.find((x) => x.ask)!.ask!)
+  const sAsk = () => (S.sVar ? sc().variant.ask : (sc().beats.find((x) => x.ask)?.ask ?? sc().variant.ask))
   const sWalkLines = () => comp().walk(sData() as never, sAsk())
   function keepEv(e: LessonEvidence) {
     S.sEvidence = [...S.sEvidence.filter((x) => x.what !== e.what), e]
@@ -532,7 +532,8 @@ function createBoard(mvp = false, showTour = true) {
       try {
         await wait(150, id)
         S.loadingAt = S.loadingSteps.length
-        void openCheck()
+        /* An explain lesson has nothing to ask first: it teaches from its opening line. */
+        void (X.live.explain ? teachScene() : openCheck())
       } catch (e) {
         if (e !== stale) throw e
       }
@@ -780,8 +781,9 @@ function createBoard(mvp = false, showTour = true) {
             const all = comp().parts(sData() as never)
             const go = (ref: string) => {
               const p = all.find((x) => x.id === ref)
-              if (!p) return
-              S.pencil = anchorOf(p)
+              /* A block of a composed figure has no pencil point; it takes the mark. */
+              if (!p && !X.live?.hasBlock(ref)) return
+              if (p) S.pencil = anchorOf(p)
               S.sMark = [...new Set([...(bt.mark ?? []), ref])]
             }
             /* Anything due at the first word goes now, and the line waits one lead so the pencil lands first. */
@@ -792,9 +794,10 @@ function createBoard(mvp = false, showTour = true) {
             S.pencil = null
           }
         }
-        if (i >= 2) S.showRule = true
+        if (i >= 2 && !X.live?.explain) S.showRule = true
       }
       S.sMark = []
+      if (X.live?.explain) return
       revealAll()
       liveBeat('your_turn')
       S.stage = 'ask'
@@ -2466,6 +2469,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               {/* The listening pill, in the voice glow VoiceRoom uses: the mic's level while held, gathered while the words
                   are worked out. Same spot and footprint as before. */}
               <button className={cx('listen', { on: hearing || transcribing })} aria-label={transcribing ? 'Getting your words' : 'Stop listening'} tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
+                <i className="listen-bloom" aria-hidden="true" />
                 <Voice className="listen-glow" type="pill" stream={hearing ? mic.stream : null} level={0.3} thinking={transcribing} active={hearing || transcribing}>
                   <span>{transcribing ? 'Getting your words' : 'Listening'}</span>
                 </Voice>
@@ -2941,7 +2945,7 @@ function ScenePage({ b }: { b: Board }) {
           </small>
         </div>
       )}
-      {live ? <LiveStage board={S.board} drawing={drawing} zoomOrigin={zoomOrigin} /> : drawing}
+      {live ? <LiveStage board={S.board} drawing={live.explain ? null : drawing} marks={S.sMark} zoomOrigin={zoomOrigin} /> : drawing}
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">

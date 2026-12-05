@@ -5,7 +5,7 @@
  * exercise code. No network, no model. Captions only: it never sends audio.
  */
 import { exercise, grade, type Exercise } from './exercise'
-import { MOCK_SCRIPTS, MOCK_TOPICS, type Script } from './mockLessons'
+import { MOCK_EXPLAIN, MOCK_SCRIPTS, MOCK_TOPICS, type Script } from './mockLessons'
 import type { BackendComponent, ClientMsg, Command, LiveBeat, SceneFocus, ServerEvent } from './types'
 
 const FOCUS = /<f ref="([a-z][a-z0-9_.:-]{0,95})"(?: do="(circle|zoom|underline)")?>([^<>]+)<\/f>/g
@@ -57,7 +57,7 @@ export function compile(s: Script): Compiled {
   return { skill_id: s.skill_id, title: s.title, beats, checks }
 }
 
-export const MOCK_LESSONS = new Map(MOCK_SCRIPTS.map((s) => [s.skill_id, compile(s)]))
+export const MOCK_LESSONS = new Map([...MOCK_SCRIPTS, ...MOCK_EXPLAIN].map((s) => [s.skill_id, compile(s)]))
 
 export function pickSkill(text: string, fallback = 'bst_search_insert') {
   const direct = MOCK_LESSONS.has(text) ? text : undefined
@@ -100,11 +100,12 @@ export class MockServer {
     const t0 = 0
     this.at(t0, { turn_id, type: 'turn_start', conversation_id: conversation ?? `mock-conv-${this.n}` })
     this.at(60, { turn_id, type: 'tool', name: 'find_skill', args: { query: text.slice(0, 60) }, result_summary: lesson.skill_id })
-    const reply = `Let’s do this on the board: ${lesson.title.replace(/\?$/, '')}. One question first, then I’ll draw it.`
+    const asks = lesson.checks.some(Boolean)
+    const reply = `Let’s do this on the board: ${lesson.title.replace(/\?$/, '')}. ${asks ? 'One question first, then I’ll draw it.' : 'I’ll draw it as I go.'}`
     let ms = 120
     for (const w of words(reply)) this.at((ms += 24), { turn_id, type: 'text_delta', text: w })
-    this.at(160, { turn_id, type: 'tool', name: 'open_lesson', args: { skill_id: lesson.skill_id }, result_summary: 'stock lesson, every answer checked' })
-    this.at(220, { turn_id, type: 'scene_start', session_id, skill_id: lesson.skill_id, title: lesson.title, source: 'stock', beats: lesson.beats.length })
+    this.at(160, { turn_id, type: 'tool', name: 'open_lesson', args: { skill_id: lesson.skill_id }, result_summary: asks ? 'stock lesson, every answer checked' : 'explain lesson, built by code' })
+    this.at(220, { turn_id, type: 'scene_start', session_id, skill_id: lesson.skill_id, title: lesson.title, source: asks ? 'stock' : 'explain', beats: lesson.beats.length })
     lesson.beats.forEach((beat, index) => {
       const when = 260 + index * 220
       this.at(when, { turn_id, type: 'beat', session_id, index, beat })
