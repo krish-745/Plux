@@ -2,7 +2,7 @@
 id: T301
 type: task
 owner: product-lead
-status: open
+status: done
 stream: product
 approver: tech-pm
 assigned_by: tech-3
@@ -32,3 +32,5 @@ links: [T296, T297, T298]
    - nothing else.
 
 **Done when:** each of the five has a line in §3.15 (or a dated decision in `10-decisions-and-questions.md`), and T297, T298 and T300 are adjusted to match.
+
+**Done 2026-12-06:** all five settled as NB-10 in `docs/prd_v2/03-experience.md` §3.15 (on `v2-final`). T297 and T298 were built to it. T300 and T302 (backend) should follow NB-10.

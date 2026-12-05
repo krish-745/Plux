@@ -2,11 +2,11 @@
 id: T297
 type: task
 owner: product-lead
-status: open
+status: done
 stream: 1
 approver: tech-pm
 assigned_by: tech-3
-updated: 2026-12-05
+updated: 2026-12-06
 links: [T296, T295, T298]
 ---
 # T297: The Notebook across the places: one store, and each screen saves into it
@@ -28,3 +28,5 @@ A student who saves something never sees it on the pinned screen. On wbs/3.14-in
 8. Retire `mvp/notebook.ts` as a second store once 1–4 write to the pinned one.
 
 **Done when:** a Board line, a deck mistake and an Arena wrong answer each show on `/riffs/notebook/v1` after a reload with no dev-bar button; the pane opens on the Board and on Arena results and stays shut during a check; a Notebook edit shows in the changes tray.
+
+**Done 2026-12-06** on `wbs/1.12-notebook-prd`, merged into `v2-final`. One save path, on the tech lead's shared helper: Board line, scene and /btw, Today v2 wrong answers, Arena results (typed answers too), dock "add to my notebook" and Plux turns all write to the server. A failed save stays "Not saved yet" and retries. Saving twice keeps one block, and a removed block comes back as a new version. NB-07: a due skill deals the saved mistake first, read from the server. Notebook saves and edits list in the changes tray with Undo. The side pane (item 5) shipped with T298. Not live: the reminder pulls once per deck; unsent Board saves show on Notebook v2 only once they reach the server; source ids follow `item-<id>` and `q.id`, not v2-final's earlier `today-q-`/`arena-q-`. Tests: unit tests on a mocked server (no backend run).

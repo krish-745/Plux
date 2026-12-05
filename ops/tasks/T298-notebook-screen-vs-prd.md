@@ -2,11 +2,11 @@
 id: T298
 type: task
 owner: product-lead
-status: open
+status: done
 stream: 1
 approver: tech-pm
 assigned_by: tech-3
-updated: 2026-12-05
+updated: 2026-12-06
 links: [T296, T297]
 ---
 # T298: The pinned Notebook screen against PRD v2 §3.15
@@ -21,3 +21,5 @@ links: [T296, T297]
 7. **The empty state** says what to save but not where the button is (small rules in §3.15).
 
 **Done when:** each item is fixed in a new riff version, or marked won't-do here with a line why.
+
+**Done 2026-12-06** as `/riffs/notebook/v2` (pinned; every Open Notebook link goes there). 1: Remove asks first and is a new version, so History brings it back. 2: closed during rapid fire, checks and timed mocks (`mvp/notebook-lock.ts`). 3: course, unit and skill (no unit goes to "Other"); only courses with saves show. 4: no `side` kind; side answers are citations. 5: Plux turns are saved word for word; edit-by-asking gives one proposal (at most 8 blocks, out-of-date ones dropped). The proposal maker is a labelled sample until the backend route exists (T302). 6: due uses engine data when present, else labelled sample. 7: empty states, "Not saved yet", and Download my notebook. The NAV-05 side pane opens on the Board, from the dock and on Arena results.
