@@ -16,7 +16,7 @@ import { TaskCard, type SetCard, type TaskKind } from '@/base/cards'
 import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, easeInOut, easeOut, spinEase, spring, stage, stageNow } from './stage'
 
 /** `when` marks this week's other days: past ones are done (or missed), coming ones are ahead. Only today's are picked. */
-export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed'; day?: string }
+export interface WheelItem { id: string; word: string; title: string; kind: TaskKind; skill?: SetCard; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
 
 /* wide: the wheel spans well past the column (agentiquette's spans most of its own) */
 export const STAGE_W = 644
@@ -30,6 +30,9 @@ const TOP_Y = CARD_H / 2 + 6
 /* deep enough for the lower ends of the wider arc; Plux's margin (today.css) moves with it */
 export const STAGE_H = 208 + (CARD_H - CARD_W)
 const COPIES = 3
+/** The loop always holds this many slots (the arc shows about ten cards), so a short week leaves gaps and never repeats a card. */
+export const MIN_SLOTS = 11
+export const loopSlots = (n: number) => Math.max(n, MIN_SLOTS)
 const BASE_SPEED = 56
 
 /** Where a card sits, by its distance along the arc from the top. Pure, for the test. */
@@ -41,6 +44,7 @@ export function arcPoint(s: number) {
 /** A week card's caption: "Wed · Recall: Graphs · proven", "Sat · coming". */
 export function caption(it: WheelItem) {
   if (it.when === 'coming') return `${it.day} · coming`
+  if (it.when === 'planned') return `${it.day} · ${it.word}: ${it.title} · planned`
   return `${it.day} · ${it.word}: ${it.title} · ${it.when === 'missed' ? 'missed' : 'proven'}`
 }
 
@@ -60,7 +64,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
   /** real time (performance.now) Plux last started a spin, and how hard */
   spinAt: { at: number; k: number }
 }) {
-  const n = items.length
+  const n = loopSlots(items.length)
   const ring = useRef<HTMLDivElement>(null)
   const bob = useRef<HTMLDivElement>(null)
   const blur = useRef<SVGFEGaussianBlurElement>(null)
@@ -75,8 +79,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
   /* a pick glides the nearest copy of that card to the top */
   const pick = (id: string, k: number) => {
     const L = live.current
-    const i = items.findIndex((x) => x.id === id)
-    if (i < 0) return
+    if (!items.some((x) => x.id === id)) return
     const span = COPIES * n * PITCH
     let a = ((k - Math.floor(COPIES / 2) * n) * PITCH + L.p) % span
     a = ((a + span / 2) % span + span) % span - span / 2
@@ -207,7 +210,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n, stage.run])
+  }, [n, items.length, stage.run])
 
   const all = Array.from({ length: COPIES }, (_, c) => items.map((it, i) => ({ it, k: c * n + i })))
   /* the dealt cards that fly in are today's, never the week's */
@@ -227,7 +230,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
               <div key={k} ref={(el) => void (cards.current[k] = el)} className="td-wcard" style={{ zIndex: COPIES * n - Math.abs(k - Math.floor(COPIES / 2) * n), opacity: 0 }}>
                 <button role={main ? 'tab' : undefined} aria-selected={main ? it.id === sel : undefined} tabIndex={main ? 0 : -1} aria-hidden={main ? undefined : true}
                   aria-label={`${it.word}: ${it.title}${it.done ? ', done' : ''}`}
-                  className={cx('td-wbtn', it.id === sel && 'on', it.done && 'done', it.optional && 'opt', it.when && `is-${it.when}`)}
+                  className={cx('td-wbtn', it.id === sel && 'on', it.done && 'done', it.optional && 'opt', it.when && `is-${it.when === 'planned' ? 'coming' : it.when}`)}
                   onClick={() => !week && pick(it.id, k)} onPointerEnter={() => setCap(it)} onFocus={() => ((live.current.hover = true), setCap(it))} onBlur={() => (live.current.hover = false)}>
                   <Face it={it} />
                   {it.done && <span className="td-wtick"><Icon name="check" size={12} /></span>}
