@@ -11,9 +11,10 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { cx } from '@/base/cx'
 import Count from '@/base/Count'
 import { useTrack } from '@/base/store'
-import { BELIEFS, CLAIM, DAYS, HABITS, HEAT, proofsOn, shortDay } from './data'
+import { CLAIM, DAYS, HABITS, shortDay } from './data'
+import { loadYou } from './api'
 import { record } from './record'
-import { act, you, type SectionId } from './state'
+import { act, beliefs, claimShown, heatAt, live, nameOf, proofsAt, you, type SectionId } from './state'
 
 export type Kind = 'proof' | 'said' | 'noticed' | 'grades'
 export const KINDS: { k: Kind; word: string; sub: string }[] = [
@@ -34,32 +35,32 @@ export interface Dot { id: string; kind: Kind; what: string; when?: string; holl
 
 /** the dots, from the record as it is right now */
 export function useDots(): Dot[] {
-  useTrack(record)
+  useTrack(record, live, you)
   {
     const out: Dot[] = []
     for (let i = 0; i < DAYS; i++) {
-      const n = HEAT[i] ?? 0
-      const on = n ? proofsOn(i) : []
+      const n = heatAt(i)
+      const on = n ? proofsAt(i) : []
       for (let k = 0; k < n; k++) {
         const p = on[k % Math.max(1, on.length)]
         out.push({ id: `p${i}-${k}`, kind: 'proof', what: p ? `${p.skill}: ${p.what}` : 'A check', when: shortDay(i) })
       }
     }
-    for (const b of BELIEFS) if (record.beliefs[b.id]?.provedOn) out.push({ id: `pt-${b.id}`, kind: 'proof', what: `${nameOf(b.id)}: the 60-second check`, when: 'Today' })
-    if (record.claim === 'proved') out.push({ id: 'pt-claim', kind: 'proof', what: `${CLAIM.t}: proved what you said`, when: 'Today' })
+    for (const b of beliefs()) if (record.beliefs[b.id]?.provedOn) out.push({ id: `pt-${b.id}`, kind: 'proof', what: `${nameOf(b.id)}: the 60-second check`, when: 'Today' })
+    if (claimShown() && record.claim === 'proved') out.push({ id: 'pt-claim', kind: 'proof', what: `${CLAIM.t}: proved what you said`, when: 'Today' })
     for (const k of record.kept) {
       const noticed = /^From \d/.test(k.from)
       out.push({ id: `k-${k.id}`, kind: noticed ? 'noticed' : 'said', what: k.fact, when: k.day, hollow: k.status === 'proposed' })
     }
-    if (record.claim === 'open' || record.claim === 'later') out.push({ id: 'claim', kind: 'said', what: CLAIM.said, when: CLAIM.when, hollow: true })
-    for (const b of BELIEFS) { const d = record.beliefs[b.id]?.disputed; if (d) out.push({ id: `d-${b.id}`, kind: 'said', what: `${nameOf(b.id)}: you say “${d}”`, when: 'Today' }) }
+    // GAP: the claim offer is sample (CLAIM); no route lists open chat claims yet. Habits and grades come from other lanes' state.
+    if (claimShown() && (record.claim === 'open' || record.claim === 'later')) out.push({ id: 'claim', kind: 'said', what: CLAIM.said, when: CLAIM.when, hollow: true })
+    for (const b of beliefs()) { const d = record.beliefs[b.id]?.disputed; if (d) out.push({ id: `d-${b.id}`, kind: 'said', what: `${nameOf(b.id)}: you say “${d}”`, when: 'Today' }) }
     if (record.habits) out.push({ id: 'habit', kind: 'noticed', what: HABITS.line, when: `${HABITS.weeks} weeks` })
     for (const r of record.rows) if (r.grade) out.push({ id: `g-${r.id}`, kind: 'grades', what: `${r.code} ${r.t}: ${r.grade}`, when: r.term })
     /* rebuilt each render: the store changes in place (a belief's state), so a memo on it would go stale */
     return out.sort((a, b) => KINDS.findIndex((x) => x.k === a.kind) - KINDS.findIndex((x) => x.k === b.kind))
   }
 }
-const nameOf = (id: string) => ({ recursion: 'Recursion', bst: 'Search trees', arrays: 'Arrays', sched: 'Scheduling', git: 'Code review', graphs: 'Graphs', project: 'A deployed project' } as Record<string, string>)[id] ?? id
 
 /** dots that just left stay a moment to dissolve; dots that just came ink in */
 function useTransition(dots: Dot[]) {
@@ -82,9 +83,9 @@ function useTransition(dots: Dot[]) {
 
 /** Plux's one line and its one action, most useful first. Resolves in place. */
 export function advice(): { line: string; go: string; to: SectionId } | null {
-  const d = BELIEFS.find((b) => record.beliefs[b.id]?.disputed)
+  const d = beliefs().find((b) => record.beliefs[b.id]?.disputed)
   if (d) return { line: `You and I disagree on ${nameOf(d.id)}. A minute settles it.`, go: 'Settle it', to: 'beliefs' }
-  if (record.claim === 'open') return { line: `You said you know ${CLAIM.t}. Sixty seconds and it skips your plan.`, go: 'Prove it', to: 'beliefs' }
+  if (claimShown() && record.claim === 'open') return { line: `You said you know ${CLAIM.t}. Sixty seconds and it skips your plan.`, go: 'Prove it', to: 'beliefs' }
   const proposed = record.kept.filter((k) => k.status === 'proposed').length
   if (proposed) return { line: `${proposed} thing${proposed > 1 ? 's' : ''} you said ${proposed > 1 ? 'wait' : 'waits'} for your yes before I keep ${proposed > 1 ? 'them' : 'it'}.`, go: 'Look', to: 'keeps' }
   if (record.stillTrue === 'open') return { line: 'One thing I keep may be out of date.', go: 'Check it', to: 'keeps' }
@@ -93,7 +94,8 @@ export function advice(): { line: string; go: string; to: SectionId } | null {
 
 /** `peek`: the front's glimpse of it, the count and the dots only (the way over is the pass's own button) */
 export default function Field({ peek = false }: { peek?: boolean }) {
-  useTrack(you, record)
+  useTrack(you, record, live)
+  useEffect(loadYou, [])
   const dots = useDots()
   const { leaving, fresh } = useTransition(dots)
   const [hover, setHover] = useState<number | null>(null)

@@ -12,36 +12,55 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
-import { act, plan, runwayOf } from './state'
+import { act, plan, runwayOf, sampleOnly, SAMPLE_WHY } from './state'
+import { saveCgpa } from './api'
+import { hideUnbuilt } from '@/base/demoFlags'
+import { ApiError } from '@/api/client'
+import { liveTerms } from './live'
 import { Ask, Head, TrailCard } from './parts'
 import './degree.css'
+
+/** The lead goal and how ready the student is for it: the server's own count (live), or the sample's. */
+function leadGoal() {
+  const g = plan.live?.goals
+  if (g?.live) {
+    const lead = g.goals!.find((x) => x.lead) ?? g.goals![0]!
+    return { t: lead.name, ready: lead.ready, proven: lead.proven, of: lead.of, more: g.goals!.filter((x) => x.own && x.id !== lead.id).length }
+  }
+  const lead = GOALS.find((x) => x.id === plan.lead)!
+  return { t: lead.t, ready: FORECAST.ready, proven: lead.proven, of: lead.of, more: GOALS.length - 1 }
+}
 
 /** the SPI scale a tile's height spans */
 const LO = 6.5
 const HI = 9.5
-const lvl = (spi: number) => `${Math.max(0, Math.min(1, (spi - LO) / (HI - LO))) * 100}%`
+/** a visible floor: a low SPI still draws a stub, never a vanished bar */
+const FLOOR = 0.06
+const lvl = (spi: number) => `${Math.max(FLOOR, Math.min(1, (spi - LO) / (HI - LO))) * 100}%`
 
 export default function DegreeDist() {
   useTrack(plan)
   const r = runwayOf()
   const known = plan.cgpa != null
   const need = r && !r.already ? r.need : null
-  const lead = GOALS.find((g) => g.id === plan.lead)!
+  const lg = leadGoal()
+  const lead = { t: lg.t }
+  const terms = plan.live?.degree.live ? liveTerms(plan.live.degree) : TERMS
 
   return (
     <>
-      <Head title="Your degree, to the cup" sub={<><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
-        <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lead.t}<span className="pd-more">and {GOALS.length - 1} more goals</span></button>
+      <Head title="Your degree, to the cup" sub={plan.live?.goals.live ? <><b>{lg.ready}% ready</b> for {lead.t} now: {lg.proven} of {lg.of} cards proven.</> : <><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
+        <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lead.t}{lg.more > 0 && <span className="pd-more">and {lg.more} more {lg.more === 1 ? 'goal' : 'goals'}</span>}</button>
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'runway' })}>CPI runway</button>
       </Head>
 
       <div className="pd-row" style={{ '--pd-target': lvl(plan.target) } as CSSProperties}>
         <div className="pd-terms">
-          {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}</span></span>}
-          {TERMS.map((t, i) => {
+          {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}{plan.targetEstimated && ' (estimate)'}</span></span>}
+          {terms.map((t, i) => {
             const cards = t.cards.map((id) => stop(id)).filter((c) => !!c)
             const proven = cards.filter((c) => c.state === 'proven').length
-            const spi = t.spi ?? (t.state === 'ahead' ? need : null)
+            const spi = t.spi ?? (t.state === 'ahead' ? need : t.state === 'now' && plan.live?.degree.live ? plan.cgpa : null)
             return (
               <div key={t.n} className={cx('pd-term', t.state)} style={{ '--pd-i': i } as CSSProperties}>
                 <button type="button" className="pd-term-open" onClick={() => act.open({ k: 'terms', term: t.n })}
@@ -50,7 +69,7 @@ export default function DegreeDist() {
                 <span className="pd-term-h" aria-hidden="true"><b>{t.n}</b>{t.state === 'now' && <span className="pl-here">Now</span>}</span>
                 <span className="pd-spi" aria-hidden="true">
                   {t.spi && known ? <><b>{t.spi.toFixed(1)}</b><span>SPI</span></> : t.spi ? <span>SPI not given</span>
-                    : t.state === 'now' ? <span>Grades not out yet</span>
+                    : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA so far</span></> : <span>Grades not out yet</span>)
                     : known && need ? <><b className="need">{need.toFixed(2)}</b><span>needed</span></> : <span>Ahead</span>}
                 </span>
                 {cards.length > 0 && (
@@ -72,23 +91,29 @@ export default function DegreeDist() {
 
       {!known && <AskCgpa />}
 
-      <div className="pd-end">
-        <LeftOut />
-        <Letter />
-      </div>
+      {plan.live?.degree.live ? (
+        hideUnbuilt ? null : <p className="pl-faint" role="note"><b>Preview.</b> “Left out on purpose” and the note to yourself are sample content, so they are hidden while your own degree is showing.</p>
+      ) : (
+        <div className="pd-end">
+          <LeftOut />
+          <Letter />
+        </div>
+      )}
     </>
   )
 }
 
 /** the cup: how ready you are for your lead goal, what the job is like, and (only if asked) what comes after */
 function Goal() {
-  const lead = GOALS.find((g) => g.id === plan.lead)!
+  const lg = leadGoal()
+  const lead = { t: lg.t }
+  const live = !!plan.live?.goals.live
   return (
     <div className="pd-goal">
-      <button type="button" className="pd-cup-btn" onClick={() => act.open({ k: 'goals' })} aria-label={`${lead.t}: ${FORECAST.ready}% ready`}><Cup ready={FORECAST.ready} /></button>
+      <button type="button" className="pd-cup-btn" onClick={() => act.open({ k: 'goals' })} aria-label={`${lead.t}: ${lg.ready}% ready`}><Cup ready={lg.ready} /></button>
       <b className="pd-goal-t">{lead.t}</b>
-      <span className="pd-goal-n">{FORECAST.ready}% ready</span>
-      <div className="pd-goal-links">
+      <span className="pd-goal-n">{lg.ready}% ready</span>
+      {!live && <div className="pd-goal-links">
         <Popover>
           <PopoverTrigger className="pl-link">What the job is like</PopoverTrigger>
           <PopoverContent className="ui-pop pl-pop pd-facts" side="left" sideOffset={12}>
@@ -106,10 +131,10 @@ function Goal() {
             <span className="pd-after-k">A peek, not a plan</span>
             <ol className="pd-peek">{PEEK.map((p, i) => <li key={p} style={{ '--pd-i': i } as CSSProperties}>{p}</li>)}</ol>
             <p className="pd-404"><b>404</b> You’re on your own from here.</p>
-            <button type="button" className="pl-link" onClick={() => toast(`${NEXT_GOAL} is on your goals`, { description: 'Exploring, not your lead' })}>Add {NEXT_GOAL} as a goal</button>
+            <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pl-link" onClick={() => toast(`${NEXT_GOAL} is on your goals`, { description: 'Exploring, not your lead' })}>Add {NEXT_GOAL} as a goal</button>
           </PopoverContent>
         </Popover>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -135,17 +160,22 @@ function AskCgpa() {
   const [v, setV] = useState('')
   const n = Number(v)
   const ok = v !== '' && n > 0 && n <= 10
-  const save = () => {
-    if (!ok) return
-    plan.cgpa = n
-    toast(`CGPA ${n} saved`, { description: 'Each term now shows the SPI it needs', action: { label: 'Undo', onAction: () => (plan.cgpa = null) } })
+  const [busy, setBusy] = useState(false)
+  const save = async () => {
+    if (!ok || busy) return
+    setBusy(true)
+    try {
+      const how = await saveCgpa(n)
+      toast(how === 'saved' ? `CGPA ${n} saved` : `CGPA ${n} used here`, { description: how === 'saved' ? 'Each term now shows the SPI it needs' : 'Sample view: not saved to a record' })
+    } catch (e) { toast('Couldn’t save your CGPA', { description: e instanceof ApiError ? `${e.status}: ${e.body.slice(0, 160)}` : e instanceof Error ? e.message : 'the server didn’t answer' }) }
+    finally { setBusy(false) }
   }
   return (
     <div className="pd-ask">
       <Ask
         q="What’s your CGPA so far?"
         why="Without it the plan can’t work out the SPI each term needs. You can change it later on You."
-        yes={<form className="pd-cgpa" onSubmit={(e) => (e.preventDefault(), save())}>
+        yes={<form className="pd-cgpa" onSubmit={(e) => (e.preventDefault(), void save())}>
           <input className="ui-input pd-cgpa-in" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={v} onChange={(e) => setV(e.target.value)} />
           <button type="submit" className="pill accent small" disabled={!ok}>Save</button>
         </form>}
@@ -165,7 +195,7 @@ function Letter() {
       <PopoverTrigger className="pd-note-btn"><Icon name="book" size={15} />A note you wrote yourself</PopoverTrigger>
       <PopoverContent className="ui-pop pl-pop pd-note" side="top" sideOffset={10}>
         {edit ? (
-          <form onSubmit={(e) => (e.preventDefault(), save())} className="pd-letter-form">
+          <form onSubmit={(e) => (e.preventDefault(), void save())} className="pd-letter-form">
             <textarea className="ui-textarea" rows={3} aria-label="Your note to yourself" value={v} onChange={(e) => setV(e.target.value)} autoFocus />
             <span className="pd-letter-acts"><button type="submit" className="pill small accent">Save</button><button type="button" className="pill small ghosted" onClick={() => (setV(plan.letter ?? LETTER), setEdit(false))}>Cancel</button></span>
           </form>

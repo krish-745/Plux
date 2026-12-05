@@ -19,6 +19,8 @@ import { TopSlot, useKeptPlace } from '@/base/sharedTop'
 export type SurfaceLook = 'frame' | 'card' | 'push'
 export const LOOKS: SurfaceLook[] = ['frame', 'card', 'push']
 const CLOSE_MS = 460
+/** how many surfaces are on screen (a kept place hidden is not) */
+let shown = 0
 
 export function surfaceLook(): SurfaceLook {
   if (typeof location === 'undefined') return 'frame'
@@ -38,16 +40,22 @@ export default function Surface({ children, top, look }: { children: ReactNode; 
     if (!root) return
     if (agent.open) {
       const y = window.scrollY
-      /* The frame gets its box at full size first, so the move to the right has somewhere to start from. */
       root.dataset.agentLook = look
       measure()
+      /* A place that comes on screen while the frame is already open (a kept place shown again) joins it: re-arming
+         would shut the frame to full size and open it again, a flash on every change of place. */
+      if (root.dataset.agent === 'open' || root.dataset.agent === 'arming') {
+        if (scroller.current) scroller.current.scrollTop = 0
+        return
+      }
+      /* The frame gets its box at full size first, so the move to the right has somewhere to start from. */
       root.dataset.agent = 'arming'
       if (scroller.current) scroller.current.scrollTop = y
       void root.offsetWidth
       root.dataset.agent = 'open'
       return
     }
-    if (root.dataset.agent !== 'open') return
+    if (root.dataset.agent !== 'open' && root.dataset.agent !== 'closing') return
     /* Close: the frame grows back, then the scroll goes back to the window. */
     root.dataset.agent = 'closing'
     const t = window.setTimeout(() => {
@@ -90,12 +98,17 @@ export default function Surface({ children, top, look }: { children: ReactNode; 
     return () => removeEventListener('hashchange', top)
   }, [])
 
-  useEffect(
-    () => () => {
-      if (root) delete root.dataset.agent
-    },
-    [root]
-  )
+  /* Gone for good: the frame goes with the last place that held it. A kept place hidden for another one runs this too, and
+     that other place is shown in the same commit, so the check waits a tick to see whether any place still holds it. */
+  useEffect(() => {
+    shown++
+    return () => {
+      shown--
+      queueMicrotask(() => {
+        if (!shown && root) delete root.dataset.agent
+      })
+    }
+  }, [root])
 
   return (
     <div className="ag-surface" data-agent-surface="">

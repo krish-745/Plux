@@ -38,6 +38,7 @@ import { HandWrite } from '../base/HandWrite'
 import Count from '@/base/Count'
 import SwapText from '@/base/SwapText'
 import Icon from '@/base/Icon'
+import { ActRow, RowGroup } from '@/base/Sheet'
 import ArenaNotebookLab from './ArenaNotebookLab'
 import LustreLab from './LustreLab'
 import BlocksLab from './BlocksLab'
@@ -586,6 +587,26 @@ export default function SystemLab() {
               <div className="ds-shape paper">
                 Paper
                 <small>--primary, --key</small>
+              </div>
+            </div>
+          </section>
+
+          <section className="ds-sec">
+            <h2>Rows decided in place</h2>
+            <p className="ds-note">ActRow in a RowGroup: a tile, one fact, one quiet why, its own actions underneath. The changes tray is made of them. Hover fills the row and moves nothing.</p>
+            <div className="ds-row">
+              <div className="ui-raised" style={{ borderRadius: 'var(--r-card)', padding: 12, width: 440 }}>
+                <RowGroup label="Waiting for you" note={1}>
+                  <ActRow icon="map" tint="var(--brand-amber)" title="Start an OS sprint on Monday" meta="The mid-sem is in 19 days. Twenty minutes a day covers it.">
+                    <button type="button" className="pill small accent">Accept</button>
+                    <button type="button" className="pill small ghosted">Not this</button>
+                  </ActRow>
+                </RowGroup>
+                <RowGroup label="Done" note={1}>
+                  <ActRow icon="notes" dim title="Shorter AVL summary" meta="Notebook · you">
+                    <button type="button" className="pill small ghosted"><Icon name="undo" size={14} /> Undo</button>
+                  </ActRow>
+                </RowGroup>
               </div>
             </div>
           </section>

@@ -21,6 +21,20 @@
 .ui-row.dim .ui-row-ic { opacity: 0.5; }
 .ui-row-quick { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
 
+/* ── ActRow: a row decided in place (the changes tray) ── */
+.ui-act { display: flex; align-items: flex-start; gap: 14px; padding: 10px 12px 10px 10px; }
+.ui-act .ui-row-ic { margin-top: 1px; }
+.ui-act-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ui-act-title { font-size: var(--t-body); font-weight: 550; line-height: 1.3; overflow-wrap: anywhere; text-wrap: pretty; }
+.ui-act-meta { font-size: var(--t-small); line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ui-act-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ui-act.dim .ui-act-title { color: var(--soft); }
+/* a list's group: a quiet label, then its rows */
+.ui-group { display: grid; gap: 4px; }
+.ui-group + .ui-group { margin-top: 12px; }
+.ui-group-h { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0 10px; font-size: var(--t-small); font-weight: 600; color: var(--soft); }
+.ui-group-h span { color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+
 /* a state with a dot: <span class="ui-dot amber">1 question</span> */
 .ui-dot { display: inline-flex; align-items: center; gap: 6px; }
 .ui-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }

@@ -34,7 +34,7 @@ describe('forgetUnknownStudent', () => {
     store.set('funda.sid', 'U0003')
     expect(forgetUnknownStudent(JSON.stringify({ detail: 'Not Found' }), loc('/riffs/plan/v1'))).toBe(false)
     expect(forgetUnknownStudent(body('S028'), loc('/riffs/plan/v1'))).toBe(false)
-    expect(forgetUnknownStudent(body('U0003'), loc('/riffs/onboarding/v5'))).toBe(false)
+    expect(forgetUnknownStudent(body('U0003'), loc('/riffs/onboarding/v4'))).toBe(false)
     expect(forgetUnknownStudent(body('U0003'), loc('/mvp', '', '#admin'))).toBe(false)
     expect(store.get('funda.sid')).toBe('U0003')
   })
