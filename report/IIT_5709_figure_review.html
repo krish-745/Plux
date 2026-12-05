@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plux figure review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1f2933;--mute:#6b7785;--line:#d9dee5;--bg:#f5f6f8;--blue:#3a63b8;--orange:#c9761f;--teal:#1f9a93;--maroon:#7d2230;--grey:#a9afb9}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;position:sticky;top:0;z-index:5;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header .sub{color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{border:1px solid var(--line);background:#fff;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:22px 28px 80px}
+.seg-note{color:var(--mute);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr)}
+.card .fig{padding:16px 18px;border-right:1px solid var(--line)}
+.card h2{font-size:15px;margin:0 0 2px}.card .meta{font-size:12px;color:var(--mute);margin-bottom:8px}
+.card svg{width:100%;height:auto;display:block}
+.card .side{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.side h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0}
+.side p{margin:0}.side .src{font-size:12px;color:var(--mute)}
+.var{display:flex;gap:4px;margin-bottom:8px}.var button{border:1px solid var(--line);background:#fff;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.var button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.rate{display:flex;gap:6px;margin-top:auto}.rate button{flex:1;border:1px solid var(--line);background:#fff;padding:7px;font:inherit;cursor:pointer}
+.rate button[data-v=good].on{background:#2f7d4f;color:#fff;border-color:#2f7d4f}
+.rate button[data-v=mid].on{background:#c58a1a;color:#fff;border-color:#c58a1a}
+.rate button[data-v=bad].on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.side textarea{width:100%;height:46px;font:inherit;font-size:13px;border:1px solid var(--line);padding:6px;resize:vertical}
+.bar{display:flex;gap:10px;align-items:center;margin-left:8px}.bar button{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:6px 12px;cursor:pointer;font:inherit}
+.bar span{color:var(--mute);font-size:12px}
+svg text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1f2933}
+@media(max-width:900px){.card{grid-template-columns:1fr}.card .fig{border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<header><div><h1>Plux figure review</h1><div class="sub">Rate each figure. Ratings are stored in this browser; export them to send back.</div></div>
+<nav id="nav"></nav><div class="bar"><span id="count"></span><button id="exp">Export ratings</button></div></header>
+<main><p class="seg-note" id="segnote"></p><div id="cards"></div></main>
+<script>
+const C={blue:'#3a63b8',blueL:'#dfe7f6',orange:'#c9761f',orL:'#f6e6d2',teal:'#1f9a93',maroon:'#7d2230',grey:'#a9afb9',greyL:'#e6e8ec',ink:'#1f2933',mute:'#6b7785'};
+const W=640,H=300;
+const svg=(b,h=H)=>`<svg viewBox="0 0 ${W} ${h}" role="img">${b}</svg>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||13}" text-anchor="${o.a||'start'}" ${o.b?'font-weight="600"':''} ${o.f?`style="fill:${o.f}"`:''}>${s}</text>`;
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const L=(x1,y1,x2,y2,c=C.grey,w=1,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const P=(d,c,w=2,f='none',x='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" ${x}/>`;
+// horizontal sorted bars; rows [label,value,color?]; unit text
+function bars(rows,{max,unit='%',hi=0,gap}={}){const m=max||Math.max(...rows.map(r=>r[1]));const n=rows.length,top=34,bh=Math.min(26,(H-top-16)/n-8);const st=(H-top-16)/n;let o=T(8,18,'',{});
+ rows.forEach((r,i)=>{const y=top+i*st,w=(r[1]/m)*330;o+=T(210,y+bh*0.72,r[0],{a:'end'})+R(220,y,w,bh,i===hi?C.blue:C.grey)+T(226+w,y+bh*0.72,r[1]+unit,{b:1});});
+ return svg(o);}
+function dots(rows,{max,unit='%'}={}){const m=max||Math.max(...rows.map(r=>r[1]));const n=rows.length,top=30,st=(H-top-30)/n;let o='';
+ for(let k=0;k<=4;k++){const x=220+k*85;o+=L(x,top-6,x,H-26,C.greyL)+T(x,H-8,Math.round(m*k/4)+unit,{a:'middle',s:12,f:C.mute});}
+ rows.forEach((r,i)=>{const y=top+i*st+st/2,x=220+r[1]/m*340;o+=T(210,y+4,r[0],{a:'end'})+L(220,y,x,y,C.grey,2)+`<circle cx="${x}" cy="${y}" r="7" fill="${i?C.teal:C.maroon}"/>`+T(x+12,y+4,r[1]+unit,{b:1});});
+ return svg(o);}
+function waffle(pairs){let o='';pairs.forEach((p,j)=>{const y0=40+j*120;o+=T(10,y0+12,p.l,{b:1})+T(10,y0+30,p.s,{f:C.mute,s:12});
+ for(let i=0;i<100;i++){const x=150+(i%25)*18,y=y0+Math.floor(i/25)*18;o+=R(x,y,15,15,i<p.v?p.c:C.greyL);}
+ o+=T(610,y0+36,p.v+'%',{a:'end',b:1,s:20,f:p.c});});return svg(o);}
+function stack(parts,{title,total}){let x=30,o=T(30,40,title,{b:1})+L(30,56,610,56,C.ink,1)+T(320,50,total,{a:'middle',s:12,f:C.mute});
+ parts.forEach(p=>{const w=p.v/parts.reduce((a,b)=>a+b.v,0)*580;o+=R(x,70,w,52,p.c)+T(x+w/2,102,p.t,{a:'middle',b:1,f:p.tc||'#fff',s:12});x+=w;});return o;}
+// ---------- forgetting curve (real formula) ----------
+const F=Math.pow(0.9,-2)-1,Rt=(t,S)=>Math.pow(1+F*t/S,-0.5);
+function curve(reviewed=true){const X=x=>60+x/120*540,Y=y=>250-(y-0.4)/0.6*210;let o='';
+ [0.5,0.75,1].forEach(v=>{o+=L(60,Y(v),600,Y(v),C.greyL)+T(52,Y(v)+4,Math.round(v*100)+'%',{a:'end',s:12,f:C.mute});});
+ [0,30,60,90,120].forEach(d=>{o+=T(X(d),272,d,{a:'middle',s:12,f:C.mute});});o+=T(330,292,'days since first learning',{a:'middle',s:12,f:C.mute});
+ o+=L(60,Y(0.9),600,Y(0.9),C.orange,1,'5 4')+T(66,Y(0.9)+16,'due at 90%',{s:12,f:C.orange});
+ let d='';for(let t=0;t<=120;t+=1)d+=(t?'L':'M')+X(t)+','+Y(Rt(t,1));o+=P(d,C.grey,2,'none','stroke-dasharray="5 4"')+T(X(40),Y(Rt(40,1))-8,'no review',{f:C.mute});
+ if(reviewed){const iv=[1,3,7,14,30,60,120];let start=0,dd='';
+  for(let k=0;k<iv.length;k++){const S=iv[k],end=Math.min(120,start+S);for(let t=start;t<=end;t+=0.25)dd+=(dd?'L':'M')+X(t)+','+Y(Rt(t-start,S));if(end>=120)break;start=end;}
+  o+=P(dd,C.blue,2.5);let s=0;iv.slice(0,6).forEach(v=>{s+=v;if(s<=120)o+=`<circle cx="${X(s)}" cy="${Y(1)}" r="4" fill="${C.blue}"/>`;});
+  o+=T(300,Y(0.74),'each review resets recall;',{f:C.blue,s:13})+T(300,Y(0.74)+17,'the gap before the next one grows',{f:C.blue,s:13});}
+ return svg(o,300);}
+function ladder(){let o=T(30,28,'Review days after first learning (fixed ladder)',{b:1}),s=0,x=30;const iv=[1,3,7,14,30,60,120];
+ iv.forEach((v,i)=>{s+=v;const w=30+Math.log(v+1)*18;o+=R(x,50,w,44,i<3?C.blue:C.blueL)+T(x+w/2,76,'+'+v+'d',{a:'middle',b:1,f:i<3?'#fff':C.ink})+T(x+w/2,114,'day '+s,{a:'middle',s:12,f:C.mute});x+=w+6;});
+ o+=T(30,160,'Formula',{b:1})+T(30,184,'R(t, S) = (1 + F·t / S)^-0.5     F = 0.9^-2 − 1 ≈ 0.235',{s:14})+T(30,208,'A review is due when R falls to 0.90, which happens at t = S.',{s:13,f:C.mute})
+ +T(30,236,'After each correct review the next gap is the next rung of the ladder.',{s:13,f:C.mute});return svg(o);}
+function revision(){const X=x=>60+x/40*520,Y=y=>240-y/0.32*200;let o='';[0,0.1,0.2,0.3].forEach(v=>{o+=L(60,Y(v),600,Y(v),C.greyL)+T(52,Y(v)+4,v.toFixed(1),{a:'end',s:12,f:C.mute});});
+ [0,10,20,40].forEach(v=>{o+=T(X(v),262,v+'%',{a:'middle',s:12,f:C.mute});});o+=T(330,288,'share of study time reserved for revision',{a:'middle',s:12,f:C.mute});
+ o+=R(X(10),Y(0.32),X(40)-X(10),Y(0)-Y(0.32),'#f3ece0','opacity=".7"')+T(X(25),Y(0.04),'diminishing returns',{a:'middle',f:C.orange});
+ const pts=[[0,0],[10,0.28],[20,0.295],[40,0.295]];o+=P(pts.map((p,i)=>(i?'L':'M')+X(p[0])+','+Y(p[1])).join(''),C.blue,2.5);
+ pts.slice(1).forEach(p=>{o+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${C.blue}"/>`+T(X(p[0]),Y(p[1])-12,'+'+p[1].toFixed(2).replace(/0$/,''),{a:'middle',b:1});});
+ return svg(o,300);}
+// flow of boxes
+function box(x,y,w,h,t,c,sub){const f={blue:C.blueL,orange:C.orL,grey:'#eef0f3',maroon:'#f3dde1'}[c],s={blue:C.blue,orange:C.orange,grey:C.grey,maroon:C.maroon}[c];
+ return R(x,y,w,h,f,`stroke="${s}" stroke-width="1.5"`)+T(x+w/2,y+(sub?h/2-3:h/2+5),t,{a:'middle',b:1})+(sub?T(x+w/2,y+h/2+14,sub,{a:'middle',s:12,f:C.mute}):'');}
+const arr=(x1,y1,x2,y2,c=C.ink)=>{const a=Math.atan2(y2-y1,x2-x1),h=9,p=(d)=>[x2-h*Math.cos(a+d),y2-h*Math.sin(a+d)];const A=p(.4),B2=p(-.4);return L(x1,y1,x2,y2,c,1.5)+`<path d="M${x2},${y2} L${A[0]},${A[1]} L${B2[0]},${B2[1]} Z" fill="${c}"/>`;};
+function guard(){let o='';o+=box(20,30,130,56,'Code decides','blue','task, context, limits')+box(185,30,130,56,'Model proposes','orange','wording only')+box(350,30,130,56,'Verifier checks','blue','claims vs. graph')+box(515,30,105,56,'Reply','grey','checked text');
+ [[150,58,185,58],[315,58,350,58],[480,58,515,58]].forEach(a=>o+=arr(...a));
+ o+=box(185,150,130,56,'Template reply','grey','model unavailable')+box(350,150,130,56,'Claim withheld','maroon','failed the check');
+ o+=arr(250,86,250,150,C.orange)+T(258,122,'timeout / error',{s:12,f:C.mute})+arr(415,86,415,150,C.maroon)+T(423,122,'fail',{s:12,f:C.mute});
+ o+=R(20,230,600,52,'#f7f8fa',`stroke="${C.line}"`||'')+T(32,252,'Retry window: 12 s chat, 60 s background; at most 2 retries inside the window.',{s:13})+T(32,272,'Circuit breaker opens after repeated provider failures, then serves the template reply.',{s:13});return svg(o);}
+function lanes(){let o=R(10,20,620,116,C.blueL,'opacity=".55"')+T(22,42,'CODE: deterministic',{b:1,f:C.blue})+R(10,150,620,110,C.orL,'opacity=".6"')+T(22,172,'MODEL: language only',{b:1,f:C.orange});
+ o+=box(30,56,120,50,'Select task','blue')+box(190,56,120,50,'Check claims','blue')+box(350,56,120,50,'Checked reply','blue')+box(190,190,130,52,'Propose wording','orange');
+ o+=arr(150,81,190,81)+arr(310,81,350,81)+arr(250,106,250,190,C.orange)+T(258,150,'request',{s:12,f:C.mute})+arr(300,190,300,106,C.orange)+T(308,150,'draft',{s:12,f:C.mute});
+ o+=T(400,200,'Anything the model says is',{s:13,f:C.mute})+T(400,218,'re-checked by code before',{s:13,f:C.mute})+T(400,236,'the student sees it.',{s:13,f:C.mute});return svg(o,280);}
+function mods(){let o=box(220,16,200,40,'Conversation agent','blue')+box(40,110,170,50,'Planner and verifier','blue')+box(235,110,170,50,'Learning engine','blue')+box(450,110,150,50,'Model door','orange','budgets, retries')+box(60,220,330,44,'Stored state: graph, students, evidence','grey')+box(430,220,190,44,'Language model provider','orange');
+ [[290,56,125,110],[320,56,320,110],[390,56,525,110],[125,160,170,220],[320,160,280,220],[525,160,525,220]].forEach(a=>o+=arr(...a,a[0]==390?C.orange:C.ink));
+ o+=T(20,292,'Every model call leaves through one door; code reads and writes the stored state.',{s:12,f:C.mute});return svg(o,300);}
+function latency(){const rows=[['No trigger (n=911)',245,413],['Initial plan (n=3)',291,300],['Struggle (n=39)',362,460],['Skip ahead (n=15)',386,464],['Interest shift (n=177)',394,501],['Override (n=3)',548,638],['Goal switch (n=3)',1393,1523]];
+ const X=v=>230+v/1600*320,top=34,st=33;let o='';[0,500,1000,1500].forEach(v=>{o+=L(X(v),top-8,X(v),H-26,C.greyL)+T(X(v),H-8,v,{a:'middle',s:12,f:C.mute});});
+ o+=L(X(1000),top-8,X(1000),H-26,C.orange,1,'4 4')+T(X(1000)+4,top-12,'1 s',{s:12,f:C.orange});
+ rows.forEach((r,i)=>{const y=top+i*st+10;o+=T(222,y+4,r[0],{a:'end'})+L(X(r[1]),y,X(r[2]),y,C.grey,3)+`<circle cx="${X(r[1])}" cy="${y}" r="6" fill="${C.teal}"/><circle cx="${X(r[2])}" cy="${y}" r="6" fill="${C.maroon}"/>`+T(X(r[2])+12,y+4,r[1]+'–'+r[2],{s:12});});
+ o+=T(230,H-24,'',{});return svg(o);}
+// ---------- cards ----------
+const S=[
+{id:'product',name:'Product',note:'Who the students are, what they told us, and what we must build first.',cards:[
+ {t:'78% of students already study with AI chat tools',src:'Survey Q21, 92 consenting responses; multiple answers allowed.',d:'The strongest competitor is general chat. Plux has to beat it on rules and proof, not on conversation. Coaching reaches only 8%.',v:[()=>bars([['AI chat tools',78],['YouTube',68],['Practice / coding sites',42],['Textbooks',39],["Seniors' notes",22],['Nothing regular',8],['Coaching',8]],{max:100}),()=>dots([['AI chat tools',78],['YouTube',68],['Practice / coding sites',42],['Textbooks',39],["Seniors' notes",22],['Nothing regular',8],['Coaching',8]],{max:100})]},
+ {t:'Plans are abandoned: 70% dropped one last semester',src:'Survey Q15; Q9 goal change 53%; n = 92.',d:'Goals move and plans break. A plan must survive a bad week and re-plan instead of reminding.',v:[()=>bars([['Dropped a plan',70],['Never finished an online course',78],['No mock test in 3 months',63],['Changed main goal',53],['Pushed to an outside strength',52],['Nothing done toward goal',36],['Elective chosen for easy marks',36],['Unsure of minor rules',28],['Study 0–2 h a week',27]],{max:100}),()=>waffle([{l:'Dropped a plan',s:'of 92 respondents',v:70,c:C.maroon},{l:'Changed main goal',s:'of 92 respondents',v:53,c:C.blue}])]},
+ {t:'Requirements by priority: 6 Must, 5 Should, 1 Could',src:'Table 3 of the report.',d:'Each Must is a promise that fails the product if missing. The count shows where effort went.',v:[()=>{let o='';[['Must have',6,C.maroon],['Should have',5,C.blue],['Could have',1,C.orange],["Won't now",1,C.grey]].forEach((c,j)=>{const x=20+j*155;o+=R(x,20,145,38,c[2])+T(x+72,45,c[0],{a:'middle',b:1,f:'#fff'});for(let i=0;i<c[1];i++)o+=R(x,68+i*32,145,26,'#fff',`stroke="${c[2]}" stroke-width="1.5"`);});return svg(o+T(20,292,'one box = one requirement',{s:12,f:C.mute}));}]}]},
+{id:'data',name:'Data',note:'The knowledge base, the question bank and who the synthetic students are.',cards:[
+ {t:'Three in four bank items carry a machine-checked answer key',src:'Question bank v60, 17,147 items; release file.',d:'12,772 keys are computed or verified by code. 4,375 are proposed and not yet machine-checked.',v:[()=>svg(stack([{v:12772,c:C.blue,t:'12,772 machine-checked (74%)'},{v:4375,c:C.grey,t:'4,375',tc:C.ink}],{title:'17,147 items in bank v60',total:''}),150),()=>bars([['Machine-checked',12772],['Proposed',4375]],{unit:'',max:17147})]},
+ {t:'Release checks: 1,603 items held back at G1',src:'bank_v60 gates; G2 and G5–G9 not built.',d:'A pass means the item cleared the checks that exist, not that the bank is accurate. G3 found 12 items where two solvers disagreed with the key.',v:[()=>{const g=[['G1 bank checks',15544,1603],['G3 two solvers agree',2449,12],['G4 code receipt',10334,647]];let o='';g.forEach((r,i)=>{const y=40+i*70,w=r[1]/(r[1]+r[2])*400;o+=T(10,y+20,r[0],{b:1})+R(170,y,w,34,C.blue)+R(170+w,y,Math.max(3,400-w),34,C.maroon,'opacity=".85"')+T(176,y+22,r[1].toLocaleString(),{f:'#fff',b:1})+T(590,y+22,r[2].toLocaleString()+' fail',{a:'end',f:C.maroon,b:1});});return svg(o);}]},
+ {t:'Synthetic profiles change goals less often than students',src:'Survey 53% (n=92); 169 synthetic profiles, 14%.',d:'Results on goal change are therefore a lower bound. The gap is stated openly as a limitation.',v:[()=>waffle([{l:'Survey',s:'changed main goal',v:53,c:C.teal},{l:'Synthetic profiles',s:'changed goal',v:14,c:C.orange}])]}]},
+{id:'tech',name:'Tech',note:'How the system is built and how fast it responds.',cards:[
+ {t:'Plan changes take 250–1,500 ms; goal switches are slowest',src:'Simulation, one machine, no model; p50 to p95.',d:'A goal switch re-plans from scratch, 1,148 ms slower at p50 than a no-trigger turn. Everything else stays under 640 ms.',v:[()=>latency()]},
+ {t:'Every model call leaves through one door',src:'Architecture, Section 7.',d:'Modules depend downward. The provider is reachable only through the model door, which holds budgets and retries.',v:[()=>mods()]},
+ {t:'Five services on one host, one outbound link',src:'Deployment, Section 7.',d:'Web, API, database with vector search, speech and an admin view. The only egress is the language model provider.',v:[()=>{let o=box(10,100,90,50,'Browser','grey')+box(130,40,330,200,'','grey');o+=T(140,60,'one host, every port on localhost',{s:12,f:C.mute})+box(150,90,110,46,'web','blue','Today, Plan, You')+box(290,90,150,46,'api (FastAPI)','blue','planner, engine, agent')+box(150,170,110,46,'tts','blue','local, CPU')+box(290,170,150,46,'db','blue','Postgres + vector')+box(500,100,130,50,'LLM provider','orange','only egress');
+ return svg(o+arr(100,125,150,113)+arr(260,113,290,113)+arr(365,136,365,170)+arr(440,113,500,125,C.orange),260);}]}]},
+{id:'det',name:'Deterministic',note:'What code decides, and what it can prove.',cards:[
+ {t:'Code decides; the model only proposes wording',src:'Section 7, split of responsibility.',d:'Eligibility, grading, mastery and plan rules are code. The model reads free text and writes explanations; every claim is re-checked.',v:[()=>lanes(),()=>guard()]},
+ {t:'All 422 adaptation checks pass',src:'Recorded results, Table 18; 132 synthetic students.',d:'Each row changes one input and checks that the plan moves the expected way.',v:[()=>{const r=[['Fewer hours → lighter week',97,97],['Better prerequisite score',97,97],['Removing a course replans',96,96],['Switching goal changes plan',132,132]];let o='';r.forEach((x,i)=>{const y=34+i*62;o+=T(10,y+22,x[0]);for(let k=0;k<20;k++)o+=R(250+k*15.5,y+4,13,24,C.blue);o+=T(636,y+22,x[1]+'/'+x[2],{a:'end',b:1});});return svg(o+T(250,292,'each square = 5% of the cases',{s:12,f:C.mute}));}]},
+ {t:'Proof rule choice moves false proofs from 48% to 0%',src:'Simulation, 3 seeds, 63 students.',d:'A grade-only prior marks nearly half of skills proven when the student did not know them. A guarded rule with fresh evidence removes that.',v:[()=>bars([['Grade prior only',48.1],['Corrected rule',45.8],['Fast-K + Elo',3.2],['Plain bar + Elo',0]],{max:50}),()=>dots([['Grade prior only',48.1],['Corrected rule',45.8],['Fast-K + Elo',3.2],['Plain bar + Elo',0]],{max:50})]}]},
+{id:'ls',name:'Learning science',note:'What the learning-science base says about forgetting, spacing and practice.',cards:[
+ {t:'Each review resets recall and lengthens the next gap',src:'Engine formula R(t,S) = (1 + F·t/S)^-0.5, F = 0.9^-2 − 1; model curve, not student data.',d:'Without review recall falls quickly. With reviews at days 1, 4, 11, 25, 55, 115 it is kept above 90% at every due date.',v:[()=>curve(true),()=>curve(false),()=>ladder()]},
+ {t:'10% of time on revision captures most of the gain',src:'Simulated exam-mark gain at 45 days.',d:'A 10% reserved share lifts the mark by about 0.28; more adds little. At 60% about 48 of 60 topics are learned, so extra revision displaces new topics.',v:[()=>revision()]},
+ {t:'Practice targets a 70% chance of success',src:'Practice selection, Section 5.',d:'Items near 70% keep students challenged but successful, and update the belief per skill. A skill is proven only after clean passes from two question families plus one fresh unaided answer.',v:[()=>{let o=L(60,250,600,250,C.ink)+L(60,250,60,30,C.ink);let d='';for(let p=0;p<=100;p+=2){const x=60+p*5.4,y=250-(Math.exp(-Math.pow((p-70)/22,2)))*200;d+=(p?'L':'M')+x+','+y;}return svg(o+P(d,C.blue,2.5)+L(60+70*5.4,250,60+70*5.4,50,C.orange,1.5,'5 4')+T(60+70*5.4+10,48,'target 70%',{f:C.orange,b:1})+T(330,280,'chance the student answers correctly',{a:'middle',s:12,f:C.mute})+T(10,140,'value',{s:12,f:C.mute})+T(330,22,'Illustrative shape: most useful practice sits near the target',{a:'middle',s:12,f:C.mute}));}]}]},
+{id:'ai',name:'AI',note:'Where the language model is used, and the limits placed on it.',cards:[
+ {t:'In real-model tests no answer was invented and no memory leaked',src:'Recorded results: 20 side questions; 3 runs × 3 probes.',d:'Side questions: 0 invented, 0 wrongly declined, 20 returned to the plan. Memory: 0 of 9 unwanted facts stored; 0 of 9 forgotten facts readable.',v:[()=>{const r=[['Side questions invented',0,20],['Wrongly declined',0,20],['Unwanted facts stored',0,9],['Forgotten facts readable',0,9]];let o='';r.forEach((x,i)=>{const y=30+i*62;o+=T(10,y+22,x[0]);for(let k=0;k<x[2];k++)o+=R(250+k*14,y+4,12,24,k<x[1]?C.maroon:C.greyL);o+=T(636,y+22,x[1]+' of '+x[2],{a:'end',b:1,f:C.teal});});return svg(o+T(250,290,'grey = no failure observed',{s:12,f:C.mute}));}]},
+ {t:'Guarded model pattern with a fallback',src:'Section 7, reliability.',d:'If the model is unavailable the student receives a template reply and the explanation still arrives in time.',v:[()=>guard()]},
+ {t:'What the model is allowed to do',src:'Tools offered per lane, Section 6.',d:'The model proposes language and stages changes; code validates and writes. This keeps hallucinated courses out of every plan.',v:[()=>{let o='';const h=['Interpret text','Explain a plan','Teach a skill','Write a plan','Grade an answer','Change the student record'],a=[1,1,1,0,0,0];o+=T(260,22,'Model',{b:1,a:'middle',f:C.orange})+T(380,22,'Code',{b:1,a:'middle',f:C.blue});h.forEach((x,i)=>{const y=40+i*40;o+=T(10,y+16,x)+`<circle cx="260" cy="${y+10}" r="9" fill="${a[i]?C.orange:C.greyL}"/><circle cx="380" cy="${y+10}" r="9" fill="${a[i]?C.greyL:C.blue}"/>`;});return svg(o+T(10,292,'filled = who does it',{s:12,f:C.mute}));}]}]},
+{id:'sv',name:'Survey and data quality',note:'The images from the survey and the data-quality report, in one place.',cards:[
+ {t:'64 of 92 dropped a plan; 30 did it twice or more',src:'Survey, plan-drop question; one unanswered.',d:'27 never dropped a plan, 34 dropped one once, 30 dropped twice or more.',v:[()=>{let o='',x=0;const g=[['Never dropped',27,C.grey],['Once',34,C.blue],['Twice or more',30,C.maroon],['Unanswered',1,C.greyL]];g.forEach((q,j)=>{const cx=30+j*150;o+=T(cx,28,q[0]+' ('+q[1]+')',{b:1,s:13});for(let i=0;i<q[1];i++)o+=`<circle cx="${cx+(i%7)*17+6}" cy="${52+Math.floor(i/7)*20}" r="6" fill="${q[2]}"/>`;});return svg(o,200);}]},
+ {t:'Goal mix of the 168 profiles with a goal label',src:'Table 6 of the report.',d:'Software engineering leads with 48, followed by AI engineering at 21.',v:[()=>bars([['Software engineer',48],['AI engineer',21],['Higher studies',19],['Civil services',16],['Quant',13],['Finance, consulting',12],['Designer',12],['Startup',12],['Product role',8]],{unit:'',max:50})]}]}
+];
+// ---------- UI ----------
+const store=JSON.parse(localStorage.getItem('pluxFigRatings')||'{}');
+const save=()=>{localStorage.setItem('pluxFigRatings',JSON.stringify(store));count();};
+function count(){const n=Object.values(store).filter(x=>x.r).length;document.getElementById('count').textContent=n+' rated';}
+let cur=location.hash.slice(1)||'product';
+function draw(){const seg=S.find(s=>s.id===cur)||S[0];document.getElementById('segnote').textContent=seg.note;
+ document.getElementById('nav').innerHTML=S.map(s=>`<button class="${s.id===seg.id?'on':''}" data-s="${s.id}">${s.name}</button>`).join('');
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{cur=b.dataset.s;location.hash=cur;draw();});
+ document.getElementById('cards').innerHTML=seg.cards.map((c,ci)=>{const key=seg.id+'-'+ci;const st=store[key]||{};
+  return `<section class="card" data-k="${key}"><div class="fig"><h2>${c.t}</h2><div class="meta">${seg.name} · figure ${ci+1}</div>
+  ${c.v.length>1?`<div class="var">${c.v.map((_,i)=>`<button data-i="${i}" class="${i===0?'on':''}">Variant ${String.fromCharCode(65+i)}</button>`).join('')}</div>`:''}
+  <div class="canvas">${c.v[0]()}</div></div>
+  <div class="side"><h3>How to read it</h3><p>${c.d}</p><h3>Source</h3><p class="src">${c.src}</p>
+  <div class="rate">${['good','mid','bad'].map(v=>`<button data-v="${v}" class="${st.r===v?'on':''}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>
+  <textarea placeholder="What should change?">${st.n||''}</textarea></div></section>`;}).join('');
+ document.querySelectorAll('.card').forEach(el=>{const key=el.dataset.k,[sid,ci]=key.split('-'),c=S.find(s=>s.id===sid).cards[+ci];
+  el.querySelectorAll('.var button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.var button').forEach(x=>x.classList.remove('on'));b.classList.add('on');el.querySelector('.canvas').innerHTML=c.v[+b.dataset.i]();el.dataset.var=b.dataset.i;});
+  el.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>{store[key]=Object.assign(store[key]||{},{r:b.dataset.v,t:c.t,variant:el.dataset.var||'0'});el.querySelectorAll('.rate button').forEach(x=>x.classList.toggle('on',x===b));save();});
+  el.querySelector('textarea').oninput=e=>{store[key]=Object.assign(store[key]||{},{n:e.target.value,t:c.t});save();};});}
+document.getElementById('exp').onclick=()=>{const t=JSON.stringify(store,null,2);navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='figure-ratings.json';a.click();};
+draw();count();
+</script></body></html>
