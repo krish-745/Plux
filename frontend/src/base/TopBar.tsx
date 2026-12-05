@@ -1,4 +1,3 @@
-import { ExamTile } from '@/mvp/TodayMore'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
@@ -10,7 +9,8 @@ import { logo } from './logoStore'
 import TabBar, { MVP_TABS, placeHref } from './TabBar'
 import { goPlace } from './placeNav'
 import { cx } from './cx'
-import { journey, multiplierAt, persona } from './journey'
+import { journey, persona } from './journey'
+import { loadTopCounts, top } from './topCounts'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
@@ -20,12 +20,10 @@ import { useMvp } from '@/mvp/edition'
 import { SUBJECT_WORD, dock, readDevFlags, subjectOf, subjectOfText } from '@/mvp/dock'
 import { agent, ask, launchedFrom } from '@/agent/agent'
 import { waiting } from '@/mvp/tray'
-import { bar, loadBar } from '@/mvp/barLive'
 import { log } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
 import { live as liveEl } from './placeKeep'
 
-const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
 /* The dock's resting line, per place on /mvp: what the student is most likely to ask here. Other places keep the plain line. */
 const RESTING: Record<string, string> = {
@@ -39,26 +37,16 @@ const PLACE_CHIPS: Record<string, string[]> = {
   you: ['What do you think I know?', 'What should I prove next?', 'What do you keep about me?'],
 }
 
-/** The student's next dated exam, from their own calendar. Nothing dated: no tile. */
-function LiveExam() {
-  const e = bar.exam
-  if (!e) return null
-  return (
-    <span className="m-exam" tabIndex={0}>
-      <Icon name="flag" bold size={18} />
-      <b>{e.inDays === 0 ? 'Today' : `${e.inDays}d`}</b>
-      <span className="m-pop r-exam-pop">
-        <span className="r-exam-head">
-          <b>{e.inDays === 0 ? `${e.course} exam today` : `${e.course} exam in ${e.inDays} day${e.inDays === 1 ? '' : 's'}`}</b>
-          <small>{e.when}</small>
-        </span>
-      </span>
-    </span>
-  )
-}
-
 export default function TopBar({ screen }: { screen: string }) {
-  useTrack(journey, theme, logo, dock, log, notebook, bar)
+  useTrack(journey, theme, logo, dock, log, notebook, top)
+  const counts = top
+  /* The student's counts: on arrival, on every change of place (a check may have paid out) and when the tab comes back. */
+  useEffect(() => void loadTopCounts(), [screen])
+  useEffect(() => {
+    const back = () => document.visibilityState === 'visible' && void loadTopCounts()
+    document.addEventListener('visibilitychange', back)
+    return () => document.removeEventListener('visibilitychange', back)
+  }, [])
   const chips = PLACE_CHIPS[screen] ?? persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -77,15 +65,6 @@ export default function TopBar({ screen }: { screen: string }) {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   const home = screen === 'today' && !(mvp && sub)
-  /* The live student's own streak, points and exam (mvp/barLive.ts); the persona's sample shows only while the backend is away. */
-  useEffect(() => {
-    if (mvp) void loadBar().catch(() => {})
-  }, [mvp, screen])
-  const streak = bar.live ? bar.streak : journey.streak
-  const points = bar.live ? bar.points : journey.points
-  const mult = multiplierAt(streak)
-  const next = streak >= 14 ? null : streak >= 7 ? { days: 14, x: 1.5 } : streak >= 3 ? { days: 7, x: 1.3 } : { days: 3, x: 1.2 }
-  const show = !hideUnbuilt || bar.live
   /* On /mvp the dock's answer moves into the agent sidebar (src/agent/). The prototype sends every question to the Board. */
   /* NAV-03: the changes tray opens from the dock. Two directions sit behind the dev picker (?dev&proto=tray). */
   const [tray, setTray] = useState(false)
@@ -281,34 +260,42 @@ export default function TopBar({ screen }: { screen: string }) {
         </a>
         {mvp && <TabBar screen={screen} top />}
         <div className="meters">
-          {mvp && bar.exam && <LiveExam />}
-          {mvp && !bar.exam && !hideUnbuilt && <ExamTile />}
-          {show && <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
-            <Icon name="flame" bold size={18} />
-            <Count value={streak} />
-            <span className="m-pop">
-              <b>{streak} days in a row</b>
-              <small className="m-x">
-                Every check counts ×{mult}
-                {next && (
-                  <>
-                    , ×{next.x} at {next.days} days
-                  </>
-                )}
-              </small>
-              <span className="m-week">
-                {WEEK.map((d, i) => (
-                  <i key={i} className={i < streak ? 'on' : undefined} style={{ '--i': i } as CSSProperties}>
-                    {d}
-                  </i>
-                ))}
+          {/* The student's own counts (src/base/topCounts.ts); none at all until their server answers. */}
+          {mvp && counts.has.calendar && counts.exam && (
+            <span className="m-exam" tabIndex={0} data-req="EXM-02">
+              <Icon name="flag" bold size={18} />
+              <Count value={counts.exam.inDays === 0 ? 'Today' : `${counts.exam.inDays}d`} />
+              <span className="m-pop">
+                <b>{counts.exam.course} exam{counts.exam.inDays === 0 ? ' today' : counts.exam.inDays === 1 ? ' tomorrow' : ` in ${counts.exam.inDays} days`}</b>
+                <small className="m-x">{counts.exam.when}</small>
               </span>
             </span>
-          </span>}
-          {show && <span title="Points to spend on deeper chapters" onPointerEnter={() => feel_('right')}>
-            <Icon name="bolt" bold size={18} />
-            <Count value={String(points)} />
-          </span>}
+          )}
+          {counts.has.rewards && (
+            <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
+              <Icon name="flame" bold size={18} />
+              <Count value={counts.weeks} />
+              <span className="m-pop">
+                <b>{counts.weeks === 1 ? '1 week' : `${counts.weeks} weeks`} in a row</b>
+                {counts.thisWeek.target > 0 && (
+                  <>
+                    <small className="m-x">This week: {counts.thisWeek.done} of {counts.thisWeek.target} proof days</small>
+                    <span className="m-week">
+                      {Array.from({ length: counts.thisWeek.target }, (_, i) => (
+                        <i key={i} className={i < counts.thisWeek.done ? 'on' : undefined} style={{ '--i': i } as CSSProperties} />
+                      ))}
+                    </span>
+                  </>
+                )}
+              </span>
+            </span>
+          )}
+          {counts.has.rewards && (
+            <span title="Points to spend in the shop" onPointerEnter={() => feel_('right')}>
+              <Icon name="bolt" bold size={18} />
+              <Count value={String(counts.wallet)} />
+            </span>
+          )}
         </div>
       </header>
 
@@ -360,7 +347,7 @@ export default function TopBar({ screen }: { screen: string }) {
           {mvp ? (
             /* On /mvp the places live in the header, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
             <div className="fa-dock-rest" inert={open}>
-              {(!hideUnbuilt || bar.itemsLive) && <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
+              {!hideUnbuilt && <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
                 <Icon name="bell" bold size={20} />
                 {waiting() > 0 && <GlassBadge className="fa-count">{String(waiting())}</GlassBadge>}
               </button>}

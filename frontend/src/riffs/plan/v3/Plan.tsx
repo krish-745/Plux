@@ -32,7 +32,7 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './plan.css'
-import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
@@ -53,14 +53,20 @@ import { mvpDials } from '@/mvp/mvpDials'
 import { PackLayers } from '@/base/cards'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
-import { DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
-import { act, plan } from './state'
+import { DISTS as ALL_DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
+import { hideUnbuilt } from '@/base/demoFlags'
+import { act, applyLive, plan } from './state'
+/* demo build: the Semester view is a labelled sample layout, so it is left off the trail */
+const DISTS = hideUnbuilt ? ALL_DISTS.filter((d) => d.id !== 'semester') : ALL_DISTS
 import TodayDist from './Today'
 import WeekDist from './Week'
 import SemesterDist from './Semester'
 import DegreeDist from './Degree'
 import Sheets from './Sheets'
+import { loadPlan } from './api'
 import { live } from '@/base/placeKeep'
+import OfflineNotice from '@/api/OfflineNotice'
+import LoadError from '@/api/LoadError'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -75,13 +81,41 @@ const OFF = [
 
 /** each off-trail item carries its one live fact, so the rail reads before you open anything */
 function offFact(k: (typeof OFF)[number]['k']) {
-  if (k === 'goals') return <span className="pl-offb-n amber">{FORECAST.ready}%</span>
+  const lv = plan.live
+  if (k === 'goals') {
+    const lead = lv?.goals.live ? lv.goals.goals?.find((g) => g.lead) : null
+    return lv?.goals.live ? (lead ? <span className="pl-offb-n amber">{lead.ready}%</span> : null) : <span className="pl-offb-n amber">{FORECAST.ready}%</span>
+  }
   if (k === 'exams') {
+    if (lv?.exams.live) {
+      const t0 = new Date(`${lv.exams.today ?? new Date().toISOString().slice(0, 10)}T12:00:00`).getTime()
+      const soon = lv.exams.list.map((e) => Math.round((new Date(`${e.exam_date}T12:00:00`).getTime() - t0) / 86400000)).filter((n) => n >= 0).sort((x, y) => x - y)[0]
+      return soon != null ? <span className="pl-offb-n lav">{soon}d</span> : null
+    }
     const next = EXAMS.find((e) => e.inDays != null)
     return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
   }
-  if (k === 'cards') return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
-  return plan.proposal === 'proposed' ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
+  if (k === 'cards') {
+    if (lv?.model.live) return <span className="pl-offb-n">{lv.model.topics?.filter((c) => c.state === 'proven').length ?? 0}/{lv.model.topics?.length ?? 0}</span>
+    return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
+  }
+  const waiting = lv?.proposals.live ? lv.proposals.list.length > 0 : plan.proposal === 'proposed'
+  return waiting ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
+}
+
+const SHORT_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const SHORT_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** The small date under each distance: the calendar's own days when the planner answered, else the sample's. */
+function whenOf(d: (typeof DISTS)[number]): string {
+  const days = plan.live?.days.live ? plan.live.days.days : null
+  if (!days?.length) return d.when
+  const at = (iso: string) => new Date(`${iso}T12:00:00`)
+  const today = at(plan.live!.days.today ?? days[0]!.on)
+  const sem = plan.live!.degree.current_semester
+  if (d.id === 'today') return `${SHORT_DAY[today.getDay()]} ${today.getDate()} ${SHORT_MONTH[today.getMonth()]}`
+  if (d.id === 'week') return `${SHORT_DAY[at(days[0]!.on).getDay()]} ${at(days[0]!.on).getDate()} to ${SHORT_DAY[at(days.at(-1)!.on).getDay()]} ${at(days.at(-1)!.on).getDate()}`
+  if (d.id === 'semester') return sem ? `Sem ${sem}` : d.when
+  return sem && plan.live!.degree.live ? `Sem 1 to ${plan.live!.degree.terms!.length}` : d.when
 }
 
 function useUrl() {
@@ -128,13 +162,13 @@ function Rail({ go }: { go: (to: Dist) => void }) {
         {DISTS.map((d, k) => (
           <li key={d.id}>
             <button type="button" className={cx('pl-dist', k === i && 'on', k < i && 'past')} aria-current={k === i ? 'page' : undefined} onClick={() => go(d.id)}>
-              <b>{d.word}</b><span>{d.when}</span>
+              <b>{d.word}</b><span>{whenOf(d)}</span>
             </button>
           </li>
         ))}
       </ul>
       <div className="pl-off" aria-label="Off the trail">
-        {OFF.map((o) => (
+        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards')).map((o) => (
           <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
             <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
           </button>
@@ -196,6 +230,13 @@ export default function Plan() {
     if (url.d && DISTS.some((d) => d.id === url.d)) plan.dist = url.d
   }
   useDials(true)
+  const [tries, setTries] = useState(0)
+  useEffect(() => {
+    let alive = true
+    /* strict live mode: loadPlan rejects (api/client.ts), and <LoadError> below speaks for it */
+    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {})
+    return () => { alive = false }
+  }, [tries])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -242,9 +283,11 @@ export default function Plan() {
       <PackLayers />
       <GlassPills />
       <Toaster />
-      <div className="pl-dev" aria-label="Riff controls">
+      <OfflineNotice />
+      <LoadError what="your plan" onRetry={() => setTries((n) => n + 1)} />
+      {!hideUnbuilt && <div className="pl-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
-      </div>
+      </div>}
     </Mvp.Provider>
   )
 }

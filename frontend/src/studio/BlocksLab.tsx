@@ -24,6 +24,7 @@ const SCENES: { scene: Scene; title: string; line: string; act?: string }[] = [
   { scene: 'search', title: 'No match', line: 'No item matches both filters. Loosen one.' },
   { scene: 'lock', title: 'Closed during the check', line: 'Your notes open again when it ends.' },
   { scene: 'results', title: 'No results yet', line: 'Your first mock lands here with its feedback.', act: 'Start a mock' },
+  { scene: 'offline', title: 'Couldn’t reach the server', line: 'Nothing is lost. Try again in a moment.', act: 'Try again' },
   { scene: 'clear', title: 'All seen', line: 'When Plux moves something in your plan, it shows up here first.' }
 ]
 

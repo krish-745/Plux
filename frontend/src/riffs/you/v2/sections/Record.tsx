@@ -5,14 +5,20 @@
  * Beside it the runway: credits, the rules with their sources, and the completed CGPA kept apart from the projection.
  * An unknown CGPA is asked for, never assumed. Grades shape the plan; only checks make something Proven.
  */
-import { useState, type CSSProperties } from 'react'
+import { placeHref } from '@/base/places'
+import { useEffect, useState, type CSSProperties } from 'react'
 import UnderTabs from '../Tabs'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
-import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, setGrade, undoGrade } from '../record'
+import { nowTerm, you } from '../state'
+import { addTypedRow, cgpa, importConfirm, importDrop, importEdit, importFix, importPick, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
+import { more, saveCgpa, underTest } from '../api-more'
+import { errorAt, prefs } from '../errors'
+import { ACCEPT, LETTERS, problem, ready as transcriptReady, type EditRow } from '@/riffs/onboarding/v4/transcript'
+import { hideUnbuilt } from '@/base/demoFlags'
 
 const termSpi = (term: string) => {
   const rows = record.rows.filter((r) => r.term === term && r.grade)
@@ -40,7 +46,9 @@ function GradePick({ r }: { r: Row }) {
 }
 
 function Terms() {
-  useTrack(record)
+  useTrack(record, more, prefs)
+  // live: a term has a record when the backend has rows for it
+  const recordTerms: readonly string[] = more.record.live ? [...new Set(record.rows.map((r) => r.term))] : RECORD_TERMS
   return (
     <UnderTabs
       className="yr-terms"
@@ -48,7 +56,7 @@ function Terms() {
       value={record.term}
       onChange={(t) => (record.term = t)}
       items={TERMS.map((t) => {
-        const has = (RECORD_TERMS as readonly string[]).includes(t.n)
+        const has = recordTerms.includes(t.n)
         const spi = has ? termSpi(t.n) : null
         return {
           value: t.n,
@@ -62,12 +70,12 @@ function Terms() {
 }
 
 function Courses() {
-  useTrack(record)
+  useTrack(record, you)
   const rows = record.rows.filter((r) => r.term === record.term)
-  const now = record.term === 'Sem 5'
+  const now = record.term === nowTerm()
   return (
     <div className="yr-courses">
-      {now ? <p className="yr-faint">Sem 5 is under way. Its grades land here when the term ends.</p> : (
+      {now ? <p className="yr-faint">{record.term} is under way. Its grades land here when the term ends.</p> : (
         <table className="yr-table">
           <thead><tr><th>Course</th><th className="num">Credits</th><th>Source</th><th className="yr-r">Grade</th></tr></thead>
           <tbody>
@@ -82,6 +90,7 @@ function Courses() {
           </tbody>
         </table>
       )}
+      {errorAt('record') && <p className="yr-receipt" role="alert">{errorAt('record')}</p>}
       <p className="yr-replan" aria-live="polite">
         {record.replan ? <><span className="ui-status" data-state="needs">Plan moved</span><span>{record.replan.line}</span><button type="button" className="yr-link" onClick={undoGrade}><Icon name="undo" size={14} />Undo</button></> : <span className="yr-faint">Grades shape your plan. Only checks make something Proven.</span>}
       </p>
@@ -89,6 +98,9 @@ function Courses() {
   )
 }
 
+// GAP: typed rows stay sample here: a typed row needs a grade before POST /record (RecordAdd requires grade, credits,
+// result). The rules list is sample too. The transcript import is live when the record is: it uses the same client as
+// onboarding (onboarding/v4/transcript.ts: POST /record/upload, then /record/confirm); only a sample view shows sample rows.
 /** T205: a new term from a transcript, or typed. The file is read, then dropped; only confirmed rows are kept. */
 function Import() {
   useTrack(record)
@@ -102,14 +114,53 @@ function Import() {
   return (
     <div className="yr-import">
       {f.step === 'consent' && <>
-        <p><b>Read your transcript?</b> Plux reads the file once, shows you what’s new, then deletes the file. Only rows you confirm are kept.</p>
+        <p><b>Read your transcript?</b> The file goes to the AI model to be read, once. It isn’t stored. Plux shows you what it read, and only rows you confirm are kept.</p>
+        {f.error && <p className="yr-faint" role="alert">{f.error}</p>}
         <span className="yr-prop-acts">
-          <button type="button" className="pill small matte accent" onClick={() => importStep('reading')}>Choose the PDF</button>
+          {more.record.live ? (
+            <label className="pill small matte accent" style={{ position: 'relative', cursor: 'pointer' }}>
+              Choose a PDF or photo
+              <input type="file" accept={ACCEPT} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} aria-label="Transcript file" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void importPick(file) }} />
+            </label>
+          ) : <button type="button" className="pill small matte accent" onClick={() => importStep('reading')}>Choose the PDF</button>}
           <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Not now</button>
         </span>
       </>}
-      {f.step === 'reading' && <p><span className="ui-status" data-state="working">Reading 2 pages</span></p>}
-      {f.step === 'review' && <>
+      {f.step === 'reading' && <p><span className="ui-status" data-state="working">{more.record.live ? 'Reading your file' : 'Reading 2 pages'}</span></p>}
+      {f.step === 'review' && more.record.live && <>
+        <p><b>{f.edit.length} rows to look at.</b> <span className="yr-faint">Fix anything marked, then confirm. Nothing is saved before that.</span></p>
+        <ul className="yr-import-rows">
+          {f.edit.map((x) => (
+            <li key={x.id} data-low={x.low || undefined}>
+              <span>
+                <select aria-label="Semester" value={x.term ?? ''} onChange={(e) => importEdit(x.id, { term: e.target.value ? Number(e.target.value) : null })}>
+                  <option value="">Sem ?</option>
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option key={n} value={n}>Sem {n}</option>)}
+                </select>{' '}
+                <input aria-label="Course code" value={x.code} size={9} onChange={(e) => importEdit(x.id, { code: e.target.value })} />{' '}
+                <input aria-label="Credits" type="number" min={0} step={0.5} style={{ width: 52 }} value={x.credits ?? ''} onChange={(e) => importEdit(x.id, { credits: e.target.value === '' ? null : Number(e.target.value) })} />
+                {x.name && <span className="yr-faint"> {x.name}</span>}
+              </span>
+              <span className="yr-faint">{(x.notes.length ? x.notes : [problem(x)].filter(Boolean)).join(' ') || ' '}</span>
+              <span className="yr-import-g">
+                {x.noGrade ? <span className="yr-faint">Pass, no grade</span> : (
+                  <select aria-label="Grade" value={x.grade} onChange={(e) => importEdit(x.id, { grade: e.target.value as EditRow['grade'] })}>
+                    <option value="">{x.raw ? `Read ${x.raw}` : 'Grade'}</option>
+                    {LETTERS.map((g) => <option key={g} value={g}>{g}</option>)}
+                  </select>
+                )}{' '}
+                <button type="button" className="pill small ghosted" aria-label={`Drop ${x.code}`} onClick={() => importDrop(x.id)}>Drop</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {f.error && <p className="yr-faint" role="alert">{f.error}</p>}
+        <span className="yr-prop-acts">
+          <button type="button" className="pill small matte accent" disabled={!transcriptReady(f.edit)} onClick={importConfirm}>Confirm {f.edit.length} rows</button>
+          <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Cancel</button>
+        </span>
+      </>}
+      {f.step === 'review' && !more.record.live && <>
         <p><b>{f.rows.length} rows to look at.</b> <span className="yr-faint">The rest matched what you have.</span></p>
         <ul className="yr-import-rows">
           {f.rows.map((x) => (
@@ -129,19 +180,22 @@ function Import() {
           <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Cancel</button>
         </span>
       </>}
-      {f.step === 'done' && <p className="yr-still done"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>Saved {f.saved} rows. The file is deleted. <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Done</button></p>}
+      {f.step === 'done' && <p className="yr-still done"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>Saved {f.saved} rows. The file isn’t kept. <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Done</button></p>}
     </div>
   )
 }
 
 /** the two numbers the record comes to: the CGPA you have (the projection kept apart from it), and the credits */
 function Standing() {
-  useTrack(record)
+  useTrack(record, more)
   const c = cgpa()
   const [typed, setTyped] = useState('')
-  const left = CREDITS.total - CREDITS.done
+  const [cgpaErr, setCgpaErr] = useState<string | null>(null)
+  // live: credits done from credits_done_by_term. GAP: the total and the terms ahead have no student route (sample).
+  const done = more.record.creditsDone ?? CREDITS.done
+  const left = CREDITS.total - done
   const terms = CREDITS.perTermAhead.length + 1
-  const need = c == null ? null : Math.max(0, (RECORD.target * (CREDITS.done + left) - c * CREDITS.done) / left)
+  const need = c == null ? null : Math.max(0, (RECORD.target * (done + left) - c * done) / left)
   return (
     <div className="yr-figs">
       <div className="yr-figbox">
@@ -155,21 +209,28 @@ function Standing() {
           </p>
           <span className="yr-acts"><button type="button" className="yr-link" onClick={() => (record.cgpaKnown = false, record.cgpaTyped = null)}>I don’t know mine</button></span>
         </> : (
-          <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (n > 0 && n <= 10) record.cgpaTyped = n }}>
+          <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (!(n > 0 && n <= 10)) return
+            /* live: the CGPA shows only once the server took it; a sample record keeps it local and sends nothing */
+            if (!more.record.live) { record.cgpaTyped = n; return }
+            void saveCgpa(n).then((ok) => { if (ok) { record.cgpaTyped = n; setCgpaErr(null) } else setCgpaErr('Couldn’t save your CGPA. Nothing changed; try again.') })
+          }}>
             <p><b>What’s your CGPA so far?</b> <span className="yr-faint">Plux won’t guess. Until you say, the plan leaves the cut-off out.</span></p>
             <span className="yr-prop-acts">
               <input className="yr-input num" inputMode="decimal" placeholder="7.7" value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Your CGPA" />
               <button type="submit" className="pill small matte accent">Save</button>
               <button type="button" className="yr-link" onClick={() => (record.cgpaKnown = true)}>Use the record</button>
             </span>
+            {cgpaErr && <p className="yr-receipt" role="alert">{cgpaErr}</p>}
           </form>
         )}
       </div>
       <div className="yr-figbox">
         <span className="yr-h">Credits</span>
-        <p className="yr-figrow"><b className="num">{CREDITS.done}</b><span className="yr-of num">of {CREDITS.total}</span></p>
-        <span className="yr-bar" style={{ '--v': CREDITS.done / CREDITS.total } as CSSProperties}><i /></span>
-        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
+        {hideUnbuilt ? <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of">done</span></p> : <>
+        <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num" data-tip="The degree total is a preview figure: no route gives it yet.">of {CREDITS.total} (preview)</span></p>
+        <span className="yr-bar" style={{ '--v': done / CREDITS.total } as CSSProperties}><i /></span>
+        <p className="yr-faint num">{left} left over {terms} terms, {nowTerm()} included. Preview: the total and the terms ahead aren’t from your record yet.</p>
+        </>}
       </div>
     </div>
   )
@@ -189,12 +250,16 @@ function Rules() {
           </li>
         ))}
       </ul>
-      <p className="yr-elsewhere"><span className="yr-faint">Every change to your plan is kept in</span><a className="yr-link" href="/riffs/plan/v1?d=degree">Plan history<Icon name="arrow" size={13} /></a></p>
+      <p className="yr-elsewhere"><span className="yr-faint">Every change to your plan is kept in</span><a className="yr-link" href={`${placeHref('map')}?d=degree`}>Plan history<Icon name="arrow" size={13} /></a></p>
     </section>
   )
 }
 
 export default function Record() {
+  useTrack(more)
+  useEffect(() => { if (!underTest()) void reloadRecord() }, [])
+  /* no rows from the server yet: the sample record (CGPA 7.99, CS 299 AA) is not this student's, so the demo build shows none */
+  if (hideUnbuilt && !more.record.live) return <p className="yr-still">No grades on file yet. Your record shows here once a term’s grades are in.</p>
   return (
     <div className="yr-record">
       <Standing />
@@ -203,7 +268,7 @@ export default function Record() {
         <Courses />
         <Import />
       </div>
-      <Rules />
+      {!hideUnbuilt && <Rules />}
     </div>
   )
 }

@@ -29,6 +29,7 @@ import {
   SAMPLE_TODOS,
   ThreadList,
   TodoList,
+  ToolRun,
   filterCommands,
   findMatches,
   splitCitations,
@@ -189,5 +190,24 @@ describe('chat parts', () => {
     fireEvent.keyDown(screen.getByRole('textbox', { name: 'Find in this chat' }), { key: 'Enter', shiftKey: true })
     expect(step).toHaveBeenCalledWith(-1)
     expect(document.querySelector('mark[data-current]')).toBeTruthy()
+  })
+})
+
+describe('ToolRun (a reply’s tools)', () => {
+  it('names the backend tools in the design system’s words, folded to a head, and opens on a tap', () => {
+    render(<ToolRun names={['search_notes', 'show_cards', 'propose_change', 'update_profile']} />)
+    const head = screen.getByRole('button', { name: /Used 4 tools/ })
+    expect(head.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(head)
+    expect(screen.getByText('Read your notes')).toBeTruthy()
+    expect(screen.getByText('Drafted a plan change')).toBeTruthy()
+    expect(screen.getByText('Updated your profile')).toBeTruthy()
+  })
+  it('says what it is doing while it waits, and draws nothing for no tools', () => {
+    const { rerender, container } = render(<ToolRun names={[]} running doing="Reading your cards" />)
+    expect(screen.getByRole('button', { name: /Using 1 tool/ }).getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByText('Reading your cards')).toBeTruthy()
+    rerender(<ToolRun names={[]} />)
+    expect(container.textContent).toBe('')
   })
 })

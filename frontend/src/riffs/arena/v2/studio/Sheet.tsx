@@ -16,6 +16,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import Icon from '@/base/Icon'
 import Face from '@/base/Face'
 import { cx } from '@/base/cx'
+import { toast } from '@/base/glass'
+import { useHandIn } from '../Wait'
 import { Pin, StudioBar, StudioReport } from '@/base/arena'
 import type { GoalId } from '../data'
 import {
@@ -142,7 +144,10 @@ export default function SheetRoom({ goal, onLeave }: { goal: GoalId; onLeave: ()
   const barIn = useRef<HTMLInputElement>(null)
 
   const vals = useMemo(() => evaluate(cells), [cells])
-  const cs = useMemo(() => checksOf(cells, vals), [cells, vals])
+  const live = useMemo(() => checksOf(cells, vals), [cells, vals])
+  const { graded, send, reset } = useHandIn('sheet', goal)
+  /* the report card shows what the server worked out from the cells as handed in */
+  const cs: SheetCheck[] = phase === 'done' && Array.isArray(graded) ? (graded as unknown as SheetCheck[]) : live
   const all = cs.every((c) => c.pass)
   const raw = cells[at] ?? FIXED[at] ?? ''
   const refs = refsOf(edit ?? cells[at])
@@ -161,9 +166,11 @@ export default function SheetRoom({ goal, onLeave }: { goal: GoalId; onLeave: ()
       const t = setTimeout(() => setStep((s) => s + 1), MARK)
       return () => clearTimeout(t)
     }
+    if (graded === null) return /* code is still checking: the pins wait on the server */
+    if (graded === 'failed') { toast('The hand-in didn’t reach the server. Your sheet is still here.'); setPhase('work'); return }
     const t = setTimeout(() => setPhase('done'), 640)
     return () => clearTimeout(t)
-  }, [phase, step, cs])
+  }, [phase, step, cs, graded])
 
   const move = (dc: number, dr: number) => {
     const { col, row } = parseAddr(at)
@@ -225,11 +232,12 @@ export default function SheetRoom({ goal, onLeave }: { goal: GoalId; onLeave: ()
   const hand = () => {
     if (edit != null) { commit(at, edit); setEdit(null) }
     setStep(0)
+    send({ cells })
     setPhase('marking')
   }
   const barChecks = phase === 'marking' ? cs.map((c, i) => (i < step ? c : { ...c, pass: false, tried: false })) : cs
 
-  if (phase === 'done') return <Report kase={kase} cells={cells} vals={vals} cs={cs} onBack={() => { setPhase('work'); setAt('B8') }} onLeave={onLeave} />
+  if (phase === 'done') return <Report kase={kase} cells={cells} vals={vals} cs={cs} onBack={() => { reset(); setPhase('work'); setAt('B8') }} onLeave={onLeave} />
 
   const t = truthOf(vals)
   const note = kase.note
@@ -350,6 +358,7 @@ function Report({ kase, cells, vals, cs, onBack, onLeave }: {
   return (
     <main className="ar1-room is-end sh1-room is-report">
       <StudioReport
+        saved="Recorded in your Arena record"
         title={n === cs.length ? 'The numbers hold.' : `${n} of ${cs.length} hold up.`}
         sub={<>{kase.tab}: at {show(vals.B2, '₹')} a month, one {kase.who} is worth {show(t.ltv, '₹')} and costs {show(vals.B4, '₹')} to get. That’s {show(t.ratio, '×')} back, earned in {show(t.payback, 'months')} months. {yes ? 'Worth getting.' : 'Not yet worth getting.'}</>}
         artefact={<Grid cells={cells} vals={vals} pins={pinsOf(cs)} mini />}
@@ -362,7 +371,6 @@ function Report({ kase, cells, vals, cs, onBack, onLeave }: {
           practised: true,
         }]}
         next={next}
-        saved="Saved to your Notebook, under Numbers"
         acts={<button type="button" className="pill small" onClick={onBack}>Back to the sheet</button>}
         onLeave={onLeave}
       />
