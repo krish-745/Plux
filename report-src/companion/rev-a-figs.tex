@@ -1,16 +1,25 @@
 \newcommand{\moscowN}{%
 \begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
-\fill[gray!8] (0,0) rectangle (170,92);
-\fill[codeline!12] (0,81) rectangle (170,92);
-\node[anchor=west,text=black!75,font=\normalsize\bfseries] at (4,86.5) {Plux priorities};
-\node[anchor=east,text=black!75] at (166,86.5) {Priority = what breaks the promise if missing};
-\foreach \xx/\head/\colorx in {2/Must have/maroonc,44/Should have/codeline,86/Could have/llmline,128/Won't have now/greyline}{%
- \fill[white,rounded corners=2mm] (\xx,3) rectangle (\xx+40,78);
- \fill[\colorx!15,rounded corners=1mm] (\xx+1,68) rectangle (\xx+39,77);
- \node[font=\normalsize\bfseries,text=\colorx!80!black] at (\xx+20,72.5) {\head};}
-\foreach \xx/\yy/\txt/\col/\ang in {22/62/Rules-valid plans/maroonc/1,22/52/Real courses only/maroonc/-1,22/42/Adapt to change/maroonc/1,22/32/Honest refusals/maroonc/-1,22/22/Tested mastery/maroonc/1,22/12/Session memory/maroonc/-1,64/62/Short placement/codeline/-1,64/52/Side questions/codeline/1,64/42/Fast first proof/codeline/-1,64/32/Graceful failure/codeline/1,64/22/Repeatable plans/codeline/-1,106/62/Responsive replies/llmline/1}{%
- \node[fill=\col!13,draw=\col!25,minimum width=36mm,minimum height=8mm,rotate=\ang,drop shadow={shadow xshift=.3mm,shadow yshift=-.3mm,opacity=.15}] at (\xx,\yy) {\txt};}
-\node[align=center,text=greyline,text width=34mm] at (148,54) {Nearer-exam\\ reordering\\ (not implemented)};
+\fill[gray!6] (0,0) rectangle (170,104); \draw[gray!40] (0,0) rectangle (170,104);
+\node[anchor=west,font=\bfseries] at (3,99) {Requirements by priority}; \node[anchor=east,text=black!60] at (167,99) {priority = what breaks the promise to the student if it is missing};
+\draw[gray!40] (0,93) -- (170,93);
+\fill[maroonc!14] (2,3) rectangle (42,90); \fill[maroonc!45] (2,81) rectangle (42,90); \node[font=\bfseries] at (22,85.5) {Must have}; \node[anchor=east,font=\bfseries,text=black!55] at (41,85.5) {6};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,73.0) {\textbf{Valid plans}\\ \scriptsize every plan verified};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,60.4) {\textbf{Real courses only}\\ \scriptsize cited from graph};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,47.8) {\textbf{Adapts to change}\\ \scriptsize 422 of 422 cases};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,35.2) {\textbf{Honest refusals}\\ \scriptsize blocking rule shown};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,22.6) {\textbf{Tested mastery}\\ \scriptsize no self-report proof};
+\node[fill=white,draw=maroonc!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (22,10.0) {\textbf{Session memory}\\ \scriptsize 0 of 9 leaks};
+\fill[codeline!14] (44,3) rectangle (84,90); \fill[codeline!45] (44,81) rectangle (84,90); \node[font=\bfseries] at (64,85.5) {Should have}; \node[anchor=east,font=\bfseries,text=black!55] at (83,85.5) {5};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,73.0) {\textbf{Short placement}\\ \scriptsize 12 questions max};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,60.4) {\textbf{Side questions}\\ \scriptsize 0 invented answers};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,47.8) {\textbf{Fast first proof}\\ \scriptsize within 10 minutes};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,35.2) {\textbf{Graceful failure}\\ \scriptsize template reply};
+\node[fill=white,draw=codeline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (64,22.6) {\textbf{Same plan twice}\\ \scriptsize identical hash};
+\fill[llmline!14] (86,3) rectangle (126,90); \fill[llmline!45] (86,81) rectangle (126,90); \node[font=\bfseries] at (106,85.5) {Could have}; \node[anchor=east,font=\bfseries,text=black!55] at (125,85.5) {1};
+\node[fill=white,draw=llmline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (106,73.0) {\textbf{Fast response}\\ \scriptsize first lesson in 3 s};
+\fill[greyline!14] (128,3) rectangle (168,90); \fill[greyline!45] (128,81) rectangle (168,90); \node[font=\bfseries] at (148,85.5) {Won't have now}; \node[anchor=east,font=\bfseries,text=black!55] at (167,85.5) {1};
+\node[fill=white,draw=greyline!70,line width=.5pt,minimum width=37mm,minimum height=11.5mm,rotate=-0.8,drop shadow={shadow xshift=.4mm,shadow yshift=-.4mm,opacity=.25},align=left,text width=33mm,inner sep=1mm] at (148,73.0) {\textbf{Exam-near reorder}\\ \scriptsize not implemented};
 \end{tikzpicture}}
 
 \newcommand{\kanoN}{%
@@ -29,7 +38,7 @@
 \node[text=maroonc,anchor=west,fill=white,inner sep=1pt] at (17,20) {Must-be};
 \node[text=codeline,anchor=west,fill=white,inner sep=1pt] at (67,55) {Performance};
 \node[text=llmline!80!black,anchor=west,fill=white,inner sep=1pt] at (18,50) {Attractive};
-\foreach \xx/\yy/\num/\col in {36/29/1/maroonc,72/32/2/maroonc,42/27/3/codeline,69/46/4/codeline,48/43/5/llmline,83/54/6/llmline}{\node[circle,fill=\col,text=black!75,inner sep=1pt,minimum size=5mm,font=\normalsize\bfseries] at (\xx,\yy) {\num};}
+\foreach \xx/\yy/\num/\col in {36/29/1/maroonc,72/32/2/maroonc,42/27/3/codeline,69/46/4/codeline,48/43/5/llmline,88/50/6/llmline}{\node[circle,fill=\col,text=white,inner sep=1pt,minimum size=5mm,font=\normalsize\bfseries] at (\xx,\yy) {\num};}
 \node[anchor=north west,align=left,font=\normalsize] at (106,69) {\textbf{Feature key}\\[2mm] 1\quad Valid plans\\[1mm] 2\quad Real courses\\[1mm] 3\quad Adapts to change\\[1mm] 4\quad Short placement\\[1mm] 5\quad Fast first proof\\[1mm] 6\quad Side questions};
 \node[anchor=west,text=greyline] at (106,12) {Placements are hypotheses};
 \end{tikzpicture}}
