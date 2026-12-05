@@ -21,7 +21,8 @@ SLOTS = {"single": {"main"}, "split": {"left", "right"}, "stack": {"top", "botto
          "grid2x2": {"a", "b", "c", "d"}}
 FOCUS = re.compile(r'<f ref="([a-z][a-z0-9_.:-]{0,95})"(?: do="(circle|zoom|underline)")?>([^<>]+)</f>')
 UNSAFE_TEXT = re.compile(r"[<>]|(?:https?://|www\.|javascript:|data:|\]\s*\()", re.IGNORECASE)
-NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])")
+# a number may end a sentence ("right of 99."): only a following letter, digit or decimal part extends it
+NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?!\w|\.\d)")
 RESPONSE_NUMBER = re.compile(r"[+-]?\d+(?:\.\d+|/\d+)?")
 KEY_DISCLOSURE = re.compile(
     r"\b(?:answer(?:[ _-]key)?|correct (?:answer|option)|solution)\s*(?:[:=]|is\b)", re.IGNORECASE
@@ -203,6 +204,8 @@ class Compiler:
                 if {m.group() for m in NUMBER.finditer(clean)} - allowed:
                     raise SceneRejected("L8: narration contains an ungrounded number")
         elif isinstance(cmd, Draw):
+            if cmd.id not in self.ids and any(self.locations.get(i) == cmd.slot for i in self.components):
+                raise SceneRejected("G5: that slot already holds a component; board_clear it or use another slot")
             self.add(cmd.id, cmd.slot)
             self.component(cmd.id, cmd.data)
         elif isinstance(cmd, (Variant, Step, Ask)):
