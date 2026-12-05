@@ -10,9 +10,21 @@ import AgentSidebar from './AgentSidebar'
 import Spotlight from './spot'
 import TalkScreen from './TalkScreen'
 import { LOOKS, type SurfaceLook } from './Surface'
+import { useKeptPlace } from '@/base/sharedTop'
 import './agent.css'
 
-export default function AgentLayer({ look, setLook }: { look: SurfaceLook; setLook: (l: SurfaceLook) => void }) {
+/**
+ * A kept place (app/PlaceKeep.tsx) leaves this to the one PlaceKeep draws itself (`shared`): five copies of the sidebar
+ * meant a change of place swapped one for another, so the frame shut and reopened, the conversation's scroll began
+ * again and a half-typed message stayed behind in the copy that was hidden.
+ */
+export default function AgentLayer({ look, setLook, shared = false }: { look: SurfaceLook; setLook: (l: SurfaceLook) => void; shared?: boolean }) {
+  const kept = useKeptPlace()
+  if (kept && !shared) return null
+  return <Layer look={look} setLook={setLook} />
+}
+
+function Layer({ look, setLook }: { look: SurfaceLook; setLook: (l: SurfaceLook) => void }) {
   useTrack(agent)
 
   /* What's selected belongs to the page it was selected on: a new place starts with nothing selected. */
