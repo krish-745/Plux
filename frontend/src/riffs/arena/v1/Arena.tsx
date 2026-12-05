@@ -225,7 +225,20 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
             <span id="ar1-studio" className="ak-roster-word">Studio</span>
             <div className="ar1-tools">
               {STUDIO.map((t) => (
-                <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} data-tip={t.what} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
+                <a
+                  key={t.id}
+                  className="ar1-tool"
+                  href={`#${STUDIO_ROUTE[t.id]}`}
+                  data-tip={t.what}
+                  style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}
+                  onClick={(e) => {
+                    /* the same page turn as a room: a ring out of the tile, the workspace behind it */
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+                    e.preventDefault()
+                    const route = STUDIO_ROUTE[t.id]!
+                    sweepInto(() => (location.hash = route), { from: e.currentTarget })
+                  }}
+                >
                   <span className="ar1-tool-ic"><Icon name={t.icon} size={18} /></span>
                   <b>{t.word}</b>
                 </a>

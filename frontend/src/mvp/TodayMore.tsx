@@ -135,7 +135,7 @@ const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
  * Today is outlined, each dated exam sits on its own day with its short name, days gone are sunk. A course still
  * missing its date asks right on the calendar: tap its day (no date field), and the toast can undo it.
  */
-function ExamWeeks({ ask }: { ask: Exam | null }) {
+function ExamWeeks({ ask, onPicked }: { ask: Exam | null; onPicked?: () => void }) {
   const today = log.today
   const start = today - weekday(today)
   const last = Math.max(today + 20, ...exams.list.filter((e) => e.day !== null).map((e) => e.day!))
@@ -144,6 +144,7 @@ function ExamWeeks({ ask }: { ask: Exam | null }) {
   const pick = (d: number) => {
     if (!ask) return
     setExamDay(ask.course, d)
+    onPicked?.()
     toast(`${ask.short} ${ask.kind}, ${dayLabel(d)}`, { action: { label: 'Undo', onAction: () => { ask.day = null } } })
   }
   return (
@@ -168,12 +169,14 @@ function ExamWeeks({ ask }: { ask: Exam | null }) {
 
 export function ExamTile() {
   useTrack(exams, log)
+  /* progressive: the pop is the countdown and one way on; the weeks open only to date a paper that has no day yet */
+  const [picking, setPicking] = useState(false)
   const next = nextExam()
   const ask = undated()
   if (!next && !ask) return null
   const days = next ? next.day! - log.today : null
   return (
-    <span className="m-exam" tabIndex={0} data-req="EXM-02">
+    <span className="m-exam" tabIndex={0} data-req="EXM-02" onMouseLeave={() => setPicking(false)}>
       <Icon name="flag" bold size={18} />
       <b>{days === null || days === 0 ? <GlassTicker value={days === null ? '?' : 'Today'} /> : <RollingNumber value={`${days}d`} label={`${days} days`} />}</b>
       <span className="m-pop r-exam-pop">
@@ -185,16 +188,26 @@ export function ExamTile() {
         ) : (
           <span className="r-exam-head"><b>No exam dated yet</b></span>
         )}
-        <ExamWeeks ask={ask} />
-        {ask ? (
-          <small className="r-exam-ask">When’s your {ask.short} {ask.kind}? Tap its day.</small>
-        ) : null}
-        {next && (
-          /* EXM-03: the paper behind the countdown */
-          <a className="pill small ghosted r-exam-link" href="#map/exam">
-            What this paper asks <Icon name="arrow" size={14} />
-          </a>
+        {ask && (
+          <span className="r-exam-more" data-open={picking ? '' : undefined}>
+            <span>
+              <ExamWeeks ask={ask} onPicked={() => setPicking(false)} />
+            </span>
+          </span>
         )}
+        <span className="r-exam-ways">
+          {next && (
+            /* EXM-03: the paper behind the countdown */
+            <a className="pill small ghosted r-exam-link" href="#map/exam">
+              What this paper asks <Icon name="arrow" size={14} />
+            </a>
+          )}
+          {ask && !picking && (
+            <button type="button" className="pill small ghosted r-exam-link" onClick={() => setPicking(true)}>
+              <Icon name="plus" size={14} /> {ask.short} {ask.kind} date
+            </button>
+          )}
+        </span>
       </span>
     </span>
   )
