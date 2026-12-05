@@ -60,6 +60,8 @@ export function JudgePresets() {
     <>
       <section data-req="R-053">
         <h2>Judge presets</h2>
+        {/* GAP: sample. POST /api/admin/lab/presets/{preset} and /lever-suite exist on the backend and are not wired yet. */}
+        <p className="adm-sample" role="note">Sample: runs on the two sample personas in this browser. The backend’s preset route isn’t wired here yet.</p>
         <p className="muted">One click runs what a judge would try on {NAMES[who]}, and shows the plan before and after with the reasons. Nothing changes for the student until you send the change card.</p>
         <div className="mv-row">
           {PRESETS.map((p) => (
@@ -220,7 +222,8 @@ export function QuestionBank() {
   return (
     <>
       <section data-req="R-026 R-039">
-        <h2>Question bank</h2>
+        <h2>Question bank (sample)</h2>
+        {/* GAP: sample rows. GET /api/admin/lab/bank and /bank/coverage exist and are not wired yet. */}
         <div className="mv-row">
           <GlassTabs
             aria-label="Filter by trust"
@@ -272,7 +275,7 @@ export function QuestionBank() {
       </section>
 
       <section data-req="R-027">
-        <h2>Coverage for {NAMES.sde}</h2>
+        <h2>Coverage for {NAMES.sde} (sample)</h2>
         <table className="mv-table plain">
           <thead>
             <tr>
@@ -311,7 +314,8 @@ export function ProofRule() {
   const split = rows.filter((x) => !x.agree).length
   return (
     <section data-req="R-025 R-246">
-      <h2>Proof rule</h2>
+      <h2>Proof rule (sample)</h2>
+      {/* GAP: sample cards. GET /api/admin/lab/proof-rule exists and is not wired yet; the live rule is on Backend above. */}
       <p className="muted">
         <b>In use:</b> the fast-K bar (3 right, at 75% or better, the last one without a hint), with Elo for item difficulty once the bank is calibrated. <b>Shadow:</b> prototype 2’s cautious bound (90% lower bound above 0.6) runs on the same answers and is only logged. The switch waits on the e12 run: false Proven at 5% or under.
       </p>
