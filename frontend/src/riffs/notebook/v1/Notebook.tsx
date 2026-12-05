@@ -624,7 +624,7 @@ function OnePage({ book }: { book: Book }) {
     <CheatSheet
       course={book.title}
       exam={book.exam?.split(' in ')[0] ?? 'Next exam'}
-      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: PAPER[x.skill] }))}
+      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: hideUnbuilt ? undefined : PAPER[x.skill] }))}
       misses={misses.map((b) => ({ q: b.text, right: b.right ?? '' }))}
       onDownload={download}
     />
