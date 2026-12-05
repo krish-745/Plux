@@ -17,6 +17,12 @@ def jsonl(path):
     return []
 
 
+def json_rows(path):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return []
+
+
 def write_jsonl(path, rows):
     path.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows), encoding="utf-8")
 
@@ -106,7 +112,7 @@ def main():
     corpus = Corpus(args.seed)
     items = list(corpus.served_items())
     rows = (corpus.direct_baseline() if args.baseline else
-            [row for graph in corpus.graphs for row in jsonl(args.seed / graph / "teaching_sources.jsonl")])
+            [row for graph in corpus.graphs for row in json_rows(args.seed / graph / "teaching_sources.json")])
     coverage, missing = evaluate(items, rows)
     if args.coverage_out:
         write_jsonl(args.coverage_out, coverage)

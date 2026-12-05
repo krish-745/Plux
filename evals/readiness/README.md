@@ -73,6 +73,6 @@ corresponding count is zero observed and its input flag records the omission.
 
 Teaching-source shares use eligible release question IDs grouped by graph and
 bank item source. `--teaching-ref` selects the T216
-`kg/<graph>/teaching_sources.jsonl` exports and defaults to the graph ref.
+`kg/<graph>/teaching_sources.json` exports and defaults to the graph ref.
 Missing exports yield unknown shares. Provenance counts can overlap, and
 origin candidates do not count as teaching links.
