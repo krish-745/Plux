@@ -1,13 +1,14 @@
 /**
  * Zod schemas for every Board command (prototype/api/board/schema.py, plus the gen registry's draw data and the P1
- * `board_compose`), and the parse step every command goes through on arrival. Two shapes:
+ * compose kind), and the parse step every command goes through on arrival. Two shapes:
  * - draft: exactly what the backend's pydantic model accepts from the model (the parity fixtures test this one);
  * - wire: a compiled command as the server sends it, which may add the fields its compiler fills in (focus offsets,
- *   say seqs, an ask's prompt and options). Anything else extra fails.
+ *   say seqs, an ask's prompt and options, a compose's layout). Anything else extra fails.
  */
 import { z } from 'zod'
-import { Pattern } from './blocks'
+import { ComposeLayout } from './blocks'
 import { GenComponent } from './components'
+import type { Command, LiveBeat, ServerEvent } from '../types'
 
 const obj = z.strictObject
 export const Id = z.string().regex(/^[a-z][a-z0-9_-]{0,63}$/)
@@ -29,21 +30,21 @@ export const AskC = obj({ command: z.literal('board_ask'), component_id: Id, ask
 export const Variant = obj({ command: z.literal('board_variant'), component_id: Id, data: GenComponent })
 export const Cite = obj({ command: z.literal('board_cite'), citation_id: Target })
 export const Checkpoint = obj({ command: z.literal('board_checkpoint'), name: Id })
-/** P1: a visual composed from blocks in a pattern. Never graded; code lays it out. */
-export const Compose = obj({ command: z.literal('board_compose'), id: Id, slot: Slot, spec: Pattern })
 
-export const DraftCommand = z.discriminatedUnion('command', [Layout, Clear, Write, Draw, Step, Mark, Point, Zoom, Say, AskC, Variant, Cite, Checkpoint, Compose])
+export const DraftCommand = z.discriminatedUnion('command', [Layout, Clear, Write, Draw, Step, Mark, Point, Zoom, Say, AskC, Variant, Cite, Checkpoint])
 export const DraftBeat = obj({ name: BeatName, commands: z.array(DraftCommand).min(1).max(16) })
 export const DraftScene = obj({ v: z.literal(1), skill_id: Id, title: Text, beats: z.array(DraftBeat).min(3).max(8) })
 
 /* ── the wire: compiled additions ── */
 const SceneFocus = obj({ target: z.string().max(96), action: z.enum(['point', 'circle', 'zoom', 'underline']), offset: z.number().int().min(0) })
+/** A compose draw carries the server's layout: the box each block is drawn in. */
+const laid = { layout: ComposeLayout.optional() }
 const focus = { focus: z.array(SceneFocus).max(8).optional() }
 export const WireCommand = z.discriminatedUnion('command', [
-  Layout, Clear, Write.extend(focus), Draw, Step, Mark, Point, Zoom,
+  Layout, Clear, Write.extend(focus), Draw.extend(laid), Step, Mark, Point, Zoom,
   Say.extend({ ...focus, say_seq: z.array(z.number().int()).max(8).optional() }),
   AskC.extend({ prompt: z.string().max(280).optional(), options: z.array(obj({ id: z.string().max(32), label: z.string().max(64) })).max(12).optional() }),
-  Variant, Cite, Checkpoint, Compose
+  Variant.extend(laid), Cite, Checkpoint
 ])
 export type WireCommandT = z.infer<typeof WireCommand>
 
@@ -72,4 +73,18 @@ export function parseBeat(raw: unknown, at = 'beat'): { name: z.infer<typeof Bea
     return null
   }
   return { name: name.data, commands: b.commands.map((c, i) => parseCommand(c, `${at}.${i}`)).filter((c): c is WireCommandT => c !== null) }
+}
+
+/** An event as it arrives on the channel: a `beat` keeps only the commands that parse (its name must be known), a
+ *  `command` preview that fails is dropped whole. Every other event passes through. */
+export function checked(e: ServerEvent): ServerEvent | null {
+  if (e.type === 'beat') {
+    const b = parseBeat(e.beat, `beat ${e.index}`)
+    return b ? { ...e, beat: b as unknown as LiveBeat } : null
+  }
+  if (e.type === 'command') {
+    const c = parseCommand(e.command, `beat ${e.beat}.${e.index}`)
+    return c ? { ...e, command: c as unknown as Command } : null
+  }
+  return e
 }

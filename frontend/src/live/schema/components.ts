@@ -4,6 +4,7 @@
  * Strict means: an int field takes only whole numbers, a string field only strings, and an unknown key fails.
  */
 import { z } from 'zod'
+import { Compose } from './blocks'
 
 const int = (min: number, max: number) => z.number().int().min(min).max(max)
 export const Num = int(-10_000, 10_000)
@@ -58,6 +59,8 @@ export const Grid = obj({ component: z.literal('grid'), columns: z.array(Short).
 export const GenComponent = z.discriminatedUnion('component', [
   Tree, Funnel, Stack, Table, Equation, Schedule, Matrix, Contrast,
   Graph, Sort, ProbTree, Confusion, Timeline, Flow, Loop, Chart, Compound, Market,
-  Diagram, Compare, Steps, Code, Plot, Grid
+  Diagram, Compare, Steps, Code, Plot, Grid,
+  /* P1: a visual composed from designed blocks in a fixed template (blocks.ts). Never graded; the server lays it out. */
+  Compose
 ])
 export type GenComponentT = z.infer<typeof GenComponent>

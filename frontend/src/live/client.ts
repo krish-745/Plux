@@ -11,6 +11,7 @@
  * `?api=` names the backend's own address.
  */
 import { MockServer } from './mock'
+import { checked } from './schema/commands'
 import type { AudioSink, ClientMsg, EventOf, Latency, LiveStudent, ServerEvent, Transport, TurnMode } from './types'
 
 export interface TurnState {
@@ -150,7 +151,11 @@ export class LiveClient {
 
   /* ── internals ── */
 
-  private emit(e: ServerEvent) {
+  private emit(raw: ServerEvent) {
+    /* P1: every board command is parsed with its Zod schema before it reaches the Board; a bad one is dropped and
+       logged (schema/commands.ts), never rendered. */
+    const e = checked(raw)
+    if (!e) return
     this.track(e)
     for (const fn of [...this.listeners]) {
       try {

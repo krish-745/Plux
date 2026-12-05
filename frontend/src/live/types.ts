@@ -7,6 +7,8 @@
  * lane (src/voice/) all read this file.
  */
 
+import type { ComposeLayoutT, ComposeT } from './schema/blocks'
+
 /* ── Scene commands, as the backend compiles them (prototype/api/board/schema.py + runtime.py) ── */
 
 export type Slot = 'main' | 'left' | 'right' | 'top' | 'bottom' | 'a' | 'b' | 'c' | 'd'
@@ -35,7 +37,8 @@ export type Command =
   | { command: 'board_layout'; template: Template }
   | { command: 'board_clear'; region?: Slot | 'all'; keep?: string[] }
   | { command: 'board_write'; id: string; slot?: Slot; near?: string; kind?: WriteKind; content: string; style?: WriteStyle; focus?: SceneFocus[] }
-  | { command: 'board_draw'; id: string; slot: Slot; data: BackendComponent }
+  /** P1: `data` may be a compose (designed blocks in a template, never graded); the server sends its `layout`. */
+  | { command: 'board_draw'; id: string; slot: Slot; data: BackendComponent | ComposeT; layout?: ComposeLayoutT }
   | { command: 'board_step'; component_id: string; op: 'insert'; value: number }
   | { command: 'board_mark'; target: string; style: MarkStyle; from?: string }
   | { command: 'board_point'; target: string; hold_ms?: number }
@@ -69,8 +72,12 @@ export type ServerEvent = { turn_id?: string } & (
   | { type: 'turn_start'; conversation_id: string }
   | { type: 'text_delta'; text: string }
   | { type: 'tool'; name: string; args?: unknown; result_summary?: string }
-  | { type: 'scene_start'; session_id: string; skill_id: string; title: string; source: 'stock' | 'cache' | 'model'; beats: number }
+  | { type: 'scene_start'; session_id: string; skill_id: string; title: string; source: 'stock' | 'cache' | 'model' | 'explain'; beats: number; opener?: 'stock' | 'explain' }
   | { type: 'beat'; session_id: string; index: number; beat: LiveBeat }
+  /** Lane D: one command the moment it passes its lints; the full `beat` still follows, so this is a preview only. */
+  | { type: 'command'; session_id: string; beat: number; index: number; command: Command }
+  /** Lane D: the lesson is whole, or was cut after a failed repair (the beats already sent stay). */
+  | { type: 'scene_end'; session_id: string; source: string; complete: boolean; stats: { first_command_ms?: number | null; first_beat_ms?: number | null; total_ms?: number | null; model_join_ms?: number | null } }
   /** `ref`: over the stream fallback (no audio frames) the line's audio is fetched by reference, /api/speech/tts. */
   | { type: 'say'; seq: number; text: string; focus: SayFocus[]; beat?: number; ref?: string }
   | { type: 'audio_start'; seq: number; rate: number; format: 'pcm_s16le' }

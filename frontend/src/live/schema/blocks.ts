@@ -1,123 +1,129 @@
 /**
- * Board blocks and patterns (P1, product lead 5 Dec: "make the components more granular so that it can auto-use").
- * The model composes a visual from small designed blocks placed in a fixed pattern; code does all layout, spacing and
- * drawing (src/scenes/blocks/). Every field is bounded: enumerated variants, tones rather than colours, short texts,
- * capped counts, ids a focus tag can point at (`<compose id>.<block id>`). There is no free coordinate, size, colour,
- * style or block type, and nothing here is graded (graded asks stay on checked kinds).
+ * Board blocks: the Zod mirror of the server's designed blocks and templates (prototype/api/board/blocks.py, which
+ * wins on any difference). The model picks a template, picks blocks from this closed set and fills their props
+ * (enumerated variants, bounded text, ids); the server lays them out and sends the boxes (`ComposeLayout`); the
+ * Board draws each block in its box. No block takes a coordinate, a colour or a size.
  *
- * The backend's pydantic types (board/blocks.py, lane D) are the contract; this mirrors them and the shared fixtures
- * (board/gen/fixtures) pin the two to the same verdicts.
+ * `superRefine` runs the model-level rules R1-R11 with the rule id first in the message, as pydantic does, so the
+ * shared fixtures (board/gen/fixtures/compose.*.json) can check both sides agree.
  */
 import { z } from 'zod'
 
 const obj = z.strictObject
-const text = (max: number) => z.string().min(1).max(max)
-const int = (min: number, max: number) => z.number().int().min(min).max(max)
-
 export const BlockId = z.string().regex(/^[a-z][a-z0-9_]{0,15}$/)
-/** Colour comes from tone only: the board's palette decides what each means. */
-export const Tone = z.enum(['plain', 'accent', 'good', 'warn', 'muted'])
-export const OPS = ['+', '−', '×', '÷', '=', '→'] as const
+/** Bounded text with no markup and no line breaks. */
+const t = (n: number) => z.string().min(1).max(n).regex(/^[^<>\n]*$/)
+export const Tone = z.enum(['neutral', 'accent', 'good', 'warn', 'bad', 'muted'])
+export const Side = z.enum(['left', 'right'])
+const int = (lo: number, hi: number) => z.number().int().min(lo).max(hi)
 
-/* ── blocks ── */
-export const Node = obj({ block: z.literal('node'), id: BlockId, label: text(24), tone: Tone.optional(), shape: z.enum(['round', 'box']).optional() })
-export const StepB = obj({ block: z.literal('step'), id: BlockId, label: text(48), tone: Tone.optional() })
-export const Badge = obj({ block: z.literal('badge'), id: BlockId, label: text(16), value: text(12), tone: Tone.optional() })
-export const LabelB = obj({ block: z.literal('label'), id: BlockId, text: text(48), tone: Tone.optional() })
-export const Cell = obj({ block: z.literal('cell'), id: BlockId, text: text(20), variant: z.enum(['head', 'plain', 'value']).optional(), tone: Tone.optional() })
-export const Bar = obj({ block: z.literal('bar'), id: BlockId, label: text(16), value: int(-10_000, 10_000), tone: Tone.optional() })
-export const PointB = obj({ block: z.literal('point'), id: BlockId, x: int(-10_000, 10_000), y: int(-10_000, 10_000), label: text(16).optional(), tone: Tone.optional() })
-export const Band = obj({ block: z.literal('band'), id: BlockId, from: int(-10_000, 10_000), to: int(-10_000, 10_000), label: text(16), tone: Tone.optional() })
-export const Bracket = obj({ block: z.literal('bracket'), id: BlockId, from: BlockId, to: BlockId, label: text(24) })
-export const Callout = obj({ block: z.literal('callout'), id: BlockId, text: text(120), variant: z.enum(['note', 'rule', 'warn']).optional() })
-export const CodeLine = obj({ block: z.literal('codeline'), id: BlockId, text: z.string().max(72), hl: z.boolean().optional(), indent: int(0, 4).optional() })
-export const Term = obj({ block: z.literal('term'), id: BlockId, text: text(16), op: z.enum(OPS).optional(), tone: Tone.optional() })
-export const Tick = obj({ block: z.literal('tick'), id: BlockId, at: text(12), text: text(40), tone: Tone.optional() })
+export const Node = obj({ type: z.literal('node'), id: BlockId, label: t(28), variant: z.enum(['plain', 'accent', 'muted', 'start', 'end', 'decision']).default('plain'), side: Side.nullish() })
+export const Edge = obj({ type: z.literal('edge'), id: BlockId, from: BlockId, to: BlockId, variant: z.enum(['arrow', 'line', 'dashed']).default('arrow'), label: t(14).nullish() })
+export const Label = obj({ type: z.literal('label'), id: BlockId, text: t(40), variant: z.enum(['title', 'caption', 'note']).default('caption'), near: BlockId.nullish(), side: Side.nullish() })
+export const Badge = obj({ type: z.literal('badge'), id: BlockId, value: z.string().min(1).max(10).regex(/^[0-9+\-.,/%: ]+$/), unit: t(8).nullish(), tone: Tone.default('neutral'), near: BlockId })
+export const Step = obj({ type: z.literal('step'), id: BlockId, text: t(40), state: z.enum(['todo', 'now', 'done']).default('todo'), side: Side.nullish() })
+export const Cell = obj({ type: z.literal('cell'), id: BlockId, row: int(0, 5), col: int(0, 3), text: t(20), variant: z.enum(['head', 'body', 'key']).default('body') })
+export const Bar = obj({ type: z.literal('bar'), id: BlockId, label: t(14), value: int(0, 100_000), tone: Tone.default('neutral') })
+export const Axis = obj({ type: z.literal('axis'), id: BlockId, label: t(20) })
+export const Tick = obj({ type: z.literal('tick'), id: BlockId, when: t(12), text: t(32), tone: Tone.default('neutral') })
+export const Bracket = obj({ type: z.literal('bracket'), id: BlockId, over: z.array(BlockId).min(2).max(6), text: t(24) })
+export const Highlight = obj({ type: z.literal('highlight'), id: BlockId, target: BlockId, tone: z.enum(['focus', 'good', 'warn']).default('focus') })
+export const Callout = obj({ type: z.literal('callout'), id: BlockId, text: t(120), title: t(24).nullish(), tone: z.enum(['note', 'key', 'warn']).default('note'), side: Side.nullish() })
+export const CodeLine = obj({ type: z.literal('code_line'), id: BlockId, code: z.string().min(1).max(56).regex(/^[^\n]*$/), lang: z.enum(['python', 'sql', 'c', 'java', 'javascript', 'pseudo']).default('pseudo'), state: z.enum(['plain', 'focus', 'dim']).default('plain') })
+export const Term = obj({ type: z.literal('term'), id: BlockId, text: t(12), role: z.enum(['var', 'num', 'op', 'eq', 'result']).default('var'), sub: t(6).nullish() })
 
-export const ChainItem = z.discriminatedUnion('block', [Node, StepB, Badge])
-export const TreeNode = Node.extend({ parent: BlockId.optional() })
-export const StackItem = z.discriminatedUnion('block', [Callout, CodeLine, Term, Tick, LabelB, Badge, StepB])
-const Side = obj({ title: text(24), tone: Tone.optional(), items: z.array(LabelB).min(1).max(5) })
+export const Block = z.discriminatedUnion('type', [Node, Edge, Label, Badge, Step, Cell, Bar, Axis, Tick, Bracket, Highlight, Callout, CodeLine, Term])
+export type BlockT = z.infer<typeof Block>
+export const Template = z.enum(['chain', 'tree', 'grid', 'axis', 'compare', 'stack'])
+export type TemplateT = z.infer<typeof Template>
 
-/* ── patterns: where code puts the blocks ── */
-export const Chain = obj({ pattern: z.literal('chain'), direction: z.enum(['across', 'down']).optional(), items: z.array(ChainItem).min(2).max(6), links: z.array(z.string().max(16)).optional(), brackets: z.array(Bracket).max(2).optional() })
-export const TreeP = obj({ pattern: z.literal('tree'), nodes: z.array(TreeNode).min(2).max(10) })
-export const GridP = obj({ pattern: z.literal('grid'), head: z.array(Cell).min(1).max(5), rows: z.array(z.array(Cell).min(1).max(5)).min(1).max(6), band: obj({ row: int(0, 5).optional(), col: int(0, 4).optional(), tone: Tone }).optional() })
-export const Axis = obj({ pattern: z.literal('axis'), x: text(16), y: text(16), bars: z.array(Bar).min(2).max(8).optional(), points: z.array(PointB).min(2).max(12).optional(), join: z.boolean().optional(), band: Band.optional() })
-export const CompareP = obj({ pattern: z.literal('compare'), left: Side, right: Side, verdict: Callout.optional() })
-export const StackP = obj({ pattern: z.literal('stack'), items: z.array(StackItem).min(1).max(10) })
-
-const ids = (spec: Pattern): string[] => {
-  switch (spec.pattern) {
-    case 'chain':
-      return [...spec.items.map((b) => b.id), ...(spec.brackets ?? []).map((b) => b.id)]
-    case 'tree':
-      return spec.nodes.map((n) => n.id)
-    case 'grid':
-      return [...spec.head, ...spec.rows.flat()].map((c) => c.id)
-    case 'axis':
-      return [...(spec.bars ?? []), ...(spec.points ?? []), ...(spec.band ? [spec.band] : [])].map((b) => b.id)
-    case 'compare':
-      return [...spec.left.items, ...spec.right.items, ...(spec.verdict ? [spec.verdict] : [])].map((b) => b.id)
-    case 'stack':
-      return spec.items.map((b) => b.id)
-  }
+export const OVERLAYS = new Set(['edge', 'highlight', 'bracket'])
+const DECOR = ['label', 'badge', 'highlight', 'bracket']
+export const TEMPLATE_BLOCKS: Record<TemplateT, Set<string>> = {
+  chain: new Set(['node', 'step', 'term', 'edge', ...DECOR]),
+  tree: new Set(['node', 'edge', ...DECOR]),
+  grid: new Set(['cell', ...DECOR]),
+  axis: new Set(['axis', 'bar', 'tick', ...DECOR]),
+  compare: new Set(['node', 'step', 'callout', ...DECOR]),
+  stack: new Set(['step', 'code_line', 'callout', 'term', 'node', ...DECOR])
 }
+const CHAIN_ITEMS = new Set(['node', 'step', 'term'])
+const STACK_ITEMS = new Set(['step', 'code_line', 'callout', 'label', 'term', 'node'])
 
-/** L3: what a student sees as separate things. Runs of code lines, equation terms or timeline ticks read as one. */
-export function visibleCount(spec: Pattern): number {
-  switch (spec.pattern) {
-    case 'chain':
-      return spec.items.length + (spec.brackets?.length ?? 0)
-    case 'tree':
-      return spec.nodes.length
-    case 'grid':
-      return spec.rows.length + 1
-    case 'axis':
-      return (spec.bars?.length ?? 0) + (spec.points?.length ?? 0) + (spec.band ? 1 : 0)
-    case 'compare':
-      return spec.left.items.length + spec.right.items.length + (spec.verdict ? 1 : 0)
-    case 'stack': {
-      let n = 0
-      spec.items.forEach((b, i) => {
-        const group = b.block === 'codeline' || b.block === 'term' || b.block === 'tick'
-        if (!group || spec.items[i - 1]?.block !== b.block) n++
-      })
-      return n
-    }
+const refsOf = (b: BlockT): string[] =>
+  b.type === 'edge' ? [b.from, b.to] : b.type === 'bracket' ? b.over : b.type === 'highlight' ? [b.target] : (b.type === 'label' || b.type === 'badge') && b.near ? [b.near] : []
+
+/** R1-R11 (blocks.py). Returns the first broken rule's message, rule id first, or null. */
+export function ruleOf(template: TemplateT, blocks: BlockT[]): string | null {
+  const ids = blocks.map((b) => b.id)
+  if (new Set(ids).size !== ids.length) return 'R1: block ids must be unique'
+  const by = new Map(blocks.map((b) => [b.id, b]))
+  for (const b of blocks) {
+    if (refsOf(b).some((r) => !by.has(r) || r === b.id)) return `R2: ${b.id} refers to a block that isn't here`
+    if (!TEMPLATE_BLOCKS[template].has(b.type)) return `R3: ${template} has no ${b.type} block`
   }
-}
-
-export const Pattern = z
-  .discriminatedUnion('pattern', [Chain, TreeP, GridP, Axis, CompareP, StackP])
-  .superRefine((spec, ctx) => {
-    const all = ids(spec)
-    if (new Set(all).size !== all.length) ctx.addIssue({ code: 'custom', message: 'block ids must be unique' })
-    if (visibleCount(spec) > 12) ctx.addIssue({ code: 'custom', message: 'L3: at most 12 visible elements' })
-    if (spec.pattern === 'chain') {
-      if (spec.links && spec.links.length !== spec.items.length - 1) ctx.addIssue({ code: 'custom', message: 'a chain has one link label per gap' })
-      const at = (id: string) => spec.items.findIndex((b) => b.id === id)
-      for (const b of spec.brackets ?? []) if (at(b.from) < 0 || at(b.to) < at(b.from)) ctx.addIssue({ code: 'custom', message: 'a bracket spans items of the chain, in order' })
+  if (blocks.filter((b) => !OVERLAYS.has(b.type)).length > 12) return 'R4: at most 12 visible blocks'
+  const edges = blocks.filter((b): b is z.infer<typeof Edge> => b.type === 'edge')
+  if (edges.some((e) => !CHAIN_ITEMS.has(by.get(e.from)!.type) || !CHAIN_ITEMS.has(by.get(e.to)!.type))) return 'R11: edges join nodes, steps or terms'
+  if (template === 'chain') {
+    const items = blocks.filter((b) => CHAIN_ITEMS.has(b.type)).map((b) => b.id)
+    if (items.length < 2 || items.length > 6) return 'R5: a chain has 2 to 6 items'
+    if (edges.some((e) => Math.abs(items.indexOf(e.from) - items.indexOf(e.to)) !== 1)) return 'R5: chain edges join neighbours'
+  } else if (template === 'tree') {
+    const nodes = blocks.filter((b) => b.type === 'node').map((b) => b.id)
+    if (nodes.length < 2 || nodes.length > 10) return 'R6: a tree has 2 to 10 nodes'
+    const parent = new Map<string, string>()
+    for (const e of edges) {
+      if (parent.has(e.to)) return 'R6: a tree node has one parent'
+      parent.set(e.to, e.from)
     }
-    if (spec.pattern === 'tree') {
-      const roots = spec.nodes.filter((n) => !n.parent)
-      const byId = new Map(spec.nodes.map((n) => [n.id, n]))
-      if (roots.length !== 1) ctx.addIssue({ code: 'custom', message: 'a tree has exactly one root' })
-      for (const n of spec.nodes) {
-        if (n.parent && !byId.has(n.parent)) ctx.addIssue({ code: 'custom', message: `no parent "${n.parent}"` })
-        let d = 0
-        for (let p = n.parent; p && d < 12; p = byId.get(p)?.parent) d++
-        if (d > 3) ctx.addIssue({ code: 'custom', message: 'a tree is at most 4 levels deep' })
-        if (spec.nodes.filter((c) => c.parent === n.id).length > 3) ctx.addIssue({ code: 'custom', message: 'a node has at most 3 children' })
+    if (nodes.filter((n) => !parent.has(n)).length !== 1) return 'R6: a tree has exactly one root'
+    for (const n of nodes) {
+      const seen = new Set<string>()
+      for (let cur = n; parent.has(cur); cur = parent.get(cur)!) {
+        if (seen.has(cur)) return 'R6: a tree has no cycles'
+        seen.add(cur)
       }
     }
-    if (spec.pattern === 'grid' && spec.rows.some((r) => r.length !== spec.head.length)) ctx.addIssue({ code: 'custom', message: 'every row has one cell per column' })
-    if (spec.pattern === 'axis') {
-      if (!!spec.bars === !!spec.points) ctx.addIssue({ code: 'custom', message: 'an axis shows bars or points, not both' })
-      if (spec.band && spec.band.to <= spec.band.from) ctx.addIssue({ code: 'custom', message: 'a band runs from low to high' })
-    }
-  })
-export type Pattern = z.infer<typeof Chain> | z.infer<typeof TreeP> | z.infer<typeof GridP> | z.infer<typeof Axis> | z.infer<typeof CompareP> | z.infer<typeof StackP>
-export type Block = z.infer<typeof Node> | z.infer<typeof StepB> | z.infer<typeof Badge> | z.infer<typeof LabelB> | z.infer<typeof Cell> | z.infer<typeof Bar> | z.infer<typeof PointB> | z.infer<typeof Band> | z.infer<typeof Bracket> | z.infer<typeof Callout> | z.infer<typeof CodeLine> | z.infer<typeof Term> | z.infer<typeof Tick>
-export type ToneT = z.infer<typeof Tone>
-export const blockIds = ids
+  } else if (template === 'grid') {
+    const cells = blocks.flatMap((b) => (b.type === 'cell' ? [`${b.row},${b.col}`] : []))
+    if (!cells.length || new Set(cells).size !== cells.length) return 'R7: grid cells need unique row and column'
+  } else if (template === 'axis') {
+    const n = (k: string) => blocks.filter((b) => b.type === k).length
+    const [bars, ticks] = [n('bar'), n('tick')]
+    if (n('axis') !== 1 || (bars && ticks) || bars + ticks < 2 || bars + ticks > 8) return 'R8: one axis with 2 to 8 bars or 2 to 8 ticks'
+  } else if (template === 'compare') {
+    const sided = blocks.filter((b) => b.type === 'node' || b.type === 'step' || b.type === 'label' || b.type === 'callout') as { type: string; side?: string | null }[]
+    if (sided.some((b) => b.side == null)) return 'R9: compare blocks need a side'
+    for (const s of ['left', 'right']) if (sided.filter((b) => b.side === s && b.type !== 'label').length > 5) return 'R9: at most 5 items per side'
+  } else if (template === 'stack') {
+    const n = blocks.filter((b) => STACK_ITEMS.has(b.type) && !(b.type === 'label' && b.near)).length
+    if (n < 1 || n > 7) return 'R10: a stack has 1 to 7 items'
+  }
+  return null
+}
+
+export const Compose = obj({ component: z.literal('compose'), template: Template, blocks: z.array(Block).min(1).max(16) }).superRefine((c, ctx) => {
+  const broken = ruleOf(c.template, c.blocks)
+  if (broken) ctx.addIssue({ code: 'custom', message: broken })
+})
+export type ComposeT = z.infer<typeof Compose>
+
+/** Visible blocks (L3 counts these): every block but edges, highlights and brackets. */
+export const visibleCount = (c: Pick<ComposeT, 'blocks'>) => c.blocks.filter((b) => !OVERLAYS.has(b.type)).length
+
+/* ── the server's layout, sent with a compose draw: slot pixels, text pre-wrapped at 14 px ── */
+const px = z.number().min(-1).max(2000)
+export const LayoutBox = obj({
+  id: BlockId, type: z.string().regex(/^[a-z_]{1,16}$/), x: px, y: px, w: px, h: px,
+  lines: z.array(z.string().max(160)).max(12),
+  when: z.string().max(12).optional(),
+  bar: obj({ x: px, w: px, h: px, base: px, value: z.number() }).optional()
+})
+export const LayoutLink = z.union([
+  obj({ id: BlockId, from: BlockId, to: BlockId, variant: z.enum(['arrow', 'line', 'dashed']), label: z.string().max(14).nullish() }),
+  obj({ id: BlockId, highlight: BlockId, tone: z.enum(['focus', 'good', 'warn']) })
+])
+export const ComposeLayout = obj({ w: px, h: px, template: Template, boxes: z.array(LayoutBox).max(40), links: z.array(LayoutLink).max(32) })
+export type ComposeLayoutT = z.infer<typeof ComposeLayout>
+export type LayoutBoxT = z.infer<typeof LayoutBox>

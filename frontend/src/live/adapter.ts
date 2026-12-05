@@ -247,7 +247,7 @@ export class LiveLesson {
   readonly skillId: string
   readonly card: string
   readonly title: string
-  readonly source: 'stock' | 'cache' | 'model'
+  readonly source: 'stock' | 'cache' | 'model' | 'explain'
   readonly total: number
   readonly beats: (LiveBeat | undefined)[] = []
   /** Spoken lines from `say` events, by the beat they belong to. */
@@ -350,7 +350,8 @@ export class LiveLesson {
 
   private rebuild() {
     const p = this.beats[0]
-    const draw = p?.commands.find((c): c is Extract<Command, { command: 'board_draw' }> => c.command === 'board_draw')
+    /* The checked drawing; a compose (P1 blocks) is drawn beside it, never graded. */
+    const draw = p?.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && c.data.component !== 'compose')
     if (!draw) return
     const ask = p!.commands.find((c): c is Extract<Command, { command: 'board_ask' }> => c.command === 'board_ask')
     if (!this.front) this.front = toFront(draw.data, ask?.prompt)
