@@ -302,6 +302,15 @@ export function createVoice(deps: VoiceDeps = {}) {
     return true
   }
 
+  async function lineText(seq: number, ms = 800): Promise<string | null> {
+    for (let waited = 0; ; waited += 40) {
+      const t = player.get(seq)?.text
+      if (t) return t
+      if (waited >= ms) return null
+      await sleep(40)
+    }
+  }
+
   /* ---------- voice in ---------- */
 
   const listeners = new Set<(text: string, mode: TurnMode) => void>()
@@ -479,6 +488,8 @@ export function createVoice(deps: VoiceDeps = {}) {
     attach,
     /** Someone typed a turn while Plux talked: that cuts it off too. */
     typed: () => void barge(),
+    /** The text of the server's line `seq` (its `say` event), waiting up to `ms` for it; null if it never came. */
+    lineText,
     /** Each transcribed turn, for the chat to show what was heard. */
     onHeard: (f: (text: string, mode: TurnMode) => void) => (listeners.add(f), () => void listeners.delete(f)),
     /** Tests and the e2e run press and release directly. */

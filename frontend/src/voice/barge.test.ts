@@ -217,4 +217,16 @@ describe('chat-reply lines', () => {
     expect(r.started).toHaveLength(0)
     expect(r.v.player.get(30)?.claimed).toBe(false)
   })
+
+  it('the server’s grade feedback line is the Board’s to speak: its text is found by seq, and it is never played loose', async () => {
+    const r = rig()
+    r.v.onEvent({ type: 'graded', session_id: 's', beat: 0, correct: false, feedback_say_seq: 41 })
+    const text = r.v.lineText(41, 500)
+    setTimeout(() => r.v.onEvent({ type: 'say', seq: 41, text: 'Not this time. It’s 7.', focus: [] }), 60)
+    expect(await text).toBe('Not this time. It’s 7.')
+    r.v.onAudio(41, tone(500))
+    await new Promise((res) => setTimeout(res, 20))
+    expect(r.started).toHaveLength(0)
+    expect(await r.v.lineText(99, 0)).toBeNull()
+  })
 })

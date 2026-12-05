@@ -145,7 +145,7 @@ function createBoard(mvp = false, showTour = true) {
     via: '' as Transport | ''
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
-  const X = { loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '' }
+  const X = { loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '', feedback: null as string | null }
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
@@ -502,6 +502,8 @@ function createBoard(mvp = false, showTour = true) {
     const response = responseFor(front, sData(), sAsk(), pick, l.askOf(beat)?.options ?? l.askOf(0)?.options)
     if (response === null) return local
     const g = await client.answer(l.sessionId, beat, response)
+    /* The server says its own verdict (feedback_say_seq): the Board speaks that line, so its audio plays in step. */
+    X.feedback = g?.feedback_say_seq !== undefined ? await voice.lineText(g.feedback_say_seq) : null
     if (g?.done) l.end()
     if (g && g.correct !== local) S.made = [...S.made, 'Graded on the server; it overruled the drawing’s own check']
     return g ? g.correct : local
@@ -810,6 +812,16 @@ function createBoard(mvp = false, showTour = true) {
     S.showSlots = false
     face.current?.react('nod')
     const ok = await gradeLive(pick, pick === c.answer(d, a))
+    /* The verdict: the server's own line when it graded (its audio is in step), then the Board's line after its
+       first sentence; the Board's whole line when it graded locally. */
+    const spoken = X.feedback
+    X.feedback = null
+    async function verdict(local: string, id: number, span: [number, number] | null = [0, 1]) {
+      if (!spoken) return say(local, id, span)
+      await say(spoken, id, span)
+      const rest = local.replace(/^[^.?!]*[.?!]\s*/, '')
+      if (rest) await say(rest, id, span)
+    }
     if (id !== run) return
     try {
       if (S.sCheck) {
@@ -821,16 +833,16 @@ function createBoard(mvp = false, showTour = true) {
           face.current?.feel('firstTry')
           /* A live lesson the server has closed on this pass has no unseen one to give. */
           if (X.live?.ended && X.live.indexOf('transfer') < 0) {
-            await say('First try, no hints. Lesson skipped.', id)
+            await verdict('First try, no hints. Lesson skipped.', id)
             return await sayBack(id)
           }
-          await say('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
+          await verdict('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
           return await sceneVariant(id)
         }
         keepEv({ what: 'Checked first', strength: 'weak', right: false })
         face.current?.feel('notYet')
         record('memories', `Missed the opening check: ${sc().title}`, c.why(d, a, pick))
-        await say(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
+        await verdict(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
         S.lit = false
         S.drawn = new Set()
         return void teachScene(missStart(sc()))
@@ -840,7 +852,7 @@ function createBoard(mvp = false, showTour = true) {
         S.sAnswered = true
         S.lit = true
         face.current?.feel(ok ? 'firstTry' : 'notYet')
-        await say(ok ? 'Right, with no help at all. That’s the proof.' : `Not this time. ${c.why(d, a, pick)}`, id)
+        await verdict(ok ? 'Right, with no help at all. That’s the proof.' : `Not this time. ${c.why(d, a, pick)}`, id)
         return await sayBack(id)
       }
       S.sTries += 1
@@ -852,13 +864,13 @@ function createBoard(mvp = false, showTour = true) {
         S.dim = false
         S.showScaffold = false
         face.current?.feel(first ? 'firstTry' : 'right')
-        await say(first ? 'First try, no hints. That counts.' : 'That’s it. It counts, a little less because you had help.', id)
+        await verdict(first ? 'First try, no hints. That counts.' : 'That’s it. It counts, a little less because you had help.', id)
         return await sceneVariant(id)
       }
       S.dim = true
       face.current?.feel('notYet')
       record('memories', `Missed: ${sc().title}`, c.why(d, a, pick))
-      await say(`Not yet. ${c.why(d, a, pick)}`, id, [0.5, 1])
+      await verdict(`Not yet. ${c.why(d, a, pick)}`, id, [0.5, 1])
       await walkScene(id)
     } catch (e) {
       if (e !== stale) throw e
