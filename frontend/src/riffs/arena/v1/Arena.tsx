@@ -58,7 +58,9 @@ import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
-import { GOALS, OFFERS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, type GoalId } from './data'
+import { GOALS, OFFERS, ROOMS, STUDIO, type GoalId } from './data'
+import { axesLive, loadHome, playedOf, type ApiHome } from './api'
+import { Loading, Notice } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
@@ -102,7 +104,7 @@ function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => voi
   )
 }
 
-function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void }) {
+function Home({ goal, setGoal, onEnter, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; home: ApiHome }) {
   const offer = OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
@@ -111,8 +113,9 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
   const [open, setOpen] = useState<PlayedMatch | null>(null)
 
   const o = ROOMS[pick] ?? ROOMS[offer.next]!
-  const axes = axesFor(goal, o)
-  const up = UPCOMING[goal]
+  const axes = axesLive(goal, o, home.levels)
+  const up = home.upcoming
+  const PLAYED = playedOf(home.played)
   const counted = PLAYED.filter((m) => m.state === 'counted').length
 
   const groups = [
@@ -158,10 +161,10 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
         <div className="ar1-side">
           <header className="ar1-head">
             <h1>Who do you want to face?</h1>
-            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
-            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
+            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
           </div>
           {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
           <nav className="ar1-studio" aria-labelledby="ar1-studio">
@@ -181,7 +184,7 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
           {/* the record, up top on the right: every match so far, one cell each */}
           <section className="ar1-played" aria-labelledby="ar1-played">
             <h2 id="ar1-played">Played <span>{PLAYED.length} · {counted} counted</span></h2>
-            <Record matches={PLAYED} onOpen={setOpen} say />
+            {PLAYED.length ? <Record matches={PLAYED} onOpen={setOpen} say /> : <p className="an-meta">Nothing played yet. Your record starts with your first match.</p>}
           </section>
           <Ring
             bell={bell}
@@ -210,21 +213,32 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
 export default function Arena() {
   useTrack(mvpDials)
   const hash = useHash()
-  const [goal, setGoal] = useState<GoalId>('backend')
+  /* the record, read from the server each time the page is the home (and once on a direct link into a room) */
+  const [home, setHome] = useState<ApiHome | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [pickedGoal, setPickedGoal] = useState<GoalId | null>(null)
   const room = hash.startsWith('arena/')
+  const read = () => {
+    setFailed(false)
+    loadHome().then(setHome).catch(() => setFailed(true))
+  }
+  useEffect(read, [room])
+  const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'
+  const setGoal = setPickedGoal
+  const levels = home?.levels ?? {}
   const mock = hash.startsWith('arena/mock')
   const talkId = hash.startsWith('arena/room/') ? hash.split('/')[2]! : null
   const talkOpp = talkId ? ROOMS[talkId] : undefined
-  const talkAxes = talkOpp ? axesFor(goal, talkOpp) : []
+  const talkAxes = talkOpp ? axesLive(goal, talkOpp, levels) : []
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
   const practiceOpp = hash.startsWith('arena/practice/') ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
-  const sprintAxes = axesFor(goal, ROOMS.sprint!)
+  const sprintAxes = axesLive(goal, ROOMS.sprint!, levels)
   const sprintAxis = hardest(sprintAxes) ?? sprintAxes[0]!
   const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
-  const mockAxes = axesFor(goal, mockOpp)
+  const mockAxes = axesLive(goal, mockOpp, levels)
   const mockAxis = hardest(mockAxes) ?? mockAxes[0]!
   useDials(true)
   useEffect(() => {
@@ -255,12 +269,16 @@ export default function Arena() {
       <Surface top={<TopBar screen="arena" />} look={mvpDials.surfaceLook}>
         {/* Arena is one view and its rooms are sessions: the place peeks (pull to the next place) hold off here */}
         <span data-peek-hold="start end" hidden />
-        {mock ? (
-          <MockRoom key={hash} o={mockOpp} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
+        {!home ? (
+          failed
+            ? <Notice title="Your record didn’t load." line="The server couldn’t be reached, so nothing here would be true. Nothing was lost." onRetry={read} onLeave={() => { location.hash = '' }} />
+            : <Loading steps={[{ label: 'Reading your record', secs: 1 }]} />
+        ) : mock ? (
+          <MockRoom key={hash} o={mockOpp} goal={goal} levels={levels} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
         ) : practiceOpp ? (
-          <PracticeRoom key={hash} o={practiceOpp} onLeave={() => (location.hash = '')} />
+          <PracticeRoom key={hash} o={practiceOpp} room={hash.split('/')[2]!} onLeave={() => (location.hash = '')} />
         ) : game ? (
-          <SprintRoom key={hash} o={ROOMS.sprint!} axis={sprintAxis} onLeave={() => (location.hash = '')} />
+          <SprintRoom key={hash} o={ROOMS.sprint!} goal={goal} levels={levels} axis={sprintAxis} onLeave={() => (location.hash = '')} />
         ) : ws === 'sheet' ? (
           <SheetRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'canvas' ? (
@@ -270,8 +288,8 @@ export default function Arena() {
         ) : ws === 'talk' ? (
           <PitchRoom key={hash} goal={goal} onLeave={leave} />
         ) : talkOpp && talkAxis ? (
-          <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
-        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} />}
+          <TalkRoom key={hash} o={talkOpp} room={talkId!} goal={goal} levels={levels} axis={talkAxis} onLeave={() => (location.hash = '')} />
+        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} home={home} />}
       </Surface>
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <GlassPills />
