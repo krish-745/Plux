@@ -629,7 +629,7 @@ function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
     }
     plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
   /* a put-back that needs approval: approve or decline it right here, then read the plan again */
-  const waiting = live0 ? plan.live?.proposals.list.find((p) => p.kind === 'revert' && p.payload?.version === x.v) : undefined
+  const waiting = live0 ? plan.live?.proposals?.list?.find((p) => p.kind === 'revert' && p.payload?.version === x.v) : undefined
   const decide = (yes: boolean) => {
     if (!waiting) return
     void (yes ? approvePlanProposal(waiting.id) : declinePlanProposal(waiting.id))
