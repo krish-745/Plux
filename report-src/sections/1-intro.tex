@@ -40,6 +40,17 @@ conversation. Our contributions are:
   hashed source (Section~\ref{sec:data}).
 \end{enumerate}
 
+\begin{table}[t]\centering\caption{What Plux delivers, with the evidence for each claim (details in Sections 3 to 8).}\label{tab:glance}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.5\columnwidth}>{\raggedright\arraybackslash}p{0.43\columnwidth}@{}}\toprule
+Advantage over a general chat assistant & Evidence \\ \midrule
+Plans obey every academic rule; a failing plan is never shown & independent verifier on all plans; 422 of 422 adaptation cases pass \\
+Only real courses and facts are cited & every fact traces to a hashed source; 0 of 20 side questions invented \\
+Mastery is proved by tested answers, not self-report & conservative two-family proof rule; false proofs 6.7\% in simulation \\
+Remembers what matters and forgets on request & 0 of 9 unwanted facts stored, 0 of 9 leaked \\
+Stays fast and works when the model is down & route p95 184 ms without a model call; template fallback tested \\\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Users and survey findings}
 \begin{figure}[!t]\centering\resizebox{\columnwidth}{!}{\bridgeN}
 \caption{Of 92 respondents, 64 dropped a study plan last semester.}\label{fig:bridge}

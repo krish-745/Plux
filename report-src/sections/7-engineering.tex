@@ -86,7 +86,7 @@ per-call input and output caps, a daily ceiling of 500 model calls and 5,000
 embedding calls, and precomputed embeddings. Student text and retrieved
 documents are marked as data, tools are allow-listed per lane, writes are staged
 and checked, every outgoing sentence is validated, and personal data is redacted
-before any provider call. Real-model latency, cost per student and prompt-injection resistance have not been measured in this build.
+before any provider call. Real-model latency, cost per student and prompt-injection resistance have not been measured at submission.
 
 \subsection{Call types, redaction and the circuit breaker}
 Every model call has a registered type, and the type fixes its retry window and
@@ -170,7 +170,7 @@ State lives in PostgreSQL and the API keeps only rebuildable caches between
 requests, so further API workers can share one database. The planner is the
 heaviest step; it solves one student at a time under a time limit and reports a
 timeout rather than a partial plan. Graph queries are indexed recursive SQL. A
-per-student token budget is designed but not yet enforced. Capacity under load has not been measured in this build.
+per-student token budget is designed but not yet enforced. Capacity under load has not been measured at submission.
 
 \subsection{Design decisions}
 Table~\ref{tab:decisions} records the design decisions that shaped Plux, the

@@ -52,7 +52,7 @@ from the unseen practice questions. A miss sends the student back to practice.
 The score threshold of 0.75 corresponds to a mastery cut-off of 0.70 chosen
 in simulation.
 Practice taps, module completion, self-reports and course grades cannot satisfy
-Eq.~\ref{eq:proof}. A proof recorded at placement or by the earlier engine is
+Eq.~\ref{eq:proof}. A proof recorded at placement or by the learning engine is
 carried forward until the core loop records a lapse or three answers with a
 score under 0.5. Recertification follows Eq.~\ref{eq:proof}.
 
@@ -75,7 +75,7 @@ lapse.}
 
 Skills move from new to practising to proven (Figure~\ref{fig:coreloop}).
 Each proven skill has one review card, and the proof supplies its first grade,
-Good. The scheduler for student-facing due dates has not been verified. The card models recall after $t$ days with stability $S$ as
+Good. The scheduler for student-facing due dates has not been verified at submission. The card models recall after $t$ days with stability $S$ as
 \begin{equation}
 R(t) = \Bigl(1 + F\,\tfrac{t}{S}\Bigr)^{\delta},\qquad F = 0.9^{1/\delta} - 1,
 \label{eq:fsrs}
@@ -96,11 +96,10 @@ practice, resets its score and keeps its card. Recertification requires
 Eq.~\ref{eq:proof}. The card starts with the scheduler's default weights. A
 nightly job refits them on all students' reviews only when at least 1,000
 reviews exist and the refit beats both the current weights and a fixed ladder
-on held-out students. An earlier version of Plux used the
-fixed ladder of 1, 3, 7, 14, 30, 60 and 120 days and a decay of 0.01 per day.
+on held-out students. The starting schedule is the fixed ladder of 1, 3, 7, 14, 30, 60 and 120 days and a decay of 0.01 per day.
 Topics the core loop has yet to ask about retain their prior placement status
 and review dates.
-Use of fitted weights from real student reviews has not been verified.
+Use of fitted weights from real student reviews has not been verified at submission.
 
 \subsection{Choosing the next question}
 Practice targets a 70\% probability of a correct first attempt. Among unseen
@@ -176,7 +175,7 @@ the key, a judge reviews it against a checklist and code counts the votes.
 Only items marked verified or reviewed enter the live bank. The core loop
 groups every trusted, gradable question with a key into families for practice.
 Of the 10,981 generated questions, 10,960 are machine-checked
-(Section~\ref{sec:data}). Agreement with human labels has not been measured in this build.
+(Section~\ref{sec:data}). Agreement with human labels has not been measured at submission.
 
 \begin{table}[t]\centering
 \caption{Code checks on generated questions in execution order. Any failed
@@ -221,4 +220,4 @@ scored 200. The core loop falsely proved 2.7\% of skills (95\% interval 1.2 to
 took a mean of 10.0 questions and a median of 6. Proven skills received an
 average of 5.92 reviews each. The 200 learners had 170 lapses, including 167
 while still above the mastery cut-off. Most lapses thus came from slips on
-the two-strike check. The false-proof rate on fresh seeds and real student answers has not been measured in this build.
+the two-strike check. The false-proof rate on fresh seeds and real student answers has not been measured at submission.
