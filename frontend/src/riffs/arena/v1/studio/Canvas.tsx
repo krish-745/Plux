@@ -14,6 +14,7 @@ import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
 import Face from '@/base/Face'
 import { toast } from '@/base/glass'
+import { useHandIn } from '../Wait'
 import { Pin, StudioBar, StudioReport, type StudioCheck } from '@/base/arena'
 import type { GoalId } from '../data'
 import { BG, CHECKS, COPY, GRID, INKS, PLANTED, contrastOf, measure, nextStep, type CheckId, type Spec } from './canvas-spec'
@@ -249,7 +250,11 @@ export default function CanvasRoom({ goal, onLeave }: { goal: GoalId; onLeave: (
   const [rects, setRects] = useState<Partial<Record<LayerId, number[]>>>({})
   const stage = useRef<HTMLDivElement>(null)
 
-  const checks = useMemo(() => measure(spec, phase === 'work' ? tried : undefined), [spec, tried, phase])
+  const live = useMemo(() => measure(spec, phase === 'work' ? tried : undefined), [spec, tried, phase])
+  const { graded, send, reset } = useHandIn('canvas', goal)
+  const [pen, setPen] = useState(false)
+  /* the report card shows what the server measured on the spec as handed in */
+  const checks: StudioCheck[] = phase === 'done' && Array.isArray(graded) ? (graded as StudioCheck[]) : live
   const all = checks.every((c) => c.pass)
 
   const set = useCallback((p: Partial<Spec>, why: CheckId) => {
@@ -299,23 +304,30 @@ export default function CanvasRoom({ goal, onLeave }: { goal: GoalId; onLeave: (
     setHover(null)
     setGrid(false)
     setRedlines(false)
+    send({ spec: { ...spec } })
     setPhase('marking')
-    setTimeout(() => setPhase('done'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 2100)
+    setTimeout(() => setPen(true), matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 2100)
   }
-  const restart = () => { setSpec(PLANTED); setPast([]); setTried(new Set()); setSel('body'); setPhase('work') }
+  useEffect(() => {
+    if (phase !== 'marking' || !pen || graded === null) return
+    setPen(false)
+    if (graded === 'failed') { toast('The hand-in didn’t reach the server. Your screen is still here.'); setPhase('work') } else setPhase('done')
+  }, [phase, pen, graded])
+  const restart = () => { reset(); setSpec(PLANTED); setPast([]); setTried(new Set()); setSel('body'); setPhase('work') }
 
   if (phase === 'done') {
     const n = checks.filter((c) => c.pass).length
     return (
       <main className="ar1-room cv1-room is-report">
         <StudioReport
+        saved="Recorded in your Arena record"
           title={n === checks.length ? 'Every fix measures right.' : `${WORD[n]} fixed, ${WORD[checks.length - n]!.toLowerCase()} still off.`}
           sub={<>{copy.app}’s sign-up, as you handed it in. Each pin marks where code measured.</>}
           artefact={<div className="cv1-mini"><Board spec={spec} copy={copy} checks={checks} still /></div>}
           checks={checks}
           next={nextStep(checks)}
           acts={<>
-            {n < checks.length && <button type="button" className="pill small" onClick={() => { setPhase('work'); setSel('frame') }}>Keep fixing</button>}
+            {n < checks.length && <button type="button" className="pill small" onClick={() => { reset(); setPhase('work'); setSel('frame') }}>Keep fixing</button>}
             <button type="button" className="pill small ghosted" onClick={restart}>Start over</button>
           </>}
           onLeave={onLeave}
