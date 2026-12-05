@@ -1,0 +1,280 @@
+"""Read models for the Plan v1 and Today v2 riff pages. Pure projections of the planner, the calendar, the academic
+record and the evidence log: no model call, no randomness (the plan and personalisation stay algorithmic).
+
+  GET  /plan/days             the seven days of the week, each with its sessions (from the planner's blocks)
+  GET  /plan/degree           every term: the record for finished terms, the plan for the rest, SPI and credits
+  GET  /goals/overview        the catalogue's goals with the student's own proven count against each
+  GET  /deck                  today's Daily Deck (the challenges route, with topic names); 403 while the flag is off
+  POST /deck/answer           answer a deck card; the reply adds the right answer and the worked solution
+  GET  /packs                 bronze, silver and gold: proof-days toward each, ready or charging
+  POST /packs/{tier}/open     open a ready pack (recorded, so it charges again from that day)
+"""
+
+from __future__ import annotations
+
+import math
+from datetime import date
+
+from fastapi import APIRouter, HTTPException
+
+from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, views
+from prototype.api.engine import world
+from prototype.api.explain import topic_name
+
+router = APIRouter(prefix="/api/students/{sid}", tags=["riff pages"])
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS p1_pack_opens (
+  id bigserial PRIMARY KEY,
+  student_id text NOT NULL,
+  tier text NOT NULL CHECK (tier IN ('bronze', 'silver', 'gold')),
+  day double precision NOT NULL CHECK (day >= 0)
+);
+CREATE INDEX IF NOT EXISTS p1_pack_opens_student ON p1_pack_opens (student_id, tier, id);
+"""
+
+# tier -> (proof-days needed, inside how many days, what is inside)
+PACKS = {
+    "bronze": (2, 3, ["3 recall cards on your shakiest skills", "A hard one on your goal", "20 chalk"]),
+    "silver": (4, 7, ["A mock round seat in Arena", "A one-pager on your weakest topic", "60 chalk"]),
+    "gold": (12, 30, ["A full Studio room", "A semester one-pager", "200 chalk"]),
+}
+PACK_WORD = {"bronze": "Bronze", "silver": "Silver", "gold": "Gold"}
+GOAL_REASONS = {"GOAL_PATH", "GOAL_GAP", "OPTION_A"}
+REVIEW_REASONS = {"REVIEW", "BRIDGE_VERIFY"}
+WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def _clock_time(minute: int) -> str:
+    h, m = divmod(int(minute), 60)
+    return f"{(h % 12) or 12}{f':{m:02d}' if m else ''} {'am' if h < 12 else 'pm'}"
+
+
+def _label(day: dict) -> dict | None:
+    """The one calendar word a day carries: a holiday, an exam, or an event. None when the day is plain."""
+    holiday = day.get("holiday")
+    if holiday:
+        word = holiday if isinstance(holiday, str) else holiday.get("name") or holiday.get("label") or "Holiday"
+        return {"word": str(word), "kind": "holiday"}
+    for item in day.get("assessments") or []:
+        if item.get("kind") == "exam":
+            return {"word": "Exam", "kind": "exam"}
+    for event in day.get("events") or []:
+        word = event.get("label") or event.get("event")
+        if word:
+            return {"word": str(word), "kind": "event"}
+    return None
+
+
+def _busy(slots: list[dict], day: dict) -> str | None:
+    """'Classes 9 am to 5 pm' from the student's own class slots; None when they gave none."""
+    names = {n: i for i, n in enumerate(calendar_research.WEEKDAYS)}
+    effective = names.get(day.get("class_timetable"))
+    mine = [s for s in slots if s["kind"] == "class" and s["weekday"] == effective]
+    if not mine:
+        return None
+    return f"Classes {_clock_time(min(s['start_minute'] for s in mine))} to {_clock_time(max(s['end_minute'] for s in mine))}"
+
+
+def _session_kind(reason: str, exam_week: bool) -> str:
+    if exam_week:
+        return "revision"
+    if reason in REVIEW_REASONS:
+        return "review"
+    if reason == "REMEDIATION":
+        return "practice"
+    return "new"
+
+
+def plan_days(w, sid: str) -> dict:
+    """Seven days with sessions. Uses the allocator's clock times when the student gave free windows; otherwise the
+    blocks are dealt across the days in plan order against each day's calendar-weighted minutes, with no clock time."""
+    wk = views.week(w, sid)
+    cal = wk["calendar"]
+    targets = cal.get("day_targets") or []
+    schedule = cal.get("schedule") or {}
+    blocks = {b["topic"]: b for b in wk["blocks"]}
+    placed: dict[str, list[dict]] = {d["on"]: [] for d in cal["days"]}
+
+    def session(block: dict, at: int | None = None, minutes: int | None = None) -> dict:
+        out = {"id": f"blk-{block['topic']}", "t": block["topic_name"], "course": "Goal" if block["reason"] in GOAL_REASONS else "Course",
+               "m": minutes if minutes is not None else block["minutes"],
+               "kind": _session_kind(block["reason"], bool(wk["exam_week"])), "card": block["topic"]}
+        if at is not None:
+            out["at"] = _clock_time(at)
+        return out
+
+    unscheduled: list[str] = []
+    if schedule.get("status") == "scheduled":
+        for s in schedule["sessions"]:
+            b = blocks.get(s["topic"])
+            if b and s["on"] in placed:
+                placed[s["on"]].append(session(b, s["start_minute"], s["end_minute"] - s["start_minute"]))
+        unscheduled = list(schedule.get("unscheduled") or [])
+    else:
+        remaining = [max(0, int(t["minutes"])) for t in targets]
+        cursor = next((i for i, d in enumerate(cal["days"]) if d["on"] == cal["today"]), 0)
+        for b in wk["blocks"]:
+            need = b["minutes"]
+            fit = next((i for i in range(cursor, len(remaining)) if remaining[i] >= need), None)
+            if fit is None:
+                tail = [(remaining[i], i) for i in range(cursor, len(remaining)) if remaining[i] > 0]
+                fit = max(tail)[1] if tail else None
+            if fit is None:
+                unscheduled.append(b["topic"])
+                continue
+            remaining[fit] -= need
+            cursor = fit
+            placed[cal["days"][fit]["on"]].append(session(b))
+    today = cal["today"]
+    days = []
+    for d in cal["days"]:
+        on = date.fromisoformat(d["on"])
+        days.append({"on": d["on"], "d": "Today" if d["on"] == today else WEEKDAYS[on.weekday()],
+                     "date": f"{WEEKDAYS[on.weekday()]} {on.day}" if d["on"] == today else str(on.day),
+                     "label": _label(d), "busy": _busy(cal.get("slots") or [], d), "sessions": placed[d["on"]]})
+    return {"version": wk["version"], "today": today, "budget_minutes": wk["budget_minutes"], "minutes": wk["minutes"],
+            "exam_week": wk["exam_week"], "schedule_status": schedule.get("status") or "scheduled", "days": days,
+            "unscheduled": [{"topic": t, "name": topic_name(t)} for t in unscheduled]}
+
+
+def _kind(row: dict) -> str:
+    if row.get("slot"):
+        return "Slot"
+    if row.get("compulsory"):
+        return "Compulsory"
+    return "Elective" if "elective" in str(row.get("type") or "").lower() else "Compulsory"
+
+
+def degree(w, sid: str) -> dict:
+    """Finished terms from the academic record (SPI = credit-weighted grade on a 10-point scale, passed courses only),
+    the current and later terms from the semester plan."""
+    p = w.profile(sid)
+    names = kg_read.course_names()
+    by_term: dict[int, list] = {}
+    for r in w.store.latest_academic_record(sid):
+        by_term.setdefault(int(r.term), []).append(r)
+    plan = views.semester(w, sid)
+    planned = {int(s["semester"]): s for s in plan["semesters"]}
+    terms = []
+    for n in sorted(set(by_term) | set(planned) | set(range(1, int(p.current_semester) + 1))):
+        state = "done" if n < p.current_semester else "now" if n == p.current_semester else "ahead"
+        rows = by_term.get(n, [])
+        if state == "done" and rows:
+            passed = [r for r in rows if r.result == "passed" and r.credits > 0]
+            cr = sum(r.credits for r in passed)
+            spi = round(sum(r.credits * r.grade * 10 / r.grade_scale for r in passed) / cr, 2) if cr else None
+            courses = [{"code": r.course_code, "t": (names.get(r.course_code) or {}).get("name") or r.course_code,
+                        "kind": "Compulsory"} for r in rows]
+            terms.append({"n": f"Sem {n}", "term": n, "state": state, "spi": spi, "credits": cr, "courses": courses})
+        elif n in planned:
+            s = planned[n]
+            terms.append({"n": f"Sem {n}", "term": n, "state": state, "spi": None, "credits": s["credits"],
+                          "courses": [{"code": c["code"], "t": c["name"], "kind": _kind(c)} for c in s["courses"]]})
+        elif state == "done":
+            terms.append({"n": f"Sem {n}", "term": n, "state": state, "spi": None,
+                          "credits": p.credits_done_by_term.get(n, 0), "courses": []})
+    done = sum(r.credits for rows in by_term.values() for r in rows if r.result == "passed") or sum(p.credits_done_by_term.values())
+    ahead = sum(t["credits"] for t in terms if t["state"] != "done")
+    return {"cpi": round(p.cgpa, 2) if p.cgpa_known else None, "credits_done": done, "credits_planned_ahead": ahead,
+            "current_semester": p.current_semester, "last_semester": p.last_semester, "terms": terms,
+            "ask": plan.get("ask")}
+
+
+def goals_overview(w, sid: str) -> dict:
+    """Every goal in the catalogue, the student's own first: how many of its target topics are proven. Interest and the
+    evidence stay separate (the evidence is the only number here)."""
+    p = w.profile(sid)
+    states = w.states(sid)
+    own = list(dict.fromkeys([p.goal_id, *p.goal_ids]))
+    out = []
+    for gid, goal in w.kg.goals.items():
+        targets = list(goal.targets)
+        scope = goal_graphs.plan_scope(w.kg, gid)
+        total = sum(goal.weights.get(t, 1.0) for t in targets)
+        share = sum(goal.weights.get(t, 1.0) for t in targets if t in states and states[t].proficiency_demonstrated)
+        out.append({"id": gid, "name": goal.name, "lead": gid == p.goal_id, "own": gid in own,
+                    "ready": round(100 * share / total) if total else 0,
+                    "proven": sum(1 for t in targets if t in states and states[t].proficiency_demonstrated),
+                    "of": len(targets), "mapped": scope["mapped"], "plan_mode": scope["plan_mode"]})
+    out.sort(key=lambda g: (own.index(g["id"]) if g["own"] else len(own), g["name"]))
+    return {"goal_id": p.goal_id, "goals": out}
+
+
+def proof_days(w, sid: str) -> set[int]:
+    return {math.floor(e.timestamp_days) for e in w.store.events(sid) if e.raw_score >= progress.PASS}
+
+
+def packs(w, sid: str) -> dict:
+    today = math.floor(w.clock(sid))
+    days = proof_days(w, sid)
+    with db.cursor() as cur:
+        cur.execute("SELECT tier, max(day) AS day FROM p1_pack_opens WHERE student_id=%s GROUP BY tier", (sid,))
+        opened = {r["tier"]: r["day"] for r in cur.fetchall()}
+    out = []
+    for tier, (need, window, contents) in PACKS.items():
+        since = max(today - window + 1, math.floor(opened[tier]) + 1 if tier in opened else 0)
+        have = sum(1 for d in days if since <= d <= today)
+        out.append({"tier": tier, "word": PACK_WORD[tier], "every": f"{need} proof-days in {window} days",
+                    "have": min(have, need), "need": need, "ready": have >= need, "contents": contents})
+    return {"day": today, "packs": out}
+
+
+@router.get("/plan/days")
+def get_plan_days(sid: str) -> dict:
+    w = world()
+    with w.lock:
+        return plan_days(w, sid)
+
+
+@router.get("/plan/degree")
+def get_degree(sid: str) -> dict:
+    w = world()
+    with w.lock:
+        return degree(w, sid)
+
+
+@router.get("/goals/overview")
+def get_goals_overview(sid: str) -> dict:
+    w = world()
+    with w.lock:
+        return goals_overview(w, sid)
+
+
+@router.get("/packs")
+def get_packs(sid: str) -> dict:
+    w = world()
+    with w.lock:
+        return packs(w, sid)
+
+
+@router.post("/packs/{tier}/open")
+def open_pack(sid: str, tier: str) -> dict:
+    if tier not in PACKS:
+        raise HTTPException(404, f"no {tier} pack")
+    w = world()
+    with w.lock:
+        state = packs(w, sid)
+        if not next(p for p in state["packs"] if p["tier"] == tier)["ready"]:
+            raise HTTPException(409, "that pack is still charging")
+        with db.cursor() as cur:
+            cur.execute("INSERT INTO p1_pack_opens (student_id, tier, day) VALUES (%s,%s,%s)", (sid, tier, w.clock(sid)))
+        return packs(w, sid)
+
+
+@router.get("/deck")
+def get_deck(sid: str) -> dict:
+    """The Daily Deck is `challenges.daily` (same flag, same draw), with each card's topic named for the screen."""
+    deck = challenges.daily(sid)
+    return {**deck, "cards": [{**c, "topic_name": topic_name(c["topic"])} for c in deck["cards"]]}
+
+
+@router.post("/deck/answer")
+def answer_deck(sid: str, body: challenges.DeckAnswer) -> dict:
+    """Grade through the challenges route, then show what the card asked for: the answer and its worked solution.
+    Revealed only for a card the student has now answered; the grading itself is unchanged."""
+    out = challenges.answer_daily(sid, body)
+    key = kg_read.key_for(body.question_id)
+    right = sorted(key[0].correct) if key and key[0].format == "mcq" else []
+    # the answer text carries a letter ("D. ..."), so the screen is also told which option index is right
+    return {**out, "reveal": {**kg_read.item_reveal(body.question_id), "correct_index": right[0] if right else None}}

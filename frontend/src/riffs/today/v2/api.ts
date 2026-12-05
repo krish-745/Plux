@@ -1,7 +1,9 @@
 import { get, post, sid, liveOr } from '@/api/client'
-import { DECK, stepFor, type Card, type Step } from './data'
+import { DECK, stepFor, type Card, type Step, type Tier } from './data'
+import { adaptDeck, dayLabels, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
+import { applyLive, today } from './state'
 
-export type TodayResponse = { step?: { topic_name?: string; reason_words?: string; minutes?: number; items?: unknown[] }; alternatives?: unknown[]; changes?: unknown[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; progress?: unknown; coverage?: unknown }
+export type TodayResponse = RawToday & { changes?: ChangeCard[]; day?: number; progress?: { heatmap?: { day: number; checks: number }[]; this_week?: { checks: number; topics: number } }; coverage?: unknown }
 export type Nudge = { id: number; text?: string; status?: string }
 /** One open proposal card, as GET /students/{sid}/proposals returns it (prototype/api/proposals.py card()). */
 export type Proposal = {
@@ -28,6 +30,7 @@ export function proposalText(p: Proposal): { what: string; why: string } {
   return { what, why }
 }
 
+/** Kept for the sample path: the step as the screen drew it before the live adapters (live.ts). */
 export function adaptToday(raw: TodayResponse, sample: { step: Step; cards: Card[] }) {
   const step = raw.step
   return {
@@ -37,18 +40,66 @@ export function adaptToday(raw: TodayResponse, sample: { step: Step; cards: Card
   }
 }
 
+export type PlanLogRow = { version: number; can_put_back?: boolean; what?: string; why?: string; who?: string; status?: string; day?: number | null }
+export type ChangeCard = { version: number; text?: string; why?: string; trigger_words?: string; initial?: boolean }
 export type LiveToday = Awaited<ReturnType<typeof loadToday>>
 
-export async function loadToday(sample: { step: Step; cards: Card[] } = { step: stepFor(10), cards: DECK }) {
+export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[] } = { step: stepFor(10), cards: DECK }) {
   const student = sid()
-  const [today, nudges, proposals, options] = await Promise.all([
-    liveOr(() => get<TodayResponse>(`/api/students/${student}/today`), {}, 'today'),
-    liveOr(() => get<Nudge[]>(`/api/students/${student}/nudges`), [], 'nudges'),
-    liveOr(() => get<Proposal[]>(`/api/students/${student}/proposals`), [], 'proposals'),
-    liveOr(() => get<Record<string, unknown>>(`/api/students/${student}/options`), {}, 'options'),
+  const base = `/api/students/${student}`
+  const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog] = await Promise.all([
+    liveOr(() => get<TodayResponse>(`${base}/today?minutes=${minutes}`), {}, 'today'),
+    liveOr(() => get<Nudge[]>(`${base}/nudges`), [], 'nudges'),
+    liveOr(() => get<Proposal[]>(`${base}/proposals`), [], 'proposals'),
+    liveOr(() => get<Record<string, unknown>>(`${base}/options`), {}, 'options'),
+    liveOr(() => get<RawDeck>(`${base}/deck`), {}, 'deck'),
+    liveOr(() => post<RawTodos>(`${base}/todos/refresh`), {}, 'todos'),
+    liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), {}, 'packs'),
+    liveOr(() => get<RawDays>(`${base}/plan/days`), {}, 'plan/days'),
+    liveOr(() => get<{ streak?: { this_week?: { proof_days: number; target: number } }; stop_line?: { budget_minutes?: number } }>(`${base}/rewards`), {}, 'rewards'),
+    liveOr(() => get<RawCalendar & { reminders?: { kind?: string; message?: string }[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
+    liveOr(() => get<{ entries?: PlanLogRow[] }>(`${base}/plan-log`), { entries: [] }, 'plan-log'),
   ])
-  return { today: today.data, data: adaptToday(today.data, sample), nudges: nudges.data, proposals: proposals.data, options: options.data, live: today.live || nudges.live || proposals.live || options.live }
+  return {
+    today: today.data, data: adaptToday(today.data, sample), nudges: nudges.data, proposals: proposals.data, options: options.data,
+    /** the planner answered: from here on the screen shows its answers, and an empty answer is an empty section */
+    reached: today.live,
+    deck: { ...adaptDeck(deck.data), on: deck.live },
+    todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
+    packs: { list: adaptPacks(packs.data), on: packs.live },
+    week: { ...weekCards(days.data), labels: dayLabels(days.data), on: days.live },
+    rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
+    calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
+    log: planLog.data.entries ?? [],
+    live: today.live || nudges.live || proposals.live || options.live || deck.live || todos.live || packs.live || days.live,
+  }
 }
+
+/** Ask again for another amount of time (the 5, 10 or 30 minute pick) and put the answer in the store. */
+export async function reloadToday(minutes = 30) {
+  const live = await loadToday(minutes)
+  today.live = live
+  applyLive(live)
+  return live
+}
+
+let stepAsk = 0
+/** Another amount of time: ask only for the step (never the whole page), and let the latest pick win. */
+export async function reloadStep(minutes: number) {
+  const mine = ++stepAsk
+  const r = await liveOr(() => get<TodayResponse>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
+  if (mine === stepAsk && r.live && today.live) today.live = { ...today.live, today: r.data }
+}
+
+export type DeckResult = { result: { correct: boolean }; reveal: { answer?: string | null; solution?: string | null; correct_index?: number | null }; deck: RawDeck }
+/** Answers a live deck card with the index of the option picked. The server grades; the reply carries the right answer. */
+export const answerCard = (questionId: string, day: number, response: number) =>
+  post<DeckResult>(`/api/students/${sid()}/deck/answer`, { question_id: questionId, day, response })
+export const todoAccept = (id: number) => post(`/api/students/${sid()}/todos/${id}/accept`)
+export const todoSkip = (id: number, why: string) => post(`/api/students/${sid()}/todos/${id}/skip`, { reason: SKIP_REASON[why] ?? 'other' })
+export const todoDone = (id: number) => post(`/api/students/${sid()}/todos/${id}/done`)
+export const openPackApi = (tier: Tier) => post(`/api/students/${sid()}/packs/${tier}/open`)
+export const putBackVersion = (version: number) => post(`/api/students/${sid()}/plan-log/${version}/put-back`)
 
 export const markNudge = (id: number, status: string) => post<{ ok: boolean }>(`/api/students/${sid()}/nudges/${id}/${status}`)
 export const approveProposal = (id: number) => post(`/api/students/${sid()}/proposals/${id}/approve`)

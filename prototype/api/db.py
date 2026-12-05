@@ -211,7 +211,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
              "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
              "p1_rapid_fire", "p1_rapid_fire_done",  # T153: engine2's rapid-fire check (made on first use)
-             "p1_reward_purchases", "p1_challenge_days", "p1_challenge_ghosts",
+             "p1_reward_purchases", "p1_pack_opens", "p1_challenge_days", "p1_challenge_ghosts",
              "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents", "p1_calendar_overrides", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots")
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
@@ -272,6 +272,9 @@ def migrate() -> None:
 
         conn.execute(degraded.SCHEMA)
         conn.execute(rewards.SCHEMA)
+        from prototype.api import riff_pages
+
+        conn.execute(riff_pages.SCHEMA)
         for mod in (behaviour, feedback, flags, admin_edit, progress, livesim, outside):  # C2, B3, C1; 2.5 live sim; codex outside checks
             conn.execute(mod.SCHEMA)
         from prototype.api import outside_work
