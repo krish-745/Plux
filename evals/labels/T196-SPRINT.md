@@ -54,3 +54,17 @@ tech-pm and the product lead labelled every item together, one consensus answer 
 | G-TAG | PASS, 20 of 20 |
 | T190 ship | 494 of 494 reviewed: 406 approved and ship as practice, 88 rejected |
 | T208 queue | Done on the page: 47 dated, 119 studio, 8 key fixes, 85 key clashes, 170 figures |
+
+## DQ-06 ordinance checks for T241, 5 Dec 2026
+
+tech-2 confirmed these nine rule values from `seed/rules/rule.jsonl` at `7a32516d`.
+
+- [x] `R060` (§10) — correct
+- [x] `R061` (§12.1(a)) — correct
+- [x] `R062` (§11.1(b)) — correct
+- [x] `R063` (§11.3) — correct
+- [x] `R064` (§13.1) — correct
+- [x] `R065` (§13.2) — correct
+- [x] `R066` (§8.7) — correct
+- [x] `R067` (§7.4) — correct
+- [x] `R068` (§4.1) — correct

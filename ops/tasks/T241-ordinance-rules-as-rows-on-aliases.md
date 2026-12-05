@@ -44,3 +44,5 @@ updated: 2026-12-05
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
 
 **Handed over (tech-3, 5 Dec):** tech-2 now owns this ticket's last step: check each new value in R060–R068 against its quoted ordinance clause, one line each in the T196 sheet (DQ-06). The rows are on `wbs/3.6-rules-on-base` (7a32516d). Watch the §7.4/§8.9 swap and the R036 branch-change note above. The alias list (step 2) is still with tech-1.
+
+**Verification (tech-2, 5 Dec):** confirmed all nine rules R060–R068 for DQ-06. Each result is recorded in the [T196 sprint record](../../evals/labels/T196-SPRINT.md#dq-06-ordinance-checks-for-t241-5-dec-2026). The course alias check is with tech-1.
