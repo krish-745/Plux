@@ -207,4 +207,14 @@ describe('chat-reply lines', () => {
     expect(r.sent[0]).toMatchObject({ type: 'interrupt', seq: 20 })
     expect(r.started.every((s) => s.stopped)).toBe(true)
   })
+
+  it('a beat’s board_say lines (say_seq) wait for the Board’s line clock, even with no beat on the say', async () => {
+    const r = rig()
+    r.v.onEvent({ type: 'beat', session_id: 's', index: 0, beat: { name: 'placement', commands: [{ command: 'board_say', text: 'Smaller keys go left.', say_seq: [30] }] } })
+    r.v.onEvent({ type: 'say', seq: 30, text: 'Smaller keys go left.', focus: [] })
+    r.v.onAudio(30, tone(800))
+    await new Promise((res) => setTimeout(res, 20))
+    expect(r.started).toHaveLength(0)
+    expect(r.v.player.get(30)?.claimed).toBe(false)
+  })
 })

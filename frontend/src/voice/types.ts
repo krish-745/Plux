@@ -11,7 +11,7 @@ export type VoiceOut =
   | { type: 'interrupt'; seq: number; spoken_upto_ms: number }
 
 /** The events the voice listens to. */
-export type VoiceIn = Extract<ServerEvent, { type: 'speech' | 'say' | 'audio_start' | 'audio_end' | 'turn_start' }>
+export type VoiceIn = Extract<ServerEvent, { type: 'speech' | 'say' | 'audio_start' | 'audio_end' | 'turn_start' | 'beat' | 'graded' }>
 
 /** What the voice needs to talk back: a way to send, and the conversation it is in. */
 export interface VoiceLink {

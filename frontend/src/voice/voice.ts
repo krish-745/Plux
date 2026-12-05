@@ -22,6 +22,8 @@ import type { AudioSink, LiveClientLike, TurnMode, VoiceIn, VoiceLink } from './
 export const FIRST_FRAME_WAIT_MS = 1500
 /** A press shorter than this is a tap, not speech: nothing is sent. */
 export const MIN_CLIP_MS = 400
+/** The live events the voice reads. */
+const HEARS = new Set<string>(['speech', 'say', 'audio_start', 'audio_end', 'turn_start', 'beat', 'graded'])
 
 export type VoicePhase = 'idle' | 'speaking' | 'recording' | 'transcribing' | 'hearing'
 
@@ -88,18 +90,32 @@ export function createVoice(deps: VoiceDeps = {}) {
 
   /* ---------- voice out ---------- */
 
+  /** Seqs the Board speaks itself: a beat's board_say lines (`say_seq`, sent before their say events) and the
+   *  server's grade feedback. Only the Board's line clock plays these. */
+  const boardSeqs = new Set<number>()
   function onEvent(ev: VoiceIn) {
-    if (ev.type === 'speech') {
-      serverSpeech = ev.up
-      state.speechUp = ev.up || flag('funda.voice.synth')
+    switch (ev.type) {
+      case 'speech':
+        serverSpeech = ev.up
+        state.speechUp = ev.up || flag('funda.voice.synth')
+        return
+      case 'beat':
+        for (const c of ev.beat.commands) if (c.command === 'board_say') c.say_seq?.forEach((s) => boardSeqs.add(s))
+        return
+      case 'graded':
+        if (ev.feedback_say_seq !== undefined) boardSeqs.add(ev.feedback_say_seq)
+        return
+      case 'say': {
+        const clip = player.expect(ev.seq, ev.text)
+        /* A chat-reply line isn't on the Board: it plays on its own, in order, between Board lines. */
+        if (clip && ev.beat === undefined && !boardSeqs.has(ev.seq) && voiceOn()) loose(clip)
+        return
+      }
+      case 'audio_start':
+        return void player.audioStart(ev.seq)
+      case 'audio_end':
+        return player.audioEnd(ev.seq, ev.duration_ms)
     }
-    else if (ev.type === 'say') {
-      const clip = player.expect(ev.seq, ev.text)
-      /* A chat-reply line (no beat) isn't on the Board: it plays on its own, in order, between Board lines. */
-      if (clip && ev.beat === undefined && voiceOn()) loose(clip)
-    }
-    else if (ev.type === 'audio_start') player.audioStart(ev.seq)
-    else if (ev.type === 'audio_end') player.audioEnd(ev.seq, ev.duration_ms)
   }
   /** PCM for a line (s16le bytes, or the samples as the live client hands them), and its end with the real duration. */
   const onAudio = (seq: number, frames: Uint8Array | Int16Array) =>
@@ -126,7 +142,7 @@ export function createVoice(deps: VoiceDeps = {}) {
     seqOf = opts.seqOf ?? null
     client.setAudioSink(sink)
     const off = client.on((e) => {
-      if (e.type === 'speech' || e.type === 'say' || e.type === 'audio_start' || e.type === 'audio_end' || e.type === 'turn_start') onEvent(e as VoiceIn)
+      if (HEARS.has(e.type)) onEvent(e as VoiceIn)
     })
     serverSpeech = client.speechUp
     state.speechUp = client.speechUp || flag('funda.voice.synth')
