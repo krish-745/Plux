@@ -15,6 +15,7 @@ import { proxy } from 'valtio/vanilla'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import { SideSheet } from '@/base/Sheet'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { findSkill } from '@/base/journey'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
@@ -133,11 +134,9 @@ function CourseSheet({ code }: { code: string }) {
   if (!c.syllabus) return (
     <>
       {meta}
-      <div className="pls-empty">
-        <Icon name="notes" size={22} />
-        <p className="pls-lead">Its syllabus isn’t written yet.</p>
-        <p className="pls-note">Without its topics, the plan can’t place this course on your trail.</p>
-      </div>
+      <EmptyState scene="list" title="No syllabus yet">
+        Without its topics, the plan can’t place this course on your trail.
+      </EmptyState>
     </>
   )
   const proven = c.topics.filter((t) => t.state === 'proven').length
@@ -416,7 +415,7 @@ function CardsSheet() {
           <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}{g.sub && <span className="pls-h-sub"> {g.sub}</span>}</H>
           <div key={f} className="pls-deck lu-deal">{g.ids.map((id) => <TrailCard key={id} id={id} w={96} />)}</div>
         </section>
-      )) : <p className="pls-note">None right now.</p>}
+      )) : <EmptyState scene="search" size="inline" action={<button type="button" className="pill small ghosted" onClick={() => setF('all')}>Show all</button>}>No cards in this group right now.</EmptyState>}
     </>
   )
 }
@@ -562,15 +561,14 @@ function RunwaySheet() {
   const r = runwayOf()
   const [draft, setDraft] = useState('')
   if (!r) return (
-    <div className="pls-empty">
-      <Icon name="calculator" size={22} />
-      <p className="pls-lead">Your CGPA isn’t on your record yet.</p>
-      <p className="pls-note">The runway needs it. Type it in and the plan works out the rest.</p>
+    <EmptyState scene="results" title="Your CGPA isn’t on your record yet" action={
       <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) { plan.cgpa = n; toast(`CGPA ${n} saved`, { action: { label: 'Undo', onAction: () => (plan.cgpa = null) } }) } }}>
-        <input className="ui-input pls-num" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={draft} onChange={(e) => setDraft(e.target.value)} />
-        <button type="submit" className="pill small accent">Save</button>
+      <input className="ui-input pls-num" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={draft} onChange={(e) => setDraft(e.target.value)} />
+      <button type="submit" className="pill small accent">Save</button>
       </form>
-    </div>
+    }>
+      The runway needs it. Type it in and the plan works out the rest.
+    </EmptyState>
   )
   return (
     <>
@@ -680,7 +678,7 @@ function DeepSheet({ start }: { start?: string }) {
 function AddedSheet() {
   useTrack(plan)
   const items = SKIPS.filter((s) => plan.added.includes(s.id))
-  if (!items.length) return <div className="pls-empty"><Icon name="plus" size={22} /><p className="pls-lead">Nothing added back yet.</p><p className="pls-note">Topics left out on purpose sit at the trail’s end. Add one and it lands here.</p></div>
+  if (!items.length) return <EmptyState scene="list" title="Nothing added back yet">Topics left out on purpose sit at the trail’s end. Add one and it lands here.</EmptyState>
   return (
     <ul className="pls-list">
       {items.map((s) => (

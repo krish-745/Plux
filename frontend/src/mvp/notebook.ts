@@ -6,7 +6,8 @@
 import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
-import { deleteRow, saveExternal, type External } from '@/riffs/notebook/v1/api'
+import { edits, noteRemoval, onRemoval, recordEdit, type NbEdit } from './notebook-edits'
+import { DOWN, deleteRow, editSave, isRemoved, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v2/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
 export interface NbBlock {
@@ -28,6 +29,16 @@ export interface NbBlock {
   card?: string
   /** A saved question's options, so it can be asked again exactly. */
   ask?: { options: string[]; right: number }
+  /** A question's worked solution, when the check had one. */
+  says?: string
+  /**
+   * T297 / NB-10: where a save made on a screen stands. `unsent` is the browser's queue (shown "Not saved yet", retried);
+   * `sent` means the server holds it (`server` is its block id). Sample blocks have neither and are never sent.
+   */
+  sync?: 'unsent' | 'sent'
+  server?: string
+  /** Any other fields a screen's save carries (a Plux answer's citations, a book home); sent in the block's content as they are. */
+  extra?: Record<string, unknown>
 }
 
 export interface Notebook {
@@ -122,9 +133,7 @@ export const notebook = proxy({
   /** The text the student typed in Edit, if they saved their own version. */
   edited: '' as string,
   /** What the target said before Accept, for Undo. */
-  undo: null as null | { text: string; by: Author; version: number },
-  /** Lines kept in the student's live notebook from other screens: source → block id on the server. Never persisted. */
-  live: {} as Record<string, string>
+  undo: null as null | { text: string; by: Author; version: number }
 })
 
 const nextVersion = () => (notebook.versions[0]?.n ?? 0) + 1
@@ -182,12 +191,111 @@ export function restore(n: number) {
   recordVersion(`Restored v${n}`, 'you')
 }
 
-/* ---------- Saving (NB-01, NB-04) ---------- */
+/* ---------- Saving (NB-01, NB-04, NB-10, T297) ----------
+ * One store: the server's notebook (`/api/students/{sid}/notebook`, the same one the Notebook riff reads). Every save
+ * below goes through `keep`, which puts the block on screen at once and writes it to the server. `notebook.blocks` is
+ * this browser's copy: an optimistic view and the unsent queue, never a second source of truth. A block that could not
+ * be written stays `unsent`, shows "Not saved yet" and retries until the server takes it. */
+
+const KIND_OUT: Record<NbKind, Save['kind']> = { text: 'text', own: 'own words', scene: 'scene', question: 'question', citation: 'citation' }
+const AUTHOR_OUT: Record<Author, Save['author']> = { you: 'student', saved: 'verbatim', plux: 'plux' }
+
+/** The POST body for a block (notebook.py BlockSave). Kinds map to the backend's five; content keeps the screen's own kind. */
+export function toBody(b: NbBlock): Save {
+  const content: Record<string, unknown> = { ...b.extra, kind: b.kind, text: b.text, from: b.from }
+  if (b.cite) content.cite = b.cite
+  if (b.kind === 'scene' && b.card) content.scene = b.card
+  if (b.card) content.card = b.card
+  if (b.yours !== undefined) content.yours = b.yours
+  if (b.right !== undefined) content.right = b.right
+  if (b.ask) { content.options = b.ask.options; content.answer = b.ask.right }
+  if (b.says) content.solution = b.says
+  return { kind: KIND_OUT[b.kind], source_id: b.src, skill_id: b.skill, author: AUTHOR_OUT[b.by], content }
+}
+
+const inflight = new Set<string>()
+let retryTimer: ReturnType<typeof setTimeout> | null = null
+const RETRY_MS = 20000
+
+/** Write one unsent block: true once the server holds it. A refusal also stays unsent, so the student sees it. */
+export const send = async (src: string) => (await sendState(src)) !== 'unsent'
+
+/** `already`: the server held this source before (a reload, another screen); `unsent`: it did not reach the server. */
+async function sendState(src: string): Promise<'saved' | 'already' | 'unsent'> {
+  const b = notebook.blocks.find((x) => x.src === src)
+  if (!b || b.sync !== 'unsent' || inflight.has(src)) return 'unsent'
+  inflight.add(src)
+  try {
+    const r = await keepRow(toBody(b))
+    const now = notebook.blocks.find((x) => x.src === src)
+    if (r.state === 'saved' || r.state === 'already') {
+      if (now) { now.sync = 'sent'; now.server = r.blockId }
+      else void deleteRow(r.blockId).catch(() => {}) // taken back while it was on its way
+      return r.state
+    }
+    return 'unsent'
+  } finally {
+    inflight.delete(src)
+  }
+}
+
+/** Retry every block still "Not saved yet". Runs on a timer while any remain, when the browser comes back online, and at start. */
+export async function retryUnsent(): Promise<number> {
+  if (retryTimer) { clearTimeout(retryTimer); retryTimer = null }
+  const waiting = notebook.blocks.filter((b) => b.sync === 'unsent').map((b) => b.src)
+  const done = await Promise.all(waiting.map((src) => send(src)))
+  if (notebook.blocks.some((b) => b.sync === 'unsent') && typeof window !== 'undefined') retryTimer = setTimeout(() => void retryUnsent(), RETRY_MS)
+  return done.filter(Boolean).length
+}
+if (typeof window !== 'undefined') window.addEventListener('online', () => void retryUnsent())
+
+/** Put a new block on screen and write it. The same source twice keeps one block. Returns false when it was already there. */
+function keep(b: NbBlock): boolean {
+  if (isSaved(b.src)) return false
+  notebook.blocks.push({ ...b, fresh: true, sync: 'unsent' })
+  void send(b.src).then(() => retryUnsent())
+  return true
+}
+/**
+ * The one save the shared "Save to notebook" control (base/notebookSave.ts) uses: the same queue as every other save here,
+ * but it waits for the server's word. `queued`: it did not reach the server; it stays "Not saved yet" and retries.
+ */
+export async function keepAndWait(b: NbBlock): Promise<'saved' | 'already' | 'queued'> {
+  const had = notebook.blocks.find((x) => x.src === b.src)
+  if (had?.sync === 'sent') return 'already'
+  if (!had) notebook.blocks.push({ ...b, fresh: true, sync: 'unsent' })
+  const r = await sendState(b.src)
+  void retryUnsent()
+  return r === 'unsent' ? 'queued' : r
+}
+/** The Notebook screen removed a block: it stops counting as saved here, so saving it again brings it back. */
+onRemoval((src, gone) => { if (gone) notebook.blocks = notebook.blocks.filter((b) => b.src !== src) })
+export const isSaved = (id: string) => notebook.blocks.some((b) => b.src === id)
+/** True once the server holds it. "Saved" in a screen's words means this, never just "on screen". */
+export const isStored = (id: string) => notebook.blocks.some((b) => b.src === id && b.sync !== 'unsent')
+export const isUnsent = (id: string) => notebook.blocks.some((b) => b.src === id && b.sync === 'unsent')
+export const unsentBlocks = () => notebook.blocks.filter((b) => b.sync === 'unsent')
+
+/** Take a block back out (Undo): off the screen and off the server. A server that refuses puts it back. */
+export async function unkeep(src: string): Promise<boolean> {
+  const b = notebook.blocks.find((x) => x.src === src)
+  if (!b) return false
+  notebook.blocks = notebook.blocks.filter((x) => x.src !== src)
+  if (b.sync === 'sent' && b.server) {
+    try {
+      await deleteRow(b.server)
+    } catch {
+      notebook.blocks.push(b)
+      return false
+    }
+  }
+  noteRemoval(src, true)
+  return true
+}
 
 /** A wrong or flagged answer from a finished mock. The same item twice keeps one block. Returns false if already there. */
 export function saveMistake(q: MockQ, yours: number | undefined) {
-  if (notebook.blocks.some((b) => b.src === q.id)) return false
-  notebook.blocks.push({
+  return keep({
     id: `s-${q.id}`,
     kind: 'question',
     src: q.id,
@@ -196,49 +304,13 @@ export function saveMistake(q: MockQ, yours: number | undefined) {
     text: q.q,
     yours: yours == null ? 'No answer' : q.options[yours],
     right: q.options[q.right],
-    from: 'From your OA mock · just now',
-    fresh: true
+    ask: { options: [...q.options], right: q.right },
+    from: 'From your OA mock · just now'
   })
-  return true
 }
-export const isSaved = (id: string) => notebook.blocks.some((b) => b.src === id)
-/** Kept either way: in the live notebook, or (backend down) in this offline store. */
-export const isKept = (id: string) => id in notebook.live || isSaved(id)
-
-/**
- * Keep a line for real. Live first (POST /notebook); only when the backend can't be reached does it land in this
- * offline store, which the screens below the notebook never show as the student's. Returns the toast words, or null
- * when nothing was kept. `offline` runs the old local save.
- */
-export async function keepLive(b: External, offline: () => boolean): Promise<string | null> {
-  if (isKept(b.src)) return null
-  const r = await saveExternal(b)
-  if (r.state === 'offline') return offline() ? 'Kept on this device. Your notebook can’t be reached, so it isn’t saved there yet.' : null
-  if (r.state === 'refused') return r.why
-  notebook.live[b.src] = r.blockId
-  return r.state === 'already' ? 'Already in your notebook.' : 'Kept in your notebook.'
-}
-/** A mock-review mistake, kept live (see keepLive). The option index is the student's pick; none means no answer. */
-export function keepMistake(q: MockQ, yours: number | undefined) {
-  return keepLive(
-    { kind: 'question', src: q.id, skill: q.skill, by: 'saved', text: q.q, yours: yours == null ? 'No answer' : q.options[yours], right: q.options[q.right], options: q.options, answer: q.right, from: 'From your mock · just now' },
-    () => saveMistake(q, yours)
-  )
-}
-/** Take back what keepLive kept: DELETE on the server, or the offline block. */
-export async function unkeep(src: string): Promise<boolean> {
-  const id = notebook.live[src]
-  if (id) {
-    try {
-      await deleteRow(id)
-    } catch {
-      return false
-    }
-    delete notebook.live[src]
-    return true
-  }
-  notebook.blocks = notebook.blocks.filter((b) => b.src !== src)
-  return true
+/** A mock answer the student typed or that has no option list: the words are saved as they are. */
+export function saveTypedMistake(q: { id: string; q: string; skill: string | null }, yours: string | undefined, right: string | undefined) {
+  return keep({ id: `s-${q.id}`, kind: 'question', src: q.id, skill: q.skill, by: 'saved', text: q.q, yours: yours?.trim() ? yours : 'No answer', right, from: 'From your OA mock · just now' })
 }
 
 /** Quick capture from the dock (NAV-02, NB-01): the student's own words, filed by code under the skill they name, or
@@ -247,36 +319,103 @@ let captured = 0
 export function capture(text: string) {
   const t = text.toLowerCase()
   const skill = SYLLABUS.find((s) => t.includes(s.toLowerCase())) ?? SYLLABUS.find((s) => s.split(' ').some((w) => w.length > 4 && t.includes(w.toLowerCase().replace(/s$/, '')))) ?? null
-  const b: NbBlock = { id: `cap-${++captured}`, kind: 'own', src: `dock-${captured}`, skill, by: 'you', text: text.trim(), from: 'You · in the dock, just now', fresh: true }
-  notebook.blocks.push(b)
-  return b
+  const n = ++captured
+  const stamp = `${Date.now().toString(36)}${n}`
+  const b: NbBlock = { id: `cap-${stamp}`, kind: 'own', src: `dock-${stamp}`, skill, by: 'you', text: text.trim(), from: 'You · in the dock, just now' }
+  keep(b)
+  return notebook.blocks.find((x) => x.id === b.id) ?? b
 }
 export function uncapture(id: string) {
-  notebook.blocks = notebook.blocks.filter((b) => b.id !== id)
+  const b = notebook.blocks.find((x) => x.id === id)
+  if (b) void unkeep(b.src)
 }
 
-/** NB-01: a line from the Board, filed under the lesson's skill. The same line twice keeps one block. */
-export function saveLine(src: string, text: string, skill: string | null, from = 'Saved from the Board · just now') {
-  if (isSaved(src)) return false
-  notebook.blocks.push({ id: `l-${src}`, kind: 'text', src, skill, by: 'saved', text, from, fresh: true })
-  return true
+/** NB-10: a Plux main-lane turn, saved word for word. Citation when it cited class notes, text when not; the source is
+ *  the turn id; the turn's citations come with it; filed under the first skill the turn retrieved, else Loose. */
+export function saveTurn(turn: { id: string; text: string; cites?: string[]; skills?: string[]; side?: boolean }) {
+  const cites = (turn.cites ?? []).filter(Boolean)
+  return keep({
+    id: `t-${turn.id}`,
+    kind: cites.length || turn.side ? 'citation' : 'text',
+    src: turn.id,
+    skill: turn.skills?.[0] ?? null,
+    by: 'saved',
+    text: turn.text,
+    from: 'Saved from the dock · word for word',
+    cite: cites.length ? cites.join('; ') : undefined
+  })
 }
+
+/** NB-01: a line from the Board, filed under the lesson's skill. The same line twice keeps one block.
+ *  A `/btw` side answer is a `citation` saved word for word (NB-10). */
+export function saveLine(src: string, text: string, skill: string | null, from = 'Saved from the Board · just now', kind: NbKind = 'text') {
+  return keep({ id: `l-${src}`, kind, src, skill, by: 'saved', text, from })
+}
+/** A side answer from /btw (NB-10): kind citation, word for word. */
+export const saveSide = (src: string, text: string, skill: string | null) => saveLine(src, text, skill, 'Side question · just now', 'citation')
 /** NB-02: a whole scene, kept by its card id, so the notebook draws it again from the checked stock scene. */
 export function saveScene(card: string, title: string, skill: string | null) {
-  const src = `scene-${card}`
-  if (isSaved(src)) return false
-  notebook.blocks.push({ id: `sc-${card}`, kind: 'scene', src, skill, by: 'saved', text: title, from: 'Saved from the Board · just now', card, fresh: true })
-  return true
+  return keep({ id: `sc-${card}`, kind: 'scene', src: `scene-${card}`, skill, by: 'saved', text: title, from: 'Saved from the Board · just now', card })
 }
 /** NB-04 in the daily deck: a missed recall, saved with its options so it can be asked again. */
 export function saveDeckMistake(card: string, title: string, q: { q: string; options: string[]; right: number }, pick: number) {
-  const src = `deck-${card}-${q.q}`
-  if (isSaved(src)) return false
-  notebook.blocks.push({ id: `dm-${card}-${notebook.blocks.length}`, kind: 'question', src, skill: title, by: 'saved', text: q.q, yours: q.options[pick] ?? 'No answer', right: q.options[q.right], from: 'From your daily deck · just now', card, ask: { options: [...q.options], right: q.right }, fresh: true })
+  return keep({ id: `dm-${card}-${notebook.blocks.length}`, kind: 'question', src: `deck-${card}-${q.q}`, skill: title, by: 'saved', text: q.q, yours: q.options[pick] ?? 'No answer', right: q.options[q.right], from: 'From your daily deck · just now', card, ask: { options: [...q.options], right: q.right } })
+}
+/**
+ * A wrong answer in Today v2 (T297, NB-04): the item id is the source, so a second miss on the same item keeps one block.
+ * `skill` is the card the deck files it under; `card` is the same key, so it comes back first when that skill is due (NB-07).
+ */
+export function saveItemMistake(m: { item: string; skill: string | null; text: string; yours: string; right: string; options?: string[]; says?: string; from?: string }) {
+  const ask = m.options && m.options.includes(m.right) ? { options: m.options.filter((o) => o !== 'Don’t know'), right: m.options.filter((o) => o !== 'Don’t know').indexOf(m.right) } : undefined
+  return keep({ id: `it-${m.item}`, kind: 'question', src: `item-${m.item}`, skill: m.skill, by: 'saved', text: m.text, yours: m.yours, right: m.right, says: m.says || undefined, from: m.from ?? 'From your daily deck · just now', card: m.skill ?? undefined, ask })
+}
+/** The student's saved questions as the server holds them, read once per deck (NB-07). Read-only: a read of the one store. */
+let remote: NbBlock[] = []
+let pulled: string | null = null
+export async function pullMistakes(key: string, force = false): Promise<boolean> {
+  if (!force && pulled === key) return false
+  pulled = key
+  try {
+    const rows = await listOrDown()
+    if (rows === DOWN) return false // offline: the local copy answers
+    // a block whose newest version is removed is gone: not dealt as a reminder, not kept as "saved" here
+    const gone = new Set(rows.filter(isRemoved).map((r) => r.source_id ?? r.block_id))
+    notebook.blocks = notebook.blocks.filter((b) => !(b.sync === 'sent' && gone.has(b.src)))
+    remote = rows.filter((r) => !isRemoved(r) && r.kind === 'question' && Array.isArray(r.content?.options) && typeof r.content?.answer === 'number').map((r) => {
+      const c = r.content as Record<string, unknown>
+      const text = (k: string) => (typeof c[k] === 'string' ? (c[k] as string) : undefined)
+      return { id: r.block_id, kind: 'question' as const, src: r.source_id ?? r.block_id, skill: r.skill_id, by: 'saved' as const, text: text('text') ?? '', yours: text('yours'), right: text('right'), says: text('solution'), from: text('from') ?? 'Saved', card: text('card') ?? r.skill_id ?? undefined, ask: { options: (c.options as unknown[]).filter((o): o is string => typeof o === 'string'), right: c.answer as number }, sync: 'sent' as const, server: r.block_id }
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+/** NB-07: the saved mistake that comes back first when its card is due. Local blocks (including unsent ones) and the
+ *  server's are merged by source id, the local one winning. Oldest first. */
+export function mistakeFor(card: string) {
+  const local = notebook.blocks.filter((b) => b.kind === 'question' && b.card === card && b.ask)
+  const have = new Set(local.map((b) => b.src))
+  return [...local, ...remote.filter((b) => b.card === card && !have.has(b.src))][0]
+}
+
+/* ---------- Edits made on the Notebook screen, for the changes tray (NAV-03) ---------- */
+
+export { edits, recordEdit, type NbEdit }
+/** Undo an edit: a new version with the old words (history keeps both). */
+export async function undoEdit(id: string): Promise<boolean> {
+  const e = edits.list.find((x) => x.id === id)
+  if (!e || e.state !== 'done') return false
+  try {
+    const latest = (await versionRows(e.block)).at(-1)
+    if (!latest) return false
+    await saveRow(editSave(latest, e.before))
+  } catch {
+    return false
+  }
+  e.state = 'undone'
   return true
 }
-/** NB-07: the saved mistake that comes back first when its card is due. Oldest first. */
-export const mistakeFor = (card: string) => notebook.blocks.find((b) => b.kind === 'question' && b.card === card && b.ask)
 
 /* ---------- Make me notes (NB-09): a draft from class notes, one proposal ---------- */
 
@@ -307,9 +446,7 @@ export function acceptNotes() {
   for (const p of d.parts)
     for (const l of p.lines) {
       const src = `notes-${l.cite}`
-      if (isSaved(src)) continue
-      notebook.blocks.push({ id: `n-${l.cite}`, kind: 'text', src, skill: p.skill, by: 'plux', text: l.text, from: 'Plux’s notes · from your class notes', cite: l.cite, fresh: true })
-      n++
+      if (keep({ id: `n-${l.cite}`, kind: 'text', src, skill: p.skill, by: 'plux', text: l.text, from: 'Plux’s notes · from your class notes', cite: l.cite })) n++
     }
   if (n) recordVersion(d.title, 'plux')
   notes.draft = null
@@ -325,4 +462,7 @@ export function resetNotebook() {
   notebook.versions = VERSIONS.map((v) => ({ ...v }))
   notebook.undo = null
   notebook.edited = ''
+  edits.list = []
+  remote = []
+  pulled = null
 }

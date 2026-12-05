@@ -12,6 +12,7 @@ import { cx } from '@/base/cx'
 import { feel } from '@/base/theme'
 import { useTrack } from '@/base/store'
 import { KEEP_GROUPS, STILL_TRUE, type Kept } from '../data'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { explain } from '../explain'
 import { answerStillTrue, decline, download, edit, forget, forgetAll, keep, record } from '../record'
 
@@ -167,7 +168,7 @@ export default function Keeps() {
             <h3 id={`yr-g-${g}`} className="yr-h">{g}</h3>
             <ul className="yr-list">{rows.map((k) => <Fact key={k.id + k.fact} k={k} on={on === k.id} onPick={() => setOn(k.id)} />)}</ul>
           </section>
-        )) : <p className="yr-empty">I keep nothing about you right now. I start again from your next chat{record.paused ? ', once memory is on' : ''}.</p>}
+        )) : <EmptyState scene="tray" title="Nothing kept about you">I start again from your next chat{record.paused ? ', once memory is on' : ''}.</EmptyState>}
       </div>
       <HowIRemember />
     </div>

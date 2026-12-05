@@ -105,7 +105,7 @@ export default function AgentSidebar() {
         <ThreadPrimitive.Root className="cht ag-cht">
           <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
             <ThreadPrimitive.Empty>
-              <p className="cht-empty">Ask about anything on the page. I’ll open the place and show you what I changed.</p>
+              <p className="cht-empty">Ask about anything on the page. I’ll show you what I change.</p>
             </ThreadPrimitive.Empty>
             <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
             <LineBand />
@@ -151,10 +151,7 @@ function Compose({ first }: { first: boolean }) {
   const placeholder = first ? 'What do you need help with?' : 'Reply to Plux'
   return (
     <ComposerPrimitive.Root className="cht-compose">
-      <label className="mv-sr" htmlFor="ag-input">
-        Ask Plux
-      </label>
-      <ComposerPrimitive.Input ref={field} id="ag-input" className="cht-input-text" placeholder={placeholder} rows={1} autoFocus={false} />
+      <ComposerPrimitive.Input ref={field} id="ag-input" className="cht-input-text" aria-label="Message Plux" placeholder={placeholder} rows={1} autoFocus={false} />
       <div className="cht-bar">
         <span className="cht-bar-note" />
         <button type="button" className="cht-icon" aria-label="Talk" data-tip="Talk" onClick={() => (agent.talk = true)}>
@@ -234,8 +231,8 @@ function TurnItem({ at, newest }: { at: AgentTurn; newest: boolean }) {
   return (
     <div ref={me} className={cx('ag-turn', { undone: at.undone })}>
       {at.act && <ActRow at={at} phase={phase} />}
-      {at.offline && <small className="fa-madeby ag-offline">Offline: Plux can’t be reached, so this is a sample answer, not from your record.</small>}
-      {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
+      {at.offline && <p className="cht-faint">Offline: Plux can’t be reached, so this is a sample answer, not from your record.</p>}
+      {at.t.kind !== 'captured' && <TurnBody t={at.t} turnId={at.id} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
     </div>
   )
 }

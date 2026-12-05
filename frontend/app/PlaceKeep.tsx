@@ -7,6 +7,7 @@ import { placeHref, placeOf } from '@/base/places'
 import { KeptPlace, topHost, useTopHomed } from '@/base/sharedTop'
 import { Mvp } from '@/mvp/edition'
 import { keepVersion, onKeep, placeGen } from '@/base/placeKeep'
+import { LOAD } from './kept.gen'
 
 /* Places stay mounted once visited, the way a game keeps its levels loaded: leaving one hides it (React's Activity:
    display none, its effects cleaned up, its state and DOM kept) and coming back shows it again, so a change of place
@@ -19,16 +20,17 @@ import { keepVersion, onKeep, placeGen } from '@/base/placeKeep'
 /* the shared bar: browser only, as the places are (theme.ts reads the document when it loads) */
 const TopBar = dynamic(() => import('@/base/TopBar'), { ssr: false })
 const hold = () => <div style={{ position: 'fixed', inset: 0, background: '#121815' }} />
-const KEPT: Record<string, ComponentType> = {
-  '/riffs/today/v2': dynamic(() => import('@/riffs/today/v2/Today'), { ssr: false, loading: hold }),
-  '/riffs/plan/v1': dynamic(() => import('@/riffs/plan/v1/Plan'), { ssr: false, loading: hold }),
-  '/riffs/arena/v1': dynamic(() => import('@/riffs/arena/v1/Arena'), { ssr: false, loading: hold }),
-  '/riffs/notebook/v1': dynamic(() => import('@/riffs/notebook/v1/Notebook'), { ssr: false, loading: hold }),
-  '/riffs/you/v1': dynamic(() => import('@/riffs/you/v1/You'), { ssr: false, loading: hold })
-}
+/* Each place's latest riff (the nav's target, placeHref), generated from versions.ts by scripts/gen-kept.mjs before
+   every dev start and build, so a new riff version is kept as soon as it's appended (placekeep.test.ts checks it). */
+export { LOAD }
+export const PLACES = ['today', 'map', 'arena', 'notebook', 'you']
+const KEPT: Record<string, ComponentType> = Object.fromEntries(
+  PLACES.map(placeHref)
+    .filter((p) => LOAD[p])
+    .map((p) => [p, dynamic(LOAD[p]!, { ssr: false, loading: hold })])
+)
 if (process.env.NODE_ENV === 'development')
-  for (const id of ['today', 'map', 'arena', 'notebook', 'you'])
-    if (!KEPT[placeHref(id)]) console.warn(`PlaceKeep: ${placeHref(id)} is not kept; add it to app/PlaceKeep.tsx`)
+  for (const id of PLACES) if (!KEPT[placeHref(id)]) console.warn(`PlaceKeep: ${placeHref(id)} is not kept; add it to LOAD in app/PlaceKeep.tsx`)
 
 /* One element per place for the life of the page: the same element each render lets React skip a kept place that has
    nothing new (a fresh <Place /> each time would re-render the whole page on every change of place). */
@@ -46,7 +48,7 @@ const elOf = (p: string) => {
    next level behind the one you're playing. In the nav's order. Today is not among them: it starts its opening's clock
    while it renders (stage.ts), so it must render when it is shown. The first waits out the opening of the place you
    landed on (Today's runs about 7 s), and each one waits for an idle moment. */
-const AHEAD = ['/riffs/plan/v1', '/riffs/arena/v1', '/riffs/notebook/v1', '/riffs/you/v1']
+const AHEAD = PLACES.filter((id) => id !== 'today').map(placeHref).filter((p) => KEPT[p])
 const AHEAD_FIRST_MS = 8000
 const AHEAD_GAP_MS = 1500
 

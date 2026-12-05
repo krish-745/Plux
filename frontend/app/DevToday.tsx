@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, api } from '@/api/client'
+import { placeHref } from '@/base/places'
 
 /* Dev tools: shape what Today v2 shows for one student. Moves the clock, simulates a week of practice, adds or removes
    exams, puts nudges and proposals in Waiting on you, and clears them. Every action goes through the backend's own
@@ -138,7 +139,7 @@ export default function DevToday({ sid, btn, field }: { sid: string; btn: React.
 
         <div style={row}>
           <button type="button" style={btn} disabled={busy} onClick={() => run('Cleared Waiting on you', () => post(`/api/admin/students/${s}/dev/clear-today`))}>Clear Waiting on you</button>
-          <a href={`/riffs/today/v2?sid=${s}`} style={{ ...btn, textDecoration: 'none' }}>Open Today</a>
+          <a href={`${placeHref('today')}?sid=${s}`} style={{ ...btn, textDecoration: 'none' }}>Open Today</a>
           <button type="button" style={btn} disabled={busy} onClick={() => refresh()}>Refresh</button>
         </div>
 

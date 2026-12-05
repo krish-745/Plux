@@ -9,6 +9,7 @@ import Count from '@/base/Count'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CHALK, CHALK_NAME, MARKS, WEEKS, shortDay, tierOf } from '../data'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { record } from '../record'
 
 /** the weeks kept, as chalk tally marks on the slate: four strokes and a gate, then the rest */
@@ -68,6 +69,7 @@ function Figures() {
 
 function Book() {
   useTrack(record)
+  if (!MARKS.some((m) => m.count)) return <EmptyState scene="results" title="No marks yet">Prove a card and your first mark lands here.</EmptyState>
   return (
     <div className="yr-book" role="list" aria-label="Your marks">
       {MARKS.filter((m) => m.count).map((m) => (

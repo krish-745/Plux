@@ -52,4 +52,15 @@ describe('EmptyState', () => {
     expect(getByRole('button', { name: 'Open a lesson' })).toBeTruthy()
     expect(container.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true')
   })
+
+  it.each(['tray', 'deck', 'trail', 'list', 'search', 'lock', 'results', 'clear', 'offline'] as const)('draws the %s scene with its line and one action', (scene) => {
+    const { container, getByText, getByRole } = render(
+      <EmptyState scene={scene} title="Title" action={<button type="button">Do it</button>}>
+        The line.
+      </EmptyState>
+    )
+    expect(container.querySelector(`.es-${scene} svg`)).toBeTruthy()
+    expect(getByText('The line.')).toBeTruthy()
+    expect(getByRole('button', { name: 'Do it' })).toBeTruthy()
+  })
 })

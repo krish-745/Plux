@@ -11,6 +11,7 @@
 import { ApiError, noteHit, noteMiss, strictLive } from '@/api/client'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
+import { recordEdit } from '@/mvp/notebook-edits'
 import { toast } from '@/base/glass'
 import {
   DOWN, deleteMixRow, deleteRow, draftRows, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, listRows, makeMixRow, mixBook,
@@ -236,6 +237,7 @@ export async function editBlock(id: string, text: string): Promise<boolean> {
   const row = await liveSave(editSave(held, t))
   if (!row) return false
   set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(row), fresh: x.fresh } : x)), versions: historyOf(hist) })
+  recordEdit(id, b.text, t) // the changes tray lists it with Undo (T297, NAV-03)
   say('Edited. Version saved.')
   return true
 }

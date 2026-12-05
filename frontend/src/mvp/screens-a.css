@@ -100,7 +100,7 @@
 .fa-stream:empty { display: none; }
 .fa-sent { animation: fa-sent-in 220ms var(--ease-settle) both; }
 @keyframes fa-sent-in { from { opacity: 0; filter: blur(2px); } }
-.fa-made { display: grid; gap: 10px; animation: fa-rise 240ms var(--ease-settle) both; }
+.fa-made { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; animation: fa-rise 240ms var(--ease-settle) both; }
 .fa-made .mv-reply-cards li { animation: fa-rise 220ms var(--ease-settle) both; animation-delay: calc(var(--i, 0) * 50ms); }
 .fa-madeby { font-size: var(--t-caption); font-weight: 700; color: var(--faint); }
 .fa-plain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: var(--t-small); color: var(--soft); }

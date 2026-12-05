@@ -9,7 +9,7 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { journey } from '@/base/journey'
 import { log } from './log'
-import { notebook } from './notebook'
+import { edits, notebook } from './notebook'
 import { KIND_WORD, trayAccept, trayDecline, trayItems, trayRedo, trayUndo, type TrayItem } from './tray'
 import { devData, WORST_TRAY } from './worst'
 import './screens-a.css'
@@ -19,7 +19,7 @@ export type TrayLook = 'sheet' | 'ledger'
 
 /** The items, or a dev fixture when `?dev&data=worst|empty|one` is set (break-ui). */
 function useItems(): TrayItem[] {
-  useTrack(log, notebook, journey)
+  useTrack(log, notebook, journey, edits)
   const d = devData()
   if (d === 'empty') return []
   if (d === 'one') return trayItems().slice(0, 1)
@@ -36,7 +36,7 @@ function Row({ it, i }: { it: TrayItem; i: number }) {
       </span>
       <div className="fa-tray-copy">
         <small>
-          {KIND_WORD[it.kind]} · {it.state === 'waiting' ? 'Waiting for you' : it.state === 'done' ? 'Done by Plux' : it.state === 'undone' ? 'You undid it' : (it.said ?? 'Settled')}
+          {KIND_WORD[it.kind]} · {it.state === 'waiting' ? 'Waiting for you' : it.state === 'done' ? (it.you ? 'Done by you' : 'Done by Plux') : it.state === 'undone' ? 'You undid it' : (it.said ?? 'Settled')}
         </small>
         <b>{it.title}</b>
         {it.why && <p>{it.why}</p>}

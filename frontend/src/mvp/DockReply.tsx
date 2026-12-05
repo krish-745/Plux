@@ -11,11 +11,12 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { approve, decline, find, log, NOT_THIS } from './log'
 import { PROOF4, SUBJECT_WORD, dock, takeNearest, type Subject, type Turn } from './dock'
-import { notebook, uncapture } from './notebook'
+import { isStored, isUnsent, notebook, saveTurn, uncapture } from './notebook'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Guard, KeepChip, SideAnswer } from './DockMore'
 import LiveReply from '@/agent/LiveReply'
 import { STREAM_CADENCE } from '@/base/chat/wait'
+import { SourceList, StreamingText, ToolRun } from '@/base/chat'
 import './screens-a.css'
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -78,18 +79,18 @@ export default function DockReply({ q, t, about, onClose, onAsk }: { q: string; 
 
 /** One turn's body without the dock's frame, for the agent sidebar's conversation. A turn already seen renders whole
  *  (`still`), so reopening the sidebar doesn't stream old answers again. */
-export function TurnBody({ t, still, halt, onAsk, onSurface }: { t: Turn; still?: boolean; halt?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean }) {
+export function TurnBody({ t, still, halt, onAsk, onSurface, turnId }: { t: Turn; still?: boolean; halt?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean; turnId?: string }) {
   useTrack(dock)
   const s = useStream(t, still, halt)
   return (
     <div className={cx('fa-reply ag-body', `is-${t.kind}`)} aria-busy={!s.done}>
-      {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} onSurface={onSurface} />}
+      {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} onSurface={onSurface} turnId={turnId} />}
       {t.kind === 'blocked' && <Blocked t={t} />}
       {t.kind === 'captured' && <Captured t={t} />}
       {t.kind === 'capped' && <Capped />}
       {t.kind === 'guard' && <Guard t={t} />}
-      {t.kind === 'btw' && <SideAnswer t={t} />}
-      {t.kind === 'live' && <LiveReply t={t} onAsk={onAsk} />}
+      {t.kind === 'btw' && <SideAnswer t={t} turnId={turnId} />}
+      {t.kind === 'live' && <LiveReply t={t} onAsk={onAsk} turnId={turnId} />}
       {t.kind === 'reply' && t.keep && s.done && <KeepChip k={t.keep} />}
     </div>
   )
@@ -97,31 +98,20 @@ export function TurnBody({ t, still, halt, onAsk, onSurface }: { t: Turn; still?
 
 /** `onSurface`: the agent put the thing it made on the product surface, so the answer names it instead of drawing a
  *  second copy (one object, one place). */
-function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }>; s: ReturnType<typeof useStream>; onAsk?: (draft: string) => void; onSurface?: boolean }) {
+function Answer({ t, s, onAsk, onSurface, turnId }: { t: Extract<Turn, { kind: 'reply' }>; s: ReturnType<typeof useStream>; onAsk?: (draft: string) => void; onSurface?: boolean; turnId?: string }) {
   const r = t.r
-  useTrack(log)
+  useTrack(log, notebook)
   /* The change's state is the log's, so the sidebar, the tray and Today can never disagree. */
   const c = r.kind === 'change' ? find(r.change.id) : undefined
   const state = !c || c.state === 'proposed' ? 'open' : c.state === 'approved' ? 'approved' : c.state === 'undone' ? 'undone' : 'declined'
   return (
     <>
-      {s.phase !== 'words' && !onSurface && (
-        <p className="fa-tool" role="status">
-          <span className="ui-status" data-state="working" aria-hidden="true" />
-          {s.phase === 'slow' ? 'Slower than usual. Still on it.' : (t.tool?.doing ?? 'Thinking it through')}
-        </p>
-      )}
+      {s.phase !== 'words' && !onSurface && (s.phase === 'slow' || t.tool) && <ToolRun names={[]} running doing={s.phase === 'slow' ? 'Slower than usual. Still on it.' : t.tool?.doing} />}
       {t.plain ? (
         /* R-012, PRN-12: the model isn't answering, so code does, and says so (Lustre's state). */
         <ModelDown reply={r.text} />
       ) : (
-      <p className="mv-reply-text fa-stream" aria-live="polite">
-        {s.parts.slice(0, s.n).map((p, i) => (
-          <span key={i} className="fa-sent">
-            {p}{' '}
-          </span>
-        ))}
-      </p>
+        s.n > 0 && <StreamingText text={s.parts.slice(0, s.n).join(' ')} live={!s.done} />
       )}
 
       {s.done && (
@@ -170,7 +160,7 @@ function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }
               </span>
             </a>
           )}
-          {t.tool && !onSurface && r.kind !== 'words' && r.kind !== 'decline' && <small className="fa-madeby">{t.tool.made}</small>}
+          {t.tool && !onSurface && r.kind !== 'words' && r.kind !== 'decline' && <p className="cht-faint">{t.tool.made}</p>}
           {r.kind === 'words' && r.cites.length === 0 && onAsk && (
             <div className="fa-tries">
               {['What should I improve?', 'Why this order?'].map((x) => (
@@ -180,20 +170,28 @@ function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }
               ))}
             </div>
           )}
-          {r.cites.length > 0 && (
-            <details className="mv-cites">
-              <summary>Where this comes from ({r.cites.length})</summary>
-              <ul>
-                {r.cites.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </details>
+          <SourceList sources={r.cites.map((c, i) => ({ id: c, n: i + 1, title: c, snippet: '', where: '', kind: 'note' as const }))} />
+          {turnId && !t.plain && (r.kind === 'words' || r.kind === 'cards' || r.kind === 'lesson') && (
+            <SaveTurn id={turnId} r={r} />
           )}
-          <small className="mv-sample">Sample reply, worked out from your plan.</small>
+          <p className="cht-faint">Sample reply, worked out from your plan.</p>
         </div>
       )}
     </>
+  )
+}
+
+/** NB-10: keep this answer in the Notebook, word for word, with the notes it cited. Said "Saved" only once the server holds it. */
+function SaveTurn({ id, r }: { id: string; r: Extract<Turn, { kind: 'reply' }>['r'] }) {
+  const kept = isStored(id)
+  const unsent = isUnsent(id)
+  const skills = r.kind === 'cards' ? r.cards.map((c) => c.id) : r.kind === 'lesson' ? [r.card] : []
+  return (
+    <div className="mv-acts">
+      <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id, text: r.text, cites: r.cites, skills })}>
+        <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
+      </button>
+    </div>
   )
 }
 
