@@ -80,10 +80,10 @@ function undo(c: { id: string; version: number }) {
 /* ── waiting on you ── */
 function TodoRow({ t }: { t: Todo }) {
   useTrack(today)
-  const st = today.todos[t.id]
+  const st = today.todos[t.id] ?? 'open'
   const [skipping, setSkipping] = useState(false)
   const [ans, setAns] = useState<string | null>(null)
-  const add = () => { act.todo(t.id, 'added'); toast('On your plan', { description: t.when, action: { label: 'Undo', onAction: () => act.todo(t.id, 'open') } }) }
+  const add = () => { act.todo(t.id, 'added'); toast('On your plan', { description: t.when, ...(t.liveId ? {} : { action: { label: 'Undo', onAction: () => act.todo(t.id, 'open') } }) }) }
   const status = st === 'added' ? <span className="td-dot amber">On plan</span> : st === 'skipped' ? 'Skipped' : st === 'proven' ? <span className="td-dot green">Proven</span> : null
   const minutes = t.where.split(', ')[1]
   const foot = st === 'open' ? (
@@ -94,7 +94,7 @@ function TodoRow({ t }: { t: Todo }) {
       <button className="pill accent" onClick={add}>Add to plan</button>
       <button className="pill ghosted" onClick={() => setSkipping(true)}>Skip</button>
     </>
-  ) : st === 'skipped' ? <><span className="td-note">Skipped: {today.skipWhy[t.id]}.</span><button className="td-link" onClick={() => act.todo(t.id, 'open')}>Undo</button></>
+  ) : st === 'skipped' ? <><span className="td-note">Skipped{today.skipWhy[t.id] ? `: ${today.skipWhy[t.id]}` : ''}.</span>{!t.liveId && <button className="td-link" onClick={() => act.todo(t.id, 'open')}>Undo</button>}</>
     : st === 'added' ? <><span className="td-note">On your plan for {t.when.toLowerCase()}.</span>{t.liveId ? <button className="pill small accent" onClick={() => act.todo(t.id, 'proven')}>Mark done</button> : <button className="td-link" onClick={() => act.todo(t.id, 'open')}>Take it off</button>}</>
     : <span className="td-note">Proven. It counts toward this week.</span>
   return (

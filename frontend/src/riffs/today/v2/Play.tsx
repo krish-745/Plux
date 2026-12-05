@@ -12,7 +12,7 @@ import { toast } from '@/base/glass'
 import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
 import { act, altsOf, dayDone, dealt, ics, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
 import { liveLine, noStepWords } from './live'
-import { reloadToday } from './api'
+import { reloadStep } from './api'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
@@ -50,7 +50,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   const lead = {
     open: idle,
     node: (
-      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => { if (!v) return; act.time(Number(v)); if (liveOn(s)) void reloadToday(Number(v)) }}>
+      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => { if (!v) return; act.time(Number(v)); if (liveOn(s)) void reloadStep(Number(v)) }}>
         <SegmentedControlIndicator className="ui-seg-ind" />
         {TIMES.map((m) => {
           const capped = (s.scenario === 'slammed' || s.why === 'Too hard') && m > 5
@@ -106,7 +106,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   }
   if (s.started) {
     return { title: st.title, subKey: 'run', sub: `On the Board, ${st.min} min. Come back when it’s done.`, lead, meta,
-      primary: { label: 'I’m done', onClick: () => { act.finish(); toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
+      primary: { label: 'I’m done', onClick: () => { act.finish(); if (!liveOn(s)) toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
   return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
@@ -164,7 +164,7 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     const q = card.q
     const said = today.verdict[card.id]
     const right = said?.right || q.right
-    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' ? ' Saved to your notebook.' : ''}</>
+    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' && !card.live ? ' Saved to your notebook.' : ''}</>
     const after = a && card.kind === 'recap' ? (
       <div className="td-book">
         <span>Office hours, Mon 4 pm · CS 201 TA room</span>

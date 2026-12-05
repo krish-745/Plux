@@ -103,6 +103,4 @@ export function runwayOf(s = plan) {
 export function applyLive(live: LivePlan) {
   plan.live = live
   if (live.degree.live) plan.cgpa = live.degree.cpi ?? null
-  const lead = live.goals.goals?.find((g) => g.lead)
-  if (lead) plan.lead = lead.id
 }

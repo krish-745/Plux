@@ -35,7 +35,7 @@ function Pouch({ p }: { p: Pack }) {
 function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
   useTrack(today)
   const st = today.packs[p.tier]
-  const hint = () => onHint(st === 'open' ? `${p.word}: opened.` : `${p.word}: ${p.contents.join(', ')}.`)
+  const hint = () => onHint(st === 'open' ? `${p.word}: opened.` : liveOn(today) ? `${p.word}: ${p.every}.` : `${p.word}: ${p.contents.join(', ')}.`)
   const hover = { onPointerEnter: hint, onPointerLeave: () => onHint(null), onFocus: hint, onBlur: () => onHint(null) }
   if (st === 'open') {
     return <li className="td-sock empty" {...hover}><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note"><span className="ui-status" data-state="done">{p.word} opened</span></span></span></span></li>

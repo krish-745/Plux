@@ -40,7 +40,7 @@ export async function loadPlan() {
     liveOr(() => get<RawGoals>(`${base}/goals/overview`), {}, 'goals/overview'),
     liveOr(() => get<{ step?: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
     liveOr(() => get<RawProposal[]>(`${base}/proposals`), [], 'proposals'),
-    liveOr(() => get<{ exams?: CalExam[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
+    liveOr(() => get<{ today?: string; exams?: CalExam[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
   ])
   return {
     week: adaptWeek(week.data, week.live),
@@ -51,7 +51,7 @@ export async function loadPlan() {
     goals: { ...goals.data, live: goals.live && !!goals.data.goals },
     today: { step: today.data.step ?? null, live: today.live },
     proposals: { list: proposals.data, live: proposals.live },
-    exams: { list: calendar.data.exams ?? [], live: calendar.live },
+    exams: { list: calendar.data.exams ?? [], today: calendar.data.today ?? null, live: calendar.live },
     live: week.live || semester.live || past.live || log.live || model.live || days.live || degree.live,
   }
 }
@@ -80,12 +80,14 @@ export function objectTo(log: Parameters<typeof liveEntry>[0], version: number, 
 export const approvePlanProposal = (id: number) => post(`/api/students/${sid()}/proposals/${id}/approve`)
 export const declinePlanProposal = (id: number) => post(`/api/students/${sid()}/proposals/${id}/decline`, { reason: 'something_else' })
 /** Changes the lead goal. The server rebuilds the plan around it; a goal no valid plan can meet comes back blocked. */
-export const switchGoal = (goalId: string) => post<{ changed?: boolean; message?: string }>(`/api/students/${sid()}/goal`, { goal_id: goalId })
+export const switchGoal = (goalId: string) => post<{ changed?: boolean }>(`/api/students/${sid()}/goal`, { goal_id: goalId })
 export const addExam = (courseId: string, examDate: string) => post(`/api/calendar/student/${sid()}/exams`, { exam_date: examDate, course_id: courseId })
 export const deleteExam = (id: string) => api(`/api/calendar/student/${sid()}/exams/${id}`, { method: 'DELETE' })
 
-/** The step for another amount of time (the 5, 10 or 30 minute pick on Today). */
+let stepAsk = 0
+/** The step for another amount of time (the 5, 10 or 30 minute pick on Today); the latest pick wins. */
 export async function reloadStep(minutes: number) {
+  const mine = ++stepAsk
   const r = await liveOr(() => get<{ step?: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
-  if (r.live && plan.live) plan.live = { ...plan.live, today: { step: r.data.step ?? null, live: true } }
+  if (mine === stepAsk && r.live && plan.live) plan.live = { ...plan.live, today: { step: r.data.step ?? null, live: true } }
 }

@@ -78,7 +78,8 @@ function offFact(k: (typeof OFF)[number]['k']) {
   }
   if (k === 'exams') {
     if (lv?.exams.live) {
-      const soon = lv.exams.list.map((e) => Math.round((new Date(`${e.exam_date}T12:00:00`).getTime() - Date.now()) / 86400000)).filter((n) => n >= 0).sort((x, y) => x - y)[0]
+      const t0 = new Date(`${lv.exams.today ?? new Date().toISOString().slice(0, 10)}T12:00:00`).getTime()
+      const soon = lv.exams.list.map((e) => Math.round((new Date(`${e.exam_date}T12:00:00`).getTime() - t0) / 86400000)).filter((n) => n >= 0).sort((x, y) => x - y)[0]
       return soon != null ? <span className="pl-offb-n lav">{soon}d</span> : null
     }
     const next = EXAMS.find((e) => e.inDays != null)

@@ -140,7 +140,7 @@ export default function Today() {
   useDials(true)
   useEffect(() => {
     let alive = true
-    void loadToday().then((live) => { if (!alive) return; today.live = live; applyLive(live) })
+    void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) })
     return () => { alive = false }
   }, [])
   useEffect(() => {

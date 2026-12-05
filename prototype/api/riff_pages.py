@@ -17,7 +17,7 @@ from datetime import date
 
 from fastapi import APIRouter, HTTPException
 
-from prototype.api import challenges, db, goal_graphs, kg_read, progress, views
+from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, views
 from prototype.api.engine import world
 from prototype.api.explain import topic_name
 
@@ -54,7 +54,7 @@ def _label(day: dict) -> dict | None:
     """The one calendar word a day carries: a holiday, an exam, or an event. None when the day is plain."""
     holiday = day.get("holiday")
     if holiday:
-        word = holiday if isinstance(holiday, str) else holiday.get("label") or holiday.get("name") or "Holiday"
+        word = holiday if isinstance(holiday, str) else holiday.get("name") or holiday.get("label") or "Holiday"
         return {"word": str(word), "kind": "holiday"}
     for item in day.get("assessments") or []:
         if item.get("kind") == "exam":
@@ -68,7 +68,7 @@ def _label(day: dict) -> dict | None:
 
 def _busy(slots: list[dict], day: dict) -> str | None:
     """'Classes 9 am to 5 pm' from the student's own class slots; None when they gave none."""
-    names = {n: i for i, n in enumerate(("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"))}
+    names = {n: i for i, n in enumerate(calendar_research.WEEKDAYS)}
     effective = names.get(day.get("class_timetable"))
     mine = [s for s in slots if s["kind"] == "class" and s["weekday"] == effective]
     if not mine:
@@ -113,7 +113,7 @@ def plan_days(w, sid: str) -> dict:
         unscheduled = list(schedule.get("unscheduled") or [])
     else:
         remaining = [max(0, int(t["minutes"])) for t in targets]
-        cursor = 0
+        cursor = next((i for i, d in enumerate(cal["days"]) if d["on"] == cal["today"]), 0)
         for b in wk["blocks"]:
             need = b["minutes"]
             fit = next((i for i in range(cursor, len(remaining)) if remaining[i] >= need), None)
@@ -274,4 +274,7 @@ def answer_deck(sid: str, body: challenges.DeckAnswer) -> dict:
     """Grade through the challenges route, then show what the card asked for: the answer and its worked solution.
     Revealed only for a card the student has now answered; the grading itself is unchanged."""
     out = challenges.answer_daily(sid, body)
-    return {**out, "reveal": kg_read.item_reveal(body.question_id)}
+    key = kg_read.key_for(body.question_id)
+    right = sorted(key[0].correct) if key and key[0].format == "mcq" else []
+    # the answer text carries a letter ("D. ..."), so the screen is also told which option index is right
+    return {**out, "reveal": {**kg_read.item_reveal(body.question_id), "correct_index": right[0] if right else None}}

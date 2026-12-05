@@ -1,7 +1,7 @@
 import { get, post, sid, liveOr } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { adaptDeck, dayLabels, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
-import { today } from './state'
+import { applyLive, today } from './state'
 
 export type TodayResponse = RawToday & { changes?: ChangeCard[]; day?: number; progress?: { heatmap?: { day: number; checks: number }[]; this_week?: { checks: number; topics: number } }; coverage?: unknown }
 export type Nudge = { id: number; text?: string; status?: string }
@@ -79,10 +79,19 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
 export async function reloadToday(minutes = 30) {
   const live = await loadToday(minutes)
   today.live = live
+  applyLive(live)
   return live
 }
 
-export type DeckResult = { result: { correct: boolean }; reveal: { answer?: string | null; solution?: string | null }; deck: RawDeck }
+let stepAsk = 0
+/** Another amount of time: ask only for the step (never the whole page), and let the latest pick win. */
+export async function reloadStep(minutes: number) {
+  const mine = ++stepAsk
+  const r = await liveOr(() => get<TodayResponse>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
+  if (mine === stepAsk && r.live && today.live) today.live = { ...today.live, today: r.data }
+}
+
+export type DeckResult = { result: { correct: boolean }; reveal: { answer?: string | null; solution?: string | null; correct_index?: number | null }; deck: RawDeck }
 /** Answers a live deck card with the index of the option picked. The server grades; the reply carries the right answer. */
 export const answerCard = (questionId: string, day: number, response: number) =>
   post<DeckResult>(`/api/students/${sid()}/deck/answer`, { question_id: questionId, day, response })

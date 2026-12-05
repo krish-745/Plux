@@ -86,6 +86,7 @@ def test_deck_follows_the_challenge_flag_and_reveals_after_an_answer(client, mon
             sent = client.post(f"{URL}/deck/answer", json={"question_id": mcq["question_id"], "day": body["day"], "response": 0})
             assert sent.status_code == 200, sent.text
             assert "answer" in sent.json()["reveal"] and "correct" in sent.json()["result"]
+            assert sent.json()["reveal"]["correct_index"] in range(len(mcq["options"]))
         assert client.post(f"{URL}/deck/answer", json={"question_id": "nope", "day": body["day"], "response": 0}).status_code in (409, 422)
     finally:
         with db.cursor() as cur:

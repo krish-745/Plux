@@ -217,9 +217,8 @@ function LiveGoalsSheet() {
     if (!to) return
     setBusy(true)
     switchGoal(to.id)
-      .then((r) => { if (r.changed === false) toast(`${to.name} is already your lead`); else toast(`${to.name} is your lead`, { description: 'Your plan was rebuilt around it' }) })
-      .then(() => { plan.switching = null; return reloadPlan() })
-      .catch((e) => toast(e instanceof ApiError && e.status === 409 ? `${to.name} can’t be planned right now` : 'Couldn’t change your goal. Try again.'))
+      .then((r) => { if (r.changed !== true) throw new Error('not changed'); toast(`${to.name} is your lead`, { description: 'Your plan was rebuilt around it' }); plan.switching = null; return reloadPlan() })
+      .catch((e) => toast(e instanceof ApiError && e.status !== 500 ? `${to.name} can’t be planned right now` : 'Your goal was not changed.'))
       .finally(() => setBusy(false))
   }
   const card = (g: (typeof goals)[number]) => (
@@ -242,7 +241,7 @@ function LiveGoalsSheet() {
       {to && (
         <section key={to.id} className="pls-sec pls-rise" aria-label="What the switch would change">
           <H aside={lead ? `from ${lead.name}` : undefined}>Making {to.name} your lead</H>
-          <p className="pls-note">Your plan is rebuilt around it, and the change goes in History, where you can put it back.</p>
+          <p className="pls-note">Your plan is rebuilt around it, and the change goes in History.</p>
           <div className="pls-row">
             <button type="button" className="pill small accent" disabled={busy} onClick={make}>Yes, make it my lead</button>
             <button type="button" className="pill small ghosted" onClick={() => (plan.switching = null)}>{lead ? `Keep ${lead.name}` : 'Not now'}</button>
@@ -266,7 +265,8 @@ function LiveExamsSheet() {
     if (!course || !date) return
     addExam(course, date).then(() => { setDate(''); toast(`${course}: ${date}`); return reloadPlan() }).catch(() => toast('Couldn’t save that date. Try again.'))
   }
-  const left = (iso: string) => Math.round((new Date(`${iso}T12:00:00`).getTime() - Date.now()) / 86400000)
+  const t0 = new Date(`${plan.live!.exams.today ?? new Date().toISOString().slice(0, 10)}T12:00:00`).getTime()
+  const left = (iso: string) => Math.round((new Date(`${iso}T12:00:00`).getTime() - t0) / 86400000)
   return (
     <>
       <section className="pls-sec">

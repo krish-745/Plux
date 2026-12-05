@@ -146,7 +146,7 @@ function Electives() {
 
 /** the plan's changes: a mark on the ruler on the day each landed; its popover says what, and opens the full change */
 function Changes() {
-  const vs = versions().filter((v) => VERSION_AT[v.v] != null)
+  const vs = versions({ ...plan, live: null }).filter((v) => VERSION_AT[v.v] != null)
   return (
     <>
       {vs.map((v) => (

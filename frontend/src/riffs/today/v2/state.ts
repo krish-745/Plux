@@ -4,7 +4,7 @@
  */
 import { proxy } from 'valtio/vanilla'
 import type { LiveToday } from './api'
-import { liveAlts, liveStep, todoStatus } from './live'
+import { liveAlts, liveStep, proofWeek, todoStatus } from './live'
 import { answerCard, openPackApi, todoAccept, todoDone, todoSkip } from './api'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
@@ -73,7 +73,7 @@ export const left = (s: TodayState) => core(s).filter((c) => !cardDone(s, c.id))
 
 /** Proof-days this week, counting today once the step is done. */
 export const proofDays = (s: Pick<TodayState, 'stepDone'> & { live?: LiveToday | null; scenario?: Scenario }) =>
-  s.live?.reached && (s.scenario ?? 'normal') === 'normal' ? (s.live.rewards?.proof_days ?? 0) : WEEK.proofDays.length + (s.stepDone ? 1 : 0)
+  s.live?.reached && (s.scenario ?? 'normal') === 'normal' ? proofWeek(s.live.today.progress, s.live.today.day, s.live.week.todayIdx).length : WEEK.proofDays.length + (s.stepDone ? 1 : 0)
 export const proofs = (s: TodayState) =>
   liveOn(s) ? (s.live.today.progress?.this_week?.checks ?? 0) : WEEK.proofs + (s.stepDone ? 1 : 0) + Object.values(s.deck).filter((a) => a === 'right').length
 
@@ -143,7 +143,8 @@ async function answerLive(card: Card, option: string) {
   today.picked[card.id] = option
   try {
     const r = await answerCard(card.live.questionId, live.deck.day, card.q!.options.indexOf(option))
-    today.verdict[card.id] = { right: r.reveal.answer ?? '', says: r.reveal.solution ?? '' }
+    const i = r.reveal.correct_index
+    today.verdict[card.id] = { right: (i != null ? card.q!.options[i] : '') ?? '', says: r.reveal.solution ?? '' }
     today.deck[card.id] = r.result.correct ? 'right' : 'wrong'
   } catch {
     delete today.picked[card.id]

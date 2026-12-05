@@ -172,7 +172,7 @@ function Shape() {
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
-              <div key={d.d} className={cx('pw-stack', i === 0 && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
+              <div key={d.d} className={cx('pw-stack', d.d === 'Today' && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
                 {total > 0 && <span className="pw-total">{fmtMin(total)}{!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
                 {!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
                   <span className="pw-blk pw-ghost" style={{ height: 20 * PX, '--pl-tint': COURSE_TINT.Goal ?? 'var(--soft)' } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
@@ -187,7 +187,7 @@ function Shape() {
         </div>
         <div className="pw-foots">
           {ds.map((d, i) => (
-            <div key={d.d} className={cx('pw-foot', i === 0 && 'now')}>
+            <div key={d.d} className={cx('pw-foot', d.d === 'Today' && 'now')}>
               <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
               <div className="pw-weather">
                 {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
@@ -204,7 +204,7 @@ function Shape() {
           return (
             <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': COURSE_TINT[c.code] } as CSSProperties}
               onMouseEnter={() => setHi(c.code)} onFocus={() => setHi(c.code)} onBlur={() => setHi(null)}
-              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : act.open({ k: 'course', code: c.code }))}>
+              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : liveWeek(plan) ? undefined : act.open({ k: 'course', code: c.code }))}>
               <i aria-hidden="true" /><b>{c.t}</b><span>{m ? fmtMin(m) : 'Nothing this week'}</span>
             </button>
           )
