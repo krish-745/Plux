@@ -16,6 +16,7 @@ import os
 import re
 import secrets
 import subprocess
+import threading
 import sys
 import webbrowser
 from http import HTTPStatus
@@ -57,6 +58,9 @@ def read_store(path: Path) -> dict[str, dict]:
     if not path.exists():
         return {}
     return {row["key"]: row for row in read_jsonl(path)}
+
+
+WRITE_LOCK = threading.RLock()
 
 
 def write_store(path: Path, rows: dict[str, dict]) -> None:
@@ -193,6 +197,11 @@ def save_label(entry: dict, rater: str, item: dict, label: str, note: str, repo:
     if fix and not entry.get("correction"):
         raise ValueError("this set takes no corrected answer")
     text_policy(fix)
+    with WRITE_LOCK:
+        return _save(entry, rater, item, label, note, fix, repo)
+
+
+def _save(entry, rater, item, label, note, fix, repo):
     path = store_path(entry, rater, repo)
     rows = read_store(path)
     if not label:
