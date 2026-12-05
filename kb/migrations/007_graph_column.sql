@@ -5,5 +5,5 @@
 
 ALTER TABLE kg_nodes ADD COLUMN IF NOT EXISTS graph text NOT NULL DEFAULT 'cs';
 ALTER TABLE kg_nodes DROP CONSTRAINT IF EXISTS kg_nodes_graph_check;
-ALTER TABLE kg_nodes ADD CONSTRAINT kg_nodes_graph_check CHECK (graph IN ('cs', 'me', 'econ', 'founder', 'design', 'common'));
+ALTER TABLE kg_nodes ADD CONSTRAINT kg_nodes_graph_check CHECK (graph IN ('cs', 'me', 'econ', 'founder', 'design', 'upsc', 'common'));
 CREATE INDEX IF NOT EXISTS kg_nodes_graph_idx ON kg_nodes (graph);

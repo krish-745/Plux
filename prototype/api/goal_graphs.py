@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / "kg"
 # stream 4's goal node -> the engine's goal id (realdata.GOAL_NAMES); one table, read by retrieve and the planner
-GOAL_GRAPHS = {"founder": {"goal_founder": "GOAL_FOUNDER"}, "design": {"goal_designer": "GOAL_DESIGNER"}}
+GOAL_GRAPHS = {"founder": {"goal_founder": "GOAL_FOUNDER"}, "design": {"goal_designer": "GOAL_DESIGNER"},
+               "upsc": {"goal_upsc": "GOAL_CIVIL_SERVICES"}}  # T245
 
 
 def _walk(n: dict, area: str, out: dict) -> None:

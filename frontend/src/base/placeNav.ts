@@ -6,6 +6,7 @@
  * agent sidebar stay put, the lit square slides to the new tile, Plux glides, and the page comes in from the side its
  * place sits on in the nav. From the keyboard (1–6) it cuts. Browsers with no view transitions just change route.
  */
+import { live, renewPlace } from './placeKeep'
 import { PLACES, placeOf } from './places'
 
 type Router = { push: (href: string, opts?: { scroll?: boolean }) => void; prefetch: (href: string) => void }
@@ -79,9 +80,9 @@ function arrived(to: URL, again: boolean) {
   const want = pathOf(to)
   const screen = to.hash.slice(1).split('/')[0] || ''
   const ready = () => {
-    if (pathOf(location) !== want || !document.querySelector('.ag-surface') || document.querySelector('.page-leave-active')) return false
+    if (pathOf(location) !== want || !live('.ag-surface') || document.querySelector('.page-leave-active')) return false
     if (want === '/mvp') return document.documentElement.dataset.screen === screen
-    const on = document.querySelector<HTMLAnchorElement>('.mv-topnav a.on')
+    const on = live<HTMLAnchorElement>('.mv-topnav a.on')
     return !!on && pathOf(new URL(on.href)) === want
   }
   return new Promise<void>((done) => {
@@ -111,6 +112,8 @@ export function goPlace(href: string, how: 'tap' | 'key' | 'peek' | 'sweep' = 't
   const from = new URL(location.href)
   if (to.href === from.href) return Promise.resolve()
   const sameDoc = pathOf(to) === pathOf(from) && to.search === from.search
+  /* the sweep opens a place fresh, opening and all, even if it was kept mounted from an earlier visit (PlaceKeep) */
+  if (how === 'sweep') renewPlace(pathOf(to))
   const commit = () => {
     if (sameDoc) location.hash = to.hash
     else if (router) router.push(to.pathname + to.search + to.hash)

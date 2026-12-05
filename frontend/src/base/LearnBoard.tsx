@@ -27,7 +27,7 @@ import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDia
 import { SideSheet } from './Sheet'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
 import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
-import { AssistantMessage, CitedText, ContextChips, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
+import { AssistantMessage, CitedText, ContextChips, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -2037,6 +2037,8 @@ export default function LearnBoard({ card }: { card?: string }) {
                 <ThreadPrimitive.Root className="cht btw-talk">
                   <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
                     <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                    <LineBand />
+                    <JumpToLatest />
                   </ThreadPrimitive.Viewport>
                 </ThreadPrimitive.Root>
               ) : (

@@ -87,7 +87,7 @@ function withNode(child: ReactElement, set: (el: Element | null) => void): React
       }
     })
   }
-  return createElement('div', { key: child.key, style: { display: 'contents' }, ref: (el: HTMLDivElement | null) => set(el?.firstElementChild ?? null) }, child)
+  return createElement('div', { key: child.key, style: { display: 'contents' }, 'data-tw': '', ref: (el: HTMLDivElement | null) => set(el?.firstElementChild ?? null) }, child)
 }
 
 interface Entry {

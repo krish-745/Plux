@@ -112,7 +112,8 @@ def _teach_code(facts: dict) -> str | None:
 def _subject(w: World, code: str) -> D.Subject:
     names = kg_read.course_names()
     return D.Subject(code=code, name=(names.get(code) or {}).get("name") or w.kg.courses[code].title,
-                     basis="comfortable", items=_testout_items(w, code))
+                     basis="comfortable",
+                     items=kg_read.prefer_short(_testout_items(w, code), need=TESTOUT_N))  # short questions at onboarding
 
 
 def _answers(sub: D.Subject, ts: dict) -> list[tuple[D.Item, bool, bool]]:

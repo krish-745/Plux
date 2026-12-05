@@ -1,0 +1,241 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g13_current_affairs_sources_pyqs_and_s",
+  "name": "Wikipedia glossary R2 (G13 - Current affairs sources PYQs and strategy)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_c443a05d57a2",
+   "title": "Active recall",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Active_recall",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c443a05d57a2",
+   "covers": [
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_mcq_technique",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_48b9fdeffd3f",
+   "title": "Economic Survey of India",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Economic_Survey_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_48b9fdeffd3f",
+   "covers": [
+    {
+     "skill": "ups_official_sources",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_national_income",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_797ca469b266",
+   "title": "Finance Commission",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Finance_Commission",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_797ca469b266",
+   "covers": [
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_official_sources",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5111b78f3f3a",
+   "title": "Multiple choice",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Multiple_choice",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5111b78f3f3a",
+   "covers": [
+    {
+     "skill": "ups_mcq_technique",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b34cb7ab3ce6",
+   "title": "NITI Aayog",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/NITI_Aayog",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b34cb7ab3ce6",
+   "covers": [
+    {
+     "skill": "ups_official_sources",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_20ba169703f4",
+   "title": "Press Information Bureau",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Press_Information_Bureau",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_20ba169703f4",
+   "covers": [
+    {
+     "skill": "ups_official_sources",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_11b842876d4f",
+   "title": "PRS Legislative Research",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/PRS_Legislative_Research",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_11b842876d4f",
+   "covers": [
+    {
+     "skill": "ups_official_sources",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a508a3d80e1b",
+   "title": "Spaced repetition",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Spaced_repetition",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a508a3d80e1b",
+   "covers": [
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_mcq_technique",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7e6891875630",
+   "title": "Test (assessment)",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Test_(assessment)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7e6891875630",
+   "covers": [
+    {
+     "skill": "ups_mcq_technique",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e30b353f29fd",
+   "title": "Union budget of India",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Union_budget_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e30b353f29fd",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_official_sources",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

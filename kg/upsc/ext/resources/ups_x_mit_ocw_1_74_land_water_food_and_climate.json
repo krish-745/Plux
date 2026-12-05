@@ -1,0 +1,296 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_1_74_land_water_food_and_climate",
+  "name": "MIT OCW 1.74 Land, Water, Food, and Climate",
+  "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_3e0546fc45cc",
+   "title": "Class 1: The Food Security Debate",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/framing-the-discussion/class-1-the-food-security-debate/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e0546fc45cc",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1f8b4b6c94c2",
+   "title": "Class 3: Resources for Food Production: Water",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/food-and-natural-resources/resources-for-food-production-water/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1f8b4b6c94c2",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5e1bc9474992",
+   "title": "S12. Adoption of Genetically Engineered Crops in the USA",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/reconciling-demand-and-supply-i/adoption-of-genetically-engineered-crops-in-the-usa/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e1bc9474992",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_biodiversity_conservation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2558134576c5",
+   "title": "S13. Comparison of Three Global Crop Production Systems",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/reconciling-demand-and-supply-ii/comparison-of-three-crop-production-systems/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2558134576c5",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_34b4adfaf9cd",
+   "title": "S5. Food and Natural Resource Demands",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/food-and-natural-resources/food-and-natural-resource-demands/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_34b4adfaf9cd",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_70af8391688e",
+   "title": "S6. The Water Cycle",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/food-and-natural-resources/the-water-cycle/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70af8391688e",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4bff45a326c8",
+   "title": "SECTION 1 | Framing the Discussion",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/framing-the-discussion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4bff45a326c8",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_76da98417cad",
+   "title": "SECTION 2 | Food and Natural Resources: Demand and Supply, Current and Projected",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/food-and-natural-resources/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_76da98417cad",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ca32e5095e64",
+   "title": "SECTION 3 | Reconciling Demand and Supply: Context",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/reconciling-demand-and-supply-i/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ca32e5095e64",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6894cfb1a87f",
+   "title": "SECTION 4 | Reconciling Demand and Supply: Options",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/reconciling-demand-and-supply-ii/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6894cfb1a87f",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6b7b444f822e",
+   "title": "SECTION 5 | The Way Forward",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/1-74-land-water-food-and-climate-fall-2020/pages/the-way-forward/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6b7b444f822e",
+   "covers": [
+    {
+     "skill": "ups_land_water_food",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.2
+    },
+    {
+     "skill": "ups_ecosystems",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

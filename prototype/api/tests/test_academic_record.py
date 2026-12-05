@@ -198,3 +198,16 @@ def test_postgres_migrates_an_existing_engine_schema_without_reset(store):
             later.db.close()
     finally:
         reopened.db.close()
+
+
+def test_record_cpi_is_credit_weighted_with_the_better_repeat_grade_and_f_as_zero():
+    from experiments.prototype_1_3.academic_record import AcademicRecordRow, record_cpi
+
+    def row(term, code, credits, grade, result="passed"):
+        return AcademicRecordRow(student_id="s", revision=1, term=term, course_code=code, credits=credits,
+                                 grade_scale=10, grade=grade, result=result, source="admin")
+
+    assert record_cpi([]) is None and record_cpi([row(1, "A", 0, 9)]) is None
+    assert record_cpi([row(1, "A", 4, 8), row(1, "B", 2, 5)]) == round((4 * 8 + 2 * 5) / 6, 2)
+    # a repeat counts once at the better grade (R066); a course never passed counts as F (R064)
+    assert record_cpi([row(1, "A", 4, 4), row(3, "A", 4, 9), row(2, "B", 2, 6, "failed")]) == round(4 * 9 / 6, 2)

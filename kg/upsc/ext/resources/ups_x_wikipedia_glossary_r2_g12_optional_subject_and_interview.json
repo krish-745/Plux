@@ -1,0 +1,195 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g12_optional_subject_and_interview",
+  "name": "Wikipedia glossary R2 (G12 - Optional subject and interview)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_1f888740110f",
+   "title": "Anthropology",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Anthropology",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1f888740110f",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_012f220685de",
+   "title": "Civil Services Examination (India)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Civil_Services_Examination_(India)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_012f220685de",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4a01ebdf189b",
+   "title": "Economics",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Economics",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4a01ebdf189b",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bd5da0dc07f4",
+   "title": "Geography",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Geography",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bd5da0dc07f4",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0066165c0a3e",
+   "title": "Indian Administrative Service",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Indian_Administrative_Service",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0066165c0a3e",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_853a41b9a419",
+   "title": "Political science",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Political_science",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_853a41b9a419",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_00afe9d826e3",
+   "title": "Public speaking",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Public_speaking",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_00afe9d826e3",
+   "covers": [
+    {
+     "skill": "ups_interview_communication",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3caa628bf9b4",
+   "title": "Sociology",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Sociology",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3caa628bf9b4",
+   "covers": [
+    {
+     "skill": "ups_optional_choice",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_interview_judgement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

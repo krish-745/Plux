@@ -1,0 +1,46 @@
+{
+ "course_id": "ups_l1_ir_security",
+ "course_name": "International relations and internal security",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_ir",
+   "name": "International relations",
+   "children": [
+    {
+     "id": "ups_ir_theory",
+     "name": "Ways of thinking about international politics"
+    },
+    {
+     "id": "ups_india_foreign_policy",
+     "name": "India's foreign policy and neighbours",
+     "requires": [
+      "ups_ir_theory"
+     ]
+    },
+    {
+     "id": "ups_groupings_institutions",
+     "name": "Groupings and institutions: BRICS, Quad, NAM, UN"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_security",
+   "name": "Internal security",
+   "children": [
+    {
+     "id": "ups_security_challenges",
+     "name": "Internal security challenges"
+    },
+    {
+     "id": "ups_money_laundering_cyber",
+     "name": "Money laundering and cyber crime"
+    }
+   ]
+  }
+ ]
+}
