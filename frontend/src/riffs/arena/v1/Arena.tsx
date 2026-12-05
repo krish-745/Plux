@@ -115,7 +115,6 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
   const o = ROOMS[pick] ?? ROOMS[offer.next]!
   const axes = axesFor(goal, o)
   const up = UPCOMING[goal]
-  const counted = PLAYED.filter((m) => m.state === 'counted').length
 
   const groups = [
     { word: 'Up next', items: [ROOMS[offer.next]!] },
@@ -182,7 +181,7 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
         <section className="ar1-stage" data-bell={bell} aria-label="The match">
           {/* the record, up top on the right: every match so far, one cell each */}
           <section className="ar1-played" aria-labelledby="ar1-played">
-            <h2 id="ar1-played">Played <span>{PLAYED.length} · {counted} counted</span></h2>
+            <h2 id="ar1-played">Played <span>{PLAYED.length} matches</span></h2>
             <Record matches={PLAYED} onOpen={setOpen} say />
           </section>
           <Ring

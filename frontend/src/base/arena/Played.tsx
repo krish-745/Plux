@@ -13,7 +13,7 @@ import type { Opponent } from './types'
 import './arena-kit.css'
 
 export type PlayedState = 'counted' | 'practice' | 'split' | 'grading'
-export interface PlayedMatch { id: string; o: Pick<Opponent, 'art' | 'tint' | 'title'>; when: string; state: PlayedState; headline: string }
+export interface PlayedMatch { id: string; o: Pick<Opponent, 'art' | 'tint' | 'title'> & { icon?: string }; when: string; state: PlayedState; headline: string }
 
 const MARK: Record<PlayedState, { icon: string | null; word: string }> = {
   counted: { icon: 'check', word: 'Counted' },
@@ -41,20 +41,33 @@ export function Played({ matches, onOpen }: { matches: PlayedMatch[]; onOpen: (m
 }
 
 /**
- * The record as cells, the way the tape and the question cells draw a level: one cell per match, oldest first, the
- * newest at the right edge. A counted match is paper with a tick, practice is an open ring, a split grading is the
- * amber edge, a grading still running is a dashed outline. A click opens the report. The same grammar as the proof
- * graph on You, so the record reads at a glance, not as a shelf.
- *
- * `say` puts a line under the cells that reads the record out: the newest match at rest, and whichever cell the
- * pointer or focus is on (its state, when, what it was, its headline). The cells stop being a code to crack.
+ * The record, read at a glance (lead, 5 Dec: "there has to be a much better way"). Still Arena's grammar, cells, but
+ * nothing to decode:
+ * - the tally on top is the key: how many counted, were practice, split, are grading, each beside its own swatch;
+ * - each cell wears what the match was (the opponent's icon), so the row says what you played, and its fill says
+ *   whether it counted (paper: counted, open ring: practice, amber: split, dashed: still grading);
+ * - a line under the cells runs from the first match to today;
+ * - `say` reads one match out under it: the newest at rest, or whichever cell the pointer or focus is on.
+ * A click opens the report.
  */
+const ORDER: PlayedState[] = ['counted', 'practice', 'split', 'grading']
+const TALLY_WORD: Record<PlayedState, string> = { counted: 'counted', practice: 'practice', split: 'split', grading: 'grading' }
+
 export function Record({ matches, onOpen, from, to = 'Today', say }: { matches: PlayedMatch[]; onOpen: (m: PlayedMatch) => void; from?: string; to?: string; say?: boolean }) {
   const counted = matches.filter((m) => m.state === 'counted').length
   const [on, setOn] = useState<string | null>(null)
   const shown = matches.find((m) => m.id === on) ?? matches[matches.length - 1]
+  const tally = ORDER.map((st) => ({ st, n: matches.filter((m) => m.state === st).length })).filter((t) => t.n > 0)
   return (
     <figure className={cx('ak-record', say && 'is-say')} onPointerLeave={() => setOn(null)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOn(null)}>
+      <p className="ak-record-tally" aria-label={tally.map((t) => `${t.n} ${TALLY_WORD[t.st]}`).join(', ')}>
+        {tally.map((t) => (
+          <span key={t.st} className="ak-tally" data-state={t.st}>
+            <i className="ak-rec-swatch" data-state={t.st} aria-hidden="true" />
+            <b>{t.n}</b> {TALLY_WORD[t.st]}
+          </span>
+        ))}
+      </p>
       <ol className="ak-record-cells" aria-label={`${matches.length} matches played, ${counted} counted`}>
         {matches.map((m) => (
           <li key={m.id}>
@@ -69,22 +82,21 @@ export function Record({ matches, onOpen, from, to = 'Today', say }: { matches: 
               onFocus={() => setOn(m.id)}
               onClick={() => onOpen(m)}
             >
-              {MARK[m.state].icon && m.state !== 'practice' && <Icon name={MARK[m.state].icon!} size={11} />}
+              {m.o.icon ? <Icon name={m.o.icon} size={13} /> : MARK[m.state].icon && <Icon name={MARK[m.state].icon!} size={11} />}
             </button>
           </li>
         ))}
       </ol>
-      {say && shown ? (
-        <figcaption className="ak-record-say" aria-hidden="true">
+      <figcaption className="ak-record-cap" aria-hidden="true">
+        <span>{from ?? matches[0]?.when}</span>
+        <span>{to}</span>
+      </figcaption>
+      {say && shown && (
+        <p className="ak-record-say" aria-hidden="true">
           <span className="ak-record-when" data-state={shown.state}>{MARK[shown.state].word.split(',')[0]} · {shown.when}</span>
           <b key={shown.id}>{shown.o.title}</b>
           <span key={`h-${shown.id}`} className="ak-record-head">{shown.headline}</span>
-        </figcaption>
-      ) : (
-        <figcaption className="ak-record-cap">
-          <span>{from ?? matches[0]?.when}</span>
-          <span>{to}</span>
-        </figcaption>
+        </p>
       )}
     </figure>
   )

@@ -90,6 +90,20 @@
 .ak-rec:active { transform: scale(0.94); }
 .ak-rec:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
 .ak-record-cap { display: flex; justify-content: space-between; color: var(--faint); font: 500 var(--t-caption)/1 var(--ui); }
+.ak-record-cap { position: relative; padding-top: 7px; margin-top: -3px; }
+.ak-record-cap::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, rgb(var(--paper-rgb) / 0.06), rgb(var(--paper-rgb) / 0.3)); }
+/* the tally is the key: a swatch of each fill, its count, its word */
+.ak-record-tally { display: flex; flex-wrap: wrap; gap: 6px 11px; margin: 0; color: var(--faint); font: 500 var(--t-caption)/1 var(--ui); }
+.ak-tally { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ak-tally > b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ak-tally[data-state='split'] > b { color: var(--brand-amber); }
+.ak-rec-swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--stock-sunk, #1e1c1b); }
+.ak-rec-swatch[data-state='counted'] { background: var(--paper); }
+.ak-rec-swatch[data-state='practice'] { box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.5); }
+.ak-rec-swatch[data-state='split'] { box-shadow: inset 0 0 0 1.5px var(--brand-amber); }
+.ak-rec-swatch[data-state='grading'] { background: transparent; outline: 1.5px dashed rgb(var(--paper-rgb) / 0.45); outline-offset: -1.5px; }
+/* what the match was, in the cell: dark on paper when it counted, soft in a ring when it was practice */
+.ak-rec[data-state='practice'] { color: rgb(var(--paper-rgb) / 0.7); }
 /* `say`: the line under the cells reads the record out; the cell it reads is lifted, the rest stay put */
 .ak-record.is-say { gap: 12px; }
 .ak-rec[data-on] { transform: translateY(-2px); filter: brightness(1.15); }
@@ -315,7 +329,9 @@
 @keyframes ak-ref-hop { 30% { transform: translateY(-9px) scale(1.04, 0.97); } 60% { transform: translateY(0) scale(0.98, 1.02); } }
 
 /* what stands on the canvas */
-.ak-ring-floor-content { position: absolute; z-index: 4; inset: 25% 12% 17%; display: grid; place-items: center; }
+.ak-ring-floor-content { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+/* laid flat on the canvas (Ring.tsx layFlat): its own size, mapped onto the floor's plane by a matrix3d */
+.ak-ring-flat { position: absolute; top: 0; left: 0; width: max-content; transform-origin: 0 0; pointer-events: auto; backface-visibility: hidden; }
 
 /* the apron: the corners' names on the ring's front face, each over its post */
 .ak-apron { position: absolute; z-index: 4; left: 3.2%; right: 3.2%; top: calc(var(--ak-front) * 100%); height: calc((var(--ak-apron) - var(--ak-front)) * 100%); display: flex; align-items: center; justify-content: space-between; padding: 0 22px; pointer-events: none; }
@@ -333,10 +349,10 @@
   .ak-light, .ak-post, .ak-beam { transition: none; }
 }
 /* the clash lands: a line of light down the spine, there and gone, as the two sides meet (CLASH, Ring.tsx) */
-.ak-ring-floor-content::after { content: ''; position: absolute; left: 50%; top: 2%; bottom: 2%; width: 3px; translate: -50% 0; border-radius: 2px; background: var(--paper); box-shadow: 0 0 18px 2px rgb(255 240 214 / 0.6); opacity: 0; scale: 1 0; pointer-events: none; } /* slop-lint: ok, a 460ms flash of light at the clash, not a resting halo */
-.ak-ring-wrap[data-bell='go'] .ak-ring-floor-content::after { animation: ak-clash 460ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+.ak-ring-flat::after { content: ''; position: absolute; left: 50%; top: 2%; bottom: 2%; width: 3px; translate: -50% 0; border-radius: 2px; background: var(--paper); box-shadow: 0 0 18px 2px rgb(255 240 214 / 0.6); opacity: 0; scale: 1 0; pointer-events: none; } /* slop-lint: ok, a 460ms flash of light at the clash, not a resting halo */
+.ak-ring-wrap[data-bell='go'] .ak-ring-flat::after { animation: ak-clash 460ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
 @keyframes ak-clash { 0% { opacity: 0; scale: 1 0.2; } 20% { opacity: 1; scale: 1.4 1; filter: blur(0); } 100% { opacity: 0; scale: 8 1.05; filter: blur(8px); } }
-@media (prefers-reduced-motion: reduce) { .ak-ring-wrap[data-bell='go'] .ak-ring-floor-content::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ak-ring-wrap[data-bell='go'] .ak-ring-flat::after { animation: none; } }
 
 /* ---------- Studio: the shell every workspace shares (Studio.tsx) ---------- */
 .ak-studio-top { display: grid; justify-items: center; gap: 18px; width: min(1240px, 100%); }
