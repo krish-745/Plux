@@ -4,7 +4,7 @@ import type { RawDegree, RawGoals, RawLogEntry, RawPlanDays } from './live'
 import { applyLive, plan } from './state'
 
 export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
-export type SemesterResponse = { version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null }[] }[] }
+export type SemesterResponse = { version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
 export type PastResponse = { weeks?: unknown[] }
 export type PlanLogEntry = { version?: number; can_put_back?: boolean } & Record<string, unknown>
 export type PlanLogResponse = { entries?: PlanLogEntry[]; next_before?: number | null }
