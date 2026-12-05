@@ -3,6 +3,7 @@
  * change the student makes can be taken back.
  */
 import { proxy } from 'valtio/vanilla'
+import { activeSkills, findSkill, type Skill } from '@/base/journey'
 import type { LiveToday } from './api'
 import { liveAlts, liveStep, proofWeek, todoStatus } from './live'
 import { answerCard, openPackApi, todoAccept, todoDone, todoSkip } from './api'
@@ -86,6 +87,20 @@ export const openTodos = (s: TodayState): Todo[] => todosOf(s).filter((t) => s.t
 /** The question Plux has open: the first live proposal, or (backend away) the sample's. */
 export const askOpen = (s: TodayState) => (liveOn(s) ? !!s.live.proposals[0] && (s.changes[`live-${s.live.proposals[0].id}`] ?? 'proposed') === 'proposed' : s.changes['c-timed'] === 'proposed')
 export const waitingCount = (s: TodayState) => openTodos(s).length + (askOpen(s) ? 1 : 0)
+
+/** The skill a pack reveals: live, the step's topic, else the first due refresh in the deck; the sample's first card only while the backend is away. */
+export function packSkill(s: Liveable & Pick<TodayState, 'min' | 'alt' | 'why'>, word = 'A new card'): Skill | undefined {
+  if (!liveOn(s)) return activeSkills()[0]
+  const st = stepOf(s)
+  const c = dealt(s).find((x) => x.topic && x.kind === 'recall') ?? dealt(s).find((x) => x.topic)
+  const id = st.topic ?? c?.topic
+  const t = st.topic ? st.title : c?.title ?? word
+  const known = id ? findSkill(id) : undefined
+  return known ?? { id: id ?? 'pack', t, art: 'stack', weight: 'core', proof: 'practising', ev: '', courses: [] }
+}
+
+/** The Board for a topic, the way /mvp's Today opened it (#board/<card>); no topic opens the Board's own list. */
+export const boardHref = (topic?: string) => `/mvp#board${topic ? `/${encodeURIComponent(topic)}` : ''}`
 
 /* ── actions ── */
 export const act = {

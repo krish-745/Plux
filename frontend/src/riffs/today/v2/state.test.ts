@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { STAGE_W, arcPoint } from './Wheel'
 import { spinEase, spring } from './stage'
 import { DECK } from './data'
-import { act, dayDone, dealt, ics, left, nextOpen, proofDays, stepOf, today } from './state'
+import { act, boardHref, dayDone, dealt, ics, left, nextOpen, packSkill, proofDays, stepOf, today } from './state'
 
 describe('Today riff v2 rules', () => {
   beforeEach(() => act.scenario('normal'))
@@ -50,5 +50,14 @@ describe('Today riff v2 rules', () => {
 
   it('builds a calendar file locally', () => {
     expect(ics('x', '20261207T103000Z', '20261207T110000Z', 'room')).toContain('BEGIN:VEVENT')
+  })
+})
+
+describe('Today riff v2 live pack and board', () => {
+  it('reveals the live step’s topic in a pack, never the sample’s first card', () => {
+    const live = { reached: true, today: { step: { topic: 'graphs', topic_name: 'Graphs', minutes: 10 } }, deck: { cards: [] } } as never
+    const sk = packSkill({ ...today, live, scenario: 'normal' })
+    expect(sk?.id).toBe('graphs')
+    expect(boardHref('graphs')).toBe('/mvp#board/graphs')
   })
 })

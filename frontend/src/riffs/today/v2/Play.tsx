@@ -10,7 +10,9 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
-import { act, altsOf, dayDone, dealt, ics, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { act, altsOf, boardHref, dayDone, dealt, ics, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { goPlace } from '@/base/placeNav'
+import MathText from '@/base/MathText'
 import { liveLine, noStepWords } from './live'
 import { reloadStep } from './api'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
@@ -75,7 +77,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       <>
         <p className="td-meta">
           <button className="td-link" aria-expanded={why} onClick={() => setWhy(!why)}>Why this</button>
-          {s.scenario === 'slammed' ? slips : liveOn(s) ? <span>{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
+          {s.scenario === 'slammed' && !liveOn(s) ? slips : liveOn(s) ? <span>{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
           <button className="td-link" aria-expanded={alts} onClick={() => setAlts(!alts)}>Something else</button>
         </p>
         <div className={cx('td-fold', why && 'open')}><div><p className="td-note td-why"><b>{st.rule}.</b> {st.why}</p></div></div>
@@ -109,7 +111,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       primary: { label: 'I’m done', onClick: () => { act.finish(); if (!liveOn(s)) toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
-  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
+  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => { act.start(); if (liveOn(s) || st.topic) void goPlace(boardHref(st.topic)) } } }
 }
 
 /* ── a card ── */
@@ -120,10 +122,10 @@ function Options({ card }: { card: Card }) {
   const right = today.verdict[card.id]?.right || q.right
   return (
     <>
-      <p className="td-q">{q.ask}</p>
+      <p className="td-q"><MathText text={q.ask} /></p>
       <div className="td-opts">
         {q.options.map((o) => (
-          <button key={o} disabled={!!a || (!!card.live && !!picked)} className={cx('pill ghosted matte', picked === o && 'picked', a && o === right && 'is-right', picked === o && a === 'wrong' && 'is-wrong')} onClick={() => act.answer(card, o)}>{o}</button>
+          <button key={o} disabled={!!a || (!!card.live && !!picked)} className={cx('pill ghosted matte', picked === o && 'picked', a && o === right && 'is-right', picked === o && a === 'wrong' && 'is-wrong')} onClick={() => act.answer(card, o)}><MathText text={o} /></button>
         ))}
       </div>
     </>
@@ -164,8 +166,8 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     const q = card.q
     const said = today.verdict[card.id]
     const right = said?.right || q.right
-    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' && !card.live ? ' Saved to your notebook.' : ''}</>
-    const after = a && card.kind === 'recap' ? (
+    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> <MathText text={said?.says || q.says} />{a === 'wrong' && !card.live ? ' Saved to your notebook.' : ''}</>
+    const after = a && card.kind === 'recap' && !liveOn(today) ? (
       <div className="td-book">
         <span>Office hours, Mon 4 pm · CS 201 TA room</span>
         <button className="pill small ghosted" onClick={() => toast('Booked', { description: 'Mon 4 pm, CS 201 TA room.' })}>Book</button>
@@ -182,8 +184,8 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     return { ...base, body: <p className="td-faint">From {card.source}</p>, primary: a ? next : { label: 'Got it', onClick: () => act.mark(card.id, 'done') } }
   }
   if (card.kind === 'quest') {
-    return { ...base, subKey: a ? `${card.id}-${a}` : base.subKey, sub: a ? (a === 'done' ? <>On your plan. {card.due}.</> : <>Left for later.</>) : intro, body: !a && <p className="td-faint">{card.due}</p>,
-      primary: a ? next : { label: 'Add to plan', onClick: () => act.mark(card.id, 'done') },
+    return { ...base, subKey: a ? `${card.id}-${a}` : base.subKey, sub: a ? (a === 'done' ? (card.todoId || !liveOn(today) ? <>On your plan. {card.due}.</> : <>Noted.</>) : <>Left for later.</>) : intro, body: !a && <p className="td-faint">{card.due}</p>,
+      primary: a ? next : card.todoId ? { label: 'Add to plan', onClick: () => { act.todo(card.todoId!, 'added'); act.mark(card.id, 'done') } } : liveOn(today) ? { label: 'Got it', onClick: () => act.mark(card.id, 'done') } : { label: 'Add to plan', onClick: () => act.mark(card.id, 'done') },
       secondary: !a && <button className="td-link" onClick={() => act.mark(card.id, 'later')}>Not now</button> }
   }
   /* the check-in, before the student says they watched it */
