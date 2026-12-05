@@ -71,3 +71,20 @@ def test_a_strength_outside_the_offer_is_refused_and_none_is_a_real_answer(clien
     assert client.post(f"{O}/{d}/teach", json={"code": "NOPE01"}).status_code == 422
     assert client.post(f"{O}/{d}/teach", json={"code": None}).status_code == 200
     assert client.post(f"{O}/{d}/testout/next").status_code == 409
+
+
+def test_skipping_the_check_after_one_answer_still_finishes(client):
+    """Skip after an answer counts: the answered question stays evidence, the rest of the check is skipped, and finish works."""
+    d = _chat_start(client)
+    assert client.post(f"{O}/{d}/teach", json={"code": None}).status_code == 200
+    _patch(client, d, "goals", {"lead": "GOAL_SDE", "others": []})
+    _patch(client, d, "background", {"programme": PROGRAMME, "semester": 3, "not_passed": [], "cgpa": 8.0})
+    assert client.post(f"{O}/{d}/claims/auto").status_code == 200
+    q = client.post(f"{O}/{d}/check/next").json()
+    assert not q["done"]
+    it = q["question"]
+    assert client.post(f"{O}/{d}/check/answer", json={"item_id": it["item_id"], "response": _right(it["item_id"]), "seconds": 6}).status_code == 200
+    assert client.post(f"{O}/{d}/check/skip").json()["done"] is True
+    assert client.post(f"{O}/{d}/check/next").json()["done"] is True
+    out = _finish(client, d)
+    assert out["student_id"]
