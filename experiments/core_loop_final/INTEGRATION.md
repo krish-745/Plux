@@ -1,5 +1,8 @@
 # Integrating the core loop into the unified backend
 
+> **Replaced.** The target is now `v2-final`: see [V2_FINAL_INTEGRATION.md](V2_FINAL_INTEGRATION.md). This file is
+> kept for the record of the `wbs/6.4-unified-backend` analysis.
+
 How to move `experiments/core_loop_final` (branch `wbs/5.1-research`) into the unified backend (branch
 `wbs/6.4-unified-backend`). The loop itself, its decisions and its API are described in [README.md](README.md). This file
 covers only the move.

@@ -101,7 +101,8 @@ Parity tests compare the vendored maths with the research-branch originals and s
 
 ## Integrating into the unified backend
 
-Step-by-step guide, checks, risks and the weekly-planning phase: [INTEGRATION.md](INTEGRATION.md). Making this the live
+Into `v2-final` (the current target, which already runs an older copy of this loop): [V2_FINAL_INTEGRATION.md](V2_FINAL_INTEGRATION.md).
+The earlier analysis for `wbs/6.4-unified-backend` is [INTEGRATION.md](INTEGRATION.md). Making this the live
 engine is the tech lead's call (the base's `docs/backend/DECISIONS.md` N5 and F5). It can run in shadow first, since
 its `cl_*` tables do not touch `p1_*` or `p2_*`.
 
