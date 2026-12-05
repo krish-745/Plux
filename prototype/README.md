@@ -24,11 +24,22 @@ The first start builds the images, loads the graph and makes the first plans: al
 
 `sh prototype/up.sh` does the same and waits until the API answers.
 
-![TRIAL IMAGE: terminal during a healthy first start](docs/img/first-start.svg)
-
 ## What you'll see
 
-Plux has five screens plus onboarding: **Today**, **Notebook**, **Plan**, **Arena** and **You**. Their code is in `frontend/app/riffs/`. TODO (T288): say here how `docker compose up` serves them; today compose's `web` service builds `prototype/web`.
+Plux has five screens plus onboarding: **Today**, **Notebook**, **Plan**, **Arena** and **You**. Their code is in `frontend/app/riffs/`.
+| | |
+| --- | --- |
+| ![Onboarding](docs/img/onboarding.png) | ![Today](docs/img/today.png) |
+| Onboarding: the chat that sets up the student | Today: what to do now |
+| ![Plan](docs/img/plan.png) | ![Arena](docs/img/arena.png) |
+| Plan: the semester and week, with the reason | Arena: practice and mock tests |
+| ![Notebook](docs/img/notebook.png) | ![You](docs/img/you.png) |
+| Notebook: the student's notes | You: beliefs, proof, settings and memory |
+| ![Talk](docs/img/talk.png) | |
+| Talk: ask the Professor | |
+
+Screenshots show one synthetic student. TODO: recapture from the final `docker compose up` once T288 lands.
+ TODO (T288): say here how `docker compose up` serves them; today compose's `web` service builds `prototype/web`.
 
 **Speech.** Speech in runs in the student's browser (Parakeet); the voice is made by the `tts` container (Supertonic 3) on CPU. Nothing leaves the compose network. `SPEECH=off` hides every speech control.
 
@@ -50,7 +61,7 @@ Models are set by environment variables only (PS section 5): nothing is hard-cod
 
 ## 3. Architecture
 
-![TRIAL IMAGE: architecture diagram](docs/img/architecture.svg)
+![How a student turn flows through Plux](docs/img/architecture.svg)
 
 | Part | What it does | Where |
 | --- | --- | --- |
@@ -58,7 +69,7 @@ Models are set by environment variables only (PS section 5): nothing is hard-cod
 | Engine | Belief per topic, proof rule, semester and week plans, one re-plan per block | the learning engine (code path: TODO confirm for v2) |
 | Professor | Answers questions, words each change, proposes changes the student approves | `prototype/api/professor.py`, `explain.py` |
 
-![TRIAL IMAGE: compose service map](docs/img/compose-map.svg)
+![What docker compose up starts](docs/img/compose-map.svg)
 
 | Service | Port (this machine only) | Role |
 | --- | --- | --- |
