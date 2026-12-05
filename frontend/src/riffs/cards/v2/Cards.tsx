@@ -7,7 +7,7 @@
  */
 import { useState } from 'react'
 import Sky from '@/base/Sky'
-import { Pack, Place, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type PackItem, type Proof, type Room, type Task, type Tier } from '@/base/cards'
+import { Pack, PackLayers, Place, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Room, type Task, type Tier } from '@/base/cards'
 import '@/base/base.css'
 import '@/base/ui.css'
 import '@/base/look-ascii.css'
@@ -26,19 +26,10 @@ const DECK: Task[] = [
   { kind: 'warm', title: 'Arrays', line: 'One you know, to get going.', skill: skill('arrays'), mins: 1 },
 ]
 
-const PACKS: { tier: Tier; done: number; need: number; items: PackItem[] }[] = [
-  { tier: 'bronze', done: 2, need: 2, items: [
-    { task: { kind: 'insider', title: 'Interviewers ask for the brute force first', skill: skill('arrays'), note: 'Senior notes' } },
-    { task: { kind: 'insider', title: 'Mid-sem OS papers repeat scheduling', skill: skill('scheduling'), note: 'Past papers' } },
-    { task: { kind: 'chocolate', title: 'Count paths in a grid', skill: skill('recursion'), mins: 12, optional: true } },
-  ] },
-  { tier: 'silver', done: 2, need: 4, items: [] },
-  { tier: 'gold', done: 12, need: 12, items: [
-    { task: { kind: 'boss', title: 'The full OA, 70 minutes', skill: skill('mock_rounds'), mins: 70 } },
-    { skill: skill('graphs'), proof: 'proven' },
-    { task: { kind: 'roleplay', title: 'The HR round, with a tough one', skill: skill('u_interview'), mins: 12 } },
-    { task: { kind: 'monthrecap', title: 'November: 9 skills proven', note: '30 days' } },
-  ] },
+const PACKS: { tier: Tier; done: number; need: number; card: string; proof: Proof }[] = [
+  { tier: 'bronze', done: 2, need: 2, card: 'graphs', proof: 'proven' },
+  { tier: 'silver', done: 2, need: 4, card: 'probability', proof: 'progress' },
+  { tier: 'gold', done: 12, need: 12, card: 'recursion', proof: 'advanced' },
 ]
 
 const ROOMS: { room: Room; skills: string[] }[] = [
@@ -57,7 +48,6 @@ const ROOMS: { room: Room; skills: string[] }[] = [
 
 export default function Cards() {
   const [proof, setProof] = useState<Proof>('proven')
-  const [round, setRound] = useState(0)
   const c = skill('recursion')
   return (
     <div className="cards-v2">
@@ -82,7 +72,7 @@ export default function Cards() {
       </section>
 
       <section className="c2-sec">
-        <h2>Task cards <span>what Today asks of you, on paper, a frame per kind</span></h2>
+        <h2>Task cards <span>what Today asks of you: an energy card per kind, never foil</span></h2>
         <div className="c2-deck">
           {DECK.map((t) => <TaskCard key={t.kind} t={t} w={200} />)}
         </div>
@@ -93,16 +83,15 @@ export default function Cards() {
       </section>
 
       <section className="c2-sec">
-        <h2>Packs <span>charge on proof-days, say what’s inside, tear open</span>
-          <button type="button" className="pill ghosted c2-again" onClick={() => setRound((r) => r + 1)}>Seal them again</button>
-        </h2>
-        <div className="c2-packs" key={round}>
-          {PACKS.map((p) => <Pack key={p.tier} {...p} w={190} />)}
+        <h2>Packs <span>charge on proof-days, say what’s inside; drag across the top to tear one open</span></h2>
+        <div className="c2-packs">
+          {PACKS.map((p) => <Pack key={p.tier} tier={p.tier} done={p.done} need={p.need} card={skill(p.card)} proof={p.proof} h={220} />)}
         </div>
       </section>
 
+      <PackLayers />
       <section className="c2-sec">
-        <h2>Arena rooms <span>places you walk into; the skills they test show as coins</span></h2>
+        <h2>Arena rooms <span>places you walk into, on the Board; the skills they test stand under them</span></h2>
         <div className="c2-rooms">
           {ROOMS.map(({ room, skills }) => <Place key={room.id} room={room} skills={skills.map(skill)} w={196} />)}
         </div>

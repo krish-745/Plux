@@ -105,9 +105,9 @@ export function SkillCard({ c, proof, size = 'full', w, still, detail, onOpen }:
       <FoilCard
         image={bg(c)}
         pop={c.art ? (proof === 'new' ? skillChalk(c) : skillArt(c)) : undefined}
-        preset={proof === 'advanced' ? 'gold' : 'shards'}
+        preset={proof === 'proven' ? 'gold' : 'shards'}
         foil={foil}
-        intensity={proof === 'advanced' ? 0.7 : 0.8}
+        intensity={proof === 'proven' ? 0.7 : 0.8}
         edgeSparkle={foil ? 0.6 : 0}
         glare={0.35}
         width={w}
@@ -128,9 +128,9 @@ export function SkillCard({ c, proof, size = 'full', w, still, detail, onOpen }:
   )
 }
 
-/** The skill's coin: its art alone in a family-rimmed coin, for 20 to 48px places (a task card's corner, a room, a trail fan). */
+/** The skill's creature on its own, no disc behind it, for 20 to 56px places (a task card, a room, a trail fan). */
 export const SkillCoin = ({ c, s, title }: { c: SetCard; s: number; title?: boolean }) => (
-  <span className={`kc-chip fam-${c.family}`} style={{ width: s, height: s }} title={title ? c.name : undefined}>
+  <span className="kc-coin" style={{ width: s, height: s }} title={title ? c.name : undefined}>
     {c.art ? <img src={skillArt(c)} alt="" draggable={false} /> : null}
   </span>
 )

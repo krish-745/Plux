@@ -19,7 +19,7 @@ export function Place({ room, skills = [], w, onOpen }: { room: Room; skills?: S
         <b>{room.title}</b>
         <span className="ka-who">{room.who}</span>
         <span className="ka-foot">
-          <span className="ka-coins">{skills.slice(0, 4).map((c) => <SkillCoin key={c.id} c={c} s={Math.round(w * 0.1)} title />)}</span>
+          <span className="ka-coins">{skills.slice(0, 4).map((c) => <SkillCoin key={c.id} c={c} s={Math.round(w * 0.14)} title />)}</span>
           <span className="ka-mins">{room.mins} min{room.timed ? ' · timed' : ''}</span>
         </span>
       </span>
