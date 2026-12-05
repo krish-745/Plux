@@ -94,16 +94,9 @@ Parity tests compare the vendored maths with the research-branch originals and s
 
 ## Integrating into the unified backend
 
-1. Copy `experiments/core_loop_final/` as is (it needs only `engine/fsrs.py` and `engine/review.py`, already identical
-   on the base). It passes its tests inside a checkout of `origin/wbs/6.4-unified-backend`.
-2. Mount `router` in `prototype/api/main.py`; call `jobs.register(prototype.api.jobs)` at start-up and enqueue
-   `core_loop_nightly` once a day.
-3. Feed it the bank: `register_items` with each question's skill, family, format, options count, authored difficulty
-   and practice/holdout split.
-
-**Needs a sign-off first:** the base's `docs/backend/DECISIONS.md` N5 keeps `experiments/prototype_1_3` as the live
-engine, and F5 keeps Prototype 2 in shadow. Making this the live engine is the tech lead's call. It can also run in
-shadow first, beside the live engine, since its tables do not touch `p1_*` or `p2_*`.
+Step-by-step guide, checks, risks and the weekly-planning phase: [INTEGRATION.md](INTEGRATION.md). Making this the live
+engine is the tech lead's call (the base's `docs/backend/DECISIONS.md` N5 and F5). It can run in shadow first, since
+its `cl_*` tables do not touch `p1_*` or `p2_*`.
 
 ## Simulated check (`sim.py`, `results/SIM.md`)
 
