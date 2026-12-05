@@ -1,6 +1,7 @@
 [
 {"id":"goal_ai_engineer","name":"AI engineer"},
 {"id":"goal_gate_cs","name":"GATE CS"},
+{"id":"goal_ms","name":"MS"},
 {"id":"goal_quant","name":"Quant"},
 {"id":"goal_software_engineer","name":"Software engineer"}
 ]

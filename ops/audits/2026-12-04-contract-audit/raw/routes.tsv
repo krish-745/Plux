@@ -1,0 +1,175 @@
+METHOD	PATH	tags	opId
+GET	/api/onboarding/options	onboarding	options_api_onboarding_options_get
+POST	/api/onboarding	onboarding	start_api_onboarding_post
+GET	/api/onboarding/{draft_id}	onboarding	get_api_onboarding__draft_id__get
+PATCH	/api/onboarding/{draft_id}	onboarding	save_step_api_onboarding__draft_id__patch
+POST	/api/onboarding/{draft_id}/check/next	onboarding	check_next_api_onboarding__draft_id__check_next_post
+POST	/api/onboarding/{draft_id}/check/answer	onboarding	check_answer_api_onboarding__draft_id__check_answer_post
+POST	/api/onboarding/{draft_id}/check/skip	onboarding	check_skip_api_onboarding__draft_id__check_skip_post
+POST	/api/onboarding/{draft_id}/finish	onboarding	finish_api_onboarding__draft_id__finish_post
+GET	/api/onboarding/{draft_id}/say	onboarding	say_api_onboarding__draft_id__say_get
+POST	/api/onboarding/{draft_id}/guide	onboarding	guide_api_onboarding__draft_id__guide_post
+POST	/api/onboarding/{draft_id}/ask	onboarding	guide_ask_api_onboarding__draft_id__ask_post
+POST	/api/students/{sid}/outside/{skill}/check		start_check_api_students__sid__outside__skill__check_post
+POST	/api/students/{sid}/outside/{skill}/check/answer		answer_check_api_students__sid__outside__skill__check_answer_post
+POST	/api/students/{sid}/sessions	behaviour	session_api_students__sid__sessions_post
+POST	/api/students/{sid}/habits/opt-in	habits	post_opt_in_api_students__sid__habits_opt_in_post
+GET	/api/students/{sid}/habits	habits	get_habits_api_students__sid__habits_get
+GET	/api/students/{sid}/ready-next		ready_next_route_api_students__sid__ready_next_get
+POST	/api/students/{sid}/changes/{version}/feedback		give_api_students__sid__changes__version__feedback_post
+GET	/api/admin/feedback		admin_feedback_api_admin_feedback_get
+POST	/api/items/{item_id}/flag		flag_route_api_items__item_id__flag_post
+GET	/api/admin/flags		review_list_api_admin_flags_get
+POST	/api/admin/flags/{question_id}/clear		clear_route_api_admin_flags__question_id__clear_post
+PATCH	/api/admin/edit/student/{sid}	admin console,admin edits	edit_student_api_admin_edit_student__sid__patch
+POST	/api/admin/edit/score	admin console,admin edits	edit_score_api_admin_edit_score_post
+PATCH	/api/admin/edit/course/{code}	admin console,admin edits	edit_course_api_admin_edit_course__code__patch
+PATCH	/api/admin/edit/question/{qid}	admin console,admin edits	edit_question_api_admin_edit_question__qid__patch
+GET	/api/admin/lookup/courses	admin console,admin edits	lookup_courses_api_admin_lookup_courses_get
+GET	/api/admin/lookup/question/{qid}	admin console,admin edits	lookup_question_api_admin_lookup_question__qid__get
+GET	/api/admin/lookup/questions	admin console,admin edits	lookup_questions_api_admin_lookup_questions_get
+GET	/api/admin/edits	admin console,admin edits	edits_api_admin_edits_get
+POST	/api/admin/course-changes/preview	admin console,course changes	preview_route_api_admin_course_changes_preview_post
+POST	/api/admin/course-changes/apply	admin console,course changes	apply_route_api_admin_course_changes_apply_post
+GET	/api/admin/course-changes	admin console,course changes	list_route_api_admin_course_changes_get
+POST	/api/admin/course-changes/{change_id}/revert	admin console,course changes	revert_route_api_admin_course_changes__change_id__revert_post
+POST	/api/admin/course-changes/replay	admin console,course changes	replay_route_api_admin_course_changes_replay_post
+POST	/api/admin/course-changes/unmapped/{topic_id}/review	admin console,course changes	review_unmapped_route_api_admin_course_changes_unmapped__topic_id__review_post
+POST	/api/admin/course-changes/draft	admin console,course changes	draft_route_api_admin_course_changes_draft_post
+GET	/api/admin/course-changes/export	admin console,course changes	export_route_api_admin_course_changes_export_get
+GET	/api/admin/course-changes/examples	admin console,course changes	examples_route_api_admin_course_changes_examples_get
+GET	/api/admin/course-changes/lab	admin console,course changes	lab_route_api_admin_course_changes_lab_get
+GET	/api/admin/patterns	admin console,admin console	cohort_patterns_api_admin_patterns_get
+GET	/api/admin/patterns/{sid}	admin console,admin console	student_patterns_api_admin_patterns__sid__get
+GET	/api/admin/attention	admin console	attention_api_admin_attention_get
+GET	/api/admin/journey/{sid}	admin console	journey_api_admin_journey__sid__get
+POST	/api/admin/journey/{sid}/fast-forward	admin console	fast_forward_api_admin_journey__sid__fast_forward_post
+POST	/api/admin/twins	admin console	twins_api_admin_twins_post
+GET	/api/admin/students	admin console	student_list_api_admin_students_get
+GET	/api/admin/checks	admin console	checks_api_admin_checks_get
+POST	/api/admin/checks/run	admin console	checks_run_api_admin_checks_run_post
+GET	/api/admin/situations	admin console	situations_api_admin_situations_get
+POST	/api/admin/situations/{key}/run	admin console	situation_run_api_admin_situations__key__run_post
+GET	/api/admin/onboarding	admin console	onboarding_funnel_api_admin_onboarding_get
+GET	/api/admin/coverage	admin console	coverage_grid_api_admin_coverage_get
+GET	/api/admin/coverage.csv	admin console	coverage_csv_api_admin_coverage_csv_get
+GET	/api/admin/overview	admin console	overview_api_admin_overview_get
+GET	/api/admin/feed	admin console	feed_api_admin_feed_get
+POST	/api/ground	ground	post_ground_api_ground_post
+GET	/api/ground/events	ground	get_events_api_ground_events_get
+GET	/api/admin/time/personas	time machine	personas_api_admin_time_personas_get
+GET	/api/admin/time/scenarios	time machine	listing_api_admin_time_scenarios_get
+POST	/api/admin/time/scenarios	time machine	create_api_admin_time_scenarios_post
+GET	/api/admin/time/scenarios/{sid}	time machine	one_api_admin_time_scenarios__sid__get
+DELETE	/api/admin/time/scenarios/{sid}	time machine	delete_api_admin_time_scenarios__sid__delete
+POST	/api/admin/time/compare	time machine	compare_api_admin_time_compare_post
+GET	/api/admin/time/presets	time machine	preset_coverage_api_admin_time_presets_get
+POST	/api/admin/live/{sid}	admin	run_api_admin_live__sid__post
+GET	/api/admin/live/{sid}	admin	status_api_admin_live__sid__get
+POST	/api/admin/live/{sid}/undo	admin	undo_api_admin_live__sid__undo_post
+GET	/api/students/{sid}/mock/gate	GATE draft mock	form_list_api_students__sid__mock_gate_get
+GET	/api/students/{sid}/mock/gate/{form_id}	GATE draft mock	get_attempt_api_students__sid__mock_gate__form_id__get
+POST	/api/students/{sid}/mock/gate/{form_id}	GATE draft mock	start_attempt_api_students__sid__mock_gate__form_id__post
+PUT	/api/students/{sid}/mock/gate/{form_id}/answers/{position}	GATE draft mock	save_answer_api_students__sid__mock_gate__form_id__answers__position__put
+POST	/api/students/{sid}/mock/gate/{form_id}/submit	GATE draft mock	submit_attempt_api_students__sid__mock_gate__form_id__submit_post
+GET	/api/students/{sid}/mock/quant	quant mock	form_list_api_students__sid__mock_quant_get
+GET	/api/students/{sid}/mock/quant/{form_id}	quant mock	get_attempt_api_students__sid__mock_quant__form_id__get
+POST	/api/students/{sid}/mock/quant/{form_id}	quant mock	start_attempt_api_students__sid__mock_quant__form_id__post
+POST	/api/students/{sid}/mock/quant/{form_id}/action	quant mock	submit_api_students__sid__mock_quant__form_id__action_post
+GET	/api/engine2/{sid}/levels	engine2-levels	student_levels_api_engine2__sid__levels_get
+GET	/api/engine2/{sid}/evidence	engine2-levels	student_evidence_api_engine2__sid__evidence_get
+GET	/api/engine2/{sid}/fit-band	engine2	get_fit_band_api_engine2__sid__fit_band_get
+POST	/api/engine2/{sid}/rapid-fire/next	engine2	rapid_next_api_engine2__sid__rapid_fire_next_post
+POST	/api/engine2/{sid}/rapid-fire/answer	engine2	rapid_answer_api_engine2__sid__rapid_fire_answer_post
+GET	/api/admin/digest/student/{sid}	admin console	student_digest_api_admin_digest_student__sid__get
+GET	/api/admin/digest/cohort	admin console	cohort_digest_api_admin_digest_cohort_get
+GET	/api/admin/digest/scenario/{scenario_id}	admin console	scenario_digest_api_admin_digest_scenario__scenario_id__get
+GET	/api/admin/lab/course-topics		course_topics_api_admin_lab_course_topics_get
+GET	/api/admin/lab/last-call		last_call_api_admin_lab_last_call_get
+GET	/api/admin/lab/calls		calls_api_admin_lab_calls_get
+GET	/api/admin/lab/tools		tool_calls_api_admin_lab_tools_get
+GET	/api/admin/lab/passages		passages_api_admin_lab_passages_get
+GET	/api/admin/lab/plan		plan_api_admin_lab_plan_get
+GET	/api/admin/lab/plan-diff		plan_diff_api_admin_lab_plan_diff_get
+GET	/api/admin/lab/goals		goals_api_admin_lab_goals_get
+POST	/api/admin/lab/assess		assess_api_admin_lab_assess_post
+GET	/api/admin/lab/students		students_api_admin_lab_students_get
+GET	/api/engine2/{sid}/state	engine2-shadow	state_api_engine2__sid__state_get
+GET	/api/engine2/{sid}/next	engine2-shadow	next_item_api_engine2__sid__next_get
+GET	/api/admin/engine2/shadow	engine2-shadow	verdicts_api_admin_engine2_shadow_get
+POST	/api/engine2/{sid}/levers/{kind}	engine2	pull_lever_api_engine2__sid__levers__kind__post
+GET	/api/engine2/{sid}/plan-or-blocked	engine2	plan_or_blocked_api_engine2__sid__plan_or_blocked_get
+POST	/api/plux/turn	plux	turn_api_plux_turn_post
+GET	/api/howtos	howtos	list_howtos_api_howtos_get
+GET	/api/howtos/{guide_id}	howtos	get_howto_api_howtos__guide_id__get
+GET	/api/admin/cost	admin console	cost_api_admin_cost_get
+GET	/api/health		health_api_health_get
+GET	/api/students		students_api_students_get
+GET	/api/students/{sid}/today		today_api_students__sid__today_get
+GET	/api/students/{sid}/plan/semester		plan_semester_api_students__sid__plan_semester_get
+GET	/api/students/{sid}/plan/past		plan_past_api_students__sid__plan_past_get
+GET	/api/students/{sid}/plan/week		plan_week_api_students__sid__plan_week_get
+GET	/api/students/{sid}/history		plan_history_api_students__sid__history_get
+GET	/api/students/{sid}/model		student_model_api_students__sid__model_get
+GET	/api/students/{sid}/changes/{version}		change_api_students__sid__changes__version__get
+GET	/api/students/{sid}/changes/{version}/explanation		explanation_api_students__sid__changes__version__explanation_get
+GET	/api/students/{sid}/blocks/{topic}		block_api_students__sid__blocks__topic__get
+GET	/api/topics/{skill_id}/past-papers		past_papers_api_topics__skill_id__past_papers_get
+POST	/api/students/{sid}/blocks/{topic}/answers		submit_api_students__sid__blocks__topic__answers_post
+POST	/api/items/{item_id}/hint		hint_api_items__item_id__hint_post
+POST	/api/students/{sid}/reject-course		reject_course_api_students__sid__reject_course_post
+POST	/api/students/{sid}/goal		change_goal_api_students__sid__goal_post
+GET	/api/students/{sid}/options		options_api_students__sid__options_get
+POST	/api/students/{sid}/options/choose		choose_api_students__sid__options_choose_post
+POST	/api/students/{sid}/profile		profile_update_api_students__sid__profile_post
+GET	/api/goals		goals_api_goals_get
+GET	/api/students/{sid}/mock		mock_test_api_students__sid__mock_get
+POST	/api/students/{sid}/mock/answers		mock_submit_api_students__sid__mock_answers_post
+GET	/api/students/{sid}/progress		student_progress_api_students__sid__progress_get
+POST	/api/students/{sid}/outside/{skill}		outside_tick_api_students__sid__outside__skill__post
+POST	/api/professor/turn		professor_turn_api_professor_turn_post
+POST	/api/professor/turn/stream		professor_turn_stream_api_professor_turn_stream_post
+GET	/api/students/{sid}/conversation		conversation_api_students__sid__conversation_get
+GET	/api/students/{sid}/threads		list_threads_api_students__sid__threads_get
+POST	/api/students/{sid}/threads		open_thread_api_students__sid__threads_post
+GET	/api/threads/{tid}		get_thread_api_threads__tid__get
+POST	/api/threads/{tid}/close		close_thread_api_threads__tid__close_post
+POST	/api/threads/{tid}/compact		compact_thread_api_threads__tid__compact_post
+POST	/api/threads/{tid}/asides/{turn_id}/save		save_aside_api_threads__tid__asides__turn_id__save_post
+GET	/api/students/{sid}/memory		memory_list_api_students__sid__memory_get
+POST	/api/students/{sid}/memory		memory_add_api_students__sid__memory_post
+PATCH	/api/students/{sid}/memory/{memory_id}		memory_edit_api_students__sid__memory__memory_id__patch
+DELETE	/api/students/{sid}/memory/{memory_id}		forget_api_students__sid__memory__memory_id__delete
+POST	/api/students/{sid}/memory/forget-all		forget_all_api_students__sid__memory_forget_all_post
+POST	/api/students/{sid}/memory/{memory_id}/confirm		memory_confirm_api_students__sid__memory__memory_id__confirm_post
+POST	/api/students/{sid}/memory/{memory_id}/reject		memory_reject_api_students__sid__memory__memory_id__reject_post
+POST	/api/students/{sid}/memory/{memory_id}/pin		memory_pin_api_students__sid__memory__memory_id__pin_post
+POST	/api/students/{sid}/memory/pause		memory_pause_api_students__sid__memory_pause_post
+GET	/api/students/{sid}/memory/export		memory_export_api_students__sid__memory_export_get
+GET	/api/admin/students/{sid}/conversation		admin_conversation_api_admin_students__sid__conversation_get
+PATCH	/api/admin/students/{sid}/memory/{memory_id}		admin_memory_edit_api_admin_students__sid__memory__memory_id__patch
+GET	/api/students/{sid}/proposals		list_proposals_api_students__sid__proposals_get
+POST	/api/students/{sid}/proposals/{pid}/approve		approve_proposal_api_students__sid__proposals__pid__approve_post
+POST	/api/students/{sid}/proposals/{pid}/decline		decline_proposal_api_students__sid__proposals__pid__decline_post
+GET	/api/students/{sid}/plan-log		plan_log_api_students__sid__plan_log_get
+POST	/api/students/{sid}/plan-log/{version}/put-back		put_back_api_students__sid__plan_log__version__put_back_post
+POST	/api/students/{sid}/plan-log/{version}/object		object_to_api_students__sid__plan_log__version__object_post
+GET	/api/students/{sid}/nudges		list_nudges_api_students__sid__nudges_get
+POST	/api/students/{sid}/nudges/{nid}/{status}		mark_nudge_api_students__sid__nudges__nid___status__post
+GET	/api/admin/plan-log-stats		plan_log_stats_api_admin_plan_log_stats_get
+GET	/api/speech/config		speech_config_api_speech_config_get
+GET	/api/students/{sid}/speech/tts		speech_tts_api_students__sid__speech_tts_get
+GET	/api/speech/tts		speech_tts_fixed_api_speech_tts_get
+GET	/api/students/{sid}/speech/say		speech_say_api_students__sid__speech_say_get
+GET	/api/speech/say		speech_say_fixed_api_speech_say_get
+GET	/api/students/{sid}/speech		speech_prefs_api_students__sid__speech_get
+POST	/api/students/{sid}/speech		set_speech_prefs_api_students__sid__speech_post
+POST	/api/students/{sid}/speech/spoken-upto		spoken_upto_api_students__sid__speech_spoken_upto_post
+POST	/api/students/{sid}/voice/pending/{pid}/confirm		voice_confirm_tap_api_students__sid__voice_pending__pid__confirm_post
+POST	/api/students/{sid}/voice/pending/{pid}/cancel		voice_cancel_tap_api_students__sid__voice_pending__pid__cancel_post
+POST	/api/students/{sid}/clock/advance		advance_api_students__sid__clock_advance_post
+POST	/api/sim/{sid}/week		sim_week_api_sim__sid__week_post
+POST	/api/admin/reset		reset_api_admin_reset_post
+POST	/api/admin/score		admin_score_api_admin_score_post
+GET	/api/models		models_api_models_get
+GET	/api/admin/status		admin_status_api_admin_status_get

@@ -164,6 +164,20 @@ class Calendar(Base):
     end_date: Mapped[str] = mapped_column(String(10))
 
 
+class AcademicCalendar(Base):
+    __tablename__ = "academic_calendar"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    start_date: Mapped[str] = mapped_column(String(10))
+    end_date: Mapped[str] = mapped_column(String(10))
+    kind: Mapped[str] = mapped_column(String(24))
+    label: Mapped[str] = mapped_column(String(120))
+    load: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    no_teaching: Mapped[bool] = mapped_column(Boolean, default=False)
+    swap_weekday: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    tentative: Mapped[bool] = mapped_column(Boolean, default=False)
+    applies_to: Mapped[str] = mapped_column(String(24), default="all")
+
+
 class Timeslot(Base):
     __tablename__ = "timeslot"
     id: Mapped[str] = mapped_column(String(20), primary_key=True)
@@ -243,5 +257,5 @@ class PlanItem(Base):
 SEED_TABLES: list[type[Base]] = [
     Skill, SkillPrereq, Question, QuestionSkill, Course, CoursePrereq, CourseSkill, Module, ModuleSkill,
     Resource, ResourceSkill, Goal, GoalSkill, Milestone, Calendar, Timeslot, Offering, Student, Rule,
-    Evidence, SkillState,
+    AcademicCalendar, Evidence, SkillState,
 ]
