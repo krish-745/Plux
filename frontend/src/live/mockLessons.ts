@@ -31,6 +31,95 @@ const funnel = (...s: [string, number][]): BackendComponent => ({ component: 'fu
 const schedule = (...j: [string, number, number][]): BackendComponent => ({ component: 'schedule', processes: j.map(([label, arrive, burst]) => ({ label, arrive, burst })) })
 const table = (columns: string[], rows: [string, number[]][], op: 'at_least' | 'greater_than' | 'reach_impact_effort', threshold = 0): BackendComponent => ({ component: 'table', columns, rows: rows.map(([label, values]) => ({ label, values })), op, threshold })
 
+/** Composed visuals (src/live/schema/blocks.ts): designed blocks in a template, with the layout the server sends (slot
+ *  pixels, text pre-wrapped at 14 px). Marks and focus point at `<draw id>.<block id>`. */
+const RULE_STEPS = {
+  data: {
+    component: 'compose',
+    template: 'stack',
+    blocks: [
+      {type: 'step', id: 's1', text: 'Start at the root', state: 'done'},
+      {type: 'step', id: 's2', text: 'Compare with the key', state: 'now'},
+      {type: 'step', id: 's3', text: 'Go left or right, then repeat', state: 'todo'},
+      {type: 'callout', id: 'tip', text: 'Smaller goes left, bigger goes right.', title: 'The rule', tone: 'key'},
+    ]
+  },
+  layout: {
+    w: 304, h: 380, template: 'stack',
+    boxes: [
+      {id: 's1', type: 'step', x: 0, y: 0, w: 304, h: 36, lines: ['Start at the root']},
+      {id: 's2', type: 'step', x: 0, y: 42, w: 304, h: 36, lines: ['Compare with the key']},
+      {id: 's3', type: 'step', x: 0, y: 84, w: 304, h: 36, lines: ['Go left or right, then repeat']},
+      {id: 'tip', type: 'callout', x: 0, y: 126, w: 304, h: 56, lines: ['Smaller goes left, bigger goes', 'right.']},
+    ],
+    links: []
+  }
+}
+
+const DNS_CHAIN = {
+  data: {
+    component: 'compose',
+    template: 'chain',
+    blocks: [
+      {type: 'node', id: 'you', label: 'Your browser', variant: 'start'},
+      {type: 'node', id: 'res', label: 'Resolver', variant: 'accent'},
+      {type: 'node', id: 'root', label: 'Root server'},
+      {type: 'node', id: 'site', label: 'Site\'s server', variant: 'end'},
+      {type: 'edge', id: 'e1', from: 'you', to: 'res', label: 'asks'},
+      {type: 'edge', id: 'e2', from: 'res', to: 'root', label: 'asks'},
+      {type: 'edge', id: 'e3', from: 'root', to: 'site', label: 'points to'},
+      {type: 'highlight', id: 'hl', target: 'res', tone: 'focus'},
+    ]
+  },
+  layout: {
+    w: 640, h: 380, template: 'chain',
+    boxes: [
+      {id: 'you', type: 'node', x: 0, y: 172, w: 139, h: 36, lines: ['Your browser']},
+      {id: 'res', type: 'node', x: 167, y: 172, w: 139, h: 36, lines: ['Resolver']},
+      {id: 'root', type: 'node', x: 334, y: 172, w: 139, h: 36, lines: ['Root server']},
+      {id: 'site', type: 'node', x: 501, y: 172, w: 139, h: 36, lines: ['Site\'s server']},
+      {id: 'e1', type: 'edge_label', x: 129, y: 212, w: 48, h: 36, lines: ['asks']},
+      {id: 'e2', type: 'edge_label', x: 296, y: 212, w: 48, h: 36, lines: ['asks']},
+      {id: 'e3', type: 'edge_label', x: 443, y: 212, w: 88, h: 36, lines: ['points to']},
+    ],
+    links: [
+      {id: 'e1', from: 'you', to: 'res', variant: 'arrow', label: 'asks'},
+      {id: 'e2', from: 'res', to: 'root', variant: 'arrow', label: 'asks'},
+      {id: 'e3', from: 'root', to: 'site', variant: 'arrow', label: 'points to'},
+      {id: 'hl', highlight: 'res', tone: 'focus'},
+    ]
+  }
+}
+
+const DNS_COMPARE = {
+  data: {
+    component: 'compose',
+    template: 'compare',
+    blocks: [
+      {type: 'label', id: 'h1', text: 'First visit', variant: 'title', side: 'left'},
+      {type: 'label', id: 'h2', text: 'Next visit', variant: 'title', side: 'right'},
+      {type: 'step', id: 'a1', text: 'Ask the resolver', state: 'todo', side: 'left'},
+      {type: 'step', id: 'a2', text: 'Walk the servers', state: 'todo', side: 'left'},
+      {type: 'step', id: 'b1', text: 'Use the saved answer', state: 'done', side: 'right'},
+      {type: 'callout', id: 'note', text: 'A saved answer is called a cache. It expires, so changes still arrive.', title: 'Why it is fast', tone: 'key', side: 'right'},
+    ]
+  },
+  layout: {
+    w: 640, h: 380, template: 'compare',
+    boxes: [
+      {id: 'h1', type: 'label', x: 0, y: 0, w: 308, h: 36, lines: ['First visit']},
+      {id: 'a1', type: 'step', x: 0, y: 42, w: 308, h: 36, lines: ['Ask the resolver']},
+      {id: 'a2', type: 'step', x: 0, y: 84, w: 308, h: 36, lines: ['Walk the servers']},
+      {id: 'h2', type: 'label', x: 332, y: 0, w: 308, h: 36, lines: ['Next visit']},
+      {id: 'b1', type: 'step', x: 332, y: 42, w: 308, h: 36, lines: ['Use the saved answer']},
+      {id: 'note', type: 'callout', x: 332, y: 84, w: 308, h: 56, lines: ['A saved answer is called a cache. It', 'expires, so changes still arrive.']},
+    ],
+    links: []
+  }
+}
+
+const compose = (id: string, slot: string, fig: { data: unknown; layout: unknown }): Raw => ({ command: 'board_draw', id, slot, data: fig.data, layout: fig.layout })
+
 /** The demo lesson: every command, in a legal order (placement first, transfer last, asks end graded beats). */
 const BST: Script = {
   v: 1,
@@ -60,9 +149,11 @@ const BST: Script = {
       commands: [
         { command: 'board_point', target: 'example.node:8', hold_ms: 900 },
         say('Each key starts at <f ref="example.node:8">the top</f> and compares on the way down.'),
+        compose('fig', 'right', RULE_STEPS),
+        { command: 'board_mark', target: 'fig.s2', style: 'highlight' },
+        say('At each key <f ref="fig.s2">we compare</f> and turn.'),
         { command: 'board_step', component_id: 'example', op: 'insert', value: 12 },
-        say('12 is bigger than 8 and bigger than <f ref="example.node:10">10</f>, so it goes right twice.'),
-        { command: 'board_write', id: 'steps', slot: 'right', kind: 'list', content: 'Start at the root\nCompare with the key\nGo left or right, then repeat' }
+        say('12 is bigger than 8 and bigger than <f ref="example.node:10">10</f>, so it goes right twice.')
       ]
     },
     {
@@ -82,6 +173,7 @@ const BST: Script = {
       commands: [
         { command: 'board_zoom', reset: true },
         { command: 'board_mark', target: 'rule', style: 'underline' },
+        { command: 'board_write', id: 'steps', slot: 'right', kind: 'list', content: 'Compare with the key\nSmaller goes left\nBigger goes right' },
         say('Your turn. Tap where 7 goes.'),
         ask('choose')
       ]
@@ -100,6 +192,38 @@ const BST: Script = {
   ]
 }
 
+/** An explain lesson (no checked drawing, nothing asked): the model's blocks are the whole board. */
+const DNS: Script = {
+  v: 1,
+  skill_id: 'dns_lookup',
+  title: 'How does a name find a site?',
+  beats: [
+    {
+      name: 'why',
+      commands: [
+        { command: 'board_layout', template: 'single' },
+        compose('fig', 'main', DNS_CHAIN),
+        say('Type a name and your browser has to find the site’s address. <f ref="fig.res">The resolver</f> does the finding.')
+      ]
+    },
+    {
+      name: 'build',
+      commands: [
+        { command: 'board_mark', target: 'fig.root', style: 'circle' },
+        say('If it has never heard of the name, it asks <f ref="fig.root">the root server</f>, which points the way.')
+      ]
+    },
+    {
+      name: 'rule',
+      commands: [
+        { command: 'board_clear', region: 'all' },
+        compose('again', 'main', DNS_COMPARE),
+        say('The second visit is quick. <f ref="again.b1">The saved answer</f> skips the walk.')
+      ]
+    }
+  ]
+}
+
 export const MOCK_SCRIPTS: Script[] = [
   BST,
   lesson('fnd_aarrr_funnel', 'Where is the leak?', funnel(['Visited', 2000], ['Signed up', 800], ['Tried it', 520], ['Came back', 130]), funnel(['Saw the ad', 5000], ['Opened', 900], ['Paid', 600]), 'Compare the *share* each step keeps.', 'choose', ['Each bar is how many people reached that step.', 'Big numbers shrink the most just by being big.']),
@@ -113,8 +237,13 @@ export const MOCK_SCRIPTS: Script[] = [
   lesson('des_wcag_contrast_ratios', 'Can everyone read this?', { component: 'contrast', foreground: '#8a8a8a', background: '#ffffff', size: 'body' }, { component: 'contrast', foreground: '#ffffff', background: '#2f6fd6', size: 'large' }, 'Measure *contrast* against the text size.', 'choose', ['Body text needs more contrast than large text. Measure it, don’t eyeball it.'])
 ]
 
+/** Lessons with no check: the mock plays them as explain lessons (src/live/mock.ts). */
+export const MOCK_EXPLAIN: Script[] = [DNS]
+
 /** Words that pick a lesson from what the student typed, when the mock stands in for the agent. */
 export const MOCK_TOPICS: [RegExp, string][] = [
+  [/\b(dns|domain name|name find)/i, 'dns_lookup'],
+  [/\b(dns|domain name|name find)/i, 'dns_lookup'],
   [/\b(bst|search tree|binary|tree|key)\b/i, 'bst_search_insert'],
   [/\b(funnel|leak|aarrr|signup|conversion)/i, 'fnd_aarrr_funnel'],
   [/\b(recurs|factorial|call stack|stack)/i, 'recursion_call_stack'],
