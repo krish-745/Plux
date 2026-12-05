@@ -35,6 +35,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **Recall, then read.** Ask the brain first (`entire brain recall "<question>" --json`, free and local), then open only the file you need. `scripts/context-budget.sh` keeps every doc loadable.
 - **Stay in your stream** (D007). Each path has one owning stream (`ops/streams.yaml`). Work on a `wbs/<stream>.<package>-<slug>` branch, link it to your stream's trail (`entire trail link`), and run `scripts/overlap-check.sh` before opening one. To change another stream's paths, file a task to its owner.
 - **Two checks on your work.** Run `/advisor opus` once per session: it reviews the whole session before you commit to an approach and again before you call something done. It never gives the score. Scores come from evals (`evals/`, tech-pm's trail findings) and, for taste, the blind `fresh-eyes` reviewer.
+- **No Docker while we build** (tech lead, 5 Dec). Run Postgres, the API, the web app and tests the light way in `docs/dev-setup.md`: local Postgres 16 + pgvector, your own test database, `LLM_FAKE=1`, at most 2 test files per run. Docker only for an "image check" or "release". Keep the Dockerfile, lock file and compose true as you go.
 - **Take a task** from `ops/tasks/`. It says when it's done. Find or write the check first (a test or eval), then build in small steps until it passes.
 - **Link, don't copy.** Skills, tasks and notes point to the doc that holds a fact. Never restate it.
 - **No inherited spec.** The product is the team's to define. Don't assume a feature or concept exists until the team agrees it. The PS leads run `scripts/bias-check.sh` to keep an earlier private draft from leaking in.
@@ -50,6 +51,7 @@ Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (
 
 ## Never
 
+- Run `docker`, `docker compose`, `make up` or an image build during normal work (`docs/dev-setup.md`), or use a hosted database, even for development.
 - Paste API keys, student names, roll numbers, grades or interview answers into a session. Every teammate can read every transcript.
 - Commit `.env`, `.env.local` or any key.
 - Add `Co-Authored-By` lines to commit messages (`docs/anonymity.md`).

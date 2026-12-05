@@ -5,6 +5,7 @@ Read .entire/agent-guide.md for this repository's workflow, source inspection, a
 
 ## Team rules (Codex reads this file, not CLAUDE.md)
 
+- **No Docker while we build** (tech lead, 5 Dec): follow `docs/dev-setup.md`. Never run `docker`, `docker compose` or an image build unless the task says "image check" or "release". Local Postgres 16 + pgvector, your own test database, `LLM_FAKE=1`, at most 2 test files per run. Keep `prototype/api/Dockerfile`, `requirements.lock` and `compose.yaml` true; write "image not built" in the commit message when you can't check.
 - **Read `CLAUDE.md` first.** Every rule there applies to you: streams, never-list, anonymity, handles only, no outbound calls besides the LLM through LiteLLM.
 - **The target is PRD v2** (`docs/prd_v2/` on `origin/main`). Prototype 1.1 (`wbs/2.5-prototype-1-1`, `prototype/`) is frozen history. Read it to port logic; never build on it. Ignore any date, limit or plan you find only in old prototype docs or old tickets.
 - **The base is named in `ops/branches.md` on `origin/main`** (the integration base plus every live branch per stream). Fetch first. Branch from that base, never from another agent's branch.
