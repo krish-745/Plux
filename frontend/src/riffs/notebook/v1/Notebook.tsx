@@ -9,7 +9,7 @@
  * Every feature from the wires carries over: books that file themselves (course, goal, mix), blocks of every kind,
  * scenes that draw again, mistakes you try again, Plux's diffs, Make me notes, One page for exams, History with
  * restore, Find, quick capture, mixes, Loose with a suggested home, and saves arriving from elsewhere (the dev bar).
- * Sample data behind the T167 contract's shape (`/api/students/{sid}/notebook`): nothing here calls a server.
+ * Blocks and History are live on `/api/students/{sid}/notebook` (api.ts); the shelf's books, dots and class notes are sample.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -50,7 +50,7 @@ import {
 import { BOOKS, INCOMING, KIND_WORD, PAPER, PROPOSALS, SCENES, afterText, masteryOf, noteById, type Blk, type Book } from './data'
 import {
   accept, acceptNotes, allBooks, bookById, byNewest, capture, decline, declineNotes, dueIn, filed, makeMix, makeNotes, newIn,
-  receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
+  loadNotebook, receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
 } from './store'
 import { SceneArt } from './scenes'
 
@@ -252,6 +252,8 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
       <header className="nbr-head">
         <h1>Everything you kept</h1>
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
+        {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
+        {s.status === 'sample' && <p className="nbr-key" role="status">Your notebook did not load, so this is a sample.</p>}
       </header>
       <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
       {fresh.length > 0 && (
@@ -560,6 +562,7 @@ function Dev() {
 export default function NotebookRiff() {
   /* /mvp's own dial defaults (palette, logo, type, sky), as App and Today v2 apply them. */
   useDials(true)
+  useEffect(() => { void loadNotebook() }, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
