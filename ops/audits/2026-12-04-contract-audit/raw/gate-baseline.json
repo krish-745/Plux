@@ -9495,6 +9495,203 @@
     }
    }
   },
+  "/api/admin/lab/catalogue/summary": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Catalogue Summary",
+    "description": "Counts for the admin Catalogue tab: courses, and questions by trust and by needs_figure. Read only.",
+    "operationId": "catalogue_summary_api_admin_lab_catalogue_summary_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Catalogue Summary Api Admin Lab Catalogue Summary Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/catalogue/courses": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Catalogue Courses",
+    "description": "A page of the course catalogue, by code. Read only.",
+    "operationId": "catalogue_courses_api_admin_lab_catalogue_courses_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Catalogue Courses Api Admin Lab Catalogue Courses Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/catalogue/questions": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Catalogue Questions",
+    "description": "A page of the question bank with trust and needs_figure. Read only.",
+    "operationId": "catalogue_questions_api_admin_lab_catalogue_questions_get",
+    "parameters": [
+     {
+      "name": "trust",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "all",
+        "proposed",
+        "machine-checked",
+        "person-checked",
+        "calibrated"
+       ],
+       "type": "string",
+       "default": "all",
+       "title": "Trust"
+      }
+     },
+     {
+      "name": "figures_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Figures Only"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 50,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Catalogue Questions Api Admin Lab Catalogue Questions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lab/eval-bars": {
+   "get": {
+    "tags": [
+     "admin academic lab"
+    ],
+    "summary": "Eval Bars",
+    "description": "The eval lab's bars from the repo's recorded runs in evals/out/*.json. Read only; a missing file is skipped.",
+    "operationId": "eval_bars_api_admin_lab_eval_bars_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Eval Bars Api Admin Lab Eval Bars Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/admin/cost": {
    "get": {
     "tags": [
