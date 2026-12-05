@@ -461,10 +461,12 @@
 
 /* ── The header on /mvp: one line, nothing boxed. The mark on the left, the places in the middle, the streak and points
       on the right, all on the same 40px tiles. A soft fade behind it keeps it readable when a page scrolls under. ── */
-html[data-edition='mvp'] header.top { transition: padding-right 560ms var(--ease-settle); } /* matched by eye to the professor's glide: kept as the lead set it */
-/* The bar holds still across places (lead, 5 Dec): on Today, where Plux is the page's and the corner stands empty, the
-   meters keep the spot they have everywhere else instead of sliding into the corner. */
-@media (min-width: 901px) { html[data-edition='mvp'] header.top.no-m { padding-right: 116px; } }
+/* The counts end at the right edge on every page and never move (lead, 6 Dec: flush right, no reserved Plux slot, no
+   glide). Plux's corner sits just under the bar, so on pages where it is there it never covers them. */
+@media (min-width: 901px) {
+  html[data-edition='mvp'] header.top, html[data-edition='mvp'] header.top.no-m { padding-right: clamp(28px, 4vw, 56px); }
+  html[data-edition='mvp'] .mascot:not(.centre) { --mx: calc(100vw - 82px); --my: 76px; }
+}
 html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: var(--header-fade); }
 
 /*
