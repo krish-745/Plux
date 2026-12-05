@@ -26,3 +26,5 @@ updated: 2026-12-05
 **Deadline:** before the 22:00 window on 5 Dec, so the demo can be recorded on it.
 
 **Note 2026-12-05 (tech-pm):** filed after three helpers (README, demo, report) hit this independently; they leave a TODO until it lands.
+
+**Note 2026-12-05 (tech-pm):** re-checked on v2-final eeb15e4e: still unchanged (web builds prototype/web, frontend/ has no Dockerfile, root compose says 1.1/funda-p1). Also: the end-term guidelines require linux/arm64 (8 cores, 32 GB, no GPU, images under 5 GB, seed data about 2 GB); PS 6.1 says amd64. Please check every base image has an arm64 build and the compose builds on arm64.
