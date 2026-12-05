@@ -46,15 +46,47 @@ let snapshot: readonly string[] = []
 const publish = () => { snapshot = [...misses]; listeners.forEach((l) => l()) }
 export const missed = { get: () => snapshot, subscribe: (l: () => void) => (listeners.add(l), () => void listeners.delete(l)), clear: () => { misses.clear(); publish() } }
 
-/** Live data when the backend answers, the screen's sample data when it doesn't. Logs the miss and records it for the notice. */
+/* NEXT_PUBLIC_STRICT_LIVE=1 (read once, default off): a failed live call never falls back to sample data. liveOr throws
+   LiveError instead, the miss is recorded as usual, and each demo-path page shows <LoadError> (api/LoadError.tsx). */
+let strict = process.env.NEXT_PUBLIC_STRICT_LIVE === '1'
+export const strictLive = () => strict
+/** For tests only: flip strict mode without a rebuild. */
+export const setStrictLive = (on: boolean) => { strict = on }
+
+/* Strict mode: callers that used `void liveOr(...)` were written for a sample that now never comes; their rejection is
+   already recorded in `missed` and shown by <LoadError>, so it is not also an "Uncaught (in promise)". */
+if (typeof window !== 'undefined') {
+  window.addEventListener('unhandledrejection', (e) => { if (e.reason instanceof LiveError) e.preventDefault() })
+}
+
+export class LiveError extends Error {
+  constructor(public label: string, public cause?: unknown) {
+    super(`live call failed: ${label}`)
+  }
+}
+
+/** Record a fallback (or failed live call) that does not go through liveOr, so the notice, the load error and the dev badge see it. */
+export function noteMiss(label: string) {
+  if (!misses.has(label)) { misses.add(label); publish() }
+}
+/** The page-local call under this label answered after all. */
+export function noteHit(label: string) {
+  if (misses.delete(label)) publish()
+}
+
+/** Live data when the backend answers, the screen's sample data when it doesn't (strict mode: throws LiveError instead). Logs the miss and records it for the notice. */
 export async function liveOr<T>(load: () => Promise<T>, sample: T, label: string): Promise<{ data: T; live: boolean }> {
   try {
     const data = await load()
-    if (misses.delete(label)) publish()
+    noteHit(label)
     return { data, live: true }
   } catch (e) {
+    noteMiss(label)
+    if (strict) {
+      console.warn(`[funda] ${label}: live call failed (strict)`, e)
+      throw new LiveError(label, e)
+    }
     console.warn(`[funda] ${label}: using sample data`, e)
-    if (!misses.has(label)) { misses.add(label); publish() }
     return { data: sample, live: false }
   }
 }

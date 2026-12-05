@@ -8,6 +8,7 @@
  * fixtures show, saved to this browser, R-178), failed (the backend answered with an error: no fixtures, nothing written).
  * Nothing about a sample item is ever sent. Nothing here calls a model, and nothing in the notebook changes mastery.
  */
+import { noteHit, noteMiss, strictLive } from '@/api/client'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
@@ -111,13 +112,17 @@ export async function hydrate() {
   } catch (e) {
     rows.clear()
     hist = []
+    noteMiss('notebook')
     set(empty('failed', whyNot(e, 'Your notebook didn’t load')))
     return false
   }
   if (r === DOWN) {
-    set(load())
+    noteMiss('notebook')
+    /* strict live mode: no sample notebook, <LoadError> shows instead */
+    set(strictLive() ? empty('failed', 'Your notebook didn’t load') : load())
     return false
   }
+  noteHit('notebook')
   rows.clear()
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
   hist = await historyRows().catch(() => r)

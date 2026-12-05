@@ -15,7 +15,12 @@ const config: NextConfig = {
   experimental: { optimizePackageImports: ['kubai-icons-react'] },
   // Our own backend (prototype/api, uvicorn on 8000), same origin for the browser. Not an outside call.
   async rewrites() {
-    return [{ source: '/api/:path*', destination: `${process.env.FUNDA_API ?? 'http://127.0.0.1:8000'}/api/:path*` }]
+    const api = process.env.FUNDA_API ?? 'http://127.0.0.1:8000'
+    return [
+      { source: '/api/:path*', destination: `${api}/api/:path*` },
+      // engine2's levels router is mounted without the /api prefix (main.py); You v1 reads /engine2/{sid}/levels.
+      { source: '/engine2/:path*', destination: `${api}/engine2/:path*` }
+    ]
   }
 }
 

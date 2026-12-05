@@ -15,6 +15,8 @@
  * check glides to the middle, and the room is made ready in front of you as a studio is (Entering: three steps under
  * the border beam, then it opens out to the edges). Every room is full screen, no bar, nav or dock (lead, 5 Dec).
  */
+import LoadError from '@/api/LoadError'
+import { noteHit, noteMiss } from '@/api/client'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -374,7 +376,7 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    loadHome().then((h) => { fresh.levels = null; setHome(h) }).catch(() => setFailed(true))
+    loadHome().then((h) => { noteHit('arena record'); fresh.levels = null; setHome(h) }).catch(() => { noteMiss('arena record'); setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'
@@ -459,6 +461,7 @@ export default function Arena() {
 
   return (
     <Mvp.Provider value>
+      <LoadError what="your Arena record" onRetry={read} />
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
         {plain ? (
