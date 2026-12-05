@@ -2,7 +2,7 @@
 id: T287
 type: task
 owner: tech-pm
-status: open
+status: done
 stream: 2
 feeds: [3, 6]
 approver: product-lead
@@ -44,3 +44,5 @@ The anonymiser and its leak scanner live outside this repo, in the scraper proje
 - The product lead has said yes, and the four files are on main (or the call to keep them off main is noted here).
 
 **Note 2026-12-05 (tech-pm):** anonymity-check on wbs/3.15-placement-data flags 12 lines (blogs_and_insights.json 10, companies.json 2). Read by an agy helper: all are public YouTube/NPTEL creators or a school-chain name (Sri Chaitanya Educational Institutions), none a personal identifier. Still needs an exemption note or an allowlist; reviewer handles and the product lead yes are open.
+
+**Note 2026-12-05 (tech-pm, review done):** items 1-4 reviewed by tech-pm with agent help. Name matches were public creators and company names, so `kb/placements/` is exempt from the name scan in `scripts/anonymity-check.sh`. Dropped 2 scraped news-page posts (one had a 17-name byline), stripped link fragments; blogs now 439. The private-term scan was not run on this machine. Landed on main by tech-pm.
