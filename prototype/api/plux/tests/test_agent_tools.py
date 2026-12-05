@@ -401,6 +401,15 @@ def test_on_an_untrusted_turn_remember_only_proposes(on):
     out = turn("read this", {"page": {"screen": "today"}}, Script(
         {"tool": "remember", "args": TRIES["remember"]}, {"text": "Noted."}), led, untrusted="my notes")
     assert out.calls[0]["result"]["status"] == "proposed" and [w["status"] for w in led.rows] == ["proposed"]
+    assert out.remembered == []  # a proposal isn't kept yet, so the sidebar doesn't say "Plux will remember"
+
+
+def test_a_kept_memory_comes_back_as_remembered_for_the_sidebar(on):
+    led = MemoryLedger()
+    out = turn("remember I like quant", {"page": {"screen": "today"}}, Script(
+        {"tool": "remember", "args": TRIES["remember"]}, {"text": "Noted."}), led)
+    assert [w["status"] for w in led.rows] == ["active"]
+    assert out.remembered == [{"id": led.rows[0]["id"], "text": "likes quant"}]
 
 
 # -- start_modality (MOD-11, MOD-12) ---------------------------------------------------------------------
