@@ -14,6 +14,7 @@ import { PLACES, placeHref, placeOf } from '../places'
 import { MVP_TABS } from '../TabBar'
 import { mountPeek, type PeekHandle, type Scroller } from './engine'
 import { raiseCurtain } from './curtain'
+import { useStops, type Stop } from './stops'
 import './peek.css'
 import './peek-places.css'
 
@@ -44,18 +45,15 @@ export function studying(url: URL) {
     its own: data-peek-hold="end", "start" or "start end". The card waits for the last part's end and the first's start. */
 const held = (side: 'end' | 'start') => !!document.querySelector(`[data-peek-hold~="${side}"]`)
 
-/** Set when the card came down from the top: the place that opens lands at its end, as if you had scrolled back up through it. */
-let landAtEnd = false
-
-/** Puts the place that just opened at its end and keeps it there for a few frames (the shell scrolls a new place to its
-    top once it mounts), so the curtain lifts on the end, not on a jump to it. */
-function toEnd() {
+/** Whichever way the card went, what opens starts at its top (the lead, 5 Dec: a pull back up lands at the top of the
+    page, not its end). Held there for a few frames: a canvas that measures itself late grows the page under it. */
+function toTop() {
   return new Promise<void>((done) => {
     let n = 0
     const step = () => {
       const k = scrollerNow()?.el
-      if (k) k.scrollTop = k.scrollHeight
-      if (++n < 6) requestAnimationFrame(step)
+      if (k && k.scrollTop !== 0) k.scrollTop = 0
+      if (++n < 3) requestAnimationFrame(step)
       else done()
     }
     step()
@@ -86,7 +84,31 @@ function pageSlot() {
   return first instanceof HTMLElement ? { holder, page: first } : null
 }
 
-type Tab = NonNullable<ReturnType<typeof nextPlace>>
+/** After the card commits, the rest of the flick (a trackpad's momentum runs on for a second) would scroll the page
+    that opens: it landed at its end, or pulled straight on to the stop after. The wheel is swallowed until it has been
+    quiet for a moment, never longer than the cap, so a new scroll is never lost. */
+const HUSH = { quiet: 260, cap: 3000 }
+function hushWheel() {
+  const start = performance.now()
+  let last = start
+  /* quiet is judged by each event's own time: a trackpad's momentum that queued up while the next page was mounting
+     arrives in a burst, close together, and is still the same flick */
+  const eat = (e: WheelEvent) => {
+    if (e.timeStamp - last > HUSH.quiet) return off()
+    last = e.timeStamp
+    if (e.cancelable) e.preventDefault()
+    e.stopImmediatePropagation()
+  }
+  const off = () => {
+    removeEventListener('wheel', eat, { capture: true })
+    clearTimeout(cap)
+  }
+  const cap = window.setTimeout(off, HUSH.cap)
+  addEventListener('wheel', eat, { passive: false, capture: true })
+}
+
+/** where a card goes: a place (by its nav tab), or a page's own stop (stops.ts) */
+type Tab = { id: string; label: string; icon: string; href?: string; go?: Stop['go'] }
 
 /** One card: `end` rises from under the page, `start` comes down from above it. Same engine, mirrored. */
 function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | null; deps: unknown[] }) {
@@ -145,6 +167,9 @@ function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | nul
     const page = pageSlot()?.page
     if (!scroller || !page || !p.veil || !p.card || !p.inner || !p.fill || !chrome.current || (!start && (!p.cap || !p.mat))) return
     const to = target.id
+    const own = target.go
+    /* a new card starts at rest: the stage the last one flew on outlives its engine */
+    setStage('rest')
     handle.current = mountPeek({
       side,
       parts: { root: host, cap: p.cap ?? undefined, mat: p.mat ?? undefined, veil: p.veil, card: p.card, inner: p.inner, chrome: [chrome.current], fill: p.fill },
@@ -154,9 +179,16 @@ function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | nul
         /* the landed card stays over the screen while the place changes under it, and lifts once that place has drawn
            (and, coming down from the top, has been scrolled to its end) */
         const curtain = flew ? raiseCurtain(p.card!, p.inner ?? null, side) : null
-        landAtEnd = start
-        void goPlace(placeHref(to), 'peek').then(async () => {
-          if (start) await toEnd()
+        hushWheel()
+        /* a page's own stop changes under the curtain without a place change; it has drawn two frames later */
+        const changed = own
+          ? new Promise<void>((done) => {
+              own()
+              requestAnimationFrame(() => requestAnimationFrame(() => done()))
+            })
+          : goPlace(placeHref(to), 'peek')
+        void changed.then(async () => {
+          await toTop()
           curtain?.lift()
         })
       },
@@ -164,7 +196,7 @@ function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | nul
       reducedMotion: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
       onStage: (s) => {
         /* the pull has started: warm the next place's route, so the change under the curtain is quick */
-        if (s === 'pull') prefetchPlace(placeHref(to))
+        if (s === 'pull' && !own) prefetchPlace(placeHref(to))
         setStage(s)
       },
     })
@@ -184,7 +216,7 @@ function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | nul
   }
   const ref = (name: string) => (el: HTMLElement | null) => void (parts.current[name] = el)
   const way = (
-    <a href={placeHref(target.id)} className={`peek-way${going ? ' pk-off' : ''}`} onClick={click} aria-disabled={going || undefined} tabIndex={going ? -1 : undefined}>
+    <a href={target.href ?? placeHref(target.id)} className={`peek-way${going ? ' pk-off' : ''}`} onClick={click} aria-disabled={going || undefined} tabIndex={going ? -1 : undefined}>
       <span className="sr-only">{`${start ? 'Previous' : 'Next'} place: ${target.label}`}</span>
     </a>
   )
@@ -280,23 +312,13 @@ export default function PlacePeek() {
     return () => mo.disconnect()
   }, [])
 
-  /* a place opened from the top card lands at its end; the shell scrolls a new place to its top, so wait for that */
-  useEffect(() => {
-    if (!here || !landAtEnd) return
-    const ends = () => {
-      const k = scrollerNow()?.el
-      if (k) k.scrollTop = k.scrollHeight
-    }
-    const timers = [0, 80, 250, 600].map((ms) => window.setTimeout(ends, ms))
-    const done = window.setTimeout(() => (landAtEnd = false), 900)
-    return () => [...timers, done].forEach(clearTimeout)
-  }, [here])
-
+  /* a page with stops of its own (Plan's distances) offers them first; past its last or first, the next place */
+  const stops = useStops()
   const deps = [agentOpen]
   return (
     <>
-      <Peek side="end" target={busy ? null : nextPlace(here)} deps={deps} />
-      <Peek side="start" target={busy ? null : prevPlace(here)} deps={deps} />
+      <Peek side="end" target={busy ? null : (stops.next ?? nextPlace(here))} deps={deps} />
+      <Peek side="start" target={busy ? null : (stops.prev ?? prevPlace(here))} deps={deps} />
     </>
   )
 }

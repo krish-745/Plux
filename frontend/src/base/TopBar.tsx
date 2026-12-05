@@ -287,7 +287,9 @@ export default function TopBar({ screen }: { screen: string }) {
       </button>
 
       {/* After Nexus Loop's veil: a bloom anchored at the bottom centre that rises over the whole page, a band of the palette riding its edge, a little chalk dust going up with it. */}
-      <div className={cx('veil', { open })} aria-hidden="true">
+      {/* closed, it paints nothing: glass on the page leaves it out, or a screen-sized pinned box over every pill made each
+          one picture the page again on every frame of a scroll */}
+      <div className={cx('veil', { open })} aria-hidden="true" data-glass-skip={open ? undefined : ''}>
         <i className="veil-pool" />
         <i className="veil-tint" />
         <div className="veil-rise">

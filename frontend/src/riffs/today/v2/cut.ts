@@ -7,10 +7,17 @@
  * second, then every frame pushed through the figure's real transform chain (its bounce, the turn's lean and wobble,
  * the Guide's beats). It's filled and stroked 2×GAP wide with round joins: a true dilation, so straight edges stay
  * straight, corners round off at GAP, and the vector mask is drawn anti-aliased at the screen's own resolution.
+ *
+ * Cheap at rest (5 Dec): the transforms of the figure and the Guide are read from computed style only while one of
+ * them is animating (a beat) and a few times a second otherwise, since a read right after the frame's writes forced a
+ * style pass on every frame. And while only the figure's bob moves it (the shape and its turn unchanged), the mask is
+ * not rebuilt: the same picture is moved by its mask-position.
  */
 export const GAP = 6
 const GRID = 150
 const READ_MS = 120
+/** how often the transforms are read again while nothing is animating (a WAAPI bob sends no events) */
+const REREAD_MS = 250
 
 export interface Cut {
   fig: HTMLElement
@@ -23,11 +30,31 @@ export interface Cut {
   key: string
   /** where the figure sits in the bob, and the bob's size: measured now and then, never every frame (see `placeOf`) */
   at: { left: number; top: number; W: number; H: number; t: number } | null
+  /** the computed transforms of the figure, the Guide and its inner box, as last read (see `matsOf`) */
+  mats: { fig: DOMMatrix; gd: DOMMatrix; gin: DOMMatrix; figTf: string; gdEl: Element; ginEl: Element; t: number } | null
+  /** CSS animations running on the Guide's boxes now (its beats): read the transforms every frame while any are */
+  moving: number
+  /** bumped when the traced outline really changes */
+  outV: number
+  /** the shape the current mask picture was drawn for, and the translation it was drawn at */
+  shape: string
+  ref: { x: number; y: number }
+  pos: string
 }
 
-export const makeCut = (fig: HTMLElement, turn: HTMLElement, face: HTMLElement, size: number): Cut => ({
-  fig, turn, face, size, base: null, outline: [], readAt: -1e9, key: '', at: null
-})
+export function makeCut(fig: HTMLElement, turn: HTMLElement, face: HTMLElement, size: number): Cut {
+  const c: Cut = { fig, turn, face, size, base: null, outline: [], readAt: -1e9, key: '', at: null, mats: null, moving: 0, outV: 0, shape: '', ref: { x: 0, y: 0 }, pos: '' }
+  const guide = (e: Event) => (e.target as Element | null)?.matches?.('.gd, .gd-in')
+  fig.addEventListener('animationstart', (e) => guide(e) && c.moving++)
+  const end = (e: Event) => {
+    if (!guide(e)) return
+    c.moving = Math.max(0, c.moving - 1)
+    c.mats = null
+  }
+  fig.addEventListener('animationend', end)
+  fig.addEventListener('animationcancel', end)
+  return c
+}
 
 const probe = typeof document === 'undefined' ? null : document.createElement('canvas')
 
@@ -143,6 +170,27 @@ function readOutline(src: HTMLCanvasElement, size: number) {
   return contours(a, GRID).map((l) => Float32Array.from(simplify(l, 0.25 / k), (v) => v * k))
 }
 
+/** two outlines the same to a twentieth of a px: a re-trace of a figure at rest changes nothing */
+function sameOutline(a: Float32Array[], b: Float32Array[]) {
+  if (a.length !== b.length) return false
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i]!, y = b[i]!
+    if (x.length !== y.length) return false
+    for (let k = 0; k < x.length; k++) if (Math.abs(x[k]! - y[k]!) > 0.05) return false
+  }
+  return true
+}
+
+/** The transforms the cut follows. getComputedStyle after the frame's own writes forces a style pass, so they are read
+    every frame only while a beat animates the Guide (or the figure's own transform changed), and now and then otherwise. */
+function matsOf(c: Cut, gd: Element, gin: Element, now: number) {
+  const figTf = c.fig.style.transform
+  const m = c.mats
+  if (m && !c.moving && m.gdEl === gd && m.ginEl === gin && m.figTf === figTf && now - m.t < REREAD_MS) return m
+  c.mats = { fig: matrixOf(c.fig), gd: matrixOf(gd), gin: matrixOf(gin), figTf, gdEl: gd, ginEl: gin, t: now }
+  return c.mats
+}
+
 const about = (m: DOMMatrix, ox: number, oy: number) => new DOMMatrix().translate(ox, oy).multiply(m).translate(-ox, -oy)
 const matrixOf = (el: Element) => {
   const t = getComputedStyle(el).transform
@@ -178,26 +226,57 @@ export function paintCut(c: Cut, now: number, on: boolean, seen: HTMLCanvasEleme
   if (c.base === null) c.base = getComputedStyle(bob).maskImage || 'none'
   const src = c.face.querySelector<HTMLCanvasElement>('.gd-in > canvas')
   const gd = src?.parentElement?.parentElement
-  if (!on || !src || !gd || !src.width) return set(c, bob, '')
+  if (!on || !src || !gd || !src.width) return (set(c, bob, ''), place(c, bob, 0, 0), void (c.shape = ''))
   /* while it turns its outline changes (the cap, the slight narrowing): trace it about every other frame */
   if (now - c.readAt > (seen && seen !== src ? 30 : READ_MS)) {
     c.readAt = now
-    c.outline = readOutline(seen ?? src, c.size) ?? c.outline
+    const o = readOutline(seen ?? src, c.size)
+    if (o && !sameOutline(o, c.outline)) (c.outline = o), c.outV++
   }
   const S = c.size
   const h = S / 2
   const { left, top, W, H } = placeOf(c, bob, now)
   const tn = c.turn.style.transform
+  const mt = matsOf(c, gd, src.parentElement!, now)
   const M = new DOMMatrix()
     .translate(left, top)
-    .multiply(about(matrixOf(c.fig), h, h))
+    .multiply(about(mt.fig, h, h))
     .multiply(about(tn ? new DOMMatrix(tn) : new DOMMatrix(), h, S * 0.7))
-    .multiply(about(matrixOf(gd), h, S * 0.9))
-    .multiply(about(matrixOf(src.parentElement!), h, S * 0.9))
+    .multiply(about(mt.gd, h, S * 0.9))
+    .multiply(about(mt.gin, h, S * 0.9))
+  /* a flat transform splits into its turn and scale (the shape) and a translation: the bob only translates */
+  const flat = M.m14 === 0 && M.m24 === 0 && M.m34 === 0 && M.m44 === 1
+  const shape = flat ? `${c.outV}|${W}|${H}|${[M.a, M.b, M.c, M.d].map((v) => v.toFixed(4)).join(',')}` : ''
+  if (flat && shape === c.shape && c.key) return place(c, bob, M.e - c.ref.x, M.f - c.ref.y)
   let d = ''
   for (const o of c.outline) d += poly(project(M, o))
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><mask id='m'><rect width='${W}' height='${H}' fill='white'/><path d='${d}' fill='black' stroke='black' stroke-width='${2 * GAP}' stroke-linejoin='round'/></mask><rect width='${W}' height='${H}' mask='url(%23m)'/></svg>`
+  c.shape = shape
+  c.ref = { x: M.e, y: M.f }
   set(c, bob, `url("data:image/svg+xml,${svg}")`)
+  place(c, bob, 0, 0)
+}
+
+/** how many layers a mask-image list has (commas outside brackets) */
+const layers = (v: string) => {
+  let n = 1
+  let depth = 0
+  for (const ch of v) {
+    if (ch === '(') depth++
+    else if (ch === ')') depth--
+    else if (ch === ',' && depth === 0) n++
+  }
+  return n
+}
+
+/** move the cut's picture by (dx, dy) under the bob's own fades, which stay where they are */
+function place(c: Cut, bob: HTMLElement, dx: number, dy: number) {
+  const base = c.base && c.base !== 'none' ? Array(layers(c.base)).fill('0px 0px') : []
+  const pos = dx || dy ? [...base, `${dx.toFixed(2)}px ${dy.toFixed(2)}px`].join(', ') : ''
+  if (pos === c.pos) return
+  c.pos = pos
+  bob.style.maskPosition = pos
+  bob.style.setProperty('-webkit-mask-position', pos)
 }
 
 /* A resize moves things: the next frame measures again. */

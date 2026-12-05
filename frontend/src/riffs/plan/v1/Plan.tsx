@@ -8,11 +8,11 @@
  * cards around you, across the page through seven days, through course lanes and weeks, then through every term to
  * the cup. The finish is Today v2's: our design system's parts only, on /mvp's own ground.
  *
- * The scroll (the lead's ask, 4 Dec: "make sure I can scroll through fully THEN it goes to the next"): each distance
- * is a page that scrolls as usual. A flick past its very end steps out to the next distance and a flick above its top
- * steps back in (src/base/edgeStep.ts). The step is the wires' zoom, finished with our motion tokens: the place you
- * leave falls back and blurs, the wider one settles in from closer. The rail's indicator (.lu-rail, Lustre) travels
- * with it. No pull, no peek: nothing to work out.
+ * The scroll (the lead's asks, 4 and 5 Dec): each distance is a page that scrolls as usual, all the way through. At its
+ * end the same pull card that leads from Today to Plan shows the next distance, and a push past the end pulls it up
+ * (src/base/peek, its stops.ts); at the top, the card comes down with the distance before. Either way the distance
+ * opens at its top. Past Degree, and above Today, the card leads to the next and previous place as on every page.
+ * A click on the rail steps with the wires' zoom.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -42,7 +42,8 @@ import { GlassPills, Toaster } from '@/base/glass'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
 import { subscribe } from 'valtio/vanilla'
-import { useEdgeStep, type StepDir } from '@/base/edgeStep'
+import type { StepDir } from '@/base/edgeStep'
+import { setStops } from '@/base/peek/stops'
 import { Mvp } from '@/mvp/edition'
 import { mvpDials } from '@/mvp/mvpDials'
 import PackLayer from '@/mvp/holo/Pack'
@@ -91,12 +92,12 @@ function useUrl() {
 
 /** step to a distance: the page you leave falls back (out) or comes closer (in) and fades, then the next one settles */
 let leaving = false
-function stepTo(body: HTMLElement | null, to: Dist, edge = false) {
+function stepTo(body: HTMLElement | null, to: Dist) {
   const from = DISTS.findIndex((d) => d.id === plan.dist)
   const k = DISTS.findIndex((d) => d.id === to)
   if (k === from || leaving) return
   const dir: StepDir = k > from ? 'next' : 'prev'
-  if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return act.go(to, dir, edge)
+  if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return act.go(to, dir)
   leaving = true
   body.style.transformOrigin = `50% ${scrollY + innerHeight * 0.42 - (body.getBoundingClientRect().top + scrollY)}px`
   const a = body.animate(
@@ -104,7 +105,7 @@ function stepTo(body: HTMLElement | null, to: Dist, edge = false) {
     [{ opacity: 1, scale: '1' }, { opacity: 0, scale: dir === 'next' ? '0.9' : '1.07' }],
     { duration: LEAVE, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
   )
-  a.onfinish = () => { leaving = false; act.go(to, dir, edge) }
+  a.onfinish = () => { leaving = false; act.go(to, dir) }
 }
 
 /**
@@ -139,15 +140,10 @@ function Rail({ go }: { go: (to: Dist) => void }) {
   )
 }
 
-/** the quiet line at the very end of a distance: what's next, and that scrolling on gets there */
-function End({ to, go }: { to: (typeof DISTS)[number]; go: (to: Dist) => void }) {
-  return (
-    <button type="button" className="pl-end" onClick={() => go(to.id)}>
-      <span>Scroll on for <b>{to.word}</b></span>
-      <Icon name="chev" size={14} className="pl-end-chev" />
-    </button>
-  )
-}
+/** each distance's mark on the pull card */
+const DIST_ICON: Record<Dist, string> = { today: 'clock', week: 'list', semester: 'book', degree: 'flag' }
+const stopOf = (d: (typeof DISTS)[number] | undefined, came: 'next' | 'prev') =>
+  d ? { id: `plan:${d.id}`, label: d.word, icon: DIST_ICON[d.id], href: `?d=${d.id}`, go: () => act.go(d.id, came, true) } : null
 
 function Page() {
   useTrack(plan)
@@ -157,29 +153,28 @@ function Page() {
   const prev = DISTS[i - 1]
   const go = useCallback((to: Dist) => stepTo(body.current, to), [])
 
-  /* land: a step out starts at the top; a step back in lands at the end of the distance before */
+  /* every distance opens at its top, whichever way you came (the lead, 5 Dec) */
   useLayoutEffect(() => {
-    const land = () => scrollTo(0, plan.landEnd ? document.documentElement.scrollHeight : 0)
-    land()
-    if (!plan.landEnd) return
-    /* a canvas measures its width a frame later and the page grows; land again once it has */
-    let n = 0
-    let raf = requestAnimationFrame(function again() { land(); if (++n < 6) raf = requestAnimationFrame(again) })
-    return () => cancelAnimationFrame(raf)
+    scrollTo(0, 0)
+    document.querySelector('.ag-scroll')?.scrollTo(0, 0)
   }, [plan.dist])
 
-  useEdgeStep({ enabled: !plan.sheet, hasNext: !!next, hasPrev: !!prev, step: (d) => stepTo(body.current, (d === 'next' ? next : prev)!.id, true), key: plan.dist })
+  /* the pull card at the end and the top leads to the next and previous distance */
+  useEffect(() => {
+    setStops({ next: stopOf(next, 'next'), prev: stopOf(prev, 'prev') })
+  }, [next, prev])
+  useEffect(() => () => setStops(null), [])
 
   return (
-    <main className="pl-page" data-dist={plan.dist} data-peek-hold={[prev && 'start', next && 'end'].filter(Boolean).join(' ') || undefined}>
+    <main className="pl-page" data-dist={plan.dist}>
       <Rail go={go} />
       <div className="pl-stage">
-        <div key={plan.dist} ref={body} className={cx('pl-body', plan.came === 'prev' ? 'in-prev' : 'in-next')}>
+        <div key={plan.dist} ref={body} className={cx('pl-body', !plan.pulled && (plan.came === 'prev' ? 'in-prev' : 'in-next'))}>
           {plan.dist === 'today' && <TodayDist />}
           {plan.dist === 'week' && <WeekDist />}
           {plan.dist === 'semester' && <SemesterDist />}
           {plan.dist === 'degree' && <DegreeDist />}
-          {next ? <End to={next} go={go} /> : <div className="pl-foot" />}
+          <div className="pl-foot" />
         </div>
       </div>
       <Sheets />

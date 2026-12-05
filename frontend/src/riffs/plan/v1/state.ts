@@ -17,8 +17,8 @@ export const plan = proxy({
   dist: 'today' as Dist,
   /** which way the last step went, for the entrance */
   came: 'next' as 'next' | 'prev',
-  /** only a pull back past the top lands at the end of the distance before; a click on the rail starts at the top */
-  landEnd: false,
+  /** the last step came by the pull card: its curtain is the entrance, so the page has none of its own */
+  pulled: false,
   mins: 10 as 5 | 10 | 30,
   sheet: null as Sheet,
   /** the student's own moves */
@@ -42,9 +42,9 @@ export const act = {
     plan.scenario = s
     plan.cgpa = s === 'nocgpa' ? null : RECORD.cpi
   },
-  go(d: Dist, came: 'next' | 'prev' = 'next', edge = false) {
+  go(d: Dist, came: 'next' | 'prev' = 'next', pulled = false) {
     plan.came = came
-    plan.landEnd = edge && came === 'prev'
+    plan.pulled = pulled
     plan.dist = d
     plan.sheet = null
   },
