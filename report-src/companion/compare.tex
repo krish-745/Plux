@@ -14,6 +14,6 @@
  arr/.style={-{Latex[length=2.6mm,width=2mm]},line width=1.4pt,wirec,rounded corners=4pt},
  lbl/.style={font=\normalsize\ttfamily,text=inkc,align=center,fill=white,inner sep=1pt}}}
 % \trio{name}{macro}: three styles in one row, each scaled to a third of the page width
-\newcommand{\cell}[2]{\begin{minipage}[t]{0.325\textwidth}\centering{\bfseries #1}\\[2pt]\resizebox{\linewidth}{!}{\begingroup#2\endgroup}\end{minipage}}
-\newcommand{\trio}[2]{\noindent\cell{#1 A: report}{\styleA #2}\hfill\cell{#1 B: flat}{\styleB #2}\hfill\cell{#1 C: bold}{\styleC #2}\par\medskip}
+\newcommand{\cmpcell}[2]{\begin{minipage}[t]{0.325\textwidth}\centering{\bfseries #1}\\[2pt]\resizebox{\linewidth}{!}{\begingroup#2\endgroup}\end{minipage}}
+\newcommand{\trio}[3]{\noindent\cmpcell{#1 A: report}{\styleA #2}\hfill\cmpcell{#1 B: flat}{\styleB #2}\hfill\cmpcell{#1 C: bold}{\styleC #2}\par\noindent{\color{black!65}Placement: #3}\par\medskip}
 \newcommand{\sheet}[2]{\section*{\large #1}{\color{black!60}#2}\par\medskip}
