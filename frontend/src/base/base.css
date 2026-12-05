@@ -653,7 +653,9 @@ mark { color: inherit; background: linear-gradient(transparent 91%, color-mix(in
 .rung .blank { font-weight: 400; }
 .choices { display: inline-flex; gap: 8px; font-family: var(--ui); }
 
-.end-wrap { position: relative; max-width: 520px; margin: -300px auto 0; font-family: var(--ui); }
+.end-wrap { position: absolute; inset: 0; z-index: 35; display: grid; place-items: center; padding: 72px 24px 24px; background: rgb(var(--ground-rgb) / 0.6); -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); font-family: var(--ui); animation: word 200ms ease-out both; }
+.end-wrap > .endcard { width: min(520px, 100%); max-height: 100%; overflow-y: auto; background: var(--pane, var(--row-up)); }
+.tile.neutral { --tile: var(--row-up); --tile-ink: var(--soft); --tile-a: var(--soft); --dim-a: var(--soft); --cut: var(--row-up); border: 0.5px solid var(--row-line); }
 .endcard { padding: 8px; border-radius: 28px; background: var(--row-up); border: 0.5px solid var(--row-line); }
 .end-top { display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: 20px; background: var(--row); }
 .endcard small { color: var(--soft); font-size: var(--t-body); }

@@ -2312,8 +2312,8 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
                   ) : (
                   <div className="end-top">
-                    <span className="tile pis">
-                      <Dim name="shield" size={60} />
+                    <span className={cx('tile', S.nailed ? 'pis' : 'neutral')}>
+                      <Dim name={S.nailed ? 'shield' : 'sprout'} size={60} />
                     </span>
                     <div>
                       <small>{S.nailed ? 'Proven' : 'Almost proven'}</small>
@@ -3106,6 +3106,8 @@ function SceneEnd({ b }: { b: Board }) {
   if (!r) return null
   /* /mvp (K9): a proven card draws itself in as the end card's top, and the way out is the one main action. */
   const reveal = mvp && r.proof === 'proven'
+  /* Per-beat result only when it tells the beats apart: right (and how strongly) or missed. */
+  const beatRows = S.sEvidence.map((e) => ({ what: e.what, got: e.right ? STRENGTH[e.strength] : 'Missed' }))
   return (
     <div className="end-wrap">
       <div className="endcard pop-in">
@@ -3113,8 +3115,8 @@ function SceneEnd({ b }: { b: Board }) {
           <ProvenReveal card={b.sc().card} title={b.sc().title} line="Two strong passes, one of them an unseen one done alone." />
         ) : (
         <div className="end-top">
-          <span className="tile pis">
-            <Dim name="shield" size={60} />
+          <span className={cx('tile', r.proof === 'proven' ? 'pis' : 'neutral')}>
+            <Dim name={r.proof === 'proven' ? 'shield' : 'sprout'} size={60} />
           </span>
           <div>
             <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'In progress' : 'Not yet'}</small>
@@ -3150,14 +3152,16 @@ function SceneEnd({ b }: { b: Board }) {
             <Dim name="flame" size={22} /> Day {journey.streak} kept
           </span>
         </div>
-        <ul>
-          {S.sEvidence.map((e) => (
-            <li key={e.what}>
-              <span>{e.what}</span>
-              {e.right ? STRENGTH[e.strength] : 'Practice'}
-            </li>
-          ))}
-        </ul>
+        {beatRows.length > 1 && new Set(beatRows.map((x) => x.got)).size > 1 && (
+          <ul>
+            {beatRows.map((x) => (
+              <li key={x.what}>
+                <span>{x.what}</span>
+                {x.got}
+              </li>
+            ))}
+          </ul>
+        )}
         {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
         {reveal ? (
           <div className="row">
