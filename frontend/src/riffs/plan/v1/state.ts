@@ -4,8 +4,8 @@
  */
 import { proxy } from 'valtio/vanilla'
 import { runway, TERMS_LEFT } from '@/mvp/planRules'
-import { loadPlan, objectTo, putBack, tintVar, type LivePlan, type WriteResult } from './api'
-import { COURSE_TINT, COURSES, DAYS, EXAM_DAYS, GOALS, RECORD, SKIPS, VERSIONS, type Course, type Day, type Dist, type Scenario, type Version } from './data'
+import { answerProposal, loadPlan, objectTo, putBack, saveCgpa, tintVar, type LivePlan, type WriteResult } from './api'
+import { COURSE_TINT, COURSES, DAYS, EXAM_DAYS, GOALS, RECORD, SKIPS, TERMS, VERSIONS, type Course, type Term, type Day, type Dist, type Scenario, type Version } from './data'
 
 export type Sheet =
   | { k: 'card'; id: string } | { k: 'course'; code: string } | { k: 'day'; i: number } | { k: 'goals' } | { k: 'probe' }
@@ -37,6 +37,8 @@ export const plan = proxy({
   probe: {} as Record<string, { pred?: number; ans?: number }>,
   switching: null as string | null,
   live: null as LivePlan | null,
+  /** live put-backs the backend turned into a proposal: version → proposal id, until the student answers it */
+  pending: {} as Record<number, number>,
 })
 
 export const act = {
@@ -80,6 +82,18 @@ export const courseBy = (code: string, s = plan) => courses(s).find((c) => c.cod
 /** a course's pastel: the sample's fixed tints, else the live course's own */
 export const tintOf = (code: string, s = plan) => { const c = courseBy(code, s); return COURSE_TINT[code] ?? (c ? tintVar(c) : undefined) }
 
+/** Every term: done ones from GET /record, this one and those ahead from /plan/semester, when both answered; else the
+ * sample. Live terms carry no trail cards (GAP: no card-to-term link on any route). */
+export function terms(s = plan): Term[] {
+  const rec = s.live?.record
+  const sem = s.live?.semester
+  if (!rec || !sem) return TERMS
+  const cur = sem.n
+  const done: Term[] = rec.terms.filter((t) => Number(t.n.slice(4)) < cur).map((t) => ({ n: t.n, state: 'done', ...(t.spi != null ? { spi: t.spi } : {}), credits: t.credits, courses: t.courses, cards: [] }))
+  const ahead: Term[] = sem.terms.filter((t) => t.n >= cur).map((t) => ({ n: `Sem ${t.n}`, state: t.n === cur ? 'now' : 'ahead', credits: t.credits, courses: t.courses, cards: [] }))
+  return [...done, ...ahead]
+}
+
 /** the student's own moves become plan versions after the fixture history. With a live plan-log, ONLY its entries
  * (no sample version, no local move), so a write can never hit a version the student didn't see. */
 export function versions(s = plan): Version[] {
@@ -98,7 +112,9 @@ export function versions(s = plan): Version[] {
 /** OUT-14: the SPI each remaining term needs; null CGPA means the plan asks for it (T132) */
 export function runwayOf(s = plan) {
   if (s.cgpa == null) return null
-  return runway(s.cgpa, RECORD.done, s.target, TERMS_LEFT)
+  // credits done: the record's when it has any, else the sample's
+  const done = s.live?.record?.done || RECORD.done
+  return runway(s.cgpa, done, s.target, TERMS_LEFT)
 }
 
 /**
@@ -110,6 +126,26 @@ export async function writeLog(kind: 'putBack' | 'object', v: number, note?: str
   const log = s.live?.log
   const r = kind === 'putBack' ? await putBack(log, v) : await objectTo(log, v, note)
   if (!r) return { ok: false, status: 'not_allowed', error: 'This version can’t be changed from here.' }
-  if (r.ok) s.live = await loadPlan()
+  // 'proposed' is a 200 that made a revert proposal: remember it (the button turns off), and reload so the screen is current
+  if (!r.ok && r.status === 'proposed' && r.proposal != null) s.pending[v] = r.proposal
+  if (r.ok || r.status === 'proposed') s.live = await loadPlan()
+  return r
+}
+
+/** approve or decline the put-back proposal putBack returned; reloads the plan on a 2xx that did it */
+export async function decidePutBack(v: number, yes: boolean, s = plan): Promise<WriteResult> {
+  const pid = s.pending[v]
+  if (pid == null) return { ok: false, status: 'not_pending', error: 'Nothing is waiting for this change.' }
+  const r = await answerProposal(pid, yes)
+  if (r.ok) { delete s.pending[v]; s.live = await loadPlan() }
+  return r
+}
+
+/** CGPA: live from the student card once the plan loads; a save POSTs /profile and changes the screen only on success.
+ * Offline (no live plan) it stays the sample's local value, never posted. */
+export async function setCgpa(n: number, s = plan): Promise<WriteResult> {
+  if (!s.live || s.live.cgpa === undefined) { s.cgpa = n; return { ok: true, status: 'local', body: null } }
+  const r = await saveCgpa(n)
+  if (r.ok) { s.live = await loadPlan(); s.cgpa = s.live.cgpa ?? n }
   return r
 }

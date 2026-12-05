@@ -201,7 +201,7 @@ export default function Plan() {
   useDials(true)
   useEffect(() => {
     let alive = true
-    void loadPlan().then((live) => { if (alive) plan.live = live })
+    void loadPlan().then((live) => { if (alive) { plan.live = live; if (live.cgpa !== undefined) plan.cgpa = live.cgpa } })
     return () => { alive = false }
   }, [])
   useEffect(() => {

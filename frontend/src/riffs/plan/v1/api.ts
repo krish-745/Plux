@@ -17,7 +17,8 @@ export type WeekResponse = {
 }
 export type SemesterCourse = { code: string; name?: string; credits?: number | null; type?: string | null; slot?: string | null; feeds?: string[]; compulsory?: boolean }
 export type SemesterResponse = { version?: number; goal_id?: string; goal?: string; semesters?: Array<{ semester: number; current?: boolean; credits?: number; courses?: SemesterCourse[] }> }
-export type PastWeek = { week: number; start_day?: number; version_from?: number; version_to?: number; blocks?: Array<{ topic?: string; topic_name?: string; outcome?: string } & Record<string, unknown>>; summary?: unknown }
+/** livesim.past_weeks: each block carries `status` (done | partial | failed | missed) and `name` */
+export type PastWeek = { week: number; start_day?: number; version_from?: number; version_to?: number; blocks?: Array<{ topic?: string; name?: string; status?: string } & Record<string, unknown>>; summary?: unknown }
 export type PastResponse = { weeks?: PastWeek[] }
 export type PlanLogEntry = {
   version: number; day?: number | null; who?: string; origin?: string; kind?: string; what?: string; why?: string; reason?: string
@@ -28,7 +29,10 @@ export type PlanLogEntry = {
 export type PlanLogResponse = { entries?: PlanLogEntry[]; more?: boolean }
 /** C31: `bar` dropped, nothing reads it */
 export type ModelResponse = { topics?: Array<{ topic: string; name?: string; state: ProofState }> }
-export type TodayResponse = { step?: { topic?: string; topic_name?: string } | null }
+/** GET /api/students/{sid}/record (academic_record.py): one row per course taken, and credits done by term */
+export type RecordRow = { term: number; course_code: string; credits?: number | null; grade_scale?: number | null; grade?: number | null; result?: string | null; backlog?: boolean }
+export type RecordResponse = { records?: RecordRow[]; credits_done_by_term?: Record<string, number> }
+export type TodayResponse = { step?: { topic?: string; topic_name?: string } | null; student?: { cgpa?: number | null } }
 
 /** Live numbers only when /plan/week answered; otherwise undefined, so the screen keeps its sample values (never "0 min"). */
 export function adaptWeek(raw: WeekResponse, live: boolean, sample: Day[] = DAYS) {
@@ -73,13 +77,14 @@ function label(d: CalendarDay): Day['label'] {
   if (d.vacation) return { word: 'Vacation', kind: 'holiday' }
   return undefined
 }
-/** a block's kind, from the planner's reason code (reasons.py); the screen's four words only */
-function kindOf(reason?: string): Sess['kind'] {
-  const r = (reason ?? '').toUpperCase()
-  if (r.includes('REVIEW') || r.includes('DECAY')) return 'review'
-  if (r.includes('REVISION') || r.includes('EXAM')) return 'revision'
-  if (r.includes('NEW') || r.includes('INTRO')) return 'new'
-  return 'practice'
+/** a block's kind from the planner's reason code (reasons.py BLOCK_WHY), in the screen's four words. In an exam week
+ * every block is revision. Unknown codes read as practice. */
+export function kindOf(reason?: string, examWeek = false): Sess['kind'] {
+  if (examWeek) return 'revision'
+  const r = reason ?? ''
+  if (r === 'REVIEW' || r === 'BRIDGE_VERIFY') return 'review'
+  if (r === 'COURSE_PATH' || r === 'GOAL_PATH' || r === 'GOAL_GAP' || r === 'OPTION_A') return 'new'
+  return 'practice' // REMEDIATION, REMEDIATE_*, unknown
 }
 
 /**
@@ -95,7 +100,7 @@ export function adaptDays(raw: WeekResponse, courseOf: (topicName: string) => st
   const byTopic = new Map(blocks.map((b) => [b.topic ?? '', b]))
   const sess = (b: Block, on: string, at?: string): Sess => {
     const t = b.topic_name ?? b.topic ?? 'A step'
-    return { id: `${b.topic ?? t}@${on}`, t, course: courseOf(t), m: b.minutes ?? 0, kind: kindOf(b.reason), ...(at ? { at } : {}) }
+    return { id: `${b.topic ?? t}@${on}`, t, course: courseOf(t), m: b.minutes ?? 0, kind: kindOf(b.reason, raw.exam_week === true), ...(at ? { at } : {}) }
   }
   const placed = new Map<string, Sess[]>(cdays.map((d) => [d.on, []]))
   const sch = cal?.schedule
@@ -106,8 +111,12 @@ export function adaptDays(raw: WeekResponse, courseOf: (topicName: string) => st
     const from = cdays.filter((d) => !cal?.today || d.on >= cal.today).map((d) => d.on)
     let i = 0
     for (const b of blocks) {
-      while (i < from.length && (left.get(from[i]!) ?? 0) < (b.minutes ?? 0)) i++
-      if (i >= from.length) break
+      if (!from.length) break
+      let j = i
+      while (j < from.length && (left.get(from[j]!) ?? 0) < (b.minutes ?? 0)) j++
+      // a block bigger than every day left goes on the last day; it never drops, and never drops the blocks after it
+      if (j >= from.length) j = from.length - 1
+      i = j
       const on = from[i]!
       left.set(on, (left.get(on) ?? 0) - (b.minutes ?? 0))
       placed.get(on)!.push(sess(b, on))
@@ -124,7 +133,8 @@ export function adaptDays(raw: WeekResponse, courseOf: (topicName: string) => st
 const TINTS: Course['tint'][] = ['pis', 'lav', 'blue', 'paper']
 /** The current semester's courses (or the first, when none is flagged current). Topics are the route's `feeds` (at most
  * 6 names), each with its proof state from /model by name; no week placement exists (GAP in Semester.tsx). */
-export function adaptSemester(raw: SemesterResponse, model: ModelResponse): { n: number; credits: number; courses: Course[] } | null {
+export type SemTerm = { n: number; current: boolean; credits: number; courses: { code: string; t: string; kind: Course['kind'] }[] }
+export function adaptSemester(raw: SemesterResponse, model: ModelResponse): { n: number; credits: number; courses: Course[]; terms: SemTerm[] } | null {
   const sems = raw.semesters ?? []
   const cur = sems.find((s) => s.current) ?? sems[0]
   if (!cur) return null
@@ -135,10 +145,30 @@ export function adaptSemester(raw: SemesterResponse, model: ModelResponse): { n:
     syllabus: (c.feeds?.length ?? 0) > 0, tint: TINTS[i % TINTS.length]!,
     topics: (c.feeds ?? []).map((f) => ({ t: f, state: state.get(f) ?? 'not_started', micro: [] })),
   }))
-  return { n: cur.semester, credits: cur.credits ?? courses.reduce((a, c) => a + c.cr, 0), courses }
+  const terms = sems.map((t): SemTerm => ({ n: t.semester, current: t === cur, credits: t.credits ?? 0,
+    courses: (t.courses ?? []).map((c) => ({ code: c.code, t: c.name ?? c.code, kind: c.compulsory ? 'Compulsory' : c.slot ? 'Slot' : 'Elective' })) }))
+  return { n: cur.semester, credits: cur.credits ?? courses.reduce((a, c) => a + c.cr, 0), courses, terms }
 }
 const TINT_VAR: Record<Course['tint'], string> = { pis: 'var(--c-pis)', lav: 'var(--c-lav)', blue: 'var(--c-blue)', paper: 'var(--note)' }
 export const tintVar = (c: Pick<Course, 'code' | 'tint'>) => COURSE_TINT[c.code] ?? TINT_VAR[c.tint]
+
+/* ── record → done terms ── */
+export type DoneTerm = { n: string; spi: number | null; credits: number; courses: { code: string; t: string; kind: 'Compulsory' }[] }
+/** Each finished term from the record, oldest first. SPI is the credit-weighted grade on a 10 scale over rows with a
+ * grade (null when none has one); credits are the route's credits_done_by_term. No term in the record: []. */
+export function adaptRecord(raw: RecordResponse): { terms: DoneTerm[]; done: number } {
+  const rows = raw.records ?? []
+  const byTerm = new Map<number, RecordRow[]>()
+  for (const r of rows) byTerm.set(r.term, [...(byTerm.get(r.term) ?? []), r])
+  const terms = [...byTerm.keys()].sort((a, b) => a - b).map((t): DoneTerm => {
+    const rs = byTerm.get(t)!
+    const g = rs.filter((r) => typeof r.grade === 'number' && (r.credits ?? 0) > 0)
+    const w = g.reduce((a, r) => a + r.credits!, 0)
+    const spi = w ? Math.round((g.reduce((a, r) => a + (r.grade! / (r.grade_scale || 10)) * 10 * r.credits!, 0) / w) * 100) / 100 : null
+    return { n: `Sem ${t}`, spi, credits: raw.credits_done_by_term?.[String(t)] ?? rs.reduce((a, r) => a + (r.credits ?? 0), 0), courses: rs.map((r) => ({ code: r.course_code, t: r.course_code, kind: 'Compulsory' as const })) }
+  })
+  return { terms, done: Object.values(raw.credits_done_by_term ?? {}).reduce((a, n) => a + n, 0) }
+}
 
 /* ── plan-log → Version cards ── */
 const BY: Record<string, By> = { student_ui: 'You', student_chat: 'You', professor: 'Plux', evidence: 'Plux', system: 'Plux', admin: 'Institute' }
@@ -164,7 +194,7 @@ export function adaptPast(raw: PastResponse): PastLine[] {
   return (raw.weeks ?? []).map((w) => {
     const bs = Array.isArray(w.blocks) ? w.blocks : []
     return { week: w.week, versions: w.version_from != null && w.version_to != null && w.version_to !== w.version_from ? `v${w.version_from} → v${w.version_to}` : '',
-      blocks: bs.length, done: bs.filter((b) => b.outcome === 'done').length }
+      blocks: bs.length, done: bs.filter((b) => b.status === 'done').length }
   })
 }
 
@@ -172,13 +202,14 @@ export type LivePlan = Awaited<ReturnType<typeof loadPlan>>
 
 export async function loadPlan() {
   const student = sid()
-  const [week, semester, past, log, model, today] = await Promise.all([
+  const [week, semester, past, log, model, today, record] = await Promise.all([
     liveOr(() => get<WeekResponse>(`/api/students/${student}/plan/week`), {}, 'plan/week'),
     liveOr(() => get<SemesterResponse>(`/api/students/${student}/plan/semester`), {}, 'plan/semester'),
     liveOr(() => get<PastResponse>(`/api/students/${student}/plan/past`), { weeks: [] }, 'plan/past'),
     liveOr(() => get<PlanLogResponse>(`/api/students/${student}/plan-log`), { entries: [] }, 'plan-log'),
     liveOr(() => get<ModelResponse>(`/api/students/${student}/model`), { topics: [] }, 'model'),
     liveOr(() => get<TodayResponse>(`/api/students/${student}/today?minutes=30`), { step: null }, 'today'),
+    liveOr(() => get<RecordResponse>(`/api/students/${student}/record`), {}, 'record'),
   ])
   const sem = semester.live ? adaptSemester(semester.data, model.data) : null
   const names = new Map((sem?.courses ?? []).flatMap((c) => c.topics.map((t) => [t.t, c.code] as const)))
@@ -189,8 +220,12 @@ export async function loadPlan() {
     semester: sem, past: past.live ? adaptPast(past.data) : null,
     log: { entries: log.data.entries ?? [], more: log.data.more ?? false, live: log.live, versions: log.live ? adaptLog(log.data.entries ?? []) : null },
     /** "You're at": null when no live call answered (the sample shows); '' when live but there is no step today */
+    /** done terms from GET /record; null offline (the sample terms show) */
+    record: record.live ? adaptRecord(record.data) : null,
+    /** CGPA from the student card: undefined offline (sample), null when the student hasn't given it */
+    cgpa: today.live ? (typeof today.data.student?.cgpa === 'number' ? today.data.student.cgpa : null) : undefined,
     here: today.live || week.live ? (currentTopic(today.live ? today.data : null, week.live ? week.data : null) ?? '') : null,
-    live: week.live || semester.live || past.live || log.live || model.live || today.live,
+    live: week.live || semester.live || past.live || log.live || model.live || today.live || record.live,
   }
 }
 
@@ -203,7 +238,7 @@ export function liveEntry(log: LogRef, version: number): PlanLogEntry | undefine
 export const canObject = (e: PlanLogEntry | undefined) => !!e && !e.objection && (e.can_put_back === true || e.evidence === true)
 
 /** A write's outcome, said in words: ok only on a 2xx that did what was asked. */
-export type WriteResult = { ok: true; status: string; body: unknown } | { ok: false; status: string; error: string }
+export type WriteResult = { ok: true; status: string; body: unknown } | { ok: false; status: string; error: string; proposal?: number }
 const errText = (e: unknown) => {
   if (e instanceof ApiError) { try { const d = JSON.parse(e.body).detail; return typeof d === 'string' ? d : e.body } catch { return e.body || e.message } }
   return e instanceof Error ? e.message : String(e)
@@ -213,10 +248,14 @@ const errText = (e: unknown) => {
 export async function putBack(log: LogRef, version: number): Promise<WriteResult | null> {
   if (liveEntry(log, version)?.can_put_back !== true) return null
   try {
-    const out = await post<{ status?: string; blocked_by?: string }>(`/api/students/${sid()}/plan-log/${version}/put-back`)
+    const out = await post<{ status?: string; blocked_by?: string; id?: number }>(`/api/students/${sid()}/plan-log/${version}/put-back`)
     const st = out?.status ?? 'unknown'
     // 200 also carries 'proposed' (waits for approval) and 'stale': only 'applied' is put back
-    return st === 'applied' ? { ok: true, status: st, body: out } : { ok: false, status: st, error: st === 'proposed' ? 'It needs your approval first: see your proposals.' : out?.blocked_by ?? `Not put back (${st}).` }
+    if (st === 'applied') return { ok: true, status: st, body: out }
+    // a put-back that moves something surprising comes back as a proposal of its own (proposals.put_back): the student
+    // approves or declines it right here (answerProposal), with the id from this answer
+    if (st === 'proposed' && typeof out.id === 'number') return { ok: false, status: st, error: 'Waiting for your yes: putting this back changes more than this one step.', proposal: out.id }
+    return { ok: false, status: st, error: out?.blocked_by ?? `Not put back (${st}).` }
   } catch (e) { return { ok: false, status: 'error', error: errText(e) } }
 }
 /** POSTs only for a live version that is put-back-able or evidence, not already objected to; otherwise null. */
@@ -225,5 +264,24 @@ export async function objectTo(log: LogRef, version: number, note?: string): Pro
   try {
     const out = await post<{ ok?: boolean }>(`/api/students/${sid()}/plan-log/${version}/object`, { note })
     return out?.ok ? { ok: true, status: 'ok', body: out } : { ok: false, status: 'unknown', error: 'The objection was not saved.' }
+  } catch (e) { return { ok: false, status: 'error', error: errText(e) } }
+}
+
+/** Approve or decline the put-back proposal that putBack just returned (only ever called with that id). */
+export async function answerProposal(pid: number, yes: boolean): Promise<WriteResult> {
+  try {
+    const out = yes
+      ? await post<{ status?: string; blocked_by?: string }>(`/api/students/${sid()}/proposals/${pid}/approve`)
+      : await post<{ status?: string }>(`/api/students/${sid()}/proposals/${pid}/decline`, { reason: 'something_else' })
+    const want = yes ? 'applied' : 'declined'
+    return out?.status === want ? { ok: true, status: want, body: out } : { ok: false, status: out?.status ?? 'unknown', error: (out as { blocked_by?: string })?.blocked_by ?? `Not ${want} (${out?.status ?? 'no answer'}).` }
+  } catch (e) { return { ok: false, status: 'error', error: errText(e) } }
+}
+
+/** POST /profile {cgpa}: ok only on a 2xx that isn't the blocked answer ({error: 'blocked'}, sent with 200). */
+export async function saveCgpa(cgpa: number): Promise<WriteResult> {
+  try {
+    const out = await post<{ error?: string; detail?: { rule_text?: string } }>(`/api/students/${sid()}/profile`, { cgpa })
+    return out?.error ? { ok: false, status: out.error, error: out.detail?.rule_text ?? 'The CGPA was not saved.' } : { ok: true, status: 'ok', body: out }
   } catch (e) { return { ok: false, status: 'error', error: errText(e) } }
 }

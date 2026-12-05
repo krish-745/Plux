@@ -24,10 +24,10 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import {
   BLOCKED, COURSE_ADDED, COURSES, DEEP, ELECTIVES, EXAMS, FACE, GOALS, INTEREST_STEP, NOT_PUBLISHED, PAPERS,
-  PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
+  PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, holdsUp, stop,
   type By, type Move, type ProofState, type Version,
 } from './data'
-import { act, courseBy, days, fmtMin, plan, runwayOf, tintOf, versions, writeLog, type Sheet } from './state'
+import { act, courseBy, days, decidePutBack, fmtMin, plan, runwayOf, setCgpa, terms, tintOf, versions, writeLog, type Sheet } from './state'
 import { canObject, isLive, liveEntry, type LiveVersion } from './api'
 import { TrailCard } from './parts'
 import './sheets.css'
@@ -518,9 +518,13 @@ function MoveRow({ m }: { m: Move }) {
   )
 }
 const REASONS = ['It doesn’t fit my week', 'I know this one already', 'The order is wrong']
+/** a live card and a sample card are different components, so a switch between them (the plan loading, or a reload
+ * losing /plan-log) remounts instead of changing one component's hook count */
 function VersionDetail({ x }: { x: Version }) {
+  return isLive(x) ? <LiveVersionDetail x={x} /> : <SampleVersionDetail x={x} />
+}
+function SampleVersionDetail({ x }: { x: Version }) {
   useTrack(plan)
-  if (isLive(x)) return <LiveVersionDetail x={x} />
   const [open, setOpen] = useState(false)
   const back = plan.putBack.includes(x.v)
   const obj = plan.objected[x.v]
@@ -571,11 +575,19 @@ function LiveVersionDetail({ x }: { x: LiveVersion }) {
   const [err, setErr] = useState<string | null>(null)
   const who = WHO[x.by] ?? WHO.Plux
   const entry = liveEntry(plan.live?.log, x.v)
+  const pending = plan.pending[x.v]
   const run = async (kind: 'putBack' | 'object', note?: string) => {
     setBusy(true); setErr(null); setOpen(false)
     const r = await writeLog(kind, x.v, note)
     setBusy(false)
     if (r.ok) toast(kind === 'putBack' ? `Put back as it was before v${x.v}` : 'Plux reads this before its next change')
+    else if (r.status !== 'proposed') setErr(r.error)
+  }
+  const decide = async (yes: boolean) => {
+    setBusy(true); setErr(null)
+    const r = await decidePutBack(x.v, yes)
+    setBusy(false)
+    if (r.ok) toast(yes ? `Put back as it was before v${x.v}` : 'Kept as it is')
     else setErr(r.error)
   }
   return (
@@ -586,7 +598,15 @@ function LiveVersionDetail({ x }: { x: LiveVersion }) {
       {x.slipped.length > 0 && <p className="pls-line"><Icon name="clock" size={15} />{x.slipped.join('. ')}.</p>}
       {x.objection && <p className="pls-line"><Icon name="quotes" size={15} />You objected: {x.objection}</p>}
       {x.status === 'put_back' ? <p className="pls-line"><Icon name="undo" size={15} />Put back{entry?.reverted_by ? ` in v${entry.reverted_by}` : ''}.</p>
-        : (x.canPutBack || canObject(entry)) ? (
+        : pending != null ? (
+          <>
+            <p className="pls-line"><Icon name="clock" size={15} />Waiting for your yes: putting this back changes more than this one step.</p>
+            <div className="pls-row">
+              <button type="button" className="pill small accent" disabled={busy} onClick={() => void decide(true)}>Yes, put it back</button>
+              <button type="button" className="pill small ghosted" disabled={busy} onClick={() => void decide(false)}>Keep it</button>
+            </div>
+          </>
+        ) : (x.canPutBack || canObject(entry)) ? (
           <div className="pls-row">
             {x.canPutBack && <button type="button" className="pill small ghosted" disabled={busy} onClick={() => void run('putBack')}>Put it back</button>}
             {canObject(entry) && (
@@ -610,15 +630,18 @@ function RunwaySheet() {
   useTrack(plan)
   const r = runwayOf()
   const [draft, setDraft] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
   if (!r) return (
     <div className="pls-empty">
       <Icon name="calculator" size={22} />
       <p className="pls-lead">Your CGPA isn’t on your record yet.</p>
       <p className="pls-note">The runway needs it. Type it in and the plan works out the rest.</p>
-      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) { plan.cgpa = n; toast(`CGPA ${n} saved`, { action: { label: 'Undo', onAction: () => (plan.cgpa = null) } }) } }}>
+      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10 && !saving) { setSaving(true); setErr(null); void setCgpa(n).then((r) => { setSaving(false); if (r.ok) toast(`CGPA ${n} saved`); else setErr(r.error) }) } }}>
         <input className="ui-input pls-num" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={draft} onChange={(e) => setDraft(e.target.value)} />
-        <button type="submit" className="pill small accent">Save</button>
+        <button type="submit" className="pill small accent" disabled={saving}>Save</button>
       </form>
+      {err && <p className="pls-line" role="alert"><Icon name="alert" size={15} />{err}</p>}
     </div>
   )
   return (
@@ -633,8 +656,9 @@ function RunwaySheet() {
           </li>
         ))}
       </ul>
-      <p className="pls-faint">CPI {plan.cgpa} now, {RECORD.done} of {RECORD.total} credits done.</p>
-      <Cite>{RECORD.source}</Cite>
+      {/* GAP: the degree's total credits aren't on any route; the record gives credits done */}
+      <p className="pls-faint">CPI {plan.cgpa} now, {plan.live?.record?.done || RECORD.done}{plan.live?.record?.done ? '' : ` of ${RECORD.total}`} credits done.</p>
+      <Cite>{plan.live?.record?.done ? 'Your record' : RECORD.source}</Cite>
       <section className="pls-sec">
         <span className="ui-status" data-state="idle">{RULE.t}: {RULE.value}, not checked yet</span>
         <Cite held>{RULE.source}</Cite>
@@ -647,7 +671,7 @@ function RunwaySheet() {
 function TermsSheet({ term }: { term?: string }) {
   return (
     <ol className="pls-list">
-      {TERMS.map((t) => (
+      {terms().map((t) => (
         <li key={t.n} className={cx('pls-term', t.n === term && 'on')} ref={(el) => { if (el && t.n === term) el.scrollIntoView({ block: 'center' }) }}>
           <div className="pls-row between">
             <b className="pls-term-n">{t.n}</b>
