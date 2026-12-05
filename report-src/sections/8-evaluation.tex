@@ -40,12 +40,23 @@ Data & Human accuracy audit of the knowledge base & \todo{measure} \\
 \end{table*}
 
 \begin{figure*}[!t]\centering
-\figResults
-\caption{Pass rates by check. Grey rows have no measurement yet.}
+\resD
+\caption{One row per area, one square per check. Filled squares passed in every counted run; the pink square is a measured rate; dashed squares are not measured yet.}
 \label{fig:results}
 \end{figure*}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataRevision}
+\caption{Simulated exam mark gain by reserved revision share. A 10\% share lifts the mark by about 0.28; more adds little.}\label{fig:revision}
+\end{figure*}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataFalseProof}
+\caption{False-proof rate by proof rule across simulated students. Rule choice spans 48.1 percentage points.}\label{fig:falseproof}
+\end{figure*}
+
 
 \section{Limitations}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataSeven}
+\caption{Goal changes: 53\% of surveyed students against 14\% of synthetic profiles. The generator is ticketed for a fix; read all synthetic-profile results with this gap in mind.}\label{fig:realsyn}
+\end{figure*}
+
 \label{sec:limits}
 
 Our results come with five limitations. First, all student profiles are

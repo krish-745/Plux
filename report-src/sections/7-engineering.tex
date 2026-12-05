@@ -40,6 +40,13 @@ and the graph, builds and verifies a plan, and the agent explains it, quoting
 only facts the graph holds (Figure~\ref{fig:teaser}).
 
 \subsection{The LLM--deterministic split}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\archRequest}
+\caption{One request across two lanes: code selects and checks, the model only proposes wording.}\label{fig:splitlanes}
+\end{figure*}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\archGuard}
+\caption{Guarded model pattern: code decides, the model proposes, a verifier checks, and a template answers when the model is unavailable.}\label{fig:guard}
+\end{figure*}
+
 Our rule is that \emph{the model proposes and code decides}. Anything that must
 be correct every time, or identical on a re-run, is code; anything that needs
 language is the model (Table~\ref{tab:split}). Four arguments justify the split.
@@ -159,6 +166,10 @@ and one short question can test it \\
 \end{table*}
 
 \subsection{Scalability}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\blueDependencies}
+\caption{Module dependencies: every model call passes through one door; stored state supports code decisions.}\label{fig:deps}
+\end{figure*}
+
 State lives in PostgreSQL and the API keeps only rebuildable caches between
 requests, so further API workers can share one database. The planner is the
 heaviest step; it solves one student at a time under a time limit and reports a
