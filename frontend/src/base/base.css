@@ -1342,3 +1342,5 @@ html[data-edition='mvp'] .dock.open { border-color: rgb(240 179 106 / 0.22); box
 /* /mvp: the page never scrolls sideways. clip (not hidden) keeps sticky and fixed parts working; inner scrollers that
    need a sideways scroll keep their own overflow. */
 html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
+/* Dev only: on the riffs DialKit sits top right; it starts under the top bar so Plux keeps the bar's corner (lead, 6 Dec). */
+.dialkit-panel[data-position='top-right'] { top: 120px; max-height: calc(100dvh - 120px - 16px); }
