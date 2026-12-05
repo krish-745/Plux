@@ -125,3 +125,16 @@ def project_academic_record(profile: StudentProfile, latest: list[AcademicRecord
                 earned.add(row.course_code)
                 credits_by_term[row.term] += row.credits
     return profile.model_copy(update={"completed_courses": completed, "credits_done_by_term": credits_by_term})
+
+
+def record_cpi(latest: list[AcademicRecordRow]) -> float | None:
+    """CPI on the 10-point scale from the latest row of every term and course: each course counts once at its best
+    grade (R066, the better of an old and a repeat grade), weighted by credits. A course with no pass counts as F, 0
+    (R064). None when no row carries credits."""
+    best: dict[str, tuple[float, float]] = {}
+    for row in latest:
+        points = row.grade * 10 / row.grade_scale if row.result == "passed" else 0.0
+        if row.credits > 0 and (row.course_code not in best or points > best[row.course_code][0]):
+            best[row.course_code] = (points, row.credits)
+    credits = sum(c for _, c in best.values())
+    return round(sum(p * c for p, c in best.values()) / credits, 2) if credits else None
