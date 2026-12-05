@@ -522,15 +522,21 @@ def _link(a: str, b: str, hops: int = 3) -> dict:
 
 
 def next_cards(skill: str, k: int = 2) -> list[str]:
-    """The student's next cards along the path (04b A.5): what this card leads to in the course graph, then what its
-    prerequisites lead to, known cards only, not already ready."""
+    """The next cards to write ahead: only cards a student can open on the Board (the linked set, KEYWORDS) whose model
+    lesson isn't written yet, the ones this card leads to or shares a prerequisite with first. Cards no link reaches
+    (MIPS, Hive...) used to be written here and never seen."""
     from prototype.api.plux import kgdata
 
-    base, out = base_skill_ids(), []
-    for c in [*kgdata.dependents(skill), *(d for p in kgdata.prereqs(skill) for d in kgdata.dependents(p))]:
-        if c != skill and c in base and c not in out and not has_lesson(c):
-            out.append(c)
-    return out[:k]
+    reach = [c for c in KEYWORDS if c != skill and SCENES.get(scene_key(c)) is None]
+    near = {*kgdata.dependents(skill), *(d for p in kgdata.prereqs(skill) for d in kgdata.dependents(p))}
+    fam = _family(skill)
+    return sorted(reach, key=lambda c: (c not in near, _family(c) != fam))[:k]
+
+
+def _family(skill: str) -> str:
+    """Founder, design and maths cards carry a prefix; the rest are computing."""
+    head = skill.split("_", 1)[0]
+    return head if head in ("fnd", "des", "x") else "cs"
 
 
 def _may_generate() -> bool:

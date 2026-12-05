@@ -321,14 +321,14 @@ def test_next_two_cards_are_made_ahead_and_served_from_cache(live, monkeypatch):
         events = turn(ws, "Teach me recursion with the call stack")
         made = next(e for e in events if e["type"] == "tool" and e["name"] == "make_ahead")
         mod.PREGEN.pool.shutdown(wait=True)
-        ahead = ["mips_branches_procedures", "recursion_tracing"]  # its first 2 dependents in the course graph
+        # only cards a student can open on the Board, computing ones first (a card nobody links to was never seen)
+        ahead = ["bst_search_insert", "fcfs_sjf_srtf"]
         assert sorted(FakeRun.calls) == sorted(["recursion_call_stack", *ahead]), made
-        assert all(mod.has_lesson(k) for k in ahead)
-        monkeypatch.setattr(mod, "GROUND", lambda sid, text: {"skills": ["recursion_tracing"], "near": [], "ms": 0})
+        assert all(mod.SCENES.get(mod.scene_key(k)) is not None for k in ahead)
         script(mod, monkeypatch, [{"text": REPLY}])
-        again = turn(ws, "And tracing it?")
+        again = turn(ws, "Teach me binary search tree insert")
     scene = next(e for e in again if e["type"] == "scene_start")
-    assert (scene["skill_id"], scene["source"]) == ("recursion_tracing", "cache")
+    assert (scene["skill_id"], scene["source"]) == ("bst_search_insert", "cache")
 
 
 def test_the_make_ahead_respects_the_daily_cap(live, monkeypatch):
