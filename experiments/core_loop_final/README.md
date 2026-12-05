@@ -1,0 +1,132 @@
+# Core loop (final)
+
+The learning engine for one learner on one skill, end to end: which question to ask, what each answer changes, when
+a skill is proven, when it comes back for review, and what the nightly jobs learn from everyone's answers. It is one
+self-contained package: Python 3.11+, psycopg 3, Postgres tables prefixed `cl_`, and the repo's `engine/fsrs.py`.
+
+## Decisions it implements (tech-2, 5 Dec 2026)
+
+| Stage | Choice | Evidence |
+|---|---|---|
+| Opening questions | **Pooled LKT**: weights fitted once on other learners (XES3G5M), so it works on a learner's first day | Real data, 3,613 held-out learners: Brier 0.1284 vs Fast-K 0.1416 (`knowledge_tracing_study/xes3g5m_coldstart/SUMMARY.md`) |
+| Later questions | **1PL IRT with a learner prior** takes over a skill when the switch holds (below) | Same benchmark: learner-prior IRT 0.1290, level with LKT; plain IRT 0.1425 |
+| Item difficulty | Seeded from the authored 1–10; **recalibrated nightly** from first-try answers into numbered versions | prototype_2 `calibrate.py` maths, vendored in `items.py` with parity tests |
+| Mastery | **S2 Signal-Elo**, mastery cut **0.70** (score bar 0.75), certified only by a fresh unaided confirm | `proof_gates_v2` and `core_loop`: 2.0% false proofs, 89.8% of masters caught (simulated) |
+| Reviews | **FSRS-6**, retention 0.90, two-strike rule for proven skills; weights refit nightly behind a guard | `engine/fsrs.py`; real ASSISTments replay Brier 0.1975 vs ladder 0.2005 |
+
+## The loop for one (learner, skill)
+
+```
+new ──practice──> practising ──(S2 ready + 2 clean passes from 2 families)──> confirm pending
+     ──fresh holdout, right first try, no hint──> PROVEN (retained)
+PROVEN ──FSRS due──> review ── right ──> retained
+                            └─ wrong ──> at_risk ──> one fresh check ── right ──> retained
+                                                                   └─ wrong ──> lapsed: practising again,
+                                                                                mastery score restarted, card kept
+```
+
+- **Practice picker:** aim at a 70% chance of a first-try right answer. Inside 70% ± 20 points, prefer the item with
+  the fewest answers so far (it feeds calibration); otherwise the closest to 70%. Unseen items first.
+- **LKT → IRT switch** per (learner, skill), all of: the nightly **gate** allows IRT; belief variance ≤ 0.50; ≥ 4
+  clean answers on calibrated items; ≥ 3 unseen calibrated items left. If the gate closes again, the skill goes back
+  to LKT. Both models predict (logged before the answer) and learn on every answer, whichever is picking.
+- **Learner prior:** a skill's IRT belief starts at the learner's ability from their other skills (shrink 1.0,
+  variance 1.0, chosen on development learners in the benchmark).
+- **Evidence:** only the first try moves LKT, IRT and calibration. Hints lower IRT's weight (0.7 per hint), a reveal
+  halves it. S2 uses every signal: hints, retries, reveals, time, difficulty, repeats, forgetting.
+- **FSRS card:** starts at the skill's first answer; the first answer on each later day is a review graded Again /
+  Hard (hint or slower than 1.5× expected) / Good.
+
+## Nightly jobs (`nightly.run_all`)
+
+Each job reads the append-only answer log and adopts a new numbered version only when its guard passes. A running
+`CoreLoop` keeps the versions it pinned; the next one picks up the new ones.
+
+| Job | What it does | Guard |
+|---|---|---|
+| `calibrate_items` | Updates each item's difficulty from unaided first-exposure first tries since its watermark; anchors so mean(b − seed) = 0 | Item counts as calibrated from 10 answers; max shift 1.5 per run |
+| `refit_fsrs` | Pooled FSRS-6 fit on all cards | ≥ 1,000 reviews; must beat current weights and the fixed ladder on held-out learners |
+| `refit_lkt` | Refits LKT weights on Funda's own answers | ≥ 5,000 answers; must beat current weights by 0.002 nats on held-out learners |
+| `gate` | Opens or closes the LKT → IRT switch | ≥ 500 paired answers on calibrated items in 30 days; IRT's log loss ≤ LKT's |
+
+## API
+
+```python
+from experiments.core_loop_final.engine import CoreLoop
+from experiments.core_loop_final.store import PgStore, connect
+from experiments.core_loop_final.core import AnswerEvent, Item
+
+with connect() as conn:                       # DATABASE_URL
+    store = PgStore(conn); store.migrate()    # idempotent
+    loop = CoreLoop(store)
+    loop.register_items([Item("q1", "skill-a", "fam1", "mcq", 4, 6, "practice"), ...])
+    d = loop.next_question("learner-1", "skill-a", now)      # Decision(item_id, mode, model, p, reason)
+    view = loop.record_answer(AnswerEvent("evt-1", "learner-1", "skill-a", d.item_id, now, d.mode,
+                                          first_correct=True, final_correct=True, hints_before_first=0))
+    conn.commit()
+```
+
+- `next_question` returns `item_id=None` with a reason when there is nothing to ask (proven and not due, bank empty).
+- `record_answer` is idempotent on `event_id`; the whole update is one transaction with the learner row locked.
+- `due_reviews(learner, now)`, `state(...)`, `states(...)`, and `next_skill(learner, ordered_skills, prerequisites, now)`
+  for a planner (due reviews first, then the first unproven skill whose prerequisites are proven or score ≥ 0.60).
+- HTTP: `router.py` (`/api/core-loop/...`: items, next, answer, state, reviews, admin/nightly).
+- Jobs: `jobs.py` registers `core_loop_nightly` on the base's `prototype/api/jobs.py` queue.
+
+## Files
+
+`config.py` all numbers · `models.py` LKT, learner-prior IRT, learner state · `items.py` difficulty, guess floor,
+calibration (vendored from prototype_2) · `mastery.py` S2 Signal-Elo (vendored from proof_gates_v2 and core_loop) ·
+`reviews.py` FSRS card and two strikes · `core.py` the state machine (pure) · `store.py` Postgres and in-memory
+stores · `engine.py` the API · `nightly.py` jobs · `router.py` HTTP · `jobs.py` queue hook · `schema.sql` tables ·
+`data/lkt_weights.json` the pooled LKT weights and where they came from · `sim.py` simulated cohort (research only).
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest -q experiments/core_loop_final/tests          # Postgres tests use CORE_LOOP_TEST_DB,
+                                                                          # DATABASE_URL, or 127.0.0.1:5434; skip if none
+```
+
+Parity tests compare the vendored maths with the research-branch originals and skip where those are absent.
+
+## Integrating into the unified backend
+
+1. Copy `experiments/core_loop_final/` as is (it needs only `engine/fsrs.py` and `engine/review.py`, already identical
+   on the base). It passes its tests inside a checkout of `origin/wbs/6.4-unified-backend`.
+2. Mount `router` in `prototype/api/main.py`; call `jobs.register(prototype.api.jobs)` at start-up and enqueue
+   `core_loop_nightly` once a day.
+3. Feed it the bank: `register_items` with each question's skill, family, format, options count, authored difficulty
+   and practice/holdout split.
+
+**Needs a sign-off first:** the base's `docs/backend/DECISIONS.md` N5 keeps `experiments/prototype_1_3` as the live
+engine, and F5 keeps Prototype 2 in shadow. Making this the live engine is the tech lead's call. It can also run in
+shadow first, beside the live engine, since its tables do not touch `p1_*` or `p2_*`.
+
+## Simulated check (`sim.py`, `results/SIM.md`)
+
+The old core loop's simulated cohort (300 learners on the KG bank, 30 days, 200 scored), run through this package:
+
+| | Old core loop (Fast-K opener) | This package (pooled-LKT opener) |
+|---|---|---|
+| False proofs [95% CI] | 2.0% [0.8, 3.5] | 2.6% [1.2, 4.2] |
+| Masters caught | 89.8% | 87.4% |
+| Questions to proof, mean / median | 11.2 / 7 | 10.1 / 6 |
+| Skills proven per learner | 2.44 | 2.38 |
+| Review questions (same 90 learners, 30 days) | 1,039 | 2,854 |
+
+Proof quality is the same within noise. Reviews are about 2.7 times as many because this engine serves a review as
+soon as its FSRS due time passes; the old loop checked only at the start of each day, which stretched many one-day
+intervals to two. A skill whose first answer of the day was wrong starts its card weak (FSRS "Again"), so it comes
+back daily for a while even after it is proven. If that load is too high, the levers are: check due reviews once a
+day, or start the card at the proof. Both are one-line changes; neither is made here.
+
+## Known limits
+
+- All mastery and review numbers come from simulated learners; cold-start numbers come from real primary-school
+  maths (XES3G5M), not Funda students. The LKT weights are replaced only once Funda's own answers beat them.
+- Calibration anchors only the items updated that night (prototype_2 anchors the whole bank); the drift this allows is
+  small but not measured.
+- The two-strike review is known to be lenient (simulated false-retain rate 83–93% in `core_loop`).
+- The bank on the research branch is thin (58 skills with about 15 practice items each), so IRT will rarely take over
+  until the bank grows.
