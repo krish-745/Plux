@@ -4,7 +4,8 @@
  */
 import type { ComponentType, ReactNode } from 'react'
 import { useTrack } from '@/base/store'
-import { BELIEFS, HEAT, WEEKS } from '../data'
+import { WEEKS } from '../data'
+import { beliefs, heatTotal, live } from '../state'
 import { record, type SectionId } from '../record'
 import Beliefs from './Beliefs'
 import Proof from './Proof'
@@ -29,9 +30,13 @@ const proven = () => Object.values(record.beliefs).filter((b) => b.state === 'pr
 const disputed = () => Object.values(record.beliefs).filter((b) => b.disputed).length
 
 function BeliefsFact() {
-  useTrack(record)
+  useTrack(record, live)
   const d = disputed()
-  return d ? <span className="yr-railn amber">{d} disputed</span> : <span className="yr-railn">{proven()}/{BELIEFS.length}</span>
+  return d ? <span className="yr-railn amber">{d} disputed</span> : <span className="yr-railn">{proven()}/{beliefs().length}</span>
+}
+function ProofFact() {
+  useTrack(live)
+  return <span className="yr-railn">{heatTotal()}</span>
 }
 function KeepsFact() {
   useTrack(record)
@@ -44,7 +49,7 @@ function RewardsFact() {
 }
 
 export const SECTIONS: Section[] = [
-  { id: 'proof', word: 'Proof', icon: 'check', fact: () => <span className="yr-railn">{HEAT.reduce((a, b) => a + b, 0)}</span>, Body: Proof, title: 'Your proof', sub: 'Every day you proved something, and what it was.' },
+  { id: 'proof', word: 'Proof', icon: 'check', fact: () => <ProofFact />, Body: Proof, title: 'Your proof', sub: 'Every day you proved something, and what it was.' },
   { id: 'beliefs', word: 'What I think', icon: 'bulb', fact: () => <BeliefsFact />, Body: Beliefs, title: 'What I think you know', sub: 'Each one says how sure I am and why. Disagree, and we check.' },
   { id: 'keeps', word: 'What I keep', icon: 'quotes', fact: () => <KeepsFact />, Body: Keeps, title: 'What I keep about you', sub: 'Where each thing came from. Change it or make me forget it.' },
   { id: 'record', word: 'Record', icon: 'calculator', Body: Record, title: 'Your record', sub: 'Term by term, and where each grade came from.' },
