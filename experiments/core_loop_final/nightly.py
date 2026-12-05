@@ -20,8 +20,8 @@ import math
 import sys
 from datetime import UTC, datetime, timedelta
 
-from engine.fsrs import adopt_if_better, fit_pooled
-from engine.review import Review
+from experiments.core_loop_final.fsrs.fsrs import adopt_if_better, fit_pooled
+from experiments.core_loop_final.fsrs.review import Review
 
 from .config import DEFAULT, LoopConfig
 from .items import Answer, ItemConfig, calibrate_bank, to_b

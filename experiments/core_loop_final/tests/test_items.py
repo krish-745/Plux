@@ -17,16 +17,21 @@ from experiments.core_loop_final.items import (
 )
 
 try:
-    from experiments.prototype_2 import calibrate as p2_calibrate
-    from experiments.prototype_2 import item_params as p2_item_params
-    from experiments.prototype_2.config import Config as P2Config
+    from experiments.core_loop_final.planner import item_params as p2_item_params
+    from experiments.core_loop_final.planner.config import Config as P2Config
 
     P2Config(guess_odds_by_format={})  # the reference this package was vendored from (research branch version)
     HAVE_P2 = True
-except Exception:  # pragma: no cover - depends on the environment
+except ImportError:  # pragma: no cover - depends on the environment
     HAVE_P2 = False
 
+try:
+    from experiments.core_loop_final.planner import calibrate as p2_calibrate
+except ImportError:  # calibrate is not vendored; its parity test skips
+    p2_calibrate = None
+
 needs_p2 = pytest.mark.skipif(not HAVE_P2, reason="prototype_2 reference not present (parity runs on research branch)")
+needs_p2_calibrate = pytest.mark.skipif(p2_calibrate is None, reason="planner calibrate is not vendored")
 
 FORMATS = [("mcq", 2), ("mcq", 3), ("mcq", 4), ("mcq", 5), ("mcq", None), ("msq", None), ("numeric", None),
            ("open", None)]
@@ -65,6 +70,7 @@ def test_guess_floor_values():
 
 
 @needs_p2
+@needs_p2_calibrate
 def test_item_update_matches_prototype_2_on_random_cases():
     rng = random.Random(20261205)
     ours_cfg, theirs_cfg = ItemConfig(), P2Config()

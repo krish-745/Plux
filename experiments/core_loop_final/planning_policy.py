@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from experiments.prototype_2.split_allocator import day_shares as baseline_day_shares
+from experiments.core_loop_final.planner.split_allocator import day_shares as baseline_day_shares
 
 Quality = Literal["verified", "estimated", "missing"]
 

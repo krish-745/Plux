@@ -1,6 +1,6 @@
 from datetime import date
 
-from experiments.prototype_2.weekly import (
+from experiments.core_loop_final.planner.weekly import (
     WorkItem, WeekOptions, _course_queues, _dated_work_assessments, _history_minutes, _learning_views,
 )
 

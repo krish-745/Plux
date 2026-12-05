@@ -83,6 +83,13 @@ calibration (vendored from prototype_2) · `mastery.py` S2 Signal-Elo (vendored 
 stores · `engine.py` the API · `nightly.py` jobs · `router.py` HTTP · `jobs.py` queue hook · `schema.sql` tables ·
 `data/lkt_weights.json` the pooled LKT weights and where they came from · `sim.py` simulated cohort (research only).
 
+Sub-folders, copied in so the loop runs from this one folder (`tests/test_self_contained.py` keeps it that way):
+`fsrs/` FSRS-6 scheduler (from `engine/`) · `planner/` weekly planner, onboarding, semester and calendar (from
+`experiments/prototype_2`; its tables renamed `cl_p2_*` so they never clash with `engine2`'s `p2_*`) ·
+`degree_rules/` degree ordinances and semester rules (from `experiments/prototype_1`) · `goal_split/` the
+academics/goal split (from `experiments/academics_goal_split`). The originals stay where they were; changes made
+there do not reach these copies.
+
 ## Tests
 
 ```bash

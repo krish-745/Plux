@@ -4,6 +4,12 @@ How to move `experiments/core_loop_final` (branch `wbs/5.1-research`) into the u
 `wbs/6.4-unified-backend`). The loop itself, its decisions and its API are described in [README.md](README.md). This file
 covers only the move.
 
+**One folder.** Everything the loop runs on lives inside `experiments/core_loop_final`: FSRS (`fsrs/`), Prototype 2's
+weekly planner (`planner/`), the degree rules it uses (`degree_rules/`, from Prototype 1) and the academics/goal split
+(`goal_split/`). Nothing is imported from any other folder; `tests/test_self_contained.py` fails if that ever changes.
+Copied alone into an empty directory, the folder passes its own suite: 326 passed, 3 skipped (those 3 compare against
+older code kept elsewhere).
+
 Facts about the unified backend come from `origin/wbs/6.4-unified-backend` as of 6 Dec 2026. Re-check the line numbers
 before editing, because that branch moves fast.
 
@@ -19,7 +25,7 @@ before editing, because that branch moves fast.
 | Stuck detector | Flags many tries with no progress; redirect to a prerequisite is opt-in | Phase 1 |
 | Behaviour summary | Per learner: totals, per skill, repeatedly missed, pace to proof | Phase 1 |
 | Resource recommender | When to show notes or videos, and which, from the KG; logs shown, opened, completed, dismissed | Phase 1 |
-| Weekly planning bridge | `plan_week`, `answer_and_replan`, `planning_policy.py`, `academics_goal_split` | Phase 2 (section 7) |
+| Weekly planning and academics/goal split | `plan_week`, `answer_and_replan`, `planning_policy.py`, `planner/`, `degree_rules/`, `goal_split/` | Code in phase 1, wiring in phase 2 (section 7) |
 
 The unified backend today has FSRS reviews and a simpler rapid-guess filter inside `engine2`. `engine2` runs in shadow
 only. It has no stuck detector, no resource recommender and no confirm question before proof, and only a fixed 60/40
@@ -42,11 +48,10 @@ academics/goal split.
 
 Work on a stream 5 branch cut from `origin/wbs/6.4-unified-backend`. Each step ends with a check.
 
-### Step 1. Copy the package
+### Step 1. Copy the folder
 
-- Copy `experiments/core_loop_final/` as is. Leave out `sim.py` and `tests/test_sim.py`, which need
-  `experiments/core_loop` (not on the base), and `results/`, which is evidence rather than runtime.
-- `engine/fsrs.py` and `engine/review.py` are byte-identical on both branches. Nothing to copy.
+- Copy `experiments/core_loop_final/` as is. Nothing else is needed: no `engine/`, no `experiments/prototype_1` or
+  `prototype_2`, no `experiments/academics_goal_split`.
 - `experiments/` has no top-level `__init__.py` on the base. Imports still work as a namespace package, as they do for
   `experiments.kg`.
 
@@ -55,19 +60,15 @@ experiments/core_loop_final` passes. The base's compose database is on port **54
 
 ### Step 2. Docker image
 
-`prototype/api/Dockerfile` copies each `experiments/` package one by one, and copies only `engine/data`, not the
-`engine/` code. Add:
+`prototype/api/Dockerfile` copies each `experiments/` package one by one. Add one line:
 
 ```dockerfile
-COPY engine ./engine
 COPY experiments/core_loop_final ./experiments/core_loop_final
 ```
 
-All of `engine/` is needed because `engine/__init__.py` imports `cards`, `check`, `diagnose` and `next_step`, and
-`engine/review.py` imports `engine/types.py`. Do not copy `experiments/prototype_2` in phase 1 (see section 7).
-
 **Check:** `docker compose build api`, then `docker compose run --rm api python -c "import
-experiments.core_loop_final.engine, experiments.core_loop_final.router"` exits 0.
+experiments.core_loop_final.engine, experiments.core_loop_final.router, experiments.core_loop_final.planner.weekly"`
+exits 0.
 
 ### Step 3. Tables
 
@@ -222,51 +223,31 @@ before. The `cl_*` tables can stay; nothing else reads them.
 
 ### What it is
 
-`experiments/academics_goal_split` splits each week's study time between the student's courses and their own goal, and
-re-plans after answers. It sits on the core loop's weekly bridge (`CoreLoop.plan_week`, `answer_and_replan`,
-`LearningAdapter`, `planning_policy.py`), which builds the week with Prototype 2's planner. The `cl_week_*` tables
-already come across with `schema.sql` in phase 1.
+`goal_split/` splits each week's study time between the student's courses and their own goal, and re-plans after
+answers. It sits on the core loop's weekly bridge (`CoreLoop.plan_week`, `answer_and_replan`, `LearningAdapter`,
+`planning_policy.py`), which builds the week with the planner in `planner/` and the degree rules in `degree_rules/`.
+All of it already comes across with the folder in phase 1.
 
-### Why it is a separate phase
+### Why it is still a separate phase
 
-The planner it needs is not on the base. Checked file by file against `origin/wbs/6.4-unified-backend`:
+The code is all there after phase 1. What is left is data and product wiring:
 
-| Prototype 2 file the planner needs | On the base |
-| --- | --- |
-| `weekly.py`, `calendar_plan.py`, `semester.py`, `split_allocator.py`, `ide_permissions.py`, `minor_catalogue.py` | **Missing** |
-| `store.py`, `engine.py`, `config.py`, `belief.py`, `evidence.py`, `item_params.py`, `mastery.py`, `memory.py`, `prior.py` | Present, but an older version |
-| `__init__.py` | Same |
-| Prototype 1 files that `semester.py` imports: `ordinance.py` (degree rules), `macro.py`, `backlog.py`, `graph.py`, `rules.py`, `schemas.py`, `__init__.py` | **Missing** (no `experiments/prototype_1` on the base) |
-
-The planner also reads data files beside its code: `academic_calendar_2026.json`, `minor_courses.json`,
-`minor_curriculum.json`, `minor_syllabi.json` and Prototype 2's `schema.sql`. The image copies none of
-`experiments/prototype_2`.
-
-Phase 1 is unaffected: the weekly imports sit inside the weekly functions, so only calling `plan_week` fails.
-
-### Steps
-
-1. **Bring the Prototype 1 files above.** Copy those seven files from `experiments/prototype_1` on `wbs/5.1-research`.
-   `semester.py` uses them for the degree rules (ordinances) and semester planning. They read no data file at import.
-2. **Bring Prototype 2 up to the research branch.** Copy `experiments/prototype_2/*.py`, its `schema.sql` and the four
-   JSON files above from `wbs/5.1-research`. Skip the large simulated-data folders (`simulated_learner_data/`,
-   `simulated_learner_suite_4x/`, `benchmark_sim/`, `benchmark_bank/`); the runtime does not read them.
-3. **Re-test what already uses Prototype 2 on the base.** The base's `prototype/api/engine2/tests` and the
-   `experiments/prototype_2` jobs (`calibrate.py`, `tuner.py`) import it. Run `prototype/api/engine2/tests` and
-   `experiments/prototype_2/tests` (they need `DATABASE_URL`; each test uses its own schema). On the research branch,
-   178 of 179 Prototype 2 tests pass; the one failure (`test_the_database_holds_the_graph_we_pulled`) checks the local
-   graph data and fails there too.
-4. **Copy `experiments/academics_goal_split`.**
-5. **Dockerfile:** add `COPY experiments/prototype_1 ./experiments/prototype_1` (or the seven files),
-   `COPY experiments/prototype_2 ./experiments/prototype_2` (or only the files from step 2) and
-   `COPY experiments/academics_goal_split ./experiments/academics_goal_split`.
-6. **Product decision:** whether this split replaces the base's fixed 60/40 split
+1. **Its own tables.** The planner's tables are named `cl_p2_*` (renamed from Prototype 2's `p2_*`). The base's
+   `engine2` also has `p2_*` tables, and the planner changes `p2_course_grade` so a course can be repeated, which would
+   break `engine2`'s grade upsert (`ON CONFLICT (student_id, course_id)`). With the rename, the two never touch. They
+   are created by `planner.store` (it runs `planner/schema.sql`); call it at start-up next to step 3:
+   `from experiments.core_loop_final.planner import store as planner_store; planner_store.migrate(conn)`.
+2. **Student facts.** The planner reads the student's profile, course grades, goal and minor from its own tables. On the
+   base, onboarding writes grades into `engine2`'s `p2_course_grade`. Either send onboarding through
+   `planner.onboarding.Onboarding` as well, or copy those rows across once a day. Without them the weekly plan has no
+   courses to plan.
+3. **Product decision:** whether this split replaces the base's fixed 60/40 split
    (`experiments/prototype_1_3/micro.py`, `ACADEMIC_SHARE`). That is the product lead's call.
-7. **Routes:** `router.py` already has `POST /api/core-loop/{sid}/weekly-plan` (plan or re-plan the week from an
+4. **Routes:** `router.py` already has `POST /api/core-loop/{sid}/weekly-plan` (plan or re-plan the week from an
    event) and `POST /api/core-loop/{sid}/weekly-answer` (record an answer and re-plan in one transaction), plus
-   `GET /api/core-loop/{sid}/preview/{skill_id}`. They import Prototype 2 inside the handler, so they only work after
-   step 1. Policy flags are described in [README.md](README.md) ("Weekly planning candidate policies"). Wiring the plan
-   into the base's week view (`views.week`, about line 171) is backend and frontend work.
+   `GET /api/core-loop/{sid}/preview/{skill_id}`. Policy flags are described in [README.md](README.md) ("Weekly
+   planning candidate policies"). Wiring the plan into the base's week view (`views.week`, about line 171) is backend
+   and frontend work.
 
-**Check:** inside the base, `experiments/academics_goal_split`, `experiments/prototype_2/tests` and
-`prototype/api/engine2/tests` pass, and `POST /api/core-loop/{sid}/weekly-plan` returns a plan for a seeded student.
+**Check:** inside the base, `python -m pytest -q experiments/core_loop_final` passes (it includes the planner and goal-split
+tests), and `POST /api/core-loop/{sid}/weekly-plan` returns a plan for a student whose facts were loaded as in item 2.

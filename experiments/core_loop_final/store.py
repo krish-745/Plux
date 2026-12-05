@@ -11,7 +11,7 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from engine.fsrs import DEFAULT_WEIGHTS
+from experiments.core_loop_final.fsrs.fsrs import DEFAULT_WEIGHTS
 
 from .config import ENGINE_VERSION
 from .core import Item, ItemParams, SkillState, Versions

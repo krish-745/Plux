@@ -23,7 +23,7 @@ def test_preview_uses_real_chooser_without_recording_exposure():
 
 
 def test_weekly_plan_event_retry_is_stable_and_versions_snapshot(monkeypatch):
-    from experiments.prototype_2 import weekly
+    from experiments.core_loop_final.planner import weekly
 
     def build(onboarding, learner, at, term_plan=None, **kwargs):  # same signature as prototype_2.weekly._build
         assert kwargs["learning"].snapshot(learner, ["s"], at)["s"]["status"] == "new"

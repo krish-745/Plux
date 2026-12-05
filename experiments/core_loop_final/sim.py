@@ -34,7 +34,10 @@ from experiments.core_loop_final.core import CONFIRM, PRACTICE, REVIEW, REVIEW_C
 from experiments.core_loop_final.engine import CoreLoop
 from experiments.core_loop_final.items import ItemConfig
 from experiments.core_loop_final.store import MemoryStore
-from experiments.prototype_2.simulated_learner_suite_4x import learner_model as lm
+try:
+    from experiments.core_loop_final.planner.simulated_learner_suite_4x import learner_model as lm
+except ImportError:  # the benchmark simulator is not vendored; _truth needs it
+    lm = None
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
@@ -143,6 +146,8 @@ class _Sim:
 
     # ----- helpers ---------------------------------------------------------------------------------
     def _truth(self, L: _Learner, skill: str) -> float:
+        if lm is None:
+            raise RuntimeError("sim needs the benchmark learner model (not vendored here)")
         return float(lm.reference_mastery_prob(L.states, L.profile, self.bank, skill))
 
     def _register(self):

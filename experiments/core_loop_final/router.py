@@ -175,9 +175,9 @@ def resource_event(body: ResourceEventIn):
 def weekly_plan(learner_id: str, body: WeeklyPlanIn):
     """Run the CoreLoop bridge using verified Prototype 2 calendar/course facts in the same database."""
     from psycopg.rows import tuple_row
-    from experiments.prototype_2.engine import Engine
-    from experiments.prototype_2.onboarding import Onboarding
-    from experiments.prototype_2.weekly import WeekOptions
+    from experiments.core_loop_final.planner.engine import Engine
+    from experiments.core_loop_final.planner.onboarding import Onboarding
+    from experiments.core_loop_final.planner.weekly import WeekOptions
 
     with connect() as conn:
         conn.row_factory = tuple_row  # P2 reads tuples; PgStore's own reads explicitly request dict rows.
@@ -197,9 +197,9 @@ def weekly_plan(learner_id: str, body: WeeklyPlanIn):
 def weekly_answer(learner_id: str, body: WeeklyAnswerIn):
     """Record a completed learning event and replan in one transaction, preserving the original answer API."""
     from psycopg.rows import tuple_row
-    from experiments.prototype_2.engine import Engine
-    from experiments.prototype_2.onboarding import Onboarding
-    from experiments.prototype_2.weekly import WeekOptions
+    from experiments.core_loop_final.planner.engine import Engine
+    from experiments.core_loop_final.planner.onboarding import Onboarding
+    from experiments.core_loop_final.planner.weekly import WeekOptions
 
     if body.answer.event_id != body.event_id:
         raise HTTPException(422, "answer event_id must match the replanning event_id")

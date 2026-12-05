@@ -14,8 +14,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import datetime
 
-from engine.fsrs import DEFAULT_WEIGHTS, FsrsScheduler
-from engine.review import Review
+from experiments.core_loop_final.fsrs.fsrs import DEFAULT_WEIGHTS, FsrsScheduler
+from experiments.core_loop_final.fsrs.review import Review
 
 AGAIN, HARD, GOOD = 1, 2, 3
 

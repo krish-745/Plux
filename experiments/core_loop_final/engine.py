@@ -184,8 +184,8 @@ class CoreLoop:
         `onboarding` supplies verified Prototype 2 calendar/course facts. CoreLoop evidence is read-only;
         capacity changes and session events are explicit inputs. Reusing an event ID returns its stored response.
         """
-        from experiments.prototype_2.weekly import _build, week_start
-        from experiments.prototype_2 import calendar_plan
+        from experiments.core_loop_final.planner.weekly import _build, week_start
+        from experiments.core_loop_final.planner import calendar_plan
 
         event = dict(event or {})
         event_id = event_id or event.get("event_id")
@@ -216,14 +216,14 @@ class CoreLoop:
             if planning_options is None:
                 planning_options = prior_settings.get("planning_options")
             if week_options is None and prior_settings.get("week_options") is not None:
-                from experiments.prototype_2.weekly import WeekOptions
+                from experiments.core_loop_final.planner.weekly import WeekOptions
                 week_options = WeekOptions.model_validate(prior_settings["week_options"])
             learning = self.learning_adapter()
             options_data = _stable(week_options) or {}
             latest_availability = self.store.latest_availability(learner_id, at)
             weekly_minutes = latest_availability["weekly_minutes"] if latest_availability else None
-            from experiments.prototype_2 import store as p2_store
-            from experiments.prototype_2.weekly import WeekOptions
+            from experiments.core_loop_final.planner import store as p2_store
+            from experiments.core_loop_final.planner.weekly import WeekOptions
             active_profile = p2_store.profile_at(onboarding.eng.conn, learner_id, at)
             if week_options is None:
                 options_data = dict(active_profile.constraints.get("weekly_plan", {}))
@@ -388,8 +388,8 @@ class CoreLoop:
     def answer_and_replan(self, onboarding, answer: AnswerEvent, *, week_options=None, session_history=None,
                           preset_override=None, planning_options=None) -> dict:
         """Validate a scheduled CoreLoop item, record it, and replan atomically."""
-        from experiments.prototype_2.weekly import week_start
-        from experiments.prototype_2 import calendar_plan
+        from experiments.core_loop_final.planner.weekly import week_start
+        from experiments.core_loop_final.planner import calendar_plan
 
         start = week_start(answer.at).isoformat()
         with self.store.transaction():
