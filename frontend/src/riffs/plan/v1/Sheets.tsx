@@ -29,7 +29,7 @@ import {
   type By, type Move, type ProofState, type Version,
 } from './data'
 import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
-import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, switchGoal } from './api'
+import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
 import { liveTerms, type LiveVersion } from './live'
 import { ApiError } from '@/api/client'
 import { TrailCard } from './parts'
@@ -701,7 +701,7 @@ function RunwaySheet() {
       <Icon name="calculator" size={22} />
       <p className="pls-lead">Your CGPA isn’t on your record yet.</p>
       <p className="pls-note">The runway needs it. Type it in and the plan works out the rest.</p>
-      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) { plan.cgpa = n; toast(`CGPA ${n} saved`, { action: { label: 'Undo', onAction: () => (plan.cgpa = null) } }) } }}>
+      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) void saveCgpa(n).then((how) => toast(how === 'saved' ? `CGPA ${n} saved` : `CGPA ${n} used here`, how === 'sample' ? { description: 'Sample view: not saved to a record' } : undefined)).catch((err) => toast('Couldn’t save your CGPA', { description: err instanceof ApiError ? `${err.status}: ${err.body.slice(0, 160)}` : 'the server didn’t answer' })) }}>
         <input className="ui-input pls-num" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={draft} onChange={(e) => setDraft(e.target.value)} />
         <button type="submit" className="pill small accent">Save</button>
       </form>

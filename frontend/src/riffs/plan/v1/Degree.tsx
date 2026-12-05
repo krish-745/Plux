@@ -13,6 +13,8 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
 import { act, plan, runwayOf, sampleOnly, SAMPLE_WHY } from './state'
+import { saveCgpa } from './api'
+import { ApiError } from '@/api/client'
 import { liveTerms } from './live'
 import { Ask, Head, TrailCard } from './parts'
 import { Tally } from './Today'
@@ -154,17 +156,22 @@ function AskCgpa() {
   const [v, setV] = useState('')
   const n = Number(v)
   const ok = v !== '' && n > 0 && n <= 10
-  const save = () => {
-    if (!ok) return
-    plan.cgpa = n
-    toast(`CGPA ${n} saved`, { description: 'Each term now shows the SPI it needs', action: { label: 'Undo', onAction: () => (plan.cgpa = null) } })
+  const [busy, setBusy] = useState(false)
+  const save = async () => {
+    if (!ok || busy) return
+    setBusy(true)
+    try {
+      const how = await saveCgpa(n)
+      toast(how === 'saved' ? `CGPA ${n} saved` : `CGPA ${n} used here`, { description: how === 'saved' ? 'Each term now shows the SPI it needs' : 'Sample view: not saved to a record' })
+    } catch (e) { toast('Couldn’t save your CGPA', { description: e instanceof ApiError ? `${e.status}: ${e.body.slice(0, 160)}` : e instanceof Error ? e.message : 'the server didn’t answer' }) }
+    finally { setBusy(false) }
   }
   return (
     <div className="pd-ask">
       <Ask
         q="What’s your CGPA so far?"
         why="Without it the plan can’t work out the SPI each term needs. You can change it later on You."
-        yes={<form className="pd-cgpa" onSubmit={(e) => (e.preventDefault(), save())}>
+        yes={<form className="pd-cgpa" onSubmit={(e) => (e.preventDefault(), void save())}>
           <input className="ui-input pd-cgpa-in" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={v} onChange={(e) => setV(e.target.value)} />
           <button type="submit" className="pill accent small" disabled={!ok}>Save</button>
         </form>}
@@ -184,7 +191,7 @@ function Letter() {
       <PopoverTrigger className="pd-note-btn"><Icon name="book" size={15} />A note you wrote yourself</PopoverTrigger>
       <PopoverContent className="ui-pop pl-pop pd-note" side="top" sideOffset={10}>
         {edit ? (
-          <form onSubmit={(e) => (e.preventDefault(), save())} className="pd-letter-form">
+          <form onSubmit={(e) => (e.preventDefault(), void save())} className="pd-letter-form">
             <textarea className="ui-textarea" rows={3} aria-label="Your note to yourself" value={v} onChange={(e) => setV(e.target.value)} autoFocus />
             <span className="pd-letter-acts"><button type="submit" className="pill small accent">Save</button><button type="button" className="pill small ghosted" onClick={() => (setV(plan.letter ?? LETTER), setEdit(false))}>Cancel</button></span>
           </form>

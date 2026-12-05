@@ -64,6 +64,16 @@ export async function reloadPlan() {
   return live
 }
 
+/** Saves the CGPA on the student's record (POST /profile) and re-reads the plan, so it is still there after a reload.
+ *  Live only: a blocked answer (200 with `error`) counts as a failure. In the sample view it only sets the page. */
+export async function saveCgpa(n: number): Promise<'saved' | 'sample'> {
+  if (!plan.live?.live) { plan.cgpa = n; return 'sample' }
+  const r = await post<{ error?: string } | undefined>(`/api/students/${sid()}/profile`, { cgpa: n })
+  if (r && typeof r === 'object' && 'error' in r) throw new Error(String(r.error))
+  await reloadPlan()
+  return 'saved'
+}
+
 /** The live plan-log entry for a version, or undefined when the log call failed or has no such version (sample versions). */
 export function liveEntry(log: (PlanLogResponse & { live?: boolean }) | null | undefined, version: number): PlanLogEntry | undefined {
   return log?.live ? log.entries?.find((e) => e.version === version) : undefined
