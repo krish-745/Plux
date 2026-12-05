@@ -103,7 +103,7 @@ export default function YouScreen() {
       <section className="you-right">
         <div ref={reveal} className="t-stagger">
           <h1 className="t-stagger-line t-stagger-line--1">What I know about you</h1>
-          <p className="lead t-stagger-line t-stagger-line--2">Everything here shapes your plan. Change or remove anything.</p>
+          <p className="lead t-stagger-line t-stagger-line--2">This shapes your plan. Change or remove anything.</p>
         </div>
         {mvp && (
           <div className="mv-you-nav">

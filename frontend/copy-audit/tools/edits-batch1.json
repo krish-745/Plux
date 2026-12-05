@@ -1,0 +1,258 @@
+[
+ {
+  "id": "C01-066",
+  "file": "src/agent/VoiceRoom.tsx",
+  "line": 286,
+  "kind": "jsx",
+  "before": "Uses your microphone level only, if you allow it.",
+  "after": "Uses mic level only, if you allow it."
+ },
+ {
+  "id": "C01-067",
+  "file": "src/agent/VoiceRoom.tsx",
+  "line": 303,
+  "kind": "str",
+  "before": "Let go to send",
+  "after": "Release to send"
+ },
+ {
+  "id": "C01-098",
+  "file": "src/base/ASCIIWake.tsx",
+  "line": 561,
+  "kind": "attr:aria-label",
+  "before": "A field of dots that a pointer drags a wake through",
+  "after": "Dots trail the pointer"
+ },
+ {
+  "id": "C01-172",
+  "file": "src/base/HomeScreen.tsx",
+  "line": 148,
+  "kind": "str",
+  "before": "Semester ends soon. We’ll look at both journeys together.",
+  "after": "Semester ends soon. Choose how both journeys share the week."
+ },
+ {
+  "id": "C02-004",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 20,
+  "kind": "str",
+  "before": "Walk it down with me.",
+  "after": "Trace it with me."
+ },
+ {
+  "id": "C02-019",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 37,
+  "kind": "str",
+  "before": "That counts for more",
+  "after": "That counts as proof"
+ },
+ {
+  "id": "C02-022",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 38,
+  "kind": "str",
+  "before": "The plan moves before you panic",
+  "after": "Plan adjusts before exam day"
+ },
+ {
+  "id": "C02-037",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 45,
+  "kind": "str",
+  "before": "No. It teaches on a board, asks you to work things out, and checks that you did before it counts anything as learned.",
+  "after": "No. It teaches on a board, asks you to work things out, then counts what you can do."
+ },
+ {
+  "id": "C02-054",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 63,
+  "kind": "str",
+  "before": "For the time you have, with the reason it was chosen. Never a list of ten.",
+  "after": "One next step, picked for your time and goal."
+ },
+ {
+  "id": "C02-058",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 65,
+  "kind": "str",
+  "before": "When the evidence changes, so does the plan. It says what, why, and lets you undo it.",
+  "after": "See what changed, why, and undo it."
+ },
+ {
+  "id": "C02-076",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 218,
+  "kind": "jsx",
+  "before": "Stays on the one goal you care about",
+  "after": "Stays focused on your goal"
+ },
+ {
+  "id": "C02-077",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 219,
+  "kind": "jsx",
+  "before": "Tell it you want a backend job. Your semester, your daily set and your mock interviews all line up behind that.",
+  "after": "Set a backend job goal. Your semester, daily set and mock interviews align."
+ },
+ {
+  "id": "C02-079",
+  "file": "src/base/LandingScreen.tsx",
+  "line": 244,
+  "kind": "jsx",
+  "before": "It learns what you’re good at, how long you’ve got and what you keep getting wrong.",
+  "after": "It learns your strengths, time and sticking points."
+ },
+ {
+  "id": "C03-165",
+  "file": "src/base/LearnBoard.tsx",
+  "line": 1765,
+  "kind": "jsx",
+  "before": "Don’t ask before lessons",
+  "after": "Skip lesson prompts"
+ },
+ {
+  "id": "C03-242",
+  "file": "src/base/LearnBoard.tsx",
+  "line": 2225,
+  "kind": "jsx",
+  "before": "Go to next topic",
+  "after": "Next topic"
+ },
+ {
+  "id": "C04-006",
+  "file": "src/base/LearnBoard.tsx",
+  "line": 2275,
+  "kind": "jsx",
+  "before": "This moment on the board is attached for you.",
+  "after": "This board moment is attached."
+ },
+ {
+  "id": "C04-007",
+  "file": "src/base/LearnBoard.tsx",
+  "line": 2323,
+  "kind": "jsx",
+  "before": "Next: deleting a node. Then 11 more before the mid-sem.",
+  "after": "Next: delete a node. 11 more before mid-sem."
+ },
+ {
+  "id": "C04-015",
+  "file": "src/base/LearnBoard.tsx",
+  "line": 2391,
+  "kind": "jsx",
+  "before": "No class notes for this topic yet. Add a page in Notebook and Plux can draft from it.",
+  "after": "No class notes for this topic. Add a Notebook page for Plux to draft from."
+ },
+ {
+  "id": "C04-016",
+  "file": "src/base/LearnBoard.tsx",
+  "line": 2394,
+  "kind": "jsx",
+  "before": "Your notes for this are in the Notebook.",
+  "after": "Your notes are in the Notebook."
+ },
+ {
+  "id": "C04-127",
+  "file": "src/base/MapScreen.tsx",
+  "line": 66,
+  "kind": "str",
+  "before": "Each goal with what you want and what you’ve shown, kept apart.",
+  "after": "Each goal shows your target and progress separately."
+ },
+ {
+  "id": "C05-035",
+  "file": "src/base/OnboardingScreen.tsx",
+  "line": 53,
+  "kind": "str",
+  "before": "Signups are up 40%, but weekly users are flat. What do you check first?",
+  "after": "Signups are up 40%, but weekly use is flat. What do you check first?"
+ },
+ {
+  "id": "C05-049",
+  "file": "src/base/OnboardingScreen.tsx",
+  "line": 62,
+  "kind": "tpl",
+  "before": "${n}, you've made this mistake twice. Show me the rule first.",
+  "after": "${n}, that mistake came up twice. Show me the rule first."
+ },
+ {
+  "id": "C05-102",
+  "file": "src/base/OnboardingScreen.tsx",
+  "line": 255,
+  "kind": "str",
+  "before": "Open my plan",
+  "after": "Open plan"
+ },
+ {
+  "id": "C05-230",
+  "file": "src/base/TopBar.tsx",
+  "line": 313,
+  "kind": "attr:aria-label",
+  "before": "Clear what’s selected",
+  "after": "Clear selection"
+ },
+ {
+  "id": "C06-015",
+  "file": "src/base/YouScreen.tsx",
+  "line": 106,
+  "kind": "jsx",
+  "before": "Everything here shapes your plan. Change or remove anything.",
+  "after": "This shapes your plan. Change or remove anything."
+ },
+ {
+  "id": "C06-142",
+  "file": "src/base/chat/Ask.tsx",
+  "line": 240,
+  "kind": "str",
+  "before": "Done",
+  "after": "Finish"
+ },
+ {
+  "id": "C06-246",
+  "file": "src/base/chat/parts/Memory.tsx",
+  "line": 55,
+  "kind": "jsx",
+  "before": "Nothing yet. When Plux keeps something about you, it says so in the chat and it shows up here.",
+  "after": "Nothing yet. Plux marks saved details in chat. They appear here."
+ },
+ {
+  "id": "C07-020",
+  "file": "src/base/chat/parts/Todo.tsx",
+  "line": 19,
+  "kind": "str",
+  "before": "Nothing to plan",
+  "after": "Nothing to plan. Add a step."
+ },
+ {
+  "id": "C07-077",
+  "file": "src/base/chat/parts/samples.ts",
+  "line": 86,
+  "kind": "str",
+  "before": "Look at my last answer and tell me the first step where it went wrong.",
+  "after": "Find the first wrong step in my answer."
+ },
+ {
+  "id": "C07-079",
+  "file": "src/base/chat/parts/samples.ts",
+  "line": 87,
+  "kind": "str",
+  "before": "Turn this into one flash card: a question on the front, a short answer on the back.",
+  "after": "Make one flash card: question front, answer back."
+ },
+ {
+  "id": "C07-081",
+  "file": "src/base/chat/parts/samples.ts",
+  "line": 88,
+  "kind": "str",
+  "before": "I have 20 minutes. Plan what to do with this topic, in order.",
+  "after": "Plan this topic for 20 minutes, in order."
+ },
+ {
+  "id": "C07-087",
+  "file": "src/base/chat/parts/samples.ts",
+  "line": 94,
+  "kind": "str",
+  "before": "Moved Thursday’s review to Friday morning.",
+  "after": "I moved Thursday’s review to Friday morning."
+ }
+]

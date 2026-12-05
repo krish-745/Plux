@@ -58,9 +58,8 @@ html:has(.td-page) .mascot.centre { visibility: hidden; }
 
 /* the hero and the columns share one centred column */
 .td-body-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
-/* snap.ts sets --td-away (0 at the hero, 1 at the columns): the hero fades and sinks back a touch */
-.td-hero { opacity: calc(1 - var(--td-away, 0)); scale: calc(1 - var(--td-away, 0) * 0.03); transform-origin: 50% 100%; }
-.td-body-wrap[style*='--td-away: 1'] .td-hero { pointer-events: none; }
+/* snap.ts fades the hero (inline opacity and scale) as the columns come to rest: it sinks back a touch */
+.td-hero { transform-origin: 50% 100%; }
 
 /* ── three columns (the sketch): Waiting on you | This week | Packs ── */
 .td-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; width: min(1180px, 100%); margin-top: 36px; align-items: start; }

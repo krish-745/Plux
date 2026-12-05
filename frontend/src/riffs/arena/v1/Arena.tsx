@@ -37,9 +37,11 @@ import './studio/full.css'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
+import { placeSeen } from '@/base/placeNav'
 import TopBar from '@/base/TopBar'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
+import { ENTER, Entering, type EnteringPhase } from '@/base/Entering'
 import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, sweepInto, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
 import { useDials } from '@/base/dials'
@@ -50,7 +52,7 @@ import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import { agent } from '@/agent/agent'
 import ArenaScreen from '@/mvp/ArenaScreen'
-import { EnterKey, Record, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
+import { EnterKey, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
 import type { MoodId } from '@/base/moods'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
@@ -74,6 +76,15 @@ const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet:
 
 /** the bell, in ms: how long the ring is set (the slide waits on it) before Go */
 const BELL = { set: 560 }
+/** What each workspace is doing while it is made ready: three steps, in its own words. */
+const STUDIO_STEPS: Record<string, readonly string[]> = {
+  game: ['Shuffling 80 sums', 'Setting your ghost', 'Starting the clock'],
+  sheet: ['Filling in the numbers', 'Linking the formulas', 'Checking the totals'],
+  canvas: ['Laying out the sign-up screen', 'Marking what’s broken', 'Setting out your pens'],
+  pad: ['Opening a clean page', 'Setting the 150-word line', 'Writing both prompts'],
+  talk: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
+}
+
 const TINT = (t: Opponent['tint']) => (t === 'paper' ? 'var(--note)' : `var(--c-${t})`)
 
 function useHash() {
@@ -107,7 +118,126 @@ function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => voi
   )
 }
 
-function Home({ goal, setGoal, onEnter, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; home: ApiHome }) {
+/**
+ * One Plux (taste.md: the mascot lives once, in the header). Plux's home is the top-right of the header; on Arena it
+ * walks out of there and onto the ring to referee, and the header spot stands empty until it goes back (when the
+ * student leaves the ring). First visit: it flies the path (a FLIP from the header face to the ring's), then its call
+ * appears. A revisit or reduced motion: it's simply on the ring. Tapping the referee is tapping the header Plux.
+ */
+function usePluxToRing() {
+  const [at, setAt] = useState<'home' | 'ring'>(() => (placeSeen('arena') ? 'ring' : 'home'))
+  useEffect(() => {
+    const root = document.documentElement
+    const ref = document.querySelector<HTMLElement>('.ar1-stage .ak-ring-ref')
+    const ask = () => document.querySelector<HTMLElement>('.mascot')?.click()
+    const key = (e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), ask())
+    if (ref) {
+      ref.setAttribute('role', 'button')
+      ref.tabIndex = 0
+      ref.setAttribute('aria-label', 'Ask Plux')
+      ref.addEventListener('click', ask)
+      ref.addEventListener('keydown', key)
+    }
+    let anim: Animation | null = null
+    const quiet = placeSeen('arena') || matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = setTimeout(() => {
+      root.dataset.pluxOut = ''
+      const from = document.querySelector('.mascot')?.getBoundingClientRect()
+      const to = ref?.getBoundingClientRect()
+      if (!quiet && ref && from && to && from.width && to.width) {
+        const dx = from.left + from.width / 2 - (to.left + to.width / 2)
+        const dy = from.top + from.height / 2 - (to.top + to.height / 2)
+        const s = from.width / to.width
+        /* out of the header and down in an arc: it lifts a little first, then drops onto the back ropes */
+        anim = ref.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 1 },
+            { transform: `translate(${dx * 0.55}px, ${dy * 0.7 - 36}px) scale(${(s + 1) / 2})`, offset: 0.45 },
+            { transform: 'none', opacity: 1 }
+          ],
+          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        )
+        anim.onfinish = () => setAt('ring')
+      } else setAt('ring')
+    }, quiet ? 0 : 420)
+    return () => {
+      clearTimeout(t)
+      anim?.cancel()
+      delete root.dataset.pluxOut
+      ref?.removeEventListener('click', ask)
+      ref?.removeEventListener('keydown', key)
+    }
+  }, [])
+  return at
+}
+
+const TICK_WORD: Record<PlayedMatch['state'], string> = { counted: 'Counted', practice: 'Practice', split: 'Split', grading: 'Grading' }
+
+function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedMatch[]; onOpen: (m: PlayedMatch) => void }) {
+  const counted = PLAYED.filter((m) => m.state === 'counted').length
+  const ticks = [...PLAYED].reverse()
+  const line = (copy: boolean) => (
+    <span className="ar1-tron-run" aria-hidden={copy || undefined}>
+      {ticks.map((m) => (
+        <span key={m.id} className="ar1-tron-tick" data-state={m.state}>
+          <b>{TICK_WORD[m.state]}</b> {m.o.title}, {m.when.toLowerCase()}. {m.headline}
+        </span>
+      ))}
+    </span>
+  )
+  return (
+    <section className="ar1-tron" aria-label="The arena's screens">
+      <div className="ar1-tron-cube">
+        {/* left screen: the record, a cell a match, each opening its report */}
+        <div className="ar1-tron-face ar1-tron-l">
+          <div className="ar1-tron-screen">
+            <small>Played</small>
+            <b className="ar1-tron-num">{PLAYED.length}</b>
+            <ol className="ar1-tron-cells" aria-label={`${PLAYED.length} matches played`}>
+              {PLAYED.map((m) => (
+                <li key={m.id}>
+                  <button type="button" data-state={m.state} aria-label={`${m.o.title}, ${m.when}: ${TICK_WORD[m.state]}. ${m.headline}`} data-tip={`${m.o.title}, ${m.when.toLowerCase()}`} onClick={() => onOpen(m)} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        {/* the main screen: who you face next, loud */}
+        <div className="ar1-tron-face ar1-tron-main">
+          <div className="ar1-tron-screen" key={o.id}>
+            <small>Next opponent</small>
+            <span className="ar1-tron-opp">
+              <span className="ar1-tron-ic"><Icon name={o.icon} size={22} /></span>
+              <b>{o.title}</b>
+            </span>
+            <span className="ar1-tron-meta">{o.who} · {o.mins} min{o.timed ? ' · timed' : ''}</span>
+          </div>
+        </div>
+        {/* right screen: what counted */}
+        <div className="ar1-tron-face ar1-tron-r">
+          <div className="ar1-tron-screen">
+            <small>Counted</small>
+            <b className="ar1-tron-num is-amber">{counted}</b>
+            <span className="ar1-tron-meta">of {PLAYED.length} toward proof</span>
+          </div>
+        </div>
+      </div>
+      {/* the ring of LEDs under it: every match, newest first */}
+      <div className="ar1-tron-band">
+        {PLAYED.length ? (
+          <div className="ar1-tron-roll">
+            {line(false)}
+            {line(true)}
+          </div>
+        ) : (
+          <span className="ar1-tron-run"><span className="ar1-tron-tick">Nothing played yet. Your record starts with your first match.</span></span>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
   const offer = OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
@@ -119,7 +249,6 @@ function Home({ goal, setGoal, onEnter, home }: { goal: GoalId; setGoal: (g: Goa
   const axes = axesLive(goal, o, home.levels)
   const up = home.upcoming
   const PLAYED = playedOf(home.played)
-  const counted = PLAYED.filter((m) => m.state === 'counted').length
 
   const groups = [
     { word: 'Up next', items: [ROOMS[offer.next]!] },
@@ -152,6 +281,8 @@ function Home({ goal, setGoal, onEnter, home }: { goal: GoalId; setGoal: (g: Goa
     return () => clearTimeout(t)
   }, [looked, pick])
 
+  const plux = usePluxToRing()
+
   /* the bell: the slide waits on Touch gloves, then Go (the clash); the page turns once its check rests in the middle */
   const go = () => new Promise<void>((done) => {
     setBell('set')
@@ -174,7 +305,18 @@ function Home({ goal, setGoal, onEnter, home }: { goal: GoalId; setGoal: (g: Goa
             <span id="ar1-studio" className="ak-roster-word">Studio</span>
             <div className="ar1-tools">
               {STUDIO.map((t) => (
-                <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} data-tip={t.what} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
+                <a
+                  key={t.id}
+                  className="ar1-tool"
+                  href={`#${STUDIO_ROUTE[t.id]}`}
+                  data-tip={t.what}
+                  style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+                    e.preventDefault()
+                    onStudio(t.id)
+                  }}
+                >
                   <span className="ar1-tool-ic"><Icon name={t.icon} size={18} /></span>
                   <b>{t.word}</b>
                 </a>
@@ -183,12 +325,10 @@ function Home({ goal, setGoal, onEnter, home }: { goal: GoalId; setGoal: (g: Goa
           </nav>
         </div>
 
-        <section className="ar1-stage" data-bell={bell} aria-label="The match">
-          {/* the record, up top on the right: every match so far, one cell each */}
-          <section className="ar1-played" aria-labelledby="ar1-played">
-            <h2 id="ar1-played">Played <span>{PLAYED.length} · {counted} counted</span></h2>
-            {PLAYED.length ? <Record matches={PLAYED} onOpen={setOpen} say /> : <p className="an-meta">Nothing played yet. Your record starts with your first match.</p>}
-          </section>
+        <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
+          {/* the record hangs over the ring like an arena's screen cube (lead, 5 Dec: WWE's big screens): played on the
+              left face, the cells in the middle, counted on the right, and every match running on the band under it */}
+          <Jumbotron o={o} played={PLAYED} onOpen={setOpen} />
           <Ring
             bell={bell}
             referee={{ call, mood }}
@@ -277,6 +417,28 @@ export default function Arena() {
     sweepInto(() => (location.hash = route), { from })
   }
 
+  /* a studio is made ready in front of you (Entering): the page goes behind the scrim, the frame runs its steps under
+     the border beam, then opens out to the edges and you are in (lead, 5 Dec: "it should feel like an experience").
+     No lean or ripple on the way in. */
+  const [opening, setOpening] = useState<{ id: string; at: number; phase: EnteringPhase } | null>(null)
+  const openStudio = (id: string) => {
+    const route = STUDIO_ROUTE[id]
+    if (!route || opening) return
+    const steps = STUDIO_STEPS[id] ?? ['Setting up']
+    const at = (ms: number, f: () => void) => setTimeout(f, ms)
+    setOpening({ id, at: 0, phase: 'work' })
+    const lead = 600
+    steps.forEach((_, i) => i && at(lead + i * ENTER.step, () => setOpening((o) => o && { ...o, at: i })))
+    const ready = lead + steps.length * ENTER.step
+    at(ready, () => setOpening((o) => o && { ...o, at: steps.length }))
+    at(ready + 380, () => setOpening((o) => o && { ...o, phase: 'open' }))
+    at(ready + 380 + ENTER.open, () => {
+      location.hash = route
+      setOpening((o) => o && { ...o, phase: 'out' })
+    })
+    at(ready + 380 + ENTER.open + ENTER.out, () => setOpening(null))
+  }
+
   return (
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
@@ -305,9 +467,13 @@ export default function Arena() {
           <PitchRoom key={hash} goal={goal} onLeave={leave} />
         ) : talkOpp && talkAxis ? (
           <TalkRoom key={hash} o={talkOpp} room={talkId!} goal={goal} levels={levels} axis={talkAxis} onLeave={() => (location.hash = '')} />
-        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} home={home} />}
+        ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} onStudio={openStudio} home={home} />}
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
+      {opening && (() => {
+        const t = STUDIO.find((x) => x.id === opening.id)!
+        return <Entering art={<Icon name={t.icon} size={28} />} title={t.what} steps={STUDIO_STEPS[t.id] ?? ['Setting up']} at={opening.at} phase={opening.phase} tint={TINT(t.tint)} />
+      })()}
       <GlassPills />
       <Toaster />
     </Mvp.Provider>

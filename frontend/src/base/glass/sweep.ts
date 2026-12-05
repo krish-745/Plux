@@ -1,23 +1,22 @@
 /*
- * Funda's page turn: Liquid Glass's sweep (glass-sweep.ts) in our warm sky glow. For the few big moments only: the
- * onboarding entering the app, and picking your path on the Fork. Never an ordinary screen change or a Plux view swap:
- * those keep the page's own short fade, and the wave keeps its weight because it is rare.
+ * Funda's page turn. It used to be Liquid Glass's sweep (a wave or a ring); since 5 Dec it is the toast's lean
+ * everywhere: the page leans in towards what was pressed and softens in the toast's wide ring, and the change lands
+ * as it lets go (glass-gather.ts).
  *
- *   sweepInto(() => (location.hash = 'today'))                      // a wave rises from below, the new view behind it
- *   sweepInto(go, { from: button, work: save() })                    // a ring out of what was pressed, once `save()` settles
+ *   sweepInto(() => (location.hash = 'today'))                      // leans towards the bottom centre
+ *   sweepInto(go, { from: button, work: save() })                    // leans towards the button, once `save()` settles
  *
- * It returns false when nothing plays (reduced motion, no WebGL2, no view transitions, a hidden tab, a sweep already
- * on screen). `change` still runs then, at once, so the caller never has to turn the page itself. Nothing is fetched.
+ * It returns false when nothing plays (reduced motion, no WebGL2, a hidden tab). `change` still runs then, at once,
+ * so the caller never has to turn the page itself. Nothing is fetched.
  */
-import { sweepFrom, sweepPage, type SweepFrom, type SweepOptions } from './glass-sweep'
+import { type SweepFrom } from './glass-sweep'
+import { GATHER, gatherPage } from './glass-gather'
 
 export { pullPage, sweepFrom, sweepPage, SWEEP, type SweepFrom, type SweepOptions } from './glass-sweep'
 
 /** Deep sky, the warm glow, the brand amber's light, the pale of the glow's edge: back of the wake to its front. */
 export const GLOW_SWEEP = ['#2f66b8', '#e9876b', '#f0b36a', '#fbe7c6'] as const
 
-/** A quicker turn than the kit's showcase: the lean is felt, not watched. */
-const QUICK: SweepOptions['tune'] = { gather: 420, snap: 360, run: 1300, release: 700 }
 
 export type SweepIntoOptions = {
   /** Where the wave starts: a side of the screen (default `bottom`, where the glow rises from), or the element that was pressed (a ring out of it). */
@@ -37,13 +36,27 @@ function settle(change: () => unknown) {
 }
 
 export function sweepInto(change: () => unknown, opts: SweepIntoOptions = {}): boolean {
-  const { from = 'bottom', work = Promise.resolve(), slow = false, colors = GLOW_SWEEP } = opts
+  const { from = 'bottom', work = Promise.resolve() } = opts
   if (typeof window === 'undefined') {
     change()
     return false
   }
-  const place = typeof from === 'string' ? { at: { x: innerWidth / 2, y: from === 'top' ? 0 : innerHeight }, from } : sweepFrom(from, 'center')
-  const ok = sweepPage({ ...place, colors, work, tune: slow ? undefined : QUICK, change: () => settle(change) })
-  if (!ok) change()
-  return ok
+  /* No ring or wave any more (lead, 5 Dec: "remove that ripple animation everywhere, I want the toast animation"):
+     the page leans in towards what was pressed, the way it meets a toast (gatherPage), and the change lands as it
+     lets go. `slow` and `colors` are kept for old callers and do nothing now. */
+  const at =
+    typeof from === 'string'
+      ? { x: innerWidth / 2, y: from === 'top' ? 0 : from === 'left' ? innerHeight / 2 : innerHeight }
+      : (() => {
+          const r = from.getBoundingClientRect()
+          return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+        })()
+  const played = !!gatherPage(at)
+  if (!played && !opts.work) {
+    change()
+    return false
+  }
+  const lean = new Promise<void>((done) => setTimeout(done, played ? GATHER.in : 0))
+  void Promise.all([lean, work]).then(() => settle(change))
+  return played
 }

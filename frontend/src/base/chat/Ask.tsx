@@ -237,7 +237,7 @@ export function StepsForm({ spec, onFoot, onAnswer }: FormProps<'steps'>) {
     if (last) onAnswer({ steps: ans })
     else move(1)
   }
-  useEffect(() => onFoot({ label: last ? 'Done' : 'Next', ready, go, keys: true }))
+  useEffect(() => onFoot({ label: last ? 'Finish' : 'Next', ready, go, keys: true }))
   useEffect(() => list.current?.querySelector<HTMLElement>('[data-row], .cht-check [role=checkbox]')?.focus({ preventScroll: true }), [at])
   const ownIndex = q.options.length
   return (

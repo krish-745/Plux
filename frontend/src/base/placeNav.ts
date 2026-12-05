@@ -25,14 +25,34 @@ let seq = 0
 
 /* Places seen since this page load. A place opens with its full entrance only the first time; come back to it (by the
    nav, a link or the browser's back) and it is just there: no openings, no staggers, a plain crossfade. A reload
-   starts over. */
-const seen = new Set<string>()
+   starts over.
+   A place change that does load a new document (a plain link, /mvp#today forwarding to its riff) keeps the list in
+   sessionStorage, so only a real reload, or a new tab, plays the openings again. */
+const SEEN_KEY = 'funda.placesSeen'
+const seen = new Set<string>(readSeen())
+function readSeen(): string[] {
+  try {
+    if (typeof window === 'undefined') return []
+    const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (nav?.type === 'reload') return (sessionStorage.removeItem(SEEN_KEY), [])
+    return JSON.parse(sessionStorage.getItem(SEEN_KEY) || '[]') as string[]
+  } catch {
+    return []
+  }
+}
 let here: string | null = null
 /** The student is now at `url`: the place they left counts as seen. */
 export function notePlace(url: URL) {
   const p = placeOf(url)
   if (p === here) return
-  if (here) seen.add(here)
+  if (here) {
+    seen.add(here)
+    try {
+      sessionStorage.setItem(SEEN_KEY, JSON.stringify([...seen]))
+    } catch {
+      /* private mode: this page load still remembers */
+    }
+  }
   here = p
 }
 /** Has the student been to this place since the page loaded (and left it)? Screens skip their openings when so. */

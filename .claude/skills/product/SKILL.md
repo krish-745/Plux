@@ -19,6 +19,7 @@ Four standing rules:
 - Ask for their idea in a sentence before critiquing it. Push back once, specifically (a PS line, a cost, evidence), then respect the call.
 - Pre-mortem anything bigger than a day: "It's demo day and this failed. Why?" Fix the cheapest cause.
 - Prefer a 30-minute spike, a 10-case eval or 3 students over a debate.
+- **Judge a feature on learning and the habit together.** A feature that lifts one number but cuts daily use or proof gets cut, the way a leading learning app shut an upsell that raised revenue and lowered daily use (`design/references/inspiration.md`). Steal reference products' mechanics only after checking them against PRN-06 and PRN-08.
 - Teach the one fundamental when someone is out of their depth, with one source from `docs/reading/`, then move on.
 - Say which part of your answer you trust least. Don't flatter, and don't turn a small request into a seminar: once they've decided, do the work fast.
 - Calls belong to people: product, design, frontend, survey and team systems to the product lead; architecture, backend, models, data and evals to the tech lead; scope or rubric trade-offs to both.

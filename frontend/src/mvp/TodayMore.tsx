@@ -135,7 +135,7 @@ const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
  * Today is outlined, each dated exam sits on its own day with its short name, days gone are sunk. A course still
  * missing its date asks right on the calendar: tap its day (no date field), and the toast can undo it.
  */
-function ExamWeeks({ ask }: { ask: Exam | null }) {
+function ExamWeeks({ ask, onPicked }: { ask: Exam | null; onPicked?: () => void }) {
   const today = log.today
   const start = today - weekday(today)
   const last = Math.max(today + 20, ...exams.list.filter((e) => e.day !== null).map((e) => e.day!))
@@ -144,6 +144,7 @@ function ExamWeeks({ ask }: { ask: Exam | null }) {
   const pick = (d: number) => {
     if (!ask) return
     setExamDay(ask.course, d)
+    onPicked?.()
     toast(`${ask.short} ${ask.kind}, ${dayLabel(d)}`, { action: { label: 'Undo', onAction: () => { ask.day = null } } })
   }
   return (
@@ -186,9 +187,7 @@ export function ExamTile() {
           <span className="r-exam-head"><b>No exam dated yet</b></span>
         )}
         <ExamWeeks ask={ask} />
-        {ask ? (
-          <small className="r-exam-ask">When’s your {ask.short} {ask.kind}? Tap its day.</small>
-        ) : null}
+        {ask && <small className="r-exam-ask">Tap the day of your {ask.short} {ask.kind}.</small>}
         {next && (
           /* EXM-03: the paper behind the countdown */
           <a className="pill small ghosted r-exam-link" href="#map/exam">

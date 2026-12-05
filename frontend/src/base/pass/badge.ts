@@ -265,7 +265,7 @@ export function front(f: CardFace, chalk = PAPER) {
 
   /* who: a monogram in their chalk, then the name, big */
   const mx = 44 + 50
-  const my = 222
+  const my = 288
   x.beginPath()
   x.arc(mx, my, 50, 0, Math.PI * 2)
   if (f.name) {
@@ -286,14 +286,17 @@ export function front(f: CardFace, chalk = PAPER) {
     x.fill()
   }
 
-  let y = 368
+  let y = 498
+  const nx = mx + 50 + 28
   if (f.name) {
     x.fillStyle = PAPER
     let size = 76
     x.font = `800 ${size}px ${F.head}`
-    while (x.measureText(f.name).width > W - 88 && size > 40) x.font = `800 ${(size -= 4)}px ${F.head}`
-    x.fillText(f.name, 44, y)
-  } else bar(x, 44, y - 54, 300, 54)
+    while (x.measureText(f.name).width > W - 44 - nx && size > 36) x.font = `800 ${(size -= 4)}px ${F.head}`
+    x.textBaseline = 'middle'
+    x.fillText(f.name, nx, my + 4)
+    x.textBaseline = 'alphabetic'
+  } else bar(x, nx, my - 27, 300, 54)
 
   /* the degree, as outlined facts */
   chips(x, 44, 418, f.line?.split(/\s*·\s*/).filter(Boolean), false, [130, 110])

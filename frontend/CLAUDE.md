@@ -20,7 +20,8 @@ Style: 2 spaces, single quotes, no semicolons.
 | Path | What |
 |---|---|
 | `app/` | Routes. `/` is the frozen prototype, `/mvp` the PRD's MVP on sample data, `/lab` the avatar lab. All load a client-only root (`next/dynamic`, `ssr: false`) |
-| `src/base/` | Funda's screens and components. `App.tsx` switches screens on the URL hash (`#landing`, `#welcome`, `#today`, `#map`, `#you`, `#board`) |
+| `src/riffs/` | **The current screens.** The pinned entries in `src/riffs/versions.ts` are what we go ahead with (onboarding `/riffs/onboarding/v4`, Today `/riffs/today/v2`, Plan, Notebook, Arena, You). Show and screenshot these, not the `/mvp` hash screens |
+| `src/base/` | Shared components, tokens and the older `/mvp` hash screens (`#welcome`, `#today`, …), which the pinned riffs replace |
 | `src/base/*.css` | All styling: `base.css`, `transitions.css`, `bencho.css`, and `dialkit.css` (vendored, see below) |
 | `src/funda/` | Funda's avatar: `FundaAvatar.tsx` draws the engine on a canvas, `register.ts` swaps in Funda's head and face, `FundaLab.tsx` is the lab |
 | `src/mvp/` | What `/mvp` adds, behind `useMvp()`: the change log (`log.ts`), the next-step rule (`next.ts`), the institute calendar, the dock's sample replies (`professor.ts`), the Fork and Admin screens |

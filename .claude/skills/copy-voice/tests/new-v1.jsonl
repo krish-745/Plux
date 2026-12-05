@@ -1,0 +1,19 @@
+# 18 new strings for Notebook, board photos and mocks, written with copy-voice v1 on 2026-11-21.
+{"id":"n01","moment":"button","text":"Save to notebook"}
+{"id":"n02","moment":"celebration","text":"Saved. +1 in your {course} notebook."}
+{"id":"n03","moment":"empty","text":"Your {course} notebook is empty. Tap Save on anything the Board writes and it lands here."}
+{"id":"n04","moment":"plux","text":"You've saved {n} bits on {topic}. I can merge them into one page. Want to see it first?"}
+{"id":"n05","moment":"button","text":"Show me the merge"}
+{"id":"n06","moment":"plux","text":"You saved this one after missing it on {day}. It's due today. One quick question?"}
+{"id":"n07","moment":"plux","text":"Here's a draft of {unit}, from your class notes, weak spots first. Every line has its source."}
+{"id":"n08","moment":"serious","text":"I don't have class notes for {skill} yet, so I won't make any up. Your saved bits are below."}
+{"id":"n09","moment":"celebration","text":"Your end-sem page is ready. {n} topics, your weak ones on top."}
+{"id":"n10","moment":"button","text":"Snap the board"}
+{"id":"n11","moment":"loading","text":"Reading your photo…"}
+{"id":"n12","moment":"plux","text":"That's {topic}, from {course}. I filed it under {skill} and added 2 questions to tomorrow's deck."}
+{"id":"n13","moment":"error","text":"I couldn't read this one. Try again closer, with the board filling the frame."}
+{"id":"n14","moment":"serious","text":"This looks like an exam paper, so I'm not sending it anywhere. Type the question instead?"}
+{"id":"n15","moment":"plan","text":"Your class covered {topic} on {day}. I moved its lesson to a quick review, saving {mins} minutes."}
+{"id":"n16","moment":"label","text":"Flag for later"}
+{"id":"n17","moment":"plux","text":"{n} flagged, {m} missed. Save any of them to your notebook, answer and all."}
+{"id":"n18","moment":"plux","lang":"hinglish","text":"Photo mil gayi. {topic} hai, main ise {course} notebook mein daal deti hoon."}

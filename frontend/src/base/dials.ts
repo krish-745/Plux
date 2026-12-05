@@ -1,9 +1,9 @@
 /** DialKit: one panel tunes every screen, because everything reads these CSS variables. Dev tool only. */
-import { useDialKit } from 'dialkit'
-import { useEffect } from 'react'
+import { useDialKitController } from 'dialkit'
+import { useEffect, useRef } from 'react'
 import { lesson } from './lesson'
 import { LOGO_VARIANTS, logo, type LogoVariant } from './logoStore'
-import { BUTTON_STYLES, PALETTES } from './palettes'
+import { BUTTON_STYLES, PALETTES, type Palette } from './palettes'
 import { skyDials } from './skyDials'
 import { theme } from './theme'
 
@@ -32,13 +32,69 @@ interface Curve {
   ease?: number[]
 }
 
+/** `?palette=adobe-red` (any palette, by its name in kebab case) opens on that scheme with the sky in its colours, for comparing schemes by link. */
+const asked = typeof window === 'undefined' ? null : new URLSearchParams(location.search).get('palette')
+const pinned = PALETTES.find((p) => p.id.toLowerCase().replace(/\s+/g, '-') === asked?.toLowerCase())?.id
+
+/* The original theme: Chalkboard's colours under the Sky folder's own blue (Use my colours). The others let the sky follow the palette. */
+const ORIGINAL = 'Chalkboard'
+const start = pinned ?? ORIGINAL
+/* What the look uses when a palette brings no stock or brand of its own (look-ascii.css, base.css). */
+const STOCK: [string, string, string] = ['#2a2826', '#33302d', '#1e1c1b']
+const BRAND = '#d8a25e'
+const preset = (id: string) => PALETTES.find((p) => p.id === id) ?? PALETTES[0]!
+
+/** Every colour of a palette, as the Colours folder lays them out. */
+const coloursOf = (p: Palette): Record<string, string> => ({
+  'Sky deep': p.sky[0], 'Sky mid': p.sky[1], 'Sky bright': p.sky[2], 'Sky cloud': p.sky[3],
+  Ground: p.ground, Row: p.row, 'Row up': p.rowUp, Paper: p.paper,
+  Accent: p.accent, 'Accent ink': p.accentInk, Good: p.good, Note: p.note, Warm: p.warm,
+  'Card blue': p.cards.blue[0], 'Card blue ink': p.cards.blue[1], 'Card lav': p.cards.lav[0], 'Card lav ink': p.cards.lav[1],
+  'Card mar': p.cards.mar[0], 'Card mar ink': p.cards.mar[1], 'Card pis': p.cards.pis[0], 'Card pis ink': p.cards.pis[1],
+  Stock: (p.stock ?? STOCK)[0], 'Stock up': (p.stock ?? STOCK)[1], 'Stock sunk': (p.stock ?? STOCK)[2], Brand: p.brand ?? BRAND
+})
+/** The Colours folder back into a palette. Stock and brand stay unset while they match the look's own, so the original is untouched. */
+function paletteOf(id: string, c: Record<string, string>): Palette {
+  const stock: [string, string, string] = [c.Stock!, c['Stock up']!, c['Stock sunk']!]
+  return {
+    id,
+    sky: [c['Sky deep']!, c['Sky mid']!, c['Sky bright']!, c['Sky cloud']!],
+    ground: c.Ground!, row: c.Row!, rowUp: c['Row up']!, paper: c.Paper!,
+    accent: c.Accent!, accentInk: c['Accent ink']!, good: c.Good!, note: c.Note!, warm: c.Warm!,
+    cards: { blue: [c['Card blue']!, c['Card blue ink']!], lav: [c['Card lav']!, c['Card lav ink']!], mar: [c['Card mar']!, c['Card mar ink']!], pis: [c['Card pis']!, c['Card pis ink']!] },
+    ...(stock.join() === STOCK.join() ? {} : { stock }),
+    ...(c.Brand?.toLowerCase() === BRAND ? {} : { brand: c.Brand })
+  }
+}
+/** A palette as the code that would add it to palettes.ts. */
+function asCode(p: Palette) {
+  const q = (x: string) => `'${x}'`
+  const pair = ([f, i]: [string, string]) => `[${q(f)}, ${q(i)}]`
+  return [
+    '  {',
+    `    id: ${q(p.id)},`,
+    `    sky: [${p.sky.map(q).join(', ')}],`,
+    `    ground: ${q(p.ground)}, row: ${q(p.row)}, rowUp: ${q(p.rowUp)}, paper: ${q(p.paper)},`,
+    `    accent: ${q(p.accent)}, accentInk: ${q(p.accentInk)}, good: ${q(p.good)}, note: ${q(p.note)}, warm: ${q(p.warm)},`,
+    `    cards: { blue: ${pair(p.cards.blue)}, lav: ${pair(p.cards.lav)}, mar: ${pair(p.cards.mar)}, pis: ${pair(p.cards.pis)} }${p.stock || p.brand ? ',' : ''}`,
+    ...(p.stock || p.brand ? [`    ${[p.stock && `stock: [${p.stock.map(q).join(', ')}]`, p.brand && `brand: ${q(p.brand)}`].filter(Boolean).join(', ')}`] : []),
+    '  },'
+  ].join('\n')
+}
+
 export function useDials(defaultCollapsed = false) {
-  const v = useDialKit(
+  const ctl = useDialKitController(
     'Funda',
     {
     Theme: {
-      Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: 'Chalkboard' },
+      Palette: { type: 'select', options: PALETTES.map((p) => p.id), default: start },
       'Button style': { type: 'select', options: BUTTON_STYLES, default: 'Top light' }
+    },
+    /* Every colour of the palette picked above, refilled whenever the pick changes. Edits show live; nothing is saved. */
+    Colours: {
+      ...(Object.fromEntries(Object.entries(coloursOf(preset(start))).map(([k, c]) => [k, { type: 'color', default: c }])) as Record<string, { type: 'color'; default: string }>),
+      'Back to the preset': { type: 'action' },
+      'Copy as palette code': { type: 'action' }
     },
     Sky: {
       Scale: [0.67, 0, 1, 0.01],
@@ -51,7 +107,7 @@ export function useDials(defaultCollapsed = false) {
       Crest: [0.72, 0, 1, 0.01],
       'Home strength': [1, 0, 1, 0.01],
       'Onboarding hint': [0.9, 0, 1, 0.01],
-      'Use my colours': true,
+      'Use my colours': start === ORIGINAL,
       Deep: { type: 'color', default: '#0a1020' },
       Mid: { type: 'color', default: '#14305f' },
       Bright: { type: 'color', default: '#2f66b8' },
@@ -98,12 +154,34 @@ export function useDials(defaultCollapsed = false) {
       'Letter gap': [0, -0.06, 0.06, 0.002],
       'Line wobble': [1, 0, 2.4, 0.1]
     }
-  }, { defaultCollapsed })
+    }, {
+    defaultCollapsed,
+    onAction: (a) => {
+      const id = ctl.getValues().Theme.Palette as string
+      if (a.endsWith('Back to the preset')) ctl.setValues({ Colours: coloursOf(preset(id)) })
+      if (a.endsWith('Copy as palette code')) {
+        const code = asCode(paletteOf(`${id} (edited)`, ctl.getValues().Colours as unknown as Record<string, string>))
+        console.log(code)
+        void navigator.clipboard?.writeText(code).catch(() => {})
+      }
+    }
+  })
+  const v = ctl.values
+
+  /* Picking a palette is picking a whole theme: its colours fill the folder, and only the original keeps the Sky folder's blue. */
+  const shown = useRef(v.Theme.Palette as string)
+  useEffect(() => {
+    const id = v.Theme.Palette as string
+    if (id === shown.current) return
+    shown.current = id
+    ctl.setValues({ Colours: coloursOf(preset(id)), Sky: { 'Use my colours': id === ORIGINAL } })
+  }, [v.Theme.Palette])
 
   useEffect(() => {
     const s = document.documentElement.style
     const d = v
     theme.paletteId = d.Theme.Palette as string
+    theme.override = paletteOf(theme.paletteId, d.Colours as unknown as Record<string, string>)
     theme.buttonStyle = d.Theme['Button style'] as string
     const k = d.Sky
     Object.assign(skyDials, { scale: k.Scale, warp: k.Warp, wind: k.Wind, speed: k.Speed, direction: k.Direction, noise: k.Noise, crest: k.Crest, custom: k['Use my colours'], colors: [k.Deep, k.Mid, k.Bright, k.Cloud] })

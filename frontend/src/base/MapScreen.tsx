@@ -63,7 +63,7 @@ const EXPLAIN: Record<string, string> = {
   journey: 'Your courses, term by term, and the cards each one feeds.',
   skills: 'How the skills in this course build on each other.',
   history: 'Every change, newest first, with a way to undo it.',
-  goals: 'Each goal with what you want and what you’ve shown, kept apart.',
+  goals: 'Each goal shows your target and progress separately.',
   exam: 'What past papers asked, most often first, and where you stand on each.'
 }
 const SKILL_MOOD: Record<State, MoodId> = { proven: 'proven', going: 'listening', shaky: 'notYet', new: 'notStarted' }

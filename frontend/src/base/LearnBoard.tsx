@@ -2,7 +2,10 @@
  * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
  * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { ENTER, Entering } from './Entering'
+import { placeHref } from './places'
+import { goPlace } from './placeNav'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
 import AnswerChoices from './AnswerChoices'
@@ -267,9 +270,9 @@ function createBoard(mvp = false, showTour = true) {
   }
 
   const LEAVE = [
-    { href: '#today', icon: 'home', t: 'Home', i: 2 },
-    { href: '#map', icon: 'map', t: 'Plan', i: 1 },
-    { href: '#you', icon: 'user', t: 'You', i: 0 }
+    { href: placeHref('today'), icon: 'home', t: 'Home', i: 2 },
+    { href: placeHref('map'), icon: 'map', t: 'Plan', i: 1 },
+    { href: placeHref('you'), icon: 'user', t: 'You', i: 0 }
   ]
 
 
@@ -826,11 +829,11 @@ function createBoard(mvp = false, showTour = true) {
     try {
       for (let i = 0; i < steps.length; i++) {
         S.loadingAt = i
-        await wait(760, id)
+        await wait(ENTER.step, id)
       }
       S.loadingAt = steps.length
       face.current?.react('cheer')
-      await wait(460, id)
+      await wait(380 + ENTER.open, id)
       S.phase = 'guess'
     } catch (e) {
       if (e !== stale) throw e
@@ -1136,7 +1139,7 @@ function createBoard(mvp = false, showTour = true) {
   /** Out of a lesson goes to a blank board. Out of a blank board goes home. */
   function exitBoard() {
     if (S.phase === 'idle') {
-      location.hash = 'today'
+      void goPlace(placeHref('today'))
       return
     }
     reset()
@@ -1708,41 +1711,16 @@ export default function LearnBoard({ card }: { card?: string }) {
             )}
           </section>
         ) : phase === 'loading' ? (
+          /* the way into a lesson: the same Entering as an Arena studio, inside the board's own frame */
           <section className="loading">
-            <div className="named">
-              <ul>
-                {S.loadingSteps.map((s, i) => (
-                  <li key={s} className={cx({ done: i < S.loadingAt, now: i === S.loadingAt })}>
-                    <span className="tick">
-                      {i < S.loadingAt && (
-                        <span className="t-success-check" data-state="in">
-                          {mvp ? (
-                            <Icon name="check" size={14} />
-                          ) : (
-                          <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M6 13l4 4 8-9" />
-                          </svg>
-                          )}
-                        </span>
-                      )}
-                    </span>
-                    <span className={cx({ 't-shimmer': i === S.loadingAt })} data-text={s}>
-                      {s}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {S.drawingOut && (
-                <p className="drawing-out" role="status">
-                  Drawing it out.
-                </p>
-              )}
-              {S.loadingAt >= 1 && (
-                <div className="cover pop-in">
-                  <Dim name={(S.scene && ART[b.X.loaded?.scene.kind ?? 'tree']) || 'tree'} size={92} />
-                </div>
-              )}
-            </div>
+            <Entering
+              inline
+              art={<Dim name={(S.scene && b.X.loaded && ART[b.X.loaded.scene.kind]) || 'tree'} size={44} />}
+              title={S.scene && b.X.loaded ? topicOf(b.sc().card, b.sc().title) : (card && stockFor(card) ? topicOf(card, stockFor(card)!.title) : 'Your lesson')}
+              steps={S.drawingOut ? [...S.loadingSteps, 'Drawing it out'] : S.loadingSteps}
+              at={S.loadingAt}
+              phase={S.loadingAt >= S.loadingSteps.length && S.loadingSteps.length > 0 ? 'open' : 'work'}
+            />
           </section>
         ) : phase === 'guess' ? (
           <section className="guess">
@@ -1763,7 +1741,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   void b.teach()
                 }}
               >
-                Don’t ask before lessons
+                Skip lesson prompts
               </button>
             </div>
           </section>
@@ -1998,7 +1976,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <button className="pill dark" onClick={() => void b.startLesson()}>
                       Try a fresh tree
                     </button>
-                    <a className="pill outline" href="#today">
+                    <a className="pill outline" href={placeHref('today')}>
                       Back to today
                     </a>
                   </div>
@@ -2097,18 +2075,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
-                <ComposerPrimitive.Root className="field" inert={!S.typing}>
-                  <ComposerPrimitive.Input
-                    ref={(el: HTMLTextAreaElement | null) => {
-                      b.inputEl.current = el
-                    }}
-                    rows={1}
-                    maxRows={1}
-                    placeholder={b.placeholder()}
-                    aria-label="Your message"
-                    tabIndex={S.typing ? 0 : -1}
-                  />
-                </ComposerPrimitive.Root>
+                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
               ) : (
               <form
                 className="field"
@@ -2223,7 +2190,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   <i style={{ transform: 'scaleX(0.14)' }} />
                 </div>
                 <button className="pill accent" onClick={() => (S.topicsOpen = false)}>
-                  Go to next topic <Icon name="arrow" size={15} />
+                  Next topic <Icon name="arrow" size={15} />
                 </button>
               </div>
               <ul className="units">
@@ -2273,7 +2240,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 ))}
               </div>
               <textarea rows={3} placeholder="Tell us what you saw (optional)" aria-label="Details" />
-              <p className="muted">This moment on the board is attached for you.</p>
+              <p className="muted">This board moment is attached.</p>
               <button className="pill accent block">Send</button>
             </form>
           </div>
@@ -2321,7 +2288,7 @@ function TopicsSheet({ b }: { b: Board }) {
           <ProgressIndicator className="ui-progress-ind" />
         </ProgressTrack>
       </Progress>
-      <p className="mv-topics-next">Next: deleting a node. Then 11 more before the mid-sem.</p>
+      <p className="mv-topics-next">Next: delete a node. 11 more before mid-sem.</p>
       <ul className="mv-topics">
         {units.map((u) => (
           <li key={u.t} className={cx({ now: u.now })} aria-current={u.now ? 'step' : undefined}>
@@ -2389,10 +2356,10 @@ function MakeNotes({ card }: { card: string }) {
     <section className="mv-make-notes" aria-label="Make me notes">
       <h4>From your class notes</h4>
       {!lines.length ? (
-        <p className="muted">No class notes for this topic yet. Add a page in Notebook and Plux can draft from it.</p>
+        <p className="muted">No class notes for this topic. Add a Notebook page for Plux to draft from.</p>
       ) : kept ? (
         <p className="muted">
-          <Icon name="check" size={13} /> Your notes for this are in the Notebook.
+          <Icon name="check" size={13} /> Your notes are in the Notebook.
         </p>
       ) : !open ? (
         <button className="pill small ghosted" onClick={() => makeNotes(`Notes for ${skill}`, [skill!])}>
@@ -2764,7 +2731,7 @@ function SceneEnd({ b }: { b: Board }) {
         {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
         {reveal ? (
           <div className="row">
-            <a className="pill dark" href="#today">
+            <a className="pill dark" href={placeHref('today')}>
               Back to today
             </a>
             <a className="pill outline" href="#board">
@@ -2776,7 +2743,7 @@ function SceneEnd({ b }: { b: Board }) {
           <a className="pill dark" href="#board">
             Another lesson
           </a>
-          <a className="pill outline" href="#today">
+          <a className="pill outline" href={placeHref('today')}>
             Back to today
           </a>
         </div>
@@ -2823,3 +2790,16 @@ function IntroDemo({ art }: { art: string }) {
     </div>
   )
 }
+
+/* The dock's composer, kept out of the board's renders: the board re-renders on every beat, and assistant-ui's input
+   (react-textarea-autosize) measured itself, forcing a layout, each time. It only needs its own props. */
+const BoardComposer = memo(function BoardComposer({ typing, placeholder, into }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null } }) {
+  const ref = useCallback((el: HTMLTextAreaElement | null) => {
+    into.current = el
+  }, [into])
+  return (
+    <ComposerPrimitive.Root className="field" inert={!typing}>
+      <ComposerPrimitive.Input ref={ref} rows={1} maxRows={1} placeholder={placeholder} aria-label="Your message" tabIndex={typing ? 0 : -1} />
+    </ComposerPrimitive.Root>
+  )
+})

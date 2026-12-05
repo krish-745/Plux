@@ -85,7 +85,7 @@ describe('the voice room', () => {
 
   it('a whole call works in text, with no microphone', async () => {
     render(<Room />)
-    expect(screen.getByText('Uses your microphone level only, if you allow it.')).toBeTruthy()
+    expect(screen.getByText('Uses mic level only, if you allow it.')).toBeTruthy()
     act(() => fireEvent.click(screen.getByRole('button', { name: 'Type instead' })))
     await act(async () => void vi.advanceTimersByTime(2000))
     const box = screen.getByLabelText('Your answer')

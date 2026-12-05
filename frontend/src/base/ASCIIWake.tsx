@@ -558,7 +558,7 @@ export default function ASCIIWake({ className, ref, ...given }: WakeProps & { cl
       className={['asc', className].filter(Boolean).join(' ')}
       style={{ width: `${k.W}px`, height: `${k.H}px` }}
       role="img"
-      aria-label="A field of dots that a pointer drags a wake through"
+      aria-label="Dots trail the pointer"
       onPointerEnter={(e) => k.enter(e.nativeEvent)}
       onPointerMove={(e) => k.move(e.nativeEvent)}
       onPointerLeave={k.leave}

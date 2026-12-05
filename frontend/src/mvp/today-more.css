@@ -125,4 +125,3 @@ button.r-day:focus-visible { outline: 2px solid var(--brand-amber); outline-offs
 
 .r-offer .r-chips, .r-week .r-chips { justify-content: flex-start; }
 /* hovered, the popover softens what's just around it: a subtle blur that fades out a little way from its edge, never the whole page */
-.m-exam .r-exam-pop::before { --feather: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent), linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent); content: ''; position: absolute; inset: -32px; z-index: -1; border-radius: 52px; pointer-events: none; -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); -webkit-mask: var(--feather); -webkit-mask-composite: source-in; mask: var(--feather); mask-composite: intersect; }

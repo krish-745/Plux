@@ -44,12 +44,6 @@
 @keyframes pl-in { from { opacity: 0; scale: 1.08; } }
 @keyframes pl-in-prev { from { opacity: 0; scale: 0.92; } }
 
-/* the end of a distance: one quiet line, what's next and that scrolling on gets there */
-.pl-end { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; align-self: center; margin-top: 96px; padding: 10px 18px; border: 0; border-radius: var(--tile-r); background: none; color: var(--tile-ink); font: inherit; font-size: var(--t-small); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
-.pl-end b { color: var(--tile-ink-hi); font-weight: 600; }
-.pl-end-chev { rotate: 90deg; animation: pl-bob 2.4s var(--m-out) infinite; }
-@keyframes pl-bob { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 3px; } }
-@media (hover: hover) and (pointer: fine) { .pl-end:hover { background: var(--tile-hover); color: var(--tile-ink-hi); } }
 
 /* ── a distance's head: the title left, its own controls at the right ── */
 .pl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; min-height: 76px; }
@@ -122,7 +116,7 @@
 .pl-dev .pill.small { height: 30px; font-size: var(--t-caption); box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pl-body.in-next, .pl-body.in-prev, .pl-swap, .pl-end-chev { animation: none !important; }
+  .pl-body.in-next, .pl-body.in-prev, .pl-swap { animation: none !important; }
 }
 
 /* a proof word, in words first and tinted second */

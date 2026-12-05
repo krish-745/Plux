@@ -19,16 +19,18 @@ export interface PassProps {
   strapLength?: number
   /** the strap's swing in from the side on first show (default on); off when the column is too narrow for it */
   intro?: boolean
+  /** the chalk their points earned (economy CHALK, #rrggbb): the monogram's colour; default white */
+  chalk?: string
   className?: string
 }
 
-export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, intro = true, className }: PassProps) {
+export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, intro = true, chalk, className }: PassProps) {
   const [fonts, setFonts] = useState(false)
   useEffect(() => {
     void fontsReady().then(() => setFonts(true))
   }, [])
   const key = JSON.stringify(face)
-  const img = useMemo(() => (fonts ? front(face) : undefined), [key, fonts])
+  const img = useMemo(() => (fonts ? front(face, chalk) : undefined), [key, chalk, fonts])
   const rearKey = JSON.stringify(rearFace ?? {})
   const rear = useMemo(() => (fonts ? back(rearFace) : undefined), [rearKey, fonts])
   const band = useMemo(() => (fonts ? strap() : undefined), [fonts])
