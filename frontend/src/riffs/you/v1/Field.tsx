@@ -14,7 +14,7 @@ import { useTrack } from '@/base/store'
 import { CLAIM, DAYS, HABITS, shortDay } from './data'
 import { loadYou } from './api'
 import { record } from './record'
-import { act, beliefs, heatAt, live, nameOf, proofsAt, you, type SectionId } from './state'
+import { act, beliefs, claimShown, heatAt, live, nameOf, proofsAt, you, type SectionId } from './state'
 
 export type Kind = 'proof' | 'said' | 'noticed' | 'grades'
 export const KINDS: { k: Kind; word: string; sub: string }[] = [
@@ -35,7 +35,7 @@ export interface Dot { id: string; kind: Kind; what: string; when?: string; holl
 
 /** the dots, from the record as it is right now */
 export function useDots(): Dot[] {
-  useTrack(record, live)
+  useTrack(record, live, you)
   {
     const out: Dot[] = []
     for (let i = 0; i < DAYS; i++) {
@@ -47,13 +47,13 @@ export function useDots(): Dot[] {
       }
     }
     for (const b of beliefs()) if (record.beliefs[b.id]?.provedOn) out.push({ id: `pt-${b.id}`, kind: 'proof', what: `${nameOf(b.id)}: the 60-second check`, when: 'Today' })
-    if (record.claim === 'proved') out.push({ id: 'pt-claim', kind: 'proof', what: `${CLAIM.t}: proved what you said`, when: 'Today' })
+    if (claimShown() && record.claim === 'proved') out.push({ id: 'pt-claim', kind: 'proof', what: `${CLAIM.t}: proved what you said`, when: 'Today' })
     for (const k of record.kept) {
       const noticed = /^From \d/.test(k.from)
       out.push({ id: `k-${k.id}`, kind: noticed ? 'noticed' : 'said', what: k.fact, when: k.day, hollow: k.status === 'proposed' })
     }
     // GAP: the claim offer is sample (CLAIM); no route lists open chat claims yet. Habits and grades come from other lanes' state.
-    if (record.claim === 'open' || record.claim === 'later') out.push({ id: 'claim', kind: 'said', what: CLAIM.said, when: CLAIM.when, hollow: true })
+    if (claimShown() && (record.claim === 'open' || record.claim === 'later')) out.push({ id: 'claim', kind: 'said', what: CLAIM.said, when: CLAIM.when, hollow: true })
     for (const b of beliefs()) { const d = record.beliefs[b.id]?.disputed; if (d) out.push({ id: `d-${b.id}`, kind: 'said', what: `${nameOf(b.id)}: you say “${d}”`, when: 'Today' }) }
     if (record.habits) out.push({ id: 'habit', kind: 'noticed', what: HABITS.line, when: `${HABITS.weeks} weeks` })
     for (const r of record.rows) if (r.grade) out.push({ id: `g-${r.id}`, kind: 'grades', what: `${r.code} ${r.t}: ${r.grade}`, when: r.term })
@@ -85,7 +85,7 @@ function useTransition(dots: Dot[]) {
 export function advice(): { line: string; go: string; to: SectionId } | null {
   const d = beliefs().find((b) => record.beliefs[b.id]?.disputed)
   if (d) return { line: `You and I disagree on ${nameOf(d.id)}. A minute settles it.`, go: 'Settle it', to: 'beliefs' }
-  if (record.claim === 'open') return { line: `You said you know ${CLAIM.t}. Sixty seconds and it skips your plan.`, go: 'Prove it', to: 'beliefs' }
+  if (claimShown() && record.claim === 'open') return { line: `You said you know ${CLAIM.t}. Sixty seconds and it skips your plan.`, go: 'Prove it', to: 'beliefs' }
   const proposed = record.kept.filter((k) => k.status === 'proposed').length
   if (proposed) return { line: `${proposed} thing${proposed > 1 ? 's' : ''} you said ${proposed > 1 ? 'wait' : 'waits'} for your yes before I keep ${proposed > 1 ? 'them' : 'it'}.`, go: 'Look', to: 'keeps' }
   if (record.stillTrue === 'open') return { line: 'One thing I keep may be out of date.', go: 'Check it', to: 'keeps' }
