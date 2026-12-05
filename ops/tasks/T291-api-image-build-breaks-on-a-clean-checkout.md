@@ -32,3 +32,5 @@ Then check the image still stays under 5 GB and the other services (web, tts, vo
 **Note 2026-12-05 (tech-pm):** found by the end-term report helper, reproduced from a clean export. Fix verification result is added below when the rebuild finishes.
 
 **Note 2026-12-05 (tech-pm), fix NOT yet verified:** the first clean build showed the 5 missing-path errors above. Re-runs with the patch stopped earlier, at step 7, on a local Docker snapshot error ("failed to stat active key ... snapshot not found", also after a build-cache prune), so this PC never reached the COPY steps. Please test the patch on a healthy Docker (ideally arm64).
+
+**Note 2026-12-05 (tech-pm):** a second helper found a 6th path missing on v2-final bcd347c7: `seed/rules` (also COPYed, not in the allowlist). Add `!seed/rules/**` to the patch above. Note both helpers ran on the same PC whose Docker fails at step 3-7 with a snapshot error, so the patched build is still untested anywhere.
