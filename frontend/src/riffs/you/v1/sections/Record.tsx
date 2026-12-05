@@ -6,6 +6,7 @@
  * An unknown CGPA is asked for, never assumed. Grades shape the plan; only checks make something Proven.
  */
 import { useEffect, useState, type CSSProperties } from 'react'
+import UnderTabs from '../Tabs'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -24,7 +25,7 @@ function GradePick({ r }: { r: Row }) {
   const [open, setOpen] = useState(false)
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className={cx('pill small ghosted yr-grade', !r.grade && 'empty')} aria-label={`${r.code} grade`}>{r.grade ?? 'Add'}</PopoverTrigger>
+      <PopoverTrigger className={cx('yr-grade-t', !r.grade && 'empty')} aria-label={`${r.code} grade`}>{r.grade ?? 'Add'}</PopoverTrigger>
       <PopoverContent className="ui-pop yr-gradepop" side="bottom" align="end" sideOffset={8}>
         <div className="yr-gradegrid">
           {GRADES.map((g) => <button key={g} type="button" className={cx('pill small ghosted', r.grade === g && 'picked')} onClick={() => { setGrade(r.id, g as Grade); setOpen(false) }}>{g}</button>)}
@@ -44,27 +45,22 @@ function Terms() {
   // live: a term has a record when the backend has rows for it
   const recordTerms: readonly string[] = more.record.live ? [...new Set(record.rows.map((r) => r.term))] : RECORD_TERMS
   return (
-    <div className="yr-terms" role="tablist" aria-label="Terms">
-      {TERMS.map((t) => {
+    <UnderTabs
+      className="yr-terms"
+      label="Terms"
+      value={record.term}
+      onChange={(t) => (record.term = t)}
+      items={TERMS.map((t) => {
         const has = recordTerms.includes(t.n)
         const spi = has ? termSpi(t.n) : null
-        return (
-          <button
-            key={t.n}
-            type="button"
-            role="tab"
-            aria-selected={record.term === t.n}
-            disabled={!has && t.state !== 'now'}
-            className={cx('yr-term', record.term === t.n && 'on', t.state)}
-            onClick={() => (record.term = t.n)}
-          >
-            <b>{t.n}</b>
-            <span className="num">{spi ?? (t.state === 'now' ? 'Now' : '—')}</span>
-            <span className="yr-faint num">{t.credits} cr</span>
-          </button>
-        )
+        return {
+          value: t.n,
+          disabled: !has && t.state !== 'now',
+          className: cx('yr-term', t.state),
+          label: <><span className="yr-term-n">{t.n}</span><b className="num">{spi ?? (t.state === 'now' ? 'Now' : '—')}</b></>,
+        }
       })}
-    </div>
+    />
   )
 }
 
@@ -90,7 +86,7 @@ function Courses() {
         </table>
       )}
       <p className="yr-replan" aria-live="polite">
-        {record.replan ? <><span className="ui-status" data-state="needs">Plan moved</span><span>{record.replan.line}</span><button type="button" className="pill small ghosted" onClick={undoGrade}><Icon name="undo" size={14} />Undo</button></> : <span className="yr-faint">Grades shape your plan. Only checks make something Proven.</span>}
+        {record.replan ? <><span className="ui-status" data-state="needs">Plan moved</span><span>{record.replan.line}</span><button type="button" className="yr-link" onClick={undoGrade}><Icon name="undo" size={14} />Undo</button></> : <span className="yr-faint">Grades shape your plan. Only checks make something Proven.</span>}
       </p>
     </div>
   )
@@ -105,7 +101,7 @@ function Import() {
   if (f.step === 'idle') return (
     <div className="yr-import idle">
       <button type="button" className="pill small matte" onClick={() => importStep('consent')}><Icon name="plus" size={14} />Add a term</button>
-      <button type="button" className="pill small ghosted" onClick={() => addTypedRow(record.term)}>Type a course instead</button>
+      <button type="button" className="yr-link" onClick={() => addTypedRow(record.term)}>Type a course instead</button>
     </div>
   )
   return (
@@ -143,8 +139,8 @@ function Import() {
   )
 }
 
-/** the runway: credits, the rules with their sources, the CGPA you have and, apart from it, what's needed */
-function Runway() {
+/** the two numbers the record comes to: the CGPA you have (the projection kept apart from it), and the credits */
+function Standing() {
   useTrack(record, more)
   const c = cgpa()
   const [typed, setTyped] = useState('')
@@ -154,45 +150,54 @@ function Runway() {
   const terms = CREDITS.perTermAhead.length + 1
   const need = c == null ? null : Math.max(0, (RECORD.target * (done + left) - c * done) / left)
   return (
-    <aside className="yr-runway" aria-label="Your runway">
-      <div className="yr-run-block">
-        <span className="pill small ghosted ui-pill-meter yr-credits" style={{ '--v': done / CREDITS.total } as CSSProperties}>
-          Credits <b className="num">{done} of {CREDITS.total}</b>
-          <svg className="ui-pill-meter-ring" aria-hidden><rect pathLength="1" /></svg>
-        </span>
-        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
-      </div>
-      <div className="yr-run-block">
+    <div className="yr-figs">
+      <div className="yr-figbox">
+        <span className="yr-h">CGPA so far</span>
         {c != null ? <>
-          <p className="yr-cgpa"><b className="num">{c.toFixed(2)}</b><span>CGPA so far</span></p>
-          <p className="yr-proj">
-            <span className="yr-proj-tag">Projection</span>
+          <p className="yr-figrow"><b className="num">{c.toFixed(2)}</b></p>
+          <p className="yr-faint">
             {need != null && need <= 10
-              ? <>To reach <b className="num">{RECORD.target.toFixed(1)}</b> by Sem 8: about <b className="num">{need.toFixed(2)}</b> a term.</>
+              ? <>Projection: about <span className="num yr-ink-soft">{need.toFixed(2)}</span> a term reaches {RECORD.target.toFixed(1)} by Sem 8.</>
               : <>A {RECORD.target.toFixed(1)} isn’t reachable now. Plux plans for the cut-off instead.</>}
           </p>
-          <button type="button" className="pill small ghosted" onClick={() => (record.cgpaKnown = false, record.cgpaTyped = null)}>Don’t know it</button>
+          <span className="yr-acts"><button type="button" className="yr-link" onClick={() => (record.cgpaKnown = false, record.cgpaTyped = null)}>I don’t know mine</button></span>
         </> : (
           <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (n > 0 && n <= 10) { record.cgpaTyped = n; void saveCgpa(n) } }}>
             <p><b>What’s your CGPA so far?</b> <span className="yr-faint">Plux won’t guess. Until you say, the plan leaves the cut-off out.</span></p>
             <span className="yr-prop-acts">
               <input className="yr-input num" inputMode="decimal" placeholder="7.7" value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Your CGPA" />
               <button type="submit" className="pill small matte accent">Save</button>
-              <button type="button" className="pill small ghosted" onClick={() => (record.cgpaKnown = true)}>Use the record</button>
+              <button type="button" className="yr-link" onClick={() => (record.cgpaKnown = true)}>Use the record</button>
             </span>
           </form>
         )}
       </div>
-      <ul className="yr-rules" aria-label="Rules that apply">
+      <div className="yr-figbox">
+        <span className="yr-h">Credits</span>
+        <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num">of {CREDITS.total}</span></p>
+        <span className="yr-bar" style={{ '--v': done / CREDITS.total } as CSSProperties}><i /></span>
+        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
+      </div>
+    </div>
+  )
+}
+
+/** the rules the plan follows, each with where it comes from */
+function Rules() {
+  return (
+    <section className="yr-sub" aria-labelledby="yr-rules-h">
+      <h3 id="yr-rules-h" className="yr-h">Rules your plan follows</h3>
+      <ul className="yr-rules">
         {RULES.map((r) => (
           <li key={r.t}>
-            <span><b>{r.t}</b> <span className="num">{r.value}</span></span>
+            <span>{r.t}</span>
+            <b className="num">{r.value}</b>
             <span className="yr-faint">{r.source}{r.verified ? '' : ' · not checked yet'}</span>
           </li>
         ))}
       </ul>
-      <p className="yr-elsewhere"><span className="yr-faint">Every change to your plan is in Plan.</span><a className="pill small ghosted" href="/riffs/plan/v1?d=degree">Plan history<Icon name="arrow" size={14} /></a></p>
-    </aside>
+      <p className="yr-elsewhere"><span className="yr-faint">Every change to your plan is kept in</span><a className="yr-link" href="/riffs/plan/v1?d=degree">Plan history<Icon name="arrow" size={13} /></a></p>
+    </section>
   )
 }
 
@@ -200,12 +205,13 @@ export default function Record() {
   useEffect(() => { if (!underTest()) void reloadRecord() }, [])
   return (
     <div className="yr-record">
+      <Standing />
       <div className="yr-record-main">
         <Terms />
         <Courses />
         <Import />
       </div>
-      <Runway />
+      <Rules />
     </div>
   )
 }

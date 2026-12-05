@@ -6,63 +6,78 @@
  */
 import { useEffect, useState } from 'react'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, GlassSlideToConfirm } from '@/base/glass'
+import { GlassSwitch, GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, GlassSlideToConfirm } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { KEEP_GROUPS, STILL_TRUE, type Kept } from '../data'
+import { explain } from '../explain'
 import { answerStillTrue, record } from '../record'
 import { live } from '../state'
 import { declineK, downloadK, editK, forgetAllK, forgetK, keepK, loadYou, pauseK, pinK } from '../api'
 
-function Fact({ k }: { k: Kept }) {
+const ICON: Record<string, string> = { Goals: 'flag', 'About you': 'user', 'How you like to learn': 'bulb', 'Coming up': 'calendar', 'This semester': 'book', Changed: 'cycle' }
+
+/** one fact, as one of Today's rows. A tap asks Plux where it heard it (the sidebar answers); Edit and Forget wait at
+ *  the row's end and come up with it. */
+function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
   useTrack(live)
   /* a live memory (m16...) can be pinned; a rejected or expired one (Changed) can't be edited on the backend */
   const liveId = live.memIds[k.id] != null
   const pinned = !!live.pinned[k.id]
   const [editing, setEditing] = useState(false)
   const [v, setV] = useState(k.fact)
+  const where = () => {
+    onPick()
+    explain(`Where did you hear “${k.fact.length > 48 ? `${k.fact.slice(0, 47).trimEnd()}…` : k.fact}”?`,
+      `${k.from}, ${k.day}.${k.replaces ? ` It replaced “${k.replaces}”.` : ''} I use it when I plan your week. Change it or tell me to forget it, and the plan follows.`,
+      [`${k.from}, ${k.day}`])
+  }
+  if (editing) return (
+    <li className="yr-t on editing">
+      <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); void editK(k.id, v); setEditing(false) }}>
+        <input className="yr-input" value={v} onChange={(e) => setV(e.target.value)} aria-label="Edit what Plux keeps" autoFocus />
+        <button type="submit" className="pill small matte accent">Save</button>
+        <button type="button" className="yr-link" onClick={() => (setV(k.fact), setEditing(false))}>Cancel</button>
+      </form>
+    </li>
+  )
   return (
-    <li className={cx('yr-fact', editing && 'editing')}>
-      {editing ? (
-        <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); void editK(k.id, v); setEditing(false) }}>
-          <input className="yr-input" value={v} onChange={(e) => setV(e.target.value)} aria-label="Edit what Plux keeps" autoFocus />
-          <button type="submit" className="pill small matte accent">Save</button>
-          <button type="button" className="pill small ghosted" onClick={() => (setV(k.fact), setEditing(false))}>Cancel</button>
-        </form>
-      ) : (
-        <>
-          <p className="yr-fact-t">{k.replaces ? <><s className="yr-faint">{k.replaces}</s> <Icon name="arrow" size={13} /> {k.fact}</> : k.fact}</p>
-          <p className="yr-fact-from"><span>{k.from}</span><span className="num">{k.day}</span></p>
-          <span className="yr-fact-acts">
-            {liveId && k.status === 'active' && <button type="button" className="pill small ghosted" aria-pressed={pinned} onClick={() => void pinK(k.id, !pinned)}>{pinned ? 'Unpin' : 'Pin'}</button>}
-            {!(liveId && k.status === 'older') && <button type="button" className="pill small ghosted" onClick={() => setEditing(true)}>Edit</button>}
-            <button type="button" className="pill small ghosted" onClick={() => void forgetK(k.id)}>Forget</button>
-          </span>
-        </>
-      )}
+    <li className={cx('yr-t has-quick', on && 'on')}>
+      <button type="button" className="yr-t-main" aria-pressed={on} onClick={where}>
+        <span className="yr-t-ic"><Icon name={ICON[k.group] ?? 'quotes'} size={18} /></span>
+        <span className="yr-t-text">
+          <span className="yr-t-title wrap">{k.replaces ? <><s className="yr-faint">{k.replaces}</s> <Icon name="arrow" size={13} /> {k.fact}</> : k.fact}</span>
+          <span className="yr-t-meta">{k.from} · <span className="num">{k.day}</span></span>
+        </span>
+      </button>
+      <span className="yr-t-quick">
+        {liveId && k.status === 'active' && <button type="button" className="yr-link" aria-pressed={pinned} onClick={() => void pinK(k.id, !pinned)}>{pinned ? 'Unpin' : 'Pin'}</button>}
+        {!(liveId && k.status === 'older') && <button type="button" className="yr-link" onClick={() => setEditing(true)}>Edit</button>}
+        <button type="button" className="yr-link" onClick={() => void forgetK(k.id)}>Forget</button>
+      </span>
     </li>
   )
 }
 
-/** heard, not kept: waits for a yes. Paused memory keeps nothing new. */
+/** heard, not kept: waits for a yes, one at a time (the next comes up when you answer). Paused memory keeps nothing new. */
 function Proposed() {
   useTrack(record)
   const rows = record.kept.filter((k) => k.status === 'proposed')
-  if (!rows.length) return null
+  const k = rows[0]
+  if (!k) return null
   return (
-    <div className="yr-proposed" aria-label="Waiting for your yes">
-      {rows.map((k) => (
-        <div key={k.id} className="yr-prop">
-          <p className="yr-fact-t">{k.fact}</p>
-          <p className="yr-fact-from"><span>{k.from}</span><span className="num">{k.day}</span></p>
-          <span className="yr-prop-acts">
-            <button type="button" className="pill small matte accent" disabled={record.paused} onClick={() => void keepK(k.id)}>Keep this</button>
-            <button type="button" className="pill small ghosted" onClick={() => void declineK(k.id)}>Don’t keep</button>
-          </span>
-          {record.paused && <span className="yr-faint">Memory is paused, so nothing new is kept.</span>}
-        </div>
-      ))}
+    <div className="yr-ask-box" aria-label="Waiting for your yes">
+      <span className="yo-advice-who">Keep this?{rows.length > 1 && <span className="num"> · 1 of {rows.length}</span>}</span>
+      <div className="yr-prop" key={k.id}>
+        <p className="yr-ask-t">{k.fact}</p>
+        <p className="yr-fact-from"><span>{k.from}</span><span className="num">{k.day}</span></p>
+        <span className="yr-acts">
+          <button type="button" className="pill small matte accent" disabled={record.paused} onClick={() => void keepK(k.id)}>Keep this</button>
+          <button type="button" className="yr-link" onClick={() => void declineK(k.id)}>Don’t keep</button>
+        </span>
+        {record.paused && <span className="yr-faint">Memory is paused, so nothing new is kept.</span>}
+      </div>
     </div>
   )
 }
@@ -76,8 +91,8 @@ function StillTrue() {
   if (record.stillTrue !== 'open') return <p className="yr-still done"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>{record.stillTrue === 'true' ? 'Kept as it is.' : 'Changed. Your plan uses the new times.'}</p>
   return (
     <div className="yr-still">
-      <b>Still true?</b>
-      <p>{STILL_TRUE.ask}</p>
+      <span className="yo-advice-who">Still true?</span>
+      <p className="yr-ask-t">{STILL_TRUE.ask}</p>
       <p className="yr-faint">{STILL_TRUE.why}</p>
       {fixing ? (
         <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); answerStillTrue(false, v) }}>
@@ -85,10 +100,10 @@ function StillTrue() {
           <button type="submit" className="pill small matte accent">Save</button>
         </form>
       ) : (
-        <span className="yr-prop-acts">
-          <button type="button" className="pill small matte" onClick={() => answerStillTrue(true)}>Still true</button>
-          <button type="button" className="pill small ghosted" onClick={() => setFixing(true)}>Correct it</button>
-          <button type="button" className="pill small ghosted" onClick={() => void forgetK(STILL_TRUE.id)}>Forget</button>
+        <span className="yr-acts">
+          <button type="button" className="yr-link" onClick={() => answerStillTrue(true)}>Still true</button>
+          <button type="button" className="yr-link" onClick={() => setFixing(true)}>Correct it</button>
+          <button type="button" className="yr-link" onClick={() => void forgetK(STILL_TRUE.id)}>Forget</button>
         </span>
       )}
     </div>
@@ -100,7 +115,7 @@ function ForgetAll() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button type="button" className="pill small ghosted" disabled={!record.kept.length} onClick={() => setOpen(true)}>Forget everything</button>
+      <button type="button" className="yr-link" disabled={!record.kept.length} onClick={() => setOpen(true)}>Forget everything</button>
       <GlassDialog alert open={open} onOpenChange={setOpen}>
         <GlassDialogContent className="yr-forget-all">
           <GlassDialogTitle>Forget all {record.kept.length}?</GlassDialogTitle>
@@ -115,48 +130,54 @@ function ForgetAll() {
   )
 }
 
+/** how Plux remembers, in plain words: each control says what it does */
+function HowIRemember() {
+  useTrack(record)
+  return (
+    <section className="yr-prefs" aria-labelledby="yr-how">
+      <h3 id="yr-how" className="yr-h">How I remember</h3>
+      <div className="yr-pref">
+        <span className="yr-pref-t"><b>Remember new things</b><span>{record.paused ? 'Paused. I keep nothing new; what I keep stays.' : 'I keep what you tell me, once you say yes to anything personal.'}</span></span>
+        <GlassSwitch size="sm" label="" checked={!record.paused} onChange={(on) => void pauseK(!on)} />
+      </div>
+      <div className="yr-pref">
+        <span className="yr-pref-t"><b>Bring things back up</b><span>I check in on what you mentioned, like an exam you were worried about.</span></span>
+        <SegmentedControl className="ui-seg" aria-label="Bring things back up" value={record.pickUps} onValueChange={(v) => v && (record.pickUps = v as 'On' | 'Fewer' | 'Off')}>
+          <SegmentedControlIndicator className="ui-seg-ind" />
+          {['On', 'Fewer', 'Off'].map((x) => <SegmentedControlItem key={x} value={x} className="ui-seg-item">{x}</SegmentedControlItem>)}
+        </SegmentedControl>
+      </div>
+      <p className="yr-offrec"><Icon name="lock" size={15} /><span><b>Off the record</b> is in the dock, for one chat at a time. Nothing from it is kept. Checks still count.</span></p>
+      <span className="yr-acts">
+        <button type="button" className="yr-link" onClick={() => void downloadK()}><Icon name="tray-down" size={14} />Download all of it</button>
+        <ForgetAll />
+      </span>
+    </section>
+  )
+}
+
 export default function Keeps() {
   useTrack(record)
   useEffect(loadYou, [])
   const active = record.kept.filter((k) => k.status !== 'proposed')
+  const waiting = record.kept.length - active.length
+  const [on, setOn] = useState<string | null>(null)
   const groups = KEEP_GROUPS.map((g) => ({ g, rows: active.filter((k) => k.group === g) })).filter((x) => x.rows.length)
   return (
     <div className="yr-keeps">
-      <div className="yr-keeps-bar">
-        <label className="yr-ctl"><span>Memory</span>
-          <SegmentedControl className="ui-seg" aria-label="Memory" value={record.paused ? 'Paused' : 'On'} onValueChange={(v) => { if (v) void pauseK(v === 'Paused') }}>
-            <SegmentedControlIndicator className="ui-seg-ind" />
-            {['On', 'Paused'].map((x) => <SegmentedControlItem key={x} value={x} className="ui-seg-item">{x}</SegmentedControlItem>)}
-          </SegmentedControl>
-        </label>
-        {/* GAP: Pick-ups has no route; it stays a local setting */}
-        <label className="yr-ctl"><span>Pick-ups</span>
-          <SegmentedControl className="ui-seg" aria-label="Pick-ups" value={record.pickUps} onValueChange={(v) => v && (record.pickUps = v as 'On' | 'Fewer' | 'Off')}>
-            <SegmentedControlIndicator className="ui-seg-ind" />
-            {['On', 'Fewer', 'Off'].map((x) => <SegmentedControlItem key={x} value={x} className="ui-seg-item">{x}</SegmentedControlItem>)}
-          </SegmentedControl>
-        </label>
-        <span className="yr-keeps-bar-end">
-          <button type="button" className="pill small ghosted" onClick={() => void downloadK()}><Icon name="tray-down" size={14} />Download</button>
-          <ForgetAll />
-        </span>
+      <p className="yr-sum"><span className="yr-sum-part"><b className="num">{active.length}</b> things I keep about you</span>{waiting > 0 && <span className="yr-sum-part" data-tone="mid"><i aria-hidden /><b className="num">{waiting}</b> waiting for your yes</span>}</p>
+      {record.receipt && <p className="yr-receipt" aria-live="polite">{record.receipt}</p>}
+      <Proposed />
+      <StillTrue />
+      <div className="yr-groups">
+        {groups.length ? groups.map(({ g, rows }) => (
+          <section key={g} className="yr-group" aria-labelledby={`yr-g-${g}`}>
+            <h3 id={`yr-g-${g}`} className="yr-h">{g}</h3>
+            <ul className="yr-list">{rows.map((k) => <Fact key={k.id + k.fact} k={k} on={on === k.id} onPick={() => setOn(k.id)} />)}</ul>
+          </section>
+        )) : <p className="yr-empty">I keep nothing about you right now. I start again from your next chat{record.paused ? ', once memory is on' : ''}.</p>}
       </div>
-      <p className="yr-receipt" aria-live="polite">{record.receipt ?? (record.paused ? 'Paused: Plux keeps nothing new until you turn it back on.' : '')}</p>
-      <div className="yr-keeps-main">
-        <div className="yr-groups">
-          {groups.length ? groups.map(({ g, rows }) => (
-            <section key={g} className="yr-group" aria-labelledby={`yr-g-${g}`}>
-              <h3 id={`yr-g-${g}`}>{g}</h3>
-              <ul>{rows.map((k) => <Fact key={k.id + k.fact} k={k} />)}</ul>
-            </section>
-          )) : <p className="yr-empty">Plux keeps nothing about you right now. It starts again from your next chat{record.paused ? ', once memory is on' : ''}.</p>}
-        </div>
-        <div className="yr-keeps-side">
-          <Proposed />
-          <StillTrue />
-          <p className="yr-offrec"><Icon name="lock" size={15} /><span><b>Off the record</b> is in the dock, for one chat at a time. Nothing from it is kept. Checks still count.</span></p>
-        </div>
-      </div>
+      <HowIRemember />
     </div>
   )
 }
