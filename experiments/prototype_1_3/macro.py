@@ -338,6 +338,9 @@ class _Model:
             remaining = max(0, floor(ordinance.to_graph_credits(online.row["value"]) * SCALE + 1e-9)
                             - round(registration.online_completed() * SCALE))
             m.Add(planned_online <= remaining).OnlyEnforceIf(group(online.rule_id))
+        if profile.max_remaining_credits is not None:  # a student or admin ceiling on all credits left to plan
+            total = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands for s in sems)
+            m.Add(total <= floor(profile.max_remaining_credits * 10 + 1e-9)).OnlyEnforceIf(group("REMAINING_CREDITS"))
         electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in own]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")

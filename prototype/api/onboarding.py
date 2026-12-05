@@ -555,6 +555,7 @@ def _advance(subs: list[D.Subject], cs: dict, claims: dict, weights: dict,
     used_questions = {kg_read.question_id(a["item_id"]) for a in cs["asked"]} | set(seen)
     used_topics = {a["micro"] for a in cs["asked"]}
     candidates = [(s, i) for s in subs for i in s.items if i.question_id not in used_questions]
+    candidates = kg_read.prefer_short(candidates, key=lambda row: row[1].item_id)  # short questions at onboarding
     if not candidates:
         return None, None
     subject, first = min(candidates, key=lambda row: (

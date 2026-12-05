@@ -22,6 +22,7 @@ from experiments.prototype_1_3.academic_record import (
     AcademicRecordEntry,
     AcademicRecordRow,
     project_academic_record,
+    record_cpi,
 )
 from experiments.prototype_1_3.graph import KnowledgeGraph
 from experiments.prototype_1_3.normalizer import normalize_signal
@@ -186,6 +187,7 @@ class Store:
                 raise AcademicRecordConflict(f"academic record revision is {current}, expected {expected_revision}")
             row = AcademicRecordRow(**entry.model_dump(), student_id=student_id, revision=current + 1)
             self.db.execute(INSERT_RECORD, tuple(getattr(row, col) for col in RECORD_COLUMNS))
+            self._sync_cgpa(student_id)
             if before_commit is None:
                 self.replay(student_id)
             else:
@@ -196,6 +198,17 @@ class Store:
             self.db.rollback()
             raise
         return row
+
+    def _sync_cgpa(self, student_id: str) -> None:
+        """After a record write, the stored CGPA follows the record, so eligibility and the plan see the new grade.
+        Part of the caller's transaction: nothing is committed here."""
+        cpi = record_cpi(self.latest_academic_record(student_id))
+        if cpi is None:
+            return
+        raw = self.db.execute("SELECT profile_json FROM students WHERE student_id=?", (student_id,)).fetchone()
+        stored = StudentProfile.model_validate_json(raw[0]).model_copy(update={"cgpa": cpi, "cgpa_known": True})
+        self.db.execute("UPDATE students SET profile_json=? WHERE student_id=?",
+                        (stored.model_dump_json(exclude={"credits_done_by_term"}), student_id))
 
     def _course_grade_pairs(self, profile: StudentProfile) -> dict[str, list[tuple[float, float]]]:
         pairs: dict[str, list[tuple[float, float]]] = {}

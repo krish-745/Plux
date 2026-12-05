@@ -121,6 +121,7 @@ class StudentProfile(BaseModel):
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
+    max_remaining_credits: float | None = Field(None, ge=0)  # a ceiling on the credits planned from this semester on; None = no ceiling
     weekly_hours_available: float = 8.0
     mutex_course_pairs: list[tuple[str, str]] = []
     preferred_modalities: list[str] = ["short_video"]
