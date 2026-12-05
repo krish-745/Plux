@@ -6,7 +6,7 @@ A study plan that re-plans on what a student has shown, and says why. The model 
 
 ## 1. Quick start
 
-You need Docker (linux/arm64 or amd64, no GPU) and a model key.
+You need Docker and a model key. The target is linux/arm64 (8 cores, 32 GB, no GPU); the base images also have amd64 builds. No GPU is used.
 
 ```sh
 cp prototype/.env.example prototype/.env   # then put your key in LLM_API_KEY
@@ -25,6 +25,14 @@ The first start builds the images, loads the graph and makes the first plans: al
 `sh prototype/up.sh` does the same and waits until the API answers.
 
 ![TRIAL IMAGE: terminal during a healthy first start](docs/img/first-start.svg)
+
+## What you'll see
+
+Plux has five screens plus onboarding: **Today**, **Notebook**, **Plan**, **Arena** and **You**. Their code is in `frontend/app/riffs/`. TODO (T288): say here how `docker compose up` serves them; today compose's `web` service builds `prototype/web`.
+
+**Speech.** Speech in runs in the student's browser (Parakeet); the voice is made by the `tts` container (Supertonic 3) on CPU. Nothing leaves the compose network. `SPEECH=off` hides every speech control.
+
+**Images.** Base images (`python:3.12-slim`, `node:22-slim`, `pgvector/pgvector:pg16`, `adminer:4`) all publish linux/arm64. TODO: the pip and npm packages and the speech model downloads are not yet checked on arm64.
 
 ## 2. Configuration
 
@@ -70,7 +78,7 @@ The only outbound call is to the model provider, from `api`, through LiteLLM. A 
 | 63 synthetic students, plans, demo memories | Postgres `funda`, volume `pgdata`; seeded from `evals/students/` | Admin, students page; `/api/admin/`; Adminer |
 | Model call log and cache | Postgres schema `llm` | Admin, cost page; Adminer |
 
-An edit in Admin re-plans the affected student. Data survives `down` and restarts.
+An edit in Admin is logged and re-plans every affected student (the edit log shows how many were re-planned). Data survives `down` and restarts.
 
 ```sh
 sh prototype/up.sh reset     # wipe the volume; the next start re-seeds
