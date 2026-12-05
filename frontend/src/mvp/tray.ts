@@ -38,7 +38,7 @@ export function trayItems(): TrayItem[] {
   const mem = log.memories.filter((m) => m.persona === journey.personaId && m.day === log.today).map<TrayItem>((m) => ({ id: m.id, kind: 'memory', title: m.what, why: m.detail, state: 'done' })).reverse()
   /* NB-01, NAV-03: what the student kept this visit and what they edited, each with Undo. Not saved yet says so. */
   const saved = notebook.blocks.filter((b) => b.fresh && b.sync).map<TrayItem>((b) => ({ id: `nbs-${b.src}`, kind: 'notebook', title: b.text.length > 60 ? `${b.text.slice(0, 59)}…` : b.text, why: b.sync === 'unsent' ? 'Not saved yet. It will try again.' : b.from.replace(/ · just now$/, ''), state: 'done', you: true, href: '#notebook' })).reverse()
-  const edited = edits.list.map<TrayItem>((e) => ({ id: e.id, kind: 'notebook', title: `Edited “${e.after.length > 48 ? `${e.after.slice(0, 47)}…` : e.after}”`, why: 'Your edit. Undo puts the old words back.', state: e.state, said: 'You undid it', you: true, href: '/riffs/notebook/v1' })).reverse()
+  const edited = edits.list.map<TrayItem>((e) => ({ id: e.id, kind: 'notebook', title: `Edited “${e.after.length > 48 ? `${e.after.slice(0, 47)}…` : e.after}”`, why: 'Your edit. Undo puts the old words back.', state: e.state, said: 'You undid it', you: true, href: '/riffs/notebook/v2' })).reverse()
   /* What waits for a yes comes first; then the rest, newest first. */
   const all = [...plan, ...nb, ...edited, ...saved, ...mem]
   return [...all.filter((x) => x.state === 'waiting'), ...all.filter((x) => x.state !== 'waiting')]

@@ -23,7 +23,7 @@ const KEPT: Record<string, ComponentType> = {
   '/riffs/today/v2': dynamic(() => import('@/riffs/today/v2/Today'), { ssr: false, loading: hold }),
   '/riffs/plan/v1': dynamic(() => import('@/riffs/plan/v1/Plan'), { ssr: false, loading: hold }),
   '/riffs/arena/v1': dynamic(() => import('@/riffs/arena/v1/Arena'), { ssr: false, loading: hold }),
-  '/riffs/notebook/v1': dynamic(() => import('@/riffs/notebook/v1/Notebook'), { ssr: false, loading: hold }),
+  '/riffs/notebook/v2': dynamic(() => import('@/riffs/notebook/v2/Notebook'), { ssr: false, loading: hold }),
   '/riffs/you/v1': dynamic(() => import('@/riffs/you/v1/You'), { ssr: false, loading: hold })
 }
 if (process.env.NODE_ENV === 'development')
@@ -46,7 +46,7 @@ const elOf = (p: string) => {
    next level behind the one you're playing. In the nav's order. Today is not among them: it starts its opening's clock
    while it renders (stage.ts), so it must render when it is shown. The first waits out the opening of the place you
    landed on (Today's runs about 7 s), and each one waits for an idle moment. */
-const AHEAD = ['/riffs/plan/v1', '/riffs/arena/v1', '/riffs/notebook/v1', '/riffs/you/v1']
+const AHEAD = ['/riffs/plan/v1', '/riffs/arena/v1', '/riffs/notebook/v2', '/riffs/you/v1']
 const AHEAD_FIRST_MS = 8000
 const AHEAD_GAP_MS = 1500
 

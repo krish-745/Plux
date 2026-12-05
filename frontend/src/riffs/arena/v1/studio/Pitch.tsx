@@ -10,6 +10,7 @@
  * Code checks what code can, live in the bar (STU-02); the rest is a rubric, Practised only. The report card is the
  * pitch as said, with a pin on each place a check found.
  */
+import { placeHref } from '@/base/places'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -266,7 +267,7 @@ function Report({ v, checks, onLeave, again }: { v: Venture; checks: ApiStudioCh
         next={next}
         acts={<>
           <button type="button" className="pill small" onClick={again}>Pitch it again</button>
-          <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
+          <a className="pill small ghosted" href={placeHref('notebook')}><Icon name="book" size={14} /> Open Notebook</a>
         </>}
         onLeave={onLeave}
       />

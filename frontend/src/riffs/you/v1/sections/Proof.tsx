@@ -4,6 +4,7 @@
  * in Marks and chalk, once.
  * One pages live in Notebook, so this links there instead of copying them.
  */
+import { placeHref } from '@/base/places'
 import { useEffect, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -103,7 +104,7 @@ export default function Proof() {
       </div>
       <p className="yr-elsewhere">
         <span className="yr-faint">Exam one pages are made from this proof.</span>
-        <a className="yr-link" href="/riffs/notebook/v1">Open them in Notebook<Icon name="arrow" size={14} /></a>
+        <a className="yr-link" href={placeHref('notebook')}>Open them in Notebook<Icon name="arrow" size={14} /></a>
       </p>
     </div>
   )

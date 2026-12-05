@@ -233,8 +233,8 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
               <h2>Next</h2>
               <p className="ar1-next">Two minutes on {worst.skill.toLowerCase()}, before tomorrow’s step.</p>
               <div className="ar1-end-acts">
-                <a className="pill small" href="/riffs/today/v2">See your plan on Today</a>
-                <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
+                <a className="pill small" href={placeHref('today')}>See your plan on Today</a>
+                <a className="pill small ghosted" href={placeHref('notebook')}><Icon name="book" size={14} /> Open Notebook</a>
                 <NotebookPaneButton skill={worst.skill} label="Beside this" />
               </div>
             </div>
