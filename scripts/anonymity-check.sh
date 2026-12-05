@@ -15,7 +15,8 @@ terms=$(grep -E '^\s+- name:' team.yaml | sed -E 's/.*name:\s*//' | grep -v '^$'
 terms="$terms"$'\n''/Users/'$'\n''noreply.github.com'
 while IFS= read -r t; do
   [ -z "$t" ] && continue
-  hits=$(git grep -n -I -i -F -e "$t" -- . ':!team.yaml' ':!.anonymity-local' ':!scripts/anonymity-check.sh' ':!docs/anonymity.md')
+  # kb/placements/ is exempt from the name scan: first-name matches there are public YouTube/NPTEL creators and company names (T287 review, 5 Dec).
+  hits=$(git grep -n -I -i -F -e "$t" -- . ':!team.yaml' ':!.anonymity-local' ':!scripts/anonymity-check.sh' ':!docs/anonymity.md' ':!kb/placements/')
   [ -n "$hits" ] && { echo "FAIL '$t' found:"; echo "$hits" | head -5; fail=1; }
 done <<< "$terms"
 roll=$(git grep -n -I -E '\b(1[5-9]|2[0-9])[0-9]{2}[A-Z]{2}[0-9]{2,3}\b' -- . ':!scripts/anonymity-check.sh' ':!docs/anonymity.md')
