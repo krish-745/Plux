@@ -95,6 +95,8 @@ export interface Blk {
   right?: string
   options?: string[]
   answer?: number
+  /** A saved question's worked solution (server `content.solution`), shown collapsed under it. */
+  solution?: string
   /** The engine's review ladder has this skill due: the deck shows this mistake first (NB-07). Fixture flag. */
   due?: string
   fresh?: boolean

@@ -54,12 +54,12 @@ import AgentLayer from '@/agent/AgentLayer'
 import { Shelf, ShelfBookStand, type ShelfBook } from '@/base/ds/Shelf'
 import {
   BlockView, CheatSheet, Cite, DiffProposal, DraftNotes, MasteryDot, NotebookContents, NotebookEmpty, NotebookLog, VersionHistory,
-  type Block, type LogItem, type Source,
+  type LogItem,
 } from '@/base/ds/Notebook'
-import { INCOMING, KIND_WORD, PAPER, PROPOSALS, SCENES, afterText, blocksIn, masteryOf, noteById, type Blk, type Book } from './data'
+import { INCOMING, KIND_WORD, PAPER, PROPOSALS, afterText, blocksIn, masteryOf, type Blk, type Book } from './data'
 import {
-  accept, acceptNotes, acceptProposal, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
-  declineProposal, discardUnsent, dueIn, dueOf, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
+  accept, acceptNotes, allBooks, bookById, bringBack, byNewest, canEdit, canRemove, capture, decline, declineNotes,
+  discardUnsent, dueIn, editBlock, filed, flushUnsent, hydrate, makeMix, makeNotes, newIn, noClassNotes, ready,
   receive, receiveTurn, removeBlock, reset, restore, revert, search, seen, setOpenBook, shelfBooks, useNb, where,
   type NbState,
 } from './store'
@@ -68,8 +68,7 @@ import { EmptyState } from '@/base/motion/EmptyState'
 import { watchDock } from './dock-watch'
 import { unitsOf } from './units'
 import { downloadMarkdown, notebookMarkdown } from './export'
-import type { EditProposal } from './proposal'
-import { SceneArt } from './scenes'
+import { ProposalCard, Solution, dueLabel, src, toBlock } from './parts'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { giveConsent, uploadNote, UploadError } from './api'
 import { shrinkPhoto } from './compress'
@@ -85,23 +84,7 @@ const VIEWS = [
 
 const KIND_LINE: Record<Blk['kind'], string> = { text: 'Line', own: 'Your words', scene: 'Scene', question: 'Mistake', citation: 'Quote' }
 const dayOf = (b: Blk) => (b.at < 600 ? 'Today' : b.at < 3000 ? 'Earlier this week' : b.at < 7000 ? 'Last week' : 'Before that')
-const src = (id?: string): Source | null => {
-  const n = noteById(id)
-  return n ? { id: n.id, label: n.label, title: n.label, line: n.line } : null
-}
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`
-
-/** The store's block, drawn by the design system's block: no HTML from a model (NB-02). */
-function toBlock(b: Blk, due?: string): Block {
-  if (b.kind === 'question') return { kind: 'question', q: b.text, yours: b.yours ?? '', right: b.right ?? '', from: b.from, options: b.options, answer: b.answer, due }
-  if (b.kind === 'scene') {
-    const sc = b.scene ? SCENES[b.scene] : undefined
-    return { kind: 'scene', title: b.text, from: b.from, art: sc ? (play) => <SceneArt id={sc.id} play={play} /> : undefined, check: sc?.check }
-  }
-  if (b.kind === 'citation') return { kind: 'citation', line: b.text, from: b.from }
-  if (b.kind === 'own') return { kind: 'own', text: b.text, from: b.from }
-  return { kind: 'text', by: b.by, text: b.text, from: b.from }
-}
 
 /** What the shelf needs to know about a book: its spine, and what its cover shows when it turns. */
 function shelfBook(s: NbState, b: Book): ShelfBook {
@@ -587,12 +570,6 @@ function Pages({ book, focus, find, onClear }: { book: Book; focus?: string; fin
   )
 }
 
-/** NB-07: the engine's due label; the sample's fixture label says it is a sample. */
-const dueLabel = (s: NbState, b: Blk) => {
-  const d = dueOf(s, b)
-  return d && s.status === 'sample' ? `${d} (sample)` : d
-}
-
 /** One block, with Plux's pending rewrite for it hung underneath; while the diff is open it stands in for the block. */
 function Filed({ b, focus }: { b: Blk; focus: boolean }) {
   const s = useNb()
@@ -683,7 +660,7 @@ function Filed({ b, focus }: { b: Blk; focus: boolean }) {
       className={cx({ 'is-focus': focus, 'is-fresh': b.fresh, 'is-unsent': b.unsent })}
       tag={b.unsent ? undefined : b.fresh ? <span className="ui-status nbr-new" data-state="done">New</span> : undefined}
       meta={meta}
-      after={p && st === 'accepted' ? <DiffProposal title={p.title} pieces={p.pieces!} state="accepted" version={s.versions.find((v) => v.prop === p.id)?.n} onUndo={() => revert(p.id)} /> : undefined}
+      after={b.kind === 'question' && b.solution && !(p && st === 'accepted') ? <Solution text={b.solution} /> : p && st === 'accepted' ? <DiffProposal title={p.title} pieces={p.pieces!} state="accepted" version={s.versions.find((v) => v.prop === p.id)?.n} onUndo={() => revert(p.id)} /> : undefined}
     />
   )
 }
@@ -775,47 +752,6 @@ function MixMaker({ books, onMade, onCancel }: { books: Book[]; onMade: (id: str
         <button type="button" className="pill small ghosted" onClick={onCancel}>Cancel</button>
       </div>
     </div>
-  )
-}
-
-/**
- * ONE proposal for this notebook, from a request in the dock (NB-05, NB-10): a diff per line it touches, at most 8, with
- * Accept, Decline and Edit. Nothing is written until Accept. The sample maker runs in the browser (proposal.ts GAP).
- */
-function ProposalCard({ p }: { p: EditProposal }) {
-  const [editing, setEditing] = useState(false)
-  const [words, setWords] = useState<Record<string, string>>({})
-  const [busy, setBusy] = useState(false)
-  return (
-    <section className="an an-diff an-raised nbr-prop" aria-label={`Proposal: ${p.title}`}>
-      <header className="an-diff-head">
-        <MascotIcon size={22} className="an-plux" />
-        <b>{p.title}</b>
-        <span className="an-meta">{p.source === 'sample' ? 'Sample edit, made on this page' : 'From the server'}</span>
-      </header>
-      <p className="an-meta">{p.why}</p>
-      {p.matched > p.items.length && <p className="an-meta">Showing the first {p.items.length} of {p.matched} lines. Ask again for the rest.</p>}
-      <ol className="nbr-prop-list">
-        {p.items.map((it) => (
-          <li key={it.id}>
-            {editing ? (
-              <textarea className="ui-textarea" aria-label="Edit Plux’s version" value={words[it.id] ?? it.after} onChange={(e) => setWords({ ...words, [it.id]: e.target.value })} />
-            ) : (
-              <p className="an-diff-text">
-                {it.pieces.map((x, k) => (x.op === 'cut' ? <del key={k}>{x.t}</del> : x.op === 'add' ? <ins key={k}>{x.t}</ins> : <span key={k}>{x.t}</span>))}
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
-      <div className="nbr-mix-foot">
-        <button type="button" className="pill small accent" disabled={busy} onClick={async () => { setBusy(true); try { await acceptProposal(editing ? words : {}) } finally { setBusy(false) } }}>Accept</button>
-        {editing
-          ? <button type="button" className="pill small ghosted" disabled={busy} onClick={() => setEditing(false)}>Back</button>
-          : <button type="button" className="pill small ghosted" disabled={busy} onClick={() => setEditing(true)}>Edit</button>}
-        <button type="button" className="pill small ghosted" disabled={busy} onClick={declineProposal}>Decline</button>
-      </div>
-    </section>
   )
 }
 

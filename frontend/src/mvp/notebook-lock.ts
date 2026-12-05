@@ -30,4 +30,4 @@ export function resetNotebookLock() {
 }
 
 const sub = (f: () => void) => (subs.add(f), () => void subs.delete(f))
-export const useNotebookLocked = () => useSyncExternalStore(sub, isNotebookLocked, () => false)
+export const useNotebookLocked = () => useSyncExternalStore(sub, isNotebookLocked, isNotebookLocked)

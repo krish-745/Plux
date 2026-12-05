@@ -37,6 +37,13 @@ describe('notebook adapters', () => {
     expect(fromRow(row({ ...back, version: 4 })).removed).toBeUndefined()
   })
 
+  it('keeps a saved question’s worked solution and options', () => {
+    const r = row({ kind: 'question', content: { kind: 'question', text: 'Q?', options: ['a', 'b'], answer: 1, solution: 'Because b.', home: 'ds' } })
+    const b = fromRow(r)
+    expect(b).toMatchObject({ kind: 'question', options: ['a', 'b'], answer: 1, solution: 'Because b.' })
+    expect(toSave(b).content).toMatchObject({ solution: 'Because b.', options: ['a', 'b'] })
+  })
+
   it('keeps a question’s fields', () => {
     const q: Blk = { id: 'x', kind: 'question', src: 'q', skill: null, home: 'os', by: 'saved', text: 'Q?', yours: 'a', right: 'b', options: ['a', 'b'], answer: 1, from: 'mock', at: 0 }
     const back = fromRow(row({ ...toSave(q), block_id: ID }))

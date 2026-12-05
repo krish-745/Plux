@@ -85,7 +85,7 @@ const minutesAgo = (iso: string, now: number) => {
 export function toSave(b: Blk): Save {
   const kind: Save['kind'] = b.kind === 'own' ? 'own words' : b.kind
   const content: Record<string, unknown> = { kind: b.kind, text: b.text, from: b.from, home: b.home }
-  for (const k of ['cite', 'cites', 'scene', 'yours', 'right', 'options', 'answer', 'due'] as const) if (b[k] !== undefined) content[k] = b[k]
+  for (const k of ['cite', 'cites', 'scene', 'yours', 'right', 'options', 'answer', 'solution', 'due'] as const) if (b[k] !== undefined) content[k] = b[k]
   return { ...(isServerBlock(b) ? { block_id: b.id } : {}), kind, source_id: b.src, skill_id: b.skill, author: AUTHOR_OUT[b.by], content }
 }
 
@@ -117,6 +117,7 @@ export function fromRow(r: Row, now = Date.now()): Blk {
   if (str(c.yours)) b.yours = str(c.yours)
   if (str(c.right)) b.right = str(c.right)
   if (str(c.due)) b.due = str(c.due)
+  if (str(c.solution)) b.solution = str(c.solution)
   if (Array.isArray(c.options)) b.options = c.options.filter((x): x is string => typeof x === 'string')
   if (typeof c.answer === 'number') b.answer = c.answer
   return b
