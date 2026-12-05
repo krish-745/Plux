@@ -47,3 +47,30 @@ describe('Today riff v2 and the Notebook (NB-04, NB-07)', () => {
     today.live = null
   })
 })
+
+describe('NB-07 across devices', () => {
+  const stub = (rows: unknown[] | 'down') => vi.stubGlobal('fetch', vi.fn(async () => {
+    if (rows === 'down') throw new TypeError('network')
+    return new Response(JSON.stringify(rows), { status: 200, headers: { 'content-type': 'application/json' } })
+  }))
+  const row = { block_id: '00000000-0000-4000-8000-0000000000bb', version: 1, kind: 'question', source_id: 'item-far', skill_id: 'Hashing', author: 'verbatim', created_at: new Date().toISOString(), content: { text: 'Server question?', yours: 'a', right: 'b', options: ['a', 'b'], answer: 1, card: 'Hashing', solution: 'because' } }
+  const live = () => Object.assign(today, { live: { reached: true, deck: { cards: [{ ...DECK[0]!, id: 'dk-z', skill: 'Hashing', live: undefined }], answered: {}, day: 9 }, todos: { cards: [] }, packs: { list: [] } } })
+
+  it('a question saved on another device comes first, read once from the server', async () => {
+    stub([row]); live()
+    const { applyLive } = await import('./state')
+    applyLive(today.live as never)
+    await new Promise((r) => setTimeout(r, 5))
+    expect(dealt(today).map((c) => c.id)).toEqual(['rm-Hashing', 'dk-z'])
+    expect(dealt(today)[0]!.q).toMatchObject({ ask: 'Server question?', right: 'b', says: 'because' })
+    today.live = null
+  })
+
+  it('offline, the local unsent mistake still answers; local wins over the server copy of the same source', async () => {
+    stub('down'); live()
+    saveItemMistake({ item: 'near', skill: 'Hashing', text: 'Local question?', yours: 'x', right: 'y', options: ['x', 'y'] })
+    armReminders(true)
+    expect(dealt(today)[0]!.q!.ask).toBe('Local question?')
+    today.live = null
+  })
+})

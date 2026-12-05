@@ -87,7 +87,7 @@ export function TurnBody({ t, still, halt, onAsk, onSurface, turnId }: { t: Turn
       {t.kind === 'captured' && <Captured t={t} />}
       {t.kind === 'capped' && <Capped />}
       {t.kind === 'guard' && <Guard t={t} />}
-      {t.kind === 'btw' && <SideAnswer t={t} />}
+      {t.kind === 'btw' && <SideAnswer t={t} turnId={turnId} />}
       {t.kind === 'reply' && t.keep && s.done && <KeepChip k={t.keep} />}
     </div>
   )

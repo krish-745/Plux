@@ -6,7 +6,7 @@
 import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
-import { deleteRow, editSave, keepRow, saveRow, versionRows, type Save } from '@/riffs/notebook/v1/api'
+import { DOWN, deleteRow, editSave, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v1/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
 export interface NbBlock {
@@ -311,11 +311,11 @@ export function uncapture(id: string) {
 
 /** NB-10: a Plux main-lane turn, saved word for word. Citation when it cited class notes, text when not; the source is
  *  the turn id; the turn's citations come with it; filed under the first skill the turn retrieved, else Loose. */
-export function saveTurn(turn: { id: string; text: string; cites?: string[]; skills?: string[] }) {
+export function saveTurn(turn: { id: string; text: string; cites?: string[]; skills?: string[]; side?: boolean }) {
   const cites = (turn.cites ?? []).filter(Boolean)
   return keep({
     id: `t-${turn.id}`,
-    kind: cites.length ? 'citation' : 'text',
+    kind: cites.length || turn.side ? 'citation' : 'text',
     src: turn.id,
     skill: turn.skills?.[0] ?? null,
     by: 'saved',
@@ -348,8 +348,32 @@ export function saveItemMistake(m: { item: string; skill: string | null; text: s
   const ask = m.options && m.options.includes(m.right) ? { options: m.options.filter((o) => o !== 'Don’t know'), right: m.options.filter((o) => o !== 'Don’t know').indexOf(m.right) } : undefined
   return keep({ id: `it-${m.item}`, kind: 'question', src: `item-${m.item}`, skill: m.skill, by: 'saved', text: m.text, yours: m.yours, right: m.right, says: m.says || undefined, from: m.from ?? 'From your daily deck · just now', card: m.skill ?? undefined, ask })
 }
-/** NB-07: the saved mistake that comes back first when its card is due. Oldest first. */
-export const mistakeFor = (card: string) => notebook.blocks.find((b) => b.kind === 'question' && b.card === card && b.ask)
+/** The student's saved questions as the server holds them, read once per deck (NB-07). Read-only: a read of the one store. */
+let remote: NbBlock[] = []
+let pulled: string | null = null
+export async function pullMistakes(key: string, force = false): Promise<boolean> {
+  if (!force && pulled === key) return false
+  pulled = key
+  try {
+    const rows = await listOrDown()
+    if (rows === DOWN) return false // offline: the local copy answers
+    remote = rows.filter((r) => r.kind === 'question' && Array.isArray(r.content?.options) && typeof r.content?.answer === 'number').map((r) => {
+      const c = r.content as Record<string, unknown>
+      const text = (k: string) => (typeof c[k] === 'string' ? (c[k] as string) : undefined)
+      return { id: r.block_id, kind: 'question' as const, src: r.source_id ?? r.block_id, skill: r.skill_id, by: 'saved' as const, text: text('text') ?? '', yours: text('yours'), right: text('right'), says: text('solution'), from: text('from') ?? 'Saved', card: text('card') ?? r.skill_id ?? undefined, ask: { options: (c.options as unknown[]).filter((o): o is string => typeof o === 'string'), right: c.answer as number }, sync: 'sent' as const, server: r.block_id }
+    })
+    return true
+  } catch {
+    return false
+  }
+}
+/** NB-07: the saved mistake that comes back first when its card is due. Local blocks (including unsent ones) and the
+ *  server's are merged by source id, the local one winning. Oldest first. */
+export function mistakeFor(card: string) {
+  const local = notebook.blocks.filter((b) => b.kind === 'question' && b.card === card && b.ask)
+  const have = new Set(local.map((b) => b.src))
+  return [...local, ...remote.filter((b) => b.card === card && !have.has(b.src))][0]
+}
 
 /* ---------- Edits made on the Notebook screen, for the changes tray (NAV-03) ---------- */
 
@@ -420,4 +444,6 @@ export function resetNotebook() {
   notebook.undo = null
   notebook.edited = ''
   edits.list = []
+  remote = []
+  pulled = null
 }

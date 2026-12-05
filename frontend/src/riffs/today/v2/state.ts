@@ -6,7 +6,7 @@ import { proxy } from 'valtio/vanilla'
 import type { LiveToday } from './api'
 import { adaptPacks, liveAlts, liveStep, proofWeek, todoStatus, type RawPack } from './live'
 import { addTopicToPlan, answerCard, endSession, openPackApi, reloadToday, startSession, todoAccept, todoDone, todoSkip } from './api'
-import { mistakeFor, saveItemMistake } from '@/mvp/notebook'
+import { mistakeFor, pullMistakes, saveItemMistake } from '@/mvp/notebook'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
 export type Answer = 'right' | 'wrong' | 'unsure' | 'done' | 'later'
@@ -239,6 +239,8 @@ async function liveTodo(liveId: number, id: string, st: TodoState, why?: string)
 /** Put what the server already knows into the store: answered cards, the to-dos' states, the packs. */
 export function applyLive(live: LiveToday) {
   armReminders()
+  /* NB-07 across devices: read the server's saved questions once per deck, then deal again with them merged in. */
+  void pullMistakes(`${today.scenario}-${live.deck.day ?? 'sample'}`).then((got) => { if (got) armReminders(true) })
   for (const [id, a] of Object.entries(live.deck.answered)) if (!(id in today.deck)) today.deck[id] = a
   for (const c of live.todos.cards) if (!(c.id in today.todos) || today.todos[c.id] === 'open') today.todos[c.id] = todoStatus(c.liveStatus)
   for (const p of live.packs.list) if (today.packs[p.tier] !== 'open') today.packs[p.tier] = p.have >= p.need ? 'ready' : 'charging'
