@@ -10,7 +10,7 @@ from urllib.parse import quote, urlsplit
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from prototype.api import config, db, nudges, outside, progress, source_material, todo_seed
 from prototype.api.engine import world
@@ -20,6 +20,9 @@ OPEN_LIMIT = 3
 ABSENCE_DAYS = 7
 TERM_DAYS = 120
 GRAPH_PREFIX = "graph-material:"
+OWN_SOURCE = "student-own"  # placeholder source row that every student-written to-do points at
+OWN_LIMIT = 50
+OWN_TEXT_MAX = 140
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_todo_sources (
@@ -51,6 +54,8 @@ CREATE TABLE IF NOT EXISTS p1_todos (
   changed_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE p1_todos ALTER COLUMN skill DROP NOT NULL;
+ALTER TABLE p1_todos ADD COLUMN IF NOT EXISTS origin text NOT NULL DEFAULT 'system';
+ALTER TABLE p1_todos ADD COLUMN IF NOT EXISTS own_text text;
 CREATE INDEX IF NOT EXISTS p1_todos_student ON p1_todos (student_id, status);
 CREATE TABLE IF NOT EXISTS p1_todo_visits (
   student_id text PRIMARY KEY,
@@ -92,7 +97,16 @@ def _store_source(conn, row):
     )
 
 
+def _own_source_row(today):
+    return {
+        "id": OWN_SOURCE, "kind": "reflection", "label": "Your own to-do", "action": "Something you wrote yourself.",
+        "source": "Written by the student", "source_url": None, "skill_tags": [], "minutes": 1, "eligibility": {},
+        "valid_from": today, "valid_to": today, "last_checked": today, "verified": False, "demo": False,
+    }
+
+
 def seed(conn) -> None:
+    _store_source(conn, _own_source_row(date.today()))
     mode = config.todos_mode()
     for row in todo_seed.rows(mode) + todo_seed.dated_rows(mode, date.today()):
         _store_source(conn, row)
@@ -325,7 +339,7 @@ def refresh(sid: str) -> dict:
         catalog = _catalog(cur, profile, steps, mode, today)
         cur.execute(
             """SELECT *, suggested_at >= now() - interval '14 days' AS recent FROM p1_todos
-               WHERE student_id=%s AND (status IN ('proposed','accepted') OR
+               WHERE student_id=%s AND origin='system' AND (status IN ('proposed','accepted') OR
                    suggested_at >= now() - interval '14 days') ORDER BY id""",
             (sid,),
         )
@@ -371,11 +385,77 @@ def refresh(sid: str) -> dict:
         absence_skill = _visit(cur, sid, goal, steps, accepted, day)
         cards = [_card(w, row, catalog[row["source_id"]], steps.get(row["skill"])) for row in active]
         return {
-            "status": "ready", "coming_up": cards,
+            "status": "ready", "coming_up": cards, "own": _own_cards(cur, sid),
             "outside_steps": [card for card in cards if card["status"] == "accepted"],
             "return_check": _return_offer(cur, sid, goal, steps, mode, absence_skill),
             **({"assessment_formats": formats} if (formats := assessment_formats(goal, sid)) else {}),
         }
+
+
+def _own_card(row):
+    return {
+        "id": row["id"], "kind": "own", "origin": "student", "status": row["status"], "text": row["own_text"],
+        "created_at": row["suggested_at"], "counts_as_evidence": False,
+    }
+
+
+def _own_cards(cur, sid):
+    cur.execute(
+        """SELECT * FROM p1_todos WHERE student_id=%s AND origin='student' AND status IN ('accepted','done')
+           ORDER BY id DESC LIMIT %s""",
+        (sid, OWN_LIMIT),
+    )
+    return [_own_card(row) for row in cur.fetchall()]
+
+
+class OwnTodo(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=1, max_length=OWN_TEXT_MAX)
+
+    @field_validator("text")
+    @classmethod
+    def _trimmed(cls, value):
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("write something")
+        return value
+
+
+@router.get("")
+def list_own(sid: str) -> dict:
+    """The student's own to-dos. They are notes for the student: never evidence, never a plan change."""
+    if config.todos_mode() == "off":
+        return {"status": "disabled"}
+    with _student(sid) as (_, cur):
+        return {"status": "ready", "own": _own_cards(cur, sid)}
+
+
+@router.post("")
+def create_own(sid: str, body: OwnTodo) -> dict:
+    if config.todos_mode() == "off":
+        return {"status": "disabled"}
+    with _student(sid) as (w, cur):
+        cur.execute("SELECT count(*) AS n FROM p1_todos WHERE student_id=%s AND origin='student' AND status='accepted'",
+                    (sid,))
+        if cur.fetchone()["n"] >= OWN_LIMIT:
+            raise HTTPException(409, "too many open to-dos of your own")
+        _store_source(cur.connection, _own_source_row(date.today()))
+        cur.execute(
+            """INSERT INTO p1_todos (student_id,goal_id,skill,source_id,status,origin,own_text)
+               VALUES (%s,%s,NULL,%s,'accepted','student',%s) RETURNING *""",
+            (sid, w.profile(sid).goal_id, OWN_SOURCE, body.text),
+        )
+        return {"status": "ready", "todo": _own_card(cur.fetchone())}
+
+
+def _change_own(cur, sid, row, status, reason):
+    """A student-written to-do goes accepted -> done, or accepted -> skipped (removed). It writes no claims."""
+    if row["status"] != status:
+        if row["status"] != "accepted" or status not in {"done", "skipped"}:
+            raise HTTPException(409, "that action is unavailable for this to-do")
+        cur.execute("UPDATE p1_todos SET status=%s, reason=%s, changed_at=now() WHERE id=%s",
+                    (status, reason, row["id"]))
+    return {"status": "ready", "todo": {"id": row["id"], "status": status}, "return_check": None}
 
 
 class Skip(BaseModel):
@@ -389,11 +469,13 @@ def _change(sid, todo_id, status, reason=None):
         return {"status": "disabled"}
     with _student(sid) as (w, cur):
         profile, steps = _plan(w, sid)
-        cur.execute("SELECT * FROM p1_todos WHERE id=%s AND student_id=%s AND goal_id=%s",
+        cur.execute("SELECT * FROM p1_todos WHERE id=%s AND student_id=%s AND (goal_id=%s OR origin='student')",
                     (todo_id, sid, profile.goal_id))
         row = cur.fetchone()
         if row is None:
             raise HTTPException(404, "no such to-do")
+        if row["origin"] == "student":
+            return _change_own(cur, sid, row, status, reason)
         is_dated = row["source_id"].startswith(todo_seed.DATED_PREFIX)
         is_graph = row["source_id"].startswith(GRAPH_PREFIX)
         if is_graph and mode != "release":

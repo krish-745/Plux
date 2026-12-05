@@ -70,7 +70,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     /** the planner answered: from here on the screen shows its answers, and an empty answer is an empty section */
     reached: today.live,
     deck: { ...adaptDeck(deck.data), on: deck.live },
-    todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
+    todos: { cards: adaptTodos(todos.data), own: (todos.data.own ?? []).filter((o) => o.status === 'accepted').map((o) => ({ id: o.id, t: o.text })), on: todos.live && todos.data.status === 'ready' },
     packs: { list: adaptPacks(packs.data), on: packs.live },
     week: { ...weekCards(days.data), labels: dayLabels(days.data), on: days.live },
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
@@ -102,6 +102,7 @@ export const answerCard = (questionId: string, day: number, response: number) =>
   post<DeckResult>(`/api/students/${sid()}/deck/answer`, { question_id: questionId, day, response })
 export const todoAccept = (id: number) => post(`/api/students/${sid()}/todos/${id}/accept`)
 export const todoSkip = (id: number, why: string) => post(`/api/students/${sid()}/todos/${id}/skip`, { reason: SKIP_REASON[why] ?? 'other' })
+export const todoCreate = (text: string) => post<{ todo: { id: number } }>(`/api/students/${sid()}/todos`, { text })
 export const todoDone = (id: number) => post(`/api/students/${sid()}/todos/${id}/done`)
 /** "Add to plan": the server records the topic through the plan's normal change path (a change-log row). */
 export const addTopicToPlan = (topic: string) => post<{ changed: boolean; already?: boolean }>(`/api/students/${sid()}/plan/add`, { topic })

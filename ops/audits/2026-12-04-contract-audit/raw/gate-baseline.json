@@ -7185,6 +7185,97 @@
     }
    }
   },
+  "/api/students/{sid}/todos": {
+   "get": {
+    "summary": "List Own",
+    "description": "The student's own to-dos. They are notes for the student: never evidence, never a plan change.",
+    "operationId": "list_own_api_students__sid__todos_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response List Own Api Students  Sid  Todos Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create Own",
+    "operationId": "create_own_api_students__sid__todos_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OwnTodo"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Create Own Api Students  Sid  Todos Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/todos/{todo_id}/accept": {
    "post": {
     "summary": "Accept",
@@ -16271,6 +16362,22 @@
     },
     "type": "object",
     "title": "OutsideTick"
+   },
+   "OwnTodo": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 140,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "OwnTodo"
    },
    "PageReq": {
     "properties": {
