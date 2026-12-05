@@ -16,6 +16,7 @@
  */
 import { useEffect, useRef } from 'react'
 import { look } from './look'
+import { keptAway } from './placeKeep'
 
 const RAMP = ' ·.:-=+*×#'
 const TILE_W = 24
@@ -225,7 +226,7 @@ export default function AsciiField() {
       let n = 0
       if (look.ground === 'lens') {
         if (ms - lastQuery > 500) {
-          lenses = Array.from(document.querySelectorAll(LENS_SEL)).slice(0, 32)
+          lenses = Array.from(document.querySelectorAll(LENS_SEL)).filter((el) => !keptAway(el)).slice(0, 32)
           lastQuery = ms
         }
         for (const e of lenses) {

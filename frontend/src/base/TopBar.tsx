@@ -21,6 +21,7 @@ import { agent, ask, launchedFrom } from '@/agent/agent'
 import { waiting } from '@/mvp/tray'
 import { log } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
+import { live as liveEl } from './placeKeep'
 
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
@@ -212,7 +213,7 @@ export default function TopBar({ screen }: { screen: string }) {
       if (e.key === '/' && !field) {
         e.preventDefault()
         setSlash(true)
-        if (mvp && agent.open) return document.getElementById('ag-input')?.focus()
+        if (mvp && agent.open) return liveEl('#ag-input')?.focus()
         reveal()
       } else if (e.key === 'v' && !field) {
         reveal()

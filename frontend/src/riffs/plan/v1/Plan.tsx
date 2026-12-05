@@ -57,6 +57,7 @@ import WeekDist from './Week'
 import SemesterDist from './Semester'
 import DegreeDist from './Degree'
 import Sheets from './Sheets'
+import { live } from '@/base/placeKeep'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -156,7 +157,7 @@ function Page() {
   /* every distance opens at its top, whichever way you came (the lead, 5 Dec) */
   useLayoutEffect(() => {
     scrollTo(0, 0)
-    document.querySelector('.ag-scroll')?.scrollTo(0, 0)
+    live('.ag-scroll')?.scrollTo(0, 0)
   }, [plan.dist])
 
   /* the pull card at the end and the top leads to the next and previous distance */
