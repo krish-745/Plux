@@ -28,6 +28,7 @@ from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    arena,
     calendar_routes,
     academic_record,
     admin_lab,
@@ -183,6 +184,7 @@ app.include_router(todos.router)  # T171 to-dos: own, accept, skip, done
 app.include_router(rewards.router)  # T166 points, shop, packs
 app.include_router(challenges.router)  # T166 challenges
 app.include_router(goal_mocks.router)  # goal-specific mock forms
+app.include_router(arena.router)  # the Arena page: record, practice, papers, talk rubrics, the sprint
 app.include_router(quant_mock.interview_router)  # quant interview
 app.include_router(quant_mock.arena_router)  # mental-maths arena
 app.include_router(admin_lab.router)
@@ -804,7 +806,14 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
     out = w.submit_mock(sid, graded, exam=within)  # over time: ordinary practice weight
     planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
     right = sum(1 for r in results if r["correct"])
-    return {"results": results, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
+    try:
+        arena.record_mock(sid, right=right, of=len(served["questions"]), seconds=body.seconds, minutes=mock.MINUTES)
+    except Exception:  # noqa: BLE001 - the record is a convenience; the graded mock and its evidence stand
+        log.warning("arena: could not record the mock run", exc_info=True)
+    answered = {r["item_id"] for r in results}
+    missed = [{"item_id": q["item_id"], "answer": kg_read.item_reveal(q["item_id"]).get("answer"),
+               "solution": kg_read.item_reveal(q["item_id"]).get("solution")} for q in served["questions"] if q["item_id"] not in answered]
+    return {"results": results, "missed": missed, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
             "within_time": within, "skipped": len(body.answers) - len(results), "before": before, "after": views.readiness(w, sid),
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None,
             "progress": progress.compute(w, sid, since_event=last_event),

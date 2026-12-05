@@ -138,6 +138,22 @@ CREATE TABLE IF NOT EXISTS p1_challenge_ghosts (
 CREATE UNIQUE INDEX IF NOT EXISTS p1_challenge_ghost_active
   ON p1_challenge_ghosts (student_id, day) WHERE result IS NULL;
 CREATE INDEX IF NOT EXISTS p1_challenge_ghost_history ON p1_challenge_ghosts (student_id, day);
+CREATE TABLE IF NOT EXISTS p1_arena_runs (
+  id uuid PRIMARY KEY,
+  student_id text NOT NULL,
+  room text NOT NULL,
+  kind text NOT NULL,               -- mock | paper | practice | talk | sprint | studio
+  title text NOT NULL,
+  state text NOT NULL,              -- counted | practice | live (a sprint still running)
+  score integer,
+  out_of integer,
+  headline text NOT NULL DEFAULT '',
+  axes jsonb NOT NULL DEFAULT '{}'::jsonb,   -- {axis: {level 0..4, note}}, set by the room's own recipe
+  detail jsonb NOT NULL DEFAULT '{}'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  finished_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS p1_arena_runs_student ON p1_arena_runs (student_id, finished_at);
 CREATE TABLE IF NOT EXISTS p1_shares (token text PRIMARY KEY, student_id text NOT NULL, study_days integer NOT NULL CHECK (study_days >= 0), created_at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS p1_shares_student ON p1_shares (student_id);
 CREATE TABLE IF NOT EXISTS p1_calendar_overrides (
@@ -211,7 +227,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
              "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
              "p1_rapid_fire", "p1_rapid_fire_done",  # T153: engine2's rapid-fire check (made on first use)
-             "p1_reward_purchases", "p1_challenge_days", "p1_challenge_ghosts",
+             "p1_reward_purchases", "p1_challenge_days", "p1_challenge_ghosts", "p1_arena_runs",
              "p1_todos", "p1_todo_visits", "p1_studio_projects", "p1_notebook_upload_consents", "p1_calendar_overrides", "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots")
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
