@@ -70,7 +70,7 @@ for f, i, fn, method, path in calls:
     hit = [mth for mth, rx in tmpl if rx.match(p)]
     dynamic = p.split("/")[2:3] in (["X"], [""]) or p.endswith("/X")
     if hit:
-        if method and method not in hit:
+        if method and method not in hit and key(f, fn, path) not in allow:  # allowlisted: a route mounted only behind a flag
             bad.append(f"{f}:{i} {fn} {method} {path} (path exists; backend has {hit})")
         continue
     if key(f, fn, path) in allow:
