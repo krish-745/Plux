@@ -25,7 +25,7 @@ and offline model hubs stop libraries from reaching out on their own.
 front end before this list is final}
 
 \begin{figure*}[t]\centering
-\placeholder{\textwidth}{7.5cm}{Figure: Plux architecture (TikZ, to draw)}
+\figArch
 \caption{Plux architecture. Five services on one host; every model call
 leaves through the model door and LiteLLM.}
 \label{fig:arch}
@@ -91,7 +91,7 @@ as server-sent events (Figure~\ref{fig:request}). Five steps run in order:
 \todo{which turn endpoint the submitted build serves: open with t5m}
 
 \begin{figure}[t]\centering
-\placeholder{\columnwidth}{7cm}{Figure: one request end to end (TikZ, to draw)}
+\figRequest
 \caption{One request end to end. Only the tool loop calls the model; the
 guard, budgets, staging and checks are code.}
 \label{fig:request}
