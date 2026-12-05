@@ -73,20 +73,25 @@ function notes(): Record<(typeof IDS)[number], Note> {
  * on, easing in and out, and is gone when it lands. With reduced motion the line is simply there.
  */
 function usePen(path: RefObject<SVGPathElement | null>, pen: RefObject<SVGCircleElement | null>) {
+  /* inked once per mount: a kept place shown again (app/PlaceKeep.tsx) runs its effects again, and the line is
+     already drawn */
+  const inked = useRef(false)
   useEffect(() => {
     const p = path.current
     const c = pen.current
     if (!p || !c) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { p.style.strokeDashoffset = '0'; return }
+    if (inked.current || matchMedia('(prefers-reduced-motion: reduce)').matches) { p.style.strokeDashoffset = '0'; return }
+    inked.current = true
     const DELAY = 280
     const DUR = 900
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
+    const len = p.getTotalLength()
     let raf = 0
     const t0 = performance.now()
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - t0 - DELAY) / DUR))
       const e = ease(t)
-      const pt = p.getPointAtLength(e * p.getTotalLength())
+      const pt = p.getPointAtLength(e * len)
       c.setAttribute('cx', String(pt.x))
       c.setAttribute('cy', String(pt.y))
       c.style.opacity = t > 0 && t < 1 ? '1' : '0'
@@ -94,7 +99,7 @@ function usePen(path: RefObject<SVGPathElement | null>, pen: RefObject<SVGCircle
       if (t < 1) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); p.style.strokeDashoffset = '0' }
+    return () => { cancelAnimationFrame(raf); p.style.strokeDashoffset = '0'; c.style.opacity = '0' }
   }, [path, pen])
 }
 

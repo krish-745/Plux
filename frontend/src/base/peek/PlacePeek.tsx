@@ -17,6 +17,7 @@ import { raiseCurtain } from './curtain'
 import { useStops, type Stop } from './stops'
 import './peek.css'
 import './peek-places.css'
+import { live } from '../placeKeep'
 
 /** The place after this one in the nav's order, or null at the last. */
 export function nextPlace(id: string | null) {
@@ -44,7 +45,7 @@ export function studying(url: URL) {
 /** A page that steps through parts of its own (Plan's Today, This week, Semester, Degree) marks which edges are still
     its own: data-peek-hold="end", "start" or "start end". The card waits for the last part's end and the first's start. */
 const held = (side: 'end' | 'start') =>
-  [...document.querySelectorAll(`[data-peek-hold~="${side}"]`)].some((el) => !el.closest('[data-keep]')?.matches('[style*="none"]'))
+  !!live(`[data-peek-hold~="${side}"]`)
 
 /** Whichever way the card went, what opens starts at its top (the lead, 5 Dec: a pull back up lands at the top of the
     page, not its end). Held there for a few frames: a canvas that measures itself late grows the page under it. */
@@ -63,7 +64,7 @@ function toTop() {
 
 /** What scrolls now: the agent sidebar's frame when it is open, the window otherwise. */
 function scrollerNow(): Scroller | null {
-  const frame = document.documentElement.dataset.agent === 'open' ? document.querySelector<HTMLElement>('.ag-scroll') : null
+  const frame = document.documentElement.dataset.agent === 'open' ? live('.ag-scroll') : null
   if (frame) {
     return { el: frame, events: frame, rect: () => frame.getBoundingClientRect() }
   }
@@ -73,7 +74,7 @@ function scrollerNow(): Scroller | null {
 
 /** The element the page lives in, and the page itself (the last thing before the footer). */
 function pageSlot() {
-  const scroll = document.querySelector<HTMLElement>('.ag-scroll')
+  const scroll = live('.ag-scroll')
   if (!scroll) return null
   let holder = scroll
   /* the cards themselves are never the page: a place that swaps its page (Arena leaving a room) has React put the new
@@ -196,7 +197,7 @@ function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | nul
           curtain?.lift()
         })
       },
-      blocked: () => held(side) || !!document.querySelector('[role="dialog"], .ui-sheet'),
+      blocked: () => held(side) || !!live('[role="dialog"], .ui-sheet'),
       reducedMotion: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
       onStage: (s) => {
         /* the pull has started: warm the next place's route, so the change under the curtain is quick */

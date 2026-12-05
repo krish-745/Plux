@@ -18,7 +18,7 @@ import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, 
 import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, useExternalStoreRuntime, type FeedbackAdapter, type ThreadMessageLike } from '@assistant-ui/react'
 import Icon from '@/base/Icon'
 import { GlassButton } from '@/base/glass'
-import { EditComposer, MORPH_MS, OUT_MS, ReplyActions, RevealedPart, SendKey, ToolCall, ToolGroup, TypingDots, UserMessage } from '@/base/chat'
+import { EditComposer, JumpToLatest, LineBand, MORPH_MS, OUT_MS, ReplyActions, RevealedPart, SendKey, ToolCall, ToolGroup, TypingDots, UserMessage } from '@/base/chat'
 import '@/base/chat/chat.css'
 
 export interface Msg {
@@ -179,6 +179,8 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
                 <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage, UserEditComposer: EditComposer }} />
                 {tail}
                 <TypingDots show={typing} />
+                <LineBand />
+                <JumpToLatest />
               </ThreadPrimitive.Viewport>
               <div className="cht-foot-area">
                 {!card && composer.suggestions && !composer.off && (

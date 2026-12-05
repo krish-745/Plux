@@ -793,8 +793,8 @@ html[data-place-nav] .ag-side { view-transition-name: place-agent; }
    or on /mvp the screen inside the page Transition's display: contents wrapper. */
 /* The leaving page and the coming one take different names (placeNav.ts marks the swap with data-place-phase), so
    each keeps its own size and place instead of one being stretched to the other. */
-html[data-place-nav]:not([data-place-phase]) :is(.ag-scroll > :first-child:not(.pk-host, [style*='contents']), .ag-scroll > [style*='contents'] > :first-child:not(.pk-host)) { view-transition-name: place-page-old; }
-html[data-place-nav][data-place-phase] :is(.ag-scroll > :first-child:not(.pk-host, [style*='contents']), .ag-scroll > [style*='contents'] > :first-child:not(.pk-host)) { view-transition-name: place-page-new; }
+html[data-place-nav]:not([data-place-phase]) :is(.ag-scroll > :first-child:not(.pk-host, [data-tw]), .ag-scroll > [data-tw] > :first-child:not(.pk-host)) { view-transition-name: place-page-old; }
+html[data-place-nav][data-place-phase] :is(.ag-scroll > :first-child:not(.pk-host, [data-tw]), .ag-scroll > [data-tw] > :first-child:not(.pk-host)) { view-transition-name: place-page-new; }
 /* /mvp's own page change would play inside the held frame: the view transition does the moving instead. */
 html[data-place-nav] :is(.page-enter-active, .page-enter-active > *, .page-leave-active) { transition: none; }
 html[data-place-nav]::view-transition-group(*) { animation-duration: var(--m-enter); animation-timing-function: var(--m-out); }

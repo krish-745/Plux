@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import DevFeedback from './DevFeedback'
 import PlaceNav from './PlaceNav'
 import PlacePeek from '@/base/peek/PlacePeek'
+import PlaceKeep from './PlaceKeep'
 import RiffsMount from './RiffsMount'
 
 export const metadata: Metadata = { title: 'Plux', icons: { icon: '/favicon.svg' } }
@@ -12,7 +13,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <div id="app">{children}</div>
+        <div id="app">
+          <PlaceKeep>{children}</PlaceKeep>
+        </div>
         <DevFeedback />
         <RiffsMount />
         <PlaceNav />
