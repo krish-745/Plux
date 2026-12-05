@@ -240,3 +240,7 @@ Wrong keys are not counted as checked until the key is fixed in the bank. Retire
 - q_phx01_mse2013_5ca106_2_b: (no correction typed)
 - q_phx01_mse2013_5ca106_3_b: (no correction typed)
 - q_phx01_mse2013_5ca106_5_b_ii: (no correction typed)
+
+## Recheck of the 174 wrong keys (tech-pm, 6 Dec 2026)
+
+tech-pm rechecked all 174 by hand: all 174 keys are fine after all (174 checked, 0 wrong, 0 retired). Final: all 6,166 checked by a human, none retired. Verdicts: `evals/t303/out/recheck_verdicts.jsonl`. Not yet written into `kg_answer_grading` on v2-final (tech lead's call).
