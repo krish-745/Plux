@@ -75,8 +75,10 @@ The only outbound call is to the model provider, from `api`, through LiteLLM. A 
 | Kind of data | Where it lives | How to view or edit |
 | --- | --- | --- |
 | Graph, vectors, course facts | `seed_data/` (JSON), loaded at startup | Admin, data and coverage pages |
-| 63 synthetic students, plans, demo memories | Postgres `funda`, volume `pgdata`; seeded from `evals/students/` | Admin, students page; `/api/admin/`; Adminer |
+| 132 synthetic demo students, plans, demo memories | Postgres `funda`, volume `pgdata`; seeded from the YAML under `evals/students/` (`profiles`, `named`, `cohort150/profiles`, `cohort150/named`: 60 + 3 + 64 + 5) | Admin, students page; `/api/admin/`; Adminer |
 | Model call log and cache | Postgres schema `llm` | Admin, cost page; Adminer |
+
+The 132 are the app's demo students. The 169-profile cohort in the submission ZIP (`data/student_profiles`) is a separate file, not what the app seeds.
 
 An edit in Admin is logged and re-plans every affected student (the edit log shows how many were re-planned). Data survives `down` and restarts.
 
