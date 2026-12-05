@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, api } from '@/api/client'
 import { placeHref } from '@/base/places'
-import { deleteRow, listRows, saveRow, type Row } from '@/riffs/notebook/v1/api'
-import { LEVELS } from '@/riffs/arena/v1/data'
+import { deleteRow, listRows, saveRow, type Row } from '@/riffs/notebook/v2/api'
+import { LEVELS } from '@/riffs/arena/v2/data'
 
 /* Dev tools: Plan, Arena and Notebook data for one student. Plan: weeks of simulated practice that can be undone (the
    live sim puts answers, plan versions and the clock back). Arena: set a level per axis as one counted run, or clear
