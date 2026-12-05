@@ -814,6 +814,11 @@ class Turn:
             reply = " ".join(out.sentences) if out is not None else "I couldn't answer that just now. Ask me again."
             reply = " ".join(self.gate.settle([s for s in (out.sentences if out is not None else [reply])
                                                if s.strip()]))
+            if not reply.strip():  # the model only called a tool (it opened a lesson): never leave the student in silence
+                opened = self.picked or any(c.get("name") == "open_lesson" for c in (getattr(out, "calls", None) or []))
+                reply = ("Here it is on the Board. Start with the question there." if opened
+                         else "I couldn't answer that just now. Ask me again.")
+                self.emit("text_delta", text=reply)
             seqs = [self.chan.say(self, self.id, conv_id, line, voice=req.voice) for line in lev.say_lines(reply)]
             if pick_f is not None:
                 try:

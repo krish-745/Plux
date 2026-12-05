@@ -516,3 +516,14 @@ def test_an_aside_or_chat_about_the_lesson_never_swaps_the_board(live, monkeypat
         # agent reaches for open_lesson or the words name another card
         third = turn(ws, "why is shortest job first unfair to long jobs?", conversation_id=conv)
         assert "scene_start" not in kinds(third)
+
+
+def test_a_reply_that_is_only_a_tool_call_still_says_a_line(live, monkeypatch):
+    mod, tc = live
+    script(mod, monkeypatch, [LESSON[0], {"text": ""}])
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "Teach me this one")
+    said = [e["text"] for e in events if e["type"] == "say"]
+    assert said and said[0].strip()
+    assert "".join(e["text"] for e in events if e["type"] == "text_delta").strip()
