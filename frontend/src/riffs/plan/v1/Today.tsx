@@ -13,6 +13,7 @@ import { toast } from '@/base/glass'
 import { goPlace } from '@/base/placeNav'
 import { placeHref } from '@/base/places'
 import { cx } from '@/base/cx'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
 import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
 import { hideUnbuilt } from '@/base/demoFlags'
@@ -241,6 +242,7 @@ function LiveTonight({ step }: { step: { topic_name?: string; reason_words?: str
         </SegmentedControl>
         {step && <button type="button" className="pill matte accent pl-start" onClick={() => void goPlace(placeHref('today'))}>Start · {step.minutes} min</button>}
       </div>
+      {step?.topic_name && (step.why || step.reason_words) && <div className="pl-step-acts"><SaveToNotebook item={{ source: `plan-step-${step.topic_name}`, skill: step.topic_name, kind: 'text', author: 'verbatim', text: `${step.topic_name}: ${step.why || step.reason_words}`, from: `Plan · why ${step.topic_name} is next` }} /></div>}
     </aside>
   )
 }

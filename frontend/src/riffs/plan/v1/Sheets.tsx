@@ -20,6 +20,7 @@ import { DeckFace } from '@/mvp/PlainCard'
 import { findSkill } from '@/base/journey'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
@@ -103,6 +104,7 @@ function CardSheet({ id }: { id: string }) {
           <p className="pls-lead">{s.ev}</p>
           <p className="pls-note">{s.why}</p>
           <p className="pls-faint">{course ? `${course.code} ${course.t}` : 'Outside your courses'} · counts for {counts.join(' and ')}</p>
+          <SaveToNotebook sample item={{ source: `plan-card-${id}`, skill: s.t, kind: 'text', author: 'verbatim', text: `${s.t}: ${s.ev}. ${s.why}`, from: `Plan · the ${s.t} card` }} />
         </div>
       </div>
       {s.noCheck && <p className="pls-line"><Icon name="lock" size={15} />{id === 'project' ? 'A person checks this one. Code can’t tell if a project is live and used.' : 'No check exists for this yet, so it counts as told, not proven.'}</p>}
