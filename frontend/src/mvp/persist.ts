@@ -7,7 +7,7 @@ import { subscribe } from 'valtio/vanilla'
 import { journey } from '@/base/journey'
 import { evidence } from './evidence'
 import { log } from './log'
-import { notebook } from './notebook'
+import { notebook, retryUnsent } from './notebook'
 import { economy } from './economy'
 import { prefs } from './prefs'
 
@@ -59,6 +59,8 @@ export function startPersist() {
     if (j.shelves) Object.assign(journey.shelves, j.shelves)
     if (j.added) Object.assign(journey.added, j.added)
   }
+  /* NB-10: anything saved but not yet sent goes again at start. */
+  if (notebook.blocks.some((b) => b.sync === 'unsent')) void retryUnsent()
   let t = 0
   const later = () => {
     clearTimeout(t)

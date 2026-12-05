@@ -31,6 +31,7 @@ export const DECK = {
 
   /* grades: optional, and never on the pass (T205, T198, T132) */
   gradesAsk: { moment: 'plux', text: 'Want to add grades? They help me pace you, and they never go on your pass.' },
+  gradesConsent: { moment: 'label', text: 'The AI model reads it once, nothing kept.' },
   gradesUpload: { moment: 'button', text: 'Upload transcript' },
   gradesType: { moment: 'button', text: 'Type CGPA' },
   gradesSkip: { moment: 'button', text: 'Skip for now' },
@@ -40,6 +41,12 @@ export const DECK = {
   cgpaUnknown: { moment: 'plux', text: 'No CGPA for now. I’ll plan without it and ask later.' },
   readSaid: { moment: 'plux', text: 'Read {file_name}: {rows_n} rows. Check them, then confirm. Nothing is saved before that.' },
   readSample: { moment: 'label', text: 'Sample rows: this riff reads nothing' },
+  readFix: { moment: 'label', text: 'Fix the marked rows to confirm.' },
+  readType: { moment: 'button', text: 'Type CGPA instead' },
+  readLater: { moment: 'plux', text: 'Got {file_name}. I’ll read it as soon as you’re set up, and you check every row.' },
+  readFailed: { moment: 'plux', text: '{why} Type your CGPA instead, or skip.' },
+  readEmpty: { moment: 'plux', text: 'I found no course rows in that file. Type your CGPA instead, or skip.' },
+  readSaveFailed: { moment: 'plux', text: 'I couldn’t save those rows. You can add them later in You.' },
   readGo: { moment: 'button', text: 'Confirm rows' },
   readKept: { moment: 'plux', text: 'Saved {rows_n} rows. The file is gone.' },
 

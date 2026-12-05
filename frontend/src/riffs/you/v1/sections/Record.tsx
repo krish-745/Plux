@@ -12,9 +12,11 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
-import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
+import { nowTerm, you } from '../state'
+import { addTypedRow, cgpa, importConfirm, importDrop, importEdit, importFix, importPick, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
 import { more, saveCgpa, underTest } from '../api-more'
 import { errorAt, prefs } from '../errors'
+import { ACCEPT, LETTERS, problem, ready as transcriptReady, type EditRow } from '@/riffs/onboarding/v4/transcript'
 import { hideUnbuilt } from '@/base/demoFlags'
 
 const termSpi = (term: string) => {
@@ -67,12 +69,12 @@ function Terms() {
 }
 
 function Courses() {
-  useTrack(record)
+  useTrack(record, you)
   const rows = record.rows.filter((r) => r.term === record.term)
-  const now = record.term === 'Sem 5'
+  const now = record.term === nowTerm()
   return (
     <div className="yr-courses">
-      {now ? <p className="yr-faint">Sem 5 is under way. Its grades land here when the term ends.</p> : (
+      {now ? <p className="yr-faint">{record.term} is under way. Its grades land here when the term ends.</p> : (
         <table className="yr-table">
           <thead><tr><th>Course</th><th className="num">Credits</th><th>Source</th><th className="yr-r">Grade</th></tr></thead>
           <tbody>
@@ -95,8 +97,9 @@ function Courses() {
   )
 }
 
-// GAP: the transcript import and typed rows stay sample here: the read is POST /uploads (T205, another lane's screen) and a
-// typed row needs a grade before POST /record (RecordAdd requires grade, credits, result). The rules list is sample too.
+// GAP: typed rows stay sample here: a typed row needs a grade before POST /record (RecordAdd requires grade, credits,
+// result). The rules list is sample too. The transcript import is live when the record is: it uses the same client as
+// onboarding (onboarding/v4/transcript.ts: POST /record/upload, then /record/confirm); only a sample view shows sample rows.
 /** T205: a new term from a transcript, or typed. The file is read, then dropped; only confirmed rows are kept. */
 function Import() {
   useTrack(record)
@@ -112,14 +115,53 @@ function Import() {
   return (
     <div className="yr-import">
       {f.step === 'consent' && <>
-        <p><b>Read your transcript?</b> Plux reads the file once, shows you what’s new, then deletes the file. Only rows you confirm are kept.</p>
+        <p><b>Read your transcript?</b> The file goes to the AI model to be read, once. It isn’t stored. Plux shows you what it read, and only rows you confirm are kept.</p>
+        {f.error && <p className="yr-faint" role="alert">{f.error}</p>}
         <span className="yr-prop-acts">
-          <button type="button" className="pill small matte accent" onClick={() => importStep('reading')}>Choose the PDF</button>
+          {more.record.live ? (
+            <label className="pill small matte accent" style={{ position: 'relative', cursor: 'pointer' }}>
+              Choose a PDF or photo
+              <input type="file" accept={ACCEPT} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} aria-label="Transcript file" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void importPick(file) }} />
+            </label>
+          ) : <button type="button" className="pill small matte accent" onClick={() => importStep('reading')}>Choose the PDF</button>}
           <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Not now</button>
         </span>
       </>}
-      {f.step === 'reading' && <p><span className="ui-status" data-state="working">Reading 2 pages</span></p>}
-      {f.step === 'review' && <>
+      {f.step === 'reading' && <p><span className="ui-status" data-state="working">{more.record.live ? 'Reading your file' : 'Reading 2 pages'}</span></p>}
+      {f.step === 'review' && more.record.live && <>
+        <p><b>{f.edit.length} rows to look at.</b> <span className="yr-faint">Fix anything marked, then confirm. Nothing is saved before that.</span></p>
+        <ul className="yr-import-rows">
+          {f.edit.map((x) => (
+            <li key={x.id} data-low={x.low || undefined}>
+              <span>
+                <select aria-label="Semester" value={x.term ?? ''} onChange={(e) => importEdit(x.id, { term: e.target.value ? Number(e.target.value) : null })}>
+                  <option value="">Sem ?</option>
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option key={n} value={n}>Sem {n}</option>)}
+                </select>{' '}
+                <input aria-label="Course code" value={x.code} size={9} onChange={(e) => importEdit(x.id, { code: e.target.value })} />{' '}
+                <input aria-label="Credits" type="number" min={0} step={0.5} style={{ width: 52 }} value={x.credits ?? ''} onChange={(e) => importEdit(x.id, { credits: e.target.value === '' ? null : Number(e.target.value) })} />
+                {x.name && <span className="yr-faint"> {x.name}</span>}
+              </span>
+              <span className="yr-faint">{(x.notes.length ? x.notes : [problem(x)].filter(Boolean)).join(' ') || ' '}</span>
+              <span className="yr-import-g">
+                {x.noGrade ? <span className="yr-faint">Pass, no grade</span> : (
+                  <select aria-label="Grade" value={x.grade} onChange={(e) => importEdit(x.id, { grade: e.target.value as EditRow['grade'] })}>
+                    <option value="">{x.raw ? `Read ${x.raw}` : 'Grade'}</option>
+                    {LETTERS.map((g) => <option key={g} value={g}>{g}</option>)}
+                  </select>
+                )}{' '}
+                <button type="button" className="pill small ghosted" aria-label={`Drop ${x.code}`} onClick={() => importDrop(x.id)}>Drop</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {f.error && <p className="yr-faint" role="alert">{f.error}</p>}
+        <span className="yr-prop-acts">
+          <button type="button" className="pill small matte accent" disabled={!transcriptReady(f.edit)} onClick={importConfirm}>Confirm {f.edit.length} rows</button>
+          <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Cancel</button>
+        </span>
+      </>}
+      {f.step === 'review' && !more.record.live && <>
         <p><b>{f.rows.length} rows to look at.</b> <span className="yr-faint">The rest matched what you have.</span></p>
         <ul className="yr-import-rows">
           {f.rows.map((x) => (
@@ -139,7 +181,7 @@ function Import() {
           <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Cancel</button>
         </span>
       </>}
-      {f.step === 'done' && <p className="yr-still done"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>Saved {f.saved} rows. The file is deleted. <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Done</button></p>}
+      {f.step === 'done' && <p className="yr-still done"><span className="tick" aria-hidden><Icon name="check" size={12} /></span>Saved {f.saved} rows. The file isn’t kept. <button type="button" className="pill small ghosted" onClick={() => importStep('idle')}>Done</button></p>}
     </div>
   )
 }
@@ -188,7 +230,7 @@ function Standing() {
         {hideUnbuilt ? <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of">done</span></p> : <>
         <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num" data-tip="The degree total is a preview figure: no route gives it yet.">of {CREDITS.total} (preview)</span></p>
         <span className="yr-bar" style={{ '--v': done / CREDITS.total } as CSSProperties}><i /></span>
-        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included. Preview: the total and the terms ahead aren’t from your record yet.</p>
+        <p className="yr-faint num">{left} left over {terms} terms, {nowTerm()} included. Preview: the total and the terms ahead aren’t from your record yet.</p>
         </>}
       </div>
     </div>

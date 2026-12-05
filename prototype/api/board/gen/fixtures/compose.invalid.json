@@ -1,0 +1,72 @@
+[
+  {"name": "unknown block type", "rule": "schema", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "svg", "id": "s", "path": "M0 0"}]}},
+  {"name": "unknown template", "rule": "schema", "value": {"component": "compose", "template": "radial", "blocks": [
+    {"type": "step", "id": "s", "text": "x"}]}},
+  {"name": "free coordinate on a block", "rule": "schema", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s", "text": "x", "x": 40}]}},
+  {"name": "free colour on a block", "rule": "schema", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "callout", "id": "c", "text": "x", "tone": "#ff0000"}]}},
+  {"name": "label too long", "rule": "schema", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "This label is far longer than twenty eight"},
+    {"type": "node", "id": "b", "label": "B"}]}},
+  {"name": "markup in text", "rule": "schema", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s", "text": "<b>bold</b>"}]}},
+  {"name": "bad block id", "rule": "schema", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "Step-1", "text": "x"}]}},
+  {"name": "badge value not numeric", "rule": "schema", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"},
+    {"type": "badge", "id": "v", "value": "lots", "near": "a"}]}},
+  {"name": "cell row out of range", "rule": "schema", "value": {"component": "compose", "template": "grid", "blocks": [
+    {"type": "cell", "id": "c", "row": 6, "col": 0, "text": "x"}]}},
+  {"name": "no blocks", "rule": "schema", "value": {"component": "compose", "template": "stack", "blocks": []}},
+  {"name": "duplicate ids", "rule": "R1", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s", "text": "a"}, {"type": "step", "id": "s", "text": "b"}]}},
+  {"name": "edge to a missing block", "rule": "R2", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"},
+    {"type": "edge", "id": "e", "from": "a", "to": "zz"}]}},
+  {"name": "highlight of itself", "rule": "R2", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s", "text": "a"}, {"type": "highlight", "id": "h", "target": "h"}]}},
+  {"name": "cell in a chain", "rule": "R3", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"},
+    {"type": "cell", "id": "c", "row": 0, "col": 0, "text": "x"}]}},
+  {"name": "thirteen visible blocks", "rule": "R4", "value": {"component": "compose", "template": "grid", "blocks": [
+    {"type": "cell", "id": "c0", "row": 0, "col": 0, "text": "x"}, {"type": "cell", "id": "c1", "row": 0, "col": 1, "text": "x"},
+    {"type": "cell", "id": "c2", "row": 0, "col": 2, "text": "x"}, {"type": "cell", "id": "c3", "row": 0, "col": 3, "text": "x"},
+    {"type": "cell", "id": "c4", "row": 1, "col": 0, "text": "x"}, {"type": "cell", "id": "c5", "row": 1, "col": 1, "text": "x"},
+    {"type": "cell", "id": "c6", "row": 1, "col": 2, "text": "x"}, {"type": "cell", "id": "c7", "row": 1, "col": 3, "text": "x"},
+    {"type": "cell", "id": "c8", "row": 2, "col": 0, "text": "x"}, {"type": "cell", "id": "c9", "row": 2, "col": 1, "text": "x"},
+    {"type": "cell", "id": "c10", "row": 2, "col": 2, "text": "x"}, {"type": "cell", "id": "c11", "row": 2, "col": 3, "text": "x"},
+    {"type": "cell", "id": "c12", "row": 3, "col": 0, "text": "x"}]}},
+  {"name": "chain with one item", "rule": "R5", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}]}},
+  {"name": "chain edge skips a neighbour", "rule": "R5", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"}, {"type": "node", "id": "c", "label": "C"},
+    {"type": "edge", "id": "e", "from": "a", "to": "c"}]}},
+  {"name": "tree with two roots", "rule": "R6", "value": {"component": "compose", "template": "tree", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"}, {"type": "node", "id": "c", "label": "C"},
+    {"type": "edge", "id": "e", "from": "a", "to": "b"}]}},
+  {"name": "tree node with two parents", "rule": "R6", "value": {"component": "compose", "template": "tree", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"}, {"type": "node", "id": "c", "label": "C"},
+    {"type": "edge", "id": "e1", "from": "a", "to": "b"}, {"type": "edge", "id": "e2", "from": "a", "to": "c"},
+    {"type": "edge", "id": "e3", "from": "b", "to": "c"}]}},
+  {"name": "grid cells on the same spot", "rule": "R7", "value": {"component": "compose", "template": "grid", "blocks": [
+    {"type": "cell", "id": "a", "row": 0, "col": 0, "text": "x"}, {"type": "cell", "id": "b", "row": 0, "col": 0, "text": "y"}]}},
+  {"name": "axis with bars and ticks", "rule": "R8", "value": {"component": "compose", "template": "axis", "blocks": [
+    {"type": "axis", "id": "ax", "label": "x"}, {"type": "bar", "id": "b1", "label": "a", "value": 1},
+    {"type": "bar", "id": "b2", "label": "b", "value": 2}, {"type": "tick", "id": "t1", "when": "1", "text": "t"}]}},
+  {"name": "axis without an axis", "rule": "R8", "value": {"component": "compose", "template": "axis", "blocks": [
+    {"type": "bar", "id": "b1", "label": "a", "value": 1}, {"type": "bar", "id": "b2", "label": "b", "value": 2}]}},
+  {"name": "compare item without a side", "rule": "R9", "value": {"component": "compose", "template": "compare", "blocks": [
+    {"type": "step", "id": "a", "text": "left thing", "side": "left"}, {"type": "step", "id": "b", "text": "no side"}]}},
+  {"name": "stack with eight items", "rule": "R10", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s1", "text": "x"}, {"type": "step", "id": "s2", "text": "x"}, {"type": "step", "id": "s3", "text": "x"},
+    {"type": "step", "id": "s4", "text": "x"}, {"type": "step", "id": "s5", "text": "x"}, {"type": "step", "id": "s6", "text": "x"},
+    {"type": "step", "id": "s7", "text": "x"}, {"type": "step", "id": "s8", "text": "x"}]}},
+  {"name": "edge in a grid", "rule": "R3", "value": {"component": "compose", "template": "grid", "blocks": [
+    {"type": "cell", "id": "a", "row": 0, "col": 0, "text": "x"}, {"type": "cell", "id": "b", "row": 0, "col": 1, "text": "y"},
+    {"type": "edge", "id": "e", "from": "a", "to": "b"}]}},
+  {"name": "edge from a label", "rule": "R11", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}, {"type": "node", "id": "b", "label": "B"},
+    {"type": "label", "id": "l", "text": "note"}, {"type": "edge", "id": "e", "from": "l", "to": "a"}]}}
+]

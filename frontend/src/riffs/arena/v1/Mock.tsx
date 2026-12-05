@@ -13,6 +13,8 @@
  * (the server's level before and after), then what went wrong, each with Save (and Undo), then one next step (T222).
  */
 import { useEffect, useRef, useState } from 'react'
+import { lockNotebook, unlockNotebook } from '@/mvp/notebook-lock'
+import { NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -24,7 +26,8 @@ import {
   fetchMock, fetchPaper, given, isClosedPaper, paperAfter409, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
   toMockQuestions, type Grades, type LiveQ, type Picks,
 } from '@/mvp/arenaApi'
-import { isSaved, notebook, saveMistake } from '@/mvp/notebook'
+import { isSaved, isUnsent, notebook, unkeep } from '@/mvp/notebook'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import type { ApiLevel } from './api'
 import type { GoalId } from './data'
 import { Loading, Notice, useMoved } from './Wait'
@@ -78,6 +81,7 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
   const [grades, setGrades] = useState<Grades>(null)
   const total = minutes * 60
   const [phase, setPhase] = useState<'live' | 'done'>('live')
+  useEffect(() => { if (phase === 'live') { lockNotebook('mock'); return unlockNotebook } }, [phase]) // NB-06: closed during the timed mock
   const [failed, setFailed] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const inFlight = useRef(false)
@@ -206,7 +210,8 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
   /* what it changed: the server's level on each axis this run scored, before it and now */
   const moves = useMoved(goal, ['Problem solving', 'Speed'], levels, true)
   const moved = !!moves?.some((x) => x.to > x.from)
-  const unsave = (id: string) => { notebook.blocks = notebook.blocks.filter((b) => b.src !== id) }
+  useTrack(notebook)
+  const unsave = (id: string) => { void unkeep(id) }
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end">
@@ -224,8 +229,9 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
               <h2>Next</h2>
               <p className="ar1-next">Two minutes on {worst.skill.toLowerCase()}, before tomorrow’s step.</p>
               <div className="ar1-end-acts">
-                <a className="pill small" href="/riffs/today/v2">See your plan on Today</a>
-                <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
+                <a className="pill small" href={placeHref('today')}>See your plan on Today</a>
+                <a className="pill small ghosted" href={placeHref('notebook')}><Icon name="book" size={14} /> Open Notebook</a>
+                <NotebookPaneButton skill={worst.skill} label="Beside this" />
               </div>
             </div>
           )}
@@ -244,10 +250,9 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
                       <b>{q.q}</b>
                       <small>{yours == null ? 'No answer' : `You: ${yours}`} · Right: {rightText(q) ?? 'not shown'}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
                     </span>
-                    {/* GAP: saveMistake (notebook.ts, localStorage) takes an option index: no Save for a typed answer or an unknown key */}
-                    {q.format !== 'mcq' || q.right < 0 ? null : saved
-                      ? <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}><Icon name="check" size={14} /> Saved · Undo</button>
-                      : <button type="button" className="pill small" onClick={() => saveMistake(q, typeof answers[q.id] === 'number' ? (answers[q.id] as number) : undefined)}>Save</button>}
+                    {/* NB-04: this is the result, after the run is marked, so nothing here is timed. A typed answer saves as words. The source is the item id, the key every mock save uses. */}
+                    <SaveToNotebook item={{ source: q.id, skill: q.skill, kind: 'question', author: 'verbatim', text: q.q, from: `Arena · ${isPaper ? 'past-paper mock' : 'OA mock'}${flags.includes(q.id) ? ', flagged' : ''}`, extra: { yours: yours ?? 'No answer', right: rightText(q) ?? '', ...(q.format === 'mcq' && q.right >= 0 ? { options: q.options, answer: q.right } : {}) } }} />
+                    {saved && <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}>{isUnsent(q.id) ? 'Not saved yet · Undo' : 'Undo'}</button>}
                   </li>
                 )
               })}

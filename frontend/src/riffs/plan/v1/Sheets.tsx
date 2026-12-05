@@ -20,9 +20,11 @@ import { DeckFace } from '@/mvp/PlainCard'
 import { findSkill } from '@/base/journey'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
+import { goPlace } from '@/base/placeNav'
 import {
   BLOCKED, COURSE_ADDED, COURSE_TINT, COURSES, DEEP, ELECTIVES, EXAMS, FACE, GOALS, INTEREST_STEP, NOT_PUBLISHED, PAPERS,
   PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
@@ -103,6 +105,7 @@ function CardSheet({ id }: { id: string }) {
           <p className="pls-lead">{s.ev}</p>
           <p className="pls-note">{s.why}</p>
           <p className="pls-faint">{course ? `${course.code} ${course.t}` : 'Outside your courses'} · counts for {counts.join(' and ')}</p>
+          <SaveToNotebook sample item={{ source: `plan-card-${id}`, skill: s.t, kind: 'text', author: 'verbatim', text: `${s.t}: ${s.ev}. ${s.why}`, from: `Plan · the ${s.t} card` }} />
         </div>
       </div>
       {s.noCheck && <p className="pls-line"><Icon name="lock" size={15} />{id === 'project' ? 'A person checks this one. Code can’t tell if a project is live and used.' : 'No check exists for this yet, so it counts as told, not proven.'}</p>}
@@ -117,7 +120,7 @@ function cardFoot(id: string) {
   if (s.headStart) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
   if (s.noCheck) return null
   return <>
-    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast(`Opens the Board: ${s.t}`, { description: '10 min' })}>Practise</button>
+    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => void goPlace(`/mvp#board/${encodeURIComponent(id)}`)}>Practise</button>
     {s.state !== 'not_started' && <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
   </>
 }
@@ -226,7 +229,9 @@ function LiveGoalsSheet() {
       <header className="pls-goal-h"><b>{g.name}</b><span className="pls-faint">{g.lead ? <span className="pls-role"><Icon name="flag" size={13} />Your lead</span> : g.own ? 'Exploring' : 'In the catalogue'}</span></header>
       <div className="pls-goal-part">
         <span className="pls-label">Evidence</span>
-        <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>
+        {g.of === 0 && g.plan_mode === 'outside'
+          ? <p className="pls-faint">Planned as outside steps (projects and practice beyond your courses), not cards.</p>
+          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>}
         {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
       </div>
       <footer className="pls-goal-f">
@@ -710,7 +715,7 @@ function RunwaySheet() {
   return (
     <>
       <p className="pls-big">{r.already ? `You’re at ${plan.cgpa}, already past ${plan.target}.` : r.need == null ? `${plan.target} is out of reach with the credits left.` : <>An SPI of <span key={`${plan.target}`} className="lu-num">{r.need}</span> each term gets you to {plan.target}.</>}</p>
-      <RailX label="Target CPI" pitch={112} value={String(plan.target)} onChange={(v) => (plan.target = Number(v))} items={['7.5', '8', '8.5'].map((t) => ({ v: t, t: `Aim for ${t}` }))} />
+      <RailX label="Target CPI" pitch={112} value={String(plan.target)} onChange={(v) => { plan.target = Number(v); plan.targetEstimated = false }} items={['7.5', '8', '8.5'].map((t) => ({ v: t, t: `Aim for ${t}` }))} />
       <ul className="pls-list">
         {r.terms.map((t) => (
           <li key={t.n} className="pls-row between">

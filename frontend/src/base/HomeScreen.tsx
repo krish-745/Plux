@@ -27,12 +27,13 @@ import { useMvp } from '@/mvp/edition'
 import { log } from '@/mvp/log'
 import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } from '@/mvp/next'
 import TimeChips from '@/mvp/TimeChips'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { Comeback, DailyDeck, FirstQuestion, TodoList, WeekBar, doorAsked } from '@/mvp/Today'
 import { comeback, todaysDeck } from '@/mvp/deck'
 import { Continuity, PackShelf, Reckoning, StopDay, Weather } from '@/mvp/TodayMore'
 import { chargePacks, dayDone, isComeback, rhythm, weather } from '@/mvp/rhythm'
 import { JOURNEY_NAME, readinessOf } from '@/mvp/readiness'
-import { stockFor } from '@/scenes/stock'
+import { boardHref } from '@/live/href'
 
 /* MVP only: the face that goes with each rule. */
 const MOOD_OF = { sprint: 'deadline', review: 'notYet', unblocks: 'almost', shared: 'asking', next: 'listening' } as const
@@ -73,7 +74,7 @@ export default function HomeScreen() {
   const chosen = ranked[other ?? 0] ?? ranked[0]
   const ruled = chosen && { ...wordsFor(chosen), id: `${chosen.id}-${chosen.minutes}`, mood: MOOD_OF[chosen.why] as MoodId, label: base.label }
   const now = mvp && ruled && !calendarSlot ? ruled : base
-  const startHref = mvp && chosen && stockFor(chosen.id) ? `#board/${chosen.id}` : '#board'
+  const startHref = mvp && chosen ? boardHref(chosen.id) : '#board'
   const alternatives = ranked.filter((r) => r !== chosen).slice(0, 2)
   const extra = mvp && !calendarSlot ? addOn(ranked, chosen, minutes) : undefined
   const later = mvp ? p.later.filter((r) => r.id !== 'moved' && r.id !== 'midsem' && r.id !== 'talks') : p.later
@@ -225,12 +226,12 @@ export default function HomeScreen() {
                   </button>
                 ))
               ) : (
-                <p className="mv-empty">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</p>
+                <EmptyState scene="clear" size="inline">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</EmptyState>
               )
             ) : (
               <>
               {extra && (
-                <a className="mv-else-btn mv-addon" href={stockFor(extra.id) ? `#board/${extra.id}` : '#board'}>
+                <a className="mv-else-btn mv-addon" href={boardHref(extra.id)}>
                   + Start {extra.t}
                 </a>
               )}

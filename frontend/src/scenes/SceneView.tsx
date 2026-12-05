@@ -1,20 +1,12 @@
 /** Draws a scene's parts on the board: chalk lines and nodes, bars, cells and swatches. While the student is asked,
  * the answers are on the drawing itself: a dashed spot, a bar, a row or a column they tap, as on the original Board. */
 import { useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { wobble } from '@/base/lesson'
 import { cx } from '@/base/cx'
 import { H, W, type Option, type Part } from './types'
+import { R, connector, ring } from './blocks/svg'
 
-const R = 28
-function edge(p: Extract<Part, { t: 'edge' | 'slot' }>, to: { x: number; y: number }, crisp = false) {
-  const dx = to.x - p.x1
-  const dy = to.y - p.y1
-  const len = Math.hypot(dx, dy) || 1
-  const [ux, uy] = [dx / len, dy / len]
-  const bow = crisp ? 0 : Math.sin(p.x1 + to.y) * 4
-  const [sx, sy, ex, ey] = [p.x1 + ux * R, p.y1 + uy * R, to.x - ux * R, to.y - uy * R]
-  return `M${sx} ${sy}Q${(sx + ex) / 2 - uy * bow} ${(sy + ey) / 2 + ux * bow} ${ex} ${ey}`
-}
+/* The node, connector and ring are the Board's shared blocks (blocks/svg.tsx): composed visuals draw with them too. */
+const edge = (p: Extract<Part, { t: 'edge' | 'slot' }>, to: { x: number; y: number }, crisp = false) => connector({ x: p.x1, y: p.y1 }, to, crisp)
 
 /** The drawing's own bounds, so the board shows the drawing, not the empty corners of the 640 × 380 frame. */
 export function frameOf(parts: Part[], pad = 34) {
@@ -37,9 +29,6 @@ export function frameOf(parts: Part[], pad = 34) {
   return `${Math.max(0, x0 - pad)} ${Math.max(0, y0 - pad)} ${Math.min(W, x1 + pad) - Math.max(0, x0 - pad)} ${Math.min(H, y1 + pad) - Math.max(0, y0 - pad)}`
 }
 
-/** A node's outline: the original's hand-drawn ring, or a true circle drawn as one path (so the pencil still writes it). */
-const ring = (x: number, y: number, seed: number, crisp: boolean) =>
-  crisp ? `M${x - R} ${y}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0` : wobble(x, y, R, seed)
 
 export interface Tap extends Option {
   /** The parts that stand for this answer on the drawing. */

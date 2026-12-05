@@ -1,0 +1,146 @@
+/* You riff v1, in the /mvp shell on its own ground (App's .app-stage Sky). Every value from base.css and ui.css
+   tokens; the page's custom properties are prefixed --yo- so a registered @property elsewhere can't capture them.
+   The record's sections style themselves (sections/sections.css, yr-). */
+
+/* the same ground as Today and Notebook: the sky dimmed under the page, not at full strength */
+[data-look='ascii'][data-screen='you'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
+
+/* the document scrolls under the fixed top bar: the stage fades out before it reaches the nav */
+.yo-stage { mask-image: linear-gradient(to bottom, transparent calc(var(--yo-y, 0px) + 64px), #000 calc(var(--yo-y, 0px) + 112px)); }
+.yo-main { position: relative; display: grid; grid-template-columns: 320px minmax(0, 1fr); column-gap: 80px; align-items: start; width: min(1480px, 100%); margin-inline: auto; padding: 0 64px 0 48px; color: var(--text); font-family: var(--ui); overflow-y: clip; }
+.yo-main ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
+.yo-main :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; border-radius: var(--r-md); }
+
+/* ── the pass column: the pass, and its turn. Nothing else. ── */
+.yo-col { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 32px; }
+/* the pass lowers in on its strap from under the header: a straight drop, so the card never leaves its canvas */
+.yo-hang { position: relative; width: 100%; height: 500px; }
+/* the drop runs on the scene itself, which mounts once the pass's face is drawn, so it is never spent on an empty box */
+.yo-pass .lanyard { animation: yo-drop 900ms var(--ease-settle) both; }
+@keyframes yo-drop { from { translate: 0 -440px; } }
+/* the canvas runs wider than the column, so a swing or a drag never meets its edge */
+.yo-pass { position: absolute; inset: 0 -72px 0; }
+.yo-turn { gap: 8px; animation: yo-fade 400ms 500ms var(--m-out) both; }
+@keyframes yo-fade { from { opacity: 0; } }
+/* the key that does the same: a small keycap, quieter than the words */
+.yo-key { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 2px; padding: 0 5px; border-radius: var(--r-xs); background: rgb(var(--paper-rgb) / 0.08); color: var(--faint); font: 600 var(--t-micro)/1 var(--ui); }
+
+/* ── the page ── */
+.yo-stage { position: relative; min-width: 0; padding-top: 112px; }
+/* the mask clips to the stage's box, so the box reaches past the column: rows' rounded hovers sit inside it */
+.yo-stage { margin-inline: -24px; padding-inline: 24px; }
+.yo-leaf { position: relative; display: grid; }
+.yo-leaf > * { grid-area: 1 / 1; min-width: 0; }
+.yo-leaf-top { position: relative; }
+
+.yo-page { display: flex; flex-direction: column; gap: 40px; max-width: 780px; padding-bottom: 200px; }
+.yo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.yo-head-t { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.yo-head-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.yo-h1 { margin: 0; font: var(--page-title); letter-spacing: var(--page-title-track); text-wrap: balance; }
+.yo-sub { margin: 4px 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--soft); }
+/* a small label over a group */
+.yo-k { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: var(--t-caption); font-weight: 600; color: var(--faint); }
+.yo-k .num { color: var(--soft); font-variant-numeric: tabular-nums; }
+
+/* ── the front: one row of lines you can take off; the pass shows the lines themselves ── */
+.yo-on { display: flex; flex-direction: column; gap: 10px; }
+/* each line a row of words: what it is, what it says, and whether it shows. No chips, no switches. */
+.yo-lines { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yo-line { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: baseline; gap: 24px; width: 100%; padding: 16px 14px; margin-inline: -14px; border: 0; border-radius: var(--r-lg); transition: background-color 160ms ease; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); box-sizing: content-box; }
+.yo-line-k { font-size: var(--t-small); color: var(--faint); }
+.yo-line-v { font-size: var(--t-body); line-height: 1.4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: filter var(--m-hover) var(--m-out); }
+.yo-line-s { font-size: var(--t-caption); color: var(--faint); }
+.yo-line.off .yo-line-v { filter: saturate(0) brightness(0.45); text-decoration: line-through 1px rgb(var(--paper-rgb) / 0.3); }
+.yo-line.off .yo-line-s { color: var(--brand-amber); }
+@media (hover: hover) and (pointer: fine) { .yo-line:hover { background: rgb(var(--paper-rgb) / 0.045); } .yo-line:hover .yo-line-s { color: var(--soft); } }
+.yo-line.touched .yo-line-v { animation: yo-touch 420ms var(--ease-settle); }
+@keyframes yo-touch { from { translate: 0 3px; filter: blur(2px); } }
+
+/* the one thing worth doing here: a sentence and its button, no card */
+.yo-ask { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.yo-ask p { margin: 0; font-size: var(--t-body); line-height: 1.6; color: var(--soft); }
+.yo-ask b { color: var(--text); font-weight: 650; }
+.yo-ask em { font-style: normal; color: var(--text); }
+.yo-ask .pill { flex: none; }
+
+.yo-rule { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--t-small); color: var(--faint); }
+
+/* ── the back: Plux's side, its parts as tabs ── */
+.yo-back { gap: 28px; }
+.yo-tabs { margin: -8px 0 0 -16px; }
+.yo-tabs .ui-tab { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.yo-tab-dot { display: inline-block; width: 6px; height: 6px; margin-left: 2px; border-radius: 50%; background: var(--brand-amber); }
+.yo-body { display: flex; flex-direction: column; gap: 28px; padding-top: 8px; animation: yo-body-in 320ms var(--ease-settle) both; }
+@keyframes yo-body-in { from { opacity: 0; translate: 0 8px; filter: blur(3px); } }
+
+/* Plux's line: no card, one amber word and the sentence, on the tab it's about */
+.yo-advice { display: flex; align-items: baseline; gap: 14px; }
+.yo-advice-who { flex: none; font: 700 var(--t-caption)/1 var(--ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-amber); }
+.yo-advice p { margin: 0; font-size: var(--t-body); color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .yo-pass .lanyard, .yo-turn, .yo-body, .yo-line.touched .yo-line-v { animation: none; }
+}
+
+/* ── the field: everything Plux knows, one dot per thing (Field.tsx). Matte stock, one shadow. ── */
+.yf { display: flex; flex-direction: column; padding: 22px 26px 0; border-radius: var(--r-card); background: var(--stock); box-shadow: var(--raised); }
+.yf [data-k='proof'] { --yf-c: var(--c-pis); }
+.yf [data-k='said'] { --yf-c: var(--brand-amber); }
+.yf [data-k='noticed'] { --yf-c: var(--c-lav); }
+.yf [data-k='grades'] { --yf-c: var(--c-mar); }
+.yf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.yf-total { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+/* the size goes on the number, not into its reels: each reel keeps the line height its window's fade is measured on */
+.yf-total b { font-size: var(--t-display); font-weight: 650; letter-spacing: -0.025em; line-height: 1.25; }
+.yf-total > span { font-size: var(--t-body); color: var(--soft); }
+/* the readout: a fixed slot, so hovering never moves anything */
+.yf-read { display: flex; align-items: center; gap: 8px; height: 20px; min-width: 0; max-width: 60%; margin: 0; font-size: var(--t-small); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yf-read i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--yf-c); }
+.yf-when { color: var(--faint); }
+.yf-read .yf-when:not(:only-child) { margin-left: 4px; }
+
+.yf-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; padding: 20px 0 22px; }
+.yf-dots { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--yf-rows), 12px); grid-auto-columns: 12px; gap: 4px; }
+.yf-dot { border-radius: 3px; background: var(--yf-c); cursor: default; transition: filter 240ms var(--m-out), scale var(--m-pop) var(--m-out); }
+.yf-dot.hollow { background: none; box-shadow: inset 0 0 0 1.5px var(--yf-c); }
+/* the part the page isn't about sinks back: filter, never opacity, so nothing shows through */
+.yf-dot.dim { filter: brightness(0.36) saturate(0.5); }
+.yf-dot.on { scale: 1.4; filter: none; }
+/* forgotten: the dot lets go and is gone (the scanner's clear, kept small) */
+.yf-dot.gone { pointer-events: none; animation: yf-gone 720ms var(--m-out) both; animation-delay: calc(var(--yf-i) * 12ms); }
+@keyframes yf-gone { to { scale: 0.2; translate: calc((var(--yf-i) - 8) * 0.8px) -14px; filter: blur(2px); opacity: 0; } }
+/* new proof: inks in amber, then settles to its kind */
+.yf-dot.fresh { animation: yf-ink 1100ms var(--ease-settle) both; animation-delay: calc(var(--yf-i) * 14ms); }
+@keyframes yf-ink { from { scale: 0; background: var(--brand-amber); } 45% { scale: 1.3; background: var(--brand-amber); } }
+
+.yf-legend { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yf-key { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: var(--faint); font: inherit; text-align: left; cursor: default; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.yf-key i { width: 10px; height: 10px; border-radius: 3px; background: var(--yf-c); filter: brightness(0.5) saturate(0.6); transition: filter var(--m-hover) var(--m-out); }
+.yf-key-t { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.yf-key-t b { font-size: var(--t-small); font-weight: 650; white-space: nowrap; }
+.yf-key-t span { font-size: var(--t-caption); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yf-key-n { font-size: var(--t-body); font-weight: 650; }
+.yf-key.lit { color: var(--text); }
+.yf-key.lit i { filter: none; }
+@media (hover: hover) and (pointer: fine) { .yf-key:hover { background: var(--tile-hover); } }
+
+.yf-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 58px; border-top: 1px solid rgb(var(--paper-rgb) / 0.07); }
+.yf-advice { font-size: var(--t-small); color: var(--soft); }
+.yf-advice.ok { color: var(--faint); }
+
+@media (prefers-reduced-motion: reduce) { .yf-dot.gone, .yf-dot.fresh { animation: none; } }
+
+
+/* the pass stays planted: no rubber-band overscroll dragging the sticky column */
+html[data-screen='you'], html[data-screen='you'] body { overscroll-behavior-y: none; }
+
+/* the turn: the old side blurs out fast, the new one comes out of a blur (the system's enter, deeper) */
+.yo-side-leave-active { transition: opacity var(--m-exit) var(--m-out), filter var(--m-exit) var(--m-out), scale var(--m-exit) var(--m-out); }
+.yo-side-leave-to { opacity: 0; filter: blur(10px); scale: 0.99; }
+.yo-side-enter-active { transition: opacity 360ms var(--m-out), filter 460ms var(--ease-settle), translate 460ms var(--ease-settle); }
+.yo-side-enter-from { opacity: 0; filter: blur(14px); translate: 0 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .yo-side-enter-active, .yo-side-leave-active { transition: opacity 160ms linear; }
+  .yo-side-enter-from, .yo-side-leave-to { filter: none; translate: none; scale: none; }
+}

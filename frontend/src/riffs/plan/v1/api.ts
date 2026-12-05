@@ -5,7 +5,7 @@ import { applyLive, plan } from './state'
 
 export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
 export type SemesterTimeline = { today?: string; term_start?: string | null; term_end?: string | null; week_now?: number; weeks?: number; spans?: { kind: string; label: string; start: string; end: string; start_week: number; end_week: number }[] }
-export type SemesterResponse = { timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null }[] }[] }
+export type SemesterResponse = { timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
 export type PastResponse = { weeks?: unknown[] }
 export type PlanLogEntry = { version?: number; can_put_back?: boolean } & Record<string, unknown>
 export type PlanLogResponse = { entries?: PlanLogEntry[]; next_before?: number | null }
@@ -40,7 +40,7 @@ export async function loadPlan() {
     liveOr(() => get<RawPlanDays>(`${base}/plan/days`), {}, 'plan/days'),
     liveOr(() => get<RawDegree>(`${base}/plan/degree`), {}, 'plan/degree'),
     liveOr(() => get<RawGoals>(`${base}/goals/overview`), {}, 'goals/overview'),
-    liveOr(() => get<{ step?: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
+    liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
     liveOr(() => get<RawProposal[]>(`${base}/proposals`), [], 'proposals'),
     liveOr(() => get<{ today?: string; exams?: CalExam[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
   ])
@@ -100,6 +100,6 @@ let stepAsk = 0
 /** The step for another amount of time (the 5, 10 or 30 minute pick on Today); the latest pick wins. */
 export async function reloadStep(minutes: number) {
   const mine = ++stepAsk
-  const r = await liveOr(() => get<{ step?: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
+  const r = await liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
   if (mine === stepAsk && r.live && plan.live) plan.live = { ...plan.live, today: { step: r.data.step ?? null, live: true } }
 }

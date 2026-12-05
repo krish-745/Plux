@@ -3,28 +3,24 @@
  * becomes the verdict or the next step, the minutes fold away when a step starts, and one button carries the main
  * action from Start to I'm done to Next card. Think before reveal: a card's answer shows only after a pick.
  */
-import { useState, type ReactNode } from 'react'
-import Icon from '@/base/Icon'
-import { hideUnbuilt } from '@/base/demoFlags'
+import { useEffect, useState, type ReactNode } from 'react'
+import { agent, ask } from '@/agent/agent'
 import SwapText from '@/base/SwapText'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
-import { act, altsOf, dayDone, dealt, ics, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { act, altsOf, boardHref, dayDone, dealt, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { isStored, isUnsent, notebook } from '@/mvp/notebook'
+import { goPlace } from '@/base/placeNav'
+import MathText from '@/base/MathText'
 import { liveLine, noStepWords } from './live'
 import { reloadStep } from './api'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 
-function download(name: string, body: string) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }))
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-}
 
 interface View {
   title: string
@@ -39,6 +35,13 @@ interface View {
   meta?: { open: boolean; node: ReactNode }
   body?: ReactNode
   after?: ReactNode
+}
+
+/** Said only once the notebook holds it (NB-04, NB-10). A reminder of an old mistake saves nothing. */
+function savedWords(card: Card) {
+  if (card.id.startsWith('rm-')) return ''
+  const src = `item-${card.live?.questionId ?? card.id}`
+  return isStored(src) ? ' Saved to your notebook.' : isUnsent(src) ? ' Not saved yet. Trying again.' : ''
 }
 
 const nextLabel = () => (dayDone(today) ? 'Finish' : 'Next')
@@ -76,10 +79,10 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       <>
         <p className="td-meta">
           <button className="td-link" aria-expanded={why} onClick={() => setWhy(!why)}>Why this</button>
-          {s.scenario === 'slammed' ? slips : liveOn(s) ? <span>{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
+          {s.scenario === 'slammed' && !liveOn(s) ? slips : liveOn(s) ? <span>{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
           <button className="td-link" aria-expanded={alts} onClick={() => setAlts(!alts)}>Something else</button>
         </p>
-        <div className={cx('td-fold', why && 'open')}><div><p className="td-note td-why"><b>{st.rule}.</b> {st.why}</p></div></div>
+        <div className={cx('td-fold', why && 'open')}><div><p className="td-note td-why"><b>{st.rule}.</b> {st.why}</p><div className="td-keep"><SaveToNotebook sample={!liveOn(s)} locked={s.started} item={{ source: `today-step-${st.id}`, skill: st.title, kind: 'text', author: 'verbatim', text: `${st.title}: ${st.why || st.rule}`, from: `Today · why ${st.title}` }} /></div></div></div>
         <div className={cx('td-fold', alts && 'open')}>
           <div className="td-alts">
             {altsOf(s).map((a) => (
@@ -110,7 +113,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       primary: { label: 'I’m done', onClick: () => { act.finish(); if (!liveOn(s)) toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
-  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
+  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => { act.start(); if (liveOn(s) || st.topic) void goPlace(boardHref(st.topic)) } } }
 }
 
 /* ── a card ── */
@@ -121,10 +124,10 @@ function Options({ card }: { card: Card }) {
   const right = today.verdict[card.id]?.right || q.right
   return (
     <>
-      <p className="td-q">{q.ask}</p>
+      <p className="td-q"><MathText text={q.ask} /></p>
       <div className="td-opts">
         {q.options.map((o) => (
-          <button key={o} disabled={!!a || (!!card.live && !!picked)} className={cx('pill ghosted matte', picked === o && 'picked', a && o === right && 'is-right', picked === o && a === 'wrong' && 'is-wrong')} onClick={() => act.answer(card, o)}>{o}</button>
+          <button key={o} disabled={!!a || (!!card.live && !!picked)} className={cx('pill ghosted matte', picked === o && 'picked', a && o === right && 'is-right', picked === o && a === 'wrong' && 'is-wrong')} onClick={() => act.answer(card, o)}><MathText text={o} /></button>
         ))}
       </div>
     </>
@@ -165,16 +168,17 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     const q = card.q
     const said = today.verdict[card.id]
     const right = said?.right || q.right
-    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' && !card.live ? ' Saved to your notebook.' : ''}</>
-    const after = a && card.kind === 'recap' && !hideUnbuilt ? (
-      <div className="td-book">
-        <span>Office hours, Mon 4 pm · CS 201 TA room</span>
-        <button className="pill small ghosted" onClick={() => toast('Booked', { description: 'Mon 4 pm, CS 201 TA room.' })}>Book</button>
-        <button className="pill small ghosted" onClick={() => download('cs201-office-hours.ics', ics('CS 201 office hours', '20261207T103000Z', '20261207T110000Z', 'CS 201 TA room'))}><Icon name="calendar" size={16} />Add to calendar</button>
+    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> <MathText text={said?.says || q.says} />{a === 'wrong' ? savedWords(card) : ''}</>
+    const after = a && card.kind === 'warm' ? <Comeback /> : null
+    /* NB-01: the answered item, with their answer, the right one and the worked solution; sample cards never post */
+    const keep = a && (!card.live || !!said) && (
+      <div className="td-keep">
+        <SaveToNotebook sample={!card.live} item={{ source: `item-${card.live?.questionId ?? card.id}`, skill: card.title, kind: 'question', author: 'verbatim', text: q.ask, from: `Today · a check on ${card.title}`, extra: { yours: today.picked[card.id] ?? '', right: right || '', ...(said?.says ? { solution: said.says } : {}), options: q.options.filter((o) => o !== 'Don’t know') } }} />
       </div>
-    ) : a && card.kind === 'warm' ? <Comeback /> : null
+    )
+    const tail = after || keep ? <>{after}{keep}</> : null
     const sub = a ? verdict : card.kind === 'checkin' ? <>Ticked isn’t tested. One question makes it count.</> : intro
-    return { ...base, subKey: a ? `${card.id}-v` : `${card.id}-${watched ? 'w' : 'i'}`, sub, body: <Options card={card} />, after, primary: a ? next : { label: 'Next', hidden: true } }
+    return { ...base, subKey: a ? `${card.id}-v` : `${card.id}-${watched ? 'w' : 'i'}`, sub, body: <Options card={card} />, after: tail, primary: a ? askWhy(card, right) : { label: 'Next', hidden: true } }
   }
   if (card.kind === 'teach') {
     return { ...base, subKey: a ? `${card.id}-sent` : base.subKey, sub: a ? <>Filed. Plux reads it before your next {card.title} check.</> : intro, body: <Teach card={card} />, primary: a ? next : { label: 'Next', hidden: true } }
@@ -193,12 +197,40 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     secondary: !a && <button className="td-link" onClick={() => act.mark(card.id, 'later')}>Not yet</button> }
 }
 
+/* An answered check: the verdict stays, Plux explains on a tap (grounded, in the sidebar), and with no tap, key or
+ * scroll for IDLE_MS the deck moves on by itself. No Next button (lead, 6 Dec). */
+const IDLE_MS = 4500
+const askWhy = (card: Card, right: string) => ({
+  label: 'Ask Plux why',
+  onClick: () => void ask(`Why is the answer ${right || 'what it is'}? The question: ${card.q!.ask} I picked ${today.picked[card.id] ?? 'nothing'}.`)
+})
+function useIdleNext(answered: boolean, id: string | undefined) {
+  useEffect(() => {
+    if (!answered) return
+    let t = 0
+    const arm = () => {
+      window.clearTimeout(t)
+      t = window.setTimeout(() => {
+        if (!agent.open) act.next()
+      }, IDLE_MS)
+    }
+    const evs = ['pointerdown', 'keydown', 'wheel'] as const
+    arm()
+    evs.forEach((e) => window.addEventListener(e, arm, { passive: true }))
+    return () => {
+      window.clearTimeout(t)
+      evs.forEach((e) => window.removeEventListener(e, arm))
+    }
+  }, [answered, id])
+}
+
 export default function Play() {
-  useTrack(today)
+  useTrack(today, notebook)
   const [why, setWhy] = useState(false)
   const [alts, setAlts] = useState(false)
   const [watchedId, setWatchedId] = useState<string | null>(null)
   const card = dealt(today).find((c) => c.id === today.sel)
+  useIdleNext(!!card?.q && !!today.deck[card.id], card?.id)
   const step = useStepView(why, setWhy, alts, setAlts)
   const cv = card ? cardView(card, watchedId === card.id, (b) => setWatchedId(b ? card.id : null)) : null
   const v = cv ?? step

@@ -1,0 +1,111 @@
+/**
+ * The real Professor's reply in the sidebar (POST /api/plux/turn), drawn with the chat layer (src/base/chat): the tools
+ * it ran in a ToolBox, its words in StreamingText, what it asks drawn as the layer's suggestion row, and its page cites
+ * as DocRefs. It only offers: a lesson or a place is a link the student taps, never a move (Professor suggests, student
+ * decides). A backend error is one line here, never a made-up answer.
+ */
+import MathText from '@/base/MathText'
+import type { Show, Source } from './api'
+import type { Turn } from '@/mvp/dock'
+import Icon from '@/base/Icon'
+import { useTrack } from '@/base/store'
+import { DocRef, StreamingText, ToolRun, type Doc } from '@/base/chat'
+import type { DocKind } from '@/base/chat/parts/types'
+import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
+
+type Live = Extract<Turn, { kind: 'live' }>
+
+const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
+
+const KINDS: readonly DocKind[] = ['pdf', 'note', 'slides', 'page', 'web']
+/** A backend page cite as a chat doc: its kind when we draw it, a web page when it has a link, else a page. */
+export const docOf = (s: Source, i: number): Doc => ({ id: `${i}-${s.label}`, name: s.label, kind: KINDS.find((k) => k === s.kind) ?? (s.url ? 'web' : 'page') })
+
+/** Maths between dollar signs and **bold** need MathText; every other line streams word by word in the chat's own part. */
+const needsMath = (t: string) => /\$|\*\*/.test(t)
+
+function ShowItem({ s }: { s: Show }) {
+  if (s.kind === 'lesson' && s.data.card != null)
+    return (
+      <a className="pill small ghosted" href={`#board/${String(s.data.card)}`}>
+        <Icon name="board" size={13} /> Open the lesson on the Board
+      </a>
+    )
+  if (s.kind === 'cards' || s.kind === 'map')
+    return (
+      <a className="pill small ghosted" href="#map">
+        <Icon name="map" size={13} /> See {asArray(s.data.ids).length || 'them'} on your plan
+      </a>
+    )
+  return null
+}
+
+function Choice({ s, onAsk }: { s: Show; onAsk?: (draft: string) => void }) {
+  const opts = asArray(s.data.options).filter((o): o is string => typeof o === 'string')
+  return (
+    <>
+      {typeof s.data.question === 'string' && <MathText text={s.data.question} className="cht-text" />}
+      <div className="cht-suggest">
+        {opts.map((o) => (
+          <button key={o} type="button" className="pill small ghosted" onClick={() => onAsk?.(o)}>
+            <MathText text={o} />
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+/** NB-10: keep this answer in the Notebook, word for word, with the pages it cited. Said "Saved" only once the server holds it. */
+function SaveLive({ id, t }: { id: string; t: Live }) {
+  const kept = isStored(id)
+  const unsent = isUnsent(id)
+  return (
+    <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id, text: t.text, cites: t.sources.map((s) => s.label) })}>
+      <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
+    </button>
+  )
+}
+
+export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draft: string) => void; turnId?: string }) {
+  useTrack(notebook)
+  const links = t.shows.filter((s) => s.kind !== 'choice')
+  const choices = t.shows.filter((s) => s.kind === 'choice')
+  const save = t.state === 'done' && !!turnId && !!t.text && !t.fallback
+  return (
+    <>
+      {/* The wait before any words is the chat layer's own dots (the thread shows them while a turn runs). */}
+      <ToolRun names={t.tools} />
+      {t.text &&
+        (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
+      {t.state === 'error' && (
+        <p className="cht-text" role="alert">
+          <span title={t.error}>Plux couldn’t answer just now. Ask again in a moment.</span>
+        </p>
+      )}
+      {t.fallback && t.state === 'done' && <p className="cht-faint">Plux is on a stand-in line right now.</p>}
+      {t.state === 'done' && (
+        <>
+          {choices.map((s, i) => (
+            <Choice key={i} s={s} onAsk={onAsk} />
+          ))}
+          {(links.length > 0 || save) && (
+            <div className="cht-suggest">
+              {links.map((s, i) => (
+                <ShowItem key={i} s={s} />
+              ))}
+              {save && <SaveLive id={turnId!} t={t} />}
+            </div>
+          )}
+          {t.sources.length > 0 && (
+            <div className="cht-docs" aria-label="Sources">
+              {t.sources.map((src, i) => (
+                <DocRef key={i} doc={docOf(src, i)} onOpen={src.url ? () => window.open(src.url!, '_blank', 'noreferrer') : undefined} />
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </>
+  )
+}

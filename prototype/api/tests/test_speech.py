@@ -152,3 +152,14 @@ def test_the_voice_service_lock_has_every_file_the_loader_needs():
     paths = {ln.split()[2] for ln in lock.splitlines() if ln.strip() and not ln.startswith("#")}
     assert {"model.safetensors", "tokenizer.model", "voices/inaya.safetensors", "config.yaml", "speak.py"} <= paths
     assert all(len(ln.split()[3]) == 64 for ln in lock.splitlines() if ln.strip() and not ln.startswith("#"))
+
+
+def test_maths_is_read_as_words_not_symbols():
+    from prototype.api.speech.normalise import speakable
+
+    assert speakable("factorial(4) = 4 × factorial(3), so it returns 24.") == [
+        "Factorial of four equals four times factorial of three, so it returns twenty four."]
+    assert speakable("f(n) = n * f(n-1)") == ["F of n equals n times f of n minus one"]
+    assert speakable("Is x > 0?") == ["Is x greater than zero?"]
+    # words with hyphens and times of day stay as they are
+    assert speakable("A well-known 3-step check.") == ["A well-known three-step check."]

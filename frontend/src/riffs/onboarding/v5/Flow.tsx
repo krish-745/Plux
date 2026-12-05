@@ -36,6 +36,7 @@ import Sky from '@/base/Sky'
 import { useDials } from '@/base/dials'
 import { DONT } from '@/mvp/onboard'
 import Splash, { type SplashPhase } from './Splash'
+import { lockNotebook, unlockNotebook } from '@/mvp/notebook-lock'
 import { BEAM_GATHER, BEAM_IN } from './Beam'
 import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
@@ -447,7 +448,8 @@ export default function Flow() {
       await say(t('teachOffer', { n: TESTOUT_N, topic }))
       const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
       if (go) {
-        const answers = await check('testout', (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }))
+        lockNotebook('check') // NB-06
+        const answers = await check('testout', (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N })).finally(unlockNotebook)
         const proof = testoutProof(answers)
         p.current.proof = proof
         const right = answers.filter(isRight).length
@@ -560,7 +562,8 @@ export default function Flow() {
       const go = await ask<boolean>((done) => <Offer go={t('checkGo')} later={t('checkSkip')} onPick={(g) => done(g, g ? t('checkGo') : t('checkSkip'))} />)
       if (!go && !quick()) await saves.skipCheck(await draft())
       if (go) {
-        const answers = await check('check', (i, item) => t('checkWhere', { subject: item.subject, at: i + 1, n: cap }))
+        lockNotebook('rapid-fire') // NB-06
+        const answers = await check('check', (i, item) => t('checkWhere', { subject: item.subject, at: i + 1, n: cap })).finally(unlockNotebook)
         const rows = summary(answers)
         const right = answers.filter(isRight).length
         gap = gapOf(answers)
@@ -838,7 +841,7 @@ export default function Flow() {
           typing={typing}
           composer={{ ...composer, onSend }}
           renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
-          aside={face.name ? <Pass face={face} /> : null}
+          aside={face.name ? <Pass face={face} roam={false} /> : null}
           tail={loadSteps && <Loader steps={loadSteps} onDone={() => loaded.current?.()} />}
           onEdit={stage === 'talk' && mode === 'split' && !diag && !loadSteps && !finished ? rewind : undefined}
         />

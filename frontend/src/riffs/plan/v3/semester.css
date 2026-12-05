@@ -1,0 +1,90 @@
+/* Semester: one time object. A ruler of weeks, then a bar per course split into its topics, filled as far as each is
+   proven; exams flag their bar; one amber line is today. Prefixed ps-. */
+.ps-time { position: relative; margin-top: 40px; }
+.ps-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr) 150px; column-gap: 24px; }
+.ps-lane { position: relative; min-width: 0; }
+
+/* the ruler: months, and the plan's own changes as marks on it */
+.ps-ruler { height: 40px; }
+.ps-month { position: absolute; top: 0; font-size: var(--t-caption); font-weight: 600; color: var(--faint); }
+.ps-after-h { padding-top: 0; font-size: var(--t-caption); font-weight: 600; color: var(--faint); }
+.ps-change { position: absolute; top: 28px; display: grid; place-items: center; width: 24px; height: 24px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.ps-change:hover { background: var(--tile-hover); }
+.ps-change i { width: 8px; height: 8px; rotate: 45deg; border-radius: 2px; background: var(--paper); }
+.ps-change i[data-by='Plux'] { background: var(--brand-amber); }
+.ps-change i[data-by='Institute'] { background: var(--c-lav); }
+.ps-pop-when { font-size: var(--t-caption); color: var(--faint); }
+
+/* a row: its label, its bar across the weeks; hover fills the whole row */
+.ps-row { position: relative; z-index: 1; align-items: center; min-height: 124px; margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-lg); cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+@media (hover: hover) and (pointer: fine) { .ps-row:hover { background: var(--tile-hover); } }
+.ps-label { margin-top: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.ps-label b { font-size: var(--t-body); font-weight: 650; line-height: 1.3; }
+.ps-sub { margin-top: 4px; font-size: var(--t-caption); color: var(--faint); }
+.ps-sub .pl-tally { font-size: var(--t-caption); color: var(--faint); }
+.ps-new { color: var(--brand-amber); }
+.ps-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+.ps-code { font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ps-name i { align-self: center; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--pl-tint); }
+
+/* the bar: a quiet groove the topics sit in */
+.ps-bar { position: relative; height: 64px; margin-top: 20px; border-radius: var(--r-md); background: rgb(var(--paper-rgb) / 0.04); }
+
+/* a topic: a segment of the bar, filled as far as it's proven, its proof in words */
+.ps-seg { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; min-width: 0; padding: 0 10px; overflow: hidden; border: 0; border-radius: var(--r-sm); text-align: left; font: inherit; cursor: pointer;
+  color: var(--faint); background: color-mix(in oklab, var(--ground) 78%, transparent); box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.1);
+  transition: translate var(--m-press) var(--m-out), box-shadow var(--m-hover) var(--m-out), filter var(--m-hover) var(--m-out); }
+/* the term plays out left to right once: each topic wipes in on its own week, so the bars fill up to today */
+.ps-seg { animation: ps-wipe 520ms var(--m-out) both; animation-delay: calc(120ms + var(--ps-a, 0) * 700ms); }
+@keyframes ps-wipe { from { clip-path: inset(0 100% 0 0 round 10px); opacity: 0.4; } to { clip-path: inset(0 0 0 0 round 10px); } }
+.ps-today { animation: ps-today 420ms var(--m-out) 860ms both; }
+@keyframes ps-today { from { opacity: 0; scale: 1 0.6; } }
+@media (prefers-reduced-motion: reduce) { .ps-seg, .ps-today { animation: none; } }
+.ps-seg b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-caption); font-weight: 650; color: var(--soft); }
+.ps-seg:not([data-p='not_started']) b { color: var(--text); }
+.ps-seg-t > span { font-size: var(--t-micro); white-space: nowrap; }
+.ps-seg[data-p='proven'] { color: color-mix(in oklab, var(--pl-ink) 75%, transparent); background: var(--pl-tint); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
+.ps-seg[data-p='proven'] b { color: var(--pl-ink); }
+.ps-seg[data-p='practising'] { background: linear-gradient(90deg, color-mix(in oklab, var(--pl-tint) 55%, var(--ground)) 50%, color-mix(in oklab, var(--ground) 78%, transparent) 50%); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--pl-tint) 40%, transparent); }
+.ps-seg[data-p='review_due'] { color: var(--brand-amber); background: color-mix(in oklab, var(--pl-tint) 30%, var(--ground)); box-shadow: inset 0 0 0 1.5px var(--brand-amber); }
+@media (hover: hover) and (pointer: fine) { .ps-seg:hover { translate: 0 -2px; filter: brightness(1.08); } }
+.ps-seg:active { translate: 0 0; }
+
+.ps-seg > .kc-coin { flex: none; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.4)); }
+.ps-seg-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ps-seg[data-p='proven'] .ps-seg-t > span { color: color-mix(in oklab, var(--pl-ink) 75%, transparent); }
+.ps-fan { display: flex; align-items: center; height: 34px; margin: 6px 0 4px; padding-left: 4px; }
+.ps-fan .kc-coin { flex: none; margin-right: -6px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45)); }
+.ps-fan em { margin-left: 14px; font-style: normal; font-size: var(--t-caption); font-weight: 600; color: var(--faint); white-space: nowrap; }
+
+/* an exam: a flag standing over its bar, on its day */
+.ps-flag { position: absolute; bottom: calc(100% + 4px); z-index: 2; translate: -50% 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.ps-flag span { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--r-xs); font-size: var(--t-micro); font-weight: 650; white-space: nowrap; color: var(--c-lav); background: color-mix(in oklab, var(--c-lav) 16%, var(--ground)); transition: background-color var(--m-hover) var(--m-out); }
+.ps-flag:hover span { background: color-mix(in oklab, var(--c-lav) 28%, var(--ground)); }
+.ps-none { position: absolute; left: 14px; top: 50%; translate: 0 -50%; font-size: var(--t-caption); color: var(--faint); }
+
+/* past the term's end: what has no date yet */
+.ps-after { align-self: center; padding-top: 20px; }
+.ps-undated { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ps-undated span { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-caption); font-weight: 600; color: var(--c-lav); }
+.ps-undated .pl-link { font-size: var(--t-caption); }
+
+/* the elective, picked on its own row */
+.ps-picks { position: absolute; left: 8px; top: 50%; translate: 0 -50%; display: flex; gap: 6px; }
+.ps-picks .pill.small { height: 32px; font-size: var(--t-caption); }
+.ps-fits { margin-left: 6px; color: var(--c-pis); font-weight: 500; }
+
+/* the weeks behind you, faintly shaded so the bars read as done-so-far and still-to-come */
+.ps-past { position: absolute; left: 0; width: calc(var(--ps-today) * 100%); top: 26px; bottom: 8px; border-radius: 14px 0 0 14px; background: linear-gradient(90deg, transparent, rgb(var(--paper-rgb) / 0.035)); }
+
+/* today: one amber line through every row, named once at the top */
+.ps-over { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ps-today { position: absolute; left: calc(var(--ps-today) * 100%); top: 26px; bottom: 8px; width: 2px; translate: -1px 0; border-radius: 2px; background: color-mix(in oklab, var(--brand-amber) 75%, transparent); }
+.ps-today b { position: absolute; top: -26px; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: var(--r-pill); font-size: var(--t-caption); font-weight: 650; color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); }
+
+/* the live term: topics as a plain list, no weeks (the backend has no term start yet) */
+.ps-live-topics { display: flex; flex-wrap: wrap; align-content: center; gap: 6px; padding: 14px 0; }
+.ps-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: var(--r-pill); font-size: var(--t-caption); color: var(--soft); background: rgb(var(--paper-rgb) / 0.05); }
+.ps-chip.more { color: var(--faint); background: none; }
+.ps-chip.exam { color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); font-weight: 600; }
+.ps-preview { margin: 0 0 10px; font-size: var(--t-caption); color: var(--faint); max-width: 70ch; }

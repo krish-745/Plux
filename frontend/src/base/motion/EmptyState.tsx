@@ -6,14 +6,14 @@
  *
  * Motion: the scene puts itself together once as it appears (under 600 ms, staggered by part, then the words),
  * and holds still. Hover (pointer devices only) gives it one small gesture that hints at what fills it: the tray's
- * card lifts, the deck fans, the trail's dots light up toward the slot, the list ticks its first row. Entrance and
+ * card lifts, the deck fans, the trail's dots light up toward the slot, the list ticks its first row, the plug reaches for its socket. Entrance and
  * hover live on nested groups (`.es-in` outside, `.es-hv` inside), so they never fight over one property.
  * Reduced motion: the scene is simply there, still.
  */
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import './empty-state.css'
 
-export type Scene = 'tray' | 'deck' | 'trail' | 'list' | 'search' | 'lock' | 'results' | 'clear'
+export type Scene = 'tray' | 'deck' | 'trail' | 'list' | 'search' | 'lock' | 'results' | 'clear' | 'offline'
 
 // Stops along the trail, from its start dot toward the empty slot. Each one is its own circle so it can land in turn.
 const TRAIL: [number, number][] = [
@@ -161,6 +161,22 @@ function Art({ scene }: { scene: Scene }) {
               <rect className="es-bar" x={x} y={70 - h!} width="16" height={h} rx="3" />
             </g>
           ))}
+        </svg>
+      )
+    case 'offline':
+      return (
+        <svg viewBox="0 0 120 84" aria-hidden="true">
+          <g className="es-in es-in-socket">
+            <rect className="es-body" x="74" y="28" width="30" height="28" rx="6" />
+            <path className="es-accent-line" d="M74 36h7M74 48h7" />
+          </g>
+          <g className="es-in es-in-plug">
+            <g className="es-hv es-hv-plug">
+              <path className="es-dim" d="M8 42h16" />
+              <rect className="es-sheet" x="24" y="32" width="24" height="20" rx="5" />
+              <path d="M48 36h10M48 48h10" />
+            </g>
+          </g>
         </svg>
       )
     case 'clear':

@@ -20,6 +20,7 @@ import { CupLetter, TrailPast } from './PlanMore'
 import { addedBack, trailNotes } from './planRules'
 import './screens-b.css'
 import { EmptyState } from '@/base/motion/EmptyState'
+import { ONBOARDING_HREF } from '@/api/client'
 
 const VARIANTS = ['Path', 'Spine'] as const
 /* TRL-03: 3 to 5 career facts in the cup, each with its source or labelled "fun fact, unsourced". Sample data. */
@@ -78,7 +79,7 @@ export default function Trail() {
   return (
     <div className={cx('b-trail', `v-${variant.toLowerCase()}`)} key={round} data-req="TRL-01 TRL-02 TRL-03 TRL-07">
       {all.length === 0 ? (
-        <EmptyState scene="trail" title="No stops yet" action={<a className="pill accent" href="#welcome">Pick a goal</a>}>
+        <EmptyState scene="trail" title="No stops yet" action={<a className="pill accent" href={ONBOARDING_HREF}>Pick a goal</a>}>
           Pick a goal and the trail draws itself.
         </EmptyState>
       ) : (

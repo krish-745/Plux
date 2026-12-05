@@ -1,0 +1,126 @@
+/*
+ * Board blocks (composed visuals), drawn in the boxes the server laid out. Built from the design system only: the
+ * type scale's 14 px floor, the radius scale (--r-*), the palette (--c-blue/pis/lav/mar), the stock face and rim of a
+ * raised control and the key's gloss. A tone, variant, state or role is a closed enum that picks a palette colour;
+ * nothing here takes a colour or size from the model.
+ *
+ * Sizes are in layout pixels (`--u`): the server wrapped the text at 14 px with 20 px lines and 8 px padding, so those
+ * three numbers are fixed here too. Composed.tsx sets `--u` to the fit-to-stage scale (fit.ts), so a figure fills the
+ * stage like a stock lesson does and its text steps up with it: 14 layout px at 1.5 is the stock labels' 21 px.
+ * A figure in a one-column stage gets the wide column; beside a drawing it keeps its half.
+ */
+
+.lv-single:has(.bk-compose), .lv-stack:has(.bk-compose) { grid-template-columns: minmax(0, 1000px); }
+.bk-compose { width: 100%; font-family: var(--ui); color: var(--text); }
+.bk-frame { --u: 1px; position: relative; margin-inline: auto; --bk: var(--text); }
+.bk-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* Tones: one palette colour each. */
+.tone-neutral, .v-plain { --bk: var(--text); }
+.tone-accent, .v-accent, .s-now, .r-result { --bk: var(--c-blue); }
+.tone-good, .v-start, .s-done, .tone-key { --bk: var(--c-pis); }
+.tone-warn, .v-decision { --bk: var(--c-lav); }
+.tone-bad { --bk: var(--c-mar); }
+.tone-muted, .v-muted, .s-todo, .tone-note { --bk: var(--soft); }
+.v-end { --bk: var(--c-blue); }
+
+/* Every box: the server's padding and line height, text pre-wrapped (one span a line, never re-wrapped). */
+.bk {
+  position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+  padding: calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u));
+  color: var(--text); white-space: nowrap; animation: sb-fade 280ms ease-out both;
+  transition: box-shadow 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+.bk > span { display: block; }
+.bk-step, .bk-callout, .bk-cell, .bk-label { text-align: left; }
+
+/* A chip (node, step, badge): the stock face of a raised control with the key's gloss; its tone is an inner line. */
+.bk-node, .bk-step, .bk-badge {
+  border: 1px solid transparent; border-radius: calc(14 * var(--u));
+  background: var(--key-gloss, none) padding-box, linear-gradient(var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, rgb(255 255 255 / 0.1)) border-box;
+  box-shadow: var(--raised), inset 0 0 0 1px color-mix(in srgb, var(--bk) 28%, transparent);
+}
+.bk-node { align-items: center; text-align: center; font-weight: 600; }
+.bk-node:not(.v-plain) { color: var(--bk); }
+.bk-node.v-start, .bk-node.v-end { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) color-mix(in srgb, var(--bk) 60%, transparent); }
+.bk-node.v-decision { border-radius: calc(6 * var(--u)); }
+.bk-node.v-muted { box-shadow: none; background: rgb(var(--paper-rgb) / 0.04); }
+.bk-step { font-weight: 500; }
+.bk-step.s-todo { color: var(--soft); }
+.bk-step.s-now { color: var(--text); box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) color-mix(in srgb, var(--c-blue) 70%, transparent); }
+.bk-step.s-done { color: var(--bk); }
+.bk-badge { align-items: center; text-align: center; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--bk); padding-block: 0; }
+.bk-badge.tone-neutral { color: var(--text); }
+
+/* Words with no chip: titles, captions, notes, edge labels, the axis name. */
+.bk-label { padding-block: 0; }
+.bk-label.v-title { font-weight: 700; color: var(--text); }
+/* A figure's own title is centred over it, a step up in size (its box is the full layout width, so it never wraps). */
+.bk-compose:not(.bk-compare) .bk-label.v-title { align-items: center; text-align: center; font-size: calc(18 * var(--u)); }
+/* A title over a compare column or a grid sits on a hairline, so each side reads as a headed column. */
+.bk-compare .bk-label.v-title { justify-content: flex-end; padding-bottom: calc(6 * var(--u)); border-bottom: 1px solid rgb(var(--paper-rgb) / 0.22); }
+.bk-label.v-caption { color: var(--soft); }
+.bk-label.v-note { color: var(--soft); font-style: italic; }
+.bk-edge_label { align-items: center; text-align: center; color: var(--soft); }
+.bk-axis { align-items: center; text-align: center; color: var(--soft); }
+.bk-bracket { align-items: center; text-align: center; color: var(--soft); }
+
+/* Grid cells sit edge to edge: hairlines between them, the head row quiet and bold, key cells in the accent. */
+.bk-sheet { position: absolute; overflow: hidden; border-radius: calc(14 * var(--u)); background: rgb(var(--paper-rgb) / 0.025); }
+.bk-sheet::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.16); }
+.bk-cell { padding-inline: calc(14 * var(--u)); border-bottom: 1px solid rgb(var(--paper-rgb) / 0.1); border-right: 1px solid rgb(var(--paper-rgb) / 0.07); font-variant-numeric: tabular-nums; }
+.bk-cell.v-head { font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.04); border-bottom-color: rgb(var(--paper-rgb) / 0.22); }
+.bk-cell.v-key { font-weight: 700; color: var(--c-blue); }
+
+/* Callouts: a full soft border (no side stripe), tinted by tone. */
+.bk-callout { white-space: normal; border-radius: calc(12 * var(--u)); border: 1px solid color-mix(in srgb, var(--bk) 40%, transparent); background: color-mix(in srgb, var(--bk) 8%, transparent); }
+.bk-callout.tone-key { font-weight: 600; }
+
+/* Code: one line a box, monospace, on the sunk well. */
+.bk-code_line { justify-content: center; padding-block: 0; border-radius: calc(8 * var(--u)); background: rgb(0 0 0 / 0.22); }
+.bk-code_line code { font-family: var(--mono, ui-monospace, 'SF Mono', Menlo, monospace); font-size: inherit; white-space: pre; color: var(--text); }
+.bk-code_line.s-focus { background: color-mix(in srgb, var(--c-blue) 18%, rgb(0 0 0 / 0.22)); }
+.bk-code_line.s-dim code { color: var(--soft); opacity: 0.7; }
+
+/* Equation terms: chalk on the board, the board's own face. */
+.bk-term { align-items: center; text-align: center; flex-direction: row; justify-content: center; font-family: var(--board, var(--ui)); font-size: calc(17 * var(--u)); font-variant-numeric: tabular-nums; }
+.bk-term.r-var { font-style: italic; }
+.bk-term.r-op, .bk-term.r-eq { color: var(--soft); }
+.bk-term.r-result { color: var(--c-blue); font-weight: 700; }
+.bk-term sub { font-size: calc(11 * var(--u)); color: var(--soft); }
+
+/* Timeline ticks: the date first, then the event. */
+.bk-tick { align-items: center; text-align: center; justify-content: flex-start; }
+.bk-tick b { color: var(--bk); font-variant-numeric: tabular-nums; }
+.bk-tick.tone-neutral b { color: var(--c-blue); }
+
+/* Highlights (a link the model adds over a block) and marks (Plux pointing at it) never move or resize a box. */
+.bk.hl-focus { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) var(--c-blue); }
+.bk.hl-good { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) var(--c-pis); }
+.bk.hl-warn { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) var(--c-lav); }
+/* base.css has a global `.mark` (an inline flex row, centred) for the Board's chalk marks; a marked block keeps its own layout. */
+.bk.mark { display: flex; flex-direction: column; align-items: stretch; }
+.bk-node.mark, .bk-badge.mark, .bk-axis.mark, .bk-tick.mark { align-items: center; }
+.bk-term.mark { flex-direction: row; align-items: center; }
+.bk.mark { box-shadow: var(--raised), 0 0 0 calc(3 * var(--u)) color-mix(in srgb, var(--accent) 55%, transparent), inset 0 0 0 calc(2 * var(--u)) var(--accent); }
+.bk-label.mark, .bk-term.mark, .bk-tick.mark, .bk-axis.mark { box-shadow: none; color: var(--accent); }
+
+/* The SVG layer: edges with the Board's connector, the axis base, bars, pins and brackets. */
+.bk-lines marker path { fill: none; stroke: rgb(var(--paper-rgb) / 0.6); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bk-edge { fill: none; stroke: rgb(var(--paper-rgb) / 0.45); stroke-width: 1.6; stroke-linecap: round; animation: sb-fade 320ms ease-out both; }
+.bk-edge.v-dashed { stroke-dasharray: 5 5; }
+.bk-edge.mark { stroke: var(--accent); stroke-width: 2.4; }
+.bk-base { stroke: rgb(var(--paper-rgb) / 0.35); stroke-width: 1.4; }
+.bk-split { stroke: rgb(var(--paper-rgb) / 0.16); stroke-width: 1.2; }
+.bk-bar rect { fill: color-mix(in srgb, var(--bk) 30%, transparent); stroke: var(--bk); stroke-width: 1.4; animation: sb-fade 320ms ease-out both; }
+.bk-bar.tone-neutral { --bk: var(--c-blue); }
+.bk-bar text { text-anchor: middle; font-family: var(--ui); font-size: 15px; font-weight: 700; fill: var(--text); font-variant-numeric: tabular-nums; }
+.bk-bar.mark rect { stroke: var(--accent); stroke-width: 2.6; }
+.bk-pin path { stroke: rgb(var(--paper-rgb) / 0.22); stroke-width: 1.2; }
+.bk-pin circle { fill: var(--bk); stroke: var(--ground); stroke-width: 2; }
+.bk-pin.tone-neutral circle { fill: var(--c-blue); }
+.bk-brace { fill: none; stroke: rgb(var(--paper-rgb) / 0.4); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk, .bk-edge, .bk-bar rect { animation-duration: 1ms; }
+}

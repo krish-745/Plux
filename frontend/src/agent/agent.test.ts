@@ -1,10 +1,18 @@
-import { beforeEach, describe, expect, it } from 'vitest'
-import { actOf, agent, ask, clearAgent, closeAgent, undoTurn } from './agent'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { actOf, agent, ask, clearAgent, closeAgent, stopTurn, undoTurn } from './agent'
 import { dock } from '@/mvp/dock'
 import { find } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
 
+/** The backend is unreachable: fetch fails like a dropped connection, so a turn falls back to the labelled sample. */
+const offline = () => vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')))
+const settled = (at: { offline?: boolean; t: { kind: string } }) => vi.waitFor(() => expect(at.offline).toBe(true))
+const sse = (...events: object[]) => events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join('')
+const reply = (body: string, status = 200) => vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status })))
+afterEach(() => vi.unstubAllGlobals())
+
 beforeEach(() => {
+  offline()
   clearAgent()
   closeAgent()
   dock.asked = 0
@@ -26,9 +34,10 @@ describe('the agent conversation', () => {
     expect(agent.open).toBe(false)
   })
 
-  it('a capture files a note, acts on the notebook, and Undo takes the note back', () => {
+  it('a capture files a note, acts on the notebook, and Undo takes the note back', async () => {
     const before = notebook.blocks.length
     const at = ask('add to my DS notebook: heaps keep the smallest on top')!
+    await settled(at)
     expect(at.t.kind).toBe('captured')
     expect(at.act?.kind).toBe('file')
     expect(at.act?.href).toBe('notebook')
@@ -39,8 +48,9 @@ describe('the agent conversation', () => {
     expect(agent.turns[0]!.undone).toBe(true)
   })
 
-  it('a move drafts a change on Today, and Undo withdraws it', () => {
+  it('a move drafts a change on Today, and Undo withdraws it', async () => {
     const at = ask('move Databases to sem 6')!
+    await settled(at)
     expect(at.act?.kind).toBe('draft')
     expect(at.act?.href).toBe('today')
     const id = at.t.kind === 'reply' && at.t.r.kind === 'change' ? at.t.r.change.id : ''
@@ -49,18 +59,63 @@ describe('the agent conversation', () => {
     expect(find(id)?.state).toBe('undone')
   })
 
-  it('Undo twice is harmless', () => {
+  it('Undo twice is harmless', async () => {
     const at = ask('note: hashing is O(1) on average')!
+    await settled(at)
     undoTurn(at.id)
     undoTurn(at.id)
     expect(agent.turns[0]!.undone).toBe(true)
   })
 
-  it('a blocked request, a capped day and plain words act on nothing', () => {
+  it('a blocked request, a capped day and plain words act on nothing', async () => {
     expect(actOf({ kind: 'capped', text: 'x' })).toBeNull()
-    expect(ask('plan 30 credits this sem')!.act).toBeNull()
+    const blocked = ask('plan 30 credits this sem')!
+    await settled(blocked)
+    expect(blocked.act).toBeNull()
     dock.asked = dock.cap
-    expect(ask('what next?')!.t.kind).toBe('capped')
+    const capped = ask('what next?')!
+    await settled(capped)
+    expect(capped.t.kind).toBe('capped')
+  })
+
+  it('sends the place and the selected subject, and streams the reply with its sources', async () => {
+    vi.stubGlobal('location', { hash: '#map' })
+    const f = vi.fn(async () => new Response(sse({ type: 'tool', name: 'search_notes', result: {} }, { type: 'text', delta: 'Start with $x^2$. ' }, { type: 'show', kind: 'lesson', data: { card: 'c1', level: 1 } }, { type: 'done', turn_id: 't1', lane: 'main', cites: [], sources: [{ kind: 'note', label: 'Lecture 3' }], fallback: false })))
+    vi.stubGlobal('fetch', f)
+    const subject = { kind: 'card' as const, label: 'Recursion', id: 'recursion' }
+    const at = ask('what is this?', subject)!
+    await vi.waitFor(() => expect(at.seen).toBe(true))
+    const body = JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body)
+    expect(body.page).toEqual({ screen: 'plan', subject })
+    expect(body.off_record).toBe(false)
+    expect(at.t.kind === 'live' && at.t.state).toBe('done')
+    expect(at.t.kind === 'live' && at.t.text).toBe('Start with $x^2$.')
+    expect(at.t.kind === 'live' && at.t.tools).toEqual(['search_notes'])
+    expect(at.t.kind === 'live' && at.t.shows[0]?.kind).toBe('lesson')
+    expect(at.t.kind === 'live' && at.t.sources[0]?.label).toBe('Lecture 3')
+    expect(at.offline).toBeUndefined()
+    expect(agent.working).toBe(false)
+  })
+
+  it('a backend error is an error line, not a sample answer; 503 is offline', async () => {
+    reply('nope', 500)
+    const bad = ask('what next?')!
+    await vi.waitFor(() => expect(bad.seen).toBe(true))
+    expect(bad.t.kind === 'live' && bad.t.state).toBe('error')
+    expect(bad.offline).toBeUndefined()
+    reply('down', 503)
+    const down = ask('what next now?')!
+    await settled(down)
+    expect(down.t.kind).not.toBe('live')
+  })
+
+  it('Stop aborts the request and keeps what had arrived', async () => {
+    let signal: AbortSignal | undefined
+    vi.stubGlobal('fetch', (_u: string, init: RequestInit) => ((signal = init.signal ?? undefined), new Promise(() => {})))
+    const at = ask('what next?')!
+    stopTurn(at.id)
+    expect(signal?.aborted).toBe(true)
+    expect(at.stopped).toBe(true)
   })
 
   it('closing keeps the conversation; clearing starts over', () => {

@@ -3,9 +3,11 @@
  * change the student makes can be taken back.
  */
 import { proxy } from 'valtio/vanilla'
+import { activeSkills, findSkill, type Skill } from '@/base/journey'
 import type { LiveToday } from './api'
 import { adaptPacks, liveAlts, liveStep, proofWeek, todoStatus, type RawPack } from './live'
 import { addTopicToPlan, answerCard, endSession, openPackApi, reloadToday, startSession, todoAccept, todoDone, todoSkip } from './api'
+import { mistakeFor, pullMistakes, saveItemMistake } from '@/mvp/notebook'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
 export type Answer = 'right' | 'wrong' | 'unsure' | 'done' | 'later'
@@ -35,6 +37,8 @@ export const today = proxy({
   /** the live cards' verdicts, once the server has graded them */
   verdict: {} as Record<string, { right: string; says: string }>,
   live: null as LiveToday | null,
+  /** NB-07: the student's saved mistakes on skills that are due today, each dealt just before that skill's fresh question. */
+  reminders: [] as Card[],
 })
 export type TodayState = typeof today
 
@@ -57,7 +61,12 @@ export function stepOf(s: Pick<TodayState, 'min' | 'alt' | 'scenario' | 'why'> &
 }
 
 /** The cards dealt today, in the arc's order. The step is always first. */
-export function dealt(s: Pick<TodayState, 'scenario' | 'why'> & { live?: LiveToday | null }): Card[] {
+export function dealt(s: Pick<TodayState, 'scenario' | 'why'> & { live?: LiveToday | null; reminders?: Card[] }): Card[] {
+  const cards = dealtBase(s)
+  const rs = s.reminders ?? []
+  return rs.length ? cards.flatMap((c) => [...rs.filter((r) => r.before === c.id), c]) : cards
+}
+const dealtBase = (s: Pick<TodayState, 'scenario' | 'why'> & { live?: LiveToday | null }): Card[] => {
   if (liveOn(s)) return s.live.deck.cards
   if (s.scenario === 'comeback') return [WARM, ...DECK.slice(0, 2)]
   if (s.scenario === 'exam') return EXAM_DECK
@@ -65,7 +74,7 @@ export function dealt(s: Pick<TodayState, 'scenario' | 'why'> & { live?: LiveTod
   return DECK
 }
 
-export const core = (s: Pick<TodayState, 'scenario' | 'why'> & { live?: LiveToday | null }) => dealt(s).filter((c) => !c.optional)
+export const core = (s: Pick<TodayState, 'scenario' | 'why'> & { live?: LiveToday | null; reminders?: Card[] }) => dealt(s).filter((c) => !c.optional)
 export const cardDone = (s: Pick<TodayState, 'deck'>, id: string) => id in s.deck
 /** The stop line: the step and every core card done. Plux stops asking after this (ECO-06). */
 export const dayDone = (s: TodayState) => (s.stepDone || stepNone(s)) && core(s).every((c) => cardDone(s, c.id))
@@ -87,6 +96,20 @@ export const openTodos = (s: TodayState): Todo[] => todosOf(s).filter((t) => s.t
 export const askOpen = (s: TodayState) => (liveOn(s) ? !!s.live.proposals[0] && (s.changes[`live-${s.live.proposals[0].id}`] ?? 'proposed') === 'proposed' : s.changes['c-timed'] === 'proposed')
 export const waitingCount = (s: TodayState) => openTodos(s).length + (askOpen(s) ? 1 : 0)
 
+/** The skill a pack reveals: live, the step's topic, else the first due refresh in the deck; the sample's first card only while the backend is away. */
+export function packSkill(s: Liveable & Pick<TodayState, 'min' | 'alt' | 'why'>, word = 'A new card'): Skill | undefined {
+  if (!liveOn(s)) return activeSkills()[0]
+  const st = stepOf(s)
+  const c = dealt(s).find((x) => x.topic && x.kind === 'recall') ?? dealt(s).find((x) => x.topic)
+  const id = st.topic ?? c?.topic
+  const t = st.topic ? st.title : c?.title ?? word
+  const known = id ? findSkill(id) : undefined
+  return known ?? { id: id ?? 'pack', t, art: 'stack', weight: 'core', proof: 'practising', ev: '', courses: [] }
+}
+
+/** The Board for a topic, the way /mvp's Today opened it (#board/<card>); no topic opens the Board's own list. */
+export const boardHref = (topic?: string) => `/mvp#board${topic ? `/${encodeURIComponent(topic)}` : ''}`
+
 /* ── actions ── */
 export const act = {
   pick(id: string) { today.sel = id },
@@ -105,6 +128,7 @@ export const act = {
     if (card.live && option !== 'Don’t know') return answerLive(card, option)
     today.picked[card.id] = option
     today.deck[card.id] = option === 'Don’t know' ? 'unsure' : option === card.q?.right ? 'right' : 'wrong'
+    if (today.deck[card.id] === 'wrong') saveMiss(card, option, card.q?.right ?? '', card.q?.says ?? '')
   },
   mark(id: string, a: Answer) { today.deck[id] = a },
   /** "Add to plan" on a card that names a topic: the server records it; a refusal puts the card back and says so. */
@@ -126,9 +150,35 @@ export const act = {
     if (liveOn(today)) void openLive(t)
   },
   scenario(sc: Scenario) {
-    Object.assign(today, { scenario: sc, sel: sc === 'comeback' ? WARM.id : 'step', started: false, stepDone: false, deck: {}, picked: {}, why: null, alt: null, slips: true, min: sc === 'slammed' ? 5 : 10 })
+    armedFor = null
+    Object.assign(today, { reminders: [], scenario: sc, sel: sc === 'comeback' ? WARM.id : 'step', started: false, stepDone: false, deck: {}, picked: {}, why: null, alt: null, slips: true, min: sc === 'slammed' ? 5 : 10 })
   },
   why(w: string | null) { today.why = w },
+}
+
+/**
+ * NB-07: when a skill is due (a recall card), the student's own saved mistake on it comes first, as a reminder, and then
+ * the fresh question for the actual check. Armed once when the deck is dealt, so a mistake saved today does not
+ * reshuffle today's deck. No second schedule: the card being dealt is the engine's "due".
+ */
+let armedFor: string | null = null
+export function armReminders(force = false) {
+  const key = `${today.scenario}-${today.live?.deck.day ?? 'sample'}`
+  if (!force && armedFor === key) return
+  armedFor = key
+  today.reminders = dealtBase(today).flatMap<Card>((c) => {
+    if (c.kind !== 'recall' || !c.q) return []
+    const m = mistakeFor(c.skill ?? c.id)
+    if (!m?.ask) return []
+    const right = m.ask.options[m.ask.right] ?? ''
+    return [{ id: `rm-${c.skill ?? c.id}`, kind: 'recall', title: c.title, line: 'The one you saved after missing it. Then a fresh one.', q: { ask: m.text, options: [...m.ask.options, 'Don’t know'], right, says: m.says ?? '' }, before: c.id }]
+  })
+}
+
+/** NB-04: a wrong pick is saved as a question block (item, your answer, the right one, the worked solution if any). */
+function saveMiss(card: Card, yours: string, right: string, says: string) {
+  if (!card.q || card.id.startsWith('rm-')) return
+  saveItemMistake({ item: card.live?.questionId ?? card.id, skill: card.skill ?? card.id, text: card.q.ask, yours, right, options: card.q.options, says })
 }
 
 /** The next card with no answer yet, the step first. */
@@ -171,6 +221,7 @@ async function answerLive(card: Card, option: string) {
     const i = r.reveal.correct_index
     today.verdict[card.id] = { right: (i != null ? card.q!.options[i] : '') ?? '', says: r.reveal.solution ?? '' }
     today.deck[card.id] = r.result.correct ? 'right' : 'wrong'
+    if (!r.result.correct) saveMiss(card, option, today.verdict[card.id]!.right, today.verdict[card.id]!.says)
   } catch {
     delete today.picked[card.id]
     say('Couldn’t save that answer. Try again.')
@@ -202,6 +253,9 @@ async function liveTodo(liveId: number, id: string, st: TodoState, why?: string)
 
 /** Put what the server already knows into the store: answered cards, the to-dos' states, the packs. */
 export function applyLive(live: LiveToday) {
+  armReminders()
+  /* NB-07 across devices: read the server's saved questions once per deck, then deal again with them merged in. */
+  void pullMistakes(`${today.scenario}-${live.deck.day ?? 'sample'}`).then((got) => { if (got) armReminders(true) })
   for (const [id, a] of Object.entries(live.deck.answered)) if (!(id in today.deck)) today.deck[id] = a
   for (const c of live.todos.cards) if (!(c.id in today.todos) || today.todos[c.id] === 'open') today.todos[c.id] = todoStatus(c.liveStatus)
   for (const p of live.packs.list) if (today.packs[p.tier] !== 'open') today.packs[p.tier] = p.have >= p.need ? 'ready' : 'charging'

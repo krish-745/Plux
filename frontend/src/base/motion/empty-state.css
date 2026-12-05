@@ -105,6 +105,9 @@
 
   .es-in-bar { animation: es-grow calc(var(--es-in) + 40ms) var(--es-spring) calc(var(--i, 0) * 60ms) backwards; }
 
+  .es-in-socket { animation: es-fade var(--es-in) var(--es-out) backwards; }
+  .es-in-plug { animation: es-plug calc(var(--es-in) + 120ms) var(--es-spring) 140ms backwards; }
+
   .es-in-ring { animation: es-pop var(--es-in) var(--es-spring) backwards; }
   .es-tick-on { animation: es-draw 380ms var(--es-out) 240ms backwards; }
 }
@@ -122,6 +125,7 @@
 @keyframes es-lens { from { translate: 14px 8px; opacity: 0; } }
 @keyframes es-shut { from { translate: 0 -6px; } }
 @keyframes es-grow { from { scale: 1 0.15; opacity: 0; } }
+@keyframes es-plug { from { translate: -14px 0; opacity: 0; } 40% { opacity: 1; } }
 @keyframes es-draw { from { stroke-dashoffset: 1; } }
 
 /* ── Hover: one small gesture that hints at what fills the place ── */
@@ -148,6 +152,8 @@
   .es-lock:hover .es-hv-lock { animation: es-tug 460ms var(--es-out); }
 
   .es-results:hover .es-hv-fill { scale: 1 0.6; }
+
+  .es-offline:hover .es-hv-plug { translate: 8px 0; }
 
   .es-clear:hover .es-echo { animation: es-echo 760ms var(--es-out); }
 }

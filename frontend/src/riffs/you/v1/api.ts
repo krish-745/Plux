@@ -173,9 +173,11 @@ export function teachOf(topics: ApiTopic[]): { topic: string; proven: boolean } 
     .sort((a, b) => (b.claimed_level ?? 0) - (a.claimed_level ?? 0) || Number(b.for_goal) - Number(a.for_goal))
   return said[0] ? { topic: said[0].name, proven: false } : null
 }
-/** In Plux's words: one thing Plux keeps about them, pinned first, how they learn before the rest */
+/** In Plux's words: their own words from onboarding when kept, else one thing Plux keeps about them, pinned first, how they learn before the rest */
 const INTRO_ORDER: ApiMemory['type'][] = ['learning', 'about', 'goals']
 export function introOf(active: ApiMemory[]): string | null {
+  const own = active.find((r) => r.name === 'in-their-words')
+  if (own?.description) return own.description
   const rows = active
     .filter((r) => INTRO_ORDER.includes(r.type))
     .sort((a, b) => Number(b.pinned) - Number(a.pinned) || INTRO_ORDER.indexOf(a.type) - INTRO_ORDER.indexOf(b.type))

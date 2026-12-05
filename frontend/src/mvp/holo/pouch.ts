@@ -30,6 +30,11 @@ export interface PackOpts {
   series: string
   /** the card's drawing, as SVG markup, pressed into the middle of the front */
   emboss?: string
+  /** a fixed colourway (the design system's tiered packs) instead of the next warm one, and a class on the pack for its styling */
+  skin?: string
+  look?: string
+  /** printed small, bottom right (default "1 card") */
+  count?: string
   reduce: boolean
   /** torn open: the card leaves from `slot`, fired up at `kick` px/s, and is inside the pack below `mouth()` */
   onOpen: (slot: HTMLElement, out: { kick: number; mouth: () => number }) => void
@@ -110,7 +115,7 @@ export function mountPack(o: PackOpts) {
   flow.append(rays)
   if (!o.fan) flow.style.display = 'none'
   const pack = el('div', 'pk-pack')
-  const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b>${o.emboss ? `<span class="pk-emboss" aria-hidden="true">${o.emboss}</span>` : ''}<span class="pk-foot pk-l">plux</span><span class="pk-foot pk-r">1 card</span>`)
+  const front = el('div', 'pk-skin pk-front', `<span class="pk-tag">Tear here ⟶</span><span class="pk-lips"><i class="pk-lip"></i></span><span class="pk-series">${esc(o.series)}</span><b class="pk-mark">${esc(o.mark)}</b>${o.emboss ? `<span class="pk-emboss" aria-hidden="true">${o.emboss}</span>` : ''}<span class="pk-foot pk-l">plux</span><span class="pk-foot pk-r">${esc(o.count ?? '1 card')}</span>`)
   const back = el('div', 'pk-skin pk-back', '<i class="pk-fin"></i><b class="pk-mark pk-sm">plux</b><p class="pk-blurb">One card, earned</p>')
   front.setAttribute('aria-hidden', 'true')
   back.setAttribute('aria-hidden', 'true')
@@ -161,7 +166,8 @@ export function mountPack(o: PackOpts) {
   /* ── state ── */
   let skin = (lastSkin + 1 + ((Math.random() * (SKINS.length - 1)) | 0)) % SKINS.length
   lastSkin = skin
-  pack.style.setProperty('--pack', SKINS[skin]![1])
+  pack.style.setProperty('--pack', o.skin ?? SKINS[skin]![1])
+  if (o.look) pack.classList.add(...o.look.split(' '))
   light(pack.style)
   const { jag, roll } = makeTear(rand)
   const P = pose({ x: 0, y: 0, rx: 0, ry: 0, rz: 0 }, 0.7, 0.28)

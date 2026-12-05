@@ -30,3 +30,34 @@ export function useDevOverlays(): boolean {
   }, [])
   return on
 }
+
+/* Today's scenario sheet (Normal, Back after 9 days, Slammed week, Exam week, Replay). Off unless turned on in the
+   Student dev panel, and never outside development. */
+const SC_KEY = 'funda.dev.scenarios'
+const SC_EVENT = 'funda:dev-scenarios'
+
+function readScenarios(): boolean {
+  try {
+    return localStorage.getItem(SC_KEY) === 'on'
+  } catch {
+    return false
+  }
+}
+
+export function setDevScenarios(on: boolean) {
+  try {
+    localStorage.setItem(SC_KEY, on ? 'on' : 'off')
+  } catch {}
+  window.dispatchEvent(new Event(SC_EVENT))
+}
+
+export function useDevScenarios(): boolean {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const sync = () => setOn(process.env.NODE_ENV === 'development' && readScenarios())
+    sync()
+    window.addEventListener(SC_EVENT, sync)
+    return () => window.removeEventListener(SC_EVENT, sync)
+  }, [])
+  return on
+}

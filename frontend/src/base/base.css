@@ -1005,10 +1005,16 @@ kbd { font: inherit; font-size: var(--t-caption); font-weight: 700; padding: 1px
 .veil.open .veil-page { opacity: calc(var(--bloom-amt) * 0.14); transition: opacity var(--bloom) ease 340ms; }
 
 /* Talking. The mic's own fill takes the whole pill, says one word, and a tap anywhere stops it. */
-.listen { position: absolute; inset: -1px; z-index: 3; display: flex; align-items: center; padding-left: 30px; border-radius: inherit; background: var(--primary); color: var(--primary-ink); font-size: var(--t-lead); font-weight: 700; visibility: hidden; clip-path: circle(0px at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 300ms var(--ease-settle), visibility 0s linear 300ms; }
+/* Its look is the voice glow (VoiceRoom's pill, src/agent/fx): a glossy sheet with the mic's level rising from its
+   bottom edge, gathered into one beam while the words are worked out. Same reveal, spot and footprint as before. */
+.listen { position: absolute; inset: -1px; z-index: 3; padding: 0; border-radius: inherit; background: linear-gradient(180deg, rgb(var(--paper-rgb) / 0.08), transparent 55%), var(--stock-up, var(--ground)); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.14); color: var(--text); font-size: var(--t-lead); font-weight: 700; visibility: hidden; clip-path: circle(0px at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 300ms var(--ease-settle), visibility 0s linear 300ms; }
 .listen.on { visibility: visible; clip-path: circle(160% at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 520ms var(--ease-settle), visibility 0s; }
 .listen span { opacity: 0; translate: -8px 0; transition: opacity 120ms ease, translate 200ms ease; }
 .listen.on span { opacity: 1; translate: 0 0; transition: opacity 240ms ease 150ms, translate 420ms var(--ease-settle) 150ms; }
+/* The voice orb's bloom (VoiceRoom's .vo-bloom): the glow's warm light and the sky's blue spill past the pill's edge, so it
+   reads as light and not a dark pill. Behind the label, over the sheet; the pill's reveal clip is wide enough to let it out. */
+.listen-bloom { position: absolute; inset: -60% -8% -110%; z-index: -1; border-radius: var(--r-pill); pointer-events: none; background: radial-gradient(60% 55% at 50% 62%, color-mix(in srgb, var(--brand-amber) 42%, transparent), color-mix(in srgb, var(--c-mar) 18%, transparent) 45%, color-mix(in srgb, var(--c-blue) 10%, transparent) 65%, transparent 80%); }
+.listen > .listen-glow { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 30px; border-radius: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .veil-tint, .veil-page { animation: none; }
@@ -1316,6 +1322,14 @@ html[data-edition='mvp'] .dock::before { background: radial-gradient(64% 160% at
 html[data-edition='mvp'] .dock.open::before { opacity: 0.8; }
 html[data-edition='mvp'] .mascot:hover ~ .navp .navp-bar:not(.open)::before { opacity: 0.35; }
 html[data-edition='mvp'] :is(.veil-tint, .veil-page, .veil-crest) { display: none; }
+/* The bloom behind the open bar is a fade, not a growth: the pool used to widen from nothing to 500vw by 400vh, so every
+   frame of the bar opening was a layout and a new mask and backdrop blur over the page (about 550 ms of dropped frames
+   a click on Today; opacity alone drops it to the page's own idle cost). It sits at the page's size and takes opacity only;
+   the dust keeps its own rise. */
+html[data-edition='mvp'] :is(.veil-pool, .veil-rise) { left: 0; bottom: 0; width: 100%; height: 100%; translate: none; -webkit-mask-image: none; mask-image: none; }
+html[data-edition='mvp'] .veil-pool { opacity: 0; visibility: hidden; transition: opacity calc(var(--bloom) * 0.5) ease, visibility 0s linear calc(var(--bloom) * 0.5); }
+html[data-edition='mvp'] .veil.open .veil-pool { opacity: 1; visibility: visible; transition: opacity calc(var(--bloom) * 0.5) var(--ease-bloom) 90ms, visibility 0s; }
+html[data-edition='mvp'] .veil-rise { transition: none; }
 html[data-edition='mvp'] .veil::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: radial-gradient(78% 52% at 50% 106%, rgb(240 179 106 / 0.28), rgb(233 135 107 / 0.14) 45%, transparent 76%), radial-gradient(48% 34% at 50% 0%, rgb(216 162 94 / 0.08), transparent 70%);
   transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1); }

@@ -1,8 +1,9 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, api } from '@/api/client'
-import { deleteRow, listRows, saveRow, type Row } from '@/riffs/notebook/v1/api'
-import { LEVELS } from '@/riffs/arena/v1/data'
+import { placeHref } from '@/base/places'
+import { deleteRow, listRows, saveRow, type Row } from '@/riffs/notebook/v2/api'
+import { LEVELS } from '@/riffs/arena/v2/data'
 
 /* Dev tools: Plan, Arena and Notebook data for one student. Plan: weeks of simulated practice that can be undone (the
    live sim puts answers, plan versions and the clock back). Arena: set a level per axis as one counted run, or clear
@@ -84,7 +85,7 @@ export default function DevPages({ sid, btn, field }: { sid: string; btn: React.
           </div>
           <div style={row}>
             <button type="button" style={btn} disabled={busy} onClick={() => run('Undid the last sim (answers, plan versions and clock put back)', () => api(`/api/admin/live/${s}/undo`, { method: 'POST', json: {} }))}>Undo last sim</button>
-            {link('/riffs/plan/v1', 'Open Plan')}
+            {link(placeHref('map'), 'Open Plan')}
           </div>
         </div>
       </details>
@@ -103,7 +104,7 @@ export default function DevPages({ sid, btn, field }: { sid: string; btn: React.
           <div style={row}>
             <button type="button" style={btn} disabled={busy} onClick={() => run('Set Arena levels', () => api(`/api/admin/students/${s}/dev/arena-run`, { method: 'POST', json: { axes: form } }))}>Set levels</button>
             <button type="button" style={btn} disabled={busy} onClick={() => run('Cleared dev runs', () => api(`/api/admin/students/${s}/dev/arena-runs`, { method: 'DELETE' }))}>Clear dev runs</button>
-            {link('/riffs/arena/v1', 'Open Arena')}
+            {link(placeHref('arena'), 'Open Arena')}
           </div>
         </div>
       </details>
@@ -122,7 +123,7 @@ export default function DevPages({ sid, btn, field }: { sid: string; btn: React.
               <button type="button" style={btn} disabled={busy} aria-label="Delete this block" onClick={() => run('Deleted a block', () => deleteRow(r.block_id, sid))}>×</button>
             </div>
           ))}
-          <div style={row}>{link('/riffs/notebook/v1', 'Open Notebook')}</div>
+          <div style={row}>{link(placeHref('notebook'), 'Open Notebook')}</div>
         </div>
       </details>
 

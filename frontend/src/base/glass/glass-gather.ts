@@ -492,23 +492,56 @@ export function canGather() {
  * it at once, or `null` when nothing was started (reduced motion, no WebGL2, a hidden page).
  */
 export function gatherPage(point: { x: number; y: number }, options: GatherOptions = {}): (() => void) | null {
-  /** How far in the page was when it was let go. */
-  let top0 = 1
-  const run = play(point, options, (t, from) => {
-    if (t < GATHER.in) {
-      const pull = t / GATHER.in
-      top0 = from + (1 - from) * ease(pull) * pull
-      return { gather: top0, haze: top0, front: 0, ring: 0 }
-    }
-    /* No crest runs out of it (lead, 5 Dec: "the wider blur ring in everything, no ripple"): the page leans in, softens
-       in a wide ring round the point, and lets go. That is all. */
-    const since = t - GATHER.in
-    if (since >= GATHER.release) return null
-    const gather = top0 * Math.max(0, 1 - since / GATHER.release) ** 2
-    return { gather, haze: gather, front: 0, ring: 0 }
-  })
-  return run && run.end
+  /* Funda (lead, 6 Dec): the ring softens the live page, not a painting of it. The painted picture (dom-snapshot) has no
+     shadows, WebGL, conic gradients, masks or ::before/::after, and the wide ring showed it over most of the screen while it
+     ran, so the page seemed to vanish under a flat base for a third of a second. glimm moves the real page (HTML-in-Canvas);
+     the nearest every browser has is backdrop-filter, which blurs exactly what is on screen. So the gather is a ring of
+     backdrop blur round the point, its strength on the same curve as before; the toast stands above it (z-index). */
+  if (typeof window === 'undefined' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return null
+  /* no Web Animations (a test DOM): nothing plays, and the caller turns the page itself */
+  if (typeof Element.prototype.animate !== 'function') return null
+  const span = Math.max(120, options.span ?? GATHER.span)
+  const reach = span * GATHER.reach
+  const haze = options.haze ?? GATHER.haze
+  const from = live ? clamp(Number(getComputedStyle(live.el).opacity) || 0) : 0
+  live?.end()
+  const r0 = 48
+  const r1 = r0 + 0.22 * span
+  const r2 = r1 + 0.45 * span
+  const r3 = Math.max(r2 + 1, reach)
+  const el = document.createElement('div')
+  el.className = 'glass-lean'
+  el.setAttribute('aria-hidden', 'true')
+  el.style.cssText = `--gl-x:${point.x}px;--gl-y:${point.y}px;--gl-r0:${r0}px;--gl-r1:${r1}px;--gl-r2:${r2}px;--gl-r3:${r3}px;--gl-b:${(haze * 0.5).toFixed(1)}px;opacity:0`
+  document.body.appendChild(el)
+  let done = false
+  const self = { gather: from, end, el }
+  function end() {
+    if (done) return
+    done = true
+    anim.cancel()
+    el.remove()
+    if (live === self) live = null
+  }
+  /* the same curve as before, sampled into keyframes so the compositor runs it: in as ease(p) × p from where the last
+     gather had the page, out as (1 − t / release)² */
+  const total = GATHER.in + GATHER.release
+  const frames: Keyframe[] = []
+  for (let i = 0; i <= 12; i++) {
+    const p = i / 12
+    frames.push({ opacity: from + (1 - from) * ease(p) * p, offset: (p * GATHER.in) / total })
+  }
+  for (let i = 1; i <= 10; i++) {
+    const q = i / 10
+    frames.push({ opacity: (1 - q) ** 2, offset: (GATHER.in + q * GATHER.release) / total })
+  }
+  const anim = el.animate(frames, { duration: total, fill: 'forwards' })
+  anim.onfinish = end
+  live = self
+  return end
 }
+/** the live ring that is running, so a second gather takes over from where the first had the page */
+let live: { gather: number; end: () => void; el: HTMLElement } | null = null
 
 /** The furthest a lean goes: twice the gather's own. Past 1 the page is drawn in harder than a gather draws it (a blow, before it is let go). */
 const DEEPEST = 2

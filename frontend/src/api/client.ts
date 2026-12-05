@@ -31,8 +31,33 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
     headers: { ...(json !== undefined ? { 'content-type': 'application/json' } : {}), ...(rest.headers ?? {}) },
     body: json !== undefined ? JSON.stringify(json) : rest.body
   })
-  if (!res.ok) throw new ApiError(res.status, path, await res.text())
+  if (!res.ok) {
+    const body = await res.text()
+    if (res.status === 404) forgetUnknownStudent(body)
+    throw new ApiError(res.status, path, body)
+  }
   return (await res.json()) as T
+}
+
+/** Where a student with no record starts: the wired onboarding. */
+export const ONBOARDING_HREF = '/riffs/onboarding/v4'
+
+/* The remembered student (funda.sid) can outlive its record: a fresh database, a reset, or an id from another server.
+   Every call then 404s "unknown student <id>" and each page shows a load error. When the backend says the student we are
+   showing doesn't exist, forget the id and start onboarding instead. Not on onboarding, the admin console, the lab or the
+   Studio, which pick students on purpose. Exported for tests. */
+export function forgetUnknownStudent(body: string, loc: Pick<Location, 'pathname' | 'search' | 'hash' | 'assign'> | null =
+  typeof window === 'undefined' ? null : window.location): boolean {
+  if (!loc) return false
+  const m = /unknown student ([A-Za-z0-9_-]+)/.exec(body)
+  if (!m) return false
+  let current = new URLSearchParams(loc.search).get('sid')
+  if (!current) { try { current = localStorage.getItem('funda.sid') } catch { current = null } }
+  if (!current || m[1] !== current) return false
+  if (/^\/(riffs\/onboarding|lab|studio)/.test(loc.pathname) || loc.hash.startsWith('#admin')) return false
+  try { localStorage.removeItem('funda.sid') } catch { /* storage blocked: the redirect alone starts over */ }
+  loc.assign(ONBOARDING_HREF)
+  return true
 }
 
 export const get = <T>(path: string) => api<T>(path)

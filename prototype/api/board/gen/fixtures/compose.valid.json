@@ -1,0 +1,55 @@
+[
+  {"name": "chain of nodes with edges, title and a badge", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "label", "id": "head", "text": "Request to response", "variant": "title"},
+    {"type": "node", "id": "client", "label": "Browser", "variant": "start"},
+    {"type": "node", "id": "server", "label": "Web server"},
+    {"type": "node", "id": "db", "label": "Database", "variant": "end"},
+    {"type": "edge", "id": "e1", "from": "client", "to": "server", "label": "request"},
+    {"type": "edge", "id": "e2", "from": "server", "to": "db", "variant": "dashed"},
+    {"type": "badge", "id": "lat", "value": "40", "unit": "ms", "tone": "warn", "near": "db"}]}},
+  {"name": "equation as a chain of terms", "value": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "term", "id": "f", "text": "F", "role": "var"},
+    {"type": "term", "id": "eq", "text": "=", "role": "eq"},
+    {"type": "term", "id": "m", "text": "m", "role": "var"},
+    {"type": "term", "id": "x", "text": "×", "role": "op"},
+    {"type": "term", "id": "a", "text": "a", "role": "var"}]}},
+  {"name": "tree with labelled edges", "value": {"component": "compose", "template": "tree", "blocks": [
+    {"type": "node", "id": "root", "label": "Market", "variant": "accent"},
+    {"type": "node", "id": "buy", "label": "Buyers"},
+    {"type": "node", "id": "sell", "label": "Sellers"},
+    {"type": "node", "id": "price", "label": "Price", "variant": "muted"},
+    {"type": "edge", "id": "e1", "from": "root", "to": "buy"},
+    {"type": "edge", "id": "e2", "from": "root", "to": "sell"},
+    {"type": "edge", "id": "e3", "from": "buy", "to": "price", "label": "bid"},
+    {"type": "highlight", "id": "h1", "target": "price"}]}},
+  {"name": "grid with head row", "value": {"component": "compose", "template": "grid", "blocks": [
+    {"type": "cell", "id": "h0", "row": 0, "col": 0, "text": "Model", "variant": "head"},
+    {"type": "cell", "id": "h1", "row": 0, "col": 1, "text": "You manage", "variant": "head"},
+    {"type": "cell", "id": "r1", "row": 1, "col": 0, "text": "IaaS"},
+    {"type": "cell", "id": "r1b", "row": 1, "col": 1, "text": "OS and up", "variant": "key"}]}},
+  {"name": "axis with bars", "value": {"component": "compose", "template": "axis", "blocks": [
+    {"type": "axis", "id": "ax", "label": "Weekly sign-ups"},
+    {"type": "bar", "id": "w1", "label": "Week 1", "value": 20},
+    {"type": "bar", "id": "w2", "label": "Week 2", "value": 35, "tone": "good"},
+    {"type": "bar", "id": "w3", "label": "Week 3", "value": 41}]}},
+  {"name": "axis as a timeline", "value": {"component": "compose", "template": "axis", "blocks": [
+    {"type": "axis", "id": "ax", "label": "Years"},
+    {"type": "tick", "id": "t1", "when": "1757", "text": "Plassey"},
+    {"type": "tick", "id": "t2", "when": "1764", "text": "Buxar"},
+    {"type": "tick", "id": "t3", "when": "1857", "text": "The revolt", "tone": "accent"}]}},
+  {"name": "compare two sides", "value": {"component": "compose", "template": "compare", "blocks": [
+    {"type": "label", "id": "lt", "text": "TCP", "variant": "title", "side": "left"},
+    {"type": "label", "id": "rt", "text": "UDP", "variant": "title", "side": "right"},
+    {"type": "step", "id": "l1", "text": "Ordered delivery", "side": "left"},
+    {"type": "step", "id": "r1", "text": "No ordering", "side": "right"},
+    {"type": "callout", "id": "c1", "text": "Use for video calls", "tone": "key", "side": "right"}]}},
+  {"name": "stack of code lines with a bracket", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "code_line", "id": "l1", "code": "total = 0", "lang": "python"},
+    {"type": "code_line", "id": "l2", "code": "for i in range(1, 5):", "lang": "python", "state": "focus"},
+    {"type": "code_line", "id": "l3", "code": "    total += i * i", "lang": "python"},
+    {"type": "bracket", "id": "b1", "over": ["l2", "l3"], "text": "runs 4 times"}]}},
+  {"name": "stack of steps and a callout", "value": {"component": "compose", "template": "stack", "blocks": [
+    {"type": "step", "id": "s1", "text": "Read the question", "state": "done"},
+    {"type": "step", "id": "s2", "text": "Find the rule", "state": "now"},
+    {"type": "callout", "id": "c", "title": "Tip", "text": "Underline the numbers first.", "tone": "note"}]}}
+]
