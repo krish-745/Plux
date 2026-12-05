@@ -1222,7 +1222,7 @@
      "onboarding"
     ],
     "summary": "Check Skip",
-    "description": "The student would rather not be checked now. Claims stay \"you said\", nothing is recorded as tested.",
+    "description": "The student would rather not be checked now. The rest of the check is skipped: claims stay \"you said\", and answers\nalready given stay as placement evidence (build_profile reads them). `finish` works after this.",
     "operationId": "check_skip_api_onboarding__draft_id__check_skip_post",
     "parameters": [
      {
@@ -10920,6 +10920,58 @@
     }
    }
   },
+  "/api/students/{sid}/plan/add": {
+   "post": {
+    "summary": "Plan Add",
+    "description": "\"Add to plan\": the student names a topic and it joins their declared topics (`set_interests`), so the week puts\nit in the earliest free lesson slot, prerequisites first. Applies at once like any tap: a change-log row when the\nweek moves. A topic already on the plan, or already first in line, answers `changed: false` and no new version.",
+    "operationId": "plan_add_api_students__sid__plan_add_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanAdd"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Plan Add Api Students  Sid  Plan Add Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/profile": {
    "post": {
     "summary": "Profile Update",
@@ -11988,6 +12040,16 @@
       "schema": {
        "type": "string",
        "title": "Sid"
+      }
+     },
+     {
+      "name": "include_notebook",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Notebook"
       }
      }
     ],
@@ -15166,11 +15228,7 @@
     "properties": {
      "goal": {
       "type": "string",
-      "enum": [
-       "backend",
-       "quant",
-       "founder"
-      ],
+      "maxLength": 60,
       "title": "Goal",
       "default": "backend"
      },
@@ -16085,6 +16143,21 @@
      "item_id"
     ],
     "title": "Pick"
+   },
+   "PlanAdd": {
+    "properties": {
+     "topic": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Topic"
+     }
+    },
+    "type": "object",
+    "required": [
+     "topic"
+    ],
+    "title": "PlanAdd"
    },
    "PresetInput": {
     "properties": {
