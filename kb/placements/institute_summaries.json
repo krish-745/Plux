@@ -1,0 +1,163 @@
+[
+  {
+    "academic_year": "2022-23",
+    "total_companies": 35,
+    "placement_companies": 20,
+    "internship_companies": 18,
+    "sector_breakdown": {
+      "Software / IT": 14,
+      "Finance / Quant": 12,
+      "Core - Mechanical / Automotive / Aerospace": 4,
+      "Analytics / Data Science": 3,
+      "Core - Electrical / Electronics": 3,
+      "Consulting": 2
+    },
+    "branch_breakdown": {
+      "CSE / Computing": 15,
+      "Electrical": 11,
+      "Mechanical": 10,
+      "Chemical": 6,
+      "Aerospace": 2,
+      "Materials / Metallurgy": 2,
+      "Civil": 1,
+      "Electrical (Inferred Core)": 1
+    },
+    "goal_breakdown": {
+      "goal_software_engineer": 22,
+      "goal_quant": 12,
+      "goal_core_me": 4,
+      "goal_ai_engineer": 3,
+      "goal_consulting": 3,
+      "goal_core_ee": 3,
+      "goal_product_manager": 2
+    },
+    "notes": "Aggregated single-campus recruiter statistics derived from anonymized campus placement records."
+  },
+  {
+    "academic_year": "2023-24",
+    "total_companies": 719,
+    "placement_companies": 541,
+    "internship_companies": 273,
+    "sector_breakdown": {
+      "Unclassified": 282,
+      "Software / IT": 196,
+      "Finance / Quant": 92,
+      "Core - Mechanical / Automotive / Aerospace": 70,
+      "Consulting": 51,
+      "Core - Electrical / Electronics": 40,
+      "Analytics / Data Science": 29,
+      "EdTech / Education": 27,
+      "Core - Civil / Chemical / Energy / Materials": 23,
+      "PSU / R&D / Govt": 3,
+      "Product / General Management": 1
+    },
+    "branch_breakdown": {
+      "Mechanical (Inferred Core)": 60,
+      "CSE / Computing": 45,
+      "Electrical (Inferred Core)": 36,
+      "Electrical": 32,
+      "Chemical / Civil (Inferred Core)": 21,
+      "Mechanical": 21,
+      "Materials / Metallurgy": 14,
+      "Aerospace": 11,
+      "Chemical": 9,
+      "Civil": 8,
+      "Energy / Biosciences / Other": 8
+    },
+    "goal_breakdown": {
+      "goal_software_engineer": 525,
+      "goal_quant": 97,
+      "goal_core_me": 72,
+      "goal_ai_engineer": 60,
+      "goal_consulting": 58,
+      "goal_core_ee": 40,
+      "goal_core_engineering": 23,
+      "goal_gate_cs": 5,
+      "goal_product_manager": 4,
+      "goal_founder": 2
+    },
+    "notes": "Aggregated single-campus recruiter statistics derived from anonymized campus placement records."
+  },
+  {
+    "academic_year": "2024-25",
+    "total_companies": 990,
+    "placement_companies": 944,
+    "internship_companies": 110,
+    "sector_breakdown": {
+      "Unclassified": 393,
+      "Software / IT": 263,
+      "Finance / Quant": 109,
+      "Core - Mechanical / Automotive / Aerospace": 78,
+      "Consulting": 53,
+      "Core - Electrical / Electronics": 50,
+      "Core - Civil / Chemical / Energy / Materials": 38,
+      "EdTech / Education": 35,
+      "Analytics / Data Science": 27,
+      "PSU / R&D / Govt": 8
+    },
+    "branch_breakdown": {
+      "Mechanical (Inferred Core)": 63,
+      "CSE / Computing": 50,
+      "Electrical (Inferred Core)": 41,
+      "Chemical / Civil (Inferred Core)": 35,
+      "Electrical": 33,
+      "Mechanical": 24,
+      "Civil": 12,
+      "Chemical": 9,
+      "Energy / Biosciences / Other": 7,
+      "Aerospace": 5,
+      "Materials / Metallurgy": 5
+    },
+    "goal_breakdown": {
+      "goal_software_engineer": 705,
+      "goal_quant": 115,
+      "goal_core_me": 80,
+      "goal_ai_engineer": 65,
+      "goal_consulting": 55,
+      "goal_core_ee": 52,
+      "goal_core_engineering": 38,
+      "goal_gate_cs": 9,
+      "goal_founder": 2,
+      "goal_product_manager": 1
+    },
+    "notes": "Aggregated single-campus recruiter statistics derived from anonymized campus placement records."
+  },
+  {
+    "academic_year": "2025-26",
+    "total_companies": 840,
+    "placement_companies": 757,
+    "internship_companies": 185,
+    "sector_breakdown": {
+      "Unclassified": 306,
+      "Software / IT": 254,
+      "Finance / Quant": 109,
+      "Core - Mechanical / Automotive / Aerospace": 73,
+      "Core - Electrical / Electronics": 58,
+      "Consulting": 47,
+      "Core - Civil / Chemical / Energy / Materials": 35,
+      "Analytics / Data Science": 27,
+      "EdTech / Education": 24,
+      "PSU / R&D / Govt": 8,
+      "Product / General Management": 1
+    },
+    "branch_breakdown": {
+      "Mechanical (Inferred Core)": 68,
+      "Electrical (Inferred Core)": 56,
+      "Chemical / Civil (Inferred Core)": 34,
+      "Electrical": 15,
+      "Mechanical": 9
+    },
+    "goal_breakdown": {
+      "goal_software_engineer": 582,
+      "goal_quant": 113,
+      "goal_core_me": 74,
+      "goal_ai_engineer": 58,
+      "goal_core_ee": 58,
+      "goal_consulting": 50,
+      "goal_core_engineering": 35,
+      "goal_gate_cs": 10,
+      "goal_product_manager": 1
+    },
+    "notes": "Aggregated single-campus recruiter statistics derived from anonymized campus placement records."
+  }
+]

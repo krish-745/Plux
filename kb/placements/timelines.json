@@ -1,0 +1,122 @@
+[
+  {
+    "academic_year": "2025-26",
+    "phase": "Recruiter Registration & JAF",
+    "date_window": "July – November",
+    "details": "Recruiters register on the institute placement portal and submit Job Announcement Forms (JAF) and internship role descriptions.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_quant",
+      "goal_consulting",
+      "goal_product_manager",
+      "goal_core_ee",
+      "goal_core_me"
+    ]
+  },
+  {
+    "academic_year": "2025-26",
+    "phase": "Pre-Placement Talks & Shortlisting Tests",
+    "date_window": "August – November",
+    "details": "Companies conduct Pre-Placement Talks (PPTs), online coding assessments, aptitude/quant tests, and case shortlisting rounds.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_quant",
+      "goal_consulting",
+      "goal_product_manager",
+      "goal_core_ee",
+      "goal_core_me"
+    ]
+  },
+  {
+    "academic_year": "2025-26",
+    "phase": "Phase 1 Campus Placements",
+    "date_window": "December 1 – Mid-December",
+    "details": "Primary campus interview season featuring Day 1 to Day 15 technical, quant, consulting, product, and core engineering interviews.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_quant",
+      "goal_consulting",
+      "goal_product_manager",
+      "goal_core_ee",
+      "goal_core_me"
+    ]
+  },
+  {
+    "academic_year": "2025-26",
+    "phase": "Phase 2 Campus Placements",
+    "date_window": "January – May",
+    "details": "Second phase of campus recruitment covering additional software, core engineering, R&D, startup, and PSU hiring drives.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_core_ee",
+      "goal_core_me",
+      "goal_core_engineering",
+      "goal_gate_cs",
+      "goal_founder"
+    ]
+  },
+  {
+    "academic_year": "2026-27",
+    "phase": "Recruiter Registration & JAF",
+    "date_window": "July – November",
+    "details": "Recruiters register on the institute placement portal and submit Job Announcement Forms (JAF) and internship role descriptions.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_quant",
+      "goal_consulting",
+      "goal_product_manager",
+      "goal_core_ee",
+      "goal_core_me"
+    ]
+  },
+  {
+    "academic_year": "2026-27",
+    "phase": "Pre-Placement Talks & Shortlisting Tests",
+    "date_window": "August – November",
+    "details": "Companies conduct Pre-Placement Talks (PPTs), online coding assessments, aptitude/quant tests, and case shortlisting rounds.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_quant",
+      "goal_consulting",
+      "goal_product_manager",
+      "goal_core_ee",
+      "goal_core_me"
+    ]
+  },
+  {
+    "academic_year": "2026-27",
+    "phase": "Phase 1 Campus Placements",
+    "date_window": "December 1 – Mid-December",
+    "details": "Primary campus interview season featuring Day 1 to Day 15 technical, quant, consulting, product, and core engineering interviews.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_quant",
+      "goal_consulting",
+      "goal_product_manager",
+      "goal_core_ee",
+      "goal_core_me"
+    ]
+  },
+  {
+    "academic_year": "2026-27",
+    "phase": "Phase 2 Campus Placements",
+    "date_window": "January – May",
+    "details": "Second phase of campus recruitment covering additional software, core engineering, R&D, startup, and PSU hiring drives.",
+    "goal_ids": [
+      "goal_software_engineer",
+      "goal_ai_engineer",
+      "goal_core_ee",
+      "goal_core_me",
+      "goal_core_engineering",
+      "goal_gate_cs",
+      "goal_founder"
+    ]
+  }
+]
