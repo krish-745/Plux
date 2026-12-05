@@ -2,7 +2,7 @@
 id: T287
 type: task
 owner: tech-pm
-status: done
+status: open
 stream: 2
 feeds: [3, 6]
 approver: product-lead
@@ -46,3 +46,5 @@ The anonymiser and its leak scanner live outside this repo, in the scraper proje
 **Note 2026-12-05 (tech-pm):** anonymity-check on wbs/3.15-placement-data flags 12 lines (blogs_and_insights.json 10, companies.json 2). Read by an agy helper: all are public YouTube/NPTEL creators or a school-chain name (Sri Chaitanya Educational Institutions), none a personal identifier. Still needs an exemption note or an allowlist; reviewer handles and the product lead yes are open.
 
 **Note 2026-12-05 (tech-pm, review done):** items 1-4 reviewed by tech-pm with agent help. Name matches were public creators and company names, so `kb/placements/` is exempt from the name scan in `scripts/anonymity-check.sh`. Dropped 2 scraped news-page posts (one had a 17-name byline), stripped link fragments; blogs now 439. The private-term scan was not run on this machine. Landed on main by tech-pm.
+
+**Not cleared (tech-pm session, 5 Dec):** the private-term scan (item 4) has NOT been run: no `.anonymity-local` on this machine. Someone who has it must run `scripts/anonymity-check.sh` and add a handle and date here. The name-scan exemption for `kb/placements/` was an agent proposal; tech-3 and the product lead should confirm or reverse it.
