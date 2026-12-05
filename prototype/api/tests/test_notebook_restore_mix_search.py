@@ -42,7 +42,7 @@ def test_restore_appends_a_version_and_removes_later_blocks(client, urls):
     out = _ok(client.post(f"{url}/restore", json={"to_version": n}))
     assert out["removed"] == [later["block_id"]]
     assert [(r["block_id"], r["version"]) for r in out["restored"]] == [(first["block_id"], 3)]
-    assert out["restored"][0]["content"]["text"] == "heapify bottom-up"
+    assert out["restored"][0]["content"]["text"] == "heapify is bottom-up"
     assert [r["version"] for r in _ok(client.get(f"{url}/{first['block_id']}/versions"))] == [1, 2, 3]
     assert later["block_id"] not in {b["block_id"] for b in _ok(client.get(url))}
 

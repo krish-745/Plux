@@ -83,7 +83,7 @@ def test_handin_route_rechecks_and_records_practised(client):
     assert client.post(f"{URL}/pad/handin", json={"goal": "GOAL_QUANT", "text": "hi"}).status_code == 200
     assert client.post(f"{URL}/pad/handin", json={"goal": "GOAL_DESIGNER", "text": "hi"}).status_code == 200
     home = client.get(f"/api/students/{SID}/arena").json()
-    assert [m["room"] for m in home["played"]][-2:] == ["canvas", "pad", "pad", "pad"] and home["levels"] == {}
+    assert [m["room"] for m in home["played"]][-4:] == ["canvas", "pad", "pad", "pad"] and home["levels"] == {}
     with db.connect() as conn:
         conn.execute("DELETE FROM p1_arena_runs WHERE student_id=%s", (SID,))
 
