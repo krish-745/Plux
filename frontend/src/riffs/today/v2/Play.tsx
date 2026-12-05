@@ -12,6 +12,7 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
 import { act, altsOf, dayDone, dealt, ics, left, liveOn, proofDays, stepNone, stepOf, today } from './state'
+import { isStored, isUnsent, notebook } from '@/mvp/notebook'
 import { liveLine, noStepWords } from './live'
 import { reloadStep } from './api'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
@@ -39,6 +40,13 @@ interface View {
   meta?: { open: boolean; node: ReactNode }
   body?: ReactNode
   after?: ReactNode
+}
+
+/** Said only once the notebook holds it (NB-04, NB-10). A reminder of an old mistake saves nothing. */
+function savedWords(card: Card) {
+  if (card.id.startsWith('rm-')) return ''
+  const src = `item-${card.live?.questionId ?? card.id}`
+  return isStored(src) ? ' Saved to your notebook.' : isUnsent(src) ? ' Not saved yet. Trying again.' : ''
 }
 
 const nextLabel = () => (dayDone(today) ? 'Finish' : 'Next')
@@ -165,7 +173,7 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     const q = card.q
     const said = today.verdict[card.id]
     const right = said?.right || q.right
-    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' && !card.live ? ' Saved to your notebook.' : ''}</>
+    const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' ? savedWords(card) : ''}</>
     const after = a && card.kind === 'recap' && !hideUnbuilt ? (
       <div className="td-book">
         <span>Office hours, Mon 4 pm · CS 201 TA room</span>
@@ -194,7 +202,7 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
 }
 
 export default function Play() {
-  useTrack(today)
+  useTrack(today, notebook)
   const [why, setWhy] = useState(false)
   const [alts, setAlts] = useState(false)
   const [watchedId, setWatchedId] = useState<string | null>(null)
