@@ -176,7 +176,12 @@ def degree(w, sid: str) -> dict:
                           "credits": p.credits_done_by_term.get(n, 0), "courses": []})
     done = sum(r.credits for rows in by_term.values() for r in rows if r.result == "passed") or sum(p.credits_done_by_term.values())
     ahead = sum(t["credits"] for t in terms if t["state"] != "done")
-    return {"cpi": round(p.cgpa, 2) if p.cgpa_known else None, "credits_done": done, "credits_planned_ahead": ahead,
+    # No stored CPI target exists, so the one real bar is the highest CGPA gate on a course still ahead (None when none).
+    gates = [float(c.min_cgpa) for t in terms if t["state"] != "done" for row in t["courses"]
+             if (c := w.kg.courses.get(row["code"])) and c.min_cgpa]
+    target = {"cpi": max(gates) if gates else None, "cpi_source": "highest CGPA gate on a course ahead" if gates else None,
+              "credits": done + ahead}
+    return {"cpi": round(p.cgpa, 2) if p.cgpa_known else None, "target": target, "credits_done": done, "credits_planned_ahead": ahead,
             "current_semester": p.current_semester, "last_semester": p.last_semester, "terms": terms,
             "ask": plan.get("ask")}
 

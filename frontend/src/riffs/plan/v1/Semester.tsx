@@ -11,7 +11,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
-import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
+import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, liveSem, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
 import { act, plan, versions, sampleOnly, SAMPLE_WHY } from './state'
 import { Head } from './parts'
 import { Tally } from './Today'
@@ -27,9 +27,8 @@ const EXAM_AT: Record<string, number> = { cs201q: 15.6, cs210m: 16.6 }
 /** Sem 5's week 1 starts Mon 24 Aug */
 const MONTHS: [string, number][] = [['Aug', 1], ['Sep', 2.2], ['Oct', 6.5], ['Nov', 10.9], ['Dec', 15.2]]
 const VERSION_AT: Record<number, number> = { 2: 13.3, 3: 14.4, 4: 14.85 }
-const TODAY = SEM.weekNow + 0.6
 /** a week's place along the bars, as a fraction */
-const at = (w: number) => (w - 1) / SEM.weeks
+const at = (w: number, weeks = SEM.weeks) => (w - 1) / weeks
 const pos = (w: number) => `${at(w) * 100}%`
 const INK: Record<string, string> = { 'CS 201': 'var(--c-pis-ink)', 'CS 210': 'var(--c-lav-ink)', 'CS 205': 'var(--c-blue-ink)' }
 
@@ -49,6 +48,7 @@ function Topic({ t, state, card, code }: { t: string; state: ProofState; card?: 
 
 export default function SemesterDist() {
   useTrack(plan)
+  const sem = liveSem(plan.live?.semester.timeline)
   const rows: Row[] = [
     ...COURSES.map((c): Row => {
       const proven = c.topics.filter((x) => x.state === 'proven').length
@@ -79,12 +79,12 @@ export default function SemesterDist() {
 
   return (
     <>
-      <Head title="Sem 5, the stretch you’re in" sub={<>Week {SEM.weekNow} of {SEM.weeks}. Two exams left with a date, one without.</>}>
+      <Head title="Sem 5, the stretch you’re in" sub={<>Week {sem.weekNow} of {sem.weeks}. Two exams left with a date, one without.</>}>
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'registration' })}>Sem 6 registration · {REGISTRATION.opens}</button>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
       </Head>
       <PreviewNote />
-      <div className="ps-time" style={{ '--ps-today': at(TODAY) } as CSSProperties}>
+      <div className="ps-time" style={{ '--ps-today': at(sem.weekNow + 0.6, sem.weeks) } as CSSProperties}>
         <div className="ps-grid ps-ruler">
           <span />
           <div className="ps-lane">

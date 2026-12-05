@@ -407,6 +407,9 @@ class World:
             self.store.now_days = day
             self.store.add_student(p)
             self.store.db.commit()
+            from prototype.api import calendar_student
+
+            calendar_student.pin_anchor(p.student_id, day, p)  # day 0 is the join date, so Today starts on the real date
             for event in pending:
                 self.store.append_event(event)
             return self.buddy.save_initial_plan(p.student_id, out["plan"])["version"]
