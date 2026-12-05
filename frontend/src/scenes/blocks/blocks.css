@@ -1,123 +1,115 @@
 /*
- * Board blocks (composed visuals). Built from the design system only: type scale (--t-*), radius scale (--r-*), the
- * palette (--c-blue/pis/lav/mar), the stock face and rim of a raised control, and the key's gloss. A tone picks a
- * palette colour; nothing here takes a colour or size from the model. Chips are raised like the dock's controls; the
- * drawn parts (tree, axis) reuse the chalk ink of the checked drawings.
+ * Board blocks (composed visuals), drawn in the boxes the server laid out. Built from the design system only: the
+ * type scale's 14 px floor, the radius scale (--r-*), the palette (--c-blue/pis/lav/mar), the stock face and rim of a
+ * raised control and the key's gloss. A tone, variant, state or role is a closed enum that picks a palette colour;
+ * nothing here takes a colour or size from the model.
+ *
+ * Sizes are in layout pixels (`--u`): the server wrapped the text at 14 px with 20 px lines and 8 px padding, so those
+ * three numbers are fixed here too. The frame never grows past the layout's own width, so text is never under 14 px.
  */
 
-.bk-compose { --bk: var(--text); max-width: 100%; margin: 4px auto 0; font-family: var(--ui); color: var(--text); }
-.tone-accent { --bk: var(--c-blue); }
-.tone-good { --bk: var(--c-pis); }
-.tone-warn { --bk: var(--c-mar); }
-.tone-muted { --bk: var(--soft); }
-.tone-plain { --bk: var(--text); }
-
-/* A chip: the stock face of a raised control with the key's gloss; its tone is a thin inner line and the text. */
-.bk-node, .bk-step, .bk-badge {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px;
-  border: 1px solid transparent; border-radius: var(--r-lg, 18px);
-  background: var(--key-gloss, none) padding-box, linear-gradient(var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, rgb(255 255 255 / 0.1)) border-box;
-  box-shadow: var(--raised), inset 0 0 0 1px color-mix(in srgb, var(--bk) 22%, transparent);
-  font-size: var(--t-body, 15px); line-height: 1.25; color: var(--text); text-wrap: balance;
-  transition: box-shadow 200ms ease, color 200ms ease;
+.bk-compose { container-type: inline-size; width: 100%; font-family: var(--ui); color: var(--text); }
+.bk-frame {
+  --u: calc(min(100cqw, var(--w) * 1px) / var(--w));
+  position: relative; width: min(100%, calc(var(--w) * 1px)); margin-inline: auto;
+  --bk: var(--text);
 }
-.bk-node.round { justify-content: center; min-width: 56px; min-height: 56px; padding: 8px; border-radius: 50%; font-size: var(--t-lead, 17px); font-variant-numeric: tabular-nums; }
-.bk-node:not(.tone-plain), .bk-step:not(.tone-plain) { color: var(--bk); }
-.bk-step i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; font-size: var(--t-caption, 12.5px); font-weight: 700; color: var(--ground); background: var(--key-gloss, none), var(--bk); font-variant-numeric: tabular-nums; }
-.bk-step.tone-plain i { background: var(--key-gloss, none), var(--paper); }
-.bk-badge { gap: 10px; }
-.bk-badge-l { font-size: var(--t-small, 14px); color: var(--soft); }
-.bk-badge b { font-size: var(--t-lead, 17px); font-variant-numeric: tabular-nums; color: var(--bk); }
-.bk-badge.tone-plain b { color: var(--text); }
-/* A mark (Plux pointing at it) brightens the tone line; it never moves or resizes anything. */
-.bk.mark { box-shadow: var(--raised), inset 0 0 0 2px var(--accent); }
+.bk-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 
-/* chain: items and links on one grid line; a bracket spans items in the row under them */
-.bk-chain { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: center; align-items: center; gap: 10px 6px; }
-.bk-chain > :is(.bk-node, .bk-step, .bk-badge, .bk-link) { grid-row: 1; }
-.bk-chain.down { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: auto auto; justify-items: center; }
-.bk-chain.down > :is(.bk-node, .bk-step, .bk-badge, .bk-link) { grid-row: auto; grid-column: 1; }
-.bk-link { display: grid; justify-items: center; gap: 2px; min-width: 44px; color: var(--soft); }
-.bk-link small { font-size: var(--t-caption, 12.5px); white-space: nowrap; }
-.bk-arrow { width: 40px; height: 12px; fill: none; stroke: rgb(var(--paper-rgb) / 0.5); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.bk-link.down .bk-arrow { transform: rotate(90deg); margin: 10px 0; }
-.bk-bracket { grid-row: 2; display: grid; justify-items: center; padding-top: 8px; border-top: 1.5px solid rgb(var(--paper-rgb) / 0.35); border-radius: var(--r-xs, 6px) var(--r-xs, 6px) 0 0; color: var(--soft); }
-.bk-bracket.mark { border-top-color: var(--accent); box-shadow: none; }
-.bk-bracket small { font-size: var(--t-small, 14px); }
-.bk-chain.down .bk-bracket { grid-row: auto; grid-column: 2; padding: 0 0 0 10px; border-top: 0; border-left: 1.5px solid rgb(var(--paper-rgb) / 0.35); border-radius: 0; align-items: center; }
+/* Tones: one palette colour each. */
+.tone-neutral, .v-plain { --bk: var(--text); }
+.tone-accent, .v-accent, .s-now, .r-result { --bk: var(--c-blue); }
+.tone-good, .v-start, .s-done, .tone-key { --bk: var(--c-pis); }
+.tone-warn, .v-decision { --bk: var(--c-lav); }
+.tone-bad { --bk: var(--c-mar); }
+.tone-muted, .v-muted, .s-todo, .tone-note { --bk: var(--soft); }
+.v-end { --bk: var(--c-blue); }
 
-/* grid: a table of words; head cells quiet, value cells tabular */
-.bk-grid { border-collapse: separate; border-spacing: 0; margin-inline: auto; font-size: var(--t-body, 15px); border-radius: var(--r-lg, 18px); overflow: hidden; box-shadow: var(--raised); background: linear-gradient(var(--stock-up, #33302d), var(--stock, #2a2826)); }
-.bk-grid :is(th, td) { padding: 10px 16px; text-align: left; border-bottom: 1px solid rgb(var(--paper-rgb) / 0.08); color: var(--bk); }
-.bk-grid th { font-size: var(--t-small, 14px); font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.03); }
-.bk-grid tr:last-child td { border-bottom: 0; }
-.bk-grid td.v-value { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
-.bk-grid td.v-head { font-weight: 700; }
-.bk-grid :is(.band-accent, tr.band-accent td) { background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
-.bk-grid :is(.band-good, tr.band-good td) { background: color-mix(in srgb, var(--c-pis) 14%, transparent); }
-.bk-grid :is(.band-warn, tr.band-warn td) { background: color-mix(in srgb, var(--c-mar) 16%, transparent); }
-.bk-grid :is(.band-muted, tr.band-muted td) { background: rgb(var(--paper-rgb) / 0.05); }
-.bk-grid :is(.band-plain, tr.band-plain td) { background: rgb(var(--paper-rgb) / 0.06); }
-.bk-grid .bk.mark { box-shadow: inset 0 0 0 2px var(--accent); }
+/* Every box: the server's padding and line height, text pre-wrapped (one span a line, never re-wrapped). */
+.bk {
+  position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+  padding: calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u));
+  color: var(--text); white-space: nowrap; animation: sb-fade 280ms ease-out both;
+  transition: box-shadow 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+.bk > span { display: block; }
 
-/* compare: two raised columns, the verdict under both */
-.bk-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 640px; margin-inline: auto; }
-.bk-side { padding: 14px 18px 16px; border: 1px solid transparent; border-radius: var(--r-lg, 18px); background: linear-gradient(var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, rgb(255 255 255 / 0.1)) border-box; box-shadow: var(--raised); }
-.bk-side h3 { margin: 0 0 8px; font-size: var(--t-lead, 17px); font-weight: 700; color: var(--bk); }
-.bk-side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.bk-side li { font-size: var(--t-body, 15px); line-height: 1.4; color: var(--text); padding-left: 14px; position: relative; }
-.bk-side li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--bk); }
-.bk-side li.mark { color: var(--accent); box-shadow: none; }
-.bk-compare > .bk-callout { grid-column: 1 / -1; }
+/* A chip (node, step, badge): the stock face of a raised control with the key's gloss; its tone is an inner line. */
+.bk-node, .bk-step, .bk-badge {
+  border: 1px solid transparent; border-radius: calc(14 * var(--u));
+  background: var(--key-gloss, none) padding-box, linear-gradient(var(--stock-up, #33302d), var(--stock, #2a2826)) padding-box, var(--rim, rgb(255 255 255 / 0.1)) border-box;
+  box-shadow: var(--raised), inset 0 0 0 1px color-mix(in srgb, var(--bk) 28%, transparent);
+}
+.bk-node { align-items: center; text-align: center; font-weight: 600; }
+.bk-node:not(.v-plain) { color: var(--bk); }
+.bk-node.v-start, .bk-node.v-end { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) color-mix(in srgb, var(--bk) 60%, transparent); }
+.bk-node.v-decision { border-radius: calc(6 * var(--u)); }
+.bk-node.v-muted { box-shadow: none; background: rgb(var(--paper-rgb) / 0.04); }
+.bk-step { font-weight: 500; }
+.bk-step.s-todo { color: var(--soft); }
+.bk-step.s-now { color: var(--text); box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) color-mix(in srgb, var(--c-blue) 70%, transparent); }
+.bk-step.s-done { color: var(--bk); }
+.bk-badge { align-items: center; text-align: center; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--bk); padding-block: 0; }
+.bk-badge.tone-neutral { color: var(--text); }
 
-/* stack: callouts, code, equations, timelines, top to bottom */
-.bk-stack { display: grid; gap: 14px; justify-items: center; max-width: 640px; margin-inline: auto; }
-.bk-callout { margin: 0; max-width: 56ch; padding: 12px 16px; border-radius: var(--r-md, 14px); border: 1px solid rgb(var(--paper-rgb) / 0.14); background: rgb(var(--paper-rgb) / 0.05); font-size: var(--t-body, 15px); line-height: 1.45; text-wrap: pretty; }
-.bk-callout.v-rule { border-color: color-mix(in srgb, var(--c-pis) 45%, transparent); background: color-mix(in srgb, var(--c-pis) 9%, transparent); font-weight: 600; }
-.bk-callout.v-warn { border-color: color-mix(in srgb, var(--c-mar) 50%, transparent); background: color-mix(in srgb, var(--c-mar) 10%, transparent); }
-.bk-code { margin: 0; width: min(100%, 560px); padding: 12px 0; border-radius: var(--r-md, 14px); background: rgb(0 0 0 / 0.28); box-shadow: var(--sunk); font-family: var(--mono, ui-monospace, 'SF Mono', Menlo, monospace); font-size: var(--t-small, 14px); line-height: 1.6; overflow-x: auto; }
-.bk-code code { display: block; padding: 0 16px 0 calc(16px + var(--indent, 0) * 2ch); white-space: pre; color: var(--soft); }
-.bk-code code.hl { color: var(--text); background: color-mix(in srgb, var(--c-blue) 14%, transparent); }
-.bk-code code.mark { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent); }
-.bk-eq { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 10px; margin: 0; font-family: var(--board); font-size: calc(26px * var(--board-scale, 1)); font-variant-numeric: tabular-nums; }
-.bk-term { color: var(--bk); padding: 2px 6px; border-radius: var(--r-sm, 10px); }
-.bk-term.mark { box-shadow: inset 0 0 0 2px var(--accent); }
-.bk-op { color: var(--soft); }
-.bk-label { margin: 0; font-size: var(--t-body, 15px); color: var(--bk); }
-.bk-label.solo { font-size: var(--t-lead, 17px); text-align: center; text-wrap: balance; }
-.bk-ticks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: min(100%, 640px); position: relative; }
-.bk-ticks::before { content: ''; position: absolute; left: 6%; right: 6%; top: 11px; height: 2px; border-radius: 2px; background: rgb(var(--paper-rgb) / 0.25); }
-.bk-tick { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 0 6px; position: relative; }
-.bk-tick::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--key-gloss, none), var(--bk); box-shadow: 0 0 0 4px var(--ground); z-index: 1; }
-.bk-tick b { font-size: var(--t-small, 14px); font-variant-numeric: tabular-nums; color: var(--bk); }
-.bk-tick span { font-size: var(--t-small, 14px); line-height: 1.35; color: var(--text); text-wrap: balance; }
-.bk-tick.mark { box-shadow: none; }
-.bk-tick.mark span { color: var(--accent); }
-.bk-row { display: flex; justify-content: center; }
+/* Words with no chip: titles, captions, notes, edge labels, the axis name. */
+.bk-label { padding-block: 0; }
+.bk-label.v-title { font-weight: 700; color: var(--text); }
+.bk-label.v-caption { color: var(--soft); }
+.bk-label.v-note { color: var(--soft); font-style: italic; }
+.bk-edge_label { align-items: center; text-align: center; color: var(--soft); }
+.bk-axis { align-items: center; text-align: center; color: var(--soft); }
+.bk-bracket { align-items: center; text-align: center; color: var(--soft); }
 
-/* SVG patterns: chalk ink, as the checked drawings */
-.bk-svg { display: block; width: 100%; height: auto; max-height: min(380px, 46dvh); margin-inline: auto; }
-.bk-svg .sb-node text { font-variant-numeric: tabular-nums; }
-.bk-svg .sb-node.mark .ink { stroke: var(--accent); }
-.bk-svg .sb-node:not(.tone-plain) .ink { stroke: var(--bk); }
-.bk-axis text { font-family: var(--ui); font-size: var(--t-caption, 12.5px); fill: var(--soft); }
-.bk-tick-y line { stroke: rgb(var(--paper-rgb) / 0.08); }
-.bk-tick-y text { text-anchor: end; }
-.bk-axis-line { fill: none; stroke: rgb(var(--paper-rgb) / 0.4); stroke-width: 1.4; }
-.bk-axis .bk-axis-name { font-size: var(--t-small, 14px); fill: var(--text); text-anchor: middle; }
-.bk-bar rect { fill: color-mix(in srgb, var(--bk) 30%, transparent); stroke: var(--bk); stroke-width: 1.4; animation: sb-fade 320ms ease-out both; animation-delay: var(--d, 0ms); }
-.bk-bar text { text-anchor: middle; font-size: var(--t-small, 14px); fill: var(--text); font-variant-numeric: tabular-nums; }
-.bk-bar.tone-plain { --bk: var(--paper); }
-.bk-bar.mark rect { stroke: var(--accent); stroke-width: 2.4; }
-.bk-point circle { fill: var(--bk); stroke: var(--ground); stroke-width: 2; animation: sb-fade 260ms ease-out both; animation-delay: var(--d, 0ms); }
-.bk-point.tone-plain { --bk: var(--c-blue); }
-.bk-point.mark circle { stroke: var(--accent); stroke-width: 3; }
-.bk-point text { text-anchor: middle; fill: var(--text); font-size: var(--t-caption, 12.5px); }
-.bk-join { fill: none; stroke: var(--c-blue); stroke-width: 2; }
-.bk-band rect { fill: color-mix(in srgb, var(--bk) 12%, transparent); }
-.bk-band.tone-plain { --bk: var(--c-mar); }
-.bk-band text { fill: var(--bk); font-size: var(--t-caption, 12.5px); }
+/* Grid cells sit edge to edge: hairlines between them, the head row quiet and bold, key cells in the accent. */
+.bk-cell { border-bottom: 1px solid rgb(var(--paper-rgb) / 0.1); font-variant-numeric: tabular-nums; }
+.bk-cell.v-head { font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.04); border-bottom-color: rgb(var(--paper-rgb) / 0.22); }
+.bk-cell.v-key { font-weight: 700; color: var(--c-blue); }
+
+/* Callouts: a full soft border (no side stripe), tinted by tone. */
+.bk-callout { white-space: normal; border-radius: calc(12 * var(--u)); border: 1px solid color-mix(in srgb, var(--bk) 40%, transparent); background: color-mix(in srgb, var(--bk) 8%, transparent); }
+.bk-callout.tone-key { font-weight: 600; }
+
+/* Code: one line a box, monospace, on the sunk well. */
+.bk-code_line { justify-content: center; padding-block: 0; border-radius: calc(8 * var(--u)); background: rgb(0 0 0 / 0.22); }
+.bk-code_line code { font-family: var(--mono, ui-monospace, 'SF Mono', Menlo, monospace); font-size: inherit; white-space: pre; color: var(--text); }
+.bk-code_line.s-focus { background: color-mix(in srgb, var(--c-blue) 18%, rgb(0 0 0 / 0.22)); }
+.bk-code_line.s-dim code { color: var(--soft); opacity: 0.7; }
+
+/* Equation terms: chalk on the board, the board's own face. */
+.bk-term { align-items: center; text-align: center; flex-direction: row; justify-content: center; font-family: var(--board, var(--ui)); font-size: calc(17 * var(--u)); font-variant-numeric: tabular-nums; }
+.bk-term.r-var { font-style: italic; }
+.bk-term.r-op, .bk-term.r-eq { color: var(--soft); }
+.bk-term.r-result { color: var(--c-blue); font-weight: 700; }
+.bk-term sub { font-size: calc(11 * var(--u)); color: var(--soft); }
+
+/* Timeline ticks: the date first, then the event. */
+.bk-tick { align-items: center; text-align: center; justify-content: flex-start; }
+.bk-tick b { color: var(--bk); font-variant-numeric: tabular-nums; }
+.bk-tick.tone-neutral b { color: var(--c-blue); }
+
+/* Highlights (a link the model adds over a block) and marks (Plux pointing at it) never move or resize a box. */
+.bk.hl-focus { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) var(--c-blue); }
+.bk.hl-good { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) var(--c-pis); }
+.bk.hl-warn { box-shadow: var(--raised), inset 0 0 0 calc(2 * var(--u)) var(--c-lav); }
+.bk.mark { box-shadow: var(--raised), 0 0 0 calc(3 * var(--u)) color-mix(in srgb, var(--accent) 55%, transparent), inset 0 0 0 calc(2 * var(--u)) var(--accent); }
+.bk-label.mark, .bk-term.mark, .bk-tick.mark, .bk-axis.mark { box-shadow: none; color: var(--accent); }
+
+/* The SVG layer: edges with the Board's connector, the axis base, bars, pins and brackets. */
+.bk-lines marker path { fill: none; stroke: rgb(var(--paper-rgb) / 0.6); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bk-edge { fill: none; stroke: rgb(var(--paper-rgb) / 0.45); stroke-width: 1.6; stroke-linecap: round; animation: sb-fade 320ms ease-out both; }
+.bk-edge.v-dashed { stroke-dasharray: 5 5; }
+.bk-edge.mark { stroke: var(--accent); stroke-width: 2.4; }
+.bk-base { stroke: rgb(var(--paper-rgb) / 0.35); stroke-width: 1.4; }
+.bk-bar rect { fill: color-mix(in srgb, var(--bk) 26%, transparent); stroke: var(--bk); stroke-width: 1.4; animation: sb-fade 320ms ease-out both; }
+.bk-bar.tone-neutral { --bk: var(--c-blue); }
+.bk-bar text { text-anchor: middle; font-family: var(--ui); font-size: 14px; font-weight: 600; fill: var(--text); font-variant-numeric: tabular-nums; }
+.bk-bar.mark rect { stroke: var(--accent); stroke-width: 2.6; }
+.bk-pin path { stroke: rgb(var(--paper-rgb) / 0.22); stroke-width: 1.2; }
+.bk-pin circle { fill: var(--bk); stroke: var(--ground); stroke-width: 2; }
+.bk-pin.tone-neutral circle { fill: var(--c-blue); }
+.bk-brace { fill: none; stroke: rgb(var(--paper-rgb) / 0.4); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-bar rect, .bk-point circle { animation: sb-fade 200ms ease-out both; animation-delay: 0ms; }
+  .bk, .bk-edge, .bk-bar rect { animation-duration: 1ms; }
 }
