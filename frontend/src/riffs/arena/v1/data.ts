@@ -54,6 +54,19 @@ export const ROOMS: Record<string, Opponent> = {
     brief: 'A worked scene on the Board, three practice items with hints, then the Quant-format test.',
     rules: ['Learn, then mock', 'Items written by us'],
     push: { Probability: 3, 'Mental maths': 3, Speed: 3, Explaining: 2, 'Problem solving': 2 } },
+  /* T264: live rooms on the backend (ArenaScreen: #arena/rapid, #arena/gate, #arena/quant) */
+  rapid: { id: 'rapid', title: 'Rapid fire', who: 'Three to eight quick questions', art: 'bolt', tint: 'paper', icon: 'bolt', mins: 5, counts: 'checks',
+    brief: 'Questions on your goal, one at a time. It runs once and sets where you start.',
+    rules: ['No hints', 'Once', 'Marked by code'],
+    push: { 'Problem solving': 2, Speed: 3, 'Mental maths': 2, Probability: 1 } },
+  gate: { id: 'gate', title: 'GATE mock', who: 'A full paper, draft', art: 'exam', tint: 'lav', icon: 'checked-doc', mins: 180, counts: 'checks', timed: true,
+    brief: 'A paper in the GATE format. Every answer saves as you go.',
+    rules: ['180 minutes', 'Numeric answers', 'Marked by code'],
+    push: { 'Problem solving': 4, 'Edge cases': 3, Speed: 3 } },
+  quanttest: { id: 'quanttest', title: 'Quant online test', who: 'The reported format', art: 'calculator', tint: 'pis', icon: 'calculator', mins: 60, counts: 'checks', timed: true,
+    brief: 'Timed sections, then a market-making game.',
+    rules: ['Timed sections', 'No going back'],
+    push: { Probability: 3, 'Mental maths': 4, Speed: 4, Numbers: 2 } },
   sprint: { id: 'sprint', title: 'Mental maths sprint', who: 'Your ghost: your own best', art: 'bolt', tint: 'paper', icon: 'bolt', mins: 8, counts: 'checks', timed: true,
     brief: '80 in 8 minutes, no going back. +1 right, −1 wrong.',
     rules: ['80 in 8', 'No going back', 'Ghost after, not during'],
@@ -70,9 +83,9 @@ export const ROOMS: Record<string, Opponent> = {
 
 /** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable) */
 export const OFFERS: Record<GoalId, { next: string; first: string[]; also: string[]; ask: string[] }> = {
-  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid'], ask: ['pitch', 'prof', 'customer', 'market', 'quantpath'] },
-  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
-  founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
+  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid', 'rapid'], ask: ['gate', 'pitch', 'prof', 'customer', 'market', 'quantpath'] },
+  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['trees', 'oa', 'rapid'], ask: ['quanttest', 'tech', 'customer', 'pitch'] },
+  founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof', 'rapid'], ask: ['market', 'tech', 'oa'] },
 }
 
 /** MOCK-01: the plan places a mock before the real date */
