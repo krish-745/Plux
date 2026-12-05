@@ -140,6 +140,10 @@ After it grades each answer, it already calls `shadow.record_submit_async(...)` 
 (about line 575). Add the core loop the same way:
 
 - **Flag:** env var `CORE_LOOP_SHADOW`, default `0`.
+- **No catalogue in shadow:** build the shadow `CoreLoop` with `catalogue=None`. With a catalogue, `record_answer` logs
+  its recommendations as `shown`, but in shadow the student sees nothing. Those fake `shown` rows would later mark good
+  resources as ignored (shown 3 times, never opened). To study what it would recommend, call the pure
+  `resources.recommend(...)` offline; it writes nothing.
 - **Off the answer path:** enqueue to a one-worker queue like `engine2/shadow.py`, so the student never waits and an
   error never reaches them.
 - **Event mapping**, per graded answer:
@@ -156,7 +160,7 @@ After it grades each answer, it already calls `shadow.record_submit_async(...)` 
 | `active_ms` | `a.seconds * 1000` |
 
 What shadow can measure: the loop's predicted chance against the real outcome, when it would declare a skill proven
-against the live engine, rapid-guess and stuck rates on real students, and which resources it would show. What it
+against the live engine, rapid-guess and stuck rates on real students, and (offline, as above) which resources it would show. What it
 cannot: the effect of its own question choice and confirm questions, because it does not pick in shadow.
 
 **Check:** with `CORE_LOOP_SHADOW=1`, one block of answers writes rows to `cl_answer_log`, and the answer route's
@@ -207,28 +211,58 @@ resource, a proof needs a confirm question, and a dismissed resource does not re
 | No expected time per question | The rapid-guess rule uses the 2 s floor only. Add expected times per format and difficulty band later. |
 | Thin bank (about 15 questions per skill) | IRT rarely takes over. LKT stays the picker, which the gate allows. |
 | Two shadow engines | Decide in section 2.4 before step 6. |
+| The base's `kg_resources` adds `nc` (non-commercial licence) and `attribution` columns that `catalogue.py` does not read yet | Show `attribution` next to external resources in the app, and check `nc` resources may be shown. |
 
 ## 6. Rollback
 
 Every phase 1 change is additive. Set `CORE_LOOP_SHADOW=0`, or remove the `include_router` line, and the base runs as
 before. The `cl_*` tables can stay; nothing else reads them.
 
-## 7. Phase 2: weekly planning
+## 7. Phase 2: weekly planning and the academics/goal split
 
-The weekly bridge in this package (`CoreLoop.plan_week`, `answer_and_replan`, `LearningAdapter`,
-`planning_policy.py`) and `experiments/academics_goal_split` call `experiments.prototype_2.weekly._build`,
-`week_start` and `WeekOptions`. The base's copy of `prototype_2/weekly.py` has none of these, and the image does not
-copy `experiments/prototype_2` at all. Those imports sit inside the weekly functions, so phase 1 is unaffected. Only
-calling `plan_week` would fail.
+### What it is
 
-To bring it across:
+`experiments/academics_goal_split` splits each week's study time between the student's courses and their own goal, and
+re-plans after answers. It sits on the core loop's weekly bridge (`CoreLoop.plan_week`, `answer_and_replan`,
+`LearningAdapter`, `planning_policy.py`), which builds the week with Prototype 2's planner. The `cl_week_*` tables
+already come across with `schema.sql` in phase 1.
 
-1. Bring the research branch's `experiments/prototype_2/weekly.py`, `calendar_plan.py` and `store.py` changes to the
-   base, or move the three functions the bridge needs into this package.
-2. Copy `experiments/academics_goal_split`.
-3. Add both to the Dockerfile.
-4. Decide with the product lead whether its academics/goal split replaces the base's fixed 60/40 split
-   (`experiments/prototype_1_3/micro.py`, `ACADEMIC_SHARE`).
+### Why it is a separate phase
 
-**Check:** `experiments/academics_goal_split` tests pass inside the base, and `POST /api/core-loop/{sid}/weekly-plan`
-returns a plan.
+The planner it needs is not on the base. Checked file by file against `origin/wbs/6.4-unified-backend`:
+
+| Prototype 2 file the planner needs | On the base |
+| --- | --- |
+| `weekly.py`, `calendar_plan.py`, `semester.py`, `split_allocator.py`, `ide_permissions.py`, `minor_catalogue.py` | **Missing** |
+| `store.py`, `engine.py`, `config.py`, `belief.py`, `evidence.py`, `item_params.py`, `mastery.py`, `memory.py`, `prior.py` | Present, but an older version |
+| `__init__.py` | Same |
+
+The planner also reads data files beside its code: `academic_calendar_2026.json`, `minor_courses.json`,
+`minor_curriculum.json`, `minor_syllabi.json` and Prototype 2's `schema.sql`. The image copies none of
+`experiments/prototype_2`.
+
+Phase 1 is unaffected: the weekly imports sit inside the weekly functions, so only calling `plan_week` fails.
+
+### Steps
+
+1. **Bring Prototype 2 up to the research branch.** Copy `experiments/prototype_2/*.py`, its `schema.sql` and the four
+   JSON files above from `wbs/5.1-research`. Skip the large simulated-data folders (`simulated_learner_data/`,
+   `simulated_learner_suite_4x/`, `benchmark_sim/`, `benchmark_bank/`); the runtime does not read them.
+2. **Re-test what already uses Prototype 2 on the base.** The base's `prototype/api/engine2/tests` and the
+   `experiments/prototype_2` jobs (`calibrate.py`, `tuner.py`) import it. Run `prototype/api/engine2/tests` and
+   `experiments/prototype_2/tests` (they need `DATABASE_URL`; each test uses its own schema). On the research branch,
+   178 of 179 Prototype 2 tests pass; the one failure (`test_the_database_holds_the_graph_we_pulled`) checks the local
+   graph data and fails there too.
+3. **Copy `experiments/academics_goal_split`.**
+4. **Dockerfile:** add `COPY experiments/prototype_2 ./experiments/prototype_2` (or only the files from step 1) and
+   `COPY experiments/academics_goal_split ./experiments/academics_goal_split`.
+5. **Product decision:** whether this split replaces the base's fixed 60/40 split
+   (`experiments/prototype_1_3/micro.py`, `ACADEMIC_SHARE`). That is the product lead's call.
+6. **Routes:** on this branch the weekly bridge is Python only (`CoreLoop.plan_week`, `CoreLoop.answer_and_replan`);
+   `router.py` has no weekly routes yet. Either call these methods from the base's week view (`views.week`, about
+   line 171), or add `POST /api/core-loop/{sid}/weekly-plan` and `/weekly-answer` routes first. A newer draft of the
+   weekly bridge with those routes exists but is not committed on this branch; commit it before phase 2 if it is
+   wanted. Wiring the plan into the app is backend and frontend work.
+
+**Check:** inside the base, `experiments/academics_goal_split`, `experiments/prototype_2/tests` and
+`prototype/api/engine2/tests` pass, and `CoreLoop.plan_week` returns a plan for a seeded student.
