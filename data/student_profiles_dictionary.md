@@ -39,3 +39,7 @@ Most evidence fields are `{value, source, strength, as_of}`: `source` says where
 ## Edge-case tags
 
 See `data/profile_edge_tags.csv` (one row per profile id, tags separated by `;`: backlog, goal_change, near_cutoff, claim_exceeds_test, out_of_programme, undecided_goal, no_cgpa). Derived by `data/tools/make_edge_tags.py` from the profile fields, so no profile record carries a tag.
+
+## Known gap: goal changes
+
+Profiles with a goal history are 23 of 169 (about 14%). The real survey (92 students) has about 53% who changed their goal at least once, so the file under-represents goal changers. Reason: the base profiles come from a generator that was frozen for evals, and copying more would make the file mostly copies. The fix is a generator change after the 6 Dec deadline, filed as T289 (`ops/tasks/T289-synthetic-cohort-goal-change-share.md` on main).
