@@ -1,7 +1,8 @@
 """HTTP surface, ready to mount on the unified backend: `app.include_router(router)` (prefix /api/core-loop).
 Each request opens one connection (DATABASE_URL, as the rest of the base) and one CoreLoop, so it sees the versions
-active at that moment. The nightly job is exposed for the admin lab; the base's job worker can call
-`nightly.run_all` instead (see jobs.py).
+active at that moment. Every request also pokes scheduler.py, which runs the nightly batch
+once a night after 03:00 (see nightly.run_if_due). The nightly job is also exposed for the admin lab, and jobs.py
+lets the base's job worker run it.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from datetime import UTC, datetime
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from . import nightly
+from . import nightly, scheduler
 from .catalogue import PgCatalogue, prerequisites
 from .core import AnswerEvent, Item
 from .engine import CoreLoop
@@ -23,6 +24,7 @@ router = APIRouter(prefix="/api/core-loop", tags=["core-loop"])
 
 
 def _loop(conn) -> CoreLoop:
+    scheduler.poke()  # starts tonight's nightly batch in the background if it is due (never blocks)
     return CoreLoop(PgStore(conn), catalogue=PgCatalogue(conn), prereq_fn=lambda s: prerequisites(conn, s))
 
 

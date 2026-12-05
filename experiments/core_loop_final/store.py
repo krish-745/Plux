@@ -6,18 +6,21 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from experiments.core_loop_final.fsrs.fsrs import DEFAULT_WEIGHTS
 
 from .config import ENGINE_VERSION
 from .core import Item, ItemParams, SkillState, Versions
+from .fsrs7 import DEFAULT_WEIGHTS, N_WEIGHTS
 from .items import ItemConfig, to_b
 from .models import LearnerGlobal, SkillModel, load_lkt_weights
 from .resources import ResourceEvent
+
+FSRS7_NOTE = "FSRS-7 default (fsrs-rs v7.0.0)"
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 
@@ -43,6 +46,7 @@ class MemoryStore:
         self.seed_b: dict[str, float] = {}
         self.item_versions: list[dict] = []  # {"version", "params": {id: (b, var, n, calibrated, through)}, meta}
         self.fsrs: list[dict] = []
+        self._locks: dict[str, threading.Lock] = {}
         self.lkt: list[dict] = []
         self.gate: list[dict] = []
         self.learners: dict[str, LearnerGlobal] = {}
@@ -84,7 +88,7 @@ class MemoryStore:
         if not self.item_versions:
             self.item_versions.append({"version": 1, "params": {}, "meta": {"note": "seed"}})
         if not self.fsrs:
-            self.fsrs.append({"version": 1, "weights": tuple(DEFAULT_WEIGHTS), "meta": {"note": "FSRS-6 default"}})
+            self.fsrs.append({"version": 1, "weights": tuple(DEFAULT_WEIGHTS), "meta": {"note": FSRS7_NOTE}})
         if not self.lkt:
             self.lkt.append({"version": 1, "weights": load_lkt_weights(), "meta": {"note": "XES3G5M pooled"}})
         if not self.gate:
@@ -268,6 +272,15 @@ class MemoryStore:
     def log_job(self, job: str, result: dict):
         self.jobs.append({"job": job, "result": result})
 
+    def last_job_result(self, job: str) -> dict | None:
+        return next((j["result"] for j in reversed(self.jobs) if j["job"] == job), None)
+
+    def try_lock(self, name: str) -> bool:
+        return self._locks.setdefault(name, threading.Lock()).acquire(blocking=False)
+
+    def unlock(self, name: str) -> None:
+        self._locks[name].release()
+
 
 # ================================================================================================ postgres
 def database_url() -> str:
@@ -350,9 +363,12 @@ class PgStore:
         if not self._active("cl_item_version"):
             self.conn.execute("INSERT INTO cl_item_version (active, meta) VALUES (true, %s)",
                               (Jsonb({"note": "seed"}),))
-        if not self._active("cl_fsrs_params"):
+        fsrs = self._active("cl_fsrs_params")
+        if not fsrs or len(fsrs["weights"]) != N_WEIGHTS:  # none yet, or FSRS-6 weights from before the switch
+            if fsrs:
+                self.conn.execute("UPDATE cl_fsrs_params SET active=false WHERE active")
             self.conn.execute("INSERT INTO cl_fsrs_params (active, weights, meta) VALUES (true, %s, %s)",
-                              (list(DEFAULT_WEIGHTS), Jsonb({"note": "FSRS-6 default"})))
+                              (list(DEFAULT_WEIGHTS), Jsonb({"note": FSRS7_NOTE})))
         if not self._active("cl_lkt_params"):
             self.conn.execute("INSERT INTO cl_lkt_params (active, weights, meta) VALUES (true, %s, %s)",
                               (list(load_lkt_weights()), Jsonb({"note": "XES3G5M pooled"})))
@@ -602,3 +618,16 @@ class PgStore:
         from psycopg.types.json import Jsonb
 
         self.conn.execute("INSERT INTO cl_job_run (job, result) VALUES (%s, %s)", (job, Jsonb(result)))
+
+    def last_job_result(self, job: str) -> dict | None:
+        r = self._one("SELECT result FROM cl_job_run WHERE job = %s ORDER BY id DESC LIMIT 1", (job,))
+        return r["result"] if r else None
+
+    def try_lock(self, name: str) -> bool:
+        """A session-level advisory lock, so one process across the whole deployment runs the batch."""
+        with self.conn.transaction():
+            return bool(self._one("SELECT pg_try_advisory_lock(hashtext(%s)) AS ok", (name,))["ok"])
+
+    def unlock(self, name: str) -> None:
+        with self.conn.transaction():
+            self.conn.execute("SELECT pg_advisory_unlock(hashtext(%s))", (name,))

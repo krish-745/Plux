@@ -251,7 +251,9 @@ def test_card_from_first_answer_when_configured():
     answer(lp, "A", "s", T0 - timedelta(days=1), False, "pre")
     prove(lp, "A", "s", T0)
     card = lp.store.load_skill("A", "s").card
-    assert card[0][1] == 1 and len(card) == 2  # Again the day before, then today's first answer
+    assert card[0][1] == 1  # the Again the day before
+    today = card[1:]  # every answer today counts, same-day ones included (FSRS-7)
+    assert len(today) >= 2 and all(datetime.fromisoformat(a).date() == T0.date() for a, _ in today)
 
 
 def test_review_waits_for_the_start_of_the_next_day(loop):

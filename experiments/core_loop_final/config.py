@@ -57,7 +57,7 @@ class LoopConfig:
     res_cap_lapse: float = 8.0
     res_cap_stuck: float = 15.0
 
-    # reviews: FSRS-6, desired retention 0.90, two-strike retention for proven skills
+    # reviews: FSRS-7 (fsrs7.py, every answer incl. same-day), desired retention 0.90, two-strike retention
     desired_retention: float = 0.90
     slow_ratio: float = 1.5  # an answer slower than 1.5x expected is graded Hard
     rapid_ratio: float = 0.15  # first try faster than 15% of expected time ...
@@ -72,6 +72,13 @@ class LoopConfig:
     calib_min_n: int = 10  # first-try answers before an item counts as calibrated
     fsrs_min_reviews: int = 1000
     fsrs_held_out_share: float = 0.25
+    fsrs_margin: float = 0.002  # nats per review a refit must beat the current weights by
+    fsrs_min_forgetting: float = 0.05  # recall(1 day) - recall(30 days) after one Good, or the refit is refused
+    # nightly batch: runs once per night, at or after nightly_hour in nightly_tz, started by the first request after
+    # that hour (scheduler.py) or by cron (`python -m experiments.core_loop_final.nightly --if-due`)
+    nightly_hour: int = 3
+    nightly_tz: str = "Asia/Kolkata"
+    nightly_poll_minutes: int = 15  # how often one server process checks whether tonight's run is due
     lkt_min_answers: int = 5000
     lkt_held_out_share: float = 0.25
     lkt_margin: float = 0.002  # nats per answer a refit must win by

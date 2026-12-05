@@ -297,8 +297,8 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         if clean and calibrated(item, v):
             st.clean_calibrated += 1
 
-    # FSRS card: the first answer on each new day is graded. card_starts=proof: only while proven (the card itself
-    # starts at certification, below); first_answer: from the skill's first answer, practice included.
+    # FSRS-7 card: every answer is graded, same-day ones included. card_starts=proof: only while proven (the card
+    # itself starts at certification, below); first_answer: from the skill's first answer, practice included.
     slow = bool(e.active_ms and item.expected_ms and e.active_ms > cfg.slow_ratio * item.expected_ms)
     counts = answered and (cfg.card_starts == "first_answer" or st.status == "proven")
     fsrs_grade = Card(st.card).observe(e.at, bool(e.final_correct and e.first_correct),
@@ -329,7 +329,7 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         if certified:
             st.status, st.retention, st.proven_at = "proven", "retained", e.at.isoformat()
             _clear_episode(st)
-            if cfg.card_starts == "proof" and Card(st.card).is_review(e.at):
+            if cfg.card_starts == "proof":
                 st.card = st.card + [(e.at.isoformat(), GOOD)]  # the proof is the card's first (or next) Good
         elif st.status == "practising" and ms.wants_confirm():
             st.pending = None  # a failed confirm sends the learner back to practice before another check

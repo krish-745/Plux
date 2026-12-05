@@ -24,9 +24,8 @@ from datetime import date, datetime, time, timedelta
 
 from pydantic import BaseModel, Field, model_validator
 
-from experiments.core_loop_final.fsrs.fsrs import DEFAULT_WEIGHTS
-
 from .core import SkillState
+from .fsrs7 import DEFAULT_WEIGHTS
 from .reviews import GOOD, Card
 
 GRADE_TARGETS = {"A": 0.90, "B": 0.80, "C": 0.70}  # predicted recall aimed for at each exam's start
@@ -66,7 +65,7 @@ def _recall(history: Sequence, at: datetime, weights) -> float | None:
 
 
 def _with_sessions(history: Sequence, days: Iterable[date], tz) -> list:
-    """The card history plus a GOOD review on each planned day (one per day, as FSRS counts them)."""
+    """The card history plus one GOOD review on each planned day (a session's first answer)."""
     out = list(history)
     last = datetime.fromisoformat(out[-1][0]).date() if out else None
     for d in sorted(set(days)):

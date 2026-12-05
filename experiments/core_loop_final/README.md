@@ -2,7 +2,7 @@
 
 The learning engine for one learner on one skill, end to end: which question to ask, what each answer changes, when
 a skill is proven, when it comes back for review, and what the nightly jobs learn from everyone's answers. It is one
-self-contained package: Python 3.11+, psycopg 3, Postgres tables prefixed `cl_`, and the repo's `engine/fsrs.py`.
+self-contained package: Python 3.11+, psycopg 3 and Postgres tables prefixed `cl_`; it no longer imports `engine/`.
 
 ## Decisions it implements (tech-2, 5 Dec 2026)
 
@@ -12,7 +12,7 @@ self-contained package: Python 3.11+, psycopg 3, Postgres tables prefixed `cl_`,
 | Later questions | **1PL IRT with a learner prior** takes over a skill when the switch holds (below) | Same benchmark: learner-prior IRT 0.1290, level with LKT; plain IRT 0.1425 |
 | Item difficulty | Seeded from the authored 1–10; **recalibrated nightly** from first-try answers into numbered versions | prototype_2 `calibrate.py` maths, vendored in `items.py` with parity tests |
 | Mastery | **S2 Signal-Elo**, mastery cut **0.70** (score bar 0.75), certified only by a fresh unaided confirm | `proof_gates_v2` and `core_loop`: 2.0% false proofs, 89.8% of masters caught (simulated) |
-| Reviews | **FSRS-6**, retention 0.90, two-strike rule for proven skills; weights refit nightly behind a guard | `engine/fsrs.py`; real ASSISTments replay Brier 0.1975 vs ladder 0.2005 |
+| Reviews | **FSRS-7** (official), every answer incl. same-day, retention 0.90, two-strike rule for proven skills; auto-tuned once a night behind three checks | `fsrs7.py`, `fsrs7_tune.py`; DBE-KT22 study beats FSRS-6 and the ladder in every test ([FSRS7_REPORT.md](FSRS7_REPORT.md)) |
 
 ## The loop for one (learner, skill)
 
@@ -34,12 +34,20 @@ PROVEN ──FSRS due──> review ── right ──> retained
   variance 1.0, chosen on development learners in the benchmark).
 - **Evidence:** only the first try moves LKT, IRT and calibration. Hints lower IRT's weight (0.7 per hint), a reveal
   halves it. S2 uses every signal: hints, retries, reveals, time, difficulty, repeats, forgetting.
-- **FSRS card:** starts with a Good when the skill is proven; while proven, the first answer on each later day is
+- **FSRS-7 card:** starts with a Good when the skill is proven; while proven, every answer (same-day ones too) is
   graded Again / Hard (hint or slower than 1.5× expected) / Good. Practice before the proof does not shape it.
+  Reviews are only due on a later day.
 - **Review check:** once a day. A review is due when its FSRS due time is before the start of the learner's day, so
   one due at 10:00 is asked the next morning. Both rules are settings (`review_check`, `card_starts`).
 
 ## Nightly jobs (`nightly.run_all`)
+
+When: once a night as one batch (`nightly.run_if_due`), at or after 03:00 India time (`nightly_hour`, `nightly_tz`).
+The server starts it itself: every request pokes `scheduler.py`, which at most every 15 minutes per process checks
+in the background whether tonight's batch is due. A Postgres advisory lock and a `nightly` marker row in
+`cl_job_run` make it run once per night across all processes. Cron (`python -m experiments.core_loop_final.nightly
+--if-due`) or the base's job queue (`jobs.py`) can run it instead; set `CORE_LOOP_AUTO_NIGHTLY=0` to turn the
+server trigger off. Each request builds a fresh `CoreLoop`, so new versions reach students on their next request.
 
 Each job reads the append-only answer log and adopts a new numbered version only when its guard passes. A running
 `CoreLoop` keeps the versions it pinned; the next one picks up the new ones.
@@ -47,7 +55,7 @@ Each job reads the append-only answer log and adopts a new numbered version only
 | Job | What it does | Guard |
 |---|---|---|
 | `calibrate_items` | Updates each item's difficulty from unaided first-exposure first tries since its watermark; anchors so mean(b − seed) = 0 | Item counts as calibrated from 10 answers; max shift 1.5 per run |
-| `refit_fsrs` | Pooled FSRS-6 fit on all cards | ≥ 1,000 reviews; must beat current weights and the fixed ladder on held-out learners |
+| `refit_fsrs` | FSRS-7 auto-tuner on all cards (`fsrs7_tune.py`) | ≥ 1,000 reviews; on held-out learners must beat current weights and must still forget (recall at 30 days ≥ 0.05 below 1 day); flat-guess comparison reported |
 | `refit_lkt` | Refits LKT weights on Funda's own answers | ≥ 5,000 answers; must beat current weights by 0.002 nats on held-out learners |
 | `gate` | Opens or closes the LKT → IRT switch | ≥ 500 paired answers on calibrated items in 30 days; IRT's log loss ≤ LKT's |
 
@@ -79,7 +87,7 @@ with connect() as conn:                       # DATABASE_URL
 
 `config.py` all numbers · `models.py` LKT, learner-prior IRT, learner state · `items.py` difficulty, guess floor,
 calibration (vendored from prototype_2) · `mastery.py` S2 Signal-Elo (vendored from proof_gates_v2 and core_loop) ·
-`reviews.py` FSRS card and two strikes · `core.py` the state machine (pure) · `store.py` Postgres and in-memory
+`fsrs7.py` FSRS-7 maths · `fsrs7_tune.py` the FSRS-7 auto-tuner · `scheduler.py` starts the nightly batch once a night · `reviews.py` FSRS card and two strikes · `core.py` the state machine (pure) · `store.py` Postgres and in-memory
 stores · `engine.py` the API · `nightly.py` jobs · `router.py` HTTP · `jobs.py` queue hook · `schema.sql` tables ·
 `data/lkt_weights.json` the pooled LKT weights and where they came from · `sim.py` simulated cohort (research only).
 

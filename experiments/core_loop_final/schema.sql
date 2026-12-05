@@ -38,11 +38,14 @@ CREATE TABLE IF NOT EXISTS cl_item_param (
 CREATE TABLE IF NOT EXISTS cl_fsrs_params (
   version    serial PRIMARY KEY,
   active     boolean NOT NULL DEFAULT false,
-  weights    double precision[] NOT NULL CHECK (cardinality(weights) = 21),
+  weights    double precision[] NOT NULL CHECK (cardinality(weights) IN (21, 34)),  -- 34: FSRS-7; 21: old FSRS-6 rows
   created_at timestamptz NOT NULL DEFAULT now(),
   meta       jsonb NOT NULL DEFAULT '{}'
 );
 CREATE UNIQUE INDEX IF NOT EXISTS cl_fsrs_one_active ON cl_fsrs_params (active) WHERE active;
+-- FSRS-7 switch: databases made before it only allowed 21 weights (store._ensure then activates FSRS-7 defaults)
+ALTER TABLE cl_fsrs_params DROP CONSTRAINT IF EXISTS cl_fsrs_params_weights_check;
+ALTER TABLE cl_fsrs_params ADD CONSTRAINT cl_fsrs_params_weights_check CHECK (cardinality(weights) IN (21, 34));
 
 CREATE TABLE IF NOT EXISTS cl_lkt_params (
   version    serial PRIMARY KEY,
