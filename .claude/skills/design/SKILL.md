@@ -13,6 +13,7 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 - Reading list and patterns: `docs/reading/design.md`.
 - The product lead's taste rules: `references/taste.md`. Read it before building or restyling any screen.
 - The anti-slop floor: `../impeccable/reference/craft-floor.md`. Read it yourself, unprompted, before any UI edit; nobody needs to type `/impeccable`. Its Refuse list (no eyebrows, gradient text, glow or hard shadows, icon-heading-text card grids, hero-metric templates) applies on top of `references/taste.md`; our taste and the committed look win where they differ. Never run impeccable's `scripts/impeccable` launcher (it downloads a binary); `scripts/slop-hook.sh` runs its mechanical checks after every UI edit instead.
+- Direction before polish (brand, type, colour, three real options, and `pnpm shots:diff` to review the change): `references/direction.md`.
 - Inspiration and reference products: `references/inspiration.md` (the reference learning app's core tabs, AI video call and newer features first).
 - Copy: the `copy-voice` skill and `scripts/copy-lint.py`.
 - The product itself: whatever the team has agreed so far (`docs/product.md`; PRD v2 in `docs/prd_v2/` is a draft until the product lead agrees it, D008). Ask before assuming a screen or feature exists.
