@@ -1,0 +1,36 @@
+% Survey percentages use all 92 included responses; suppressed options omitted.
+\newcommand{\dataOne}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\foreach \yy/\lab/\val/\col in {0/Software or IT/32/codeline,12/AI ML or data/21/llmline,24/Undecided/11/greyline,36/Quant or finance/8/greyline,48/Product consulting or MBA/8/greyline,60/Civil services/5/greyline,72/Core engineering/5/greyline}{\node[anchor=east] at (50,-\yy) {\lab};\fill[\col] (52,-\yy-3) rectangle ({52+2*\val},-\yy+3);\node[anchor=west] at ({54+2*\val},-\yy) {\val\%};}
+\draw[maroonc,<->,thick] (120,0)--(120,-12) node[midway,right,fill=white]{11 pp};
+\end{tikzpicture}}
+\newcommand{\dataTwo}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\foreach \xx/\yy/\val in {0/0/40,1/0/26,0/1/20,1/1/10}{\fill[tealc!\val!white] (\xx*65,-\yy*28) rectangle ++(60,-23);\node[font=\Large\bfseries] at (\xx*65+30,-\yy*28-11) {\val\%};}
+\node[above] at (30,0) {Confidence 4};\node[above] at (95,0) {Confidence 5};\node[below] at (30,-51) {Confidence 3};\node[below] at (95,-51) {Confidence 1};
+\draw[maroonc,->,thick] (128,-38)--(128,-12) node[midway,right,fill=white]{30 pp};
+\end{tikzpicture}}
+\newcommand{\dataThree}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\foreach \yy/\lab/\val in {0/Practice problems/42,12/Notes or books/39,24/Full lectures/34,36/Short videos/27,48/Projects/26,60/Talking it through/13}{\node[anchor=east] at (48,-\yy){\lab};\draw[greyline!40,thick] (50,-\yy)--(135,-\yy);\fill[tealc] ({50+2*\val},-\yy) circle (2.3);\node[anchor=west] at ({53+2*\val},-\yy){\val\%};}
+\draw[maroonc,<->,thick] (50,-70)--(108,-70) node[midway,below]{29 pp between top and bottom};
+\end{tikzpicture}}
+\newcommand{\dataFour}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\foreach \yy/\lab/\val/\rad in {0/AI chat tools/78/8,19/YouTube/68/7,38/Coding or practice platforms/42/5.5,57/Textbooks/39/5,76/Seniors' notes/22/4,95/Nothing regular/8/2.5,108/Coaching/8/2.5}{\node[anchor=east] at (55,-\yy){\lab};\fill[llmline!75] (70,-\yy) circle (\rad);\node[anchor=west] at (82,-\yy){\val\%};}
+\draw[maroonc,<->,thick] (105,0)--(105,-95) node[midway,right,fill=white,align=left]{70 pp\ gap};
+\end{tikzpicture}}
+\newcommand{\dataFive}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\foreach \yy/\lab/\val in {0/Practice problems/39,12/Project/38,24/Nothing yet/36,36/Online course/30,48/Club or competition/27,60/Credit course/25,72/Internship or research/20}{\node[anchor=east] at (52,-\yy){\lab};\draw[greyline!35,line width=5mm] (54,-\yy)--(134,-\yy);\draw[storeline,line width=5mm] (54,-\yy)--({54+2*\val},-\yy);\node[anchor=west] at (136,-\yy){\val\%};}
+\draw[maroonc,<->,thick] (54,-83)--(92,-83) node[midway,below]{19 pp: highest to lowest};
+\end{tikzpicture}}
+\newcommand{\dataSix}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\foreach \yy/\lab/\val in {0/Easy grading/36,13/Has not chosen/23,26/Interest/11,39/Fits goal/10,52/Only option/7,65/Friends took it/7}{\node[anchor=east] at (45,-\yy){\lab};\draw[greyline!40,line width=1pt] (47,-\yy)--(125,-\yy);\fill[maroonc] ({47+2*\val},-\yy) circle (2.5);\node[anchor=west] at ({51+2*\val},-\yy){\val\%};}
+\draw[tealc,<->,thick] (70,-76)--(119,-76) node[midway,below]{25 pp: grading vs interest};
+\end{tikzpicture}}
+\newcommand{\dataSeven}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=east] at (24,0){Survey};\node[anchor=east] at (24,-25){Synthetic};
+\foreach \row/\num/\col in {0/53/tealc,1/14/llmline}{\foreach \idx in {0,...,99}{\pgfmathtruncatemacro{\cx}{mod(\idx,20)}\pgfmathtruncatemacro{\cy}{int(\idx/20)}\ifnum\idx<\num\relax\fill[\col] (26+4*\cx,-\row*25-4*\cy) rectangle ++(3.3,-3.3);\else\fill[greyline!20] (26+4*\cx,-\row*25-4*\cy) rectangle ++(3.3,-3.3);\fi}\node[anchor=west] at (110,-\row*25-8){\num\% changed};}
+\draw[maroonc,<->,thick] (142,-8)--(142,-33) node[midway,right,fill=white]{39 pp};
+\end{tikzpicture}}
+\newcommand{\dataEight}{\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=east] at (50,8){Weekly study};\node at (80,8){Survey};\node at (125,8){Synthetic};
+\foreach \yy/\lab/\real/\syn in {0/0--2 h/27/5,16/2--5 h/27/48,32/5--10 h/27/39,48/10--15 h/8/8,64/15+ h/10/0}{\node[anchor=east] at (50,-\yy){\lab};\draw[greyline,line width=1.3pt] (80,-\yy+\real*0.15)--(125,-\yy+\syn*0.15);\fill[tealc] (80,-\yy+\real*0.15) circle (2);\fill[llmline] (125,-\yy+\syn*0.15) circle (2);\node[anchor=east] at (77,-\yy+\real*0.15){\real\%};\node[anchor=west] at (128,-\yy+\syn*0.15){\syn\%};}
+\draw[maroonc,->,thick] (108,-8)--(120,-1) node[midway,above,sloped]{22 pp gap};
+\end{tikzpicture}}

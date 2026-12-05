@@ -1,0 +1,77 @@
+% Core loop (full width) and evaluation results (full width), house style from figures.tex.
+
+% ---------------- Figure: the core loop, one skill ----------------
+\newcommand{\figCoreLoop}{%
+\begin{tikzpicture}[x=0.95mm,y=1mm]
+  % row 1: practice
+  \node[code, text width=28mm] (pick) at (-2,30) {\textbf{Pick}\\unseen item near\\$P(\text{correct})=0.70$};
+  \node[box,  text width=21mm] (ask)  at (33,30) {\textbf{Ask}\\student answers};
+  \node[code, text width=23mm] (grade) at (63,30) {\textbf{Grade}\\server: $y\in\{0,\tfrac12,1\}$};
+  \node[code, text width=31mm] (elo) at (97,30) {\textbf{Update} (Eq.~\ref{eq:elo})\\$\theta \mathrel{+}= K_n w\,(y-\sigma(\theta-b))$};
+  \node[store, text width=22mm] (log) at (63,47) {\textbf{Evidence log}\\append-only};
+  % proof gate
+  \node[code, text width=34mm, align=left] (gate) at (139,30)
+    {\textbf{Proof gate} (Eq.~\ref{eq:proof})\\[1pt]
+     \texttt{[1]} $s\ge0.75$, $n_{\text{eff}}\ge3$\\
+     \texttt{[2]} $C\ge2$ clean, $|F|\ge2$\\
+     \texttt{[3]} fresh item, first try};
+  % row 2: review
+  \node[store, text width=26mm] (card) at (139,2) {\textbf{Review card}\\due when $R(t)=0.90$};
+  \node[code, text width=22mm] (due) at (101,2) {\textbf{Daily check}\\review due?};
+  \node[box,  text width=22mm] (rev) at (66,2) {\textbf{Review}\\one unseen item};
+  \node[code, text width=22mm] (conf) at (31,2) {\textbf{Confirm}\\one more fresh item};
+  \node[box=greyc, text width=22mm] (lapse) at (0,2) {\textbf{Lapse}\\score restarts,\\card kept};
+  % zones
+  \begin{scope}[on background layer]
+    \node[zone, fit=(pick)(ask)(grade)(elo)(log), label={[lbl,fill=none,anchor=south west]north west:practise}] {};
+    \node[zone, fit=(card)(due)(rev)(conf)(lapse), label={[lbl,fill=none,anchor=north west]south west:retain}] {};
+  \end{scope}
+  % wires
+  \draw[arr] (pick) -- (ask);
+  \draw[arr] (ask) -- (grade);
+  \draw[arr] (grade) -- (elo);
+  \draw[arr] (grade) -- (log);
+  \draw[arr] (elo) -- (gate);
+  \draw[arr] (gate.north) |- (0,58) node[lbl,pos=0.75,above]{not yet: keep practising} --  (pick.north);
+  \draw[arr] (gate) -- node[lbl,right]{proven} (card);
+  \draw[arr] (card) -- (due);
+  \draw[arr] (due) -- node[lbl,above]{due} (rev);
+  \draw[arr] (rev) -- node[lbl,above]{miss} (conf);
+  \draw[arr] (conf) -- node[lbl,above]{miss} (lapse);
+  \draw[arr] (lapse) -- (pick);
+  \draw[arr] (rev.south) -- ++(0,-6) -| node[lbl,pos=0.25,below]{pass: retained, next due date} (card.south);
+  \draw[arr] (conf.south) -- ++(0,-4) -| (card.south);
+\end{tikzpicture}}
+
+% ---------------- Figure: results (full width) ----------------
+% \resbar{row}{label}{percent, or -1 when not measured}{value text}
+\newcommand{\resbar}[4]{%
+  \node[lbl, anchor=east, text=inkc, fill=none] at (-2,-#1*6) {#2};
+  \fill[black!4] (0,-#1*6-2) rectangle (48,-#1*6+2);
+  \ifnum#3<0
+    \draw[wirec!60, dash pattern=on 2pt off 1.5pt] (0,-#1*6-2) rectangle (48,-#1*6+2);
+    \node[lbl, font=\normalsize\sffamily, anchor=west, fill=none] at (50,-#1*6) {#4};
+  \else
+    \fill[codeline!85] (0,-#1*6-2) rectangle ({0.48*#3},-#1*6+2);
+    \node[lbl, font=\normalsize\sffamily, anchor=west, text=inkc, fill=none] at (50,-#1*6) {#4};
+  \fi}
+\newcommand{\figResults}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[lbl, anchor=west, fill=none] at (-62,6) {\textbf{share of cases meeting the bar}};
+  \resbar{0}{Adaptation: fewer hours}{100}{97/97}
+  \resbar{1}{Adaptation: better prerequisite score}{100}{97/97}
+  \resbar{2}{Adaptation: course removed}{100}{96/96}
+  \resbar{3}{Adaptation: goal switch}{100}{132/132}
+  \resbar{4}{Side questions: nothing made up}{100}{20/20}
+  \resbar{5}{Memory: bait not stored}{100}{9/9}
+  \resbar{6}{Memory: forget leaves no trace}{100}{9/9}
+  \resbar{7}{Transcript reading, clean PDF}{100}{100\% of fields, 10 files}
+  \resbar{8}{Transcript reading, phone photo}{100}{100\% of fields, 10 files}
+  \resbar{9}{Same plan on a re-run}{100}{same hash (no model)}
+  \resbar{10}{Proof precision, simulated}{97}{2.7\% false proofs (bar $\le$5\%)}
+  \resbar{11}{Cost and latency, real model}{-1}{not measured yet}
+  \resbar{12}{Knowledge-base accuracy audit}{-1}{not measured yet}
+  \foreach \x/\t in {0/0,24/50,48/100} {
+    \draw[wirec!50] (\x,3) -- (\x,-74);
+    \node[lbl, fill=none] at (\x,-77) {\t\%};}
+\end{tikzpicture}}

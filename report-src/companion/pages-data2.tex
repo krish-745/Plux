@@ -1,0 +1,22 @@
+\input{companion/data2-figs}
+\clearpage\fighead{A 10\% revision share raises the simulated exam mark by about 0.28 over no revision.}{Fig. 31. Revision dose and exam mark effect. Source: ops/insights/I-505-retention-and-revision.md. Placement: Section 6, revision.}
+\noindent\dataRevision\par
+\noindent\textbf{How to read it.} The first segment compares 10\% revision with none; the two later marks show the shared reported range.\\ The effect is approximate and model-dependent, measured 45 days after term in simulation.
+\clearpage\fighead{The ladder exceeds FSRS defaults by 7.1 percentage points at the frozen budget.}{Fig. 32. Simulated share of card-days above 0.85 recall. Source: ops/insights/I-506-review-timing-and-proof-arms.md. Placement: Section 6, review scheduling.}
+\noindent\dataSchedule\par
+\noindent\textbf{How to read it.} Dots show the mean share across seeds for each scheduler at a 10\% budget.\\ The simulation uses 132 development profiles and three seeds; workloads differ slightly.
+\clearpage\fighead{False Proven rates span 48.1 percentage points across the simulated rules.}{Fig. 33. False proof by rule. Source: ops/insights/I-506-review-timing-and-proof-arms.md. Placement: Section 6, proof rules.}
+\noindent\dataFalseProof\par
+\noindent\textbf{How to read it.} Longer bars indicate more first Proven crossings with hidden mastery below 0.80.\\ Grade-prior-only is a post-hoc variant; rule differences also change proof volume.
+\clearpage\fighead{Requiring three passes instead of one leaves 6,747 fewer simulated topics reaching Beginner.}{Fig. 34. Beginner reach and checks by pass requirement. Source: ops/insights/I-507-level-rules-sweep.md. Placement: Section 6, level rules.}
+\noindent\dataBeginner\par
+\noindent\textbf{How to read it.} Each line ends at the number of topics reaching Beginner; labels also give checks.\\ These are simulations over 132 development profiles and three seeds.
+\clearpage\fighead{Goal-switch p50 latency exceeds no-trigger latency by 1,148 ms.}{Fig. 35. Plan-change latency by trigger. Source: ops/insights/I-504-plan-change-latency.md. Placement: Section 8, planning performance.}
+\noindent\dataPlan\par
+\noindent\textbf{How to read it.} Each segment runs from p50 to p95; labels give milliseconds and sample size.\\ Macro trigger estimates have only three observations each; this is a one-machine simulation without an LLM.
+\clearpage\fighead{Professor-turn p95 exceeds the 400 ms bar by 610.1 ms in fake mode.}{Fig. 36. Route client latency against a 400 ms bar. Source: evals/out/cost\_latency.md. Placement: Section 9, latency evaluation.}
+\noindent\dataRoute\par
+\noindent\textbf{How to read it.} Each endpoint marks route p95; the dashed line is the 400 ms comparison bar.\\ Fake-mode sample sizes are small, so percentile estimates have limited interpretability.
+\clearpage\fighead{Machine-checked coverage ranges from 0.4\% to 99.7\% across bank sources.}{Fig. 37. Machine-checked share by source in bank v35. Source: docs/data-completeness-report.md. Placement: Section 3, data quality.}
+\noindent\dataBank\par
+\noindent\textbf{How to read it.} Coloured portions show checked shares; labels give checked and present counts.\\ The remainder is proposed; these figures describe the archive-audit v35 snapshot.

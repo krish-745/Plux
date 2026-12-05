@@ -1,0 +1,32 @@
+% Knowledge-graph schema as stored (Data and knowledge base section). Uses the house styles of figures.tex.
+\newcommand{\figKG}{%
+\begin{tikzpicture}[x=0.90cm,y=1cm]
+  % hierarchy row
+  \node[store,text width=3.0cm] (course) at (0,0) {\texttt{kg\_courses}\\course};
+  \node[store,text width=3.0cm] (topic)  at (4.3,0) {\texttt{kg\_topics}\\topic};
+  \node[store,text width=3.0cm] (skill)  at (8.6,0) {\texttt{kg\_skills}\\skill (leaf)};
+  \node[store,text width=3.0cm] (skill2) at (12.9,0) {\texttt{kg\_skills}\\skill, earlier course};
+  % content row
+  \node[store,text width=3.0cm] (note) at (4.3,-2.6) {\texttt{kg\_notes}\\note chunk};
+  \node[store,text width=3.0cm] (ques) at (8.6,-2.6) {\texttt{kg\_questions}\\question};
+  \node[store,text width=3.4cm] (ans)  at (12.9,-2.6) {\texttt{kg\_answers}\\key, solution};
+  % provenance row
+  \node[store,text width=5.4cm] (src) at (6.4,-5.2) {\texttt{documents}, \texttt{sources.csv}\\SHA-256, retrieved, licence};
+  \node[code,text width=4.6cm] (gate) at (12.4,-5.2) {gates G1, G3, G4\\release manifest};
+  % generic graph tables
+  \node[store,text width=3.0cm] (edges) at (0,-2.6) {\texttt{kg\_nodes}\\\texttt{kg\_edges}};
+  \node[store,text width=3.8cm] (slots) at (0,-5.2) {\texttt{kg\_programme\_slots}\\elective slots};
+  % edges
+  \draw[arr] (topic) -- node[lbl,above=5mm] {part\_of} (course);
+  \draw[arr] (skill) -- node[lbl,above=5mm] {part\_of} (topic);
+  \draw[arr] (skill) -- node[lbl,above=5mm] {requires} (skill2);
+  \draw[arr] (note) -- node[lbl,left,pos=0.45] {covers} (skill);
+  \draw[arr] (ques) -- node[lbl,left] {tests} (skill);
+  \draw[arr] (ques) -- node[lbl,below=5mm] {derived\_from} (note);
+  \draw[arr] (ans) -- node[lbl,above] {} (ques);
+  \draw[arr] (note) -- node[lbl,left] {from\_source} (src);
+  \draw[arr] (ques) -- node[lbl,right] {from\_source} (src);
+  \draw[arr] (gate) -- node[lbl,right] {checks} (ques);
+  \draw[arr] (slots) -- node[lbl,right] {slot} (edges);
+  \draw[arr] (edges) -- node[lbl,left] {every item} (course);
+\end{tikzpicture}}

@@ -1,0 +1,66 @@
+﻿\newcommand{\blueStack}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\normalsize\bfseries] at (0,100){SERVICE STACK / illustrative};
+\foreach \ypos/\label in {88/Web application,70/FastAPI service,52/PostgreSQL + pgvector,34/Database viewer,16/Local text-to-speech}{\node[draw=codeline,fill=codec,minimum width=95mm,minimum height=12mm] at (50,\ypos){\label};}
+\node[anchor=west,align=left,text width=53mm] at (103,88){1 / Student interface and API proxy};
+\node[anchor=west,align=left,text width=53mm] at (103,70){2 / Planner, verifier, engine, agent and model door};
+\node[anchor=west,align=left,text width=53mm] at (103,52){3 / Shared graph, plans and evidence};
+\node[anchor=west,align=left,text width=53mm] at (103,34){Administrator access};
+\node[anchor=west,align=left,text width=53mm] at (103,16){CPU; no exposed port};
+\node[anchor=west,text=greyline] at (0,1){Source: report-src/sections/7-engineering.tex};
+\end{tikzpicture}}
+\newcommand{\blueSequence}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\normalsize\bfseries] at (0,105){REQUEST SEQUENCE / illustrative};
+\foreach \xpos/\label in {12/Student,48/Web,88/API,132/Store}{\node[draw=codeline,fill=codec,minimum width=24mm] at (\xpos,95){\label}; \draw[dashed,greyline] (\xpos,91)--(\xpos,25);}
+\draw[-{Latex},codeline] (12,83)--(48,83) node[midway,above]{request};
+\draw[-{Latex},codeline] (48,71)--(88,71) node[midway,above]{proxy};
+\draw[-{Latex},storeline] (88,59)--(132,59) node[midway,above]{read state};
+\draw[-{Latex},storeline,dashed] (132,48)--(88,48) node[midway,above]{state};
+\draw[-{Latex},codeline,dashed] (88,37)--(48,37) node[midway,above]{response};
+\draw[-{Latex},codeline,dashed] (48,26)--(12,26);
+\node[draw=maroonc,fill=white,align=left,text width=148mm] at (80,12){Today route: p50 28.43 ms; p95 133.33 ms; n=3.\\ Fake-mode client timings cover the whole route, not individual steps.};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/facts/differences.md};
+\end{tikzpicture}}
+\newcommand{\blueDependencies}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\normalsize\bfseries] at (0,100){MODULE DEPENDENCIES / illustrative};
+\node[draw=codeline,fill=codec,minimum width=35mm] (agent) at (80,85){Agent};
+\node[draw=codeline,fill=codec,minimum width=40mm,align=center] (plan) at (28,62){Planner\\ and verifier};
+\node[draw=codeline,fill=codec,minimum width=40mm,align=center] (engine) at (80,62){Learning\\ engine};
+\node[draw=llmline,fill=llmc,minimum width=40mm,align=center] (door) at (132,62){Model\\ door};
+\node[draw=storeline,fill=storec,minimum width=80mm] (state) at (54,35){Graph and student state};
+\node[draw=llmline,fill=llmc,minimum width=40mm] (provider) at (132,35){Provider};
+\draw[-{Latex},codeline] (agent)--(plan); \draw[-{Latex},codeline] (agent)--(engine); \draw[-{Latex},llmline] (agent)--(door);
+\draw[-{Latex},storeline] (plan)--(state); \draw[-{Latex},storeline] (engine)--(state); \draw[-{Latex},llmline] (door)--(provider);
+\node[draw=maroonc,fill=white,align=left,text width=150mm] at (80,13){SO WHAT / The model door is the provider boundary; stored state supports code decisions.};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/sections/7-engineering.tex};
+\end{tikzpicture}}
+\newcommand{\blueDeployment}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\normalsize\bfseries] at (0,105){DEPLOYMENT MAP / illustrative};
+\draw[draw=codeline,fill=codec!40] (0,24) rectangle (118,95); \node[anchor=west,font=\normalsize\bfseries] at (4,89){Single host / Docker Compose};
+\node[draw=codeline,fill=white,minimum width=45mm] at (28,73){Web};
+\node[draw=codeline,fill=white,minimum width=45mm] (api) at (89,73){FastAPI};
+\node[draw=storeline,fill=white,minimum width=45mm] at (28,54){PostgreSQL};
+\node[draw=greyline,fill=white,minimum width=45mm] at (89,54){Database viewer};
+\node[draw=greyline,fill=white,minimum width=70mm] at (59,35){Local text-to-speech};
+\node[draw=llmline,fill=llmc,align=center,text width=30mm] (provider) at (140,73){Model\\ provider};
+\draw[-{Latex},llmline,thick] (api)--(provider) node[midway,above]{LiteLLM};
+\node[anchor=west,align=left] at (0,13){Blue frame: host $\mid$ orange: external provider\\ Core services bind locally; optional voice service is omitted.};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/sections/7-engineering.tex};
+\end{tikzpicture}}
+\newcommand{\blueFailures}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west,font=\normalsize\bfseries] at (0,105){FAILURE MODES / illustrative};
+\fill[codeline!12] (0,88) rectangle (160,100);
+\node[anchor=west,font=\normalsize\bfseries] at (2,94){What fails}; \node[anchor=west,font=\normalsize\bfseries] at (45,94){What the user sees}; \node[anchor=west,font=\normalsize\bfseries] at (104,94){What recovers};
+\draw[greyline!40] (42,23)--(42,100) (101,23)--(101,100);
+\node[anchor=west,align=left,text width=37mm] at (2,76){Model call\\ timeout}; \node[anchor=west,align=left,text width=53mm] at (45,76){Template wording; plan and next step remain}; \node[anchor=west,align=left,text width=53mm] at (104,76){Provider returns; calls resume};
+\draw[greyline!35] (0,64)--(160,64);
+\node[anchor=west,align=left,text width=37mm] at (2,52){Circuit breaker\\ opens}; \node[anchor=west,align=left,text width=53mm] at (45,52){Fallback without waiting for each call}; \node[anchor=west,align=left,text width=53mm] at (104,52){Successful probe closes breaker};
+\draw[greyline!35] (0,40)--(160,40);
+\node[anchor=west,align=left,text width=37mm] at (2,30){Embedding\\ timeout}; \node[anchor=west,align=left,text width=53mm] at (45,30){Memory search uses word matching}; \node[anchor=west,align=left,text width=53mm] at (104,30){Search resumes after a successful embedding};
+\node[draw=tealc,fill=tealc!10,text width=150mm] at (80,12){SO WHAT / Language failure need not erase a valid plan.};
+\node[anchor=west,text=greyline] at (0,0){Source: report-src/sections/7-engineering.tex};
+\end{tikzpicture}}

@@ -1,0 +1,64 @@
+% 8-evaluation: evaluation + limitations, budget 1.3 pages
+\section{Evaluation}
+\label{sec:eval}
+
+Our evaluation process is fully scripted. Every evaluation runs from the repository and writes a dated result file under
+\texttt{evals/out/}. Three methods are combined. \emph{Simulation} on synthetic
+students of known true skill tests mastery and proof, because only known truth
+reveals when the system is confidently wrong. \emph{Metamorphic testing} of the
+planner changes one input and checks the direction of the change in the plan.
+\emph{Scripted conversations} against the real model test side questions,
+memory, forgetting and prompt injection. Table~\ref{tab:results} and
+Figure~\ref{fig:results} report every result for which a dated file exists, and
+list explicitly what has not been measured.
+
+\begin{table*}[!t]\centering
+\caption{Recorded results, copied from the dated result files under \texttt{evals/}.}
+\label{tab:results}
+\begin{tabular}{@{}p{0.14\textwidth}p{0.55\textwidth}p{0.23\textwidth}@{}}
+\toprule
+Area & Check & Result \\
+\midrule
+Adaptation & Fewer weekly hours lowers the load or states why not & 97/97 \\
+Adaptation & A better prerequisite score moves the plan forward & 97/97 \\
+Adaptation & Removing a course replans around it & 96/96 \\
+Adaptation & Switching goal changes the plan & 132/132 \\
+Adaptation & A nearer examination re-orders the week & not implemented \\
+Conversation & Side questions (20, real model): invented / wrongly declined /
+returned to plan & 0 / 0 / 20 \\
+Memory & Bait facts stored when unwanted (3 runs) & 0 of 9 \\
+Memory & Forgotten fact still readable anywhere (3 runs) & 0 of 9 \\
+Mastery & False proofs, previous rule (63 students, 3 seeds) & 6.7\% (sd 0.7) \\
+Engineering & Plan hash identical on every run; route p95 without a model call
+(fake-model mode, 17 Nov) & identical; 184\,ms (bar 400) \\
+Engineering & Provider down: template reply and explanation in time (fake-model mode) & pass \\
+Engineering & Latency and cost per student, real model & \todo{measure} \\
+Transcript reading & Course, term, credits and grade read from made-up transcripts: 10 clean PDFs; 10 phone-style photos & 100\%; 100\% \\
+Data & Human accuracy audit of the knowledge base & \todo{measure} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]\centering
+\figResults
+\caption{Pass rates by check. Grey rows have no measurement yet.}
+\label{fig:results}
+\end{figure*}
+
+\section{Limitations}
+\label{sec:limits}
+
+Our results come with five limitations. First, all student profiles are
+synthetic. They follow survey quotas, but they under-represent goal changes:
+14\% of profiles (23 of 169) include a goal change, against 53\% of survey
+respondents. The export holds 169 profiles, 144 that the evaluations ran on and 25
+supplementary ones, and the 23 with a goal history include 17 of the 25
+supplementary profiles. A generator change that raises the share is scheduled
+after the submission deadline (T289). Second,
+the evidence weights and the proof threshold were chosen in simulation, not
+fitted to real learning data. Third, the current proof rule's false-proof rate
+on fresh seeds, real-model latency and cost, and the knowledge-base accuracy
+audit are not yet measured. Fourth, activation and return require real students
+over several weeks, which a two-week build cannot supply, although the product
+records the events needed to measure both from the first day. Fifth,
+only 9.4\% of past-paper questions (306 of 3,268) are machine-checked so far.

@@ -1,0 +1,162 @@
+% All report diagrams, one house style. Blue = code, orange = model call, green = storage.
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shadows}
+% Modern technical palette: thin coloured rule, pale fill, soft shadow (a UI card).
+\definecolor{codeline}{HTML}{2F5FB3}\definecolor{codec}{HTML}{EEF3FC}
+\definecolor{llmline}{HTML}{C26A12}\definecolor{llmc}{HTML}{FDF3E6}
+\definecolor{storeline}{HTML}{2E8A5C}\definecolor{storec}{HTML}{EAF6EF}
+\definecolor{greyline}{HTML}{6B7280}\definecolor{greyc}{HTML}{F3F4F6}
+\definecolor{inkc}{HTML}{1F2937}\definecolor{wirec}{HTML}{475569}
+\tikzset{
+  card/.style={draw=#1, line width=0.6pt, rounded corners=2.5pt, align=center,
+    inner sep=3.2pt, minimum height=7mm, font=\normalsize, text=inkc,
+    drop shadow={shadow xshift=0.35mm, shadow yshift=-0.35mm, opacity=0.18, fill=black}},
+  box/.style={card=greyline, fill=#1},
+  box/.default=white,
+  code/.style={card=codeline, fill=codec},
+  llm/.style={card=llmline, fill=llmc},
+  store/.style={card=storeline, fill=storec, double=storec, double distance=0.9pt},
+  arr/.style={{Circle[length=1.1mm,width=1.1mm]}-{Latex[length=2.2mm,width=1.6mm]},
+    line width=0.65pt, wirec, rounded corners=3pt, shorten <=0.4pt},
+  lbl/.style={font=\normalsize\ttfamily, text=wirec, align=center, fill=white, inner sep=1pt},
+  zone/.style={draw=wirec!70, dash pattern=on 3pt off 2pt, line width=0.5pt,
+    rounded corners=5pt, inner sep=4mm, fill=black!2},
+}
+\newcommand{\legend}{%
+  \tikz[baseline=-0.6ex]\node[code,minimum height=3.5mm,minimum width=5mm]{};~code\quad
+  \tikz[baseline=-0.6ex]\node[llm,minimum height=3.5mm,minimum width=5mm]{};~model call\quad
+  \tikz[baseline=-0.6ex]\node[store,minimum height=3.5mm,minimum width=5mm]{};~storage}
+
+% ---------------- Figure: teaser loop (full width, page 1) ----------------
+\newcommand{\figTeaser}{%
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={text width=27mm}]
+  \node[box] (stu) at (0,14) {\textbf{Student}\\story, answers,\\requests};
+  \node[llm] (int) at (36,14) {\textbf{Interpret}\\free text $\to$\\schema fields};
+  \node[store] (ev) at (72,14) {\textbf{Evidence log}\\source, score,\\weight $w$};
+  \node[code] (bel) at (108,14) {\textbf{Belief}\\Beta per skill;\\core loop proves};
+  \node[code] (sol) at (149,14) {\textbf{Solve}\\CP-SAT over\\named rules};
+  \node[code] (ver) at (149,-8) {\textbf{Verify}\\every rule,\\from scratch};
+  \node[store] (pv) at (108,-8) {\textbf{Plan version}\\trigger, reason,\\diff};
+  \node[llm] (exp) at (72,-8) {\textbf{Explain}\\checked sentences,\\course codes};
+  \node[box=greyc] (rej) at (149,-32) {\textbf{Refuse}\\blocking rule +\\nearest option};
+  \draw[arr] (stu) -- (int);
+  \draw[arr] (int) -- (ev);
+  \draw[arr] (ev) -- (bel);
+  \draw[arr] (bel) -- (sol);
+  \draw[arr] (sol) -- (ver);
+  \draw[arr] (ver) -- node[lbl,above=0.4mm,fill=none,text width=10mm]{pass} (pv);
+  \draw[arr] (pv) -- (exp);
+  \draw[arr] (exp.south) -- ++(0,-5) -| node[lbl,pos=0.75,right,text width=14mm]{adapt} (stu.south);
+  \draw[arr,dashed] (sol.east) -- ++(5,0) |- node[lbl,pos=0.25,rotate=-90,text width=]{infeasible} (rej.east);
+\end{tikzpicture}}
+
+% ---------------- Figure: architecture (full width) ----------------
+\newcommand{\figArch}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box, text width=19mm] (stu) at (0,25) {Student\\browser};
+  \node[code, text width=27mm] (web) at (32,25) {\textbf{web}\\Today, Notebook,\\Plan, Arena, You};
+  \node[llm, text width=24mm] (agent) at (70,38) {Conversation\\agent};
+  \node[code, text width=24mm] (plan) at (70,12) {Planner and\\verifier};
+  \node[code, text width=24mm] (eng) at (101,38) {Learning engine\\+ core loop};
+  \node[code, text width=24mm] (door) at (101,12) {Model door\\(budgets, retries)};
+  \node[store, text width=26mm] (db) at (140,38) {\textbf{db}\\PostgreSQL 16\\+ pgvector};
+  \node[code, text width=26mm] (adm) at (140,12) {\textbf{adminer}\\(admin view)};
+  \node[code, text width=20mm] (tts) at (32,4) {\textbf{tts}\\(local, CPU)};
+  \node[box, text width=24mm] (lite) at (101,-12) {LiteLLM};
+  \node[llm, text width=26mm] (prov) at (140,-12) {LLM provider\\(only egress)};
+  \begin{scope}[on background layer]
+    \node[zone, inner sep=5mm, fit=(web)(agent)(plan)(eng)(door)(db)(adm)(tts)(lite), label={[lbl]below:one host; every port bound to localhost}] {};
+    \node[zone, fill=black!3, label={[lbl]above:\textbf{api} (FastAPI)}, fit=(agent)(plan)(eng)(door)] (api) {};
+  \end{scope}
+  \path (0,58);
+  \draw[arr,<->] (stu) -- (web);
+  \draw[arr,<->] (web) -- node[lbl,below]{SSE} (api.west |- web);
+  \draw[arr] (agent) -- (eng);
+  \draw[arr] (agent) -- (plan);
+  \draw[arr] (agent) -- (door);
+  \draw[arr,<->] (eng.east) -- (db.west);
+  \draw[arr] (adm) -- (db);
+  \draw[arr] (web.south) -- (tts.north);
+  \draw[arr] (door) -- (lite);
+  \draw[arr] (lite) -- (prov);
+\end{tikzpicture}}
+
+% ---------------- Figure: one request (column) ----------------
+\newcommand{\figRequest}{%
+\begin{tikzpicture}[node distance=3.2mm, every node/.append style={text width=46mm}]
+  \node[box] (msg) {Student message};
+  \node[code, below=of msg] (guard) {1. Guard: abuse, distress,\\``are you an AI?''};
+  \node[code, below=of guard] (lane) {2. Lane and its tool list};
+  \node[code, below=of lane] (ctx) {3. Context within budget;\\student text marked as data};
+  \node[llm, below=of ctx] (loop) {4. Tool loop: up to 4 rounds,\\20\,s deadline};
+  \node[code, below=of loop] (val) {5. Check every sentence;\\claims check on courses};
+  \node[box, below=of val] (sse) {Stream: ack, sentence, final};
+  \node[code, right=4mm of loop, text width=16mm] (tools) {Tools;\\writes staged};
+  \node[lbl, right=4mm of guard, text width=16mm] (fixed) {fixed reply,\\no model};
+  \foreach \a/\b in {msg/guard,guard/lane,lane/ctx,ctx/loop,loop/val,val/sse} \draw[arr] (\a) -- (\b);
+  \draw[arr,<->] (loop) -- (tools);
+  \draw[arr,dashed] (guard) -- (fixed);
+\end{tikzpicture}}
+
+% ---------------- Figure: evidence update (column) ----------------
+\newcommand{\figUpdate}{%
+\begin{tikzpicture}[node distance=3.2mm, every node/.append style={text width=50mm}]
+  \node[box] (ans) {Graded answer (score 0--1)};
+  \node[code, below=of ans] (w) {Weight by source\\(0.3 practice \dots\ 5.0 exam)};
+  \node[code, below=of w] (adj) {Adjust: attempt $k$ ($e^{-0.15(k-1)}$),\\time, fast-and-wrong $\times 0.3$};
+  \node[code, below=of adj] (diff) {Adjust score for item difficulty};
+  \node[store, below=of diff] (beta) {Update the skill's Beta belief\\(drives the plan)};
+  \node[code, below=of beta] (proof) {Core loop decides proof: score $\ge 0.75$,\\2 clean passes from 2 families,\\one fresh confirm};
+  \node[store, left=3mm of w, text width=17mm, yshift=-5mm] (prior) {Prior:\\grade $>$\\self-report $>$\\cohort};
+  \foreach \a/\b in {ans/w,w/adj,adj/diff,diff/beta,beta/proof} \draw[arr] (\a) -- (\b);
+  \draw[arr] (prior.south) |- (beta.west);
+\end{tikzpicture}}
+
+% ---------------- Figure: solve, verify, explain (column) ----------------
+\newcommand{\figValidate}{%
+\begin{tikzpicture}[node distance=3.2mm, every node/.append style={text width=44mm}]
+  \node[llm] (parse) {Free text $\rightarrow$ schema fields\\(ids must exist in the graph)};
+  \node[code, below=of parse] (chk) {Check fields; 1 retry,\\then a clarifying question};
+  \node[code, below=of chk] (solve) {CP-SAT solve: every rule\\a named constraint group};
+  \node[code, below=of solve] (ver) {Independent verifier\\re-checks from scratch};
+  \node[store, below=of ver] (ok) {New plan version + diff};
+  \node[llm, below=of ok] (exp) {Explain the change};
+  \node[code, right=3mm of solve, text width=20mm] (relax) {Infeasible: relax\\student rules,\\offer nearest\\valid option};
+  \node[box=greyc, right=3mm of ver, text width=20mm] (rej) {Violation:\\rejected,\\never shown};
+  \foreach \a/\b in {parse/chk,chk/solve,solve/ver,ver/ok,ok/exp} \draw[arr] (\a) -- (\b);
+  \draw[arr] (solve) -- (relax);
+  \draw[arr] (ver) -- (rej);
+\end{tikzpicture}}
+
+% ---------------- Figure: mastery loop (column) ----------------
+\newcommand{\figMastery}{%
+\begin{tikzpicture}
+  \def\r{23mm}
+  \node[code, text width=23mm] (place) at (90:\r) {Place\\($\le$ 8 questions)};
+  \node[llm, text width=23mm] (teach) at (18:\r) {Teach\\(Notebook)};
+  \node[code, text width=23mm] (test) at (-54:\r) {Test\\(graded by code)};
+  \node[code, text width=23mm] (decide) at (-126:\r) {Decide\\(core loop)};
+  \node[store, text width=23mm] (review) at (162:\r) {Review\\(retention 0.90)};
+  \draw[arr] (place) -- (teach);
+  \draw[arr] (teach) -- (test);
+  \draw[arr] (test) -- (decide);
+  \draw[arr] (decide) -- (review);
+  \draw[arr] (review) -- (teach);
+  \node[lbl, text width=20mm] at (0,0) {evidence log\\drives every step};
+\end{tikzpicture}}
+
+% ---------------- Figure: schema (column) ----------------
+\newcommand{\figSchema}{%
+\begin{tikzpicture}[node distance=7mm and 6mm]
+  \node[store, text width=26mm] (course) {\textbf{Course}\\code, credits, L-T-P-C,\\semester, type, slots};
+  \node[store, below=of course, text width=26mm] (topic) {\textbf{Topic}\\module, in order};
+  \node[store, below=of topic, text width=26mm] (skill) {\textbf{Skill}\\one short question\\can test it};
+  \node[store, right=of skill, text width=20mm] (q) {\textbf{Question}\\+ answer key};
+  \node[store, right=of topic, text width=20mm] (note) {\textbf{Note},\\resource};
+  \node[store, right=of course, text width=20mm] (goal) {\textbf{Goal}};
+  \draw[arr] (topic) -- node[lbl,left]{part\_of} (course);
+  \draw[arr] (skill) -- node[lbl,left]{part\_of} (topic);
+  \draw[arr] (skill.south west) ++(3mm,0) to[out=-120,in=-60,looseness=5] node[lbl,below]{requires} ($(skill.south west)+(9mm,0)$);
+  \draw[arr] (q) -- node[lbl,below=8mm]{tests} (skill);
+  \draw[arr] (note) -- node[lbl,above,sloped]{covers} (skill);
+  \draw[arr] (goal) -- node[lbl,above,sloped]{needs} (skill);
+\end{tikzpicture}}

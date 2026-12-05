@@ -1,0 +1,219 @@
+% 5-mastery: Mastery Evaluation (15%), budget 2.8 pages
+\section{Mastery evaluation}
+\label{sec:mastery}
+
+Plux uses tested evidence to estimate mastery. A short adaptive placement
+provides initial evidence. The core loop selects questions that pass code and
+model checks and updates the estimate after server-side grading. It certifies
+a skill only after the student passes a fresh question unaided, then schedules
+review (Figure~\ref{fig:mastery}).
+
+\begin{figure}[t]\centering
+\figMastery
+\caption{Code handles placement, testing and proof. The model handles
+teaching. Every step reads and writes the evidence log.}
+\label{fig:mastery}
+\end{figure}
+
+\subsection{Mastery criteria}
+Let $\theta$ be the student's ability on a skill on a logit scale, with score
+$s=\sigma(\theta)$. After each graded answer with credit $y\in[0,1]$ and
+evidence weight $w$, an Elo-style update adjusts $\theta$:
+\begin{equation}
+\begin{aligned}
+\theta &\leftarrow \theta + K_n\,w\,\bigl(y - \sigma(\theta - b)\bigr),\\
+K_n &= \frac{K_0}{1 + 0.1\,n_{\text{eff}}},\quad K_0 = 2,
+\end{aligned}
+\label{eq:elo}
+\end{equation}
+where $b = 0.5\,(d - 5.5)$ for a question of authored difficulty $d$ on a scale
+of 1 to 10, $n_{\text{eff}}$ is the total weight so far, and $\theta$ is kept
+within $[-8, 8]$. A first-try correct answer earns $y=1$, one given after a hint
+earns $y=0.5$, and a wrong answer earns $0$. The weight is $w=1$, halved when the
+student has seen the question before and raised by a quarter on the second
+first-try miss in a row. Between answers $\theta$ decays towards its starting
+value by the factor $2^{-\Delta/30}$ after $\Delta$ idle days. The timing terms
+are inactive because the live bank has no expected answer times. A skill is
+\emph{proven} when it meets all of the following conditions:
+\begin{equation}
+\begin{aligned}
+&\underbrace{s \ge 0.75,\ n_{\text{eff}} \ge 3}_{\text{score ready}},\quad
+\underbrace{C \ge 2,\ |F| \ge 2}_{\text{clean passes}},\\[3pt]
+&\underbrace{\text{fresh question right, first try, no hint}}_{\text{certifying check}}.
+\end{aligned}
+\label{eq:proof}
+\end{equation}
+A clean pass is a correct first attempt on an unseen question without a hint.
+Here $C$ counts clean passes and $F$ is the set of families they came from.
+Each family is defined by one stem or one standalone question. Once the score is
+ready, Plux draws the next question from a held-out family when the topic has one
+(one family in four is held out when a topic has at least three), and otherwise
+from the unseen practice questions. A miss sends the student back to practice.
+The score threshold of 0.75 corresponds to a mastery cut-off of 0.70 chosen
+in simulation.
+Practice taps, module completion, self-reports and course grades cannot satisfy
+Eq.~\ref{eq:proof}. A proof recorded at placement or by the earlier engine is
+carried forward until the core loop records a lapse or three answers with a
+score under 0.5. Recertification follows Eq.~\ref{eq:proof}.
+
+\begin{figure*}[t]\centering
+\figCoreLoop
+\caption{Practice selects an unseen question with a target success probability
+of 70\%. The server grades the answer and updates ability $\theta$ using
+Eq.~\ref{eq:elo}. Once all three checks in Eq.~\ref{eq:proof} pass, Plux creates
+a review card and schedules review when predicted recall falls to 0.90.
+After a missed review, Plux asks one more fresh question before recording a
+lapse.}
+\label{fig:coreloop}
+\end{figure*}
+
+\subsection{Review schedule}
+Skills move from new to practising to proven (Figure~\ref{fig:coreloop}).
+Each proven skill has one review card \todo{which scheduler sets student-facing due dates (ticket T304)}, and the proof supplies its first grade,
+Good. The card models recall after $t$ days with stability $S$ as
+\begin{equation}
+R(t) = \Bigl(1 + F\,\tfrac{t}{S}\Bigr)^{\delta},\qquad F = 0.9^{1/\delta} - 1,
+\label{eq:fsrs}
+\end{equation}
+where $\delta<0$ is the scheduler's decay parameter, so $R=0.9$ at $t=S$. The
+review interval is $\tfrac{S}{F}\bigl(r^{1/\delta}-1\bigr)$ days. At the target
+retention $r = 0.90$, it equals $S$, rounded with a minimum of one day. On
+each later calendar day, the first answer on a proven skill counts as a review.
+Plux grades it Again if wrong, Hard if right after a hint and Good otherwise.
+Plux checks reviews once a day and treats a review as due if its scheduled time
+precedes the start of the student's day. A review scheduled for ten in the
+morning therefore appears the next morning.
+
+Due reviews use practice questions, with unseen questions first. A pass retains
+the skill. A miss marks the skill at risk and prompts one more fresh question.
+A pass on that question retains the skill. A second miss returns it to
+practice, resets its score and keeps its card. Recertification requires
+Eq.~\ref{eq:proof}. The card starts with the scheduler's default weights. A
+nightly job refits them on all students' reviews only when at least 1,000
+reviews exist and the refit beats both the current weights and a fixed ladder
+on held-out students. An earlier version of Plux used the
+fixed ladder of 1, 3, 7, 14, 30, 60 and 120 days and a decay of 0.01 per day.
+Topics the core loop has yet to ask about retain their prior placement status
+and review dates.
+\todo{whether the nightly refit has adopted fitted weights on real student reviews}
+
+\subsection{Choosing the next question}
+Practice targets a 70\% probability of a correct first attempt. Among unseen
+questions within 20 points of the target, Plux selects the least-answered item
+to support nightly difficulty recalibration. If none qualifies, Plux selects
+the item closest to the target. On a student's first day, a pooled logistic
+model fitted on other learners predicts this probability.
+
+A one-parameter item-response model starts from the student's ability on other
+skills. It takes over for a skill only if its nightly held-out log loss is no
+worse than the pooled model's on at least 500 paired answers in 30 days. Its
+variance must also be at most 0.5, the student must have at least four clean
+answers on calibrated questions, and at least three unseen calibrated questions
+must remain. An item counts as calibrated after 10 first-try answers. Only
+first attempts update these models.
+
+\subsection{Adaptive diagnostic}
+For each subject Plux keeps a posterior over ability
+on a grid of 81 points between $-4$ and $4$ logits, and models a correct answer
+as
+\begin{equation}
+\Pr(\text{correct}\mid\theta) = c_f + (1-c_f)\,\sigma\bigl(a(\theta-b)\bigr),
+\end{equation}
+with a guessing floor $c_f$ set by the question format. Algorithm~\ref{alg:diag}
+selects, at each step, the most informative question on a topic not yet asked.
+Placement stops for a subject after two questions if the answers agree, or
+after three if they differ. The full placement uses at most eight questions
+across at most four subjects. Each answer updates the belief as a diagnostic
+evidence event ($w_s = 1.2$).
+
+\begin{algorithm}[t]
+\caption{Adaptive placement}
+\label{alg:diag}
+\begin{algorithmic}[1]
+\Require subjects $S$ (at most 4), item pool $Q$
+\For{each subject $s \in S$ while asked $< 8$}
+  \State $p(\theta) \gets$ prior on 81-point grid
+  \Repeat
+    \State $q \gets \arg\max_{q \in Q_s,\ \text{new topic}} \mathrm{Info}(q \mid p)$
+    \State grade answer in code; $p(\theta) \gets$ Bayes update
+    \State log a diagnostic evidence event
+  \Until{2 asked and both agree, or 3 asked}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+For a subject the student marks ``I have done a little'', the prior mean is
+$-0.3$ logits with a standard deviation of 1.5. Plux selects the most
+informative item at the current posterior mean among topics it has yet to ask
+about. It breaks ties with a stable hash of the student's seed so that two
+students rarely see the same questions.
+
+A second selection mode uses course grades to set the prior and favours a
+topic in the middle of its prerequisite chain. A correct answer marks its
+prerequisites as likely known. An incorrect answer marks dependent topics as
+likely unknown. This mode stays off by default until it outperforms the
+current mode in the placement evaluation.
+
+Chat onboarding adds a test-out of three questions on a strength the student
+names. If the first two answers agree, the subject stops with the reason
+``clear''. If they differ, it stops after a third question with the reason
+``enough''. A subject also stops early if it runs out of unasked questions.
+Plux reports the observed result, such as ``2 of 2 right''. A strong check
+(solve chance of at least 0.70) gives nearby topics a weighted claim of
+0.85, a mixed check gives 0.55 and a weak check (at most 0.40) gives 0.25.
+These claims update the starting belief only.
+
+\subsection{Question generation}
+Questions come from past papers, tutorials and assignments in the knowledge
+base and from an offline generation process. Generated questions first pass
+the code checks in Table~\ref{tab:qgen}. A model then answers each item without
+the key, a judge reviews it against a checklist and code counts the votes.
+Only items marked verified or reviewed enter the live bank. The core loop
+groups every trusted, gradable question with a key into families for practice.
+Of the 4,963 generated questions, 4,949 are machine-checked
+(Section~\ref{sec:data}). \todo{judge agreement with human labels (kappa)}
+
+\begin{table}[t]\centering
+\caption{Code checks on generated questions in execution order. Any failed
+check rejects the item.}
+\label{tab:qgen}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.65\columnwidth}@{}}
+\toprule
+Check & What it rejects \\
+\midrule
+Shape & Missing fields, an unknown type, Bloom level or difficulty band, an empty stem, or no solution steps \\
+Key & No key, or two keys on a single-answer item; fewer than 3 or more than 6 options; a distractor with no named misconception; a numeric item with options or without a unit \\
+Options & Duplicate options; an option built from two others (``A and B''); a key much longer than every distractor \\
+Source spans & No source, an unknown source chunk, or a quote that does not closely match the chunk text \\
+Numeric & An expression that cannot be evaluated safely, or a key that disagrees with it beyond tolerance \\
+Answer leak & A hint phrase in the stem, or a copied key of four or more words \\
+Anonymity & Personal identifiers or local names in the stem, options or steps \\
+Licence & A passage from an external source whose licence status is not allowed \\
+Near duplicate & Similarity to an existing or past-paper question above a set bar (embedding cosine, or 4-gram overlap if embeddings fail) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Grading}
+The server grades multiple-choice, numeric and short exact answers against the
+key, with a tolerance for numeric answers. It withholds the key from the
+client and the model until the student answers. Ungradable items and questions
+the student asks to see produce no evidence. The server stores each issued
+question and records the answer once even if the student submits it repeatedly.
+Code makes the grading decision deterministically.
+
+\subsection{Reliability in simulation}
+Simulation lets us measure false proofs against known mastery. On 63 students,
+15 skills and three seeds, a score-only rule falsely proved 6.7\% of skills
+(standard deviation 0.7 points), above our 5\% ceiling. Admitting weaker
+evidence at half weight raised the rate to about 40\%, so we dropped that rule.
+A confidence-bound rule replaced it on 3~December. The live core loop now uses
+Eq.~\ref{eq:proof}.
+
+We simulated 300 learners on the knowledge-base question bank for 30 days and
+scored 200. The core loop falsely proved 2.7\% of skills (95\% interval 1.2 to
+4.5\%) and identified 89.5\% of the students who had mastered a skill. Proof
+took a mean of 10.0 questions and a median of 6. Proven skills received an
+average of 5.92 reviews each. The 200 learners had 170 lapses, including 167
+while still above the mastery cut-off. Most lapses thus came from slips on
+the two-strike check. \todo{false-proof rate of the core loop on fresh seeds and on real students' answers}

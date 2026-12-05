@@ -1,0 +1,21 @@
+\input{companion/arch-figs}
+\clearpage\fighead{Code decides the request while the model supplies language}{Fig. 18. One request across code and model lanes. Placement: Section 7, The LLM--deterministic split.}
+\noindent\archRequest\par\medskip
+\noindent\textbf{How to read it.} Follow the arrows from the student request through the two lanes.\\
+Code selects and checks the work; the model proposes wording for the checked reply.
+\clearpage\fighead{Code checks model proposals and supplies a fallback when the model is unavailable}{Fig. 19. Guarded language utility. Placement: Section 7, Robustness, cost and safety.}
+\noindent\archGuard\par\medskip
+\noindent\textbf{How to read it.} Code chooses the task and checks the proposed language.\\
+Rejected claims are withheld; when the model is unavailable a template supplies the response.
+\clearpage\fighead{The model door stops repeated calls to a failing provider}{Fig. 20. Circuit breaker at the model door. Placement: Section 7, Call types, redaction and the circuit breaker.}
+\noindent\archBreaker\par\medskip
+\noindent\textbf{How to read it.} Follow provider failures from closed to open and then to the probe.\\
+A successful probe closes the breaker; a failed probe reopens it and calls use fallback.
+\clearpage\fighead{Data leaves for the provider only through the model door}{Fig. 21. Trust boundary for a model request. Placement: Section 7, Call types, redaction and the circuit breaker.}
+\noindent\archTrust\par\medskip
+\noindent\textbf{How to read it.} Read from student text through redaction and the model to output validation.\\
+The dashed boundary marks where data may leave; redaction occurs before the provider call.
+\clearpage\fighead{Evidence becomes a checked plan before it is explained}{Fig. 22. Evidence-to-explanation data flow. Placement: Section 7, Data flow.}
+\noindent\archStack\par\medskip
+\noindent\textbf{How to read it.} Follow the stack from evidence events to the belief and verified plan.\\
+The explanation draws on the plan and graph facts; storage symbols mark retained state.

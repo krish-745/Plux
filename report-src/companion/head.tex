@@ -1,0 +1,29 @@
+% Visual companion: figures only. Build with report-src/build-companion.sh. Not part of the 20-page report.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{fontspec}\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype,xcolor,graphicx,booktabs,array,tikz,amsmath,amssymb,titlesec}
+\newcommand{\todo}[1]{}
+\usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}
+\let\small\normalsize \let\footnotesize\normalsize \let\scriptsize\normalsize \let\tiny\normalsize
+\input{figures.tex}
+\input{figs-core.tex}
+\pagestyle{plain}
+\newcommand{\fighead}[2]{\section*{\large #1}{\color{black!60}#2}\par\medskip}
+\begin{document}
+\begin{titlepage}\vspace*{4cm}{\Huge\bfseries Plux\par}\medskip{\Large Visual companion: how Plux keeps what students learn\par}\bigskip
+Figures, charts and infographics for the end-term report. Retention curves are model curves built from the engine's own formula and ladder; they are simulations, not results from real students.\end{titlepage}
+\clearpage\section*{\large Reviewer shortlist: figures I recommend for the report}Tick the ones you want in the main report, and tell me which are bad. Numbers refer to the figure numbers in this PDF. All counts come from files in the repository; illustrative figures say so on the page.\\\medskip\noindent\begin{tabular}{@{}p{8mm}p{82mm}p{48mm}l@{}}\toprule Fig. & Why it is good & Suggested place & OK? \\ \midrule
+1a & Forgetting curve vs scheduled reviews & Section 6 Mastery (review schedule) & $\square$ \\
+11c & Dot-plot redesign of the pass-rate chart (replaces report Fig. 11) & Section 9 Evaluation & $\square$ \\
+26 & Goal change: real survey 53\% vs synthetic 14\% & Section 10 Limitations & $\square$ \\
+32 & Ladder vs FSRS defaults, 7.1 points & Section 6 Mastery & $\square$ \\
+23 & Main goal, sorted dots & Section 1 Introduction & $\square$ \\
+44 & Bank Mekko by source and checked share & Section 3 Data & $\square$ \\
+62 & Bank Sankey: sources to machine-checked or proposed & Section 3 Data & $\square$ \\
+50 & Model-door dependency graph & Section 8 Architecture & $\square$ \\
+35 & Plan-change latency, p50 to p95 by trigger & Section 9 Evaluation & $\square$ \\
+58 & Metrics tree with measured inputs & Section 1 Success metrics & $\square$ \\
+\bottomrule\end{tabular}\par\medskip\noindent Weak ones I would cut or redo: 49 (request sequence), 57 (cohort triangle), 63 (subway map), 58 to 61 (mixed units on one chart).\par

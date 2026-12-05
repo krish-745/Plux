@@ -1,0 +1,188 @@
+% 4-adaptation: Adaptation (15%), budget 2.8 pages
+\section{Adaptation}
+\label{sec:adapt}
+
+Plux records each plan update as a version linked to the event that triggered
+it. Students can compare versions, see why the plan changed and undo changes.
+
+\subsection{Triggers and plan versions}
+Table~\ref{tab:triggers} lists the seven triggers for plan changes. When Plux
+reruns the planner (Section~\ref{sec:pers}), it freezes past semesters and
+re-solves the remaining ones. Each new version records its parent, the trigger,
+the reason and changes to courses and skills. The student sees which courses
+were added, removed or moved, which skills were gained or lost, and why.
+
+\begin{table}[t]\centering
+\caption{Adaptation triggers.}
+\label{tab:triggers}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\columnwidth}@{}}
+\toprule
+Trigger & Fires when \\
+\midrule
+T1 Proficiency & a skill is proven \\
+T2 Struggle & ten attempts without three correct in a row \\
+T3 No proof & a module is completed without proof \\
+T4 Divergence & interest and evidence disagree (Eq.~\ref{eq:diverge}) \\
+T5 Override & the student changes interests or rules \\
+T6 Goal switch & the student changes goal \\
+T7 Admin edit & a course fact changes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interest versus grades}
+Interests and goals order the week and select target skills. Only tested
+evidence updates mastery estimates. For a goal with target level $g$ on its
+skills, trigger T4 fires when
+\begin{equation}
+n \ge 4 \quad\text{and}\quad \Pr(m \ge g \mid \alpha,\beta) < 0.20,
+\label{eq:diverge}
+\end{equation}
+where $n$ is the number of assessments on the goal's target skills and $m$ the
+mastery under the Beta belief. Plux explains the \mbox{trade-off} between two options.
+Option~A rebuilds the weekly schedule to target mastery of 0.75 and retains the
+semester plan. Option~B switches to the goal that best fits the evidence and
+re-solves the remaining semesters. Plux applies either change only after the
+student selects it. In the synthetic set, 31 profiles whose claims exceed their
+tested level exercise this path.
+
+\subsection{Student overrides}
+Students can reject a recommended course, restore it, change their goal or
+weekly hours (between 1 and 40), set interests, choose between offered options,
+and record or undo an assessment. A rejected course is excluded from every later
+solve. Plux refuses requests to reject compulsory courses and cites the rule
+that requires the course.
+
+\subsection{Impossible requests}
+If the constraint model is infeasible, Plux relaxes student rules before
+programme preferences and always enforces institute rules. If the request
+remains infeasible, Plux quotes the blocking rule and searches for the nearest
+valid alternative (Algorithm~\ref{alg:nearest}). For a course requested in
+semester~4, Plux pins it to the nearest other semesters in turn, re-solves and
+offers the first plan that passes verification. If a required rule is missing,
+such as an unpublished CGPA cut-off for a minor, Plux reports that it cannot
+decide.
+
+\begin{algorithm}[t]
+\caption{Nearest valid option for a pinned request}
+\label{alg:nearest}
+\begin{algorithmic}[1]
+\Require course $c$, requested term $t^\ast$, model $M$
+\For{$t$ in terms ordered by $|t - t^\ast|$, $t \ne t^\ast$}
+  \State $x \gets$ \Call{Solve}{$M \wedge x_{c,t}=1$}
+  \If{$x$ feasible \textbf{and} \Call{Verify}{$x$} $=\emptyset$}
+    \State \Return ``$c$ in term $t$'' with its diff
+  \EndIf
+\EndFor
+\State \Return blocking rule and a keep-goal suggestion
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Worked examples}
+\paragraph{On the real catalogue.} We ran the planner on the Computer Science
+catalogue for synthetic student S028, who was in semester~3 and had eight
+hours a week and a software-engineering goal. The run made no network or model
+calls. Table~\ref{tab:realplan} shows the initial plan with the knowledge base's
+anonymised course codes. Rejecting the semester~7 humanities elective HSX25
+replaced it with HSX26 in the same slot. The diff showed one removal and one
+addition. Plux refused to remove CSX66 because it is still ahead and compulsory
+in the student's programme.
+
+\begin{table}[t]\centering
+\caption{First plan for synthetic student S028 on the real Computer Science
+catalogue (anonymised course codes). Rejecting HSX25 swaps it for HSX26 in the
+same slot.}
+\label{tab:realplan}
+\begin{tabular}{@{}lp{0.78\columnwidth}@{}}
+\toprule
+Sem. & Courses \\
+\midrule
+3 & CSX06, CSX07, CSX08, CSX09, CSX10, HSX03 \\
+4 & CBX01, CSX11, CSX12, CSX13, CSX14, CSX16 \\
+5 & CBX02, CSX19, CSX20, CSX21, CSX22 \\
+6 & CSX25, CSX26, CSX27, CSX29, CSX64 \\
+7 & CBX03, CSX35, CSX40, CSX65, CSX66, HSX25 $\to$ HSX26 \\
+8 & CSX48, CSX57, CSX62, CSX67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{On the test catalogue: struggle and divergence.} Both triggers
+depend on the week's topics. This example uses the synthetic test catalogue
+and its illustrative course codes. Riya is a synthetic student in semester~3
+with a CGPA of 7.4 and eight hours a week. Her software-engineering goal
+requires mastery of 0.7 on nine skills from arrays and pointers to SQL joins.
+
+The first plan places CS201 in semester~3 and MA204 in semester~4. The four
+later terms are empty because no other course serves the goal and meets her
+prerequisite and CGPA constraints (CS302 needs 7.5). Her registered course,
+CS201, is locked for the rest of the term. The first week starts with three
+checks on arrays, pointers and the call stack because recursion, trees and
+dynamic programming depend on them. One lesson on sets and logic for MA204
+follows. The week uses 115 of her 480 minutes. Table~\ref{tab:example} shows
+the subsequent versions.
+
+\begin{table}[t]\centering
+\caption{Riya's plan across three versions. Terms 5 and 6 were empty before
+the third change.}
+\label{tab:example}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Version & Event & Term 3, 4 & Terms 5, 6 \\
+\midrule
+v1 & first plan & CS201; MA204 & none \\
+v2 & T5, rejects MA204 & CS201; none & none \\
+v3 & T6, picks Option~B & CS201; none & MA201; ST202 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In version~2, Riya rejects the optional course MA204. The solver finds no
+eligible replacement. The diff shows the removal, and Plux explains that the
+empty slot reduces the term's credits. Plux refuses a request to reject CS201
+because it is registered for the current term.
+
+Before version~3, Riya answers ten recursion questions at a score of 0.2
+without getting three right in a row. The wheel-spin rule uses the published
+threshold of ten attempts and counts them separately for each topic. A run of
+three correct answers ends the count. T2 updates only the week. A repair path
+through arrays, pointers, the call stack and recursion replaces the lesson.
+Trees, dynamic programming and discrete graphs are deferred until after the
+repair. The same ten misses satisfy Eq.~\ref{eq:diverge}: Riya has at least
+four assessed answers and a low probability of reaching 0.7. Plux offers
+Option~A, a weekly repair path targeting 0.75, and Option~B, a data-analytics
+goal that requires no recursion. Riya chooses Option~B, which triggers T6.
+The solver adds MA201 and ST202 in terms~5 and~6 without further removals.
+Option~A would have rebuilt only the week.
+
+Plux derives the offer from current evidence, so a live answer, an
+administrator's edit and a log replay produce the same offer from the same
+evidence. Plux shows the probability of reaching the goal's level, the time
+Option~A needs and the courses Option~B would add or remove. Option~B ranks
+goals by the mean of their skills' lower bounds, so priors alone cannot give
+an unassessed goal a strong ranking. Plux ranks a goal that requires the
+struggling skill last and explains why. If Option~A has no checks or lessons to
+schedule, Plux reopens the choice. It stores only the student's selection.
+Changing or clearing the selection restores the earlier offer in a new
+version.
+
+\subsection{The same persona after strong and weak evidence}
+For each development student with a waiting topic, the metamorphic suite
+replays the same state twice with weak and strong evidence on its prerequisite
+and compares the weekly schedules. For S028 (Table~\ref{tab:realplan}), strong
+answers prove insertion sort and move loop invariants earlier in the week.
+With weak answers, loop invariants still wait on insertion sort. The same
+result held for all 97 eligible students. The other 35 had no unproven
+prerequisite--dependent pair with at least two items in the week.
+
+\subsection{Adaptation tests}
+We test adaptation on 132 development students by changing one input at a time.
+We check that the plan changes as expected or that Plux explains why it cannot.
+Reducing weekly hours lowered the workload or produced an infeasibility
+explanation with options in 97 of 97 cases. A higher prerequisite score moved
+the plan forward in 97 of 97 cases. The planner accommodated a course removal
+in 96 of 96 cases, and a goal switch changed the plan in all 132 cases. The
+fifth test checks whether an examination within 10 days triggers a sprint
+week. The stored run predates the hook for this behaviour and reports it as
+unimplemented.
+\todo{rerun the metamorphic suite on the submitted build, with the core loop live and the exam-date relation}
