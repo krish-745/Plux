@@ -145,7 +145,12 @@ def cohort_facts(w: World) -> dict:
         beh = patterns._behaviour_by_student(w)  # read the behaviour log once, not once per student
     except Exception:  # noqa: BLE001
         beh = None
-    rows = [student_facts(w, s, beh) for s in ids]
+    rows, skipped = [], []
+    for s in ids:
+        try:
+            rows.append(student_facts(w, s, beh))
+        except Exception:  # noqa: BLE001 - one student with no plan or a bad row must not fail the whole cohort
+            skipped.append(s)
     active = [r for r in rows if r["answers"]["count"]]
     away = [r for r in active if (r["answers"]["days_since_last"] or 0) >= 7]
     goals: dict[str, int] = {}
@@ -160,7 +165,8 @@ def cohort_facts(w: World) -> dict:
     return {
         "kind": "cohort",
         "students": {"count": len(rows), "simulated": sum(1 for r in rows if r["student"]["simulated"]),
-                     "with_answers": len(active), "away_7_days_or_more": len(away), "away_after_days": 7},
+                     "with_answers": len(active), "away_7_days_or_more": len(away), "away_after_days": 7,
+                     "unavailable": len(skipped)},
         "answers": {"count": answers, "right": _share(right, answers)},
         "topics_proven": sum(r["topics"]["proven"] for r in rows),
         "plan_changes": sum(r["plan"]["changes"] for r in rows),

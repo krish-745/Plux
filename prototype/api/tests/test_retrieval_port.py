@@ -48,6 +48,18 @@ def test_off_record_note_search_does_not_log_the_question(monkeypatch):
     assert len(logged) == 1
 
 
+def test_off_record_turn_without_a_vector_is_not_a_degraded_retrieval(monkeypatch):
+    from prototype.api import degraded
+
+    monkeypatch.setenv("RETRIEVAL", "kb")
+    seen = []
+    monkeypatch.setattr(degraded, "note", lambda kind, reason, n=1: seen.append((kind, reason)))
+    retrieval_port.passages(CS, "binary search tree insertion", 3, off_record=True)
+    assert ("retrieval", "no_vectors") not in seen
+    retrieval_port.passages(CS, "binary search tree insertion", 3)  # on record with no vector: still noted
+    assert ("retrieval", "no_vectors") in seen
+
+
 def test_world_cup_resource_is_excluded_from_cs_retrieval(monkeypatch):
     monkeypatch.setenv("RETRIEVAL", "kb")
     resource_id = "r_346f842e2437"

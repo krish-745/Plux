@@ -171,9 +171,12 @@ def diff_readable(pa: dict, pb: dict) -> dict:
 
 @router.get("/api/admin/lab/goals")
 def goals() -> list[dict]:
+    from prototype.api import goal_graphs
     from prototype.api.engine import world
 
-    return [{"id": g.id, "name": g.name, "has_topic_map": bool(g.targets)} for g in world().kg.goals.values()]
+    kg = world().kg  # one definition of "mapped", the same as /api/goals
+    return [{"id": g.id, "name": g.name, "has_topic_map": goal_graphs.plan_scope(kg, g.id)["mapped"]}
+            for g in kg.goals.values()]
 
 
 class AssessIn(BaseModel):
