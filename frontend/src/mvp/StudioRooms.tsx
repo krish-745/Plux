@@ -16,7 +16,7 @@ import { addResult } from './arena'
 import { collect } from './economy'
 import { record } from './evidence'
 import { log } from './log'
-import { notebook } from './notebook'
+import { saveLine } from './notebook'
 import { GRID, INKS, PAD_TASK, PLANTED, SHEET_INPUTS, SHEET_OUTS, SPRINT, canvasChecks, compareGhost, ghost, keepBest, padChecks, paragraphs, resultLine, sheetChecks, sprintItems, sprintScore, words, type Check, type Screen, type SheetInput, type SheetOut } from './studio'
 import './studio.css'
 
@@ -129,7 +129,7 @@ function ReportCard({ title, checks, rubric, next, onSave, onRedo, lit, onLight,
 
 /** STU-05: the card saves to the Notebook as one block, and as a past result in Arena. */
 function file(src: string, title: string, checks: Check[], skill: string | null, agreed: string) {
-  notebook.blocks.push({ id: `ws-${src}-${Date.now()}`, kind: 'text', src: `${src}-${Date.now()}`, skill, by: 'saved', text: `${title}: ${checks.map((c) => `${c.pass ? '✓' : '✗'} ${c.label}${c.note ? ` (${c.note})` : ''}`).join('; ')}`, from: 'From the Studio · just now', fresh: true })
+  saveLine(`${src}-${Date.now()}`, `${title}: ${checks.map((c) => `${c.pass ? '✓' : '✗'} ${c.label}${c.note ? ` (${c.note})` : ''}`).join('; ')}`, skill, 'From the Studio · just now')
   addResult({ room: `studio-${src}`, title, state: 'done', agreed })
 }
 

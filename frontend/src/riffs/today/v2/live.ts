@@ -58,7 +58,7 @@ export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: 
     const name = c.topic_name ?? c.topic
     const k = KINDS[c.kind] ?? KINDS.practice
     const ask = [c.stem, c.text].filter(Boolean).join(' ')
-    cards.push({ id: `dk-${c.question_id}`, kind: k.kind, title: name, line: k.line(name), optional: c.kind === 'chocolate', q: { ask, options: [...c.options, 'Don’t know'], right: '', says: '' }, live: { questionId: c.question_id }, topic: c.topic })
+    cards.push({ id: `dk-${c.question_id}`, kind: k.kind, title: name, line: k.line(name), optional: c.kind === 'chocolate', q: { ask, options: [...c.options, 'Don’t know'], right: '', says: '' }, live: { questionId: c.question_id }, topic: c.topic, skill: c.topic })
     const r = results.get(c.question_id)
     if (r !== undefined) answered[`dk-${c.question_id}`] = r ? 'right' : 'wrong'
   }

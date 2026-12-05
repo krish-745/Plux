@@ -46,6 +46,9 @@ _ROWS = [
     CallType("admin_digest", "chat", True, "shared", "plain-language summaries in the admin console"),
     CallType("course_draft", "chat", True, "shared", "drafting a course change from a syllabus (never applied)"),
     CallType("course_map", "chat", True, "shared", "linking new course topics to existing skills"),
+    # 04g §1: a Board lesson as NDJSON (one command per line), out 2,500, 20 s; cached and shared like any lesson
+    CallType("scene", "chat", True, "shared", "a Board lesson script, one command per line (NDJSON)", retry_s=PROBE_S,
+             max_tokens=2500),
     CallType("preflight", "chat", False, "shared", "the start-up probe: text, JSON, a tool call", retry_s=PROBE_S),
     CallType("embed_query", "embed", False, "student", "the turn's message vector (memory and graph search)"),
     CallType("embed_rows", "embed", False, "shared", "memory rows, graph nodes and note parts, in jobs"),

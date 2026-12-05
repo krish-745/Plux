@@ -2,12 +2,12 @@
 /**
  * Cards v2: the whole card system on one page, built from the design system's parts (src/base/cards).
  * One collectible (the skill card), the things to do (task cards, paper, a frame per kind), the reward (a sealed Plux pack that
- * tears open) and the Arena's rooms (places with their own scene). Each has art of its own, so no icon means two things.
+ * tears open). Each has art of its own, so no icon means two things.
  * Sample data; nothing here talks to a backend.
  */
 import { useState } from 'react'
 import Sky from '@/base/Sky'
-import { Pack, PackLayers, Place, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Room, type Task, type Tier } from '@/base/cards'
+import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, type Proof, type Task, type Tier } from '@/base/cards'
 import '@/base/base.css'
 import '@/base/ui.css'
 import '@/base/look-ascii.css'
@@ -30,20 +30,6 @@ const PACKS: { tier: Tier; done: number; need: number; card: string; proof: Proo
   { tier: 'bronze', done: 2, need: 2, card: 'graphs', proof: 'proven' },
   { tier: 'silver', done: 2, need: 4, card: 'probability', proof: 'progress' },
   { tier: 'gold', done: 12, need: 12, card: 'recursion', proof: 'advanced' },
-]
-
-const ROOMS: { room: Room; skills: string[] }[] = [
-  { room: { id: 'oa', title: 'Online assessment mock', who: 'Marked by code', mins: 20, timed: true }, skills: ['arrays', 'graphs', 'timed_sets'] },
-  { room: { id: 'osmid', title: 'OS mid-sem paper', who: 'A past paper, its format', mins: 25, timed: true }, skills: ['scheduling'] },
-  { room: { id: 'tech', title: 'Technical round', who: 'A backend interviewer', mins: 15 }, skills: ['databases', 'networks'] },
-  { room: { id: 'trees', title: 'Practice: trees', who: 'From past papers', mins: 8 }, skills: ['search_trees', 'recursion'] },
-  { room: { id: 'viva', title: 'Project viva', who: 'Asks about your chat app', mins: 10 }, skills: ['deployed_project', 'code_review'] },
-  { room: { id: 'pitch', title: 'Seed pitch', who: 'An angel, 40 pitches this month', mins: 15 }, skills: ['pitching', 'unit_economics'] },
-  { room: { id: 'prof', title: 'Meet a professor', who: 'Runs a systems lab', mins: 10 }, skills: ['h_research_and_sop'] },
-  { room: { id: 'quantpath', title: 'Dice and expectation', who: 'Learn, practise, then the mock', mins: 30 }, skills: ['q_combinatorics_ev', 'probability'] },
-  { room: { id: 'sprint', title: 'Mental maths sprint', who: 'Your ghost: your own best', mins: 8, timed: true }, skills: ['q_mental_arithmetic'] },
-  { room: { id: 'market', title: 'Market-making', who: 'Order flow, a hidden value', mins: 6 }, skills: ['q_market_making'] },
-  { room: { id: 'customer', title: 'Customer interview', who: 'A canteen owner, 5 hidden facts', mins: 12 }, skills: ['customer_interviews'] },
 ]
 
 export default function Cards() {
@@ -90,12 +76,6 @@ export default function Cards() {
       </section>
 
       <PackLayers />
-      <section className="c2-sec">
-        <h2>Arena rooms <span>places you walk into, on the Board; the skills they test stand under them</span></h2>
-        <div className="c2-rooms">
-          {ROOMS.map(({ room, skills }) => <Place key={room.id} room={room} skills={skills.map(skill)} w={196} />)}
-        </div>
-      </section>
     </div>
   )
 }

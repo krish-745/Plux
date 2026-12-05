@@ -9,6 +9,7 @@
  * (POST /arena/talk/{room}/score), the student's own words quoted, the one to fix with a stronger version, what it
  * changed (the server's level before and after), and one next step. The interviewer's lines are still the script.
  */
+import { placeHref } from '@/base/places'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -193,7 +194,7 @@ function Report({ o, scored, goal, levels, axis, onLeave, again }: { o: Opponent
             <p className="ar1-next">{fix ? `Say it again with ${fix.k.toLowerCase()} in it.` : 'Run it again and see what holds.'}</p>
             <div className="ar1-end-acts">
               <button type="button" className="pill small" onClick={again}>Go again</button>
-              <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
+              <a className="pill small ghosted" href={placeHref('notebook')}><Icon name="book" size={14} /> Open Notebook</a>
             </div>
           </div>
         </div>

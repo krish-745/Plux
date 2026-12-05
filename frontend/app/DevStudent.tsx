@@ -12,7 +12,7 @@ const FLOW = [
   ['Onboarding', '/riffs/onboarding/v4'],
   ['Today', '/riffs/today/v2'],
   ['Plan', '/riffs/plan/v1'],
-  ['Notebook', '/riffs/notebook/v1'],
+  ['Notebook', '/riffs/notebook/v2'],
   ['You', '/riffs/you/v1'],
   ['Arena', '/riffs/arena/v1']
 ] as const

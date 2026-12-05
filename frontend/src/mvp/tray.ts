@@ -6,7 +6,7 @@
 import { journey } from '@/base/journey'
 import { approve, decline, keep, log, NOT_THIS, redo, undo, type Change } from './log'
 import { answerLive, bar, isLive } from './barLive'
-import { accept as nbAccept, decline as nbDecline, notebook, undo as nbUndo } from './notebook'
+import { accept as nbAccept, decline as nbDecline, edits, notebook, undo as nbUndo, undoEdit, unkeep } from './notebook'
 
 export type TrayKind = 'plan' | 'notebook' | 'memory'
 export type TrayState = 'waiting' | 'done' | 'undone' | 'settled'
@@ -20,6 +20,8 @@ export interface TrayItem {
   /** What the settled state says ("You approved"). */
   said?: string
   href?: string
+  /** Done by the student (a save or an edit), not by Plux. */
+  you?: boolean
 }
 export const KIND_WORD: Record<TrayKind, string> = { plan: 'Plan', notebook: 'Notebook', memory: 'Memory' }
 
@@ -36,8 +38,11 @@ export function trayItems(): TrayItem[] {
   const p = notebook.proposal
   const nb: TrayItem[] = journey.personaId === 'sde' ? [{ id: `nb-${p.id}`, kind: 'notebook', title: p.title, why: p.why, state: p.state === 'proposed' || p.state === 'editing' ? 'waiting' : p.state === 'accepted' ? 'done' : 'settled', said: p.state === 'declined' ? 'You declined' : undefined, href: '#notebook' }] : []
   const mem = log.memories.filter((m) => m.persona === journey.personaId && m.day === log.today).map<TrayItem>((m) => ({ id: m.id, kind: 'memory', title: m.what, why: m.detail, state: 'done' })).reverse()
+  /* NB-01, NAV-03: what the student kept this visit and what they edited, each with Undo. Not saved yet says so. */
+  const saved = notebook.blocks.filter((b) => b.fresh && b.sync).map<TrayItem>((b) => ({ id: `nbs-${b.src}`, kind: 'notebook', title: b.text.length > 60 ? `${b.text.slice(0, 59)}…` : b.text, why: b.sync === 'unsent' ? 'Not saved yet. It will try again.' : b.from.replace(/ · just now$/, ''), state: 'done', you: true, href: '#notebook' })).reverse()
+  const edited = edits.list.map<TrayItem>((e) => ({ id: e.id, kind: 'notebook', title: `Edited “${e.after.length > 48 ? `${e.after.slice(0, 47)}…` : e.after}”`, why: 'Your edit. Undo puts the old words back.', state: e.state, said: 'You undid it', you: true, href: '/riffs/notebook/v2' })).reverse()
   /* What waits for a yes comes first; then the rest, newest first. */
-  const all = [...plan, ...nb, ...mem]
+  const all = [...plan, ...nb, ...edited, ...saved, ...mem]
   return [...all.filter((x) => x.state === 'waiting'), ...all.filter((x) => x.state !== 'waiting')]
 }
 /** NAV-04: one badge at most, and only for what waits for a yes. */
@@ -55,6 +60,8 @@ export function trayDecline(it: TrayItem) {
 }
 export function trayUndo(it: TrayItem) {
   if (it.kind === 'plan') undo(it.id)
+  else if (it.id.startsWith('nbs-')) void unkeep(it.id.slice(4))
+  else if (it.id.startsWith('nbe-')) void undoEdit(it.id)
   else if (it.kind === 'notebook') nbUndo()
   else log.memories = log.memories.filter((m) => m.id !== it.id)
 }

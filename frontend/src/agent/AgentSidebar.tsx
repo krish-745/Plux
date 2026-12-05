@@ -235,7 +235,7 @@ function TurnItem({ at, newest }: { at: AgentTurn; newest: boolean }) {
     <div ref={me} className={cx('ag-turn', { undone: at.undone })}>
       {at.act && <ActRow at={at} phase={phase} />}
       {at.offline && <small className="fa-madeby ag-offline">Offline: Plux can’t be reached, so this is a sample answer, not from your record.</small>}
-      {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
+      {at.t.kind !== 'captured' && <TurnBody t={at.t} turnId={at.id} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
     </div>
   )
 }

@@ -10,6 +10,7 @@
  * The cells in the bar keep the honest record as it goes: alone (paper), with a hint (half), shown (a ring, not counted),
  * not right (amber). The end says how many went alone, adds them to the solo rate (R-127), and points at the mock.
  */
+import { placeHref } from '@/base/places'
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { toast } from '@/base/glass'
@@ -208,7 +209,7 @@ function End({ qs, log, solo, onLeave }: { o: Opponent; room: string; qs: ApiQue
             <p className="ar1-next">{weak ? `${weak.skill} once more, then the timed mock.` : 'You’re ready for the timed mock.'}</p>
             <div className="ar1-end-acts">
               <button type="button" className="pill small" onClick={() => (location.hash = 'arena/mock')}>Sit the mock</button>
-              {weak && <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>}
+              {weak && <a className="pill small ghosted" href={placeHref('notebook')}><Icon name="book" size={14} /> Open Notebook</a>}
             </div>
           </div>
         </div>

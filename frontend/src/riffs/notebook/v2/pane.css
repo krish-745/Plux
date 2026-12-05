@@ -1,0 +1,10 @@
+/* The Notebook side pane (NAV-05): the side sheet's look, but not modal, so the dock stays usable beside it. */
+.nbp-pane { z-index: 36; width: min(400px, calc(100vw - 32px)); animation: nbp-in 280ms var(--ease-settle) both; }
+.nbp-pane .ui-sheet-body { gap: 16px; }
+.nbp-books { display: flex; flex-wrap: wrap; gap: 6px; }
+.nbp-unit { margin: 6px 0 0; color: var(--soft); font: 600 var(--t-small) / 1.3 var(--ui); }
+.nbp-skill { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; font: 600 var(--t-body) / 1.3 var(--ui); }
+.nbp-pane .an-blocks { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.nbp-none { margin: 0; color: var(--faint); font-size: var(--t-small); }
+@keyframes nbp-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nbp-pane { animation: none; } }

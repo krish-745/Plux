@@ -24,6 +24,7 @@ import { artShift, artUrl, cardArtOf, stageOf, tintOf, type Stage, type Tint } f
 import { actionLabel, barFor, cardAction } from './cardAction'
 import { evidence } from './evidence'
 import './plaincard.css'
+import { boardHref } from '@/live/href'
 
 /**
  * The inks a card's art is drawn in. Each is one SVG filter: alpha from the loop's brightness (so devault's black drops
@@ -164,7 +165,7 @@ export function OpenFace({ skill, proof = skill.proof }: { skill: Skill; proof?:
       {/* MOD-08: the evidence line under the word, filled by code */}
       <p className="pc-ev b-ev">{stage === 'locked' ? 'A deeper chapter. Points open it.' : proofEvidence(skill, proof)}</p>
       <CardTags skill={skill} proof={proof} />
-      <a href="#board" className={cx('pc-go', { due: act.due })}>
+      <a href={boardHref(skill.id)} className={cx('pc-go', { due: act.due })}>
         {actionLabel(skill, proof)}
         <span aria-hidden="true"> →</span>
       </a>

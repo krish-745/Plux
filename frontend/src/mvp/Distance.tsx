@@ -7,17 +7,17 @@ import type { CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
-import { stockFor } from '@/scenes/stock'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
 import { dayLabel, isOn, log } from './log'
 import { candidates, exploring, rank, slotRows, weekPlan, type Pick } from './next'
+import { boardHref } from '@/live/href'
 
 const SLOTS = [
   { m: 5, t: 'Between classes' },
   { m: 10, t: 'A bus ride' },
   { m: 30, t: 'A free period' }
 ]
-const href = (id: string) => (stockFor(id) ? `#board/${id}` : '#board')
+const href = boardHref
 const kindOf = (p: Pick) => (p.why === 'sprint' ? 'sprint' : p.why === 'review' ? 'review' : p.proof === 'new' ? 'new' : 'practice')
 
 export function TodayView() {

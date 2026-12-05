@@ -1,0 +1,16 @@
+[
+  {"name": "unknown command", "rule": "schema", "value": {"command": "board_svg", "id": "x", "svg": "<svg/>"}},
+  {"name": "unknown layout", "rule": "schema", "value": {"command": "board_layout", "template": "radial"}},
+  {"name": "extra field", "rule": "schema", "value": {"command": "board_point", "target": "fig", "color": "#f00"}},
+  {"name": "draw with an unknown component", "rule": "schema", "value": {"command": "board_draw", "id": "x", "slot": "main", "data": {"component": "html", "src": "<div/>"}}},
+  {"name": "draw a compose that breaks R5", "rule": "R5", "value": {"command": "board_draw", "id": "fig", "slot": "main", "data": {"component": "compose", "template": "chain", "blocks": [
+    {"type": "node", "id": "a", "label": "A"}]}}},
+  {"name": "draw into an unknown slot", "rule": "schema", "value": {"command": "board_draw", "id": "x", "slot": "middle", "data": {"component": "tree", "keys": [1], "insert": 2}}},
+  {"name": "id with capitals", "rule": "schema", "value": {"command": "board_write", "id": "Rule", "slot": "main", "content": "x"}},
+  {"name": "write kind not in the list", "rule": "schema", "value": {"command": "board_write", "id": "r", "slot": "main", "kind": "rule", "content": "x"}},
+  {"name": "say too long", "rule": "schema", "value": {"command": "board_say", "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}},
+  {"name": "point hold too long", "rule": "schema", "value": {"command": "board_point", "target": "fig", "hold_ms": 5000}},
+  {"name": "zoom scale too big", "rule": "schema", "value": {"command": "board_zoom", "target": "fig", "scale": 4}},
+  {"name": "ask type not in the list", "rule": "schema", "value": {"command": "board_ask", "component_id": "ex", "ask": "drag"}},
+  {"name": "integer as a string in strict mode", "rule": "schema", "value": {"command": "board_draw", "id": "ex", "slot": "main", "data": {"component": "tree", "keys": ["8"], "insert": 5}}}
+]
