@@ -13,7 +13,7 @@ export const useStageRoom = () => useContext(StageRoom)
 /** The smallest a figure is squeezed before it is cropped rather than read at a size nobody can read. */
 const MIN_SCALE = 0.5
 
-export default function StageFit({ children, className, natural, align = 'center', grow = 1 }: { children: ReactNode; className?: string; natural?: number; align?: 'center' | 'top'; grow?: number }) {
+export default function StageFit({ children, className, natural, align = 'center', hAlign = 'center', grow = 1 }: { children: ReactNode; className?: string; natural?: number; align?: 'center' | 'top'; hAlign?: 'center' | 'start'; grow?: number }) {
   const box = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState({ w: 0, h: 0 })
@@ -42,7 +42,7 @@ export default function StageFit({ children, className, natural, align = 'center
       const w = natural ? w0 : bw / s
       i.style.width = `${w}px`
       const free = Math.max(0, bh - h * s)
-      i.style.transform = `translate(${(bw - w * s) / 2}px, ${align === 'center' ? free / 2 : 0}px) scale(${s})`
+      i.style.transform = `translate(${hAlign === 'start' ? 0 : (bw - w * s) / 2}px, ${align === 'center' ? free / 2 : Math.min(free, 12)}px) scale(${s})`
     }
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(fit)
@@ -55,7 +55,7 @@ export default function StageFit({ children, className, natural, align = 'center
       ro.disconnect()
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [natural, align, grow])
+  }, [natural, align, hAlign, grow])
   return (
     <div ref={box} className={className} style={{ position: 'relative', minWidth: 0, minHeight: 0, overflow: 'hidden' }}>
       <div ref={inner} style={{ position: 'absolute', left: 0, top: 0, transformOrigin: '0 0' }}>

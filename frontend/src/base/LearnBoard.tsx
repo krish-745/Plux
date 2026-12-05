@@ -2198,13 +2198,13 @@ export default function LearnBoard({ card }: { card?: string }) {
                 <span>Stuck?</span>
                 {stage === 'ask' && (
                   <>
-                    <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                    <button className={cx('pill small ghosted', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
                       A nudge
                     </button>
-                    <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                    <button className={cx('pill small ghosted', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
                       One step
                     </button>
-                    <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                    <button className="pill small ghosted" disabled={S.hint < 2} onClick={() => b.help(3)}>
                       Walk me through
                     </button>
                   </>
@@ -2955,11 +2955,69 @@ function ScenePage({ b }: { b: Board }) {
       {/* One stage: the drawing and the walk-through share it. Walking opens the second column and the drawing
           steps aside into the first; putting the walk away closes it again. Nothing is added under the fold. */}
       <div className="cv-main">
-        <StageFit className="cv-art" grow={1.25}>
+        <StageFit className="cv-art" align={walking ? 'top' : 'center'}>
+          <div className="cv-group">
           {live ? <LiveStage board={S.board} drawing={live.explain ? null : drawing} marks={S.sMark} zoomOrigin={zoomOrigin} /> : drawing}
           {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
+          {asking && (
+            <div className="mv-scene-ask fade-up">
+              {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
+              {/* The question once: not again under a heading that already asks it. */}
+              {(!points || (S.sVar && scene.variant.title)) && !sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+              {!points && <AnswerChoices choices={options} onPick={(id) => void b.answerScene(id)} />}
+            </div>
+          )}
+          {S.stage === 'catch' && S.plant && (
+            /* R-224: Plux's answer is an object: marked on the drawing, or picked among the choices when the answer has no
+               place to point at. Then one question, two answers, and the way back to a talked-through lesson. */
+            <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
+              {!points && (
+                <>
+                  {!sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+                  <AnswerChoices className="mv-plant" choices={options} picked={S.plant.pick} label={`Plux’s answer: ${S.plant.label}`} />
+                </>
+              )}
+              <div className="choices">
+                <button className="pill accent" onClick={() => void b.caught()}>
+                  That’s wrong
+                </button>
+                <button className="pill ghosted" onClick={() => void b.missedSlip()}>
+                  Looks right
+                </button>
+                <button className="pill small ghosted" onClick={b.talkMeThrough}>
+                  Talk me through it
+                </button>
+              </div>
+            </div>
+          )}
+          {help && (
+            <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
+              <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
+                Stuck?
+              </button>
+              <span data-tip={mvp ? (S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.') : undefined}>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
+              {S.stage === 'ask' && !S.sVar && (
+                <>
+                  <button className={cx('pill small ghosted', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                    A nudge
+                  </button>
+                  <button className={cx('pill small ghosted', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                    One step
+                  </button>
+                  <button className="pill small ghosted" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                    Walk me through
+                  </button>
+                </>
+              )}
+              <button className="pill small ghosted" onClick={b.showMe}>
+                Just show me
+              </button>
+              {!mvp && <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>}
+            </div>
+          )}
+          </div>
         </StageFit>
-        <StageFit className="cv-walk" natural={400} align="top">
+        <StageFit className="cv-walk" natural={400} align="top" hAlign="start">
           <div className="scaffold" inert={!walking} aria-hidden={!walking}>
             <p className="notyet">{S.hint === 3 ? 'Walk it with me' : 'Not yet. Walk it with me'}</p>
             {lines.slice(0, Math.max(S.sWalk, 0) + 1).map((w, i) => (
@@ -2967,73 +3025,13 @@ function ScenePage({ b }: { b: Board }) {
                 <span>{w}</span>
               </div>
             ))}
+            {walking && (
+              <button className="pill accent cv-next" onClick={b.stepScene}>
+                {S.sWalk + 1 < lines.length ? 'Next step' : 'Try it now'}
+              </button>
+            )}
           </div>
         </StageFit>
-      </div>
-      <div className="cv-foot">
-        {asking && (
-          <div className="mv-scene-ask fade-up">
-            {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
-            {/* The question once: not again under a heading that already asks it. */}
-            {(!points || (S.sVar && scene.variant.title)) && !sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
-            {!points && <AnswerChoices choices={options} onPick={(id) => void b.answerScene(id)} />}
-          </div>
-        )}
-        {S.stage === 'catch' && S.plant && (
-          /* R-224: Plux's answer is an object: marked on the drawing, or picked among the choices when the answer has no
-             place to point at. Then one question, two answers, and the way back to a talked-through lesson. */
-          <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
-            {!points && (
-              <>
-                {!sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
-                <AnswerChoices className="mv-plant" choices={options} picked={S.plant.pick} label={`Plux’s answer: ${S.plant.label}`} />
-              </>
-            )}
-            <div className="choices">
-              <button className="pill accent" onClick={() => void b.caught()}>
-                That’s wrong
-              </button>
-              <button className="pill ghosted" onClick={() => void b.missedSlip()}>
-                Looks right
-              </button>
-              <button className="pill small ghosted" onClick={b.talkMeThrough}>
-                Talk me through it
-              </button>
-            </div>
-          </div>
-        )}
-        {walking && (
-          <div className="mv-scene-ask fade-up">
-            <button className="pill matte" onClick={b.stepScene}>
-              {S.sWalk + 1 < lines.length ? 'Next step' : 'Try it now'}
-            </button>
-          </div>
-        )}
-        {help && (
-          <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
-            <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
-              Stuck?
-            </button>
-            <span data-tip={mvp ? (S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.') : undefined}>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
-            {S.stage === 'ask' && !S.sVar && (
-              <>
-                <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
-                  A nudge
-                </button>
-                <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
-                  One step
-                </button>
-                <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
-                  Walk me through
-                </button>
-              </>
-            )}
-            <button className="pill small" onClick={b.showMe}>
-              Just show me
-            </button>
-            {!mvp && <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>}
-          </div>
-        )}
       </div>
     </div>
   )

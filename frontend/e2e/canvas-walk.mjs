@@ -4,7 +4,7 @@ const TAG = process.env.TAG || 'after'
 const BASE = 'http://localhost:5198'
 const b = await chromium.launch({ channel: 'chrome' })
 let bad = 0
-for (const [w, h] of [[1440, 900], [1280, 720]]) {
+for (const [w, h] of [[1440, 900], [1280, 720]].filter(([w]) => !process.env.W || String(w) === process.env.W)) {
   const p = await b.newPage({ viewport: { width: w, height: h } })
   const sz = `${w}x${h}`
   const check = async (n) => {
