@@ -95,13 +95,14 @@ class StreamingTurnModel:
     a round starts, so the listener can drop text a round ended up not using (text before a tool call)."""
 
     def __init__(self, call_type: str, on_text: Callable[[str], None], on_round: Callable[[], None] | None = None,
-                 door: Any = None, extra_tools: list[dict] | None = None) -> None:
+                 door: Any = None, extra_tools: list[dict] | Callable[[], list[dict]] | None = None) -> None:
         from prototype.api.plux import calls
 
         if call_type not in {c.type for c in calls.CALLS.values()}:
             raise ValueError(f"call type {call_type!r} is not one of Plux's (calls.py)")
         self.call_type, self.on_text, self.on_round, self._door = call_type, on_text, on_round, door
-        self.extra = list(extra_tools or [])  # the live Board commands (DECISIONS 3), answered by the caller
+        self.extra = extra_tools or []  # the live Board commands (DECISIONS 3), answered by the caller; a callable
+        # is asked each round, so the caller can stop offering them (a lesson is already on the Board)
 
     def next(self, offered: list[str], messages: list[dict] | None = None) -> dict:
         from prototype.api.plux import door as pd
@@ -110,7 +111,8 @@ class StreamingTurnModel:
         door = self._door or pd._shared_door()
         if self.on_round:
             self.on_round()
-        defs = [t for t in tools.ALL_TOOLS if t["function"]["name"] in offered] + self.extra
+        extra = self.extra() if callable(self.extra) else self.extra
+        defs = [t for t in tools.ALL_TOOLS if t["function"]["name"] in offered] + list(extra)
         r, tcs = stream_tools(door, call_type=self.call_type, messages=messages or [], tools=defs,
                               on_text=self.on_text)
         if not r.ok:

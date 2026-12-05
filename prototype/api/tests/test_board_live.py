@@ -265,3 +265,78 @@ def test_board_say_focus_follows_the_split():
     assert len(parts) == 2
     line, focus = parts[1]
     assert focus == [{"ref": "example", "do": "circle", "char": line.index("root")}]
+
+
+# -- made ahead: the explain lesson at once, the model scene and the next 2 cards in the background ------------------
+
+def test_a_card_without_a_lesson_gets_the_explain_lesson_at_once(live, monkeypatch):
+    mod, tc = live
+    monkeypatch.setattr(mod, "GROUND", lambda sid, text: {"skills": ["adjacency_matrix"], "near": [], "ms": 0})
+    script(mod, monkeypatch, [{"text": REPLY}], delay=0.4)
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "What is this matrix for graphs?")
+    k = kinds(events)
+    scene = next(e for e in events if e["type"] == "scene_start")
+    assert (scene["skill_id"], scene["source"], scene["beats"]) == ("adjacency_matrix", "explain", 3)
+    beats = [e for e in events if e["type"] == "beat"]
+    assert [b["beat"]["name"] for b in beats] == ["why", "build", "say_back"]  # no question: every beat at once
+    assert not any(c["command"] == "board_ask" for b in beats for c in b["beat"]["commands"])
+    assert k.index("beat") < k.index("text_delta")  # on the Board before the reply
+
+
+class FakeRun:
+    """Lane D's SceneRun stand-in: 'writes' the card's scene into the cache the way a finished run does."""
+
+    calls: list[str] = []
+
+    def __init__(self, card, *, level, language, seed, cache):
+        from prototype.api.board.gen import prompt
+
+        self.card, self.cache = card, cache
+        self.key = (card.skill_id, level, language, prompt.scene_version(), seed)
+
+    def events(self):
+        from prototype.api.board.live_tools import explain_draft
+
+        FakeRun.calls.append(self.card.skill_id)
+        self.cache.put(self.key, {"draft": explain_draft(self.card.skill_id), "mode": "explain"})
+        yield {"type": "scene_end"}
+
+
+def test_next_two_cards_are_made_ahead_and_served_from_cache(live, monkeypatch):
+    mod, tc = live
+    from prototype.api.board.gen.cache import Pregen, SceneCache
+
+    cache = SceneCache(None)
+    monkeypatch.setattr(mod, "SCENES", cache)
+    monkeypatch.setattr(mod, "PREGEN", Pregen(cache, FakeRun))
+    monkeypatch.setattr(mod, "WARM_IN_FAKE", True)
+    FakeRun.calls = []
+    script(mod, monkeypatch, [{"text": REPLY}])
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "Teach me recursion with the call stack")
+        made = next(e for e in events if e["type"] == "tool" and e["name"] == "make_ahead")
+        mod.PREGEN.pool.shutdown(wait=True)
+        ahead = ["mips_branches_procedures", "recursion_tracing"]  # its first 2 dependents in the course graph
+        assert sorted(FakeRun.calls) == sorted(["recursion_call_stack", *ahead]), made
+        assert all(mod.has_lesson(k) for k in ahead)
+        monkeypatch.setattr(mod, "GROUND", lambda sid, text: {"skills": ["recursion_tracing"], "near": [], "ms": 0})
+        script(mod, monkeypatch, [{"text": REPLY}])
+        again = turn(ws, "And tracing it?")
+    scene = next(e for e in again if e["type"] == "scene_start")
+    assert (scene["skill_id"], scene["source"]) == ("recursion_tracing", "cache")
+
+
+def test_the_make_ahead_respects_the_daily_cap(live, monkeypatch):
+    mod, _ = live
+    from prototype.api import llm
+
+    monkeypatch.setattr(mod, "WARM_IN_FAKE", True)
+    door = llm.get_llm().door
+    monkeypatch.setattr(door, "cap_error", lambda: "Daily cap of 500 real calls reached (LLM_DAILY_CAP).")
+    assert mod.warm("recursion_call_stack") == []
+    monkeypatch.setattr(door, "cap_error", lambda: None)
+    monkeypatch.setenv("BOARD_LIVE_WARM", "0")
+    assert mod.warm("recursion_call_stack") == []

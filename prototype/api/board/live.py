@@ -35,8 +35,10 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from . import live_events as lev
-from .live_tools import LIVE_TOOLS, MAX_LIVE_COMMANDS, TOOL_DEFS, LiveBoard, run_live_tool, scene_proposer
-from .runtime import CompiledScene, Proposer, base_skill_ids, select_scene
+from .gen.cache import Pregen, SceneCache
+from .gen.generator import SceneRun
+from .live_tools import LIVE_TOOLS, MAX_LIVE_COMMANDS, TOOL_DEFS, LiveBoard, explain_lesson, run_live_tool
+from .runtime import CompiledScene, Proposer, base_skill_ids
 from .stock import stock_scenes
 
 log = logging.getLogger("funda.board.live")
@@ -74,8 +76,18 @@ KEYWORDS = {
 
 # Tests and the live run swap these: the agent's model (None: the door's, as run_turn picks it) and ground().
 MODEL_FACTORY: Callable[[str], Any] | None = None
-CACHE: dict[str, CompiledScene] = {}   # skill -> a scene select_scene accepted from a proposer (P1 warm, behind a flag)
-_PROPOSER: Proposer | None = None
+WARM_IN_FAKE = False  # tests: let the warm schedule on the fake model
+
+
+def _scene_root():
+    from pathlib import Path
+
+    root = os.environ.get("P1_DATA_DIR")
+    return Path(root) / "board_scenes" if root else None
+
+
+SCENES = SceneCache(_scene_root())  # lane D's per-card cache: memory, plus files under P1_DATA_DIR/board_scenes
+PREGEN = Pregen(SCENES, SceneRun)
 _SEQ = itertools.count(1)
 _SEQ_LOCK = threading.Lock()
 
@@ -328,10 +340,46 @@ def _heard_reply(t: dict, line: Line) -> str:
 
 # -- the lesson pick ------------------------------------------------------------------------------------------------
 
-def drawable() -> dict[str, tuple[CompiledScene, str]]:
-    out = {k: (v, "stock") for k, v in stock_scenes().items()}
-    out.update({k: (v, "cache") for k, v in CACHE.items()})
-    return out
+def scene_key(skill: str) -> tuple:
+    """04b:98 / lane D: (card, level, language, scene_version, seed)."""
+    from .gen import prompt
+
+    return (skill, "beginner", "en", prompt.scene_version(), 0)
+
+
+def cached(skill: str) -> CompiledScene | None:
+    """A model scene made ahead and stored in lane D's cache, recompiled through the same lints."""
+    from .gen.compile import compile_draft
+
+    hit = SCENES.get(scene_key(skill))
+    if hit is None:
+        return None
+    try:
+        return compile_draft(hit["draft"], mode=hit["mode"])
+    except Exception:  # noqa: BLE001 - a stale entry: stock or explain serves instead
+        log.warning("cached scene for %s did not recompile", skill, exc_info=True)
+        return None
+
+
+def has_lesson(skill: str) -> bool:
+    """A verified lesson is ready: cached (made ahead) or stock."""
+    return skill in stock_scenes() or SCENES.get(scene_key(skill)) is not None
+
+
+def lesson_for(skill: str) -> tuple[CompiledScene, str] | None:
+    """Cache first (made ahead), then stock, then the code-built explain lesson: a known card is never chat only."""
+    scene = cached(skill)
+    if scene is not None:
+        return scene, "cache"
+    if skill in stock_scenes():
+        return stock_scenes()[skill], "stock"
+    scene = explain_lesson(skill)
+    return (scene, "explain") if scene is not None else None
+
+
+def drawable() -> dict[str, bool]:
+    """Skills with a ready verified lesson (kept for the keyword pick)."""
+    return {k: True for k in KEYWORDS if has_lesson(k)}
 
 
 def keyword_skills(text: str) -> list[str]:
@@ -390,20 +438,21 @@ def _covers(note_ids: list[str]) -> list[str]:
 
 
 def early_pick(text: str, grounded: dict) -> tuple[str, str] | None:
-    """Before the agent answers: what ground() resolved, then what the student's words name outright."""
-    can = drawable()
-    for skill in grounded.get("skills") or []:
-        if skill in can:
+    """Before the agent answers: a ready lesson ground() resolved, then one the student's words name, then ground()'s
+    top card with the code-built explain lesson (made at once; the model scene is warmed for next time)."""
+    skills = list(grounded.get("skills") or [])
+    for skill in skills:
+        if has_lesson(skill):
             return skill, "ground"
     for skill in keyword_skills(text):
-        if skill in can:
+        if has_lesson(skill):
             return skill, "named"
-    return None
+    base = base_skill_ids()
+    return next(((k, "ground") for k in skills if k in base), None)
 
 
 def late_pick(out: Any, grounded: dict) -> tuple[str, str] | None:
     """After the agent: the lesson or cards it showed, the skills behind the notes it searched, then ground()'s near."""
-    can = drawable()
     ranked: list[tuple[str, str]] = []
     for s in getattr(out, "shows", None) or []:
         if s.get("kind") == "lesson":
@@ -416,7 +465,11 @@ def late_pick(out: Any, grounded: dict) -> tuple[str, str] | None:
             notes += [n["id"] for n in (c.get("result") or {}).get("notes") or [] if n.get("id")]
     ranked += [(k, "agent_search") for k in _covers(list(dict.fromkeys(notes + list(getattr(out, "cites", [])))))]
     ranked += [(k, "ground_near") for k in grounded.get("near") or []]
-    return next(((k, src) for k, src in ranked if k in can), None)
+    ready = next(((k, src) for k, src in ranked if has_lesson(k)), None)
+    if ready:
+        return ready
+    base = base_skill_ids()  # nothing ready: the strongest known card gets the explain lesson (ground_near is too weak)
+    return next(((k, src) for k, src in ranked if k in base and src != "ground_near"), None)
 
 
 def _name(skill: str) -> str:
@@ -463,36 +516,50 @@ def _link(a: str, b: str, hops: int = 3) -> dict:
     return out
 
 
-def warm(skill: str, student_text: str = "", reply: str = "") -> None:
-    """DECISIONS 9: after a skill is first asked for, write a model scene for it in the background (the `scene` call,
-    NDJSON, validated by select_scene: one repair, then stock) and serve it from the cache next time. Never on the
-    turn's path; off with BOARD_LIVE_WARM=0, and nothing to do on the fake model or with no model."""
+def next_cards(skill: str, k: int = 2) -> list[str]:
+    """The student's next cards along the path (04b A.5): what this card leads to in the course graph, then what its
+    prerequisites lead to, known cards only, not already ready."""
+    from prototype.api.plux import kgdata
+
+    base, out = base_skill_ids(), []
+    for c in [*kgdata.dependents(skill), *(d for p in kgdata.prereqs(skill) for d in kgdata.dependents(p))]:
+        if c != skill and c in base and c not in out and not has_lesson(c):
+            out.append(c)
+    return out[:k]
+
+
+def _may_generate() -> bool:
+    """A real model, the warm not switched off, and the day's cap (LLM_DAILY_CAP) not reached."""
     from prototype.api.config import get_door_settings
 
-    if skill in CACHE or skill in _WARMING or skill not in base_skill_ids():
-        return
     if os.environ.get("BOARD_LIVE_WARM", "1").strip().lower() in ("0", "false", "off", "no"):
-        return
+        return False
     ds = get_door_settings()
-    if ds.llm_fake or not ds.models:
-        return
-    _WARMING.add(skill)
-    propose = _PROPOSER or scene_proposer(_name(skill), student_text, reply)
+    if (ds.llm_fake and not WARM_IN_FAKE) or not (ds.models or ds.llm_fake):
+        return False
+    try:
+        from prototype.api.llm import get_llm
 
-    def run() -> None:
-        try:
-            scene = select_scene(skill, propose=propose)
-            if scene is not None and scene is not stock_scenes().get(skill):
-                CACHE[skill] = scene
-        except Exception:  # noqa: BLE001
-            log.warning("board live warm failed", exc_info=True)
-        finally:
-            _WARMING.discard(skill)
-
-    threading.Thread(target=run, daemon=True, name="board-live-warm").start()
+        llm = get_llm()
+        return llm is not None and llm.door.cap_error() is None
+    except Exception:  # noqa: BLE001
+        return False
 
 
-_WARMING: set[str] = set()
+def warm(skill: str) -> list[str]:
+    """DECISIONS 9 + orchestrator (5 Dec): lessons are made ahead. After a card is picked, its model scene (if not yet
+    cached) and the next 2 cards' are written in the background by lane D's generator on the `scene` call type, door
+    cache on, and served from the cache next time. Never on the turn's path. Returns the skills scheduled."""
+    from .gen import prompt
+
+    if not _may_generate():
+        return []
+    want = ([] if SCENES.get(scene_key(skill)) is not None else [skill]) + next_cards(skill)
+    cards = [prompt.cards()[k] for k in want if k in prompt.cards()]
+    if not cards:
+        return []
+    PREGEN.schedule(cards, ahead=len(cards))
+    return [c.skill_id for c in cards]
 
 
 # -- the agent ------------------------------------------------------------------------------------------------------
@@ -577,7 +644,10 @@ def _model_for(ctx: dict, text: str, gate: _Gate) -> Any:
         return MODEL_FACTORY(text)
     lane = lanes.choose(ctx, text, "main")
     call = calls.for_lane("agent" if lanes.agent_tools() and lane != "side" else lane)
-    return StreamingTurnModel(call.type, gate.piece, gate.round, extra_tools=TOOL_DEFS)
+    # Latency (04g, first sentence < 2 s): each Board tool round costs a whole model round before any text, so they
+    # are offered only while the Board has no lesson; with one, the first round is the reply.
+    return StreamingTurnModel(call.type, gate.piece, gate.round,
+                              extra_tools=lambda: [] if gate.turn.picked else TOOL_DEFS)
 
 
 class _Gate:
@@ -714,7 +784,7 @@ class Turn:
                 agent_f = pool.submit(self._agent, req.text, page, history)
             else:
                 agent_f = pool.submit(self._agent, req.text, page, history)
-                named = next((k for k in keyword_skills(req.text) if k in drawable()), None)
+                named = next((k for k in keyword_skills(req.text) if has_lesson(k)), None)
                 if named:  # the student's words name a lesson outright: no need to wait for ground()
                     self._lesson(named, "named")
                 try:
@@ -726,9 +796,6 @@ class Turn:
                 picked = None if self.picked else early_pick(gtext, grounded)
                 if picked:
                     self._lesson(*picked)
-                undrawn = [k for k in grounded.get("skills") or [] if k not in drawable()]
-                if undrawn and not self.picked:  # no lesson yet: write one in the background for next time
-                    warm(undrawn[0], req.text)
             out = agent_f.result()
         finally:
             pool.shutdown(wait=False)
@@ -739,11 +806,8 @@ class Turn:
             late = late_pick(out, grounded)
             if late:
                 self._lesson(*late)
-            shown = [s["data"].get("card") for s in (getattr(out, "shows", None) or []) if s.get("kind") == "lesson"]
-            if not late and shown and shown[0]:
-                warm(shown[0], req.text, reply)
-            elif not self.picked:
-                self.emit("tool", name="pick_lesson", args={}, result_summary="no stock lesson fits; chat only")
+            if not self.picked:
+                self.emit("tool", name="pick_lesson", args={}, result_summary="no card found for this; chat only")
         seqs = [self.chan.say(self, self.id, conv_id, line, voice=req.voice) for line in lev.say_lines(reply)]
         conv.turns += [{"role": "student", "text": req.text[:1500]},
                        {"role": "professor", "text": reply[:1500], "turn_id": self.id, "seqs": seqs}]
@@ -815,7 +879,11 @@ class Turn:
             if live is not None and not live.done:
                 self.emit("tool", name="pick_lesson", args={"skill": skill}, result_summary="already on the Board")
                 return
-        scene, source = drawable()[skill]
+        got = lesson_for(skill)
+        if got is None:
+            self.picked = False
+            return
+        scene, source = got
         session_id = uuid4().hex
         lesson = Lesson(scene, self.chan.student_id, source, self.conv_id)
         LESSONS.put(session_id, lesson)
@@ -824,7 +892,9 @@ class Turn:
         self.emit("scene_start", session_id=session_id, skill_id=skill, title=scene.title, source=source,
                   beats=len(scene.beats))
         send_beats(self.chan, self, self.id, session_id, lesson, voice=self.req.voice)
-        warm(skill)
+        ahead = warm(skill)
+        if ahead:
+            self.emit("tool", name="make_ahead", args={"skill": skill}, result_summary=f"writing {', '.join(ahead)}")
 
 
 def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, lesson: Lesson, voice: bool) -> None:
@@ -936,8 +1006,7 @@ def _sse(item: dict, n: int) -> str:
 
 
 def mount_live(app: FastAPI, *, proposer: Proposer | None = None) -> None:
-    global _PROPOSER
-    _PROPOSER = proposer
+    del proposer  # model lessons are made ahead by lane D's generator (warm); the turn never proposes one
 
     def warm_up() -> None:  # the first turn shouldn't pay for loading the lessons and ground()'s indexes
         try:

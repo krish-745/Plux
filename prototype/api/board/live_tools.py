@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import threading
 
 from pydantic import TypeAdapter, ValidationError
@@ -21,6 +22,7 @@ from .schema import Draw, Mark, Point, Write, Zoom
 
 log = logging.getLogger("funda.board.live")
 
+UNSAFE_LABEL = re.compile(r"[<>\[\]]|(?:https?://|www\.|javascript:|data:)\S*", re.I)
 LIVE_TOOLS = ("board_write", "board_draw", "board_mark", "board_point", "board_zoom")
 MAX_LIVE_COMMANDS = 2  # per turn: each costs a model round (about 2 s on the real model)
 _LIVE = TypeAdapter(Write | Draw | Mark | Point | Zoom)
@@ -90,73 +92,55 @@ def run_live_tool(board: LiveBoard, name: str, args: dict, lesson_targets: froze
     return public, {"drawn": True, "id": public.get("id") or public.get("target")}
 
 
-# -- the scene warm -------------------------------------------------------------------------------------------------
+# -- the code-built explain lesson ---------------------------------------------------------------------------------
 
-SCENE_PROMPT_VERSION = "board-scene-ndjson-1"
-SCENE_SYSTEM = """You write one Board lesson as NDJSON: one JSON object per line, nothing else, no code fence.
-Each line: {"beat":<0-based beat index>,"name":<beat name>,"cmd":<one Board command>}
-Beats, 3 to 6, in order: "placement" first, "transfer" last; others from why, build, rule, your_turn, feedback,
-say_back.
-placement, your_turn and transfer each END with a board_ask; no other beat asks. transfer first board_variant's the
-asked component (new numbers, a different answer), then asks again. Draw a component before any board_say about it.
-Commands (exact keys only):
- {"command":"board_layout","template":"single"}
- {"command":"board_draw","id":"example","slot":"main","data":<component>}
- {"command":"board_say","text":<at most 2 short sentences, 24 words>}
- {"command":"board_write","id":<new id>,"near":"example","style":"rule"|"plain","content":<text>}  (a rule: 9 words)
- {"command":"board_point","target":"example"}  {"command":"board_mark","target":"example","style":"circle"}
- {"command":"board_clear","region":"all","keep":["example"]}
- {"command":"board_variant","component_id":"example","data":<same kind, new numbers>}
- {"command":"board_ask","component_id":"example","ask":"choose"|"fill"}
-Components: tree {"component":"tree","keys":[3-7 ints],"insert":int} (choose); funnel {"component":"funnel",
-"stages":[{"label","count"} x3-6, never rising]} (choose); stack {"component":"stack","function":"factorial"|"sum",
-"n":2-6}; schedule {"component":"schedule","processes":[{"label","arrive","burst"} x2-6]}; table {"component":"table",
-"columns":[..],"rows":[{"label","values":[..]}],"op":"at_least"|"greater_than","threshold":int}; equation
-{"component":"equation","formula":"precision"|"ltv_cac","values":[..]}; matrix {"component":"matrix","a":[[..],[..]],
-"b":[[..],[..]],"row":0|1,"column":0|1}; contrast {"component":"contrast","foreground":"#rrggbb","background":"#rrggbb",
-"size":"body"|"large"} (choose). Code computes every answer: never state one, never write "the answer is". Every
-number in a board_say must appear in the drawn data. No links, no < or >. Plain words; numerals always."""
+def explain_draft(skill_id: str) -> dict:
+    """A lesson code writes at once for a card with no stock or cached scene (DECISIONS: never chat only): where the
+    card sits in the course graph (what it needs, what it opens), drawn with lane D's explain primitives. No answers,
+    no numbers in narration; Plux's chat reply carries the teaching until the model scene is cached."""
+    from prototype.api.plux import kgdata
 
+    names = kgdata.graph().names
 
-def parse_ndjson(text: str, skill_id: str, title: str) -> dict:
-    """NDJSON lines -> the scene dict validate_scene takes. A line that isn't an object is dropped (DECISIONS 2)."""
-    beats: list[dict] = []
-    for raw in (text or "").splitlines():
-        raw = raw.strip().strip(",")
-        if not raw.startswith("{"):
-            continue
-        try:
-            line = json.loads(raw)
-        except ValueError:
-            continue
-        if not isinstance(line, dict) or not isinstance(line.get("cmd"), dict) or not isinstance(line.get("beat"), int):
-            continue
-        while len(beats) <= line["beat"] and len(beats) < 8:
-            beats.append({"name": line.get("name"), "commands": []})
-        if line["beat"] < len(beats):
-            beats[line["beat"]]["commands"].append(line["cmd"])
-            beats[line["beat"]]["name"] = beats[line["beat"]]["name"] or line.get("name")
-    if not beats:
-        raise SceneRejected("L1: no NDJSON command lines")
-    return {"v": 1, "skill_id": skill_id, "title": title[:80], "beats": [b for b in beats if b["commands"]]}
+    def label(i: str) -> str:
+        text = re.sub(r"\s+", " ", UNSAFE_LABEL.sub(" ", names.get(i) or i.replace("_", " "))).strip()
+        return text if len(text) <= 48 else text[:47].rsplit(" ", 1)[0] + "…"
+
+    pre, post = kgdata.prereqs(skill_id)[:3], kgdata.dependents(skill_id)[:3]
+    if pre or post:
+        nodes = [{"id": "this", "label": label(skill_id)}]
+        nodes += [{"id": f"p{i}", "label": label(x)} for i, x in enumerate(pre)]
+        nodes += [{"id": f"n{i}", "label": label(x)} for i, x in enumerate(post)]
+        edges = [[f"p{i}", "this", "needed for"] for i in range(len(pre))]
+        edges += [["this", f"n{i}", "leads to"] for i in range(len(post))]
+        data = {"component": "diagram", "nodes": nodes, "edges": edges}
+        target, why = "map.node:this", "Here is where this topic sits: what it builds on, and what it opens."
+    else:
+        data = {"component": "steps", "items": [f"Name it: {label(skill_id)}"[:72], "See one small example",
+                                                 "Say what it is for, in one line"]}
+        target, why = "map.step:0", "Three steps for this one: name it, see an example, then say what it is for."
+    return {"v": 1, "skill_id": skill_id, "title": label(skill_id), "beats": [
+        {"name": "why", "commands": [
+            {"command": "board_layout", "template": "single"},
+            {"command": "board_draw", "id": "map", "slot": "main", "data": data},
+            {"command": "board_say", "text": why}]},
+        {"name": "build", "commands": [
+            {"command": "board_point", "target": target},
+            {"command": "board_say", "text": "Start here. The chat walks you through it."}]},
+        {"name": "say_back", "commands": [
+            {"command": "board_say", "text": "Now say it back in one line: what is it for?"}]},
+    ]}
 
 
-def scene_proposer(skill_name: str, student_text: str = "", reply: str = ""):
-    """A trusted proposer for runtime.select_scene: one `scene` call per try, through the door."""
+def explain_lesson(skill_id: str):
+    """The compiled explain lesson, or None when the card is unknown or its labels don't pass the lints."""
+    from .gen.compile import compile_draft
+    from .runtime import base_skill_ids
 
-    def propose(skill_id: str, repair: str | None) -> dict | None:
-        from prototype.api.llm import get_llm
-
-        llm = get_llm()
-        if llm is None:
-            return None
-        user = {"prompt_version": SCENE_PROMPT_VERSION, "skill_id": skill_id, "skill": skill_name,
-                "student_message": student_text[:300], "chat_reply": reply[:1200]}
-        if repair:
-            user["previous_attempt_rejected_because"] = repair
-        r = llm.door.complete_text(call_type="scene", system=SCENE_SYSTEM, user=json.dumps(user, ensure_ascii=False))
-        if not r.ok:
-            return None
-        return parse_ndjson(r.text, skill_id, skill_name)
-
-    return propose
+    if skill_id not in base_skill_ids():
+        return None
+    try:
+        return compile_draft(explain_draft(skill_id), mode="explain")
+    except (SceneRejected, ValidationError, ValueError, TypeError):
+        log.warning("explain lesson for %s did not compile", skill_id, exc_info=True)
+        return None
