@@ -64,6 +64,26 @@ describe('the sidebar', () => {
     expect(agent.turns[0]!.undone).toBe(true)
   })
 
+  it('shows what Plux can see and how much of its context the turn used (done.context)', async () => {
+    const sseBody = [
+      { type: 'text', delta: 'Start with sorting.' },
+      { type: 'done', turn_id: 't9', lane: 'main', cites: [], sources: [], fallback: false, context: { used: 30000, cap: 50000, sees: ['card', 'memories'], gathered: true }, remembered: [] }
+    ]
+      .map((e) => `data: ${JSON.stringify(e)}
+
+`)
+      .join('')
+    vi.stubGlobal('fetch', async () => new Response(sseBody, { status: 200, headers: { 'content-type': 'text/event-stream' } }))
+    render(<AgentSidebar />)
+    act(() => void ask('what next?'))
+    for (let i = 0; i < 20 && !screen.queryByRole('meter'); i++) await act(async () => void (await Promise.resolve()))
+    expect(screen.getByRole('meter', { name: 'Context used: About half used' })).toBeTruthy()
+    expect(screen.getByText('Your profile')).toBeTruthy()
+    expect(screen.getByText('What it remembers')).toBeTruthy()
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'New chat' })))
+    expect(screen.queryByRole('meter')).toBeNull()
+  })
+
   it('Esc hands the space back and keeps the conversation', () => {
     render(<AgentSidebar />)
     act(() => void ask('what should I improve?'))

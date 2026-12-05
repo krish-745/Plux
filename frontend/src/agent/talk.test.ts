@@ -12,6 +12,20 @@ afterEach(() => {
 })
 
 describe('parseTurnStream', () => {
+  it('reads the context room and the saved memories off done, and drops malformed ones', () => {
+    const r = parseTurnStream(
+      sse(
+        { type: 'text', delta: 'Noted.' },
+        { type: 'done', turn_id: 't', fallback: false, cites: [], sources: [], context: { used: 9000, cap: 50000, sees: ['card', 3, 'plan'], gathered: true }, remembered: [{ id: 7, text: 'Viva on Friday' }, { id: 'x' }] }
+      )
+    )
+    expect(r.room).toEqual({ used: 9000, cap: 50000, sees: ['card', 'plan'], gathered: true })
+    expect(r.remembered).toEqual([{ id: 7, text: 'Viva on Friday' }])
+    const bare = parseTurnStream(sse({ type: 'text', delta: 'Hi.' }, { type: 'done', turn_id: 't', fallback: false, cites: [], sources: [], context: null }))
+    expect(bare.room).toBeNull()
+    expect(bare.remembered).toEqual([])
+  })
+
   it('reads the fallback flag, exactly as the stack sends it with the model off', () => {
     const raw = sse(
       { type: 'status', line: 'Thinking' },

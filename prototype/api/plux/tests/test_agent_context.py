@@ -66,6 +66,7 @@ def test_the_agent_call_shows_blocks_3b_6_and_7_within_e4s_cap(on):
     assert on and c["gathered"] is True
     # the blocks, and their sizes in tokens
     assert c["blocks"]["3b"] > 0 and c["blocks"]["6"] > 0 and c["blocks"]["7"] > 0, c["blocks"]
+    assert {"goal", "past_chats"} <= set(c["sees"]), c["sees"]  # the sidebar's "Plux can see" chips
     for k in ("S1", "S2", "S3b", "H", "V"):
         assert c["sections"][k] > 0, (k, c["sections"])
     assert "S0" not in c["sections"]

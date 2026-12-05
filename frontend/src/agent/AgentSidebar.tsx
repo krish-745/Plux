@@ -12,10 +12,11 @@ import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPr
 import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { JumpToLatest, LineBand, ReplyActions, SendKey, ToolBox, ToolRow, UserMessage } from '@/base/chat'
+import { ContextChips, ContextMeter, JumpToLatest, LineBand, ReplyActions, SendKey, ToolBox, ToolRow, UserMessage, type ContextItem } from '@/base/chat'
 import { TurnBody } from '@/mvp/DockReply'
 import { SUBJECT_WORD, dock } from '@/mvp/dock'
-import { agent, ask, clearAgent, closeAgent, dropOffRecord, launchedFrom, perform, point, retryTurn, stopTurn, undoTurn, type AgentTurn } from './agent'
+import { agent, ask, clearAgent, closeAgent, dropOffRecord, launchedFrom, perform, point, retryTurn, screenOf, stopTurn, undoTurn, type AgentTurn } from './agent'
+import type { Room } from './api'
 import { elapsedLabel } from './follow'
 import { OffRecord } from '@/mvp/DockMore'
 import { Beam, useReducedMotion } from './fx'
@@ -49,6 +50,8 @@ export default function AgentSidebar() {
   const feedback = useRef<FeedbackAdapter>({ submit: () => {} })
   feedback.current.submit = ({ message, type }) => setRated((r) => ({ ...r, [message.id]: type }))
   const box = useRef<HTMLDivElement>(null)
+  /* The newest turn's context, as the backend measured it (done.context). New chat clears the turns, so this too. */
+  const room = latestRoom(agent.turns)
 
   const runtime = useExternalStoreRuntime<Msg>({
     messages: msgs,
@@ -112,18 +115,11 @@ export default function AgentSidebar() {
             <JumpToLatest />
           </ThreadPrimitive.Viewport>
           <div className="cht-foot-area">
-            {dock.subject && (
-              <span className="fa-subject ag-subject">
-                <small>{SUBJECT_WORD[dock.subject.kind]}</small> {dock.subject.label}
-                <button type="button" aria-label="Clear what’s selected" onClick={() => (dock.subject = null)}>
-                  <Icon name="close" size={12} />
-                </button>
-              </span>
-            )}
+            <Sees room={room} />
             <Beam active={busy} size="md" strength={0.9} className="ag-field-beam">
               <div ref={box} className="cht-dock">
                 <div className="cht-layer">
-                  <Compose first={!n} />
+                  <Compose first={!n} room={room} />
                 </div>
               </div>
             </Beam>
@@ -134,8 +130,60 @@ export default function AgentSidebar() {
   )
 }
 
+/** The newest turn's measured context, or null before any live turn has one. */
+export function latestRoom(turns: readonly AgentTurn[]): Room | null {
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const t = turns[i]!.t
+    if (t.kind === 'live' && t.room) return t.room
+  }
+  return null
+}
+
+/** What the backend's context builder had, by name (agent_context.sees), as chips. */
+const SEES: Record<string, Omit<ContextItem, 'id'>> = {
+  card: { label: 'Your profile', kind: 'card', icon: 'user' },
+  goal: { label: 'Today’s goal', kind: 'note', icon: 'flag' },
+  plan: { label: 'Your plan', kind: 'page', icon: 'map' },
+  memories: { label: 'What it remembers', kind: 'note', icon: 'bulb' },
+  notebook: { label: 'Your notebook', kind: 'note', icon: 'notes' },
+  summary: { label: 'Earlier in this chat', kind: 'note', icon: 'quotes' },
+  past_chats: { label: 'Past chats', kind: 'note', icon: 'clock' },
+  habits: { label: 'Your habits', kind: 'note', icon: 'sprout' }
+}
+const PAGE_WORD: Record<string, string> = { today: 'Today', plan: 'Your plan', board: 'The Board', you: 'You', notebook: 'Notebook' }
+
+/** "Plux can see": the page and what's selected (both sent with the turn), then what the last turn's context had. The
+ *  selection's chip is removable, with Undo. Off the record Plux sees only the chat (agent.py sends it no page). */
+function Sees({ room }: { room: Room | null }) {
+  useTrack(dock)
+  const [dropped, setDropped] = useState<typeof dock.subject>(null)
+  if (dock.offRecord) return <ContextChips items={[]} />
+  const screen = screenOf()
+  const items: ContextItem[] = []
+  if (dock.subject) items.push({ id: 'subject', label: `${SUBJECT_WORD[dock.subject.kind]}: ${dock.subject.label}`, kind: 'selection', icon: 'node-tree' })
+  const pageWord = PAGE_WORD[screen] ?? (screen ? screen[0]!.toUpperCase() + screen.slice(1) : '')
+  if (pageWord && !(screen === 'plan' && room?.sees.includes('plan'))) items.push({ id: 'page', label: `${pageWord} page`, kind: 'page', icon: 'panel' })
+  for (const k of room?.sees ?? []) if (SEES[k]) items.push({ id: k, ...SEES[k]! })
+  return (
+    <ContextChips
+      items={items}
+      removed={dropped && !dock.subject ? [{ id: 'subject', label: dropped.label, kind: 'selection', icon: 'node-tree' }] : []}
+      canRemove={(c) => c.id === 'subject'}
+      onRemove={(c) => {
+        if (c.id !== 'subject' || !dock.subject) return
+        setDropped(dock.subject)
+        dock.subject = null
+      }}
+      onUndo={() => {
+        dock.subject = dropped
+        setDropped(null)
+      }}
+    />
+  )
+}
+
 /** The chat layer's composer: words, then a bar with Talk and the send key (Stop while Plux works on the newest turn). */
-function Compose({ first }: { first: boolean }) {
+function Compose({ first, room }: { first: boolean; room: Room | null }) {
   const aui = useAui()
   const field = useRef<HTMLTextAreaElement>(null)
   useTrack(agent)
@@ -153,7 +201,7 @@ function Compose({ first }: { first: boolean }) {
     <ComposerPrimitive.Root className="cht-compose">
       <ComposerPrimitive.Input ref={field} id="ag-input" className="cht-input-text" aria-label="Message Plux" placeholder={placeholder} rows={1} autoFocus={false} />
       <div className="cht-bar">
-        <span className="cht-bar-note" />
+        <span className="cht-bar-note">{room && !dock.offRecord && <ContextMeter used={room.used} total={room.cap} />}</span>
         <button type="button" className="cht-icon" aria-label="Talk" data-tip="Talk" onClick={() => (agent.talk = true)}>
           <Icon name="mic" size={18} />
         </button>

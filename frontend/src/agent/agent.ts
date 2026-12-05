@@ -142,7 +142,7 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
       }
     })
     const at = mine()
-    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback })
+    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [] })
   } catch (e) {
     const at = mine()
     if (at && !at.stopped) {

@@ -4,12 +4,13 @@
  * as DocRefs. It only offers: a lesson or a place is a link the student taps, never a move (Professor suggests, student
  * decides). A backend error is one line here, never a made-up answer.
  */
+import { useState } from 'react'
 import MathText from '@/base/MathText'
-import type { Show, Source } from './api'
+import { forgetMemory, type Remembered, type Show, type Source } from './api'
 import type { Turn } from '@/mvp/dock'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { DocRef, StreamingText, ToolRun, type Doc } from '@/base/chat'
+import { DocRef, MemoryNote, StreamingText, ToolRun, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 
@@ -67,6 +68,16 @@ function SaveLive({ id, t }: { id: string; t: Live }) {
   )
 }
 
+/** "Plux will remember …" for a memory this turn saved, with Forget (DELETE …/memory/{id}). No restore route, so no Undo. */
+function Kept({ m }: { m: Remembered }) {
+  const [gone, setGone] = useState(false)
+  const forget = () => {
+    setGone(true)
+    forgetMemory(m.id).catch(() => setGone(false))
+  }
+  return <MemoryNote memory={{ id: String(m.id), text: m.text, from: 'this chat', at: 0 }} forgotten={gone} onForget={forget} />
+}
+
 export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draft: string) => void; turnId?: string }) {
   useTrack(notebook)
   const links = t.shows.filter((s) => s.kind !== 'choice')
@@ -86,6 +97,9 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
       {t.fallback && t.state === 'done' && <p className="cht-faint">Plux is on a stand-in line right now.</p>}
       {t.state === 'done' && (
         <>
+          {(t.remembered ?? []).map((m) => (
+            <Kept key={m.id} m={m} />
+          ))}
           {choices.map((s, i) => (
             <Choice key={i} s={s} onAsk={onAsk} />
           ))}

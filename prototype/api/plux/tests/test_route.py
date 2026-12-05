@@ -78,3 +78,26 @@ def test_the_route_reads_a_null_goal_as_the_talk_front_door(monkeypatch):
     ev = _events(_client(monkeypatch).post("/api/plux/turn", json={
         "student_id": "S001", "text": "no idea what I want", "page": {"screen": "today", "goal": None}}))
     assert ev[-1]["lane"] == "talk"
+
+
+def test_done_carries_the_context_room_and_what_was_remembered():
+    from prototype.api.plux.agent import remembered
+    from prototype.api.plux.router import room
+
+    assert room(None) is None and room({"cap": 0}) is None
+    r = room({"total_tokens": 9000, "cap": 50000, "sees": ["card", "plan"], "gathered": True, "sections": {}})
+    assert r == {"used": 9000, "cap": 50000, "sees": ["card", "plan"], "gathered": True}
+    staged = [{"kind": "memory", "status": "active", "name": "exam", "description": "Has a viva on Friday"},
+              {"kind": "memory", "status": "active", "name": "x", "description": "refused one"},
+              {"kind": "plan", "status": "staged"}]
+    rows = [{"kind": "memory", "status": "active", "id": 7}, {"kind": "memory", "status": "refused"}, {"kind": "plan"}]
+    assert remembered(staged, rows) == [{"id": 7, "text": "Has a viva on Friday"}]
+
+
+def test_a_main_turn_done_has_the_room_keys(monkeypatch):
+    ev = _events(_client(monkeypatch).post("/api/plux/turn", json={"student_id": "S001", "text": "what next",
+                                                                   "page": {"screen": "today"}}))
+    done = ev[-1]
+    assert "context" in done and "remembered" in done
+    if done["context"]:
+        assert done["context"]["cap"] > 0 and done["context"]["used"] > 0 and isinstance(done["context"]["sees"], list)

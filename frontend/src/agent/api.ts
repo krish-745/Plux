@@ -1,4 +1,4 @@
-import { get, post, sid } from '@/api/client'
+import { api, get, post, sid } from '@/api/client'
 
 /** One page cite, as the backend's `sources.py` builds it (kind, label, url and a few more fields). */
 export interface Source {
@@ -22,9 +22,38 @@ export interface PluxReply {
   tools?: string[]
   /** What the turn wants drawn (`show` events). */
   shows?: Show[]
+  /** How full Plux's context was this turn and what it had (`done.context`); null when the turn built none. */
+  room?: Room | null
+  /** The memories this turn saved (`done.remembered`). */
+  remembered?: Remembered[]
 }
 
-type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown }
+/** `done.context` (router.room): tokens the call used against its cap, and what it had by name (agent_context.sees). */
+export interface Room {
+  used: number
+  cap: number
+  sees: string[]
+  gathered: boolean
+}
+
+/** A memory this turn saved: its id (DELETE /api/students/{sid}/memory/{id} forgets it) and its words. */
+export interface Remembered {
+  id: number
+  text: string
+}
+
+const asRoom = (v: unknown): Room | null => {
+  const r = v as Partial<Room> | null
+  if (!r || typeof r !== 'object' || typeof r.used !== 'number' || typeof r.cap !== 'number' || r.cap <= 0) return null
+  return { used: r.used, cap: r.cap, sees: Array.isArray(r.sees) ? r.sees.filter((s): s is string => typeof s === 'string') : [], gathered: Boolean(r.gathered) }
+}
+const asRemembered = (v: unknown): Remembered[] =>
+  Array.isArray(v) ? v.filter((m): m is Remembered => !!m && typeof m === 'object' && typeof (m as Remembered).id === 'number' && typeof (m as Remembered).text === 'string' && !!(m as Remembered).text) : []
+
+/** Forget one memory (main.py DELETE /api/students/{sid}/memory/{id}). */
+export const forgetMemory = (id: number) => api<{ ok: boolean }>(`/api/students/${encodeURIComponent(sid())}/memory/${id}`, { method: 'DELETE' })
+
+type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown }
 
 /** A `show` event (tools.py): something the reply wants drawn next to its words (lesson, cards, map, choice, …). */
 export interface Show {
@@ -71,7 +100,7 @@ export function parseTurnStream(raw: string): PluxReply {
   for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
   text = text.trim()
   if (!text) throw new Error('Plux returned no text')
-  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows }
+  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered) }
 }
 
 export interface TurnOpts {

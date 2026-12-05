@@ -84,4 +84,12 @@ def messages(student_id: str, text: str, page: dict, history: list[Any], memory_
               "6": context.est(json.dumps(inp.recalled, ensure_ascii=False)) if kept and inp.recalled else 0,
               "7": context.est(json.dumps(inp.extra, ensure_ascii=False)) if kept and inp.extra else 0}
     return out, {**about, "sections": sections, "gathered": gathered, "fixed_tokens": fixed, "total_tokens": total,
-                 "cap": cap, "blocks": blocks}
+                 "cap": cap, "blocks": blocks, "sees": sees(inp, kept)}
+
+
+def sees(inp: context.Inputs, kept: bool = True) -> list[str]:
+    """What the call actually had, by name, for the sidebar's "Plux can see" chips: only inputs that were filled."""
+    have = [("card", bool(inp.card)), ("goal", bool(inp.session_goal)), ("plan", bool(inp.plan)),
+            ("memories", bool(inp.memory_lines)), ("notebook", bool(inp.notebook)), ("summary", bool(inp.summary)),
+            ("past_chats", kept and bool(inp.recalled)), ("habits", bool(inp.habits))]
+    return [k for k, on in have if on]

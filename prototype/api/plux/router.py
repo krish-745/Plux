@@ -54,7 +54,16 @@ def events(body: TurnBody) -> Iterator[str]:
     if out.roleplay:  # turns left, or how it ended and the transcript's hand-off to grade_open
         yield _ev("roleplay", **out.roleplay)
     yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites, sources=out.sources,
-              fallback=out.fallback_used)
+              fallback=out.fallback_used, context=room(out.context), remembered=out.remembered)
+
+
+def room(about: dict | None) -> dict | None:
+    """How full the agent's call was and what it had, for the sidebar's ring and chips. None when the turn didn't
+    build the base's context (off the record, side lane, role play, a guard line)."""
+    if not about or not about.get("cap"):
+        return None
+    return {"used": int(about.get("total_tokens") or 0), "cap": int(about["cap"]), "sees": list(about.get("sees") or []),
+            "gathered": bool(about.get("gathered"))}
 
 
 @router.post("/turn")

@@ -53,4 +53,15 @@ describe('LiveReply', () => {
     rerender(<LiveReply t={{ ...done, state: 'error', error: '500', text: '', tools: [], shows: [], sources: [] }} />)
     expect(screen.getByRole('alert').textContent).toContain('couldn’t answer')
   })
+
+  it('says what Plux will remember, and Forget calls the memory route', async () => {
+    const fetchMock = vi.fn(async () => new Response('{"ok":true}', { status: 200, headers: { 'content-type': 'application/json' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<LiveReply t={{ ...done, remembered: [{ id: 7, text: 'Has a viva on Friday' }] }} turnId="t1" />)
+    expect(screen.getByText(/Has a viva on Friday/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Forget' }))
+    expect(await screen.findByText(/Forgotten/)).toBeTruthy()
+    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/\/memory\/7$/)
+    vi.unstubAllGlobals()
+  })
 })

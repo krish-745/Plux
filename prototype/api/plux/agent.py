@@ -55,7 +55,20 @@ class TurnOut:
     roleplay: dict | None = None                          # the session's state; `grade` once it has ended
     mode: str | None = None                               # T201: the one agent's add-on, roleplay or talk
     context: dict | None = None                           # T201 (G-3): blocks and sizes of the agent's call
+    remembered: list[dict] = field(default_factory=list)  # memories this turn saved: {id, text}, for the sidebar
     ms: int = 0
+
+
+def remembered(staged: list[dict], rows: list[dict]) -> list[dict]:
+    """The memories the commit saved as active, with the words the student will see. Commit rows carry no text, so
+    each is paired with the write it came from (one row per write, in order)."""
+    out = []
+    for w, r in zip(staged, rows):
+        if w.get("kind") == "memory" and r.get("status") == "active" and r.get("id") is not None:
+            text = str(w.get("description") or w.get("body") or w.get("name") or "").strip()
+            if text:
+                out.append({"id": r["id"], "text": text})
+    return out
 
 
 def _fallback_line(lane: str, page: dict) -> str:
@@ -229,7 +242,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
             out.sentences = [NO_NOTES]
             cites, sources = [], []
+        staged = list(tc.staged)
         out.writes = ledger.commit(tc.staged)
+        out.remembered = remembered(staged, out.writes)
         out.shows = tc.shows
         out.cites, out.sources = cites, sources
     if session:
