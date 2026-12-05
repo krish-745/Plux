@@ -8,6 +8,7 @@
  * One radio group: arrows move the pick, the picked row is the loudest (filled, full ink). Groups keep their order
  * (up next, picked for you, also, on request) with a faint word over each.
  */
+import { EmptyState } from '@/base/motion/EmptyState'
 import { useRef, type CSSProperties, type KeyboardEvent } from 'react'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
@@ -47,6 +48,7 @@ export function Roster({ groups, sel, onPick, axes, more, label = 'Who you face'
     onPick(next.id)
     box.current?.querySelector<HTMLElement>(`[data-id="${next.id}"]`)?.focus()
   }
+  if (!flat.length) return <EmptyState scene="deck" title="No one to face yet">Pick a goal and its rooms show up here.</EmptyState>
   return (
     <div ref={box} className="ak-roster" onKeyDown={key}>
       <div role="radiogroup" aria-label={label} className="ak-roster-list">
