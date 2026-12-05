@@ -13,6 +13,8 @@
  * (the server's level before and after), then what went wrong, each with Save (and Undo), then one next step (T222).
  */
 import { useEffect, useRef, useState } from 'react'
+import { lockNotebook, unlockNotebook } from '@/mvp/notebook-lock'
+import { NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -78,6 +80,7 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
   const [grades, setGrades] = useState<Grades>(null)
   const total = minutes * 60
   const [phase, setPhase] = useState<'live' | 'done'>('live')
+  useEffect(() => { if (phase === 'live') { lockNotebook('mock'); return unlockNotebook } }, [phase]) // NB-06: closed during the timed mock
   const [failed, setFailed] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const inFlight = useRef(false)
@@ -226,6 +229,7 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
               <div className="ar1-end-acts">
                 <a className="pill small" href="/riffs/today/v2">See your plan on Today</a>
                 <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
+                <NotebookPaneButton skill={worst.skill} label="Beside this" />
               </div>
             </div>
           )}
