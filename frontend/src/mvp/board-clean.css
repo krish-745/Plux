@@ -1,0 +1,75 @@
+/*
+ * The Board on /mvp, cleaned (product lead, 5 Dec: "too much text and weird handwriting ... much more cleaner").
+ * `/` keeps the original's hand; everything here is under [data-edition='mvp'].
+ *
+ * - One face: the Board writes in the app's own type, not Virgil. Redefining --board (and --hand) inside .learn moves
+ *   every board rule (headings, rules, rungs, answers, the intro) at once.
+ * - Your chalk: the colour your points earned in You (economy.ts CHALK, tier from lifetime points) is the Board's ink,
+ *   set as --chalk on .learn. Lines, rings and the key words of a rule are drawn in it; words stay paper to read.
+ * - Clean geometry: SceneView's `crisp` draws true circles and straight lines; answers are solid soft tiles.
+ */
+
+[data-edition='mvp'] .learn {
+  --board: var(--ui);
+  --hand: var(--ui);
+  --board-word: normal;
+  --board-letter: -0.01em;
+  --chalk: var(--paper);
+  --chalk-soft: color-mix(in oklab, var(--chalk) 55%, transparent);
+  --chalk-faint: color-mix(in oklab, var(--chalk) 22%, transparent);
+}
+
+/* ── the heading: plain, bold, no underline bar; where it came from is a hover tip ── */
+/* centred, on the drawing's own axis: one line down the middle, not a left edge over a centred drawing */
+[data-edition='mvp'] .learn .focus { text-align: center; }
+[data-edition='mvp'] .learn .focus h2 { font-family: var(--ui); font-weight: 700; font-size: clamp(28px, 2.2vw, 34px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+[data-edition='mvp'] .learn .focus h2 mark { background: none; color: inherit; }
+[data-edition='mvp'] .learn .focus .mv-focus-from { display: none; }
+/* a fallback still says so, once, in words */
+[data-edition='mvp'] .learn .focus .mv-focus-from:has(.mv-fallback) { display: block; margin-top: 6px; }
+
+/* ── the drawing: chalk ink, crisp ── */
+[data-edition='mvp'] .sb-board.crisp text { font-family: var(--ui); font-weight: 600; letter-spacing: -0.01em; }
+[data-edition='mvp'] .sb-board.crisp .sb-node .ink,
+[data-edition='mvp'] .sb-board.crisp .sb-landed .ink { stroke: var(--chalk); stroke-width: 2; }
+[data-edition='mvp'] .sb-board.crisp path.sb-edge.ink { stroke: var(--chalk-soft); stroke-width: 1.75; }
+[data-edition='mvp'] .sb-board.crisp .ghostline { stroke: var(--chalk-faint); stroke-dasharray: none; }
+[data-edition='mvp'] .sb-board.crisp .sb-node.lit .ink, [data-edition='mvp'] .sb-board.crisp .sb-landed .ink { stroke: var(--good); }
+[data-edition='mvp'] .sb-board.crisp .sb-part.mark .ink { stroke: var(--brand-amber); }
+
+/* cells and bars: one quiet tile each, no dashes */
+[data-edition='mvp'] .sb-board.crisp .sb-bar rect, [data-edition='mvp'] .sb-board.crisp .sb-cell rect { fill: rgb(var(--paper-rgb) / 0.05); stroke: rgb(var(--paper-rgb) / 0.1); stroke-width: 1; }
+[data-edition='mvp'] .sb-board.crisp .sb-cell.head rect { fill: transparent; stroke: transparent; }
+[data-edition='mvp'] .sb-board.crisp .sb-cell.head text { font-size: 13px; font-weight: 600; fill: var(--faint); letter-spacing: 0; }
+[data-edition='mvp'] .sb-board.crisp .sb-bar rect.ink:not(.hit) { fill: var(--chalk-faint); stroke: var(--chalk-soft); }
+
+/* an answer on the drawing: a solid tile edged in your chalk, that fills on hover. No dashed boxes. */
+[data-edition='mvp'] .sb-board.crisp .sb-part.tap rect:not(.hit) { stroke: var(--chalk-soft); stroke-dasharray: none; stroke-width: 1.25; fill: rgb(var(--paper-rgb) / 0.06); transition: fill 150ms ease, stroke 150ms ease; }
+[data-edition='mvp'] .sb-board.crisp .sb-part.tap.hot rect:not(.hit) { fill: var(--chalk-faint); stroke: var(--chalk); }
+[data-edition='mvp'] .sb-board.crisp .sb-part.tap:focus-visible rect:not(.hit) { stroke: var(--chalk); stroke-width: 2.5; }
+/* the "?" spots: a soft disc, not a dashed ring */
+[data-edition='mvp'] .sb-board.crisp .slot.sb-tap circle:not(.hit) { fill: rgb(var(--paper-rgb) / 0.06); stroke: var(--chalk-soft); stroke-dasharray: none; stroke-width: 1.25; transition: fill 150ms ease; }
+[data-edition='mvp'] .sb-board.crisp .slot.sb-tap:hover circle:not(.hit), [data-edition='mvp'] .sb-board.crisp .slot.sb-tap:focus-visible circle:not(.hit) { fill: var(--chalk-faint); stroke: var(--chalk); }
+[data-edition='mvp'] .sb-board.crisp .slot.sb-tap text { fill: var(--chalk-soft); font-weight: 600; }
+[data-edition='mvp'] .sb-board.crisp .sb-key text.sb-note { fill: var(--faint); }
+[data-edition='mvp'] .sb-board.crisp .pencil .tip { fill: var(--chalk); }
+
+/* ── the rule: app type, the key words in chalk instead of underlined ── */
+[data-edition='mvp'] .learn .rule { font-family: var(--ui); font-size: var(--t-title, 22px); font-weight: 500; letter-spacing: -0.01em; color: var(--soft); text-wrap: balance; }
+[data-edition='mvp'] .learn .rule mark { background: none; color: var(--chalk); font-weight: 700; }
+
+/* ── the walk-through ladder: the same face, quieter ── */
+[data-edition='mvp'] .learn :is(.scaffold, .notyet, .rung) { font-family: var(--ui); letter-spacing: -0.01em; }
+
+/* ── Stuck?: the one label, its fine print in a tip ── */
+[data-edition='mvp'] .learn .mv-help > span[data-tip] { cursor: help; text-decoration: underline dotted rgb(var(--paper-rgb) / 0.3); text-underline-offset: 4px; }
+
+/* ── the Board's intro: a short line, the demo as the object, drawn in chalk ── */
+[data-edition='mvp'] .mv-intro-say { gap: 8px; }
+[data-edition='mvp'] .mv-intro-hand { font-family: var(--ui); font-size: var(--t-lead, 18px); font-weight: 500; letter-spacing: -0.01em; color: var(--soft); max-width: none; white-space: nowrap; }
+[data-edition='mvp'] .mv-intro .mv-demo { min-height: 96px; margin-top: 22px; }
+[data-edition='mvp'] .mv-intro .mv-demo-voice { gap: 5px; }
+[data-edition='mvp'] .mv-intro .mv-demo-voice i { width: 5px; height: 56px; border-radius: 3px; background: var(--chalk); }
+[data-edition='mvp'] .mv-intro .mv-demo-space span { font-family: var(--ui); font-weight: 600; color: var(--chalk); }
+[data-edition='mvp'] .mv-intro .mv-demo-prove span[data-last] { background: var(--chalk); box-shadow: none; }
+[data-edition='mvp'] .mv-intro-acts { margin-top: 26px; }
