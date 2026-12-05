@@ -37,6 +37,8 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, parseFocus, plain } from '@/scenes/focus'
 import { charOfWord, drawPlan, strokeFloor, voice } from '@/voice'
+import { useMicrophone } from 'voice-glow'
+import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
@@ -1548,12 +1550,12 @@ function createBoard(mvp = false, showTour = true) {
     if (inField(e) || S.browsing) return
     if (e.code === 'Space') {
       e.preventDefault()
-      S.listening = voice.state.sttUp
+      S.listening = true
     } else if (e.key === '/') {
       e.preventDefault()
       openTyping()
     } else if (e.key === 'v') {
-      S.listening = !S.listening && voice.state.sttUp
+      S.listening = !S.listening
     }
   }
   function onKeyUp(e: KeyboardEvent) {
@@ -1690,8 +1692,8 @@ export default function LearnBoard({ card }: { card?: string }) {
     if (!card) void b.connectLive()
   }, [card, b])
   useTrack(S, journey, voice.state)
-  /* The voice (src/voice): what the mic and the call are doing, for the dock. A mic or speech problem is said once, as
-     a toast, in words that name the way round it. */
+  /* The voice (src/voice): a mic or speech problem is said once, on the Board's own toast, in words that name the way
+     round it. The listening pill below takes the mic's level for its glow while the student holds to talk. */
   const V = voice.state
   useEffect(() => {
     if (!V.problem) return
@@ -1702,6 +1704,14 @@ export default function LearnBoard({ card }: { card?: string }) {
     }
     voice.state.problem = ''
   }, [V.problem, mvp, S])
+  const mic = useMicrophone()
+  const hearing = S.listening && V.sttUp
+  useEffect(() => {
+    if (hearing) void mic.start()
+    else mic.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hearing])
+  const transcribing = V.phase === 'transcribing'
   /* The Board follows the chosen persona's synthetic student on the backend. */
   const personaId = journey.personaId
   useEffect(() => {
@@ -2387,7 +2397,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         {phase !== 'done' && phase !== 'intro' && phase !== 'loading' && phase !== 'guess' && (
           <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing })} inert={S.browsing}>
             {/* One element the whole way: the capsule widens, the field opens inside it and the tools slide along. Nothing is swapped out. */}
-            <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 4 : 6, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
+            <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
                 <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
@@ -2431,24 +2441,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   <Icon name="close" bold size={26} />
                 </span>
               </button>
-              {/* VOX-03: hands-free is opt-in, one tap to start the call and one to end it; push to talk stays the default. */}
-              <button
-                className="tool call"
-                aria-label={V.call ? 'End the call' : 'Call Plux'}
-                aria-pressed={V.call}
-                aria-disabled={!V.sttUp}
-                data-tip={!V.sttUp ? 'Calls need speech on this build' : V.call ? 'End the call' : 'Call Plux, hands-free'}
-                onClick={() => V.sttUp && void voice.call(!V.call)}
-              >
-                <Icon name="spark" size={26} />
-              </button>
-              <button
-                className="tool"
-                aria-label="Talk"
-                aria-disabled={!V.sttUp}
-                data-tip={V.sttUp ? 'Talk, or hold Space' : 'Talk isn’t on this build. Type instead'}
-                onClick={() => V.sttUp && (S.listening = !S.listening)}
-              >
+              <button className="tool" aria-label="Talk" data-tip="Talk, or hold Space" onClick={() => (S.listening = !S.listening)}>
                 <Icon name="mic" bold size={26} />
               </button>
               <span className={cx('end', { on: phase === 'lesson' || (S.typing && !!S.draft) })}>
@@ -2468,14 +2461,12 @@ export default function LearnBoard({ card }: { card?: string }) {
                 </button>
                 )}
               </span>
-              {/* The mic's fill says what the voice is doing: listening while held, then the words being worked out. */}
-              <button
-                className={cx('listen', { on: S.listening || V.phase === 'transcribing' })}
-                aria-label={V.phase === 'transcribing' ? 'Getting your words' : 'Stop listening'}
-                tabIndex={S.listening ? 0 : -1}
-                onClick={() => (S.listening = false)}
-              >
-                <span>{V.phase === 'transcribing' ? 'Getting your words' : 'Listening'}</span>
+              {/* The listening pill, in the voice glow VoiceRoom uses: the mic's level while held, gathered while the words
+                  are worked out. Same spot and footprint as before. */}
+              <button className={cx('listen', { on: hearing || transcribing })} aria-label={transcribing ? 'Getting your words' : 'Stop listening'} tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
+                <Voice className="listen-glow" type="pill" stream={hearing ? mic.stream : null} level={0.3} thinking={transcribing} active={hearing || transcribing}>
+                  <span>{transcribing ? 'Getting your words' : 'Listening'}</span>
+                </Voice>
               </button>
             </div>
           </footer>

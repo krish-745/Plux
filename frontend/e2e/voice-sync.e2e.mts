@@ -7,13 +7,15 @@
  *
  * Writes the timing log to e2e/out/voice-timing.json and a mid-line shot to e2e/out/voice-sync.png.
  */
-import { writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
-type Ev = { what: string; at: number; t: number; seq: number | null; audio: number | null; n?: number; char?: number; chars?: number; duration?: number; cut?: boolean }
+type Ev = { what: string; at: number; t: number; seq: number | null; audio: number | null; n?: number; char?: number; chars?: number; duration?: number; cut?: boolean; lead?: number }
 
-/* Sound without a click, and Chrome's fake mic (a tone) with no permission prompt. */
-test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] } })
+/* Sound without a click, and Chrome's fake mic with no permission prompt: a tone, or FUNDA_E2E_STT_WAV's voice. */
+const WAV = process.env.FUNDA_E2E_STT_WAV
+const mic = WAV ? [`--use-file-for-fake-audio-capture=${WAV}`] : []
+test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...mic] } })
 
 test('caption words and pointer cues sit on the clip’s real duration', async ({ page }) => {
   await page.addInitScript(() => {
@@ -51,7 +53,7 @@ test('caption words and pointer cues sit on the clip’s real duration', async (
     const D = end.duration!
     const chars = end.chars!
     for (const w of line.filter((e) => e.what === 'word' && (e.n ?? 0) > 1)) wordOff.push(w.audio! - (w.char! / chars) * D)
-    for (const c of line.filter((e) => e.what === 'cue' && (e.char ?? 0) > 0)) cueOff.push(c.audio! - ((c.char! / chars) * D - 150))
+    for (const c of line.filter((e) => e.what === 'cue' && (e.char ?? 0) > 0)) cueOff.push(c.audio! - ((c.char! / chars) * D - (c.lead ?? 150)))
     const first = line.find((e) => e.what === 'start')!
     report.push(`seq ${end.seq}: ${Math.round(D)} ms clip, ${line.filter((e) => e.what === 'word').length} word steps, ${line.filter((e) => e.what === 'cue').length} cues, line took ${end.t - first.t} ms wall`)
   }
@@ -61,7 +63,7 @@ test('caption words and pointer cues sit on the clip’s real duration', async (
   }
   const sw = stat(wordOff)
   const sc = stat(cueOff)
-  report.push(`words vs their sound: ${JSON.stringify(sw)} ms`, `pointer vs its word less 150 ms: ${JSON.stringify(sc)} ms`)
+  report.push(`words vs their sound: ${JSON.stringify(sw)} ms`, `pointer and pencil vs their word less their lead (150 ms, 0 for a stroke): ${JSON.stringify(sc)} ms`)
   writeFileSync('e2e/out/voice-timing.txt', report.join('\n') + '\n')
   console.log(report.join('\n'))
   expect(sw.n).toBeGreaterThan(10)
@@ -99,5 +101,34 @@ test.describe('push to talk', () => {
     expect(barge!.at).toBeGreaterThan(0) // spoken_upto_ms
     expect(turn!.mode).toBe('ptt')
     expect(await page.evaluate(() => (window as unknown as W).__fundaVoice.state.heard)).toBe('why does seven go left')
+  })
+})
+
+/* The real mic path, no fakeStt: Chrome's fake capture plays a spoken WAV into getUserMedia, Space is held over it,
+   and Parakeet (public/speech, fetched by scripts/fetch-speech.sh) transcribes it in the worker. Needs the model and
+   a spoken clip, so it runs only when FUNDA_E2E_STT_WAV names one (a 16-bit mono WAV with about a second of silence
+   either side); FUNDA_E2E_STT_WORDS lists words it must hear. */
+test.describe('speech to text on this device', () => {
+  test.skip(!WAV || !existsSync('public/speech/manifest.json'), 'set FUNDA_E2E_STT_WAV and run scripts/fetch-speech.sh')
+  test.setTimeout(300_000)
+  test('a held Space over a real voice comes back as its words, sent as a ptt turn', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('funda.debug.voice', '1')
+      localStorage.removeItem('funda.voice.fakeStt')
+      sessionStorage.setItem('funda-board-intro', '1')
+    })
+    await page.goto('/mvp?mock#board/bst')
+    type W = { __fundaVoice: { state: { sttUp: boolean; phase: string; heard: string } }; __fundaVoiceLog?: (Ev & { text?: string; mode?: string })[] }
+    await expect.poll(() => page.evaluate(() => !!(window as unknown as Partial<W>).__fundaVoice?.state.sttUp), { timeout: 60_000 }).toBe(true)
+    await page.keyboard.down('Space')
+    await expect.poll(() => page.evaluate(() => (window as unknown as W).__fundaVoice.state.phase)).toBe('recording')
+    await page.waitForTimeout(4600)
+    await page.keyboard.up('Space')
+    await expect.poll(() => page.evaluate(() => (window as unknown as W).__fundaVoice.state.heard), { timeout: 240_000, intervals: [1000] }).not.toBe('')
+    const heard = await page.evaluate(() => (window as unknown as W).__fundaVoice.state.heard)
+    const ev = await page.evaluate(() => ((window as unknown as W).__fundaVoiceLog ?? []).filter((e) => e.what === 'heard' || e.what === 'turn' || e.what === 'stt-error'))
+    writeFileSync('e2e/out/stt-real.json', JSON.stringify({ heard, events: ev }, null, 2))
+    for (const w of (process.env.FUNDA_E2E_STT_WORDS ?? '').split(',').filter(Boolean)) expect(heard.toLowerCase()).toContain(w.toLowerCase())
+    expect(ev.find((e) => e.what === 'turn')).toMatchObject({ mode: 'ptt' })
   })
 })

@@ -20,6 +20,8 @@ import type { AudioSink, LiveClientLike, TurnMode, VoiceIn, VoiceLink } from './
 
 /** How long a line waits for its clip's first frame before it goes on as captions only. */
 export const FIRST_FRAME_WAIT_MS = 1500
+/** A line the server has said it will voice (a beat's say_seq) waits longer: a cold TTS's first frame took 3.2 s live. */
+export const SERVER_FIRST_FRAME_MS = 4000
 /** A press shorter than this is a tap, not speech: nothing is sent. */
 export const MIN_CLIP_MS = 400
 /** The live events the voice reads. */
@@ -93,6 +95,8 @@ export function createVoice(deps: VoiceDeps = {}) {
   /** Seqs the Board speaks itself: a beat's board_say lines (`say_seq`, sent before their say events) and the
    *  server's grade feedback. Only the Board's line clock plays these. */
   const boardSeqs = new Set<number>()
+  /** A beat's one-seq board_say lines by their text, so the Board's line finds its clip before the say event lands. */
+  const beatSeq = new Map<string, number>()
   function onEvent(ev: VoiceIn) {
     switch (ev.type) {
       case 'speech':
@@ -100,7 +104,11 @@ export function createVoice(deps: VoiceDeps = {}) {
         state.speechUp = ev.up || flag('funda.voice.synth')
         return
       case 'beat':
-        for (const c of ev.beat.commands) if (c.command === 'board_say') c.say_seq?.forEach((s) => boardSeqs.add(s))
+        for (const c of ev.beat.commands)
+          if (c.command === 'board_say') {
+            c.say_seq?.forEach((s) => boardSeqs.add(s))
+            if (c.say_seq?.length === 1) beatSeq.set(c.text, c.say_seq[0]!)
+          }
         return
       case 'graded':
         if (ev.feedback_say_seq !== undefined) boardSeqs.add(ev.feedback_say_seq)
@@ -204,7 +212,8 @@ export function createVoice(deps: VoiceDeps = {}) {
     if (!voiceOn()) return null
     const seq = seqOf?.(text)
     const bySeq = seq !== undefined ? player.get(seq) : null
-    const found = (bySeq && !bySeq.claimed && !bySeq.stopped ? bySeq : null) ?? player.find(text)
+    const early = !bySeq && serverSpeech && beatSeq.has(text) ? player.expect(beatSeq.get(text)!, text) : null
+    const found = (bySeq && !bySeq.claimed && !bySeq.stopped ? bySeq : null) ?? player.find(text) ?? (early && !early.claimed ? early : null)
     return found && (found.hasAudio || serverSpeech) ? found : synthFor(text, found)
   }
 
@@ -215,7 +224,7 @@ export function createVoice(deps: VoiceDeps = {}) {
     /* A chat-reply line still playing finishes first (the Board waits on its own ticks), then this line's sound. */
     while (player.speaking) await tick()
     let waited = 0
-    while (!clip.hasAudio && !clip.ended && !clip.stopped && waited < FIRST_FRAME_WAIT_MS) waited += Math.max(1, await tick())
+    while (!clip.hasAudio && !clip.ended && !clip.stopped && waited < (serverSpeech ? SERVER_FIRST_FRAME_MS : FIRST_FRAME_WAIT_MS)) waited += Math.max(1, await tick())
     if (clip.hasAudio && !clip.stopped && ctx()?.state === 'running') return clip
     log('fallback', 0, { why: !clip.hasAudio ? 'no_audio' : 'blocked' })
     clip.stop()
@@ -340,11 +349,15 @@ export function createVoice(deps: VoiceDeps = {}) {
       return letGo()
     }
     state.phase = 'transcribing'
+    const t0 = performance.now()
+    const clipMs = Math.round((pcm.length / 16000) * 1000) // before the worker takes the buffer
     try {
       const text = await stt.transcribe(pcm)
+      log('heard', performance.now() - t0, { clip_ms: clipMs, text })
       if (text.replace(/[^a-z0-9]/gi, '').length >= 2) sendTurn(text, mode)
       else letGo()
-    } catch {
+    } catch (err) {
+      log('stt-error', performance.now() - t0, { message: (err as Error).message })
       state.problem = 'Couldn’t make out the words. Try again, or type it.'
       letGo()
     } finally {
@@ -357,8 +370,14 @@ export function createVoice(deps: VoiceDeps = {}) {
 
   async function pressStart() {
     ensureCtx()
+    if (!state.sttUp) {
+      // Talk with no speech to text on this build: the Board's toast says so, and the mic lets go at once.
+      state.problem = 'Speech isn’t on in this build. Type instead: press /.'
+      if (board) board.listening = false
+      return
+    }
     barge()
-    if (!state.sttUp || state.call || ptt) return
+    if (state.call || ptt) return
     const p: Press = { mic: null, frames: [], open: true }
     ptt = p
     state.phase = 'recording'

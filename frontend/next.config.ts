@@ -13,11 +13,9 @@ const config: NextConfig = {
   reactStrictMode: false,
   // Kubai's barrel lists 800+ icons; only the few we import should reach the bundle.
   experimental: { optimizePackageImports: ['kubai-icons-react'] },
-  // The Board's live channel (src/live): with BOARD_API set (our own backend, e.g. a local API port), its HTTP routes
-  // are served same-origin. The socket connects to NEXT_PUBLIC_BOARD_WS directly. Unset: same-origin as deployed.
+  // Our own backend (prototype/api, uvicorn on 8000), same origin for the browser. Not an outside call.
   async rewrites() {
-    const api = process.env.BOARD_API?.replace(/\/$/, '')
-    return api ? [{ source: '/api/board/:path*', destination: `${api}/api/board/:path*` }] : []
+    return [{ source: '/api/:path*', destination: `${process.env.FUNDA_API ?? 'http://127.0.0.1:8000'}/api/:path*` }]
   }
 }
 

@@ -1000,16 +1000,13 @@ kbd { font: inherit; font-size: var(--t-caption); font-weight: 700; padding: 1px
 .veil.open .veil-page { opacity: calc(var(--bloom-amt) * 0.14); transition: opacity var(--bloom) ease 340ms; }
 
 /* Talking. The mic's own fill takes the whole pill, says one word, and a tap anywhere stops it. */
-.listen { position: absolute; inset: -1px; z-index: 3; display: flex; align-items: center; padding-left: 30px; border-radius: inherit; background: var(--primary); color: var(--primary-ink); font-size: var(--t-lead); font-weight: 700; visibility: hidden; clip-path: circle(0px at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 300ms var(--ease-settle), visibility 0s linear 300ms; }
+/* Its look is the voice glow (VoiceRoom's pill, src/agent/fx): a glossy sheet with the mic's level rising from its
+   bottom edge, gathered into one beam while the words are worked out. Same reveal, spot and footprint as before. */
+.listen { position: absolute; inset: -1px; z-index: 3; padding: 0; border-radius: inherit; background: linear-gradient(180deg, rgb(var(--paper-rgb) / 0.08), transparent 55%), var(--stock-up, var(--ground)); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.14); color: var(--text); font-size: var(--t-lead); font-weight: 700; visibility: hidden; clip-path: circle(0px at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 300ms var(--ease-settle), visibility 0s linear 300ms; }
 .listen.on { visibility: visible; clip-path: circle(160% at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 520ms var(--ease-settle), visibility 0s; }
 .listen span { opacity: 0; translate: -8px 0; transition: opacity 120ms ease, translate 200ms ease; }
 .listen.on span { opacity: 1; translate: 0 0; transition: opacity 240ms ease 150ms, translate 420ms var(--ease-settle) 150ms; }
-/* Voice tools (src/voice). With no speech to text on this build the mic and the call stay put but go quiet: dimmed by
-   filter (never opacity), no hover fill, the tip says why. A live call holds the tool lit in the one accent. */
-.dock .tool[aria-disabled='true'] { filter: saturate(0) brightness(0.55); cursor: not-allowed; }
-.dock .tool[aria-disabled='true']:hover { background: none; color: var(--icon); }
-.dock .tool[aria-disabled='true']:active { transform: none; }
-.dock .tool.call[aria-pressed='true'] { background: var(--glass-on); color: var(--accent); }
+.listen > .listen-glow { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 30px; border-radius: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .veil-tint, .veil-page { animation: none; }

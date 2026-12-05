@@ -230,3 +230,44 @@ describe('chat-reply lines', () => {
     expect(await r.v.lineText(99, 0)).toBeNull()
   })
 })
+
+describe('a cold voice', () => {
+  it('a beat line the Board starts before its say event still gets its audio when the first frame comes 3 s late', async () => {
+    const r = rig()
+    r.v.onEvent({ type: 'beat', session_id: 's', index: 0, beat: { name: 'placement', commands: [{ command: 'board_say', text: LINE, say_seq: [7] }] } })
+    let ms = 0
+    const running = r.v.line(LINE, {
+      tick: async () => {
+        r.c.currentTime += 0.02
+        ms += 20
+        if (ms === 3000) {
+          r.v.onEvent({ type: 'say', seq: 7, text: LINE, focus: [] })
+          r.v.onAudio(7, tone(1200))
+          r.v.onAudioEnd(7, 1200)
+        }
+        await flush()
+        return 20
+      },
+      show: () => {}
+    })
+    expect(await running).toMatchObject({ voiced: true })
+    expect(r.started.length).toBeGreaterThan(0)
+  })
+})
+
+describe('speech to text down', () => {
+  it('pressing Talk says so on the Board’s toast, lets the mic go at once, and never stops Plux', async () => {
+    const { c, started } = fakeCtx()
+    const v = createVoice({ ctx: () => c, sttAvailable: async () => false, mic: async () => ({ rate: 16000, close() {} }) })
+    const S = proxy({ listening: false, muted: false, paused: false })
+    v.attach(S)
+    await flush()
+    S.listening = true
+    await flush()
+    await flush()
+    expect(S.listening).toBe(false)
+    expect(v.state.problem).toMatch(/Speech isn’t on/)
+    expect(v.state.phase).not.toBe('recording')
+    expect(started).toHaveLength(0)
+  })
+})
