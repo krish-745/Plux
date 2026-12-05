@@ -26,7 +26,7 @@ CASES = {
     ),
     2: (
         "Reduce credits or elective slots",
-        (LEVERS + "::test_credits_lever_needs_the_rule_rows",),
+        (LEVERS + "::test_credits_lever_replans_within_the_rules_or_refuses_with_the_best_option",),
         None,
     ),
     3: (
