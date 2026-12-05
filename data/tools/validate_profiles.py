@@ -25,8 +25,16 @@ for p in P:
         g=x.get('grade_point')
         if g is None:warn.append(f"{i}: {x['code']} no grade_point")
         elif not 0<=g<=10:E(i,f'grade_point {g}')
-    for b in p['backlogs']:
-        pass
+    cs=[x for x in p['courses_completed'] if x.get('grade_point') is not None]
+    tc=sum(x['credits'] for x in cs)
+    if c is not None and tc:
+        m=sum(x['credits']*x['grade_point'] for x in cs)/tc
+        if abs(c-m)>0.06:E(i,f'cgpa {c} != credit-weighted mean of grades {m:.2f}')
+    h=p['goal'].get('history') or []
+    seq=[x['type'] for x in h]+[p['goal'].get('type')]
+    dates=[x['until'] for x in h]
+    if dates!=sorted(set(dates)):E(i,'goal history dates not strictly increasing')
+    if any(a==b for a,b in zip(seq,seq[1:])):E(i,'goal history step equals the next goal')
 blob=json.dumps(P)
 for pat,n in[(r'[\w.+-]+@[\w-]+\.[\w.]+','email'),(r'\b\d{2}[A-Za-z]{2,4}\d{3,5}\b','roll-like'),(r'[A-Za-z]:\|/Users/|/home/','path'),(r'(?i)\bIIT\b|indian institute','institute name')]:
     m=re.findall(pat,blob)
