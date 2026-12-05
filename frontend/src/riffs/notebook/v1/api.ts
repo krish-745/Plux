@@ -117,11 +117,11 @@ export function historyOf(rows: Row[], now = Date.now()): LiveVersion[] {
     .reverse()
 }
 
-export const listRows = (student = sid()) => get<Row[]>(`/api/students/${student}/notebook`)
-export const saveRow = (body: Save, student = sid()) => post<Row>(`/api/students/${student}/notebook`, body)
-export const versionRows = (blockId: string, student = sid()) => get<Row[]>(`/api/students/${student}/notebook/${blockId}/versions`)
-export const historyRows = (student = sid()) => get<Row[]>(`/api/students/${student}/notebook/history`)
-export const deleteRow = (blockId: string, student = sid()) => api<{ deleted: string }>(`/api/students/${student}/notebook/${blockId}`, { method: 'DELETE' })
+export const listRows = (student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook`)
+export const saveRow = (body: Save, student = sid()) => post<Row>(`/api/students/${encodeURIComponent(student)}/notebook`, body)
+export const versionRows = (blockId: string, student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}/versions`)
+export const historyRows = (student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/history`)
+export const deleteRow = (blockId: string, student = sid()) => api<{ deleted: string }>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}`, { method: 'DELETE' })
 
 /** The backend can't be reached at all: the only case where the sample stands in for the notebook. */
 export const DOWN = Symbol('down')
