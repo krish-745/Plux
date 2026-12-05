@@ -46,6 +46,7 @@ from prototype.api import (
     digest,
     behaviour,
     habits,
+    you_prefs,
     db,
     explain,
     gate_mock,
@@ -162,6 +163,7 @@ app.include_router(onboarding_v4.router)  # the chat onboarding (frontend riff o
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(habits.router)  # T227 (G-5): weekly habit rollup, opt-in
+app.include_router(you_prefs.router)  # You page: the student's own settings and disputes
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
