@@ -497,3 +497,22 @@ def test_hybrid_a_failed_or_cut_model_never_reaches_the_student(hybrid, monkeypa
         assert _settled(mod)
     assert not mod.has_lesson("adjacency_matrix")  # nothing half-written is cached
     assert mod.lesson_for("adjacency_matrix")[1] == "explain"
+
+
+def test_an_aside_or_chat_about_the_lesson_never_swaps_the_board(live, monkeypatch):
+    mod, tc = live
+    script(mod, monkeypatch, LESSON + [{"text": "Fine, thanks."}, *LESSON])
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        first = turn(ws, "Teach me this one")
+        conv = next(e for e in first if e["type"] == "turn_start")["conversation_id"]
+        assert "scene_start" in kinds(first)
+        ws.send_json({"type": "turn", "text": "hi, how are you? recursion is fun", "conversation_id": conv,
+                      "voice": False, "mode": "type", "aside": True})
+        chat = collect(ws)
+        assert "scene_start" not in kinds(chat) and "beat" not in kinds(chat)
+        assert "".join(e["text"] for e in chat if e["type"] == "text_delta")
+        # no aside flag, but a lesson is open and the student isn't asking to learn: chat only, even if the
+        # agent reaches for open_lesson or the words name another card
+        third = turn(ws, "why is shortest job first unfair to long jobs?", conversation_id=conv)
+        assert "scene_start" not in kinds(third)

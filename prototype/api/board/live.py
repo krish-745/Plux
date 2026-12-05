@@ -59,6 +59,9 @@ RELATION = re.compile(r"\b(?:link(?:ed|s)?|relat(?:e|ed|es|ion|ionship)|connect(
                       r"difference between|similar(?:ity)?|versus|vs)\b", re.I)
 VOICE_ASK = ("Your reply is read aloud: at most 3 short sentences, plain words, numerals, no lists, code or note ids. "
              "Detail goes on the Board.")
+LEARN = re.compile(r"\b(?:teach|learn|show me|explain|walk me through|lesson on|start)\b", re.I)
+ASIDE_ASK = ("The student is chatting or asking a side question while a lesson is open. Answer it in chat, briefly; "
+             "don't start a lesson.")
 TEACH_ASK = ("If the student asks to learn something, teach it straight away; the Board shows the lesson. While you "
              "talk you may draw or point on the Board with the board_* tools (at most 2).")
 # Code's words for the stock lessons: a skill the student's words name outright (whole-word prefixes, lower case).
@@ -726,6 +729,7 @@ class TurnReq(BaseModel):
     conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
     voice: bool = False
     mode: Literal["type", "ptt", "call"] = "type"
+    aside: bool = False  # a side question or chat: Plux answers in chat only and never opens or switches a lesson
 
 
 class Turn:
@@ -781,7 +785,10 @@ class Turn:
         earlier = [t["text"] for t in history if t["role"] == "student"][-1:]
         gtext = req.text if relation else " ".join([*earlier, req.text])
 
-        page: dict = {"screen": "board", "ask": TEACH_ASK}
+        # A lesson opens only when nothing is on the Board or the student asks to learn something; chatting about the
+        # lesson on screen (or a by-the-way) never swaps it out.
+        teach = not req.aside and (not board or bool(LEARN.search(req.text)))
+        page: dict = {"screen": "board", "ask": TEACH_ASK if teach else ASIDE_ASK}
         if board:
             page.update(topic=board["skill"], board=f"The Board is showing a lesson on {board['name']}.")
         if req.voice:
@@ -792,7 +799,9 @@ class Turn:
         try:
             ground_f = pool.submit(GROUND, sid, gtext)
             pick_f = None
-            if relation:
+            if not teach:
+                agent_f = pool.submit(self._agent, req.text, page, history)
+            elif relation:
                 page["ask"] = self._relation(ground_f, board, req.text) + (" " + VOICE_ASK if req.voice else "")
                 agent_f = pool.submit(self._agent, req.text, page, history)
             else:
@@ -813,7 +822,7 @@ class Turn:
                     grounded = {"skills": [], "near": []}
         finally:
             pool.shutdown(wait=False)
-        if not relation and not self.picked:
+        if teach and not relation and not self.picked:
             late = late_pick(out, grounded)
             if late:
                 self._lesson(*late)
@@ -826,7 +835,7 @@ class Turn:
         from prototype.api.modeldoor.door import call_meta
         from prototype.api.plux.agent import TurnIn, run_turn
 
-        ctx = {"page": page, "btw": False, "end": False, "off_record": False, "history": history}
+        ctx = {"page": page, "btw": bool(self.req.aside), "end": False, "off_record": False, "history": history}
 
         def on_tool(name: str, args: dict, result: Any) -> None:
             self.gate.tool_result(result)
