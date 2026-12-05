@@ -31,6 +31,22 @@ describe('composed figures on the Board', () => {
     expect(st.figures).toEqual([])
   })
 
+  it('a split with only the drawing in its first slot is drawn as the centred one-column stage', () => {
+    const board = { ...emptyBoard(), template: 'split' as const, drawSlot: 'left' as const, drawn: true }
+    const { container } = render(<LiveStage board={board} drawing={<i data-testid="checked" />} />)
+    const stage = container.querySelector('.lv-stage')!
+    expect(stage.classList.contains('lv-single')).toBe(true)
+    expect(stage.classList.contains('lv-split')).toBe(false)
+    expect(container.querySelectorAll('.lv-slot')).toHaveLength(1)
+  })
+
+  it('a split with the drawing and a figure keeps both columns', () => {
+    const { beats } = arrive('bst_search_insert')
+    const st = play(beats.slice(0, 3).flatMap((b) => b.commands))
+    const { container } = render(<LiveStage board={st} drawing={<i />} />)
+    expect(container.querySelector('.lv-stage')!.classList.contains('lv-split')).toBe(true)
+  })
+
   it('a compose with no layout is not drawn', () => {
     const { beats } = arrive('dns_lookup')
     const draw = beats[0]!.commands.find((c) => c.command === 'board_draw') as Extract<Command, { command: 'board_draw' }>
