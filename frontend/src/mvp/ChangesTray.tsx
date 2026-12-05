@@ -1,13 +1,17 @@
 /**
  * The changes tray (NAV-03): opens from the dock, lists what Plux changed or proposed today, each with Accept or Undo.
+ * Built from the system's own parts (ui-raised, RowGroup, ActRow, .pill, EmptyState). It scrolls itself and holds the wheel
+ * (overscroll-behavior), and the page-level wheel handlers leave it alone (`inOverlay`, base/overlay.ts).
  * Two directions are kept behind the dev picker (`?dev&proto=tray&v=1|2`): Sheet rises out of the dock like a reply;
  * Ledger slides in from the right edge as a day's timeline. Sheet is the default.
  */
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
+import { ActRow, RowGroup } from '@/base/Sheet'
 import { useTrack } from '@/base/store'
 import { journey } from '@/base/journey'
+import { bar, loadBar } from './barLive'
 import { log } from './log'
 import { edits, notebook } from './notebook'
 import { KIND_WORD, trayAccept, trayDecline, trayItems, trayRedo, trayUndo, type TrayItem } from './tray'
@@ -19,7 +23,8 @@ export type TrayLook = 'sheet' | 'ledger'
 
 /** The items, or a dev fixture when `?dev&data=worst|empty|one` is set (break-ui). */
 function useItems(): TrayItem[] {
-  useTrack(log, notebook, journey, edits)
+  useTrack(log, notebook, journey, edits, bar)
+  useEffect(() => void loadBar(), [])  // the student's own proposals and plan history (the top bar loads its own counts)
   const d = devData()
   if (d === 'empty') return []
   if (d === 'one') return trayItems().slice(0, 1)
@@ -27,49 +32,44 @@ function useItems(): TrayItem[] {
   return trayItems()
 }
 
-function Row({ it, i }: { it: TrayItem; i: number }) {
-  const icon = it.kind === 'plan' ? 'map' : it.kind === 'notebook' ? 'notes' : 'spark'
+const ICON: Record<TrayItem['kind'], string> = { plan: 'map', notebook: 'notes', memory: 'spark' }
+
+/** What a settled change says it is, quietly, ahead of its why. */
+const stateWord = (it: TrayItem) => (it.state === 'done' ? (it.you ? 'Done by you' : 'Done by Plux') : it.state === 'undone' ? 'You undid it' : it.state === 'settled' ? (it.said ?? 'Settled') : '')
+
+/** One change, an object with its one action: Accept or Undo sits right under its words. */
+function Row({ it }: { it: TrayItem }) {
+  const word = stateWord(it)
   return (
-    <li className={cx('fa-tray-item', `is-${it.state}`)} style={{ '--i': i } as CSSProperties}>
-      <span className="fa-tray-kind" aria-hidden="true">
-        <Icon name={icon} size={18} />
-      </span>
-      <div className="fa-tray-copy">
-        <small>
-          {KIND_WORD[it.kind]} · {it.state === 'waiting' ? 'Waiting for you' : it.state === 'done' ? (it.you ? 'Done by you' : 'Done by Plux') : it.state === 'undone' ? 'You undid it' : (it.said ?? 'Settled')}
-        </small>
-        <b>{it.title}</b>
-        {it.why && <p>{it.why}</p>}
-      </div>
-      <div className="fa-tray-acts">
-        {it.state === 'waiting' && (
-          <>
-            <button type="button" className="pill small accent" onClick={() => trayAccept(it)}>
-              Accept
-            </button>
-            <button type="button" className="pill small ghosted" onClick={() => trayDecline(it)}>
-              Not this
-            </button>
-          </>
-        )}
-        {it.state === 'done' && (
-          <button type="button" className="pill small ghosted" onClick={() => trayUndo(it)}>
-            <Icon name="undo" size={14} /> Undo
+    <ActRow icon={ICON[it.kind]} tint={it.state === 'waiting' ? 'var(--brand-amber)' : undefined} dim={it.state === 'undone' || it.state === 'settled'} title={<><span className="sr-only">{KIND_WORD[it.kind]}: </span>{it.title}</>} meta={[word, it.why].filter(Boolean).join(' · ') || undefined}>
+      {it.state === 'waiting' && (
+        <>
+          <button type="button" className="pill small accent" onClick={() => trayAccept(it)}>
+            Accept
           </button>
-        )}
-        {it.state === 'undone' && it.kind === 'plan' && (
-          <button type="button" className="pill small ghosted" onClick={() => trayRedo(it)}>
-            Put back
+          <button type="button" className="pill small ghosted" onClick={() => trayDecline(it)}>
+            Not this
           </button>
-        )}
-      </div>
-    </li>
+        </>
+      )}
+      {it.state === 'done' && (
+        <button type="button" className="pill small ghosted" onClick={() => trayUndo(it)}>
+          <Icon name="undo" size={14} /> Undo
+        </button>
+      )}
+      {it.state === 'undone' && it.kind === 'plan' && (
+        <button type="button" className="pill small ghosted" onClick={() => trayRedo(it)}>
+          Put back
+        </button>
+      )}
+    </ActRow>
   )
 }
 
 export default function ChangesTray({ look = 'sheet', onClose }: { look?: TrayLook; onClose: () => void }) {
   const items = useItems()
-  const wait = items.filter((x) => x.state === 'waiting').length
+  const waiting = items.filter((x) => x.state === 'waiting')
+  const rest = items.filter((x) => x.state !== 'waiting')
   const head = useRef<HTMLHeadingElement>(null)
   /* Focus lands on the heading so a screen reader hears what opened; Esc closes it (NAV-06). */
   useEffect(() => {
@@ -78,8 +78,9 @@ export default function ChangesTray({ look = 'sheet', onClose }: { look?: TrayLo
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [onClose])
+  const wait = waiting.length
   return (
-    <section className={cx('fa-tray', `fa-tray--${look}`)} role="dialog" aria-labelledby="fa-tray-h" data-dock-keep>
+    <section className={cx('fa-tray ui-raised', `fa-tray--${look}`)} role="dialog" aria-labelledby="fa-tray-h" data-dock-keep>
       <header className="fa-tray-head">
         <div>
           <h2 id="fa-tray-h" ref={head} tabIndex={-1}>
@@ -94,11 +95,22 @@ export default function ChangesTray({ look = 'sheet', onClose }: { look?: TrayLo
       {items.length === 0 ? (
         <EmptyState scene="clear" size="inline">Nothing changed today. Anything Plux moves shows up here, with Undo.</EmptyState>
       ) : (
-        <ol className="fa-tray-list">
-          {items.map((it, i) => (
-            <Row key={it.id} it={it} i={i} />
-          ))}
-        </ol>
+        <div className="fa-tray-list">
+          {waiting.length > 0 && (
+            <RowGroup label="Waiting for you" note={waiting.length}>
+              {waiting.map((it) => (
+                <Row key={it.id} it={it} />
+              ))}
+            </RowGroup>
+          )}
+          {rest.length > 0 && (
+            <RowGroup label="Done today" note={rest.length}>
+              {rest.map((it) => (
+                <Row key={it.id} it={it} />
+              ))}
+            </RowGroup>
+          )}
+        </div>
       )}
     </section>
   )

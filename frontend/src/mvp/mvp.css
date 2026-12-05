@@ -476,10 +476,11 @@
 
 /* ── The header on /mvp: one line, nothing boxed. The mark on the left, the places in the middle, the streak and points
       on the right, all on the same 40px tiles. A soft fade behind it keeps it readable when a page scrolls under. ── */
-html[data-edition='mvp'] header.top { transition: padding-right 560ms var(--ease-settle); } /* matched by eye to the professor's glide: kept as the lead set it */
-/* The bar holds still across places (lead, 5 Dec): on Today, where Plux is the page's and the corner stands empty, the
-   meters keep the spot they have everywhere else instead of sliding into the corner. */
-@media (min-width: 901px) { html[data-edition='mvp'] header.top.no-m { padding-right: 116px; } }
+/* Plux sits in the bar's right corner, on the bar's line (lead, 6 Dec: "Plux should be up there"). The counts shift left
+   to keep its slot, the same on every page, so nothing glides when the place changes. */
+@media (min-width: 901px) {
+  html[data-edition='mvp'] header.top, html[data-edition='mvp'] header.top.no-m { padding-right: 116px; }
+}
 html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: var(--header-fade); }
 
 /*

@@ -6,17 +6,24 @@
  * in words) and the student's own say. "That's wrong" offers a 60-second check or "Disputed for now", which keeps
  * both views. After a check, only the words the evidence changed ink in amber, with a dated proof mark.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { hideUnbuilt } from '@/base/demoFlags'
+import LiveClaim from './LiveClaim'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { BELIEFS, CLAIM, PROOF_WORD, READS, STOPS, SURE_WORD, belief } from '../data'
+import { CLAIM, PROOF_WORD, READS, STOPS, SURE_WORD } from '../data'
+import { beliefOf, beliefs, claimShown, live, you } from '../state'
+import { loadYou } from '../api'
+import { disputeK, errorAt, prefs, undisputeK } from '../api-prefs'
 import { explain } from '../explain'
 import {
-  cancelCheck, claimLater, claimPick, claimStart, dispute, nextQ, pick, record, startCheck, undispute,
+  cancelCheck, claimLater, claimPick, claimStart, nextQ, pick, record, startCheck,
 } from '../record'
 
-const name = (id: string) => STOPS.find((s) => s.id === id)?.t ?? id
+const name = (id: string) => live.names[id] ?? STOPS.find((s) => s.id === id)?.t ?? id
+/** a belief's state; a live id the store hasn't seeded yet (or after the dev reset) reads as not started */
+const stOf = (id: string) => record.beliefs[id] ?? { state: 'not_started' as const, line: '', sure: 'none' as const, inked: null, provedOn: null, disputed: null }
 
 /** The line, with the words the last check changed inked in amber (the re-ink plays once, on mount). */
 function Line({ text, inked }: { text: string; inked: string | null }) {
@@ -52,8 +59,8 @@ const ICON: Record<string, string> = { proven: 'check', practising: 'cycle', rev
 
 /** Plux's why, said in the sidebar: the reason, your say, how sure and from what, the sources as its citations */
 function ask(id: string) {
-  const b = belief(id)!
-  const st = record.beliefs[id]!
+  const b = beliefOf(id)!
+  const st = stOf(id)
   const say = st.disputed ? ` You say ${st.disputed.yours}; both views stay until a check.` : b.say ? ` You say ${b.say}. That counts as told, not proven.` : ''
   const from = b.n === 0 ? ' I have nothing to go on yet.' : ` ${SURE_WORD[st.sure].replace('Plux isn’t', 'I’m not').replace('Plux is', 'I’m')}, from ${b.n} ${b.n === 1 ? 'piece' : 'pieces'} of evidence.`
   explain(`Why do you think that about ${name(id)}?`, `${b.why}${say}${from}`, b.sources.map((x) => `${x.what}, ${x.day}`), { id, t: name(id), state: st.state, line: st.line })
@@ -61,9 +68,9 @@ function ask(id: string) {
 
 /** one skill, as one of Today's rows: its mark, its name and line, its word. A tap asks Plux why, in the sidebar. */
 function Row({ id, on, onPick }: { id: string; on: boolean; onPick: () => void }) {
-  useTrack(record)
-  const st = record.beliefs[id]!
-  const b = belief(id)!
+  useTrack(record, live)
+  const st = stOf(id)
+  const b = beliefOf(id)!
   const [arguing, setArguing] = useState(false)
   const checking = record.check?.id === id
   return (
@@ -84,13 +91,13 @@ function Row({ id, on, onPick }: { id: string; on: boolean; onPick: () => void }
               {b.check
                 ? <button type="button" className="pill small matte accent" onClick={() => { setArguing(false); startCheck(id) }}>Take the check</button>
                 : <span className="yr-faint">No check for this yet, so it stays your word.</span>}
-              <button type="button" className="yr-link" onClick={() => { dispute(id); setArguing(false) }}>Mark disputed for now</button>
+              <button type="button" className="yr-link" onClick={() => void disputeK(id).then((ok) => ok && setArguing(false))}>Mark disputed for now</button>
               <button type="button" className="yr-link" onClick={() => setArguing(false)}>Never mind</button>
             </>
           ) : st.disputed ? (
             <>
               {b.check && <button type="button" className="pill small matte accent" onClick={() => startCheck(id)}>Settle it</button>}
-              <button type="button" className="yr-link" onClick={() => undispute(id)}>Drop the dispute</button>
+              <button type="button" className="yr-link" onClick={() => void undisputeK(id)}>Drop the dispute</button>
             </>
           ) : (
             <>
@@ -108,7 +115,7 @@ function Row({ id, on, onPick }: { id: string; on: boolean; onPick: () => void }
 /** The 60-second check, inline: answer first, the right one shows only after you pick. */
 function Check({ id }: { id: string }) {
   useTrack(record)
-  const b = belief(id)!
+  const b = beliefOf(id)!
   const c = record.check!
   const q = b.check![c.i]!
   const picked = c.picked[c.i]
@@ -190,17 +197,20 @@ function Reads() {
 }
 
 export default function Beliefs() {
-  useTrack(record)
+  useTrack(record, live, prefs, you)
+  useEffect(loadYou, [])
   const [on, setOn] = useState<string | null>(null)
-  const ids = [...BELIEFS].sort((a, b) => (record.beliefs[a.id]!.disputed ? -1 : 0) - (record.beliefs[b.id]!.disputed ? -1 : 0) || RANK[record.beliefs[a.id]!.state]! - RANK[record.beliefs[b.id]!.state]!).map((b) => b.id)
+  const ids = [...beliefs()].sort((a, b) => (stOf(a.id).disputed ? -1 : 0) - (stOf(b.id).disputed ? -1 : 0) || RANK[stOf(a.id).state]! - RANK[stOf(b.id).state]!).map((b) => b.id)
   return (
     <div className="yr-beliefs">
       <Summary />
-      <Claim />
+      {errorAt('beliefs') && <p className="yr-receipt" role="alert">{errorAt('beliefs')}</p>}
+      {claimShown() && !hideUnbuilt && <Claim />}
+      {hideUnbuilt && <LiveClaim />}
       <ul className="yr-list" aria-label="Skills">
         {ids.map((id) => <Row key={id} id={id} on={on === id} onPick={() => setOn(id)} />)}
       </ul>
-      <Reads />
+      {claimShown() && <Reads />}
     </div>
   )
 }

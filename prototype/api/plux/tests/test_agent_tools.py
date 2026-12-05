@@ -420,8 +420,9 @@ def test_a_kind_with_no_seeded_brief_is_unsupported(on):
 
 
 def test_code_picks_briefs_in_turn(on):
-    picks = [modality.start("S1", "GOAL_QUANT", "M5", None, "")["brief_id"] for _ in range(6)]
-    assert picks[:5] == roleplay.briefs_for("M5") and picks[5] == picks[0]
+    ids = roleplay.briefs_for("M5")  # 15 since T246 added ten more probability briefs; the cycle length is theirs
+    picks = [modality.start("S1", "GOAL_QUANT", "M5", None, "")["brief_id"] for _ in range(len(ids) + 1)]
+    assert picks[:len(ids)] == ids and picks[-1] == picks[0]
 
 
 def test_start_modality_works_with_only_the_agent_flag(on):
@@ -436,7 +437,7 @@ def test_start_modality_works_with_only_the_agent_flag(on):
 
 # -- role play (04c §2, Q-ROLECAP) -----------------------------------------------------------------------
 def test_every_seeded_brief_fits_400_tokens():
-    assert len(roleplay.briefs()) == 10
+    assert len(roleplay.briefs()) == 20  # 15 probability (M5) + 5 professor (M6), T246
     for b in roleplay.briefs():
         assert roleplay.fits(b), b
 

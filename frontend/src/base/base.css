@@ -1326,6 +1326,14 @@ html[data-edition='mvp'] .dock::before { background: radial-gradient(64% 160% at
 html[data-edition='mvp'] .dock.open::before { opacity: 0.8; }
 html[data-edition='mvp'] .mascot:hover ~ .navp .navp-bar:not(.open)::before { opacity: 0.35; }
 html[data-edition='mvp'] :is(.veil-tint, .veil-page, .veil-crest) { display: none; }
+/* The bloom behind the open bar is a fade, not a growth: the pool used to widen from nothing to 500vw by 400vh, so every
+   frame of the bar opening was a layout and a new mask and backdrop blur over the page (about 550 ms of dropped frames
+   a click on Today; opacity alone drops it to the page's own idle cost). It sits at the page's size and takes opacity only;
+   the dust keeps its own rise. */
+html[data-edition='mvp'] :is(.veil-pool, .veil-rise) { left: 0; bottom: 0; width: 100%; height: 100%; translate: none; -webkit-mask-image: none; mask-image: none; }
+html[data-edition='mvp'] .veil-pool { opacity: 0; visibility: hidden; transition: opacity calc(var(--bloom) * 0.5) ease, visibility 0s linear calc(var(--bloom) * 0.5); }
+html[data-edition='mvp'] .veil.open .veil-pool { opacity: 1; visibility: visible; transition: opacity calc(var(--bloom) * 0.5) var(--ease-bloom) 90ms, visibility 0s; }
+html[data-edition='mvp'] .veil-rise { transition: none; }
 html[data-edition='mvp'] .veil::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: radial-gradient(78% 52% at 50% 106%, rgb(240 179 106 / 0.28), rgb(233 135 107 / 0.14) 45%, transparent 76%), radial-gradient(48% 34% at 50% 0%, rgb(216 162 94 / 0.08), transparent 70%);
   transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1); }
@@ -1338,3 +1346,5 @@ html[data-edition='mvp'] .dock.open { border-color: rgb(240 179 106 / 0.22); box
 /* /mvp: the page never scrolls sideways. clip (not hidden) keeps sticky and fixed parts working; inner scrollers that
    need a sideways scroll keep their own overflow. */
 html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
+/* Dev only: on the riffs DialKit sits top right; it starts under the top bar so Plux keeps the bar's corner (lead, 6 Dec). */
+.dialkit-panel[data-position='top-right'] { top: 120px; max-height: calc(100dvh - 120px - 16px); }

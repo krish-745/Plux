@@ -5,7 +5,7 @@
  * Beside it the runway: credits, the rules with their sources, and the completed CGPA kept apart from the projection.
  * An unknown CGPA is asked for, never assumed. Grades shape the plan; only checks make something Proven.
  */
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import UnderTabs from '../Tabs'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import Icon from '@/base/Icon'
@@ -14,7 +14,7 @@ import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
 import { nowTerm, you } from '../state'
 import { addTypedRow, cgpa, importConfirm, importDrop, importEdit, importFix, importPick, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
-import { more, saveCgpa, underTest } from '../api-more'
+import { addRecordRow, more, saveCgpa, underTest } from '../api-more'
 import { errorAt, prefs } from '../errors'
 import { ACCEPT, LETTERS, problem, ready as transcriptReady, type EditRow } from '@/riffs/onboarding/v4/transcript'
 import { hideUnbuilt } from '@/base/demoFlags'
@@ -256,11 +256,61 @@ function Rules() {
   )
 }
 
+/** nothing on file: enter a CGPA and term rows by hand, saved through the record route (a grade is required there) */
+function FirstEntry() {
+  const [term, setTerm] = useState('1')
+  const [code, setCode] = useState('')
+  const [credits, setCredits] = useState('')
+  const [grade, setGrade] = useState('')
+  const [cg, setCg] = useState('')
+  const [msg, setMsg] = useState<string | null>(null)
+  const [saved, setSaved] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const add = async (e: FormEvent) => {
+    e.preventDefault()
+    const cr = Number(credits)
+    if (!code.trim()) return setMsg('Add the course code.')
+    if (!(cr >= 0) || credits === '') return setMsg('Add the credits.')
+    if (!grade) return setMsg('Pick a grade. A row needs one to be saved.')
+    setBusy(true)
+    const err = await addRecordRow({ term: Number(term), code, credits: cr, grade: grade as Grade })
+    setBusy(false)
+    if (err) return setMsg(err)
+    setMsg(null); setSaved((n) => n + 1); setCode(''); setCredits(''); setGrade('')
+    await reloadRecord()
+  }
+  const saveCg = async () => {
+    const n = Number(cg)
+    if (!(n > 0 && n <= 10)) return setMsg('Your CGPA is a number up to 10.')
+    setMsg((await saveCgpa(n, true)) ? 'Saved your CGPA.' : 'Couldn’t save your CGPA. Nothing changed; try again.')
+  }
+  return (
+    <div className="yr-import">
+      <p><b>Add what you have.</b> <span className="yr-faint">One row per course. Plux won’t guess a grade.</span></p>
+      <form className="yr-ask" onSubmit={(e) => void add(e)}>
+        <span className="yr-prop-acts">
+          <select aria-label="Semester" value={term} onChange={(e) => setTerm(e.target.value)}>{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option key={n} value={n}>Sem {n}</option>)}</select>
+          <input className="yr-input" aria-label="Course code" placeholder="CS 101" size={9} value={code} onChange={(e) => setCode(e.target.value)} />
+          <input className="yr-input num" aria-label="Credits" type="number" min={0} step={0.5} placeholder="Credits" style={{ width: 72 }} value={credits} onChange={(e) => setCredits(e.target.value)} />
+          <select aria-label="Grade" value={grade} onChange={(e) => setGrade(e.target.value)}><option value="">Grade</option>{GRADES.map((g) => <option key={g} value={g}>{g}</option>)}</select>
+          <button type="submit" className="pill small matte accent" disabled={busy}>Add course</button>
+        </span>
+      </form>
+      <span className="yr-prop-acts">
+        <input className="yr-input num" inputMode="decimal" placeholder="CGPA, e.g. 7.7" aria-label="Your CGPA" value={cg} onChange={(e) => setCg(e.target.value)} />
+        <button type="button" className="pill small ghosted" onClick={() => void saveCg()}>Save CGPA</button>
+      </span>
+      {saved > 0 && <p className="yr-faint" aria-live="polite">{saved} saved.</p>}
+      {msg && <p className="yr-receipt" role="alert">{msg}</p>}
+    </div>
+  )
+}
+
 export default function Record() {
   useTrack(more)
   useEffect(() => { if (!underTest()) void reloadRecord() }, [])
   /* no rows from the server yet: the sample record (CGPA 7.99, CS 299 AA) is not this student's, so the demo build shows none */
-  if (hideUnbuilt && !more.record.live) return <p className="yr-still">No grades on file yet. Your record shows here once a term’s grades are in.</p>
+  if (hideUnbuilt && !more.record.live) return <><p className="yr-still">No grades on file yet. Your record shows here once a term’s grades are in.</p>{!underTest() && <FirstEntry />}</>
   return (
     <div className="yr-record">
       <Standing />

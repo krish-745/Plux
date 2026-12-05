@@ -1,0 +1,10 @@
+node_modules
+.next
+archive
+e2e
+copy-audit
+docs
+tsconfig.tsbuildinfo
+public/speech
+**/*.test.ts
+**/*.test.tsx

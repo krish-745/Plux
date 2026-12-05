@@ -3,6 +3,7 @@
  "allow": [
   "frontend/src/base/api.test.ts api /api/x",
   "frontend/src/riffs/notebook/v1/api.ts post /api/students/X/notebook/consent",
+  "frontend/src/riffs/notebook/v2/api.ts post /api/students/X/notebook/consent",
   "prototype/web/components/funda/actions.ts post /api/students/X/X"
  ]
 }

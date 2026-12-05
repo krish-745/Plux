@@ -103,9 +103,8 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
       body: JSON.stringify({
         student_id: sid(),
         text,
-        // GAP: TurnBody has no thread_id and agent.py ignores session_id, so the backend doesn't bind the turn to this
-        // thread or store it there (GET /api/threads/{tid} stays at 0 turns). Both go out so the patch in the TALK
-        // report needs no frontend change.
+        // thread_id binds the turn to the dock thread the screen opened: the backend stores the turn there and reads the
+        // recent turns back (6 Dec). Off the record names no thread and stores nothing.
         session_id: opts.threadId,
         thread_id: opts.threadId,
         off_record: Boolean(opts.offRecord),

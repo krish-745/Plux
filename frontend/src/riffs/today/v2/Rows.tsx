@@ -12,7 +12,6 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, liveOn, proofDays, proofs, todosOf, today, waitingCount } from './state'
-import { hideUnbuilt } from '@/base/demoFlags'
 import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday, whyFailed } from './api'
 import { proofWeek } from './live'
 
@@ -199,12 +198,12 @@ export function Waiting() {
       <ul className="td-list">
         {todosOf(s).map((t) => <TodoRow key={t.id} t={t} />)}
         {s.own.map((o, i) => (
-          <Row key={o + i} id={`own-${i}`} icon="pen" title={o} meta="Yours · no date yet" kicker="Yours" heading={o}
-            foot={<button className="td-link" onClick={() => { s.own.splice(i, 1); today.row = null }}>Remove</button>}>
-            <p className="td-note">Only on this page for now: it isn’t saved to your plan and goes when you leave.</p>
+          <Row key={o.id ?? `${o.t}-${i}`} id={`own-${i}`} icon="pen" title={o.t} meta="Yours · no date yet" kicker="Yours" heading={o.t}
+            foot={<button className="td-link" onClick={() => act.removeOwn(o)}>Remove</button>}>
+            <p className="td-note">{o.id !== undefined ? 'Saved for you. It is your own note: it doesn’t change your plan or count as proof.' : 'Only on this page for now: it isn’t saved to your plan and goes when you leave.'}</p>
           </Row>
         ))}
-        {!hideUnbuilt && <AddOwn />}
+        <AddOwn />
       </ul>
       <ul className="td-list td-list-quiet">
         <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : 'Changes undone'}

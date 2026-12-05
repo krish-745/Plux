@@ -8,6 +8,10 @@
  *              (never inside its button). Pressing it opens its sheet, which holds the evidence and every action, so
  *              the list never reflows. Hover fills the whole row, with no hairlines cutting through it.
  *
+ *   ActRow     one line that is not a door: an icon tile, its one fact, a quiet why, and its own actions underneath
+ *              (Accept, Undo). For a list whose rows are decided in place, such as the changes tray.
+ *   RowGroup   a quiet label over a RowList, so a list reads in two or three groups, not one long stack.
+ *
  * No eyebrow over the sheet's title (craft floor): the icon sits beside it instead.
  */
 import type { CSSProperties, ReactNode } from 'react'
@@ -92,3 +96,37 @@ export const RowList = ({ children, className, label }: { children: ReactNode; c
 
 /** A fact in a sheet: a quiet label over its value. Wrap several in <dl className="ui-facts">. */
 export const Fact = ({ k, children }: { k: string; children: ReactNode }) => <div className="ui-fact"><dt>{k}</dt><dd>{children}</dd></div>
+
+export interface ActRowProps {
+  icon: string
+  tint?: string
+  title: ReactNode
+  /** one quiet line under the title: who did it, or why */
+  meta?: ReactNode
+  /** the row's own actions, as `.pill.small`s; none leaves the row a plain fact */
+  children?: ReactNode
+  dim?: boolean
+  className?: string
+}
+
+/** A row decided in place: its actions sit under its words, always there, so hover only fills the row and nothing moves. */
+export function ActRow({ icon, tint, title, meta, children, dim, className }: ActRowProps) {
+  return (
+    <li className={cx('ui-row ui-act', dim && 'dim', className)} style={{ '--tint': tint ?? 'var(--soft)' } as CSSProperties}>
+      <span className="ui-row-ic" aria-hidden="true"><Icon name={icon} size={18} /></span>
+      <div className="ui-act-body">
+        <span className="ui-act-title">{title}</span>
+        {meta && <span className="ui-act-meta">{meta}</span>}
+        {children && <div className="ui-act-acts">{children}</div>}
+      </div>
+    </li>
+  )
+}
+
+/** A quiet label over a list. It is the list's name, so it takes no eyebrow styling and no number. */
+export const RowGroup = ({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) => (
+  <section className="ui-group" aria-label={label}>
+    <h3 className="ui-group-h">{label}{note != null && <span>{note}</span>}</h3>
+    <RowList>{children}</RowList>
+  </section>
+)

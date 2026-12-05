@@ -10,10 +10,18 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
+import { goPlace } from '@/base/placeNav'
 import { cx } from '@/base/cx'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
-import { act, plan } from './state'
-import { curveV, faceH, Head, TrailCard, useWidth, type Pt } from './parts'
+import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
+import { hideUnbuilt } from '@/base/demoFlags'
+import { reloadStep } from './api'
+
+/** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
+const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
+import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
+import { liveTrail } from './live'
 import './today.css'
 
 /* ── the trail down the page: a winding path of cards, the facts drawn on them, a word or two beside each ── */
@@ -54,11 +62,11 @@ function notes(): Record<(typeof IDS)[number], Note> {
   const added = plan.added.map((id) => SKIPS.find((s) => s.id === id)).filter((s) => !!s)
   return {
     arrays: { tip: 'Your head start, shown on day one',
-      acts: <button type="button" className="pl-link" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review on Sunday' })}>Put it back</button> },
+      acts: <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pl-link" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review on Sunday' })}>Put it back</button> },
     git: { tip: 'No check exists for it yet, so it counts as told' },
     recursion: { tip: `Counts for ${SHARED.places[0]} and your ${SHARED.places[1]} goal`,
       line: <Tally n={2} of={4}>2 of 4 checks since August</Tally>,
-      acts: <button type="button" className="pill small" onClick={() => toast('A 3-question check on Recursion', { description: '2 min' })}>Check it · 2 min</button> },
+      acts: <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill small" onClick={() => toast('A 3-question check on Recursion', { description: '2 min' })}>Check it · 2 min</button> },
     bst: { tip: 'One walk-through left, then a 2-minute check',
       line: <Tally n={4} of={4}>In 4 of 4 past quizzes</Tally> },
     graphs: { tip: 'Starts once Search trees is proven', line: <span className="pl-tnote-k">Tue 8 Dec</span>,
@@ -155,6 +163,59 @@ function Trail() {
   )
 }
 
+/** The student's own trail: this week's blocks in plan order, each card in its topic's proof state. Done ones sit behind you, the first open one is large. */
+function LiveTrail() {
+  useTrack(plan)
+  const [ref, w] = useWidth<HTMLDivElement>(700)
+  const lv = plan.live!
+  const { cards, here } = liveTrail(lv.week.blocks, lv.model.topics)
+  const n = cards.length
+  const far = n - 1
+  const widths = cards.map((_, i) => (i < here ? 124 : i === here ? 224 : Math.max(124, 192 - (i - here) * 24)))
+  const pts: Pt[] = []
+  let y = faceH(widths[0] ?? 124) / 2 + 8
+  cards.forEach((_, i) => {
+    if (i > 0) y += faceH(widths[i - 1]!) / 2 + 44 + faceH(widths[i]!) / 2
+    pts.push({ x: Math.max(MIN_X + widths[i]! / 2, w * SWING[i % SWING.length]!), y })
+  })
+  const h = n ? y + faceH(widths[n - 1]!) / 2 + 16 : 0
+  const seg = (a: number, b: number) => curveV(pts.slice(a, b + 1))
+  const walkedRef = useRef<SVGPathElement>(null)
+  const penRef = useRef<SVGCircleElement>(null)
+  usePen(walkedRef, penRef)
+  if (!n) return null
+  return (
+    <div ref={ref} className="pl-canvas pl-today-trail" style={{ height: h }}>
+      <svg width={w} height={h} aria-hidden="true">
+        <g className="pl-line" fill="none" strokeLinecap="round">
+          {cards.slice(here, far - 1).map((_, k) => <path key={k} d={seg(here + k, here + k + 1)} className="ahead" style={{ '--pl-k': here + k, '--pl-d': k } as CSSProperties} />)}
+          {far > here && <path d={seg(far - 1, far)} className="far" />}
+          {here > 0 && <path ref={walkedRef} d={seg(0, here)} className="walked" pathLength={1} />}
+        </g>
+        <circle ref={penRef} r="5" className="pl-pen" />
+      </svg>
+      {cards.map((c, i) => {
+        const p = pts[i]!
+        const cw = widths[i]!
+        const top = p.y - faceH(cw) / 2
+        const isHere = i === here
+        return (
+          <div key={`${c.id}-${i}`} data-k={i} className={cx('pl-at', i < here && 'past', isHere && 'here', i > here && 'ahead', i === far && i > here && 'far')} style={{ '--pl-i': i } as CSSProperties}>
+            <LiveCard c={c} w={cw} here={isHere} label={false} className="pl-node" style={{ left: p.x - cw / 2, top }} />
+            {c.state === 'proven' && <span className="pl-mark ok" style={{ left: p.x + cw / 2 - 10, top: top - 8 }} aria-hidden="true"><Icon name="check" size={12} /></span>}
+            {/* a card right of centre says its note on its left, so the page sits balanced */}
+            <div className={cx('pl-tnote', isHere && 'here', p.x > w / 2 && 'left')}
+              style={p.x > w / 2 ? { right: w - (p.x - cw / 2 - (isHere ? 28 : 20)), top: p.y } : { left: p.x + cw / 2 + (isHere ? 28 : 20), top: p.y }}>
+              <span className="pl-tnote-name"><b>{c.t}</b><span className={cx('pl-proof', c.state)}>{WORD[c.state] ?? PROOF_WORD[c.state]}</span></span>
+              <span className="pl-tnote-k">{c.done ? 'Done this week' : c.minutes ? `${c.minutes} min` : ''}</span>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 /* ── tonight: the step first, the evening as one short strip above it ── */
 /** the strip runs 7 pm to 10 pm */
 const FROM = 19 * 60
@@ -190,6 +251,8 @@ function Evening({ mins }: { mins: number }) {
  */
 function Tonight() {
   useTrack(plan)
+  const lv = plan.live?.today.live ? plan.live.today : null
+  if (lv) return <LiveTonight step={lv.step} />
   const st = STEP[plan.mins]
   const over = plan.mins - FREE.mins
   return (
@@ -211,18 +274,47 @@ function Tonight() {
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>
-        <button type="button" className="pill matte accent pl-start" onClick={() => toast(`Opens the Board: ${st.t}`, { description: `${plan.mins} min` })}>Start · {plan.mins} min</button>
+        <button type="button" className="pill matte accent pl-start" onClick={() => board(st.card)}>Start · {plan.mins} min</button>
       </div>
     </aside>
   )
 }
 
+/** Tonight from the planner: the step for the minutes picked (the plan's first open block that fits), or nothing when none is open. */
+function LiveTonight({ step }: { step: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }) {
+  return (
+    <aside className="pl-tonight" aria-label="Tonight">
+      <header className="pl-tonight-h">
+        <span className="pl-tonight-n">{step ? <><b>{step.minutes} min</b> for your next step</> : <b>Nothing open today</b>}</span>
+      </header>
+      <div className="pl-step">
+        <span className="pl-step-t">
+          <h3 key={step?.topic_name ?? 'none'} className="pl-swap">{step ? step.topic_name : 'Every check on this week’s plan is done, or today is a holiday.'}</h3>
+          {step?.why && <span className="pl-fit">{step.why}</span>}
+        </span>
+      </div>
+      <div className="pl-step-acts">
+        <SegmentedControl className="ui-seg pl-mins" aria-label="Minutes" value={String(plan.mins)} onValueChange={(v) => { if (!v) return; plan.mins = Number(v) as 5 | 10 | 30; void reloadStep(Number(v)).catch(() => {}) }}>
+          <SegmentedControlIndicator className="ui-seg-ind" />
+          {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
+        </SegmentedControl>
+        {step && <button type="button" className="pill matte accent pl-start" onClick={() => board(step.topic)}>Start · {step.minutes} min</button>}
+      </div>
+      {step?.topic_name && (step.why || step.reason_words) && <div className="pl-step-acts"><SaveToNotebook item={{ source: `plan-step-${step.topic_name}`, skill: step.topic_name, kind: 'text', author: 'verbatim', text: `${step.topic_name}: ${step.why || step.reason_words}`, from: `Plan · why ${step.topic_name} is next` }} /></div>}
+    </aside>
+  )
+}
+
 export default function TodayDist() {
+  useTrack(plan)
+  // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); offline the sample shows
+  const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
-      <Head title="Today on your trail" sub={<>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
+      {plan.live?.today.live && !plan.live.week.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
+      <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
-        <Trail />
+        {plan.live?.week.live ? <LiveTrail /> : !(hideUnbuilt && plan.live?.today.live) && <Trail />}
         <Tonight />
       </div>
     </>

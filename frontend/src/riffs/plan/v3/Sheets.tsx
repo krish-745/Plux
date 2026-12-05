@@ -11,6 +11,7 @@
  *   Goals       three goals side by side, interest beside evidence; a lead switch shows its cost before it happens
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { FormEvent } from 'react'
 import { proxy } from 'valtio/vanilla'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
@@ -19,16 +20,21 @@ import { EmptyState } from '@/base/motion/EmptyState'
 import { findSkill } from '@/base/journey'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
+import { goPlace } from '@/base/placeNav'
 import {
   BLOCKED, COURSE_ADDED, COURSE_TINT, COURSES, DEEP, ELECTIVES, EXAMS, FACE, GOALS, INTEREST_STEP, NOT_PUBLISHED, PAPERS,
   PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
   type By, type Move, type ProofState, type Version,
 } from './data'
-import { act, days, fmtMin, plan, runwayOf, versions, type Sheet } from './state'
-import { Face, TrailCard } from './parts'
+import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
+import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
+import { liveDeck, liveTerms, type LiveVersion } from './live'
+import { ApiError } from '@/api/client'
+import { Face, LiveCard, TrailCard } from './parts'
 import './sheets.css'
 
 type K = NonNullable<Sheet>['k']
@@ -99,6 +105,7 @@ function CardSheet({ id }: { id: string }) {
           <p className="pls-lead">{s.ev}</p>
           <p className="pls-note">{s.why}</p>
           <p className="pls-faint">{course ? `${course.code} ${course.t}` : 'Outside your courses'} · counts for {counts.join(' and ')}</p>
+          <SaveToNotebook sample item={{ source: `plan-card-${id}`, skill: s.t, kind: 'text', author: 'verbatim', text: `${s.t}: ${s.ev}. ${s.why}`, from: `Plan · the ${s.t} card` }} />
         </div>
       </div>
       {s.noCheck && <p className="pls-line"><Icon name="lock" size={15} />{id === 'project' ? 'A person checks this one. Code can’t tell if a project is live and used.' : 'No check exists for this yet, so it counts as told, not proven.'}</p>}
@@ -110,11 +117,11 @@ function CardSheet({ id }: { id: string }) {
 function cardFoot(id: string) {
   const s = stop(id)
   if (!s) return null
-  if (s.headStart) return <button type="button" className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
+  if (s.headStart) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
   if (s.noCheck) return null
   return <>
-    <button type="button" className="pill accent" onClick={() => toast(`Opens the Board: ${s.t}`, { description: '10 min' })}>Practise</button>
-    {s.state !== 'not_started' && <button type="button" className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
+    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => void goPlace(`/mvp#board/${encodeURIComponent(id)}`)}>Practise</button>
+    {s.state !== 'not_started' && <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
   </>
 }
 
@@ -216,6 +223,103 @@ function GoalHand({ id }: { id: string }) {
   )
 }
 
+/** Goals from the server: the student's own first, then the rest of the catalogue. Evidence only (proven cards); interest and switch costs have no source yet. */
+function LiveGoalsSheet() {
+  useTrack(plan)
+  const goals = plan.live!.goals.goals!
+  const lead = goals.find((g) => g.lead)
+  const own = goals.filter((g) => g.own)
+  const rest = goals.filter((g) => !g.own && g.mapped)
+  const to = goals.find((g) => g.id === plan.switching)
+  const [busy, setBusy] = useState(false)
+  const make = () => {
+    if (!to) return
+    setBusy(true)
+    switchGoal(to.id)
+      .then((r) => { if (r.changed !== true) throw new Error('not changed'); toast(`${to.name} is your lead`, { description: 'Your plan was rebuilt around it' }); plan.switching = null; return reloadPlan() })
+      .catch((e) => toast(e instanceof ApiError && e.status !== 500 ? `${to.name} can’t be planned right now` : 'Your goal was not changed.'))
+      .finally(() => setBusy(false))
+  }
+  const card = (g: (typeof goals)[number]) => (
+    <article key={g.id} className={cx('pls-goal', g.lead && 'is-lead', plan.switching === g.id && 'is-picked')}>
+      <header className="pls-goal-h"><b>{g.name}</b><span className="pls-faint">{g.lead ? <span className="pls-role"><Icon name="flag" size={13} />Your lead</span> : g.own ? 'Exploring' : 'In the catalogue'}</span></header>
+      <div className="pls-goal-part">
+        <span className="pls-label">Evidence</span>
+        {g.of === 0 && g.plan_mode === 'outside'
+          ? <p className="pls-faint">Planned as outside steps (projects and practice beyond your courses), not cards.</p>
+          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>}
+        {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
+      </div>
+      <footer className="pls-goal-f">
+        {g.lead ? <span className="pls-line tight"><Icon name="check" size={14} />{g.ready}% ready</span>
+          : <button type="button" className={cx('pill small', plan.switching === g.id ? 'picked' : 'ghosted')} aria-expanded={plan.switching === g.id} onClick={() => (plan.switching = plan.switching === g.id ? null : g.id)}>Make it my lead</button>}
+      </footer>
+    </article>
+  )
+  return (
+    <>
+      <div className="pls-goals">{own.map(card)}</div>
+      {to && (
+        <section key={to.id} className="pls-sec pls-rise" aria-label="What the switch would change">
+          <H aside={lead ? `from ${lead.name}` : undefined}>Making {to.name} your lead</H>
+          <p className="pls-note">Your plan is rebuilt around it, and the change goes in History.</p>
+          <div className="pls-row">
+            <button type="button" className="pill small accent" disabled={busy} onClick={make}>Yes, make it my lead</button>
+            <button type="button" className="pill small ghosted" onClick={() => (plan.switching = null)}>{lead ? `Keep ${lead.name}` : 'Not now'}</button>
+          </div>
+        </section>
+      )}
+      {rest.length > 0 && <section className="pls-sec"><H>Other goals in the catalogue</H><div className="pls-goals">{rest.map(card)}</div></section>}
+    </>
+  )
+}
+
+/** Exams from the calendar: the student's own dated exams, add one for a course this term, remove one. */
+function LiveExamsSheet() {
+  useTrack(plan)
+  const exams = plan.live!.exams.list
+  const courses = (plan.live!.semester.semesters ?? []).find((x) => x.current)?.courses ?? []
+  const [course, setCourse] = useState('')
+  const [date, setDate] = useState('')
+  const save = (ev: FormEvent) => {
+    ev.preventDefault()
+    if (!course || !date) return
+    addExam(course, date).then(() => { setDate(''); toast(`${course}: ${date}`); return reloadPlan() }).catch(() => toast('Couldn’t save that date. Try again.'))
+  }
+  const t0 = new Date(`${plan.live!.exams.today ?? new Date().toISOString().slice(0, 10)}T12:00:00`).getTime()
+  const left = (iso: string) => Math.round((new Date(`${iso}T12:00:00`).getTime() - t0) / 86400000)
+  return (
+    <>
+      <section className="pls-sec">
+        <H>Your exam dates</H>
+        {exams.length === 0 ? <p className="pls-faint">No exam has a date yet, so there’s no countdown.</p> : (
+          <ul className="pls-asked">
+            {exams.map((e) => (
+              <li key={e.id}>
+                <b className="pls-asked-t">{e.course_id}</b>
+                <span className="pls-faint">{e.exam_date}{left(e.exam_date) >= 0 ? ` · in ${left(e.exam_date)} days` : ' · done'}</span>
+                <button type="button" className="pls-link" onClick={() => deleteExam(e.id).then(() => reloadPlan()).catch(() => toast('Couldn’t remove it. Try again.'))}>Remove</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <form className="pls-row wrap" onSubmit={save}>
+        <label className="pls-faint">Course
+          <select value={course} onChange={(e) => setCourse(e.target.value)} aria-label="Course">
+            <option value="">Pick one</option>
+            {courses.map((c) => <option key={c.code} value={c.code}>{c.code} {c.name}</option>)}
+          </select>
+        </label>
+        <label className="pls-faint">Date <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Exam date" /></label>
+        <button type="submit" className="pill small accent" disabled={!course || !date}>Add the date</button>
+      </form>
+      <p className="pls-faint">Only dates you add count here. Until the institute publishes one, there is no countdown.</p>
+    </>
+  )
+}
+
+/* ── goals: interest beside evidence, never merged; a switch shows its cost before it happens ── */
 function GoalsSheet() {
   useTrack(plan)
   const roleOf = (id: string, base: string) => (id === plan.lead ? 'lead' : base === 'lead' ? 'exploring' : base)
@@ -254,7 +358,7 @@ function GoalsSheet() {
               </div>
               <footer className="pls-goal-f">
                 {role === 'lead' ? <span className="pls-line tight"><Icon name="check" size={14} />{g.ready}% ready</span>
-                  : role === 'paused' ? <button type="button" className="pill small ghosted" onClick={() => toast(`${g.t} is back to exploring`, { description: 'It pushes nothing on your plan yet', action: { label: 'Undo', onAction: () => toast(`${g.t} is paused again`) } })}>Resume</button>
+                  : role === 'paused' ? <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill small ghosted" onClick={() => toast(`${g.t} is back to exploring`, { description: 'It pushes nothing on your plan yet', action: { label: 'Undo', onAction: () => toast(`${g.t} is paused again`) } })}>Resume</button>
                   : <button type="button" className={cx('pill small', plan.switching === g.id ? 'picked' : 'ghosted')} aria-expanded={plan.switching === g.id} onClick={() => (plan.switching = plan.switching === g.id ? null : g.id)}>Make it my lead</button>}
               </footer>
             </article>
@@ -393,6 +497,34 @@ function ExamsSheet({ start }: { start?: string }) {
 /* ── every card: real faces by course, filtered by proof on a rail, re-dealt on each pick ── */
 type Filter = 'all' | 'proven' | 'practising' | 'review_due' | 'not_started'
 const inFilter = (s: ProofState, f: Filter) => f === 'all' || s === f || (f === 'not_started' && s === 'you_said_so')
+/** the student's own cards: every topic the model holds, those for their goal first */
+function LiveCardsSheet() {
+  const [f, setF] = useState<Filter>('all')
+  const deck = liveDeck(plan.live!.model.topics)
+  const n = (x: Filter) => deck.filter((c) => inFilter(c.state, x)).length
+  const groups = [
+    { k: 'goal', t: 'For your goal', ids: deck.filter((c) => c.forGoal && inFilter(c.state, f)) },
+    { k: 'other', t: 'Other topics', ids: deck.filter((c) => !c.forGoal && inFilter(c.state, f)) },
+  ].filter((g) => g.ids.length)
+  return (
+    <>
+      <div className="pls-row between">
+        <RailX label="Show cards" pitch={124} value={f} onChange={setF} items={[
+          { v: 'all', t: 'All', n: n('all') }, { v: 'proven', t: 'Proven', n: n('proven') }, { v: 'practising', t: 'In progress', n: n('practising') },
+          { v: 'review_due', t: 'Shaky', n: n('review_due') }, { v: 'not_started', t: 'Not started', n: n('not_started') },
+        ]} />
+      </div>
+      <p className="pls-faint">{n('proven')} of {deck.length} proven. A card is proven by a check, never by saying so.</p>
+      {groups.length ? groups.map((g) => (
+        <section key={g.k} className="pls-sec">
+          <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}</H>
+          <div key={f} className="pls-deck lu-deal">{g.ids.map((c) => <LiveCard key={c.id} c={c} w={96} />)}</div>
+        </section>
+      )) : <p className="pls-note">None right now.</p>}
+    </>
+  )
+}
+
 function CardsSheet() {
   const [f, setF] = useState<Filter>('all')
   const n = (x: Filter) => STOPS.filter((s) => inFilter(s.state, x)).length
@@ -410,6 +542,8 @@ function CardsSheet() {
         ]} />
       </div>
       <p className="pls-faint">{proven} of {STOPS.length} proven. A card is proven by a check, never by saying so.</p>
+      <p className="pls-note" role="note"><b>Preview.</b> These faces are a sample deck, not your own cards.
+        {plan.live?.model.live && plan.live.model.topics?.length ? <> From your record: {plan.live.model.topics.filter((c) => c.state === 'proven').length} of {plan.live.model.topics.length} topics proven.</> : null}</p>
       {groups.length ? groups.map((g) => (
         <section key={g.k} className="pls-sec">
           <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}{g.sub && <span className="pls-h-sub"> {g.sub}</span>}</H>
@@ -433,15 +567,18 @@ function HistorySheet({ focus }: { focus?: number }) {
   useTrack(plan)
   const all = [...versions()].reverse()
   const nodes: Node[] = []
-  if (plan.scenario === 'course') nodes.push({ k: 'added' })
+  const on = !!plan.live?.log.live
+  /* live: only the plan's own log, newest first. The sample's stale proposal, refused change and added course are fixtures. */
+  if (!on && plan.scenario === 'course') nodes.push({ k: 'added' })
   all.forEach((x, i) => {
     nodes.push({ k: 'v', x })
     /* the stale proposal and the refused change sit beside today's proposal, where they happened */
-    if (x.tier === 'proposed' || (i === 0 && !all.some((y) => y.tier === 'proposed'))) nodes.push({ k: 'stale' }, { k: 'blocked' })
+    if (!on && (x.tier === 'proposed' || (i === 0 && !all.some((y) => y.tier === 'proposed')))) nodes.push({ k: 'stale' }, { k: 'blocked' })
   })
-  const first = focus != null ? `v${focus}` : nodeId(nodes.find((n) => n.k === 'v' && n.x.tier === 'proposed') ?? nodes[0]!)
+  const first = focus != null ? `v${focus}` : nodes.length ? nodeId(nodes.find((n) => n.k === 'v' && n.x.tier === 'proposed') ?? nodes[0]!) : ''
   const [sel, setSel] = useState(first)
-  const cur = nodes.find((n) => nodeId(n) === sel) ?? nodes[0]!
+  const cur = nodes.find((n) => nodeId(n) === sel) ?? nodes[0]
+  if (!cur) return <p className="pls-faint">Nothing has changed yet. Your plan is as it started.</p>
   return (
     <div className="pls-hist">
       <ol className="pls-trail" aria-label="How your plan has changed">
@@ -486,7 +623,7 @@ function HistorySheet({ focus }: { focus?: number }) {
             <p className="pls-big">{BLOCKED.ask}</p>
             <p className="pls-note">{BLOCKED.rule}</p>
             <div className="pls-sec"><span className="pls-label">The nearest plan they allow</span><p className="pls-lead">{BLOCKED.nearest}</p></div>
-            <div className="pls-row"><button type="button" className="pill small accent" onClick={() => toast('Recursion: 5 minutes a day until Monday', { action: { label: 'Undo', onAction: () => toast('Back as it was') } })}>Use that plan</button></div>
+            <div className="pls-row"><button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill small accent" onClick={() => toast('Recursion: 5 minutes a day until Monday', { action: { label: 'Undo', onAction: () => toast('Back as it was') } })}>Use that plan</button></div>
           </>
         ) : (
           <>
@@ -513,14 +650,63 @@ function MoveRow({ m }: { m: Move }) {
   )
 }
 const REASONS = ['It doesn’t fit my week', 'I know this one already', 'The order is wrong']
-function VersionDetail({ x }: { x: Version }) {
+function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
   useTrack(plan)
   const [open, setOpen] = useState(false)
-  const back = plan.putBack.includes(x.v)
-  const obj = plan.objected[x.v]
+  const live0 = !!plan.live?.log.live
+  const back = live0 ? !!x.putBack : plan.putBack.includes(x.v)
+  const obj = live0 ? x.objection ?? undefined : plan.objected[x.v]
   const who = WHO[x.by]
-  const putBack = () => { plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } }) }
-  const object = (r: string) => { plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
+  const live = !!plan.live?.log.live
+  const putBackVersion = () => {
+    if (live) {
+      const call = putBackLive(plan.live!.log, x.v)
+      if (!call) return toast('This change can’t be put back.')
+      /* a put-back is a proposal: it applies at once only when nothing surprising moves, else it waits for approval here */
+      call.then(async (r) => {
+        await reloadPlan()
+        const status = (r as { status?: string } | undefined)?.status
+        toast(status === 'proposed' ? `Put-back of v${x.v} is waiting for your OK` : `Put back as it was before v${x.v}`)
+      }).catch(() => toast('This change can’t be put back.'))
+      return
+    }
+    plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } })
+  }
+  const object = (r: string) => {
+    if (live) {
+      objectTo(plan.live!.log, x.v, r)?.then(() => reloadPlan()).then(() => { setOpen(false); toast('Plux reads this before its next change') }).catch(() => toast('Couldn’t save that. Try again.'))
+      return
+    }
+    plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
+  /* a put-back that needs approval: approve or decline it right here, then read the plan again */
+  const waiting = live0 ? plan.live?.proposals?.list?.find((p) => p.kind === 'revert' && p.payload?.version === x.v) : undefined
+  const decide = (yes: boolean) => {
+    if (!waiting) return
+    void (yes ? approvePlanProposal(waiting.id) : declinePlanProposal(waiting.id))
+      .then(() => reloadPlan()).then(() => toast(yes ? `Put back as it was before v${x.v}` : 'Left as it was'))
+      .catch(() => toast('Couldn’t save that. Try again.'))
+  }
+  /* live: the plan-log says whether a change can be put back, and why not when it can't; nothing is undone locally */
+  const liveFoot = waiting ? (
+    <div className="pls-row">
+      <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}? {waiting.reason && waiting.reason !== 'put back' ? waiting.reason : 'Approve it to apply, or leave the plan as it is.'}</p>
+      <button type="button" className="pill small accent" onClick={() => decide(true)}>Approve</button>
+      <button type="button" className="pill small ghosted" onClick={() => decide(false)}>Decline</button>
+    </div>
+  ) : back ? <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}.</p>
+    : obj ? <p className="pls-line"><Icon name="quotes" size={15} />You objected: {obj}.</p>
+    : (
+      <div className="pls-row">
+        {x.canPutBack ? <button type="button" className="pill small ghosted" onClick={putBackVersion}>Put it back</button> : x.whyNot ? <p className="pls-faint">{x.whyNot}</p> : null}
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger className="pill small ghosted">Object</PopoverTrigger>
+          <PopoverContent className="ui-pop pls-pop" side="bottom" align="start" sideOffset={8}>
+            <span className="pls-faint">What’s wrong with it?</span>
+            {REASONS.map((r) => <button key={r} type="button" className="pls-pop-i" onClick={() => object(r)}>{r}</button>)}
+          </PopoverContent>
+        </Popover>
+      </div>
+    )
   return (
     <>
       <span className="pls-who"><Icon name={who.icon} size={14} />{x.tier === 'proposed' ? `${who.word} proposes, ${x.when.toLowerCase()}` : `${who.word}, ${x.when}`}<span className="pls-faint"> · v{x.v}</span></span>
@@ -535,12 +721,12 @@ function VersionDetail({ x }: { x: Version }) {
           <button type="button" className="pill small accent" onClick={() => { plan.proposal = 'accepted'; toast('Timed sets are on Thursdays', { action: { label: 'Undo', onAction: () => (plan.proposal = 'proposed') } }) }}>Accept</button>
           <button type="button" className="pill small ghosted" onClick={() => { plan.proposal = 'declined'; toast('Left as it was', { action: { label: 'Undo', onAction: () => (plan.proposal = 'proposed') } }) }}>Not now</button>
         </div>
-      ) : x.by !== 'You' && x.v > 1 && (
+      ) : live0 ? liveFoot : x.by !== 'You' && x.v > 1 && (
         back ? <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}. <Link onClick={() => (plan.putBack = plan.putBack.filter((n) => n !== x.v))}>Undo</Link></p>
         : obj ? <p className="pls-line"><Icon name="quotes" size={15} />You objected: {obj}. <Link onClick={() => { delete plan.objected[x.v] }}>Undo</Link></p>
         : (
           <div className="pls-row">
-            <button type="button" className="pill small ghosted" onClick={putBack}>Put it back</button>
+            <button type="button" className="pill small ghosted" onClick={putBackVersion}>Put it back</button>
             <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger className="pill small ghosted">Object</PopoverTrigger>
               <PopoverContent className="ui-pop pls-pop" side="bottom" align="start" sideOffset={8}>
@@ -562,7 +748,7 @@ function RunwaySheet() {
   const [draft, setDraft] = useState('')
   if (!r) return (
     <EmptyState scene="results" title="Your CGPA isn’t on your record yet" action={
-      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) { plan.cgpa = n; toast(`CGPA ${n} saved`, { action: { label: 'Undo', onAction: () => (plan.cgpa = null) } }) } }}>
+      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) void saveCgpa(n).then((how) => toast(how === 'saved' ? `CGPA ${n} saved` : `CGPA ${n} used here`, how === 'sample' ? { description: 'Sample view: not saved to a record' } : undefined)).catch((err) => toast('Couldn’t save your CGPA', { description: err instanceof ApiError ? `${err.status}: ${err.body.slice(0, 160)}` : 'the server didn’t answer' })) }}>
       <input className="ui-input pls-num" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={draft} onChange={(e) => setDraft(e.target.value)} />
       <button type="submit" className="pill small accent">Save</button>
       </form>
@@ -573,7 +759,7 @@ function RunwaySheet() {
   return (
     <>
       <p className="pls-big">{r.already ? `You’re at ${plan.cgpa}, already past ${plan.target}.` : r.need == null ? `${plan.target} is out of reach with the credits left.` : <>An SPI of <span key={`${plan.target}`} className="lu-num">{r.need}</span> each term gets you to {plan.target}.</>}</p>
-      <RailX label="Target CPI" pitch={112} value={String(plan.target)} onChange={(v) => (plan.target = Number(v))} items={['7.5', '8', '8.5'].map((t) => ({ v: t, t: `Aim for ${t}` }))} />
+      <RailX label="Target CPI" pitch={112} value={String(plan.target)} onChange={(v) => { plan.target = Number(v); plan.targetEstimated = false }} items={['7.5', '8', '8.5'].map((t) => ({ v: t, t: `Aim for ${t}` }))} />
       <ul className="pls-list">
         {r.terms.map((t) => (
           <li key={t.n} className="pls-row between">
@@ -582,8 +768,9 @@ function RunwaySheet() {
           </li>
         ))}
       </ul>
-      <p className="pls-faint">CPI {plan.cgpa} now, {RECORD.done} of {RECORD.total} credits done.</p>
-      <Cite>{RECORD.source}</Cite>
+      {plan.live?.degree.live
+        ? <><p className="pls-faint">CPI {plan.cgpa} now, {plan.live.degree.credits_done} credits done and {plan.live.degree.credits_planned_ahead} planned ahead.</p><Cite>Your record, edited on You</Cite></>
+        : <><p className="pls-faint">CPI {plan.cgpa} now, {RECORD.done} of {RECORD.total} credits done.</p><Cite>{RECORD.source}</Cite></>}
       <section className="pls-sec">
         <span className="ui-status" data-state="idle">{RULE.t}: {RULE.value}, not checked yet</span>
         <Cite held>{RULE.source}</Cite>
@@ -594,13 +781,15 @@ function RunwaySheet() {
 
 /* ── every term ── */
 function TermsSheet({ term }: { term?: string }) {
+  useTrack(plan)
+  const terms = plan.live?.degree.live ? liveTerms(plan.live.degree) : TERMS
   return (
     <ol className="pls-list">
-      {TERMS.map((t) => (
+      {terms.map((t) => (
         <li key={t.n} className={cx('pls-term', t.n === term && 'on')} ref={(el) => { if (el && t.n === term) el.scrollIntoView({ block: 'center' }) }}>
           <div className="pls-row between">
             <b className="pls-term-n">{t.n}</b>
-            <span className={cx('ui-status')} data-state={t.state === 'done' ? 'done' : t.state === 'now' ? 'needs' : 'idle'}>{t.state === 'done' ? `SPI ${t.spi}` : t.state === 'now' ? 'You’re here' : 'Provisional'}<span className="pls-faint"> · {t.credits} credits</span></span>
+            <span className={cx('ui-status')} data-state={t.state === 'done' ? 'done' : t.state === 'now' ? 'needs' : 'idle'}>{t.state === 'done' ? (t.spi ? `SPI ${t.spi}` : 'SPI not given') : t.state === 'now' ? 'You’re here' : 'Provisional'}<span className="pls-faint"> · {t.credits} credits</span></span>
           </div>
           <ul className="pls-courses">
             {t.courses.map((c) => <li key={c.code}><span className="pls-code">{c.code}</span>{c.t}{c.kind !== 'Compulsory' && <span className="pls-faint"> · {c.kind === 'Slot' ? 'a slot to pick' : 'elective'}</span>}</li>)}
@@ -622,7 +811,7 @@ function ElectivesSheet() {
         {ELECTIVES.map((e) => {
           const on = plan.electivePick === e.code
           return (
-            <button key={e.code} type="button" role="radio" aria-checked={on} className={cx('pls-pick', on && 'on')} onClick={() => { const prev = plan.electivePick; plan.electivePick = on ? null : e.code; if (!on) toast(`${e.t} is your Sem 6 pick`, { action: { label: 'Undo', onAction: () => (plan.electivePick = prev) } }) }}>
+            <button key={e.code} type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} role="radio" aria-checked={on} className={cx('pls-pick', on && 'on')} onClick={() => { const prev = plan.electivePick; plan.electivePick = on ? null : e.code; if (!on) toast(`${e.t} is your Sem 6 pick`, { action: { label: 'Undo', onAction: () => (plan.electivePick = prev) } }) }}>
               <span className="pls-radio" aria-hidden="true" />
               <span className="pls-col"><b>{e.t} <span className="pls-code">{e.code}</span></b><span className="pls-faint">{e.line}</span></span>
               {e.fits && <span className="ui-dot green pls-push">Fits your goal</span>}
@@ -734,10 +923,10 @@ function body(s: NonNullable<Sheet>) {
     case 'card': return <CardSheet id={s.id} />
     case 'course': return <CourseSheet code={s.code} />
     case 'day': return <DaySheet i={s.i} />
-    case 'goals': return <GoalsSheet />
+    case 'goals': return plan.live?.goals.live ? <LiveGoalsSheet /> : <GoalsSheet />
     case 'probe': return <ProbeSheet />
-    case 'exams': return <ExamsSheet start={s.paper} />
-    case 'cards': return <CardsSheet />
+    case 'exams': return plan.live?.exams.live ? <LiveExamsSheet /> : <ExamsSheet start={s.paper} />
+    case 'cards': return plan.live?.model.live ? <LiveCardsSheet /> : <CardsSheet />
     case 'history': return <HistorySheet focus={s.v} />
     case 'runway': return <RunwaySheet />
     case 'terms': return <TermsSheet term={s.term} />
@@ -755,9 +944,9 @@ function Foot({ s }: { s: NonNullable<Sheet> }) {
   if (s.k === 'exams') {
     /* one action, and only when the papers can carry a mock */
     const p = PAPERS.find((x) => x.id === ui.paper)
-    return p?.eligible === false ? null : <button type="button" className="pill accent" onClick={() => toast('A timed mock of this paper', { description: 'On the Board' })}>Mock this paper</button>
+    return p?.eligible === false ? null : <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast('A timed mock of this paper', { description: 'On the Board' })}>Mock this paper</button>
   }
-  if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
+  if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
   return null
 }
 const hasFoot = (s: NonNullable<Sheet>) => s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)
