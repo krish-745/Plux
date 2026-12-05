@@ -6,7 +6,8 @@ import type { RiffVersion } from 'visual-riffs'
  * app/riffs/onboarding/vN), changes only the copy, and appends one line here. Workflow: frontend/CLAUDE.md, "Riffs".
  */
 export const versions: RiffVersion[] = [
-  { label: 'Onboarding v5 (wired)', note: 'v4 on the real backend: every answer saved, the test-out and rapid fire on checked questions the server grades, the pass written by the model, and finish makes the student, their starting skills and the first plan.', url: '/riffs/onboarding/v5' },
+  /* onboarding v4 is the final onboarding again (tech lead, 6 Dec): its front end is kept over v5's */
+  { label: 'Onboarding (pinned)', note: 'The onboarding we go ahead with: lanyard talk on the chat layer\'s parts, no mascot beside replies, streamed text, tool calls you can open, times, feedback.', url: '/riffs/onboarding/v4' },
   { label: 'Notebook v2 (pinned)', note: 'Notebook v1 on PRD v2 section 3.15: remove asks first and keeps history, units in each course, a side pane beside the Board, closed during checks, a failed save marked Not saved yet, and Download my notebook.', url: '/riffs/notebook/v2' },
   { label: 'Cards v2', note: 'The whole card system from the design system (src/base/cards): the skill card, task cards on paper with a frame and clay emblem per kind, sealed Plux packs that charge on proof-days and tear open, and the Arena rooms as places with their own scenes. No art means two things.', url: '/riffs/cards/v2' },
   { label: 'Plan v3', note: 'Card-centric: big skill cards down the trail, the week as its task cards, the semester\'s topics as cards, creatures sized alike, and any card opens to its full face to tilt and put back.', url: '/riffs/plan/v3' },
@@ -18,7 +19,7 @@ export const versions: RiffVersion[] = [
 /** Archived 6 Dec 2026 (product lead): superseded versions. Their routes moved to frontend/archive/routes and no longer
     open; their code stays in src/riffs because current versions still import parts of it. */
 export const archived: RiffVersion[] = [
-  { label: 'Onboarding (pinned)', note: 'The onboarding we go ahead with: lanyard talk on the chat layer\'s parts, no mascot beside replies, streamed text, tool calls you can open, times, feedback.', url: '/riffs/onboarding/v4' },
+  { label: 'Onboarding v5 (wired)', note: 'v4 on the real backend: every answer saved, the test-out and rapid fire on checked questions the server grades, the pass written by the model, and finish makes the student, their starting skills and the first plan.', url: '/riffs/onboarding/v5' },
   { label: 'Today v2 (pinned)', note: 'In the real /mvp shell: the deck as agentiquette\'s wheel with Plux on its top card (hold and drag to spin it till it\'s dizzy), the step under it, then Waiting on you, This week and Packs as chest slots.', url: '/riffs/today/v2' },
   { label: 'Notebook v1 (pinned)', note: 'The wires\' Shelf + Library in the real /mvp shell: everything you kept beside a shelf of books. Hover a book and it slides out and turns its cover to you, its part of the log lighting up; click and it opens beside its contents. Saves from elsewhere sit in the dev bar.', url: '/riffs/notebook/v1' },
   { label: 'Plan v1 (pinned)', note: 'The wires\' Trail at Today v2\'s bar: Today, This week, Semester and Degree, each scrolled through fully before a resisted pull (its pill traces a ring) steps out to the next. Goals, Exams, Every card and History in side sheets.', url: '/riffs/plan/v1' },
