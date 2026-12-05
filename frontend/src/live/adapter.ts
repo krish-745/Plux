@@ -13,6 +13,7 @@
  * Framework-free and pure apart from `LiveLesson`, which collects beats as they arrive.
  */
 import { componentOf } from '@/scenes/components'
+import type { ComposeLayoutT, ComposeT } from './schema/blocks'
 import type { Ask, Beat, Kind, Scene } from '@/scenes/types'
 import type { BackendComponent, BeatName, Command, EventOf, LiveBeat, SayFocus, SceneFocus, Slot, Template, WriteKind, WriteStyle } from './types'
 
@@ -175,19 +176,22 @@ export const fromSayFocus = (f: SayFocus[] = []) => f.map((x) => ({ offset: x.ch
 export const SLOTS: Record<Template, Slot[]> = { single: ['main'], split: ['left', 'right'], stack: ['top', 'bottom'], grid2x2: ['a', 'b', 'c', 'd'] }
 
 export interface BoardWrite { id: string; slot: Slot; kind: WriteKind; content: string; style: WriteStyle }
+/** A composed figure (`compose` draw): its blocks and the server's layout, drawn in `slot` by scenes/blocks/Composed. */
+export interface BoardFigure { id: string; slot: Slot; data: ComposeT; layout: ComposeLayoutT }
 export interface LiveBoardState {
   template: Template
   /** Where the checked component is drawn, and whether a clear has taken it off. */
   drawSlot: Slot
   drawn: boolean
   writes: BoardWrite[]
+  figures: BoardFigure[]
   zoom: { slot?: Slot; target?: string; scale: number; ms: number } | null
   cites: string[]
   checkpoints: string[]
-  /** Marks on writes (marks on the drawing go to the drawing itself). */
+  /** Marks on writes (by id) and on figure blocks (`fig.block`); marks on the checked drawing go to the drawing itself. */
   marked: string[]
 }
-export const emptyBoard = (): LiveBoardState => ({ template: 'single', drawSlot: 'main', drawn: false, writes: [], zoom: null, cites: [], checkpoints: [], marked: [] })
+export const emptyBoard = (): LiveBoardState => ({ template: 'single', drawSlot: 'main', drawn: false, writes: [], figures: [], zoom: null, cites: [], checkpoints: [], marked: [] })
 
 /** One command applied to the board around the drawing. Pure. Say, ask, step, point and component marks are played by
  *  the Board's loop, not here. */
@@ -196,13 +200,13 @@ export function applyCommand(st: LiveBoardState, cmd: Command, componentId = 'ex
     case 'board_layout': {
       const slots = SLOTS[cmd.template]
       const fit = (s: Slot) => (slots.includes(s) ? s : slots[0]!)
-      return { ...st, template: cmd.template, drawSlot: fit(st.drawSlot), writes: st.writes.map((w) => ({ ...w, slot: fit(w.slot) })) }
+      return { ...st, template: cmd.template, drawSlot: fit(st.drawSlot), writes: st.writes.map((w) => ({ ...w, slot: fit(w.slot) })), figures: st.figures.map((f) => ({ ...f, slot: fit(f.slot) })) }
     }
     case 'board_clear': {
       const region = cmd.region ?? 'all'
       const keep = new Set(cmd.keep ?? [])
       const gone = (id: string, slot: Slot) => !keep.has(id) && (region === 'all' || region === slot)
-      return { ...st, drawn: st.drawn && !gone(componentId, st.drawSlot), writes: st.writes.filter((w) => !gone(w.id, w.slot)), marked: [], zoom: null }
+      return { ...st, drawn: st.drawn && !gone(componentId, st.drawSlot), writes: st.writes.filter((w) => !gone(w.id, w.slot)), figures: st.figures.filter((f) => !gone(f.id, f.slot)), marked: [], zoom: null }
     }
     case 'board_write': {
       const slot = cmd.slot ?? (cmd.near === componentId ? st.drawSlot : st.writes.find((w) => w.id === cmd.near)?.slot) ?? st.drawSlot
@@ -210,12 +214,15 @@ export function applyCommand(st: LiveBoardState, cmd: Command, componentId = 'ex
       return { ...st, writes: [...st.writes.filter((x) => x.id !== cmd.id), w] }
     }
     case 'board_draw':
+      /* A compose is drawn beside the checked drawing, never in its place: it needs the server's layout to be drawn. */
+      if (cmd.data.component === 'compose') return cmd.layout ? { ...st, figures: [...st.figures.filter((f) => f.id !== cmd.id), { id: cmd.id, slot: cmd.slot, data: cmd.data, layout: cmd.layout }] } : st
       return { ...st, drawSlot: cmd.slot, drawn: true }
     case 'board_variant':
       return { ...st, drawn: true }
     case 'board_mark': {
-      const { id } = splitTarget(cmd.target)
-      return st.writes.some((w) => w.id === id) ? { ...st, marked: [...new Set([...st.marked, id])] } : st
+      const { id, part } = splitTarget(cmd.target)
+      const hit = st.writes.some((w) => w.id === id) ? id : part && st.figures.some((f) => f.id === id && f.layout.boxes.some((x) => x.id === part)) ? cmd.target : null
+      return hit ? { ...st, marked: [...new Set([...st.marked, hit])] } : st
     }
     case 'board_zoom':
       return { ...st, zoom: cmd.reset ? null : { slot: cmd.slot, target: cmd.target, scale: cmd.scale ?? 1.4, ms: cmd.ms ?? 150 } }
@@ -230,6 +237,7 @@ export function applyCommand(st: LiveBoardState, cmd: Command, componentId = 'ex
 
 /* ── a lesson as it arrives ── */
 
+const STAND_IN = { keys: [1], insert: 2 }
 const RULE_FALLBACK = (title: string) => `${title.replace(/[?.!]+$/, '')}: work it *step by step*.`
 /** The rule's key terms in *stars* (the Board underlines them). A rule written without stars gets its longest word. */
 function starred(rule: string) {
@@ -328,8 +336,22 @@ export class LiveLesson {
     })
   }
 
-  /** The Board's part ids for a backend target, on the current data. */
+  /** An explain lesson: designed blocks and talk, no checked drawing, so nothing is asked or graded. */
+  get explain() {
+    return !!this.beats[0] && !this.checkedDraw(this.beats[0])
+  }
+  private checkedDraw(b: LiveBeat) {
+    return b.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && c.data.component !== 'compose')
+  }
+  /** Whether `fig.block` names a block of a composed figure this lesson draws. */
+  hasBlock(target: string) {
+    const { id, part } = splitTarget(target)
+    return !!part && this.beats.some((b) => b?.commands.some((c) => c.command === 'board_draw' && c.id === id && c.data.component === 'compose' && c.data.blocks.some((k) => k.id === part)))
+  }
+
+  /** The Board's part ids for a backend target, on the current data. A block of a composed figure is its own ref. */
   resolve(target: string, variant = false): string[] {
+    if (this.hasBlock(target)) return [target]
     const f = variant && this.variantFront ? this.variantFront : this.front
     if (!f) return []
     return partsFor(f.kind, f.data, splitTarget(target).part)
@@ -350,9 +372,10 @@ export class LiveLesson {
 
   private rebuild() {
     const p = this.beats[0]
+    if (!p) return
+    if (this.explain) return this.rebuildExplain()
     /* The checked drawing; a compose (P1 blocks) is drawn beside it, never graded. */
-    const draw = p?.commands.find((c): c is Extract<Command, { command: 'board_draw' }> & { data: BackendComponent } => c.command === 'board_draw' && c.data.component !== 'compose')
-    if (!draw) return
+    const draw = this.checkedDraw(p)!
     const ask = p!.commands.find((c): c is Extract<Command, { command: 'board_ask' }> => c.command === 'board_ask')
     if (!this.front) this.front = toFront(draw.data, ask?.prompt)
     const f = this.front
@@ -406,6 +429,26 @@ export class LiveLesson {
     this.beatOf = of
     const ws = this.waiters.splice(0)
     ws.forEach((w) => w())
+  }
+
+  /** An explain lesson plays its beats' lines in order, each with the marks its beat makes. The Scene contract wants a
+   *  checked kind, so a stand-in fills it; the Board never draws, asks or grades it (`explain`). */
+  private rebuildExplain() {
+    const beats: Beat[] = []
+    const of: (number | undefined)[] = []
+    this.beats.forEach((b, i) => {
+      if (!b) return
+      const marks = this.marksOf(i)
+      const ls = this.lines(i)
+      if (!ls.length) ls.push('Watch the board as I go.')
+      ls.forEach((say, k) => (beats.push({ say, ...(k === 0 && marks.length ? { mark: marks } : {}) }), of.push(i)))
+    })
+    const ask: Ask = { q: 'place', prompt: '' }
+    const next = { v: 1 as const, card: this.card, kind: 'tree' as const, title: this.title, beats, rule: this.rule(), variant: { data: STAND_IN, ask, say: '' }, sayBack: { prompt: '', checklist: [] } }
+    if (!this.scene) this.scene = { ...next, data: STAND_IN }
+    else Object.assign(this.scene, next)
+    this.beatOf = of
+    this.waiters.splice(0).forEach((w) => w())
   }
 
   /** The rule the backend wrote on the board (a `board_write` styled as the rule). */

@@ -5,6 +5,7 @@
  */
 import type { CSSProperties, ReactNode } from 'react'
 import { cx } from '@/base/cx'
+import Composed from '@/scenes/blocks/Composed'
 import { SLOTS, type BoardWrite, type LiveBoardState } from './adapter'
 import type { Slot } from './types'
 import './live.css'
@@ -41,25 +42,34 @@ function Write({ w, marked }: { w: BoardWrite; marked: boolean }) {
   }
 }
 
-export default function LiveStage({ board, drawing, zoomOrigin }: { board: LiveBoardState; drawing: ReactNode; zoomOrigin?: string }) {
+/** `drawing` is null for an explain lesson (no checked drawing); `marks` are the focus marks the Board's loop holds,
+ *  which join the board's own marks on writes and figure blocks (`fig.block`). */
+export default function LiveStage({ board, drawing, marks = [], zoomOrigin }: { board: LiveBoardState; drawing: ReactNode; marks?: string[]; zoomOrigin?: string }) {
   const slots = SLOTS[board.template]
   const z = board.zoom
   const writes = board.writes.filter((w) => w.style !== 'rule')
+  const marked = new Set([...board.marked, ...marks])
   const zoomed = (s: Slot) => !!z && (z.slot === s || (!!z.target && s === board.drawSlot))
   return (
     <div className={cx('lv-stage', `lv-${board.template}`)} data-template={board.template}>
       {slots.map((s) => {
         const here = writes.filter((w) => w.slot === s)
-        const hasDrawing = s === board.drawSlot
-        if (!hasDrawing && !here.length && board.template === 'single') return null
+        const figs = board.figures.filter((f) => f.slot === s)
+        const hasDrawing = s === board.drawSlot && !!drawing
+        if (!hasDrawing && !here.length && !figs.length && board.template === 'single') return null
         const style = zoomed(s) ? ({ '--lv-zoom': z!.scale, '--lv-zoom-ms': `${z!.ms}ms`, '--lv-origin': z!.target ? (zoomOrigin ?? '50% 50%') : '50% 50%' } as CSSProperties) : undefined
         return (
           <section key={s} className={cx('lv-slot', { zoomed: zoomed(s), drawing: hasDrawing })} data-slot={s} style={style}>
             {hasDrawing && <div className="lv-draw">{drawing}</div>}
+            {figs.map((f) => (
+              <div key={f.id} className="lv-fig">
+                <Composed id={f.id} data={f.data} layout={f.layout} marked={marked} />
+              </div>
+            ))}
             {here.length > 0 && (
               <div className="lv-writes">
                 {here.map((w) => (
-                  <Write key={w.id} w={w} marked={board.marked.includes(w.id)} />
+                  <Write key={w.id} w={w} marked={marked.has(w.id)} />
                 ))}
               </div>
             )}

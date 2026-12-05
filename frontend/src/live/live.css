@@ -17,6 +17,8 @@
 .lv-slot > * { transform-origin: var(--lv-origin, 50% 50%); transition: transform var(--lv-zoom-ms, var(--m-hover)) var(--m-out); }
 .lv-slot.zoomed > * { transform: scale(var(--lv-zoom, 1)); }
 .lv-slot.drawing .lv-draw .mv-scene { margin-top: 0; }
+/* A composed figure fills its slot's width; the writes sit under it. */
+.lv-fig { margin-bottom: var(--sp-12); }
 /* Beside the drawing, writes sit at the drawing's height and read top to bottom. */
 .lv-split .lv-slot:not(.drawing), .lv-grid2x2 .lv-slot:not(.drawing) { padding-top: var(--sp-24); }
 .lv-writes { display: grid; gap: var(--sp-12); justify-items: start; }
