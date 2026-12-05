@@ -422,16 +422,16 @@
   border-radius: 1.5rem;
 }
 .tw\:rounded-\[18px\] {
-  border-radius: 18px;
+  border-radius: var(--r-lg);
 }
 .tw\:rounded-\[22px\] {
-  border-radius: 22px;
+  border-radius: var(--r-card);
 }
 .tw\:rounded-\[26px\] {
-  border-radius: 26px;
+  border-radius: var(--r-card);
 }
 .tw\:rounded-\[28px\] {
-  border-radius: 28px;
+  border-radius: var(--r-card);
 }
 .tw\:rounded-\[inherit\] {
   border-radius: inherit;
@@ -626,16 +626,16 @@
   line-height: var(--tw-leading, calc(1 / 0.75));
 }
 .tw\:text-\[12px\] {
-  font-size: 12px;
+  font-size: var(--t-caption);
 }
 .tw\:text-\[13px\] {
-  font-size: 13px;
+  font-size: var(--t-caption);
 }
 .tw\:text-\[15px\] {
-  font-size: 15px;
+  font-size: var(--t-body);
 }
 .tw\:text-\[20px\] {
-  font-size: 20px;
+  font-size: var(--t-title);
 }
 .tw\:leading-5 {
   --tw-leading: calc(0.25rem * 5);

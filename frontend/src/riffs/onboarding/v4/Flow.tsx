@@ -21,8 +21,8 @@ import './flow.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from '@/base/glass'
-import { GlassToaster } from '@/base/glass/glass-toast'
-import { GLASS_OPTICS } from '@/base/glass/GlassPills'
+import Toaster from '@/base/glass/Toaster'
+import { placeHref } from '@/base/places'
 import Guide, { type GuideHandle } from '@/base/Guide'
 import { GATHER, gatherPage } from '@/base/glass/glass-gather'
 import Sky from '@/base/Sky'
@@ -498,7 +498,8 @@ export default function Flow() {
     guide.current?.settle(null)
     setStage('out')
     await wait(reduced() ? 0 : 900)
-    window.location.assign('/mvp#today')
+    /* Onward to Today where it lives now: its pinned version (places.ts), not the old /mvp screen. */
+    window.location.assign(placeHref('today'))
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */
@@ -659,8 +660,8 @@ export default function Flow() {
       )}
       {diag && <Diagnostic view={diag} onAnswer={(pick, sure) => answerQ.current?.(pick, sure)} onContinue={() => continueQ.current?.()} />}
       <div className="v2-sweep" aria-hidden="true" />
-      {/* The design system's glass toaster, top right here: the chat's composer holds the bottom. */}
-      <GlassToaster side="top" align="end" tint={0.5} optics={GLASS_OPTICS} labels={{ less: 'Show less', clear: 'Clear all' }} className="glass-toasts" />
+      {/* The app's one toast stack, where it sits on every page: bottom centre with the ripple. The composer is in the left column, so the centre is clear. */}
+      <Toaster />
     </div>
   )
 }
