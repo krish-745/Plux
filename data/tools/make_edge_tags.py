@@ -4,6 +4,7 @@ Rules (all derived from the profile, no manual labels):
  near_cutoff: CGPA within 0.3 of an eligibility min_cgpa | out_of_programme: programme.in_mvp is false
  interest_evidence_conflict: a self-declared skill at intermediate/advanced whose diagnostic score is under 40%
  undecided_goal: goal.certainty is undecided | no_cgpa: CGPA not shared
+source_set: evaluated_144 = the profiles the evals/students checks ran on; supplement = C145 onward, added for the export only, never run through those evals.
 usage: python -I data/tools/make_edge_tags.py data/student_profiles.json data/profile_edge_tags.csv"""
 import json,sys,csv
 P=json.load(open(sys.argv[1],encoding='utf8'))
@@ -19,5 +20,5 @@ def tags(p):
     if c is None:t.append('no_cgpa')
     return t
 with open(sys.argv[2],'w',newline='',encoding='utf8') as f:
-    w=csv.writer(f,lineterminator='\n');w.writerow(['id','edge_tags'])
-    for p in P:w.writerow([p['id'],';'.join(tags(p))])
+    w=csv.writer(f,lineterminator='\n');w.writerow(['id','source_set','edge_tags'])
+    for p in P:w.writerow([p['id'],'supplement' if p['id'][0]=='C' and int(p['id'][1:])>=145 else 'evaluated_144',';'.join(tags(p))])

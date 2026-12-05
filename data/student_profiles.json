@@ -50056,5 +50056,4933 @@
     },
     "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
     "outside_evidence": []
+  },
+  {
+    "id": "C155",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Mechanical Engineering",
+      "branch": "mech",
+      "in_mvp": true
+    },
+    "year": 3,
+    "semester": 5,
+    "onboarded_in_semester": 5,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 7.0,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 4,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      }
+    ],
+    "courses_outside_kb": 10,
+    "backlogs": [],
+    "goal": {
+      "type": "sde",
+      "journey": "sde",
+      "statement": "A software engineering role at placements",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "designer",
+        "journey": "designer"
+      },
+      "history": [
+        {
+          "type": "designer",
+          "journey": "designer",
+          "until": "2026-02-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-02-01"
+        },
+        {
+          "type": "quant",
+          "journey": "quant",
+          "until": "2026-08-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-08-01"
+        }
+      ],
+      "weeks_to_target": 44,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Software engineer work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "code_review",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "recursion",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "databases",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "deployed_project",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "mock_rounds",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "timed_sets",
+        "score_pct": 21,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "search_trees",
+        "score_pct": 34,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "recursion",
+        "score_pct": 18,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "deployed_project",
+        "score_pct": 30,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "stop_start",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 2,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 1,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "no_limit",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "leadership_meetings",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "eligibility": [
+        {
+          "what": "computing minor",
+          "min_cgpa": 7.5,
+          "source": "assumed",
+          "strength": "medium",
+          "as_of": "2026-11-01",
+          "replace_with": "stream 3 rules"
+        }
+      ],
+      "not_same_semester": [
+        [
+          "recursion",
+          "graphs"
+        ]
+      ]
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "text_first",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [
+      {
+        "what": "internship offer from a campus drive",
+        "journey": "sde",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "id": "C156",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Engineering Physics",
+      "branch": "ep",
+      "in_mvp": false
+    },
+    "year": 2,
+    "semester": 4,
+    "onboarded_in_semester": 4,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 8.6,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      }
+    ],
+    "courses_outside_kb": 5,
+    "backlogs": [],
+    "goal": {
+      "type": "sde",
+      "journey": "sde",
+      "statement": "A software engineering role at placements",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "higher_studies",
+        "journey": "higher_studies"
+      },
+      "history": [
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-05-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-05-01"
+        }
+      ],
+      "weeks_to_target": 64,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Software engineer work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "databases",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "graphs",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "arrays",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "recursion",
+        "score_pct": 18,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "networks",
+        "score_pct": 15,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "mock_rounds",
+        "score_pct": 13,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "code_review",
+        "score_pct": 30,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "stop_start",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 4,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 3,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 8,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "small_paid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "none",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "eligibility": [
+        {
+          "what": "computing minor",
+          "min_cgpa": 7.5,
+          "source": "assumed",
+          "strength": "medium",
+          "as_of": "2026-11-01",
+          "replace_with": "stream 3 rules"
+        }
+      ]
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "video_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "wants_rewards",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C157",
+    "synthetic": true,
+    "programme": {
+      "name": "BS Economics",
+      "branch": "econ",
+      "in_mvp": false
+    },
+    "year": 3,
+    "semester": 6,
+    "onboarded_in_semester": 6,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 8.2,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 4,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      }
+    ],
+    "courses_outside_kb": 15,
+    "backlogs": [],
+    "goal": {
+      "type": "higher_studies",
+      "journey": "higher_studies",
+      "statement": "An M.Tech through GATE, or an MS or PhD",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "finance_consulting",
+        "journey": null
+      },
+      "history": [
+        {
+          "type": "civil_services",
+          "journey": "upsc",
+          "until": "2026-04-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-04-01"
+        }
+      ],
+      "weeks_to_target": 24,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Higher studies (GATE, M.Tech, MS) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "probability",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "graphs",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gate_cs",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gre_quant",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "linear_algebra",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [],
+    "consistency": {
+      "value": "steady",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 3,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 1,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "small_paid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "exam_season",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "maths_plus_code",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "study_aid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "wants_rewards",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [],
+    "exams_planned": [
+      {
+        "exam": "GRE",
+        "when": "later, no date"
+      },
+      {
+        "exam": "CAT",
+        "when": "next year"
+      }
+    ]
+  },
+  {
+    "id": "C158",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Civil Engineering",
+      "branch": "civil",
+      "in_mvp": false
+    },
+    "year": 2,
+    "semester": 4,
+    "onboarded_in_semester": 4,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 6.0,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 0,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15",
+        "attempts": 2,
+        "first_attempt": {
+          "grade_point": 0,
+          "result": "fail"
+        },
+        "result": "passed_on_repeat"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      }
+    ],
+    "courses_outside_kb": 5,
+    "backlogs": [
+      "PHX01"
+    ],
+    "goal": {
+      "type": "civil_services",
+      "journey": "upsc",
+      "statement": "Clear the UPSC civil services exam",
+      "certainty": "clear",
+      "fallback": null,
+      "history": [
+        {
+          "type": "designer",
+          "journey": "designer",
+          "until": "2026-03-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-03-01"
+        },
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-09-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-09-01"
+        }
+      ],
+      "weeks_to_target": 104,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Civil services (UPSC) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "q_mental_arithmetic",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_mains_writing",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_gs_prelims",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_csat",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "u_mains_writing",
+        "score_pct": 32,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_interview",
+        "score_pct": 15,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_mental_arithmetic",
+        "score_pct": 37,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_csat",
+        "score_pct": 7,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "steady",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 2,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 8,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "heavy_class_hours",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "heavy",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "ai_generated_practice",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "study_aid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "wants_rewards",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "hinglish",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C159",
+    "synthetic": true,
+    "programme": {
+      "name": "BS Economics",
+      "branch": "econ",
+      "in_mvp": false
+    },
+    "year": 3,
+    "semester": 6,
+    "onboarded_in_semester": 6,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 8.8,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      }
+    ],
+    "courses_outside_kb": 15,
+    "backlogs": [],
+    "goal": {
+      "type": "quant",
+      "journey": "quant",
+      "statement": "A quant trading or research role",
+      "certainty": "clear",
+      "fallback": null,
+      "history": [
+        {
+          "type": "startup",
+          "journey": "startup",
+          "until": "2026-06-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-06-01"
+        }
+      ],
+      "weeks_to_target": 24,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Quant (trading or research) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "statistics",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "linear_algebra",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "q_market_making",
+        "score_pct": 70,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_mental_arithmetic",
+        "score_pct": 92,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_combinatorics_ev",
+        "score_pct": 87,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "linear_algebra",
+        "score_pct": 41,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "score_pct": 72,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "statistics",
+        "score_pct": 67,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      }
+    ],
+    "consistency": {
+      "value": "steady",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 12,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "no_limit",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "none",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "ai_generated_practice",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "none",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "wants_rewards",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "long",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C160",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Mechanical Engineering",
+      "branch": "mech",
+      "in_mvp": true
+    },
+    "year": 2,
+    "semester": 3,
+    "onboarded_in_semester": 3,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 7.2,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      }
+    ],
+    "courses_outside_kb": 0,
+    "backlogs": [],
+    "goal": {
+      "type": "quant",
+      "journey": "quant",
+      "statement": "A quant trading or research role",
+      "certainty": "undecided",
+      "fallback": null,
+      "history": [
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-01-15",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-01-15"
+        },
+        {
+          "type": "quant",
+          "journey": "quant",
+          "until": "2026-05-15",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-05-15"
+        },
+        {
+          "type": "designer",
+          "journey": "designer",
+          "until": "2026-09-15",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-09-15"
+        }
+      ],
+      "weeks_to_target": 84,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Quant (trading or research) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "statistics",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_estimation",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "linear_algebra",
+        "score_pct": 30,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_market_making",
+        "score_pct": 22,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_estimation",
+        "score_pct": 9,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "score_pct": 25,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "statistics",
+        "score_pct": 13,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "q_mental_arithmetic",
+        "score_pct": 17,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "q_combinatorics_ev",
+        "score_pct": 28,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      }
+    ],
+    "consistency": {
+      "value": "serial_restarter",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 2,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 3,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 4,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "exam_season",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "maths_plus_code",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "study_aid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C161",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Electrical Engineering",
+      "branch": "ee",
+      "in_mvp": false
+    },
+    "year": 3,
+    "semester": 5,
+    "onboarded_in_semester": 5,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 7.9,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      }
+    ],
+    "courses_outside_kb": 10,
+    "backlogs": [],
+    "goal": {
+      "type": "designer",
+      "journey": "designer",
+      "statement": "A product or UX design role with a portfolio",
+      "certainty": "clear",
+      "fallback": null,
+      "history": [
+        {
+          "type": "quant",
+          "journey": "quant",
+          "until": "2026-07-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-07-01"
+        }
+      ],
+      "weeks_to_target": 64,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Designer work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "d_accessibility",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "layout_spacing",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "design_tool",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "case_study",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "d_ux_research",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "colour_contrast",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "case_study",
+        "score_pct": 34,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "visual_hierarchy",
+        "score_pct": 22,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "dormant",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 6,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "leadership_meetings",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "code_first",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [
+      {
+        "what": "two club posters and an app redesign",
+        "journey": "designer",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "id": "C162",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Civil Engineering",
+      "branch": "civil",
+      "in_mvp": false
+    },
+    "year": 3,
+    "semester": 5,
+    "onboarded_in_semester": 5,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 6.4,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 0,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15",
+        "attempts": 2,
+        "first_attempt": {
+          "grade_point": 0,
+          "result": "fail"
+        },
+        "result": "passed_on_repeat"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      }
+    ],
+    "courses_outside_kb": 10,
+    "backlogs": [
+      "PHX01"
+    ],
+    "goal": {
+      "type": "civil_services",
+      "journey": "upsc",
+      "statement": "Clear the UPSC civil services exam",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "higher_studies",
+        "journey": "higher_studies"
+      },
+      "history": [
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-06-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-06-01"
+        }
+      ],
+      "weeks_to_target": 84,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Civil services (UPSC) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "u_mains_writing",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_mental_arithmetic",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_csat",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_gs_prelims",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "q_mental_arithmetic",
+        "score_pct": 35,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_gs_prelims",
+        "score_pct": 37,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_interview",
+        "score_pct": 18,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "stop_start",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 5,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "exam_season",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "maths_first",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "wants_rewards",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "hinglish",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "crisp",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [],
+    "optional_subject": {
+      "value": "geography (leaning)",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-29"
+    }
+  },
+  {
+    "id": "C163",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Chemical Engineering",
+      "branch": "chem",
+      "in_mvp": false
+    },
+    "year": 2,
+    "semester": 3,
+    "onboarded_in_semester": 3,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 8.4,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      }
+    ],
+    "courses_outside_kb": 0,
+    "backlogs": [],
+    "goal": {
+      "type": "sde",
+      "journey": "sde",
+      "statement": "A software engineering role at placements",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "family_business",
+        "journey": null
+      },
+      "history": [
+        {
+          "type": "startup",
+          "journey": "startup",
+          "until": "2026-02-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-02-01"
+        },
+        {
+          "type": "ai_engineer",
+          "journey": "ai",
+          "until": "2026-08-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-08-01"
+        }
+      ],
+      "weeks_to_target": 84,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Software engineer work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "networks",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "code_review",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "arrays",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "search_trees",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [],
+    "consistency": {
+      "value": "dormant",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 1,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 4,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "heavy_class_hours",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "heavy",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "eligibility": [
+        {
+          "what": "computing minor",
+          "min_cgpa": 7.5,
+          "source": "assumed",
+          "strength": "medium",
+          "as_of": "2026-11-01",
+          "replace_with": "stream 3 rules"
+        }
+      ]
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "code_first",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "study_aid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C164",
+    "synthetic": true,
+    "programme": {
+      "name": "BS Economics",
+      "branch": "econ",
+      "in_mvp": false
+    },
+    "year": 2,
+    "semester": 4,
+    "onboarded_in_semester": 4,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 9.1,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      }
+    ],
+    "courses_outside_kb": 5,
+    "backlogs": [],
+    "goal": {
+      "type": "civil_services",
+      "journey": "upsc",
+      "statement": "Clear the UPSC civil services exam",
+      "certainty": "clear",
+      "fallback": null,
+      "history": [
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-10-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-10-01"
+        }
+      ],
+      "weeks_to_target": 104,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Civil services (UPSC) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "u_interview",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "u_csat",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_mental_arithmetic",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "u_gs_prelims",
+        "score_pct": 33,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "u_csat",
+        "score_pct": 21,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "u_mains_writing",
+        "score_pct": 22,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      }
+    ],
+    "consistency": {
+      "value": "stop_start",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 8,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 3,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "no_limit",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "leadership_meetings",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "video_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "wants_rewards",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C165",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Electrical Engineering",
+      "branch": "ee",
+      "in_mvp": false
+    },
+    "year": 3,
+    "semester": 6,
+    "onboarded_in_semester": 6,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 6.6,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 0,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      }
+    ],
+    "courses_outside_kb": 15,
+    "backlogs": [
+      "PHX01"
+    ],
+    "goal": {
+      "type": "higher_studies",
+      "journey": "higher_studies",
+      "statement": "An M.Tech through GATE, or an MS or PhD",
+      "certainty": "clear",
+      "fallback": null,
+      "history": [
+        {
+          "type": "quant",
+          "journey": "quant",
+          "until": "2026-09-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-09-01"
+        }
+      ],
+      "weeks_to_target": 24,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Higher studies (GATE, M.Tech, MS) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "h_research_and_sop",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gre_quant",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "graphs",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "linear_algebra",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gate_cs",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "probability",
+        "score_pct": 41,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gate_cs",
+        "score_pct": 36,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "arrays",
+        "score_pct": 24,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "dormant",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 2,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 4,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "small_paid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "exam_season",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "ai_generated_practice",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [
+      {
+        "what": "a summer research internship report",
+        "journey": "higher_studies",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    ],
+    "cpi_target": {
+      "value": 8.8,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-29"
+    }
+  },
+  {
+    "id": "C166",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Mechanical Engineering",
+      "branch": "mech",
+      "in_mvp": true
+    },
+    "year": 3,
+    "semester": 5,
+    "onboarded_in_semester": 5,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 8.0,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 4,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-06-15"
+      }
+    ],
+    "courses_outside_kb": 10,
+    "backlogs": [],
+    "goal": {
+      "type": "sde",
+      "journey": "sde",
+      "statement": "A software engineering role at placements",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "designer",
+        "journey": "designer"
+      },
+      "history": [
+        {
+          "type": "civil_services",
+          "journey": "upsc",
+          "until": "2026-05-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-05-01"
+        }
+      ],
+      "weeks_to_target": 44,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Software engineer work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "code_review",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "recursion",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "databases",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "deployed_project",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "mock_rounds",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "timed_sets",
+        "score_pct": 21,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "search_trees",
+        "score_pct": 34,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "recursion",
+        "score_pct": 18,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "deployed_project",
+        "score_pct": 30,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "stop_start",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 10,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 1,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 6,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "no_limit",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "leadership_meetings",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "eligibility": [
+        {
+          "what": "computing minor",
+          "min_cgpa": 7.5,
+          "source": "assumed",
+          "strength": "medium",
+          "as_of": "2026-11-01",
+          "replace_with": "stream 3 rules"
+        }
+      ],
+      "not_same_semester": [
+        [
+          "recursion",
+          "graphs"
+        ]
+      ]
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "text_first",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [
+      {
+        "what": "internship offer from a campus drive",
+        "journey": "sde",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    ]
+  },
+  {
+    "id": "C167",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Mechanical Engineering",
+      "branch": "mech",
+      "in_mvp": true
+    },
+    "year": 2,
+    "semester": 3,
+    "onboarded_in_semester": 3,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 8.5,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 10,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      }
+    ],
+    "courses_outside_kb": 0,
+    "backlogs": [],
+    "goal": {
+      "type": "quant",
+      "journey": "quant",
+      "statement": "A quant trading or research role",
+      "certainty": "undecided",
+      "fallback": null,
+      "history": [
+        {
+          "type": "designer",
+          "journey": "designer",
+          "until": "2026-03-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-03-01"
+        },
+        {
+          "type": "startup",
+          "journey": "startup",
+          "until": "2026-10-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-10-01"
+        }
+      ],
+      "weeks_to_target": 84,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Quant (trading or research) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "statistics",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_estimation",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "linear_algebra",
+        "score_pct": 30,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_market_making",
+        "score_pct": 22,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "q_estimation",
+        "score_pct": 9,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "score_pct": 25,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "statistics",
+        "score_pct": 13,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "q_mental_arithmetic",
+        "score_pct": 17,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      },
+      {
+        "card": "q_combinatorics_ev",
+        "score_pct": 28,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-29"
+      }
+    ],
+    "consistency": {
+      "value": "serial_restarter",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 2,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 3,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 4,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "exam_season",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "maths_plus_code",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "study_aid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C168",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Chemical Engineering",
+      "branch": "chem",
+      "in_mvp": false
+    },
+    "year": 2,
+    "semester": 3,
+    "onboarded_in_semester": 3,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 7.8,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2025-12-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2026-06-15"
+      }
+    ],
+    "courses_outside_kb": 0,
+    "backlogs": [],
+    "goal": {
+      "type": "sde",
+      "journey": "sde",
+      "statement": "A software engineering role at placements",
+      "certainty": "dual_with_fallback",
+      "fallback": {
+        "type": "family_business",
+        "journey": null
+      },
+      "history": [
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-08-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-08-01"
+        }
+      ],
+      "weeks_to_target": 84,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Software engineer work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "networks",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "code_review",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "arrays",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "search_trees",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [],
+    "consistency": {
+      "value": "dormant",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 5,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 4,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "free_only",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "heavy_class_hours",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "heavy",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "eligibility": [
+        {
+          "what": "computing minor",
+          "min_cgpa": 7.5,
+          "source": "assumed",
+          "strength": "medium",
+          "as_of": "2026-11-01",
+          "replace_with": "stream 3 rules"
+        }
+      ]
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "code_first",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "study_aid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": []
+  },
+  {
+    "id": "C169",
+    "synthetic": true,
+    "programme": {
+      "name": "B.Tech Electrical Engineering",
+      "branch": "ee",
+      "in_mvp": false
+    },
+    "year": 3,
+    "semester": 6,
+    "onboarded_in_semester": 6,
+    "transcript_shared": true,
+    "cgpa": {
+      "value": 7.4,
+      "source": "transcript",
+      "strength": "strong",
+      "as_of": "2026-12-05"
+    },
+    "courses_completed": [
+      {
+        "code": "CSX02",
+        "title": "Foundations of Programming",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "MAX01",
+        "title": "Calculus and Linear Algebra",
+        "credits": 4,
+        "semester": 1,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "PHX01",
+        "title": "Physics",
+        "credits": 5.5,
+        "semester": 1,
+        "grade_point": 4,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "EEX02",
+        "title": "Electrical Sciences",
+        "credits": 4.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "HSX01",
+        "title": "English for Professionals",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CEX01",
+        "title": "Engineering Graphics",
+        "credits": 2.5,
+        "semester": 1,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-06-15"
+      },
+      {
+        "code": "CSX03",
+        "title": "Data Structure",
+        "credits": 4.5,
+        "semester": 2,
+        "grade_point": 5,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MAX02",
+        "title": "Probability Theory and Ordinary Differential Equations",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 6,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "CHX02",
+        "title": "Chemistry",
+        "credits": 5.5,
+        "semester": 2,
+        "grade_point": 9,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX03",
+        "title": "Mechanical Fabrication",
+        "credits": 1.5,
+        "semester": 2,
+        "grade_point": 8,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      },
+      {
+        "code": "MEX04",
+        "title": "Engineering Mechanics",
+        "credits": 4,
+        "semester": 2,
+        "grade_point": 7,
+        "source": "transcript",
+        "strength": "strong",
+        "as_of": "2024-12-15"
+      }
+    ],
+    "courses_outside_kb": 15,
+    "backlogs": [],
+    "goal": {
+      "type": "higher_studies",
+      "journey": "higher_studies",
+      "statement": "An M.Tech through GATE, or an MS or PhD",
+      "certainty": "undecided",
+      "fallback": null,
+      "history": [
+        {
+          "type": "civil_services",
+          "journey": "upsc",
+          "until": "2026-01-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-01-01"
+        },
+        {
+          "type": "sde",
+          "journey": "sde",
+          "until": "2026-05-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-05-01"
+        },
+        {
+          "type": "ai_engineer",
+          "journey": "ai",
+          "until": "2026-10-01",
+          "source": "self_declared",
+          "strength": "weak",
+          "as_of": "2026-10-01"
+        }
+      ],
+      "weeks_to_target": 24,
+      "supported": true,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01",
+      "held_since_months": 3
+    },
+    "interests": [
+      {
+        "value": "Higher studies (GATE, M.Tech, MS) work",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "skill_claims": [
+      {
+        "card": "h_research_and_sop",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gre_quant",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "graphs",
+        "level": "beginner",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "linear_algebra",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gate_cs",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "probability",
+        "level": "intermediate",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "diagnostic": [
+      {
+        "card": "probability",
+        "score_pct": 41,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "h_gate_cs",
+        "score_pct": 36,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      },
+      {
+        "card": "arrays",
+        "score_pct": 24,
+        "source": "diagnostic",
+        "strength": "strong",
+        "as_of": "2026-11-01"
+      }
+    ],
+    "consistency": {
+      "value": "dormant",
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-01"
+    },
+    "constraints": {
+      "hours_per_week": {
+        "value": 3,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-12-05"
+      },
+      "open_elective_slots_left": {
+        "value": 2,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "credit_headroom_next_sem": {
+        "value": 4,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "stream 3 rules"
+      },
+      "budget": {
+        "value": "small_paid",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "schedule_disruptor": {
+        "value": "exam_season",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "class_load": {
+        "value": "normal",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      }
+    },
+    "preferences": {
+      "resource_style": {
+        "value": "ai_generated_practice",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "ai_use": {
+        "value": "writes_assignments",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "motivation": {
+        "value": "intrinsic",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "step_length": {
+        "value": "short",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "video_language_barrier": {
+        "value": false,
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-01"
+      },
+      "language": {
+        "value": "en",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      },
+      "voice_style": {
+        "value": "warm",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    },
+    "catalogue_ref": "origin/wbs/4.1-skill-graph@3e7320e kg/cs/{common,cse}/courses (aliases); deep-goal cards: evals/students/cards_deep_goals.yaml",
+    "outside_evidence": [
+      {
+        "what": "a summer research internship report",
+        "journey": "higher_studies",
+        "source": "self_declared",
+        "strength": "weak",
+        "as_of": "2026-11-29"
+      }
+    ],
+    "cpi_target": {
+      "value": 8.8,
+      "source": "self_declared",
+      "strength": "weak",
+      "as_of": "2026-11-29"
+    }
   }
 ]
