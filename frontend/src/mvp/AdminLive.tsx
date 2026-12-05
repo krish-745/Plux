@@ -1,51 +1,49 @@
 /**
- * Admin, live: the parts of the console that read the real backend (`/api/admin/*`, prototype/api). Each one says
- * plainly when the backend is off, and the sample-data sections beside them keep working.
+ * Admin, live: the parts of the console that read the real backend (`/api/admin/*`, prototype/api), all through
+ * adminApi.ts (the shared client). Each part says plainly when the backend is off or refused, and the sample-data
+ * sections beside them keep working.
  */
-import { api, useApi } from '@/base/api'
+import { useEffect, useState } from 'react'
 import { toast } from '@/base/glass'
+import {
+  clearFlag, deleteScenario, errorText, feedback, flags, recentCalls, reset, rowStats, scenario, scenarios, simPersonas, startScenario, status, useLive,
+  type Live, type RowStats, type Scenario
+} from './adminApi'
 
-interface Status {
-  llm: { model: string | null }
-  engine?: { preset: string; proof_rule: string }
-  budget?: Record<string, unknown>
-  degraded?: Record<string, unknown>
-  failed_jobs?: unknown[]
-  students?: { id: string; day: number; version: number }[]
-}
-interface FlagRow { student_id: string; question_id: string; reason: string | null; note: string | null; status: 'held' | 'cleared' | 'review_only'; created_at: string }
-interface FeedbackRow { student_id: string; version: number; verdict: string; reason: string | null; updated_at: string }
-interface Call { id: number; call_type: string; model: string; ok: boolean; latency_ms: number | null; input_tokens: number | null; output_tokens: number | null; cost_usd: number | null }
-
-const OFF = <p className="muted">Backend off, so this part is empty. Start it with uvicorn prototype.api.main:app --port 8000.</p>
 const short = (v: unknown) => (typeof v === 'object' && v ? Object.entries(v).map(([k, x]) => `${k} ${typeof x === 'object' ? JSON.stringify(x) : String(x)}`).join(', ') : String(v ?? '—'))
+/** Loading, or the error line; null once there is data. */
+function Wait({ v }: { v: Live<unknown> }) {
+  if (v.state === 'loading') return <p className="muted">Loading…</p>
+  if (v.state === 'error') return <p className="muted" role="alert">{v.error}</p>
+  return null
+}
 
 /** The header tag: is this page reading the real backend? */
 export function LiveTag() {
-  const { data } = useApi<Status>('/api/admin/status')
-  if (data === undefined) return null
-  return <span className="mv-tag" data-live={data ? 'on' : 'off'}>{data ? 'Live backend' : 'Sample data, backend off'}</span>
+  const s = useLive(status)
+  if (s.state === 'loading') return null
+  return <span className="mv-tag" data-live={s.state === 'ok' ? 'on' : 'off'}>{s.state === 'ok' ? 'Live backend' : s.error.startsWith('Backend off') ? 'Sample data, backend off' : 'Backend status failed'}</span>
 }
 
 /** System tab: what the backend is running with. */
 export function BackendStatus() {
-  const { data } = useApi<Status>('/api/admin/status')
+  const s = useLive(status)
   return (
     <section data-req="ADM-06">
       <h2>Backend</h2>
-      {data === undefined ? <p className="muted">Loading…</p> : !data ? OFF : (
+      {s.state !== 'ok' ? <Wait v={s} /> : (
         <>
           <ul className="mv-flags">
-            <li><b>Model</b> <small>{data.llm.model ?? 'none set'}</small></li>
-            {data.engine && <li><b>Engine</b> <small>{data.engine.preset}, proof rule {data.engine.proof_rule}</small></li>}
-            {data.budget && <li><b>Today’s budget</b> <small>{short(data.budget)}</small></li>}
-            {data.degraded && <li><b>Did less than it should (24 h)</b> <small>{short(data.degraded)}</small></li>}
-            <li><b>Failed jobs</b> <small>{data.failed_jobs?.length ?? 0}</small></li>
+            <li><b>Model</b> <small>{s.data.llm.model ?? 'none set'}</small></li>
+            {s.data.engine && <li><b>Engine</b> <small>{s.data.engine.preset}, proof rule {s.data.engine.proof_rule}</small></li>}
+            {s.data.budget && <li><b>Today’s budget</b> <small>{short(s.data.budget)}</small></li>}
+            {s.data.degraded && <li><b>Did less than it should (24 h)</b> <small>{short(s.data.degraded)}</small></li>}
+            <li><b>Failed jobs</b> <small>{s.data.failed_jobs?.length ?? 0}</small></li>
           </ul>
           <table className="mv-table plain">
             <thead><tr><th>Student</th><th>Day</th><th>Plan version</th></tr></thead>
             <tbody>
-              {(data.students ?? []).map((s) => <tr key={s.id}><td>{s.id}</td><td>{s.day}</td><td>{s.version}</td></tr>)}
+              {(s.data.students ?? []).map((x) => <tr key={x.id}><td>{x.id}</td><td>{x.day}</td><td>{x.version}</td></tr>)}
             </tbody>
           </table>
         </>
@@ -54,26 +52,35 @@ export function BackendStatus() {
   )
 }
 
+/** Clear a flagged question. Resolves to the toast line on a 2xx, throws the error line otherwise. */
+export async function clearOne(q: string): Promise<string> {
+  let r: { ok: boolean }
+  try { r = await clearFlag(q) } catch (e) { throw new Error(`Couldn’t clear ${q}. ${errorText(e)}`) }
+  if (!r.ok) throw new Error(`Couldn’t clear ${q}. The backend said it didn’t.`)
+  return `Cleared ${q}`
+}
+
 /** Students tab: flagged questions from the backend, each clearable, and the change feedback students gave. */
 export function LiveFlags() {
-  const flags = useApi<{ flags: FlagRow[]; held: number }>('/api/admin/flags')
-  const fb = useApi<{ summary: Record<string, unknown>; rows: FeedbackRow[] }>('/api/admin/feedback')
+  const f = useLive(flags)
+  const fb = useLive(feedback)
+  const [busy, setBusy] = useState('')
   async function clear(q: string) {
-    const r = await api<{ ok: boolean }>(`/api/admin/flags/${encodeURIComponent(q)}/clear`, { method: 'POST' })
-    if (r?.ok) toast.success(`Cleared ${q}`)
-    else toast.error(`Couldn’t clear ${q}`)
-    void flags.reload()
+    setBusy(q)
+    try { toast.success(await clearOne(q)) } catch (e) { toast.error((e as Error).message) }
+    setBusy('')
+    await f.reload()
   }
   return (
     <>
       <section>
-        <h2>Flagged questions{flags.data ? `, ${flags.data.held} held` : ''}</h2>
-        {flags.data === undefined ? <p className="muted">Loading…</p> : !flags.data ? OFF : flags.data.flags.length === 0 ? <p className="muted">No student has flagged a question.</p> : (
+        <h2>Flagged questions{f.state === 'ok' ? `, ${f.data.held} held` : ''}</h2>
+        {f.state !== 'ok' ? <Wait v={f} /> : f.data.flags.length === 0 ? <p className="muted">No student has flagged a question.</p> : (
           <ul className="mv-flags">
-            {flags.data.flags.map((f) => (
-              <li key={`${f.student_id}-${f.question_id}`}>
-                <b>{f.question_id}</b> <small>{[f.reason, f.note, f.student_id, f.status.replace('_', ' ')].filter(Boolean).join(' · ')}</small>{' '}
-                {f.status !== 'cleared' && <button className="pill small" onClick={() => void clear(f.question_id)}>Clear</button>}
+            {f.data.flags.map((x) => (
+              <li key={`${x.student_id}-${x.question_id}`}>
+                <b>{x.question_id}</b> <small>{[x.reason, x.note, x.student_id, x.status.replace('_', ' ')].filter(Boolean).join(' · ')}</small>{' '}
+                {x.status !== 'cleared' && <button className="pill small" title="Clears it for every student who flagged it" disabled={busy === x.question_id} onClick={() => void clear(x.question_id)}>Clear</button>}
               </li>
             ))}
           </ul>
@@ -81,7 +88,7 @@ export function LiveFlags() {
       </section>
       <section>
         <h2>Change feedback</h2>
-        {fb.data === undefined ? <p className="muted">Loading…</p> : !fb.data ? OFF : (
+        {fb.state !== 'ok' ? <Wait v={fb} /> : (
           <>
             <p className="muted">{short(fb.data.summary)}</p>
             <ul className="mv-flags">
@@ -96,32 +103,110 @@ export function LiveFlags() {
   )
 }
 
-/** Eval lab tab: the newest real model calls. */
+/** Eval lab tab: the newest 30 model calls. C47: the list route still sends each call's full prompt and reply; the
+ *  lab.py patch (newest first, no prompts in the list) is in the ADMIN report. */
 export function RecentCalls() {
-  const { data, reload } = useApi<Call[]>('/api/admin/lab/calls?limit=30')
-  const recent = data ? [...data].reverse() : []
+  const c = useLive(() => recentCalls(30))
   return (
     <section>
-      <h2>Recent model calls</h2>
-      {data === undefined ? <p className="muted">Loading…</p> : !data ? OFF : (
+      <h2>Newest 30 model calls</h2>
+      <p className="adm-sample" role="note">The list route still sends each call’s full prompt and reply; this table shows only the numbers.</p>
+      {c.state !== 'ok' ? <Wait v={c} /> : (
         <>
-          <button className="pill small" onClick={() => void reload()}>Refresh</button>
-          <table className="mv-table plain">
-            <thead><tr><th>Call</th><th>Model</th><th>Ok</th><th>ms</th><th>Tokens in/out</th><th>$</th></tr></thead>
-            <tbody>
-              {recent.map((c) => (
-                <tr key={c.id}><td>{c.call_type}</td><td>{c.model}</td><td>{c.ok ? 'yes' : 'no'}</td><td>{c.latency_ms ?? '—'}</td><td>{c.input_tokens ?? 0}/{c.output_tokens ?? 0}</td><td>{c.cost_usd?.toFixed(4) ?? '—'}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <button className="pill small" onClick={() => void c.reload()}>Refresh</button>
+          {c.data.length === 0 ? <p className="muted">No model calls yet.</p> : (
+            <table className="mv-table plain">
+              <thead><tr><th>Call</th><th>Model</th><th>Ok</th><th>ms</th><th>Tokens in/out</th><th>$</th></tr></thead>
+              <tbody>
+                {c.data.map((x) => (
+                  <tr key={x.id}><td>{x.call_type}</td><td>{x.model}</td><td>{x.ok ? 'yes' : 'no'}</td><td>{x.latency_ms ?? '—'}</td><td>{x.input_tokens ?? 0}/{x.output_tokens ?? 0}</td><td>{x.cost_usd?.toFixed(4) ?? '—'}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </>
       )}
     </section>
   )
 }
 
-/** ADM-05 on the backend: back to the seed. Returns a line for the page, or null when the backend is off. */
-export async function resetBackend(): Promise<string | null> {
-  const r = await api<Record<string, unknown>>('/api/admin/reset', { method: 'POST' })
-  return r ? 'The backend is back to the seed too.' : null
+/** ADM-05 on the backend: back to the seed. Says what happened, never claims a reset the backend refused. */
+export async function resetBackend(): Promise<{ ok: boolean; line: string }> {
+  try {
+    await reset()
+    return { ok: true, line: 'The backend is back to the seed too.' }
+  } catch (e) {
+    return { ok: false, line: `The backend did not reset. ${errorText(e)}` }
+  }
+}
+
+/** Readiness and plan-change cells for one live student row. Loads itself when `auto`, else on a tap (each costs
+ *  about half a second on the backend, so 130 rows don't all load at once). */
+export function LiveRowStats({ id, auto }: { id: string; auto: boolean }) {
+  const [v, setV] = useState<Live<RowStats> | null>(null)
+  async function load() {
+    setV({ state: 'loading' })
+    try { setV({ state: 'ok', data: await rowStats(id) }) } catch (e) { setV({ state: 'error', error: errorText(e) }) }
+  }
+  useEffect(() => { if (auto && !v) void load() }, [auto]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (!v) return <><td><button className="pill small" onClick={() => void load()}>Load</button></td><td>—</td></>
+  if (v.state === 'loading') return <><td>…</td><td>…</td></>
+  if (v.state === 'error') return <><td colSpan={2}><small role="alert">{v.error}</small></td></>
+  return <><td>{v.data.readiness === null ? <small>No topic map</small> : `${v.data.readiness}%`}</td><td>{v.data.changes}</td></>
+}
+
+/** ADM-04 live: run the selected student forward on throwaway copies (`/api/admin/time`). The student is never
+ *  touched; copies stay until the scenario is deleted, and the backend keeps five scenarios at most. */
+export function LiveTimeMachine({ sid }: { sid: string }) {
+  const ps = useLive(simPersonas)
+  const list = useLive(scenarios)
+  const [persona, setPersona] = useState('as_profile')
+  const [days, setDays] = useState(14)
+  const [run, setRun] = useState<Scenario | null>(null)
+  const [msg, setMsg] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    if (!run || run.state !== 'running' && run.state !== 'queued') return
+    const t = setTimeout(() => { scenario(run.id).then(setRun, (e) => setMsg(errorText(e))) }, 1500)
+    return () => clearTimeout(t)
+  }, [run])
+  useEffect(() => { if (run && run.state !== 'running' && run.state !== 'queued') void list.reload() }, [run?.state]) // eslint-disable-line react-hooks/exhaustive-deps
+  async function start() {
+    setBusy(true)
+    setMsg('')
+    try { setRun(await startScenario(sid, persona, days)) } catch (e) { setMsg(`Didn’t start. ${errorText(e)}`) }
+    setBusy(false)
+    void list.reload()
+  }
+  async function drop(id: string) {
+    try {
+      const r = await deleteScenario(id)
+      setMsg(r.line)
+      if (run?.id === id) setRun(null)
+    } catch (e) { setMsg(`Didn’t delete ${id}. ${errorText(e)}`) }
+    void list.reload()
+  }
+  return (
+    <div className="adm-clock" data-req="ADM-04">
+      <p className="muted">On the backend, for {sid}: simulated copies study forward; the student’s own record stays as it is.</p>
+      <div className="mv-row">
+        <select aria-label="Simulated behaviour" value={persona} onChange={(e) => setPersona(e.target.value)}>
+          {ps.state === 'ok' ? ps.data.personas.map((p) => <option key={p.id} value={p.id} title={p.plain}>{p.name}</option>) : <option value="as_profile">As profile</option>}
+        </select>
+        <input type="number" min={1} max={60} value={days} aria-label="Days" onChange={(e) => setDays(Math.min(60, Math.max(1, Number(e.target.value) || 1)))} />
+        <button className="pill small" disabled={busy || !sid} onClick={() => void start()}>Run {days} days</button>
+      </div>
+      {run && <p role="status">{run.line ?? run.state}{run.error ? ` ${run.error}` : ''}</p>}
+      {msg && <p role="alert">{msg}</p>}
+      {list.state !== 'ok' ? <Wait v={list} /> : list.data.scenarios.length > 0 && (
+        <ul className="mv-flags">
+          {list.data.scenarios.map((s) => (
+            <li key={s.id}><b>{s.id}</b> <small>{s.line ?? s.state}</small>{' '}
+              {s.state !== 'running' && <button className="pill small" onClick={() => void drop(s.id)}>Delete</button>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
 }

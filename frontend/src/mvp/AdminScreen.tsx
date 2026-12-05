@@ -13,7 +13,7 @@ import { useTrack } from '@/base/store'
 import { add, dayLabel, history, log, resetAll } from './log'
 import { AdminClock, EvalLab, JudgePresets, ProofRule, QuestionBank } from './AdminParts'
 import { resetLab } from './evalLab'
-import { BackendStatus, LiveFlags, LiveTag, RecentCalls, resetBackend } from './AdminLive'
+import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, RecentCalls, resetBackend } from './AdminLive'
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
 import AdminCourses from './AdminCourses'
@@ -108,6 +108,7 @@ export default function AdminScreen() {
   const [edit, setEdit] = useState<Row | null>(null)
   const [saved, setSaved] = useState('')
   const [sure, setSure] = useState(false)
+  const [resetLine, setResetLine] = useState('')
   const tab = useTab()
 
   useEffect(() => {
@@ -125,7 +126,7 @@ export default function AdminScreen() {
     const verdict = check.ok ? `Sem ${check.sem} is at ${check.total} of ${CAP} credits, within the cap.` : `Sem ${check.sem} is now at ${check.total} credits, over the ${CAP}-credit cap.`
     if (plans.includes(journey.personaId))
       add({ tier: check.ok ? 1 : 2, title: `${edit.t} changed in the catalogue`, why: `${edit.credits !== before.credits ? `Now ${edit.credits} credits.` : ''}${edit.sem !== before.sem ? ` Now offered in Sem ${edit.sem}.` : ''} ${verdict}`.trim(), source: 'Admin catalogue edit', state: check.ok ? 'applied' : 'proposed' })
-    setSaved(`Saved. ${plans.length ? `${plans.length} of ${Object.keys(PERSONAS).length} sample plans use ${edit.code}; checked: ${verdict}${plans.includes(journey.personaId) ? ' The selected student has a change card.' : ''}` : `No sample plan uses ${edit.code}, so no plan changed.`}`)
+    setSaved(`Sample only, nothing sent to the backend. ${plans.length ? `${plans.length} of ${Object.keys(PERSONAS).length} sample plans use ${edit.code}; checked: ${verdict}${plans.includes(journey.personaId) ? ' The selected student has a change card.' : ''}` : `No sample plan uses ${edit.code}, so no plan changed.`}`)
     setEdit(null)
   }
   /** Select: a fixture persona switches the sample journey; a live student becomes the sid every live screen reads. */
@@ -149,7 +150,7 @@ export default function AdminScreen() {
     <main className="mv-admin" data-req="ADM">
       <header className="mv-a-head">
         <div>
-          <small>Admin · sample data</small>
+          <small>Admin · sample parts are marked</small>
           <h1>Plux admin</h1>
           <LiveTag />
         </div>
@@ -212,10 +213,15 @@ export default function AdminScreen() {
             {[...STUDENTS.map((s) => ({ id: s.id as string, label: s.name })), ...(liveStudentData?.students ?? []).filter((s) => !isPersona(s.id))].map((s) => (
               <tr key={s.id} className={cx({ on: selected(s.id) })}>
                 <td>{isPersona(s.id) ? s.label : s.id}</td>
-                {/* GAP: live rows have one label line (programme · hours · goal) and no readiness or change count; GET /api/admin/students would need goal and readiness fields */}
-                <td>{isPersona(s.id) ? NAMES[s.id] : s.label}</td>
-                <td>{isPersona(s.id) && journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
-                <td>{isPersona(s.id) ? log.changes.filter((c) => c.persona === s.id).length : '—'}</td>
+                {/* Live rows: readiness from GET /api/admin/lab/readiness, plan changes from GET /api/admin/journey/{sid}, per row on demand.
+                    GAP: one call for the whole table needs readiness and change count on GET /api/admin/students (patch in the ADMIN report). */}
+                <td>{isPersona(s.id) ? `${NAMES[s.id]} (sample)` : s.label}</td>
+                {isPersona(s.id) ? (
+                  <>
+                    <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
+                    <td>{log.changes.filter((c) => c.persona === s.id).length}</td>
+                  </>
+                ) : <LiveRowStats id={s.id} auto={liveSid === s.id} />}
                 <td>
                   {selected(s.id) ? (
                     <span className="mv-tag">Selected</span>
@@ -230,7 +236,7 @@ export default function AdminScreen() {
           </tbody>
         </table>
         <details className="mv-ev">
-          <summary>Plan history for {personaName()}, with reasons</summary>
+          <summary>Plan history for {personaName()}, with reasons (sample)</summary>
           <ul>
             {history().map((c) => (
               <li key={c.id}>
@@ -246,6 +252,7 @@ export default function AdminScreen() {
         <p className="muted">
           It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward with a simulated student, then inject what happened.
         </p>
+        <p className="adm-sample" role="note">Sample: the clock, the jump and the injected events below change the sample personas in this browser only.</p>
         <AdminClock />
         <div className="mv-row">
           <button
@@ -266,6 +273,7 @@ export default function AdminScreen() {
             </button>
           ))}
         </div>
+        {isPersona(liveSid) ? <p className="muted">Select a live student above to run the backend’s time machine.</p> : <LiveTimeMachine sid={liveSid} />}
       </section>
 
       </>
@@ -273,7 +281,8 @@ export default function AdminScreen() {
       {tab === 'catalogue' && (
       <>
       <section data-req="ADM-01 ADM-02">
-        <h2>Catalogue: courses</h2>
+        <h2>Catalogue: courses (sample)</h2>
+        <p className="adm-sample" role="note">Sample rows; an edit here is not saved. Real catalogue edits, with their impact preview, are in <a href="#admin/courses">Course changes</a>.</p>
         <table className="mv-table plain">
           <thead>
             <tr>
@@ -343,7 +352,7 @@ export default function AdminScreen() {
       {tab === 'students' && (
       <>
       <section>
-        <h2>Flagged and contested</h2>
+        <h2>Flagged and contested (sample)</h2>
         {flagged.length === 0 ? (
           <p className="muted">Nothing yet. Flags from the Board and objections from You land here.</p>
         ) : (
@@ -371,8 +380,13 @@ export default function AdminScreen() {
                 resetLab()
                 setRows(CATALOGUE)
                 setSure(false)
-                setSaved('Everything is back to the seed.')
-                void resetBackend().then((m) => m && setSaved(`Everything is back to the seed. ${m}`))
+                setSaved('')
+                setResetLine('The sample data in this browser is back to the seed. Resetting the backend…')
+                void resetBackend().then((r) => {
+                  setResetLine(`The sample data in this browser is back to the seed. ${r.line}`)
+                  if (r.ok) toast.success('Backend reset to the seed')
+                  else toast.error('The backend did not reset', { description: r.line })
+                })
               }}
             >
               Yes, reset everything
@@ -386,6 +400,7 @@ export default function AdminScreen() {
             Reset to seed
           </button>
         )}
+        {resetLine && <p className="mv-ok" role="status">{resetLine}</p>}
       </section>
       </>
       )}
