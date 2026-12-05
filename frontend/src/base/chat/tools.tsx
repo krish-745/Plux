@@ -47,7 +47,16 @@ export const TOOL_LABELS: Record<string, ToolLabel> = {
     doing: (a) => `Looking up ${a.programme ?? 'your programme'}`,
     done: (a) => `Looked up ${a.programme ?? 'your programme'}`,
     meta: (res) => (r(res).cores_so_far !== undefined ? `${r(res).cores_so_far} cores so far` : undefined)
-  }
+  },
+  /* The Professor's own tools (backend tools.py), named as the sidebar's reply shows them. */
+  search_notes: { icon: 'magnifier', doing: () => 'Reading your notes', done: () => 'Read your notes' },
+  show_cards: { icon: 'card-pair', doing: () => 'Reading your cards', done: () => 'Read your cards' },
+  show_lesson: { icon: 'board', doing: () => 'Finding a board lesson', done: () => 'Found a board lesson' },
+  propose_change: { icon: 'list', doing: () => 'Drafting a plan change', done: () => 'Drafted a plan change' },
+  start_check: { icon: 'checked-doc', doing: () => 'Starting a check', done: () => 'Started a check' },
+  recall: { icon: 'bulb', doing: () => 'Recalling what you told me', done: () => 'Recalled what you told me' },
+  remember: { icon: 'notes', doing: () => 'Noting what you told me', done: () => 'Noted what you told me' },
+  update_profile: { icon: 'check', doing: () => 'Updating your profile', done: () => 'Updated your profile' }
 }
 export const labelFor = (name: string): ToolLabel =>
   TOOL_LABELS[name] ?? { icon: /search|find/.test(name) ? 'magnifier' : /read|get|look/.test(name) ? 'notes' : /save|update|add|set/.test(name) ? 'check' : 'bolt', doing: () => `Running ${toolWords(name).toLowerCase()}`, done: () => toolWords(name) }
@@ -208,5 +217,28 @@ export function ToolGroup({ startIndex, endIndex, children }: { startIndex: numb
         {children}
       </ToolBox>
     </Group.Provider>
+  )
+}
+
+/**
+ * The tools a reply ran, as one box of finished rows (the sidebar's backend turns, where the names arrive with the
+ * answer). `running` is the wait before any words: one row says what it is doing (`doing`, else "Thinking it through").
+ * Folds to its head once done; the student's tap opens it.
+ */
+export function ToolRun({ names, running = false, doing, icon = 'bolt' }: { names: readonly string[]; running?: boolean; doing?: string; icon?: string }) {
+  const n = running ? 1 : names.length
+  if (!n) return null
+  const rows = running
+    ? [{ icon, label: doing ?? 'Thinking it through', state: 'run' as const }]
+    : names.map((name) => {
+        const l = labelFor(name)
+        return { icon: l.icon, label: l.done({}), state: 'done' as const }
+      })
+  return (
+    <ToolBox icons={rows.map((x) => x.icon)} title={running ? 'Using 1 tool' : `Used ${n} ${n === 1 ? 'tool' : 'tools'}`} shine={running} open={running}>
+      {rows.map((x, i) => (
+        <ToolRow key={`${x.label}-${i}`} icon={x.icon} label={x.label} state={x.state} plain />
+      ))}
+    </ToolBox>
   )
 }

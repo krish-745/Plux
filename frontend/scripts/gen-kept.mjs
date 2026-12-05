@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const FLOWS = { today: 'Today', plan: 'Plan', arena: 'Arena', notebook: 'Notebook', you: 'You' }
-const src = readFileSync(join(root, 'src/riffs/versions.ts'), 'utf8')
+const src = readFileSync(join(root, 'src/riffs/versions.ts'), 'utf8').split('export const archived')[0]
 const latest = {}
 for (const [, url] of src.matchAll(/url:\s*'([^']+)'/g)) {
   const flow = url.split('/')[2]

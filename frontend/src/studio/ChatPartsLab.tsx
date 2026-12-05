@@ -19,6 +19,7 @@ import {
   MemoryNote,
   PromptLibrary,
   RetrievalGroup,
+  ToolRun,
   SAMPLE_CHUNKS,
   SAMPLE_CITED,
   SAMPLE_COMMANDS,
@@ -111,6 +112,7 @@ function Turn() {
       <p className="cht-parts-ask">Why does warming a reaction speed it up, and what does a catalyst do?</p>
       <div className="cht-parts-turn">
         <TodoList items={todos} />
+        <ToolRun names={['search_notes', 'show_cards', 'propose_change']} />
         <RetrievalGroup chunks={read === 'empty' ? [] : SAMPLE_CHUNKS} state={read === 'empty' ? 'done' : read} onRetry={() => setRead('done')} />
         <CitedText text={SAMPLE_CITED} sources={SAMPLE_SOURCES} />
         <SourceList sources={SAMPLE_SOURCES} />
