@@ -2,7 +2,7 @@
 id: T265
 type: task
 owner: tech-3
-status: open
+status: review
 stream: 7
 approver: tech-lead
 links: [T256, T257]
@@ -20,3 +20,5 @@ updated: 2026-12-05
 **Done when:** every Admin control either calls a route or is marked sample on screen.
 
 **Base:** `wbs/3.14-integration` (unified backend + V2 frontend, first-draft wiring done 5 Dec). Frontend paths are stream 1 (product lead): agree screen changes with the product lead. Lane reports: `/tmp/integ/reports/` on tech-3's machine; reviews by Opus and Gemini Neon. Codex wrote frontend code for this draft (user call, overriding the orchestrate rule).
+
+**Note (5 Dec, tech-3):** Admin on eeb15e4e: live readiness and change counts, live time machine, newest 30 model calls, every sample control labelled. Open (tech lead): /api/admin/status 500 (KeyError C028, main.py admin_status), lab.py newest-first patch in the ADMIN report.

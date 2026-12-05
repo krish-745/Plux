@@ -2,7 +2,7 @@
 id: T261
 type: task
 owner: tech-3
-status: open
+status: review
 stream: 7
 approver: tech-lead
 links: [T260]
@@ -22,3 +22,5 @@ updated: 2026-12-05
 **Done when:** for S028 every Plan view shows API data; put-back and object post only live versions and the change shows in the plan log.
 
 **Base:** `wbs/3.14-integration` (unified backend + V2 frontend, first-draft wiring done 5 Dec). Frontend paths are stream 1 (product lead): agree screen changes with the product lead. Lane reports: `/tmp/integ/reports/` on tech-3's machine; reviews by Opus and Gemini Neon. Codex wrote frontend code for this draft (user call, overriding the orchestrate rule).
+
+**Note (5 Dec, tech-3):** Plan v1 on eeb15e4e: Version cards from live plan-log with gated put-back/object, live week, semester, past weeks, CGPA and record from /record, You're-at from today's step. Open: SPI field, degree total credits, exam/elective routes.

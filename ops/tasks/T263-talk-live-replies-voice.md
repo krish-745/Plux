@@ -2,7 +2,7 @@
 id: T263
 type: task
 owner: tech-3
-status: open
+status: review
 stream: 7
 approver: tech-lead
 links: [T176, T172]
@@ -20,3 +20,5 @@ updated: 2026-12-05
 **Done when:** three typed turns and one spoken turn get real replies on the dev server.
 
 **Base:** `wbs/3.14-integration` (unified backend + V2 frontend, first-draft wiring done 5 Dec). Frontend paths are stream 1 (product lead): agree screen changes with the product lead. Lane reports: `/tmp/integ/reports/` on tech-3's machine; reviews by Opus and Gemini Neon. Codex wrote frontend code for this draft (user call, overriding the orchestrate rule).
+
+**Note (5 Dec, tech-3):** Talk on eeb15e4e: off_record sent, fallback replies labelled, sources shown, stream aborts on End, hold-to-talk gated on speech config. Open (tech lead): /api/plux/turn ignores thread_id, so turns aren't stored in the opened thread; no real reply proven (model off on the dev stack).
