@@ -6,11 +6,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useTrack } from '@/base/store'
 import { agent, point } from './agent'
 import { Beam, useReducedMotion } from './fx'
+import { live } from '@/base/placeKeep'
 
 const BOX = 'article, li, a, button, section, [class*="card"], [class*="block"], [class*="note"]'
 const HOLD_MS = 2600
 
-export function findOnSurface(needle: string, root: ParentNode | null = typeof document !== 'undefined' ? document.querySelector('.ag-scroll') : null): Element | null {
+export function findOnSurface(needle: string, root: ParentNode | null = typeof document !== 'undefined' ? live('.ag-scroll') : null): Element | null {
   if (!root || !needle) return null
   const want = needle.toLowerCase().replace(/\s+/g, ' ').slice(0, 40)
   let best: Element | null = null

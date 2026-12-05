@@ -9,7 +9,7 @@ import DevPages from './DevPages'
    from nothing. Development only: mounted by DevFeedback, which the production build drops. */
 
 const FLOW = [
-  ['Onboarding', '/riffs/onboarding/v5'],
+  ['Onboarding', '/riffs/onboarding/v4'],
   ['Today', '/riffs/today/v2'],
   ['Plan', '/riffs/plan/v1'],
   ['Notebook', '/riffs/notebook/v1'],
@@ -106,7 +106,7 @@ export default function DevStudent() {
     try {
       await api(`/api/admin/students/${enc(sid)}`, { method: 'DELETE' })
       forgetLocal()
-      window.location.assign('/riffs/onboarding/v5')
+      window.location.assign('/riffs/onboarding/v4')
     } catch (e) {
       setMsg(`Delete failed: ${why(e)}`)
       setBusy(false)
@@ -168,7 +168,7 @@ export default function DevStudent() {
               title={data?.seed ? 'Seed students come back only through the admin reset' : 'Delete this student on the server'}>
               Delete student
             </button>
-            <button type="button" style={btn} onClick={() => { forgetLocal(); window.location.assign('/riffs/onboarding/v5') }}
+            <button type="button" style={btn} onClick={() => { forgetLocal(); window.location.assign('/riffs/onboarding/v4') }}
               title="Clear the saved student id in this browser only and start onboarding">
               Forget here, start over
             </button>
