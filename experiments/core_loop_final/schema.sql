@@ -145,3 +145,43 @@ CREATE TABLE IF NOT EXISTS cl_job_run (
   started_at timestamptz NOT NULL DEFAULT now(),
   result     jsonb NOT NULL
 );
+
+-- Weekly plans are versioned snapshots; event IDs make retries return the original result.
+CREATE TABLE IF NOT EXISTS cl_week_plan (
+  learner_id text NOT NULL,
+  week_start date NOT NULL,
+  version integer NOT NULL,
+  payload jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (learner_id, week_start)
+);
+CREATE TABLE IF NOT EXISTS cl_week_event (
+  learner_id text NOT NULL,
+  event_id text NOT NULL,
+  week_start date NOT NULL,
+  version integer NOT NULL,
+  payload jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (learner_id, event_id)
+);
+CREATE TABLE IF NOT EXISTS cl_week_availability (
+  learner_id text NOT NULL,
+  event_id text NOT NULL,
+  effective_at timestamptz NOT NULL,
+  weekly_minutes integer NOT NULL CHECK (weekly_minutes >= 0),
+  day_overrides jsonb NOT NULL DEFAULT '{}',
+  PRIMARY KEY (learner_id, event_id)
+);
+CREATE INDEX IF NOT EXISTS cl_week_availability_latest
+  ON cl_week_availability (learner_id, effective_at DESC);
+CREATE TABLE IF NOT EXISTS cl_week_session_event (
+  learner_id text NOT NULL,
+  event_id text NOT NULL,
+  week_start date NOT NULL,
+  at timestamptz,
+  event_type text NOT NULL CHECK (event_type IN ('session_completed','session_missed','session_early_stop')),
+  payload jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (learner_id, event_id)
+);
+CREATE INDEX IF NOT EXISTS cl_week_session_history ON cl_week_session_event (learner_id, week_start, at);

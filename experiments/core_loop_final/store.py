@@ -47,6 +47,10 @@ class MemoryStore:
         self.log: list[dict] = []
         self.jobs: list[dict] = []
         self._events: set[str] = set()
+        self.week_plans: dict[tuple[str, str], dict] = {}
+        self.week_events: dict[tuple[str, str], dict] = {}
+        self.availability_events: dict[tuple[str, str], dict] = {}
+        self.week_sessions: dict[tuple[str, str], dict] = {}
 
     def migrate(self):
         pass
@@ -114,6 +118,10 @@ class MemoryStore:
         g = self.learners.get(learner_id)
         return LearnerGlobal(**asdict(g)) if g else LearnerGlobal()
 
+    def read_learner(self, learner_id: str) -> LearnerGlobal:
+        g = self.learners.get(learner_id)
+        return LearnerGlobal(**asdict(g)) if g else LearnerGlobal()
+
     def save_learner(self, learner_id: str, g: LearnerGlobal):
         self.learners[learner_id] = LearnerGlobal(**asdict(g))
 
@@ -138,6 +146,92 @@ class MemoryStore:
         self.log.append(r)
         self._events.add(row["event_id"])
         return r["id"]
+
+    def skill_evidence(self, learner_id: str, skill_id: str) -> dict:
+        rows = [r for r in self.log if r.get("learner_id") == learner_id and r.get("skill_id") == skill_id]
+        clean = [r for r in rows if r.get("first_correct") is not None and not r.get("hints", 0)
+                 and not r.get("revealed") and r.get("first_exposure")]
+        return {"last_attempt_at": rows[-1].get("at") if rows else None,
+                "independent_evidence": len(clean),
+                "last_independent_at": clean[-1].get("at") if clean else None}
+
+    def skill_evidence_many(self, learner_id: str, skill_ids) -> dict:
+        wanted = set(skill_ids)
+        rows = [r for r in self.log if r.get("learner_id") == learner_id and r.get("skill_id") in wanted]
+        out = {}
+        for skill_id in wanted:
+            found = [r for r in rows if r["skill_id"] == skill_id]
+            clean = [r for r in found if r.get("first_correct") is not None and not r.get("hints", 0)
+                     and not r.get("revealed") and r.get("first_exposure")]
+            out[skill_id] = {"last_attempt_at": found[-1].get("at") if found else None,
+                             "independent_evidence": len(clean),
+                             "last_independent_at": clean[-1].get("at") if clean else None}
+        return out
+
+    def answer_minutes(self, learner_id: str, start: datetime, end: datetime) -> int:
+        ms = sum((r.get("active_ms") or 0) for r in self.log if r.get("learner_id") == learner_id
+                 and start <= r.get("at") < end)
+        return (ms + 59999) // 60000
+
+    def get_week_plan(self, learner_id: str, week_start: str):
+        return self.week_plans.get((learner_id, week_start))
+
+    def get_week_event(self, learner_id: str, event_id: str):
+        return self.week_events.get((learner_id, event_id))
+
+    def lock_week_learner(self, learner_id: str):
+        return None
+
+    def save_availability(self, learner_id: str, event_id: str, effective_at: datetime,
+                          weekly_minutes: int, day_overrides: dict):
+        key = (learner_id, event_id)
+        self.availability_events.setdefault(key, {"learner_id": learner_id, "event_id": event_id,
+            "effective_at": effective_at.isoformat(), "weekly_minutes": weekly_minutes,
+            "day_overrides": dict(day_overrides)})
+        return self.availability_events[key]
+
+    def latest_availability(self, learner_id: str, at: datetime):
+        rows = [row for (lid, _), row in self.availability_events.items() if lid == learner_id
+                and datetime.fromisoformat(row["effective_at"]) <= at]
+        return max(rows, key=lambda row: datetime.fromisoformat(row["effective_at"])) if rows else None
+
+    def save_week_sessions(self, learner_id: str, entries: list[dict]):
+        for row in entries:
+            self.week_sessions.setdefault((learner_id, row["event_id"]), dict(row))
+
+    def load_week_sessions(self, learner_id: str, week_start: str) -> list[dict]:
+        return sorted((row for (lid, _), row in self.week_sessions.items()
+                       if lid == learner_id and row["week_start"] == week_start),
+                      key=lambda row: (row.get("at", ""), row["event_id"]))
+
+    def load_recent_week_sessions(self, learner_id: str, start: datetime, end: datetime) -> list[dict]:
+        return sorted((row for (lid, _), row in self.week_sessions.items() if lid == learner_id
+                       and row.get("at") and start <= datetime.fromisoformat(row["at"]) < end),
+                      key=lambda row: (row.get("at", ""), row["event_id"]))
+
+    def load_answer_sessions(self, learner_id: str, start: datetime, end: datetime) -> list[dict]:
+        return [{"event_id": row["event_id"], "at": _iso(row["at"]), "type": "session_completed",
+                 "actual_minutes": ((row.get("active_ms") or 0) + 59999) // 60000,
+                 "skill_id": row.get("skill_id"), "mode": row.get("mode"),
+                 "correct": row.get("first_correct")}
+                for row in self.log if row.get("learner_id") == learner_id and start <= row.get("at") < end]
+
+    def attach_week_event_result(self, learner_id: str, event_id: str, result: dict):
+        row = self.week_events[(learner_id, event_id)]
+        row["answer_and_replan"] = result
+
+    def answer_event_ids(self, learner_id: str, event_ids) -> set[str]:
+        wanted = set(event_ids)
+        return {row["event_id"] for row in self.log
+                if row.get("learner_id") == learner_id and row.get("event_id") in wanted}
+
+    def save_week_plan(self, learner_id: str, week_start: str, event_id: str, row: dict):
+        prior = self.week_events.get((learner_id, event_id))
+        if prior:
+            return prior
+        self.week_plans[(learner_id, week_start)] = row
+        self.week_events[(learner_id, event_id)] = row
+        return row
 
     # nightly reads
     def calib_rows(self, watermarks: dict[str, int]) -> list[dict]:
@@ -187,10 +281,16 @@ class PgStore:
             yield self
 
     def _q(self, sql, args=()):
-        return self.conn.execute(sql, args).fetchall()
+        from psycopg.rows import dict_row
+        with self.conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(sql, args)
+            return cur.fetchall()
 
     def _one(self, sql, args=()):
-        return self.conn.execute(sql, args).fetchone()
+        from psycopg.rows import dict_row
+        with self.conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(sql, args)
+            return cur.fetchone()
 
     # items
     def register_items(self, items: list[Item], icfg: ItemConfig) -> int:
@@ -288,6 +388,10 @@ class PgStore:
         r = self._one("SELECT * FROM cl_learner WHERE learner_id=%s FOR UPDATE", (learner_id,))
         return LearnerGlobal(r["wins"], r["fails"], r["trace"], r["n"], r["theta"])
 
+    def read_learner(self, learner_id: str) -> LearnerGlobal:
+        r = self._one("SELECT * FROM cl_learner WHERE learner_id=%s", (learner_id,))
+        return LearnerGlobal(r["wins"], r["fails"], r["trace"], r["n"], r["theta"]) if r else LearnerGlobal()
+
     def save_learner(self, learner_id: str, g: LearnerGlobal):
         self.conn.execute("UPDATE cl_learner SET wins=%s, fails=%s, trace=%s, n=%s, theta=%s, updated_at=now()"
                           " WHERE learner_id=%s", (g.wins, g.fails, g.trace, g.n, g.theta, learner_id))
@@ -324,6 +428,114 @@ class PgStore:
         vals = list(row.values()) + [ENGINE_VERSION]
         return self._one(f"INSERT INTO cl_answer_log ({', '.join(cols)}) VALUES ({', '.join(['%s'] * len(cols))})"
                          " RETURNING id", vals)["id"]
+
+    def skill_evidence(self, learner_id: str, skill_id: str) -> dict:
+        r = self._one(
+            "SELECT count(*) FILTER (WHERE first_correct IS NOT NULL AND hints=0 AND NOT revealed AND first_exposure) AS n,"
+            " max(at) AS last_at, max(at) FILTER (WHERE first_correct IS NOT NULL AND hints=0 AND NOT revealed"
+            " AND first_exposure) AS last_independent_at FROM cl_answer_log WHERE learner_id=%s AND skill_id=%s",
+            (learner_id, skill_id))
+        return {"last_attempt_at": _iso(r["last_at"]), "independent_evidence": r["n"],
+                "last_independent_at": _iso(r["last_independent_at"])}
+
+    def skill_evidence_many(self, learner_id: str, skill_ids) -> dict:
+        ids = sorted(set(skill_ids))
+        if not ids:
+            return {}
+        rows = self._q("SELECT skill_id, count(*) FILTER (WHERE first_correct IS NOT NULL AND hints=0 AND NOT revealed"
+                        " AND first_exposure) AS independent_evidence, max(at) AS last_attempt_at,"
+                        " max(at) FILTER (WHERE first_correct IS NOT NULL AND hints=0 AND NOT revealed"
+                        " AND first_exposure) AS last_independent_at FROM cl_answer_log"
+                        " WHERE learner_id=%s AND skill_id=ANY(%s) GROUP BY skill_id", (learner_id, ids))
+        values = {r["skill_id"]: {"last_attempt_at": _iso(r["last_attempt_at"]),
+                  "independent_evidence": r["independent_evidence"],
+                  "last_independent_at": _iso(r["last_independent_at"])} for r in rows}
+        return {skill_id: values.get(skill_id, {"last_attempt_at": None, "independent_evidence": 0,
+                                                "last_independent_at": None}) for skill_id in ids}
+
+    def answer_minutes(self, learner_id: str, start: datetime, end: datetime) -> int:
+        r = self._one("SELECT coalesce(sum(active_ms), 0) AS ms FROM cl_answer_log"
+                      " WHERE learner_id=%s AND at >= %s AND at < %s", (learner_id, start, end))
+        return (r["ms"] + 59999) // 60000
+
+    def get_week_plan(self, learner_id: str, week_start: str):
+        r = self._one("SELECT payload FROM cl_week_plan WHERE learner_id=%s AND week_start=%s",
+                      (learner_id, week_start))
+        return r["payload"] if r else None
+
+    def get_week_event(self, learner_id: str, event_id: str):
+        r = self._one("SELECT payload FROM cl_week_event WHERE learner_id=%s AND event_id=%s",
+                      (learner_id, event_id))
+        return r["payload"] if r else None
+
+    def lock_week_learner(self, learner_id: str):
+        # Transaction-scoped advisory lock serializes event checks, version increments and inserts.
+        self.conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", ("cl-week:" + learner_id,))
+
+    def save_availability(self, learner_id: str, event_id: str, effective_at: datetime,
+                          weekly_minutes: int, day_overrides: dict):
+        from psycopg.types.json import Jsonb
+        self.conn.execute("INSERT INTO cl_week_availability (learner_id,event_id,effective_at,weekly_minutes,day_overrides)"
+                          " VALUES (%s,%s,%s,%s,%s) ON CONFLICT (learner_id,event_id) DO NOTHING",
+                          (learner_id, event_id, effective_at, weekly_minutes, Jsonb(day_overrides)))
+        return self.latest_availability(learner_id, effective_at)
+
+    def latest_availability(self, learner_id: str, at: datetime):
+        return self._one("SELECT learner_id,event_id,effective_at,weekly_minutes,day_overrides"
+                         " FROM cl_week_availability WHERE learner_id=%s AND effective_at<=%s"
+                         " ORDER BY effective_at DESC,event_id DESC LIMIT 1", (learner_id, at))
+
+    def save_week_sessions(self, learner_id: str, entries: list[dict]):
+        from psycopg.types.json import Jsonb
+        for row in entries:
+            self.conn.execute("INSERT INTO cl_week_session_event (learner_id,event_id,week_start,at,event_type,payload)"
+                              " VALUES (%s,%s,%s,%s,%s,%s) ON CONFLICT (learner_id,event_id) DO NOTHING",
+                              (learner_id, row["event_id"], row["week_start"], row.get("at"), row["type"], Jsonb(row)))
+
+    def load_week_sessions(self, learner_id: str, week_start: str) -> list[dict]:
+        return [row["payload"] for row in self._q("SELECT payload FROM cl_week_session_event"
+                " WHERE learner_id=%s AND week_start=%s ORDER BY at,event_id", (learner_id, week_start))]
+
+    def load_recent_week_sessions(self, learner_id: str, start: datetime, end: datetime) -> list[dict]:
+        return [row["payload"] for row in self._q("SELECT payload FROM cl_week_session_event"
+                " WHERE learner_id=%s AND at >= %s AND at < %s ORDER BY at,event_id",
+                (learner_id, start, end))]
+
+    def load_answer_sessions(self, learner_id: str, start: datetime, end: datetime) -> list[dict]:
+        rows = self._q("SELECT event_id,at,active_ms,skill_id,mode,first_correct FROM cl_answer_log"
+                       " WHERE learner_id=%s AND at >= %s AND at < %s ORDER BY at,event_id",
+                       (learner_id, start, end))
+        return [{"event_id": row["event_id"], "at": _iso(row["at"]), "type": "session_completed",
+                 "actual_minutes": ((row["active_ms"] or 0) + 59999) // 60000,
+                 "skill_id": row["skill_id"], "mode": row["mode"], "correct": row["first_correct"]}
+                for row in rows]
+
+    def answer_event_ids(self, learner_id: str, event_ids) -> set[str]:
+        ids = sorted(set(event_ids))
+        if not ids:
+            return set()
+        return {row["event_id"] for row in self._q("SELECT event_id FROM cl_answer_log WHERE learner_id=%s"
+                " AND event_id=ANY(%s)", (learner_id, ids))}
+
+    def attach_week_event_result(self, learner_id: str, event_id: str, result: dict):
+        from psycopg.types.json import Jsonb
+        self.conn.execute("UPDATE cl_week_event SET payload=payload || jsonb_build_object('answer_and_replan', %s)"
+                          " WHERE learner_id=%s AND event_id=%s", (Jsonb(result), learner_id, event_id))
+
+    def save_week_plan(self, learner_id: str, week_start: str, event_id: str, row: dict):
+        from psycopg.types.json import Jsonb
+        prior = self._one("SELECT payload FROM cl_week_event WHERE learner_id=%s AND event_id=%s FOR UPDATE",
+                          (learner_id, event_id))
+        if prior:
+            return prior["payload"]
+        self.conn.execute("INSERT INTO cl_week_plan (learner_id, week_start, version, payload) VALUES (%s,%s,%s,%s)"
+                          " ON CONFLICT (learner_id, week_start) DO UPDATE SET version=EXCLUDED.version,"
+                          " payload=EXCLUDED.payload, updated_at=now()",
+                          (learner_id, week_start, row["version"], Jsonb(row)))
+        self.conn.execute("INSERT INTO cl_week_event (learner_id,event_id,week_start,version,payload)"
+                          " VALUES (%s,%s,%s,%s,%s)",
+                          (learner_id, event_id, week_start, row["version"], Jsonb(row)))
+        return row
 
     # nightly reads
     def calib_rows(self, watermarks: dict[str, int]) -> list[dict]:
