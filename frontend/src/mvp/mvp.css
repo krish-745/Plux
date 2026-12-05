@@ -462,9 +462,14 @@
 /* ── The header on /mvp: one line, nothing boxed. The mark on the left, the places in the middle, the streak and points
       on the right, all on the same 40px tiles. A soft fade behind it keeps it readable when a page scrolls under. ── */
 /* Plux sits in the bar's right corner, on the bar's line (lead, 6 Dec: "Plux should be up there"). The counts shift left
-   to keep its slot, the same on every page, so nothing glides when the place changes. */
+   to keep its slot. Where Plux isn't in the bar (Today, where it rides the wheel; Arena, once it flies out) the slot
+   would sit empty, so the counts move into the corner (lead, 6 Dec), with a short glide when it changes in place. */
 @media (min-width: 901px) {
-  html[data-edition='mvp'] header.top, html[data-edition='mvp'] header.top.no-m { padding-right: 116px; }
+  html[data-edition='mvp'] header.top { padding-right: 116px; transition: padding-right 260ms var(--ease-settle); }
+  html[data-edition='mvp'] header.top.no-m, html[data-edition='mvp'][data-plux-out] header.top { padding-right: clamp(28px, 4vw, 56px); }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  html[data-edition='mvp'] header.top { transition: none; }
 }
 html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: var(--header-fade); }
 
