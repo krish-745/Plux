@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Build the end-term report: report-src/*.tex -> report/<team_code>_endterm_report.pdf
+# Usage: TEAM_CODE=0000 report-src/build.sh
+# Fails if main content is over 20 pages or the anonymity check fails.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(dirname "$here")"
+code="${TEAM_CODE:-0000}"
+max_pages=20
+out="$root/report"
+build="$here/build"
+mkdir -p "$out" "$build"
+
+printf '\\newcommand{\\teamcode}{%s}\n' "$code" > "$here/teamcode.tex"
+
+command -v tectonic >/dev/null || { echo "tectonic not found (scoop install tectonic)"; exit 1; }
+tectonic --keep-logs --outdir "$build" "$here/main.tex"
+
+pages="$(grep -o 'FUNDA-MAIN-PAGES=[0-9]*' "$build/main.log" | tail -1 | cut -d= -f2)"
+echo "main content pages: ${pages:-?} (limit $max_pages)"
+[ -n "$pages" ] && [ "$pages" -le "$max_pages" ] || { echo "FAIL: main content over $max_pages pages"; exit 1; }
+
+cp "$build/main.pdf" "$out/${code}_endterm_report.pdf"
+echo "wrote report/${code}_endterm_report.pdf"
+
+# Scoped anonymity check: member names (team.yaml) and private terms (.anonymity-local)
+# must not appear in the report sources. Run scripts/anonymity-check.sh before the submission push too.
+terms="$(grep -E '^\s+- name:' "$root/team.yaml" | sed -E 's/.*name:\s*//')"
+[ -f "$root/.anonymity-local" ] && terms="$terms"$'\n'"$(grep -v '^#' "$root/.anonymity-local")"
+leak=0
+while IFS= read -r t; do
+  [ -z "$t" ] && continue
+  grep -rIil -F -e "$t" "$here" --exclude-dir=build >/dev/null && { echo "FAIL: a private term appears in report-src"; leak=1; }
+done <<< "$terms"
+[ "$leak" = 0 ] && echo "anonymity (report sources): ok" || exit 1

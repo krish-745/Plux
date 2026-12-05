@@ -1,0 +1,65 @@
+% End-term report: build with report-src/build.sh (never by hand).
+% Main content (sections 1-12) is budgeted to exactly 20 pages = 40 columns.
+% Title page and contents are front matter and do not count (guidelines s.5).
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=18mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\input{teamcode.tex} % defines \teamcode; written by build.sh
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+% ---- skeleton helpers (remove once a section has real prose) ----
+\newcommand{\covers}[1]{{\small\color{gray}\textit{Rubric: #1}\par}\medskip}
+\newcommand{\slot}[2]{\subsection{#1}{\small\color{gray}[#2]\par}\vspace{1.2em}}
+\newcount\colsleft
+% \reserve{n}: end the section after exactly n columns (2 columns = 1 page).
+\newcommand{\reserve}[1]{\colsleft=#1\relax
+  \loop\ifnum\colsleft>0 \mbox{}\vfill\newpage\advance\colsleft by -1\repeat}
+
+\begin{document}
+
+% ---------------- front matter (not counted) ----------------
+\onecolumn
+\pagenumbering{roman}
+\begin{titlepage}
+  \centering
+  \vspace*{5cm}
+  {\Huge\bfseries Funda\par}
+  \vspace{0.6cm}
+  {\Large A personalised learning buddy for students\par}
+  \vspace{1.5cm}
+  {\large End-term report\par}
+  \vspace{0.4cm}
+  {\large Team \teamcode\par}
+  \vspace{0.4cm}
+  {\normalsize Inter IIT Tech Meet 15.0\par}
+  \vfill
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+% ---------------- main content: 20 pages ----------------
+\twocolumn
+\pagenumbering{arabic}
+\input{sections/01-problem}
+\input{sections/02-requirements}
+\input{sections/03-learning-design}
+\input{sections/04-architecture}
+\input{sections/05-knowledge-base}
+\input{sections/06-profile}
+\input{sections/07-plans}
+\input{sections/08-mastery}
+\input{sections/09-memory}
+\input{sections/10-llm-split}
+\input{sections/11-evaluation}
+\input{sections/12-engineering}
+\typeout{FUNDA-MAIN-PAGES=\the\numexpr\value{page}-1\relax}
+
+\end{document}
