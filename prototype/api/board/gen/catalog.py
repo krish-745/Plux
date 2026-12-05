@@ -17,7 +17,7 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Union
 
 from pydantic import Field, StringConstraints, TypeAdapter
 
@@ -475,7 +475,7 @@ SPECS: tuple[Spec, ...] = (
 
 BY_NAME = {s.name: s for s in SPECS}
 BY_MODEL = {s.model: s for s in SPECS}
-GenComponent = Annotated[tuple(s.model for s in SPECS), Field(discriminator="component")]  # type: ignore[valid-type]
+GenComponent = Annotated[Union[tuple(s.model for s in SPECS)], Field(discriminator="component")]  # type: ignore[valid-type]  # noqa: UP007  (built at import; `|` needs literal types)
 COMPONENT_ADAPTER = TypeAdapter(GenComponent)
 
 _PART_EXPANDERS: dict[str, Callable] = {
