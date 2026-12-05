@@ -187,6 +187,9 @@ app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap
 app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
 app.include_router(engine2_router)  # T052: read-only shadow routes
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
+from prototype.api.plux import notebook_port as _plux_notebook_port
+
+_plux_notebook_port.register(notebook.agent_search, notebook.agent_context)  # Plux reads the student's own Notebook
 app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
 from prototype.api.support import router as support_router
 app.include_router(support_router)

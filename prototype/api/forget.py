@@ -168,6 +168,7 @@ def forget_all(sid: str, include_notebook: bool = False) -> int:
                                 "ON CONFLICT DO NOTHING", (sid, tomb(r["name"])))
             _scrub(cur, sid, [r["source_turn_id"] for r in rows if r["source_turn_id"]], words)
             cur.execute("DELETE FROM p1_session_notes WHERE student_id=%s", (sid,))
+            notebook.stop_agent_use(cur, sid)  # Plux stops reading the Notebook; the notes stay unless ticked
             if include_notebook:
                 notebook.forget_all(cur, sid)
             cur.execute("UPDATE p1_threads SET summary='', summary_upto=0, frozen=NULL WHERE student_id=%s", (sid,))
