@@ -1,0 +1,173 @@
+% 2-data: Data & Knowledge Base (15%), budget 2.8 pages
+\section{Data and knowledge base}
+\label{sec:data}
+
+Everything Plux recommends must exist, be current and be traceable. We
+therefore built the knowledge base from primary sources only, recorded the
+provenance of every item, and designed the schema around the three questions the
+planner and the mastery engine ask most often: \emph{what does this course
+require}, \emph{who may take it}, and \emph{which skills does it cover}.
+
+\subsection{Sources and coverage}
+The knowledge base was assembled from the institute's public course catalogue,
+its academic ordinance, course material, and openly licensed resources. Each
+source has a row in \texttt{data/sources.csv} (321 rows) recording its title,
+section or page, retrieval date, SHA-256 hash, locator and licence. Every source
+was retrieved between 9~November and 3~December 2026, so the base is current as of
+3~December 2026. Table~\ref{tab:coverage}
+summarises coverage for the four programmes. In total the base holds 4,987 notes,
+each linked to its source document, and 16,648 questions in the question bank (release v59), of which
+3,268 come from past examination papers and 10,482 were generated
+(Section~\ref{sec:mastery}).
+
+\begin{table}[t]\centering
+\caption{Coverage by programme: catalogue entries, courses with notes and
+courses with past papers.}
+\label{tab:coverage}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Programme & Catalogue & Notes & Papers \\
+\midrule
+Computer Science & 129 & 30 & 29 \\
+AI and Data Science & 126 & 30 & 30 \\
+Mechanical & 111 & 29 & 27 \\
+Economics & 108 & 24 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\todo{confirm which programmes the demo and the README claim}
+
+A fact is traced in three hops. A course, note or question node carries
+\texttt{source\_locator}, \texttt{as\_of} and \texttt{verified\_by} fields; the
+locator names a source identifier; and that identifier is a row of
+\texttt{data/sources.csv}, whose \texttt{section\_or\_page} column points to a
+per-file list for sources that cover many files. The rows are of two kinds. Rows
+for the institute's own documents are grouped by type, for example one row for
+1,108 notes files, with the per-file hashes in the linked list; rows for
+external sites are marked ``link only'' and hold no copy. Of the 321 rows, 15
+carry a 64-character SHA-256 hash directly, and the licence column reads
+``proprietary'' for 178, ``unknown'' for 27, MIT for 18 and CC-BY-4.0 for 17.
+The licence gap is the main weakness of the provenance record: we can show where
+a fact came from, but for many sources we cannot yet show that we may
+redistribute it. \todo{state licence clearance plan for institute material}
+
+\subsection{A worked course record}
+The record for the Algorithm course shows what eligibility and credit reasoning
+receive. Course \texttt{CSX06} is a core course of the Computer Science and AI
+and Data Science programmes, taught in semester 3 of the odd term with 4.5
+credits and an L-T-P-C split of 3-0-3-4.5, meaning three lecture hours, no
+tutorial, three practical hours and 4.5 credits, and it has a laboratory. Its
+prerequisites, \texttt{CSX02} and \texttt{CSX03}, are not copied from a
+catalogue field, since the catalogue does not publish them for 92 of 217 courses
+in the course-facts file. They are \emph{derived from skill prerequisites}: the
+build lists the skills that \texttt{CSX06} teaches, follows their \texttt{requires}
+edges to the courses that teach those skills first, and records the result
+together with the basis of each field (the semester is ``stated in packaged
+curriculum'', the term ``derived from curriculum semester''). The same record
+lists 17 registry source identifiers, so a prerequisite shown to a student can be
+challenged against the material it was derived from. A derived prerequisite is
+weaker than a published one, and the planner only trusts prerequisites marked
+reviewed or verified.
+
+\subsection{Schema}
+The graph has three levels (Figure~\ref{fig:schema}). A \emph{course}
+contains ordered \emph{topics}, and a topic contains \emph{skills}, the smallest
+unit that one short question can test and the unit on which mastery is tracked.
+Skills may \emph{require} other skills across course boundaries. Each concept is
+defined once, in the course that first teaches it; later courses link to that
+node instead of copying it, so evidence about a skill counts wherever the skill
+is used.
+
+In PostgreSQL every item has one row in a node table and one in the table for
+its kind (course, topic, skill, question, answer, note, resource, goal), and
+every relation is a typed edge: \texttt{part\_of}, \texttt{requires},
+\texttt{tests}, \texttt{covers}, \texttt{needs} and \texttt{derived\_from}.
+Course rows carry exactly what eligibility and credit reasoning need: code,
+credits, the lecture--tutorial--practical--credit split, semester, type (core,
+departmental elective, interdisciplinary elective), programmes and elective
+slots. Multi-hop queries such as ``all prerequisites of this skill'' are
+recursive SQL over the indexed edge table, which avoids a separate graph
+database. A cycle in \texttt{requires} is rejected when the graph is built.
+
+\begin{figure}[t]\centering
+\figSchema
+\caption{Knowledge-base schema. Mastery is tracked on skills; courses carry the
+facts the planner reasons over; questions test skills.}
+\label{fig:schema}
+\end{figure}
+
+\subsection{Data quality}
+Quality is enforced at two points. When the graph is built, automated checks
+reject cycles, unknown references, duplicate identifiers, prerequisites taught
+in a later semester and broken question links; a single broken link stops the
+load. When the question bank is packaged, release gates check each item: gate G1
+passed 15,045 items and failed 1,603, and gate G3 passed 2,276 and failed 12
+(Table~\ref{tab:gates}). In all, 12,280 of the 16,648 questions in bank v59
+(73.8\%) are machine-checked and 4,368 are only proposed. The
+share is uneven: 10,468 of the 10,482 generated and 1,482 of the 1,635 derived
+questions are checked, but only 306 of the 3,268 past-paper questions (9.4\%),
+21 of 507 tutorial questions and 3 of 756 assignment questions, and 1,141
+past-paper questions carry no examination year. A human accuracy audit has a stratified sampling plan but no
+labels yet, so we make no accuracy claim for the knowledge base
+(\texttt{data/data\_quality\_report}). \todo{run the audit sample, or state the
+plan and its size}
+
+\begin{table}[t]\centering
+\caption{Release gates for question bank v59.}
+\label{tab:gates}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Gate & Rule checked & Pass & Fail \\
+\midrule
+G1 & Item passes the bank checks & 15,045 & 1,603 \\
+G3 & Both solvers agree with the key & 2,276 & 12 \\
+G4 & A matching code receipt exists & 10,015 & 467 \\
+G2, G5--G9 & Not built & \multicolumn{2}{c}{no result} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only three of nine gates exist, so a ``pass'' means that an item cleared the
+checks that were built and not that the bank is accurate. The G3 failures are the
+useful signal: in twelve items two independent solvers disagreed with the stored
+answer key, and we quarantine them. The gate counts cover the same 16,648 items as the release
+(15,045 plus 1,603 for G1), so the totals above and the gate table agree.
+
+\subsection{Synthetic student profiles}
+We submit 169 synthetic profiles in \texttt{data/student\_profiles.json}; none
+describes a real student. The generators work \emph{truth first}: each profile
+starts from a hidden mastery level per skill, from which the visible grades,
+CGPA, self-reported claims and diagnostic answers are sampled. Because the truth
+is known, the evaluations of Section~\ref{sec:eval} can measure when Plux is
+confidently wrong. The survey and interviews set only quotas and patterns; no
+answer was copied. The first 144 are the set on which the student evaluations ran; the other 25
+are supplementary profiles added for this export and were not run through those
+evaluations. The set spans 13 goal types and contains twin pairs that
+differ in a single lever (score, hours, course, goal, backlog, or CGPA across a
+cut-off), together with tagged edge cases: 31 whose self-reported skill exceeds
+the tested score, 19 students near a CGPA cut-off, 11 with backlogs, 23 with a
+goal change, 50 with an undecided goal, 28 without a CGPA and 65 whose
+programme lies outside the four covered in depth, for which Plux gives goal
+guidance only. Table~\ref{tab:profiles} gives the goal mix of the 168 profiles
+that carry a goal label. A validator checks value ranges, that every course code exists in the
+knowledge base, and anonymity; it reports no errors across the 169 profiles
+(it does report warnings, mostly courses without a grade point for students who
+did not share a transcript).
+Section~\ref{sec:limits} discusses where the set under-represents the survey.
+
+\begin{table}[t]\centering
+\caption{Goal mix of the 168 profiles with a goal label (of 169).}
+\label{tab:profiles}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Goal & $n$ & Goal & $n$ \\
+\midrule
+Software engineer & 48 & Designer & 12 \\
+AI engineer & 21 & Startup & 12 \\
+Higher studies & 19 & Product role & 8 \\
+Civil services & 16 & Undecided & 3 \\
+Quant & 13 & Data analytics & 2 \\
+Finance and consulting & 12 & Robotics, medical PG & 1 each \\
+\bottomrule
+\end{tabular}
+\end{table}
