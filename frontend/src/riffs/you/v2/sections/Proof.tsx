@@ -9,6 +9,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { BRANCHES, DAYS, HEAT, MARKS, dayDate, dayLabel, heatBranch, proofsOn, totalProofs } from '../data'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { record } from '../record'
 
 const LEVEL = ['l0', 'l1', 'l2', 'l3', 'l4']
@@ -76,7 +77,7 @@ function Day() {
             </li>
           ))}
         </ul>
-      ) : <p className="yr-faint">{wd === 0 || wd === 6 ? 'A day off.' : all.length ? `Nothing in ${record.branch} that day.` : 'No proof that day.'}</p>}
+      ) : <EmptyState scene="list" size="inline">{wd === 0 || wd === 6 ? 'A day off.' : all.length ? `Nothing in ${record.branch} that day. Pick All for the rest.` : 'No proof that day. A passed check lands here.'}</EmptyState>}
       {marks.length > 0 && <p className="yr-day-marks">{marks.map((m) => <span key={m.id}><Icon name={m.icon} size={15} />{m.t}</span>)}</p>}
     </aside>
   )

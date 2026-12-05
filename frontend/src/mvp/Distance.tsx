@@ -5,6 +5,7 @@
  */
 import type { CSSProperties } from 'react'
 import Icon from '@/base/Icon'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { MIDSEM, daysToExam, phaseOn } from './calendar'
@@ -54,7 +55,7 @@ export function TodayView() {
           ))}
         </ol>
       ) : (
-        <p className="mv-step none">Nothing fits today yet. Start a card first.</p>
+        <EmptyState scene="deck" size="inline">Nothing fits today yet. Start a card first.</EmptyState>
       )}
     </section>
   )
