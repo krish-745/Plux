@@ -70,7 +70,7 @@ describe('the live mock (#arena/mock)', () => {
     const post = calls.find((c) => c.method === 'POST')!
     expect(post.body).toMatchObject({ answers: [{ item_id: 'a', response: 0 }, { item_id: 'n', response: '14' }] })
     await screen.findByText('All 2. First try.')
-    expect(arena.results.at(-1)?.agreed).toBe('2 of 2 right')
+    expect(arena.results).toHaveLength(0) // a live run is the server's record, not kept twice in memory
   })
 
   it('a 409 shows the server’s why, keeps the test open, and records nothing', async () => {
@@ -132,7 +132,71 @@ describe('the live mock (#arena/mock)', () => {
     expect(post.url).toMatch(/\/arena\/paper\/osmid\/submit$/)
     expect(post.body).toMatchObject({ answers: [{ item_id: 'p1', response: 1 }] })
     expect(calls.some((c) => /\/mock(\/answers)?$/.test(c.url))).toBe(false)
-    await waitFor(() => expect(arena.results.at(-1)?.agreed).toBe('1 of 1 right'))
+    await screen.findByText('All 1. First try.')
+    expect(arena.results).toHaveLength(0)
+  })
+})
+
+describe('practice and past results on the server (round 3)', () => {
+  const DESK = { room: 'trees', title: 'Practice: trees', questions: [{ item_id: 't1', text: 'Which traversal is sorted?', stem: null, options: ['Pre', 'In'], skill: 'BST', source: 'Tutorial' }] }
+
+  it('a live desk: hint from the server, check after a 2xx, finish records it', async () => {
+    const calls = server({
+      'GET .*/arena/practice/trees$': () => json(DESK),
+      'POST .*/items/t1/hint$': () => json({ rung: 1, text: 'Think left, root, right.' }),
+      'POST .*/arena/practice/trees/check$': () => json({ item_id: 't1', correct: true, shown: false, answer: 'B. In', answer_index: 1, solution: 'In-order visits keys in order.' }),
+      'POST .*/arena/practice/trees/finish$': () => json({ alone: 0, tried: 1, solo: { alone: 4, tried: 9 } })
+    })
+    go('arena/practice/trees')
+    mvp(<ArenaScreen />)
+    await screen.findByText('Which traversal is sorted?')
+    expect(screen.queryByText('Sample questions, not counted')).toBeNull()
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: /Nudge|Which way to think/ })))
+    await screen.findByText('Think left, root, right.')
+    fireEvent.click(screen.getByRole('radio', { name: /In$/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check' })))
+    expect((await screen.findByRole('status')).textContent).toMatch(/Right, with a nudge\..*In-order/)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Finish' })))
+    await screen.findByText(/4 of 9 alone/)
+    const posts = calls.filter((c) => c.method === 'POST' && /practice/.test(c.url)).map((c) => c.body)
+    expect(posts).toEqual([
+      { item_id: 't1', response: 1, shown: false },
+      { tries: [{ item_id: 't1', response: 1, shown: false, hints: 1 }] }
+    ])
+  })
+
+  it('a refused check keeps the pick, says why, and shows no verdict', async () => {
+    server({ 'GET .*/arena/practice/trees$': () => json(DESK), 'POST .*/check$': () => json({ detail: 'open this room first; nothing was served' }, 409) })
+    go('arena/practice/trees')
+    mvp(<ArenaScreen />)
+    fireEvent.click(await screen.findByRole('radio', { name: /In$/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Check' })))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Not checked\. open this room first/)
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.getByRole('radio', { name: /In$/ }).getAttribute('aria-checked')).toBe('true')
+  })
+
+  it('a room the server has no desk for plays the sample and posts nothing', async () => {
+    const calls = server({})
+    go('arena/practice/graphs')
+    mvp(<ArenaScreen />)
+    await screen.findByText('Sample questions, not counted')
+    fireEvent.click(screen.getAllByRole('radio')[0]!)
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    expect(calls.filter((c) => c.method === 'POST')).toEqual([])
+  })
+
+  it('Past results read the server’s record, newest first', async () => {
+    server({ 'GET .*/arena$': () => json({ played: [
+      { id: '1', room: 'osmid', title: 'OS mid-sem paper', state: 'practice', headline: '0 of 5 right.', at: new Date().toISOString() },
+      { id: '2', room: 'oa', title: 'Online assessment mock', state: 'counted', headline: '6 of 8 right.', at: new Date().toISOString() }
+    ] }) })
+    go('')
+    mvp(<ArenaScreen />)
+    await screen.findByText('Online assessment mock')
+    const titles = [...document.querySelectorAll('.an-results b')].map((b) => b.textContent)
+    expect(titles).toEqual(['Online assessment mock', 'OS mid-sem paper'])
+    expect(screen.queryByText('OA mock: arrays')).toBeNull() // the sample list is gone once the record is live
   })
 })
 

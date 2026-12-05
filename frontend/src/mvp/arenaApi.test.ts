@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/api/client'
 import { MOCK } from './arena'
-import { answerRapid, asLive, detailOf, gradeMock, gradesOf, isLivePaper, isRight, paperGrading, paperRoom, markLive, mockAnswers, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, toMockQuestions, toRapidStep, writeError, type LiveQ } from './arenaApi'
+import { answerRapid, asLive, detailOf, gradeMock, gradesOf, isLivePaper, isRight, paperGrading, paperRoom, deskError, deskQuestions, toPastResults, checkDesk, finishDesk, markLive, mockAnswers, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, toMockQuestions, toRapidStep, writeError, type LiveQ } from './arenaApi'
 
 const envelope = {
   minutes: 20,
@@ -178,5 +178,32 @@ describe('rapid fire', () => {
     await answerRapid(q, '14', { dontKnow: true })
     expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ item_id: 'q1', response: '14', dont_know: false, seconds: 7 })
     expect(JSON.parse(fetch.mock.calls[1]![1].body)).toEqual({ item_id: 'q1', response: null, dont_know: true, seconds: 0 })
+  })
+})
+
+describe('round 3: the desk and the record', () => {
+  it('a desk question keeps its key on the server and joins its stem', () => {
+    expect(deskQuestions([{ item_id: 'x', text: 'Q', stem: 'S', options: ['a', 'b'], skill: 'BST', source: 'T' }, { item_id: 'y', text: 'no options', stem: null, options: [], skill: '', source: '' }]))
+      .toEqual([{ id: 'x', skill: 'BST', q: 'S\n\nQ', options: ['a', 'b'], right: -1, why: '', source: 'T', hints: ['', ''] }])
+  })
+  it('check and finish send only the fields the server takes; a shown try sends no response; hints are 0 to 3', async () => {
+    const fetch = vi.fn().mockImplementation(async () => new Response('{}', { status: 200 }))
+    vi.stubGlobal('fetch', fetch)
+    await checkDesk('trees', 'x', 1, true)
+    await finishDesk('trees', [{ item_id: 'x', response: 1, shown: true, hints: 5 }])
+    expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ item_id: 'x', response: null, shown: true })
+    expect(JSON.parse(fetch.mock.calls[1]![1].body)).toEqual({ tries: [{ item_id: 'x', response: null, shown: true, hints: 3 }] })
+  })
+  it('a 409 or 403 on the desk says to reopen it; a dropped line keeps the answer', () => {
+    expect(deskError(new ApiError(409, '/x', JSON.stringify({ detail: 'open this room first' })), 'checked')).toMatch(/^Not checked\. open this room first.*open the desk again/)
+    expect(deskError(new TypeError('fetch failed'), 'saved')).toMatch(/isn’t answering.*still here/)
+  })
+  it('the record as Past results: newest first, an open run left out, practice said', () => {
+    const out = toPastResults([
+      { id: 'a', room: 'oa', title: 'OA', state: 'counted', headline: '6 of 8 right.', at: '2026-12-01T00:00:00Z' },
+      { id: 'b', room: 'osmid', title: 'Paper', state: 'practice', headline: '0 of 5 right.', at: '2026-12-02T00:00:00Z' },
+      { id: 'c', room: 'sprint', title: 'Sprint', state: 'live', headline: '', at: '2026-12-03T00:00:00Z' }
+    ])
+    expect(out.map((r) => [r.id, r.agreed])).toEqual([['b', '0 of 5 right. Practice.'], ['a', '6 of 8 right.']])
   })
 })

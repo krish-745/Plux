@@ -356,3 +356,59 @@ export function writeError(e: unknown): string {
   }
   return 'Not saved: Funda isn’t answering. Try again.'
 }
+
+/* =====================================================================================
+   The Arena record (GET /arena) and the practice desk (GET /arena/practice/{room}, .../check, .../finish,
+   POST /api/items/{id}/hint). The v1 page reads the same routes (riffs/arena/v1/api.ts).
+   ===================================================================================== */
+
+export interface ArenaRun { id: string; room: string; title: string; state: string; headline: string; at: string }
+export const fetchArena = () => get<{ played?: ArenaRun[] }>(`${base()}/arena`)
+
+/** "Today", "Yesterday", "3 days ago" from a run's own time. */
+export function whenSaid(iso: string, now = Date.now()): string {
+  const days = Math.floor((now - new Date(iso).getTime()) / 86_400_000)
+  if (!Number.isFinite(days) || days <= 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  if (days < 14) return `${days} days ago`
+  return `${Math.floor(days / 7)} weeks ago`
+}
+
+/** The server's record as Past results, newest first. A run still open (`live`) isn't a result yet. */
+export function toPastResults(played: ArenaRun[] | undefined): Array<{ id: string; room: string; title: string; when: string; state: 'done'; agreed: string }> {
+  return (played ?? [])
+    .filter((r) => r.state !== 'live')
+    .slice()
+    .reverse()
+    .map((r) => ({ id: r.id, room: r.room, title: r.title, when: whenSaid(r.at), state: 'done' as const, agreed: r.state === 'counted' ? r.headline : `${r.headline} Practice.` }))
+}
+
+export interface DeskQ { item_id: string; text: string; stem: string | null; options: string[]; skill: string; source: string }
+export interface DeskCheck { item_id: string; correct: boolean | null; shown: boolean; answer: string | null; answer_index: number; solution: string | null }
+export interface DeskTry { item_id: string; response: number | null; shown: boolean; hints: number }
+const desk = (room: string) => `${base()}/arena/practice/${encodeURIComponent(room)}`
+export const fetchDesk = (room: string) => get<{ room: string; title: string; questions: DeskQ[] }>(desk(room))
+/** One answer (or a reveal, `shown`), graded on the server. Only the fields its model takes: an int or null. */
+export const checkDesk = (room: string, item_id: string, response: number | null, shown: boolean) =>
+  post<DeskCheck>(`${desk(room)}/check`, { item_id, response: shown ? null : response, shown })
+export const finishDesk = (room: string, tries: DeskTry[]) =>
+  post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${desk(room)}/finish`, {
+    tries: tries.map((t) => ({ item_id: t.item_id, response: t.shown ? null : t.response, shown: t.shown, hints: Math.max(0, Math.min(3, t.hints)) }))
+  })
+export const deskHint = (item_id: string, rung: 1 | 2) => post<{ rung: number; text: string }>(`/api/items/${encodeURIComponent(item_id)}/hint`, { rung, student_id: sid() })
+
+/** A desk question as the practice room plays it: the key stays on the server (right -1) until a check comes back. */
+export const deskQuestions = (qs: DeskQ[] | undefined) =>
+  (qs ?? [])
+    .filter((q) => q.text && Array.isArray(q.options) && q.options.length > 0)
+    .map((q) => ({ id: q.item_id, skill: q.skill, q: q.stem ? `${q.stem}\n\n${q.text}` : q.text, options: q.options, right: -1, why: '', source: q.source, hints: ['', ''] as [string, string] }))
+
+/** A desk call that failed, said plainly: the server's refusal, or that it isn't answering. Nothing on screen changed. */
+export function deskError(e: unknown, what: 'checked' | 'shown' | 'saved'): string {
+  if (e instanceof ApiError) {
+    const d = detailOf(e.body)
+    if (e.status === 403 || e.status === 409) return `Not ${what}. ${d ?? 'This desk isn’t open.'} Go back to Arena and open the desk again.`
+    return `Not ${what} (error ${e.status}).${d ? ` ${d}` : ''} Try again.`
+  }
+  return `Not ${what}: Funda isn’t answering. Your answer is still here. Try again.`
+}
