@@ -806,7 +806,7 @@ export default function Flow() {
           typing={typing}
           composer={{ ...composer, onSend }}
           renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
-          aside={face.name ? <Pass face={face} /> : null}
+          aside={face.name ? <Pass face={face} roam={false} /> : null}
           tail={loadSteps && <Loader steps={loadSteps} onDone={() => loaded.current?.()} />}
           onEdit={stage === 'talk' && mode === 'split' && !diag && !loadSteps ? rewind : undefined}
         />
