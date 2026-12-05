@@ -98,8 +98,8 @@ export class LiveClient {
 
   /** A turn: the chat reply streams in, and a lesson, if the agent opens one, arrives beat by beat. Resolves at
    *  turn_end (or error). `skill` asks for that lesson; only the mock reads it until the backend takes it. */
-  turn(text: string, opts: { voice?: boolean; mode?: TurnMode; skill?: string } = {}): Promise<TurnState | null> {
-    const msg: ClientMsg = { type: 'turn', text, conversation_id: this.conversationId, voice: !!opts.voice, mode: opts.mode ?? 'type' }
+  turn(text: string, opts: { voice?: boolean; mode?: TurnMode; skill?: string; aside?: boolean } = {}): Promise<TurnState | null> {
+    const msg: ClientMsg = { type: 'turn', text, conversation_id: this.conversationId, voice: !!opts.voice, mode: opts.mode ?? 'type', ...(opts.aside ? { aside: true } : {}) }
     const done = new Promise<TurnState | null>((ok) => {
       let id = ''
       const off = this.on((e) => {
