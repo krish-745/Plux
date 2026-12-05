@@ -1,0 +1,19 @@
+% Contact sheets: every report figure in three house styles, side by side.
+\IfFileExists{figs-data.tex}{\input{figs-data.tex}}{}
+\newcommand{\styleA}{}% as in the report: pale card, soft shadow
+\newcommand{\styleB}{\tikzset{% flat consulting: no shadow, black rule, grey fill, one accent
+ card/.style={draw=black!70,line width=0.5pt,rounded corners=0pt,align=center,inner sep=3.2pt,minimum height=7mm,font=\normalsize,text=black},
+ box/.style={card,fill=##1},box/.default=white,
+ code/.style={card,fill=black!8},llm/.style={card,fill=white,draw=llmline,line width=1pt},
+ store/.style={card,fill=black!18},
+ arr/.style={{Circle[length=1.1mm,width=1.1mm]}-{Latex[length=2.2mm,width=1.6mm]},line width=0.7pt,black!80,rounded corners=0pt}}}
+\newcommand{\styleC}{\tikzset{% bold infographic: saturated fills, white text, thick arrows
+ card/.style={draw=none,rounded corners=5pt,align=center,inner sep=3.5pt,minimum height=7mm,font=\normalsize\bfseries,text=white},
+ box/.style={card,fill=greyline},box/.default=white,
+ code/.style={card,fill=codeline},llm/.style={card,fill=llmline},store/.style={card,fill=storeline},
+ arr/.style={-{Latex[length=2.6mm,width=2mm]},line width=1.4pt,wirec,rounded corners=4pt},
+ lbl/.style={font=\normalsize\ttfamily,text=inkc,align=center,fill=white,inner sep=1pt}}}
+% \trio{name}{macro}: three styles in one row, each scaled to a third of the page width
+\newcommand{\cell}[2]{\begin{minipage}[t]{0.325\textwidth}\centering{\bfseries #1}\\[2pt]\resizebox{\linewidth}{!}{\begingroup#2\endgroup}\end{minipage}}
+\newcommand{\trio}[2]{\noindent\cell{#1 A: report}{\styleA #2}\hfill\cell{#1 B: flat}{\styleB #2}\hfill\cell{#1 C: bold}{\styleC #2}\par\medskip}
+\newcommand{\sheet}[2]{\section*{\large #1}{\color{black!60}#2}\par\medskip}

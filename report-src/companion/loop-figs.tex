@@ -1,0 +1,45 @@
+% Plux core loop, two views. Styles and colours come from figures.tex.
+% \loopA: ring (circular). \loopB: swim lanes (horizontal).
+
+% ---------------- Figure 7a: core loop as a closed ring ----------------
+\newcommand{\loopA}{%
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={text width=30mm}]
+  \def\rr{42}
+  \node[code] (plan) at (90:\rr) {\textbf{Plan}\\ solver proposes\\ next steps};
+  \node[box] (prac) at (30:\rr) {\textbf{Practice}\\ student answers};
+  \node[llm] (gra) at (-30:\rr) {\textbf{Grade}\\ model reads\\ free text};
+  \node[store] (upd) at (-90:\rr) {\textbf{Update}\\ \textbf{evidence}};
+  \node[code] (pro) at (-150:\rr) {\textbf{Proof gate}\\ code decides};
+  \node[code] (rev) at (150:\rr) {\textbf{Review}\\ \textbf{later}};
+  \node[store, text width=28mm] (log) at (0,0) {\textbf{Evidence log}};
+  \foreach \u/\w in {plan/prac,prac/gra,gra/upd,upd/pro,pro/rev} {
+    \draw[arr] (\u) edge[bend left=12] (\w);
+  }
+  \draw[arr] (rev) edge[bend left=12] (plan);
+\end{tikzpicture}}
+
+% ---------------- Figure 7b: the same steps in swim lanes ----------------
+\newcommand{\loopB}{%
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={text width=21mm}]
+  % lane bands
+  \draw[greyline!50, fill=black!3, line width=0.4pt] (-12,18) rectangle (144,62);
+  \draw[greyline!50, fill=black!3, line width=0.4pt] (-12,-18) rectangle (144,18);
+  \draw[greyline!50, fill=black!3, line width=0.4pt] (-12,-62) rectangle (144,-18);
+  \node[lbl, anchor=west, text width=40mm, text=inkc, font=\normalsize\bfseries, fill=none] at (-10,57) {Student};
+  \node[lbl, anchor=west, text width=40mm, text=inkc, font=\normalsize\bfseries, fill=none] at (-10,13) {Code decides};
+  \node[lbl, anchor=west, text width=40mm, text=inkc, font=\normalsize\bfseries, fill=none] at (-10,-23) {Model proposes};
+  % steps
+  \node[code] (pla) at (0,0) {\textbf{Plan}\\ solver};
+  \node[box] (pra) at (26,40) {\textbf{Practice}\\ answers};
+  \node[llm] (gra) at (52,-40) {\textbf{Grade}\\ proposed};
+  \node[store] (upd) at (78,0) {\textbf{Update}\\ evidence};
+  \node[code] (pro) at (104,0) {\textbf{Proof}\\ gate};
+  \node[code] (rev) at (130,40) {\textbf{Review}\\ later};
+  % arrows
+  \draw[arr] (pla.east) -| (pra.south);
+  \draw[arr] (pra.east) -| (gra.north);
+  \draw[arr] (gra.east) -| (upd.south);
+  \draw[arr] (upd.east) -- (pro.west);
+  \draw[arr] (pro.north) |- (rev.west);
+  \draw[arr] (rev.north) -- ++(0,6) -| (pla.north);
+\end{tikzpicture}}

@@ -4,7 +4,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage{microtype,xcolor,graphicx,booktabs,array,tikz}
+\usepackage{microtype,xcolor,graphicx,booktabs,array,tikz,amsmath,amssymb,titlesec}
+\newcommand{\todo}[1]{}
 \usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}
 \let\small\normalsize \let\footnotesize\normalsize \let\scriptsize\normalsize \let\tiny\normalsize
 \input{figures.tex}
@@ -30,4 +31,22 @@ Figures, charts and infographics for the end-term report. Retention curves are m
 \noindent\diamondFig\par
 \clearpage\fighead{Our north star rests on three inputs we can move; the links are still hypotheses}{Fig.~6. Outcome driver tree.}
 \noindent\treeFig\par
+
+\clearpage\input{companion/compare}
+\sheet{Comparison sheet 1: report figures in three styles}{Every figure already in the report, redrawn in the report's own style (A), a flat consulting style (B) and a bold infographic style (C). Text is scaled down here for comparison only; the report keeps 10 pt.}
+\trio{Teaser}{\figTeaser}\trio{Architecture}{\figArch}\trio{Request}{\figRequest}
+\clearpage
+\sheet{Comparison sheet 2}{Data, schema and loop figures.}
+\trio{Evidence update}{\figUpdate}\trio{Plan check}{\figValidate}\trio{Mastery loop}{\figMastery}
+\clearpage
+\sheet{Comparison sheet 3}{Core loop, knowledge graph, schema and results.}
+\trio{Core loop}{\figCoreLoop}\trio{Schema}{\figSchema}\trio{Results}{\figResults}
+\input{companion/loop-figs}
+\clearpage\fighead{Every step of the core loop writes to the evidence log, and only code marks a skill proven}{Fig.~7a. Plux core loop as a ring; colours follow the house key.}
+\noindent\loopA\par\medskip
+\noindent\textbf{How to read it.} Start at the top and go clockwise. The student practises, the model grades the free-text answer, and the evidence log records the result. The proof gate, which is code, decides whether the skill counts as proven. Review later brings the skill back to Plan on a schedule, so the loop never ends.
+
+\clearpage\fighead{The model proposes a grade, but code decides what counts as proof}{Fig.~7b. The same core loop as swim lanes, one lane per decider.}
+\noindent\loopB\par\medskip
+\noindent\textbf{How to read it.} Each lane is one decider. Students act in the top lane. The model only proposes a grade in the bottom lane. Code, in the middle lane, updates the evidence, runs the proof gate and schedules review. Read left to right to follow one step, and follow the arrows back to Plan.
 \end{document}
