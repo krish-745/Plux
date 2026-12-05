@@ -12,6 +12,7 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, liveOn, proofDays, proofs, todosOf, today, waitingCount } from './state'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday, whyFailed } from './api'
 import { proofWeek } from './live'
 
@@ -203,7 +204,7 @@ export function Waiting() {
             <p className="td-note">Only on this page for now: it isn’t saved to your plan and goes when you leave.</p>
           </Row>
         ))}
-        <AddOwn />
+        {!hideUnbuilt && <AddOwn />}
       </ul>
       <ul className="td-list td-list-quiet">
         <Row id="changes" icon="cycle" tint="var(--brand-amber)" title={live.length ? `Plux changed ${live.length} ${live.length === 1 ? 'thing' : 'things'}` : 'Changes undone'}
