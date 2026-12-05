@@ -43,7 +43,8 @@ export function studying(url: URL) {
 
 /** A page that steps through parts of its own (Plan's Today, This week, Semester, Degree) marks which edges are still
     its own: data-peek-hold="end", "start" or "start end". The card waits for the last part's end and the first's start. */
-const held = (side: 'end' | 'start') => !!document.querySelector(`[data-peek-hold~="${side}"]`)
+const held = (side: 'end' | 'start') =>
+  [...document.querySelectorAll(`[data-peek-hold~="${side}"]`)].some((el) => !el.closest('[data-keep]')?.matches('[style*="none"]'))
 
 /** Whichever way the card went, what opens starts at its top (the lead, 5 Dec: a pull back up lands at the top of the
     page, not its end). Held there for a few frames: a canvas that measures itself late grows the page under it. */
@@ -88,7 +89,7 @@ function pageSlot() {
     that opens: it landed at its end, or pulled straight on to the stop after. The wheel is swallowed until it has been
     quiet for a moment, never longer than the cap, so a new scroll is never lost. */
 const HUSH = { quiet: 260, cap: 3000 }
-function hushWheel() {
+export function hushWheel() {
   const start = performance.now()
   let last = start
   /* quiet is judged by each event's own time: a trackpad's momentum that queued up while the next page was mounting

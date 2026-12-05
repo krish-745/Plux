@@ -37,7 +37,9 @@ import './studio/full.css'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
-import { placeSeen } from '@/base/placeNav'
+import { goPlace, placeSeen } from '@/base/placeNav'
+import { placeHref } from '@/base/places'
+import { hushWheel, nextPlace, prevPlace } from '@/base/peek/PlacePeek'
 import TopBar from '@/base/TopBar'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
@@ -345,6 +347,48 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
   )
 }
 
+/** Can this element, or one it sits in, still scroll that way? Then the wheel is its own (the roster, a sheet). */
+function scrollsWithin(el: Element | null, dy: number) {
+  for (let n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+    const oy = getComputedStyle(n).overflowY
+    if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) {
+      if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0) return true
+    }
+  }
+  return false
+}
+
+/** Arena's view never scrolls: a scroll down on it opens the next place (Notebook), a scroll up the one before (the
+    Board), at once, with no pull card first (lead, 5 Dec). One mouse notch or a short trackpad flick is enough; the
+    rest of the flick is swallowed so it doesn't scroll the place that opens. Off in a room, while a studio opens, over
+    an open sheet, and in anything that still scrolls itself. */
+function useScrollOn(on: boolean) {
+  useEffect(() => {
+    if (!on) return
+    let sum = 0
+    let last = 0
+    let gone = false
+    const onWheel = (e: WheelEvent) => {
+      if (gone || e.ctrlKey) return
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
+      if (!dy || Math.abs(dy) < Math.abs(e.deltaX)) return
+      const at = e.target as Element | null
+      if (at?.closest?.('[role="dialog"], [data-entering]') || document.querySelector('[role="dialog"]') || scrollsWithin(at, dy)) return
+      if (e.timeStamp - last > 240 || Math.sign(dy) !== Math.sign(sum)) sum = 0
+      last = e.timeStamp
+      sum += dy
+      if (Math.abs(sum) < 60) return
+      const to = sum > 0 ? nextPlace('arena') : prevPlace('arena')
+      if (!to) return
+      gone = true
+      hushWheel()
+      void goPlace(placeHref(to.id))
+    }
+    addEventListener('wheel', onWheel, { passive: true })
+    return () => removeEventListener('wheel', onWheel)
+  }, [on])
+}
+
 export default function Arena() {
   useTrack(mvpDials)
   const hash = useHash()
@@ -400,6 +444,7 @@ export default function Arena() {
      the border beam, then opens out to the edges and you are in (lead, 5 Dec: "it should feel like an experience").
      No lean or ripple on the way in. */
   const [opening, setOpening] = useState<{ id: string; at: number; phase: EnteringPhase } | null>(null)
+  useScrollOn(!room && !opening)
   const openStudio = (id: string) => {
     const route = STUDIO_ROUTE[id]
     if (!route || opening) return
@@ -422,8 +467,6 @@ export default function Arena() {
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
-        {/* Arena is one view and its rooms are sessions: the place peeks (pull to the next place) hold off here */}
-        <span data-peek-hold="start end" hidden />
         {mock ? (
           <MockRoom key={hash} o={mockOpp} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
         ) : practiceOpp ? (
@@ -441,6 +484,10 @@ export default function Arena() {
         ) : talkOpp && talkAxis ? (
           <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
         ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} onStudio={openStudio} />}
+        {/* Arena is one screen that never scrolls (lead, 5 Dec): no pull cards, a scroll on its view changes place
+            straight away (useScrollOn, below). The marker goes after the page: first, it was taken for the page and
+            the pull cards were seated above a room. */}
+        <span data-peek-hold="start end" hidden />
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
       {opening && (() => {
