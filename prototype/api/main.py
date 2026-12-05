@@ -41,6 +41,8 @@ from prototype.api import (
     sharing,
     todos,
     uploads,
+    transcript_routes,
+    source_material,
     admin,
     admin_edit,
     digest,
@@ -160,6 +162,8 @@ app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(calendar_routes.router)
 app.include_router(calendar_routes.admin_router)
 app.include_router(academic_record.router)  # T198 academic record (Plan: degree view, CGPA runway)
+app.include_router(transcript_routes.router)  # T205 upload and confirm
+app.include_router(source_material.router)  # T221/T222 teaching sources and passages
 app.include_router(onboarding.router)
 app.include_router(core_loop_runtime.router)  # CoreLoop practice: one question at a time, graded on the server
 app.include_router(onboarding_v4.router)  # the chat onboarding (frontend riff onboarding/v5)
@@ -929,6 +933,7 @@ def professor_turn(body: TurnReq) -> dict:
         from prototype.api import offrecord
 
         return offrecord.turn(w, sid, body.text, body.off_record_id)
+    admin_edit.sync_record_edits(w, sid)
     if _plux_cutover():
         return _plux_reply(body, sid)
     try:
@@ -975,6 +980,7 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
 
         return StreamingResponse(once(), media_type="text/event-stream",
                                  headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+    admin_edit.sync_record_edits(w, sid)
     if _plux_cutover():
         def plux_events():
             reply = _plux_reply(body, sid)

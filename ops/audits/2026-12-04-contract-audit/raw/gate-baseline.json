@@ -712,6 +712,208 @@
     }
    }
   },
+  "/api/students/{sid}/record/upload": {
+   "post": {
+    "tags": [
+     "academic record"
+    ],
+    "summary": "Upload",
+    "description": "Read the file into proposed rows with a confidence each, plus the semesters still missing. Saves nothing.",
+    "operationId": "upload_api_students__sid__record_upload_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_api_students__sid__record_upload_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Upload Api Students  Sid  Record Upload Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/record/confirm": {
+   "post": {
+    "tags": [
+     "academic record"
+    ],
+    "summary": "Confirm",
+    "description": "Save the rows the student checked, with source \"transcript\". A row that exists becomes a new revision.",
+    "operationId": "confirm_api_students__sid__record_confirm_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConfirmBody"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConfirmOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/items/{item_id}/teaching-sources": {
+   "get": {
+    "tags": [
+     "learning sources"
+    ],
+    "summary": "Teaching Sources Route",
+    "description": "Teaching references for a bank item, with source provenance, page and licence.",
+    "operationId": "teaching_sources_route_api_items__item_id__teaching_sources_get",
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Item Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TeachingSource"
+         },
+         "title": "Response Teaching Sources Route Api Items  Item Id  Teaching Sources Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/skills/{skill_id}/passages": {
+   "get": {
+    "tags": [
+     "learning sources"
+    ],
+    "summary": "Passages Route",
+    "description": "Cited passages for a skill, with external passages gated by P1_EXTERNAL_GROUNDING.",
+    "operationId": "passages_route_api_skills__skill_id__passages_get",
+    "parameters": [
+     {
+      "name": "skill_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Skill Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Passage"
+         },
+         "title": "Response Passages Route Api Skills  Skill Id  Passages Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/onboarding/options": {
    "get": {
     "tags": [
@@ -6511,7 +6713,7 @@
   "/api/students/{sid}/todos/refresh": {
    "post": {
     "summary": "Refresh",
-    "description": "Start or resume Today's to-do list without writing a claim or an assessment result.",
+    "description": "Start or resume Today's to-do list.\n\nSourced cards carry a source_id and may include page_range, section, segment or solution_url.\nRefresh writes no claims or assessment results.",
     "operationId": "refresh_api_students__sid__todos_refresh_post",
     "parameters": [
      {
@@ -8798,6 +9000,56 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Cost Api Admin Cost Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/notebook/draft": {
+   "post": {
+    "summary": "Draft",
+    "description": "Build a cited Notebook proposal. Saving a block is a separate student action.",
+    "operationId": "draft_api_students__sid__notebook_draft_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NotesRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NotesDraft"
         }
        }
       }
@@ -13436,6 +13688,37 @@
     ],
     "title": "BoardTap"
    },
+   "Body_upload_api_students__sid__record_upload_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     },
+     "consent": {
+      "type": "boolean",
+      "title": "Consent",
+      "default": false
+     },
+     "current_semester": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current Semester"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_api_students__sid__record_upload_post"
+   },
    "CalendarOptions": {
     "properties": {
      "cohort": {
@@ -13883,6 +14166,98 @@
      "result"
     ],
     "title": "CompletedCheck"
+   },
+   "ConfirmBody": {
+    "properties": {
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ConfirmRow"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "rows"
+    ],
+    "title": "ConfirmBody"
+   },
+   "ConfirmOut": {
+    "properties": {
+     "saved": {
+      "items": {
+       "$ref": "#/components/schemas/RecordWrite"
+      },
+      "type": "array",
+      "title": "Saved"
+     },
+     "skipped": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Skipped"
+     }
+    },
+    "type": "object",
+    "required": [
+     "saved",
+     "skipped"
+    ],
+    "title": "ConfirmOut"
+   },
+   "ConfirmRow": {
+    "properties": {
+     "term": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Term"
+     },
+     "course_code": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Course Code"
+     },
+     "credits": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Credits"
+     },
+     "grade_points": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 10.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grade Points"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "pass",
+       "fail",
+       "backlog",
+       "repeat"
+      ],
+      "title": "Result"
+     }
+    },
+    "type": "object",
+    "required": [
+     "term",
+     "course_code",
+     "credits",
+     "result"
+    ],
+    "title": "ConfirmRow"
    },
    "CourseEdit": {
     "properties": {
@@ -14767,6 +15142,57 @@
     ],
     "title": "MockAnswers"
    },
+   "NotesDraft": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "proposed",
+       "no_notes"
+      ],
+      "title": "Status"
+     },
+     "blocks": {
+      "items": {
+       "$ref": "#/components/schemas/BlockSave"
+      },
+      "type": "array",
+      "title": "Blocks"
+     },
+     "missing_skill_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missing Skill Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "blocks",
+     "missing_skill_ids"
+    ],
+    "title": "NotesDraft"
+   },
+   "NotesRequest": {
+    "properties": {
+     "skill_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Skill Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "skill_ids"
+    ],
+    "title": "NotesRequest"
+   },
    "ObjectIn": {
     "properties": {
      "note": {
@@ -14946,6 +15372,185 @@
      "answers"
     ],
     "title": "Paper"
+   },
+   "Passage": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "note_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note Id"
+     },
+     "graph": {
+      "type": "string",
+      "enum": [
+       "cs",
+       "founder",
+       "design",
+       "me",
+       "econ",
+       "common"
+      ],
+      "title": "Graph"
+     },
+     "pages": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Pages"
+     },
+     "rank": {
+      "type": "number",
+      "title": "Rank"
+     },
+     "sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Sources"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "note",
+       "note_part",
+       "ext_chunk",
+       "resource"
+      ],
+      "title": "Kind"
+     },
+     "provenance": {
+      "type": "string",
+      "enum": [
+       "internal",
+       "external"
+      ],
+      "title": "Provenance"
+     },
+     "source_id": {
+      "type": "string",
+      "title": "Source Id"
+     },
+     "source_title": {
+      "type": "string",
+      "title": "Source Title"
+     },
+     "skill_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Skill Ids"
+     },
+     "citation": {
+      "type": "string",
+      "title": "Citation"
+     },
+     "licence": {
+      "type": "string",
+      "title": "Licence"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "internal",
+       "ship",
+       "ship_nc",
+       "link"
+      ],
+      "title": "Status"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Section"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "doc_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Doc Type"
+     },
+     "nc": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nc"
+     },
+     "archive_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Archive Path"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "graph",
+     "pages",
+     "rank",
+     "sources",
+     "kind",
+     "provenance",
+     "source_id",
+     "source_title",
+     "skill_ids",
+     "citation",
+     "licence",
+     "status"
+    ],
+    "title": "Passage"
    },
    "Pick": {
     "properties": {
@@ -16317,6 +16922,188 @@
     },
     "type": "object",
     "title": "Teach"
+   },
+   "TeachingSource": {
+    "properties": {
+     "item_id": {
+      "type": "string",
+      "title": "Item Id"
+     },
+     "graph": {
+      "type": "string",
+      "enum": [
+       "cs",
+       "founder",
+       "design",
+       "me",
+       "econ",
+       "common"
+      ],
+      "title": "Graph"
+     },
+     "source_id": {
+      "type": "string",
+      "title": "Source Id"
+     },
+     "source_kind": {
+      "type": "string",
+      "enum": [
+       "note",
+       "note_part",
+       "ext_chunk",
+       "resource"
+      ],
+      "title": "Source Kind"
+     },
+     "provenance": {
+      "type": "string",
+      "enum": [
+       "internal",
+       "external_by_skill",
+       "external_by_search"
+      ],
+      "title": "Provenance"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "teach",
+       "worked_solution",
+       "origin_candidate"
+      ],
+      "title": "Role"
+     },
+     "confidence": {
+      "type": "number",
+      "title": "Confidence"
+     },
+     "skill_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Skill Ids"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "citation": {
+      "type": "string",
+      "title": "Citation"
+     },
+     "licence": {
+      "type": "string",
+      "title": "Licence"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "internal",
+       "ship",
+       "ship_nc",
+       "link"
+      ],
+      "title": "Status"
+     },
+     "review_state": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "candidate",
+       "approved",
+       "rejected"
+      ],
+      "title": "Review State"
+     },
+     "passage_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Passage Id"
+     },
+     "page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "item_source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Item Source"
+     },
+     "method": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Method"
+     },
+     "span": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Span"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "item_id",
+     "graph",
+     "source_id",
+     "source_kind",
+     "provenance",
+     "role",
+     "confidence",
+     "skill_ids",
+     "title",
+     "citation",
+     "licence",
+     "status",
+     "review_state"
+    ],
+    "title": "TeachingSource"
    },
    "ThreadClose": {
     "properties": {
