@@ -99,6 +99,23 @@ export function noteHit(label: string) {
   if (misses.delete(label)) publish()
 }
 
+/** The server switched this feature off (a P1_* flag): 403 with detail.reason "disabled" (prototype/api/challenges.py). */
+export function featureOff(e: unknown): boolean {
+  if (!(e instanceof ApiError) || e.status !== 403) return false
+  try { return (JSON.parse(e.body) as { detail?: { reason?: string } })?.detail?.reason === 'disabled' } catch { return false }
+}
+
+/** A switched-off feature is an answer (nothing to show), not a failed call: it resolves to `off` instead of throwing,
+ *  so strict mode doesn't fail the whole page over it. Any other error still throws. */
+export async function offAs<T>(load: () => Promise<T>, off: T): Promise<T> {
+  try {
+    return await load()
+  } catch (e) {
+    if (featureOff(e)) return off
+    throw e
+  }
+}
+
 /** Live data when the backend answers, the screen's sample data when it doesn't (strict mode: throws LiveError instead). Logs the miss and records it for the notice. */
 export async function liveOr<T>(load: () => Promise<T>, sample: T, label: string): Promise<{ data: T; live: boolean }> {
   try {
