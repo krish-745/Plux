@@ -99,7 +99,7 @@ The planner applies the §8.4(b) ceilings of **28 credits** and **32 weekly cont
 | Pending backlog repeat with approval for that course in that semester | Exempt | Exempt |
 | Approved DD improvement repeat | Exempt | Exempt |
 | Junior-batch exam with no class attendance, when the repeat has no separate cap exemption | Counts | Zero hours |
-| Extra-academic activity (EAA) | Zero credits | Counts any scheduled contact hours |
+| Extra-academic activity (EAA) | Zero credits | Exempt |
 
 Under the planner’s approval model, approval for a backlog offering also exempts that repeat from both caps in the same semester. The planner also honours existing course-specific backlog cap approvals. Summer repeats and supplementary exams are tracked in summer under the separate combined limit of three in §9. A curriculum course marked as a summer activity contributes zero regular-semester contact hours. Its credits still count if it appears in the regular plan and has no credit exemption.
 

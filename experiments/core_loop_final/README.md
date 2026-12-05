@@ -87,8 +87,8 @@ Sub-folders, copied in so the loop runs from this one folder (`tests/test_self_c
 `fsrs/` FSRS-6 scheduler (from `engine/`) · `planner/` weekly planner, onboarding, semester and calendar (from
 `experiments/prototype_2`; its tables renamed `cl_p2_*` so they never clash with `engine2`'s `p2_*`) ·
 `degree_rules/` degree ordinances and semester rules (from `experiments/prototype_1`) · `goal_split/` the
-academics/goal split (from `experiments/academics_goal_split`). The originals stay where they were; changes made
-there do not reach these copies.
+academics/goal split (from `experiments/academics_goal_split`). The originals stay where they were. A change
+made there does not reach these copies by itself: `tests/test_copies_in_sync.py` fails until it is copied here.
 
 ## Tests
 

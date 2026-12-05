@@ -186,7 +186,7 @@ def verify_plan(
         known = [kg.courses[c] for c in cs if c in kg.courses and c not in exempt_repeats and not approved_extra(c, s)]
         load_cr = fx_cr + sum(0.0 if c.course_type == "EAA" else c.credits for c in known)
         load_hr = fx_hr + sum(
-            0.0 if profile.junior_batch_exams.get(c.code) == "exam_only" else c.weekly_workload_hrs
+            0.0 if profile.junior_batch_exams.get(c.code) == "exam_only" or c.course_type == "EAA" else c.weekly_workload_hrs
             for c in known
         )
         if tot_cap is not None and load_cr > tot_cap + 1e-9:

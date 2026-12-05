@@ -584,3 +584,15 @@ def test_confirmed_academic_records_pending_and_conditional_courses():
     assert any("registration clearance pending" in msg for msg in records["pending"])
     assert any("DAPC recommendation and IAPC approval pending" in msg for msg in records["pending"])
     assert plan["programme"]["graduation"]["clearance_pending"] == ["dues clearance"]
+
+
+def test_eaa_contact_hours_are_outside_the_weekly_cap():
+    courses = [
+        dict(_course("CORE", 6), credits=20, weekly_workload_hrs=30),
+        dict(_course("EAA_FAIL", 4, offerings=[6]), course_type="EAA", credits=0, weekly_workload_hrs=6),
+    ]
+    planner, profile = _planner(courses, current_semester=6, failed_courses={"EAA_FAIL": 4})
+    planner.initial_plan(profile.student_id)
+    _, plan = planner.store.latest_plan(profile.student_id)
+    assert set(plan["semesters"]["6"]) == {"CORE", "EAA_FAIL"}
+    assert verify_plan(plan, profile, planner.kg, {}, planner.rules) == []

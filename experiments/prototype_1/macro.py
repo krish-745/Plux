@@ -533,7 +533,7 @@ class _Model:
                 m.Add(tenths + round(fx_cr * 10) <= round(tot_cap * 10)).OnlyEnforceIf(group(f"TOTAL_CREDIT_CAP_S{s}"))
             if hrs_cap is not None:
                 tenths = sum(
-                    0 if profile.junior_batch_exams.get(c) == "exam_only"
+                    0 if profile.junior_batch_exams.get(c) == "exam_only" or kg.courses[c].course_type == "EAA"
                     else round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s]
                     for c in load_courses
                 )
