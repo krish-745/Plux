@@ -1,0 +1,1839 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_14_41_public_finance_and_public_policy",
+  "name": "MIT OCW 14.41 Public Finance and Public Policy",
+  "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_347a01d5162f",
+   "title": "2020 Final Solutions",
+   "role": "practice",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_2020final_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_347a01d5162f",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e49a445f3b00",
+   "title": "2022 Midterm Solutions",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_2022midterm_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e49a445f3b00",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_11c4ba840402",
+   "title": "Chapter 01 Handout",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap1_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_11c4ba840402",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a52227935bca",
+   "title": "Chapter 03 Handout",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap3_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a52227935bca",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f828dac3444e",
+   "title": "Chapter 04 Handout",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap4_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f828dac3444e",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2767eaf4b3ff",
+   "title": "Chapter 05 Handout",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap5_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2767eaf4b3ff",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_eb73ca3f6eae",
+   "title": "Chapter 06 Handout",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap6_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb73ca3f6eae",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1fc63568c9d6",
+   "title": "Chapter 07 Handout",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap7_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1fc63568c9d6",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_34cff27176fa",
+   "title": "Chapter 08 Handout",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap8_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_34cff27176fa",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0e0397f02faf",
+   "title": "Chapter 09 Handout",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap9_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0e0397f02faf",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6a6fd5fc06f0",
+   "title": "Chapter 10 Handout",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a6fd5fc06f0",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5f5c48749e9b",
+   "title": "Chapter 11 Handout",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap11_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f5c48749e9b",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c1100c85eee1",
+   "title": "Chapter 12 Handout",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap12_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c1100c85eee1",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_34ed4a8d6915",
+   "title": "Chapter 13 Handout",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap13_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_34ed4a8d6915",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7c00fb71dabb",
+   "title": "Chapter 14 Handout",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap14_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c00fb71dabb",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4ddece15ca1f",
+   "title": "Chapter 15 Handout",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap15_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ddece15ca1f",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6634df1ef2d3",
+   "title": "Chapter 16 Handout",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap16_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6634df1ef2d3",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e3b8917180f5",
+   "title": "Chapter 17 Handout",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap17_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3b8917180f5",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_87485728a23a",
+   "title": "Chapter 18 Handout",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap18_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87485728a23a",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2a4ffae31ccc",
+   "title": "Chapter 19 Handout",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap19_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a4ffae31ccc",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_105baa5f7811",
+   "title": "Chapter 20 Handout",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap20_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_105baa5f7811",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_056aa0e20a74",
+   "title": "Chapter 21 Handout",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap21_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_056aa0e20a74",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1136f6a77f75",
+   "title": "Chapter 22 Handout",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap22_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1136f6a77f75",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1ddce4450022",
+   "title": "Chapter 23 Handout",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap23_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1ddce4450022",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_28acae4d5053",
+   "title": "Chapter 24 Handout",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap24_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_28acae4d5053",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_27cd114a1929",
+   "title": "Chapter 25 Handout",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_handout_chap25_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27cd114a1929",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c6896d9ed83c",
+   "title": "Lecture 01: Why Study Public Finance? (transcript)",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec01_2024sep04_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c6896d9ed83c",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7574c2f117d3",
+   "title": "Lecture 02: Externalities in Theory (transcript)",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec02_2024sep06_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7574c2f117d3",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_76368ea854c1",
+   "title": "Lecture 03: Externalities in Theory & Practice (transcript)",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec03_2024sep11_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_76368ea854c1",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5aaad05ebdc5",
+   "title": "Lecture 04: Externalities in Practice II (transcript)",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec04_2024sep16_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5aaad05ebdc5",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2606cb69b266",
+   "title": "Lecture 05: Public Goods Theory, Optimality, and Pricing (transcript)",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec05_2024sep18_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2606cb69b266",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4692ba699095",
+   "title": "Lecture 06: Cost/Benefit Analysis (transcript)",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec06_2024sep23_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4692ba699095",
+   "covers": [
+    {
+     "skill": "ups_infrastructure_investment",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_cbf2fe2fd773",
+   "title": "Lecture 07: Political Economy (transcript)",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec07_2024sep25_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cbf2fe2fd773",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7ab07d8071f0",
+   "title": "Lecture 08: Local Public Goods and Fiscal Federalism (transcript)",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec08_2024sep30_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7ab07d8071f0",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dfbdd8f0913a",
+   "title": "Lecture 09: Public Provision of Private Goods: Education (transcript)",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec09_2024oct02_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dfbdd8f0913a",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_629c1a7216d0",
+   "title": "Lecture 10: Social Insurance Theory",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-10-social-insurance-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_629c1a7216d0",
+   "covers": [
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_poverty_targeting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_74c13628320c",
+   "title": "Lecture 10: Social Insurance Theory (transcript)",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec10_2024oct07_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74c13628320c",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c3b85febaba5",
+   "title": "Lecture 11: Social Security",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-11-social-security/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c3b85febaba5",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5e669926e7ea",
+   "title": "Lecture 11: Social Security (transcript)",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec11_2024oct09_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e669926e7ea",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_265019b19743",
+   "title": "Lecture 12: Other Social Insurance Programs",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-12-other-social-insurance-programs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_265019b19743",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_87e9b01b08f7",
+   "title": "Lecture 12: Other Social Insurance Programs (transcript)",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec12_2024oct16_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87e9b01b08f7",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_04fcad28f855",
+   "title": "Lecture 13: Health Care I",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-13-health-care-i/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_04fcad28f855",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c13995201a99",
+   "title": "Lecture 13: Health Care I (transcript)",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec13_2024oct24_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c13995201a99",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9df108f25e62",
+   "title": "Lecture 14: Health Care II",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-14-health-care-ii/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9df108f25e62",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ac46a8366a53",
+   "title": "Lecture 14: Health Care II (transcript)",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec14_2024oct28_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac46a8366a53",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b6c9fe595890",
+   "title": "Lecture 15: Health Care III",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-15-health-care-iii/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6c9fe595890",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_897fe09fbc54",
+   "title": "Lecture 15: Health Care III, Redistribution (transcript)",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec15_2024oct30_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_897fe09fbc54",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ff7d5d2f5af0",
+   "title": "Lecture 16: Redistribution and Welfare Policy",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-16-redistribution-and-welfare-policy/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff7d5d2f5af0",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_36d619f68c6c",
+   "title": "Lecture 16: Redistribution and Welfare Policy (transcript)",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec16_2024nov04_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36d619f68c6c",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_839419cc4577",
+   "title": "Lecture 17: Redistribution and Welfare, Taxation",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-17-redistribution-and-welfare-taxation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_839419cc4577",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_62175d11ef28",
+   "title": "Lecture 17: Redistribution and Welfare, Taxation Overview (transcript)",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec17_2024nov06_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_62175d11ef28",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_78067bf998cd",
+   "title": "Lecture 18: Overview of Taxation and Tax Base, Tax Incidence",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-18-overview-of-taxation-and-tax-base-tax-incidence/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_78067bf998cd",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d69adf8e05b7",
+   "title": "Lecture 18: Overview of Taxation and Tax Base, Tax Incidence (transcript)",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec18_2024nov13_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d69adf8e05b7",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_fc7ee4257f59",
+   "title": "Lecture 19: Tax Incidence and Tax Efficiency",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-19-tax-incidence-and-tax-efficiency/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc7ee4257f59",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a65eab6ddc4f",
+   "title": "Lecture 19: Tax Incidence and Tax Efficiency (transcript)",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec19_2024nov18_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a65eab6ddc4f",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a0a015fda190",
+   "title": "Lecture 1: Why Study Public Finance?",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-1-why-study-public-finance/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a0a015fda190",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_301383dc810e",
+   "title": "Lecture 20:  Taxation and Labor Supply",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-20-taxation-and-labor-supply/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_301383dc810e",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_46293e8d7472",
+   "title": "Lecture 20: Taxation and Labor Supply (transcript)",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec20_2024nov20_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_46293e8d7472",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6f3c8d66685b",
+   "title": "Lecture 21: Taxation and Savings",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-21-taxation-and-savings/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f3c8d66685b",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6747a75bbd7d",
+   "title": "Lecture 21: Taxation and Savings (transcript)",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec21_2024nov25_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6747a75bbd7d",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e1e09e1f3758",
+   "title": "Lecture 22: Wealth Taxation",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-22-wealth-taxation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e1e09e1f3758",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ad0507012b63",
+   "title": "Lecture 22: Wealth Taxation (transcript)",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec22_2024dec02_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ad0507012b63",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_25eb46cee4f0",
+   "title": "Lecture 23: Corporate Taxation",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-23-corporate-taxation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25eb46cee4f0",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d804a5158731",
+   "title": "Lecture 23: Corporate Taxation (transcript)",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec23_2024dec04_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d804a5158731",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bd135db562b5",
+   "title": "Lecture 24: Corporate Taxation and Tax Reform",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-24-corporate-taxation-and-tax-reform/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bd135db562b5",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bde86587d53e",
+   "title": "Lecture 24: Corporate Taxation and Tax Reform (transcript)",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/ocw_1441_lec24_2024dec06_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bde86587d53e",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_742cd6fc27c0",
+   "title": "Lecture 2: Externalities in Theory",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-2-externalities-in-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_742cd6fc27c0",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b2394cf63bdc",
+   "title": "Lecture 3: Externalities in Theory and Practice",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-3-externalities-in-theory-and-practice/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b2394cf63bdc",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f0ed68fd567a",
+   "title": "Lecture 4: Externalities in Practice II",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-4-externalities-in-practice-ii/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0ed68fd567a",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_59e87f9c259c",
+   "title": "Lecture 5: Public Goods Theory, Optimality and Pricing",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-5-public-goods-theory-optimality-and-pricing/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_59e87f9c259c",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_30ff41668903",
+   "title": "Lecture 6: Cost/Benefit Analysis",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-6-costbenefit-analysis/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_30ff41668903",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_infrastructure_investment",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_536f27edf900",
+   "title": "Lecture 7: Political Economy",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-7-political-economy/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_536f27edf900",
+   "covers": [
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a3d7858313d4",
+   "title": "Lecture 8: Local Public Goods and Fiscal Federalism",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-8-local-public-goods-and-fiscal-federalism/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a3d7858313d4",
+   "covers": [
+    {
+     "skill": "ups_fiscal_federalism",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5e04909a13ee",
+   "title": "Lecture 9: Public Provision of Private Goods: Education",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/pages/lecture-9-public-provision-of-private-goods-education/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e04909a13ee",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_development_measurement",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_eeeea8c4b86f",
+   "title": "Problem Set 01 With Solutions",
+   "role": "practice",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_pset1_withsolutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eeeea8c4b86f",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1082b5ea1884",
+   "title": "Problem Set 02 With Solutions",
+   "role": "practice",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_pset2_withsolutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1082b5ea1884",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_246b19086f85",
+   "title": "Problem Set 03 With Solutions",
+   "role": "practice",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_pset3_withsolutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_246b19086f85",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5f71d95123b7",
+   "title": "Problem Set 04 With Solutions",
+   "role": "practice",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_pset4_withsolutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f71d95123b7",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_59d114af3523",
+   "title": "Problem Set 05 With Solutions",
+   "role": "practice",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_pset5_withsolutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_59d114af3523",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_661e7afdf58e",
+   "title": "Problem Set 06 With Solutions",
+   "role": "practice",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/14-41-public-finance-and-public-policy-fall-2024/resources/mit14_41_f24_pset6_withsolutions_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_661e7afdf58e",
+   "covers": [
+    {
+     "skill": "ups_public_goods_externalities",
+     "w": 0.45
+    },
+    {
+     "skill": "ups_taxation",
+     "w": 0.35
+    },
+    {
+     "skill": "ups_budget_deficits",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

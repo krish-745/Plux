@@ -1,0 +1,50 @@
+{
+ "course_id": "ups_l1_society",
+ "course_name": "Society and social justice",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_society",
+   "name": "Indian society",
+   "children": [
+    {
+     "id": "ups_demography",
+     "name": "Population and demographic change"
+    },
+    {
+     "id": "ups_caste_secularism",
+     "name": "Caste, religion and secularism"
+    },
+    {
+     "id": "ups_urbanisation",
+     "name": "Urbanisation and its problems"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_welfare",
+   "name": "Social justice",
+   "children": [
+    {
+     "id": "ups_welfare_schemes",
+     "name": "Welfare schemes: MGNREGA, PDS and others"
+    },
+    {
+     "id": "ups_poverty_targeting",
+     "name": "Targeting the poor and local development",
+     "requires": [
+      "ups_welfare_schemes"
+     ]
+    },
+    {
+     "id": "ups_vulnerable_sections",
+     "name": "Protection of vulnerable sections"
+    }
+   ]
+  }
+ ]
+}

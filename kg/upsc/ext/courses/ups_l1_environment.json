@@ -1,0 +1,66 @@
+{
+ "course_id": "ups_l1_environment",
+ "course_name": "Environment, ecology and disasters",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_ecology",
+   "name": "Ecology and biodiversity",
+   "children": [
+    {
+     "id": "ups_ecosystems",
+     "name": "Ecosystems and food chains"
+    },
+    {
+     "id": "ups_biodiversity_conservation",
+     "name": "Biodiversity and conservation",
+     "requires": [
+      "ups_ecosystems"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_climate",
+   "name": "Climate change",
+   "children": [
+    {
+     "id": "ups_climate_science",
+     "name": "Greenhouse effect and climate science"
+    },
+    {
+     "id": "ups_climate_agreements",
+     "name": "Paris Agreement and climate negotiations",
+     "requires": [
+      "ups_climate_science"
+     ]
+    },
+    {
+     "id": "ups_carbon_pricing",
+     "name": "Carbon pricing and emissions trading",
+     "requires": [
+      "ups_climate_science"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_resources_disasters",
+   "name": "Resources and disasters",
+   "children": [
+    {
+     "id": "ups_land_water_food",
+     "name": "Land, water and food systems"
+    },
+    {
+     "id": "ups_disaster_management",
+     "name": "Disaster management and the NDMA"
+    }
+   ]
+  }
+ ]
+}

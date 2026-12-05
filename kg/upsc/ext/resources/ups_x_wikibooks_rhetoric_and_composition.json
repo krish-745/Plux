@@ -1,0 +1,1947 @@
+{
+ "course": {
+  "id": "ups_x_wikibooks_rhetoric_and_composition",
+  "name": "Wikibooks - Rhetoric and Composition",
+  "url": "https://en.wikibooks.org/",
+  "licence": null,
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_8e8240213751",
+   "title": "Rhetoric and Composition",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8e8240213751",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f28ba9589923",
+   "title": "Rhetoric and Composition/Active and Passive Voice",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Active_and_Passive_Voice",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f28ba9589923",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5821f9b366b5",
+   "title": "Rhetoric and Composition/Advanced Topics",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Advanced_Topics",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5821f9b366b5",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_23f4a5af6c0b",
+   "title": "Rhetoric and Composition/Advice for Writing in Various Venues on the Web",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Advice_for_Writing_in_Various_Venues_on_the_Web",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_23f4a5af6c0b",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1db9c178674c",
+   "title": "Rhetoric and Composition/Analyzing Assignments",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Analyzing_Assignments",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1db9c178674c",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_94da0146fc72",
+   "title": "Rhetoric and Composition/Annotated Bibliography",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Annotated_Bibliography",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_94da0146fc72",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_814b58685299",
+   "title": "Rhetoric and Composition/Apostrophes",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Apostrophes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_814b58685299",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_66e4db0596c7",
+   "title": "Rhetoric and Composition/Argument",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Argument",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_66e4db0596c7",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9c8a555da088",
+   "title": "Rhetoric and Composition/Capitalization",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Capitalization",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9c8a555da088",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8535908980a0",
+   "title": "Rhetoric and Composition/Citation",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Citation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8535908980a0",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_96050f912f1d",
+   "title": "Rhetoric and Composition/Collaborating",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Collaborating",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_96050f912f1d",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_04f62eca074e",
+   "title": "Rhetoric and Composition/Colons",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Colons",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_04f62eca074e",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d7f517c436d0",
+   "title": "Rhetoric and Composition/Comma Splice",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Comma_Splice",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d7f517c436d0",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4de3f4788e5a",
+   "title": "Rhetoric and Composition/Commas",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Commas",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4de3f4788e5a",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5a95f07d4ab8",
+   "title": "Rhetoric and Composition/Commentaries",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Commentaries",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5a95f07d4ab8",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e860461f140c",
+   "title": "Rhetoric and Composition/Commonly Confused Words",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Commonly_Confused_Words",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e860461f140c",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a6195c89529e",
+   "title": "Rhetoric and Composition/Dangling modifier",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Dangling_modifier",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a6195c89529e",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_96d146e99237",
+   "title": "Rhetoric and Composition/Description",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Description",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_96d146e99237",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_677fd46c2104",
+   "title": "Rhetoric and Composition/Disruptive comma",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Disruptive_comma",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_677fd46c2104",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_797ed4b36d05",
+   "title": "Rhetoric and Composition/Drafting",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Drafting",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_797ed4b36d05",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_94744156a515",
+   "title": "Rhetoric and Composition/Editing",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Editing",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_94744156a515",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2cefa325416d",
+   "title": "Rhetoric and Composition/Enumeration consistency",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Enumeration_consistency",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2cefa325416d",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a92f39811362",
+   "title": "Rhetoric and Composition/Establishing Connections",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Establishing_Connections",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a92f39811362",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c18ad7334584",
+   "title": "Rhetoric and Composition/Evaluation",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Evaluation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c18ad7334584",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_135f976ef9ce",
+   "title": "Rhetoric and Composition/Exposition",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Exposition",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_135f976ef9ce",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b0e5fff38e45",
+   "title": "Rhetoric and Composition/Formality",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Formality",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b0e5fff38e45",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b0305c8c058d",
+   "title": "Rhetoric and Composition/Formatting",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Formatting",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b0305c8c058d",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f5214d9fb5cd",
+   "title": "Rhetoric and Composition/Genres",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Genres",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f5214d9fb5cd",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_25160fdc973e",
+   "title": "Rhetoric and Composition/Grammar",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Grammar",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_25160fdc973e",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_638645116d70",
+   "title": "Rhetoric and Composition/Homonyms",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Homonyms",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_638645116d70",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e42ebb0499aa",
+   "title": "Rhetoric and Composition/Hyphens and Dashes",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Hyphens_and_Dashes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e42ebb0499aa",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bc925f3ada68",
+   "title": "Rhetoric and Composition/Introduction",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Introduction",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bc925f3ada68",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_90f238e3654d",
+   "title": "Rhetoric and Composition/Know your patterns",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Know_your_patterns",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_90f238e3654d",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1df7004140cd",
+   "title": "Rhetoric and Composition/Lack of agreement between noun and pronoun",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Lack_of_agreement_between_noun_and_pronoun",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1df7004140cd",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_31cbfc754268",
+   "title": "Rhetoric and Composition/Lack of agreement between subject and verb",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Lack_of_agreement_between_subject_and_verb",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_31cbfc754268",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7185e645a512",
+   "title": "Rhetoric and Composition/Logical Fallacies",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Logical_Fallacies",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7185e645a512",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_829dcd634b4e",
+   "title": "Rhetoric and Composition/Memoirs",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Memoirs",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_829dcd634b4e",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b10ac0ebd6ab",
+   "title": "Rhetoric and Composition/Missing comma after introductory element",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Missing_comma_after_introductory_element",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b10ac0ebd6ab",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2800921f2d31",
+   "title": "Rhetoric and Composition/Missing comma with compound sentences",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Missing_comma_with_compound_sentences",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2800921f2d31",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_67d3423ffcb7",
+   "title": "Rhetoric and Composition/Missing or misplaced apostrophe",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Missing_or_misplaced_apostrophe",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_67d3423ffcb7",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b9954edccb50",
+   "title": "Rhetoric and Composition/Missing or unnecessary commas with restrictive or non-restrictive elements",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Missing_or_unnecessary_commas_with_restrictive_or_non-restrictive_elements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b9954edccb50",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b69457be0491",
+   "title": "Rhetoric and Composition/Modes of Writing",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Modes_of_Writing",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b69457be0491",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4f7cff74b86a",
+   "title": "Rhetoric and Composition/Narration",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Narration",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4f7cff74b86a",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_739025fe59c8",
+   "title": "Rhetoric and Composition/Oral Presentations",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Oral_Presentations",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_739025fe59c8",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f272a826bd96",
+   "title": "Rhetoric and Composition/Parentheses",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Parentheses",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f272a826bd96",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_16118560a0d3",
+   "title": "Rhetoric and Composition/Parts of Speech",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Parts_of_Speech",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_16118560a0d3",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4394affa70d8",
+   "title": "Rhetoric and Composition/Parts of the Sentence",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Parts_of_the_Sentence",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4394affa70d8",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e3cff1265fe9",
+   "title": "Rhetoric and Composition/Plagiarism",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Plagiarism",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e3cff1265fe9",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7d8241956c45",
+   "title": "Rhetoric and Composition/Planning and Prewriting",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Planning_and_Prewriting",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7d8241956c45",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ed67e2e0531e",
+   "title": "Rhetoric and Composition/Proofreading",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Proofreading",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ed67e2e0531e",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2767ffcd7c69",
+   "title": "Rhetoric and Composition/Proposals",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Proposals",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2767ffcd7c69",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_eda8fd9ff7a0",
+   "title": "Rhetoric and Composition/Publishing",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Publishing",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_eda8fd9ff7a0",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_067a399791e3",
+   "title": "Rhetoric and Composition/Punctuation",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Punctuation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_067a399791e3",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c4ae80a8e4f8",
+   "title": "Rhetoric and Composition/Quotation Marks",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Quotation_Marks",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c4ae80a8e4f8",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_44c0a60cc6c4",
+   "title": "Rhetoric and Composition/Researching",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Researching",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_44c0a60cc6c4",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_571759cbb10e",
+   "title": "Rhetoric and Composition/Reviewing",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Reviewing",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_571759cbb10e",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a62670dff11d",
+   "title": "Rhetoric and Composition/Reviews",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Reviews",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a62670dff11d",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4361dc81f65d",
+   "title": "Rhetoric and Composition/Revising",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Revising",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4361dc81f65d",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4ad22c122c4c",
+   "title": "Rhetoric and Composition/Rhetorical Analysis",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Rhetorical_Analysis",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4ad22c122c4c",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2dbf5e130ab9",
+   "title": "Rhetoric and Composition/Run-on sentence",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Run-on_sentence",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2dbf5e130ab9",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bcc4a559ae0d",
+   "title": "Rhetoric and Composition/Semicolons",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Semicolons",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bcc4a559ae0d",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ecae69adc8e5",
+   "title": "Rhetoric and Composition/Sentence fragment",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Sentence_fragment",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ecae69adc8e5",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bdbc06daaa33",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Argumentation",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Argumentation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bdbc06daaa33",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4a49b45ca709",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Description",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Description",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4a49b45ca709",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3641b31b5f15",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Evaluation",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Evaluation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3641b31b5f15",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e41ebe6b1122",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Exposition",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Exposition",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e41ebe6b1122",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1e5567ad0ebe",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Narration",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Narration",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1e5567ad0ebe",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_264dd2a8d9a1",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Rhetorical Analysis",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Rhetorical_Analysis",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_264dd2a8d9a1",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_18d22d9b1062",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Annotated Bibliography",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Annotated_Bibliography",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_18d22d9b1062",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2626f4039897",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Grammar",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Grammar",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2626f4039897",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_58da454b1403",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Oral Presentations",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Oral_Presentations",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_58da454b1403",
+   "covers": [
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_60cf7883fada",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Sentence Structure",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Sentence_Structure",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_60cf7883fada",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_37d58aa02ad4",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Sentence Structure/Exercises",
+   "role": "practice",
+   "ord": 73,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Sentence_Structure/Exercises",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_37d58aa02ad4",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d436cb01406c",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Writing as a Process",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Writing_as_a_Process",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d436cb01406c",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_70ba852f6975",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Teaching Writing for the Web",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Teaching_Writing_for_the_Web",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_70ba852f6975",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6f598dce64df",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Writing in Business",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Writing_in_Business",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6f598dce64df",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1408e7c27350",
+   "title": "Rhetoric and Composition/Teacher's Handbook/Writing in the Sciences",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Teacher's_Handbook/Writing_in_the_Sciences",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1408e7c27350",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_086a863b67b0",
+   "title": "Rhetoric and Composition/The Stages of the Writing Process",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/The_Stages_of_the_Writing_Process",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_086a863b67b0",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c3945631dcf6",
+   "title": "Rhetoric and Composition/Types of Sentences",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Types_of_Sentences",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c3945631dcf6",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ae13e6e21b67",
+   "title": "Rhetoric and Composition/Unclear demonstrative pronoun reference",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Unclear_demonstrative_pronoun_reference",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ae13e6e21b67",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a815d7470dfe",
+   "title": "Rhetoric and Composition/Unnecessary tense shift",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Unnecessary_tense_shift",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a815d7470dfe",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a24166de3671",
+   "title": "Rhetoric and Composition/Use of the correct pronoun case",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Use_of_the_correct_pronoun_case",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a24166de3671",
+   "covers": [
+    {
+     "skill": "ups_precis_grammar",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7a14284f0204",
+   "title": "Rhetoric and Composition/What is Rhetoric",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/What_is_Rhetoric",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7a14284f0204",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1dcdfcc055d5",
+   "title": "Rhetoric and Composition/Writing Applications",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Writing_Applications",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1dcdfcc055d5",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9b043cce97a9",
+   "title": "Rhetoric and Composition/Writing for the Web",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Writing_for_the_Web",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9b043cce97a9",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a428aec89277",
+   "title": "Rhetoric and Composition/Writing in Business",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Writing_in_Business",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a428aec89277",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7935c2c824e2",
+   "title": "Rhetoric and Composition/Writing in the Humanities",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Writing_in_the_Humanities",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7935c2c824e2",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_42460d6815d1",
+   "title": "Rhetoric and Composition/Writing in the Sciences",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://en.wikibooks.org/wiki/Rhetoric_and_Composition/Writing_in_the_Sciences",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_42460d6815d1",
+   "covers": [
+    {
+     "skill": "ups_essay_writing",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_answer_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

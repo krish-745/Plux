@@ -1,0 +1,279 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g9_ethics_integrity_and_aptitude",
+  "name": "Wikipedia glossary R2 (G9 - Ethics integrity and aptitude)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_b7a0c3453777",
+   "title": "Accountability",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Accountability",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b7a0c3453777",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_93cc7db4eaaa",
+   "title": "Applied ethics",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Applied_ethics",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_93cc7db4eaaa",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b7342a1f7a60",
+   "title": "Attitude (psychology)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Attitude_(psychology)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b7342a1f7a60",
+   "covers": [
+    {
+     "skill": "ups_emotional_intelligence",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_cc088108cdfc",
+   "title": "Code of conduct",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Code_of_conduct",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cc088108cdfc",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f37ddfc2c5e5",
+   "title": "Conflict of interest",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Conflict_of_interest",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f37ddfc2c5e5",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_856535908075",
+   "title": "Empathy",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Empathy",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_856535908075",
+   "covers": [
+    {
+     "skill": "ups_emotional_intelligence",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ddd9d6b1343c",
+   "title": "Ethical dilemma",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Ethical_dilemma",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ddd9d6b1343c",
+   "covers": [
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b4cec29cc227",
+   "title": "Moral psychology",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Moral_psychology",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b4cec29cc227",
+   "covers": [
+    {
+     "skill": "ups_emotional_intelligence",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4ebe82697b44",
+   "title": "Normative ethics",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Normative_ethics",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4ebe82697b44",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8b9b03395fab",
+   "title": "Public administration",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Public_administration",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8b9b03395fab",
+   "covers": [
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_737cf1207f52",
+   "title": "Transparency (behavior)",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikipedia.org/wiki/Transparency_(behavior)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_737cf1207f52",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_700280d04858",
+   "title": "Whistleblowing",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Whistleblowing",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_700280d04858",
+   "covers": [
+    {
+     "skill": "ups_whistleblowing",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

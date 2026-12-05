@@ -1,0 +1,33 @@
+{
+ "course_id": "ups_l1_science_tech",
+ "course_name": "Science and technology",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_applied",
+   "name": "Applied science",
+   "children": [
+    {
+     "id": "ups_space_technology",
+     "name": "Space technology and missions"
+    },
+    {
+     "id": "ups_biotech_health",
+     "name": "Biotechnology and public health"
+    },
+    {
+     "id": "ups_it_cyber",
+     "name": "Information technology and cyber security"
+    },
+    {
+     "id": "ups_energy_technology",
+     "name": "Energy technology"
+    }
+   ]
+  }
+ ]
+}

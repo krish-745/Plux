@@ -20,7 +20,7 @@ from prototype.api.config import ROOT, get_p1_settings
 
 QGEN_MIGRATIONS = ROOT / "app" / "qgen" / "migrations"  # question_candidates and friends (tech-3's qgen)
 MIGRATIONS = ROOT / "kb" / "migrations"  # tech-1's graph schema (4.1); stream 3's v1 tables are in experiments/kb-v1-ingest
-GRAPHS = ("common", "cs", "me", "econ", "founder", "design")  # load order: programme graphs sit on common
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design", "upsc")  # load order: programme graphs sit on common
 
 
 SEED = ROOT / "seed_data" / "kg"  # every graph as plain JSON (seed_data/kg/<graph>/<table>.json), in load order (tech-1's kg-retrieval-plan step 2)
