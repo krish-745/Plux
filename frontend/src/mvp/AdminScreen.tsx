@@ -3,6 +3,7 @@
  * injects events so adaptation can be shown without months of use, what students flagged, and a reset to the seed.
  * Every event lands in the same change log the student sees on Home and in Plan's history.
  */
+import LoadError from '@/api/LoadError'
 import { SEM_END } from './calendar'
 import { useEffect, useState } from 'react'
 import Icon from '@/base/Icon'
@@ -148,6 +149,7 @@ export default function AdminScreen() {
 
   return (
     <main className="mv-admin" data-req="ADM">
+      <LoadError what="the admin console" />
       <header className="mv-a-head">
         <div>
           <small>Admin · sample parts are marked</small>
