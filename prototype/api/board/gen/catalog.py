@@ -543,6 +543,8 @@ def _schema_line(model: type[ClosedModel]) -> str:
         t = prop.get("type", "any")
         if t == "integer" and ("minimum" in prop or "maximum" in prop):
             return f"int {prop.get('minimum', '')}..{prop.get('maximum', '')}"
+        if t == "string" and "maxLength" in prop:
+            return f"str<={prop['maxLength']}"
         return {"integer": "int", "string": "str"}.get(t, t)
 
     return ", ".join(f"{k}:{kind(v)}" for k, v in schema["properties"].items() if k != "component")

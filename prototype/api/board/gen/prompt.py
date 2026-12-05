@@ -18,7 +18,7 @@ from prototype.api.config import ROOT
 
 from . import catalog
 
-PROMPT_VERSION = "scene-ndjson-3"
+PROMPT_VERSION = "scene-blocks-1"
 
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "tree": ("binary search tree", "bst", "search tree", "avl", "heap"),
@@ -52,7 +52,7 @@ FAMILY_IDIOM = {
     "design": "Design: show it, then the rule that judges it.",
     "founder": "Founders: a small company's numbers, then the decision they drive.",
 }
-EXPLAIN = [s.name for s in catalog.SPECS if s.tier == "explain"]
+EXPLAIN = ["compose"]  # the model composes blocks; legacy explain kinds stay for code-built openers only
 
 
 @dataclass(frozen=True)
@@ -120,7 +120,7 @@ Rules:
 
 CHECKED_RULES = """Beats, in order: "placement" (draw a checked component, one board_say, then board_ask), then 1-3 of "why", "build", "rule", "your_turn" (your_turn ends with its own board_ask), then "transfer": board_clear keeping the component, board_variant with new numbers whose answer differs from placement, board_ask on that component.
 A graded beat (placement, your_turn, transfer) ends with exactly one board_ask; other beats have none."""
-EXPLAIN_RULES = """This card has no checked component, so it is an explain lesson: no board_ask anywhere. Beats, in order: "why" (draw a primitive, then say why it matters), 1-3 of "build", "rule", then "say_back" (a board_say asking the student to explain it back in one sentence)."""
+EXPLAIN_RULES = """This card has no checked component, so it is an explain lesson: no board_ask anywhere. Beats, in order: "why" (draw a compose of blocks, then say why it matters), 1-3 of "build", "rule", then "say_back" (a board_say asking the student to explain it back in one sentence)."""
 
 
 def messages(card: Card, *, level: str = "beginner", language: str = "en", seed: int = 0,
@@ -130,7 +130,7 @@ def messages(card: Card, *, level: str = "beginner", language: str = "en", seed:
     picks = candidates(card)
     mode = "checked" if picks else "explain"
     names = picks + EXPLAIN if picks else EXPLAIN
-    system = RULES.replace("{catalogue}", catalog.prompt_catalogue(names)).replace(
+    system = RULES.replace("{catalogue}", catalog.prompt_catalogue(names) + "\n\n" + catalog.prompt_blocks()).replace(
         "{mode_rules}", CHECKED_RULES if mode == "checked" else EXPLAIN_RULES)
     user = (f"Card: skill_id \"{card.skill_id}\", \"{card.name}\" (course {card.course_id}).\n"
             f"Family idiom: {FAMILY_IDIOM.get(card.family, FAMILY_IDIOM['common'])}\n"
