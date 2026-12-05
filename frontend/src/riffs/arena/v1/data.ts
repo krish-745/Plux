@@ -76,13 +76,6 @@ export const OFFERS: Record<GoalId, { next: string; first: string[]; also: strin
   founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
 }
 
-/** MOCK-01: the plan places a mock before the real date */
-export const UPCOMING: Record<GoalId, { t: string; when: string; days: number }> = {
-  backend: { t: 'your OA', when: '14 Dec', days: 12 },
-  quant: { t: 'the Quant test', when: '9 Jan', days: 38 },
-  founder: { t: 'the incubation interview', when: 'Feb', days: 70 },
-}
-
 /** where each level comes from: the round that graded it, in a few words (evidence one hover away) */
 export const WHY: Record<string, string> = {
   'Problem solving': 'Tuesday’s technical round: picked a real design',

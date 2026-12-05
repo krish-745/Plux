@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react'
 import { StepLoader } from '@/base/ds/States'
-import { loadHome, type ApiLevel } from './api'
+import { handIn, loadHome, type ApiLevel, type ApiStudioCheck } from './api'
 import { LEVELS, type GoalId } from './data'
 
 export function Loading({ steps }: { steps: { label: string; secs: number }[] }) {
@@ -52,4 +52,14 @@ export function useMoved(goal: GoalId, scored: string[], before: Record<string, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled])
   return rows
+}
+
+/** A Studio room's hand-in: sent once, the server's checks (or 'failed') come back for the report card to show. */
+export function useHandIn(ws: Parameters<typeof handIn>[0], goal: GoalId) {
+  const [graded, setGraded] = useState<ApiStudioCheck[] | 'failed' | null>(null)
+  const send = (body: Omit<Parameters<typeof handIn>[1], 'goal'>) => {
+    setGraded(null)
+    handIn(ws, { goal, ...body }).then((r) => setGraded(r.checks)).catch(() => setGraded('failed'))
+  }
+  return { graded, send, reset: () => setGraded(null) }
 }

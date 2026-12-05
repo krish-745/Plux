@@ -14,6 +14,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { toast } from '@/base/glass'
+import { Notice, useHandIn } from '../Wait'
+import type { ApiStudioCheck } from '../api'
 import { PluxTag } from '@/base/PluxTag'
 import { ChatProvider, ChatThread, useChat, type ChatMsg, type Script } from '@/base/chat'
 import { StepLoader } from '@/base/ds/States'
@@ -56,15 +58,19 @@ function script(v: Venture): Script {
 
 export default function PitchRoom({ goal, onLeave }: { goal: GoalId; onLeave: () => void }) {
   const [run, setRun] = useState(0)
-  return <Run key={run} v={VENTURES[goal]} onLeave={onLeave} again={() => setRun((r) => r + 1)} />
+  return <Run key={run} v={VENTURES[goal]} goal={goal} onLeave={onLeave} again={() => setRun((r) => r + 1)} />
 }
 
-function Run({ v, onLeave, again }: { v: Venture; onLeave: () => void; again: () => void }) {
+function Run({ v, goal, onLeave, again }: { v: Venture; goal: GoalId; onLeave: () => void; again: () => void }) {
   const s = useMemo(() => script(v), [v])
   const [phase, setPhase] = useState<'live' | 'scoring' | 'done'>('live')
+  /* the pitch and the answers go to the server at the end; its checks are what the report shows */
+  const { graded, send } = useHandIn('talk', goal)
+  const sent = useRef<string[]>([])
+  const end = (l: string[]) => { sent.current = l; send({ text: l[0] ?? '', answers: l.slice(1, ROUNDS + 1) }); setPhase('scoring') }
   return (
     <ChatProvider script={s}>
-      {phase === 'done' ? <Report v={v} onLeave={onLeave} again={again} /> : <Live v={v} phase={phase} onEnd={() => setPhase('scoring')} onScored={() => setPhase('done')} onLeave={onLeave} />}
+      {phase === 'done' && graded === 'failed' ? <Notice title="Your pitch didn’t get checked." line="The server couldn’t be reached. What you said is still here." onRetry={() => { const l = sent.current; send({ text: l[0] ?? '', answers: l.slice(1, ROUNDS + 1) }) }} onLeave={onLeave} /> : phase === 'done' && Array.isArray(graded) ? <Report v={v} checks={graded} onLeave={onLeave} again={again} /> : <Live v={v} phase={phase === 'scoring' ? 'scoring' : 'live'} ready={graded !== null} onEnd={end} onScored={() => setPhase('done')} onLeave={onLeave} />}
     </ChatProvider>
   )
 }
@@ -82,7 +88,7 @@ function usePitchClock(stopped: boolean) {
   return left
 }
 
-function Live({ v, phase, onEnd, onScored, onLeave }: { v: Venture; phase: 'live' | 'scoring'; onEnd: () => void; onScored: () => void; onLeave: () => void }) {
+function Live({ v, phase, ready, onEnd, onScored, onLeave }: { v: Venture; phase: 'live' | 'scoring'; ready: boolean; onEnd: (lines: string[]) => void; onScored: () => void; onLeave: () => void }) {
   const chat = useChat()
   const lines = said(chat.msgs)
   const n = lines.length
@@ -100,14 +106,16 @@ function Live({ v, phase, onEnd, onScored, onLeave }: { v: Venture; phase: 'live
 
   useEffect(() => {
     if (!over || phase !== 'live') return
-    const t = setTimeout(onEnd, 1400)
+    const t = setTimeout(() => onEnd(lines), 1400)
     return () => clearTimeout(t)
   }, [over, phase])
   useEffect(() => {
     if (phase !== 'scoring') return
-    const a = setTimeout(() => setStep(1), 700), b = setTimeout(() => setStep(2), 1400), c = setTimeout(onScored, 2200)
-    return () => [a, b, c].forEach(clearTimeout)
+    const a = setTimeout(() => setStep(1), 700), b = setTimeout(() => setStep(2), 1400)
+    return () => [a, b].forEach(clearTimeout)
   }, [phase])
+  /* the report opens once the server has checked the pitch */
+  useEffect(() => { if (phase === 'scoring' && ready) onScored() }, [phase, ready])
 
   /* the talk key: hold it (or Space) and, let go, the scripted voice says the sample; nothing listens (PS §5) */
   const room = useRef<HTMLElement>(null)
@@ -132,7 +140,7 @@ function Live({ v, phase, onEnd, onScored, onLeave }: { v: Venture; phase: 'live
         checks={checks}
         ready={checks.every((c) => c.pass)}
         onLeave={() => { onLeave(); toast('Left the pitch. Nothing was scored.') }}
-        onHand={n > 0 && phase === 'live' ? onEnd : undefined}
+        onHand={n > 0 && phase === 'live' ? () => onEnd(lines) : undefined}
         hand="End the pitch"
         end={n === 0 ? <Clock left={left} total={LIMIT_SECS} /> : <Cells cells={cells} at={Math.min(n - 1, ROUNDS - 1)} label="Questions" />}
       />
@@ -215,14 +223,13 @@ function Said({ pitch, answers, qs, v }: { pitch: string; answers: string[]; qs:
   )
 }
 
-function Report({ v, onLeave, again }: { v: Venture; onLeave: () => void; again: () => void }) {
+function Report({ v, checks, onLeave, again }: { v: Venture; checks: ApiStudioCheck[]; onLeave: () => void; again: () => void }) {
   const chat = useChat()
   const lines = said(chat.msgs)
   const pitch = lines[0] ?? ''
   const answers = lines.slice(1, ROUNDS + 1)
   const r = readPitch(pitch, v)
   const qs = questions(r, v)
-  const checks = pitchChecks(pitch, answers, v)
   const miss = checks.find((c) => !c.pass)
   const title = !miss ? 'Every piece a pitch needs was there.'
     : miss.id === 'time' ? (r.words < 40 ? 'Too short to be a pitch yet.' : 'Over three minutes. Cut it down.')

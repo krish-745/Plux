@@ -99,3 +99,8 @@ export const finishSprint = (run: string) => post<SprintDone>(`${base()}/sprint/
 export const said = (e: unknown) => (e instanceof Error && 'body' in e && typeof (e as { body: string }).body === 'string' && (e as { body: string }).body.includes('detail')
   ? (() => { try { return String(JSON.parse((e as { body: string }).body).detail) } catch { return 'The server could not do that.' } })()
   : 'The server could not be reached.')
+
+/* ── the Studio rooms: what was handed in is checked again by code on the server ── */
+export interface ApiStudioCheck { id: string; label: string; pass: boolean; note: string; tried: boolean; where?: 'count' | number; at?: string }
+export const handIn = (ws: 'sheet' | 'canvas' | 'pad' | 'talk', body: { goal: GoalId; text?: string; answers?: string[]; cells?: Record<string, string>; spec?: Record<string, string | number | boolean> }) =>
+  post<{ checks: ApiStudioCheck[]; passed: number; status: string }>(`${base()}/studio/${ws}/handin`, body)

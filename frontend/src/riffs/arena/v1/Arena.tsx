@@ -284,7 +284,7 @@ export default function Arena() {
         ) : ws === 'canvas' ? (
           <CanvasRoom key={hash} goal={goal} onLeave={leave} />
         ) : ws === 'pad' ? (
-          <PadRoom key={hash} goal={goal} onLeave={leave} />
+          <PadRoom key={hash} goal={goal} upcoming={home.upcoming} onLeave={leave} />
         ) : ws === 'talk' ? (
           <PitchRoom key={hash} goal={goal} onLeave={leave} />
         ) : talkOpp && talkAxis ? (
