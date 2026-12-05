@@ -37,6 +37,7 @@
     "kubai-icons-react": "0.17.0",
     "motion": "14.10.1",
     "next": "16.4.6",
+    "parakeet.js": "1.4.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.185.1",
