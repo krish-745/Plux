@@ -54,7 +54,7 @@ is lost.
 \begin{table}[t]\centering
 \caption{What the model proposes and what code decides.}
 \label{tab:split}
-\begin{tabular}{@{}p{0.45\columnwidth}p{0.47\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\columnwidth}>{\raggedright\arraybackslash}p{0.47\columnwidth}@{}}
 \toprule
 Model & Code \\
 \midrule
@@ -99,7 +99,7 @@ sets every call type to low effort.
 \begin{table}[t]\centering
 \caption{Retry window and effort by call type.}
 \label{tab:calls}
-\begin{tabular}{@{}p{0.50\columnwidth}p{0.20\columnwidth}p{0.18\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\columnwidth}>{\raggedright\arraybackslash}p{0.24\columnwidth}>{\raggedright\arraybackslash}p{0.14\columnwidth}@{}}
 \toprule
 Call type & Retry window & Effort \\
 \midrule
@@ -132,18 +132,7 @@ breaker, and a failure opens it for another 30 seconds. Only provider failures
 count. A daily cap, a busy slot or a refused call type never reaches the
 provider and so never trips it.
 
-\subsection{Scalability}
-State lives in PostgreSQL and the API keeps only rebuildable caches between
-requests, so further API workers can share one database. The planner is the
-heaviest step; it solves one student at a time under a time limit and reports a
-timeout rather than a partial plan. Graph queries are indexed recursive SQL. A
-per-student token budget is designed but not yet enforced. \todo{load test}
-
-\subsection{Design decisions}
-Table~\ref{tab:decisions} records the design decisions that shaped Plux, the
-alternative we rejected in each case, and why.
-
-\begin{table*}[t]\centering
+\begin{table*}[!tp]\centering
 \caption{Key design decisions.}
 \label{tab:decisions}
 \begin{tabular}{@{}p{0.2\textwidth}p{0.27\textwidth}p{0.45\textwidth}@{}}
@@ -168,6 +157,17 @@ and one short question can test it \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\subsection{Scalability}
+State lives in PostgreSQL and the API keeps only rebuildable caches between
+requests, so further API workers can share one database. The planner is the
+heaviest step; it solves one student at a time under a time limit and reports a
+timeout rather than a partial plan. Graph queries are indexed recursive SQL. A
+per-student token budget is designed but not yet enforced. \todo{load test}
+
+\subsection{Design decisions}
+Table~\ref{tab:decisions} records the design decisions that shaped Plux, the
+alternative we rejected in each case, and why.
 
 \subsection{Trade-offs}
 A stricter proof rule lowers false proofs at the cost of more questions per

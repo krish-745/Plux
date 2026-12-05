@@ -69,8 +69,30 @@ challenged against the material it was derived from. A derived prerequisite is
 weaker than a published one, and the planner only trusts prerequisites marked
 reviewed or verified.
 
+The skill layer of that record is concrete. The course file for \texttt{CSX06}
+holds 20 top-level topics and 61 skills that it defines itself; every other
+skill it covers is a reference to a node defined in an earlier course, so a
+\texttt{requires} edge such as \texttt{recursion\_tree\_method} $\rightarrow$
+\texttt{big\_theta} crosses into \texttt{CSX03}, which defines
+\texttt{big\_theta}, and \texttt{master\_theorem} in turn requires
+\texttt{recursion\_tree\_method}. The same course carries 597 note chunks and
+460 questions, of which 106 come from past papers and 354 were generated from a
+note. Take the chunk \texttt{n\_csx06\_06cb0d\_4f938e7b}, titled ``Data, data
+structures and their operations'', pages 1 to 5. It covers the skill
+\texttt{ds\_classification} with weight 0.5 and points to the source row
+\texttt{src\_06cb0dd871ed}, a 32-page notes file whose SHA-256 starts
+\texttt{06cb0dd871ed}; the note identifier itself embeds the first six
+characters of that hash and the first eight of the chunk text's own hash, so
+re-chunking a file keeps identifiers stable. One question hangs from the
+chunk: \texttt{n\_csx06\_06cb0d\_4f938e7b\_d1}, a multiple-choice item that
+tests \texttt{ds\_classification} with weight 1.0, names the note in
+\texttt{derived\_from} and the same source row in \texttt{from\_source}. Both
+carry the review status \emph{proposed}, which means a model tagged them and no
+person has approved them.
+
 \subsection{Schema}
-The graph has three levels (Figure~\ref{fig:schema}). A \emph{course}
+The graph has three levels (Figure~\ref{fig:schema}); Figure~\ref{fig:kg} shows
+how it is stored. A \emph{course}
 contains ordered \emph{topics}, and a topic contains \emph{skills}, the smallest
 unit that one short question can test and the unit on which mastery is tracked.
 Skills may \emph{require} other skills across course boundaries. Each concept is
@@ -88,6 +110,30 @@ departmental elective, interdisciplinary elective), programmes and elective
 slots. Multi-hop queries such as ``all prerequisites of this skill'' are
 recursive SQL over the indexed edge table, which avoids a separate graph
 database. A cycle in \texttt{requires} is rejected when the graph is built.
+
+Provenance sits beside the graph and not inside it. Every file that feeds a
+note or question has one row with its SHA-256 hash, and the source identifier is
+\texttt{src\_} followed by the first twelve characters of that hash, so the
+identifier cannot drift from the file. A row also records the retrieval date,
+and the basis of that date (``packaged'' for files taken from the institute
+bundle) is kept in a separate column. Sources are also stored as rows of the
+\texttt{documents} table keyed on the hash, which is unique, so the same file
+loaded twice is one row. Three constraints keep the graph honest: a topic may
+hold only skills, a \texttt{requires} target must be taught in the same or an
+earlier semester, and a skill from an elective counts as a prerequisite only
+when it is in the same course or brought in by reference, because a student may
+skip any elective. Questions and notes link only to leaf skills, with weights
+that sum to at most one, and mastery is never recorded on a topic.
+\todo{state whether student evidence tables are part of the exported schema}
+
+\begin{figure*}[t]\centering
+\figKG
+\caption{The knowledge graph as stored. Courses, topics and skills form the
+tree; notes and questions attach to skills with weighted edges; every note and
+question names its source row, which carries the file hash. Gates G1, G3 and G4
+check questions before release.}
+\label{fig:kg}
+\end{figure*}
 
 \begin{figure}[t]\centering
 \figSchema
@@ -126,6 +172,20 @@ G2, G5--G9 & Not built & \multicolumn{2}{c}{no result} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+The three gates check different things. Gate G1 is a read-only shape check on
+every question and stem: that the record parses, that a multiple-choice item has
+options and a key that names one of them, that a multiple-select item has a valid
+key, that a numeric item has a numeric answer, that the text does not depend on
+a figure or table that is missing, and that the key or a worked solution is not
+printed inside the question. Gate G3 runs two solvers that never see the key; an
+item passes when both agree with the stored key (numbers within a relative
+tolerance of $10^{-6}$, choices compared as sets), and when both agree
+\emph{against} the key the item is listed as disputed for a person to decide,
+while two solvers that disagree with each other give no verdict. Gate G4 applies
+to generated items only: the family that produced an item recomputes the answer
+independently, and the stored key, prompt and options must match it, with the
+loader verifying a compact receipt without importing the generator.
 
 Only three of nine gates exist, so a ``pass'' means that an item cleared the
 checks that were built and not that the bank is accurate. The G3 failures are the

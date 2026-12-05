@@ -32,17 +32,29 @@ answer.
 front end has no container build, so the screens above run only from its dev
 server unless compose is switched}
 
-\begin{figure*}[t]\centering
+\begin{figure*}[!t]\centering
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{cccc}
-\includegraphics[width=0.235\textwidth]{img/journey-a-onboarding.png} &
-\includegraphics[width=0.235\textwidth]{img/journey-b-today.png} &
-\includegraphics[width=0.235\textwidth]{img/journey-c-plan.png} &
-\includegraphics[width=0.235\textwidth]{img/journey-d-arena.png} \\
-(a) Onboarding & (b) Today & (c) Plan & (d) Arena
+\begin{tabular}{@{}ccc@{}}
+\includegraphics[width=0.32\textwidth]{img/journey-a-onboarding.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-b-today.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-c-plan.png} \\
+(a) Onboarding & (b) Today & (c) Plan \\[4pt]
+\includegraphics[width=0.32\textwidth]{img/journey-d-arena.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-e-notebook.png} &
+\includegraphics[width=0.32\textwidth]{img/journey-f-you.png} \\
+(d) Arena & (e) Notebook & (f) You \\[4pt]
+& \includegraphics[width=0.32\textwidth]{img/journey-g-talk.png} & \\
+& (g) Talk practice & \\
 \end{tabular}
-\caption{The journey through Plux: (a) onboarding, (b) Today, (c) Plan, (d)
-Arena.}
+\caption{The journey through Plux for the sample persona Riya. (a) Onboarding is
+a conversation that asks for consent before it stores anything. (b) Today offers
+one next step sized to the time the student has, with a \emph{Why this} reason
+attached. (c) Plan places tonight's free slot on the student's trail and marks
+which skills are proven and which are shaky. (d) Arena is where skills are
+proven, through timed practice and mock assessments for the chosen goal.
+(e) Notebook keeps what the student saved, filed by syllabus. (f) You shows the
+student's pass and lets them choose what it reveals. (g) Talk practice rehearses
+a spoken task against a rubric with five criteria.}
 \label{fig:journey}
 \end{figure*}
 
@@ -108,7 +120,8 @@ tool that previews the cost of switching to a different plan.
 \caption{Tools offered per lane. The three write tools (last row) are dropped on
 a turn that carries untrusted text.}
 \label{tab:lanes}
-\begin{tabular}{@{}lccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.56\columnwidth}ccc@{}}
 \toprule
 Tool & Main & Side & Off record \\
 \midrule

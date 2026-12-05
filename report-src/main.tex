@@ -12,6 +12,7 @@
 \usepackage{titlesec}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{tikz}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
@@ -23,6 +24,8 @@
 \let\scriptsize\normalsize \let\tiny\normalsize
 
 \input{figures.tex}
+\input{figs-core.tex}
+\IfFileExists{figs-data.tex}{\input{figs-data.tex}}{}
 \input{teamcode.tex} % defines \teamcode; written by build.sh
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}

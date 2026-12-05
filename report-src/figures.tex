@@ -64,9 +64,10 @@
   \node[box, text width=24mm] (lite) at (101,-12) {LiteLLM};
   \node[llm, text width=26mm] (prov) at (140,-12) {LLM provider\\(only egress)};
   \begin{scope}[on background layer]
+    \node[zone, inner sep=5mm, fit=(web)(agent)(plan)(eng)(door)(db)(adm)(tts)(lite), label={[lbl]below:one host; every port bound to localhost}] {};
     \node[zone, fill=black!3, label={[lbl]above:\textbf{api} (FastAPI)}, fit=(agent)(plan)(eng)(door)] (api) {};
-    \node[zone, inner sep=3mm, fit=(web)(api)(db)(adm)(tts)(lite), label={[lbl]below:one host; every port bound to localhost}] {};
   \end{scope}
+  \path (0,58);
   \draw[arr,<->] (stu) -- (web);
   \draw[arr,<->] (web) -- node[lbl,below]{SSE} (api.west |- web);
   \draw[arr] (agent) -- (eng);
@@ -155,34 +156,7 @@
   \draw[arr] (topic) -- node[lbl,left]{part\_of} (course);
   \draw[arr] (skill) -- node[lbl,left]{part\_of} (topic);
   \draw[arr] (skill.south west) ++(3mm,0) to[out=-120,in=-60,looseness=5] node[lbl,below]{requires} ($(skill.south west)+(9mm,0)$);
-  \draw[arr] (q) -- node[lbl,below]{tests} (skill);
+  \draw[arr] (q) -- node[lbl,below=8mm]{tests} (skill);
   \draw[arr] (note) -- node[lbl,above,sloped]{covers} (skill);
   \draw[arr] (goal) -- node[lbl,above,sloped]{needs} (skill);
-\end{tikzpicture}}
-
-% ---------------- Figure: results (full width) ----------------
-% \resultrow{y}{label}{percent or -1 for not measured}{text}
-\newcommand{\resultrow}[4]{%
-  \node[lbl, anchor=east, text=black] at (0,#1) {#2};
-  \ifnum#3<0
-    \fill[greyc] (1mm,#1-2mm) rectangle (100mm,#1+2mm);
-    \node[lbl, anchor=west] at (102mm,#1) {#4};
-  \else
-    \fill[codec!60!blue!40] (1mm,#1-2mm) rectangle ({1mm+0.99mm*#3},#1+2mm);
-    \node[lbl, anchor=west, text=black] at (102mm,#1) {#4};
-  \fi}
-\newcommand{\figResults}{%
-\begin{tikzpicture}
-  \resultrow{0mm}{Adaptation: fewer hours}{100}{97/97}
-  \resultrow{-6mm}{Adaptation: better prerequisite score}{100}{97/97}
-  \resultrow{-12mm}{Adaptation: course removed}{100}{96/96}
-  \resultrow{-18mm}{Adaptation: goal switch}{100}{132/132}
-  \resultrow{-24mm}{Side questions: nothing made up}{100}{20/20}
-  \resultrow{-30mm}{Memory: bait not stored}{100}{9/9}
-  \resultrow{-36mm}{Memory: forget leaves no trace}{100}{9/9}
-  \resultrow{-42mm}{Same plan on a re-run}{-1}{not measured yet}
-  \resultrow{-48mm}{Cost and latency, real model}{-1}{not measured yet}
-  \resultrow{-54mm}{Knowledge-base accuracy audit}{-1}{not measured yet}
-  \draw[black!40] (1mm,4mm) -- (1mm,-57mm);
-  \draw[black!25,dashed] (100mm,4mm) -- (100mm,-57mm) node[lbl,below]{100\%};
 \end{tikzpicture}}
