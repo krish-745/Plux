@@ -190,11 +190,15 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
         alternate = next(goal for goal in sorted(w.kg.goals) if goal != profile.goal_id)
         with monkeypatch.context() as fixture:
             fixture.setitem(w.buddy.rules, "max_total_credits_per_sem", 1)
+            # since fix-rules the published T033 cap wins over the rules dict, so squeeze that one too
+            from experiments.prototype_1_3 import ordinance
+            fixture.setattr(ordinance, "to_graph_credits", lambda value: 1)
             blocked = client.post(goal_path, json={"goal_id": alternate})
-            assert blocked.status_code == 409, blocked.text
+            assert blocked.status_code == 409, (blocked.status_code, blocked.text)
             conflict = blocked.json()
             assert conflict["error"] == "blocked" and set(conflict) == {"error", "detail"}
-            assert "TOTAL_CREDIT_CAP_S" in conflict["detail"]["blocked_by"]
+            # the published ordinance check (R001) or the solver's credit cap may be the one that refuses it
+            assert any(code in conflict["detail"]["blocked_by"] for code in ("TOTAL_CREDIT_CAP_S", "R001"))
             assert conflict["detail"]["nearest"] is None
             assert persisted(w) == baseline
 

@@ -39,7 +39,8 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, recor
                               (sid,)).fetchall()
         version, plan = conn.execute("SELECT version, plan_json FROM plan_versions WHERE student_id = ? "
                                      "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
-        return StudentProfile.model_validate_json(profile), evidence, states, version, json.loads(plan)
+        # the store merges the academic record into the profile (bf570be6); the raw column holds the rest
+        return w.store.profile(sid), evidence, states, version, json.loads(plan)
 
     def replay():
         assert client.post("/api/admin/reset").status_code == 200
