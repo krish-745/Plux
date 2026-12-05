@@ -104,6 +104,13 @@ export async function loadPass() {
     if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
     if (me.goal) you.over.heading = me.goal
   }
+  try {
+    /* what onboarding wrote for this student's pass (Flow.tsx at finish): the only copy of the intro, tags and teach line */
+    const kept = JSON.parse(localStorage.getItem(`funda.pass.${sid()}`) ?? 'null') as { intro?: string; tags?: string[]; teach?: { topic: string; proven: boolean } } | null
+    if (kept?.intro) you.over.intro = kept.intro
+    if (kept?.tags?.length) you.over.tags = kept.tags.slice(0, 3)
+    if (kept?.teach) you.over.teach = kept.teach
+  } catch { /* nothing kept, or private mode: the sample lines stay */ }
   const r = await loadRewards()
   if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }
 }
