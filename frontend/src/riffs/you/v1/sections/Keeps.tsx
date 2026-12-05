@@ -9,6 +9,7 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 import { GlassSwitch, GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, GlassSlideToConfirm } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
+import { feel } from '@/base/theme'
 import { useTrack } from '@/base/store'
 import { KEEP_GROUPS, STILL_TRUE, type Kept } from '../data'
 import { explain } from '../explain'
@@ -47,7 +48,7 @@ function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
       </button>
       <span className="yr-t-quick">
         <button type="button" className="yr-link" onClick={() => setEditing(true)}>Edit</button>
-        <button type="button" className="yr-link" onClick={() => forget(k.id)}>Forget</button>
+        <button type="button" className="yr-link" onPointerEnter={() => feel('forgetting')} onClick={() => forget(k.id)}>Forget</button>
       </span>
     </li>
   )

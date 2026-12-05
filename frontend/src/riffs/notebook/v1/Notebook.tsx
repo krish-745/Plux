@@ -32,6 +32,7 @@ import type React from 'react'
 import Sky from '@/base/Sky'
 import Icon, { MascotIcon } from '@/base/Icon'
 import TopBar from '@/base/TopBar'
+import { usePluxArrive } from '@/base/pluxCues'
 import { cx } from '@/base/cx'
 import { GlassButton, GlassPills, GlassTabs, Toaster } from '@/base/glass'
 import { useDials } from '@/base/dials'
@@ -572,6 +573,9 @@ export default function NotebookRiff() {
     brace()
     return subscribe(logo, brace)
   }, [])
+  /* new lines waiting in the notebook: Plux has a note for the student the first time it opens */
+  const nb = useNb()
+  usePluxArrive('notebook', nb.blocks.some((b) => b.fresh) ? 'note' : null)
   return (
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>

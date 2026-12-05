@@ -33,6 +33,8 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
+import { usePluxRest } from '@/base/pluxCues'
+import { feel } from '@/base/theme'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { GlassPills, Toaster, toast } from '@/base/glass'
@@ -114,6 +116,7 @@ function FrontPage() {
     a.download = 'my-pass.png'
     a.click()
     toast.success('Saved your pass', { description: 'my-pass.png, in your downloads' })
+    feel('saved')
   }
   const shown = FIELDS.filter(({ k }) => you.shown[k]).length
   return (
@@ -271,6 +274,8 @@ export default function You() {
     brace()
     return subscribe(logo, brace)
   }, [])
+  /* the page about the student: Plux listens while it's up */
+  usePluxRest('listening')
   useEffect(() => url.set('side', you.side), [you.side])
   useEffect(() => url.set('s', you.section), [you.section])
   /* a mark in Rewards asks for its day in Proof: follow it, then clear the ask */

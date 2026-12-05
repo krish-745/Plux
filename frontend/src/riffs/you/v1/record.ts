@@ -4,6 +4,7 @@
  * Each action is what a backend route would do (S-YOU.md): a check result moves a belief, a grade edit returns a
  * replan receipt, a forget returns a receipt only once it's done.
  */
+import { feel } from '@/base/theme'
 import { proxy } from 'valtio/vanilla'
 import {
   BELIEFS, CLAIM, GRADE_POINT, IMPORT_READ, KEPT, REPLAN_LINE, ROWS, SHOP, WEEKS, listedModels,
@@ -153,6 +154,7 @@ export function claimPick(k: number, n: number) {
   if (record.claimPicked.every((p) => p != null)) {
     const right = record.claimPicked.filter((p, i) => p === CLAIM.qs[i]!.ok).length
     record.claim = right >= 2 ? 'proved' : 'missed'
+    feel(right === CLAIM.qs.length ? 'firstTry' : right >= 2 ? 'proven' : 'notYet')
   }
 }
 
@@ -161,25 +163,28 @@ export function forget(id: string) {
   const k = record.kept.find((x) => x.id === id)
   record.kept = record.kept.filter((x) => x.id !== id)
   record.receipt = k ? `Forgot “${k.fact}”. It’s out of every chat and plan.` : null
+  feel('forgot')
 }
 export function forgetAll() {
   const n = record.kept.length
   record.kept = []
   record.receipt = `Forgot all ${n}. Out of every chat, summary and plan.`
+  feel('forgot')
 }
 export function keep(id: string) {
   const k = record.kept.find((x) => x.id === id)
-  if (k) k.status = 'active'
+  if (k) (k.status = 'active'), feel('saved')
 }
 export function decline(id: string) {
   record.kept = record.kept.filter((x) => x.id !== id)
 }
 export function edit(id: string, fact: string) {
   const k = record.kept.find((x) => x.id === id)
-  if (k && fact.trim()) Object.assign(k, { fact: fact.trim(), from: 'You edited it', day: 'today' })
+  if (k && fact.trim()) Object.assign(k, { fact: fact.trim(), from: 'You edited it', day: 'today' }), feel('saved')
 }
 export function answerStillTrue(yes: boolean, fix?: string) {
   record.stillTrue = yes ? 'true' : 'fixed'
+  feel(yes ? 'right' : 'sheepish')
   if (!yes && fix) edit('k3', fix)
 }
 export function download() {
@@ -199,6 +204,7 @@ export function setGrade(rowId: string, g: Grade) {
   r.revs.unshift({ day: 'today', was: r.grade, by: 'You' })
   record.replan = { rowId, was: r.grade, line: REPLAN_LINE(r.code) }
   r.grade = g
+  feel('replan')
 }
 export function undoGrade() {
   const p = record.replan
@@ -207,9 +213,11 @@ export function undoGrade() {
   r.grade = p.was
   r.revs.shift()
   record.replan = null
+  feel('replan')
 }
 export function importStep(step: ImportFlow['step']) {
   record.importFlow.step = step
+  if (step === 'reading') feel('looking')
   if (step === 'reading') setTimeout(() => { if (record.importFlow.step === 'reading') record.importFlow.step = 'review' }, 1400)
 }
 export function importFix(code: string, g: Grade) {
@@ -224,6 +232,7 @@ export function importConfirm() {
   }
   f.saved = f.rows.length
   f.step = 'done'
+  feel('proven')
 }
 export function addTypedRow(term: string) {
   const n = record.rows.filter((r) => r.term === term).length + 1

@@ -3,6 +3,7 @@
  * accepted or made (R-178). Sample data only; nothing here calls a model or a server.
  */
 import { useSyncExternalStore } from 'react'
+import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
 import {
   BOOKS, INCOMING, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, mixOrder,
@@ -76,6 +77,7 @@ function add(b: Blk, what: string, who: By) {
   const blk = { ...b, at: -tick, fresh: true }
   set({ ...state, tick, blocks: [...state.blocks, blk], versions: [{ n: nextN(), what, who, when: 'Just now', book: b.home, blk: b.id }, ...state.versions] })
   say(placeWord(blk), () => remove(blk.id))
+  feel(who === 'you' ? 'listening' : 'saved')
 }
 function remove(id: string) {
   set({ ...state, blocks: state.blocks.filter((b) => b.id !== id), versions: state.versions.filter((v) => v.blk !== id) })
@@ -110,6 +112,7 @@ export function accept(pid: string, edited?: string) {
   const what = edited ? 'Your edit of Plux’s AVL summary' : p.title
   set({ ...state, undo, blocks: state.blocks.map((x) => (x.id === b.id ? nb : x)), props: { ...state.props, [pid]: 'accepted' }, versions: [{ n: nextN(), what, who: edited ? 'you' : 'plux', when: 'Just now', book: p.book, prop: pid }, ...state.versions] })
   say(p.kind === 'home' ? `Moved to ${p.skill}` : 'Accepted. Version saved.', () => revert(pid))
+  feel(p.kind === 'home' ? 'replan' : 'right')
 }
 export function revert(pid: string) {
   const p = PROPOSALS.find((x) => x.id === pid)!
@@ -118,7 +121,7 @@ export function revert(pid: string) {
   const { [pid]: _gone, ...undo } = state.undo
   set({ ...state, undo, blocks: state.blocks.map((x) => (x.id === p.target ? { ...x, ...u } : x)), props: { ...state.props, [pid]: 'open' }, versions: state.versions.filter((v) => v.prop !== pid) })
 }
-export const decline = (pid: string) => (set({ ...state, props: { ...state.props, [pid]: 'declined' } }), say('Declined. Nothing changed.', () => set({ ...state, props: { ...state.props, [pid]: 'open' } })))
+export const decline = (pid: string) => (feel('sheepish'), set({ ...state, props: { ...state.props, [pid]: 'declined' } }), say('Declined. Nothing changed.', () => set({ ...state, props: { ...state.props, [pid]: 'open' } })))
 
 /** Restore an earlier version: everything recorded after it is undone, then the restore is itself a version. */
 export function restore(n: number) {
@@ -132,10 +135,12 @@ export function restore(n: number) {
   }
   set({ ...state, versions: [{ n: nextN(), what: `Went back to version ${n}`, who: 'you', when: 'Just now', book: later[0]!.book }, ...state.versions.filter((v) => v.n <= n)] })
   say(`Back to version ${n}. ${later.length} change${later.length > 1 ? 's' : ''} undone.`, () => set(before))
+  feel('replan')
 }
 
 /* Make me notes (NB-09) */
 export function makeNotes(book: Book) {
+  feel('note')
   set({ ...state, draft: { book: book.id, title: book.kind === 'goal' ? `Notes for your ${book.title} route` : book.kind === 'mix' ? `One set across ${book.title}` : `Notes for ${book.title}`, parts: draft(book.order, state.blocks) } })
 }
 export function acceptNotes() {
@@ -152,9 +157,10 @@ export function acceptNotes() {
   const versions = add.length ? [{ n: nextN(), what: d.title, who: 'plux' as By, when: 'Just now', book: d.book, blks: add.map((b) => b.id) }, ...state.versions] : state.versions
   const before = state
   set({ ...state, tick, draft: null, blocks: [...state.blocks, ...add], versions })
+  feel(add.length ? 'proven' : 'bored')
   say(add.length ? `${add.length} cited lines filed under their skills` : 'Every line was already in your notebook', add.length ? () => set(before) : undefined)
 }
-export const declineNotes = () => (set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
+export const declineNotes = () => (feel('sheepish'), set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
 
 /* Mixes (NB-03): any set of courses or goals, merged in syllabus order */
 export function makeMix(of: BookId[]) {

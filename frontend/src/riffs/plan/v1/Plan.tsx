@@ -36,6 +36,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } f
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
+import { usePluxArrive, usePluxCues } from '@/base/pluxCues'
+import { nextExam } from '@/mvp/rhythm'
+import { log as dayLog } from '@/mvp/log'
+import { PROBE } from './data'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { GlassPills, Toaster } from '@/base/glass'
@@ -206,6 +210,29 @@ export default function Plan() {
     return subscribe(logo, brace)
   }, [])
   useEffect(() => url.set('d', plan.dist), [plan.dist])
+  /* the bar's Plux answers the student's moves on the plan (src/base/pluxCues.ts) */
+  usePluxCues(plan, (path, v, was) => {
+    const [k, id] = path
+    if (k === 'probe' && id) {
+      const a = (v as { ans?: number; pred?: number } | undefined)?.ans
+      if (a == null) return 'asking'
+      return a === PROBE.skills.find((x) => x.id === id)?.a ? 'right' : 'notYet'
+    }
+    if (k === 'sheet') {
+      const sh = v as { k: string } | null
+      return sh?.k === 'exams' ? 'deadline' : sh?.k === 'probe' ? 'asking' : sh?.k === 'history' ? 'looking' : null
+    }
+    if (k === 'added' || k === 'letter' || k === 'electivePick') return v == null ? 'sheepish' : 'saved'
+    if (k === 'cgpa' && v != null && was !== v) return 'right'
+    if (k === 'lead' || k === 'clashMoved' || k === 'putBack' || k === 'scenario') return 'replan'
+    if (k === 'proposal') return v === 'accepted' ? 'replan' : v === 'declined' ? 'sheepish' : null
+    if (k === 'objected') return 'listening'
+    if (k === 'examDate') return 'deadline'
+    return null
+  })
+  /* an exam inside three weeks: Plux flags it the first time the plan is opened */
+  const exam = nextExam()
+  usePluxArrive('map', exam && exam.day! - dayLog.today <= 21 ? 'deadline' : null)
   return (
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>

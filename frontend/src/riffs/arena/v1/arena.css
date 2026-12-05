@@ -198,9 +198,7 @@ html:not([data-edition='proto']) body:has(.ar1-page)::after { display: none; }
    While it referees, the header's spot stands empty; it comes back when the student leaves the ring. Before it has
    landed, the ring's face and its call wait unseen (the flight's own keyframes show the face as it travels). */
 html[data-plux-out] .mascot { opacity: 0; transform: scale(0.3); pointer-events: none; transition: opacity 180ms ease-out, transform 260ms var(--ease-settle); }
-/* the corner Plux leaves is not held open: the meters glide right into it (header.top's own padding transition in mvp.css),
-   and back out when Plux comes home */
-html[data-edition='mvp'][data-plux-out] header.top:not(.no-m) { padding-right: clamp(28px, 4vw, 56px); }
+/* the corner Plux leaves stands empty: the bar is the same on every place, so the meters never move (lead, 5 Dec) */
 .ar1-stage[data-plux='home'] .ak-ring-ref, .ar1-stage[data-plux='home'] .ak-ref-call { opacity: 0; }
 .ar1-stage[data-plux='ring'] .ak-ref-call { animation: ar1-call-in 320ms var(--m-out, ease-out) both; }
 @keyframes ar1-call-in { from { opacity: 0; translate: 0 6px; scale: 0.96; } }

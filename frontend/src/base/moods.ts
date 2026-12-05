@@ -37,8 +37,8 @@ export const MOODS = {
   paused: { state: 'sleep', why: 'The lesson is paused.' },
 
   /* Plan and proof */
-  newBoard: { state: 'egg', why: 'An empty board: nothing has hatched yet.' },
-  notStarted: { state: 'egg', hold: 1800, why: 'A skill nobody has tested yet.' },
+  newBoard: { state: 'hexagon', why: 'An empty board: a blank cell, nothing in it yet (the egg is retired, lead, 5 Dec).' },
+  notStarted: { state: 'hexagon', hold: 1800, why: 'A skill nobody has tested yet.' },
   proven: { state: 'idle', expression: 'fier', beat: 'hop', hold: 2000, why: 'A skill backed by real evidence.' },
   solid: { state: 'hexagon', hold: 1600, why: 'The Skills view: proven skills are the solid pieces.' },
   replan: { state: 'swirl', hold: 1300, why: 'The plan is being rearranged.' },
