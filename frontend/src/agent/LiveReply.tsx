@@ -80,7 +80,7 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
         (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
       {t.state === 'error' && (
         <p className="cht-text" role="alert">
-          Plux couldn’t answer just now ({t.error}). Ask again in a moment.
+          <span title={t.error}>Plux couldn’t answer just now. Ask again in a moment.</span>
         </p>
       )}
       {t.fallback && t.state === 'done' && <p className="cht-faint">Plux is on a stand-in line right now.</p>}
