@@ -47,8 +47,9 @@ import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, makeNotes, not
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
+import { MOCK_LESSONS } from '@/live/mock'
 import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
-import { LiveClient, studentFor } from '@/live/client'
+import { LiveClient, bases, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
 import type { BeatName, ServerEvent, Transport, TurnMode } from '@/live/types'
 import { frameOf } from '@/scenes/SceneView'
@@ -1657,6 +1658,9 @@ function devGenerator(): Generate | undefined {
   return (card) => new Promise((ok, no) => setTimeout(() => (g === 'fail' ? no(new Error('The writer timed out')) : ok(stockFor(card))), ms))
 }
 
+/** `?mock#board/<skill_id>`: a recorded mock lesson (like the DNS explain one) opens through the same live path as a stock card. */
+const mockLessonFor = (card: string) => bases().mock && MOCK_LESSONS.has(card)
+
 /** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
 export default function LearnBoard({ card }: { card?: string }) {
   const mvp = useMvp()
@@ -1684,7 +1688,7 @@ export default function LearnBoard({ card }: { card?: string }) {
     }
     /* A card the backend teaches comes over the live channel (or its mock), beat by beat; anything else, or a channel
        that sends nothing, opens the checked stock lesson here. */
-    if (!gen && SKILL_OF[card]) void b.openLive(card, TOPIC_OF[card] ?? card).then((ok) => live && !ok && local())
+    if (!gen && (SKILL_OF[card] || mockLessonFor(card))) void b.openLive(card, TOPIC_OF[card] ?? MOCK_LESSONS.get(card)?.title ?? card).then((ok) => live && !ok && local())
     else local()
     return () => {
       live = false
