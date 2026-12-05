@@ -287,9 +287,9 @@ export default function Plan() {
       <Toaster />
       <OfflineNotice />
       <LoadError what="your plan" onRetry={() => setTries((n) => n + 1)} />
-      <div className="pl-dev" aria-label="Riff controls">
+      {!hideUnbuilt && <div className="pl-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
-      </div>
+      </div>}
     </Mvp.Provider>
   )
 }

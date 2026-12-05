@@ -15,6 +15,7 @@ import { placeHref } from '@/base/places'
 import { cx } from '@/base/cx'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
 import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { reloadStep } from './api'
 import { curveV, faceH, Head, TrailCard, useWidth, type Pt } from './parts'
 import './today.css'
@@ -250,10 +251,10 @@ export default function TodayDist() {
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
-      {plan.live?.today.live && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
+      {plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
       <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
-        <Trail />
+        {!(hideUnbuilt && plan.live?.today.live) && <Trail />}
         <Tonight />
       </div>
     </>
