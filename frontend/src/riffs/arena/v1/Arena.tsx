@@ -12,8 +12,8 @@
  *
  * The way in is the authored moment, the bell. The slide is pulled: the spotlight comes up, the page around the ring
  * dims, Plux says Touch gloves. Then Go: the tape's two sides lunge at the spine and recoil, the ropes twang, the slide's
- * check glides to the middle, and the design system's page turn (sweepInto) rings out of it into the room. Rooms are
- * /mvp's (#arena/...).
+ * check glides to the middle, and the room is made ready in front of you as a studio is (Entering: three steps under
+ * the border beam, then it opens out to the edges). Every room is full screen, no bar, nav or dock (lead, 5 Dec).
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -42,7 +42,7 @@ import TopBar from '@/base/TopBar'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
 import { ENTER, Entering, type EnteringPhase } from '@/base/Entering'
-import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, sweepInto, toast } from '@/base/glass'
+import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
@@ -63,6 +63,7 @@ import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, type GoalId } from './data'
+import { live } from '@/base/placeKeep'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
@@ -80,6 +81,17 @@ const STUDIO_STEPS: Record<string, readonly string[]> = {
   canvas: ['Laying out the sign-up screen', 'Marking what’s broken', 'Setting out your pens'],
   pad: ['Opening a clean page', 'Setting the 150-word line', 'Writing both prompts'],
   talk: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
+}
+/** The rooms are made ready the same way (lead, 5 Dec: every room opens like the Studio's workspaces). */
+const ROOM_STEPS: Record<string, readonly string[]> = {
+  oa: ['Picking five questions', 'Loading the test cases', 'Starting the clock'],
+  osmid: ['Opening the past paper', 'Setting its format', 'Starting the clock'],
+  tech: ['Finding your interviewer', 'Reading your backend notes', 'Choosing the first question'],
+  trees: ['Pulling trees from past papers', 'Ordering them easy to hard', 'Setting out the board'],
+  viva: ['Reading your chat app', 'Writing the examiner’s questions', 'Warming up the mic'],
+  pitch: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
+  prof: ['Reading the lab’s papers', 'Writing your questions', 'Warming up the mic'],
+  sprint: ['Shuffling 80 sums', 'Setting your ghost', 'Starting the clock'],
 }
 
 const TINT = (t: Opponent['tint']) => (t === 'paper' ? 'var(--note)' : `var(--c-${t})`)
@@ -139,7 +151,7 @@ function usePluxToRing() {
     const quiet = placeSeen('arena') || matchMedia('(prefers-reduced-motion: reduce)').matches
     const t = setTimeout(() => {
       root.dataset.pluxOut = ''
-      const from = document.querySelector('.mascot')?.getBoundingClientRect()
+      const from = live('.mascot')?.getBoundingClientRect()
       const to = ref?.getBoundingClientRect()
       if (!quiet && ref && from && to && from.width && to.width) {
         const dx = from.left + from.width / 2 - (to.left + to.width / 2)
@@ -230,7 +242,7 @@ function Jumbotron({ o, onOpen }: { o: Opponent; onOpen: (m: PlayedMatch) => voi
   )
 }
 
-function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void }) {
+function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string) => void; onStudio: (id: string) => void }) {
   const offer = OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
@@ -275,7 +287,7 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
 
   const plux = usePluxToRing()
 
-  /* the bell: the slide waits on Touch gloves, then Go (the clash); the page turns once its check rests in the middle */
+  /* the bell: the slide waits on Touch gloves, then Go (the clash); the room is made ready once its check rests in the middle */
   const go = () => new Promise<void>((done) => {
     setBell('set')
     setTimeout(() => { setBell('go'); done() }, BELL.set)
@@ -326,7 +338,7 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
             referee={{ call, mood }}
             you={{ label: 'You', tip: 'Your levels, from your graded rounds' }}
             them={{ id: o.id, tint: TINT(o.tint), label: o.title, tip: o.who }}
-            foot={<EnterKey o={o} onEnter={go} onSettled={(el) => onEnter(o.id, el)} disabled={bell !== 'idle'} rules={o.rules} />}
+            foot={<EnterKey o={o} onEnter={go} onSettled={() => onEnter(o.id)} disabled={bell !== 'idle'} rules={o.rules} />}
           >
             <Tape axes={axes} tint={o.tint} scan={`${goal}:${o.id}`} />
           </Ring>
@@ -359,8 +371,9 @@ export default function Arena() {
   const game = hash === 'arena/studio/game'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
-  /* a studio is a workspace you sit in: full screen, no header, nav or dock (the lead's ask, 5 Dec) */
-  const studio = !!ws
+  /* a room is a workspace you sit in, a match as much as a studio: full screen, no header, nav or dock (the lead's
+     ask, 5 Dec) */
+  const studio = room
   useEffect(() => {
     const d = document.documentElement.dataset
     if (!studio) return void delete d.studio
@@ -386,26 +399,32 @@ export default function Arena() {
   }, [])
   useEffect(() => { scrollTo(0, 0) }, [room])
 
-  /* the way in: the design system's page turn, a ring out of the slide's Go (resting in the middle), the room behind it */
-  const enter = (id: string, from: Element) => {
+  /* the way in, once the slide's Go has settled: the room is made ready in front of you, as a studio is (below) */
+  const enter = (id: string) => {
     const route = ROUTE[id]
-    if (!route) {
+    const o = ROOMS[id]
+    if (!route || !o) {
       toast('This room opens in the next riff')
       return
     }
-    sweepInto(() => (location.hash = route), { from })
+    open({ route, title: o.title, icon: o.icon, tint: o.tint, steps: ROOM_STEPS[id] ?? ['Setting up'] })
   }
 
   /* a studio is made ready in front of you (Entering): the page goes behind the scrim, the frame runs its steps under
      the border beam, then opens out to the edges and you are in (lead, 5 Dec: "it should feel like an experience").
      No lean or ripple on the way in. */
-  const [opening, setOpening] = useState<{ id: string; at: number; phase: EnteringPhase } | null>(null)
+  type Way = { route: string; title: string; icon: string; tint: Opponent['tint']; steps: readonly string[] }
+  const [opening, setOpening] = useState<(Way & { at: number; phase: EnteringPhase }) | null>(null)
   const openStudio = (id: string) => {
     const route = STUDIO_ROUTE[id]
-    if (!route || opening) return
-    const steps = STUDIO_STEPS[id] ?? ['Setting up']
+    const t = STUDIO.find((x) => x.id === id)
+    if (route && t) open({ route, title: t.what, icon: t.icon, tint: t.tint, steps: STUDIO_STEPS[id] ?? ['Setting up'] })
+  }
+  function open(way: Way) {
+    if (opening) return
+    const { route, steps } = way
     const at = (ms: number, f: () => void) => setTimeout(f, ms)
-    setOpening({ id, at: 0, phase: 'work' })
+    setOpening({ ...way, at: 0, phase: 'work' })
     const lead = 600
     steps.forEach((_, i) => i && at(lead + i * ENTER.step, () => setOpening((o) => o && { ...o, at: i })))
     const ready = lead + steps.length * ENTER.step
@@ -445,10 +464,7 @@ export default function Arena() {
         {room && <span data-peek-hold="start end" hidden />}
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
-      {opening && (() => {
-        const t = STUDIO.find((x) => x.id === opening.id)!
-        return <Entering art={<Icon name={t.icon} size={28} />} title={t.what} steps={STUDIO_STEPS[t.id] ?? ['Setting up']} at={opening.at} phase={opening.phase} tint={TINT(t.tint)} />
-      })()}
+      {opening && <Entering art={<Icon name={opening.icon} size={28} />} title={opening.title} steps={opening.steps} at={opening.at} phase={opening.phase} tint={TINT(opening.tint)} />}
       <GlassPills />
       <Toaster />
     </Mvp.Provider>
