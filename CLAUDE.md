@@ -44,7 +44,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **Do, then report** inside the person's own stream. Ask first when work touches another stream, an agreed principle, or can't be undone.
 - **Never cut a feature the product lead asked for.** List the cut you'd propose, with its cost and saving, and let them decide.
 - **Judge-facing words** (pitch, deck, report, README, demo script, in-product copy) get a `/humanizer` pass.
-- **Escalate early.** Product, design, frontend, survey and team systems: the product lead. Architecture, backend, models, data and evals: the tech lead. Scope or rubric trade-offs: both.
+- **Decide, grounded.** An Opus session makes its own calls: it runs 2-3 Haiku readers (PRD v2, other branches and tickets, the code), decides on that evidence, logs it, and keeps building. No escalating to a lead and no asking the person to pick. Read `.claude/skills/decide/SKILL.md` without being asked whenever an open question comes up (an exception to "skills run by name only").
 
 Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (ideas, research, thinking), `engineering` (code, LLM calls, evals, learning and memory logic), `design` (screens and copy). Background reading: `docs/reading/`.
 
