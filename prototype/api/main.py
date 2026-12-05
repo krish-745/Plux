@@ -36,6 +36,7 @@ from prototype.api import (
     notebook,
     outside_work,
     rewards,
+    riff_pages,
     sharing,
     todos,
     uploads,
@@ -269,6 +270,7 @@ def _sid(sid: str) -> str:
 
 
 app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
+app.include_router(riff_pages.router, dependencies=[Depends(_sid)])  # Plan v1 and Today v2 riff read models
 
 
 def _plux_cutover() -> bool:
