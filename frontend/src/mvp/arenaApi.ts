@@ -8,7 +8,7 @@ const base = () => `/api/students/${encodeURIComponent(sid())}`
    The live mock (GET /mock, POST /mock/answers)
    ===================================================================================== */
 
-export interface MockEnvelope { minutes?: number; questions?: Array<Record<string, unknown>>; ready?: boolean; why?: string | null }
+export interface MockEnvelope { minutes?: number; questions?: Array<Record<string, unknown>>; ready?: boolean; why?: string | null; practised?: number; needs?: number }
 export interface MockAnswer { item_id: string; response: number | string | null; hints?: number; shown?: boolean }
 
 /** A mock question as the rooms play it: a pick (mcq, options) or a typed number (numeric, no options). */

@@ -59,7 +59,7 @@ function LiveProposal() {
   if (!p) return null
   const pv = p.preview ?? {}
   const list = (xs?: string[]) => (xs ?? []).slice(0, 3).join(', ')
-  const q = pv.added?.length ? `Add ${list(pv.added)} to your week?` : pv.removed?.length ? `Take ${list(pv.removed)} out of your week?` : pv.moved?.length ? `Move ${list(pv.moved)}?` : `${(p.kind ?? 'A change to your plan').replace(/_/g, ' ')}?`
+  const q = p.kind === 'revert' ? `Put back an earlier change${p.payload?.version != null ? ` (v${p.payload.version})` : ''}?` : pv.added?.length ? `Add ${list(pv.added)} to your week?` : pv.removed?.length ? `Take ${list(pv.removed)} out of your week?` : pv.moved?.length ? `Move ${list(pv.moved)}?` : `${(p.kind ?? 'A change to your plan').replace(/_/g, ' ')}?`
   const decide = (yes: boolean) => {
     setDone(yes ? 'yes' : 'no')
     void (yes ? approvePlanProposal(p.id) : declinePlanProposal(p.id)).then(() => reloadPlan()).catch(() => { setDone(null); toast('Couldn’t save that. Try again.') })
@@ -67,9 +67,9 @@ function LiveProposal() {
   return (
     <div className="pl-week-note">
       <Ask q={q} why={[p.reason, p.surprise_words ? `Note: ${p.surprise_words}.` : ''].filter(Boolean).join(' ')}
-        yes={<button type="button" className="pill small accent" onClick={() => decide(true)}>Add it</button>}
+        yes={<button type="button" className="pill small accent" onClick={() => decide(true)}>{p.kind === 'revert' ? 'Put it back' : 'Add it'}</button>}
         no={<button type="button" className="pill small ghosted" onClick={() => decide(false)}>Not now</button>}
-        done={done === 'yes' ? 'Added to your plan' : done === 'no' ? 'Left as it was' : null} />
+        done={done === 'yes' ? (p.kind === 'revert' ? 'Put back' : 'Added to your plan') : done === 'no' ? 'Left as it was' : null} />
     </div>
   )
 }

@@ -220,7 +220,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
              "p1_outside_vivas", "p1_goal_mock", "p1_shares",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
-             "p1_notebook_versions",  # T167: the student's notebook and version history
+             "p1_notebook_versions", "p1_notebook_mixes", "p1_notebook_agent_off",  # T167: the student's notebook and version history
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5

@@ -1,10 +1,11 @@
-import { api, get, post, sid, liveOr } from '@/api/client'
+import { api, get, post, sid, liveOr, missed } from '@/api/client'
 import { DAYS, type Day, type ProofState } from './data'
 import type { RawDegree, RawGoals, RawLogEntry, RawPlanDays } from './live'
 import { applyLive, plan } from './state'
 
 export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
-export type SemesterResponse = { version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
+export type SemesterTimeline = { today?: string; term_start?: string | null; term_end?: string | null; week_now?: number; weeks?: number; spans?: { kind: string; label: string; start: string; end: string; start_week: number; end_week: number }[] }
+export type SemesterResponse = { timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
 export type PastResponse = { weeks?: unknown[] }
 export type PlanLogEntry = { version?: number; can_put_back?: boolean } & Record<string, unknown>
 export type PlanLogResponse = { entries?: PlanLogEntry[]; next_before?: number | null }
@@ -23,10 +24,11 @@ export function adaptModelTopic(raw: ModelResponse, live: boolean): string | nul
 }
 
 export type LivePlan = Awaited<ReturnType<typeof loadPlan>>
-export type RawProposal = { id: number; kind?: string; reason?: string; surprise_words?: string; preview?: { added?: string[]; removed?: string[]; moved?: string[] } }
+export type RawProposal = { id: number; kind?: string; payload?: { version?: number }; reason?: string; surprise_words?: string; preview?: { added?: string[]; removed?: string[]; moved?: string[] } }
 export type CalExam = { id: string; exam_date: string; course_id: string }
 
 export async function loadPlan() {
+  missed.clear() // a new page load starts with a clean slate (see api/OfflineNotice.tsx)
   const student = sid()
   const base = `/api/students/${student}`
   const [week, semester, past, log, model, days, degree, goals, today, proposals, calendar] = await Promise.all([
@@ -61,6 +63,16 @@ export async function reloadPlan() {
   const live = await loadPlan()
   applyLive(live)
   return live
+}
+
+/** Saves the CGPA on the student's record (POST /profile) and re-reads the plan, so it is still there after a reload.
+ *  Live only: a blocked answer (200 with `error`) counts as a failure. In the sample view it only sets the page. */
+export async function saveCgpa(n: number): Promise<'saved' | 'sample'> {
+  if (!plan.live?.live) { plan.cgpa = n; return 'sample' }
+  const r = await post<{ error?: string } | undefined>(`/api/students/${sid()}/profile`, { cgpa: n })
+  if (r && typeof r === 'object' && 'error' in r) throw new Error(String(r.error))
+  await reloadPlan()
+  return 'saved'
 }
 
 /** The live plan-log entry for a version, or undefined when the log call failed or has no such version (sample versions). */

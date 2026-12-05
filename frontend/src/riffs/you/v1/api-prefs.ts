@@ -93,7 +93,9 @@ export async function resetHabitsK(): Promise<boolean> {
 }
 
 /** the front of the pass: name, course line, goal, semester, hours and the intro from GET /api/students and the student's
- *  'in-their-words' memory, this week's proof-days from rewards. Tags and what you can teach have no route (hidden live). */
+ *  'in-their-words' memory, this week's proof-days from rewards. Tags, the intro and what you can teach are what
+ *  onboarding's finish saved: GET /api/students/{sid}/pass (the sample stays when a student has none). */
+interface PassApi { intro: string; tags: string[]; teach: { code: string; topic: string } | null }
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
@@ -113,6 +115,20 @@ export async function loadPass() {
     const m = await liveOr(() => get<{ active: { name: string; description: string }[] }>(`/api/students/${encodeURIComponent(sid())}/memory`), null, 'you: intro')
     const words = m.data?.active.find((k) => k.name === 'in-their-words')
     if (words?.description) you.over.intro = words.description
+  }
+  try {
+    /* what onboarding wrote for this student's pass (Flow.tsx at finish): the only copy of the intro, tags and teach line */
+    const kept = JSON.parse(localStorage.getItem(`funda.pass.${sid()}`) ?? 'null') as { intro?: string; tags?: string[]; teach?: { topic: string; proven: boolean } } | null
+    if (kept?.intro) you.over.intro = kept.intro
+    if (kept?.tags?.length) you.over.tags = kept.tags.slice(0, 3)
+    if (kept?.teach) you.over.teach = kept.teach
+  } catch { /* nothing kept, or private mode: the sample lines stay */ }
+  /* the server copy (onboarding finish saves it) wins: it works on any device */
+  const p = await liveOr(() => get<PassApi>(`/api/students/${encodeURIComponent(sid())}/pass`), null, 'you: pass lines')
+  if (p.data) {
+    if (p.data.intro) you.over.intro = p.data.intro
+    if (p.data.tags.length) you.over.tags = p.data.tags
+    if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
   }
   const r = await loadRewards()
   if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }

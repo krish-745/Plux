@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addExam, adaptModelTopic, adaptWeek, approvePlanProposal, declinePlanProposal, deleteExam, liveEntry, loadPlan, objectTo, putBack, reloadPlan, switchGoal, type PlanLogEntry } from './api'
+import { addExam, adaptModelTopic, adaptWeek, approvePlanProposal, declinePlanProposal, deleteExam, liveEntry, loadPlan, objectTo, putBack, reloadPlan, saveCgpa, switchGoal, type PlanLogEntry } from './api'
 import { plan } from './state'
 import { DAYS } from './data'
 
@@ -71,6 +71,24 @@ describe('loadPlan: every answer, live or sample', () => {
     const p = await reloadPlan()
     expect(plan.live).toEqual(p)
     expect(plan.cgpa).toBe(8.2)
+  })
+})
+
+describe('saveCgpa', () => {
+  it('sample view: sets the page only', async () => {
+    plan.live = null
+    await expect(saveCgpa(8.1)).resolves.toBe('sample')
+    expect(plan.cgpa).toBe(8.1)
+  })
+  it('live: posts to the record, re-reads the plan, and a blocked answer is a failure', async () => {
+    const f = vi.fn(async (url: string, init?: RequestInit) => init?.method === 'POST' ? res(200, {}) : url.endsWith('/plan/degree') ? res(200, { cpi: 8.1, terms: [] }) : res(200, {}))
+    vi.stubGlobal('fetch', f)
+    plan.live = { live: true } as never
+    await expect(saveCgpa(8.1)).resolves.toBe('saved')
+    expect((f.mock.calls as unknown as [string][]).some(([u]) => u.endsWith('/profile'))).toBe(true)
+    vi.stubGlobal('fetch', vi.fn(async () => res(200, { error: 'blocked' })))
+    plan.live = { live: true } as never
+    await expect(saveCgpa(9)).rejects.toThrow('blocked')
   })
 })
 

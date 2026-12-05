@@ -4,6 +4,7 @@
  * sections beside them keep working.
  */
 import { useEffect, useState } from 'react'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { toast } from '@/base/glass'
 import {
   clearFlag, deleteScenario, errorText, feedback, flags, recentCalls, reset, rowStats, scenario, scenarios, simPersonas, startScenario, status, useLive,
@@ -21,7 +22,7 @@ function Wait({ v }: { v: Live<unknown> }) {
 /** The header tag: is this page reading the real backend? */
 export function LiveTag() {
   const s = useLive(status)
-  if (s.state === 'loading') return null
+  if (s.state === 'loading' || (hideUnbuilt && s.state !== 'ok')) return null // demo build: the students below are live even when this one route fails
   return <span className="mv-tag" data-live={s.state === 'ok' ? 'on' : 'off'}>{s.state === 'ok' ? 'Live backend' : s.error.startsWith('Backend off') ? 'Sample data, backend off' : 'Backend status failed'}</span>
 }
 

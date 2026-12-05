@@ -11,6 +11,8 @@
  * transition. No stagger, no second effect.
  * The back's parts are tabs on the page (the glass kit's tabs); the pass column holds only the pass and its turn.
  */
+import LoadError from '@/api/LoadError'
+import { loadYou } from './api'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -256,6 +258,7 @@ export default function You() {
     if (url.s && SECTIONS.some((s) => s.id === url.s)) you.section = url.s
   }
   useDials(true)
+  useEffect(loadYou, []) // the pass front reads the live student too, not only the back's sections
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -297,6 +300,7 @@ export default function You() {
       <OpenCardLayer />
       <GlassPills />
       <Toaster />
+      <LoadError what="your profile" />
     </Mvp.Provider>
   )
 }

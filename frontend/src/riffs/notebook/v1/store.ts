@@ -3,16 +3,18 @@
  * Live (T259, T267, and the tech lead's riffs-all routes): `hydrate()` loads the student's blocks from
  * /api/students/{sid}/notebook and the History from /notebook/history, one GET each. While live, a save, an edit or a
  * remove is sent and the screen changes only after a 2xx; a refusal shows as a toast and nothing moves. Live blocks
- * are never written to this browser (only the mixes are, which have no route).
+ * are never written to this browser. Restore, mixes and Find go to /notebook/restore, /mixes and /search (T267 B2, B3, B5).
  * status: loading (asking; nothing can be written yet), live, sample (the backend can't be reached, so the /wires
  * fixtures show, saved to this browser, R-178), failed (the backend answered with an error: no fixtures, nothing written).
  * Nothing about a sample item is ever sent. Nothing here calls a model, and nothing in the notebook changes mastery.
  */
+import { ApiError, noteHit, noteMiss, strictLive } from '@/api/client'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
 import {
-  DOWN, deleteRow, draftRows, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, saveRow, toSave, versionRows, whyNot,
+  DOWN, deleteMixRow, deleteRow, draftRows, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, listRows, makeMixRow, mixBook,
+  mixBooks, mixRows, restoreRows, saveRow, searchRows, toSave, versionRows, whyNot,
   type Row, type Save,
 } from './api'
 import {
@@ -37,7 +39,6 @@ export interface NbState {
 }
 
 const KEY = 'riff-notebook-v1'
-const MIXES = 'riff-notebook-v1-mixes'
 const fresh = (): NbState => ({
   blocks: START.map((b) => ({ ...b })),
   versions: VERSIONS.map((v) => ({ ...v })),
@@ -94,6 +95,8 @@ const placeWord = (b: Blk) => {
 const rows = new Map<string, Row>()
 /** Every version row (GET /history), kept so a write updates History without another GET. */
 let hist: Row[] = []
+/** Find's server answers, by scope and words: the block ids the server matched. Cleared whenever the notebook changes. */
+const found = new Map<string, Set<string>>()
 const keep = (r: Row) => (rows.set(r.block_id, r), fromRow(r))
 
 /** Writes wait until the load has settled: a line typed while loading would land in the sample, then vanish. */
@@ -112,18 +115,22 @@ export async function hydrate() {
   } catch (e) {
     rows.clear()
     hist = []
+    noteMiss('notebook')
     set(empty('failed', whyNot(e, 'Your notebook didn’t load')))
     return false
   }
   if (r === DOWN) {
-    set(load())
+    noteMiss('notebook')
+    /* strict live mode: no sample notebook, <LoadError> shows instead */
+    set(strictLive() ? empty('failed', 'Your notebook didn’t load') : load())
     return false
   }
+  noteHit('notebook')
   rows.clear()
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
   hist = await historyRows().catch(() => r)
-  let mixes = fresh().mixes
-  try { mixes = JSON.parse(localStorage.getItem(MIXES) ?? 'null') ?? mixes } catch {}
+  found.clear()
+  const mixes = mixBooks(await mixRows().catch(() => []))
   set({ ...fresh(), status: 'live', mixes, blocks: r.map(keep), versions: historyOf(hist) })
   return true
 }
@@ -135,6 +142,7 @@ async function liveSave(body: Save): Promise<Row | null> {
     const row = await saveRow(body)
     rows.set(row.block_id, row)
     hist = [...hist, row]
+    found.clear()
     return row
   } catch (e) {
     say(whyNot(e))
@@ -173,6 +181,7 @@ async function remove(id: string): Promise<boolean> {
       return false
     }
     rows.delete(id)
+    found.clear()
     hist = hist.filter((r) => r.block_id !== id)
     set({ ...state, blocks: state.blocks.filter((b) => b.id !== id), versions: historyOf(hist) })
     say('Removed from your notebook, with its versions.')
@@ -243,7 +252,7 @@ export function seen(book: Book) {
 /* Proposals (NB-05) */
 // GAP: Plux's proposals are sample (PROPOSALS targets sample blocks b9 and b13). No route lists them for the notebook,
 // and accepting an edited one needs a body (A-141/A-142 shape gap). Live, no proposal matches a block, so none shows.
-// Revert (A-143) needs the restore route (T267 B2).
+// Revert (A-143) of a proposal waits on those proposals; going back to a version is live (restore, below).
 export function accept(pid: string, edited?: string) {
   const p = PROPOSALS.find((x) => x.id === pid)!
   const b = state.blocks.find((x) => x.id === p.target)
@@ -266,9 +275,8 @@ export const decline = (pid: string) => (feel('sheepish'), set({ ...state, props
 
 /** Restore an earlier version: everything recorded after it is undone, then the restore is itself a version. */
 export function restore(n: number) {
-  // GAP: no restore route (T267 B2, POST /api/students/{sid}/notebook/restore {to_version}). DELETE now exists, but it
-  // could only drop whole blocks saved after n, not undo the edits made since. Live, refuse rather than half-restore.
-  if (state.status !== 'sample') return say('Going back isn’t saved on the server yet. Nothing changed.')
+  if (state.status === 'live') return void restoreLive(n)
+  if (state.status !== 'sample') return say(NOT_READY())
   const later = state.versions.filter((v) => v.n > n)
   if (!later.length) return
   const before = state
@@ -279,6 +287,23 @@ export function restore(n: number) {
   }
   set({ ...state, versions: [{ n: nextN(), what: `Went back to version ${n}`, who: 'you', when: 'Just now', book: later[0]!.book }, ...state.versions.filter((v) => v.n <= n)] })
   say(`Back to version ${n}. ${later.length} change${later.length > 1 ? 's' : ''} undone.`, () => set(before))
+  feel('replan')
+}
+/** Live: POST /notebook/restore appends the old versions and takes out later blocks; the screen then re-reads the server. */
+async function restoreLive(n: number) {
+  const later = state.versions.filter((v) => v.n > n)
+  if (!later.length) return
+  try {
+    await restoreRows(n)
+    const r = await listRows()
+    hist = await historyRows().catch(() => r)
+    rows.clear()
+    found.clear()
+    set({ ...state, blocks: r.map(keep), versions: historyOf(hist) })
+  } catch (e) {
+    return say(whyNot(e, 'Not restored'))
+  }
+  say(`Back to version ${n}. ${later.length} change${later.length > 1 ? 's' : ''} undone.`)
   feel('replan')
 }
 
@@ -364,21 +389,31 @@ async function acceptLive(saves: Save[]) {
 export const declineNotes = () => (feel('sheepish'), set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
 
 /* Mixes (NB-03): any set of courses or goals, merged in syllabus order */
-// GAP: no mix route (T267 B3, POST/GET /api/students/{sid}/notebook/mixes). Mixes stay in this browser: live, under
-// their own key (riffs-all), written only here, so live blocks still never reach localStorage.
-const keepMixes = (mixes: Book[]) => {
-  if (state.status === 'live') try { localStorage.setItem(MIXES, JSON.stringify(mixes)) } catch {}
-}
-export function makeMix(of: BookId[]) {
+// Live, a mix is a membership row on the server (POST/GET/DELETE /notebook/mixes); sample mixes stay in the sample state.
+export function makeMix(of: BookId[]): string | undefined | Promise<string | undefined> {
   if (of.length < 2) return
+  if (state.status === 'live') return makeMixLive(of)
+  if (state.status !== 'sample') return void say(NOT_READY())
   const names = of.map((id) => BOOKS.find((b) => b.id === id)?.title.split(' ')[0]).join(' + ')
   const m: Book = { id: `mix-${of.join('-')}`, title: names, kind: 'mix', code: 'Mix', of, order: [] }
-  if (state.mixes.some((x) => x.id === m.id)) return say('You already have that mix')
+  if (state.mixes.some((x) => x.id === m.id)) return void say('You already have that mix')
   set({ ...state, mixes: [...state.mixes, m] })
-  keepMixes(state.mixes)
-  say(`Made the mix ${names}. Nothing was copied; it shows the same blocks.`, () => {
-    set({ ...state, mixes: state.mixes.filter((x) => x.id !== m.id) })
-    keepMixes(state.mixes)
+  say(`Made the mix ${names}. Nothing was copied; it shows the same blocks.`, () => set({ ...state, mixes: state.mixes.filter((x) => x.id !== m.id) }))
+  return m.id
+}
+async function makeMixLive(of: BookId[]) {
+  let m: Book
+  try {
+    m = mixBook(await makeMixRow(of))
+  } catch (e) {
+    return void say(e instanceof ApiError && e.status === 409 ? 'You already have that mix' : whyNot(e, 'No mix made'))
+  }
+  set({ ...state, mixes: [...state.mixes.filter((x) => x.id !== m.id), m] })
+  say(`Made the mix ${m.title}. Nothing was copied; it shows the same blocks.`, () => {
+    deleteMixRow(m.id).then(
+      () => set({ ...state, mixes: state.mixes.filter((x) => x.id !== m.id) }),
+      (e) => say(whyNot(e, 'Mix not removed')),
+    )
   })
   return m.id
 }
@@ -390,11 +425,31 @@ export function reset() {
   say('Notebook fixtures reset')
 }
 
-// GAP: no search route (T267 B5, GET /notebook/search); Find filters the blocks already loaded, live or sample.
-/** Search your own notes (`search_notes`): a keyword match over saved blocks and their cited lines. Code only. */
+/**
+ * Search your own notes (`search_notes`): a keyword match over saved blocks and their cited lines. Code only.
+ * Live, the server's own match (GET /notebook/search, T267 B5) is added to what the loaded blocks match; it is asked once
+ * per scope and words, and the screen redraws when it answers.
+ */
 export function search(q: string, scope: Book | null) {
   const t = q.trim().toLowerCase()
   if (t.length < 2) return []
   const pool = scope ? inBook(state, scope) : state.blocks
-  return pool.filter((b) => [b.text, b.right, b.skill, b.from].some((x) => x?.toLowerCase().includes(t)))
+  const local = pool.filter((b) => [b.text, b.right, b.skill, b.from].some((x) => x?.toLowerCase().includes(t)))
+  if (state.status !== 'live') return local
+  const key = `${scope?.id ?? ''}|${t}`
+  const ids = found.get(key)
+  if (!ids) {
+    found.set(key, new Set())
+    searchRows(t, scope?.id).then(
+      (r) => {
+        if (!found.has(key)) return
+        found.set(key, new Set(r.results.map((x) => x.block_id)))
+        emit()
+      },
+      () => {}, // the loaded blocks still answer
+    )
+    return local
+  }
+  const have = new Set(local.map((b) => b.id))
+  return [...local, ...state.blocks.filter((b) => ids.has(b.id) && !have.has(b.id))]
 }

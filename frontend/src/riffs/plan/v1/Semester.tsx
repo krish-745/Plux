@@ -11,8 +11,8 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
-import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
-import { act, plan, versions } from './state'
+import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, liveSem, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
+import { act, plan, versions, sampleOnly, SAMPLE_WHY } from './state'
 import { Head } from './parts'
 import { Tally } from './Today'
 import './semester.css'
@@ -27,9 +27,8 @@ const EXAM_AT: Record<string, number> = { cs201q: 15.6, cs210m: 16.6 }
 /** Sem 5's week 1 starts Mon 24 Aug */
 const MONTHS: [string, number][] = [['Aug', 1], ['Sep', 2.2], ['Oct', 6.5], ['Nov', 10.9], ['Dec', 15.2]]
 const VERSION_AT: Record<number, number> = { 2: 13.3, 3: 14.4, 4: 14.85 }
-const TODAY = SEM.weekNow + 0.6
 /** a week's place along the bars, as a fraction */
-const at = (w: number) => (w - 1) / SEM.weeks
+const at = (w: number, weeks = SEM.weeks) => (w - 1) / weeks
 const pos = (w: number) => `${at(w) * 100}%`
 const INK: Record<string, string> = { 'CS 201': 'var(--c-pis-ink)', 'CS 210': 'var(--c-lav-ink)', 'CS 205': 'var(--c-blue-ink)' }
 
@@ -63,9 +62,11 @@ function LiveSemester() {
   const today = lv.exams.today ?? lv.days.today ?? null
   const rows = cur?.courses ?? []
   const next = exams.map((e) => e.exam_date).filter((d) => !today || d >= today).sort()[0]
+  const tl = lv.semester.timeline
+  const week = tl?.week_now && tl.weeks ? <>Week {tl.week_now} of {tl.weeks}. </> : null
   return (
     <>
-      <Head title={`Sem ${cur?.semester ?? ''}, the stretch you’re in`} sub={exams.length ? <>{exams.length === 1 ? 'One exam' : `${exams.length} exams`} with a date{next ? `, the next on ${fmtDate(next)}` : ''}.</> : <>No exam dates yet. Set them and they show here.</>}>
+      <Head title={`Sem ${cur?.semester ?? ''}, the stretch you’re in`} sub={exams.length ? <>{week}{exams.length === 1 ? 'One exam' : `${exams.length} exams`} with a date{next ? `, the next on ${fmtDate(next)}` : ''}.</> : <>{week}No exam dates yet. Set them and they show here.</>}>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
       </Head>
       <div className="ps-time">
@@ -101,6 +102,7 @@ export default function SemesterDist() {
 }
 
 function SampleSemester() {
+  const sem = liveSem(plan.live?.semester.timeline)
   const rows: Row[] = [
     ...COURSES.map((c): Row => {
       const proven = c.topics.filter((x) => x.state === 'proven').length
@@ -131,11 +133,12 @@ function SampleSemester() {
 
   return (
     <>
-      <Head title="Sem 5, the stretch you’re in" sub={<>Week {SEM.weekNow} of {SEM.weeks}. Two exams left with a date, one without.</>}>
+      <Head title="Sem 5, the stretch you’re in" sub={<>Week {sem.weekNow} of {sem.weeks}. Two exams left with a date, one without.</>}>
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'registration' })}>Sem 6 registration · {REGISTRATION.opens}</button>
         <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
       </Head>
-      <div className="ps-time" style={{ '--ps-today': at(TODAY) } as CSSProperties}>
+      <PreviewNote />
+      <div className="ps-time" style={{ '--ps-today': at(sem.weekNow + 0.6, sem.weeks) } as CSSProperties}>
         <div className="ps-grid ps-ruler">
           <span />
           <div className="ps-lane">
@@ -164,6 +167,19 @@ function SampleSemester() {
   )
 }
 
+/** The week-by-week bars are a designed sample: the server has no topic-by-week schedule or exam dates per course yet.
+    Say so, and show what IS the student's own: this term's real courses from /plan/semester. */
+function PreviewNote() {
+  useTrack(plan)
+  const live = plan.live?.semester.semesters?.find((x) => x.current)
+  return (
+    <p className="pl-faint ps-preview" role="note">
+      <b>Preview.</b> The course bars, weeks and exams below are a sample layout, not your timetable.
+      {live?.courses?.length ? <> Your courses this term: {live.courses.map((c) => `${c.code} ${c.name}`).join(', ')}.</> : plan.live?.semester.semesters ? ' The server lists no courses for this term yet.' : null}
+    </p>
+  )
+}
+
 function Undated() {
   useTrack(plan)
   const e = EXAMS.find((x) => !x.when)!
@@ -188,7 +204,7 @@ function Electives() {
   return (
     <div className="ps-picks" role="radiogroup" aria-label="Your department elective" onClick={(e) => e.stopPropagation()}>
       {ELECTIVES.map((e) => (
-        <button key={e.code} type="button" role="radio" aria-checked={plan.electivePick === e.code} className={cx('pill small', plan.electivePick === e.code ? 'picked' : 'ghosted')} onClick={() => choose(e.code)}>
+        <button key={e.code} type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} role="radio" aria-checked={plan.electivePick === e.code} className={cx('pill small', plan.electivePick === e.code ? 'picked' : 'ghosted')} onClick={() => choose(e.code)}>
           {plan.electivePick === e.code && <Icon name="check" size={13} />}{e.t}{e.fits && <span className="ps-fits">Fits your goal</span>}
         </button>
       ))}

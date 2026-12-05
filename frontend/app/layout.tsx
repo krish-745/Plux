@@ -4,6 +4,7 @@ import DevFeedback from './DevFeedback'
 import PlaceNav from './PlaceNav'
 import PlacePeek from '@/base/peek/PlacePeek'
 import PlaceKeep from './PlaceKeep'
+import FallbackBadge from '@/api/FallbackBadge'
 import RiffsMount from './RiffsMount'
 
 export const metadata: Metadata = { title: 'Plux', icons: { icon: '/favicon.svg' } }
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <RiffsMount />
         <PlaceNav />
         <PlacePeek />
+        <FallbackBadge />
       </body>
     </html>
   )

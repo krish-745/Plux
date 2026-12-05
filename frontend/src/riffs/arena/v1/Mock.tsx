@@ -14,16 +14,17 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
-import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
+import { placeHref } from '@/base/places'
 import { AskRow, numberKey, rove } from '@/base/chat'
 import { Cells, Clock, FlagKey, TapeMove, Verdict, type CellState, type Opponent } from '@/base/arena'
 import {
   fetchMock, fetchPaper, given, isClosedPaper, paperAfter409, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
   toMockQuestions, type Grades, type LiveQ, type Picks,
 } from '@/mvp/arenaApi'
-import { isKept, keepMistake, notebook, unkeep } from '@/mvp/notebook'
+import { notebook } from '@/mvp/notebook'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import type { ApiLevel } from './api'
 import type { GoalId } from './data'
 import { Loading, Notice, useMoved } from './Wait'
@@ -41,7 +42,7 @@ function useClock(total: number, on: boolean) {
   return left
 }
 
-interface Loaded { minutes: number; qs: LiveQ[]; ready: boolean; why: string | null; room: string | null }
+interface Loaded { minutes: number; qs: LiveQ[]; ready: boolean; why: string | null; room: string | null; practised?: number; needs?: number }
 
 /** The OA mock is the server's own (GET /mock, POST /mock/answers); the OS paper is a timed set of past-paper questions. */
 export default function MockRoom({ o, goal, levels, paper, onLeave }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; paper?: string; axis: { k: string; you: number }; onLeave: () => void }) {
@@ -54,13 +55,18 @@ export default function MockRoom({ o, goal, levels, paper, onLeave }: { o: Oppon
     const done = (x: Loaded) => alive && setSet(x)
     const fail = () => alive && setSet('failed')
     if (room) fetchPaper(room).then((p) => done({ minutes: p.minutes, qs: toMockQuestions(p), ready: p.ready !== false, why: p.why ?? null, room })).catch(fail)
-    else fetchMock().then((m) => done({ minutes: m.minutes ?? 20, qs: toMockQuestions(m), ready: m.ready !== false, why: m.why ?? null, room: null })).catch(fail)
+    else fetchMock().then((m) => done({ minutes: m.minutes ?? 20, qs: toMockQuestions(m), ready: m.ready !== false, why: m.why ?? null, room: null, practised: m.practised, needs: m.needs })).catch(fail)
     return () => { alive = false }
   }, [room, again])
   if (set === 'loading') return <Loading steps={GETTING} />
   if (set === 'failed') return <Notice title="The mock didn’t load." line="The server couldn’t be reached. Nothing was started and nothing was marked." onRetry={() => setAgain((n) => n + 1)} onLeave={onLeave} />
-  /* C34: the server's own why when the mock is closed; no sample run stands in for it, so nothing uncounted looks counted */
-  if (!set.ready) return <Notice title="Not open yet." line={set.why ?? 'There is nothing fresh to ask yet.'} onLeave={onLeave} />
+  /* C34: the server's own why when the mock is closed; no sample run stands in for it, so nothing uncounted looks counted.
+     When the server says how many practised topics open it, say how many are left and point at where they're practised. */
+  if (!set.ready) {
+    const left = set.needs != null && set.practised != null ? Math.max(0, set.needs - set.practised) : null
+    const line = (set.why ?? 'There is nothing fresh to ask yet.') + (left ? ` Practise ${left} more on Today and it opens.` : '')
+    return <Notice title="Not open yet." line={line} go={{ href: placeHref('today'), label: 'Practise on Today' }} onLeave={onLeave} />
+  }
   if (!set.qs.length) return <Notice title="Nothing to ask yet." line="None of this mock’s questions can be marked by code right now." onLeave={onLeave} />
   return <Live o={o} goal={goal} levels={levels} room={set.room} minutes={set.minutes} first={set.qs} onLeave={onLeave} />
 }
@@ -200,8 +206,6 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
   /* what it changed: the server's level on each axis this run scored, before it and now */
   const moves = useMoved(goal, ['Problem solving', 'Speed'], levels, true)
   const moved = !!moves?.some((x) => x.to > x.from)
-  const unsave = (id: string) => { void unkeep(id) }
-  const keepOne = (q: LiveQ) => { void keepMistake(q, typeof answers[q.id] === 'number' ? (answers[q.id] as number) : undefined).then((w) => { if (w) toast(w) }) }
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end">
@@ -219,8 +223,8 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
               <h2>Next</h2>
               <p className="ar1-next">Two minutes on {worst.skill.toLowerCase()}, before tomorrow’s step.</p>
               <div className="ar1-end-acts">
-                <button type="button" className="pill small" onClick={() => toast(`Added to tomorrow: ${worst.skill}`)}>Add to my plan</button>
-                <button type="button" className="pill small ghosted" onClick={() => toast(`${worst.source}, opened`)}><Icon name="book" size={14} /> Learn this</button>
+                <a className="pill small" href="/riffs/today/v2">See your plan on Today</a>
+                <a className="pill small ghosted" href="/riffs/notebook/v1"><Icon name="book" size={14} /> Open Notebook</a>
               </div>
             </div>
           )}
@@ -231,18 +235,15 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
             <h2>Keep what went wrong</h2>
             <ul>
               {keep.map((q) => {
-                const saved = isKept(q.id)
                 const yours = pickText(q, answers[q.id])
                 return (
-                  <li key={q.id} className={cx('ar1-keep-row', saved && 'is-saved')}>
+                  <li key={q.id} className="ar1-keep-row">
                     <span className="ar1-keep-q">
                       <b>{q.q}</b>
                       <small>{yours == null ? 'No answer' : `You: ${yours}`} · Right: {rightText(q) ?? 'not shown'}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
                     </span>
-                    {/* GAP: Save takes an option index: no Save for a typed answer or an unknown key */}
-                    {q.format !== 'mcq' || q.right < 0 ? null : saved
-                      ? <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}><Icon name="check" size={14} /> Saved · Undo</button>
-                      : <button type="button" className="pill small" onClick={() => keepOne(q)}>Save</button>}
+                    {/* NB-04: this is the result, after the run is marked, so nothing here is timed. A typed answer saves as words. */}
+                    <SaveToNotebook item={{ source: `arena-q-${q.id}`, skill: q.skill, kind: 'question', author: 'verbatim', text: q.q, from: `Arena · ${isPaper ? 'past-paper mock' : 'OA mock'}${flags.includes(q.id) ? ', flagged' : ''}`, extra: { yours: yours ?? 'No answer', right: rightText(q) ?? '', ...(q.format === 'mcq' && q.right >= 0 ? { options: q.options, answer: q.right } : {}) } }} />
                   </li>
                 )
               })}

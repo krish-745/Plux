@@ -106,10 +106,17 @@ export function applyLive(live: LivePlan) {
   plan.live = live
   if (live.degree.live) {
     plan.cgpa = live.degree.cpi ?? null
-    // /plan/degree carries no target: a guess a half point up, capped at 10, unless the student already set their own
-    if (plan.cgpa != null && (plan.targetEstimated || plan.target === RECORD.target)) {
+    if (live.degree.target?.cpi != null) {
+      plan.target = live.degree.target.cpi
+      plan.targetEstimated = false
+    } else if (plan.cgpa != null && (plan.targetEstimated || plan.target === RECORD.target)) {
+      // no live target: a guess a half point up, capped at 10, unless the student already set their own
       plan.target = Math.min(10, Math.round((plan.cgpa + 0.5) * 10) / 10)
       plan.targetEstimated = true
     }
   }
 }
+
+/** Buttons on sample content (the demo trail, cards and courses) do nothing real. While the student's own data is showing they are disabled, with the reason. */
+export const sampleOnly = () => !!plan.live?.live
+export const SAMPLE_WHY = 'Sample content: this isn’t part of your plan yet'

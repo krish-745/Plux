@@ -5,6 +5,7 @@
  */
 
 import type { Mastery } from '@/base/ds/Notebook'
+import { hideUnbuilt } from '@/base/demoFlags'
 export type { Mastery }
 export { MASTERY_WORD } from '@/base/ds/Notebook'
 
@@ -43,7 +44,8 @@ export const SKILLS: Skill[] = [
   { id: 'Caching', course: null, mastery: 'new' },
 ]
 export const skillOf = (id: string | null) => (id ? SKILLS.find((s) => s.id === id) : undefined)
-export const masteryOf = (id: string) => skillOf(id)?.mastery ?? 'new'
+/* the sample proof states are not this student's: in the demo build every skill reads Not started (hideUnbuilt) */
+export const masteryOf = (id: string): Mastery => (hideUnbuilt ? 'new' : skillOf(id)?.mastery ?? 'new')
 
 // GAP: books, skills, mastery and exam lines are sample. The notebook router stores blocks only; the student's own
 // courses, goal route and mastery would come from their plan and engine routes (a product call: which books show).
@@ -144,9 +146,11 @@ export const START: Blk[] = [
 export function fileBook(book: Book, blocks: Blk[], books: Book[]) {
   const order = book.kind === 'mix' ? mixOrder(book.of ?? [], books) : book.order
   const inOrder = new Set(order)
-  const sections = order.map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill).sort((a, b) => b.at - a.at) }))
   const homes = book.kind === 'mix' ? new Set(book.of) : new Set([book.id])
-  const loose = blocks.filter((b) => (!b.skill || (!skillOf(b.skill) && !inOrder.has(b.skill))) && homes.has(b.home))
+  /* a skill the sample syllabus doesn't list (a live student's own topic) gets its own section after the listed ones, never Loose */
+  const extra = [...new Set(blocks.filter((b) => b.skill && !skillOf(b.skill) && !inOrder.has(b.skill) && homes.has(b.home)).map((b) => b.skill!))]
+  const sections = [...order, ...extra].map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill && (inOrder.has(skill) || homes.has(b.home))).sort((a, b) => b.at - a.at) }))
+  const loose = blocks.filter((b) => !b.skill && homes.has(b.home))
   const count = sections.reduce((n, s) => n + s.blocks.length, 0) + loose.length
   return { order, sections, loose, count }
 }

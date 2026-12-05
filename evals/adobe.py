@@ -46,7 +46,7 @@ CASES = {
     ),
     6: (
         "Enter stronger assessment evidence",
-        SCORE_CHECKS + (LEVERS + "::test_stronger_evidence_differs_from_single_score_edit",),
+        SCORE_CHECKS + (LEVERS + "::test_score_lever_low_then_stronger_evidence",),
         None,
     ),
     7: (
@@ -135,7 +135,7 @@ def main(argv=None):
 
     os.environ.update(
         P1_TEST_DB=test_db,
-        P1_STUDENTS="S014,S026",
+        P1_STUDENTS="S014,S026,S030",
         P1_KG_FROM_PG="1",
         ENGINE2_SHADOW="0",
         LLM_FAKE="1",

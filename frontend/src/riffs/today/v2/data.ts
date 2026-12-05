@@ -47,7 +47,7 @@ export const KIND: Record<Kind, { word: string; icon: string; art: string; tint:
   checkin: { word: 'Check-in', icon: 'checked-doc', art: 'exam', tint: 'lav' },
 }
 
-export interface Card { id: string; kind: Kind; art?: string; title: string; line: string; q?: Q; source?: string; due?: string; optional?: boolean; /** a card from the live deck: its answer is graded by the server */ live?: { questionId: string }; /** the live topic id the card is about */ topic?: string; /** the to-do this card stands for (live), so Add to plan hits the accept route */ todoId?: string }
+export interface Card { id: string; kind: Kind; art?: string; title: string; line: string; q?: Q; source?: string; due?: string; optional?: boolean; /** the topic a quest card adds to the plan (a topic id or its name) */ topic?: string; /** a card from the live deck: its answer is graded by the server */ live?: { questionId: string } }
 export const DECK: Card[] = [
   { id: 'd-mis', kind: 'recall', title: 'Recursion', line: 'You missed this on Monday. Asked again, as practice.', q: { ask: 'f(0) = 0 and f(n) = n + f(n − 1). What is f(3)?', options: ['3', '5', '6', 'Don’t know'], right: '6', says: '3 + 2 + 1 + 0 = 6.' } },
   { id: 'd-recap', kind: 'recap', title: 'CS 201, this morning', line: 'Heaps, from today’s lecture.', q: { ask: 'In a min-heap, where is the smallest key?', options: ['At a leaf', 'At the root', 'Anywhere', 'Don’t know'], right: 'At the root', says: 'Every parent is smaller than its children, so the root wins.' } },

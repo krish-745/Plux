@@ -15,6 +15,8 @@
  * check glides to the middle, and the room is made ready in front of you as a studio is (Entering: three steps under
  * the border beam, then it opens out to the edges). Every room is full screen, no bar, nav or dock (lead, 5 Dec).
  */
+import LoadError from '@/api/LoadError'
+import { noteHit, noteMiss } from '@/api/client'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -306,7 +308,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <div className="ar1-side">
           <header className="ar1-head">
             <h1>Who do you want to face?</h1>
-            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
             <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
@@ -374,18 +376,18 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    loadHome().then((h) => { fresh.levels = null; setHome(h) }).catch(() => setFailed(true))
+    loadHome().then((h) => { noteHit('arena record'); fresh.levels = null; setHome(h) }).catch(() => { noteMiss('arena record'); setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'
   const setGoal = setPickedGoal
   const levels = home?.levels ?? {}
-  const mock = hash.startsWith('arena/mock')
+  const mock = hash.startsWith('arena/mock') || hash === 'arena/paper/oa' || hash === 'arena/practice/oa'
   const talkId = hash.startsWith('arena/room/') ? hash.split('/')[2]! : null
   const talkOpp = talkId ? ROOMS[talkId] : undefined
   const talkAxes = talkOpp ? axesLive(goal, talkOpp, levels) : []
   const talkAxis = hardest(talkAxes) ?? talkAxes[0]
-  const practiceOpp = hash.startsWith('arena/practice/') ? ROOMS[hash.split('/')[2]!] : undefined
+  const practiceOpp = hash.startsWith('arena/practice/') && hash !== 'arena/practice/oa' ? ROOMS[hash.split('/')[2]!] : undefined
   const game = hash === 'arena/studio/game'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
@@ -403,7 +405,7 @@ export default function Arena() {
   }, [studio])
   const sprintAxes = axesLive(goal, ROOMS.sprint!, levels)
   const sprintAxis = hardest(sprintAxes) ?? sprintAxes[0]!
-  const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
+  const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' || hash === 'arena/paper/osmid' ? 'osmid' : 'oa']!
   const mockAxes = axesLive(goal, mockOpp, levels)
   const mockAxis = hardest(mockAxes) ?? mockAxes[0]!
   useDials(true)
@@ -424,7 +426,7 @@ export default function Arena() {
     const route = ROUTE[id]
     const o = ROOMS[id]
     if (!route || !o) {
-      toast('This room opens in the next riff')
+      toast('This room isn’t open yet. The others are.')
       return
     }
     open({ route, title: o.title, icon: o.icon, tint: o.tint, steps: ROOM_STEPS[id] ?? ['Setting up'] })
@@ -459,6 +461,7 @@ export default function Arena() {
 
   return (
     <Mvp.Provider value>
+      <LoadError what="your Arena record" onRetry={read} />
       <div className="app-stage" aria-hidden="true"><Sky /></div>
       <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
         {plain ? (
@@ -468,7 +471,7 @@ export default function Arena() {
             ? <Notice title="Your record didn’t load." line="The server couldn’t be reached, so nothing here would be true. Nothing was lost." onRetry={read} onLeave={() => { location.hash = '' }} />
             : <Loading steps={[{ label: 'Reading your record', secs: 1 }]} />
         ) : mock ? (
-          <MockRoom key={hash} o={mockOpp} goal={goal} levels={levels} paper={hash.split('/')[2]} axis={mockAxis} onLeave={() => (location.hash = '')} />
+          <MockRoom key={hash} o={mockOpp} goal={goal} levels={levels} paper={hash === 'arena/mock/os-midsem' || hash === 'arena/paper/osmid' ? 'os-midsem' : undefined} axis={mockAxis} onLeave={() => (location.hash = '')} />
         ) : practiceOpp ? (
           <PracticeRoom key={hash} o={practiceOpp} room={hash.split('/')[2]!} onLeave={() => (location.hash = '')} />
         ) : game ? (

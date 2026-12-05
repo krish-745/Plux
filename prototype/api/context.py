@@ -42,7 +42,7 @@ MSG_OVERHEAD = 4  # tokens per message for role and framing
 # Section caps in estimated tokens (§2.5). H and passages come from settings.
 CAPS = {"S0": 1200, "S1": 250, "S2": 350, "S3_index": 600, "S3_notes": 200, "S4": 2000, "gap": 200,
         "V_plan": 1100, "V_page": 150, "V_focus": 250, "V_memory": 400, "V_message": 400,
-        "habits": 120}  # T227 (G-5): weekly habit facts, context only
+        "habits": 120, "notebook": 300}  # T227 (G-5): weekly habit facts, context only
 NEVER_CUT = ("S0", "S1", "S2", "V_plan", "V_page", "V_message")
 PASSAGE_FLOOR = 600
 SUMMARY_SHRUNK = 250
@@ -276,6 +276,7 @@ class Inputs:
     session_goal: str = ""  # 3b: code proposes, model adjusts, code checks (session_goal.py, B-2d.6)
     recalled: list[dict] = field(default_factory=list)  # 6: past chat, when the message refers back (B-2d.4)
     extra: dict = field(default_factory=dict)  # 7: extra context by question type (B-2d.4)
+    notebook: dict = field(default_factory=dict)  # 6 Dec: the student's own saved notes, small; context, never proof
     habits: str | None = None  # T227 (G-5): weekly habit rollup, only when the student opted in; never proof
 
 
@@ -340,6 +341,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
     focus = fit_json(inp.focus, CAPS["V_focus"] - 10, ratio) if inp.focus else {}
     passage_cap = s.passage_tokens
     bodies = list(inp.memory_bodies)
+    notebook = dict(inp.notebook)
     h_cut: int | None = None
     summary_cap = CAPS["S4"]
     index_cap = CAPS["S3_index"]
@@ -362,6 +364,8 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
             v["recalled_chat"] = fit_json(recalled, RECALL_TOKENS, ratio)
         if extra:  # 7: by question type (Learn: past misses on the topic)
             v["extra"] = fit_json(extra, EXTRA_TOKENS, ratio)
+        if notebook:  # 8: what the student saved in their Notebook (notebook.agent_context)
+            v["your_notebook"] = fit_json(notebook, CAPS["notebook"], ratio)
         v["student_message"] = message
         if inp.instruction:
             v["instruction"] = inp.instruction
@@ -410,7 +414,7 @@ def build(inp: Inputs, *, target: int, ratio: float = 1.0, min_level: int = 0) -
         elif level == 2:  # session notes go
             sec["S3_notes"] = ""
         elif level == 3:  # memory bodies, recalled chat and extra context go
-            bodies, recalled, extra = [], [], {}
+            bodies, recalled, extra, notebook = [], [], {}, {}
         elif level == 4:  # recent turns down to the floor, then two turns cut short; the gap digests go
             gap_on = False
             if len(window) > H_FLOOR_TURNS:
@@ -473,10 +477,31 @@ def tone_of(sid: str) -> str:
     except Exception:  # noqa: BLE001
         return ""
     blob = json.dumps((r or {}).get("facts", {}).get("voice") or {})
+    base = ""
     for k, line in TONES.items():
         if f'"{k}"' in blob:
-            return line
-    return ""
+            base = line
+            break
+    return " ".join(x for x in (base, you_prefs_line(sid)) if x)
+
+
+_PREF_TONE = {"Warm": "Be warm and encouraging.", "Crisp": "Be crisp: short, direct, no padding.",
+              "Strict": "Be strict: hold the student to the standard and say plainly what is missing."}
+_PREF_LANG = {"English": "Reply in English.", "Hinglish": "Reply in Hinglish (Hindi and English mixed, Roman script).",
+              "Hindi": "Reply in Hindi."}
+_PREF_EFFORT = {"Quick": "Keep answers short and quick.", "Deep": "Go deeper: give the reasoning step by step."}
+
+
+def you_prefs_line(sid: str) -> str:
+    """The student's own You-page settings (tone, language, effort) as fixed sentences; the model only reads them."""
+    try:
+        from prototype.api import you_prefs
+
+        s = you_prefs._settings(sid)
+    except Exception:  # noqa: BLE001 - a settings read never fails a turn
+        return ""
+    return " ".join(x for x in (_PREF_TONE.get(s.get("tone") or ""), _PREF_LANG.get(s.get("lang") or ""),
+                                _PREF_EFFORT.get(s.get("effort") or "")) if x)
 
 
 def memory_lines(sid: str) -> list[str]:

@@ -1222,7 +1222,7 @@
      "onboarding"
     ],
     "summary": "Check Skip",
-    "description": "The student would rather not be checked now. Claims stay \"you said\", nothing is recorded as tested.",
+    "description": "The student would rather not be checked now. The rest of the check is skipped: claims stay \"you said\", and answers\nalready given stay as placement evidence (build_profile reads them). `finish` works after this.",
     "operationId": "check_skip_api_onboarding__draft_id__check_skip_post",
     "parameters": [
      {
@@ -9744,6 +9744,302 @@
     }
    }
   },
+  "/api/students/{sid}/notebook/restore": {
+   "post": {
+    "summary": "Restore",
+    "description": "Go back to the Notebook as it stood after its Nth saved version (History counts every version, oldest first).\n\nAppend-only: a block edited since gets a new version copying its old content. A block first saved after that\npoint is taken out, as the student's own Remove would. Nothing already saved is rewritten.",
+    "operationId": "restore_api_students__sid__notebook_restore_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RestoreRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Restore Api Students  Sid  Notebook Restore Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/notebook/mixes": {
+   "post": {
+    "summary": "Make Mix",
+    "description": "A mix of 2+ courses or goals: a membership row only, blocks are never copied. The same set twice is a 409.",
+    "operationId": "make_mix_api_students__sid__notebook_mixes_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MixRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Make Mix Api Students  Sid  Notebook Mixes Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "Mixes",
+    "operationId": "mixes_api_students__sid__notebook_mixes_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Mixes Api Students  Sid  Notebook Mixes Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/notebook/mixes/{mix_id}": {
+   "delete": {
+    "summary": "Delete Mix",
+    "operationId": "delete_mix_api_students__sid__notebook_mixes__mix_id__delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "mix_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Mix Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Delete Mix Api Students  Sid  Notebook Mixes  Mix Id  Delete"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/notebook/search": {
+   "get": {
+    "summary": "Search",
+    "description": "Plain text match over the student's own latest blocks (text, scene title, the right answer, where it came from,\nthe skill). `book` is a course, goal or mix id; a mix matches every block homed in any of its books.",
+    "operationId": "search_api_students__sid__notebook_search_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "skill",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Skill"
+      }
+     },
+     {
+      "name": "book",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Book"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Source"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Search Api Students  Sid  Notebook Search Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/plan/days": {
    "get": {
     "tags": [
@@ -10673,6 +10969,160 @@
     }
    }
   },
+  "/api/students/{sid}/pass": {
+   "get": {
+    "summary": "Pass Front",
+    "description": "The You page's pass front (intro, tags, what they can teach), as onboarding's finish saved it.",
+    "operationId": "pass_front_api_students__sid__pass_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Pass Front Api Students  Sid  Pass Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/topics/{topic}/check": {
+   "get": {
+    "summary": "Topic Check",
+    "description": "A short gradable check for one topic. Questions only: the answers come back after grading.",
+    "operationId": "topic_check_api_students__sid__topics__topic__check_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Topic"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Topic Check Api Students  Sid  Topics  Topic  Check Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/topics/{topic}/check/answers": {
+   "post": {
+    "summary": "Topic Check Answers",
+    "description": "Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the\nstudent where they stand and writes no evidence.",
+    "operationId": "topic_check_answers_api_students__sid__topics__topic__check_answers_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Topic"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlockAnswers"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Topic Check Answers Api Students  Sid  Topics  Topic  Check Answers Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/items/{item_id}/hint": {
    "post": {
     "summary": "Hint",
@@ -10903,6 +11353,58 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Choose Api Students  Sid  Options Choose Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/plan/add": {
+   "post": {
+    "summary": "Plan Add",
+    "description": "\"Add to plan\": the student names a topic and it joins their declared topics (`set_interests`), so the week puts\nit in the earliest free lesson slot, prerequisites first. Applies at once like any tap: a change-log row when the\nweek moves. A topic already on the plan, or already first in line, answers `changed: false` and no new version.",
+    "operationId": "plan_add_api_students__sid__plan_add_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanAdd"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Plan Add Api Students  Sid  Plan Add Post"
         }
        }
       }
@@ -11988,6 +12490,16 @@
       "schema": {
        "type": "string",
        "title": "Sid"
+      }
+     },
+     {
+      "name": "include_notebook",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Notebook"
       }
      }
     ],
@@ -15166,11 +15678,7 @@
     "properties": {
      "goal": {
       "type": "string",
-      "enum": [
-       "backend",
-       "quant",
-       "founder"
-      ],
+      "maxLength": 60,
       "title": "Goal",
       "default": "backend"
      },
@@ -15614,6 +16122,26 @@
      "description"
     ],
     "title": "MemoryIn"
+   },
+   "MixRequest": {
+    "properties": {
+     "of": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 12,
+      "minItems": 2,
+      "title": "Of",
+      "description": "Course or goal ids, at least 2"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "of"
+    ],
+    "title": "MixRequest"
    },
    "MockAnswers": {
     "properties": {
@@ -16085,6 +16613,21 @@
      "item_id"
     ],
     "title": "Pick"
+   },
+   "PlanAdd": {
+    "properties": {
+     "topic": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Topic"
+     }
+    },
+    "type": "object",
+    "required": [
+     "topic"
+    ],
+    "title": "PlanAdd"
    },
    "PresetInput": {
     "properties": {
@@ -16687,6 +17230,21 @@
      "requires"
     ],
     "title": "Requires"
+   },
+   "RestoreRequest": {
+    "properties": {
+     "to_version": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "To Version"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "to_version"
+    ],
+    "title": "RestoreRequest"
    },
    "ScenarioIn": {
     "properties": {

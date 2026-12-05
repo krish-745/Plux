@@ -113,8 +113,12 @@ export const EXAMS: Exam[] = [
 export const NOT_PUBLISHED = ['Mon 14 Dec', 'Wed 16 Dec', 'Fri 18 Dec']
 
 /* ── the semester (T042 part 1): weeks Aug to Dec, where each card sat ── */
-// GAP: /plan/semester supplies courses and feeds, but not the semester timeline placement and exam presentation used by this screen.
+// /plan/semester now sends `timeline` (term start, week now, weeks, spans); `liveSem` overlays it on this sample. Exam presentation stays sample.
 export const SEM = { n: 'Sem 5', when: 'Aug to Dec 2026', weekNow: 15, weeks: 18, months: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec'] }
+/** The live term's week numbers over the sample SEM (kept as the fallback when the route sends no timeline). */
+export function liveSem(t?: { term_start?: string | null; week_now?: number; weeks?: number }) {
+  return t?.term_start && t.week_now && t.weeks ? { ...SEM, weekNow: t.week_now, weeks: t.weeks } : SEM
+}
 /** the week each trail stop falls in (1 to 18) */
 export const SEM_AT: Record<string, number> = { arrays: 2, git: 5, recursion: 9, bst: 14, graphs: 16, sched: 12 }
 export const EXAM_WEEK: Record<string, number> = { cs201q: 15.5, cs210m: 16.5 }

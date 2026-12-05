@@ -32,7 +32,7 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './plan.css'
-import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
@@ -54,8 +54,11 @@ import PackLayer from '@/mvp/holo/Pack'
 import OpenCardLayer from '@/mvp/holo/OpenCard'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
-import { DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
+import { DISTS as ALL_DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { act, applyLive, plan } from './state'
+/* demo build: the Semester view is a labelled sample layout, so it is left off the trail */
+const DISTS = hideUnbuilt ? ALL_DISTS.filter((d) => d.id !== 'semester') : ALL_DISTS
 import TodayDist from './Today'
 import WeekDist from './Week'
 import SemesterDist from './Semester'
@@ -63,6 +66,8 @@ import DegreeDist from './Degree'
 import Sheets from './Sheets'
 import { loadPlan } from './api'
 import { live } from '@/base/placeKeep'
+import OfflineNotice from '@/api/OfflineNotice'
+import LoadError from '@/api/LoadError'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -164,7 +169,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
         ))}
       </ul>
       <div className="pl-off" aria-label="Off the trail">
-        {OFF.map((o) => (
+        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards')).map((o) => (
           <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
             <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
           </button>
@@ -226,11 +231,13 @@ export default function Plan() {
     if (url.d && DISTS.some((d) => d.id === url.d)) plan.dist = url.d
   }
   useDials(true)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     let alive = true
-    void loadPlan().then((live) => { if (alive) applyLive(live) })
+    /* strict live mode: loadPlan rejects (api/client.ts), and <LoadError> below speaks for it */
+    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {})
     return () => { alive = false }
-  }, [])
+  }, [tries])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -278,9 +285,11 @@ export default function Plan() {
       <OpenCardLayer />
       <GlassPills />
       <Toaster />
-      <div className="pl-dev" aria-label="Riff controls">
+      <OfflineNotice />
+      <LoadError what="your plan" onRetry={() => setTries((n) => n + 1)} />
+      {!hideUnbuilt && <div className="pl-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
-      </div>
+      </div>}
     </Mvp.Provider>
   )
 }
