@@ -4,6 +4,11 @@
  * tossed up spinning one after another, land on the arc's top and squash, the wheel fans out on a spring and keeps
  * turning, then Plux bounces in under it and does its spin. Scrolling, a key or a resize hurries whatever is left into
  * 350 ms. Plays once per visit; Replay (the dev bar) resets it.
+ *
+ * The opening waits for the page to be warm (5 Dec), the way a game holds its loading screen until its shaders are
+ * built: the clock stands at 0 (nothing has popped yet) until the fonts are in and the page's first-load work (the
+ * mount, the glass's first frame, the canvases' first draws) has stopped taking frames, two quick frames in a row,
+ * never longer than READY_CAP. Then it starts from 0, so no beat of it shares a frame with that work.
  */
 export const T = { pop: 480, popLen: 300, crouch: 140, toss: 780, rise: 380, spin: 780, spinLen: 680, lag: 80, settled: 0.65, fallLen: 70, squashLen: 160, fanLen: 720, settleLen: 120 }
 export const MARK_N = 5
@@ -46,11 +51,46 @@ export function hurried(at: number, since: number, end: number) {
 }
 
 /** One stage clock for the whole opening, so the cards, the wheel and Plux never drift apart. */
-export const stage = { start: 0, hurryAt: -1, hurryReal: -1, played: false, run: 0 }
+export const stage = { start: 0, hurryAt: -1, hurryReal: -1, played: false, run: 0, ready: true }
+/** the longest the opening waits for a warm page */
+export const READY_CAP = 1000
+const readyHooks = new Set<() => void>()
+/** called once the opening's clock starts (at once if it has) */
+export function onReady(f: () => void) {
+  if (stage.ready) return void f()
+  readyHooks.add(f)
+  return () => void readyHooks.delete(f)
+}
+function goReady() {
+  if (stage.ready) return
+  stage.ready = true
+  stage.start = performance.now()
+  readyHooks.forEach((f) => f())
+  readyHooks.clear()
+}
+/** Holds the clock until the page is warm: fonts loaded, then two frames in a row with no long task in them (under 40 ms), or READY_CAP. */
+function awaitWarm(run: number) {
+  const t0 = performance.now()
+  let fonts = typeof document === 'undefined' || !document.fonts
+  document.fonts?.ready.then(() => (fonts = true))
+  let last = t0
+  let quick = 0
+  const tick = (now: number) => {
+    if (stage.run !== run || stage.ready) return
+    quick = now - last < 40 ? quick + 1 : 0
+    last = now
+    if ((fonts && quick >= 2 && now - t0 > 120) || now - t0 > READY_CAP) return goReady()
+    requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+  /* a hidden tab runs no frames: the cap still holds */
+  setTimeout(() => stage.run === run && goReady(), READY_CAP + 50)
+}
 export const END = BURST.delay + BURST.end
 
 export function stageNow(real = performance.now()) {
   if (stage.played) return 1e9
+  if (!stage.ready) return 0
   const e = real - stage.start
   if (stage.hurryAt < 0) return e
   return hurried(stage.hurryAt, real - stage.hurryReal, END)
@@ -58,6 +98,7 @@ export function stageNow(real = performance.now()) {
 
 export function hurry() {
   if (stage.played || stage.hurryAt >= 0) return
+  goReady()
   stage.hurryAt = stageNow()
   stage.hurryReal = performance.now()
   /* the CSS arrivals (Arrive) speed up to land with it */
@@ -78,6 +119,9 @@ export function restart() {
   stage.hurryReal = -1
   stage.played = matchMedia('(prefers-reduced-motion: reduce)').matches
   stage.run++
+  stage.ready = stage.played
+  readyHooks.clear()
+  if (!stage.ready) awaitWarm(stage.run)
 }
 
 /** While Plux is held, the wheel follows the hand: Plux writes its turn speed here (px/s of wheel travel). */

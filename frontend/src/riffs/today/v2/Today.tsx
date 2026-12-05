@@ -48,7 +48,7 @@ import Packs from './Packs'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Scenario } from './data'
 import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
-import { AGENT_AT, hurry, restart, stage } from './stage'
+import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
 
@@ -100,8 +100,14 @@ function Page({ run }: { run: number }) {
   const cols = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
   useSnap(cols, run)
+  /* the arrivals wait, paused, for the opening's clock (stage.ts: it starts once the page is warm) */
+  const [ready, setReady] = useState(stage.ready)
+  useEffect(() => {
+    setReady(stage.ready)
+    return onReady(() => setReady(true))
+  }, [run])
   return (
-    <main key={run} className="td-page">
+    <main key={run} className="td-page" data-ready={ready || stage.played ? '' : undefined}>
       <div ref={body} className="td-body-wrap">
         <section className="td-hero" aria-label="Today’s deck">
           <Wheel items={wheelItems()} sel={today.sel} onPick={act.pick} spinAt={spinAt} />
@@ -142,12 +148,14 @@ export default function Today() {
     addEventListener('keydown', onKey)
     addEventListener('wheel', onWheel, { passive: true })
     addEventListener('resize', hurry)
-    const t = setTimeout(() => (stage.played = true), 7000)
+    let t = 0
+    const off = onReady(() => (t = window.setTimeout(() => (stage.played = true), 7000)))
     return () => {
       removeEventListener('keydown', onKey)
       removeEventListener('wheel', onWheel)
       removeEventListener('resize', hurry)
       clearTimeout(t)
+      off?.()
     }
   }, [run])
   const replay = () => {

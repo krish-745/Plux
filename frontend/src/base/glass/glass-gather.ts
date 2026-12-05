@@ -193,15 +193,19 @@ type Field = {
 
 let field: Field | null | undefined
 
-/** The one field of the page: its canvas, its context and its program, made on the first gather. `null`: no WebGL2. */
-function fieldOf(): Field | null {
-  if (field !== undefined) return field
-  field = null
+/** A field whose program is compiling (begun by the warm-up, KHR_parallel_shader_compile): finished on first use. */
+type Begun = { canvas: HTMLCanvasElement; gl: WebGL2RenderingContext; picture: HTMLCanvasElement; ctx: CanvasRenderingContext2D; program: WebGLProgram; vs: WebGLShader; fs: WebGLShader }
+let begun: Begun | null = null
+
+/** Starts the field's program compiling, without asking whether it has (asking waits for the driver). */
+function beginField(): Begun | null {
+  if (begun) return begun
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
   const picture = document.createElement('canvas')
   const ctx = picture.getContext('2d')
   if (!gl || !ctx) return null
+  gl.getExtension('KHR_parallel_shader_compile')
   const compile = (type: number, source: string) => {
     const shader = gl.createShader(type)
     if (!shader) return null
@@ -216,6 +220,24 @@ function fieldOf(): Field | null {
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
   gl.linkProgram(program)
+  begun = { canvas, gl, picture, ctx, program, vs, fs }
+  return begun
+}
+
+/** Whether a begun program is ready to be asked about without a wait (always, where the extension is missing). */
+function compiled(b: Begun) {
+  const ext = b.gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null
+  return !ext || !!b.gl.getProgramParameter(b.program, ext.COMPLETION_STATUS_KHR)
+}
+
+/** The one field of the page: its canvas, its context and its program, made on the first gather. `null`: no WebGL2. */
+function fieldOf(): Field | null {
+  if (field !== undefined) return field
+  field = null
+  const b = beginField()
+  begun = null
+  if (!b) return null
+  const { canvas, gl, picture, ctx, program, vs, fs } = b
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     for (const s of [vs, fs]) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn('[liquid-glass] gather shader failed to compile', gl.getShaderInfoLog(s))
     return null
@@ -444,7 +466,17 @@ function play(
  * wait a third of a second. Call it when the page is idle.
  */
 export function warmGather() {
-  if (canGather()) warmSources(document.body)
+  if (typeof window === 'undefined' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches || !getGlassEngine()) return
+  /* as three.js's compileAsync: the driver compiles the field's program off the main thread, and the field is finished
+     only once it has, so the warm-up never waits on a compile (it was 50 to 150 ms of the idle callback at load) */
+  const b = field === undefined ? beginField() : null
+  const done = () => {
+    if (fieldOf()) warmSources(document.body)
+  }
+  if (!b) return done()
+  let tries = 0
+  const poll = () => (compiled(b) || ++tries > 120 ? done() : requestAnimationFrame(poll))
+  requestAnimationFrame(poll)
 }
 
 /** Whether the page can be gathered here and now: not under reduced motion, not on a hidden page, and with WebGL2. */
