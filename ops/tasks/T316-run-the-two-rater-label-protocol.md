@@ -1,0 +1,22 @@
+---
+id: T316
+type: task
+owner: tech-pm
+status: open
+stream: 2
+approver: tech-lead
+assigned_by: tech-1
+updated: 2026-12-06
+links: [evals/labels/PLAN.md, evals/labels/agreement.py, data/data_quality_report.pdf]
+---
+# T316: Run the two-rater label protocol
+
+**Why:** The data quality report describes the human audit as two independent raters, a third on disagreements, frozen rubrics and agreement scored by kappa. Today only the design exists, and the label files are not in the repo.
+
+**What:** follow `evals/labels/PLAN.md`.
+- product-lead freezes the rubrics.
+- tech-pm and product-lead label each batch independently, two raters per item.
+- tech-pm runs `evals/labels/agreement.py` per set and batch, and records n, rater handles, exact agreement, kappa and the rubric version.
+- Held-out labels stay unseen until the rubric and thresholds are frozen, and are never used for tuning.
+
+**Done when:** each batch has two independent ratings and a recorded agreement snapshot, and the report can quote the agreement for at least one set. If a batch is short of raters it stays INSUFFICIENT and the report keeps describing the protocol as the method.
