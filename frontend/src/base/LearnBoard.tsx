@@ -303,14 +303,14 @@ function createBoard(mvp = false, showTour = true) {
 
   /* Voice (src/voice/): the Board's listening flag is push to talk, its mute is the voice's, and barge-in holds it. */
   voice.attach(S)
-  /** One 40 ms tick of a spoken line; a pause or side question holds it. Returns the line ms it covered (speed applies). */
+  /** One 20 ms tick of a spoken line; a pause or side question holds it. Returns the line ms it covered (speed applies). */
   async function lineTick(id: number) {
     do {
       if (id !== run) throw stale
-      await new Promise((r) => setTimeout(r, 40))
+      await new Promise((r) => setTimeout(r, 20))
     } while (S.paused || S.btw || S.interject)
     if (id !== run) throw stale
-    return 40 * S.speed
+    return 20 * S.speed
   }
 
   /** Speaks a line. `span` is the stretch of the bar these words fill; null leaves the bar to something else.

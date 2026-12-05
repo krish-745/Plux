@@ -98,7 +98,7 @@ export async function runLine(o: {
   const fire = (t: number, d: number) => {
     while (left.length && atChar(text, left[0]!.char, d) - lead <= t) {
       const c = left.shift()!
-      o.log?.('cue', t, { char: c.char })
+      o.log?.('cue', t, { char: c.char, due: Math.round(atChar(text, c.char, d) - lead) })
       c.fn()
     }
   }
@@ -124,7 +124,7 @@ export async function runLine(o: {
     while (n < starts.length && atChar(text, starts[n]!, d) <= t) n++
     if (n > shown) {
       shown = n
-      o.log?.('word', t, { n })
+      o.log?.('word', t, { n, char: starts[n - 1]!, due: Math.round(atChar(text, starts[n - 1]!, d)) })
       show(n)
     }
     if (clock.done()) break
@@ -139,6 +139,6 @@ export async function runLine(o: {
   /* The end: anything the clock rounded past shows now. */
   fire(Infinity, clock.duration())
   if (shown < starts.length) show(starts.length)
-  o.log?.('end', clock.now(), { cut: false })
+  o.log?.('end', clock.now(), { cut: false, duration: Math.round(clock.duration()), chars: text.length })
   return { cut: false }
 }

@@ -25,8 +25,9 @@ export interface Ctx {
   resume(): Promise<void>
 }
 
-/** Chars a second of Plux's voice, for a duration guess while a clip's audio still streams. */
-const CHARS_PER_S = 15
+/** ms a char of Plux's voice, for a duration guess while a clip's audio still streams, until the session's own
+ *  clips have measured it (PcmPlayer.msPerChar). */
+export const MS_PER_CHAR = 1000 / 15
 /** Scheduling slack: a chunk that arrives late starts this far ahead of now, not in the past. */
 const SLACK_S = 0.02
 
@@ -52,7 +53,8 @@ export class Clip implements LineClock {
     seq: number,
     text: string,
     private ctx: () => Ctx | null,
-    readonly rate = RATE
+    readonly rate = RATE,
+    private msPerChar: () => number = () => MS_PER_CHAR
   ) {
     this.seq = seq
     this.text = text
@@ -137,7 +139,7 @@ export class Clip implements LineClock {
   /** The real duration once audio_end came; until then the longer of the audio so far and a guess from the text. */
   duration(): number {
     if (this.endMs !== null) return this.endMs
-    return Math.max((this.samples / this.rate) * 1000, (this.text.length / CHARS_PER_S) * 1000)
+    return Math.max((this.samples / this.rate) * 1000, this.text.length * this.msPerChar())
   }
 
   done(): boolean {
@@ -178,6 +180,11 @@ export class PcmPlayer {
   private deadBelow = -1
   current: Clip | null = null
 
+  /** This voice's pace, learned from each finished clip (a running mean), so a streaming line's duration guess is
+   *  close from the second line on and its caption barely moves when the real duration lands. */
+  msPerChar = MS_PER_CHAR
+  private measured = 0
+
   constructor(private ctx: () => Ctx | null) {}
 
   /** A `say` line arrived: its clip exists before its audio does. */
@@ -185,7 +192,7 @@ export class PcmPlayer {
     if (seq <= this.deadBelow) return null
     let c = this.clips.get(seq)
     if (!c) {
-      c = new Clip(seq, text, this.ctx)
+      c = new Clip(seq, text, this.ctx, RATE, () => this.msPerChar)
       this.clips.set(seq, c)
       while (this.clips.size > 24) this.clips.delete(this.clips.keys().next().value!)
     } else if (text) c.text = text
@@ -203,7 +210,15 @@ export class PcmPlayer {
 
   audioEnd(seq: number, ms?: number) {
     if (seq <= this.deadBelow) return
-    this.clips.get(seq)?.end(ms)
+    const c = this.clips.get(seq)
+    if (!c) return
+    c.end(ms)
+    const len = c.text.trim().length
+    if (len >= 12 && c.endMs) {
+      const pace = c.endMs / len
+      this.measured = Math.min(this.measured + 1, 5)
+      this.msPerChar += (pace - this.msPerChar) / this.measured
+    }
   }
 
   /** The first unclaimed clip whose text is this line (spacing and focus tags aside). */
