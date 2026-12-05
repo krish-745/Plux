@@ -31,11 +31,13 @@ const TABS = [
   { id: 'evals', t: 'Eval lab' }
 ] as const
 type Tab = (typeof TABS)[number]['id']
+/** The demo build drops the tabs that hold only sample data (the judge presets run on sample personas; the catalogue tab is the sample bank). */
+const SHOWN = hideUnbuilt ? TABS.filter((x) => x.id !== 'presets' && x.id !== 'catalogue') : TABS
 /** The part of the hash after `#admin/`, kept live. */
 function useTab(): Tab {
   const read = (): Tab => {
     const t = location.hash.slice(1).split('/')[1]
-    return TABS.some((x) => x.id === t) ? (t as Tab) : 'students'
+    return SHOWN.some((x) => x.id === t) ? (t as Tab) : 'students'
   }
   const [tab, setTab] = useState(read)
   useEffect(() => {
@@ -162,7 +164,7 @@ export default function AdminScreen() {
         </a>
       </header>
       <nav className="adm-tabs" aria-label="Admin">
-        {TABS.map((t) => (
+        {SHOWN.map((t) => (
           <a key={t.id} href={`#admin/${t.id}`} className={cx('adm-tab', { on: tab === t.id })} aria-current={tab === t.id ? 'page' : undefined}>
             {t.t}
           </a>
@@ -188,13 +190,13 @@ export default function AdminScreen() {
       {tab === 'system' && (
         <>
           <BackendStatus />
-          <ProofRule />
+          {!hideUnbuilt && <ProofRule />}
         </>
       )}
       {tab === 'evals' && (
         <>
           <RecentCalls />
-          <EvalLab />
+          {!hideUnbuilt && <EvalLab />}
         </>
       )}
 
