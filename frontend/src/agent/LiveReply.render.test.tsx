@@ -64,4 +64,10 @@ describe('LiveReply', () => {
     expect(String(fetchMock.mock.calls[0]![0])).toMatch(/\/memory\/7$/)
     vi.unstubAllGlobals()
   })
+
+  it('shows what search_notes read as the retrieval box, not as a second tool row', () => {
+    render(<LiveReply t={{ ...done, reads: [{ id: 'N1', source: 'DSA notes', where: 'p. 4', kind: 'note', excerpt: 'Heaps keep the min on top.', match: 'close' }] }} turnId="t1" />)
+    expect(screen.getByRole('button', { name: /Read 1 passage/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Used 2 tools/ })).toBeTruthy()
+  })
 })

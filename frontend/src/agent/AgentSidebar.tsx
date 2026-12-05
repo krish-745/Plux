@@ -17,6 +17,7 @@ import { TurnBody } from '@/mvp/DockReply'
 import { SUBJECT_WORD, dock } from '@/mvp/dock'
 import { agent, ask, clearAgent, closeAgent, dropOffRecord, launchedFrom, perform, point, retryTurn, screenOf, stopTurn, undoTurn, type AgentTurn } from './agent'
 import type { Room } from './api'
+import { PastChats, Remembers } from './SidePanels'
 import { elapsedLabel } from './follow'
 import { OffRecord } from '@/mvp/DockMore'
 import { Beam, useReducedMotion } from './fx'
@@ -50,6 +51,10 @@ export default function AgentSidebar() {
   const feedback = useRef<FeedbackAdapter>({ submit: () => {} })
   feedback.current.submit = ({ message, type }) => setRated((r) => ({ ...r, [message.id]: type }))
   const box = useRef<HTMLDivElement>(null)
+  /* The sidebar shows the chat, the past chats or what Plux remembers; a new turn always brings the chat back. */
+  const [view, setView] = useState<'chat' | 'past' | 'kept'>('chat')
+  useEffect(() => setView('chat'), [n])
+  const toggle = (v: 'past' | 'kept') => setView((x) => (x === v ? 'chat' : v))
   /* The newest turn's context, as the backend measured it (done.context). New chat clears the turns, so this too. */
   const room = latestRoom(agent.turns)
 
@@ -92,6 +97,12 @@ export default function AgentSidebar() {
             {busy && last ? <Waiting since={last.started} /> : ''}
           </small>
         </span>
+        <button type="button" className={cx('ag-icon', { on: view === 'past' })} style={{ '--i': 0 } as CSSProperties} aria-label="Past chats" aria-pressed={view === 'past'} data-tip="Past chats" onClick={() => toggle('past')}>
+          <Icon name="clock" bold size={20} />
+        </button>
+        <button type="button" className={cx('ag-icon', { on: view === 'kept' })} style={{ '--i': 0 } as CSSProperties} aria-label="What Plux remembers" aria-pressed={view === 'kept'} data-tip="What Plux remembers" onClick={() => toggle('kept')}>
+          <Icon name="bulb" bold size={20} />
+        </button>
         <button type="button" className={cx('ag-icon', { on: dock.offRecord })} style={{ '--i': 0 } as CSSProperties} aria-label={dock.offRecord ? 'Off the record' : 'Go off the record'} aria-pressed={dock.offRecord} data-tip={dock.offRecord ? 'Off the record' : 'Go off the record'} onClick={() => (dock.offRecord ? ((dock.offRecord = false), dropOffRecord()) : (dock.offRecord = true))}>
           <Icon name="lock" bold size={20} />
         </button>
@@ -104,8 +115,10 @@ export default function AgentSidebar() {
       </header>
 
       <OffRecord onBack={dropOffRecord} />
+      {view === 'past' && <PastChats onDone={() => setView('chat')} />}
+      {view === 'kept' && <Remembers />}
       <AssistantRuntimeProvider runtime={runtime}>
-        <ThreadPrimitive.Root className="cht ag-cht">
+        <ThreadPrimitive.Root className="cht ag-cht" hidden={view !== 'chat'}>
           <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux" turnAnchor="top">
             <ThreadPrimitive.Empty>
               <p className="cht-empty">Ask about anything on the page. I’ll show you what I change.</p>

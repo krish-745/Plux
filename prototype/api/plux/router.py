@@ -62,7 +62,8 @@ def events(body: TurnBody) -> Iterator[str]:
     if out.roleplay:  # turns left, or how it ended and the transcript's hand-off to grade_open
         yield _ev("roleplay", **out.roleplay)
     yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites, sources=out.sources,
-              fallback=out.fallback_used, context=room(out.context), remembered=out.remembered)
+              fallback=out.fallback_used, context=room(out.context), remembered=out.remembered,
+              thread_id=str(ctx["thread_id"]) if ctx.get("thread_id") else None)
 
 
 def room(about: dict | None) -> dict | None:

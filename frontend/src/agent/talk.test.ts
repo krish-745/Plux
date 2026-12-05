@@ -21,6 +21,16 @@ describe('parseTurnStream', () => {
     )
     expect(r.room).toEqual({ used: 9000, cap: 50000, sees: ['card', 'plan'], gathered: true })
     expect(r.remembered).toEqual([{ id: 7, text: 'Viva on Friday' }])
+    const searched = parseTurnStream(
+      sse(
+        { type: 'tool', name: 'search_notes', result: { notes: [{ id: 'N1', text: 'Heaps keep the min on top.', pages: [4], sources: [{ kind: 'note', label: 'DSA notes' }] }, { id: 'N2', text: '' }] } },
+        { type: 'text', delta: 'Heaps.' },
+        { type: 'done', turn_id: 't', fallback: false, cites: [], sources: [], thread_id: 'th-9' }
+      )
+    )
+    expect(searched.threadId).toBe('th-9')
+    expect(searched.reads).toEqual([{ id: 'N1', source: 'DSA notes', where: 'p. 4', kind: 'note', excerpt: 'Heaps keep the min on top.', match: 'close' }])
+    expect(r.reads).toBeUndefined()
     const bare = parseTurnStream(sse({ type: 'text', delta: 'Hi.' }, { type: 'done', turn_id: 't', fallback: false, cites: [], sources: [], context: null }))
     expect(bare.room).toBeNull()
     expect(bare.remembered).toEqual([])

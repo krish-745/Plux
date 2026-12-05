@@ -98,6 +98,6 @@ def test_a_main_turn_done_has_the_room_keys(monkeypatch):
     ev = _events(_client(monkeypatch).post("/api/plux/turn", json={"student_id": "S001", "text": "what next",
                                                                    "page": {"screen": "today"}}))
     done = ev[-1]
-    assert "context" in done and "remembered" in done
+    assert "context" in done and "remembered" in done and "thread_id" in done  # None without a database
     if done["context"]:
         assert done["context"]["cap"] > 0 and done["context"]["used"] > 0 and isinstance(done["context"]["sees"], list)

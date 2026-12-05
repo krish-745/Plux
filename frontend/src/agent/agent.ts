@@ -9,7 +9,7 @@
  */
 import { proxy, ref } from 'valtio/vanilla'
 import { aboutSubject, dock, guard, turn, type Subject, type Turn } from '@/mvp/dock'
-import { isUnreachable, pluxTurn } from './api'
+import { chatTurns, closeChat, isUnreachable, pluxTurn, type ApiTurn, type Source } from './api'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
 
@@ -58,7 +58,9 @@ export const agent = proxy({
   /** Where the prompt was typed (the dock's box), so it can fly from there into the conversation. */
   from: null as DOMRect | null,
   /** Talk (Just talk) is open full screen: a mode of the dock, not a place (NAV-02). */
-  talk: false
+  talk: false,
+  /** The student's chat thread the backend keeps these turns on (done.thread_id); null until the first live turn. */
+  threadId: null as string | null
 })
 
 /** Sets the element Plux points at. DOM nodes stay out of the proxy. */
@@ -134,6 +136,7 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
   try {
     const r = await pluxTurn(q, {
       signal: ctl.signal,
+      threadId: dock.offRecord ? undefined : (agent.threadId ?? undefined),
       offRecord: dock.offRecord,
       page: { screen: screenOf(), subject },
       onText: (soFar) => {
@@ -142,7 +145,8 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
       }
     })
     const at = mine()
-    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [] })
+    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads })
+    if (r.threadId && !at?.off) agent.threadId = r.threadId
   } catch (e) {
     const at = mine()
     if (at && !at.stopped) {
@@ -225,4 +229,44 @@ export function clearAgent() {
   agent.turns = []
   agent.working = false
   agent.target = null
+  // New chat closes the backend's thread (it folds into a session note), so the next turn opens a fresh one.
+  const tid = agent.threadId
+  agent.threadId = null
+  if (tid) void closeChat(tid).catch(() => {})
+}
+
+/** A stored turn pair as a finished sidebar turn: the student's words, then Plux's with the cites chat_store kept. */
+export function turnsOfChat(rows: readonly ApiTurn[]): AgentTurn[] {
+  const out: AgentTurn[] = []
+  for (const r of rows) {
+    if (r.role === 'student') {
+      out.push({ id: `h-${r.id}`, q: r.text, t: ref({ kind: 'live', text: '', state: 'done', sources: [], tools: [], shows: [], fallback: false }), about: null, act: null, undone: false, seen: true, started: 0 })
+      continue
+    }
+    const last = out[out.length - 1]
+    if (!last || last.t.kind !== 'live' || last.t.text) continue
+    let sources: Source[] = []
+    try {
+      const d = typeof r.reply === 'string' ? JSON.parse(r.reply) : r.reply
+      if (Array.isArray(d?.sources)) sources = d.sources.filter((s: Source) => s && typeof s.label === 'string')
+    } catch {
+      /* a reply without its detail still shows its words */
+    }
+    last.t = ref({ ...last.t, text: r.text, sources })
+  }
+  return out.filter((t) => t.t.kind === 'live' && t.t.text)
+}
+
+/** Opens a past chat: its turns fill the sidebar and the next turn names its thread. The backend continues a closed
+ *  thread as the open one (threads.resolve), with the old one's summary and notes as recalled context. */
+export async function openChat(tid: string) {
+  const v = await chatTurns(tid)
+  stopAll()
+  agent.turns = turnsOfChat(v.turns)
+  agent.working = false
+  agent.threadId = tid
+}
+const stopAll = () => {
+  for (const c of aborts.values()) c.abort()
+  aborts.clear()
 }

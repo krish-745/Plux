@@ -10,7 +10,7 @@ import { forgetMemory, type Remembered, type Show, type Source } from './api'
 import type { Turn } from '@/mvp/dock'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
-import { DocRef, MemoryNote, StreamingText, ToolRun, type Doc } from '@/base/chat'
+import { DocRef, MemoryNote, RetrievalGroup, StreamingText, ToolRun, type Doc } from '@/base/chat'
 import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 
@@ -86,7 +86,9 @@ export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draf
   return (
     <>
       {/* The wait before any words is the chat layer's own dots (the thread shows them while a turn runs). */}
-      <ToolRun names={t.tools} />
+      {/* What search_notes read is its own box (the passages, each with its source); the other tools stay in ToolRun. */}
+      <ToolRun names={t.reads ? t.tools.filter((n) => n !== 'search_notes') : t.tools} />
+      {t.reads && <RetrievalGroup chunks={t.reads} />}
       {t.text &&
         (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
       {t.state === 'error' && (

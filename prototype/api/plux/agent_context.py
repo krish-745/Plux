@@ -99,7 +99,7 @@ def messages(student_id: str, text: str, page: dict, history: list[Any], memory_
 
 def sees(inp: context.Inputs, kept: bool = True) -> list[str]:
     """What the call actually had, by name, for the sidebar's "Plux can see" chips: only inputs that were filled."""
-    have = [("card", bool(inp.card)), ("goal", bool(inp.session_goal)), ("plan", bool(inp.plan)),
+    have = [("chat", bool(inp.turns)), ("card", bool(inp.card)), ("goal", bool(inp.session_goal)), ("plan", bool(inp.plan)),
             ("memories", bool(inp.memory_lines)), ("notebook", bool(inp.notebook)), ("summary", bool(inp.summary)),
             ("past_chats", kept and bool(inp.recalled)), ("habits", bool(inp.habits))]
     return [k for k, on in have if on]
