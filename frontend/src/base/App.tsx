@@ -1,6 +1,7 @@
 'use client'
 /* What base.html's main.ts loaded, in the same order: Funda's face first, then tokens, fonts, styles and the theme. */
 import { PLACES, placeHref } from './places'
+import { ONBOARDING_HREF } from '@/api/client'
 import { goPlace } from './placeNav'
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -81,10 +82,12 @@ const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: Lesson
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
 /** On /mvp, a bare place hash whose place now lives at a pinned riff (#today, #map, #you…) goes there instead of the
     old hash screen. Returns true when it left. */
+/* The old landing and onboarding screens are archived (6 Dec): a bare /mvp or #landing opens Today, #welcome the current onboarding. */
+const OLD: Record<string, () => string> = { '': () => placeHref('today'), landing: () => placeHref('today'), welcome: () => ONBOARDING_HREF }
 const toRiff = (first = false) => {
   const id = location.hash.slice(1)
-  const href = placeHref(id)
-  if (!(PLACES as readonly string[]).includes(id) || href === `/mvp#${id}`) return false
+  const href = OLD[id]?.() ?? placeHref(id)
+  if (!OLD[id] && (!(PLACES as readonly string[]).includes(id) || href === `/mvp#${id}`)) return false
   if (first) location.replace(href)
   else void goPlace(href)
   return true
