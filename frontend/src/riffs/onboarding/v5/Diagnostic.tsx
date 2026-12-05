@@ -51,9 +51,9 @@ export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagV
     setTimeout(() => onAnswer(o, o !== DONT && !guess), 420)
   }
 
-  /* Keys: A to D (or 1 to 4) answer, Enter continues at the end. Never while typing in a field or with a modifier. */
-  const keys = useRef({ pick, opts, end: view.end, onContinue })
-  keys.current = { pick, opts, end: view.end, onContinue }
+  /* Keys: A to D (or 1 to 4) answer (toggle, for msq, and Enter sends), Enter continues at the end. Never while typing in a field or with a modifier. */
+  const keys = useRef({ pick, send, opts, end: view.end, multi: view.multi, onContinue })
+  keys.current = { pick, send, opts, end: view.end, multi: view.multi, onContinue }
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
@@ -64,6 +64,8 @@ export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagV
         if (e.key === 'Enter') (e.preventDefault(), k.onContinue())
         return
       }
+      /* msq: the letters toggle, Enter sends the set */
+      if (k.multi && e.key === 'Enter') return (e.preventDefault(), k.send())
       const n = 'abcd'.indexOf(e.key.toLowerCase()) >= 0 ? 'abcd'.indexOf(e.key.toLowerCase()) : '1234'.indexOf(e.key)
       const o = n >= 0 ? k.opts[n] : undefined
       if (o) (e.preventDefault(), k.pick(o))

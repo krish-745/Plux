@@ -40,6 +40,7 @@ import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
 import * as api from './api'
 import { ApiError, responseFor, type ApiNext, type ApiReveal } from './api'
+import { errText, makeSaves } from './saves'
 
 /* The theme boots on the first palette (Walnut, brown) and the dials only switch it once they mount, so the splash
    flashed brown. Pin the app's default before the first paint. */
@@ -72,8 +73,6 @@ const SAMPLE_ROWS = [
   { term: 1, course: 'Programming and Data Structures', grade: 'A-' },
   { term: 2, course: 'Discrete Mathematics', grade: 'B' }
 ]
-/** What went wrong, in words: the backend's own refusal, or that it didn't answer in time. */
-const errText = (e: unknown) => (e instanceof ApiError ? e.message : 'the server didn’t answer')
 const RAPID_SECS = 60
 const LESSON_MINS = 3
 const CGPA_MAX = 10
@@ -262,12 +261,13 @@ export default function Flow() {
     const id = await draft()
     const next = which === 'testout' ? api.testoutNext : api.checkNext
     const answers: Answer[] = []
-    /* A next that fails or times out ends the run here, said out loud; finish then says what's missing. */
-    const nextQ = () => next(id).catch((e: unknown): ApiNext => {
-      if (e === ABORT) throw e
-      toast.error(`The check stopped: ${errText(e)}`, { duration: 4000 })
-      return { done: true }
-    })
+    /* A next that fails or times out ends the run here, said out loud, and the backend is told to skip the rest of
+       the check (or that's queued for finish), so finish isn't refused (saves.ts). */
+    const nextQ = async (): Promise<ApiNext> => {
+      const out = await saves.next<ApiNext>(id, which, () => next(id))
+      alive(r)
+      return out
+    }
     let n: ApiNext = await nextQ()
     alive(r)
     if (n.done || !n.question) {
@@ -337,39 +337,22 @@ export default function Flow() {
     })
     return drafting.current
   }
-  /** Steps whose save failed or timed out, with the answer to send again before finish. */
-  const unsaved = useRef(new Map<string, unknown>())
-  /** Saves one step through the backend's own validation. Replayed steps (after an Edit) are already saved. A failure
-      is shown (a toast, and the tool card's result), kept in `unsaved`, and sent again before finish. */
+  /** Failed writes: shown, and the ones that got no answer are sent again before finish (saves.ts). */
+  const saves = useRef(makeSaves(api, (msg) => toast.error(msg, { duration: 4000 }))).current
+  /** Saves one step through the backend's own validation. Replayed steps (after an Edit) are already saved. */
   async function save(step: string, value: unknown): Promise<unknown> {
     if (quick()) return { saved: step }
     const r = runRef.current
-    try {
-      const out = await api.step(await draft(), step, value)
-      alive(r)
-      unsaved.current.delete(step)
-      return out
-    } catch (e) {
-      if (e === ABORT) throw e
-      alive(r)
-      unsaved.current.set(step, value)
-      toast.error(`Couldn’t save ${step}: ${errText(e)}`, { duration: 4000 })
-      return { error: errText(e) }
-    }
+    const out = await saves.save(await draft(), step, value)
+    alive(r)
+    return out
   }
-  /** A call the conversation can go on without: its error is shown and the fallback stands in (never thrown away). */
+  /** A call the conversation can go on without: its error is shown and the fallback stands in. */
   async function soft<T>(what: string, call: () => Promise<T>, fallback: T): Promise<T> {
     const r = runRef.current
-    try {
-      const out = await call()
-      alive(r)
-      return out
-    } catch (e) {
-      if (e === ABORT) throw e
-      alive(r)
-      toast.error(`Couldn’t ${what}: ${errText(e)}`, { duration: 4000 })
-      return fallback
-    }
+    const out = await saves.soft(what, call, fallback)
+    alive(r)
+    return out
   }
 
   /* ── the script ───────────────────────────────────────────────────────── */
@@ -559,14 +542,14 @@ export default function Flow() {
     }
 
     /* rapid fire on the goal's top subjects: the backend's check, after the claims step (filled from the strength) */
-    if (!quick()) await use('save_step', { step: 'claims', from: 'your strength' }, await soft<unknown>('save what you know', async () => api.claimsAuto(await draft()), { error: 'not saved' }), 400)
+    if (!quick()) await use('save_step', { step: 'claims', from: 'your strength' }, await saves.claims(await draft()), 400)
     let gap: string | null = null
     let rapidN = 0
     {
       const cap = LIMITS.checkCap
       await say(t('checkOffer', { rapid_secs: RAPID_SECS, rapid_n: cap }))
       const go = await ask<boolean>((done) => <Offer go={t('checkGo')} later={t('checkSkip')} onPick={(g) => done(g, g ? t('checkGo') : t('checkSkip'))} />)
-      if (!go && !quick()) await soft('skip the check', async () => api.checkSkip(await draft()), null)
+      if (!go && !quick()) await saves.skipCheck(await draft())
       if (go) {
         const answers = await check('check', (i, item) => t('checkWhere', { subject: item.subject, at: i + 1, n: cap }))
         const rows = summary(answers)
@@ -643,14 +626,9 @@ export default function Flow() {
       t('loadToday')
     ])
     /* finish runs while the loader plays: the student, their starting skill levels and the first plan. Any step whose
-       save failed earlier is sent once more first. */
+       write got no answer earlier is sent once more first. */
     const draftNow = await draft()
-    const made = (async () => {
-      for (const [step, value] of [...unsaved.current]) {
-        await api.step(draftNow, step, value)
-        unsaved.current.delete(step)
-      }
-    })().then(() => api.finish(draftNow)).then((r) => ({ ok: true as const, reveal: r.reveal }), async (e: unknown) => {
+    const made = saves.flush().then(() => api.finish(draftNow)).then((r) => ({ ok: true as const, reveal: r.reveal }), async (e: unknown) => {
       /* the proxy can give up while finish still completes: the draft then holds the student and the reveal */
       const d = await api.get(draftNow).catch(() => null)
       return d?.student_id && d.reveal ? { ok: true as const, reveal: d.reveal } : { ok: false as const, error: e }
