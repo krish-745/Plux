@@ -131,7 +131,7 @@ function Live({ v, phase, onEnd, onScored, onLeave }: { v: Venture; phase: 'live
         brief={<>Pitch <b>{v.name}</b>, {v.what}, to an angel and a seed fund. {v.yours}</>}
         checks={checks}
         ready={checks.every((c) => c.pass)}
-        onLeave={() => { onLeave(); toast('Left the pitch. Nothing was scored.') }}
+        onLeave={onLeave}
         onHand={n > 0 && phase === 'live' ? onEnd : undefined}
         hand="End the pitch"
         end={n === 0 ? <Clock left={left} total={LIMIT_SECS} /> : <Cells cells={cells} at={Math.min(n - 1, ROUNDS - 1)} label="Questions" />}

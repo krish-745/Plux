@@ -39,7 +39,7 @@
 // first gather. Nothing happens under reduced motion, or without WebGL2.
 // COPY THIS FILE VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
 
-import { drawDom } from './dom-snapshot'
+import { drawDom, warmSources } from './dom-snapshot'
 import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 
 /**
@@ -60,9 +60,9 @@ import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 export const GATHER = {
   span: 420,
   reach: 1.15,
-  in: 360,
-  release: 220,
-  run: 1100,
+  in: 240,
+  release: 200,
+  run: 820,
   ramp: 140,
   ringIn: 120,
   peek: 0.08,
@@ -435,6 +435,15 @@ function play(
   document.body.appendChild(canvas)
   release = engine.drive(step)
   return { end, canvas }
+}
+
+/**
+ * Readies the page's picture while nothing is happening, so the first gather does not pay for it: each image and canvas
+ * is tested once for whether it can be read (a readback from the GPU), and that is what made the first press of a key
+ * wait a third of a second. Call it when the page is idle.
+ */
+export function warmGather() {
+  if (canGather()) warmSources(document.body)
 }
 
 /** Whether the page can be gathered here and now: not under reduced motion, not on a hidden page, and with WebGL2. */
