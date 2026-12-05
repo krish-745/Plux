@@ -16,6 +16,18 @@ function lessonOf(skill: string) {
 }
 
 describe('live adapter', () => {
+  it('a beat that restates the count (the model lesson swapped in after beat 0) moves the end', () => {
+    const c = MOCK_LESSONS.get('bst_search_insert')!
+    const l = new LiveLesson({ type: 'scene_start', session_id: 's', skill_id: c.skill_id, title: c.title, source: 'stock', beats: 2 })
+    l.add(0, c.beats[0]!)
+    l.add(1, c.beats[1]!, 4)
+    expect(l.total).toBe(4)
+    expect(l.complete).toBe(false)
+    l.add(2, c.beats[2]!, 4)
+    l.add(3, c.beats[3]!, 4)
+    expect(l.complete).toBe(true)
+  })
+
   it('the demo lesson uses every command and every write kind', () => {
     const c = MOCK_LESSONS.get('bst_search_insert')!
     const used = new Set(c.beats.flatMap((b) => b.commands.map((x) => x.command)))

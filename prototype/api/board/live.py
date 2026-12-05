@@ -954,7 +954,8 @@ def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, 
                 seqs.append(next_seq())
                 lines.append((seqs[-1], text, focus))
             cmd["say_seq"] = seqs
-        emit("beat", session_id=session_id, index=index, beat={"name": beat.payload["name"], "commands": commands})
+        emit("beat", session_id=session_id, index=index, beats=len(lesson.scene.beats),  # a swapped-in model lesson may change it
+             beat={"name": beat.payload["name"], "commands": commands})
         for seq, text, focus in lines:
             _say_with_seq(chan, turn, turn_id, lesson.conversation_id, seq, text, focus, voice)
         if beat.check is not None:

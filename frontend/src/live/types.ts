@@ -73,7 +73,7 @@ export type ServerEvent = { turn_id?: string } & (
   | { type: 'text_delta'; text: string }
   | { type: 'tool'; name: string; args?: unknown; result_summary?: string }
   | { type: 'scene_start'; session_id: string; skill_id: string; title: string; source: 'stock' | 'cache' | 'model' | 'explain'; beats: number; opener?: 'stock' | 'explain' }
-  | { type: 'beat'; session_id: string; index: number; beat: LiveBeat }
+  | { type: 'beat'; session_id: string; index: number; beat: LiveBeat; beats?: number }
   /** Lane D: one command the moment it passes its lints; the full `beat` still follows, so this is a preview only. */
   | { type: 'command'; session_id: string; beat: number; index: number; command: Command }
   /** Lane D: the lesson is whole, or was cut after a failed repair (the beats already sent stay). */

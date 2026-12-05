@@ -1411,7 +1411,7 @@ function createBoard(mvp = false, showTour = true) {
         const l = X.live
         if (!l || l.sessionId !== e.session_id) return
         const had = !!l.scene
-        l.add(e.index, e.beat)
+        l.add(e.index, e.beat, e.beats)
         if (!had && l.scene) {
           opening?.(true)
           void startScene({ scene: l.scene, origin: l.source === 'model' ? 'live' : 'stock', tries: 0, errors: [], cached: l.source === 'cache' })

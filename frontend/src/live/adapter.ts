@@ -256,7 +256,8 @@ export class LiveLesson {
   readonly card: string
   readonly title: string
   readonly source: 'stock' | 'cache' | 'model' | 'explain'
-  readonly total: number
+  /** How many beats the lesson has; a later beat event may restate it (the model's lesson swapped in after beat 0). */
+  total: number
   readonly beats: (LiveBeat | undefined)[] = []
   /** Spoken lines from `say` events, by the beat they belong to. */
   readonly said = new Map<number, { seq: number; text: string; focus: SayFocus[] }[]>()
@@ -297,7 +298,11 @@ export class LiveLesson {
     return this.beats.find((b) => b?.name === name)
   }
 
-  add(index: number, beat: LiveBeat) {
+  add(index: number, beat: LiveBeat, total?: number) {
+    if (total !== undefined && total > 0) {
+      this.total = total
+      this.beats.length = Math.min(this.beats.length, total)
+    }
     this.beats[index] = beat
     this.rebuild()
   }
