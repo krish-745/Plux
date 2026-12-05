@@ -26,7 +26,7 @@ export interface ApiTopic {
   evidence_source: string | null
   strength: string | null
 }
-export interface ApiEvidence { event_id: number; topic: string; topic_name: string; item_id: string; score: number; attempts: number; day: number; held: boolean }
+export interface ApiEvidence { event_id: number; topic: string; topic_name: string; item_id: string; score: number; attempts: number; day: number; date?: string; held: boolean }
 export interface ApiModel { topics: ApiTopic[]; evidence: ApiEvidence[] }
 export interface ApiUnit { topic: string; name: string; label: string; goal_asks: { level: string; line: string } | null; gap: boolean }
 export interface ApiLevels { units: ApiUnit[] }
@@ -70,12 +70,12 @@ function whyOf(t: ApiTopic, u: ApiUnit | undefined): string {
   const why = bits.filter(Boolean).join(' ')
   return why || (t.state === 'you_said_so' ? 'You told me in onboarding. No check yet.' : 'Nothing to go on yet.')
 }
-/** an evidence row as a dated source. GAP: evidence `day` is the student's clock (days since start), not a date. */
+/** an evidence row as a dated source: the calendar `date` when the route sends it, else the student's `day` (days since start). */
 function sourceOf(e: ApiEvidence): Source {
   const quiz = e.item_id.startsWith('quiz')
   const right = e.score >= 50
   return {
-    id: `e${e.event_id}`, day: `Day ${Math.floor(e.day) + 1}`, kind: quiz ? 'quiz' : 'check', span: '',
+    id: `e${e.event_id}`, day: (e.date && shortDate(e.date)) || `Day ${Math.floor(e.day) + 1}`, kind: quiz ? 'quiz' : 'check', span: '',
     what: `${quiz ? 'Quiz' : 'Exercise'}, ${right ? 'right' : 'missed'}${e.attempts > 1 ? `, ${e.attempts} tries` : ''}`,
   }
 }
@@ -111,7 +111,7 @@ export function skillFor(id: string, state: ProofState, name: string, line: stri
 /* ── proof by day ── */
 /**
  * The strip from the model's evidence (its newest 30 answers): a right answer is a proof on its day.
- * GAP: evidence has no calendar date, only the student clock, so the newest answer is pinned to the strip's last day
+ * Rows now carry a calendar `date`, but the strip still pins the newest answer to the strip's last day
  * (today) and the rest count back from it. GAP: no branch per topic. Backend: a dated evidence route with branch.
  */
 export function toProof(ev: ApiEvidence[]): { heat: number[]; proofs: LiveProof[][] } {

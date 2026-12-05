@@ -103,6 +103,7 @@ export function runwayOf(s = plan) {
 export function applyLive(live: LivePlan) {
   plan.live = live
   if (live.degree.live) plan.cgpa = live.degree.cpi ?? null
+  if (live.degree.live && live.degree.target?.cpi != null) plan.target = live.degree.target.cpi // no live target: keep the sample's
 }
 
 /** Buttons on sample content (the demo trail, cards and courses) do nothing real. While the student's own data is showing they are disabled, with the reason. */
