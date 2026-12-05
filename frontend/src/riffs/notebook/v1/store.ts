@@ -9,7 +9,7 @@
 import { useSyncExternalStore } from 'react'
 import { liveOr } from '@/api/client'
 import { toast } from '@/base/glass'
-import { isServerBlock, fromRow, listRows, loadHistory, saveRow, toSave, whyNot, type Row } from './api'
+import { editSave, isServerBlock, fromRow, listRows, loadHistory, saveRow, toSave, whyNot, type Row, type Save } from './api'
 import {
   BOOKS, INCOMING, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
@@ -78,6 +78,10 @@ const placeWord = (b: Blk) => {
   return b.skill && bs.length ? `Filed under ${b.skill} in ${books}` : `Kept in Loose in ${bookById(state, b.home).title}, until it has a skill`
 }
 
+/** The rows as the server last returned them, by block id: an edit is built from these, not from the screen's Blk. */
+const rows = new Map<string, Row>()
+const keep = (r: Row) => (rows.set(r.block_id, r), fromRow(r))
+
 /** Load the student's notebook. Live, even when empty: a new student sees an empty notebook, not the sample. */
 export async function hydrate() {
   const r = await liveOr(listRows, null as Row[] | null, 'notebook')
@@ -85,16 +89,16 @@ export async function hydrate() {
     if (state.live) set({ ...load(), live: false })
     return false
   }
-  const rows = r.data
-  const versions = await loadHistory(rows)
-  set({ ...state, live: true, blocks: rows.map((x) => fromRow(x)), versions, draft: null, undo: {} })
+  const versions = await loadHistory(r.data)
+  rows.clear()
+  set({ ...state, live: true, blocks: r.data.map(keep), versions, draft: null, undo: {} })
   return true
 }
 
 /* Live writes: await the POST, read the row back, and only then change the screen. */
-async function liveSave(b: Blk): Promise<Blk | null> {
+async function liveSave(body: Save): Promise<Blk | null> {
   try {
-    return fromRow(await saveRow(toSave(b)))
+    return keep(await saveRow(body))
   } catch (e) {
     say(whyNot(e))
     return null
@@ -119,7 +123,7 @@ function add(b: Blk, what: string, who: By): Promise<boolean> | void {
   return Promise.resolve(true)
 }
 async function addLive(b: Blk) {
-  const row = await liveSave(b)
+  const row = await liveSave(toSave(b))
   if (!row) return false
   set({ ...state, blocks: [...state.blocks, { ...row, fresh: true }] })
   say(placeWord(row))
@@ -132,6 +136,7 @@ function remove(id: string) {
 }
 
 /** A save arriving from the Board, the deck, a mock review or /btw (fixture buttons in /wires). */
+// GAP: the Board, deck, mock review and /btw don't POST here yet (A-140, B-46, A-129, A-157); these are dev fixtures.
 export function receive(i: number) {
   if (state.live) return say('These are sample saves; they aren’t sent to your real notebook.')
   const { label: _l, ...b } = INCOMING[i]!
@@ -141,7 +146,7 @@ export function receive(i: number) {
 export async function capture(text: string, home: BookId): Promise<boolean> {
   const t = text.trim()
   if (!t) return false
-  const id = state.live ? `own-${crypto.randomUUID()}` : `own-${state.tick + 1}`
+  const id = state.live ? `own-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}` : `own-${state.tick + 1}`
   const r = add({ id, kind: 'own', src: id, skill: guessSkill(t), home, by: 'you', text: t, from: 'Typed just now', at: 0 }, 'Added your own line', 'you')
   return r ? await r : false
 }
@@ -151,8 +156,9 @@ export async function editBlock(id: string, text: string): Promise<boolean> {
   const t = text.trim()
   const b = state.blocks.find((x) => x.id === id)
   if (!b || !t || t === b.text) return false
-  if (!state.live || !isServerBlock(b)) return (say('Sample lines can’t be edited.'), false)
-  const row = await liveSave({ ...b, text: t, by: 'you' })
+  const held = rows.get(id)
+  if (!state.live || !isServerBlock(b) || !held) return (say('Sample lines can’t be edited.'), false)
+  const row = await liveSave(editSave(held, t))
   if (!row) return false
   set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...row, fresh: x.fresh } : x)) })
   say('Edited. Version saved.')
@@ -168,6 +174,9 @@ export function seen(book: Book) {
 }
 
 /* Proposals (NB-05) */
+// GAP: Plux's proposals are sample (PROPOSALS targets sample blocks b9 and b13). No route lists them for the notebook,
+// and accepting an edited one needs a body (A-141/A-142 shape gap). Live, no proposal matches a block, so none shows.
+// Revert (A-143) needs the restore route (T267 B2).
 export function accept(pid: string, edited?: string) {
   const p = PROPOSALS.find((x) => x.id === pid)!
   const b = state.blocks.find((x) => x.id === p.target)
@@ -248,6 +257,7 @@ export function reset() {
   say('Notebook fixtures reset')
 }
 
+// GAP: no search route (T267 B5, GET /notebook/search); Find filters the blocks already loaded, live or sample.
 /** Search your own notes (`search_notes`): a keyword match over saved blocks and their cited lines. Code only. */
 export function search(q: string, scope: Book | null) {
   const t = q.trim().toLowerCase()

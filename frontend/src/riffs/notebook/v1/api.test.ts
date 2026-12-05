@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fromRow, historyOf, isServerBlock, toSave, whyNot, type Row } from './api'
+import { editSave, fromRow, historyOf, isServerBlock, toSave, whyNot, type Row } from './api'
 import { ApiError } from '@/api/client'
 import type { Blk } from './data'
 
@@ -35,6 +35,18 @@ describe('notebook adapters', () => {
     expect(b).toMatchObject({ kind: 'scene', by: 'saved', text: '', src: ID, home: 'ds', from: 'Saved' })
     expect(fromRow(row({ content: null, created_at: 'garbage', kind: 'odd' })).kind).toBe('text')
     expect(fromRow(row({ content: { home: 'not-a-book' } })).home).toBe('ds')
+  })
+
+  it('reads a studio report card (a scene saved as {title, report})', () => {
+    expect(fromRow(row({ kind: 'scene', author: 'verbatim', content: { title: 'Rate limiter', report: {} } })).text).toBe('Rate limiter')
+  })
+
+  it('an edit keeps everything the row held and changes only the words', () => {
+    const upload = row({ kind: 'text', source_id: null, skill_id: null, content: { text: 'old', filename: 'n.txt', media_type: 'text/plain', data_base64: 'b2xk' } })
+    expect(editSave(upload, 'new')).toEqual({
+      block_id: ID, kind: 'text', source_id: null, skill_id: null, author: 'student',
+      content: { text: 'new', filename: 'n.txt', media_type: 'text/plain', data_base64: 'b2xk' },
+    })
   })
 
   it('tells server blocks from sample ones', () => {

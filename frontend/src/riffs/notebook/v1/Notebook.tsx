@@ -276,9 +276,11 @@ function Capture({ home, label }: { home: string; label?: string }) {
     e.preventDefault()
     if (busy) return
     setBusy(true)
-    const ok = await capture(t, home)
-    setBusy(false)
-    if (ok) setT('')
+    try {
+      if (await capture(t, home)) setT('')
+    } finally {
+      setBusy(false)
+    }
   }
   return (
     <form className="nbr-capture" onSubmit={submit} aria-busy={busy}>
@@ -432,9 +434,11 @@ function Filed({ b, focus }: { b: Blk; focus: boolean }) {
     e.preventDefault()
     if (busy || words === null) return
     setBusy(true)
-    const ok = await editBlock(b.id, words)
-    setBusy(false)
-    if (ok) setWords(null)
+    try {
+      if (await editBlock(b.id, words)) setWords(null)
+    } finally {
+      setBusy(false)
+    }
   }
   const meta = (
     <>
@@ -500,6 +504,7 @@ function OnePage({ book }: { book: Book }) {
   const weak = f.sections.filter((x) => masteryOf(x.skill) !== 'proven')
   const key = (sk: string) => f.sections.find((x) => x.skill === sk)?.blocks.find((b) => b.kind === 'text' || b.kind === 'citation' || b.kind === 'side' || b.kind === 'own')
   const misses = f.sections.flatMap((x) => x.blocks).filter((b) => b.kind === 'question')
+  // GAP: download builds the page here from sample PAPER counts; no export route (A-149, T267 B4).
   const download = () => {
     const md = [`# ${book.title}: one page`, '', ...weak.map((x) => `- **${x.skill}**${PAPER[x.skill] ? ` (asked ${PAPER[x.skill]}×)` : ''}: ${key(x.skill)?.text ?? 'nothing kept yet'}`), '', '## Your mistakes', ...misses.map((b) => `- ${b.text} → ${b.right}`)].join('\n')
     const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }))

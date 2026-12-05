@@ -40,7 +40,7 @@ export const isServerBlock = (b: Pick<Blk, 'id'>) => UUID.test(b.id)
 const str = (x: unknown) => (typeof x === 'string' ? x : undefined)
 const minutesAgo = (iso: string, now: number) => {
   const t = Date.parse(iso)
-  return Number.isFinite(t) ? Math.max(0, Math.round((now - t) / 60000)) : 0
+  return Number.isFinite(t) ? Math.max(0, (now - t) / 60000) : 0
 }
 
 /** Blk → POST body. `side` has no backend kind: it goes as `text` and keeps its own kind in content. */
@@ -67,7 +67,8 @@ export function fromRow(r: Row, now = Date.now()): Blk {
     skill: r.skill_id ?? null,
     home: (home && BOOKS.some((k) => k.id === home) ? home : BOOKS[0]!.id) as BookId,
     by: AUTHOR_IN[r.author] ?? 'saved',
-    text: str(c.text) ?? str(c.line) ?? str(c.q) ?? '',
+    // content.text is the router's convention (tests, uploads); studio's report card saves a scene as {title, report}.
+    text: str(c.text) ?? str(c.title) ?? str(c.line) ?? str(c.q) ?? '',
     from: str(c.from) ?? 'Saved',
     at: minutesAgo(r.created_at, now),
   }
@@ -81,10 +82,18 @@ export function fromRow(r: Row, now = Date.now()): Blk {
   return b
 }
 
+/**
+ * An edit, built from the row as the server holds it: same kind, source and skill, every content key kept (an upload's
+ * file, a studio card's report), only the words changed. Never from the screen's Blk, which drops what it can't show.
+ */
+export function editSave(r: Row, text: string): Save {
+  return { block_id: r.block_id, kind: r.kind as Save['kind'], source_id: r.source_id, skill_id: r.skill_id, author: 'student', content: { ...(r.content ?? {}), text } }
+}
+
 export type LiveVersion = Version & { blk: string }
 const whenOf = (iso: string, now: number) => {
   const m = minutesAgo(iso, now)
-  return m < 2 ? 'Just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`
+  return m < 2 ? 'Just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`
 }
 const short = (t: string) => (t.length > 48 ? `${t.slice(0, 47)}…` : t)
 

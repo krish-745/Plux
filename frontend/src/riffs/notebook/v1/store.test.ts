@@ -79,6 +79,14 @@ describe('notebook store, live', () => {
     expect(snapshot().blocks[0]!.text).toBe('heapify is O(n)')
   })
 
+  it('an edit of a row another screen saved keeps its content and source', async () => {
+    const up = { ...ROW, kind: 'text', source_id: null, skill_id: null, content: { text: 'from a file', filename: 'n.txt', data_base64: 'eA==' } }
+    const calls = backend([up], (body) => json({ ...up, version: 2, content: body.content }))
+    await nb.hydrate()
+    expect(await nb.editBlock(ID, 'fixed')).toBe(true)
+    expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ block_id: ID, kind: 'text', source_id: null, skill_id: null, author: 'student', content: { text: 'fixed', filename: 'n.txt', data_base64: 'eA==' } })
+  })
+
   it('a refused edit keeps the old words', async () => {
     backend([ROW], () => json({ detail: [{ msg: 'bad kind' }] }, 422))
     await nb.hydrate()
