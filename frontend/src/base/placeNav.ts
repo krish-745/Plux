@@ -103,9 +103,10 @@ function arrived(to: URL, again: boolean) {
 /** Open the place at `href`. `how: 'key'` (1–6) cuts instead of moving. `'peek'` is the end-of-page pull: its card has
     flown over the whole screen and stays there as a curtain (peek/curtain.ts, named place-curtain), so the swap happens
     out of sight: the page under it does not animate, the place's own entrances are finished, and only the nav's lit
-    square and Plux move. Resolves once the next place has drawn (a pull: once the transition is over, which is when its
-    curtain lifts). */
-export function goPlace(href: string, how: 'tap' | 'key' | 'peek' = 'tap'): Promise<void> {
+    square and Plux move. `'sweep'` is onboarding's way out: its glow has risen over the whole screen, the place changes
+    under it in place (no reload, no blank frame), then the glow carries on up and off the top to show the place, whose
+    own opening plays. Resolves once the next place has drawn (a pull or a sweep: once the transition is over). */
+export function goPlace(href: string, how: 'tap' | 'key' | 'peek' | 'sweep' = 'tap'): Promise<void> {
   const to = new URL(href, location.href)
   const from = new URL(location.href)
   if (to.href === from.href) return Promise.resolve()
@@ -129,7 +130,7 @@ export function goPlace(href: string, how: 'tap' | 'key' | 'peek' = 'tap'): Prom
   const b = PLACES.indexOf((q ?? 'today') as never)
   const html = document.documentElement
   const n = ++seq
-  html.dataset.placeNav = how === 'key' ? 'cut' : how === 'peek' ? 'peek' : again ? 'plain' : b >= a ? 'r' : 'l'
+  html.dataset.placeNav = how === 'key' ? 'cut' : how === 'peek' || how === 'sweep' ? how : again ? 'plain' : b >= a ? 'r' : 'l'
   delete html.dataset.placePhase
   const vt = doc2.startViewTransition(async () => {
     html.dataset.placePhase = 'new' // the old frame is captured: from here the page that comes takes its own name
@@ -145,7 +146,7 @@ export function goPlace(href: string, how: 'tap' | 'key' | 'peek' = 'tap'): Prom
     })
   /* A pull's curtain lifts once the transition is over: lifting it inside one ties its fade to the main thread (a live
      element is repainted into the transition's image), and a place's first effects there made it stutter. */
-  return (how === 'peek' ? vt.finished : vt.updateCallbackDone).catch(() => {})
+  return (how === 'peek' || how === 'sweep' ? vt.finished : vt.updateCallbackDone).catch(() => {})
 }
 
 /** Should this click change place here? Plain left clicks on a same-origin link from one place to another. */
