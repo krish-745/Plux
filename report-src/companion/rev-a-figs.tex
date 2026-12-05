@@ -1,0 +1,83 @@
+\newcommand{\moscowN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!8,rounded corners=3mm] (0,0) rectangle (170,92);
+\fill[codeline,rounded corners=3mm] (0,81) rectangle (170,92);
+\node[anchor=west,text=white,font=\normalsize\bfseries] at (4,86.5) {Plux priorities};
+\node[anchor=east,text=white] at (166,86.5) {Priority = what breaks the promise if missing};
+\foreach \xx/\head/\colorx in {2/Must have/maroonc,44/Should have/codeline,86/Could have/llmline,128/Won't have now/greyline}{%
+ \fill[white,rounded corners=2mm] (\xx,3) rectangle (\xx+40,78);
+ \fill[\colorx!15,rounded corners=1mm] (\xx+1,68) rectangle (\xx+39,77);
+ \node[font=\normalsize\bfseries,text=\colorx!80!black] at (\xx+20,72.5) {\head};}
+\foreach \xx/\yy/\txt/\col/\ang in {22/62/Rules-valid plans/maroonc/1,22/52/Real courses only/maroonc/-1,22/42/Adapt to change/maroonc/1,22/32/Honest refusals/maroonc/-1,22/22/Tested mastery/maroonc/1,22/12/Session memory/maroonc/-1,64/62/Short placement/codeline/-1,64/52/Side questions/codeline/1,64/42/Fast first proof/codeline/-1,64/32/Graceful failure/codeline/1,64/22/Repeatable plans/codeline/-1,106/62/Responsive replies/llmline/1}{%
+ \node[fill=\col!13,draw=\col!25,minimum width=36mm,minimum height=8mm,rotate=\ang,drop shadow={shadow xshift=.3mm,shadow yshift=-.3mm,opacity=.15}] at (\xx,\yy) {\txt};}
+\node[align=center,text=greyline,text width=34mm] at (148,54) {Nearer-exam\\ reordering\\ (not implemented)};
+\end{tikzpicture}}
+
+\newcommand{\kanoN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7,rounded corners=3mm] (0,0) rectangle (170,82);
+\fill[codeline,rounded corners=2mm] (0,72) rectangle (170,82);
+\node[anchor=west,text=white,font=\normalsize\bfseries] at (4,77) {Kano model: feature hypotheses};
+\fill[codeline!5] (14,37) rectangle (57,68); \fill[llmline!7] (57,37) rectangle (100,68);
+\fill[maroonc!5] (14,6) rectangle (57,37); \fill[gray!12] (57,6) rectangle (100,37);
+\draw[-{Latex},wirec,thick] (14,37)--(102,37); \draw[-{Latex},wirec,thick] (57,6)--(57,70);
+\node[anchor=west] at (15,40) {Poorly delivered}; \node[anchor=east] at (100,40) {Well delivered};
+\node[anchor=west] at (59,67) {Satisfied}; \node[anchor=west] at (59,9) {Dissatisfied};
+\draw[maroonc,very thick] (17,12) .. controls (28,31) and (55,32) .. (94,32);
+\draw[codeline,very thick] (18,10)--(96,65);
+\draw[llmline,very thick] (18,42) .. controls (52,42) and (76,47) .. (94,65);
+\node[text=maroonc,anchor=west,fill=white,inner sep=1pt] at (17,20) {Must-be};
+\node[text=codeline,anchor=west,fill=white,inner sep=1pt] at (67,55) {Performance};
+\node[text=llmline!80!black,anchor=west,fill=white,inner sep=1pt] at (18,50) {Attractive};
+\foreach \xx/\yy/\num/\col in {36/29/1/maroonc,72/32/2/maroonc,42/27/3/codeline,69/46/4/codeline,48/43/5/llmline,83/54/6/llmline}{\node[circle,fill=\col,text=white,inner sep=1pt,minimum size=5mm,font=\normalsize\bfseries] at (\xx,\yy) {\num};}
+\node[anchor=north west,align=left,font=\normalsize] at (106,69) {\textbf{Feature key}\\[2mm] 1\quad Valid plans\\[1mm] 2\quad Real courses\\[1mm] 3\quad Adapts to change\\[1mm] 4\quad Short placement\\[1mm] 5\quad Fast first proof\\[1mm] 6\quad Side questions};
+\node[anchor=west,text=greyline] at (106,12) {Placements are hypotheses};
+\end{tikzpicture}}
+
+\newcommand{\depsN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7,rounded corners=3mm] (0,0) rectangle (170,78);
+\fill[codeline,rounded corners=2mm] (0,68) rectangle (170,78);
+\node[anchor=west,text=white,font=\normalsize\bfseries] at (4,73) {How the modules work together};
+\node[card=codeline,fill=white,minimum width=53mm] (agent) at (63,59) {\textbf{Conversation agent}};
+\node[card=codeline,fill=codec,minimum width=49mm] (planner) at (33,40) {\textbf{Planner and verifier}};
+\node[card=codeline,fill=codec,minimum width=45mm] (learn) at (93,40) {\textbf{Learning engine}};
+\node[card=llmline,fill=llmc,minimum width=38mm] (door) at (145,40) {\hspace{4mm}\textbf{Model door}};
+\draw[llmline,line width=.8pt,rounded corners=.6mm] (127,38.5) rectangle (130.5,41.5); \draw[llmline,line width=.8pt] (127.7,41.5) arc (180:0:1.05mm);
+\draw[arr] (agent.south) -- ++(0,-3) -| (planner.north); \draw[arr] (agent.south) -- ++(0,-3) -| (learn.north);
+\draw[arr] (agent.east) -| node[pos=.24,above,fill=gray!7,inner sep=1pt] {model requests} (door.north);
+\draw[storeline,fill=storec] (13,11) rectangle (70,23); \draw[storeline,fill=storec] (41.5,23) ellipse (28.5 and 2); \draw[storeline] (13,11) arc (180:360:28.5 and 2);
+\node[align=center] at (41.5,17) {\textbf{Stored state}\\ courses, questions, plans, memory};
+\draw[arr] (planner.south) -- node[left,fill=gray!7,inner sep=1pt] {reads and writes} (33,25);
+\draw[arr] (learn.south) |- (70,18);
+\node[card=llmline,fill=white,minimum width=42mm,align=center] (provider) at (145,14) {\textbf{Language model}\\ provider};
+\draw[arr] (door.south) -- node[right,fill=gray!7,inner sep=1pt] {only model call} (provider.north);
+\end{tikzpicture}}
+
+\newcommand{\bankN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7,rounded corners=2mm] (0,0) rectangle (86,39);
+\fill[codeline,rounded corners=1.5mm] (0,31) rectangle (86,39);
+\node[anchor=west,text=white,font=\normalsize\bfseries] at (3,35) {Question bank: 17,147 items};
+\node[anchor=west,font=\normalsize\bfseries] at (2,27) {Bank composition};
+\fill[codeline] (2,21) rectangle (63,25); \fill[gray!45] (63,21) rectangle (84,25);
+\node[anchor=west] at (2,17) {12,772 machine-checked}; \node[anchor=east] at (84,13) {4,375 proposed};
+\node[anchor=west,font=\normalsize\bfseries] at (2,9) {G1 release checks};
+\fill[codeline] (2,5) rectangle (76.3,7); \fill[gray!55] (76.3,5) rectangle (84,7);
+\node[anchor=west] at (2,1.5) {15,544 pass}; \node[anchor=east] at (84,1.5) {1,603 fail: not served};
+\end{tikzpicture}}
+
+\newcommand{\bridgeN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\fill[gray!7,rounded corners=2mm] (0,0) rectangle (86,54);
+\fill[maroonc,rounded corners=1.5mm] (0,45) rectangle (86,54);
+\node[anchor=west,text=white,font=\normalsize\bfseries] at (3,49.5) {64 of 92 dropped a plan};
+\foreach \start/\count/\col in {3/27/greyline,30/34/codeline,59/30/maroonc}{%
+ \foreach \idx in {1,...,\count}{\pgfmathsetmacro{\px}{\start+mod(\idx-1,7)*3.4}\pgfmathsetmacro{\py}{37-floor((\idx-1)/7)*3.2}
+ \fill[\col] (\px,\py+1) circle (.65mm); \fill[\col,rounded corners=.4mm] (\px-.65,\py-1) rectangle (\px+.65,\py+.2);}}
+\node[anchor=north west,align=left] at (2,20) {\textbf{27} never\\ dropped};
+\node[anchor=north west,align=left] at (30,20) {\textbf{34} once};
+\node[anchor=north west,align=left] at (58,20) {\textbf{30} twice\\ or more};
+\fill[gray!45] (4,5) circle (.65mm); \fill[gray!45,rounded corners=.4mm] (3.35,3) rectangle (4.65,4.2);
+\node[anchor=west] at (7,4) {1 unanswered \quad | \quad Survey: 92 respondents};
+\end{tikzpicture}}

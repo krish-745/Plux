@@ -1,0 +1,21 @@
+% Visual companion: figures only. Build with report-src/build-companion.sh. Not part of the 20-page report.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{fontspec}\setmainfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}\setsansfont[Path=fonts/,Extension=.ttf,UprightFont=Allo-Text-14-420-40,BoldFont=Allo-Label-14-640-60,ItalicFont=Allo-Text-14-420-40,ItalicFeatures={FakeSlant=0.2},BoldItalicFont=Allo-Label-14-640-60,BoldItalicFeatures={FakeSlant=0.2}]{Allo-Text-14-420-40}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype,xcolor,graphicx,booktabs,array,tikz,amsmath,amssymb,titlesec}
+\newcommand{\todo}[1]{}
+\usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}
+\let\small\normalsize \let\footnotesize\normalsize \let\scriptsize\normalsize \let\tiny\normalsize
+\input{figures.tex}
+\input{figs-core.tex}
+\input{companion/fix-figs}
+\input{companion/rev-b-figs}
+\begin{document}
+\clearpage\noindent\resizebox{170mm}{!}{\latencyN}
+\clearpage\noindent\resizebox{170mm}{!}{\guardN}
+\clearpage\noindent\resizebox{170mm}{!}{\reviseN}
+\clearpage\noindent\resizebox{170mm}{!}{\figValidate}
+\clearpage\noindent\resizebox{170mm}{!}{\figMastery}
+\end{document}

@@ -1,0 +1,45 @@
+\newcommand{\latencyN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west] at (0,62) {\textbf{Plan-change latency} --- simulated wall-clock time};
+\node[anchor=west] at (0,55) {Bar: median (p50)\quad |: p95\quad Values in milliseconds};
+\draw[gray!50,dashed] (105,4)--(105,51);
+\node[anchor=south,gray!70!black] at (105,51) {1,000 ms};
+\foreach \median/\tail/\yy/\name/\count in {1393/1523/46/Goal switch/3,548/638/40/Student override/3,394/501/34/Interest change/177,386/464/28/Skip ahead/15,362/460/22/Brief struggle/39,291/300/16/Initial plan/3,245/413/10/No trigger/911}{
+ \node[anchor=east,inner sep=1pt] at (57,\yy) {\name{} (n=\count)};
+ \draw[codeline,line width=4pt] (58,\yy)--({58+\median*.047},\yy);
+ \draw[maroonc,line width=1pt] ({58+\median*.047},\yy)--({58+\tail*.047},\yy);
+ \draw[maroonc,thick] ({58+\tail*.047},\yy-1.5)--({58+\tail*.047},\yy+1.5);
+ \node[anchor=west,inner sep=1pt] at ({59+\tail*.047},\yy) {\median/\tail};}
+\draw[->] (58,4)--(136,4); \node[below] at (58,4) {0}; \node[below] at (105,4) {1,000}; \node[below] at (133,4) {1,600 ms};
+\node[anchor=west,align=left] at (0,-8) {\textbf{Goal switch:} re-plans from scratch; \textbf{override:} student changes the plan.};
+\node[anchor=west,align=left] at (0,-15) {\textbf{Takeaway:} goal switches are slowest; both have only 3 observations.};
+\end{tikzpicture}}
+
+\newcommand{\guardN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[code,text width=34mm,minimum height=19mm] (choose) at (19,53) {\textbf{1. Code decides}\\ Task and allowed tools; redact personal data};
+\node[llm,text width=34mm,minimum height=19mm] (model) at (62,53) {\textbf{2. Model proposes}\\ Low effort: 1,200 tokens; 20 s timeout};
+\node[code,text width=34mm,minimum height=19mm] (verify) at (105,53) {\textbf{3. Verifier}\\ Check sentences; stage and check writes};
+\node[box,text width=30mm,minimum height=19mm] (response) at (147,53) {\textbf{4. Response}\\ Checked text to student};
+\draw[arr] (choose)--(model); \draw[arr] (model)--(verify); \draw[arr] (verify)--(response);
+\node[draw=greyline,fill=greyc,rounded corners,align=left,anchor=north west,text width=104mm,inner sep=2mm] at (0,40) {\textbf{Call control}  Retry windows from call start: chat 12 s; background and embeddings 60 s; startup 20 s.\\ Retry $\leq 2$, within window; honour Retry-After.\\ 5 provider failures / 60 s $\Rightarrow$ open 30 s; one probe: success closes, failure reopens 30 s.};
+\node[draw=maroonc,fill=maroonc!5,rounded corners,align=left,anchor=north west,text width=53mm,inner sep=2mm] at (111,40) {\textbf{Failure path}\\ Timeout, provider error or open breaker $\rightarrow$ template fallback.\\ Student sees a template; planning and grading continue.};
+\end{tikzpicture}}
+
+\newcommand{\reviseN}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\node[anchor=west] at (0,57) {\textbf{Revision share and exam-mark gain at 45 days} (simulation)};
+\fill[llmc] (39,9) rectangle (94,47);
+\node[anchor=north west, text=llmline] at (45,38) {Diminishing returns};
+\draw[->] (14,9)--(96,9); \draw[->] (14,9)--(14,48);
+\node[rotate=90] at (0,28) {Gain vs no revision};
+\foreach \yy/\label in {9/0,21/0.1,33/0.2,45/0.3}{\draw[gray!35] (14,\yy)--(94,\yy); \node[anchor=east] at (13,\yy) {\label};}
+\foreach \xx/\label in {14/0,33/10,52/20,90/40}{\node[below] at (\xx,9) {\label\%};}
+\draw[codeline,very thick] (14,9)--(33,42.6)--(52,44.4)--(90,44.4);
+\fill[codeline] (14,9) circle(1mm) (33,42.6) circle(1mm) (52,44.4) circle(1mm) (90,44.4) circle(1mm);
+\node[anchor=west] at (16,15) {0}; \node[anchor=south east] at (33,42.6) {+0.28};
+\node[anchor=south] at (52,45) {+0.29--0.30}; \node[anchor=north east] at (90,43) {+0.29--0.30};
+\node[below] at (55,1) {Reserved revision share};
+\node[draw=greyline,fill=greyc,rounded corners,align=center,text width=52mm,inner sep=2mm] at (133,30) {\textbf{At 60\% revision}\\ About 48 of 60 topics learned\\[1mm] $\approx$12 topics missed};
+\node[anchor=west] at (0,-9) {\textbf{Takeaway:} 10\% captures most of the gain; excessive revision displaces topics.};
+\end{tikzpicture}}

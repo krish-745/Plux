@@ -113,24 +113,24 @@
 
 % ---------------- Figure: solve, verify, explain (column) ----------------
 \newcommand{\figValidate}{%
-\begin{tikzpicture}[node distance=3.2mm, every node/.append style={text width=44mm}]
-  \node[llm] (parse) {Free text $\rightarrow$ schema fields\\(ids must exist in the graph)};
-  \node[code, below=of parse] (chk) {Check fields; 1 retry,\\then a clarifying question};
-  \node[code, below=of chk] (solve) {CP-SAT solve: every rule\\a named constraint group};
-  \node[code, below=of solve] (ver) {Independent verifier\\re-checks from scratch};
-  \node[store, below=of ver] (ok) {New plan version + diff};
-  \node[llm, below=of ok] (exp) {Explain the change};
-  \node[code, right=3mm of solve, text width=20mm] (relax) {Infeasible: relax\\student rules,\\offer nearest\\valid option};
-  \node[box=greyc, right=3mm of ver, text width=20mm] (rej) {Violation:\\rejected,\\never shown};
-  \foreach \a/\b in {parse/chk,chk/solve,solve/ver,ver/ok,ok/exp} \draw[arr] (\a) -- (\b);
-  \draw[arr] (solve) -- (relax);
-  \draw[arr] (ver) -- (rej);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[llm,text width=42mm] (parse) at (0,0) {\textbf{Interpret}\\ Free text to graph-checked fields};
+  \node[code,text width=42mm] (chk) at (0,-19) {\textbf{Check fields}\\ One retry, then ask for clarification};
+  \node[code,text width=42mm] (solve) at (0,-38) {\textbf{Solve}\\ Named constraint groups};
+  \node[code,text width=42mm] (ver) at (0,-57) {\textbf{Verify}\\ Re-check independently};
+  \node[store,text width=42mm] (ok) at (0,-76) {\textbf{Store}\\ New plan version and changes};
+  \node[llm,text width=42mm] (exp) at (0,-95) {\textbf{Explain}\\ Describe the change};
+  \node[box=greyc,text width=30mm] (relax) at (46,-38) {\textbf{Infeasible}\\ Relax student rules; offer nearest valid option};
+  \node[box=greyc,text width=30mm] (rej) at (46,-61) {\textbf{Violation}\\ Reject the plan; never show it};
+  \draw[arr] (parse)--(chk); \draw[arr] (chk)--(solve); \draw[arr] (solve)--(ver);
+  \draw[arr] (ver)--(ok); \draw[arr] (ok)--(exp);
+  \draw[arr] (solve)--(relax); \draw[arr] (ver.east)--(rej.west);
 \end{tikzpicture}}
 
 % ---------------- Figure: mastery loop (column) ----------------
 \newcommand{\figMastery}{%
 \begin{tikzpicture}
-  \def\r{23mm}
+  \def\r{32mm}
   \node[code, text width=23mm] (place) at (90:\r) {Place\\($\le$ 8 questions)};
   \node[llm, text width=23mm] (teach) at (18:\r) {Teach\\(Notebook)};
   \node[code, text width=23mm] (test) at (-54:\r) {Test\\(graded by code)};
