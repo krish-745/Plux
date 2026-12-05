@@ -64,11 +64,12 @@ export default function DegreeDist() {
             return (
               <div key={t.n} className={cx('pd-term', t.state)} style={{ '--pd-i': i } as CSSProperties}>
                 <button type="button" className="pd-term-open" onClick={() => act.open({ k: 'terms', term: t.n })}
-                  aria-label={`${t.n}: ${t.spi ? `SPI ${t.spi}` : t.state === 'now' ? 'this term' : need ? `needs SPI ${need.toFixed(2)}` : 'ahead'}, ${proven} of ${cards.length} cards proven`} />
+                  aria-label={`${t.n}: ${t.spi ? `SPI ${t.spi}` : t.state === 'done' ? 'SPI not recorded yet, add it on You' : t.state === 'now' ? 'this term' : need ? `needs SPI ${need.toFixed(2)}` : 'ahead'}, ${proven} of ${cards.length} cards proven`} />
                 {known && spi != null && <span className={cx('pd-fill', t.state === 'ahead' && 'need')} style={{ height: lvl(spi) }} aria-hidden="true" />}
                 <span className="pd-term-h" aria-hidden="true"><b>{t.n}</b>{t.state === 'now' && <span className="pl-here">Now</span>}</span>
                 <span className="pd-spi" aria-hidden="true">
                   {t.spi && known ? <><b>{t.spi.toFixed(1)}</b><span>SPI</span></> : t.spi ? <span>SPI not given</span>
+                    : t.state === 'done' ? <><span className="pd-missing">Not recorded</span><span>Add this SPI on You</span></>
                     : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA so far</span></> : <span>Grades not out yet</span>)
                     : known && need ? <><b className="need">{need.toFixed(2)}</b><span>needed</span></> : <span>Ahead</span>}
                 </span>
