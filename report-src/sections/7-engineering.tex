@@ -9,15 +9,19 @@ course graph, the question bank, student state, plans, memory and the log of
 model calls live in it. A FastAPI service holds the planner and verifier, the
 learning engine, the conversational agent and the \emph{model door}, the one
 module permitted to call a language model. The web application serves the
-student interface; a database viewer serves administrators; and a local
-text-to-speech service runs on CPU with no exposed port. All ports bind to
-localhost, and the only outbound call is to the model provider, through
+student interface and proxies its API calls to the service; a database viewer
+serves administrators; and a local text-to-speech service runs on CPU with no
+exposed port. An optional voice service is built only under a compose profile.
+The database, API, web application and viewer bind to localhost only, on ports
+5433, 8001, 3000 and 8080. The only outbound call is to the model provider, through
 LiteLLM. The chat model is a GPT-5-class model (\texttt{gpt-5.6-terra}) at low
 reasoning effort by default; embeddings use \texttt{text-embedding-3-large}
 reduced to 768 dimensions and are precomputed in the seed data. Both are set
 only through environment variables.
-\todo{root compose and web build to be updated to the v2 front end; one line on
-why this model, from the model comparison}
+\todo{the root compose file includes the prototype compose, whose web service
+still builds the older web application; the integrated front end has no
+Dockerfile, so switch the build context or state this limit; one line on why
+this model, from the model comparison}
 
 \begin{figure*}[t]\centering
 \figArch
@@ -134,6 +138,36 @@ requests, so further API workers can share one database. The planner is the
 heaviest step; it solves one student at a time under a time limit and reports a
 timeout rather than a partial plan. Graph queries are indexed recursive SQL. A
 per-student token budget is designed but not yet enforced. \todo{load test}
+
+\subsection{Design decisions}
+Table~\ref{tab:decisions} records the design decisions that shaped Plux, the
+alternative we rejected in each case, and why.
+
+\begin{table*}[t]\centering
+\caption{Key design decisions.}
+\label{tab:decisions}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.27\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Decision & Rejected alternative & Reason \\
+\midrule
+Code builds and verifies every plan & The model drafts a plan and code checks
+it & A drafted plan fails often and drifts between runs; a solver is exact and
+reproducible \\
+Self-reports and grades are priors only & Treat claims as evidence & Claims
+over-state skill; 31 synthetic profiles exist to test exactly this gap \\
+Proof needs distinct passes and a fresh confirm & A single score threshold &
+The score-only rule falsely proved 6.7\% of skills in simulation; the core loop
+reaches 2.7\% \\
+One store, PostgreSQL with pgvector & A separate graph and vector database &
+Recursive SQL answers every graph query we need, with one backup and one reset \\
+Interest orders the week; evidence proves & Let interest raise mastery &
+Interest says what a student wants, not what they can do; Plux shows the gap
+with evidence and lets them choose \\
+Skill-level mastery & Course-level mastery & One skill counts across courses
+and one short question can test it \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \subsection{Trade-offs}
 A stricter proof rule lowers false proofs at the cost of more questions per

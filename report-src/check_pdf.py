@@ -21,6 +21,7 @@ REQUIRED = [
     "clarifying question", "side question", "prompt injection", "rate limit", "timeout",
     "re-run", "impossible", "override", "goal change", "diagnostic", "grading",
     "question generation", "scalab", "latency", "token",
+    "design decision", "strong", "weak", "as of",
 ]
 FORBIDDEN = ["funda", "prototype 1", "prototype_1", "prototype/1.1", "experiments/", "p1_", "funda-p1", "engine2"]
 

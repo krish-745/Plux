@@ -1,19 +1,25 @@
 % All report diagrams, one house style. Blue = code, orange = model call, green = storage.
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
-\definecolor{codec}{HTML}{DCE8F5}
-\definecolor{llmc}{HTML}{FBE1C8}
-\definecolor{storec}{HTML}{DCEFDC}
-\definecolor{greyc}{HTML}{EDEDED}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shadows}
+% Modern technical palette: thin coloured rule, pale fill, soft shadow (a UI card).
+\definecolor{codeline}{HTML}{2F5FB3}\definecolor{codec}{HTML}{EEF3FC}
+\definecolor{llmline}{HTML}{C26A12}\definecolor{llmc}{HTML}{FDF3E6}
+\definecolor{storeline}{HTML}{2E8A5C}\definecolor{storec}{HTML}{EAF6EF}
+\definecolor{greyline}{HTML}{6B7280}\definecolor{greyc}{HTML}{F3F4F6}
+\definecolor{inkc}{HTML}{1F2937}\definecolor{wirec}{HTML}{475569}
 \tikzset{
-  box/.style={draw=black!50, line width=0.4pt, rounded corners=1.5pt, fill=#1, align=center,
-    inner sep=3pt, minimum height=7mm, font=\normalsize},
+  card/.style={draw=#1, line width=0.6pt, rounded corners=2.5pt, align=center,
+    inner sep=3.2pt, minimum height=7mm, font=\normalsize, text=inkc,
+    drop shadow={shadow xshift=0.35mm, shadow yshift=-0.35mm, opacity=0.18, fill=black}},
+  box/.style={card=greyline, fill=#1},
   box/.default=white,
-  code/.style={box=codec},
-  llm/.style={box=llmc},
-  store/.style={box=storec},
-  arr/.style={-{Stealth[length=1.8mm,width=1.4mm]}, line width=0.5pt, black!65},
-  lbl/.style={font=\normalsize, text=black!65, align=center},
-  zone/.style={draw=black!40, dashed, rounded corners=4pt, inner sep=4mm},
+  code/.style={card=codeline, fill=codec},
+  llm/.style={card=llmline, fill=llmc},
+  store/.style={card=storeline, fill=storec, double=storec, double distance=0.9pt},
+  arr/.style={{Circle[length=1.1mm,width=1.1mm]}-{Latex[length=2.2mm,width=1.6mm]},
+    line width=0.65pt, wirec, rounded corners=3pt, shorten <=0.4pt},
+  lbl/.style={font=\normalsize\ttfamily, text=wirec, align=center, fill=white, inner sep=1pt},
+  zone/.style={draw=wirec!70, dash pattern=on 3pt off 2pt, line width=0.5pt,
+    rounded corners=5pt, inner sep=4mm, fill=black!2},
 }
 \newcommand{\legend}{%
   \tikz[baseline=-0.6ex]\node[code,minimum height=3.5mm,minimum width=5mm]{};~code\quad
@@ -26,21 +32,21 @@
   \node[box] (stu) at (0,14) {\textbf{Student}\\story, answers,\\requests};
   \node[llm] (int) at (36,14) {\textbf{Interpret}\\free text $\to$\\schema fields};
   \node[store] (ev) at (72,14) {\textbf{Evidence log}\\source, score,\\weight $w$};
-  \node[code] (bel) at (108,14) {\textbf{Belief}\\Beta per skill;\\proof rule};
-  \node[code] (sol) at (144,14) {\textbf{Solve}\\CP-SAT over\\named rules};
-  \node[code] (ver) at (144,-8) {\textbf{Verify}\\every rule,\\from scratch};
+  \node[code] (bel) at (108,14) {\textbf{Belief}\\Beta per skill;\\core loop proves};
+  \node[code] (sol) at (149,14) {\textbf{Solve}\\CP-SAT over\\named rules};
+  \node[code] (ver) at (149,-8) {\textbf{Verify}\\every rule,\\from scratch};
   \node[store] (pv) at (108,-8) {\textbf{Plan version}\\trigger, reason,\\diff};
   \node[llm] (exp) at (72,-8) {\textbf{Explain}\\checked sentences,\\course codes};
-  \node[box=greyc] (rej) at (144,-32) {\textbf{Refuse}\\blocking rule +\\nearest option};
+  \node[box=greyc] (rej) at (149,-32) {\textbf{Refuse}\\blocking rule +\\nearest option};
   \draw[arr] (stu) -- (int);
   \draw[arr] (int) -- (ev);
   \draw[arr] (ev) -- (bel);
   \draw[arr] (bel) -- (sol);
   \draw[arr] (sol) -- (ver);
-  \draw[arr] (ver) -- node[lbl,above,text width=10mm]{pass} (pv);
+  \draw[arr] (ver) -- node[lbl,above=0.4mm,fill=none,text width=10mm]{pass} (pv);
   \draw[arr] (pv) -- (exp);
   \draw[arr] (exp.south) -- ++(0,-5) -| node[lbl,pos=0.75,right,text width=14mm]{adapt} (stu.south);
-  \draw[arr,dashed] (sol.east) -- ++(5,0) |- node[lbl,pos=0.75,above,text width=18mm]{infeasible} (rej.east);
+  \draw[arr,dashed] (sol.east) -- ++(5,0) |- node[lbl,pos=0.25,rotate=-90,text width=]{infeasible} (rej.east);
 \end{tikzpicture}}
 
 % ---------------- Figure: architecture (full width) ----------------
@@ -50,7 +56,7 @@
   \node[code, text width=27mm] (web) at (32,25) {\textbf{web}\\Today, Notebook,\\Plan, Arena, You};
   \node[llm, text width=24mm] (agent) at (70,38) {Conversation\\agent};
   \node[code, text width=24mm] (plan) at (70,12) {Planner and\\verifier};
-  \node[code, text width=24mm] (eng) at (101,38) {Learning\\engine};
+  \node[code, text width=24mm] (eng) at (101,38) {Learning engine\\+ core loop};
   \node[code, text width=24mm] (door) at (101,12) {Model door\\(budgets, retries)};
   \node[store, text width=26mm] (db) at (140,38) {\textbf{db}\\PostgreSQL 16\\+ pgvector};
   \node[code, text width=26mm] (adm) at (140,12) {\textbf{adminer}\\(admin view)};
@@ -97,8 +103,8 @@
   \node[code, below=of ans] (w) {Weight by source\\(0.3 practice \dots\ 5.0 exam)};
   \node[code, below=of w] (adj) {Adjust: attempt $k$ ($e^{-0.15(k-1)}$),\\time, fast-and-wrong $\times 0.3$};
   \node[code, below=of adj] (diff) {Adjust score for item difficulty};
-  \node[store, below=of diff] (beta) {Update the skill's Beta belief;\\learning and slow decay};
-  \node[code, below=of beta] (proof) {Proof rule: 2 distinct passes,\\last a pass, lower bound $\ge 0.75$};
+  \node[store, below=of diff] (beta) {Update the skill's Beta belief\\(drives the plan)};
+  \node[code, below=of beta] (proof) {Core loop decides proof: score $\ge 0.75$,\\2 clean passes from 2 families,\\one fresh confirm};
   \node[store, left=3mm of w, text width=17mm, yshift=-5mm] (prior) {Prior:\\grade $>$\\self-report $>$\\cohort};
   \foreach \a/\b in {ans/w,w/adj,adj/diff,diff/beta,beta/proof} \draw[arr] (\a) -- (\b);
   \draw[arr] (prior.south) |- (beta.west);
@@ -127,8 +133,8 @@
   \node[code, text width=23mm] (place) at (90:\r) {Place\\($\le$ 8 questions)};
   \node[llm, text width=23mm] (teach) at (18:\r) {Teach\\(Notebook)};
   \node[code, text width=23mm] (test) at (-54:\r) {Test\\(graded by code)};
-  \node[code, text width=23mm] (decide) at (-126:\r) {Decide\\(proof rule)};
-  \node[store, text width=23mm] (review) at (162:\r) {Review\\when due};
+  \node[code, text width=23mm] (decide) at (-126:\r) {Decide\\(core loop)};
+  \node[store, text width=23mm] (review) at (162:\r) {FSRS review\\(retention 0.90)};
   \draw[arr] (place) -- (teach);
   \draw[arr] (teach) -- (test);
   \draw[arr] (test) -- (decide);

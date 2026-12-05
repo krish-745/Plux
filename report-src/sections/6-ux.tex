@@ -17,12 +17,20 @@ and across a semester (Figure~\ref{fig:journey}). Onboarding lets the student
 tell their story in their own words; the model turns it into structured claims,
 and the placement of Section~\ref{sec:mastery} checks the claims that matter for
 the goal. \emph{Today} then offers one primary action, which appears without
-waiting on any model call. \emph{Notebook} holds lessons grounded in course
-material, with side questions answered in place. \emph{Plan} shows the semester,
+waiting on any model call. \emph{Notebook} holds what the student has kept, as
+blocks saved to the server, beside the lessons grounded in course material.
+\emph{Plan} shows the semester,
 the degree route and the skills each course covers, with every change explained.
 \emph{Arena} hosts timed practice and mock tests, where skills are proven.
 \emph{You} shows what Plux believes about each skill, on what evidence, along
-with memory settings and data export.
+with memory settings and data export. In the integrated front end the five
+screens and onboarding read from the live service, but parts of each still show
+sample content, such as the skill panels on You and some practice rows in Arena;
+approving or declining a change on Today does not yet wait for the server's
+answer.
+\todo{the submitted compose still builds the older web app; the integrated
+front end has no container build, so the screens above run only from its dev
+server unless compose is switched}
 
 \begin{figure*}[t]\centering
 \setlength{\tabcolsep}{2pt}
@@ -51,7 +59,10 @@ course, read the plan or propose a change, for at most four rounds within a
 20-second deadline; writes are only staged, and code applies them after checks.
 Finally every sentence is \emph{validated} before it streams: a claims check
 blocks any reply that names a course or prerequisite absent from the graph.
-\todo{which turn endpoint the submitted build serves: open with t5m}
+The shipped configuration routes every typed message to this agent, and the
+older professor endpoint is redirected to it by a default-on switch; the
+integrated front end calls the agent endpoint directly from its talk screen,
+while its sidebar prompts still show sample replies.
 
 \begin{figure}[t]\centering
 \figRequest

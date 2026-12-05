@@ -4,9 +4,12 @@
 
 The question a learning buddy must answer honestly is whether the student has
 acquired the target skill. Plux answers it with tested evidence only, a short
-adaptive placement, questions that pass both code and model checks, grading in
-code, and a deliberately conservative proof rule. Figure~\ref{fig:mastery}
-shows how these parts form a loop.
+adaptive placement, questions that pass both code and model checks, grading on
+the server, and a deliberately conservative proof rule that ends in one fresh,
+unaided question. The core loop decides for each student and skill which question
+comes next, what a graded answer changes, when the skill counts as proven and
+when it returns for review. Figure~\ref{fig:mastery} shows how these parts form
+a loop.
 
 \begin{figure}[t]\centering
 \figMastery
@@ -16,33 +19,82 @@ teaching uses the model. Every step reads and writes the evidence log.}
 \end{figure}
 
 \subsection{Mastery criteria}
-Let $\hat\theta$ be the student's ability estimate on a skill, maintained by an
-Elo-style update, and $v$ its variance. A skill is \emph{proven} when three
-conditions hold together:
+Let $\theta$ be the student's ability on a skill on a logit scale, with score
+$s=\sigma(\theta)$. After each graded answer with credit $y\in[0,1]$ and
+evidence weight $w$, an Elo-style step moves it,
 \begin{equation}
-\underbrace{\sigma\bigl(\hat\theta - 1.28\sqrt{v}\bigr) \ge 0.75}_{\text{lower bound}},\quad
-\underbrace{D \ge 2}_{\text{distinct passes}},\quad
-\underbrace{y_{\text{last}} \ge 0.70}_{\text{last is a pass}},
+\theta \leftarrow \theta + K_n\,w\,\bigl(y - \sigma(\theta - b)\bigr),\qquad
+K_n = \frac{K_0}{1 + 0.1\,n_{\text{eff}}},\quad K_0 = 2,
+\label{eq:elo}
+\end{equation}
+where $b = 0.5\,(d - 5.5)$ for a question of authored difficulty $d$ on a scale
+of 1 to 10, $n_{\text{eff}}$ is the total weight so far, and $\theta$ is kept
+within $[-8, 8]$. A first-try correct answer earns $y=1$, one given after a hint
+earns $y=0.5$, and a wrong answer earns $0$. The weight is $w=1$, halved when the
+student has seen the question before and raised by a quarter on the second
+first-try miss in a row. Between answers $\theta$ decays towards its starting
+value by the factor $2^{-\Delta/30}$ after $\Delta$ idle days. Timing terms exist
+in the engine, but the live bank carries no expected answer times, so they are
+inactive. The skill is \emph{proven} only when the score is ready, enough clean
+passes exist, and one certifying question is answered:
+\begin{equation}
+\underbrace{s \ge 0.75,\ n_{\text{eff}} \ge 3}_{\text{score ready}},\quad
+\underbrace{C \ge 2,\ |F| \ge 2}_{\text{clean passes}},\quad
+\underbrace{\text{fresh question right, first try, no hint}}_{\text{certifying check}}.
 \label{eq:proof}
 \end{equation}
-where the first term is the lower edge of a one-sided 90\% band on the chance of
-answering a typical question correctly and $D$ counts different questions passed
-with a score of at least 0.70. Practice taps, module completion and self-reports
-cannot satisfy Eq.~\ref{eq:proof} on their own. Proof decays slowly without use
-(0.01 per day), and a proven skill returns for review when it falls due.
+Here a clean pass is a first-try correct answer without a hint on a question the
+student has not seen before, $C$ counts them, and $F$ is the set of question
+families (one stem, or one standalone question) they came from. Once the score is
+ready, the next question is drawn from a held-out family when the topic has one
+(one family in four is held out when a topic has at least three), and otherwise
+from the unseen practice questions. A miss sends the student back to practice.
+The score bar of 0.75 goes with a mastery cut of 0.70 chosen in simulation.
+Practice taps, module completion, self-reports and course grades cannot satisfy
+Eq.~\ref{eq:proof}. A proof recorded at placement or by the earlier engine is
+carried as history until the core loop has seen a lapse or three answers with a
+score under 0.5, and it is never certified again by the old rule.
 
 \subsection{Review schedule}
 Proof is not permanent. A skill moves from new to practising to proven, and once
-proven it falls due on a fixed spaced ladder of 1, 3, 7, 14, 30, 60 and 120 days,
-in the manner of FSRS-style schedulers. A due review asks one quick question
-that the student has not yet passed on that skill, when such a question exists,
-so a remembered answer cannot stand in for the skill. A pass moves the skill up
-the ladder. A miss sends it back to practising with its score reset and its
-passes cleared, and it is proven again only by the full rule of
-Eq.~\ref{eq:proof}. After a failed review old questions may count again,
-because most skills have fewer than three quick questions and a rule of new
-questions only would make a second proof impossible.
-\todo{confirm the ladder and the 0.01-per-day decay on the submitted build}
+proven it is scheduled by one FSRS-6 card whose first grade, Good, is the proof
+itself. The card models recall after $t$ days with stability $S$ as
+\begin{equation}
+R(t) = \Bigl(1 + F\,\tfrac{t}{S}\Bigr)^{\delta},\qquad F = 0.9^{1/\delta} - 1,
+\label{eq:fsrs}
+\end{equation}
+where $\delta<0$ is the scheduler's decay parameter, so $R=0.9$ at $t=S$. The
+next review falls due after $\tfrac{S}{F}\bigl(r^{1/\delta}-1\bigr)$ days for a
+desired retention $r = 0.90$, which equals $S$, rounded and at least one day. While
+a skill is proven, the first answer on each later calendar day is a review graded
+Again if wrong, Hard if right after a hint, and Good otherwise. Reviews are
+checked once a day: a review is due when its due time is earlier than the start of
+the student's day, so one that falls due at ten in the morning is asked the next
+morning. A due review asks a practice question, unseen ones first. A pass keeps
+the skill retained. A miss marks it at risk and asks one more fresh question: a
+pass retains it, and a second miss lapses it back to practising with its score
+restarted and its card kept, so that it is proven again only through
+Eq.~\ref{eq:proof}. The card's weights start from the scheduler's defaults, and a
+nightly job refits them on all students' reviews only when at least 1,000 reviews
+exist and the refit beats both the current weights and a fixed ladder on held-out
+students. An earlier version of Plux used the fixed ladder of 1, 3, 7, 14, 30, 60
+and 120 days and a decay of 0.01 per day, and topics the core loop has not yet
+asked about keep the placement status and review dates of that engine.
+\todo{whether the nightly refit has adopted fitted weights on real student reviews}
+
+\subsection{Choosing the next question}
+Practice aims each question at a 70\% chance of a first-try correct answer. Among
+unseen questions whose predicted chance lies within 20 points of that target, the
+picker takes the one answered least often, which feeds the nightly recalibration
+of question difficulty; otherwise it takes the one closest to the target. On a
+student's first day a pooled logistic model fitted on other learners predicts the
+chance. A one-parameter item-response model, whose starting belief is the
+student's ability on other skills, takes over for a skill only when the nightly
+gate allows it (its held-out log loss is no worse than the pooled model's over at
+least 500 paired answers in 30 days), its variance is at most 0.5, the student has
+at least four clean answers on calibrated questions, and at least three unseen
+calibrated questions remain. A question counts as calibrated after 10 first-try
+answers. Only the first try of an answer moves these models.
 
 \subsection{Adaptive diagnostic}
 Placement must be short. For each subject Plux keeps a posterior over ability
@@ -77,13 +129,15 @@ sets mastery directly.
 
 A worked trace shows the rule at work. Take a subject the student marks ``I have done a little'', so the prior mean is
 $-0.3$ logits with a standard deviation of 1.5. The first question is not the one
-that is merely hardest or easiest. Among topics not yet asked, Plux prefers the
-topic in the middle of its prerequisite chain, where the number of open topics
-below and above are both large, because a right answer then marks the
-prerequisites below it as likely known and a wrong answer marks the dependents
-above it as likely unknown. Ties are broken by the item with the largest
-information at the current posterior mean, and then by a stable hash of the
-student's seed, so that two students rarely see the same questions. If the first
+that is merely hardest or easiest: among topics not yet asked, Plux takes the item
+with the largest information at the current posterior mean, and breaks ties by a
+stable hash of the student's seed, so that two students rarely see the same
+questions. A second selection mode, switched off by default until it beats this one
+on the placement evaluation, prefers the topic in the middle of its prerequisite
+chain, because a right answer then marks the prerequisites below it as likely known
+and a wrong answer marks the dependents above it as likely unknown; it also sets the
+prior from course grades. The chat onboarding adds a test-out of three questions on
+a strength the student names. If the first
 two answers agree, both right or both wrong, the subject stops with the reason
 ``clear''; if they disagree, a third question is asked and the subject stops
 with ``enough''. A subject also stops early if it has no unasked question left.
@@ -99,10 +153,10 @@ student's session. Every generated item first passes code checks: well-formed
 structure, a valid answer key and options, numeric answers that evaluate, no
 leak of the answer, anonymity, licence and near-duplicate detection. A model
 then answers the item blind, without the key, and a checklist judge reviews it,
-with code counting the votes. Table~
-ef{tab:qgen} lists what the code checks
+with code counting the votes. Table~\ref{tab:qgen} lists what the code checks
 reject. Only items marked verified or reviewed reach the
-live bank; 4,949 of the 4,963 generated questions are machine-checked
+live bank, and the core loop practises on every trusted, gradable, keyed question
+there, grouped into families; 4,949 of the 4,963 generated questions are machine-checked
 (Section~\ref{sec:data}). \todo{judge agreement with human labels (kappa)}
 
 \begin{table}[t]\centering
@@ -129,14 +183,24 @@ Near duplicate & Similarity to an existing or past-paper question above a set ba
 Grading is performed by code. The answer key is never sent to the client or to
 the model before the student answers. Multiple-choice, numeric (with a
 tolerance) and short exact answers are graded against the key, and an item that
-cannot be graded records no evidence at all. Grading is therefore identical on
-every run and cannot be argued into a pass.
+cannot be graded records no evidence at all, and neither does a question the
+student asked to have shown. Each issued question is stored on the server and
+its answer is recorded once, however often it is submitted. Grading is therefore
+identical on every run and cannot be argued into a pass.
 
 \subsection{Reliability in simulation}
 Because the synthetic students' true mastery is known, simulation measures how
 often a rule declares a skill proven that is not in fact mastered. On 63 students,
-15 skills and three seeds, the previous rule falsely proved 6.7\% of skills
+15 skills and three seeds, a score-only rule falsely proved 6.7\% of skills
 (standard deviation 0.7 points), above our 5\% ceiling. An attempt to admit
 weaker evidence at half weight raised false proofs to about 40\% and was
-abandoned. The confidence-bound rule of Eq.~\ref{eq:proof} replaced the previous
-rule on 3~December. \todo{false-proof rate of the current rule on fresh seeds}
+abandoned. A confidence-bound rule replaced it on 3~December, and the core loop
+of Eq.~\ref{eq:proof} replaced that rule as the live engine. In a simulated cohort
+of 300 learners on the knowledge-base question bank over 30 days, of whom 200 were
+scored, the core loop falsely proved 2.7\% of skills (95\% interval 1.2 to 4.5\%),
+caught 89.5\% of the students who had mastered a skill, and needed a mean of 10.0
+and a median of 6 questions to reach proof. Proven skills were reviewed 5.92 times
+each on average, and the 200 learners lapsed 170 times in all, 167 of them while
+still above the mastery cut, so most lapses come from the two-strike check failing
+on a slip and not from forgetting. All of these figures come from simulated
+learners. \todo{false-proof rate of the core loop on fresh seeds and on real students' answers}

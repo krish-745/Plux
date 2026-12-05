@@ -50,7 +50,7 @@ trade-off. Option~A closes the gap: the weekly schedule is rebuilt to raise the
 skill to 0.75 while the semester plan stays. Option~B pivots to the goal that
 best fits the evidence and re-solves the remaining semesters. Nothing changes
 until the student chooses, and Plux never changes a goal on its own. In the
-synthetic set, 24 profiles are tagged to exercise this path.
+synthetic set, 31 profiles whose claims exceed their tested level exercise this path.
 
 \subsection{Student overrides}
 Students can reject a recommended course, restore it, change their goal or
@@ -156,8 +156,8 @@ reject CS201 instead is refused, because it is registered for the current term.
 Version~3 follows a struggle. Riya answers ten questions on recursion at a score
 of 0.2 without getting three right in a row. This is the wheel-spin rule: ten
 attempts, the number Beck and Gong use, without a run of three correct answers.
-In the live rule the attempts count across all topics of her current course, so
-a student cannot hide a stuck topic behind an easy neighbour. The semester plan
+The live rule counts attempts on each topic separately, and a run of three
+correct answers on that topic ends the count. The semester plan
 does not move, since T2 changes the week: a repair path of arrays, pointers, call
 stack and recursion takes the place of the lesson, and trees, dynamic programming
 and discrete graphs are deferred behind it. The same ten
@@ -182,11 +182,25 @@ reopens so the student can pivot instead. The choice is the only thing kept, and
 choosing again, or clearing it, restores the earlier offer as a new forward
 version rather than rolling the log back.
 
+\subsection{The same persona after strong and weak evidence}
+The brief asks that adaptation be shown on simulated personas, for instance the
+same persona after a strong and after a weak quiz. Our metamorphic suite does
+exactly this for every development student: it replays the student twice, once
+with weak and once with strong evidence on a prerequisite whose dependent topic
+is waiting in the week, and compares the two weeks. For S028, the student of
+Table~\ref{tab:realplan}, strong answers on insertion sort prove it, and the
+dependent topic, loop invariants, is released from hold and moves earlier in the
+week; with weak answers it stays behind its prerequisite. The same contrast held
+for all 97 students to whom it applied; for the other 35 no unproven
+prerequisite--dependent pair with at least two items in the week existed.
+
 \subsection{Does the plan move as it should?}
 We test adaptation metamorphically on 132 development students: change one
 input and check that the plan moves in the expected direction, or that Plux
 states why it cannot. With fewer weekly hours the load fell or an infeasibility
 was stated with options in 97 of 97 cases; a better prerequisite score moved the
 plan forward in 97 of 97; removing a course replanned around it in 96 of 96; and
-a goal switch changed the plan in all 132 cases. A fifth relation, re-ordering
-the week as an examination approaches, is not yet implemented.
+a goal switch changed the plan in all 132 cases. A fifth relation, switching to
+a sprint week when an examination is within 10 days, now has an engine hook, but
+the stored run predates it and reports it as not implemented.
+\todo{rerun the metamorphic suite on the submitted build, with the core loop live and the exam-date relation}

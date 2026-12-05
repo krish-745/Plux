@@ -44,6 +44,14 @@ Self-report, course grade & prior & never alone \\
 \end{tabular}
 \end{table}
 
+The weights and the Beta belief below drive the plan: they set priors, order the
+week and detect struggle and divergence. Once a student has answered practice
+questions on a skill, the core loop of Section~\ref{sec:mastery} keeps its own
+score for that skill and alone decides whether it is proven and when it returns
+for review; the planner reads that verdict in place of its own. A proof that the
+belief reached from placement or an examination answer is kept as history until
+the core loop has seen the skill.
+
 A prior is a Beta distribution whose mean is the starting estimate and whose
 total weight is how firmly the system holds it. Plux seeds each skill as
 \begin{equation}
@@ -64,22 +72,29 @@ grade is known.
 For an answer with raw score $y \in [0,1]$ on the student's $k$-th attempt, the
 effective weight is
 \begin{equation}
-w = w_s\Bigl(1+\tfrac{a}{100}\Bigr)\,e^{-0.15(k-1)}\,\tau\,\gamma,
+w = w_s\Bigl(1+\tfrac{a}{100}\Bigr)\,\gamma,
 \label{eq:weight}
 \end{equation}
-where $a$ is the assessment's share of the course mark, $\tau \le 1$ penalises
-very slow answers and $\gamma = 0.3$ when an answer is both very fast and wrong
-(a likely guess), $\gamma = 1$ otherwise. The score is corrected for the item's
-difficulty $b_i$,
+where $a$ is the assessment's share of the course mark and $\gamma = 0.3$ when an
+answer is both very fast (under 15\% of the expected time) and wrong (a score
+under 0.5, a likely guess), $\gamma = 1$ otherwise. The score itself is reduced
+for extra attempts and slow answers,
 \begin{equation}
-\tilde y = \sigma\bigl(\operatorname{logit}(y) - b_i\bigr),
+y_{\text{eff}} = y\,e^{-0.15(k-1)}\,\rho,\qquad
+\rho = e^{-0.10\max(0,\,r-1.5)},
 \end{equation}
-and the skill's Beta belief is updated as
+with $r$ the ratio of the time taken to the expected time, and corrected for the
+item's difficulty $b_i$,
+\begin{equation}
+\tilde y = \sigma\bigl(\operatorname{logit}(y_{\text{eff}}) - b_i\bigr).
+\end{equation}
+The skill's Beta belief is then updated as
 \begin{equation}
 \alpha \leftarrow \alpha + w\,\tilde y, \qquad
 \beta \leftarrow \beta + w\,(1-\tilde y),
 \end{equation}
-after a slow decay towards the prior. A hidden-Markov step allows a skill to be
+after forgetting, which pulls an idle skill's mean towards a retained floor of
+0.30 with a half-life of 60 days. A hidden-Markov step allows a skill to be
 learned between attempts. Figure~\ref{fig:update} traces one update. The
 weights were chosen in simulation on synthetic students of known skill, not
 fitted to real learning data; we state this in the product and will refit them
@@ -88,8 +103,8 @@ once real usage exists.
 \begin{figure}[t]\centering
 \figUpdate
 \caption{One evidence update: weight by source (Eq.~\ref{eq:weight}), correct
-for difficulty, update the Beta belief, then test the proof rule of
-Section~\ref{sec:mastery}.}
+for difficulty and update the Beta belief; the proof decision itself is made by
+the core loop of Section~\ref{sec:mastery}.}
 \label{fig:update}
 \end{figure}
 
@@ -147,10 +162,12 @@ The solution fixes courses by term, which is the semester level. The weekly
 level is composed from it by code, not by the solver. For the current term,
 Plux takes the courses planned in it and the student's weekly hours, and spends
 the minutes in a fixed order: short checks first, since other topics wait on
-them; then repair paths opened by a struggle trigger; then paths that close a
-gap the student chose to close; then lessons. Lessons go first to the topics of
-the current term's courses, up to a fixed share of the week, then to the goal's
-topics, and time that one side leaves unused passes to the other. A topic that
+them, which include the reviews the core loop has put due; then repair paths
+opened by a struggle trigger; then paths that close a gap the student chose to
+close; then lessons. Lessons go first to the topics of the current term's
+courses, up to a fixed share of the week (60\% by default), then to the goal's
+topics, and time that one side leaves unused passes to the other. Repairs take at
+most half of the time on their side. A topic that
 does not fit is left out with a stated reason: it waits on a check, it waits on
 a struggling prerequisite, it has no time left this week, or the catalogue has no
 material for it. Interests only reorder what is already scheduled. Because the

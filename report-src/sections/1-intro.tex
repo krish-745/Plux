@@ -33,9 +33,9 @@ conversation. Our contributions are:
   constraint group, re-checks each plan with an independent verifier, and
   answers impossible requests with the nearest valid alternative
   (Sections~\ref{sec:pers} and~\ref{sec:adapt});
-  \item a conservative proof rule for mastery, based on a lower confidence
-  bound and distinct passed items, tested in simulation against students whose
-  true skill is known (Section~\ref{sec:mastery});
+  \item a conservative proof rule for mastery, which asks for clean passes from two
+  question families and then one fresh unaided answer, with reviews scheduled by
+  FSRS, tested in simulation against students whose true skill is known (Section~\ref{sec:mastery});
   \item a knowledge base of four programmes whose every fact is traceable to a
   hashed source (Section~\ref{sec:data}).
 \end{enumerate}
@@ -101,8 +101,8 @@ Study 0 to 2 hours a week outside class & Q14 & 25 & 27 \\
 \end{table}
 
 Three fictional personas distilled from the survey and interview patterns
-anchor every design review (Table~\ref{tab:personas}); the 154 synthetic
-profiles of Section~\ref{sec:data} extend them to 14 goal types and their edge
+anchor every design review (Table~\ref{tab:personas}); the 169 synthetic
+profiles of Section~\ref{sec:data} extend them to 13 goal types and their edge
 cases.
 
 \begin{table}[t]\centering
@@ -159,9 +159,9 @@ plan & 78\% use AI chat tools (Q21) & 0 invented; 20/20 returned \\
 Should & Fast first proof & First proven skill within 10 minutes & 36\% did nothing towards their goal (Q10) & Untested \\
 Should & Graceful failure & A model timeout never surfaces as an error &
 Brief & Fallbacks in code \\
-Should & Reproducible plans & Same state yields the same plan & Brief & \todo{measure} \\
+Should & Reproducible plans & Same state yields the same plan & Brief & Same plan hash on every run (fake-model mode) \\
 Could & Responsiveness & First lesson in $\approx$3\,s; a plan in
-$\approx$10\,s & Brief & \todo{measure} \\
+$\approx$10\,s & Brief & Routes without a model call: p95 184\,ms; real model \todo{measure} \\
 \bottomrule
 \end{tabular}
 \end{table*}
