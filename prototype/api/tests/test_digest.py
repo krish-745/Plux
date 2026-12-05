@@ -111,3 +111,24 @@ def test_untrusted_text_never_reaches_the_prompt(client, monkeypatch):
     f = _student_facts(client)
     blob = json.dumps(f)
     assert "note" not in blob and "who" not in f.get("student", {})
+
+
+def test_one_bad_student_is_skipped_not_a_500(client, monkeypatch):
+    from prototype.api.engine import world
+
+    real = digest.student_facts
+
+    def flaky(w, sid, beh=None):
+        if sid == "S026":
+            raise KeyError(sid)  # e.g. a student with no plan yet (C028 on the demo DB)
+        return real(w, sid, beh)
+
+    monkeypatch.setattr(digest, "student_facts", flaky)
+    n_all = len([s for s in world().student_ids if "~" not in s])
+    r = client.get("/api/admin/digest/cohort")
+    assert r.status_code == 200
+    st = r.json()["students"]
+    # S026 is made to fail and is left out; the seed may hold other students with no plan yet (C028), left out the same
+    # way. The route's view carries the count only (digest._view); cohort_facts() itself reports `unavailable`.
+    assert 0 < st["count"] <= n_all - 1
+    assert digest.cohort_facts(world())["students"]["unavailable"] >= 1

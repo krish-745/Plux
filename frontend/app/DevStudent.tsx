@@ -122,11 +122,11 @@ export default function DevStudent() {
   return (
     <>
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
-        style={{ ...btn, position: 'fixed', top: 8, right: 118, zIndex: 2147483647, font: '12px/1.2 system-ui, sans-serif', background: 'rgba(20,20,20,0.75)' }}>
+        style={{ ...btn, position: 'fixed', top: 88, right: 118, zIndex: 2147483647, font: '12px/1.2 system-ui, sans-serif', background: 'rgba(20,20,20,0.75)' }}>
         Student {open ? '▴' : '▾'}
       </button>
       {open && (
-        <div style={{ position: 'fixed', top: 40, right: 8, zIndex: 2147483647, width: 'min(340px, calc(100vw - 16px))', maxHeight: 'calc(100vh - 56px)', overflow: 'auto',
+        <div style={{ position: 'fixed', top: 120, right: 8, zIndex: 2147483647, width: 'min(340px, calc(100vw - 16px))', maxHeight: 'calc(100vh - 136px)', overflow: 'auto',
           padding: 12, font: '12px/1.4 system-ui, sans-serif', color: '#eee', background: 'rgba(16,16,16,0.96)', border: '1px solid #444', borderRadius: 8, display: 'grid', gap: 10 }}>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <b>Student</b>

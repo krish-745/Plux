@@ -23,7 +23,7 @@ export default function DevFeedback() {
         title="Dev only: show or hide the dev overlays (Agentation notes and the riffs pager)"
         style={{
           position: 'fixed',
-          top: 8,
+          top: 88,
           right: 8,
           zIndex: 2147483647,
           padding: '4px 8px',

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
@@ -341,3 +343,93 @@ def proof_rule(student_id: str | None = None, topic: str | None = None) -> dict:
         "params": gates, "rule": "D017", "gates": gates,
         "shadow": {"fast_k": "not in this build"}, "topics": rows,
     }
+
+
+# ---------------------------------------------------------------- read-only catalogue, bank and eval-bar views
+
+_EVAL_OUT = Path(__file__).resolve().parents[2] / "evals" / "out"
+
+
+@router.get("/catalogue/summary")
+def catalogue_summary() -> dict:
+    """Counts for the admin Catalogue tab: courses, and questions by trust and by needs_figure. Read only."""
+    with db.cursor() as cur:
+        cur.execute("SELECT count(*) AS n FROM kg_courses")
+        courses = cur.fetchone()["n"]
+        cur.execute("SELECT trust, count(*) AS n, count(*) FILTER (WHERE needs_figure) AS figures "
+                    "FROM kg_questions WHERE kind='question' GROUP BY trust ORDER BY trust")
+        rows = cur.fetchall()
+    by_trust = {r["trust"]: r["n"] for r in rows}
+    return {"courses": courses, "questions": sum(by_trust.values()), "by_trust": by_trust,
+            "needs_figure": sum(r["figures"] for r in rows)}
+
+
+@router.get("/catalogue/courses")
+def catalogue_courses(q: str = "", limit: int = 50, offset: int = 0) -> dict:
+    """A page of the course catalogue, by code. Read only."""
+    like = f"%{q.strip()}%"
+    limit, offset = max(1, min(int(limit), 200)), max(0, int(offset))
+    with db.cursor() as cur:
+        cur.execute("SELECT count(*) AS n FROM kg_courses WHERE course_code ILIKE %s OR name ILIKE %s", (like, like))
+        total = cur.fetchone()["n"]
+        cur.execute("SELECT course_code AS code, name, credits, semester, course_type, programmes, has_lab "
+                    "FROM kg_courses WHERE course_code ILIKE %s OR name ILIKE %s ORDER BY course_code LIMIT %s OFFSET %s",
+                    (like, like, limit, offset))
+        rows = [{**dict(r), "credits": float(r["credits"]) if r["credits"] is not None else None} for r in cur.fetchall()]
+    return {"total": total, "limit": limit, "offset": offset, "rows": rows}
+
+
+@router.get("/catalogue/questions")
+def catalogue_questions(trust: Trust = "all", figures_only: bool = False,
+                        limit: int = 50, offset: int = 0) -> dict:
+    """A page of the question bank with trust and needs_figure. Read only."""
+    limit, offset = max(1, min(int(limit), 200)), max(0, int(offset))
+    where = "q.kind='question' AND (%s='all' OR q.trust=%s) AND (NOT %s OR q.needs_figure)"
+    args = (trust, trust, figures_only)
+    with db.cursor() as cur:
+        cur.execute(f"SELECT count(*) AS n FROM kg_questions q WHERE {where}", args)
+        total = cur.fetchone()["n"]
+        cur.execute(f"SELECT q.id, left(q.question_text, 160) AS text, q.format, q.trust, q.needs_figure "
+                    f"FROM kg_questions q WHERE {where} ORDER BY q.id LIMIT %s OFFSET %s", (*args, limit, offset))
+        rows = [dict(r) for r in cur.fetchall()]
+    return {"total": total, "limit": limit, "offset": offset, "rows": rows}
+
+
+def _read_eval(name: str) -> dict | None:
+    try:
+        return json.loads((_EVAL_OUT / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+@router.get("/eval-bars")
+def eval_bars() -> dict:
+    """The eval lab's bars from the repo's recorded runs in evals/out/*.json. Read only; a missing file is skipped."""
+    bars: list[dict] = []
+    meta = _read_eval("metamorphic.json")
+    if meta:
+        for key, lever in (meta.get("levers") or {}).items():
+            applicable = lever.get("applicable") or 0
+            if not applicable:
+                bars.append({"id": f"lever:{key}", "title": f"Lever relation: {key.replace('_', ' ')}", "source": "metamorphic.json",
+                             "now": None, "bar": 1.0, "unit": "share", "status": lever.get("status") or "NOT_IMPLEMENTED",
+                             "detail": f"{lever.get('not_implemented', 0)} not implemented"})
+                continue
+            rate = lever.get("pass_rate")
+            bars.append({"id": f"lever:{key}", "title": f"Lever relation: {key.replace('_', ' ')}", "source": "metamorphic.json",
+                         "now": rate, "bar": 1.0, "unit": "share", "status": lever.get("status") or ("PASS" if rate == 1 else "FAIL"),
+                         "detail": f"{lever.get('passed', 0)} of {applicable} students"})
+    side = _read_eval("side_questions.json")
+    if side:
+        for gate, ok in (side.get("gates") or {}).items():
+            bars.append({"id": f"side:{gate}", "title": f"Side questions: {gate.replace('_', ' ')}", "source": "side_questions.json",
+                         "now": None, "bar": None, "unit": "gate", "status": "PASS" if ok else "FAIL", "detail": ""})
+    cov = _read_eval("source_coverage.json")
+    if cov:
+        for graph, kinds in cov.items():
+            q = (kinds or {}).get("questions") if isinstance(kinds, dict) else None
+            if isinstance(q, dict) and q.get("share") is not None:
+                bars.append({"id": f"source:{graph}", "title": f"Questions with a recorded source: {graph}", "source": "source_coverage.json",
+                             "now": q["share"], "bar": 1.0, "unit": "share", "status": "PASS" if q["share"] >= 1 else "FAIL",
+                             "detail": f"{q.get('recorded', 0)} of {q.get('total', 0)}"})
+    return {"bars": bars, "generated_at": (meta or {}).get("generated_at")}

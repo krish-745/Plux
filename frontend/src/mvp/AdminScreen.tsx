@@ -18,6 +18,7 @@ import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, Recen
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
 import { hideUnbuilt } from '@/base/demoFlags'
+import { LiveCatalogue, LiveEvalBars, LiveJudgePresets, LiveProofRule } from './AdminLiveTabs'
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
 
@@ -32,7 +33,7 @@ const TABS = [
 ] as const
 type Tab = (typeof TABS)[number]['id']
 /** The demo build drops the tabs that hold only sample data (the judge presets run on sample personas; the catalogue tab is the sample bank). */
-const SHOWN = hideUnbuilt ? TABS.filter((x) => x.id !== 'presets' && x.id !== 'catalogue') : TABS
+const SHOWN = TABS // the demo build shows these tabs too: live versions (AdminLiveTabs), never the sample ones
 /** The part of the hash after `#admin/`, kept live. */
 function useTab(): Tab {
   const read = (): Tab => {
@@ -170,7 +171,7 @@ export default function AdminScreen() {
           </a>
         ))}
       </nav>
-      {tab === 'presets' && <JudgePresets />}
+      {tab === 'presets' && (hideUnbuilt ? <LiveJudgePresets key={liveSid} sid={liveSid} /> : <JudgePresets />)}
       {tab === 'courses' && <AdminCourses />}
       {tab === 'turns' && (
         <>
@@ -190,13 +191,13 @@ export default function AdminScreen() {
       {tab === 'system' && (
         <>
           <BackendStatus />
-          {!hideUnbuilt && <ProofRule />}
+          {hideUnbuilt ? <LiveProofRule /> : <ProofRule />}
         </>
       )}
       {tab === 'evals' && (
         <>
           <RecentCalls />
-          {!hideUnbuilt && <EvalLab />}
+          {hideUnbuilt ? <LiveEvalBars /> : <EvalLab />}
         </>
       )}
 
@@ -360,7 +361,7 @@ export default function AdminScreen() {
       </section>
       )}
 
-      <QuestionBank />
+      {hideUnbuilt ? <LiveCatalogue /> : <QuestionBank />}
       </>
       )}
       {tab === 'students' && (

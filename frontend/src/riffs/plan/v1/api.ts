@@ -3,13 +3,13 @@ import { DAYS, type Day, type ProofState } from './data'
 import type { RawDegree, RawGoals, RawLogEntry, RawPlanDays } from './live'
 import { applyLive, plan } from './state'
 
-export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
+export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; done?: boolean; items?: Array<{ id: string; done?: boolean }> }> }
 export type SemesterTimeline = { today?: string; term_start?: string | null; term_end?: string | null; week_now?: number; weeks?: number; spans?: { kind: string; label: string; start: string; end: string; start_week: number; end_week: number }[] }
 export type SemesterResponse = { timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
 export type PastResponse = { weeks?: unknown[] }
 export type PlanLogEntry = { version?: number; can_put_back?: boolean } & Record<string, unknown>
 export type PlanLogResponse = { entries?: PlanLogEntry[]; next_before?: number | null }
-export type ModelResponse = { topics?: Array<{ topic: string; name?: string; state: ProofState; bar?: unknown }> }
+export type ModelResponse = { topics?: Array<{ topic: string; name?: string; state: ProofState; bar?: unknown; for_goal?: boolean }> }
 
 /** Live numbers only when /plan/week answered; otherwise undefined, so the screen keeps its sample values (never "0 min"). */
 export function adaptWeek(raw: WeekResponse, live: boolean, sample: Day[] = DAYS) {
