@@ -405,6 +405,10 @@ export function GlassSlideToConfirm({
      * of the fill, which covers the label behind the thumb.
      */
     let scratch: HTMLCanvasElement | null = null
+    /* Funda: the label's picture is taken once per text and size, not on every frame (drawDom walks the DOM and reads
+       its boxes; per frame it forced a layout whenever the page was animating). */
+    let shot: HTMLCanvasElement | null = null
+    let shotKey = ''
     const paintBand = (back: CanvasRenderingContext2D, origin: DOMRect) => {
       const band = shimmering ? part('band') : null
       const lit = band?.firstElementChild
@@ -418,8 +422,20 @@ export function GlassSlideToConfirm({
       const dpr = Math.min(2, window.devicePixelRatio || 1)
       scratch.width = Math.ceil(wide * dpr)
       scratch.height = Math.ceil(tall * dpr)
+      const key = `${lit.textContent}|${wide}|${tall}|${dpr}`
+      if (key !== shotKey || !shot) {
+        shot ??= document.createElement('canvas')
+        shot.width = scratch.width
+        shot.height = scratch.height
+        const cam = shot.getContext('2d')
+        if (!cam) return
+        cam.setTransform(dpr, 0, 0, dpr, 0, 0)
+        drawDom(cam, lit, { origin: at })
+        shotKey = key
+      }
+      pen.setTransform(1, 0, 0, 1, 0, 0)
+      pen.drawImage(shot, 0, 0)
       pen.setTransform(dpr, 0, 0, dpr, 0, 0)
-      drawDom(pen, lit, { origin: at })
       const mid = lane.left + lane.width / 2 - at.left
       const half = SHIMMER.spread * (lit.textContent ?? '').length
       const light = pen.createLinearGradient(mid - half, 0, mid + half, 0)

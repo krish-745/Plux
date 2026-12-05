@@ -7,12 +7,12 @@
  *         it is on (the `ui-status` working glyph), each step rising in out of the blur as the last one blurs away
  *   open  the frame's own surface opens out to the edges of the screen (a door you walk through); what was inside it
  *         rushes past, scaling up into a motion blur
- *   out   the whole thing lets go in a blur, and the place is there
+ *   out   the whole thing fades and the place is there
  *
  * The caller keeps the clock: it moves `at` through `steps`, then sets `phase` to 'open' and later 'out'.
  * `inline` fills its positioned parent (the Board's stage) instead of the screen. Reduced motion: crossfades only.
  */
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { Beam } from '@/agent/fx'
 import './entering.css'
 
@@ -34,9 +34,27 @@ export function Entering({ art, title, steps, at, phase = 'work', inline = false
   tint?: string
 }) {
   const done = at >= steps.length
+  const el = useRef<HTMLDivElement>(null)
+  /* Full screen, the page under it is not seen: say so on <html>, and the sky, the glass and Plux hold still
+     (Sky.tsx, glass/engine.ts, FundaAvatar.tsx) until it lets go. Inline (the Board) the page around it stays live. */
+  useEffect(() => {
+    if (inline) return
+    const html = document.documentElement
+    html.setAttribute('data-entering', '')
+    return () => html.removeAttribute('data-entering')
+  }, [inline])
+  /* The door opens by scale, not by clip-path (a composited transform, not a repaint of the screen each frame):
+     how far it has to grow to reach the edges of what it fills. */
+  useEffect(() => {
+    const box = el.current
+    if (!box) return
+    const r = box.getBoundingClientRect()
+    box.style.setProperty('--en-sx', String(Math.max(1, r.width / 380) * 1.02))
+    box.style.setProperty('--en-sy', String(Math.max(1, r.height / 232) * 1.02))
+  }, [])
   const line = done ? 'Ready' : steps[at]!
   return (
-    <div className="en" data-inline={inline ? '' : undefined} data-phase={phase} role="status" aria-live="polite" aria-label={`${title}: ${line}`} style={{ '--en-tint': tint } as CSSProperties}>
+    <div ref={el} className="en" data-inline={inline ? '' : undefined} data-phase={phase} role="status" aria-live="polite" aria-label={`${title}: ${line}`} style={{ '--en-tint': tint } as CSSProperties}>
       <i className="en-scrim" aria-hidden="true" />
       <i className="en-door" aria-hidden="true" />
       <div className="en-frame">

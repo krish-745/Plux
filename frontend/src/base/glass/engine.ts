@@ -2582,6 +2582,12 @@ function createEngine(): GlassEngine | null {
   const frame = (now: number) => {
     raf = 0
     if (dead) return
+    // Funda: a full-screen entrance (Entering) covers the page; the glass under it is not seen, so it waits.
+    if (document.documentElement.hasAttribute('data-entering')) {
+      last = now
+      raf = requestAnimationFrame(frame)
+      return
+    }
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const still = reduced.matches

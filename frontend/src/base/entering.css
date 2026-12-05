@@ -9,7 +9,7 @@
 .en[data-inline] .en-scrim { border-radius: inherit; }
 
 /* the door: the frame's own surface, which opens out to the edges on 'open' */
-.en-door { position: absolute; inset: 0; background: var(--stock, #2a2826); clip-path: inset(calc(50% - var(--en-h) / 2) calc(50% - var(--en-w) / 2) round var(--en-r)); opacity: 0; transition: clip-path var(--en-open, 640ms) var(--en-move), opacity 120ms linear; }
+.en-door { position: absolute; top: calc(50% - var(--en-h) / 2); left: calc(50% - var(--en-w) / 2); width: var(--en-w); height: var(--en-h); border-radius: var(--en-r); background: var(--stock, #2a2826); opacity: 0; transform-origin: center; will-change: transform; transition: transform var(--en-open, 640ms) var(--en-move), border-radius var(--en-open, 640ms) var(--en-move), opacity 120ms linear; }
 
 /* the frame rises out of the motion blur, a beat after the scrim */
 .en-frame { position: relative; width: var(--en-w); height: var(--en-h); animation: en-rise 620ms var(--m-out) 140ms both; }
@@ -30,8 +30,7 @@
 .en-pips > i[data-on=''] { background: var(--en-tint, var(--brand-amber)); }
 
 /* open: the door opens out to the edges; what was in the frame rushes past into a motion blur */
-.en[data-phase='open'] .en-door, .en[data-phase='out'] .en-door { opacity: 1; clip-path: inset(0 round 0); }
-.en[data-inline][data-phase='open'] .en-door, .en[data-inline][data-phase='out'] .en-door { clip-path: inset(0 round var(--en-r)); }
+.en[data-phase='open'] .en-door, .en[data-phase='out'] .en-door { opacity: 1; transform: scale(var(--en-sx, 4), var(--en-sy, 4)); border-radius: 2px; }
 .en[data-phase='open'] .en-frame, .en[data-phase='out'] .en-frame { animation: en-through var(--en-open, 640ms) var(--en-move) both; }
 
 /* out: the whole thing lets go in a blur and the place is there */
@@ -41,12 +40,12 @@
 @keyframes en-rise { from { opacity: 0; translate: 0 calc(var(--m-rise) * 3); scale: 0.95; filter: blur(calc(var(--m-blur) * 4)); } }
 @keyframes en-in { from { opacity: 0; translate: 0 calc(var(--m-rise) * 2); filter: blur(calc(var(--m-blur) * 2)); } }
 @keyframes en-step { from { opacity: 0; translate: 0 var(--m-rise); filter: blur(calc(var(--m-blur) * 2)); } }
-@keyframes en-through { to { opacity: 0; scale: 1.6; filter: blur(14px); } }
-@keyframes en-leave { to { opacity: 0; filter: blur(10px); scale: 1.03; } }
+@keyframes en-through { to { opacity: 0; scale: 1.5; filter: blur(8px); } }
+@keyframes en-leave { to { opacity: 0; } } /* the door is one flat colour: blurring it at full screen cost frames and showed nothing */
 
 @media (prefers-reduced-motion: reduce) {
   .en-frame, .en-art, .en-title, .en-line, .en-pips, .en-step { animation: en-fade 160ms linear both; }
-  .en-door { transition: opacity 160ms linear; clip-path: none; }
+  .en-door { transition: opacity 160ms linear; }
   .en[data-phase='open'] .en-frame, .en[data-phase='out'] .en-frame { animation: none; opacity: 0; transition: opacity 160ms linear; }
   .en[data-phase='out'] { animation: en-fade 200ms linear reverse both; }
 }

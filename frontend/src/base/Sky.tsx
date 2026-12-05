@@ -144,7 +144,9 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
     sized.observe(c)
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame)
-      if (document.hidden) return
+      /* hidden tab, or a full-screen entrance over the page (Entering): nothing of the sky is seen, so it holds still,
+         which also leaves the entrance's scrim blur a still picture to blur */
+      if (document.hidden || document.documentElement.hasAttribute('data-entering')) return
       lastMs = ms
       draw(ms, false)
     }

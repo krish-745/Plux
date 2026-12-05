@@ -276,3 +276,6 @@ html[data-edition='mvp'][data-plux-out] header.top:not(.no-m) { padding-right: c
   .ar1-tron-num { font-size: 30px; }
   .ar1-tron-screen { gap: 4px; }
 }
+
+/* under a full-screen entrance the band holds still (Entering sets data-entering): nothing under the scrim moves */
+html[data-entering] .ar1-tron-roll { animation-play-state: paused; }

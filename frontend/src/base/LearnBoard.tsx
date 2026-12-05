@@ -5,7 +5,7 @@
 import { ENTER, Entering } from './Entering'
 import { placeHref } from './places'
 import { goPlace } from './placeNav'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
 import AnswerChoices from './AnswerChoices'
@@ -2075,18 +2075,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
-                <ComposerPrimitive.Root className="field" inert={!S.typing}>
-                  <ComposerPrimitive.Input
-                    ref={(el: HTMLTextAreaElement | null) => {
-                      b.inputEl.current = el
-                    }}
-                    rows={1}
-                    maxRows={1}
-                    placeholder={b.placeholder()}
-                    aria-label="Your message"
-                    tabIndex={S.typing ? 0 : -1}
-                  />
-                </ComposerPrimitive.Root>
+                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
               ) : (
               <form
                 className="field"
@@ -2801,3 +2790,16 @@ function IntroDemo({ art }: { art: string }) {
     </div>
   )
 }
+
+/* The dock's composer, kept out of the board's renders: the board re-renders on every beat, and assistant-ui's input
+   (react-textarea-autosize) measured itself, forcing a layout, each time. It only needs its own props. */
+const BoardComposer = memo(function BoardComposer({ typing, placeholder, into }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null } }) {
+  const ref = useCallback((el: HTMLTextAreaElement | null) => {
+    into.current = el
+  }, [into])
+  return (
+    <ComposerPrimitive.Root className="field" inert={!typing}>
+      <ComposerPrimitive.Input ref={ref} rows={1} maxRows={1} placeholder={placeholder} aria-label="Your message" tabIndex={typing ? 0 : -1} />
+    </ComposerPrimitive.Root>
+  )
+})

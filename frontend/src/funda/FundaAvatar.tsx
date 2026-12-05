@@ -148,13 +148,24 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
       L.engine.setLook(null, L.clock, TURN_TIME)
       L.aiming = false
     }
+    let box: DOMRect | null = null
+    let boxAt = 0
+    const rebox = () => void (boxAt = 0)
+    addEventListener('scroll', rebox, { passive: true, capture: true })
+    addEventListener('resize', rebox)
     /** Upstream's follow, facing the viewer: no quarter turn towards its settings panel, no spin. */
     const aim = () => {
       if (!STATE_BY_ID.get(L.engine.state)?.baseFace) {
         release()
         return
       }
-      const box = canvas.current?.getBoundingClientRect()
+      /* Where the face sits, read a few times a second, not every frame: a per-frame read forced a whole layout
+         whenever anything else on the page was animating (a page lean, a studio's entrance). */
+      const now = performance.now()
+      if (!boxAt || now - boxAt > 200) {
+        box = canvas.current?.getBoundingClientRect() ?? null
+        boxAt = now
+      }
       if (!box || box.width === 0 || box.height === 0) return
       if (!L.aiming) L.turnSince = L.clock
       if (L.glance && L.clock > L.glance.until) L.glance = null
@@ -171,7 +182,7 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
     if (io && canvas.current) io.observe(canvas.current)
     const tick = (ms: number) => {
       raf = requestAnimationFrame(tick)
-      if (!shown || document.hidden) {
+      if (!shown || document.hidden || document.documentElement.hasAttribute('data-entering')) {
         last = 0
         return
       }
@@ -211,6 +222,8 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
       raf = requestAnimationFrame(tick)
     }
     return () => {
+      removeEventListener('scroll', rebox, { capture: true })
+      removeEventListener('resize', rebox)
       cancelAnimationFrame(raf)
       io?.disconnect()
       window.removeEventListener('pointermove', onMove)
