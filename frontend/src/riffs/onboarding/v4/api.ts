@@ -33,7 +33,13 @@ export const draft = (id: string) => get<Draft>(at(id))
 export const saveStep = (id: string, step: string, value: Record<string, unknown>) =>
   api<{ saved: string; next_step: string }>(at(id), { method: 'PATCH', json: { step, value } })
 export const nextCheck = (id: string) => post<Record<string, unknown>>(`${at(id)}/check/next`)
-export interface CheckAnswerBody { item_id: string; response: number | null; dont_know: boolean; seconds: number }
+/** The test-out (prototype/api/onboarding_v4.py): subjects with enough trusted questions, the strength, then its items. */
+export interface Teachable { code: string; name: string; semester?: number | null; questions?: number }
+export const teachableLive = (id: string) => get<{ subjects: Teachable[] }>(`${at(id)}/teachable`).then((r) => r.subjects ?? [])
+export const saveTeach = (id: string, code: string | null) => post<{ saved: string; code: string | null }>(`${at(id)}/teach`, { code })
+export const nextTestout = (id: string) => post<Record<string, unknown>>(`${at(id)}/testout/next`)
+export const answerTestout = (id: string, body: CheckAnswerBody) => post<Record<string, unknown>>(`${at(id)}/testout/answer`, body)
+export interface CheckAnswerBody { item_id: string; response: number | number[] | string | null; dont_know: boolean; seconds: number }
 export const answerCheck = (id: string, body: CheckAnswerBody) => post<Record<string, unknown>>(`${at(id)}/check/answer`, body)
 export const skipCheck = (id: string) => post<Record<string, unknown>>(`${at(id)}/check/skip`)
 export const askGuide = (id: string, text: string, step?: string) => post<Record<string, unknown>>(`${at(id)}/ask`, { text, step })
@@ -66,31 +72,63 @@ export function sharpenValue(choice: string, opts: Options | null) {
 }
 
 /** PATCH step `background`. `notPassed` holds core CODES from the live past_cores; anything else is dropped. */
-export function backgroundValue(programmeName: string, semester: number, notPassed: string[], cores: PastCore[] | null, opts: Options | null) {
+export function backgroundValue(programmeName: string, semester: number, notPassed: string[], cores: PastCore[] | null, opts: Options | null, cgpa?: number | null) {
   const programme = opts?.programmes.find((p) => norm(p.name) === norm(programmeName))?.name ?? programmeName
   const codes = new Set((cores ?? []).map((c) => c.code))
-  return { programme, semester, not_passed: notPassed.filter((c) => codes.has(c)) }
+  const base = { programme, semester, not_passed: notPassed.filter((c) => codes.has(c)) }
+  // a typed CGPA the student gave (the route takes 0 to 10); never sent when unknown
+  return typeof cgpa === 'number' && cgpa >= 0 && cgpa <= 10 ? { ...base, cgpa } : base
 }
 
-/** POST check/answer. MCQ is graded on the option INDEX (prototype/api/grading.py), never the text. */
+/** The live teachable subject a sample topic name stands for (normalised name match), or null. */
+export function teachCode(topic: string, subjects: Teachable[] | null | undefined): string | null {
+  const n = norm(topic)
+  const hit = subjects?.find((s) => norm(s.name) === n) ?? subjects?.find((s) => norm(s.name).includes(n) || n.includes(norm(s.name)))
+  return hit?.code ?? null
+}
+
+/** What a multi-select pick is carried as through Diagnostic's one string: the chosen option texts, as JSON. */
+export const packPicks = (picked: string[]) => JSON.stringify(picked)
+
+/** POST check/answer (or testout/answer). Per format (prototype/api/grading.py): MCQ is graded on the option INDEX,
+ *  msq on the list of indexes, numeric on the typed text. Never the option text. */
 export function checkAnswerBody(item: Item, pick: string, dontKnow: boolean, rawSeconds = 0): CheckAnswerBody {
   const seconds = Math.min(3600, Math.max(0, rawSeconds)) // the route takes 0 to 3600
   if (dontKnow) return { item_id: item.skill, response: null, dont_know: true, seconds }
+  if (item.format === 'numeric') {
+    const typed = pick.trim()
+    if (!typed) throw new Error('type an answer, or press Don’t know')
+    return { item_id: item.skill, response: typed.slice(0, 100), dont_know: false, seconds }
+  }
+  if (item.format === 'msq') {
+    let texts: unknown
+    try { texts = JSON.parse(pick) } catch { texts = null }
+    if (!Array.isArray(texts) || !texts.length) throw new Error('pick at least one option')
+    const idx = texts.map((t) => item.options.indexOf(String(t)))
+    if (idx.some((i) => i < 0)) throw new Error(`pick is not one of the question's options: ${pick}`)
+    return { item_id: item.skill, response: [...new Set(idx)].sort((x, y) => x - y), dont_know: false, seconds }
+  }
   const index = item.options.indexOf(pick)
   if (index < 0) throw new Error(`pick is not one of the question's options: ${pick}`)
   return { item_id: item.skill, response: index, dont_know: false, seconds }
 }
 
-/** Adapt the backend's public question to the riff's diagnostic item. Only MCQ with plain string options renders here
- *  (Diagnostic is multiple choice), so option i on screen is option i on the server. GAP: numeric and msq items
- *  (all the live bank serves today) need an input the riff doesn't have; they return null and the check is skipped. */
+/** Adapt the backend's public question to the riff's diagnostic item. mcq and msq need plain string options (option i
+ *  on screen is option i on the server); numeric needs none. Anything else (no format, or no gradable shape) is null,
+ *  and that one question falls back to a sample. */
 export function toCheckItem(raw: Record<string, unknown>, subject?: string): Item | null {
-  if (raw.format !== 'mcq' || !Array.isArray(raw.options) || raw.options.length === 0) return null
-  if (!raw.options.every((o) => typeof o === 'string' && o.trim())) return null
+  const format = raw.format
+  if (format !== 'mcq' && format !== 'msq' && format !== 'numeric') return null
+  let options: string[] = []
+  if (format !== 'numeric') {
+    if (!Array.isArray(raw.options) || raw.options.length === 0) return null
+    if (!raw.options.every((o) => typeof o === 'string' && o.trim())) return null
+    options = raw.options as string[]
+  }
   const ask = String(raw.text ?? raw.stem ?? '')
   const itemId = String(raw.item_id ?? '')
   if (!itemId || !ask) return null
-  return { skill: itemId, subject: subject ?? 'Onboarding check', source: 'Backend onboarding check', ask, options: raw.options as string[], right: '' }
+  return { skill: itemId, subject: subject ?? 'Onboarding check', source: 'Backend onboarding check', ask, options, right: '', format }
 }
 
 /** Finish the draft. If the check is the only thing left (not started, cut short, or reset by an edit-back), skip it

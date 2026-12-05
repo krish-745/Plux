@@ -23,11 +23,11 @@ const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
 export function liveStep(raw: RawToday | undefined): Step | null {
   const b = raw?.step
   if (!b) return null
-  return { id: `blk-${b.topic ?? 'step'}`, title: b.topic_name ?? b.topic ?? 'Your step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Next on your plan'), min: b.minutes ?? 0 }
+  return { id: `blk-${b.topic ?? 'step'}`, title: b.topic_name ?? b.topic ?? 'Your step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Next on your plan'), min: b.minutes ?? 0, topic: b.topic }
 }
 
 export const liveAlts = (raw: RawToday | undefined): Step[] =>
-  (raw?.alternatives ?? []).map((b) => ({ id: `blk-${b.topic ?? ''}`, title: b.topic_name ?? b.topic ?? 'Another step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Another way in'), min: b.minutes ?? 0 }))
+  (raw?.alternatives ?? []).map((b) => ({ id: `blk-${b.topic ?? ''}`, title: b.topic_name ?? b.topic ?? 'Another step', why: b.why ?? '', rule: cap(b.reason_words ?? 'Another way in'), min: b.minutes ?? 0, topic: b.topic }))
 
 /** What the page says when no step is open. */
 export const noStepWords = (raw: RawToday | undefined) =>
@@ -57,7 +57,7 @@ export function adaptDeck(raw: RawDeck | undefined): { cards: Card[]; answered: 
     const name = c.topic_name ?? c.topic
     const k = KINDS[c.kind] ?? KINDS.practice
     const ask = [c.stem, c.text].filter(Boolean).join(' ')
-    cards.push({ id: `dk-${c.question_id}`, kind: k.kind, title: name, line: k.line(name), optional: c.kind === 'chocolate', q: { ask, options: [...c.options, 'Don’t know'], right: '', says: '' }, live: { questionId: c.question_id }, skill: c.topic })
+    cards.push({ id: `dk-${c.question_id}`, kind: k.kind, title: name, line: k.line(name), optional: c.kind === 'chocolate', q: { ask, options: [...c.options, 'Don’t know'], right: '', says: '' }, live: { questionId: c.question_id }, topic: c.topic, skill: c.topic })
     const r = results.get(c.question_id)
     if (r !== undefined) answered[`dk-${c.question_id}`] = r ? 'right' : 'wrong'
   }

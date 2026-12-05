@@ -113,6 +113,10 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
       setHash(location.hash)
       window.scrollTo(0, 0)
     }
+    /* A change of place into /mvp (goPlace → router.push) can mount this before the router writes the URL: with /mvp's
+       code already loaded, a second trip to the Board read no hash and drew the landing. pushState fires no
+       hashchange, so read the URL again once mounted. */
+    if (location.hash !== hash) sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
     // eslint-disable-next-line react-hooks/exhaustive-deps

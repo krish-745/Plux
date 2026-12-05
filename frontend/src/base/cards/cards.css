@@ -1,0 +1,222 @@
+/* The design system's cards (src/base/cards). Sizes scale with the card (em off --hc-w). Skill cards (kc-) sit on the app's dark stock and colour means family;
+   task cards (kt-) are paper; packs (kp-) are a sealed wrapper; Arena rooms (ka-) are places. */
+/* Families: one hue each (DSA here). Colour means family, never proof. */
+
+/* Stock and rim */
+.kc-hold .holo-card__face--front { background: #1c1b19; }
+.kc-hold .holo-card__face--front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fam) 50%, transparent); }
+.fc-window { position: absolute; overflow: hidden; border-radius: calc(var(--hc-radius) - 6px); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.4); }
+.fc-pop { position: absolute; pointer-events: none; filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.42)); }
+.fc-pop img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fc-over { position: absolute; inset: 0; pointer-events: none; font-size: calc(var(--hc-w) * 0.036); }
+
+/* The name plate, in front of the art, across the art window's lower edge */
+.kc-plate { position: absolute; left: 7%; right: 7%; top: calc(56.5% - 1.5em); height: 3em; box-sizing: border-box; display: flex; align-items: center; gap: 0.8em; padding: 0 1em;
+  border-radius: 0.8em; background: #24221f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fam) 40%, transparent), 0 6px 14px rgb(0 0 0 / 0.4); }
+.kc-plate b { flex: 1; min-width: 0; font-size: 1.6em; font-weight: 760; font-variation-settings: 'ROND' 75; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kc-pips { display: flex; align-items: flex-end; gap: 0.22em; height: 1.1em; pointer-events: auto; }
+.kc-pips i { width: 0.34em; border-radius: 0.1em; background: rgb(255 255 255 / 0.16); }
+.kc-pips i:nth-child(1) { height: 45%; } .kc-pips i:nth-child(2) { height: 72%; } .kc-pips i:nth-child(3) { height: 100%; }
+.kc-pips i.on { background: var(--fam); }
+
+/* The lower half: one flowing column with explicit line heights, so nothing overlaps or spills */
+.kc-low { position: absolute; z-index: 2; left: 6%; right: 6%; top: calc(56.5% + 2.3em); bottom: 4.6%; display: flex; flex-direction: column; gap: 0.85em; font-size: calc(var(--hc-w) * 0.036); line-height: 1.25; }
+.kc-moves { list-style: none; margin: 0; padding: 0 0.15em; display: flex; flex-direction: column; flex: 1; justify-content: center; gap: 0.55em; }
+.kc-moves li { display: flex; align-items: center; gap: 0.7em; font-size: 1.04em; font-weight: 560; color: var(--soft); }
+.kc-moves li.done { color: var(--paper); }
+.kc-got { flex: none; width: 0.78em; height: 0.78em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28); }
+.kc-moves li.done .kc-got { background: var(--fam); box-shadow: none; }
+.kc-foot { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 0.75em; background: rgb(0 0 0 / 0.28); }
+.kc-foot div { display: flex; flex-direction: column; align-items: center; gap: 0.2em; padding: 0.6em 0.4em 0.65em; min-width: 0; }
+.kc-foot div + div { box-shadow: inset 1px 0 rgb(255 255 255 / 0.07); }
+.kc-foot dt { font-size: 0.68em; color: var(--faint); }
+.kc-foot dd { margin: 0; font-size: 0.92em; font-weight: 680; font-variation-settings: 'ROND' 60; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.kc-line { display: flex; align-items: center; justify-content: space-between; font-size: 0.72em; color: var(--faint); font-variant-numeric: tabular-nums; }
+.kc-set { display: inline-flex; align-items: center; gap: 0.45em; }
+
+/* Rarity marks: the shape carries proof, so it reads without colour */
+.kc-mark { flex: none; display: inline-block; width: 0.95em; height: 0.95em; background: var(--soft); }
+.kc-mark.m-new { border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.2px var(--faint); }
+.kc-mark.m-progress, .kc-mark.m-shaky { border-radius: 50%; }
+.kc-mark.m-shaky { background: var(--faint); }
+.kc-mark.m-proven { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--paper); }
+.kc-mark.m-advanced { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: var(--brand-amber); }
+
+/* Deck size: art, name plate with its proof mark, nothing else */
+.s-deck .fc-over { font-size: calc(var(--hc-w) * 0.072); }
+.kc-plate.s-deck { left: 9%; right: 9%; top: calc(79% - 1.25em); height: 2.5em; padding: 0 0.7em; gap: 0.5em; border-radius: 0.6em; }
+.kc-plate.s-deck b { font-size: 1.2em; }
+
+/* The proof ladder. Each rung changes the build, not just the shine:
+   Not started: a chalk sketch on the board. In progress: colour, matte, the art stays in its window. Shaky: the same, cooled and dimmed (filter, never opacity).
+   Proven: a thick band in the family colour, shard foil, the art breaks out. Advanced: full art, gold band, gold foil over the whole card. */
+.kc-hold .holo-card__face--front { isolation: isolate; }
+.kc-hold .holo-card__face--front::after { z-index: 3; }
+.kc-hold .fc-window { z-index: 1; }
+.kc-hold.p-new .holo-card__face--front { background: #161917; }
+.kc-hold.p-new .fc-window img { filter: grayscale(1) brightness(0.22) contrast(1.1); }
+.kc-hold.p-new .fc-pop { filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.12)); opacity: 1; }
+.kc-hold.p-new .fc-pop img { filter: brightness(0.92); }
+.kc-hold.p-new .holo-card__face--front::after { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.12); }
+.kc-hold.p-new .kc-plate { background: #1a1d1b; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 6px 14px rgb(0 0 0 / 0.35); color: var(--soft); }
+.kc-hold.p-new .kc-plate b { font-family: var(--board); font-weight: 400; letter-spacing: 0; }
+.kc-hold.p-new .kc-moves li, .kc-hold.p-new .kc-foot dd { color: var(--soft); }
+.kc-hold.p-new .kc-got { background: none !important; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.22) !important; }
+
+.kc-hold.p-progress .holo-card__face--front::after,
+.kc-hold.p-shaky .holo-card__face--front::after { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.16); }
+.kc-hold.p-progress .fc-window img { filter: saturate(0.7) brightness(0.85); }
+.kc-hold.p-shaky .holo-card__rotor { filter: saturate(0.3) brightness(0.7) hue-rotate(-8deg); }
+
+.kc-hold.p-proven .holo-card__face--front { background: linear-gradient(175deg, color-mix(in srgb, var(--fam) 16%, #1c1b19), #1c1b19 48%); }
+.kc-hold.p-proven .holo-card__face--front::after { box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.018) color-mix(in srgb, var(--fam) 78%, #000), inset 0 0 0 calc(var(--hc-w) * 0.022) rgb(0 0 0 / 0.35); }
+.kc-hold.p-proven .kc-plate { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fam) 70%, transparent), 0 6px 14px rgb(0 0 0 / 0.4); }
+
+.kc-hold.p-advanced { --fam: #e0b25c; }
+.kc-hold.p-advanced .holo-card__face--front { background: #1c1913; }
+.kc-hold.p-advanced .fc-window { border-radius: inherit; box-shadow: none; }
+.kc-hold.p-advanced .fc-window::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgb(14 12 9 / 0.82) 42%, rgb(14 12 9 / 0.94)); pointer-events: none; }
+.kc-hold.p-advanced .holo-card__face--front::after { box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.02) #c99a46, inset 0 0 0 calc(var(--hc-w) * 0.026) rgb(60 40 10 / 0.6), inset 0 calc(var(--hc-w) * 0.004) 0 calc(var(--hc-w) * 0.02) rgb(255 230 170 / 0.25); }
+.kc-hold.p-advanced .kc-plate { background: linear-gradient(180deg, #3a2e1a, #251e14); box-shadow: inset 0 0 0 1.5px #c99a46, 0 6px 16px rgb(0 0 0 / 0.5); }
+.kc-hold.p-advanced .kc-foot { background: rgb(0 0 0 / 0.38); }
+
+.kc-coin { flex: none; display: inline-grid; place-items: center; }
+.kc-coin img, .holo-card__face .kc-coin img { position: static; inset: auto; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45)); }
+
+/* Layers on the rotor face the front only, so a turned card shows its back clean */
+.fc-pop, .fc-over { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* Families: one hue each, from the app's palette. Colour means family, never proof. */
+.fam-code { --fam: #8fb8e8; } .fam-sys { --fam: #7cc4b8; } .fam-build { --fam: #e0955a; } .fam-math { --fam: #b9a0dc; }
+.fam-prod { --fam: var(--c-pis); } .fam-design { --fam: #e3a0b6; } .fam-quant { --fam: #d9c06a; } .fam-exam { --fam: #e07f74; }
+
+/* The back: the Board's chalkboard. Chalk white, the Board's hand, the creature drawn again in chalk. */
+.kc-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 7% 8% 7%; box-sizing: border-box;
+  background: radial-gradient(120% 70% at 30% 20%, rgb(255 255 255 / 0.05), transparent 60%), radial-gradient(90% 60% at 80% 90%, rgb(255 255 255 / 0.04), transparent 60%), #1b211e;
+  box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.03) #2a2620, inset 0 0 0 calc(var(--hc-w) * 0.034) rgb(0 0 0 / 0.4);
+  border-radius: inherit; color: rgb(244 241 236 / 0.9); font-family: var(--board); font-size: calc(var(--hc-w) * 0.04); line-height: 1.3; text-align: center; }
+.holo-card__face .kc-back-art { position: static; inset: auto; display: block; flex: none; width: 92%; height: 40%; object-fit: contain; margin-bottom: 0.4em; }
+.kc-back-name { font-size: 1.7em; font-weight: 400; }
+.kc-back-word { font-size: 0.9em; color: color-mix(in srgb, var(--fam) 80%, white); margin-top: 0.1em; }
+.kc-back-record { list-style: none; margin: 1.1em 0 0; padding: 0.9em 0 0; width: 100%; display: grid; gap: 0.45em; border-top: 1.5px dashed rgb(244 241 236 / 0.22); font-size: 0.95em; }
+.kc-back-record .none { color: rgb(244 241 236 / 0.5); }
+.kc-back-next { margin: auto 0 0; font-size: 0.95em; color: var(--brand-amber); }
+
+/* ── Task cards: our energy cards. A full-art field in the kind's colour with rays from the middle, the emblem big and lifted,
+   the kind on a band, the title big at the bottom. Nothing is a pill; nothing is foil. ── */
+.kt-hold { --kt: #c9a46a; }
+.kt-hold .holo-card__face--front { isolation: isolate; background: #15151a; }
+.kt-hold .holo-card__face--front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.kt-hold .fc-window { z-index: 1; border-radius: calc(var(--hc-radius) - 3px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  background:
+    linear-gradient(180deg, transparent 52%, rgb(10 10 14 / 0.55) 70%, rgb(10 10 14 / 0.92) 100%),
+    repeating-conic-gradient(from 0deg at 50% 38%, rgb(255 255 255 / 0.075) 0 5deg, transparent 5deg 12deg),
+    radial-gradient(58% 44% at 50% 38%, color-mix(in srgb, var(--kt) 55%, #fff6e0), transparent 74%),
+    radial-gradient(130% 90% at 50% 38%, var(--kt), color-mix(in srgb, var(--kt) 62%, #14151c) 85%); }
+/* the mini face has no title, so its field stays lit to the bottom */
+.kt-hold.s-mini .fc-window { background:
+    repeating-conic-gradient(from 0deg at 50% 42%, rgb(255 255 255 / 0.09) 0 5deg, transparent 5deg 12deg),
+    radial-gradient(60% 46% at 50% 42%, color-mix(in srgb, var(--kt) 50%, #fff6e0), transparent 76%),
+    radial-gradient(130% 95% at 50% 42%, var(--kt), color-mix(in srgb, var(--kt) 70%, #14151c) 90%); }
+.kt-hold .fc-pop { filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.5)); }
+.kt-over { position: absolute; inset: 0; color: #fff8ec; font-size: calc(var(--hc-w) * 0.042); line-height: 1.2; }
+.kt-band { position: absolute; left: 3.6%; right: 3.6%; top: 2.6%; height: 8.5%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 1.1em;
+  border-radius: calc(var(--hc-radius) - 3px) calc(var(--hc-radius) - 3px) 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.18));
+  font-size: 0.82em; font-weight: 760; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--kt) 35%, #fff8ec); white-space: nowrap; }
+.kt-hp { letter-spacing: 0.02em; text-transform: none; font-size: 1.15em; color: #fff8ec; font-variant-numeric: tabular-nums; }
+.kt-title { position: absolute; left: 8%; right: 8%; bottom: 15%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 1.62em; font-weight: 780; letter-spacing: -0.02em; line-height: 1.1; font-variation-settings: 'ROND' 80; text-shadow: 0 2px 10px rgb(0 0 0 / 0.6); text-wrap: balance; }
+.kt-skill { position: absolute; left: 8%; right: 8%; bottom: 5.5%; display: flex; align-items: center; gap: 0.45em; font-size: 0.9em; font-weight: 600;
+  color: rgb(255 248 236 / 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kt-skill i { font-style: normal; color: rgb(255 248 236 / 0.55); }
+.kt-over.s-deck { font-size: calc(var(--hc-w) * 0.075); }
+.kt-over.s-deck .kt-band { height: 11%; padding: 0; justify-content: center; font-size: 0.62em; letter-spacing: 0.1em; }
+.kt-over.s-deck .kt-title { bottom: 7%; left: 9%; right: 9%; font-size: 1.05em; text-align: center; }
+
+/* Each kind's field. Teach-back is the Board: a chalk slate and the Board's hand. */
+.kt-hold.k-step { --kt: #f2a43c; } .kt-hold.k-warm { --kt: #ee7a46; } .kt-hold.k-recall { --kt: #8e7cf2; } .kt-hold.k-recap { --kt: #e2ae52; }
+.kt-hold.k-mistake { --kt: #ea5a4c; } .kt-hold.k-insider { --kt: #d8953a; } .kt-hold.k-chocolate { --kt: #b86c3c; } .kt-hold.k-quest { --kt: #ff8a36; }
+.kt-hold.k-checkin { --kt: #2fc0a6; } .kt-hold.k-cosmetic { --kt: #ee78a6; } .kt-hold.k-freeze { --kt: #46b2f0; } .kt-hold.k-monthrecap { --kt: #dca84c; }
+.kt-hold.k-roleplay { --kt: #a17ff0; } .kt-hold.k-boss { --kt: #8c5cc8; } .kt-hold.k-elite { --kt: #f4c23e; }
+.kt-hold.k-teach .fc-window { background: linear-gradient(180deg, transparent 52%, rgb(10 12 11 / 0.6) 72%, rgb(10 12 11 / 0.92)), radial-gradient(110% 70% at 30% 15%, rgb(255 255 255 / 0.08), transparent 60%), #22302a;
+  box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.016) #6b4f33; }
+.kt-hold.k-teach .kt-title { font-family: var(--board); font-weight: 400; letter-spacing: 0; }
+.kt-hold.k-boss .holo-card__face--front::after, .kt-hold.k-elite .holo-card__face--front::after { box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.02) #c99a46, inset 0 0 0 calc(var(--hc-w) * 0.026) rgb(60 40 10 / 0.6); }
+
+/* ── Packs: the app's pouch (pack.css) with the design system's print. Navy stock; the tier is the metal of the crimp and the glint;
+   the braced plux mark; the card's creature pressed into the front. Applies on the shelf and in the tear (pouch.ts adds .pk-funda). ── */
+.pk-funda { --metal: #c8875a; }
+.pk-funda.t-silver { --metal: #c9d0d8; } .pk-funda.t-gold { --metal: #e0b25c; }
+.pk-funda .pk-skin { background:
+  var(--shade, none) 0 0 / 100% 100%,
+  linear-gradient(90deg, transparent 88%, color-mix(in srgb, var(--metal) 55%, transparent) 90.5%, transparent 92.5%) 0 50% / 100% calc(100% - 2 * var(--crimp)) no-repeat,
+  radial-gradient(90% 45% at 50% 108%, rgb(216 162 94 / 0.32), transparent 70%) 0 50% / 100% calc(100% - 2 * var(--crimp)) no-repeat,
+  repeating-linear-gradient(90deg, rgb(0 0 0 / 0.28) 0 1px, rgb(255 255 255 / 0.22) 1px 2px, transparent 2px 5px) 0 0 / 100% var(--crimp) no-repeat,
+  repeating-linear-gradient(90deg, rgb(0 0 0 / 0.28) 0 1px, rgb(255 255 255 / 0.22) 1px 2px, transparent 2px 5px) 0 100% / 100% var(--crimp) no-repeat,
+  linear-gradient(180deg, color-mix(in srgb, var(--metal) 85%, white), var(--metal) 45%, color-mix(in srgb, var(--metal) 60%, black)) 0 0 / 100% var(--crimp) no-repeat,
+  linear-gradient(0deg, color-mix(in srgb, var(--metal) 85%, white), var(--metal) 45%, color-mix(in srgb, var(--metal) 60%, black)) 0 100% / 100% var(--crimp) no-repeat,
+  linear-gradient(170deg, #252c45, var(--pack) 50%, #151a2b); }
+.pk-funda .pk-mark { top: 22%; left: 0; right: 0; text-align: center; color: var(--metal); font-size: calc(var(--pw) * 0.12); letter-spacing: -0.02em; }
+.pk-funda .pk-series { top: calc(var(--crimp) + 4.5%); left: 0; right: 0; text-align: center; color: rgb(244 241 236 / 0.6); letter-spacing: 0.08em; }
+.pk-funda .pk-tag { color: color-mix(in srgb, var(--metal) 80%, white); }
+.pk-funda .pk-emboss { left: 18%; top: 38%; width: 64%; color: transparent; filter: none; }
+.pk-funda .pk-emboss img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1) opacity(0.14) drop-shadow(0 1px 0 color-mix(in srgb, var(--metal) 60%, transparent)); }
+.pk-funda .pk-foot { color: rgb(244 241 236 / 0.8); }
+.pk-funda .pk-foot.pk-l { font-weight: 760; letter-spacing: -0.01em; }
+.pk-funda .pk-foot.pk-l::before { content: '{'; color: var(--brand-amber, #d8a25e); } .pk-funda .pk-foot.pk-l::after { content: '}'; color: var(--brand-amber, #d8a25e); }
+.pk-funda .pk-back .pk-mark { color: var(--metal); }
+
+/* the card out of the pack: the skill card itself, rising out of the tear's place, over the pack's backdrop */
+.kp-reveal { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-content: center; justify-items: center; gap: 22px; pointer-events: none; }
+.kp-reveal > * { pointer-events: auto; }
+.kp-reveal-card { animation: kp-rise 640ms cubic-bezier(0.2, 0.9, 0.25, 1.05) both; }
+@keyframes kp-rise { from { opacity: 0; transform: translateY(120px) scale(0.72); } }
+.kp-reveal-cap { margin: 0; font-size: 12px; color: var(--faint); animation: kp-in 300ms 500ms ease-out both; }
+.kp-reveal-done { animation: kp-in 300ms 600ms ease-out both; }
+@keyframes kp-in { from { opacity: 0; } }
+.kp-reveal.out { opacity: 0; transition: opacity 200ms ease-in; }
+/* a card that flies home stays opaque while it travels; only its scrim, caption and button fade */
+.kp-reveal.out.home { opacity: 1; }
+.kp-reveal.out.home > :not(.kp-reveal-card) { opacity: 0; transition: opacity 240ms ease-in; }
+.kp-reveal-card.flown { animation: none !important; }
+/* picked up off a page (openSkillCard): the page dims and blurs behind it; a click anywhere off the card puts it back */
+.kp-scrim { position: fixed; inset: 0; z-index: -1; border: 0; padding: 0; cursor: default; background: rgb(8 10 14 / 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: kp-in 260ms ease-out both; }
+.kp-reveal.lone .kp-reveal-card { animation: kp-pick 420ms cubic-bezier(0.2, 0.9, 0.25, 1.04) both; }
+@keyframes kp-pick { from { opacity: 0; transform: translateY(24px) scale(0.86); } }
+.kp-reveal.lone .kp-reveal-cap { animation-delay: 220ms; }
+.kp-reveal.lone .kp-reveal-done { animation-delay: 280ms; }
+body:has(.kp-reveal) .pk-drift { opacity: 0; transition: opacity 300ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .kp-reveal-card { animation-name: kp-in; } }
+
+/* the shelf: the pouch still, the same print */
+.kp-hold { display: grid; justify-items: center; gap: 18px; }
+.kp-shelf { all: unset; cursor: pointer; display: block; border-radius: 12px; transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 220ms ease-out; }
+.kp-shelf:disabled { cursor: default; }
+.kp-shelf:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 8px; }
+.kp-pouch { --ph: var(--kp-h); --pw: calc(var(--ph) * 0.69); --crimp: calc(var(--ph) * 0.068); --d: 0px; position: relative; display: block; width: var(--pw); height: var(--ph);
+  filter: drop-shadow(0 16px 22px rgb(0 0 0 / 0.45)); }
+.kp-pouch .pk-skin { position: absolute; inset: 0; transform: none; }
+.kp-hold:not(.ready) .kp-pouch { filter: saturate(0.55) brightness(0.62) drop-shadow(0 12px 16px rgb(0 0 0 / 0.4)); }
+.kp-hold.ready .kp-shelf { animation: kp-float 3.2s ease-in-out infinite; }
+.kp-hold.ready .kp-shelf:hover { animation-play-state: paused; }
+@keyframes kp-float { 50% { transform: translateY(-6px) rotate(-1deg); } }
+.kp-holds { margin: 0; max-width: 220px; font-size: 12px; line-height: 1.4; color: var(--faint); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .kp-hold.ready .kp-shelf { animation: none; } }
+
+/* ── Arena rooms: places, with their own scene, standing on the Board's chalkboard. The skills they test show as their creatures ── */
+.ka-place { all: unset; cursor: pointer; width: var(--w); display: grid; align-content: start; gap: 12px; }
+.ka-scene { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 70% at 30% 20%, rgb(255 255 255 / 0.06), transparent 60%), radial-gradient(90% 60% at 80% 90%, rgb(255 255 255 / 0.04), transparent 60%), #1b211e;
+  box-shadow: inset 0 0 0 calc(var(--w) * 0.022) #2a2620, inset 0 0 0 calc(var(--w) * 0.026) rgb(0 0 0 / 0.4); }
+.ka-scene::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 13%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), transparent); }
+.ka-scene img { position: relative; z-index: 1; display: block; width: 80%; height: 80%; object-fit: contain; transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ka-place:hover .ka-scene img { transform: translateY(-6px) scale(1.03); }
+.ka-place:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 6px; border-radius: 16px; }
+.ka-text { display: grid; gap: 3px; padding: 0 2px; }
+.ka-text b { font-size: 15px; font-weight: 650; color: var(--paper); }
+.ka-who { font-family: var(--board); font-size: 14px; color: rgb(244 241 236 / 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ka-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.ka-coins { display: flex; gap: 6px; }
+.ka-mins { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }

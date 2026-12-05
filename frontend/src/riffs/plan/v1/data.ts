@@ -101,7 +101,7 @@ export const DAYS: Day[] = [
 /** revision-only, the week before CS 210's mid-sem (the exam scenario) */
 export const EXAM_DAYS: Day[] = DAYS.map((d) => ({ ...d, sessions: d.sessions.filter((s) => s.course !== 'CS 205').map((s) => ({ ...s, kind: 'revision' as const, t: s.kind === 'new' ? `${s.t}, revision` : s.t })) }))
 export const BUDGET = { min: 300, word: '5 hours a week' }
-export const COURSE_TINT: Record<string, string> = { 'CS 201': 'var(--c-pis)', 'CS 210': 'var(--c-lav)', 'CS 205': 'var(--c-blue)', 'CS 215': 'var(--note)', Goal: 'var(--brand-amber)' }
+export const COURSE_TINT: Record<string, string> = { 'CS 201': 'var(--c-pis)', 'CS 210': 'var(--c-lav)', 'CS 205': 'var(--c-blue)', 'CS 215': 'var(--note)', Course: 'var(--c-pis)', Goal: 'var(--brand-amber)' }
 
 /* ── exams (EXM-02, T207/T249): a countdown only to a real date ── */
 export interface Exam { id: string; course: string; what: string; when: string | null; inDays: number | null; paper?: string }

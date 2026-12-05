@@ -46,8 +46,62 @@ function Topic({ t, state, card, code }: { t: string; state: ProofState; card?: 
   )
 }
 
+const dayOf = (iso: string) => new Date(`${iso}T12:00:00`)
+const fmtDate = (iso: string) => dayOf(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+
+/**
+ * The live term. /plan/semester gives the courses and the topics each feeds but no term start and no weeks per topic
+ * (TICKET), so there is no ruler to place a today line on: topics sit as a plain list, exams come from the calendar,
+ * and nothing is drawn from the sample.
+ */
+function LiveSemester() {
+  const lv = plan.live!
+  const sems = lv.semester.semesters ?? []
+  const cur = sems.find((x) => x.current) ?? sems.find((x) => x.semester === lv.degree.current_semester) ?? sems[0]
+  const exams = lv.exams.list
+  const today = lv.exams.today ?? lv.days.today ?? null
+  const rows = cur?.courses ?? []
+  const next = exams.map((e) => e.exam_date).filter((d) => !today || d >= today).sort()[0]
+  const tl = lv.semester.timeline
+  const week = tl?.week_now && tl.weeks ? <>Week {tl.week_now} of {tl.weeks}. </> : null
+  return (
+    <>
+      <Head title={`Sem ${cur?.semester ?? ''}, the stretch you’re in`} sub={exams.length ? <>{week}{exams.length === 1 ? 'One exam' : `${exams.length} exams`} with a date{next ? `, the next on ${fmtDate(next)}` : ''}.</> : <>{week}No exam dates yet. Set them and they show here.</>}>
+        <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
+      </Head>
+      <div className="ps-time">
+        {rows.length === 0 && <p className="pl-note">Your courses for this term aren’t loaded yet.</p>}
+        {rows.map((c) => {
+          const ex = exams.filter((e) => e.course_id === c.code).sort((a, b) => a.exam_date.localeCompare(b.exam_date))
+          const feeds = c.feeds ?? []
+          return (
+            <div key={c.code} className="ps-grid ps-row" style={{ '--pl-tint': 'var(--c-pis)' } as CSSProperties}>
+              <div className="ps-label">
+                <span className="ps-name"><i aria-hidden="true" /><b>{c.name}</b><span className="ps-code">{c.code}</span></span>
+                <span className="ps-sub">{feeds.length ? `${feeds.length} topics` : 'No topics yet'}</span>
+              </div>
+              <div className="ps-lane ps-live-topics">
+                {feeds.slice(0, 6).map((t) => <span key={t} className="ps-chip">{t}</span>)}
+                {feeds.length > 6 && <span className="ps-chip more">and {feeds.length - 6} more</span>}
+              </div>
+              <div className="ps-after">
+                {ex.map((e) => <span key={e.id} className="ps-chip exam"><Icon name="flag" size={12} />Exam · {fmtDate(e.exam_date)}</span>)}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
 export default function SemesterDist() {
   useTrack(plan)
+  if (plan.live?.semester.semesters?.length) return <LiveSemester />
+  return <SampleSemester />
+}
+
+function SampleSemester() {
   const sem = liveSem(plan.live?.semester.timeline)
   const rows: Row[] = [
     ...COURSES.map((c): Row => {

@@ -38,3 +38,9 @@
 
 /* A segmented control sizes to its options, even as a grid child (Plan's paper picker, Notebook's views). */
 [role='radiogroup'][data-glass-host] { justify-self: start; max-width: 100%; }
+
+/* the page's lean (gatherPage): a ring of blur over the live page round a point, under the toasts (z 150) so they stay sharp */
+.glass-lean { position: fixed; inset: 0; z-index: 149; pointer-events: none; will-change: opacity;
+  -webkit-backdrop-filter: blur(var(--gl-b)); backdrop-filter: blur(var(--gl-b));
+  --gl-ring: radial-gradient(circle at var(--gl-x) var(--gl-y), transparent var(--gl-r0), #000 var(--gl-r1), rgb(0 0 0 / 0.35) var(--gl-r2), transparent var(--gl-r3));
+  -webkit-mask-image: var(--gl-ring); mask-image: var(--gl-ring); }

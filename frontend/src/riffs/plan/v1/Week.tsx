@@ -20,8 +20,20 @@ import './week.css'
 /** px per minute of a session: 5 min is a one-line block, 30 min stands tall */
 const PX = 4.4
 const FLOOR_H = 230
+/** room a stack keeps above its blocks for the day's total, and the smallest block that still reads as one */
+const HEAD = 30
+const MIN_H = 18
+/** px per minute that lets the tallest day fit the floor, never above PX */
+function scaleFor(ds: { sessions: { m: number }[] }[]) {
+  let px = PX
+  for (const d of ds) {
+    const total = d.sessions.reduce((a, s) => a + s.m, 0)
+    if (total > 0) px = Math.min(px, (FLOOR_H - HEAD - 10 - 4 * d.sessions.length) / total)
+  }
+  return Math.max(px, 0.2)
+}
 /** the dark ink each course's pastel takes, as on the card faces */
-const INK: Record<string, string> = { 'CS 201': 'var(--c-pis-ink)', 'CS 210': 'var(--c-lav-ink)', 'CS 205': 'var(--c-blue-ink)', 'CS 215': 'var(--ground)', Goal: 'var(--ground)' }
+const INK: Record<string, string> = { 'CS 201': 'var(--c-pis-ink)', 'CS 210': 'var(--c-lav-ink)', 'CS 205': 'var(--c-blue-ink)', 'CS 215': 'var(--ground)', Course: 'var(--c-pis-ink)', Goal: 'var(--ground)' }
 const KIND: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
 
 function Budget() {
@@ -139,9 +151,9 @@ function LeftOut() {
   )
 }
 
-function Block({ s, day, k, clash, dim }: { s: Sess; day: number; k: number; clash?: boolean; dim?: boolean }) {
+function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number; px: number; clash?: boolean; dim?: boolean }) {
   const open = () => (s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
-  const h = s.m * PX
+  const h = Math.max(MIN_H, s.m * px)
   return (
     <button type="button" className={cx('pw-blk', s.added && 'added', clash && 'clash', h < 52 && 'short', dim && 'dim')} data-c={s.course}
       style={{ height: h, '--pl-tint': COURSE_TINT[s.course] ?? 'var(--soft)', '--pl-ink': INK[s.course] ?? 'var(--ground)', '--pw-k': k } as CSSProperties}
@@ -159,6 +171,7 @@ function Shape() {
   const lw = liveWeek(plan)
   const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
   const share = budgetMin / 7
+  const px = scaleFor(ds)
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
   const courses = lw
     ? [...new Set(ds.flatMap((d) => d.sessions.map((s) => s.course)))].map((code) => ({ code, t: code === 'Goal' ? 'Your goal' : 'Your courses' }))
@@ -168,18 +181,18 @@ function Shape() {
     <>
       <div className="pw-shape" style={{ '--pw-floor': `${FLOOR_H}px` } as CSSProperties}>
         <div className="pw-stacks">
-          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budgetMin)}</span></span>
+          <span className="pw-share" style={{ bottom: Math.min(FLOOR_H - 4, share * px) }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budgetMin)}</span></span>
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
               <div key={d.d} className={cx('pw-stack', d.d === 'Today' && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
                 {total > 0 && <span className="pw-total">{fmtMin(total)}{!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
                 {!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
-                  <span className="pw-blk pw-ghost" style={{ height: 20 * PX, '--pl-tint': COURSE_TINT.Goal ?? 'var(--soft)' } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
+                  <span className="pw-blk pw-ghost" style={{ height: Math.max(MIN_H, 20 * px), '--pl-tint': COURSE_TINT.Goal ?? 'var(--soft)' } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
                     <b>Timed sets?</b><span>20 min</span>
                   </span>
                 )}
-                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
+                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} px={px} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
                   : <span className="pw-free">Free</span>}
               </div>
             )

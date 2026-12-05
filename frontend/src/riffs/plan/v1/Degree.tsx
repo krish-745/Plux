@@ -35,7 +35,9 @@ function leadGoal() {
 /** the SPI scale a tile's height spans */
 const LO = 6.5
 const HI = 9.5
-const lvl = (spi: number) => `${Math.max(0, Math.min(1, (spi - LO) / (HI - LO))) * 100}%`
+/** a visible floor: a low SPI still draws a stub, never a vanished bar */
+const FLOOR = 0.06
+const lvl = (spi: number) => `${Math.max(FLOOR, Math.min(1, (spi - LO) / (HI - LO))) * 100}%`
 
 export default function DegreeDist() {
   useTrack(plan)
@@ -55,11 +57,11 @@ export default function DegreeDist() {
 
       <div className="pd-row" style={{ '--pd-target': lvl(plan.target) } as CSSProperties}>
         <div className="pd-terms">
-          {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}</span></span>}
+          {known && <span className="pd-target" aria-hidden="true"><span>Target CPI {plan.target.toFixed(1)}{plan.targetEstimated && ' (estimate)'}</span></span>}
           {terms.map((t, i) => {
             const cards = t.cards.map((id) => stop(id)).filter((c) => !!c)
             const proven = cards.filter((c) => c.state === 'proven').length
-            const spi = t.spi ?? (t.state === 'ahead' ? need : null)
+            const spi = t.spi ?? (t.state === 'ahead' ? need : t.state === 'now' && plan.live?.degree.live ? plan.cgpa : null)
             return (
               <div key={t.n} className={cx('pd-term', t.state)} style={{ '--pd-i': i } as CSSProperties}>
                 <button type="button" className="pd-term-open" onClick={() => act.open({ k: 'terms', term: t.n })}
@@ -68,7 +70,7 @@ export default function DegreeDist() {
                 <span className="pd-term-h" aria-hidden="true"><b>{t.n}</b>{t.state === 'now' && <span className="pl-here">Now</span>}</span>
                 <span className="pd-spi" aria-hidden="true">
                   {t.spi && known ? <><b>{t.spi.toFixed(1)}</b><span>SPI</span></> : t.spi ? <span>SPI not given</span>
-                    : t.state === 'now' ? <span>Grades not out yet</span>
+                    : t.state === 'now' ? (known && plan.live?.degree.live ? <><b>{plan.cgpa!.toFixed(1)}</b><span>CGPA so far</span></> : <span>Grades not out yet</span>)
                     : known && need ? <><b className="need">{need.toFixed(2)}</b><span>needed</span></> : <span>Ahead</span>}
                 </span>
                 {cards.length > 0 && (

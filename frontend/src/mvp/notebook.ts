@@ -6,7 +6,7 @@
 import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
-import { edits, onRemoval, recordEdit, type NbEdit } from './notebook-edits'
+import { edits, noteRemoval, onRemoval, recordEdit, type NbEdit } from './notebook-edits'
 import { DOWN, deleteRow, editSave, isRemoved, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v2/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
@@ -37,6 +37,8 @@ export interface NbBlock {
    */
   sync?: 'unsent' | 'sent'
   server?: string
+  /** Any other fields a screen's save carries (a Plux answer's citations, a book home); sent in the block's content as they are. */
+  extra?: Record<string, unknown>
 }
 
 export interface Notebook {
@@ -200,7 +202,7 @@ const AUTHOR_OUT: Record<Author, Save['author']> = { you: 'student', saved: 'ver
 
 /** The POST body for a block (notebook.py BlockSave). Kinds map to the backend's five; content keeps the screen's own kind. */
 export function toBody(b: NbBlock): Save {
-  const content: Record<string, unknown> = { kind: b.kind, text: b.text, from: b.from }
+  const content: Record<string, unknown> = { ...b.extra, kind: b.kind, text: b.text, from: b.from }
   if (b.cite) content.cite = b.cite
   if (b.kind === 'scene' && b.card) content.scene = b.card
   if (b.card) content.card = b.card
@@ -215,10 +217,13 @@ const inflight = new Set<string>()
 let retryTimer: ReturnType<typeof setTimeout> | null = null
 const RETRY_MS = 20000
 
-/** Write one unsent block. Resolves true once the server holds it. A refusal also stays unsent, so the student sees it. */
-export async function send(src: string): Promise<boolean> {
+/** Write one unsent block: true once the server holds it. A refusal also stays unsent, so the student sees it. */
+export const send = async (src: string) => (await sendState(src)) !== 'unsent'
+
+/** `already`: the server held this source before (a reload, another screen); `unsent`: it did not reach the server. */
+async function sendState(src: string): Promise<'saved' | 'already' | 'unsent'> {
   const b = notebook.blocks.find((x) => x.src === src)
-  if (!b || b.sync !== 'unsent' || inflight.has(src)) return false
+  if (!b || b.sync !== 'unsent' || inflight.has(src)) return 'unsent'
   inflight.add(src)
   try {
     const r = await keepRow(toBody(b))
@@ -226,9 +231,9 @@ export async function send(src: string): Promise<boolean> {
     if (r.state === 'saved' || r.state === 'already') {
       if (now) { now.sync = 'sent'; now.server = r.blockId }
       else void deleteRow(r.blockId).catch(() => {}) // taken back while it was on its way
-      return true
+      return r.state
     }
-    return false
+    return 'unsent'
   } finally {
     inflight.delete(src)
   }
@@ -251,6 +256,18 @@ function keep(b: NbBlock): boolean {
   void send(b.src).then(() => retryUnsent())
   return true
 }
+/**
+ * The one save the shared "Save to notebook" control (base/notebookSave.ts) uses: the same queue as every other save here,
+ * but it waits for the server's word. `queued`: it did not reach the server; it stays "Not saved yet" and retries.
+ */
+export async function keepAndWait(b: NbBlock): Promise<'saved' | 'already' | 'queued'> {
+  const had = notebook.blocks.find((x) => x.src === b.src)
+  if (had?.sync === 'sent') return 'already'
+  if (!had) notebook.blocks.push({ ...b, fresh: true, sync: 'unsent' })
+  const r = await sendState(b.src)
+  void retryUnsent()
+  return r === 'unsent' ? 'queued' : r
+}
 /** The Notebook screen removed a block: it stops counting as saved here, so saving it again brings it back. */
 onRemoval((src, gone) => { if (gone) notebook.blocks = notebook.blocks.filter((b) => b.src !== src) })
 export const isSaved = (id: string) => notebook.blocks.some((b) => b.src === id)
@@ -272,6 +289,7 @@ export async function unkeep(src: string): Promise<boolean> {
       return false
     }
   }
+  noteRemoval(src, true)
   return true
 }
 

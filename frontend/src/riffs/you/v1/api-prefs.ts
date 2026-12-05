@@ -92,19 +92,29 @@ export async function resetHabitsK(): Promise<boolean> {
   return true
 }
 
-/** the front of the pass: name, course line and goal from GET /api/students, this week's proof-days from rewards.
- *  Tags, the intro and what you can teach are what onboarding's finish saved: GET /api/students/{sid}/pass (the sample
- *  stays when a student has none, e.g. one that was never onboarded here). */
+/** the front of the pass: name, course line, goal, semester, hours and the intro from GET /api/students and the student's
+ *  'in-their-words' memory, this week's proof-days from rewards. Tags, the intro and what you can teach are what
+ *  onboarding's finish saved: GET /api/students/{sid}/pass (the sample stays when a student has none). */
 interface PassApi { intro: string; tags: string[]; teach: { code: string; topic: string } | null }
-interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; goal: string | null }
+interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
   const c = await liveOr(() => get<CardApi[]>('/api/students'), null, 'you: pass')
   const me = c.data?.find((s) => s.id === sid())
   if (me) {
+    you.live = true
     if (me.name) you.over.name = me.name
     if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
     if (me.goal) you.over.heading = me.goal
+    if (me.semester) {
+      you.semester = me.semester
+      you.over.term = `Semester ${me.semester} · ${me.semester % 2 ? 'odd' : 'even'} sem`
+    }
+    if (me.weekly_hours) you.hours = me.weekly_hours
+    if (me.weekly_hours) you.over.term = `${you.over.term ? `${you.over.term} · ` : ''}${me.weekly_hours} h a week`
+    const m = await liveOr(() => get<{ active: { name: string; description: string }[] }>(`/api/students/${encodeURIComponent(sid())}/memory`), null, 'you: intro')
+    const words = m.data?.active.find((k) => k.name === 'in-their-words')
+    if (words?.description) you.over.intro = words.description
   }
   try {
     /* what onboarding wrote for this student's pass (Flow.tsx at finish): the only copy of the intro, tags and teach line */

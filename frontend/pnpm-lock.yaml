@@ -54,6 +54,9 @@ importers:
       dialkit:
         specifier: 2.2.0
         version: 2.2.0(motion@14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      katex:
+        specifier: 0.19.1
+        version: 0.19.1
       kubai-icons:
         specifier: 0.17.0
         version: 0.17.0
@@ -1467,6 +1470,10 @@ packages:
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
 
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
+
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
@@ -1568,6 +1575,10 @@ packages:
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
+
+  katex@0.19.1:
+    resolution: {integrity: sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==}
+    hasBin: true
 
   kubai-icons-react@0.17.0:
     resolution: {integrity: sha512-bo6p5DPIRxfnf59+45yfKEcl3tvGsiN9y01C1Z9xAsUTxBDDQPNNkZPIqPDdDISw7fx3xJ9skkrKGfuUM7oM4g==}
@@ -3320,6 +3331,8 @@ snapshots:
 
   client-only@0.0.1: {}
 
+  commander@15.1.0: {}
+
   convert-source-map@2.0.0: {}
 
   csstype@3.2.3: {}
@@ -3382,6 +3395,10 @@ snapshots:
       - utf-8-validate
 
   js-tokens@4.0.0: {}
+
+  katex@0.19.1:
+    dependencies:
+      commander: 15.1.0
 
   kubai-icons-react@0.17.0(react@19.3.1):
     dependencies:

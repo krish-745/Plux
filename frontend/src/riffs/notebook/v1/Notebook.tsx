@@ -263,6 +263,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
+        {s.status === 'live' && !hideUnbuilt && <p className="nbr-key">The books, dots and exam dates here are a sample set. Your saves are yours.</p>}
         {s.status === 'failed' && <p className="nbr-key" role="alert">{s.error}. Nothing can be saved until it loads.</p>}
         {s.status === 'live' && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
@@ -410,7 +411,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       <header className="nbr-head">
         <h1>{book.title}</h1>
         <p>
-          {kind} · {f.count} kept{book.exam && !hideUnbuilt ? ` · ${book.exam}` : ''}
+          {kind} · {f.count} kept{book.exam && s.status !== 'live' && !hideUnbuilt ? ` · ${book.exam}` : ''}
         </p>
         {waitsUnder && view === 'pages' && !find && (
           <button type="button" className="nbr-waits" onClick={() => document.getElementById(`blk-${rewrite!.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
@@ -420,7 +421,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       </header>
       {f.count > 0 && (
         <div className="nbr-tools">
-          <GlassTabs aria-label="View" size="sm" options={VIEWS} value={view} onValueChange={(v) => setView(v as View)} />
+          <GlassTabs aria-label="View" size="sm" options={s.status === 'live' ? VIEWS.filter((v) => v.value !== 'one') : VIEWS} value={view} onValueChange={(v) => setView(v as View)} />
           <div className="nbr-tools-end">
             {view === 'pages' && (
               <label className={cx('nbr-find', { 'is-on': !!find })}>
@@ -437,7 +438,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       {s.draft && s.draft.book === book.id && (
         <DraftNotes
           title={s.draft.title}
-          parts={s.draft.parts.map((p) => ({ skill: p.skill, m: p.mastery, saved: p.saved, lines: p.lines.map((l) => ({ text: l.text, src: src(l.cite) })) }))}
+          parts={s.draft.parts.map((p) => ({ skill: p.skill, m: p.mastery, saved: p.saved, lines: p.lines.map((l) => ({ text: l.text, src: l.src ?? src(l.cite) })) }))}
           onAccept={acceptNotes}
           onDecline={declineNotes}
         />
@@ -461,9 +462,11 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       ) : view === 'one' ? (
         <OnePage book={book} />
       ) : (
-        <div className="nbr-history">
+        <div className="nbr-history" data-live={s.status === 'live' ? '' : undefined}>
           <VersionHistory versions={s.versions.filter((v) => v.book === book.id || book.of?.includes(v.book))} onRestore={restore} />
-          <p className="nbr-proof">Every change is kept. Going back makes a new version, so nothing is lost.</p>
+          <p className="nbr-proof">
+            {s.status === 'live' ? 'Every change is kept. Going back to an older version isn’t on the server yet.' : 'Every change is kept. Going back makes a new version, so nothing is lost.'}
+          </p>
         </div>
       )}
     </div>
@@ -664,11 +667,12 @@ function Contents({ book, onJump }: { book: Book; onJump: (blk: string) => void 
 
 /** A mix (NB-03): two or more books, merged in syllabus order. Nothing is copied. */
 function MixMaker({ onMade, onCancel }: { onMade: (id: string) => void; onCancel: () => void }) {
+  const live = useNb().status === 'live'
   const [pick, setPick] = useState<string[]>([])
   return (
     <div className="an an-raised nbr-mix" role="group" aria-label="New mix">
       <b>One notebook across several</b>
-      <p>Pick two or more. It shows the same saves in syllabus order; nothing is copied.</p>
+      <p>Pick two or more. It shows the same saves in syllabus order; nothing is copied.{live && ' A mix is kept on this device only, for now.'}</p>
       <div className="nbr-mix-pick">
         {BOOKS.map((b) => (
           <button key={b.id} type="button" aria-pressed={pick.includes(b.id)} className={cx('pill small ghosted', { picked: pick.includes(b.id) })} onClick={() => setPick(pick.includes(b.id) ? pick.filter((x) => x !== b.id) : [...pick, b.id])}>

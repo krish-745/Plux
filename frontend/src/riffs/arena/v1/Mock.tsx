@@ -26,7 +26,8 @@ import {
   fetchMock, fetchPaper, given, isClosedPaper, paperAfter409, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
   toMockQuestions, type Grades, type LiveQ, type Picks,
 } from '@/mvp/arenaApi'
-import { isSaved, isUnsent, notebook, saveMistake, saveTypedMistake, unkeep } from '@/mvp/notebook'
+import { isSaved, isUnsent, notebook, unkeep } from '@/mvp/notebook'
+import SaveToNotebook from '@/base/SaveToNotebook'
 import type { ApiLevel } from './api'
 import type { GoalId } from './data'
 import { Loading, Notice, useMoved } from './Wait'
@@ -211,11 +212,6 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
   const moved = !!moves?.some((x) => x.to > x.from)
   useTrack(notebook)
   const unsave = (id: string) => { void unkeep(id) }
-  /* NB-04: nothing saves during the mock; this runs only from the result's Save. A typed answer is saved as the words typed. */
-  const saveOne = (q: LiveQ) => {
-    if (q.format === 'mcq' && q.right >= 0) saveMistake(q, typeof answers[q.id] === 'number' ? (answers[q.id] as number) : undefined)
-    else saveTypedMistake(q, pickText(q, answers[q.id]) ?? undefined, rightText(q) ?? undefined)
-  }
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end">
@@ -254,9 +250,9 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
                       <b>{q.q}</b>
                       <small>{yours == null ? 'No answer' : `You: ${yours}`} · Right: {rightText(q) ?? 'not shown'}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
                     </span>
-                    {saved
-                      ? <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}>{isUnsent(q.id) ? 'Not saved yet · Undo' : <><Icon name="check" size={14} /> Saved · Undo</>}</button>
-                      : <button type="button" className="pill small" onClick={() => saveOne(q)}>Save</button>}
+                    {/* NB-04: this is the result, after the run is marked, so nothing here is timed. A typed answer saves as words. The source is the item id, the key every mock save uses. */}
+                    <SaveToNotebook item={{ source: q.id, skill: q.skill, kind: 'question', author: 'verbatim', text: q.q, from: `Arena · ${isPaper ? 'past-paper mock' : 'OA mock'}${flags.includes(q.id) ? ', flagged' : ''}`, extra: { yours: yours ?? 'No answer', right: rightText(q) ?? '', ...(q.format === 'mcq' && q.right >= 0 ? { options: q.options, answer: q.right } : {}) } }} />
+                    {saved && <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}>{isUnsent(q.id) ? 'Not saved yet · Undo' : 'Undo'}</button>}
                   </li>
                 )
               })}

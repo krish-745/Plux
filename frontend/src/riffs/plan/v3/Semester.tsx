@@ -1,0 +1,168 @@
+/**
+ * Semester: Sem 5 as one time object. A ruler of weeks across the top (August to December, with the plan's own changes
+ * marked on it), then each course as one bar across the weeks, split into its topics where the class takes them. Each
+ * topic is filled as far as it's proven (proven solid, in progress half, not started empty, shaky with an amber edge),
+ * its proof said in words inside. A course's exam stands as a flag over its bar. One amber line is today, through every
+ * row. What has no date yet waits past the term's end.
+ */
+import type { CSSProperties, ReactNode } from 'react'
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
+import Icon from '@/base/Icon'
+import { cx } from '@/base/cx'
+import { useTrack } from '@/base/store'
+import { toast } from '@/base/glass'
+import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
+import { act, plan, versions } from './state'
+import { Head } from './parts'
+import { Creature } from './Week'
+import { Tally } from './Today'
+import './semester.css'
+
+/** the weeks each topic is taught (fixture, from the course plans): [from, to) on Sem 5's weeks 1 to 19 */
+const SPAN: Record<string, [number, number]> = {
+  Hashing: [1, 5], Recursion: [5, 10], 'Search trees': [10, 15], Heaps: [15, 19],
+  'Divide and conquer': [1, 8], Graphs: [8, 15], Greedy: [15, 19],
+  'CPU scheduling': [2, 11], Deadlocks: [11, 15], Paging: [15, 19],
+}
+const EXAM_AT: Record<string, number> = { cs201q: 15.6, cs210m: 16.6 }
+/** Sem 5's week 1 starts Mon 24 Aug */
+const MONTHS: [string, number][] = [['Aug', 1], ['Sep', 2.2], ['Oct', 6.5], ['Nov', 10.9], ['Dec', 15.2]]
+const VERSION_AT: Record<number, number> = { 2: 13.3, 3: 14.4, 4: 14.85 }
+const TODAY = SEM.weekNow + 0.6
+/** a week's place along the bars, as a fraction */
+const at = (w: number) => (w - 1) / SEM.weeks
+const pos = (w: number) => `${at(w) * 100}%`
+const INK: Record<string, string> = { 'CS 201': 'var(--c-pis-ink)', 'CS 210': 'var(--c-lav-ink)', 'CS 205': 'var(--c-blue-ink)' }
+
+type Row = { key: string; code: string; t: string; sub?: ReactNode; tint: string; open: () => void; bar: ReactNode; after?: ReactNode; added?: boolean; fan?: string[] }
+
+function Topic({ t, state, card, code }: { t: string; state: ProofState; card?: string; code: string }) {
+  const [a, b] = SPAN[t] ?? [1, 2]
+  return (
+    <button type="button" className="ps-seg" data-p={state}
+      style={{ left: pos(a), width: `calc(${(at(b) - at(a)) * 100}% - 4px)`, '--pl-ink': INK[code], '--ps-a': at(a) } as CSSProperties}
+      onClick={(e) => { e.stopPropagation(); card ? act.open({ k: 'card', id: card }) : act.open({ k: 'course', code }) }}
+      aria-label={`${t}: ${PROOF_WORD[state]}`}>
+      <Creature id={card} s={40} /><span className="ps-seg-t"><b>{t}</b><span>{PROOF_WORD[state]}</span></span>
+    </button>
+  )
+}
+
+export default function SemesterDist() {
+  useTrack(plan)
+  const rows: Row[] = [
+    ...COURSES.map((c): Row => {
+      const proven = c.topics.filter((x) => x.state === 'proven').length
+      return {
+        key: c.code, code: c.code, t: c.t, fan: c.topics.flatMap((x) => (x.card ? [x.card] : [])), tint: COURSE_TINT[c.code]!, open: () => act.open({ k: 'course', code: c.code }),
+        sub: c.syllabus ? <Tally n={proven} of={c.topics.length}>{proven} of {c.topics.length} proven</Tally> : 'No syllabus yet',
+        bar: c.syllabus ? <>
+          {c.topics.map((x) => <Topic key={x.t} t={x.t} state={x.state} card={x.card} code={c.code} />)}
+          {EXAMS.filter((e) => e.course === c.code && e.when).map((e) => (
+            <button key={e.id} type="button" className="ps-flag" style={{ left: pos(EXAM_AT[e.id]!) }} aria-label={`${e.course} ${e.what}, ${e.when}`} onClick={(ev) => { ev.stopPropagation(); act.open({ k: 'exams', paper: e.paper }) }}>
+              <span><Icon name="flag" size={12} />{e.what.split(':')[0]} · {e.when!.split(' ').slice(0, 2).join(' ')}</span>
+            </button>
+          ))}
+        </> : <span className="ps-none">Its topics can’t be placed until the syllabus is written.</span>,
+        after: c.code === 'CS 205' ? <Undated /> : undefined,
+      }
+    }),
+    ...(plan.scenario === 'course' ? [{
+      key: 'CS 216', code: 'CS 216', t: 'Database lab', sub: <span className="ps-new">Added today</span>, tint: 'var(--brand-amber)', added: true, open: () => act.open({ k: 'added' }),
+      bar: <span className="ps-none">Not mapped to cards yet. Nothing on your plan moved.</span>,
+    }] : []),
+    {
+      key: 'DE 1', code: 'DE 1', t: 'Department elective', tint: 'var(--soft)', open: () => act.open({ k: 'electives' }),
+      sub: plan.electivePick ? ELECTIVES.find((e) => e.code === plan.electivePick)!.t : `Pick by ${REGISTRATION.opens}`,
+      bar: <Electives />,
+    },
+  ]
+
+  return (
+    <>
+      <Head title="Sem 5, the stretch you’re in" sub={<>Week {SEM.weekNow} of {SEM.weeks}. Two exams left with a date, one without.</>}>
+        <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'registration' })}>Sem 6 registration · {REGISTRATION.opens}</button>
+        <button type="button" className="pill small" onClick={() => act.open({ k: 'terms' })}>Every semester</button>
+      </Head>
+      <div className="ps-time" style={{ '--ps-today': at(TODAY) } as CSSProperties}>
+        <div className="ps-grid ps-ruler">
+          <span />
+          <div className="ps-lane">
+            {MONTHS.map(([m, w]) => <span key={m} className="ps-month" style={{ left: pos(w) }}>{m}</span>)}
+            <Changes />
+          </div>
+          <span className="ps-after-h">No date yet</span>
+        </div>
+        {rows.map((r) => (
+          <div key={r.key} className={cx('ps-grid ps-row', r.added && 'added')} style={{ '--pl-tint': r.tint } as CSSProperties} onClick={r.open}>
+            <button type="button" className="ps-label" onClick={(e) => { e.stopPropagation(); r.open() }}>
+              <span className="ps-name"><i aria-hidden="true" /><b>{r.t}</b><span className="ps-code">{r.code}</span></span>
+              {r.fan && r.fan.length > 0 && <span className="ps-fan" aria-hidden="true">{r.fan.slice(0, 3).map((id) => <Creature key={id} id={id} s={34} />)}{r.fan.length > 3 && <em>+{r.fan.length - 3}</em>}</span>}
+              {r.sub && <span className="ps-sub">{r.sub}</span>}
+            </button>
+            <div className="ps-lane"><div className="ps-bar">{r.bar}</div></div>
+            <div className="ps-after">{r.after}</div>
+          </div>
+        ))}
+        <div className="ps-grid ps-over" aria-hidden="true">
+          <span />
+          <div className="ps-lane"><span className="ps-past" /><span className="ps-today"><b>Today</b></span></div>
+          <span />
+        </div>
+      </div>
+    </>
+  )
+}
+
+function Undated() {
+  useTrack(plan)
+  const e = EXAMS.find((x) => !x.when)!
+  return (
+    <div className="ps-undated" onClick={(ev) => ev.stopPropagation()}>
+      <span><Icon name="flag" size={12} />{e.what}</span>
+      <button type="button" className="pl-link" onClick={() => act.open({ k: 'exams', paper: e.paper })}>{plan.examDate ? `Set for ${plan.examDate}` : 'Set a date'}</button>
+    </div>
+  )
+}
+
+/** the elective slot, picked right on its own row */
+function Electives() {
+  useTrack(plan)
+  const choose = (code: string) => {
+    const was = plan.electivePick
+    if (was === code) return
+    plan.electivePick = code
+    const e = ELECTIVES.find((x) => x.code === code)!
+    toast(`${e.t} is your DE 1 pick`, { description: 'Sem 6 registration uses it', action: { label: 'Undo', onAction: () => (plan.electivePick = was) } })
+  }
+  return (
+    <div className="ps-picks" role="radiogroup" aria-label="Your department elective" onClick={(e) => e.stopPropagation()}>
+      {ELECTIVES.map((e) => (
+        <button key={e.code} type="button" role="radio" aria-checked={plan.electivePick === e.code} className={cx('pill small', plan.electivePick === e.code ? 'picked' : 'ghosted')} onClick={() => choose(e.code)}>
+          {plan.electivePick === e.code && <Icon name="check" size={13} />}{e.t}{e.fits && <span className="ps-fits">Fits your goal</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** the plan's changes: a mark on the ruler on the day each landed; its popover says what, and opens the full change */
+function Changes() {
+  const vs = versions().filter((v) => VERSION_AT[v.v] != null)
+  return (
+    <>
+      {vs.map((v) => (
+        <Popover key={v.v}>
+          <PopoverTrigger className="ps-change" style={{ left: pos(VERSION_AT[v.v]!) }} aria-label={`The plan changed, ${v.when}: ${v.why}`}>
+            <i data-by={v.by} aria-hidden="true" />
+          </PopoverTrigger>
+          <PopoverContent className="ui-pop pl-pop" side="bottom" sideOffset={8}>
+            <span className="ps-pop-when">{v.when} · {v.by}</span>
+            <p>{v.why}</p>
+            <button type="button" className="pl-link" onClick={() => act.open({ k: 'history', v: v.v })}>See what moved</button>
+          </PopoverContent>
+        </Popover>
+      ))}
+    </>
+  )
+}

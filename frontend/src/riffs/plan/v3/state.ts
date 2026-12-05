@@ -1,0 +1,102 @@
+/**
+ * Plan riff v1: one small valtio store. Every move the student makes can be taken back, and every rule is a pure
+ * function of the store (state.test.ts).
+ */
+import { proxy } from 'valtio/vanilla'
+import { runway, TERMS_LEFT } from '@/mvp/planRules'
+import { cardOf, detailOf, openSkillCard, proofOf } from '@/base/cards'
+import { findSkill } from '@/base/journey'
+import { DAYS, EXAM_DAYS, FACE, GOALS, RECORD, SKIPS, stop, VERSIONS, type Dist, type Scenario, type Version } from './data'
+
+export type Sheet =
+  | { k: 'card'; id: string } | { k: 'course'; code: string } | { k: 'day'; i: number } | { k: 'goals' } | { k: 'probe' }
+  | { k: 'exams'; paper?: string } | { k: 'cards' } | { k: 'history'; v?: number } | { k: 'runway' } | { k: 'terms'; term?: string }
+  | { k: 'electives' } | { k: 'registration' } | { k: 'deep'; id?: string } | { k: 'added' } | { k: 'row'; id: string }
+  | null
+
+export const plan = proxy({
+  scenario: 'normal' as Scenario,
+  dist: 'today' as Dist,
+  /** which way the last step went, for the entrance */
+  came: 'next' as 'next' | 'prev',
+  /** the last step came by the pull card: its curtain is the entrance, so the page has none of its own */
+  pulled: false,
+  mins: 10 as 5 | 10 | 30,
+  sheet: null as Sheet,
+  /** the student's own moves */
+  added: [] as string[],
+  letter: null as string | null,
+  lead: 'sde',
+  clashMoved: false,
+  proposal: 'proposed' as 'proposed' | 'accepted' | 'declined',
+  putBack: [] as number[],
+  objected: {} as Record<number, string>,
+  cgpa: RECORD.cpi as number | null,
+  target: RECORD.target,
+  electivePick: null as string | null,
+  examDate: null as string | null,
+  probe: {} as Record<string, { pred?: number; ans?: number }>,
+  switching: null as string | null,
+})
+
+export const act = {
+  scenario(s: Scenario) {
+    plan.scenario = s
+    plan.cgpa = s === 'nocgpa' ? null : RECORD.cpi
+  },
+  go(d: Dist, came: 'next' | 'prev' = 'next', pulled = false) {
+    plan.came = came
+    plan.pulled = pulled
+    plan.dist = d
+    plan.sheet = null
+  },
+  /* a card is picked up and shown at its full size over the page (the lead, 6 Dec), not opened in a sheet */
+  open(s: Sheet) {
+    if (s?.k === 'card') {
+      const st = stop(s.id)
+      const skill = findSkill(s.id)
+      if (st && skill) {
+        const proof = FACE[st.state]
+        return openSkillCard(cardOf(skill), proofOf({ proof, advanced: skill.advanced }), detailOf({ ...skill, proof }))
+      }
+    }
+    plan.sheet = s
+  },
+  close() { plan.sheet = null },
+  addBack(id: string) { if (!plan.added.includes(id)) plan.added.push(id) },
+  undoAddBack(id: string) { plan.added = plan.added.filter((x) => x !== id) },
+  lead(id: string) { plan.lead = id; plan.switching = null },
+}
+
+export const days = (s = plan) => {
+  const base = s.scenario === 'exam' ? EXAM_DAYS : DAYS
+  return base.map((d) => {
+    let sessions = d.sessions
+    if (d.clash && s.clashMoved) sessions = []
+    if (d.d === 'Sun' && s.clashMoved) sessions = [...sessions, { ...DAYS[1]!.sessions[0]!, id: 's1-moved', at: '11 am' }]
+    if (d.d === 'Thu') sessions = [...sessions, ...s.added.map((id) => { const x = SKIPS.find((k) => k.id === id)!; return { id: `add-${id}`, t: x.t, course: 'Goal', m: x.mins, kind: 'new' as const, at: '9 pm', added: true } })]
+    if (d.d === 'Thu' && s.proposal === 'accepted') sessions = [...sessions, { id: 'timed', t: 'Timed sets', course: 'Goal', m: 20, kind: 'practice' as const, at: '7 pm' }]
+    return { ...d, sessions, clash: s.clashMoved ? undefined : d.clash }
+  })
+}
+export const weekMinutes = (s = plan) => days(s).reduce((a, d) => a + d.sessions.reduce((b, x) => b + x.m, 0), 0)
+export const fmtMin = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`)
+
+/** the student's own moves become plan versions after the fixture history */
+export function versions(s = plan): Version[] {
+  const out = VERSIONS.map((v) => (v.tier === 'proposed' ? { ...v, tier: s.proposal === 'accepted' ? ('applied' as const) : v.tier } : v)).filter((v) => !(v.tier === 'proposed' && s.proposal === 'declined'))
+  let n = VERSIONS.length + 1
+  for (const id of s.added) {
+    const x = SKIPS.find((k) => k.id === id)!
+    out.push({ v: n++, when: 'Just now', why: `You added ${x.t} back`, by: 'You', source: 'You, on the trail’s end', tier: 'applied', moved: [{ t: x.t, kind: 'added', to: `Thu, ${x.mins} min` }], slipped: [] })
+  }
+  if (s.clashMoved) out.push({ v: n++, when: 'Just now', why: 'Search trees moved off the mock round', by: 'You', source: 'Your calendar', tier: 'applied', moved: [{ t: 'Search trees', kind: 'moved', from: 'Sat 6 pm', to: 'Sun 11 am' }], slipped: [] })
+  if (s.lead !== 'sde') out.push({ v: n++, when: 'Just now', why: `You made ${GOALS.find((g) => g.id === s.lead)!.t} your lead goal`, by: 'You', source: 'You, on Goals', tier: 'applied', moved: [], slipped: [] })
+  return out
+}
+
+/** OUT-14: the SPI each remaining term needs; null CGPA means the plan asks for it (T132) */
+export function runwayOf(s = plan) {
+  if (s.cgpa == null) return null
+  return runway(s.cgpa, RECORD.done, s.target, TERMS_LEFT)
+}

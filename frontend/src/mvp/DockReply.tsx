@@ -14,6 +14,7 @@ import { PROOF4, SUBJECT_WORD, dock, takeNearest, type Subject, type Turn } from
 import { isStored, isUnsent, notebook, saveTurn, uncapture } from './notebook'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Guard, KeepChip, SideAnswer } from './DockMore'
+import LiveReply from '@/agent/LiveReply'
 import { STREAM_CADENCE } from '@/base/chat/wait'
 import './screens-a.css'
 
@@ -88,6 +89,7 @@ export function TurnBody({ t, still, halt, onAsk, onSurface, turnId }: { t: Turn
       {t.kind === 'capped' && <Capped />}
       {t.kind === 'guard' && <Guard t={t} />}
       {t.kind === 'btw' && <SideAnswer t={t} turnId={turnId} />}
+      {t.kind === 'live' && <LiveReply t={t} onAsk={onAsk} turnId={turnId} />}
       {t.kind === 'reply' && t.keep && s.done && <KeepChip k={t.keep} />}
     </div>
   )
