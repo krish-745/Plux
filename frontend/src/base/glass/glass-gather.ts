@@ -69,7 +69,8 @@ export const GATHER = {
   tight: 28,
   pull: 0.16,
   falloff: 0.45,
-  haze: 16,
+  /* the toast's wide ring, for everything that leans the page (it was 16 everywhere but a toast) */
+  haze: 40,
   crest: 22,
   trough: 8,
   wake: 14,
@@ -461,19 +462,18 @@ export function canGather() {
 export function gatherPage(point: { x: number; y: number }, options: GatherOptions = {}): (() => void) | null {
   /** How far in the page was when it was let go. */
   let top0 = 1
-  const run = play(point, options, (t, from, reach) => {
+  const run = play(point, options, (t, from) => {
     if (t < GATHER.in) {
       const pull = t / GATHER.in
       top0 = from + (1 - from) * ease(pull) * pull
       return { gather: top0, haze: top0, front: 0, ring: 0 }
     }
+    /* No crest runs out of it (lead, 5 Dec: "the wider blur ring in everything, no ripple"): the page leans in, softens
+       in a wide ring round the point, and lets go. That is all. */
     const since = t - GATHER.in
-    const k = clamp(since / GATHER.run)
-    if (k >= 1) return null
+    if (since >= GATHER.release) return null
     const gather = top0 * Math.max(0, 1 - since / GATHER.release) ** 2
-    const front = (GATHER.peek + (1 - GATHER.peek) * (1 - (1 - k) ** 2.4)) * reach
-    const ring = (1 - k) ** 1.2 * ease(clamp(since / GATHER.ramp)) * ease(clamp(since / GATHER.ringIn))
-    return { gather, haze: gather, front, ring }
+    return { gather, haze: gather, front: 0, ring: 0 }
   })
   return run && run.end
 }

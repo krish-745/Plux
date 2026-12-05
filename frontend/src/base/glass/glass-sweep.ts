@@ -167,7 +167,8 @@ export const SWEEP = {
   hold: 1.35,
   strike: 1.8,
   snap: 700,
-  ripple: 1,
+  /* no crest after a page turn either: the lean and its wide blur only (lead, 5 Dec) */
+  ripple: 0,
   rippleRun: 900,
   release: 1200,
   run: 1700,

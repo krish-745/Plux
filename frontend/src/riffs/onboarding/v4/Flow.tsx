@@ -600,10 +600,11 @@ export default function Flow() {
     const plux = document.querySelector<HTMLElement>('.v2-plux')
     const box = plux?.getBoundingClientRect()
     const at = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: innerWidth / 2, y: innerHeight * 0.44 }
-    /* Plux is left out of the picture and stands over the field while it runs, live and whole. */
-    if (!gatherPage(at, { span: Math.max(innerWidth, innerHeight), skip: (el) => el === plux })) return
+    /* Plux is left out of the picture and stands over the field while it runs, live and whole. The span is the kit's
+       own, as on a toast and the / bar: one ripple across the app (lead, 5 Dec). */
+    if (!gatherPage(at, { skip: (el) => el === plux })) return
     setOver(true)
-    setTimeout(() => setOver(false), GATHER.in + GATHER.run + 60)
+    setTimeout(() => setOver(false), GATHER.in + GATHER.release + 60)
   }
 
   const skip = useCallback(() => {
