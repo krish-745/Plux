@@ -11,7 +11,7 @@
  * restore, Find, quick capture, mixes, Loose with a suggested home, and saves arriving from elsewhere (the dev bar).
  * Blocks and History are live on `/api/students/{sid}/notebook` (store.ts, api.ts): loaded on mount, and a save, edit or
  * remove changes the screen only after the server keeps it. The sample shows only when the backend can't be reached.
- * The shelf's books, dots and class notes are sample; what has no route yet (restore, mixes, Make me notes) is GAP.
+ * The shelf's books, dots and class notes are sample; what has no route yet (Make me notes) is GAP.
  */
 import LoadError from '@/api/LoadError'
 import '@/funda/register'
@@ -676,7 +676,7 @@ function MixMaker({ onMade, onCancel }: { onMade: (id: string) => void; onCancel
         ))}
       </div>
       <div className="nbr-mix-foot">
-        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => { const id = makeMix(pick); if (id) onMade(id) }}>Make the mix</button>
+        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => void Promise.resolve(makeMix(pick)).then((id) => { if (id) onMade(id) })}>Make the mix</button>
         <button type="button" className="pill small ghosted" onClick={onCancel}>Cancel</button>
       </div>
     </div>
