@@ -66,6 +66,7 @@ import { GOALS, OFFERS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, type GoalId } 
 const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
   prof: 'arena/room/prof', trees: 'arena/practice/trees', sprint: 'arena/studio/game',
+  rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
 }
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/studio/talk' }
 

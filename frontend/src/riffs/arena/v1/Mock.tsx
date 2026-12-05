@@ -14,7 +14,8 @@ import { toast } from '@/base/glass'
 import { AskRow, numberKey, rove } from '@/base/chat'
 import { StepLoader } from '@/base/ds/States'
 import { Cells, Clock, FlagKey, TapeMove, Verdict, type CellState, type Opponent } from '@/base/arena'
-import { mark, saveable, mockSet, type Answers } from '@/mvp/arena'
+import { mockSet } from '@/mvp/arena'
+import { given, gradeMock, gradesOf, markLive, pickText, rightText, saveableLive, submitError, submitLive, useLiveMock, type Grades, type LiveQ, type Picks } from '@/mvp/arenaApi'
 import { isSaved, notebook, saveMistake } from '@/mvp/notebook'
 
 const MARKING = [{ label: 'Marking your answers', secs: 1 }, { label: 'Checking them against the key', secs: 1 }]
@@ -32,28 +33,68 @@ function useClock(total: number, on: boolean) {
 
 export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; paper?: string; axis: { k: string; you: number }; onLeave: () => void }) {
   useTrack(notebook)
-  const set = mockSet(paper)
-  const qs = set.qs
+  // T264 / C34: the scheduled mock is the server's (numeric items typed); a paper mock stays on its own questions and clock.
+  const mock = useLiveMock(paper)
+  const set = mock.set
+  const [graded, setGraded] = useState<{ qs: LiveQ[]; grades: Grades } | null>(null)
+  const qs = graded?.qs ?? mock.qs
   const total = set.mins * 60
-  const [phase, setPhase] = useState<'live' | 'marking' | 'done'>('live')
+  // the room opens on the first question with the clock running, so it waits for the server's questions first
+  const [phase, setPhase] = useState<'loading' | 'live' | 'marking' | 'done'>(mock.loading ? 'loading' : 'live')
+  const [failed, setFailed] = useState<string | null>(null)
+  const [sending, setSending] = useState(false)
+  const inFlight = useRef(false)
   const [at, setAt] = useState(0)
-  const [answers, setAnswers] = useState<Answers>({})
+  const [answers, setAnswers] = useState<Picks>({})
   const [flags, setFlags] = useState<string[]>([])
   const [step, setStep] = useState(0)
   const left = useClock(total, phase === 'live')
   const list = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    if (phase === 'loading' && !mock.loading) {
+      mock.lock() // the questions can't change under a running test
+      setPhase('live')
+    }
+  }, [phase, mock])
   const q = qs[at]!
-  const cells: CellState[] = qs.map((x) => (flags.includes(x.id) ? 'flag' : answers[x.id] != null ? 'done' : 'blank'))
+  const cells: CellState[] = qs.map((x) => (flags.includes(x.id) ? 'flag' : given(answers[x.id]) ? 'done' : 'blank'))
   const last = at === qs.length - 1
 
-  const submit = () => {
+  const submit = async () => {
+    if (inFlight.current) return
+    setFailed(null)
+    if (mock.live) {
+      // Marked by the server only. The room stays live while it posts (the clock keeps its start), so a retry sends
+      // the real elapsed time, and a refusal or a dropped line keeps the test open with the answers.
+      inFlight.current = true
+      setSending(true)
+      try {
+        const grading = await submitLive(mock, answers, total - left)
+        setGraded({ qs: gradeMock(mock.qs, answers, grading), grades: gradesOf(grading) })
+        setStep(1)
+        setPhase('done')
+      } catch (e) {
+        setFailed(submitError(e))
+      } finally {
+        inFlight.current = false
+        setSending(false)
+      }
+      return
+    }
     setPhase('marking')
     setStep(0)
     setTimeout(() => setStep(1), 650)
     setTimeout(() => setPhase('done'), 1400)
   }
-  useEffect(() => { if (left === 0 && phase === 'live') submit() }, [left, phase])
+  // the clock runs out once: a failed post at time-out waits for Try again, it doesn't loop
+  const timedOut = useRef(false)
+  useEffect(() => {
+    if (left === 0 && phase === 'live' && !timedOut.current) {
+      timedOut.current = true
+      submit()
+    }
+  }, [left, phase])
   useEffect(() => { list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }) }, [at])
   /* Enter moves on once this one is answered; on the last, it only reaches Submit (a second Enter hands it in) */
   const submitKey = useRef<HTMLButtonElement>(null)
@@ -63,7 +104,7 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
       if (e.key !== 'Enter' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
       const t = e.target as HTMLElement
       if (t.closest('input, textarea, [contenteditable], .ag-dock, [role=dialog]') || t.closest('button:not([data-row])')) return
-      if (answers[qs[at]!.id] == null) return
+      if (!given(answers[qs[at]!.id])) return
       e.preventDefault()
       if (at < qs.length - 1) setAt(at + 1)
       else submitKey.current?.focus()
@@ -72,6 +113,12 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
     return () => removeEventListener('keydown', key)
   })
 
+  if (phase === 'loading')
+    return (
+      <main className="ar1-room is-end">
+        <div className="ar1-marking"><StepLoader steps={[{ label: 'Getting your questions', secs: 1 }]} at={0} /></div>
+      </main>
+    )
   if (phase !== 'live') {
     if (phase === 'marking')
       return (
@@ -79,7 +126,7 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
           <div className="ar1-marking"><StepLoader steps={MARKING} at={step} /></div>
         </main>
       )
-    return <Result o={o} set={set} answers={answers} flags={flags} axis={axis} onLeave={onLeave} />
+    return <Result o={o} set={set} qs={qs} grades={graded?.grades ?? null} answers={answers} flags={flags} axis={axis} onLeave={onLeave} />
   }
 
   const pick = (i: number) => setAnswers((a) => ({ ...a, [q.id]: i }))
@@ -100,7 +147,21 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
 
       <section className="ar1-q" key={q.id} aria-labelledby="ar1-qtext">
         <p className="ar1-q-meta">Question {at + 1} of {qs.length} · {q.skill}</p>
-        <h2 id="ar1-qtext">{q.q}</h2>
+        {mock.why && at === 0 && <p className="ar1-q-meta" role="status">Your live mock isn’t open yet: {mock.why} These are sample questions. They don’t count.</p>}
+        <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}>{q.q}</h2>
+        {q.format === 'numeric' ? (
+          <div className="mv-type">
+            <input
+              className="ui-input"
+              inputMode="decimal"
+              autoComplete="off"
+              aria-labelledby="ar1-qtext"
+              placeholder="Type a number"
+              value={typeof answers[q.id] === 'string' ? (answers[q.id] as string) : ''}
+              onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
+            />
+          </div>
+        ) : (
         <div
           ref={list}
           className="cht-rows ar1-opts"
@@ -112,12 +173,15 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
             <AskRow key={opt} opt={{ id: String(i), label: opt }} i={i} on={answers[q.id] === i} onPress={() => pick(i)} />
           ))}
         </div>
+        )}
+        {failed && <p className="ar1-q-meta" role="alert"><b>Not marked.</b> {failed}</p>}
+        {failed && !last && <button type="button" className="pill small matte accent" disabled={sending} onClick={submit}>Try again</button>}
         <footer className="ar1-q-foot">
           <FlagKey on={flags.includes(q.id)} onToggle={() => setFlags((f) => (f.includes(q.id) ? f.filter((x) => x !== q.id) : [...f, q.id]))} />
           <span className="ar1-grow" />
           {at > 0 && <button type="button" className="pill small ghosted" onClick={() => setAt(at - 1)}>Back</button>}
           {last
-            ? <button ref={submitKey} type="button" className="pill matte accent" onClick={submit}>Submit {Object.keys(answers).length} of {qs.length}</button>
+            ? <button ref={submitKey} type="button" className="pill matte accent" disabled={sending} onClick={submit}>{sending ? 'Marking…' : failed ? 'Try again' : `Submit ${qs.filter((x) => given(answers[x.id])).length} of ${qs.length}`}</button>
             : <button type="button" className="pill matte" onClick={() => setAt(at + 1)}>Next <kbd className="ui-kbd">↵</kbd></button>}
         </footer>
       </section>
@@ -125,10 +189,9 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
   )
 }
 
-function Result({ set, answers, flags, axis, onLeave }: { o: Opponent; set: ReturnType<typeof mockSet>; answers: Answers; flags: string[]; axis: { k: string; you: number }; onLeave: () => void }) {
-  const qs = set.qs
-  const m = mark(qs, answers)
-  const keep = saveable(qs, answers, flags)
+function Result({ set, qs, grades, answers, flags, axis, onLeave }: { o: Opponent; set: ReturnType<typeof mockSet>; qs: LiveQ[]; grades: Grades; answers: Picks; flags: string[]; axis: { k: string; you: number }; onLeave: () => void }) {
+  const m = markLive(qs, answers, grades)
+  const keep = saveableLive(qs, answers, flags, grades)
   const worst = qs.find((q) => m.wrong.includes(q.id))
   const head = m.right === m.of ? `${m.of} of ${m.of}. Clean.` : `${m.right} of ${m.of}. ${worst?.skill ?? 'One'} went wrong.`
   const moved = m.right >= m.of - 1
@@ -164,16 +227,17 @@ function Result({ set, answers, flags, axis, onLeave }: { o: Opponent; set: Retu
             <ul>
               {keep.map((q) => {
                 const saved = isSaved(q.id)
-                const yours = answers[q.id]
+                const yours = pickText(q, answers[q.id])
                 return (
                   <li key={q.id} className={cx('ar1-keep-row', saved && 'is-saved')}>
                     <span className="ar1-keep-q">
                       <b>{q.q}</b>
-                      <small>{yours == null ? 'No answer' : `You: ${q.options[yours]}`} · Right: {q.options[q.right]}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
+                      <small>{yours == null ? 'No answer' : `You: ${yours}`} · Right: {rightText(q) ?? 'not shown'}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
                     </span>
-                    {saved
+                    {/* GAP: saveMistake (notebook.ts, localStorage) takes an option index: no Save for a typed answer or an unknown key */}
+                    {q.format !== 'mcq' || q.right < 0 ? null : saved
                       ? <button type="button" className="pill small ghosted" onClick={() => unsave(q.id)}><Icon name="check" size={14} /> Saved · Undo</button>
-                      : <button type="button" className="pill small" onClick={() => saveMistake(q, yours)}>Save</button>}
+                      : <button type="button" className="pill small" onClick={() => saveMistake(q, typeof answers[q.id] === 'number' ? (answers[q.id] as number) : undefined)}>Save</button>}
                   </li>
                 )
               })}
