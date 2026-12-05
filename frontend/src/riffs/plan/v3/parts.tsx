@@ -5,10 +5,11 @@
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { SkillCard, SkillCoin, cardOf, detailOf, proofOf } from '@/base/cards'
-import { findSkill, type Proof as JProof } from '@/base/journey'
+import { findSkill, type Proof as JProof, type Skill } from '@/base/journey'
 import { cx } from '@/base/cx'
 import { FACE, PROOF_WORD, stop } from './data'
 import { act } from './state'
+import type { LiveCardData } from './live'
 
 export type Pt = { x: number; y: number }
 
@@ -95,6 +96,23 @@ export function TrailCard({ id, w = 72, here, label = true, style, className }: 
         <span className="pl-card-label">
           <b>{s.t}</b>
           <span>{PROOF_WORD[s.state]}{s.state === 'you_said_so' ? ', you said' : ''}</span>
+        </span>
+      )}
+    </div>
+  )
+}
+/** A card of the student's own (a topic from their plan or model): the same face, its name and proof word. Not always a journey skill, so it opens nothing. */
+export function LiveCard({ c, w = 72, here, label = true, style, className }: { c: LiveCardData; w?: number; here?: boolean; label?: boolean; style?: CSSProperties; className?: string }) {
+  const skill: Skill = findSkill(c.id) ?? { id: c.id, t: c.t, art: 'bolt', weight: 'core', proof: FACE[c.state], ev: '', courses: [] }
+  const card = cardOf(skill)
+  const proof = proofOf({ proof: FACE[c.state], advanced: skill.advanced })
+  return (
+    <div className={cx('pl-card', here && 'here', className)} style={{ ...style, '--cf-w': `${w}px` } as CSSProperties}>
+      {w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} /> : <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detailOf({ ...skill, proof: FACE[c.state] })} />}
+      {label && (
+        <span className="pl-card-label">
+          <b>{c.t}</b>
+          <span>{PROOF_WORD[c.state]}{c.state === 'you_said_so' ? ', you said' : ''}</span>
         </span>
       )}
     </div>

@@ -2,7 +2,7 @@
  * Plan riff v3: the adapters from the backend's answers to the shapes the screens draw (Day, Version, Term, Goal).
  * Pure: no fetch, no store. A live answer that is empty stays empty; the sample only shows while the backend is away.
  */
-import type { By, Day, SessKind, Term, Version } from './data'
+import type { By, Day, ProofState, SessKind, Term, Version } from './data'
 
 export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string }
 export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | null; sessions: RawSession[] }
@@ -45,3 +45,22 @@ export const liveVersions = (entries: RawLogEntry[] | undefined): LiveVersion[] 
 
 export const liveTerms = (raw: RawDegree | undefined): Term[] =>
   (raw?.terms ?? []).map((t) => ({ n: t.n, state: t.state, spi: t.spi ?? undefined, credits: t.credits, courses: t.courses, cards: [] }))
+
+export type RawBlock = { topic?: string; topic_name?: string; minutes?: number; done?: boolean }
+export type RawTopic = { topic: string; name?: string; state: ProofState; for_goal?: boolean }
+/** One card of the student's own: a topic, its name and where its proof stands. */
+export type LiveCardData = { id: string; t: string; state: ProofState; minutes?: number; done?: boolean; forGoal?: boolean }
+
+/** This week's blocks in plan order as a trail, each with its topic's proof state from the model. `here` is the first block not done (the last when all are). */
+export function liveTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, max = 6): { cards: LiveCardData[]; here: number } {
+  const st = new Map((topics ?? []).map((t) => [t.topic, t.state]))
+  const all: LiveCardData[] = (blocks ?? []).filter((b) => b.topic).map((b) => ({ id: b.topic!, t: b.topic_name ?? b.topic!, state: st.get(b.topic!) ?? 'not_started', minutes: b.minutes, done: !!b.done }))
+  const first = all.findIndex((c) => !c.done)
+  const h = first < 0 ? Math.max(0, all.length - 1) : first
+  const start = Math.max(0, Math.min(h - 2, all.length - max))
+  return { cards: all.slice(start, start + max), here: h - start }
+}
+
+/** Every topic card the model holds for the student, as the deck draws them. */
+export const liveDeck = (topics: RawTopic[] | undefined): LiveCardData[] =>
+  (topics ?? []).map((t) => ({ id: t.topic, t: t.name ?? t.topic, state: t.state, forGoal: !!t.for_goal }))
