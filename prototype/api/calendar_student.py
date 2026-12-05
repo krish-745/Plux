@@ -340,6 +340,11 @@ def adjust_week(blocks: list[dict], budget: int, calendar_week: dict,
         used += minutes
         if goal:
             goal_used += minutes
+    if not selected and original_blocks and budget > 0:
+        # D08: never an empty Today in an exam or fest week (a new student has no revision blocks yet):
+        # keep the shortest planned block as it is
+        keep = min(original_blocks, key=_block_minutes)
+        selected, selected_ids = [keep], {keep.get("micro")}
     deferred = [block.get("micro") for block in original_blocks if block.get("micro") not in selected_ids]
     return selected, deferred
 
