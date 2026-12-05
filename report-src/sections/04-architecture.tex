@@ -88,8 +88,7 @@ as server-sent events (Figure~\ref{fig:request}). Five steps run in order:
   doesn't have. The client receives \texttt{ack}, then one \texttt{sentence}
   event per checked sentence, then \texttt{final} and \texttt{done}.
 \end{enumerate}
-\todo{confirm the v2 front end calls the Plux turn endpoint (cut-over flag on
-by default; one design doc says the older endpoint)}
+\todo{which turn endpoint the submitted build serves: open with t5m}
 
 \begin{figure}[t]\centering
 \placeholder{\columnwidth}{7cm}{Figure: one request end to end (TikZ, to draw)}

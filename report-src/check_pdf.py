@@ -22,7 +22,7 @@ REQUIRED = [
     "re-run", "impossible", "override", "goal change", "diagnostic", "grading",
     "question generation", "scalab", "latency", "token",
 ]
-FORBIDDEN = ["funda", "prototype 1", "prototype_1", "p1_", "funda-p1"]
+FORBIDDEN = ["funda", "prototype 1", "prototype_1", "prototype/1.1", "experiments/", "p1_", "funda-p1", "engine2"]
 
 missing = [p for p in REQUIRED if p not in flat]
 found = [t for t in FORBIDDEN if t in flat]
