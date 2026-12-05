@@ -3,7 +3,8 @@ import { EXPRESSIONS } from '@/bot/expressions'
 import { STATES } from '@/bot/states'
 import { MOODS, type Mood } from './moods'
 
-const CUT = ['play', 'burst', 'comet', 'orbit']
+import { CUT as CUT_SET } from '@/funda/register'
+const CUT: string[] = [...CUT_SET]
 const all = Object.values(MOODS) as Mood[]
 
 describe('moods', () => {

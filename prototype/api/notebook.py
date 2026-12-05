@@ -70,6 +70,15 @@ def _lock_student(cur, sid: str) -> None:
     cur.execute("SELECT pg_advisory_xact_lock(hashtextextended('p1_notebook_versions:' || %s, 0))", (sid,))
 
 
+def save_scene_once(cur, sid: str, block_id: UUID, source_id: str, content: dict) -> None:
+    """A code-authored scene (the studio report card) saved once, inside the caller's transaction."""
+    _lock_student(cur, sid)
+    cur.execute("""INSERT INTO p1_notebook_versions
+                   (student_id, block_id, version, kind, source_id, author, content)
+                   VALUES (%s, %s, 1, 'scene', %s, 'verbatim', %s) ON CONFLICT DO NOTHING""",
+                (sid, block_id, source_id, Jsonb(content)))
+
+
 @router.post("")
 def save(sid: str, block: BlockSave) -> dict:
     with db.cursor() as cur, cur.connection.transaction():

@@ -1595,8 +1595,8 @@ function createBoard(mvp = false, showTour = true) {
     if (S.browsing) return 'rest'
     if (S.paused) return 'paused'
     if (S.listening) return 'listening'
-    /* /mvp: Plux keeps its own shape and cap on every page (lead, 5 Dec: the avatar never changes or resets), so no egg. */
-    if (S.phase === 'idle' || S.phase === 'intro') return mvp ? 'rest' : 'newBoard'
+    /* an empty board: the blank hexagon cell (the egg is retired; lead, 5 Dec: use Plux's states everywhere) */
+    if (S.phase === 'idle' || S.phase === 'intro') return 'newBoard'
     if (S.phase === 'loading') return 'thinking'
     if (S.phase === 'guess' || S.stage === 'ask' || S.stage === 'ladder' || S.btw) return 'asking'
     if (S.stage === 'sayback') return 'listening'

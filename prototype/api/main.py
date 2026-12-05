@@ -1187,10 +1187,11 @@ def forget(sid: str, memory_id: int) -> dict:
 
 
 @app.post("/api/students/{sid}/memory/forget-all")
-def forget_all(sid: str) -> dict:
+def forget_all(sid: str, include_notebook: bool = False) -> dict:
     from prototype.api import forget as F
 
-    return {"forgotten": F.forget_all(_sid(sid))}
+    # the Notebook is kept unless the student asks for it to go too (the route used to drop this choice)
+    return {"forgotten": F.forget_all(_sid(sid), include_notebook=include_notebook)}
 
 
 @app.post("/api/students/{sid}/memory/{memory_id}/confirm")

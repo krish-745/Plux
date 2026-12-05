@@ -10,7 +10,8 @@ import { PITCH } from '@/ui/gaze'
 import { HEAD_LO } from './head'
 
 /** States the product lead cut. The engine keeps them; Funda never plays them. */
-export const CUT = new Set<StateId>(['play', 'burst', 'comet', 'orbit'])
+/* egg: retired for the hexagon cell (lead, 5 Dec: "that egg thing, i don't like it") */
+export const CUT = new Set<StateId>(['play', 'burst', 'comet', 'orbit', 'egg'])
 
 const shape = { id: 'funda-head', radii: HEAD_LO } as unknown as BotShape
 SHAPES.push(shape)
