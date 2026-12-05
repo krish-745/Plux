@@ -47,7 +47,7 @@ function Fact({ k }: { k: Kept }) {
 
 /** heard, not kept: waits for a yes. Paused memory keeps nothing new. */
 function Proposed() {
-  useTrack(record)
+  useTrack(record, live)
   const rows = record.kept.filter((k) => k.status === 'proposed')
   if (!rows.length) return null
   return (
@@ -58,7 +58,8 @@ function Proposed() {
           <p className="yr-fact-from"><span>{k.from}</span><span className="num">{k.day}</span></p>
           <span className="yr-prop-acts">
             <button type="button" className="pill small matte accent" disabled={record.paused} onClick={() => void keepK(k.id)}>Keep this</button>
-            <button type="button" className="pill small ghosted" onClick={() => void declineK(k.id)}>Don’t keep</button>
+            {/* GAP: no discard route for a would-replace proposal (needs one on the backend); Don't keep is hidden there */}
+            {!live.replacing[k.id] && <button type="button" className="pill small ghosted" onClick={() => void declineK(k.id)}>Don’t keep</button>}
           </span>
           {record.paused && <span className="yr-faint">Memory is paused, so nothing new is kept.</span>}
         </div>

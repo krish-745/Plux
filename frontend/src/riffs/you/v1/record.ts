@@ -114,7 +114,9 @@ export function finishCheck() {
   const right = c.picked.filter((p, k) => p === b.check![k]!.ok).length
   const passed = right >= Math.ceil(b.check.length * 0.66)
   const to = passed ? b.pass : b.miss
-  const st = record.beliefs[b.id]!
+  const st = record.beliefs[b.id]
+  // the live model may have replaced the beliefs: a check on a sample id with no live row is skipped
+  if (!st) { record.check = null; return }
   if (to) {
     st.inked = changed(st.line, to.line)
     st.state = to.state

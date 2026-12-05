@@ -26,7 +26,7 @@ function Seg<T extends string>({ label, value, options, onChange }: { label: str
 async function switchHabits(on: boolean) {
   record.habits = on
   if (more.habits.live && !(await setHabitsOptIn(on))) record.habits = !on
-  else if (on) void loadHabits()
+  else if (on && more.habits.live && !underTest()) void loadHabits()
 }
 
 export default function Settings() {

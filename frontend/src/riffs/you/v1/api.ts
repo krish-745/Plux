@@ -159,7 +159,12 @@ const underTest = () => typeof process !== 'undefined' && !!process.env?.VITEST
 export async function loadModel() {
   const m = await liveOr(() => get<ApiModel>(`${base()}/model`), null, 'you: model')
   if (!m.data) return
-  const lv = await liveOr(() => get<ApiLevels>(`/api/engine2/${encodeURIComponent(sid())}/levels`), null, 'you: levels')
+  /* HEAD mounts levels_router at /engine2/{sid}/levels (prefix "/engine2", no /api in main.py); the running stack
+     serves /api/engine2/{sid}/levels. Try HEAD's path, then the old one, then none (beliefs still load, without the level line).
+     GAP: next.config.ts only proxies /api/*, so HEAD's path 404s through the dev proxy; needs an /api prefix on the
+     router (backend) or a rewrite (frontend). */
+  const s = encodeURIComponent(sid())
+  const lv = await liveOr(() => get<ApiLevels>(`/engine2/${s}/levels`).catch(() => get<ApiLevels>(`/api/engine2/${s}/levels`)), null, 'you: levels')
   const { list, seeds, names } = toBeliefs(m.data, lv.data)
   if (list.length) {
     /* the store first, then the list, so a section never draws a live id without its state */
@@ -217,10 +222,11 @@ export async function keepK(k: string) {
 export async function declineK(k: string) {
   const id = idOf(k)
   if (id == null) return decline(k)
-  /* Call: the backend's reject on a "would replace X" proposal keeps it as its own memory (memory_store.reject), which
-     is the opposite of "Don't keep". Those go to DELETE (forget, tombstoned); a plain proposal goes to reject (archived). */
-  if (live.replacing[k]) await act('forget proposal', () => api(`${base()}/memory/${id}`, { method: 'DELETE' }))
-  else await act('reject', () => post(`${base()}/memory/${id}/reject`))
+  /* GAP: no backend discard route for a "would replace X" proposal. reject keeps it as its own memory
+     (memory_store.reject) and DELETE tombstones the name and scrubs its words from chat (forget.py), both wrong for
+     "Don't keep". Keeps hides the button on those rows; this guard makes sure nothing is sent if it is reached. */
+  if (live.replacing[k]) return
+  await act('reject', () => post(`${base()}/memory/${id}/reject`))
 }
 export async function editK(k: string, fact: string) {
   const id = idOf(k)

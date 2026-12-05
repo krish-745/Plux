@@ -184,7 +184,7 @@ export async function patchGrade(r: Row, g: Grade): Promise<{ line: string } | n
   const term = Number(r.term.replace(/\D/g, ''))
   try {
     const w = await api<RecordWriteApi>(`${S()}/record`, {
-      method: 'PATCH', json: { term, course_code: r.code, expected_revision: expected, grade: GRADE_POINT[g], grade_scale: 10 },
+      method: 'PATCH', json: { term, course_code: r.code, expected_revision: expected, grade: GRADE_POINT[g], grade_scale: 10, result: g === 'FF' ? 'failed' : 'passed' },
     })
     more.record.revision[r.id] = w.row.revision
     if (w.replan.status === 'unchanged') return { line: 'Your plan didn’t need to move.' }
@@ -196,8 +196,15 @@ export async function patchGrade(r: Row, g: Grade): Promise<{ line: string } | n
   }
 }
 /** the CGPA the student typed (onboarding.ProfileUpdate.cgpa); the plan is rebuilt as a student change */
+/** Sent only when the record view itself is live, so a sample view never rebuilds a real student's plan. A blocked or
+ *  planning answer (outcomes.blocked_answer / planning_answer: 200 with error) is not a success. */
 export async function saveCgpa(cgpa: number): Promise<boolean> {
-  try { await post(`${S()}/profile`, { cgpa }); return true } catch (e) { console.warn('[funda] you cgpa', e); return false }
+  if (!more.record.live || underTest()) return false
+  try {
+    const r = await post<{ error?: string; detail?: unknown }>(`${S()}/profile`, { cgpa })
+    if (r && typeof r === 'object' && 'error' in r) { console.warn('[funda] you cgpa blocked', r); return false }
+    return true
+  } catch (e) { console.warn('[funda] you cgpa', e); return false }
 }
 export async function loadHowtos() {
   const { data, live } = await liveOr(async () => toHowtos(await get<HowtoApi[]>('/api/howtos')), null, 'you howtos')
