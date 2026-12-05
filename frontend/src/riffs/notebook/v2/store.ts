@@ -12,6 +12,7 @@
  * "Bring back" returns it. A save that fails stays on screen as "Not saved yet" and retries. One dock request with a notebook
  * open makes one edit proposal (proposal.ts). Only courses with a saved block are books. The notebook closes during checks.
  */
+import { loadMastery } from './mastery'
 import { ApiError, noteHit, noteMiss, sid, strictLive } from '@/api/client'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
@@ -191,6 +192,7 @@ export async function hydrate() {
     return false
   }
   noteHit('notebook')
+  await loadMastery() // the dots read the student's own levels, ready before the first draw
   rows.clear()
   // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
   hist = await historyRows().catch(() => r)

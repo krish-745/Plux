@@ -20,7 +20,8 @@ import { reloadStep } from './api'
 
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 const board = (card?: string) => void goPlace(`/mvp#board${card ? `/${encodeURIComponent(card)}` : ''}`)
-import { curveV, faceH, Head, TrailCard, useWidth, type Pt } from './parts'
+import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
+import { liveTrail } from './live'
 import './today.css'
 
 /* ── the trail down the page: a winding path of cards, the facts drawn on them, a word or two beside each ── */
@@ -162,6 +163,59 @@ function Trail() {
   )
 }
 
+/** The student's own trail: this week's blocks in plan order, each card in its topic's proof state. Done ones sit behind you, the first open one is large. */
+function LiveTrail() {
+  useTrack(plan)
+  const [ref, w] = useWidth<HTMLDivElement>(700)
+  const lv = plan.live!
+  const { cards, here } = liveTrail(lv.week.blocks, lv.model.topics)
+  const n = cards.length
+  const far = n - 1
+  const widths = cards.map((_, i) => (i < here ? 124 : i === here ? 224 : Math.max(124, 192 - (i - here) * 24)))
+  const pts: Pt[] = []
+  let y = faceH(widths[0] ?? 124) / 2 + 8
+  cards.forEach((_, i) => {
+    if (i > 0) y += faceH(widths[i - 1]!) / 2 + 44 + faceH(widths[i]!) / 2
+    pts.push({ x: Math.max(MIN_X + widths[i]! / 2, w * SWING[i % SWING.length]!), y })
+  })
+  const h = n ? y + faceH(widths[n - 1]!) / 2 + 16 : 0
+  const seg = (a: number, b: number) => curveV(pts.slice(a, b + 1))
+  const walkedRef = useRef<SVGPathElement>(null)
+  const penRef = useRef<SVGCircleElement>(null)
+  usePen(walkedRef, penRef)
+  if (!n) return null
+  return (
+    <div ref={ref} className="pl-canvas pl-today-trail" style={{ height: h }}>
+      <svg width={w} height={h} aria-hidden="true">
+        <g className="pl-line" fill="none" strokeLinecap="round">
+          {cards.slice(here, far - 1).map((_, k) => <path key={k} d={seg(here + k, here + k + 1)} className="ahead" style={{ '--pl-k': here + k, '--pl-d': k } as CSSProperties} />)}
+          {far > here && <path d={seg(far - 1, far)} className="far" />}
+          {here > 0 && <path ref={walkedRef} d={seg(0, here)} className="walked" pathLength={1} />}
+        </g>
+        <circle ref={penRef} r="5" className="pl-pen" />
+      </svg>
+      {cards.map((c, i) => {
+        const p = pts[i]!
+        const cw = widths[i]!
+        const top = p.y - faceH(cw) / 2
+        const isHere = i === here
+        return (
+          <div key={`${c.id}-${i}`} data-k={i} className={cx('pl-at', i < here && 'past', isHere && 'here', i > here && 'ahead', i === far && i > here && 'far')} style={{ '--pl-i': i } as CSSProperties}>
+            <LiveCard c={c} w={cw} here={isHere} label={false} className="pl-node" style={{ left: p.x - cw / 2, top }} />
+            {c.state === 'proven' && <span className="pl-mark ok" style={{ left: p.x + cw / 2 - 10, top: top - 8 }} aria-hidden="true"><Icon name="check" size={12} /></span>}
+            {/* a card right of centre says its note on its left, so the page sits balanced */}
+            <div className={cx('pl-tnote', isHere && 'here', p.x > w / 2 && 'left')}
+              style={p.x > w / 2 ? { right: w - (p.x - cw / 2 - (isHere ? 28 : 20)), top: p.y } : { left: p.x + cw / 2 + (isHere ? 28 : 20), top: p.y }}>
+              <span className="pl-tnote-name"><b>{c.t}</b><span className={cx('pl-proof', c.state)}>{WORD[c.state] ?? PROOF_WORD[c.state]}</span></span>
+              <span className="pl-tnote-k">{c.done ? 'Done this week' : c.minutes ? `${c.minutes} min` : ''}</span>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 /* ── tonight: the step first, the evening as one short strip above it ── */
 /** the strip runs 7 pm to 10 pm */
 const FROM = 19 * 60
@@ -257,10 +311,10 @@ export default function TodayDist() {
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
-      {plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
+      {plan.live?.today.live && !plan.live.week.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
       <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
-        {!(hideUnbuilt && plan.live?.today.live) && <Trail />}
+        {plan.live?.week.live ? <LiveTrail /> : !(hideUnbuilt && plan.live?.today.live) && <Trail />}
         <Tonight />
       </div>
     </>

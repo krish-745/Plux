@@ -34,6 +34,8 @@
 .pd-spi b { font-size: var(--t-h1); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .pd-spi b.need { font-size: var(--t-h2); color: var(--brand-amber); }
 .pd-spi span { font-size: var(--t-caption); color: var(--faint); }
+/* a past term with no SPI on record: it needs an input, never a target (no 'needed' on a term already over) */
+.pd-spi .pd-missing { font-size: var(--t-body); font-weight: 600; color: var(--brand-amber); }
 .pd-cards { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; }
 .pd-cards .pl-tally { font-size: var(--t-caption); gap: 6px; }
 .pd-cards .pl-tally-dots i { width: 6px; height: 6px; }

@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from 'react'
 import { hideUnbuilt } from '@/base/demoFlags'
+import LiveClaim from './LiveClaim'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -205,6 +206,7 @@ export default function Beliefs() {
       <Summary />
       {errorAt('beliefs') && <p className="yr-receipt" role="alert">{errorAt('beliefs')}</p>}
       {claimShown() && !hideUnbuilt && <Claim />}
+      {hideUnbuilt && <LiveClaim />}
       <ul className="yr-list" aria-label="Skills">
         {ids.map((id) => <Row key={id} id={id} on={on === id} onPick={() => setOn(id)} />)}
       </ul>

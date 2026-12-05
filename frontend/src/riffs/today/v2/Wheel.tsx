@@ -4,7 +4,7 @@
  *   the mark   five cards pop at the middle of the screen, crouch, are tossed up spinning one after another, land on
  *              the arc's top and squash, then fade as the wheel takes over from the same spot;
  *   the wheel  the day's cards on a 480 px circle, 72 px apart, fanning out from the top on a spring, then turning
- *              slowly for good. It stops while the pointer is on it, glides a picked card to the top, and whips round
+ *              slowly for good. It stops while the pointer is on it, glides a picked card to the top and stays there (till Plux spins it or it is dragged), and whips round
  *              when Plux spins (motion blur rides the speed).
  * The step sits at the top at rest; the deck runs on to its right and wraps round. Positions are written to each card's
  * transform from one frame loop; nothing here re-renders per frame.
@@ -71,7 +71,8 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const marks = useRef<(HTMLSpanElement | null)[]>([])
   const box = useRef<HTMLDivElement>(null)
-  const live = useRef({ hover: false, seek: null as null | { from: number; to: number; t0: number }, p: 0, sel, spinAt })
+  /* park: when a pick last stopped the wheel; it stays still with that card at the top until Plux spins it or it is dragged */
+  const live = useRef({ hover: false, seek: null as null | { from: number; to: number; t0: number }, park: -Infinity, p: 0, sel, spinAt })
   live.current.sel = sel
   live.current.spinAt = spinAt
   const [cap, setCap] = useState<WheelItem | null>(null)
@@ -84,6 +85,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
     let a = ((k - Math.floor(COPIES / 2) * n) * PITCH + L.p) % span
     a = ((a + span / 2) % span + span) % span - span / 2
     L.seek = { from: L.p, to: L.p - a, t0: performance.now() }
+    L.park = L.seek.t0
     onPick(id)
   }
 
@@ -190,12 +192,14 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
       /* Plux's spin whips the wheel round: 23x at the start of the spin, back to cruising by its end */
       const m = (now - L.spinAt.at) / (BURST.spinEnd - BURST.spin)
       const boost = m >= 0 && m < 1 ? 1 + 22 * Math.pow(1 - m, 2) : 1
-      const want = drive.held ? drive.v : L.hover || L.seek ? 0 : BASE_SPEED * boost * L.spinAt.k
+      if (drive.held || L.spinAt.at > L.park) L.park = -Infinity
+      const parked = L.park > -Infinity
+      const want = drive.held ? drive.v : L.hover || L.seek || parked ? 0 : BASE_SPEED * boost * L.spinAt.k
       speed += (want - speed) * (drive.held ? 0.35 : L.hover && boost === 1 ? 0.2 : 0.12)
       if (L.seek) {
         const k = Math.min(1, (now - L.seek.t0) / 620)
         L.p = L.seek.from + (L.seek.to - L.seek.from) * easeInOut(k)
-        if (k >= 1) L.seek = null
+        if (k >= 1) (L.seek = null), (speed = 0)
       } else L.p += speed * dt
       place(spread, squash)
       const w = Math.min(5, Math.max(0, Math.abs(speed) - BASE_SPEED) / 64)
