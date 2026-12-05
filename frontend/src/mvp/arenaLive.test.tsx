@@ -173,6 +173,22 @@ describe('rapid fire (#arena/rapid)', () => {
     ])
   })
 
+  it('review fix 4: an unreadable question is an error with a retry, not the end of the round', async () => {
+    let n = 0
+    server({
+      'POST .*/rapid-fire/next$': () =>
+        n++ === 0
+          ? json({ done: false, progress: { asked: 1, min: 3, max: 8 }, question: { item_id: 'bad', format: 'mcq', text: 'Pick', options: [] } })
+          : json({ done: false, progress: { asked: 1, min: 3, max: 8 }, topic: { name: 'Heaps' }, question: { item_id: 'ok', format: 'mcq', text: 'Which is linear?', options: ['O(n)', 'O(n²)'] } })
+    })
+    go('arena/rapid')
+    mvp(<ArenaScreen />)
+    expect((await screen.findByRole('alert')).textContent).toMatch(/round isn’t over/)
+    expect(screen.queryByText(/round is done/)).toBeNull()
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Try again' })))
+    await screen.findByText('Which is linear?')
+  })
+
   it('with the server down it shows why and offers no question to answer', async () => {
     const calls = server({ 'POST .*/rapid-fire/next$': () => Promise.reject(new TypeError('fetch failed')) })
     go('arena/rapid')
@@ -202,6 +218,74 @@ describe('GATE and Quant rooms', () => {
     refuse = false
     await act(async () => fireEvent.keyDown(box, { key: 'Enter' }))
     await screen.findByText('Saved')
+  })
+
+  it('review fix 1: "12" typed while "1" is saving stays a draft', async () => {
+    const q = { position: 1, section: 'Technical', format: 'nat', text: 'How many?', options: null, marks: 2 }
+    const st = { id: '1', name: 'Form 1', duration_s: 10800, max_marks: 100, sections: [], status: 'in_progress', attempt_id: 'u1', remaining_s: 600, responses: {}, questions: [q] }
+    let release: (r: Response) => void = () => undefined
+    const calls = server({
+      'GET .*/mock/gate/1$': () => json(st),
+      'PUT .*/mock/gate/1/answers/1$': () => new Promise<Response>((r) => (release = r))
+    })
+    go('arena/gate/1')
+    mvp(<ArenaScreen />)
+    const box = (await screen.findByPlaceholderText('Type a number')) as HTMLInputElement
+    fireEvent.change(box, { target: { value: '1' } })
+    await act(async () => fireEvent.keyDown(box, { key: 'Enter' }))
+    fireEvent.change(box, { target: { value: '12' } })
+    await act(async () => release(json({ ...st, responses: { 1: '1' } })))
+    expect(calls.filter((c) => c.method === 'PUT').map((c) => (c.body as { response: string }).response)).toEqual(['1'])
+    expect(box.value).toBe('12')
+    expect(screen.queryByText('Saved')).toBeNull()
+  })
+
+  it('review fix 3: re-entering the saved value shows Saved again', async () => {
+    const q = { position: 1, section: 'Technical', format: 'nat', text: 'How many?', options: null, marks: 2 }
+    const st = { id: '1', name: 'Form 1', duration_s: 10800, max_marks: 100, sections: [], status: 'in_progress', attempt_id: 'u1', remaining_s: 600, responses: { 1: '4' }, questions: [q] }
+    const calls = server({ 'GET .*/mock/gate/1$': () => json(st) })
+    go('arena/gate/1')
+    mvp(<ArenaScreen />)
+    const box = await screen.findByPlaceholderText('Type a number')
+    await screen.findByText('Saved')
+    fireEvent.change(box, { target: { value: '5' } })
+    expect(screen.queryByText('Saved')).toBeNull()
+    fireEvent.change(box, { target: { value: '4' } })
+    await act(async () => fireEvent.keyDown(box, { key: 'Enter' }))
+    await screen.findByText('Saved')
+    expect(calls.filter((c) => c.method === 'PUT')).toEqual([])
+  })
+
+  it('review fix 2: when the GATE clock runs out the attempt is read again and the result shows', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: false, toFake: ['setInterval', 'clearInterval'] })
+    const q = { position: 1, section: 'Technical', format: 'mcq', text: 'Pick', options: ['a', 'b'], marks: 1 }
+    const live = { id: '1', name: 'Form 1', duration_s: 10800, max_marks: 100, sections: [], status: 'in_progress', attempt_id: 'u1', remaining_s: 2, responses: {}, questions: [q] }
+    const marks = { numerator: 0, denominator: 1 }
+    const done = { ...live, status: 'complete', remaining_s: 0, reason: 'time_limit', result: { marks, max_marks: 100, correct: 0, wrong: 0, unanswered: 1, sections: [{ name: 'Technical', marks, max_marks: 85, correct: 0, wrong: 0, unanswered: 1 }] } }
+    let reads = 0
+    const calls = server({ 'GET .*/mock/gate/1$': () => json(reads++ === 0 ? live : done) })
+    try {
+      go('arena/gate/1')
+      mvp(<ArenaScreen />)
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10)
+      })
+      expect(screen.getByText('Pick')).toBeTruthy()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(3000)
+      })
+      expect(calls.filter((c) => c.method === 'GET' && c.url.endsWith('/gate/1'))).toHaveLength(2)
+      expect(screen.getByText(/0 right, 0 wrong, 1 left blank/)).toBeTruthy()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('a short-slots Quant form says why it can’t start', async () => {
+    server({ 'GET .*/mock/quant/2$': () => json({ name: 'Form 2', sections: [], status: 'short_slots', short_slots: [{}, {}] }) })
+    go('arena/quant/2')
+    mvp(<ArenaScreen />)
+    expect((await screen.findByRole('status')).textContent).toMatch(/2 question slots have no checked question yet/)
   })
 
   it('GATE off on the server: the room says so', async () => {

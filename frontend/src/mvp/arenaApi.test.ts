@@ -131,7 +131,10 @@ describe('rapid fire', () => {
     expect(s).toMatchObject({ done: true, q: null, weekOne: { tested_items: 3 } })
   })
   it('a pick with no options is not guessed at', () => {
-    expect(toRapidStep({ ...next, question: { ...next.question, format: 'mcq' } }).q).toBeNull()
+    const s = toRapidStep({ ...next, question: { ...next.question, format: 'mcq' } })
+    expect(s.q).toBeNull()
+    expect(s.done).toBe(false) // review fix 4: the round isn't over
+    expect(s.reason).toBe('unreadable')
   })
   it('never posts a pick on a sample question', async () => {
     const fetch = vi.fn()

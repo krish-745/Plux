@@ -234,7 +234,8 @@ export function toRapidStep(raw: Record<string, unknown> | null | undefined): Ra
   const sources = Array.isArray(q.sources) ? (q.sources as Array<{ label?: unknown }>) : []
   const topic = (raw.topic ?? {}) as { name?: unknown }
   const format = fmt === 'numeric' || fmt === 'msq' ? fmt : 'mcq'
-  if (!q.item_id || !text || (format !== 'numeric' && !options.length)) return { done: true, q: null, reason: 'unreadable', progress, weekOne }
+  // not done: the round goes on, this one question just can't be shown (the room says so and offers a retry)
+  if (!q.item_id || !text || (format !== 'numeric' && !options.length)) return { done: false, q: null, reason: 'unreadable', progress, weekOne }
   return { done: false, q: { item_id: String(q.item_id), format, text, options, topic: String(topic.name ?? ''), source: String(sources[0]?.label ?? ''), live: true }, reason: String(raw.reason ?? ''), progress, weekOne }
 }
 
@@ -294,6 +295,8 @@ export interface QuantState {
   market?: { turn: number; turns: number; inventory: number; inventory_limit: number; tick_size: number; last_fills: unknown[]; example_quote?: { bid: number; ask: number; size: number } }
   objective_scores?: Array<{ name: string; points: number | string; right: number; wrong: number; skipped: number; max_points: number }>
   market_score?: Record<string, unknown>
+  /** status short_slots: the slots no checked question fills yet */
+  short_slots?: unknown[]
 }
 export type QuantStep = { type: 'answer'; step: number; response: number | string | null } | { type: 'quote'; step: number; bid: number; ask: number; size: number }
 

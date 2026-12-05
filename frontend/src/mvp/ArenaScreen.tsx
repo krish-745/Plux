@@ -607,7 +607,23 @@ function RapidRoom() {
       </main>
     )
   }
-  if (!q) return null
+  if (!q) {
+    // the server sent a question this room can't show (no text, or a pick with no options): the round isn't over
+    return (
+      <main className="mv-room mv-practice">
+        {bar}
+        <section className="mv-brief an-raised" aria-label="Rapid fire">
+          <h1>This question didn’t come through</h1>
+          <p className="mv-verdict is-wrong" role="alert">
+            Funda sent a question this room can’t show. Your round isn’t over. Try again to ask for it once more.
+          </p>
+          <button type="button" className="pill go accent" onClick={load}>
+            Try again
+          </button>
+        </section>
+      </main>
+    )
+  }
   const ok = verdict?.correct
   return (
     <main className="mv-room mv-practice">
@@ -707,6 +723,16 @@ function GateRoom({ form }: { form?: string }) {
     load.catch((e) => setErr(writeError(e).replace(/^Not saved \(error \d+\)\. ?/, '')))
   }, [form])
   const left = useCountdown(Math.round(st?.remaining_s ?? 0), st?.status === 'in_progress')
+  // the server's clock ran out: read the attempt again (the server closes and marks it), so no save 409s on a dead attempt
+  const ticking = useRef(false)
+  useEffect(() => {
+    if (st?.status !== 'in_progress' || !form) return
+    if (left > 0) ticking.current = true
+    else if (ticking.current) {
+      ticking.current = false
+      gateRead(form).then(setSt, (e) => setFailed(writeError(e)))
+    }
+  }, [left, st?.status, form])
 
   if (!form || err || !st) {
     if (form && !err) return <FormList title="GATE mock" forms={null} err={null} href="arena/gate" note="" />
@@ -783,10 +809,17 @@ function GateRoom({ form }: { form?: string }) {
   const value: Reply = q.position in drafts ? drafts[q.position] : (saved[String(q.position)] as Reply)
   /** Save one answer. The screen shows it as saved only after the server says so. */
   const save = async (v: Reply) => {
-    setDrafts((d) => ({ ...d, [q.position]: v }))
-    if (q.format === 'nat' && v === saved[String(q.position)]) return
-    const ok = await run(() => gateSave(form, st.attempt_id!, q.position, answered(v) ? (v as number | number[] | string) : null))
-    if (ok) setDrafts(({ [q.position]: _, ...d }) => d)
+    const pos = q.position
+    const drop = (d: Record<number, Reply>) => {
+      const { [pos]: _, ...rest } = d
+      return rest
+    }
+    // the same value the server already holds: nothing to send, and the draft goes so "Saved" shows again
+    if (q.format === 'nat' && v === saved[String(pos)]) return setDrafts(drop)
+    setDrafts((d) => ({ ...d, [pos]: v }))
+    const ok = await run(() => gateSave(form, st.attempt_id!, pos, answered(v) ? (v as number | number[] | string) : null))
+    // only drop the draft this save sent: "12" typed while "1" was saving stays a draft
+    if (ok) setDrafts((d) => (d[pos] === v ? drop(d) : d))
   }
   return (
     <main className="mv-room mv-mock">
@@ -908,6 +941,23 @@ function QuantRoom({ form }: { form?: string }) {
           <button type="button" className="pill go accent" disabled={busy} onClick={() => act(() => quantStart(form))}>
             Start <span aria-hidden="true">→</span>
           </button>
+        </section>
+      </main>
+    )
+  }
+  if (st.status === 'short_slots') {
+    const n = st.short_slots?.length ?? 0
+    return (
+      <main className="mv-room mv-mock">
+        <RoomBar />
+        <section className="mv-brief an-raised" aria-label={st.name}>
+          <h1>{st.name}</h1>
+          <p className="mv-verdict is-wrong" role="status">
+            <b>Not ready to take yet.</b> {n ? `${n} ${n === 1 ? 'question slot has' : 'question slots have'} no checked question yet.` : 'Some question slots have no checked question yet.'}
+          </p>
+          <a className="pill go accent" href="#arena/quant">
+            Back to the forms
+          </a>
         </section>
       </main>
     )
