@@ -21,6 +21,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import Field, StringConstraints, TypeAdapter
 
+from .. import blocks
 from .. import components as built
 from ..components import ClosedModel, Exercise, Number, Positive, _unique, _winner
 
@@ -471,7 +472,19 @@ SPECS: tuple[Spec, ...] = (
     Spec("grid", "explain", Grid, "a small table of words (not graded)",
          _ex("grid", columns=["Model", "Who manages"], rows=[["IaaS", "You: OS up"]]), _explain_check(_grid),
          "row:<i>", (), False, ""),
+    # P1: the model composes designed blocks inside a fixed template (board/blocks.py); code lays them out
+    Spec("compose", "explain", blocks.Compose,
+         "designed blocks placed in a fixed template; code lays them out (see Blocks and Templates)",
+         _ex("compose", template="chain", blocks=[
+             {"type": "label", "id": "head", "text": "Request to response", "variant": "title"},
+             {"type": "node", "id": "client", "label": "Browser", "variant": "start"},
+             {"type": "node", "id": "server", "label": "Web server"},
+             {"type": "node", "id": "db", "label": "Database", "variant": "end"},
+             {"type": "edge", "id": "e1", "from": "client", "to": "server", "label": "request"},
+             {"type": "edge", "id": "e2", "from": "server", "to": "db"}]),
+         _explain_check(lambda d: None), "<block id>", (), False, ""),
 )
+LEGACY_EXPLAIN = ("diagram", "compare", "steps", "code", "plot", "grid")  # kept for code-built openers, not offered to the model
 
 BY_NAME = {s.name: s for s in SPECS}
 BY_MODEL = {s.model: s for s in SPECS}
@@ -485,6 +498,7 @@ _PART_EXPANDERS: dict[str, Callable] = {
     "code": lambda d: {f"line:{i + 1}" for i in range(len(d.lines))},
     "plot": lambda d: {f"point:{i}" for i in range(len(d.points))},
     "grid": lambda d: {f"row:{i}" for i in range(len(d.rows))},
+    "compose": blocks.parts,
 }
 
 
@@ -544,9 +558,38 @@ def prompt_catalogue(names: list[str]) -> str:
     return "\n".join(out)
 
 
+BLOCK_NOTES = {
+    "node": "a box with a short label", "edge": "an arrow or line between two items",
+    "label": "a title, caption or note; `near` puts it under a block", "badge": "a number chip under a block",
+    "step": "a numbered step chip", "cell": "one table cell at row, col", "bar": "one column on an axis",
+    "axis": "the axis line with its label (axis template)", "tick": "a dated mark on a timeline axis",
+    "bracket": "groups 2-6 neighbouring blocks with a short note", "highlight": "a glow on one block",
+    "callout": "a card with a short note", "code_line": "one line of code", "term": "one piece of an equation",
+}
+TEMPLATE_NOTES = {
+    "chain": "2-6 nodes, steps or terms left to right in list order; edges only join neighbours",
+    "tree": "2-10 nodes top down; edges parent to child; one root",
+    "grid": "cells by row 0-5 and col 0-3; row 0 as `head` cells",
+    "axis": "one axis plus 2-8 bars (a column chart) or 2-8 ticks (a timeline), never both",
+    "compare": "two sides; every node, step, label and callout has side left|right; at most 5 items a side",
+    "stack": "1-7 items top to bottom: steps, code lines, callouts, terms, nodes, labels",
+}
+
+
+def prompt_blocks() -> str:
+    """The block and template catalogue of the scene prompt, generated from board/blocks.py."""
+    rows = [f"- {m.model_fields['type'].annotation.__args__[0]}: {BLOCK_NOTES[m.model_fields['type'].annotation.__args__[0]]}."
+            f" fields: {_schema_line(m)}" for m in blocks.Block.__origin__.__args__]
+    tpl = [f"- {name}: {note}; blocks: {', '.join(sorted(blocks.TEMPLATE_BLOCKS[name]))}"
+           for name, note in TEMPLATE_NOTES.items()]
+    return "Blocks (only these; every block has a unique id):\n" + "\n".join(rows) + \
+        "\nTemplates:\n" + "\n".join(tpl) + \
+        "\nAt most 12 visible blocks (edges, highlights and brackets don't count). Code places everything: no sizes, colours or coordinates."
+
+
 def catalog_version() -> str:
     blob = json.dumps([[s.name, s.tier, s.describe, s.model.model_json_schema(), s.example] for s in SPECS],
-                      sort_keys=True)
+                      sort_keys=True) + prompt_blocks()
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
