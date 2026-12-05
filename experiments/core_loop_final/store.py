@@ -17,6 +17,7 @@ from .config import ENGINE_VERSION
 from .core import Item, ItemParams, SkillState, Versions
 from .items import ItemConfig, to_b
 from .models import LearnerGlobal, SkillModel, load_lkt_weights
+from .resources import ResourceEvent
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 
@@ -30,7 +31,9 @@ def _skill_from(row: dict) -> SkillState:
                       retention=row["retention"], pending=row["pending"], stage=row["stage"],
                       model=SkillModel(**row["model"]), mastery=row["mastery"], card=[tuple(x) for x in row["card"]],
                       seen=dict(row["seen"]), clean_calibrated=row["clean_calibrated"], lapses=row["lapses"],
-                      proven_at=_iso(row["proven_at"]), last_at=_iso(row["last_at"]))
+                      proven_at=_iso(row["proven_at"]), last_at=_iso(row["last_at"]),
+                      recent=[(bool(r), float(s)) for r, s in row["recent"]],
+                      episode_attempts=row["episode_attempts"], stuck=row["stuck"])
 
 
 # ================================================================================================ memory
@@ -51,6 +54,7 @@ class MemoryStore:
         self.week_events: dict[tuple[str, str], dict] = {}
         self.availability_events: dict[tuple[str, str], dict] = {}
         self.week_sessions: dict[tuple[str, str], dict] = {}
+        self._resource_events: dict[str, ResourceEvent] = {}  # by event_id
 
     def migrate(self):
         pass
@@ -147,6 +151,20 @@ class MemoryStore:
         self._events.add(row["event_id"])
         return r["id"]
 
+    def log_resource_event(self, ev: ResourceEvent) -> bool:
+        if ev.event_id in self._resource_events:
+            return False
+        self._resource_events[ev.event_id] = ev
+        return True
+
+    def resource_events(self, learner_id: str, skill_ids: list[str] | None = None) -> list[ResourceEvent]:
+        out = [e for e in self._resource_events.values()
+               if e.learner_id == learner_id and (skill_ids is None or e.skill_id in skill_ids)]
+        return sorted(out, key=lambda e: (e.at, e.event_id))
+
+    def answer_rows(self, learner_id: str) -> list[dict]:
+        return sorted((r for r in self.log if r.get("learner_id") == learner_id), key=lambda r: r["at"])
+
     def skill_evidence(self, learner_id: str, skill_id: str) -> dict:
         rows = [r for r in self.log if r.get("learner_id") == learner_id and r.get("skill_id") == skill_id]
         clean = [r for r in rows if r.get("first_correct") is not None and not r.get("hints", 0)
@@ -241,10 +259,11 @@ class MemoryStore:
         return [(lid, sid, r["card"]) for (lid, sid), r in sorted(self.skills.items())]
 
     def lkt_rows(self) -> list[dict]:
-        return [r for r in self.log if r["first_correct"] is not None]
+        return [r for r in self.log if r["first_correct"] is not None and not r.get("rapid_guess")]
 
     def gate_pairs(self, since: datetime) -> list[dict]:
-        return [r for r in self.log if r["first_correct"] is not None and r["item_calibrated"] and r["at"] >= since]
+        return [r for r in self.log if r["first_correct"] is not None and r["item_calibrated"] and r["at"] >= since
+                and not r.get("rapid_guess")]
 
     def log_job(self, job: str, result: dict):
         self.jobs.append({"job": job, "result": result})
@@ -409,16 +428,19 @@ class PgStore:
 
         self.conn.execute(
             "INSERT INTO cl_skill_state (learner_id, skill_id, status, retention, pending, stage, model, mastery, card,"
-            " seen, clean_calibrated, lapses, proven_at, review_due_at, last_at, engine_version)"
-            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"
+            " seen, clean_calibrated, lapses, proven_at, review_due_at, last_at, engine_version,"
+            " recent, episode_attempts, stuck)"
+            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"
             " ON CONFLICT (learner_id, skill_id) DO UPDATE SET status=EXCLUDED.status, retention=EXCLUDED.retention,"
             " pending=EXCLUDED.pending, stage=EXCLUDED.stage, model=EXCLUDED.model, mastery=EXCLUDED.mastery,"
             " card=EXCLUDED.card, seen=EXCLUDED.seen, clean_calibrated=EXCLUDED.clean_calibrated,"
             " lapses=EXCLUDED.lapses, proven_at=EXCLUDED.proven_at, review_due_at=EXCLUDED.review_due_at,"
-            " last_at=EXCLUDED.last_at, engine_version=EXCLUDED.engine_version, updated_at=now()",
+            " last_at=EXCLUDED.last_at, engine_version=EXCLUDED.engine_version, recent=EXCLUDED.recent,"
+            " episode_attempts=EXCLUDED.episode_attempts, stuck=EXCLUDED.stuck, updated_at=now()",
             (st.learner_id, st.skill_id, st.status, st.retention, st.pending, st.stage, Jsonb(st.model.to_dict()),
              Jsonb(st.mastery) if st.mastery else None, Jsonb([list(x) for x in st.card]), Jsonb(st.seen),
-             st.clean_calibrated, st.lapses, st.proven_at, due_at, st.last_at, ENGINE_VERSION))
+             st.clean_calibrated, st.lapses, st.proven_at, due_at, st.last_at, ENGINE_VERSION,
+             Jsonb([list(x) for x in st.recent]), st.episode_attempts, st.stuck))
 
     def event_logged(self, event_id: str) -> bool:
         return self._one("SELECT 1 FROM cl_answer_log WHERE event_id=%s", (event_id,)) is not None
@@ -428,6 +450,27 @@ class PgStore:
         vals = list(row.values()) + [ENGINE_VERSION]
         return self._one(f"INSERT INTO cl_answer_log ({', '.join(cols)}) VALUES ({', '.join(['%s'] * len(cols))})"
                          " RETURNING id", vals)["id"]
+
+    def log_resource_event(self, ev: ResourceEvent) -> bool:
+        row = self._one("INSERT INTO cl_resource_event"
+                        " (event_id, learner_id, skill_id, resource_id, trigger, action, at)"
+                        " VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (event_id) DO NOTHING RETURNING event_id",
+                        (ev.event_id, ev.learner_id, ev.skill_id, ev.resource_id, ev.trigger, ev.action, ev.at))
+        return row is not None
+
+    def resource_events(self, learner_id: str, skill_ids: list[str] | None = None) -> list[ResourceEvent]:
+        sql = ("SELECT event_id, learner_id, skill_id, resource_id, trigger, action, at FROM cl_resource_event"
+               " WHERE learner_id = %s")
+        args: list = [learner_id]
+        if skill_ids is not None:
+            sql += " AND skill_id = ANY(%s)"
+            args.append(list(skill_ids))
+        sql += " ORDER BY at, event_id"
+        return [ResourceEvent(**r) for r in self._q(sql, args)]
+
+    def answer_rows(self, learner_id: str) -> list[dict]:
+        return self._q("SELECT event_id,skill_id,item_id,at,mode,stage,first_correct,final_correct,hints,revealed,"
+                       "active_ms,first_exposure FROM cl_answer_log WHERE learner_id=%s ORDER BY at,id", (learner_id,))
 
     def skill_evidence(self, learner_id: str, skill_id: str) -> dict:
         r = self._one(
@@ -550,11 +593,11 @@ class PgStore:
 
     def lkt_rows(self) -> list[dict]:
         return self._q("SELECT learner_id, x_lkt, first_correct, c FROM cl_answer_log WHERE first_correct IS NOT NULL"
-                       " ORDER BY id")
+                       " AND NOT rapid_guess ORDER BY id")
 
     def gate_pairs(self, since: datetime) -> list[dict]:
         return self._q("SELECT p_lkt, p_irt, first_correct FROM cl_answer_log WHERE first_correct IS NOT NULL"
-                       " AND item_calibrated AND at >= %s", (since,))
+                       " AND item_calibrated AND NOT rapid_guess AND at >= %s", (since,))
 
     def log_job(self, job: str, result: dict):
         from psycopg.types.json import Jsonb

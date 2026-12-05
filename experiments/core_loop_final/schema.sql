@@ -93,6 +93,9 @@ CREATE TABLE IF NOT EXISTS cl_skill_state (
   PRIMARY KEY (learner_id, skill_id)
 );
 CREATE INDEX IF NOT EXISTS cl_skill_due ON cl_skill_state (learner_id, review_due_at) WHERE status = 'proven';
+ALTER TABLE cl_skill_state ADD COLUMN IF NOT EXISTS recent jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE cl_skill_state ADD COLUMN IF NOT EXISTS episode_attempts integer NOT NULL DEFAULT 0;
+ALTER TABLE cl_skill_state ADD COLUMN IF NOT EXISTS stuck boolean NOT NULL DEFAULT false;
 
 CREATE TABLE IF NOT EXISTS cl_answer_log (
   id          bigserial PRIMARY KEY,
@@ -138,6 +141,7 @@ CREATE TABLE IF NOT EXISTS cl_answer_log (
 );
 CREATE INDEX IF NOT EXISTS cl_log_learner ON cl_answer_log (learner_id, skill_id, id);
 CREATE INDEX IF NOT EXISTS cl_log_calib ON cl_answer_log (item_id, id) WHERE calib_ok;
+ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS rapid_guess BOOLEAN NOT NULL DEFAULT FALSE;
 
 CREATE TABLE IF NOT EXISTS cl_job_run (
   id         bigserial PRIMARY KEY,
@@ -185,3 +189,16 @@ CREATE TABLE IF NOT EXISTS cl_week_session_event (
   PRIMARY KEY (learner_id, event_id)
 );
 CREATE INDEX IF NOT EXISTS cl_week_session_history ON cl_week_session_event (learner_id, week_start, at);
+
+-- Resource events: what a learner was shown, opened, completed or dismissed. event_id makes writes idempotent.
+-- No foreign keys into kg_* tables (another stream owns that data).
+CREATE TABLE IF NOT EXISTS cl_resource_event (
+  event_id    TEXT PRIMARY KEY,
+  learner_id  TEXT NOT NULL,
+  skill_id    TEXT NOT NULL,
+  resource_id TEXT NOT NULL,
+  trigger     TEXT NOT NULL,
+  action      TEXT NOT NULL CHECK (action IN ('shown', 'opened', 'completed', 'dismissed')),
+  at          TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cl_resource_event_learner ON cl_resource_event (learner_id, skill_id, at);

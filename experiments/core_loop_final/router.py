@@ -6,21 +6,24 @@ active at that moment. The nightly job is exposed for the admin lab; the base's 
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from . import nightly
+from .catalogue import PgCatalogue, prerequisites
 from .core import AnswerEvent, Item
 from .engine import CoreLoop
+from .resources import EXPERT_SKIP, LAPSE, LOCKED, NONE, ON_REQUEST, PRIMER, SCAFFOLD, STUCK, ResourceEvent
 from .store import PgStore, connect
 
 router = APIRouter(prefix="/api/core-loop", tags=["core-loop"])
 
 
 def _loop(conn) -> CoreLoop:
-    return CoreLoop(PgStore(conn))
+    return CoreLoop(PgStore(conn), catalogue=PgCatalogue(conn), prereq_fn=lambda s: prerequisites(conn, s))
 
 
 class ItemIn(BaseModel):
@@ -49,6 +52,19 @@ class AnswerIn(BaseModel):
     active_ms: int | None = None
 
 
+class ResourceEventIn(BaseModel):
+    learner_id: str
+    skill_id: str
+    resource_id: str
+    trigger: str
+    action: str = Field(..., pattern="^(opened|completed|dismissed)$")
+    at: datetime | None = None
+    event_id: str | None = None
+
+
+_TRIGGERS = (LOCKED, EXPERT_SKIP, LAPSE, STUCK, SCAFFOLD, PRIMER, NONE, ON_REQUEST)
+
+
 def _now(at: datetime | None) -> datetime:
     at = at or datetime.now(UTC)
     return at if at.tzinfo else at.replace(tzinfo=UTC)
@@ -65,9 +81,12 @@ def register_items(items: list[ItemIn]):
 @router.get("/{learner_id}/next")
 def next_question(learner_id: str, skill_id: str):
     with connect() as conn:
-        d = _loop(conn).next_question(learner_id, skill_id, _now(None))
+        loop = _loop(conn)
+        now = _now(None)
+        d = loop.next_question(learner_id, skill_id, now)
+        out = {**d.__dict__, "resources": loop.recommend(learner_id, skill_id, now)}
         conn.commit()
-        return d.__dict__
+        return out
 
 
 @router.post("/{learner_id}/answer")
@@ -91,10 +110,44 @@ def state(learner_id: str, skill_id: str | None = None):
         return loop.state(learner_id, skill_id, now) if skill_id else loop.states(learner_id, now)
 
 
+@router.get("/{learner_id}/behaviour")
+def behaviour(learner_id: str):
+    with connect() as conn:
+        return _loop(conn).behaviour(learner_id, _now(None))
+
+
 @router.get("/{learner_id}/reviews")
 def due_reviews(learner_id: str):
     with connect() as conn:
         return _loop(conn).due_reviews(learner_id, _now(None))
+
+
+@router.get("/{learner_id}/resources")
+def resources(learner_id: str, skill_id: str, on_request: bool = False):
+    """Learning resources for a skill now. Writes one 'shown' event per resource per day."""
+    with connect() as conn:
+        out = _loop(conn).recommend(learner_id, skill_id, _now(None), on_request=on_request)
+        conn.commit()
+        return out
+
+
+@router.post("/resource-event")
+def resource_event(body: ResourceEventIn):
+    """Log what the learner did with a resource. Repeating the same event_id is a no-op."""
+    if body.trigger not in _TRIGGERS:
+        raise HTTPException(422, f"trigger must be one of {', '.join(_TRIGGERS)}")
+    at = _now(body.at)
+    event_id = body.event_id or hashlib.sha256(
+        f"{body.learner_id}|{body.skill_id}|{body.resource_id}|{body.action}|{at.isoformat()}".encode()).hexdigest()
+    ev = ResourceEvent(event_id=event_id, learner_id=body.learner_id, skill_id=body.skill_id,
+                       resource_id=body.resource_id, trigger=body.trigger, action=body.action, at=at)
+    with connect() as conn:
+        try:
+            logged = _loop(conn).log_resource_action(ev)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        conn.commit()
+        return {"event_id": event_id, "logged": logged}
 
 
 @router.post("/admin/nightly")

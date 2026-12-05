@@ -134,3 +134,41 @@ still above the cut, so they come from the two-strike check failing on a slip, n
 - The two-strike review is known to be lenient (simulated false-retain rate 83–93% in `core_loop`).
 - The bank on the research branch is thin (58 skills with about 15 practice items each), so IRT will rarely take over
   until the bank grows.
+
+## Resource recommendations
+
+Learning material (institute notes and external resources) is chosen by `resources.py` and served through
+`CoreLoop.recommend`. It is read-only over the kg_* tables; what learners do with it is logged to `cl_resource_event`.
+
+**When** (first match wins):
+1. Locked: a proof check (confirm or review confirm) is pending. Nothing is shown, even on request.
+2. Proven: nothing is shown unless the learner asks (`on_request`).
+3. Lapse: the skill was proven before, has slipped, and it is within the first 3 practice answers of the episode.
+4. Stuck: the skill is flagged stuck. The weakest prerequisite (score below 0.60, or no answers yet) gets the material.
+5. Scaffold: 2 of the last 3 first tries were missed.
+6. Primer: a new skill, or one with no answers yet. Shown as optional.
+
+**What** (ranking within a trigger):
+- Not recently completed (completed in the last 14 days goes behind the rest).
+- Not shown 3 or more times without being opened (goes behind the rest).
+- Institute notes before external resources, then role order for the trigger, then higher KG weight, then shorter first.
+- Minute caps per trigger: primer 10, scaffold 8, lapse 8, stuck 15. Longer resources are dropped unless nothing else fits.
+- At most 2 results. If the second has the same role as the first, a different role from the next three is moved up.
+- Dismissed resources are dropped for good.
+
+**Event log**: `cl_resource_event` holds `shown`, `opened`, `completed` and `dismissed` rows. `shown` is written by
+`recommend` with the id `learner:skill:resource:shown:YYYY-MM-DD`, so repeats on the same day do nothing. Other
+actions come from the client with an `event_id`; repeating it is a no-op.
+
+**Routes** (prefix `/api/core-loop`):
+- `GET /{learner_id}/resources?skill_id=&on_request=false`: the list, each with title, url, section, reason, rank.
+- `POST /resource-event`: body `learner_id, skill_id, resource_id, trigger, action (opened|completed|dismissed), at?, event_id?`.
+- `GET /{learner_id}/next` also returns `resources` for the skill asked.
+- `record_answer` (and the `answer` route) return `resources` for that skill at the answer time.
+
+**Limits**
+- The KG has no difficulty field. Only videos have durations, so other resources are never cut by length.
+- Prerequisites come from `kg_edges` type `requires` (src = skill, dst = prerequisite). The direction is inferred and
+  needs stream-4 confirmation.
+- Coverage: 54 of 58 sim-bank skills have material. The count was given, not re-checked against the bank.
+- Without a catalogue (`CoreLoop(store)` with no `catalogue=`), recommendations are always empty.

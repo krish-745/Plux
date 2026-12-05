@@ -20,14 +20,21 @@ from dataclasses import asdict
 from datetime import datetime, timedelta
 
 from . import core
+from . import resources as res
 from .config import DEFAULT, LoopConfig
 from .core import AnswerEvent, Decision, Item, SkillState
 from .items import ItemConfig
+from .resources import ResourceEvent
+from .summary import behaviour_summary
+
+RESOURCE_ACTIONS = ("opened", "completed", "dismissed")  # "shown" is written by recommend() itself
 
 
 class CoreLoop:
-    def __init__(self, store, cfg: LoopConfig = DEFAULT, icfg: ItemConfig = ItemConfig()):
+    def __init__(self, store, cfg: LoopConfig = DEFAULT, icfg: ItemConfig = ItemConfig(), *, catalogue=None,
+                 prereq_fn=None):
         self.store, self.cfg, self.icfg = store, cfg, icfg
+        self.catalogue, self.prereq_fn = catalogue, prereq_fn  # resources: no catalogue means no recommendations
         with store.transaction():
             self.v = store.load_versions(icfg)
 
@@ -55,7 +62,8 @@ class CoreLoop:
         with self.store.transaction():
             if self.store.event_logged(e.event_id):
                 st = self._skill(e.learner_id, e.skill_id)
-                return dict(core.view(st, self.v, e.at, self.cfg), duplicate=True)
+                return dict(core.view(st, self.v, e.at, self.cfg), duplicate=True,
+                            resources=self.recommend(e.learner_id, e.skill_id, e.at))
             item = self.store.get_item(e.item_id)
             if item is None:
                 raise KeyError(f"unknown item {e.item_id}")
@@ -65,15 +73,51 @@ class CoreLoop:
             self.store.append_log(row)
             self.store.save_learner(e.learner_id, g)
             self.store.save_skill(st, core.card_due(st, self.v, self.cfg) if st.status == "proven" else None)
-            return dict(core.view(st, self.v, e.at, self.cfg), certified=row["certified"], duplicate=False)
+            return dict(core.view(st, self.v, e.at, self.cfg), certified=row["certified"], duplicate=False,
+                        resources=self.recommend(e.learner_id, e.skill_id, e.at))
 
     def state(self, learner_id: str, skill_id: str, now: datetime) -> dict:
         with self.store.transaction():
             return core.view(self._skill(learner_id, skill_id), self.v, now, self.cfg)
 
+    def recommend(self, learner_id: str, skill_id: str, now: datetime, *, prerequisites=None,
+                  on_request: bool = False) -> list[dict]:
+        """Learning resources for this skill now (resources.py decides). Logs a 'shown' event per result, once per
+        resource per day. prerequisites: skill ids; None asks prereq_fn; a missing prerequisite state counts as 0."""
+        if self.catalogue is None:
+            return []
+        with self.store.transaction():
+            st = self._skill(learner_id, skill_id)
+            prereq_ids = list(prerequisites) if prerequisites is not None else (
+                list(self.prereq_fn(skill_id)) if self.prereq_fn is not None else [])
+            prereq_ids = [p for p in dict.fromkeys(prereq_ids) if p != skill_id]
+            prereq_states = [(p, self.store.load_skill(learner_id, p)) for p in prereq_ids]
+            ids = [skill_id, *prereq_ids]
+            by_skill = self.catalogue.for_skills(ids)
+            events = self.store.resource_events(learner_id, ids)
+            recs = res.recommend(st, by_skill, events, now, self.cfg, prerequisites=prereq_states,
+                                 on_request=on_request)
+            for r in recs:
+                self.store.log_resource_event(ResourceEvent(
+                    event_id=f"{learner_id}:{r.for_skill}:{r.resource.resource_id}:shown:{now.date().isoformat()}",
+                    learner_id=learner_id, skill_id=r.for_skill, resource_id=r.resource.resource_id,
+                    trigger=r.trigger, action="shown", at=now))
+            return [r.to_dict() for r in recs]
+
+    def log_resource_action(self, ev: ResourceEvent) -> bool:
+        """Record what the learner did with a resource. Returns False when this event_id was already logged."""
+        if ev.action not in RESOURCE_ACTIONS:
+            raise ValueError(f"resource action must be one of {', '.join(RESOURCE_ACTIONS)}, not {ev.action!r}")
+        with self.store.transaction():
+            return self.store.log_resource_event(ev)
+
     def states(self, learner_id: str, now: datetime) -> list[dict]:
         with self.store.transaction():
             return [core.view(st, self.v, now, self.cfg) for st in self.store.load_skills(learner_id)]
+
+    def behaviour(self, learner_id: str, now: datetime) -> dict:
+        with self.store.transaction():
+            return behaviour_summary(self.store.answer_rows(learner_id), self.states(learner_id, now), now)
 
     def preview_question(self, learner_id: str, skill_id: str, now: datetime, *,
                          excluded_item_ids=(), eligible_item_ids=None) -> Decision:
@@ -391,19 +435,37 @@ class CoreLoop:
 
     def next_skill(self, learner_id: str, ordered_skills: list[str], prerequisites: dict[str, list[str]],
                    now: datetime, prereq_bar: float = 0.60) -> str | None:
-        """Due reviews first, then first unproven skill whose prerequisites are proven or above the bar."""
+        """Due reviews first, then first unproven skill whose prerequisites are proven or above the bar.
+        With cfg.stuck_redirect, a stuck skill is replaced by its first unproven prerequisite; with none, a stuck skill
+        answered today is set aside for later in the order and returned only when nothing else qualifies. Off, a stuck
+        skill is returned like any other."""
         due = self.due_reviews(learner_id, now)
         if due:
             return due[0]["skill_id"]
         views = {s["skill_id"]: s for s in self.states(learner_id, now)}
+        set_aside = None
         for sk in ordered_skills:
             if views.get(sk, {}).get("status") == "proven":
                 continue
             if all(views.get(p, {}).get("status") == "proven"
                    or views.get(p, {}).get("mastery_score", 0) >= prereq_bar
                    for p in prerequisites.get(sk, [])):
+                if self.cfg.stuck_redirect and views.get(sk, {}).get("stuck"):
+                    # wheel-spinning: practice on sk keeps missing, so send the learner to an unproven prerequisite
+                    unproven = [p for p in prerequisites.get(sk, []) if views.get(p, {}).get("status") != "proven"]
+                    if unproven:
+                        return unproven[0]
+                    last = views.get(sk, {}).get("last_at")
+                    if last and datetime.fromisoformat(last).date() == now.date():
+                        # stuck and answered today: rest it, move on, and offer it again on a later day
+                        set_aside = set_aside or sk
+                        continue
                 return sk
-        return None
+        return set_aside
+
+    def stuck_skills(self, learner_id: str, now: datetime) -> list[str]:
+        """Skills flagged stuck (see stuck.is_stuck), in skill order."""
+        return sorted(s["skill_id"] for s in self.states(learner_id, now) if s["stuck"])
 
 
 def _stable(value):
