@@ -1,0 +1,129 @@
+/* Cards v1 sample. Card stock is the app's dark matte ground; the family colour is only the rim. Sizes scale with the card (em off --hc-w). */
+.cards-v1 { min-height: 100vh; color: var(--paper); font-family: var(--ui); }
+.cv-main { display: grid; grid-template-columns: minmax(400px, 1fr) minmax(620px, 1.35fr); align-items: center; gap: 80px; max-width: 1320px; margin: 0 auto; padding: 96px 56px 72px; min-height: 100vh; box-sizing: border-box; }
+.cv-hero { display: grid; justify-items: center; padding-top: 40px; }
+.cv-side h2 { margin: 0 0 40px; font-size: 15px; font-weight: 640; font-variation-settings: 'ROND' var(--rond-label); color: var(--soft); }
+.cv-side .cv-row + h2 { margin-top: 64px; }
+.cv-row { display: flex; align-items: flex-end; gap: 24px; }
+.cv-row figure { margin: 0; display: grid; justify-items: center; gap: 14px; }
+.cv-pick { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 14px; }
+.cv-pick > span { font-size: 12px; color: var(--faint); white-space: nowrap; transition: color 160ms ease-out; }
+.cv-pick[aria-pressed='true'] > span { color: var(--paper); }
+.cv-pick:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 6px; border-radius: 12px; }
+.cv-row figcaption { font-size: 12px; color: var(--faint); white-space: nowrap; }
+
+/* Families: one hue each (DSA here). Colour means family, never proof. */
+.fam-dsa { --fam: var(--c-pis); }
+
+/* Stock and rim */
+.kc-hold .holo-card__face--front { background: #1c1b19; }
+.kc-hold .holo-card__face--front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fam) 50%, transparent); }
+.fc-window { position: absolute; overflow: hidden; border-radius: calc(var(--hc-radius) - 6px); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.4); }
+.fc-pop { position: absolute; pointer-events: none; filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.42)); }
+.fc-pop img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fc-over { position: absolute; inset: 0; pointer-events: none; font-size: calc(var(--hc-w) * 0.036); }
+
+/* The name plate, in front of the art, across the art window's lower edge */
+.kc-plate { position: absolute; left: 7%; right: 7%; top: calc(56.5% - 1.5em); height: 3em; box-sizing: border-box; display: flex; align-items: center; gap: 0.8em; padding: 0 1em;
+  border-radius: 0.8em; background: #24221f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fam) 40%, transparent), 0 6px 14px rgb(0 0 0 / 0.4); }
+.kc-plate b { flex: 1; min-width: 0; font-size: 1.6em; font-weight: 760; font-variation-settings: 'ROND' 75; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kc-pips { display: flex; align-items: flex-end; gap: 0.22em; height: 1.1em; pointer-events: auto; }
+.kc-pips i { width: 0.34em; border-radius: 0.1em; background: rgb(255 255 255 / 0.16); }
+.kc-pips i:nth-child(1) { height: 45%; } .kc-pips i:nth-child(2) { height: 72%; } .kc-pips i:nth-child(3) { height: 100%; }
+.kc-pips i.on { background: var(--fam); }
+
+/* The lower half: one flowing column with explicit line heights, so nothing overlaps or spills */
+.kc-low { position: absolute; z-index: 2; left: 6%; right: 6%; top: calc(56.5% + 2.3em); bottom: 4.6%; display: flex; flex-direction: column; gap: 0.85em; font-size: calc(var(--hc-w) * 0.036); line-height: 1.25; }
+.kc-moves { list-style: none; margin: 0; padding: 0 0.15em; display: flex; flex-direction: column; flex: 1; justify-content: center; gap: 0.55em; }
+.kc-moves li { display: flex; align-items: center; gap: 0.7em; font-size: 1.04em; font-weight: 560; color: var(--soft); }
+.kc-moves li.done { color: var(--paper); }
+.kc-got { flex: none; width: 0.78em; height: 0.78em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28); }
+.kc-moves li.done .kc-got { background: var(--fam); box-shadow: none; }
+.kc-foot { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 0.75em; background: rgb(0 0 0 / 0.28); }
+.kc-foot div { display: flex; flex-direction: column; align-items: center; gap: 0.2em; padding: 0.6em 0.4em 0.65em; min-width: 0; }
+.kc-foot div + div { box-shadow: inset 1px 0 rgb(255 255 255 / 0.07); }
+.kc-foot dt { font-size: 0.68em; color: var(--faint); }
+.kc-foot dd { margin: 0; font-size: 0.92em; font-weight: 680; font-variation-settings: 'ROND' 60; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.kc-line { display: flex; align-items: center; justify-content: space-between; font-size: 0.72em; color: var(--faint); font-variant-numeric: tabular-nums; }
+.kc-set { display: inline-flex; align-items: center; gap: 0.45em; }
+
+/* Rarity marks: the shape carries proof, so it reads without colour */
+.kc-mark { flex: none; display: inline-block; width: 0.95em; height: 0.95em; background: var(--soft); }
+.kc-mark.m-new { border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.2px var(--faint); }
+.kc-mark.m-progress, .kc-mark.m-shaky { border-radius: 50%; }
+.kc-mark.m-shaky { background: var(--faint); }
+.kc-mark.m-proven { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: var(--paper); }
+.kc-mark.m-advanced { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: var(--brand-amber); }
+
+/* Deck size: art, name plate with its proof mark, nothing else */
+.s-deck .fc-over { font-size: calc(var(--hc-w) * 0.072); }
+.kc-plate.s-deck { left: 9%; right: 9%; top: calc(79% - 1.25em); height: 2.5em; padding: 0 0.7em; gap: 0.5em; border-radius: 0.6em; }
+.kc-plate.s-deck b { font-size: 1.2em; }
+
+/* The proof ladder. Each rung changes the build, not just the shine:
+   Not started: a chalk sketch on the board. In progress: colour, matte, the art stays in its window. Shaky: the same, cooled and dimmed (filter, never opacity).
+   Proven: a thick band in the family colour, shard foil, the art breaks out. Advanced: full art, gold band, gold foil over the whole card. */
+.kc-hold .holo-card__face--front { isolation: isolate; }
+.kc-hold .holo-card__face--front::after { z-index: 3; }
+.kc-hold .fc-window { z-index: 1; }
+.kc-hold.p-new .holo-card__face--front { background: #161917; }
+.kc-hold.p-new .fc-window img { filter: grayscale(1) brightness(0.22) contrast(1.1); }
+.kc-hold.p-new .fc-pop { filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.12)); opacity: 1; }
+.kc-hold.p-new .fc-pop img { filter: brightness(0.92); }
+.kc-hold.p-new .holo-card__face--front::after { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.12); }
+.kc-hold.p-new .kc-plate { background: #1a1d1b; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 6px 14px rgb(0 0 0 / 0.35); color: var(--soft); }
+.kc-hold.p-new .kc-plate b { font-family: var(--board); font-weight: 400; letter-spacing: 0; }
+.kc-hold.p-new .kc-moves li, .kc-hold.p-new .kc-foot dd { color: var(--soft); }
+.kc-hold.p-new .kc-got { background: none !important; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.22) !important; }
+
+.kc-hold.p-progress .holo-card__face--front::after,
+.kc-hold.p-shaky .holo-card__face--front::after { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.16); }
+.kc-hold.p-progress .fc-window img { filter: saturate(0.7) brightness(0.85); }
+.kc-hold.p-shaky .holo-card__rotor { filter: saturate(0.3) brightness(0.7) hue-rotate(-8deg); }
+
+.kc-hold.p-proven .holo-card__face--front { background: linear-gradient(175deg, color-mix(in srgb, var(--fam) 16%, #1c1b19), #1c1b19 48%); }
+.kc-hold.p-proven .holo-card__face--front::after { box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.018) color-mix(in srgb, var(--fam) 78%, #000), inset 0 0 0 calc(var(--hc-w) * 0.022) rgb(0 0 0 / 0.35); }
+.kc-hold.p-proven .kc-plate { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fam) 70%, transparent), 0 6px 14px rgb(0 0 0 / 0.4); }
+
+.kc-hold.p-advanced { --fam: #e0b25c; }
+.kc-hold.p-advanced .holo-card__face--front { background: #1c1913; }
+.kc-hold.p-advanced .fc-window { border-radius: inherit; box-shadow: none; }
+.kc-hold.p-advanced .fc-window::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgb(14 12 9 / 0.82) 42%, rgb(14 12 9 / 0.94)); pointer-events: none; }
+.kc-hold.p-advanced .holo-card__face--front::after { box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.02) #c99a46, inset 0 0 0 calc(var(--hc-w) * 0.026) rgb(60 40 10 / 0.6), inset 0 calc(var(--hc-w) * 0.004) 0 calc(var(--hc-w) * 0.02) rgb(255 230 170 / 0.25); }
+.kc-hold.p-advanced .kc-plate { background: linear-gradient(180deg, #3a2e1a, #251e14); box-shadow: inset 0 0 0 1.5px #c99a46, 0 6px 16px rgb(0 0 0 / 0.5); }
+.kc-hold.p-advanced .kc-foot { background: rgb(0 0 0 / 0.38); }
+
+/* The chip: the art alone in a coin with the family rim */
+.kc-chip { display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 85%, #6b4a24, #1a2236 72%); box-shadow: inset 0 0 0 1.5px var(--fam); overflow: hidden; }
+.kc-chip img { width: 120%; height: 120%; object-fit: contain; }
+
+/* Layers on the rotor face the front only, so a turned card shows its back clean */
+.fc-pop, .fc-over { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* Families: one hue each, from the app's palette. Colour means family, never proof. */
+.fam-code { --fam: #8fb8e8; } .fam-sys { --fam: #7cc4b8; } .fam-build { --fam: #e0955a; } .fam-math { --fam: #b9a0dc; }
+.fam-prod { --fam: var(--c-pis); } .fam-design { --fam: #e3a0b6; } .fam-quant { --fam: #d9c06a; } .fam-exam { --fam: #e07f74; }
+
+/* The back: the Board's chalkboard. Chalk white, the Board's hand, the creature drawn again in chalk. */
+.kc-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 7% 8% 7%; box-sizing: border-box;
+  background: radial-gradient(120% 70% at 30% 20%, rgb(255 255 255 / 0.05), transparent 60%), radial-gradient(90% 60% at 80% 90%, rgb(255 255 255 / 0.04), transparent 60%), #1b211e;
+  box-shadow: inset 0 0 0 calc(var(--hc-w) * 0.03) #2a2620, inset 0 0 0 calc(var(--hc-w) * 0.034) rgb(0 0 0 / 0.4);
+  border-radius: inherit; color: rgb(244 241 236 / 0.9); font-family: var(--board); font-size: calc(var(--hc-w) * 0.04); line-height: 1.3; text-align: center; }
+.holo-card__face .kc-back-art { position: static; inset: auto; display: block; flex: none; width: 92%; height: 40%; object-fit: contain; margin-bottom: 0.4em; }
+.kc-back-name { font-size: 1.7em; font-weight: 400; }
+.kc-back-word { font-size: 0.9em; color: color-mix(in srgb, var(--fam) 80%, white); margin-top: 0.1em; }
+.kc-back-record { list-style: none; margin: 1.1em 0 0; padding: 0.9em 0 0; width: 100%; display: grid; gap: 0.45em; border-top: 1.5px dashed rgb(244 241 236 / 0.22); font-size: 0.95em; }
+.kc-back-record .none { color: rgb(244 241 236 / 0.5); }
+.kc-back-next { margin: auto 0 0; font-size: 0.95em; color: var(--brand-amber); }
+
+/* The set, below the fold */
+.cv-cap { margin: 22px 0 0; font-size: 12px; color: var(--faint); }
+.cv-set { max-width: 1320px; margin: 0 auto; padding: 24px 56px 120px; box-sizing: border-box; display: grid; gap: 56px; }
+.cv-fam h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; font-size: 15px; font-weight: 640; color: var(--soft); }
+.cv-fam h2 i { width: 10px; height: 10px; border-radius: 50%; background: var(--fam); }
+.cv-fam h2 span { color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+.cv-grid { display: grid; grid-template-columns: repeat(auto-fill, 116px); gap: 40px 28px; padding-top: 14px; }
+.cv-grid .cv-pick > span { max-width: 116px; overflow: hidden; text-overflow: ellipsis; }
+.cv-pick:disabled { cursor: default; }
+.cv-wait { width: 116px; aspect-ratio: 63 / 88; border-radius: 10px; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.1); background: #191816; }
