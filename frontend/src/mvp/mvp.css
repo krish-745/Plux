@@ -1246,3 +1246,5 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 [data-edition='mvp'] .drawer.talk .mv-notes-acts { position: sticky; bottom: 0; padding: 8px 0 2px; background: var(--stock, rgb(var(--ground-rgb))); width: 100%; }
 .mv-notes-draft { display: flex; flex-direction: column; gap: 8px; color: var(--text); font-size: var(--t-small); line-height: 20px; }
 .mv-notes-acts { display: flex; gap: 8px; }
+/* Say-it-back: the check button floats just above the dock instead of being pushed under it by the drawing. */
+[data-edition='mvp'] .check-my { position: absolute; left: 50%; bottom: 118px; translate: -50% 0; margin: 0; z-index: 3; }
