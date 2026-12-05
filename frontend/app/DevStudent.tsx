@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, api, sid as currentSid } from '@/api/client'
 import DevToday from './DevToday'
+import DevPages from './DevPages'
 
 /* Dev tools: the student the integration flow runs as. Walk the flow (onboarding → today → plan → notebook → you →
    arena) as them, edit what onboarding set (goal, hours, CGPA, credit headroom), or delete them so onboarding starts
@@ -153,6 +154,7 @@ export default function DevStudent() {
           )}
 
           {data?.profile && <DevToday sid={sid} btn={btn} field={field} />}
+          {data?.profile && <DevPages sid={sid} btn={btn} field={field} />}
 
           {data?.facts && (
             <details>

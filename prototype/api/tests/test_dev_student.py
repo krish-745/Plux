@@ -56,6 +56,18 @@ def test_dev_today_controls_fill_and_clear_waiting_on_you(client):
     assert client.post("/api/admin/students/NOPE/dev/clear-today").status_code == 404
 
 
+def test_dev_arena_levels_set_and_clear(client):
+    sid = client.get("/api/admin/students").json()["default"]
+    base = f"/api/admin/students/{sid}/dev"
+    r = client.post(f"{base}/arena-run", json={"axes": {"Problem solving": 3, "Speed": 1}})
+    assert r.status_code == 200, r.text
+    levels = client.get(f"/api/students/{sid}/arena").json()["levels"]
+    assert levels["Problem solving"]["level"] == 3 and levels["Speed"]["level"] == 1
+    assert client.post(f"{base}/arena-run", json={"axes": {"Speed": 9}}).status_code == 422
+    assert client.delete(f"{base}/arena-runs").json()["removed"] == 1
+    assert "Speed" not in client.get(f"/api/students/{sid}/arena").json()["levels"]
+
+
 def test_a_seed_student_cannot_be_deleted(client):
     seed = client.get("/api/admin/students").json()["default"]
     r = client.delete(f"/api/admin/students/{seed}")

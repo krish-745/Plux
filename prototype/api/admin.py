@@ -540,6 +540,33 @@ def dev_proposal(sid: str, body: DevProposal) -> dict:
                             reason="Dev tools: a test proposal")
 
 
+class DevArenaRun(BaseModel):
+    axes: dict[str, int] = Field(min_length=1, max_length=12)
+
+
+@router.post("/students/{sid}/dev/arena-run")
+def dev_arena_run(sid: str, body: DevArenaRun) -> dict:
+    """Dev tools: a counted run that sets Arena levels per axis (0..4), so the tape and record can be checked."""
+    from prototype.api import arena
+
+    _dev_sid(_w(), sid)
+    if any(not 0 <= v <= 4 for v in body.axes.values()):
+        raise HTTPException(422, "a level is 0 to 4")
+    rid = arena.record_run(sid, room="dev", kind="practice", state="counted", title="Dev tools",
+                           headline="Levels set from dev tools",
+                           axes={k: {"level": v, "note": "set from dev tools"} for k, v in body.axes.items()})
+    return {"run_id": rid}
+
+
+@router.delete("/students/{sid}/dev/arena-runs")
+def dev_arena_clear(sid: str) -> dict:
+    """Dev tools: remove only the runs dev tools made."""
+    _dev_sid(_w(), sid)
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM p1_arena_runs WHERE student_id=%s AND room='dev'", (sid,))
+        return {"removed": cur.rowcount}
+
+
 @router.post("/students/{sid}/dev/clear-today")
 def dev_clear_today(sid: str) -> dict:
     """Dev tools: empty Waiting on you. Rows are marked, not deleted, so the logs stay whole."""
