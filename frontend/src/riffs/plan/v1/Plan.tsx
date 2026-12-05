@@ -32,7 +32,7 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './plan.css'
-import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
@@ -64,6 +64,7 @@ import Sheets from './Sheets'
 import { loadPlan } from './api'
 import { live } from '@/base/placeKeep'
 import OfflineNotice from '@/api/OfflineNotice'
+import LoadError from '@/api/LoadError'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -227,11 +228,13 @@ export default function Plan() {
     if (url.d && DISTS.some((d) => d.id === url.d)) plan.dist = url.d
   }
   useDials(true)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     let alive = true
-    void loadPlan().then((live) => { if (alive) applyLive(live) })
+    /* strict live mode: loadPlan rejects (api/client.ts), and <LoadError> below speaks for it */
+    void loadPlan().then((live) => { if (alive) applyLive(live) }).catch(() => {})
     return () => { alive = false }
-  }, [])
+  }, [tries])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -280,6 +283,7 @@ export default function Plan() {
       <GlassPills />
       <Toaster />
       <OfflineNotice />
+      <LoadError what="your plan" onRetry={() => setTries((n) => n + 1)} />
       <div className="pl-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
       </div>

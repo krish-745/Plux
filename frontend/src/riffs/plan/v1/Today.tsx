@@ -234,7 +234,7 @@ function LiveTonight({ step }: { step: { topic_name?: string; reason_words?: str
         </span>
       </div>
       <div className="pl-step-acts">
-        <SegmentedControl className="ui-seg pl-mins" aria-label="Minutes" value={String(plan.mins)} onValueChange={(v) => { if (!v) return; plan.mins = Number(v) as 5 | 10 | 30; void reloadStep(Number(v)) }}>
+        <SegmentedControl className="ui-seg pl-mins" aria-label="Minutes" value={String(plan.mins)} onValueChange={(v) => { if (!v) return; plan.mins = Number(v) as 5 | 10 | 30; void reloadStep(Number(v)).catch(() => {}) }}>
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>

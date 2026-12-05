@@ -12,6 +12,8 @@
  * shown before the sweep. An Edit replays earlier answers from the log without calling the backend again; the steps
  * after it are asked and saved again.
  */
+import LoadError from '@/api/LoadError'
+import { noteMiss } from '@/api/client'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@/base/transitions.css'
@@ -364,6 +366,7 @@ export default function Flow() {
       await draft()
     } catch {
       drafting.current = null
+      noteMiss('onboarding start')
       setHeroNote(t('serverDown'))
       return
     }
@@ -805,6 +808,7 @@ export default function Flow() {
 
   return (
     <div className="v2" data-stage={stage} data-mode={mode}>
+      <LoadError what="the setup" />
       {/* The welcome screen's ground (OnboardingScreen): the deep chalkboard ground and the sky's glow masked to rise from
           below. No wordmark (product lead). Once the chat opens, the ground is clipped into the product's frame (agent.css). */}
       <div className="v2-ground" aria-hidden="true">

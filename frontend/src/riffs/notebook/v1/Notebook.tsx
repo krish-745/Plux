@@ -13,6 +13,7 @@
  * remove changes the screen only after the server keeps it. The sample shows only when the backend can't be reached.
  * The shelf's books, dots and class notes are sample; what has no route yet (restore, mixes, Make me notes) is GAP.
  */
+import LoadError from '@/api/LoadError'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -730,6 +731,7 @@ export default function NotebookRiff() {
       <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <GlassPills />
       <Toaster />
+      <LoadError what="your notebook" onRetry={() => void hydrate()} />
       <Dev />
     </Mvp.Provider>
   )
