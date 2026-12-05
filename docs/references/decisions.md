@@ -6,12 +6,17 @@ The decision file is the truth; read it before acting on a line here.
 
 | Decision | Status | In one line |
 | --- | --- | --- |
+| [D001: Knowledge base V1 stack and scope](../../ops/decisions/D001-kb-v1-stack.md) | agreed by stream owner |  |
+| [D002: OCR route and embedding model](../../ops/decisions/D002-kb-ocr-and-embedding-route.md) | provisional |  |
 | [D003: The database no longer counts towards the 5 GB image limit](../../ops/decisions/D003-db-outside-5gb-cap.md) | agreed by stream owner |  |
 | [D004: Multi-level educational knowledge graph, as one typed graph with verification layers](../../ops/decisions/D004-multilevel-kg.md) | proposed |  |
 | [D005: Store the KG in Apache AGE on Postgres, not Neo4j](../../ops/decisions/D005-kg-store-age-over-neo4j.md) | superseded by D013 |  |
+| [D006: Only scanned notes may leave the machine for OCR](../../ops/decisions/D006-no-exam-papers-to-outside-services.md) | agreed |  |
+| [D007: Revert D006 and send every scanned page to Datalab](../../ops/decisions/D007-revert-d006-ocr-route.md) | agreed by the stream owner |  |
 | [D007: Seven streams, WBS branches, one trail per stream](../../ops/decisions/D007-workstreams-wbs-branches.md) | agreed |  |
 | [D008: How an idea reaches the PRD, how quality is gated, who merges](../../ops/decisions/D008-ideas-quality-gate-merges.md) | proposed |  |
 | [D009: The backend workflow](../../ops/decisions/D009-backend-workflow.md) | proposed | One backend in five layers, three shared records and one event bus. |
+| [D010: How leaf skills roll up to cards, and the engine's first three interfaces](../../ops/decisions/D010-cards-and-engine-interfaces.md) | proposed |  |
 | [D011: The frontend is Next.js](../../ops/decisions/D011-frontend-nextjs.md) | agreed | `frontend/` is a Next.js app: App Router, React and TypeScript, with exact versions and a committed lockfile. |
 | [D012: The third goal family is Design and UX](../../ops/decisions/D012-third-goal-family-design.md) | agreed | The third goal family is Design and UX (the Designer journey). |
 | [D013: The skill graph lives in plain Postgres tables, queried with recursive SQL, without Apache AGE](../../ops/decisions/D013-graph-recursive-sql-no-age.md) | agreed |  |
@@ -24,3 +29,5 @@ The decision file is the truth; read it before acting on a line here.
 | [D020: what a skill-tree row says when it is searched and embedded](../../ops/decisions/D020-search-row-text.md) | proposed |  |
 | [D021: `wbs/6.4-unified-backend` is the one backend base](../../ops/decisions/D021-one-backend-base.md) | agreed |  |
 | [D022: parts freeze when they're ready; phase L is built beside the core](../../ops/decisions/D022-freeze-by-readiness-and-phase-l-in-parallel.md) | agreed |  |
+| [D023: Keep the full programme prerequisite sample for T234](../../ops/decisions/D023-t234-prerequisite-sampling.md) | agreed |  |
+| [D024: The core loop's models](../../ops/decisions/D024-core-loop-models.md) | agreed |  |
