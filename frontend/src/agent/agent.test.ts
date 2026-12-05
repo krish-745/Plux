@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { actOf, agent, ask, clearAgent, closeAgent, stopTurn, undoTurn } from './agent'
+import { actOf, agent, ask, clearAgent, closeAgent, stopTurn, turnsOfChat, undoTurn } from './agent'
 import { dock } from '@/mvp/dock'
 import { find } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
@@ -132,5 +132,31 @@ describe('what is selected', () => {
   it('"Why this order?" stays a plan question while a card is selected', async () => {
     const { aboutSubject } = await import('@/mvp/dock')
     expect(aboutSubject('Why this order?', { kind: 'card', label: 'Recursion', id: 'recursion' })).toBeNull()
+  })
+})
+
+describe('the chat thread', () => {
+  it('New chat closes the backend thread and forgets its id', () => {
+    const calls: string[] = []
+    vi.stubGlobal('fetch', async (u: string) => (calls.push(u), new Response('{"closed":true}', { status: 200 })))
+    agent.threadId = 'th-1'
+    clearAgent()
+    expect(agent.threadId).toBeNull()
+    expect(calls).toEqual(['/api/threads/th-1/close'])
+    vi.unstubAllGlobals()
+  })
+
+  it('a stored chat comes back as finished turns, with the cites chat_store kept', () => {
+    const turns = turnsOfChat([
+      { id: 1, role: 'student', text: 'what is a heap?' },
+      { id: 2, role: 'professor', text: 'A tree kept in order.', reply: JSON.stringify({ sources: [{ kind: 'note', label: 'DSA p.4' }] }) },
+      { id: 3, role: 'student', text: 'left unanswered' }
+    ])
+    expect(turns).toHaveLength(1)
+    expect(turns[0]!.q).toBe('what is a heap?')
+    expect(turns[0]!.seen).toBe(true)
+    const t = turns[0]!.t
+    expect(t.kind === 'live' && t.text).toBe('A tree kept in order.')
+    expect(t.kind === 'live' && t.sources[0]!.label).toBe('DSA p.4')
   })
 })

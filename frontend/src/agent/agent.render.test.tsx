@@ -64,6 +64,44 @@ describe('the sidebar', () => {
     expect(agent.turns[0]!.undone).toBe(true)
   })
 
+  it('shows what Plux can see and how much of its context the turn used (done.context)', async () => {
+    const sseBody = [
+      { type: 'text', delta: 'Start with sorting.' },
+      { type: 'done', turn_id: 't9', lane: 'main', cites: [], sources: [], fallback: false, context: { used: 30000, cap: 50000, sees: ['card', 'memories'], gathered: true }, remembered: [] }
+    ]
+      .map((e) => `data: ${JSON.stringify(e)}
+
+`)
+      .join('')
+    vi.stubGlobal('fetch', async () => new Response(sseBody, { status: 200, headers: { 'content-type': 'text/event-stream' } }))
+    render(<AgentSidebar />)
+    act(() => void ask('what next?'))
+    for (let i = 0; i < 20 && !screen.queryByRole('meter'); i++) await act(async () => void (await Promise.resolve()))
+    expect(screen.getByRole('meter', { name: 'Context used: About half used' })).toBeTruthy()
+    expect(screen.getByText('Your profile')).toBeTruthy()
+    expect(screen.getByText('What it remembers')).toBeTruthy()
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'New chat' })))
+    expect(screen.queryByRole('meter')).toBeNull()
+  })
+
+  it('Past chats and What Plux remembers read the backend and draw with the chat parts', async () => {
+    const json = (b: unknown) => new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } })
+    vi.stubGlobal('fetch', async (u: string) =>
+      u.includes('/threads?') ? json([{ id: 'th-1', title: 'what is a heap?', status: 'closed', turns: 2, last_turn_at: null }, { id: 'th-0', title: null, status: 'open', turns: 0 }]) : json({ active: [{ id: 5, name: 'viva', description: 'Has a viva on Friday' }] })
+    )
+    const flush = async (until: () => unknown) => {
+      for (let i = 0; i < 20 && !until(); i++) await act(async () => void (await Promise.resolve()))
+    }
+    render(<AgentSidebar />)
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'Past chats' })))
+    await flush(() => screen.queryByText('what is a heap?'))
+    expect(screen.getByText('what is a heap?')).toBeTruthy()
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'What Plux remembers' })))
+    await flush(() => screen.queryByText('Has a viva on Friday'))
+    expect(screen.getByText('Has a viva on Friday')).toBeTruthy()
+    vi.unstubAllGlobals()
+  })
+
   it('Esc hands the space back and keeps the conversation', () => {
     render(<AgentSidebar />)
     act(() => void ask('what should I improve?'))

@@ -1,4 +1,5 @@
-import { get, post, sid } from '@/api/client'
+import { api, get, post, sid } from '@/api/client'
+import type { Chunk } from '@/base/chat/parts/types'
 
 /** One page cite, as the backend's `sources.py` builds it (kind, label, url and a few more fields). */
 export interface Source {
@@ -22,9 +23,97 @@ export interface PluxReply {
   tools?: string[]
   /** What the turn wants drawn (`show` events). */
   shows?: Show[]
+  /** How full Plux's context was this turn and what it had (`done.context`); null when the turn built none. */
+  room?: Room | null
+  /** The memories this turn saved (`done.remembered`). */
+  remembered?: Remembered[]
+  /** The student's thread the turn joined (`done.thread_id`; chat_store), so the next turn and New chat name it. */
+  threadId?: string
+  /** What `search_notes` read, as the chat's retrieval rows; undefined when the turn didn't search. */
+  reads?: Chunk[]
 }
 
-type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown }
+/** search_notes' result (tools.py: `{notes: [{id, text, pages, sources}]}`) as retrieval rows, best first. */
+export function readsOf(result: unknown): Chunk[] {
+  const notes = (result as { notes?: unknown } | null)?.notes
+  if (!Array.isArray(notes)) return []
+  return notes.flatMap((n, i) => {
+    const r = n as { id?: unknown; text?: unknown; pages?: unknown; sources?: unknown }
+    if (r == null || typeof r.text !== 'string' || !r.text.trim()) return []
+    const src = Array.isArray(r.sources) ? (r.sources[0] as Source | undefined) : undefined
+    const pages = Array.isArray(r.pages) ? r.pages.filter((p): p is number => typeof p === 'number') : []
+    const text = r.text.trim()
+    return [{
+      id: String(r.id ?? i),
+      source: src?.label || 'Your notes',
+      where: pages.length ? `p. ${pages.join(', ')}` : '',
+      kind: 'note' as const,
+      excerpt: text.length > 240 ? `${text.slice(0, 240).trimEnd()}…` : text,
+      // search_notes hands them back best first; the words say how close, by place in that order
+      match: i < 2 ? ('close' as const) : i < 4 ? ('related' as const) : ('loose' as const)
+    }]
+  })
+}
+
+/** `done.context` (router.room): tokens the call used against its cap, and what it had by name (agent_context.sees). */
+export interface Room {
+  used: number
+  cap: number
+  sees: string[]
+  gathered: boolean
+}
+
+/** A memory this turn saved: its id (DELETE /api/students/{sid}/memory/{id} forgets it) and its words. */
+export interface Remembered {
+  id: number
+  text: string
+}
+
+const asRoom = (v: unknown): Room | null => {
+  const r = v as Partial<Room> | null
+  if (!r || typeof r !== 'object' || typeof r.used !== 'number' || typeof r.cap !== 'number' || r.cap <= 0) return null
+  return { used: r.used, cap: r.cap, sees: Array.isArray(r.sees) ? r.sees.filter((s): s is string => typeof s === 'string') : [], gathered: Boolean(r.gathered) }
+}
+const asRemembered = (v: unknown): Remembered[] =>
+  Array.isArray(v) ? v.filter((m): m is Remembered => !!m && typeof m === 'object' && typeof (m as Remembered).id === 'number' && typeof (m as Remembered).text === 'string' && !!(m as Remembered).text) : []
+
+/** A chat in the student's list (threads.list_threads). */
+export interface ApiThread {
+  id: string
+  title?: string | null
+  status: string
+  last_turn_at?: string | null
+  turns?: number
+}
+/** One stored turn (threads.TURN_COLS): the student's words, or Plux's with its cites in `reply` (chat_store). */
+export interface ApiTurn {
+  id: number
+  role: string
+  text: string
+  kind?: string
+  reply?: unknown
+  created_at?: string
+}
+const me = () => `/api/students/${encodeURIComponent(sid())}`
+/** The student's Plux chats, newest first (GET /api/students/{sid}/threads?kind=dock). */
+export const listChats = () => get<ApiThread[]>(`${me()}/threads?kind=dock&limit=30`)
+/** One chat's turns, oldest first (GET /api/threads/{tid}). */
+export const chatTurns = (tid: string) => get<{ id: string; turns: ApiTurn[] }>(`/api/threads/${encodeURIComponent(tid)}?asides=false&limit=80`)
+/** New chat: close the open thread so the next turn opens a fresh one (POST /api/threads/{tid}/close). */
+export const closeChat = (tid: string) => post<{ closed: boolean }>(`/api/threads/${encodeURIComponent(tid)}/close`, { reason: 'new_chat' })
+/** What Plux keeps (GET /api/students/{sid}/memory; memory_store.list_for_you). */
+export interface ApiMemoryRow {
+  id: number
+  name: string
+  description: string
+  created_at?: string
+}
+export const listMemories = () => get<{ paused?: boolean; active: ApiMemoryRow[] }>(`${me()}/memory`)
+
+/** Forget one memory (main.py DELETE /api/students/{sid}/memory/{id}). */
+export const forgetMemory = (id: number) => api<{ ok: boolean }>(`/api/students/${encodeURIComponent(sid())}/memory/${id}`, { method: 'DELETE' })
+
+type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown }
 
 /** A `show` event (tools.py): something the reply wants drawn next to its words (lesson, cards, map, choice, …). */
 export interface Show {
@@ -53,12 +142,14 @@ export function parseTurnStream(raw: string): PluxReply {
   let done: TurnEvent | null = null
   const tools: string[] = []
   const shows: Show[] = []
+  let reads: Chunk[] | undefined
   for (const line of raw.split(/\r?\n/)) {
     // A malformed record is ignored; the rest of the stream still counts.
     const event = parseEventLine(line)
     if (!event) continue
     if (event.type === 'text') text += event.delta ?? ''
     if (event.type === 'tool' && event.name) tools.push(event.name)
+    if (event.type === 'tool' && event.name === 'search_notes') reads = [...(reads ?? []), ...readsOf(event.result)]
     if (event.type === 'show') {
       const sh = asShow(event)
       if (sh) shows.push(sh)
@@ -71,7 +162,7 @@ export function parseTurnStream(raw: string): PluxReply {
   for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
   text = text.trim()
   if (!text) throw new Error('Plux returned no text')
-  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows }
+  return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources, tools, shows, room: asRoom(done?.context), remembered: asRemembered(done?.remembered), threadId: typeof done?.thread_id === 'string' && done.thread_id ? done.thread_id : undefined, reads }
 }
 
 export interface TurnOpts {

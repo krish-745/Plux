@@ -1,4 +1,4 @@
-import { ApiError, get, post, sid, liveOr, missed } from '@/api/client'
+import { ApiError, get, post, sid, liveOr, missed, offAs } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { adaptDeck, dayLabels, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
@@ -57,7 +57,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     liveOr(() => get<Nudge[]>(`${base}/nudges`), [], 'nudges'),
     liveOr(() => get<Proposal[]>(`${base}/proposals`), [], 'proposals'),
     liveOr(() => get<Record<string, unknown>>(`${base}/options`), {}, 'options'),
-    liveOr(() => get<RawDeck>(`${base}/deck`), {}, 'deck'),
+    liveOr(() => offAs(() => get<RawDeck>(`${base}/deck`), { status: 'disabled' }), {}, 'deck'),
     liveOr(() => refreshTodos(base), {}, 'todos'),
     liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), {}, 'packs'),
     liveOr(() => get<RawDays>(`${base}/plan/days`), {}, 'plan/days'),

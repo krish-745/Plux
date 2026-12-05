@@ -53,4 +53,21 @@ describe('LiveReply', () => {
     rerender(<LiveReply t={{ ...done, state: 'error', error: '500', text: '', tools: [], shows: [], sources: [] }} />)
     expect(screen.getByRole('alert').textContent).toContain('couldn’t answer')
   })
+
+  it('says what Plux will remember, and Forget calls the memory route', async () => {
+    const fetchMock = vi.fn(async (_url: string) => new Response('{"ok":true}', { status: 200, headers: { 'content-type': 'application/json' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<LiveReply t={{ ...done, remembered: [{ id: 7, text: 'Has a viva on Friday' }] }} turnId="t1" />)
+    expect(screen.getByText(/Has a viva on Friday/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Forget' }))
+    expect(await screen.findByText(/Forgotten/)).toBeTruthy()
+    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/\/memory\/7$/)
+    vi.unstubAllGlobals()
+  })
+
+  it('shows what search_notes read as the retrieval box, not as a second tool row', () => {
+    render(<LiveReply t={{ ...done, reads: [{ id: 'N1', source: 'DSA notes', where: 'p. 4', kind: 'note', excerpt: 'Heaps keep the min on top.', match: 'close' }] }} turnId="t1" />)
+    expect(screen.getByRole('button', { name: /Read 1 passage/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Used 2 tools/ })).toBeTruthy()
+  })
 })

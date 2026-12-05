@@ -11,7 +11,7 @@ import { cx } from '@/base/cx'
 import { roomWords } from './words'
 import type { ContextItem } from './types'
 
-export function ContextChips({ items, removed = [], onRemove, onUndo }: { items: readonly ContextItem[]; removed?: readonly ContextItem[]; onRemove?: (c: ContextItem) => void; onUndo?: (c: ContextItem) => void }) {
+export function ContextChips({ items, removed = [], onRemove, onUndo, canRemove }: { items: readonly ContextItem[]; removed?: readonly ContextItem[]; onRemove?: (c: ContextItem) => void; onUndo?: (c: ContextItem) => void; canRemove?: (c: ContextItem) => boolean }) {
   const last = removed[removed.length - 1]
   return (
     <div className="cht-pt cht-ctx" role="group" aria-label="What Plux can see">
@@ -20,7 +20,7 @@ export function ContextChips({ items, removed = [], onRemove, onUndo }: { items:
         <span key={c.id} className="cht-chip cht-ctx-chip" data-kind={c.kind}>
           <Icon name={c.icon} size={13} />
           <span className="cht-ctx-name">{c.label}</span>
-          {onRemove && (
+          {onRemove && (canRemove?.(c) ?? true) && (
             <button type="button" className="ghost cht-ghost-xs" aria-label={`Stop showing ${c.label}`} onClick={() => onRemove(c)}>
               <Icon name="close" size={11} />
             </button>
