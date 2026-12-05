@@ -215,7 +215,10 @@ function Rules() {
 }
 
 export default function Record() {
+  useTrack(more)
   useEffect(() => { if (!underTest()) void reloadRecord() }, [])
+  /* no rows from the server yet: the sample record (CGPA 7.99, CS 299 AA) is not this student's, so the demo build shows none */
+  if (hideUnbuilt && !more.record.live) return <p className="yr-still">No grades on file yet. Your record shows here once a term’s grades are in.</p>
   return (
     <div className="yr-record">
       <Standing />
