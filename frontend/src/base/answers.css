@@ -30,17 +30,17 @@ button.ans-tile:focus-visible { outline: var(--ring-w) solid var(--ring, var(--b
 @keyframes ans-in { from { opacity: 0; translate: 0 10px; scale: 0.96; filter: blur(var(--m-blur)); } }
 
 /* the key, small in the corner: the answers are also 1 to 4 */
-.ans-key { position: absolute; top: var(--sp-6); left: var(--sp-8); font: 600 var(--t-micro)/1 var(--ui); color: var(--faint); font-variant-numeric: tabular-nums; transition: color var(--m-hover) var(--m-out); }
+.ans-key { position: absolute; top: var(--sp-6); left: var(--sp-8); font: 600 11px/1 var(--ui); color: var(--faint); font-variant-numeric: tabular-nums; transition: color var(--m-hover) var(--m-out); }
 
 /* the faces */
-.ans-num { font: 400 var(--t-h1)/1 var(--board); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
-.ans-frac { display: inline-grid; justify-items: center; gap: 3px; font: 400 var(--t-title)/1 var(--board); font-variant-numeric: tabular-nums; }
+.ans-num { font: 400 30px/1 var(--board); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.ans-frac { display: inline-grid; justify-items: center; gap: 3px; font: 400 22px/1 var(--board); font-variant-numeric: tabular-nums; }
 .ans-frac i { width: calc(100% + 10px); height: 1.5px; border-radius: 1px; background: currentColor; opacity: 0.8; }
 .ans-cells { display: inline-flex; gap: 4px; }
-.ans-cells span { display: grid; place-items: center; min-width: 30px; height: 32px; padding: 0 4px; border: 1px solid rgb(var(--paper-rgb) / 0.22); border-radius: var(--r-xs); font: 600 var(--t-body)/1 var(--ui); font-variant-numeric: tabular-nums; }
+.ans-cells span { display: grid; place-items: center; min-width: 30px; height: 32px; padding: 0 4px; border: 1px solid rgb(var(--paper-rgb) / 0.22); border-radius: var(--r-xs); font: 600 15px/1 var(--ui); font-variant-numeric: tabular-nums; }
 .ans.cells .ans-cells { gap: 2px; }
-.ans.cells .ans-cells span { min-width: 22px; height: 28px; padding: 0 2px; font-size: var(--t-small); }
-.ans-text { font-size: var(--t-body); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.ans.cells .ans-cells span { min-width: 22px; height: 28px; padding: 0 2px; font-size: 14px; }
+.ans-text { font-size: 15px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   button.ans-tile:hover { translate: none; }

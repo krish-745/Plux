@@ -1,22 +1,22 @@
 /* The dock's guard, side question, Keep chip and off-the-record line. Quiet and steady: no reaction, no motion. */
 
-.dk-guard p { margin: 0; font-size: var(--t-body); line-height: 1.45; }
+.dk-guard p { margin: 0; font-size: 15.5px; line-height: 1.45; }
 .dk-guard.is-harassment p, .dk-guard.is-ended p { font-weight: 650; }
 .dk-help { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-.dk-help li { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-md); background: rgb(255 255 255 / 0.06); }
-.dk-help b { font-size: var(--t-body); }
-.dk-help small { color: var(--soft); font-size: var(--t-small); }
-.dk-note { margin-top: 10px !important; color: var(--soft); font-size: var(--t-small) !important; }
+.dk-help li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: rgb(255 255 255 / 0.06); }
+.dk-help b { font-size: 15px; }
+.dk-help small { color: var(--soft); font-size: 13.5px; }
+.dk-note { margin-top: 10px !important; color: var(--soft); font-size: 14px !important; }
 
-.dk-side { display: grid; justify-items: start; gap: 6px; padding: 10px 12px; border-radius: var(--r-md); border: 1px dashed rgb(255 255 255 / 0.16); }
-.dk-side-tag { color: var(--soft); font-size: var(--t-caption); }
-.dk-side p { margin: 0; font-size: var(--t-body); line-height: 1.45; }
-.dk-cites { color: var(--soft); font-size: var(--t-caption); }
+.dk-side { display: grid; justify-items: start; gap: 6px; padding: 10px 12px; border-radius: 14px; border: 1px dashed rgb(255 255 255 / 0.16); }
+.dk-side-tag { color: var(--soft); font-size: 12.5px; }
+.dk-side p { margin: 0; font-size: 15px; line-height: 1.45; }
+.dk-cites { color: var(--soft); font-size: 13px; }
 
-.dk-keep { display: grid; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); background: rgb(255 255 255 / 0.05); }
-.dk-keep p { margin: 0; font-size: var(--t-small); line-height: 1.4; }
+.dk-keep { display: grid; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: rgb(255 255 255 / 0.05); }
+.dk-keep p { margin: 0; font-size: 14.5px; line-height: 1.4; }
 .dk-keep .row { display: flex; gap: 8px; }
 
-.dk-off { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: var(--r-md); background: rgb(255 255 255 / 0.06); color: var(--soft); font-size: var(--t-small); }
-.dk-off .b-quiet { margin: 0 0 0 auto; min-height: 0; padding: 0; font-size: var(--t-small); }
+.dk-off { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: 12px; background: rgb(255 255 255 / 0.06); color: var(--soft); font-size: 13.5px; }
+.dk-off .b-quiet { margin: 0 0 0 auto; min-height: 0; padding: 0; font-size: 13.5px; }
 .ag-icon.on { background: rgb(255 255 255 / 0.12); color: var(--paper); }

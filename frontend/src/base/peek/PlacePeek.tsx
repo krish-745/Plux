@@ -15,7 +15,6 @@ import { MVP_TABS } from '../TabBar'
 import { mountPeek, type PeekHandle, type Scroller } from './engine'
 import { raiseCurtain } from './curtain'
 import './peek.css'
-import './peek-places.css'
 
 /** The place after this one in the nav's order, or null at the last. */
 export function nextPlace(id: string | null) {

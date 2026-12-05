@@ -1,21 +1,21 @@
 /* Notebook: a saved scene drawn live (R-179) and Plux's draft notes (R-186). On the notebook's own raised page. */
 
-.nb-live { display: grid; gap: 10px; margin-top: 10px; padding: 14px; border-radius: var(--r-lg); background: rgb(0 0 0 / 0.18); }
+.nb-live { display: grid; gap: 10px; margin-top: 10px; padding: 14px; border-radius: 18px; background: rgb(0 0 0 / 0.18); }
 .nb-live .sb-scene, .nb-live svg { max-height: 300px; }
-.nb-live-ask p { margin: 0; font-size: var(--t-body); line-height: 1.45; }
+.nb-live-ask p { margin: 0; font-size: 15px; line-height: 1.45; }
 .nb-live-ask .chips-row { margin-top: 10px; }
 .nb-live-say { color: var(--brand-amber, #d8a25e); }
 .nb-live-say.right { color: var(--ok, #7ccf9a); }
-.nb-live-say .b-quiet { margin: 0 0 0 4px; min-height: 0; padding: 0 4px; font-size: var(--t-small); }
-.nb-live-miss { margin: 6px 0 0; color: var(--soft); font-size: var(--t-small); }
+.nb-live-say .b-quiet { margin: 0 0 0 4px; min-height: 0; padding: 0 4px; font-size: 14px; }
+.nb-live-miss { margin: 6px 0 0; color: var(--soft); font-size: 14px; }
 
 .nb-make { margin-left: auto; }
-.nb-draft { display: grid; gap: 14px; margin-bottom: 18px; padding: 24px 26px; border-radius: var(--r-card); animation: mv-rise 260ms var(--ease-settle) both; }
-.nb-draft header h2 { margin: 0; font-size: var(--t-title); line-height: 1.2; }
-.nb-draft header p { margin: 4px 0 0; color: var(--soft); font-size: var(--t-body); line-height: 1.45; text-wrap: pretty; }
+.nb-draft { display: grid; gap: 14px; margin-bottom: 18px; padding: 24px 26px; border-radius: 24px; animation: mv-rise 260ms var(--ease-settle) both; }
+.nb-draft header h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+.nb-draft header p { margin: 4px 0 0; color: var(--soft); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .nb-draft-parts { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.nb-draft-parts h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: var(--t-body); }
-.nb-draft-parts p { margin: 0; font-size: var(--t-body); line-height: 1.5; }
+.nb-draft-parts h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 16px; }
+.nb-draft-parts p { margin: 0; font-size: 15.5px; line-height: 1.5; }
 .nb-draft-none { color: var(--soft); }
 .nb-draft .row { display: flex; gap: 10px; }
 

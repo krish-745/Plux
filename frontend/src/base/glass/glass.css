@@ -22,8 +22,8 @@
 
 /* Toasts: the stack rises above the dock, in our ink. */
 .glass-toasts { color: var(--text); z-index: 150; }
-.glass-toasts [data-slot='toast-title'] { font-weight: 700; font-size: var(--t-small); }
-.glass-toasts [data-slot='toast-description'] { color: var(--soft); font-size: var(--t-caption); }
+.glass-toasts [data-slot='toast-title'] { font-weight: 700; font-size: 14px; }
+.glass-toasts [data-slot='toast-description'] { color: var(--soft); font-size: 13px; }
 .glass-toasts [data-glass-toast][data-glass-tone='light'] [data-slot='toast-description'] { color: rgb(var(--ground-rgb) / 0.72); }
 
 /* Keyboard focus: the app's amber ring, on every glass control. */

@@ -20,20 +20,20 @@
 .peek-page { position: absolute; top: 0; left: 0; right: 0; height: 100dvh; display: flex; flex-direction: column; overflow: clip; contain: layout paint; pointer-events: none; user-select: none; -webkit-user-select: none; }
 /* the title sits on the seat line (engine.ts seat()), so it comes into view as the card rises */
 .peek-title { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 224px; color: var(--text); }
-.peek-title h1 { margin: 0; font: 600 var(--t-display)/1.05 var(--display, var(--ui)); letter-spacing: -0.02em; text-wrap: balance; }
+.peek-title h1 { margin: 0; font: 600 44px/1.05 var(--display, var(--ui)); letter-spacing: -0.02em; text-wrap: balance; }
 .peek-way { position: absolute; top: 0; left: 0; right: 0; height: 280px; border-radius: calc(var(--peek-r) - 8px); cursor: pointer; }
 .peek-way:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: -8px; }
 .peek-way.pk-off { pointer-events: none; }
 
 /* the pill in the gap: shown once the end is near, and it rides up with the card */
-.peek-grabber { position: absolute; z-index: 1; left: 50%; top: calc(100% - var(--peek-show) - var(--peek-gap) / 2); translate: -50% -50%; display: flex; align-items: center; height: 40px; padding: 0 17px 0 6px; border-radius: var(--r-pill); overflow: hidden; white-space: nowrap;
-  background: var(--paper); color: var(--ground); font: 500 var(--t-lead)/22px var(--ui); letter-spacing: -0.01em; pointer-events: none; opacity: 0; transition: opacity 0.12s linear; }
+.peek-grabber { position: absolute; z-index: 1; left: 50%; top: calc(100% - var(--peek-show) - var(--peek-gap) / 2); translate: -50% -50%; display: flex; align-items: center; height: 40px; padding: 0 17px 0 6px; border-radius: 999px; overflow: hidden; white-space: nowrap;
+  background: var(--paper); color: var(--ground); font: 500 18px/22px var(--ui); letter-spacing: -0.01em; pointer-events: none; opacity: 0; transition: opacity 0.12s linear; }
 .peek-grabber[data-shown] { opacity: 1; }
 .peek-pill-click { pointer-events: auto; cursor: pointer; }
 .peek-grabber[data-shown].peek-pill-click:active { scale: 0.97; }
 .peek-fill { display: none; }
 .peek-pill-label { position: relative; display: flex; align-items: center; gap: 10px; }
-.peek-pill-icon { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--brand-amber) 22%, transparent); }
+.peek-pill-icon { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 999px; background: color-mix(in srgb, var(--brand-amber) 22%, transparent); }
 .peek-pill-ring { position: absolute; inset: -3px; width: 34px; height: 34px; overflow: visible; rotate: -90deg; }
 .peek-pill-ring circle { fill: none; stroke: var(--brand-amber); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 69.12; stroke-dashoffset: calc(69.12 * (1 - var(--peek-progress, 0))); }
 .peek-pill-arrow { flex: none; width: 17px; height: 17px; color: color-mix(in srgb, var(--ground) 45%, transparent); }

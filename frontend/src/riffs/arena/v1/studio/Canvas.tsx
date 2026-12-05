@@ -13,6 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
 import Face from '@/base/Face'
+import { toast } from '@/base/glass'
 import { Pin, StudioBar, StudioReport, type StudioCheck } from '@/base/arena'
 import type { GoalId } from '../data'
 import { BG, CHECKS, COPY, GRID, INKS, PLANTED, contrastOf, measure, nextStep, type CheckId, type Spec } from './canvas-spec'
@@ -332,7 +333,7 @@ export default function CanvasRoom({ goal, onLeave }: { goal: GoalId; onLeave: (
         brief={<><b>{copy.app}</b>’s sign-up, the one your prep group sends round. Five things are off; code measures each fix as you make it.</>}
         checks={checks}
         ready={all}
-        onLeave={onLeave}
+        onLeave={() => { onLeave(); toast('Left the canvas. Nothing was handed in.') }}
         onHand={marking ? undefined : hand}
       />
 

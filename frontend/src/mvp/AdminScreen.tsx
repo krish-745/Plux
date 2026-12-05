@@ -16,11 +16,15 @@ import { resetLab } from './evalLab'
 import { BackendStatus, LiveFlags, LiveTag, RecentCalls, resetBackend } from './AdminLive'
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
+import AdminCourses from './AdminCourses'
+import AdminTurns from './AdminTurns'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
   { id: 'presets', t: 'Judge presets' },
   { id: 'catalogue', t: 'Catalogue and bank' },
+  { id: 'courses', t: 'Course changes' },
+  { id: 'turns', t: 'Agent turns' },
   { id: 'system', t: 'System' },
   { id: 'evals', t: 'Eval lab' }
 ] as const
@@ -89,6 +93,13 @@ const EVENTS = (): Event[] => {
 
 const SEMS = [4, 5, 6, 7, 8].map((s) => ({ value: String(s), label: `Sem ${s}` }))
 
+/** 'S028 · Year 2 · Software engineer' from the backend's long label. */
+const shortStudent = (id: string, label: string) => {
+  const year = /year (\d)/.exec(label)?.[1]
+  const goal = /goal: (.*)$/.exec(label)?.[1]
+  return [id, year && `Year ${year}`, goal].filter(Boolean).join(' · ')
+}
+
 export default function AdminScreen() {
   useTrack(journey, log)
   const [rows, setRows] = useState(CATALOGUE)
@@ -139,7 +150,7 @@ export default function AdminScreen() {
       <header className="mv-a-head">
         <div>
           <small>Admin · sample data</small>
-          <h1>Funda admin</h1>
+          <h1>Plux admin</h1>
           <LiveTag />
         </div>
         <a className="pill small" href="#today">
@@ -154,6 +165,22 @@ export default function AdminScreen() {
         ))}
       </nav>
       {tab === 'presets' && <JudgePresets />}
+      {tab === 'courses' && <AdminCourses />}
+      {tab === 'turns' && (
+        <>
+          <header className="at-head">
+            <div><h2>Agent turns</h2><p>What the Plux agent did on each turn for one student: tools, notes, memory, checks and model calls.</p></div>
+            {liveStudentData && (
+              <label className="at-pick">Student
+                <select value={liveSid} onChange={(e) => { setLiveSid(e.target.value); try { localStorage.setItem('funda.sid', e.target.value) } catch { /* private mode */ } }}>
+                  {liveStudentData.students.map((x) => <option key={x.id} value={x.id}>{shortStudent(x.id, x.label)}</option>)}
+                </select>
+              </label>
+            )}
+          </header>
+          <AdminTurns sid={liveSid} />
+        </>
+      )}
       {tab === 'system' && (
         <>
           <BackendStatus />

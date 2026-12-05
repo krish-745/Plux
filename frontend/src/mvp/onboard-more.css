@@ -3,20 +3,20 @@
 .ob-unsure { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .ob-unsure h1 { margin: 0; text-wrap: balance; }
 .ob-unsure .tiles { width: 100%; }
-.ob-unsure-say { margin: 0; min-height: 1.4em; color: var(--soft); font-size: var(--t-body); text-wrap: pretty; max-width: 46ch; }
+.ob-unsure-say { margin: 0; min-height: 1.4em; color: var(--soft); font-size: 15px; text-wrap: pretty; max-width: 46ch; }
 
 /* The trials are glass tiles side by side, the same objects as the goal tiles, with why each one is there. */
 .ob-trials { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; width: 100%; }
-.ob-trials li { display: grid; align-content: start; gap: 6px; padding: 18px 16px; border-radius: var(--r-card); background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); text-align: left; animation: pop-in var(--dur-pop) var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 60ms); }
-.ob-trials b { font-size: var(--t-lead); }
-.ob-trials small { color: var(--soft); font-size: var(--t-small); line-height: 1.4; text-wrap: pretty; }
-.ob-trials .ob-trial-note { color: var(--faint, var(--soft)); font-size: var(--t-caption); }
+.ob-trials li { display: grid; align-content: start; gap: 6px; padding: 18px 16px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-near); text-align: left; animation: pop-in var(--dur-pop) var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.ob-trials b { font-size: 17px; }
+.ob-trials small { color: var(--soft); font-size: 14px; line-height: 1.4; text-wrap: pretty; }
+.ob-trials .ob-trial-note { color: var(--faint, var(--soft)); font-size: 13px; }
 /* The talk carries its own one action, so the card's Continue steps aside until it ends. */
 .ob-card:has(.ob-unsure) .pill.accent.block { display: none; }
 .ob-unsure .row { display: flex; gap: 12px; align-items: center; justify-content: center; }
 
 .ob-when { display: grid; gap: 24px; margin-top: 28px; text-align: center; }
-.ob-when small { display: block; font-size: var(--t-body); color: var(--soft); }
+.ob-when small { display: block; font-size: 15px; color: var(--soft); }
 .ob-when .chips-row { justify-content: center; margin-top: 12px; }
 .ob-when .ob-target { min-width: 44px; justify-content: center; font-variant-numeric: tabular-nums; }
 .ob-when-own { width: 15ch; outline: none; }

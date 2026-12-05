@@ -131,7 +131,7 @@ describe('/mvp screens', () => {
   })
   it('the Board still renders', () => {
     mvp(<LearnBoard />)
-    expect((screen.queryByText('I teach out loud') ?? screen.queryByText('I talk to you')) ?? screen.queryByText('What are we working out?')).toBeTruthy()
+    expect(screen.queryByText('I talk to you') ?? screen.queryByText('What are we working out?')).toBeTruthy()
   })
   it('the Fork compares journeys and turns a choice into a change', () => {
     mvp(<ForkScreen />)

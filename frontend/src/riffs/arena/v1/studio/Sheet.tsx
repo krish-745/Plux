@@ -16,6 +16,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import Icon from '@/base/Icon'
 import Face from '@/base/Face'
 import { cx } from '@/base/cx'
+import { toast } from '@/base/glass'
 import { Pin, StudioBar, StudioReport } from '@/base/arena'
 import type { GoalId } from '../data'
 import {
@@ -242,7 +243,7 @@ export default function SheetRoom({ goal, onLeave }: { goal: GoalId; onLeave: ()
         brief={kase.brief}
         checks={barChecks}
         ready={all}
-        onLeave={onLeave}
+        onLeave={() => { onLeave(); toast('Left the sheet. Nothing was handed in.') }}
         onHand={phase === 'work' ? hand : undefined}
         end={phase === 'marking' ? <span className="ui-status" data-state="busy">Code is checking</span> : undefined}
       />

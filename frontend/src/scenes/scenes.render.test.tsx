@@ -50,7 +50,7 @@ describe('a lesson runs on the original Board', () => {
       expect(sessionStorage.getItem('funda-board-intro')).toBeNull()
       history.replaceState(null, '', '#board')
       act(() => window.dispatchEvent(new HashChangeEvent('hashchange')))
-      expect(screen.getByRole('heading', { name: 'I teach out loud' })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: 'I talk to you' })).toBeTruthy()
     } finally {
       history.replaceState(null, '', before)
     }

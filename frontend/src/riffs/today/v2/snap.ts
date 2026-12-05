@@ -1,8 +1,7 @@
 /**
  * Two resting places on Today: the hero (the wheel and the step) and the three columns. A scroll down from the hero, or
  * up from the top of the columns, glides to the other one and settles there; past the top of the columns the page
- * scrolls as usual. A trackpad's momentum after a glide is swallowed for a fixed moment, so one flick never lands twice
- * and the page never goes dead under a long one.
+ * scrolls as usual. A trackpad's momentum after a glide is swallowed until it stops, so one flick never lands twice.
  * Reduced motion jumps. Only the window scrolls here (the agent sidebar's inner scroller is left alone).
  */
 import { useEffect, type RefObject } from 'react'
@@ -60,17 +59,18 @@ export function useSnap(cols: RefObject<HTMLElement | null>, run: number) {
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return
       const now = performance.now()
-      /* a gesture starts after a pause: only its first tick may glide, so a long scroll is never caught halfway */
-      const fresh = now - lastWheel > 200
+      const gap = now - lastWheel
       lastWheel = now
-      /* during a glide, and for a fixed moment after it, the flick that started it is swallowed. The moment never
-         grows: extending it with every tick made a trackpad's momentum hold the page still for a second or two */
-      if (gliding || now < quietUntil) return void e.preventDefault()
-      if (!fresh) return
+      /* swallow the rest of a flick: anything during a glide, and the momentum tail after it until a 160 ms pause */
+      if (gliding || (now < quietUntil && gap < 160)) {
+        e.preventDefault()
+        quietUntil = now + 160
+        return
+      }
       const to = target(e.deltaY > 0)
       if (to === null) return
       e.preventDefault()
-      quietUntil = now + GLIDE + 250
+      quietUntil = now + GLIDE + 160
       glide(to)
     }
     const onKey = (e: KeyboardEvent) => {

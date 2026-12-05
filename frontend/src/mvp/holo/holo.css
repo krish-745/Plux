@@ -87,7 +87,7 @@
 .hc-layer[data-state='closing'] .hc-backdrop { opacity: 0; transition-duration: 200ms; transition-timing-function: ease-out; }
 /* a card out of a pack: the pack's own backdrop is already there, so this one only catches the click */
 .hc-layer[data-bare] .hc-backdrop { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.hc-fly { position: fixed; left: 50%; top: 46%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: var(--r-card); pointer-events: auto; will-change: transform; touch-action: none; outline: none; cursor: pointer; }
+.hc-fly { position: fixed; left: 50%; top: 46%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 22px; pointer-events: auto; will-change: transform; touch-action: none; outline: none; cursor: pointer; }
 .hc-fly > .hc { position: absolute; inset: 0; }
 .hc-fly .sc { border-radius: inherit; }
 .hc-fly:focus-visible .hc-face { outline: 2px solid var(--paper); outline-offset: -2px; }
@@ -113,12 +113,12 @@
 
 /* ── #dev/holo ── */
 .hc-dev { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 32px 16px; background: var(--ground); color: var(--paper); font-family: var(--ui); text-align: center; }
-.hc-dev h1 { margin: 0; font-size: var(--t-title); font-weight: 700; text-wrap: balance; }
-.hc-dev p { max-width: 46ch; margin: 0; color: var(--soft); font-size: var(--t-body); line-height: 22px; text-wrap: pretty; }
+.hc-dev h1 { margin: 0; font-size: 22px; font-weight: 700; text-wrap: balance; }
+.hc-dev p { max-width: 46ch; margin: 0; color: var(--soft); font-size: 15px; line-height: 22px; text-wrap: pretty; }
 .hc-dev-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
 .hc-dev-row .sc-slot { width: 124px; }
 body:has(:is(.hc-layer, .pk-layer)) .hc-dev-free { visibility: hidden; }
-.hc-dev-free { width: min(240px, 60vw); aspect-ratio: 3 / 4; border-radius: var(--r-lg); }
+.hc-dev-free { width: min(240px, 60vw); aspect-ratio: 3 / 4; border-radius: 18px; }
 
 /* ── H6: the drawing lifts off the card face (HoloDepth.tsx) ──
    .hd keeps the art's box (it carries .mv-cf-art). The stage turns with the pointer, the layers sit at their depths

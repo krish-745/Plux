@@ -1,6 +1,0 @@
-/* Per place: where the page's footprint ends. The peek sits 128px under a page that fades out at its end; the Board
-   is a framed box, and that band under it showed as a dark slab under the frame as the veil dimmed it (lead, 5 Dec).
-   After the Board the footprint is the board itself, so it goes cleanly. */
-.learn + .peek { margin-top: 0; }
-/* and the board's shell draws nothing of its own on /mvp: its ink made an 18px rim round the frame as the page leaned */
-[data-edition='mvp'] .learn { background: transparent; }

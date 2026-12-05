@@ -17,13 +17,6 @@
 type Box = { x: number; y: number; w: number; h: number }
 type Drawable = HTMLImageElement | HTMLCanvasElement | HTMLVideoElement
 
-/**
- * Canvases that draw with WebGL and keep no drawing buffer (the sky): read between two of their frames they are empty,
- * and the picture would show a flat colour where they are. Each registers what draws it again, at once, so the picture
- * reads it the moment after it has drawn.
- */
-export const livePaint = new WeakMap<HTMLCanvasElement, () => void>()
-
 const isVisibleColor = (color: string) =>
   !!color && color !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(color) && !/\/\s*0\)$/.test(color)
 
@@ -93,34 +86,6 @@ function isClean(source: Drawable, key = '') {
   }
   verdicts.set(source, { key, ok })
   return ok
-}
-
-/**
- * Tests every image, canvas and video under `root` once, ahead of a picture, so the picture does not pay for it: each
- * test is a read back from the GPU, and a page's first picture paid for all of them at once. Nothing is painted.
- */
-export function warmSources(root: Element) {
-  for (const el of root.querySelectorAll('img, canvas, video')) {
-    if (el.closest('[data-glass-skip]')) continue
-    if (el instanceof HTMLCanvasElement) {
-      if (el.width && el.height) isClean(el)
-    } else if (el instanceof HTMLImageElement) {
-      const src = el.currentSrc || el.src
-      if (src && el.complete && el.naturalWidth) isClean(el, src)
-    } else if (el instanceof HTMLVideoElement) {
-      if (el.readyState >= 2) isClean(el, el.currentSrc)
-    }
-  }
-  // Icons are turned into images, which load a moment later: made now, they are ready for the first picture.
-  const scratch = document.createElement('canvas').getContext('2d')
-  if (!scratch) return
-  const cacheKey = document.documentElement.className
-  for (const svg of root.querySelectorAll('svg')) {
-    if (svg.parentElement?.closest('svg, [data-glass-skip]')) continue
-    const rect = svg.getBoundingClientRect()
-    if (isEmpty(rect) || rect.bottom < 0 || rect.top > innerHeight || rect.right < 0 || rect.left > innerWidth) continue
-    drawSvg(scratch, svg, getComputedStyle(svg).color, { x: 0, y: 0, w: rect.width, h: rect.height }, undefined, cacheKey)
-  }
 }
 
 const waiting = new WeakMap<HTMLImageElement, Set<() => void>>()
@@ -703,17 +668,12 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
   const lang = localeOf(document.documentElement.lang)
   const range = document.createRange()
 
-  /** An empty box that does not clip, with elements in it: they may overflow it into the region (an anchor of 0 height). */
-  const hollow = (element: Element, rect: DOMRect, style: CSSStyleDeclaration) =>
-    isEmpty(rect) && style.overflow === 'visible' && style.clipPath === 'none' && element.childElementCount > 0
   const walk = (element: Element, parentOpacity: number, isDeferred = false, style = getComputedStyle(element), measured?: DOMRect) => {
     if (skip?.(element)) return
     if (style.display === 'none' || style.visibility === 'hidden') return
     const opacity = parentOpacity * Number(style.opacity)
     if (opacity < 0.01) return
-    // What is pinned is painted last, over the page, unless it sits under it (a negative z-index: the sky behind every
-    // place). That is painted where it is met, first among its siblings, or it would cover everything in the picture.
-    if (!isDeferred && element !== root && (style.position === 'fixed' || style.position === 'sticky') && !((parseInt(style.zIndex, 10) || 0) < 0)) {
+    if (!isDeferred && element !== root && (style.position === 'fixed' || style.position === 'sticky')) {
       deferred.push({ element, opacity: parentOpacity })
       found?.pinned.push(element)
       return
@@ -735,7 +695,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         let rect: DOMRect | undefined
         if (childStyle.position !== 'fixed' && childStyle.position !== 'sticky' && childStyle.display !== 'contents') {
           rect = node.getBoundingClientRect()
-          if ((isEmpty(rect) || !intersects(rect)) && !hollow(node, rect, childStyle)) continue
+          if (isEmpty(rect) || !intersects(rect)) continue
         }
         const [layer, z] = layerOf(childStyle, inFlexOrGrid)
         children.push({ node, childStyle, layer, z, rect })
@@ -758,11 +718,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     const rect = measured ?? element.getBoundingClientRect()
     // Screen-reader-only text (a 1 px square) and empty boxes are not painted, a hairline is;
     // nothing outside the region is visited.
-    if (isEmpty(rect) || !intersects(rect)) {
-      // Nothing of its own to paint, but what overflows it is on the page: a 0-tall anchor for cards placed absolutely.
-      if (hollow(element, rect, style)) drawChildren()
-      return
-    }
+    if (isEmpty(rect) || !intersects(rect)) return
     if (found) {
       if (isDeferred) found.touched = true
       else if (!found.loose) {
@@ -835,8 +791,6 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       return
     }
     if (element instanceof HTMLCanvasElement) {
-      // A WebGL canvas that keeps no drawing buffer reads back empty between its frames: it draws now, in this task.
-      livePaint.get(element)?.()
       if (element.width && element.height && isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
       return
     }

@@ -21,12 +21,10 @@ export interface Cut {
   outline: Float32Array[]
   readAt: number
   key: string
-  /** where the figure sits in the bob, and the bob's size: measured now and then, never every frame (see `placeOf`) */
-  at: { left: number; top: number; W: number; H: number; t: number } | null
 }
 
 export const makeCut = (fig: HTMLElement, turn: HTMLElement, face: HTMLElement, size: number): Cut => ({
-  fig, turn, face, size, base: null, outline: [], readAt: -1e9, key: '', at: null
+  fig, turn, face, size, base: null, outline: [], readAt: -1e9, key: ''
 })
 
 const probe = typeof document === 'undefined' ? null : document.createElement('canvas')
@@ -186,7 +184,11 @@ export function paintCut(c: Cut, now: number, on: boolean, seen: HTMLCanvasEleme
   }
   const S = c.size
   const h = S / 2
-  const { left, top, W, H } = placeOf(c, bob, now)
+  /* the figure's layout box (its own transform is a scale about the centre), in the bob's frame */
+  const fr = c.fig.getBoundingClientRect()
+  const br = bob.getBoundingClientRect()
+  const left = fr.left + fr.width / 2 - h - br.left
+  const top = fr.top + fr.height / 2 - h - br.top
   const tn = c.turn.style.transform
   const M = new DOMMatrix()
     .translate(left, top)
@@ -196,29 +198,10 @@ export function paintCut(c: Cut, now: number, on: boolean, seen: HTMLCanvasEleme
     .multiply(about(matrixOf(src.parentElement!), h, S * 0.9))
   let d = ''
   for (const o of c.outline) d += poly(project(M, o))
+  const W = bob.offsetWidth
+  const H = bob.offsetHeight
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><mask id='m'><rect width='${W}' height='${H}' fill='white'/><path d='${d}' fill='black' stroke='black' stroke-width='${2 * GAP}' stroke-linejoin='round'/></mask><rect width='${W}' height='${H}' mask='url(%23m)'/></svg>`
   set(c, bob, `url("data:image/svg+xml,${svg}")`)
-}
-
-/* A resize moves things: the next frame measures again. */
-let resizedAt = 0
-if (typeof window !== 'undefined') addEventListener('resize', () => (resizedAt = performance.now()), { passive: true })
-const REMEASURE_MS = 400
-
-/**
- * The figure's layout box (its own transform is a scale about the centre, so its centre is its layout centre) in the
- * bob's frame, and the bob's size. Reading rects every frame, right after the wheel has written its cards' transforms,
- * forced a full layout on every frame of Today (a second of every four seconds of scroll): it's measured a few times a
- * second instead, and at once after a resize. Both scroll with the page, so a scroll doesn't move one against the other.
- */
-function placeOf(c: Cut, bob: HTMLElement, now: number) {
-  const at = c.at
-  if (at && now - at.t < REMEASURE_MS && at.t > resizedAt) return at
-  const fr = c.fig.getBoundingClientRect()
-  const br = bob.getBoundingClientRect()
-  const h = c.size / 2
-  c.at = { left: fr.left + fr.width / 2 - h - br.left, top: fr.top + fr.height / 2 - h - br.top, W: bob.offsetWidth, H: bob.offsetHeight, t: now }
-  return c.at
 }
 
 function set(c: Cut, bob: HTMLElement, layer: string) {

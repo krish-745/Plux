@@ -35,11 +35,10 @@ export type ShelfBook = {
   peek: { lines: { skill: string; text: string }[]; dots: Mastery[]; count: string }
 }
 
-export type ShelfTone = 'blue' | 'paper' | 'pistachio' | 'lavender' | 'marigold' | 'sand' | 'ink'
+export type ShelfTone = 'blue' | 'marigold' | 'sand' | 'ink' | 'pistachio' | 'lavender'
 const HEIGHTS = [240, 254, 230, 248, 226, 238, 250]
 const THICK = [40, 37, 43, 38, 42, 36, 41]
-/* Courses take the card tints in turn (the same four as Today's cards); a goal is pistachio and a mix lavender. */
-const COURSE_TONES: ShelfTone[] = ['blue', 'paper', 'lavender']
+const COURSE_TONES: ShelfTone[] = ['blue', 'marigold', 'sand', 'ink']
 /** The cloth a book is bound in: its own, else by kind, else courses take turns by position. */
 export const shelfTone = (b: ShelfBook, i: number): ShelfTone => b.tone ?? (b.kind === 'goal' ? 'pistachio' : b.kind === 'mix' ? 'lavender' : COURSE_TONES[i % COURSE_TONES.length]!)
 /** How long the pointer rests on a spine before it turns. Sweeping across the shelf doesn't set every book spinning. */

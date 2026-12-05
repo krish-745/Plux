@@ -15,7 +15,7 @@
  * by the screen, where the ropes twang and the ring takes the jolt. Geometry is exact (a 1000 × 560 plan stretched to
  * the box, strokes kept crisp); no picture, no GPU.
  */
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import Face from '@/base/Face'
 import PluxThought from '@/base/PluxThought'
 import type { MoodId } from '@/base/moods'
@@ -43,46 +43,6 @@ const rope = (a: number[], b: number[], ra: number, rb: number, sag = 4) => {
 }
 const pct = (p: number[]) => ({ left: `${p[0]! / 10}%`, top: `${(p[1]! / 560) * 100}%` })
 
-/**
- * The canvas as a plane: the unit square (u across, v from the back edge to the front) onto the floor's four corners in
- * the plan, a projective map (Heckbert's square-to-quad). What stands on the canvas is laid on it through this, so it
- * lies at the ring's own angle: the far rows smaller, everything foreshortened as the floor is.
- */
-type H3 = [number, number, number, number, number, number, number, number]
-function squareTo(q: number[][]): H3 {
-  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q as [[number, number], [number, number], [number, number], [number, number]]
-  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3
-  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3
-  const den = dx1 * dy2 - dx2 * dy1
-  const g = (dx3 * dy2 - dx2 * dy3) / den
-  const h = (dx1 * dy3 - dx3 * dy1) / den
-  return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h]
-}
-const apply = (m: H3, u: number, v: number) => {
-  const w = m[6] * u + m[7] * v + 1
-  return [(m[0] * u + m[1] * v + m[2]) / w, (m[3] * u + m[4] * v + m[5]) / w]
-}
-/** the canvas's depth against its width, as it is seen: a little shallower than square, so the far rows still read */
-const DEPTH = 0.46
-/** how much of the canvas what stands on it may take, across and deep, and where its middle sits (0 back, 1 front) */
-const FIT = 0.84, MID = 0.54
-
-/** Lays `el` (its own size, unscaled) flat on the canvas of a ring box `W` × `H`, centred and as big as fits. */
-function layFlat(el: HTMLElement, W: number, H: number) {
-  const w = el.offsetWidth, h = el.offsetHeight
-  if (!W || !H || !w || !h) return
-  /* the floor in px: the plan stretched to the box */
-  const floor = squareTo([BL, BR, FR, FL].map(([x, y]) => [(x! / 1000) * W, (y! / 560) * H]))
-  /* in the canvas's own units (width 1, depth DEPTH): as big as fits, keeping its shape */
-  const a = Math.min(FIT, (FIT * DEPTH * w) / h)
-  const b = (a * h) / w / DEPTH
-  const u0 = 0.5 - a / 2, v0 = Math.min(1 - b - 0.04, Math.max(0.04, MID - b / 2))
-  const quad = [apply(floor, u0, v0), apply(floor, u0 + a, v0), apply(floor, u0 + a, v0 + b), apply(floor, u0, v0 + b)]
-  /* the element's box onto that quad: the square-to-quad map, with the box scaled into the square first */
-  const m = squareTo(quad)
-  el.style.transform = `matrix3d(${m[0] / w}, ${m[3] / w}, 0, ${m[6] / w}, ${m[1] / h}, ${m[4] / h}, 0, ${m[7] / h}, 0, 0, 1, 0, ${m[2]}, ${m[5]}, 0, 1)`
-}
-
 function twang(box: HTMLElement | null) {
   if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   box.querySelectorAll<SVGPathElement>('.ak-rope').forEach((r, i) => {
@@ -105,18 +65,6 @@ export function Ring({ you, them, referee, bell = 'idle', foot, children }: {
   children: ReactNode
 }) {
   const box = useRef<HTMLDivElement>(null)
-  const flat = useRef<HTMLDivElement>(null)
-  /* what stands on the canvas lies on it, at the ring's angle: laid again whenever the ring or the tape changes size */
-  useLayoutEffect(() => {
-    const ring = box.current, el = flat.current
-    if (!ring || !el) return
-    const lay = () => layFlat(el, ring.clientWidth, ring.clientHeight)
-    lay()
-    const ro = new ResizeObserver(lay)
-    ro.observe(ring)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
   /* the ropes take the clash a beat after the bell: when the two sides meet at the spine (CLASH) */
   useEffect(() => {
     if (bell !== 'go') return
@@ -161,7 +109,7 @@ export function Ring({ you, them, referee, bell = 'idle', foot, children }: {
         <span className="ak-post is-back" style={pct(BR)} aria-hidden="true" />
         <span className="ak-post is-front is-you" style={pct(FL)} aria-hidden="true" />
         <span key={them.id} className="ak-post is-front is-them" style={pct(FR)} aria-hidden="true" />
-        <div className="ak-ring-floor-content"><div ref={flat} className="ak-ring-flat">{children}</div></div>
+        <div className="ak-ring-floor-content">{children}</div>
         {referee && <PluxThought text={referee.call} className="ak-ref-call" />}
         <div className="ak-apron">
           <span className="ak-apron-name is-you" data-tip={you.tip}>{you.label}</span>

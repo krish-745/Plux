@@ -17,15 +17,15 @@
 .es-art svg :is(rect, path, circle, ellipse) { fill: none; stroke: var(--es-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .es-art svg :is(g, rect, path, circle, ellipse) { transform-box: fill-box; transform-origin: center; }
 .es-words { display: grid; justify-items: center; gap: 4px; }
-.es-title { color: var(--text); font-size: var(--t-body); font-weight: 600; text-wrap: balance; }
-.es-line-text { margin: 0; max-width: 34ch; color: var(--soft); font-size: var(--t-small); line-height: 1.45; text-wrap: pretty; }
+.es-title { color: var(--text); font-size: 16px; font-weight: 600; text-wrap: balance; }
+.es-line-text { margin: 0; max-width: 34ch; color: var(--soft); font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
 .es-act { margin-top: 10px; }
 
 /* Inline: a small slot in a list or tile. The object shrinks beside its line; no title needed. */
 .es-inline { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 12px; max-width: none; margin: 0; padding: 10px 2px; text-align: left; }
 .es-inline .es-art { width: 56px; height: 39px; }
 .es-inline .es-words { justify-items: start; }
-.es-inline .es-line-text { font-size: var(--t-small); }
+.es-inline .es-line-text { font-size: 13.5px; }
 .es-inline .es-act { margin-top: 4px; }
 
 /* Shared paint */

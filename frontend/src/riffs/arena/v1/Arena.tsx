@@ -33,7 +33,6 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './arena.css'
-import './studio/full.css'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
@@ -48,7 +47,6 @@ import { Mvp } from '@/mvp/edition'
 import { mvpDials } from '@/mvp/mvpDials'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
-import { agent } from '@/agent/agent'
 import ArenaScreen from '@/mvp/ArenaScreen'
 import { EnterKey, Record, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
 import type { MoodId } from '@/base/moods'
@@ -115,6 +113,7 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
   const o = ROOMS[pick] ?? ROOMS[offer.next]!
   const axes = axesFor(goal, o)
   const up = UPCOMING[goal]
+  const counted = PLAYED.filter((m) => m.state === 'counted').length
 
   const groups = [
     { word: 'Up next', items: [ROOMS[offer.next]!] },
@@ -181,7 +180,7 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
         <section className="ar1-stage" data-bell={bell} aria-label="The match">
           {/* the record, up top on the right: every match so far, one cell each */}
           <section className="ar1-played" aria-labelledby="ar1-played">
-            <h2 id="ar1-played">Played <span>{PLAYED.length} matches</span></h2>
+            <h2 id="ar1-played">Played <span>{PLAYED.length} · {counted} counted</span></h2>
             <Record matches={PLAYED} onOpen={setOpen} say />
           </section>
           <Ring
@@ -222,15 +221,6 @@ export default function Arena() {
   const game = hash === 'arena/studio/game'
   const ws = hash.startsWith('arena/studio/') ? hash.split('/')[2] : null
   const leave = () => (location.hash = '')
-  /* a studio is a workspace you sit in: full screen, no header, nav or dock (the lead's ask, 5 Dec) */
-  const studio = !!ws
-  useEffect(() => {
-    const d = document.documentElement.dataset
-    if (!studio) return void delete d.studio
-    d.studio = ''
-    agent.open = false
-    return () => void delete d.studio
-  }, [studio])
   const sprintAxes = axesFor(goal, ROOMS.sprint!)
   const sprintAxis = hardest(sprintAxes) ?? sprintAxes[0]!
   const mockOpp = ROOMS[hash === 'arena/mock/os-midsem' ? 'osmid' : 'oa']!
@@ -262,7 +252,7 @@ export default function Arena() {
   return (
     <Mvp.Provider value>
       <div className="app-stage" aria-hidden="true"><Sky /></div>
-      <Surface top={studio ? null : <TopBar screen="arena" />} look={mvpDials.surfaceLook}>
+      <Surface top={<TopBar screen="arena" />} look={mvpDials.surfaceLook}>
         {/* Arena is one view and its rooms are sessions: the place peeks (pull to the next place) hold off here */}
         <span data-peek-hold="start end" hidden />
         {mock ? (
@@ -283,7 +273,7 @@ export default function Arena() {
           <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
         ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} />}
       </Surface>
-      {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
+      <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
       <GlassPills />
       <Toaster />
     </Mvp.Provider>

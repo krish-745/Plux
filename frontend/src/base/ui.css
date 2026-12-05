@@ -17,10 +17,6 @@
   --t-h2: 24px;
   --t-h1: 30px;
   --t-display: 40px;   /* page titles */
-  /* One page title on every place (Today, Plan, Notebook, Arena, You): weight, leading and tracking with the size. */
-  --page-title: 700 var(--t-display) / 1.1 var(--ui);
-  --page-title-track: -0.025em;
-  --page-top: 112px;   /* where a place's title starts, under the top bar */
 
   --sp-2: 2px;
   --sp-4: 4px;
@@ -342,19 +338,19 @@
 .sw-trigger {
   position: fixed; z-index: 95; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; height: 36px; max-width: min(460px, calc(100vw - 200px));
   padding: 0 12px 0 6px; border-radius: 80px; border: 0.5px solid var(--glass-line); background: color-mix(in srgb, var(--ground) 72%, transparent);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text); font-family: var(--ui); font-size: var(--t-small);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text); font-family: var(--ui); font-size: 13.5px;
   opacity: 0.6; transition: opacity var(--m-hover) var(--m-out), transform var(--m-press) var(--m-out);
 }
 .sw-trigger[data-open], .sw-trigger:focus-visible { opacity: 1; }
 @media (hover: hover) and (pointer: fine) { .sw-trigger:hover { opacity: 1; } }
 .sw-trigger:active { transform: scale(var(--press-btn)); }
-.sw-badge { padding: 3px 8px; border-radius: 80px; background: var(--brand-amber); color: var(--ground); font-size: var(--t-micro); font-weight: 800; letter-spacing: 0.04em; }
+.sw-badge { padding: 3px 8px; border-radius: 80px; background: var(--brand-amber); color: var(--ground); font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
 .sw-view { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
 .sw-view::before { content: '›'; margin-right: 7px; color: var(--faint); }
 .sw-caret { flex: none; width: 14px; height: 14px; color: var(--faint); transition: rotate var(--m-pop) var(--m-out); }
 .sw-trigger[data-open] .sw-caret { rotate: 180deg; }
 .sw-menu { min-width: 260px; max-width: 380px; }
-.sw-new { margin-left: 7px; padding: 1px 6px; border-radius: 80px; background: color-mix(in srgb, var(--brand-amber) 28%, transparent); color: var(--brand-amber); font-size: var(--t-micro); font-weight: 700; }
+.sw-new { margin-left: 7px; padding: 1px 6px; border-radius: 80px; background: color-mix(in srgb, var(--brand-amber) 28%, transparent); color: var(--brand-amber); font-size: 11px; font-weight: 700; }
 .sw-studio { color: var(--brand-amber); }
 .sw-open { font-weight: 700; }
 
@@ -364,7 +360,7 @@
 .ui-label { color: var(--soft); font-size: var(--t-small); font-weight: 600; }
 .ui-hint { margin: 0; color: var(--faint); font-size: var(--t-caption); text-wrap: pretty; }
 .ui-error { display: flex; gap: var(--sp-6); align-items: baseline; color: var(--danger-ink, var(--danger)); font-size: var(--t-caption); text-wrap: pretty; }
-.ui-error::before { content: '!'; flex: none; display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; background: var(--danger-ink, var(--danger)); color: var(--ground); font-size: var(--t-micro); font-weight: 800; line-height: 1; translate: 0 2px; }
+.ui-error::before { content: '!'; flex: none; display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; background: var(--danger-ink, var(--danger)); color: var(--ground); font-size: 10.5px; font-weight: 800; line-height: 1; translate: 0 2px; }
 .ui-input, .ui-textarea {
   width: 100%; min-width: 0; border-radius: var(--r-md); border: 1px solid transparent; background: var(--well);
   box-shadow: var(--well-shadow), 0 0 0 0 rgb(var(--paper-rgb) / 0);

@@ -4,7 +4,6 @@ import { skyDials } from './skyDials'
 import { skyTones } from './theme'
 import { look } from './look'
 import { useMvp } from '@/mvp/edition'
-import { livePaint } from './glass/dom-snapshot'
 
 /** Light to dense, set in Allo: the ramp the ASCII glow picks from (look 'ascii'). */
 const RAMP = ' .·:-=+*#%'
@@ -138,22 +137,12 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     let t = 40
     let last = 0
-    let lastMs = 0
-    let size = c.getBoundingClientRect()
-    const sized = new ResizeObserver(() => (size = c.getBoundingClientRect()))
-    sized.observe(c)
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame)
       if (document.hidden) return
-      lastMs = ms
-      draw(ms, false)
-    }
-    /* `force`: a picture of the page is being taken (the ripple's), and the buffer is empty between frames */
-    const draw = (ms: number, force: boolean) => {
       const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0
       last = ms
-      /* the size comes from a ResizeObserver: reading the rect every frame forced a layout on every place */
-      const box = size
+      const box = c.getBoundingClientRect()
       /* Hidden (the desk look) or settled under reduced motion: nothing changes on screen, so skip the draw. */
       if (box.width === 0 || box.height === 0) return
       /* Half resolution is enough for a soft sky; the ASCII glow needs whole pixels so its glyphs stay crisp. */
@@ -170,9 +159,8 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       const goal = target().map(rgb)
       const moving = (!reduced && !live_.current.still) || ptr.e > 0.01
       const off = colours.some((v, i) => v.some((x, k) => Math.abs(goal[i]![k]! - x) > 0.002))
-      if (!force && !moving && !off && c.dataset.drawn === `${w}x${h}${ascii}`) return
-      const drawn = `${w}x${h}${ascii}`
-      if (c.dataset.drawn !== drawn) c.dataset.drawn = drawn
+      if (!moving && !off && c.dataset.drawn === `${w}x${h}${ascii}`) return
+      c.dataset.drawn = `${w}x${h}${ascii}`
       colours = colours.map((v, i) => v.map((x, k) => x + (goal[i]![k]! - x) * Math.min(1, dt * 7)) as [number, number, number])
       g.uniform2f(U.R, w, h)
       g.uniform1f(U.T, t)
@@ -195,12 +183,9 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       g.drawArrays(g.TRIANGLES, 0, 3)
     }
     raf = requestAnimationFrame(frame)
-    livePaint.set(c, () => draw(lastMs, true))
 
     return () => {
       cancelAnimationFrame(raf)
-      livePaint.delete(c)
-      sized.disconnect()
       removeEventListener('pointermove', onMove)
       /* No loseContext(): a hot reload re-runs this effect on the same canvas and would get a dead context back. */
       /* Changing place swaps routes without a reload (placeNav.ts), so a sky that left the page frees its context, or

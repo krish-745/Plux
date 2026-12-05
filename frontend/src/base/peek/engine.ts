@@ -417,14 +417,10 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
     else run()
   }
 
-  /* at the end when the page last scrolled, and where: a page that grows keeps you at its end, but only if nothing
-     else has moved the scroll since (a page that swaps its content and scrolls itself to the top must stay there) */
   let stuck = false
-  let stuckAt = -1
   const onScroll = () => {
     const left = toEnd()
     stuck = !start && left <= 2 && k.scrollTop > 0
-    stuckAt = stuck ? k.scrollTop : -1
     if (left > 2) edgeSince = 0
     else if (!edgeSince) edgeSince = performance.now()
     if (!going && mode === 'follow' && left > 2) drain()
@@ -472,7 +468,7 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
     if (going) return
     fit()
     seat()
-    if (stuck && Math.abs(k.scrollTop - stuckAt) < 1 && toEnd() > 2) k.scrollTop = k.scrollHeight
+    if (stuck && toEnd() > 2) k.scrollTop = k.scrollHeight
   })
   ro.observe(pageEl)
   ro.observe(k)

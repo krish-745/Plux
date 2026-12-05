@@ -2,9 +2,9 @@
    and ui.css tokens; screen variables are prefixed --pl- so a registered @property elsewhere can't capture them.
    Each distance's own styles sit in its file (week.css, semester.css, degree.css, sheets.css). */
 
-.pl-page { position: relative; overflow-y: clip; padding-top: var(--page-top); color: var(--text); font-family: var(--ui); }
+.pl-page { position: relative; overflow-y: clip; padding-top: 92px; color: var(--text); font-family: var(--ui); }
 .pl-page ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
-.pl-page :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; border-radius: var(--r-md); }
+.pl-page :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; border-radius: 12px; }
 
 /* ── the layout (the wires' Trail): the rail at the left, the distance's own canvas filling the rest ── */
 .pl-page { display: grid; grid-template-columns: 196px minmax(0, 1fr); column-gap: 64px; align-items: start; width: min(1640px, 100%); margin-inline: auto; padding-inline: 40px 56px; }
@@ -14,15 +14,15 @@
    is the place you're at, in paper ink; the rest are the header's bare tiles, lit on hover. */
 .pl-rail { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 28px; padding-top: 4px; }
 .pl-dists { display: grid; margin: 0; padding: 0; list-style: none; --rail-round: 16px; }
-.pl-dist { display: flex; flex-direction: column; justify-content: center; gap: 1px; width: 100%; height: var(--rail-row); padding: 0 14px; border: 0; border-radius: var(--r-lg); background: none; color: var(--tile-ink-meta); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
-.pl-dist b { font-size: var(--t-body); font-weight: 650; line-height: 1.25; }
-.pl-dist span { font-size: var(--t-caption); color: var(--tile-ink); white-space: nowrap; transition: color var(--m-hover) var(--m-out); }
+.pl-dist { display: flex; flex-direction: column; justify-content: center; gap: 1px; width: 100%; height: var(--rail-row); padding: 0 14px; border: 0; border-radius: 16px; background: none; color: var(--tile-ink-meta); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.pl-dist b { font-size: 15px; font-weight: 650; line-height: 1.25; }
+.pl-dist span { font-size: 12.5px; color: var(--tile-ink); white-space: nowrap; transition: color var(--m-hover) var(--m-out); }
 .pl-dist.on { color: var(--paper-ink); }
 .pl-dist.on span { color: var(--paper-ink-2); }
 @media (hover: hover) and (pointer: fine) { .pl-dist:not(.on):hover { background: var(--tile-hover); color: var(--tile-ink-hi); } }
 .pl-dist:active { scale: 0.98; transition: scale var(--m-press) var(--m-out); }
 .pl-off { display: flex; flex-direction: column; gap: 2px; }
-.pl-offb { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px; border: 0; border-radius: var(--tile-r); background: none; color: var(--tile-ink-meta); font: inherit; font-size: var(--t-small); font-weight: 550; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.pl-offb { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px; border: 0; border-radius: var(--tile-r); background: none; color: var(--tile-ink-meta); font: inherit; font-size: 14.5px; font-weight: 550; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
 .pl-offb > svg { flex: none; color: var(--tile-ink); transition: color var(--m-hover) var(--m-out), translate var(--m-pop) var(--m-out), rotate var(--m-pop) var(--m-out); }
 @media (hover: hover) and (pointer: fine) {
   .pl-offb:hover { background: var(--tile-hover); color: var(--tile-ink-hi); }
@@ -31,7 +31,7 @@
 .pl-offb.on { background: var(--tile-on); color: var(--tile-ink-hi); }
 .pl-offb:active { scale: 0.98; }
 /* the one live fact at the row's end: a number you read, tinted by what it counts */
-.pl-offb-n { margin-left: auto; font-size: var(--t-caption); font-weight: 650; color: var(--faint); font-variant-numeric: tabular-nums; }
+.pl-offb-n { margin-left: auto; font-size: 12.5px; font-weight: 650; color: var(--faint); font-variant-numeric: tabular-nums; }
 .pl-offb-n.amber { color: var(--brand-amber); }
 .pl-offb-n.lav { color: var(--c-lav); }
 .pl-offb-n.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-amber); }
@@ -41,11 +41,11 @@
 .pl-body { display: flex; flex-direction: column; width: 100%; min-width: 0; padding-bottom: 72px; }
 .pl-body.in-next { animation: pl-in 520ms var(--m-out) both; transform-origin: 50% 30vh; }
 .pl-body.in-prev { animation: pl-in-prev 520ms var(--m-out) both; transform-origin: 50% calc(100% - 50vh); }
-@keyframes pl-in { from { opacity: 0; scale: 1.08; } }
-@keyframes pl-in-prev { from { opacity: 0; scale: 0.92; } }
+@keyframes pl-in { from { opacity: 0; scale: 1.08; filter: blur(8px); } }
+@keyframes pl-in-prev { from { opacity: 0; scale: 0.92; filter: blur(8px); } }
 
 /* the end of a distance: one quiet line, what's next and that scrolling on gets there */
-.pl-end { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; align-self: center; margin-top: 96px; padding: 10px 18px; border: 0; border-radius: var(--tile-r); background: none; color: var(--tile-ink); font: inherit; font-size: var(--t-small); cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.pl-end { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; align-self: center; margin-top: 96px; padding: 10px 18px; border: 0; border-radius: var(--tile-r); background: none; color: var(--tile-ink); font: inherit; font-size: 14px; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
 .pl-end b { color: var(--tile-ink-hi); font-weight: 600; }
 .pl-end-chev { rotate: 90deg; animation: pl-bob 2.4s var(--m-out) infinite; }
 @keyframes pl-bob { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 3px; } }
@@ -55,8 +55,8 @@
 .pl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; min-height: 76px; }
 .pl-head-t { align-self: flex-start; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .pl-head-acts { display: flex; align-items: center; gap: 8px; flex: none; }
-.pl-h1 { margin: 0; font: var(--page-title); letter-spacing: var(--page-title-track); text-wrap: balance; }
-.pl-sub { margin: 4px 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.pl-h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; }
+.pl-sub { margin: 0; font-size: 16px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
 .pl-sub b { color: var(--text); font-weight: 600; }
 .pl-swap { display: inline-block; animation: pl-swap 320ms var(--ease-settle) both; }
 @keyframes pl-swap { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
@@ -64,7 +64,7 @@
 .pl-canvas > svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .pl-node { position: absolute; }
 /* a date on the trail: a quiet tag, never a coloured chip for its own sake */
-.pl-tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill); font-size: var(--t-caption); font-weight: 600; white-space: nowrap; color: var(--soft); background: rgb(var(--paper-rgb) / 0.07); }
+.pl-tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--soft); background: rgb(var(--paper-rgb) / 0.07); }
 .pl-tag.exam { color: var(--c-lav); background: color-mix(in oklab, var(--c-lav) 14%, var(--ground)); }
 .pl-tag.event { color: var(--c-pis); background: color-mix(in oklab, var(--c-pis) 12%, var(--ground)); }
 .pl-tag.warn { color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); }
@@ -84,49 +84,49 @@
 .pl-card .mv-cf .pc-field { border-radius: calc(var(--cf-w) * 0.12); }
 .pl-card.here .mv-cf { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber), 0 18px 36px -8px rgb(0 0 0 / 0.55); }
 .pl-card-label { display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center; white-space: nowrap; }
-.pl-card-label b { font-size: var(--t-small); font-weight: 600; }
-.pl-card-label span { font-size: var(--t-caption); color: var(--faint); }
-.pl-card.here .pl-card-label b { font-size: var(--t-body); }
+.pl-card-label b { font-size: 13.5px; font-weight: 600; }
+.pl-card-label span { font-size: 12px; color: var(--faint); }
+.pl-card.here .pl-card-label b { font-size: 15px; }
 .pl-card.here .pl-card-label span { color: var(--brand-amber); }
 
 /* ── columns under the hero (Today v2's lists on our ground) ── */
 .pl-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; align-items: start; }
 .pl-sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 10px 12px; }
-.pl-sec h2 { margin: 0; font-size: var(--t-body); font-weight: 500; color: var(--soft); letter-spacing: 0; }
-.pl-sec span { font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pl-sec h2 { margin: 0; font-size: 15px; font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.pl-sec span { font-size: 13.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
 
 /* words */
-.pl-link { padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--soft); text-decoration: underline; text-decoration-color: rgb(var(--paper-rgb) / 0.24); text-underline-offset: 4px; cursor: pointer; transition: color 140ms ease, text-decoration-color 140ms ease; }
+.pl-link { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--soft); text-decoration: underline; text-decoration-color: rgb(var(--paper-rgb) / 0.24); text-underline-offset: 4px; cursor: pointer; transition: color 140ms ease, text-decoration-color 140ms ease; }
 .pl-link:hover { color: var(--text); text-decoration-color: currentColor; }
-.pl-note { margin: 0; font-size: var(--t-small); line-height: 1.55; color: var(--soft); text-wrap: pretty; }
+.pl-note { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
 .pl-note b { color: var(--text); font-weight: 600; }
-.pl-faint { margin: 0; font-size: var(--t-small); color: var(--faint); }
-.pl-label { margin: 0; font-size: var(--t-caption); color: var(--faint); }
-.pl-pop { z-index: 150; display: flex; flex-direction: column; gap: 10px; max-width: 320px; padding: 14px 16px; border-radius: var(--r-md); font-size: var(--t-small); line-height: 1.5; color: var(--soft); }
+.pl-faint { margin: 0; font-size: 13.5px; color: var(--faint); }
+.pl-label { margin: 0; font-size: 13px; color: var(--faint); }
+.pl-pop { z-index: 150; display: flex; flex-direction: column; gap: 10px; max-width: 320px; padding: 14px 16px; border-radius: 14px; font-size: 14px; line-height: 1.5; color: var(--soft); }
 .pl-pop p { margin: 0; }
 /* a source, named where a step comes from (T222): quiet, never a coloured chip */
-.pl-cite { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--t-caption); color: var(--soft); background: rgb(var(--paper-rgb) / 0.06); }
+.pl-cite { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 3px 10px; border-radius: var(--r-pill); font-size: 12.5px; color: var(--soft); background: rgb(var(--paper-rgb) / 0.06); }
 .pl-cite.held { color: var(--faint); background: none; box-shadow: inset 0 0 0 1px var(--line); }
 
 /* Plux's question card (as Today's) */
-.pl-ask { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 16px 16px 14px; border-radius: var(--r-lg); background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px var(--line); }
-.pl-ask-q { margin: 0; font-size: var(--t-body); font-weight: 550; line-height: 1.35; text-wrap: pretty; }
-.pl-ask-k { display: block; margin-bottom: 4px; font-size: var(--t-caption); font-weight: 500; color: var(--brand-amber); }
+.pl-ask { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 16px 16px 14px; border-radius: 18px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.pl-ask-q { margin: 0; font-size: 15.5px; font-weight: 550; line-height: 1.35; text-wrap: pretty; }
+.pl-ask-k { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 500; color: var(--brand-amber); }
 .pl-ask-acts { display: flex; gap: 8px; margin-top: 8px; }
 .pl-ask.done { flex-direction: row; align-items: center; justify-content: space-between; padding-block: 12px; }
 .pl-ask.done .pl-ask-q { font-weight: 500; color: var(--soft); }
 
 .pl-foot { height: 48px; }
 
-.pl-dev { position: fixed; right: 84px; bottom: 16px; z-index: 40; display: flex; align-items: stretch; gap: 4px; padding: 4px; border-radius: var(--r-card); background: rgb(0 0 0 / 0.5); }
-.pl-dev .pill.small { height: 30px; font-size: var(--t-caption); box-shadow: none; }
+.pl-dev { position: fixed; right: 84px; bottom: 16px; z-index: 40; display: flex; align-items: stretch; gap: 4px; padding: 4px; border-radius: 22px; background: rgb(0 0 0 / 0.5); }
+.pl-dev .pill.small { height: 30px; font-size: 12.5px; box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .pl-body.in-next, .pl-body.in-prev, .pl-swap, .pl-end-chev { animation: none !important; }
 }
 
 /* a proof word, in words first and tinted second */
-.pl-proof { flex: none; font-size: var(--t-caption); color: var(--faint); }
+.pl-proof { flex: none; font-size: 12.5px; color: var(--faint); }
 .pl-proof.proven { color: var(--c-pis); }
 .pl-proof.review_due { color: var(--brand-amber); }
 .pl-proof.practising { color: var(--text); }

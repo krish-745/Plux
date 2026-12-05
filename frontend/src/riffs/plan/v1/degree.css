@@ -5,9 +5,9 @@
 /* the terms: one row of tiles; the dashed target crosses them all at the same height */
 .pd-terms { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
 .pd-target { position: absolute; left: -6px; right: -6px; bottom: var(--pd-target); z-index: 2; height: 0; border-top: 1.5px dashed color-mix(in oklab, var(--c-pis) 55%, transparent); pointer-events: none; }
-.pd-target span { position: absolute; left: 14px; bottom: 5px; padding: 1px 7px; border-radius: var(--r-pill); font-size: var(--t-micro); font-weight: 650; white-space: nowrap; color: var(--c-pis); background: color-mix(in oklab, var(--c-pis) 12%, var(--ground)); }
+.pd-target span { position: absolute; left: 14px; bottom: 5px; padding: 1px 7px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 650; white-space: nowrap; color: var(--c-pis); background: color-mix(in oklab, var(--c-pis) 12%, var(--ground)); }
 
-.pd-term { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 268px; padding: 14px; overflow: hidden; border-radius: var(--r-lg); color: var(--text); pointer-events: none;
+.pd-term { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 268px; padding: 14px; overflow: hidden; border-radius: 18px; color: var(--text); pointer-events: none;
   background: rgb(var(--paper-rgb) / 0.04); animation: pd-in 460ms var(--m-out) both; animation-delay: calc(80ms + var(--pd-i) * 45ms);
   transition: background-color var(--m-hover) var(--m-out), translate var(--m-press) var(--m-out); }
 @keyframes pd-in { from { opacity: 0; translate: 0 10px; } }
@@ -27,15 +27,15 @@
 .pd-fill.need { background: linear-gradient(color-mix(in oklab, var(--brand-amber) 12%, transparent), transparent); box-shadow: inset 0 2px 0 color-mix(in oklab, var(--brand-amber) 70%, transparent); }
 
 .pd-term-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.pd-term-h b { font-size: var(--t-small); font-weight: 650; }
+.pd-term-h b { font-size: 14px; font-weight: 650; }
 .pd-term.ahead .pd-term-h b { color: var(--soft); }
-.pd-term .pl-here { font-size: var(--t-micro); padding: 1px 7px; }
+.pd-term .pl-here { font-size: 11px; padding: 1px 7px; }
 .pd-spi { display: flex; flex-direction: column; gap: 0; }
-.pd-spi b { font-size: var(--t-h1); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.pd-spi b.need { font-size: var(--t-h2); color: var(--brand-amber); }
-.pd-spi span { font-size: var(--t-caption); color: var(--faint); }
+.pd-spi b { font-size: 30px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pd-spi b.need { font-size: 24px; color: var(--brand-amber); }
+.pd-spi span { font-size: 12px; color: var(--faint); }
 .pd-cards { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; }
-.pd-cards .pl-tally { font-size: var(--t-caption); gap: 6px; }
+.pd-cards .pl-tally { font-size: 12px; gap: 6px; }
 .pd-cards .pl-tally-dots i { width: 6px; height: 6px; }
 .pd-fan { display: flex; padding-left: 6px; }
 .pd-fan-card { margin-left: -6px; rotate: calc((var(--pd-k) - (var(--pd-n) - 1) / 2) * 6deg); transform-origin: 50% 120%; transition: translate var(--m-pop) var(--m-out); }
@@ -43,28 +43,28 @@
 @media (hover: hover) and (pointer: fine) { .pd-term:hover .pd-fan-card { translate: 0 -3px; } }
 
 /* the cup: as far as you're ready, and what lies past it only when asked */
-.pd-goal { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; border-radius: var(--r-card); text-align: center; background: color-mix(in oklab, var(--brand-amber) 6%, transparent); }
+.pd-goal { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; border-radius: 22px; text-align: center; background: color-mix(in oklab, var(--brand-amber) 6%, transparent); }
 .pd-cup-btn { padding: 0; border: 0; background: none; cursor: pointer; }
 .pd-cup-svg { overflow: visible; transition: translate var(--m-pop) var(--m-out); }
 @media (hover: hover) and (pointer: fine) { .pd-cup-btn:hover .pd-cup-svg { translate: 0 -3px; } }
 .pd-cup-line { fill: none; stroke: rgb(var(--paper-rgb) / 0.85); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .pd-cup-fill { fill: color-mix(in oklab, var(--brand-amber) 65%, transparent); }
-.pd-goal-t { margin-top: 6px; font-size: var(--t-body); font-weight: 650; }
-.pd-goal-n { font-size: var(--t-caption); font-weight: 600; color: var(--brand-amber); font-variant-numeric: tabular-nums; }
+.pd-goal-t { margin-top: 6px; font-size: 15px; font-weight: 650; }
+.pd-goal-n { font-size: 13px; font-weight: 600; color: var(--brand-amber); font-variant-numeric: tabular-nums; }
 .pd-goal-links { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
-.pd-goal-links .pl-link { font-size: var(--t-caption); }
+.pd-goal-links .pl-link { font-size: 13px; }
 .pd-after-link { color: var(--faint); }
 .pd-facts { gap: 14px; max-width: 340px; }
 .pd-fact { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 
 /* what comes after, revealed one line at a time and fading, then the 404 */
 .pd-after { gap: 10px; max-width: 280px; }
-.pd-after-k { font-size: var(--t-caption); color: var(--faint); }
-.pd-peek { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--t-small); }
+.pd-after-k { font-size: 12px; color: var(--faint); }
+.pd-peek { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
 .pd-peek li { opacity: calc(1 - var(--pd-i) * 0.28); animation: pd-peek 380ms var(--m-out) both; animation-delay: calc(120ms + var(--pd-i) * 140ms); }
 @keyframes pd-peek { from { opacity: 0; translate: 0 4px; } }
-.pd-404 { margin: 4px 0 0; font-size: var(--t-caption); color: var(--faint); animation: pd-peek 380ms var(--m-out) 560ms both; }
-.pd-404 b { margin-right: 6px; font-size: var(--t-title); font-weight: 700; letter-spacing: -0.02em; color: rgb(var(--paper-rgb) / 0.4); }
+.pd-404 { margin: 4px 0 0; font-size: 13px; color: var(--faint); animation: pd-peek 380ms var(--m-out) 560ms both; }
+.pd-404 b { margin-right: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: rgb(var(--paper-rgb) / 0.4); }
 
 /* no CGPA: the plan asks */
 .pd-ask { width: min(560px, 100%); margin-top: 24px; }
@@ -74,22 +74,22 @@
 /* under the row: what was left out, and the note you can open */
 .pd-end { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: start; margin-top: 52px; }
 .pd-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 520px; }
-.pd-h { margin: 0; font-size: var(--t-body); font-weight: 650; }
-.pd-why { margin: 0 0 6px; font-size: var(--t-small); line-height: 1.5; color: var(--faint); }
+.pd-h { margin: 0; font-size: 16px; font-weight: 650; }
+.pd-why { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--faint); }
 .pd-skips { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.pd-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-inline: -12px; padding: 10px 12px; border-radius: var(--r-md); transition: background-color var(--m-hover) var(--m-out); }
+.pd-skip { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-inline: -12px; padding: 10px 12px; border-radius: 14px; transition: background-color var(--m-hover) var(--m-out); }
 @media (hover: hover) and (pointer: fine) { .pd-skip:hover { background: var(--tile-hover); } }
 .pd-skip-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.pd-skip-t b { font-size: var(--t-small); font-weight: 600; }
-.pd-skip-t span { font-size: var(--t-caption); color: var(--faint); }
+.pd-skip-t b { font-size: 14.5px; font-weight: 600; }
+.pd-skip-t span { font-size: 13px; color: var(--faint); }
 .pd-skip.on .pd-skip-t span { color: var(--c-pis); }
 
-.pd-note-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); font: inherit; font-size: var(--t-small); color: var(--soft); background: none; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.pd-note-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); font: inherit; font-size: 13.5px; color: var(--soft); background: none; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
 .pd-note-btn:hover { color: var(--text); background: var(--tile-hover); }
 .pd-note { gap: 10px; max-width: 340px; }
-.pd-note-t { margin: 0; font-size: var(--t-body); line-height: 1.5; color: var(--text); }
-.pd-note-foot { display: flex; align-items: baseline; gap: 12px; font-size: var(--t-caption); color: var(--faint); }
-.pd-note-foot .pl-link { font-size: var(--t-caption); }
+.pd-note-t { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+.pd-note-foot { display: flex; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--faint); }
+.pd-note-foot .pl-link { font-size: 12.5px; }
 .pd-letter-form { display: flex; flex-direction: column; gap: 10px; }
 .pd-letter-form textarea { width: 100%; resize: none; }
 .pd-letter-acts { display: flex; gap: 8px; }
