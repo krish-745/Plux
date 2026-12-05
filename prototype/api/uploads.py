@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import base64
-import sys
+import os
 from uuid import uuid4
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
@@ -22,22 +22,32 @@ IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
 NO_IMAGE_READING = "This model can't read images; upload typed notes or a text PDF."
 
 
-def _read_photo(raw: bytes) -> tuple[str, str | None]:
-    """(text, message) for a photo of notes, read by the ingest page reader. Never raises: a model that is missing,
-    fails or can't see images gives ("", clear message). The text is kept as the student's note only; it never feeds
-    mastery, proof or the plan."""
+NO_MODEL = "No model is configured, so photos can't be read yet."
+
+
+def _read_photo(raw: bytes, media_type: str = "image/png") -> tuple[str, str | None]:
+    """(text, message) for a photo of notes, read by the ingest page reader. Never raises. The image is resized and
+    bomb-checked when Pillow is installed; without it the original bytes go with their own media type. The text is kept
+    as the student's note only; it never feeds mastery, proof or the plan."""
     try:
         from kb.ingest import model, read
-
-        png = read.image_png(raw)
-        b64 = base64.b64encode(png).decode("ascii")
+    except Exception:  # noqa: BLE001
+        return "", NO_IMAGE_READING
+    if not os.environ.get("LLM_MODEL"):
+        return "", NO_MODEL
+    try:
+        try:
+            raw, media_type = read.image_png(raw), "image/png"
+        except ImportError:
+            pass  # no Pillow in this image: send the upload as it is
+        b64 = base64.b64encode(raw).decode("ascii")
         out = model.complete([{"role": "user", "content": [
             {"type": "text", "text": read.OCR_PROMPT},
-            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}}]}], 4000)
+            {"type": "image_url", "image_url": {"url": f"data:{media_type};base64,{b64}"}}]}], 4000)
         return (out.get("text") or "").strip(), None
-    except Exception as e:  # noqa: BLE001  a bad image, no model, or a text-only model all end the same way
-        if isinstance(e, getattr(sys.modules.get("kb.ingest.read"), "Unreadable", ())):
-            return "", str(e)
+    except read.Unreadable as e:
+        return "", str(e)
+    except Exception:  # noqa: BLE001  the model call failed or can't see images
         return "", NO_IMAGE_READING
 
 
@@ -94,7 +104,7 @@ async def upload(sid: str, file: UploadFile = File(...)) -> dict:
         raise HTTPException(422, {"code": "note_upload_text_not_utf8"}) from None
     message = None
     if media_type in IMAGE_TYPES:
-        text, message = await run_in_threadpool(_read_photo, raw)
+        text, message = await run_in_threadpool(_read_photo, raw, media_type)
     source_id = "upload:" + uuid4().hex
     block = notebook.BlockSave(
         kind="text",
