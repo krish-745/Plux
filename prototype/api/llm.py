@@ -205,6 +205,7 @@ class NarrateAdapter:
 
 
 _llm: P1LLM | None = None
+_llm_lock = threading.Lock()
 _preflight: dict | None = None
 
 
@@ -212,9 +213,11 @@ def get_llm() -> P1LLM | None:
     """The configured door, or None when there is no model and no fake (template fallbacks apply)."""
     global _llm
     if _llm is None:
-        ds = get_door_settings()
-        if ds.llm_model or ds.llm_fake:
-            _llm = P1LLM()
+        with _llm_lock:  # two first calls at once (a turn and a retrieval embed) both built it and raced on the DDL
+            if _llm is None:
+                ds = get_door_settings()
+                if ds.llm_model or ds.llm_fake:
+                    _llm = P1LLM()
     return _llm
 
 

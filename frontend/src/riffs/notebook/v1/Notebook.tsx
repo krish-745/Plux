@@ -57,6 +57,8 @@ import {
   type NbState,
 } from './store'
 import { SceneArt } from './scenes'
+import { giveConsent, uploadNote, UploadError } from './api'
+import { shrinkPhoto } from './compress'
 
 type View = 'pages' | 'one' | 'history'
 type Open = { id: string; blk?: string }
@@ -258,8 +260,9 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <h1>Everything you kept</h1>
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
-        {s.status === 'sample' && <p className="nbr-key" role="status">Your notebook did not load, so this is a sample.</p>}
+        {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
         {s.status === 'failed' && <p className="nbr-key" role="alert">{s.error}. Nothing can be saved until it loads.</p>}
+        {s.status === 'live' && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
       <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
       {fresh.length > 0 && (
@@ -267,7 +270,95 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
           {plural(fresh.length, 'new save')} filed under {[...new Set(fresh.map((b) => b.skill ?? 'Loose'))].join(' and ')}
         </p>
       )}
+      {s.status === 'live' && <Upload />}
       <NotebookLog items={items} onOpen={openBlock} />
+    </div>
+  )
+}
+
+const CONSENT_KEY = 'nbr-upload-consent'
+const consented = () => { try { return localStorage.getItem(CONSENT_KEY) === '1' } catch { return false } }
+const KB = (n: number) => `${Math.round(n / 1024)} KB`
+
+/** Photo or file of your notes: asks first, shrinks a photo to fit, shows progress, then shows what was read as a note. */
+function Upload() {
+  const input = useRef<HTMLInputElement>(null)
+  const [ask, setAsk] = useState<File | null>(null)
+  const [busy, setBusy] = useState<string | null>(null)
+  const [line, setLine] = useState<{ text: string; ok: boolean } | null>(null)
+  const [read, setRead] = useState<{ name: string; text: string } | null>(null)
+
+  const send = async (picked: File) => {
+    setLine(null)
+    setRead(null)
+    try {
+      let file = picked
+      if (picked.type.startsWith('image/')) {
+        setBusy('Shrinking the photo to fit')
+        const small = await shrinkPhoto(picked)
+        if (!small) {
+          setLine({ ok: false, text: `That photo is ${KB(picked.size)} and still doesn’t fit in 192 KB after shrinking it. Try a closer crop or a plainer photo.` })
+          return
+        }
+        file = small
+      }
+      setBusy('Uploading')
+      const out = await uploadNote(file, (f) => setBusy(f >= 1 ? 'Reading it' : `Uploading ${Math.round(f * 100)}%`))
+      await hydrate()
+      if (out.message) setLine({ ok: false, text: out.message })
+      else setLine({ ok: true, text: `Added ${out.filename ?? file.name} to your notebook.` })
+      if (out.text) setRead({ name: out.filename ?? file.name, text: out.text })
+    } catch (e) {
+      if (e instanceof UploadError && e.code === 'consent') {
+        try { localStorage.removeItem(CONSENT_KEY) } catch {}
+        setAsk(picked)
+      } else setLine({ ok: false, text: e instanceof Error ? e.message : 'The upload did not go through.' })
+    } finally {
+      setBusy(null)
+    }
+  }
+  const pick = (f: File | undefined) => {
+    if (!f) return
+    if (consented()) void send(f)
+    else setAsk(f)
+  }
+  const allow = async () => {
+    const f = ask
+    if (!f) return
+    try {
+      await giveConsent(true)
+      try { localStorage.setItem(CONSENT_KEY, '1') } catch {}
+      setAsk(null)
+      await send(f)
+    } catch {
+      setAsk(null)
+      setLine({ ok: false, text: 'Couldn’t reach the server, so your OK was not saved. Nothing was uploaded.' })
+    }
+  }
+  return (
+    <div className="nbr-upload">
+      <input ref={input} type="file" hidden accept="image/png,image/jpeg,image/webp,text/plain,text/markdown,.txt,.md" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = '' }} />
+      <button type="button" className="pill small ghosted" disabled={!!busy || !!ask} onClick={() => input.current?.click()}>
+        <Icon name="plus" size={14} /> Add a photo or file of your notes
+      </button>
+      {busy && <span className="nbr-key" role="status">{busy}</span>}
+      {ask && (
+        <div className="an an-raised nbr-consent" role="group" aria-label="Before you upload">
+          <b>Send this to be read?</b>
+          <p>The file goes to this app’s server{ask.type.startsWith('image/') ? ' and a model reads the text off the photo' : ''}. It is kept as your own note only. It never counts as proof and never changes your plan or levels.</p>
+          <div className="nbr-mix-foot">
+            <button type="button" className="pill small accent" onClick={() => void allow()}>Yes, upload it</button>
+            <button type="button" className="pill small ghosted" onClick={() => setAsk(null)}>Not now</button>
+          </div>
+        </div>
+      )}
+      {line && <p className="nbr-key" role="status" data-ok={line.ok}>{line.text}</p>}
+      {read && (
+        <div className="an an-raised nbr-read" aria-label={`Read from ${read.name}`}>
+          <b>Read from {read.name}</b>
+          <p>{read.text}</p>
+        </div>
+      )}
     </div>
   )
 }

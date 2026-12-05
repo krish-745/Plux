@@ -16,13 +16,14 @@ export function Loading({ steps }: { steps: { label: string; secs: number }[] })
   )
 }
 
-export function Notice({ title, line, onRetry, onLeave }: { title: string; line: string; onRetry?: () => void; onLeave: () => void }) {
+export function Notice({ title, line, onRetry, onLeave, go }: { title: string; line: string; onRetry?: () => void; onLeave: () => void; go?: { href: string; label: string } }) {
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end" role="alert">
         <h1>{title}</h1>
         <p className="ar1-end-sub">{line}</p>
         <div className="ar1-end-out">
+          {go && <a className="pill small accent" href={go.href}>{go.label}</a>}
           {onRetry && <button type="button" className="pill small" onClick={onRetry}>Try again</button>}
           <button type="button" className="pill small ghosted" onClick={onLeave}>Back to Arena</button>
         </div>
