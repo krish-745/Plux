@@ -57,3 +57,21 @@ def test_text_that_cannot_fit_a_small_slot_is_an_l3_lint():
         {"type": "node", "id": f"n{i}", "label": "Extraordinarily"} for i in range(6)]})
     with pytest.raises(blocks.LayoutError, match="L3"):
         blocks.layout(data, "a")
+
+
+def test_a_compose_draw_carries_its_layout_and_its_blocks_are_targets():
+    from prototype.api.board.gen.compile import StreamCompiler
+    from prototype.api.board.runtime import SceneRejected
+
+    fig = cases("compose.valid.json")[0]["value"]
+    sc = StreamCompiler("cloud_sla", mode="explain")
+    sc.open_beat("why")
+    public, _ = sc.command({"command": "board_draw", "id": "fig", "slot": "main", "data": fig})
+    assert {b["id"] for b in public["layout"]["boxes"]} >= {"client", "server", "db", "e1", "lat"}
+    sc.command({"command": "board_say", "text": 'It waits <f ref="fig.lat">40 ms</f> here.'})  # 40 is in the badge
+    sc.command({"command": "board_clear", "region": "all"})
+    sc.command({"command": "board_layout", "template": "grid2x2"})
+    with pytest.raises(SceneRejected, match="L3"):  # a long chain can't fit a quarter slot at 14 px
+        sc.command({"command": "board_draw", "id": "small", "slot": "a", "data": {
+            "component": "compose", "template": "chain", "blocks": [
+                {"type": "node", "id": f"n{i}", "label": "Extraordinarily"} for i in range(6)]}})

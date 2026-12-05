@@ -22,7 +22,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, TypeAdapter, ValidationError
 
-from ..blocks import Compose, LayoutError, layout
+from ..blocks import OVERLAYS, Compose, LayoutError, layout
 from ..components import Exercise
 from ..runtime import Check, CompiledBeat, CompiledScene, Compiler, SceneRejected, _component_texts, _plain
 from ..schema import Ask, Checkpoint, Cite, Clear, Draw, Layout, Mark, Point, Say, Step, Variant, Write, Zoom
@@ -194,6 +194,8 @@ class StreamCompiler:
             public, check = self.c.command(cmd)
             if isinstance(cmd, Draw) and cmd.id in self.c.layouts:
                 public["layout"] = self.c.layouts[cmd.id]
+            if isinstance(cmd, (Draw, Write)) and self._visible() > 12:
+                raise SceneRejected("L3: more than 12 visible elements on the Board")
             if isinstance(cmd, Say):
                 self._grounded(public["text"])
             if check is not None:
@@ -213,6 +215,14 @@ class StreamCompiler:
             beat.closed_by_ask = True
             return public, True
         return public, False
+
+    def _visible(self) -> int:
+        """L3 counts what the student sees: one per element, a compose counts its visible blocks."""
+        n = 0
+        for ident in self.c.locations:
+            data = self.c.explain.get(ident)
+            n += sum(b.type not in OVERLAYS for b in data.blocks) if isinstance(data, Compose) else 1
+        return n
 
     def _ask_kind(self, cmd: Ask) -> Ask:
         """The ask type follows from the component's computed exercise (labels → choose, a number → fill), so code
