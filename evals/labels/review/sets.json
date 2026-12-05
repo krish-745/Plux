@@ -10,6 +10,115 @@
   "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
   "sets": [
     {
+      "id": "t314-audit",
+      "title": "T314 · Audit sheet (150)",
+      "task": "T314",
+      "kind": "audit",
+      "sheet": "kg/audit/sheet.csv",
+      "question": "Is this item correct? Label on your own. tech-pm fills label, product-lead fills label_b.",
+      "choices": [
+        {
+          "value": "correct",
+          "text": "Correct",
+          "key": "1"
+        },
+        {
+          "value": "wrong",
+          "text": "Wrong",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "Why, if wrong or unsure (optional).",
+      "group": "T314-T316 · tech-pm and product lead, independent"
+    },
+    {
+      "id": "t315-edges",
+      "title": "T315 · Confirm 200 links",
+      "task": "T315",
+      "kind": "confirm_edges",
+      "sheet": "evals/t123/v55/g_edge_labels.csv",
+      "question": "Keep or change the first-pass verdict: to learn the first topic, does a student need the second one first?",
+      "choices": [
+        {
+          "value": "y",
+          "text": "Sensible",
+          "key": "1"
+        },
+        {
+          "value": "n",
+          "text": "Not sensible",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "Why you changed it (optional).",
+      "group": "T314-T316 · tech-pm and product lead, independent"
+    },
+    {
+      "id": "t315-tags",
+      "title": "T315 · Confirm 20 tags",
+      "task": "T315",
+      "kind": "confirm_tags",
+      "sheet": "kg/gates/g_tag.csv",
+      "question": "Do these skill tags and weights fit what the question tests?",
+      "choices": [
+        {
+          "value": "y",
+          "text": "Tags fit",
+          "key": "1"
+        },
+        {
+          "value": "n",
+          "text": "Tags wrong",
+          "key": "2"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "3"
+        }
+      ],
+      "note_placeholder": "Why you changed it (optional).",
+      "group": "T314-T316 · tech-pm and product lead, independent"
+    },
+    {
+      "id": "t316-protocol",
+      "title": "T316 · Two-rater protocol",
+      "task": "T316",
+      "kind": "blocked",
+      "choices": [],
+      "question": "Not a labelling tab: it says what T316 needs.",
+      "blocked_title": "T316 runs on the Plux and T145 tabs, as two independent passes",
+      "blocked_fields": [
+        [
+          "Product lead first",
+          "Freeze the rubrics in sets.json (the Plux tabs say draft). Held-out stays sealed until then."
+        ],
+        [
+          "Then",
+          "tech-pm and product-lead each run their own pass on the T196 tabs, one after the other on this laptop, each with their own --rater. Never look at the other's file."
+        ],
+        [
+          "Then",
+          "Run: python -m evals.labels.review merge, then python -m evals.labels.agreement per set and batch. Record n, handles, exact agreement, kappa, rubric version."
+        ],
+        [
+          "Note",
+          "The 3-4 Dec labels were joint (one shared answer), so kappa is not measured yet."
+        ]
+      ],
+      "group": "T314-T316 · tech-pm and product lead, independent"
+    },
+    {
       "id": "g-edge-v55",
       "title": "Topic links (G-EDGE)",
       "task": "T123 via T196",

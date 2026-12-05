@@ -272,5 +272,47 @@ def image_bytes(repo: Path, entry: dict, path: str) -> tuple[bytes, str]:
     return out.stdout, IMAGE_TYPES[suffix]
 
 
-LOADERS = {"figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
+
+# ---------- 9-11. T314 / T315 / T316 (tech-pm and product lead) ----------
+
+def _csv(repo: Path, path: str) -> list[dict]:
+    import csv
+    return list(csv.DictReader((repo / path).read_text(encoding="utf-8").splitlines()))
+
+
+def audit_sheet(repo: Path, entry: dict) -> list[dict]:
+    """T314: the 150-item audit sheet, in file order. The rater's own verdict only; the other column stays hidden."""
+    items = []
+    for r in _csv(repo, entry["sheet"]):
+        items.append({"key": r["item_id"], "type": r["kind"], "view": record(
+            r["item_id"],
+            [("Prerequisite" if r["dst_id"] else "Item", f"{r['src_name']}  ({r['src_id']})"),
+             ("Leads to / tests", f"{r['dst_name']}  ({r['dst_id']})" if r["dst_id"] else None),
+             ("Weight", r.get("weight")), ("Context", r.get("context")), ("Stratum", r["stratum"])],
+            badges=[r["kind"], r["graph"]])})
+    return items
+
+
+def confirm_edges(repo: Path, entry: dict) -> list[dict]:
+    """T315: the 200 sampled prerequisite links with the model-assisted first-pass verdict."""
+    from evals.labels.review.server import _names, edge_key
+    rows = _csv(repo, entry["sheet"])
+    names = _names(repo, rows[0]["release_sha"]) if rows else {}
+    name = lambda i: (names.get(i) or {}).get("name") or i
+    return [{"key": edge_key(r), "type": "edge", "view": record(
+        f"{name(r['from_skill'])}  needs  {name(r['to_skill'])}",
+        [("First-pass verdict", {"y": "sensible", "n": "NOT sensible"}.get(r["label"], r["label"] or "none")),
+         ("Link", f"{r['from_skill']} requires {r['to_skill']}")],
+        badges=[r["programme"], "model-checked"])} for r in rows]
+
+
+def confirm_tags(repo: Path, entry: dict) -> list[dict]:
+    """T315: the 20 sampled skill tags with the first-pass verdict."""
+    return [{"key": r["question_id"], "type": "tag", "view": record(
+        r["question_id"], [("Question", r["question"]), ("Tags (weight)", r["skills"]),
+                           ("First-pass verdict", r["verdict"] or "none yet"), ("Note", r["note"])],
+        badges=[r["graph"], "model-checked"])} for r in _csv(repo, entry["sheet"])]
+
+
+LOADERS = {"audit": audit_sheet, "confirm_edges": confirm_edges, "confirm_tags": confirm_tags, "figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
            "blocked": blocked}

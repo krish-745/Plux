@@ -216,6 +216,21 @@ def merge(config: dict, repo: Path = REPO) -> list[str]:
     for entry in config["sets"]:
         stores = {rater: read_store(store_path(entry, rater, repo)) for rater in config["roster"]}
         counts = ", ".join(f"{rater} {len(rows)}" for rater, rows in stores.items())
+        if entry["kind"] == "audit":
+            sheet = repo / entry["sheet"]
+            rows = _read_sheet(sheet)
+            for row in rows:
+                a, b = stores[first].get(row["item_id"], {}), stores[second].get(row["item_id"], {})
+                row["label"], row["labeller"] = a.get("label", ""), first if a else ""
+                row["label_b"], row["labeller_b"] = b.get("label", ""), second if b else ""
+                row["note"] = " | ".join(f"{who}: {r['note']}" for who, r in ((first, a), (second, b)) if r.get("note"))
+            buffer = io.StringIO()
+            writer = csv.DictWriter(buffer, list(rows[0].keys()), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+            sheet.write_text(buffer.getvalue(), encoding="utf-8", newline="")
+            report.append(f"{entry['id']}: {counts} -> {entry['sheet']}; then run kg/audit/report.py")
+            continue
         if entry["kind"] in LOADERS:
             report.append(f"{entry['id']}: {counts} (one reviewer; verdicts stay in the rater files)")
             continue
