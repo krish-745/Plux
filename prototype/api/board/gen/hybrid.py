@@ -19,7 +19,6 @@ import re
 import threading
 import time
 import uuid
-from collections import deque
 from collections.abc import Callable, Iterator
 
 from ..runtime import CompiledScene
@@ -125,64 +124,37 @@ def hybrid_events(card: prompt.Card, *, cache=None, seed: int = 0, level: str = 
                      "total_ms": int((clock() - t0) * 1000)}}
 
 
-def asks(payload: dict) -> bool:
-    return any(c.get("command") == "board_ask" for c in payload["commands"])
-
-
 class Handoff:
-    """The seam between the model's thread and the student (live.py). Beats that pass the lints arrive in `push`;
-    they go out in order and stop after one that asks, until `release` (the student answered). The model never runs
-    ahead of a question, and generating is never held. `settle` swaps in the lesson to grade from and sends
-    `scene_end` once every beat is out. One lock guards the queue, the hold and the swap."""
+    """Between the model's thread and the lesson the student is in (live.py). The model's scene is buffered until it is
+    whole and has passed every lint; a cut or failed run never reaches the student. The lesson asks once, at its first
+    hold (after beat 0): `take` returns the whole model scene if it is ready by then, else None and the code lesson
+    plays to its end. A scene that finishes later is only cached (SceneRun does that)."""
 
-    def __init__(self, *, send_beat: Callable[[str, int, dict], None], send_end: Callable[[str, dict], None],
-                 swap: Callable[[CompiledScene], None], turn_id: str, held: bool):
-        self.send_beat, self.send_end, self.swap = send_beat, send_end, swap
-        self.turn_id, self.held = turn_id, held  # held: beat 0, the opener's, asks
+    def __init__(self) -> None:
         self.lock = threading.Lock()
-        self.queue: deque[tuple[int, dict]] = deque()
-        self.end: dict | None = None
-        self.settled = threading.Event()
+        self.scene: CompiledScene | None = None
+        self.decided = False
 
-    def push(self, index: int, payload: dict) -> None:
+    def finish(self, scene: CompiledScene | None) -> None:
         with self.lock:
-            self.queue.append((index, payload))
-            self._flush()
+            if not self.decided:
+                self.scene = scene
 
-    def release(self, turn_id: str) -> None:
+    def take(self) -> CompiledScene | None:
         with self.lock:
-            self.turn_id, self.held = turn_id, False
-            self._flush()
-
-    def settle(self, scene: CompiledScene | None, end: dict | None) -> None:
-        with self.lock:
-            if scene is not None:
-                self.swap(scene)
-            self.end = end
-            self.settled.set()
-            self._flush()
-
-    def _flush(self) -> None:
-        while self.queue and not self.held:
-            index, payload = self.queue.popleft()
-            self.held = asks(payload)
-            self.send_beat(self.turn_id, index, payload)
-        if self.end is not None and not self.queue and self.settled.is_set():
-            end, self.end = self.end, None
-            self.send_end(self.turn_id, end)
+            self.decided = True
+            return self.scene
 
 
 def stream(card: prompt.Card, hand: Handoff, *, cache=None, session_id: str, run_kw: dict | None = None) -> None:
-    """Run the hybrid lesson in the calling thread. Every beat after beat 0 (live.py sent that one) goes to `hand`."""
+    """Run the hybrid lesson in the calling thread, keep nothing but the finished model scene, and cache it."""
     stats: dict = {}
-    end = None
+    scene = None
     try:
-        for ev in hybrid_events(card, cache=cache, stats=stats, session_id=session_id, run_kw=run_kw):
-            if ev["type"] == "beat" and ev["index"] > 0:
-                hand.push(ev["index"], ev["beat"])
-            elif ev["type"] == "scene_end":
-                end = ev
-    except Exception:  # noqa: BLE001 - never leave the student waiting on a lesson that will not settle
+        for _ in hybrid_events(card, cache=cache, stats=stats, session_id=session_id, run_kw=run_kw):
+            pass
+        if stats.get("source") == "model" and stats.get("complete"):
+            scene = stats["scene"]
+    except Exception:  # noqa: BLE001 - the code lesson plays on
         log.warning("hybrid stream failed", exc_info=True)
-    finally:
-        hand.settle(stats.get("scene"), end)
+    hand.finish(scene)

@@ -37,7 +37,7 @@ from pydantic import BaseModel, Field
 from . import live_events as lev
 from .gen.cache import Pregen, SceneCache
 from .gen.generator import SceneRun
-from .gen.hybrid import Handoff, asks, opening, stream
+from .gen.hybrid import Handoff, opening, stream
 from .live_tools import LIVE_TOOLS, MAX_LIVE_COMMANDS, TOOL_DEFS, LiveBoard, explain_lesson, run_live_tool
 from .runtime import CompiledScene, Proposer, base_skill_ids
 from .stock import stock_scenes
@@ -55,7 +55,6 @@ STORE_MAX = 256
 LINES_MAX = 4096
 GROUND_WAIT_S = 6.0
 AUDIO_WAIT_S = 60.0
-SETTLE_S = 30.0  # an answer past beat 0 waits this long for a hybrid lesson's model scene to be whole
 RELATION = re.compile(r"\b(?:link(?:ed|s)?|relat(?:e|ed|es|ion|ionship)|connect(?:ed|s|ion)?|compare[sd]?|"
                       r"difference between|similar(?:ity)?|versus|vs)\b", re.I)
 VOICE_ASK = ("Your reply is read aloud: at most 3 short sentences, plain words, numerals, no lists, code or note ids. "
@@ -137,7 +136,7 @@ class Lesson:
     conversation_id: str
     cursor: int = 0                                   # the beat waiting for an answer; len(beats) when done
     answers: list[dict] = field(default_factory=list)
-    handoff: Handoff | None = None                    # while the model's beats join a code opener (gen/hybrid.py)
+    handoff: Handoff | None = None                    # until the hold after beat 0 (gen/hybrid.py)
 
     @property
     def done(self) -> bool:
@@ -550,8 +549,8 @@ def _may_generate() -> bool:
 
 
 def hybrid_card(skill: str) -> Any:
-    """The card to open as a hybrid lesson (code beat 0 now, the model's beats joining) when a model may be asked and
-    no scene is cached yet; else None."""
+    """The card to open as a hybrid lesson (code beat 0 now, the model's scene written beside it) when a model may be
+    asked and no scene is cached yet; else None."""
     from .gen import prompt
 
     return prompt.cards().get(skill) if _may_generate() and SCENES.get(scene_key(skill)) is None else None
@@ -917,17 +916,16 @@ class Turn:
         session_id = uuid4().hex
         lesson = Lesson(scene, self.chan.student_id, source, self.conv_id)
         if card is not None:
-            lesson.handoff = _handoff(self.chan, lesson, session_id, self.req.voice)
+            lesson.handoff = Handoff()
+            threading.Thread(target=stream, args=(card, lesson.handoff),
+                             kwargs={"cache": SCENES, "session_id": session_id},
+                             daemon=True, name="board-live-hybrid").start()
         LESSONS.put(session_id, lesson)
         self.conv.board = {"skill": skill, "name": _name(skill), "session_id": session_id}
         self.emit("tool", name="pick_lesson", args={"skill": skill}, result_summary=f"{source} lesson, picked by {why}")
         self.emit("scene_start", session_id=session_id, skill_id=skill, title=scene.title, source=source,
                   beats=len(scene.beats))
         send_beats(self.chan, self, self.id, session_id, lesson, voice=self.req.voice)
-        if card is not None:  # after beat 0 is out, so the thread never races its cursor
-            threading.Thread(target=stream, args=(card, lesson.handoff),
-                             kwargs={"cache": SCENES, "session_id": session_id},
-                             daemon=True, name="board-live-hybrid").start()
         ahead = warm(skill, own=card is None)
         if ahead:
             self.emit("tool", name="make_ahead", args={"skill": skill}, result_summary=f"writing {', '.join(ahead)}")
@@ -936,58 +934,42 @@ class Turn:
 def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, lesson: Lesson, voice: bool) -> None:
     """From the cursor: each beat, and its board_say lines as say events; stop after a beat that asks (it waits for the
     answer) or at the end. Every say line obeys the rule; a long board_say splits and its focus follows the split."""
+    emit = turn.emit if turn else (lambda kind, **d: chan.emit(turn_id, kind, **d))
     while not lesson.done:
+        if lesson.cursor == 1 and lesson.handoff is not None:  # the hold after beat 0
+            join_model(lesson)
         index = lesson.cursor
         beat = lesson.scene.beats[index]
-        send_beat(chan, turn, turn_id, session_id, lesson.conversation_id, index, beat.payload, voice)
+        commands, says = [], []
+        for cmd in beat.payload["commands"]:
+            cmd = dict(cmd)
+            if cmd.get("command") == "board_say":
+                parts = lev.board_say_lines(cmd["text"], cmd.get("focus") or [])
+                says.append((cmd, parts))
+            commands.append(cmd)
+        lines = []
+        for cmd, parts in says:  # seqs are assigned now, so the beat names them before the say events arrive
+            seqs = []
+            for text, focus in parts:
+                seqs.append(next_seq())
+                lines.append((seqs[-1], text, focus))
+            cmd["say_seq"] = seqs
+        emit("beat", session_id=session_id, index=index, beat={"name": beat.payload["name"], "commands": commands})
+        for seq, text, focus in lines:
+            _say_with_seq(chan, turn, turn_id, lesson.conversation_id, seq, text, focus, voice)
         if beat.check is not None:
             return
         lesson.cursor += 1
-        if lesson.handoff is not None:  # a hybrid lesson: the model's beats go out through its handoff
-            return
 
 
-def send_beat(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, conv_id: str | None, index: int,
-              payload: dict, voice: bool) -> None:
-    """One beat, then its board_say lines as say events."""
-    emit = turn.emit if turn else (lambda kind, **d: chan.emit(turn_id, kind, **d))
-    commands, says = [], []
-    for cmd in payload["commands"]:
-        cmd = dict(cmd)
-        if cmd.get("command") == "board_say":
-            parts = lev.board_say_lines(cmd["text"], cmd.get("focus") or [])
-            says.append((cmd, parts))
-        commands.append(cmd)
-    lines = []
-    for cmd, parts in says:  # seqs are assigned now, so the beat names them before the say events arrive
-        seqs = []
-        for text, focus in parts:
-            seqs.append(next_seq())
-            lines.append((seqs[-1], text, focus))
-        cmd["say_seq"] = seqs
-    emit("beat", session_id=session_id, index=index, beat={"name": payload["name"], "commands": commands})
-    for seq, text, focus in lines:
-        _say_with_seq(chan, turn, turn_id, conv_id, seq, text, focus, voice)
-
-
-def _handoff(chan: Channel, lesson: Lesson, session_id: str, voice: bool) -> Handoff:
-    """Where a hybrid lesson's model beats go out: the cursor kept true (it waits on a beat that asks), outside any
-    turn (a fresh turn id, as answers use), and `scene_end` once the lesson is whole."""
-    def send_beat_out(turn_id: str, index: int, payload: dict) -> None:
-        lesson.cursor = index if asks(payload) else index + 1
-        send_beat(chan, None, turn_id, session_id, lesson.conversation_id, index, payload, voice)
-
-    def send_end(turn_id: str, end: dict) -> None:
-        s = end["stats"]
-        chan.emit(turn_id, "scene_end", session_id=session_id, source=end["source"], complete=end["complete"],
-                  stats={"first_command_ms": s["first_beat_ms"], "first_beat_ms": s["first_beat_ms"],
-                         "total_ms": s["total_ms"]})
-
-    def swap(scene: CompiledScene) -> None:
+def join_model(lesson: Lesson) -> bool:
+    """The hold after beat 0 of a hybrid lesson: the model's scene replaces the code lesson only if it is whole by now
+    (its beat 0 is the code's own). Else the code lesson plays to its end; the student never waits on the model."""
+    scene = lesson.handoff.take() if lesson.handoff is not None else None
+    lesson.handoff = None
+    if scene is not None:
         lesson.scene = scene
-
-    return Handoff(send_beat=send_beat_out, send_end=send_end, swap=swap, turn_id="h" + uuid4().hex[:11],
-                   held=lesson.scene.beats[0].check is not None)
+    return scene is not None
 
 
 def _say_with_seq(chan: Channel, turn: Turn | None, turn_id: str, conv_id: str | None, seq: int, text: str,
@@ -1014,10 +996,6 @@ def answer(chan: Channel, session_id: str, beat: int, response: Any, voice: bool
     if lesson is None or lesson.student_id != chan.student_id:
         chan.emit(turn_id, "error", code="no_session", message="This lesson has expired. Ask again to draw it fresh.")
         return
-    hand = lesson.handoff
-    if hand is not None and beat > 0 and not hand.settled.wait(SETTLE_S):  # later beats grade from the model's lesson
-        chan.emit(turn_id, "error", code="lesson_busy", message="Still writing this lesson. Answer again in a moment.")
-        return
     if beat != lesson.cursor or lesson.done or lesson.scene.beats[beat].check is None:
         chan.emit(turn_id, "error", code="stale_beat", message="That question has already moved on.")
         return
@@ -1032,16 +1010,14 @@ def answer(chan: Channel, session_id: str, beat: int, response: Any, voice: bool
                                                         else f"{float(ex.value):.3g}")
     name = lesson.scene.beats[beat].payload["name"]
     lesson.answers.append({"beat": name, "correct": correct})
-    lesson.cursor = len(lesson.scene.beats) if correct and name == "placement" and hand is None else lesson.cursor + 1
+    joined = beat == 0 and lesson.handoff is not None and join_model(lesson)
+    lesson.cursor = len(lesson.scene.beats) if correct and name == "placement" and not joined else lesson.cursor + 1
     feedback = f"Yes, {label}." if correct else f"Not this time. It's {label}."
     seq = next_seq()
     chan.emit(turn_id, "graded", session_id=session_id, beat=beat, correct=correct, answer=right,
               answer_label=label, feedback_say_seq=seq, done=lesson.done)
     _say_with_seq(chan, None, turn_id, lesson.conversation_id, seq, feedback, [], voice)
-    if hand is None:
-        send_beats(chan, None, turn_id, session_id, lesson, voice)
-    else:
-        hand.release(turn_id)
+    send_beats(chan, None, turn_id, session_id, lesson, voice)
 
 
 # -- routes ---------------------------------------------------------------------------------------------------------

@@ -422,62 +422,78 @@ def _say_a_card(mod, monkeypatch, skill: str) -> None:
     script(mod, monkeypatch, [{"text": REPLY}])
 
 
-def test_hybrid_beat_zero_comes_before_any_model_beat_and_the_model_follows(hybrid, monkeypatch):
-    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_SLA
+def _settled(mod, skill: str | None = None) -> bool:
+    """The hybrid thread is over; with `skill`, also: its scene was cached."""
+    import threading
 
-    mod, tc, go, model = hybrid
-    model(CONTINUE_SLA)
-    _say_a_card(mod, monkeypatch, "adjacency_matrix")
-    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
-        ws.receive_json()
-        events = turn(ws, "What is this matrix for graphs?")  # the model is still held: only beat 0 is out
-        assert [e["index"] for e in events if e["type"] == "beat"] == [0]
-        assert next(e for e in events if e["type"] == "scene_start")["source"] == "model"
-        go.set()
-        later = collect(ws, until="scene_end")
-    beats = [e for e in later if e["type"] == "beat"]
-    assert [(b["index"], b["beat"]["name"]) for b in beats] == [(1, "build"), (2, "say_back")]
-    assert any(c["command"] == "board_draw" for c in beats[0]["beat"]["commands"])
-    end = later[-1]
-    assert (end["source"], end["complete"]) == ("model", True)
-    assert set(end["stats"]) == {"first_command_ms", "first_beat_ms", "total_ms"}
-    assert mod.has_lesson("adjacency_matrix")  # the finished lesson is cached
+    for _ in range(100):
+        if not any(t.name == "board-live-hybrid" for t in threading.enumerate()):
+            break
+        time.sleep(0.1)
+    else:
+        return False
+    return skill is None or mod.has_lesson(skill)
 
 
-def test_hybrid_model_beats_wait_for_the_answer_to_beat_zero(hybrid, monkeypatch):
+def _rule(beat: dict) -> bool:
+    """The model's own beat 1 in CONTINUE_BST says 'a fork'; the stock lesson never does."""
+    return any("a fork" in c.get("text", "") for c in beat["commands"])
+
+
+def _open_bst(ws) -> str:
+    events = turn(ws, "Teach me binary search tree insert")
+    assert [e["index"] for e in events if e["type"] == "beat"] == [0]  # beat 0 is code, out before any model beat
+    return next(e for e in events if e["type"] == "scene_start")["session_id"]
+
+
+def test_hybrid_a_scene_whole_by_the_answer_is_swapped_in(hybrid, monkeypatch):
     from prototype.api.board.gen.tests.test_hybrid import CONTINUE_BST
 
     mod, tc, go, model = hybrid
     model(CONTINUE_BST)
-    go.set()
     _say_a_card(mod, monkeypatch, "bst_search_insert")
     with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
         ws.receive_json()
-        events = turn(ws, "Teach me binary search tree insert")
-        session = next(e for e in events if e["type"] == "scene_start")["session_id"]
-        assert [e["index"] for e in events if e["type"] == "beat"] == [0]
+        session = _open_bst(ws)
+        go.set()
+        assert _settled(mod, "bst_search_insert")  # whole, lints passed, cached
         ws.send_json({"type": "answer", "session_id": session, "beat": 0, "response": "x"})
         got = collect(ws, until="beat")
-        assert [e["type"] for e in got if e["type"] in ("graded", "beat")] == ["graded", "beat"]
-        assert got[-1]["index"] == 1
-        ws.send_json({"type": "answer", "session_id": session, "beat": 2, "response": "x"})  # the model's own question
-        got = collect(ws, until="graded")  # scene_end came first: the lesson was whole once its last beat was out
-    assert "scene_end" in [e["type"] for e in got]
-    assert (got[-1]["beat"], got[-1]["done"]) == (2, True)
+        assert got[-1]["index"] == 1 and _rule(got[-1]["beat"])
+        ws.send_json({"type": "answer", "session_id": session, "beat": 2, "response": "x"})  # the model's question
+        graded = collect(ws, until="graded")[-1]
+    assert (graded["beat"], graded["done"]) == (2, True)
 
 
-def test_hybrid_a_failing_model_leaves_the_code_lesson_playing(hybrid, monkeypatch):
+def test_hybrid_a_scene_that_finishes_late_is_only_cached(hybrid, monkeypatch):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_BST
+
     mod, tc, go, model = hybrid
-    model("", boom=True)
+    model(CONTINUE_BST)
+    _say_a_card(mod, monkeypatch, "bst_search_insert")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        session = _open_bst(ws)
+        ws.send_json({"type": "answer", "session_id": session, "beat": 0, "response": "x"})  # the model is not done
+        got = collect(ws, until="beat")
+        assert got[-1]["index"] == 1 and not _rule(got[-1]["beat"])  # the stock lesson plays on
+        go.set()
+        assert _settled(mod, "bst_search_insert")
+    assert mod.lesson_for("bst_search_insert")[1] == "cache"  # the next open is the model's lesson
+
+
+@pytest.mark.parametrize("cut", [False, True], ids=["failed", "cut"])
+def test_hybrid_a_failed_or_cut_model_never_reaches_the_student(hybrid, monkeypatch, cut):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_SLA
+
+    mod, tc, go, model = hybrid
+    model("\n".join(CONTINUE_SLA.splitlines()[:3]) + "\n" if cut else "", boom=not cut)
     _say_a_card(mod, monkeypatch, "adjacency_matrix")
     with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
         ws.receive_json()
-        events = turn(ws, "What is this matrix for graphs?")
-        assert [e["index"] for e in events if e["type"] == "beat"] == [0]  # beat 0 is out before the model fails
         go.set()
-        later = collect(ws, until="scene_end")
-    beats = [e for e in [*events, *later] if e["type"] == "beat"]
-    assert [b["beat"]["name"] for b in beats] == ["why", "build", "say_back"]
-    end = later[-1]
-    assert (end["source"], end["complete"]) == ("explain", True)
+        events = turn(ws, "What is this matrix for graphs?")
+        assert [e["beat"]["name"] for e in events if e["type"] == "beat"] == ["why", "build", "say_back"]  # the code lesson
+        assert _settled(mod)
     assert not mod.has_lesson("adjacency_matrix")  # nothing half-written is cached
+    assert mod.lesson_for("adjacency_matrix")[1] == "explain"
