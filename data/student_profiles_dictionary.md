@@ -1,4 +1,4 @@
-# Data dictionary: data/student_profiles.json
+# Data dictionary: data/student_profiles.json (Plux)
 
 154 synthetic (144 from the first export, plus C145-C154 added as edge cases by data/tools/add_edge_cases.py) student profiles. None is a real student. Each record is one JSON object.
 Most evidence fields are `{value, source, strength, as_of}`: `source` says where it came from (transcript, diagnostic, self_declared, assumed), `strength` says how far to trust it (strong, medium, weak), `as_of` is the date.
