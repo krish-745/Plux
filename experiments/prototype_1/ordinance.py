@@ -28,6 +28,8 @@ def to_graph_credits(ordinance_credits: float) -> float:
 MAX_CREDITS_PER_SEM = 28.0  # credits
 MIN_CREDITS_PER_SEM = 16.0  # "normally"; reported, never enforced
 MAX_CONTACT_HOURS_PER_SEM = 32  # L + T + P per week
+NORMAL_DEGREE_SEMESTERS = 8  # §10.1 normal duration
+MAX_DEGREE_SEMESTERS = 12  # §10.1 upper limit, including any withdrawal
 # 8.4(a): all first-year courses passed before registering for third-year courses
 FIRST_YEAR_LAST_SEM = 2
 THIRD_YEAR_FIRST_SEM = 5

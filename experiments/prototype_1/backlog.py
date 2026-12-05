@@ -82,16 +82,20 @@ class Recovery:
     def regular_offerings(self, course, profile: StudentProfile) -> list[int]:
         if course.code in self.failed:
             start = max(profile.current_semester, self.failed[course.code] + 1)
-            terms = range(start, profile.last_semester + 1)
         elif course.code in self.pending or course.code in self.dd_improvements:
-            start = max(profile.current_semester, (course.semester or 0) + 1)
-            terms = range(start, profile.last_semester + 1)
+            start = max(profile.current_semester, profile.elapsed_term(course.semester or 0) + 1)
         else:
             start = max(profile.current_semester, course.semester or 1)
-            terms = range(start, profile.last_semester + 1)
+        terms = range(start, profile.last_semester + 1)
+        if course.code in self.pending and (course.semester or 0) in range(1, FIRST_YEAR_LAST_SEM + 1):
+            return [
+                sem for sem in terms if sem not in profile.withdrawal_terms
+                and course.code in profile.approved_backlog_offerings.get(sem, ())
+            ]
         return [
             sem for sem in terms
             if profile.current_semester <= sem <= profile.last_semester
+            and sem not in profile.withdrawal_terms
             and (
                 (course.code in self.pending and course.code in profile.approved_backlog_offerings.get(sem, ()))
                 or (sem in course.offered_semesters if course.offered_semesters is not None
@@ -111,7 +115,7 @@ class Recovery:
                 continue
             for code in sorted(self.pending & options.keys()):
                 course = kg.courses[code]
-                failed_in = self.failed.get(code, course.semester or 0)
+                failed_in = self.failed.get(code, profile.elapsed_term(course.semester or 0))
                 if (options[code] == route and failed_in <= term and course.has_theory
                         and course.course_type not in ("Lab", "EAA")):
                     yield code, term
@@ -132,9 +136,10 @@ class Recovery:
         offerings: dict[str, list[int]] = {}
         for code, term in self._summer_options(profile, kg, "repeat"):
             failed_in = self.failed.get(code)
-            if failed_in is not None and term != failed_in + failed_in % 2:
+            first_year_course = (kg.courses[code].semester or 0) in range(1, FIRST_YEAR_LAST_SEM + 1)
+            if not first_year_course and failed_in is not None and term != failed_in + failed_in % 2:
                 continue
-            if code not in exams and (term not in profile.confirmed_summer_offerings
+            if code not in exams and (first_year_course or term not in profile.confirmed_summer_offerings
                                       or code in profile.confirmed_summer_offerings[term]):
                 offerings.setdefault(code, []).append(term)
         # Reserve limited summer slots for backlogs with no regular offering first.

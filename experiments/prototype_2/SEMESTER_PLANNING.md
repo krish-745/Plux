@@ -57,10 +57,11 @@ Fields below go under `constraints["semester_plan"]` in `save_facts`. Save a new
 | `passed_courses` | Explicit course passes, including passes recorded without a numeric grade. |
 | `registered_courses` | Semester to the full list of registered course IDs. The current semester's list is locked. |
 | `unregistered_semesters` | Semesters the student explicitly says they have yet to register for. Include the current semester to let the solver revise it. When registration is unconfirmed, the current draft follows curriculum and academic facts and is protected from changes based on goals or preferences. |
+| `approved_withdrawals` | Approved periods with inclusive `start_semester`, `end_semester`, and `approved_by` from the institute. The planner leaves those elapsed terms empty and shifts the remaining curriculum by the total pause. A second withdrawal needs its own recorded approval. |
 | `first_failed_semesters` | Historical first failed terms. The result API preserves the first known failure when a regular repeat fails again. |
 | `repeat_pass_terms` | Course ID to recovery term when a repeat pass has been recorded. The result API writes this together with the pass. |
 | `summer_recovery` | Even semester ending before summer, then course ID to an approved `repeat` or `supplementary_exam`. Both draw from the same three-course limit. A booked supplementary exam leaves a regular repeat as a fallback until the result is recorded. |
-| `offered_semesters` | Course ID to confirmed regular terms. An empty list means no confirmed offering. An absent entry uses the catalogue pattern for repeats. |
+| `offered_semesters` | Course ID to confirmed regular terms. An empty list means no confirmed offering. An absent entry uses the catalogue pattern where it applies. A first-year repeat uses its course-specific approval as the offering. |
 | `ide_permission_confirmations` | Semester to course IDs with `true` if the student confirms department approval and `false` if they want to leave the course out. This answers a missing-permission question for that course and term. Published restrictions still apply. |
 | `approved_backlog_offerings` | Semester to courses approved for that student's regular repeat. The approval also excludes the repeat from that term's total credit and contact-hour caps. Existing records using `approved_backlog_cap_exemptions` still work. |
 | `approved_dd_improvements` | Courses approved for DD improvement. A recorded DD and a known CPI below 5.00 are required. Missing information prompts a question before a plan is produced. An eligible repeat follows later course offerings, is exempt from both semester caps, and appears in the displayed load. |
@@ -73,7 +74,8 @@ Fields below go under `constraints["semester_plan"]` in `save_facts`. Save a new
 | `admitted_minor_id` | The minor the student reports being admitted to. This loads its compulsory courses and choice groups automatically and permits standard placements without individual course approvals. A minor on the transcript also establishes admission. |
 | `minor_academic_focus` | The student’s answer to the first-year minor eligibility study offer. `Onboarding.set_minor_academic_focus(student, at, enabled=...)` saves the answer and rebuilds the week. |
 | `mutex_course_pairs`, `rejected_courses` | Pairs of curriculum courses to keep apart and elective options the student declines. A pair can contain two elective options or one compulsory course and one elective option. The planner tries to keep the pair apart while filling the required slots. If the preference conflicts with programme requirements, the planner drops it and lists any courses that must still be taken together in `unmet_course_pair_preferences`. Pairs of two compulsory courses are ignored and listed in `ignored_course_pairs`. |
-| `last_semester` | Last semester to include in the draft plan. Defaults to 8. |
+| `last_semester` | Optional final elapsed semester to request in the plan. The normal horizon is 8. The planner limits the request to the recorded approval. |
+| `academic_records.degree_extension_approved_through` | Record the last elapsed semester the institute approved, from 9 through 12. Withdrawals count toward this limit. The plan reports when an extension still needs confirmation. |
 
 The plan exposes `major_semesters`, `minor_semesters`, and separate credit and contact-hour subtotals. Combined load still describes the actual time and credits scheduled.
 
@@ -95,7 +97,7 @@ Record a minor grade with `CourseGrade(..., minor_id="physics")` through the nor
 
 Each transcript preserves grade attempts and uses the best grade per course for `recorded_cpi`. Each term's SPI uses its own grades, including the new grade for a repeat. Supply `CourseGrade(..., semester=...)` to attribute a grade to a term. Summer results are reported separately. The repeat result API accepts an optional normalized `grade` from 0 to 1 and records it in the repeat term. The transcript indices cover the available graded records. The planner still accepts official CPI and SPI as profile inputs for advising.
 
-The planner prefers an announced summer repeat within the shared three-repeat summer capacity. Otherwise it checks the **most recent failed regular semester plus two**. If there is no valid route, the backlog remains open. The legacy `not_passed` list can keep a course open, but the missed term must be supplied before the repeat can be scheduled.
+For a first-year backlog, record the student's course-specific permission in `summer_recovery` for summer or `approved_backlog_offerings` for a regular semester. That permission also confirms the offering. The planner can use a later approved summer or regular semester after the failure. Summer recovery shares a three-item limit with supplementary exams. The backlog stays open if no approved route fits. A legacy `not_passed` entry still needs the failure term before the planner can schedule recovery.
 
 A first-year failure can hold up third-year courses. If recovery is planned before those courses, the response marks them conditional on passing. Ordinary course backlogs do not create extra registration blocks. After a first-year pass, deferred compulsory courses remain in the plan or in its outstanding requirements.
 

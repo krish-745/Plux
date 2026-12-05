@@ -82,9 +82,10 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph, recovery: Recovery
     for c in sorted(kg.courses.values(), key=lambda c: c.code):
         if c.course_type != "Core" or c.semester is None or c.code in done:
             continue
-        if c.semester <= last and (c.semester >= cur or c.code in affected):
+        term = profile.elapsed_term(c.semester)
+        if (term <= last or profile.withdrawal_terms) and (term >= cur or c.code in affected):
             r.cores.append(c.code)
-        elif c.semester < cur:
+        elif term < cur:
             r.backlog_cores.append(c.code)
     online_slots = profile.internship_online_slots
     for slot, opts in sorted(kg.slots().items()):
@@ -94,13 +95,14 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph, recovery: Recovery
             continue
         if sem is None:
             continue
-        if sem <= last and (
-            sem >= cur
+        term = profile.elapsed_term(sem)
+        if (term <= last or profile.withdrawal_terms) and (
+            term >= cur
             or any(code in affected for code in opts)
             or (recovery is not None and slot in recovery.pending_elective_slots)
         ):
             r.slots[slot] = opts
-        elif sem < cur:
+        elif term < cur:
             r.missed_slots.append(slot)
     return r
 
@@ -126,19 +128,23 @@ def allowed_in(course, sem: int, current: int) -> bool:
 
 def semester_offerings(course, profile, recovery, rules) -> list[int]:
     terms = recovery.regular_offerings(course, profile)
+    internship_term = profile.elapsed_term(7)
     if profile.approved_sem7_internship:
         if course.code in profile.internship_online_slots:
-            return [7] if profile.current_semester <= 7 <= profile.last_semester else []
+            return [internship_term] if profile.current_semester <= internship_term <= profile.last_semester else []
         if course.semester == 7:
             return [
-                t for t in range(max(profile.current_semester, 5), profile.last_semester + 1)
-                if t != 7 and (course.offered_semesters is None or t in course.offered_semesters)
+                t for t in range(max(profile.current_semester, profile.elapsed_term(5)), profile.last_semester + 1)
+                if t != internship_term and (course.offered_semesters is None or t in course.offered_semesters)
             ]
     if (rules.get("keep_curriculum_terms") and course.semester is not None
             and course.code not in recovery.pending and course.code not in recovery.affected
             and course.code not in recovery.dd_improvements
             and course.elective_slot not in recovery.pending_elective_slots):
-        return [term for term in terms if term == course.semester]
+        target = profile.elapsed_term(course.semester)
+        if profile.withdrawal_terms and course.offered_semesters is None:
+            return [target] if profile.current_semester <= target <= profile.last_semester else []
+        return [term for term in terms if term == target]
     return terms
 
 
@@ -378,16 +384,17 @@ class _Model:
                 self.blocked[slot] = blocked(opts[0], profile, kg) or "no option can be planned"
             if live:
                 m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
-        if profile.approved_sem7_internship and 7 in sems:
+        internship_term = profile.elapsed_term(7)
+        if profile.approved_sem7_internship and internship_term in sems:
             g = group("SEM7_INTERNSHIP")
             completed_online = profile.completed_courses.keys() & online_slots.keys() & kg.courses.keys()
             online_s7 = [c for c in cands if c in online_slots]
             for c in cands:
                 if c not in online_slots:
-                    m.Add(x[c, 7] == 0).OnlyEnforceIf(g)
-            m.Add(len(completed_online) + sum(x[c, 7] for c in online_s7) <= 2).OnlyEnforceIf(g)
+                    m.Add(x[c, internship_term] == 0).OnlyEnforceIf(g)
+            m.Add(len(completed_online) + sum(x[c, internship_term] for c in online_s7) <= 2).OnlyEnforceIf(g)
             completed_tenths = sum(round(kg.courses[c].credits * 10) for c in completed_online)
-            planned_tenths = sum(round(kg.courses[c].credits * 10) * x[c, 7] for c in online_s7)
+            planned_tenths = sum(round(kg.courses[c].credits * 10) * x[c, internship_term] for c in online_s7)
             m.Add(completed_tenths + planned_tenths < SEM7_ONLINE_CREDIT_THRESHOLD * 10).OnlyEnforceIf(g)
         req_credits = (
             profile.required_graduation_credits
@@ -428,7 +435,8 @@ class _Model:
             completed_econ = profile.completed_courses.keys() & self.econ_pool
             needed = ECON_ELECTIVE_MIN_COURSES - len(completed_econ)
             if needed > 0:
-                eligible = [x[c, s] for c in cands if c in self.econ_pool for s in sems if s in ECON_ELECTIVE_TERMS
+                econ_terms = {profile.elapsed_term(term) for term in ECON_ELECTIVE_TERMS}
+                eligible = [x[c, s] for c in cands if c in self.econ_pool for s in sems if s in econ_terms
                             and c not in profile.approved_minor_additions.get(s, {})]
                 m.Add(sum(eligible) >= needed).OnlyEnforceIf(group("PROGRAMME_ECON_ELECTIVES"))
 
@@ -437,6 +445,8 @@ class _Model:
             course = kg.courses[c]
             g = group(f"OFFERED_{c}")
             for s in sems:
+                if s in profile.withdrawal_terms:
+                    m.Add(x[c, s] == 0)
                 offered = (s in self.offerings[c] if c in self.offerings
                            else allowed_in(course, s, profile.current_semester))
                 if not offered:
@@ -834,7 +844,7 @@ def _programme_report(model: _Model, plan, excluded, blocking_rules, kg, summer_
         if model.econ_pool is not None:
             completed = profile.completed_courses.keys() & model.econ_pool
             planned = {
-                c for term in ECON_ELECTIVE_TERMS for c in plan.get(term, ())
+                c for term in ECON_ELECTIVE_TERMS for c in plan.get(profile.elapsed_term(term), ())
                 if c in model.econ_pool and c not in profile.approved_minor_additions.get(term, {})
             }
             remaining = max(0, ECON_ELECTIVE_MIN_COURSES - len(completed | planned))
@@ -847,17 +857,18 @@ def _programme_report(model: _Model, plan, excluded, blocking_rules, kg, summer_
             }
             if remaining:
                 not_placed["economics_electives"] = f"{remaining} qualifying Economics electives could not be scheduled"
-        if (6 in plan or 7 in plan) and not profile.summer_internship_completed:
+        sixth, seventh = profile.elapsed_term(6), profile.elapsed_term(7)
+        if (sixth in plan or seventh in plan) and not profile.summer_internship_completed:
             out["summer_internship"] = {
-                "timing": "between semesters 6 and 7",
+                "timing": f"between semesters {sixth} and {seventh}",
                 "duration_note": "at least 60 days (8 weeks); exact days vs weeks needs clarification",
             }
         if profile.approved_sem7_internship:
             out["sem7_internship"] = {
-                "online_electives": [c for c in plan.get(7, []) if c in profile.internship_online_slots],
+                "online_electives": [c for c in plan.get(seventh, []) if c in profile.internship_online_slots],
                 "remaining_courses_terms": {
                     c: s for s, cs in sorted(plan.items()) for c in cs
-                    if s != 7 and c in kg.courses and kg.courses[c].semester == 7
+                    if s != seventh and c in kg.courses and kg.courses[c].semester == 7
                 },
             }
         req_credits = (

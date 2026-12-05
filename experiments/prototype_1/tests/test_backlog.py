@@ -1,4 +1,5 @@
 import pytest
+from pydantic import ValidationError
 
 from experiments.prototype_1.event_store import Store
 from experiments.prototype_1.graph import KnowledgeGraph
@@ -30,6 +31,23 @@ def _planner(courses, **profile_fields):
     return Buddy(store, rules=REAL_RULES), profile
 
 
+def test_withdrawal_pauses_and_shifts_the_curriculum():
+    from experiments.prototype_1.macro import solve_macro
+
+    planner, profile = _planner(
+        [_course("CORE", 5), _course("NEXT", 6, prereqs=("CORE",)), _course("FINAL", 8)],
+        withdrawal_terms={5}, last_semester=9, academic_records={"degree_extension_approved_through": 9},
+    )
+    rules = {**REAL_RULES, "keep_curriculum_terms": True, "planned_load_only": True, "prefer_programme": True}
+    result = solve_macro(profile, planner.kg.goals[profile.goal_id], planner.kg, {}, rules=rules)
+    assert result.semesters[5] == []
+    assert result.semesters[6] == ["CORE"]
+    assert result.semesters[7] == ["NEXT"]
+    assert result.semesters[9] == ["FINAL"]
+    assert not verify_plan({"semesters": result.semesters, "programme": result.programme},
+                           profile, planner.kg, {}, rules)
+
+
 def test_summer_repeat_takes_priority_over_regular_repeat(tmp_path):
     planner, profile = _planner([
         _course("BACKLOG", 4), _course("DEPENDENT", 5, prereqs=("BACKLOG",)),
@@ -57,11 +75,12 @@ def test_summer_repeat_takes_priority_over_regular_repeat(tmp_path):
     assert "DEPENDENT requires a pass in BACKLOG" in report
 
 
-def test_regular_repeat_at_plus_two_and_pass_unlocks_deferred_core():
+def test_approved_regular_repeat_and_pass_unlock_deferred_core():
     planner, profile = _planner([
         _course("FIRST_YEAR", 2, offerings=[6]),
         _course("THIRD_YEAR", 5, offerings=[5, 7]),
-    ], failed_courses={"FIRST_YEAR": 4}, summer_recovery={4: {"FIRST_YEAR": "supplementary_exam"}})
+    ], failed_courses={"FIRST_YEAR": 4}, summer_recovery={4: {"FIRST_YEAR": "supplementary_exam"}},
+       approved_backlog_offerings={6: {"FIRST_YEAR"}})
     planner.initial_plan(profile.student_id)
     _, plan = planner.store.latest_plan(profile.student_id)
     assert plan["semesters"] == {"5": [], "6": ["FIRST_YEAR"], "7": ["THIRD_YEAR"], "8": []}
@@ -74,6 +93,24 @@ def test_regular_repeat_at_plus_two_and_pass_unlocks_deferred_core():
     _, updated = planner.store.latest_plan(profile.student_id)
     assert updated["semesters"] == {"7": ["THIRD_YEAR"], "8": []}
     assert "backlog_recovery" not in updated["programme"]
+
+
+@pytest.mark.parametrize(("permission", "expected_regular", "expected_summer"), [
+    ({}, None, {}),
+    ({"approved_backlog_offerings": {7: {"FIRST_YEAR"}}}, 7, {}),
+    ({"summer_recovery": {4: {"FIRST_YEAR": "repeat"}}}, None, {"FIRST_YEAR": 4}),
+])
+def test_first_year_repeat_needs_only_term_specific_permission(permission, expected_regular, expected_summer):
+    planner, profile = _planner(
+        [_course("FIRST_YEAR", 2, offerings=[6])], failed_courses={"FIRST_YEAR": 2},
+        confirmed_summer_offerings={4: set()}, **permission,
+    )
+    planner.initial_plan(profile.student_id)
+    _, plan = planner.store.latest_plan(profile.student_id)
+    recovery = plan["programme"]["backlog_recovery"]
+    assert recovery["summer"] == expected_summer
+    assert recovery["regular"] == ({} if expected_summer else {"FIRST_YEAR": expected_regular})
+    assert verify_plan(plan, profile, planner.kg, {}, planner.rules) == []
 
 
 @pytest.mark.parametrize("approval_field", ["approved_backlog_offerings", "approved_backlog_cap_exemptions"])
@@ -234,6 +271,7 @@ def test_special_backlog_cases_hod_exception_lab_eaa_and_dd_improvement():
         failed_courses={"FIRST_YEAR": 2, "LAB_FAIL": 4, "EAA_FAIL": 4},
         completed_courses={"DD_COURSE": 0.4},
         approved_first_year_hod_exceptions={"FIRST_YEAR"},
+        approved_backlog_offerings={6: {"FIRST_YEAR"}},
         approved_dd_improvements={"DD_COURSE"},
     )
     planner.initial_plan(profile.student_id)
@@ -483,14 +521,15 @@ def test_graduation_credits_168_with_a_later_planning_horizon():
         "courses": [
             dict(_course("MNC_DONE", 1, offerings=[1]), credits=164),
             dict(_course("MNC_LAST", 10, offerings=[10]), credits=4),
-            dict(_course("MNC_LATER", 13, offerings=[13]), credits=4),
+            dict(_course("MNC_LATER", 12, offerings=[12]), credits=4),
         ],
         "micro": [], "resources": [], "milestones": [],
         "goals": [{"id": "goal", "name": "Goal", "targets": {}, "weights": {}, "milestones": []}],
     })
     profile = StudentProfile(
         student_id="mnc", programme="Mathematics and Computing", year=5, cgpa=7.5,
-        current_semester=9, last_semester=13, goal_id="goal",
+        current_semester=9, last_semester=12, goal_id="goal",
+        academic_records={"degree_extension_approved_through": 12},
         completed_courses={"MNC_DONE": 0.7},
         enforce_graduation_credits=True,
     )
@@ -500,12 +539,24 @@ def test_graduation_credits_168_with_a_later_planning_horizon():
     planner.initial_plan("mnc")
     _, plan = planner.store.latest_plan("mnc")
     assert plan["semesters"]["10"] == ["MNC_LAST"]
-    assert plan["semesters"]["13"] == ["MNC_LATER"]
+    assert plan["semesters"]["12"] == ["MNC_LATER"]
     grad = plan["programme"]["graduation"]
     assert grad["required_credits"] == 168.0
     assert grad["credits_met"] is True
     assert "168" in grad["credit_discrepancy_note"]
     assert verify_plan(plan, profile, kg, {}, REAL_RULES) == []
+    assert "semester 13 is beyond the permitted degree duration" in verify_plan(
+        {"semesters": {13: []}}, profile, kg, {}, REAL_RULES,
+    )
+
+
+@pytest.mark.parametrize(("requested_term", "approved_term"), [(9, None), (11, 10), (13, 12)])
+def test_planning_horizon_rejects_semesters_beyond_permission(requested_term, approved_term):
+    with pytest.raises(ValidationError, match="degree extension|less than or equal to 12"):
+        _planner(
+            [_course("CORE", 5)], last_semester=requested_term,
+            academic_records={"degree_extension_approved_through": approved_term},
+        )
 
 
 def test_confirmed_academic_records_pending_and_conditional_courses():

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
+
+from experiments.prototype_1.ordinance import MAX_DEGREE_SEMESTERS, NORMAL_DEGREE_SEMESTERS
 
 SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
 Domain = Literal["STEM", "Humanities"]
@@ -67,9 +69,25 @@ class AcademicRecords(BaseModel):
     attendance_debarred_courses: set[str] = Field(default_factory=set)
     pending_grade_changes: set[str] = Field(default_factory=set)
     dapc_iapc_continuation_approved: bool | None = None
+    degree_extension_approved_through: int | None = Field(
+        default=None, gt=NORMAL_DEGREE_SEMESTERS, le=MAX_DEGREE_SEMESTERS,
+    )
     dues_cleared: bool | None = None
     disciplinary_resolved: bool | None = None
     board_approved: bool | None = None
+
+    @property
+    def last_permitted_semester(self) -> int:
+        return self.degree_extension_approved_through or NORMAL_DEGREE_SEMESTERS
+
+
+def elapsed_term(curriculum_term: int, withdrawal_terms: set[int]) -> int:
+    """Map an instructional semester onto the elapsed semester timeline."""
+    for term in sorted(withdrawal_terms):
+        if term > curriculum_term:
+            break
+        curriculum_term += 1
+    return curriculum_term
 
 
 class StudentProfile(BaseModel):
@@ -113,7 +131,17 @@ class StudentProfile(BaseModel):
     preferred_modalities: list[str] = ["short_video"]
     locked_out_nodes: set[str] = set()
     current_semester: int = 1
-    last_semester: int = 8
+    last_semester: int = Field(default=NORMAL_DEGREE_SEMESTERS, ge=1, le=MAX_DEGREE_SEMESTERS)
+    withdrawal_terms: set[int] = Field(default_factory=set)
+
+    @model_validator(mode="after")
+    def validate_degree_duration(self):
+        if self.last_semester > self.academic_records.last_permitted_semester:
+            raise ValueError("planning past the permitted semester requires a recorded degree extension")
+        return self
+
+    def elapsed_term(self, curriculum_term: int) -> int:
+        return elapsed_term(curriculum_term, self.withdrawal_terms)
 
     @property
     def internship_online_slots(self) -> dict[str, str]:

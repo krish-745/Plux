@@ -62,6 +62,7 @@ def verify_plan(
         | {c for c, course in kg.courses.items() if course.elective_slot in recovery.pending_elective_slots}
     )
     online_slots = profile.internship_online_slots
+    internship_term = profile.elapsed_term(7)
     curriculum_slots = kg.slots()
 
     dd_improvements = recovery.dd_improvements
@@ -83,8 +84,12 @@ def verify_plan(
     minors = {profile.recorded_minor_id} if profile.recorded_minor_id else set()
     placed: dict[str, int] = {}
     for s, cs in sorted(sems.items()):
-        if not profile.current_semester <= s <= profile.last_semester:
+        if s > profile.academic_records.last_permitted_semester:
+            v.append(f"semester {s} is beyond the permitted degree duration")
+        elif not profile.current_semester <= s <= profile.last_semester:
             v.append(f"semester {s} is outside the student's remaining semesters")
+        if cs and s in profile.withdrawal_terms:
+            v.append(f"semester {s} is reserved for approved temporary withdrawal")
         for c in cs:
             if c not in kg.courses:
                 v.append(f"unknown course {c}")
@@ -103,9 +108,15 @@ def verify_plan(
             if overload_policy and c not in regular and not approved_extra(c, s):
                 v.append(f"semester {s}: {c} requires overload eligibility and course-specific approval (8.4(c))")
             if c in online_slots:
-                offered = s == 7
+                offered = s == internship_term
             elif profile.approved_sem7_internship and course.semester == 7:
-                offered = s >= 5 and s != 7 and (course.offered_semesters is None or s in course.offered_semesters)
+                offered = (s >= profile.elapsed_term(5) and s != internship_term
+                           and (course.offered_semesters is None or s in course.offered_semesters))
+            elif (profile.withdrawal_terms and rules.get("keep_curriculum_terms")
+                  and course.semester is not None and c not in recovery_courses):
+                offered = s == profile.elapsed_term(course.semester) and (
+                    course.offered_semesters is None or s in course.offered_semesters
+                )
             else:
                 offered = (s in recovery.regular_offerings(course, profile)
                            if c in recovery_courses or course.offered_semesters is not None
@@ -129,7 +140,8 @@ def verify_plan(
                 v.append(f"{c} needs IDE permission confirmed for semester {s}")
             if course.is_nptel or c in profile.sem7_internship_online_electives:
                 slot = online_slots.get(c)
-                if s != 7 or slot not in curriculum_slots or (course.elective_slot and course.elective_slot != slot):
+                if (s != internship_term or slot not in curriculum_slots
+                        or (course.elective_slot and course.elective_slot != slot)):
                     v.append(f"{c} needs approval as an online IDE for the semester 7 internship")
                 if course.course_type == "Core":
                     v.append(f"{c} is compulsory and cannot be taken as an online IDE")
@@ -198,10 +210,11 @@ def verify_plan(
             if code not in placed and code not in summer_repeats and not slot_replaced and code not in declared:
                 v.append(f"backlog {code} has no recovery plan")
     if profile.approved_sem7_internship:
-        non_online = [c for c in sems.get(7, ()) if c not in online_slots]
+        non_online = [c for c in sems.get(internship_term, ()) if c not in online_slots]
         if non_online:
             v.append(f"semester 7 internship allows only mapped online electives, found {non_online}")
-        online = (profile.completed_courses.keys() | set(sems.get(7, ()))) & online_slots.keys() & kg.courses.keys()
+        online = (profile.completed_courses.keys() | set(sems.get(internship_term, ())))
+        online &= online_slots.keys() & kg.courses.keys()
         if len(online) > 2:
             v.append("semester 7 internship allows at most 2 online IDEs")
         credits = sum(kg.courses[c].credits for c in online)
@@ -209,8 +222,9 @@ def verify_plan(
             v.append(f"semester 7 online IDE credits must total less than {SEM7_ONLINE_CREDIT_THRESHOLD}")
     econ_pool = kg.econ_requirement(profile)
     if econ_pool is not None:
+        econ_terms = {profile.elapsed_term(term) for term in ECON_ELECTIVE_TERMS}
         counted = (profile.completed_courses.keys() & econ_pool) | {
-            c for c, term in placed.items() if c in econ_pool and term in ECON_ELECTIVE_TERMS
+            c for c, term in placed.items() if c in econ_pool and term in econ_terms
             and c not in profile.approved_minor_additions.get(term, {})
         }
         remaining = max(0, ECON_ELECTIVE_MIN_COURSES - len(counted))
@@ -334,8 +348,10 @@ def _programme_violations(plan, profile, kg, placed, affected, summer_repeats, r
     declared = plan.get("programme", {}).get("not_placed", {})
     v = []
     for c in sorted(kg.courses.values(), key=lambda c: c.code):
-        if (c.course_type == "Core" and c.semester is not None and c.semester <= last
-                and (c.semester >= cur or c.code in affected) and c.code not in done):
+        if c.course_type != "Core" or c.semester is None or c.code in done:
+            continue
+        term = profile.elapsed_term(c.semester)
+        if (term <= last or profile.withdrawal_terms) and (term >= cur or c.code in affected):
             if c.code not in placed and c.code not in declared:
                 v.append(f"compulsory {c.code} (semester {c.semester}) is not planned")
             elif c.code not in placed and declared.get(c.code) == "REJECTED_BY_STUDENT":
@@ -345,9 +361,10 @@ def _programme_violations(plan, profile, kg, placed, affected, summer_repeats, r
         if c.elective_slot:
             slots.setdefault(c.elective_slot, []).append(c.code)
     for slot, opts in sorted(slots.items()):
-        sem = kg.courses[opts[0]].semester
+        curriculum_sem = kg.courses[opts[0]].semester
+        sem = None if curriculum_sem is None else profile.elapsed_term(curriculum_sem)
         opts = sorted(set(opts) | {c for c, mapped in profile.internship_online_slots.items() if mapped == slot})
-        if (sem is None or sem > last
+        if (sem is None or (sem > last and not profile.withdrawal_terms)
                 or (sem < cur and not any(o in affected for o in opts)
                     and not (recovery is not None and slot in recovery.pending_elective_slots))
                 or any(o in done for o in opts)):

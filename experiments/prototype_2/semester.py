@@ -13,7 +13,13 @@ from experiments.prototype_1 import macro, ordinance
 from experiments.prototype_1.backlog import Recovery
 from experiments.prototype_1.graph import Goal, KnowledgeGraph
 from experiments.prototype_1.rules import REAL_RULES
-from experiments.prototype_1.schemas import AcademicRecords, MinorChoiceGroup, SkillKTState, StudentProfile
+from experiments.prototype_1.schemas import (
+    AcademicRecords,
+    MinorChoiceGroup,
+    SkillKTState,
+    StudentProfile,
+    elapsed_term,
+)
 from experiments.prototype_1.verify import verify_plan
 from experiments.prototype_2 import calendar_plan, ide_permissions, minor_catalogue, split_allocator, store
 from experiments.prototype_2.engine import utc
@@ -26,6 +32,18 @@ ECON_TRACK_NAMES = {
 }
 
 
+class ApprovedWithdrawal(BaseModel):
+    start_semester: int = Field(ge=1, le=ordinance.MAX_DEGREE_SEMESTERS)
+    end_semester: int = Field(ge=1, le=ordinance.MAX_DEGREE_SEMESTERS)
+    approved_by: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_approval(self):
+        if self.end_semester < self.start_semester or not self.approved_by.strip():
+            raise ValueError("a withdrawal needs an ordered semester range and a recorded approving authority")
+        return self
+
+
 class SemesterConstraints(BaseModel):
     """Stored under p2_student_profile.constraints['semester_plan']."""
 
@@ -36,8 +54,9 @@ class SemesterConstraints(BaseModel):
     goal_sprint_windows: list[tuple[date, date]] = Field(default_factory=list)
     registered_courses: dict[int, list[str]] = Field(default_factory=dict)
     unregistered_semesters: set[int] = Field(default_factory=set)
+    approved_withdrawals: list[ApprovedWithdrawal] = Field(default_factory=list)
     consecutive_low_cpi_semesters: int = Field(default=0, ge=0)
-    last_semester: int = Field(default=8, ge=1)
+    last_semester: int | None = Field(default=None, ge=1, le=ordinance.MAX_DEGREE_SEMESTERS)
     failed_courses: dict[str, int] = Field(default_factory=dict)
     first_failed_semesters: dict[str, int] = Field(default_factory=dict)
     passed_courses: set[str] = Field(default_factory=set)
@@ -72,6 +91,13 @@ class SemesterConstraints(BaseModel):
 
     @model_validator(mode="after")
     def validate_terms(self):
+        withdrawal_terms = self.withdrawal_terms
+        if len(withdrawal_terms) != sum(
+            leave.end_semester - leave.start_semester + 1 for leave in self.approved_withdrawals
+        ):
+            raise ValueError("approved withdrawal periods cannot overlap")
+        if withdrawal_terms.intersection(self.registered_courses):
+            raise ValueError("an approved withdrawal semester cannot have a course registration")
         if self.sem7_internship_online_electives and not self.approved_sem7_internship:
             raise ValueError("online IDEs require an approved semester 7 internship")
         if any(not slot.startswith("IDE-") for slot in self.sem7_internship_online_electives.values()):
@@ -112,6 +138,27 @@ class SemesterConstraints(BaseModel):
         if any(term < self.failed_courses.get(code, 0) for code, term in self.repeat_pass_terms.items()):
             raise ValueError("a repeat pass cannot predate the failure")
         return self
+
+    @property
+    def withdrawal_terms(self) -> set[int]:
+        return {
+            term
+            for leave in self.approved_withdrawals
+            for term in range(leave.start_semester, leave.end_semester + 1)
+        }
+
+    @property
+    def requested_final_semester(self) -> int:
+        if self.last_semester is not None:
+            return self.last_semester
+        return max(
+            self.academic_records.last_permitted_semester,
+            elapsed_term(ordinance.NORMAL_DEGREE_SEMESTERS, self.withdrawal_terms),
+        )
+
+    @property
+    def planning_horizon(self) -> int:
+        return min(self.requested_final_semester, self.academic_records.last_permitted_semester)
 
 
 def _has_theory(ltpc: str | None) -> bool:
@@ -203,7 +250,7 @@ def _catalogue(conn, kg, programme, constraints, goal_weights, goal_id, repeat_i
                 confirmed = {s for s, answers in constraints.ide_permission_confirmations.items() if answers.get(code)}
                 confirmed.update(s for s, registered in constraints.registered_courses.items() if code in registered)
                 if code in online_electives:
-                    confirmed.add(7)  # The internship mapping already records course approval.
+                    confirmed.add(elapsed_term(7, constraints.withdrawal_terms))
                 ide_confirmed_terms = tuple(sorted(confirmed))
             elif not permission[1]:
                 permission_denial = permission[0]
@@ -215,7 +262,7 @@ def _catalogue(conn, kg, programme, constraints, goal_weights, goal_id, repeat_i
             raise ValueError(f"{code} is both a compulsory course and an elective option")
         offerings = constraints.offered_semesters.get(code)
         if code in minor_data:
-            allowed = {term} | {
+            allowed = {elapsed_term(term, constraints.withdrawal_terms)} | {
                 exception_term for exception_term, approved_courses in constraints.approved_minor_semester_exceptions.items()
                 if code in approved_courses
             }
@@ -311,10 +358,12 @@ def _admitted_minor_courses(conn, programme, first_term, options, minor_id, comp
     for code, normal_term in eligible.items():
         if code in major_only:
             continue
-        terms = {normal_term} | {
+        terms = {elapsed_term(normal_term, options.withdrawal_terms)} | {
             term for term, codes in options.approved_minor_semester_exceptions.items() if code in codes
         }
-        automatic[code] = {term for term in terms if first_term <= term <= options.last_semester}
+        automatic[code] = {
+            term for term in terms if first_term <= term <= options.planning_horizon and term not in options.withdrawal_terms
+        }
     automatic = {code: terms for code, terms in automatic.items() if terms}
 
     # Keep at least one candidate for each major elective slot when admission adds overlapping courses.
@@ -479,6 +528,8 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     if not profile.programme or profile.semester is None:
         raise ValueError("save a programme and semester before generating a semester plan")
     options = SemesterConstraints.model_validate(profile.constraints.get("semester_plan", {}))
+    withdrawal_terms = options.withdrawal_terms
+    last_semester = options.planning_horizon
     calendar = calendar_plan.CalendarOptions.model_validate(profile.constraints.get("academic_calendar", {}))
     if options.admitted_minor_id and not engine.conn.execute(
         "SELECT 1 FROM p2_minor WHERE minor_id = %s", (options.admitted_minor_id,)
@@ -522,7 +573,7 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     goal = Goal(goal_id, goal_map.goal_name if goal_map else "Degree", dict.fromkeys(weights, 1.0), weights, [])
     states = {skill: SkillKTState(skill_id=skill, alpha=1, beta=1, p_mastery=0.5) for skill in weights}
 
-    if profile.semester > options.last_semester + 1:
+    if profile.semester > last_semester + 1:
         raise ValueError("current semester is beyond the planning horizon")
     failed = options.failed_courses
     if any(term >= profile.semester for term in failed.values()):
@@ -560,26 +611,29 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
         and (code not in completed or code in options.repeat_pass_terms)
     ]
     first_year_holds.extend(
-        (cores[code], options.repeat_pass_terms.get(code, profile.semester)) for code in debarred - failed.keys()
+        (elapsed_term(cores[code], withdrawal_terms), options.repeat_pass_terms.get(code, profile.semester))
+        for code in debarred - failed.keys()
         if code in cores and cores[code] in range(1, ordinance.FIRST_YEAR_LAST_SEM + 1)
         and (code not in completed or code in options.repeat_pass_terms)
     )
     unverified_first_year = {
         code for code, term in cores.items()
-        if term < profile.semester and term <= ordinance.FIRST_YEAR_LAST_SEM
+        if term <= ordinance.FIRST_YEAR_LAST_SEM and elapsed_term(term, withdrawal_terms) < profile.semester
         and code not in completed and code not in failed and code not in debarred
     }
-    assumed = {code for code, term in cores.items() if ordinance.FIRST_YEAR_LAST_SEM < term < profile.semester
+    assumed = {code for code, term in cores.items()
+               if term > ordinance.FIRST_YEAR_LAST_SEM and elapsed_term(term, withdrawal_terms) < profile.semester
                and code not in grades and code not in recorded_minor_courses
                and code not in profile.not_passed and code not in failed and code not in completed and code not in debarred
                and not (term >= ordinance.THIRD_YEAR_FIRST_SEM
                         and ((unverified_first_year - options.approved_first_year_hod_exceptions)
-                             or any(failure < term <= cleared for failure, cleared in first_year_holds)))}
+                         or any(failure < elapsed_term(term, withdrawal_terms) <= cleared
+                                for failure, cleared in first_year_holds)))}
     if project_stages:
         stage_one, stage_two = project_stages
         assumed.discard(stage_one)
         if (stage_one not in completed
-                or options.repeat_pass_terms.get(stage_one, 0) >= cores[stage_two]):
+                or options.repeat_pass_terms.get(stage_one, 0) >= elapsed_term(cores[stage_two], withdrawal_terms)):
             assumed.discard(stage_two)
     completed.update(dict.fromkeys(assumed, minimum_pass))
     unknown = (set(profile.not_passed) | (grades.keys() - completed.keys())) - completed.keys() - failed.keys() - debarred
@@ -638,7 +692,8 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
         },
         goal_id=goal_id, completed_courses=completed, weekly_hours_available=profile.hours_per_week or 0,
         mutex_course_pairs=course_pairs, locked_out_nodes=options.rejected_courses,
-        current_semester=profile.semester, last_semester=options.last_semester,
+        current_semester=profile.semester, last_semester=last_semester,
+        withdrawal_terms=withdrawal_terms,
     )
     rules = {
         **REAL_RULES, "keep_curriculum_terms": True, "planned_load_only": True, "prefer_programme": True,
@@ -664,7 +719,9 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     current = profile.semester
     locked_courses = None
     registration_status = "unconfirmed"
-    if current in options.unregistered_semesters:
+    if current in withdrawal_terms:
+        registration_status = "approved_withdrawal"
+    elif current in options.unregistered_semesters:
         registration_status = "unregistered"
     elif current in options.registered_courses:
         registration_status = "registered"
@@ -750,7 +807,21 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     plan["ignored_course_pairs"] = [pair for pair in options.mutex_course_pairs if pair not in course_pairs]
     plan["programme_id"] = profile.programme
     plan["assumed_passes"] = sorted(assumed)
-    plan["slot_semesters"] = slot_terms
+    plan["slot_semesters"] = {slot: elapsed_term(term, withdrawal_terms) for slot, term in slot_terms.items()}
+    extension_needed = (
+        options.requested_final_semester > last_semester and last_semester < ordinance.MAX_DEGREE_SEMESTERS
+    )
+    plan["degree_duration"] = {
+        "planned_final_semester": last_semester,
+        "approved_through": options.academic_records.degree_extension_approved_through,
+        "extension_needs_confirmation": extension_needed,
+    }
+    if withdrawal_terms:
+        plan["temporary_withdrawal"] = {
+            "semesters": sorted(withdrawal_terms),
+            "planned_final_semester": last_semester,
+            "extension_needs_confirmation": extension_needed,
+        }
     plan["course_codes"] = labels
     plan["transcripts"] = records
     plan["admitted_minor_id"] = active_minor_id
@@ -764,7 +835,7 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
         {"course_id": code, "requested_semester": term, "normal_semester": minor_data[code][1]}
         for term, additions in sorted(options.approved_minor_additions.items())
         for code in sorted(additions)
-        if profile.semester <= term <= options.last_semester
+        if profile.semester <= term <= last_semester
         and code in minor_data and term != minor_data[code][1]
         and code not in options.approved_minor_semester_exceptions.get(term, ())
     ]
@@ -855,16 +926,21 @@ def record_repeat_result(onboarding, student: str, at: datetime, *, course: str,
         profile = store.profile_at(conn, student, at)
         options = SemesterConstraints.model_validate(profile.constraints.get("semester_plan", {}))
         failure = options.failed_courses.get(course)
+        row = conn.execute("SELECT semester, ltpc FROM kg_courses WHERE id = %s", (course,)).fetchone()
+        normal_semester, ltpc = row or (None, None)
         repeat_after = failure
-        if repeat_after is None and course in options.academic_records.attendance_debarred_courses:
-            row = conn.execute("SELECT semester, ltpc FROM kg_courses WHERE id = %s", (course,)).fetchone()
-            if row:
-                normal_semester, ltpc = row
-                if route == "regular" or _has_theory(ltpc):
-                    repeat_after = normal_semester
-        if repeat_after is None or course in options.passed_courses or (route == "regular" and term <= repeat_after) or (
-            route == "summer" and (term < repeat_after or options.summer_recovery.get(term, {}).get(course) != "repeat")
+        if repeat_after is None and normal_semester is not None and (
+            course in options.academic_records.attendance_debarred_courses
         ):
+            repeat_after = elapsed_term(normal_semester, options.withdrawal_terms)
+        first_year_course = (normal_semester or 0) in range(1, ordinance.FIRST_YEAR_LAST_SEM + 1)
+        if route == "summer":
+            approved = _has_theory(ltpc) and options.summer_recovery.get(term, {}).get(course) == "repeat"
+            timing_ok = repeat_after is not None and term >= repeat_after
+        else:
+            approved = not first_year_course or course in options.approved_backlog_offerings.get(term, ())
+            timing_ok = repeat_after is not None and term > repeat_after and term not in options.withdrawal_terms
+        if not (approved and timing_ok and term <= options.planning_horizon) or course in options.passed_courses:
             raise ValueError(f"{course} has no recorded {route} repeat for semester {term}")
         if profile.semester is None or next_semester < profile.semester:
             raise ValueError("cannot move the current semester backwards")

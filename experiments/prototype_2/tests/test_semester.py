@@ -13,6 +13,38 @@ from experiments.prototype_2.semester import SemesterConstraints, recommend_mino
 from experiments.prototype_2.tests.conftest import T0, save_facts_with_first_year_passes
 
 
+@pytest.mark.parametrize("approved_through", [None, 9])
+def test_approved_withdrawal_shifts_the_public_semester_plan(pg, approved_through):
+    student = Onboarding(Engine(pg))
+    leave = {"start_semester": 5, "end_semester": 5, "approved_by": "Institute authority"}
+    save_facts_with_first_year_passes(student, pg, "s", T0, programme="cse", semester=5, constraints={
+        "semester_plan": {
+            "approved_withdrawals": [leave],
+            "academic_records": {"degree_extension_approved_through": approved_through},
+        },
+    })
+    plan = student.semester_plan("s", T0)
+    assert plan["current_registration"]["status"] == "approved_withdrawal"
+    assert plan["semesters"][5] == []
+    assert "CSX19" in plan["semesters"][6]
+    assert "CSX66" in plan["semesters"][8]
+    assert plan["temporary_withdrawal"]["planned_final_semester"] == (approved_through or 8)
+    assert plan["degree_duration"]["extension_needs_confirmation"] == (approved_through is None)
+    if approved_through:
+        assert "CSX67" in plan["semesters"][9]
+    else:
+        assert 9 not in plan["semesters"]
+
+
+def test_additional_withdrawal_requires_a_recorded_approver():
+    first = {"start_semester": 3, "end_semester": 3, "approved_by": "Institute authority"}
+    extra = {"start_semester": 6, "end_semester": 6, "approved_by": " "}
+    with pytest.raises(ValueError, match="recorded approving authority"):
+        SemesterConstraints(approved_withdrawals=[first, extra])
+    extra["approved_by"] = "Institute authority"
+    assert SemesterConstraints(approved_withdrawals=[first, extra]).withdrawal_terms == {3, 6}
+
+
 @pytest.mark.parametrize(("programme", "stage_one", "stage_two"), [
     ("cse", "CSX66", "CSX67"), ("aids", "CSX66", "CSX67"),
     ("econ", "HSX66", "HSX78"), ("me", "MEX60", "MEX61"),
@@ -254,7 +286,7 @@ def test_first_year_summer_outcome_replans(pg, passed):
     student = Onboarding(Engine(pg))
     save_facts_with_first_year_passes(student, pg, "s", T0, programme="cse", semester=5, not_passed=["MAX02"],
                        constraints={"semester_plan": {
-                           "failed_courses": {"MAX02": 4},
+                           "failed_courses": {"MAX02": 2},
                            "summer_recovery": {4: {"MAX02": "repeat"}},
                            "offered_semesters": {"MAX02": []},
                        }})
@@ -279,7 +311,10 @@ def test_legacy_backlog_without_failure_semester_remains_open(pg):
 
 def test_first_year_attendance_debarment_requires_clearance(pg):
     student = Onboarding(Engine(pg))
-    options = {"academic_records": {"attendance_debarred_courses": ["MAX02"]}}
+    options = {
+        "academic_records": {"attendance_debarred_courses": ["MAX02"]},
+        "approved_backlog_offerings": {6: ["MAX02"]},
+    }
     save_facts_with_first_year_passes(student, pg, "s", T0, programme="cse", semester=5, constraints={"semester_plan": options})
     blocked = student.semester_plan("s", T0, placements={"CSX19": 5})
     assert "MAX02" not in blocked["assumed_passes"]
@@ -319,7 +354,10 @@ def test_first_year_attendance_debarment_requires_clearance(pg):
 @pytest.mark.parametrize("debarred", [False, True])
 def test_confirmed_theory_supplementary_exam_is_the_same_after_debarment(pg, debarred):
     student = Onboarding(Engine(pg))
-    options = {"summer_recovery": {4: {"MAX02": "supplementary_exam"}}}
+    options = {
+        "summer_recovery": {4: {"MAX02": "supplementary_exam"}},
+        "approved_backlog_offerings": {6: ["MAX02"]},
+    }
     if debarred:
         options["academic_records"] = {"attendance_debarred_courses": ["MAX02"]}
     else:
@@ -399,13 +437,20 @@ def test_approved_online_ide_uses_its_programme_slot(pg):
 
 def test_regular_repeat_keeps_deferred_compulsory_courses_after_pass(pg):
     student = Onboarding(Engine(pg))
+    options = {"failed_courses": {"MAX02": 4}}
     save_facts_with_first_year_passes(student, pg, "s", T0, programme="cse", semester=5, not_passed=["MAX02"],
-                       constraints={"semester_plan": {"failed_courses": {"MAX02": 4}}})
-    plan = student.semester_plan("s", T0)
+                       constraints={"semester_plan": options})
+    later = T0 + timedelta(days=1)
+    with pytest.raises(ValueError, match="no recorded regular repeat"):
+        student.record_repeat_result("s", later, course="MAX02", term=6,
+                                     route="regular", passed=True, next_semester=7)
+    options["approved_backlog_offerings"] = {6: ["MAX02"]}
+    student.save_facts("s", later, constraints={"semester_plan": options})
+    plan = student.semester_plan("s", later)
     assert not plan["semesters"][5]
     assert plan["programme"]["backlog_recovery"]["regular"] == {"MAX02": 6}
 
-    revised = student.record_repeat_result("s", T0 + timedelta(days=1), course="MAX02", term=6,
+    revised = student.record_repeat_result("s", later + timedelta(days=1), course="MAX02", term=6,
                                            route="regular", passed=True, next_semester=7)
     assert "CSX19" not in revised["assumed_passes"]
     assert "CSX19" in revised["programme"]["required"]
