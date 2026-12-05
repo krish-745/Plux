@@ -1,0 +1,38 @@
+{
+  "course_id": "x_l1_quant_finance",
+  "course_name": "Quant Finance",
+  "course_type": "External",
+  "semester": 99,
+  "credits": 0,
+  "origin": "external",
+  "areas": [],
+  "topics": [
+    {"id": "x_l2_option_pricing", "name": "Option Pricing", "children": [
+      {"id": "x_risk_neutral_valuation", "name": "Risk-neutral valuation and no-arbitrage"},
+      {"id": "x_binomial_option_pricing", "name": "Binomial tree option pricing", "requires": ["x_risk_neutral_valuation"]},
+      {"id": "x_black_scholes_pricing", "name": "Black-Scholes price of a European option", "requires": ["x_binomial_option_pricing"]},
+      {"id": "x_option_greeks", "name": "Option Greeks: delta, gamma, vega, theta", "requires": ["x_black_scholes_pricing"]}
+    ]},
+    {"id": "x_l2_portfolio_and_risk", "name": "Portfolio and Risk", "children": [
+      {"id": "x_mean_variance_portfolio", "name": "Mean-variance portfolio of two or more assets"},
+      {"id": "x_efficient_frontier", "name": "Efficient frontier and the minimum-variance portfolio", "requires": ["x_mean_variance_portfolio"]},
+      {"id": "x_capm_beta", "name": "CAPM expected return and beta", "requires": ["x_mean_variance_portfolio"]},
+      {"id": "x_sharpe_ratio", "name": "Sharpe ratio and risk-adjusted return"},
+      {"id": "x_value_at_risk", "name": "Value at risk under a normal model"}
+    ]},
+    {"id": "x_l2_fixed_income", "name": "Fixed Income", "children": [
+      {"id": "x_bond_price_and_yield", "name": "Bond price and yield to maturity"},
+      {"id": "x_duration_convexity", "name": "Duration and convexity", "requires": ["x_bond_price_and_yield"]}
+    ]},
+    {"id": "x_l2_stochastic_finance", "name": "Stochastic Processes for Finance", "children": [
+      {"id": "x_random_walk_and_ruin", "name": "Random walks and gambler's ruin"},
+      {"id": "x_brownian_motion_basics", "name": "Brownian motion basics", "requires": ["x_random_walk_and_ruin"]},
+      {"id": "x_martingales_in_pricing", "name": "Martingales and fair games in pricing", "requires": ["x_random_walk_and_ruin"]},
+      {"id": "x_itos_lemma", "name": "Ito's lemma and geometric Brownian motion", "requires": ["x_brownian_motion_basics"]}
+    ]},
+    {"id": "x_l2_financial_time_series", "name": "Financial Time Series", "children": [
+      {"id": "x_ar_forecast_returns", "name": "AR and ARIMA forecasts of returns"},
+      {"id": "x_garch_volatility", "name": "GARCH volatility forecasting", "requires": ["x_ar_forecast_returns"]}
+    ]}
+  ]
+}

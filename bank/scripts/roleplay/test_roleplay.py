@@ -10,8 +10,8 @@ def test_briefs():
     skills = set()
     for graph in ("cs", "common"):
         skills.update(x["id"] for x in json.loads((ROOT / f"seed_data/kg/{graph}/kg_skills.json").read_text(encoding="utf-8")))
-    assert len(rows) == len({r["id"] for r in rows}) == 10
-    assert sum(r["kind"] == "probability" for r in rows) == 5
+    assert len(rows) == len({r["id"] for r in rows}) == 20
+    assert sum(r["kind"] == "probability" for r in rows) == 15
     assert sum(r["kind"] == "professor" for r in rows) == 5
     for row in rows:
         assert row["title"] and row["scenario"] and row["persona"]["role"]
