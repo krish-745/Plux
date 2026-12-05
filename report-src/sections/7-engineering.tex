@@ -1,0 +1,101 @@
+% 7-engineering: Engineering (10%), budget 1.9 pages
+\section{System architecture and engineering}
+\label{sec:eng}
+
+\subsection{Architecture and core models}
+Plux runs as one Docker Compose project on a single host
+(Figure~\ref{fig:arch}). PostgreSQL 16 with pgvector is the only store: the
+course graph, the question bank, student state, plans, memory and the log of
+model calls live in it. A FastAPI service holds the planner and verifier, the
+learning engine, the conversational agent and the \emph{model door}, the one
+module permitted to call a language model. The web application serves the
+student interface; a database viewer serves administrators; and a local
+text-to-speech service runs on CPU with no exposed port. All ports bind to
+localhost, and the only outbound call is to the model provider, through
+LiteLLM. The chat model is a GPT-5-class model (\texttt{gpt-5.6-terra}) at low
+reasoning effort by default; embeddings use \texttt{text-embedding-3-large}
+reduced to 768 dimensions and are precomputed in the seed data. Both are set
+only through environment variables.
+\todo{root compose and web build to be updated to the v2 front end; one line on
+why this model, from the model comparison}
+
+\begin{figure*}[t]\centering
+\figArch
+\caption{Deployment. Five services on one host; every model call leaves through
+the model door and LiteLLM.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Data flow}
+Data moves through three stages. Course pages, rules and notes are parsed into
+the course graph, each fact keeping its source (Section~\ref{sec:data}).
+Onboarding answers, placement, practice, projects, examinations and grades are
+written as evidence events, from which the learning engine recomputes the belief
+about each skill (Section~\ref{sec:pers}). The planner reads the profile, the goal
+and the graph, builds and verifies a plan, and the agent explains it, quoting
+only facts the graph holds (Figure~\ref{fig:teaser}).
+
+\subsection{The LLM--deterministic split}
+Our rule is that \emph{the model proposes and code decides}. Anything that must
+be correct every time, or identical on a re-run, is code; anything that needs
+language is the model (Table~\ref{tab:split}). Four arguments justify the split.
+Academic rules are not matters of opinion, and constraint checks are exact,
+cheap and stable in code. Mastery must be auditable, and code can show the
+events and the threshold behind a decision where a model can offer only a
+plausible account. Grading must not be persuadable, so the key never reaches the
+model before the student answers. And failures stay small: when a model call
+times out, code still holds a valid plan and the next step, and only the wording
+is lost.
+
+\begin{table}[t]\centering
+\caption{What the model proposes and what code decides.}
+\label{tab:split}
+\begin{tabular}{@{}p{0.45\columnwidth}p{0.47\columnwidth}@{}}
+\toprule
+Model & Code \\
+\midrule
+Conversation, explanations, hints & Credits, prerequisites, offerings,
+eligibility, hours \\
+Free text to schema fields & Field checks, retry, clarifying question \\
+Routing; side questions & Tool lists; staged writes \\
+Offline question generation & Item checks, vote counting \\
+Summaries; memory suggestions & Summary caps; memory gate \\
+Passage reranking & Placement, grading, mastery, proof \\
+ & Planning, verification, conflict repair \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness, cost and safety}
+The model door retries rate limits, timeouts and provider errors at most twice,
+honouring \texttt{Retry-After}, and a circuit breaker opens for 30 seconds after
+five failures within a minute. Without a model, or with the breaker open, Plux
+falls back to template text while planning, grading and the next step continue
+to work; if embeddings time out after 2.5 seconds, memory search falls back to
+word matching. Plans, grades and mastery are computed by code from stored state,
+so the same state yields the same plan. Cost is bounded by low default effort,
+per-call input and output caps, a daily ceiling of 500 model calls and 5,000
+embedding calls, and precomputed embeddings. Student text and retrieved
+documents are marked as data, tools are allow-listed per lane, writes are staged
+and checked, every outgoing sentence is validated, and personal data is redacted
+before any provider call. \todo{latency p50/p95 and cost per student from a
+real-model run; injection result; re-run check}
+
+\subsection{Scalability}
+State lives in PostgreSQL and the API keeps only rebuildable caches between
+requests, so further API workers can share one database. The planner is the
+heaviest step; it solves one student at a time under a time limit and reports a
+timeout rather than a partial plan. Graph queries are indexed recursive SQL. A
+per-student token budget is designed but not yet enforced. \todo{load test}
+
+\subsection{Trade-offs}
+A stricter proof rule lowers false proofs at the cost of more questions per
+skill; we accept the cost, because a false ``proven'' harms the student later
+more than a few extra questions now. The planner could reach a goal sooner by
+stacking credits, but it caps extra credits near a CGPA cut-off and keeps weekly
+minutes within the student's hours, since the survey shows that overloaded plans
+are abandoned. Tracking mastery at the level of skills rather than courses makes
+proof precise and lets one skill count across courses, at the price of many
+more items to write and check. Finally, assigning rules and scores to code costs
+flexibility of wording, and assigning language to the model costs certainty;
+the split keeps each cost where it does least harm.

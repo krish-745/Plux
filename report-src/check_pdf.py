@@ -13,7 +13,7 @@ flat = re.sub(r"\s+", " ", text).lower()
 # Guideline s1.4 and the rubric, phrased as the report should say them.
 REQUIRED = [
     "architecture", "core models", "data flow", "student profile", "reliability",
-    "evidence", "validat", "constraint", "conversation request", "memory", "evidence history",
+    "evidence", "validat", "constraint", "request in a conversation", "memory", "evidence history",
     "plan version", "past decisions", "context management", "context size", "deterministic",
     "survey", "personas", "acceptance criteri", "learning objectives", "learning journey",
     "personalisation strategy", "interest versus grades", "mastery criteria", "success metrics",

@@ -1,0 +1,90 @@
+% 5-mastery: Mastery Evaluation (15%), budget 2.8 pages
+\section{Mastery evaluation}
+\label{sec:mastery}
+
+The question a learning buddy must answer honestly is whether the student has
+acquired the target skill. Plux answers it with tested evidence only, a short
+adaptive placement, questions that pass both code and model checks, grading in
+code, and a deliberately conservative proof rule. Figure~\ref{fig:mastery}
+shows how these parts form a loop.
+
+\begin{figure}[t]\centering
+\figMastery
+\caption{The mastery loop. Placement, testing and the proof decision are code;
+teaching uses the model. Every step reads and writes the evidence log.}
+\label{fig:mastery}
+\end{figure}
+
+\subsection{Mastery criteria}
+Let $\hat\theta$ be the student's ability estimate on a skill, maintained by an
+Elo-style update, and $v$ its variance. A skill is \emph{proven} when three
+conditions hold together:
+\begin{equation}
+\underbrace{\sigma\bigl(\hat\theta - 1.28\sqrt{v}\bigr) \ge 0.75}_{\text{lower bound}},\quad
+\underbrace{D \ge 2}_{\text{distinct passes}},\quad
+\underbrace{y_{\text{last}} \ge 0.70}_{\text{last is a pass}},
+\label{eq:proof}
+\end{equation}
+where the first term is the lower edge of a one-sided 90\% band on the chance of
+answering a typical question correctly and $D$ counts different questions passed
+with a score of at least 0.70. Practice taps, module completion and self-reports
+cannot satisfy Eq.~\ref{eq:proof} on their own. Proof decays slowly without use
+(0.01 per day), and a proven skill returns for review when it falls due.
+
+\subsection{Adaptive diagnostic}
+Placement must be short. For each subject Plux keeps a posterior over ability
+on a grid of 81 points between $-4$ and $4$ logits, and models a correct answer
+as
+\begin{equation}
+\Pr(\text{correct}\mid\theta) = c_f + (1-c_f)\,\sigma\bigl(a(\theta-b)\bigr),
+\end{equation}
+with a guessing floor $c_f$ set by the question format. Algorithm~\ref{alg:diag}
+selects, at each step, the most informative question on a topic not yet asked.
+A subject stops after two questions if the answers agree and after three if
+they do not, and the whole placement is capped at eight questions across at
+most four subjects. Each answer is stored as a diagnostic evidence event
+($w_s = 1.2$), so placement feeds the same belief as everything else and never
+sets mastery directly.
+
+\begin{algorithm}[t]
+\caption{Adaptive placement}
+\label{alg:diag}
+\begin{algorithmic}[1]
+\Require subjects $S$ (at most 4), item pool $Q$
+\For{each subject $s \in S$ while asked $< 8$}
+  \State $p(\theta) \gets$ prior on 81-point grid
+  \Repeat
+    \State $q \gets \arg\max_{q \in Q_s,\ \text{new topic}} \mathrm{Info}(q \mid p)$
+    \State grade answer in code; $p(\theta) \gets$ Bayes update
+    \State log a diagnostic evidence event
+  \Until{2 asked and both agree, or 3 asked}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Question generation}
+Questions come from past papers, tutorials and assignments in the knowledge
+base, and from a generated set. Generation runs offline and never during a
+student's session. Every generated item first passes code checks: well-formed
+structure, a valid answer key and options, numeric answers that evaluate, no
+leak of the answer, anonymity, licence and near-duplicate detection. A model
+then answers the item blind, without the key, and a checklist judge reviews it,
+with code counting the votes. Only items marked verified or reviewed reach the
+live bank; 4,949 of the 4,963 generated questions are machine-checked
+(Section~\ref{sec:data}). \todo{judge agreement with human labels (kappa)}
+
+\subsection{Grading}
+Grading is performed by code. The answer key is never sent to the client or to
+the model before the student answers. Multiple-choice, numeric (with a
+tolerance) and short exact answers are graded against the key, and an item that
+cannot be graded records no evidence at all. Grading is therefore identical on
+every run and cannot be argued into a pass.
+
+\subsection{Reliability in simulation}
+Because the synthetic students' true mastery is known, simulation measures how
+often a rule declares a skill proven that is not in fact mastered. On 63 students,
+15 skills and three seeds, the previous rule falsely proved 6.7\% of skills
+(standard deviation 0.7 points), above our 5\% ceiling. An attempt to admit
+weaker evidence at half weight raised false proofs to about 40\% and was
+abandoned. The confidence-bound rule of Eq.~\ref{eq:proof} replaced the previous
+rule on 3~December. \todo{false-proof rate of the current rule on fresh seeds}

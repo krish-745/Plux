@@ -1,0 +1,101 @@
+% 4-adaptation: Adaptation (15%), budget 2.8 pages
+\section{Adaptation}
+\label{sec:adapt}
+
+A plan written in the first week is wrong by the fifth. Plux treats the plan as
+a sequence of versions, each caused by a named event, so that every change can
+be explained, compared and undone. This section describes what triggers a
+change, how a conflict between interest and evidence is resolved, how student
+overrides are honoured, and what Plux does when a request cannot be met.
+
+\subsection{Triggers and plan versions}
+Seven triggers can change a plan (Table~\ref{tab:triggers}). Each change runs
+the planner of Section~\ref{sec:pers} again, with past semesters frozen and the
+remaining ones re-solved, and stores a new version linked to its parent,
+together with the trigger, the reason and a diff of courses added, removed or
+moved and skills gained or lost. The student sees the diff and the reason, never
+an unexplained new plan.
+
+\begin{table}[t]\centering
+\caption{Adaptation triggers.}
+\label{tab:triggers}
+\begin{tabular}{@{}lp{0.62\columnwidth}@{}}
+\toprule
+Trigger & Fires when \\
+\midrule
+T1 Proficiency & a skill is proven \\
+T2 Struggle & ten attempts on a skill without success \\
+T3 No proof & a module is completed without proof \\
+T4 Divergence & interest and evidence disagree (Eq.~\ref{eq:diverge}) \\
+T5 Override & the student changes interests or rules \\
+T6 Goal switch & the student changes goal \\
+T7 Admin edit & a course fact changes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interest versus grades}
+When what a student wants and what the student can show disagree, Plux keeps
+the two signals separate and lets the student decide. Interests and goals order
+the week and select target skills; only tested evidence moves a mastery
+estimate. Divergence is detected rather than guessed: for a goal with target
+level $g$ on its skills, trigger T4 fires when
+\begin{equation}
+n \ge 4 \quad\text{and}\quad \Pr(m \ge g \mid \alpha,\beta) < 0.20,
+\label{eq:diverge}
+\end{equation}
+where $n$ is the number of assessments on the goal's target skills and $m$ the
+mastery under the Beta belief. Plux then offers two options and states the
+trade-off. Option~A closes the gap: the weekly schedule is rebuilt to raise the
+skill to 0.75 while the semester plan stays. Option~B pivots to the goal that
+best fits the evidence and re-solves the remaining semesters. Nothing changes
+until the student chooses, and Plux never changes a goal on its own. In the
+synthetic set, 24 profiles are tagged to exercise this path.
+
+\subsection{Student overrides}
+Students can reject a recommended course, restore it, change their goal or
+weekly hours (between 1 and 40), set interests, choose between offered options,
+and record or undo an assessment. A rejected course is excluded from every later
+solve. Rejecting a compulsory course is refused, and the refusal states the rule
+that makes it compulsory. Interests reorder the week but never alter a mastery
+estimate.
+
+\subsection{Impossible requests}
+Some requests cannot be met. When the constraint model is infeasible, Plux
+relaxes groups in a fixed order: the student's own rules first, then programme
+preferences, and never an institute rule. If the request is still impossible,
+Plux says so plainly, quotes the blocking rule, and searches for the nearest
+valid alternative (Algorithm~\ref{alg:nearest}). For ``take this course in
+semester~4'', it tries the closest other semesters, re-solves with the course
+pinned there, verifies the result, and offers the first plan that passes. When
+the rule data needed to decide is missing, as for a minor whose CGPA cut-off is
+unpublished, Plux says that it cannot decide rather than guessing.
+
+\begin{algorithm}[t]
+\caption{Nearest valid option for a pinned request}
+\label{alg:nearest}
+\begin{algorithmic}[1]
+\Require course $c$, requested term $t^\ast$, model $M$
+\For{$t$ in terms ordered by $|t - t^\ast|$, $t \ne t^\ast$}
+  \State $x \gets$ \Call{Solve}{$M \wedge x_{c,t}=1$}
+  \If{$x$ feasible \textbf{and} \Call{Verify}{$x$} $=\emptyset$}
+    \State \Return ``$c$ in term $t$'' with its diff
+  \EndIf
+\EndFor
+\State \Return blocking rule and a keep-goal suggestion
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{A worked example}
+\todo{one persona over two semesters with real course codes: initial plan, a
+rejected course, a struggle trigger and the resulting diff, generated from the
+running build}
+
+\subsection{Does the plan move as it should?}
+We test adaptation metamorphically on 132 development students: change one
+input and check that the plan moves in the expected direction, or that Plux
+states why it cannot. With fewer weekly hours the load fell or an infeasibility
+was stated with options in 97 of 97 cases; a better prerequisite score moved the
+plan forward in 97 of 97; removing a course replanned around it in 96 of 96; and
+a goal switch changed the plan in all 132 cases. A fifth relation, re-ordering
+the week as an examination approaches, is not yet implemented.

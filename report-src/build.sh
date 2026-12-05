@@ -16,7 +16,7 @@ printf '\\newcommand{\\teamcode}{\\detokenize{%s}}\n' "$code" > "$here/teamcode.
 command -v tectonic >/dev/null || { echo "tectonic not found (scoop install tectonic)"; exit 1; }
 tectonic --keep-logs --outdir "$build" "$here/main.tex"
 
-pages="$(grep -o 'FUNDA-MAIN-PAGES=[0-9]*' "$build/main.log" | tail -1 | cut -d= -f2)"
+pages="$(python -c "import pypdf,sys;print(sum(l.isdigit() for l in pypdf.PdfReader(sys.argv[1]).page_labels))" "$build/main.pdf")"
 echo "main content pages: ${pages:-?} (limit $max_pages)"
 [ -n "$pages" ] && [ "$pages" -le "$max_pages" ] || { echo "FAIL: main content over $max_pages pages"; exit 1; }
 

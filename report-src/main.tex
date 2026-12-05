@@ -1,17 +1,20 @@
 % End-term report: build with report-src/build.sh (never by hand).
-% Main content (sections 1-12) is budgeted to exactly 20 pages = 40 columns.
-% Title page and contents are front matter and do not count (guidelines s.5).
+% Main content (sections 1-9) must stay within 20 pages; sections follow the rubric weights.
+% Title page (with abstract) and contents are front matter and do not count (guidelines s.5).
 \documentclass[10pt,a4paper,twocolumn]{article}
 \usepackage[margin=18mm,columnsep=7mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \renewcommand{\familydefault}{\sfdefault} % Latin Modern Sans throughout
 \usepackage{microtype}
+\usepackage{amsmath,amssymb}
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tikz}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
 \usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}
 \usepackage[hidelinks]{hyperref}
 
@@ -24,24 +27,20 @@
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
 \setlength{\emergencystretch}{2em}
 \setlength{\textfloatsep}{10pt plus 2pt}
 \setlength{\dbltextfloatsep}{10pt plus 2pt}
+\algrenewcommand\algorithmiccomment[1]{\hfill{\color{black!55}$\triangleright$ #1}}
 
-% ---- skeleton helpers (remove once a section has real prose) ----
-\newcommand{\covers}[1]{{\color{gray}\textit{Rubric: #1}\par}\medskip}
-\newcommand{\slot}[2]{\subsection{#1}{\color{gray}[#2]\par}\vspace{1.2em}}
 % \todo{what is missing}: red marker for a claim the repo can't back yet. Remove all before submitting.
 \newcommand{\todo}[1]{{\color{red!75!black}\textbf{[TODO: #1]}}\typeout{FUNDA-TODO: #1}}
-% \placeholder{width}{height}{label}: dashed box where a figure or table will go.
+% \placeholder{width}{height}{label}: dashed box where a figure will go.
 \newcommand{\placeholder}[3]{\begin{tikzpicture}
   \draw[gray!60,dashed,rounded corners=2pt] (0,0) rectangle (#1-2pt,#2);
   \node[gray,align=center,text width=0.8*#1] at (0.5*#1,0.5*#2) {#3};
 \end{tikzpicture}}
-\newcount\colsleft
-% \reserve{n}: end the section after exactly n columns (2 columns = 1 page).
-\newcommand{\reserve}[1]{\colsleft=#1\relax
-  \loop\ifnum\colsleft>0 \mbox{}\vfill\newpage\advance\colsleft by -1\repeat}
 
 \begin{document}
 
@@ -50,36 +49,46 @@
 \pagenumbering{roman}
 \begin{titlepage}
   \centering
-  \vspace*{5cm}
+  \vspace*{3cm}
   {\Huge\bfseries Plux\par}
-  \vspace{0.6cm}
-  {\Large A personalised learning buddy for students\par}
-  \vspace{1.5cm}
-  {\large End-term report\par}
-  \vspace{0.4cm}
-  {\large Team \teamcode\par}
-  \vspace{0.4cm}
-  {\normalsize Inter IIT Tech Meet 15.0\par}
+  \vspace{0.5cm}
+  {\Large A personalised learning buddy that plans, teaches and proves\par}
+  \vspace{1.2cm}
+  {\large End-term report \quad$\cdot$\quad Team \teamcode\quad$\cdot$\quad Inter IIT Tech Meet 15.0\par}
+  \vspace{1.6cm}
+  \begin{minipage}{0.78\textwidth}
+  \textbf{Abstract.}\enspace
+  Students make many academic choices with little guidance, and general chat
+  assistants know neither their programme's rules nor what they have actually
+  learned. Plux is a learning buddy that keeps one valid semester plan, teaches
+  the next useful skill, proves mastery from tested evidence and adapts when the
+  evidence or the goal changes. Its design rests on a strict split: the language
+  model proposes, and deterministic code decides. Self-reports and grades set
+  priors; tested answers update a reliability-weighted Beta belief per skill; a
+  constraint solver builds each plan and an independent verifier re-checks it
+  against every academic rule; and a conservative confidence-bound rule decides
+  when a skill is proven. The knowledge base covers four programmes with every
+  fact traced to a hashed source. On 132 synthetic students the planner adapted
+  correctly in all 422 metamorphic cases; in real-model tests the buddy invented
+  no answer to 20 side questions and stored or leaked none of 18 memory probes.
+  We report open measurements and limitations alongside.
+  \end{minipage}
   \vfill
 \end{titlepage}
 \tableofcontents
 \clearpage
 
-% ---------------- main content: 20 pages ----------------
+% ---------------- main content: at most 20 pages ----------------
 \twocolumn
 \pagenumbering{arabic}
-\input{sections/01-problem}
-\input{sections/02-requirements}
-\input{sections/03-learning-design}
-\input{sections/04-architecture}
-\input{sections/05-knowledge-base}
-\input{sections/06-profile}
-\input{sections/07-plans}
-\input{sections/08-mastery}
-\input{sections/09-memory}
-\input{sections/10-llm-split}
-\input{sections/11-evaluation}
-\input{sections/12-engineering}
+\input{sections/1-intro}
+\input{sections/2-data}
+\input{sections/3-personalisation}
+\input{sections/4-adaptation}
+\input{sections/5-mastery}
+\input{sections/6-ux}
+\input{sections/7-engineering}
+\input{sections/8-evaluation}
 \typeout{FUNDA-MAIN-PAGES=\the\numexpr\value{page}-1\relax}
 
 \end{document}

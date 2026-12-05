@@ -1,0 +1,138 @@
+% 3-personalisation: Personalisation (15%), budget 2.8 pages
+\section{Personalisation}
+\label{sec:pers}
+
+Our personalisation strategy has two parts: an accurate, explainable estimate of
+what each student can do, and a plan that serves the student's goal within the
+programme's rules, the semester calendar and the hours the student actually has.
+This section describes the profile, how evidence updates it, and how plans are
+built and validated.
+
+\subsection{Profile representation}
+A profile has two parts. The \emph{record} holds facts: programme, semester,
+CGPA, completed courses and grades, backlogs, weekly hours, goals, interests,
+preferred formats and the student's own rules (for example, no classes before
+nine). The \emph{belief} holds, for each skill, an estimate of mastery together
+with its uncertainty. The belief is never edited directly: it is recomputed from
+an append-only log of evidence events, so every number shown to the student can
+be traced to the events that produced it.
+
+\subsection{Evidence and reliability weighting}
+Evidence differs in how far it can be trusted. A student's statement ``I know
+recursion'' is a claim; a timed examination answer is a measurement. Plux
+encodes this difference in two ways. Self-reports and course grades enter only
+as \emph{priors}: a verified grade starts the belief with more weight than a
+self-rating, which in turn outweighs the cohort average. Tested answers then
+update the belief, each scaled by a source weight $w_s$
+(Table~\ref{tab:weights}).
+
+\begin{table}[t]\centering
+\caption{Evidence sources and their reliability weights.}
+\label{tab:weights}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Source & $w_s$ & Can prove? \\
+\midrule
+Practice tap in a lesson & 0.3 & never \\
+Diagnostic question & 1.2 & yes \\
+Active exercise & 1.8 & yes \\
+Graded project & 3.3 & yes \\
+Examination or mock & 5.0 & yes \\
+Module completed & 0 & never \\
+Self-report, course grade & prior & never alone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an answer with raw score $y \in [0,1]$ on the student's $k$-th attempt, the
+effective weight is
+\begin{equation}
+w = w_s\Bigl(1+\tfrac{a}{100}\Bigr)\,e^{-0.15(k-1)}\,\tau\,\gamma,
+\label{eq:weight}
+\end{equation}
+where $a$ is the assessment's share of the course mark, $\tau \le 1$ penalises
+very slow answers and $\gamma = 0.3$ when an answer is both very fast and wrong
+(a likely guess), $\gamma = 1$ otherwise. The score is corrected for the item's
+difficulty $b_i$,
+\begin{equation}
+\tilde y = \sigma\bigl(\operatorname{logit}(y) - b_i\bigr),
+\end{equation}
+and the skill's Beta belief is updated as
+\begin{equation}
+\alpha \leftarrow \alpha + w\,\tilde y, \qquad
+\beta \leftarrow \beta + w\,(1-\tilde y),
+\end{equation}
+after a slow decay towards the prior. A hidden-Markov step allows a skill to be
+learned between attempts. Figure~\ref{fig:update} traces one update. The
+weights were chosen in simulation on synthetic students of known skill, not
+fitted to real learning data; we state this in the product and will refit them
+once real usage exists.
+
+\begin{figure}[t]\centering
+\figUpdate
+\caption{One evidence update: weight by source (Eq.~\ref{eq:weight}), correct
+for difficulty, update the Beta belief, then test the proof rule of
+Section~\ref{sec:mastery}.}
+\label{fig:update}
+\end{figure}
+
+\subsection{Plan generation}
+Plans are computed, not written. The language model's role ends before planning
+begins: it converts free text such as ``a lighter load next semester, nothing
+before nine'' into schema fields whose values must be identifiers that exist in
+the graph. Code validates those fields; a failed parse is retried once, after
+which Plux asks a clarifying question. A vague goal likewise triggers a
+clarifying question rather than a guess.
+
+The planner then formulates the remaining semesters as a constraint
+satisfaction problem and solves it with the CP-SAT solver of Google OR-Tools.
+Let $x_{c,t} \in \{0,1\}$ indicate that course $c$ is taken in term $t$. Every
+academic rule is a named group of constraints, for example
+\begin{align}
+\textstyle\sum_{c} \mathrm{cr}_c\, x_{c,t} &\le C_t &&\forall t, \\
+x_{c,t} &\le \textstyle\sum_{t'<t} x_{p,t'} &&\forall (p \to c),\ t, \\
+x_{c,t} &= 0 &&\text{if } c \notin \mathrm{Offered}(t)\cup\mathrm{Eligible},
+\end{align}
+for credit caps, prerequisites, and offerings and eligibility (year, semester,
+minimum CGPA). Further groups cover core courses, one course per elective slot,
+contact hours, the online-credit allowance, open-elective limits, mutually
+exclusive course pairs, a lock on the semester already registered, and a cap on
+extra credits for students near a CGPA cut-off. Since 5~December, minors count
+towards the ordinary credit caps. Code then assembles the semester plan and a
+weekly schedule from the solution.
+\todo{state the objective terms exactly from the solver code}
+
+\subsection{Validation against all constraints}
+A solver can be correct while the surrounding code is not, so every plan is
+re-checked by an independent verifier that recomputes each rule from the stored
+facts (Algorithm~\ref{alg:plan}). It checks the semester window, unknown or
+duplicate courses, courses already passed or rejected, offerings, CGPA
+eligibility, per-semester and total credit caps, contact hours, the online
+allowance, prerequisites, programme and slot rules, and the weekly minutes
+against the student's available hours. A plan with any violation is rejected
+and never shown, and every course in a displayed plan is a real course code from
+the knowledge base. Figure~\ref{fig:validate} shows the flow.
+
+\begin{algorithm}[t]
+\caption{Plan, verify, explain}
+\label{alg:plan}
+\begin{algorithmic}[1]
+\Require profile $P$, goal $G$, graph $K$, student rules $R_u$
+\State $(G, R_u) \gets$ \Call{ParseAndCheck}{text} \Comment{model, then code}
+\State $M \gets$ \Call{BuildModel}{$P, G, K, R_u$} \Comment{named groups}
+\State $x \gets$ \Call{Solve}{$M$}
+\If{$x$ infeasible}
+  \State \Return \Call{Repair}{$M$} \Comment{Algorithm~\ref{alg:nearest}}
+\EndIf
+\State $V \gets$ \Call{Verify}{$x, P, K$} \Comment{from scratch}
+\If{$V \neq \emptyset$} \State \Return reject \EndIf
+\State store new version with diff; \Return \Call{Explain}{$x$}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]\centering
+\figValidate
+\caption{Code builds the plan and an independent verifier accepts or rejects
+it; the model only interprets the request and words the explanation.}
+\label{fig:validate}
+\end{figure}
