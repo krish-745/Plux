@@ -282,7 +282,7 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
   })
 
   return (
-    <main className="ar1-page" data-bell={bell}>
+    <main className="ar1-page" data-bell={bell} data-peek-end>
       <div className="ar1-field">
         <div className="ar1-side">
           <header className="ar1-head">
@@ -439,8 +439,8 @@ export default function Arena() {
         ) : talkOpp && talkAxis ? (
           <TalkRoom key={hash} o={talkOpp} axis={talkAxis} onLeave={() => (location.hash = '')} />
         ) : room ? <ArenaScreen /> : <Home key={goal} goal={goal} setGoal={setGoal} onEnter={enter} onStudio={openStudio} />}
-        {/* Arena's view never scrolls (lead, 5 Dec): the place pulls (PlacePeek) lie over it, so the first scroll pulls
-            the next place's card straight in (peek-places.css). A room is a session: the pulls hold off there. The
+        {/* Arena's view never scrolls (lead, 5 Dec): it rests at its end with the next place's card showing, so the
+            first scroll pulls it (peek-places.css, data-peek-end). A room is a session: the pulls hold off there. The
             marker goes after the page: first, it was taken for the page and the cards were seated above the room. */}
         {room && <span data-peek-hold="start end" hidden />}
       </Surface>

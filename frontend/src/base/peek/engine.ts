@@ -450,7 +450,9 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
     }
     const reach = reachPx()
     const was = approach
-    approach = k.scrollHeight > k.clientHeight + reach && reach > 0 ? clamp01(1 - left / reach) : 0
+    /* a page that fits the screen with its card already showing (data-peek-end: Arena) is at its end at rest */
+    const fits = pageEl.hasAttribute('data-peek-end') && k.scrollHeight <= k.clientHeight + 1
+    approach = fits ? 1 : k.scrollHeight > k.clientHeight + reach && reach > 0 ? clamp01(1 - left / reach) : 0
     for (const el of chrome) el.toggleAttribute('data-shown', approach > 0.92 || R > 0.5)
     if (approach !== was && mode === 'idle') {
       paint()
