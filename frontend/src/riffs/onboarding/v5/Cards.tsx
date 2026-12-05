@@ -14,7 +14,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { t } from './copy'
 import type { ApiReveal } from './api'
-import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type SubjectResult } from './script'
+import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, parseGradePoint, pastCores, resultWords, type SubjectResult } from './script'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
 
@@ -136,6 +136,42 @@ export function Grades({ onPick }: { onPick: (way: 'upload' | 'type' | 'skip', f
         </label>
         <button type="button" className="pill matte" onClick={() => onPick('type')}>{t('gradesType')}</button>
         <Quiet onClick={() => onPick('skip')}>{t('gradesSkip')}</Quiet>
+      </div>
+    </Card>
+  )
+}
+
+/** T262: a grade point per earlier core they passed, all optional. Only filled rows are sent (background.grades). */
+export function CoreGrades({ rows, onDone }: { rows: { code: string; name: string }[]; onDone: (grades: Record<string, number>) => void }) {
+  const [typed, setTyped] = useState<Record<string, string>>({})
+  const bad = rows.some((r) => (typed[r.code] ?? '').trim() !== '' && parseGradePoint(typed[r.code]!) === undefined)
+  const send = () => {
+    const out: Record<string, number> = {}
+    for (const r of rows) {
+      const g = parseGradePoint(typed[r.code] ?? '')
+      if (g !== undefined) out[r.code] = g
+    }
+    onDone(out)
+  }
+  return (
+    <Card label="Grades by course">
+      <span className="v2-card-label">{t('gradesLabel', { cgpa_max: 10 })}</span>
+      <table className="v2-rows">
+        <tbody>
+          {rows.map((r, n) => (
+            <tr key={r.code} style={i(n)}>
+              <td>{r.name}</td>
+              <td className="v2-num">
+                <input className="pill matte" inputMode="decimal" size={4} aria-label={`Grade point for ${r.name}`} aria-invalid={(typed[r.code] ?? '').trim() !== '' && parseGradePoint(typed[r.code]!) === undefined}
+                  value={typed[r.code] ?? ''} onChange={(e) => setTyped((x) => ({ ...x, [r.code]: e.target.value }))} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="v2-row">
+        <Go off={bad} onClick={send}>{t('gradesTypedGo')}</Go>
+        <Quiet onClick={() => onDone({})}>{t('gradesSkip')}</Quiet>
       </div>
     </Card>
   )

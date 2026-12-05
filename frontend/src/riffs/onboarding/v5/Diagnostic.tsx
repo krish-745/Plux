@@ -16,12 +16,15 @@ export interface DiagView {
   say: string
   /** The run is over: the last answer stays picked, Plux's feedback reads, and Continue (or Enter) moves on. */
   end?: boolean
+  /** v5: a "pick all that apply" question (msq): tiles toggle and Answer sends them together. */
+  multi?: boolean
 }
 
-export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagView; onAnswer: (pick: string, sure: boolean) => void; onContinue: () => void }) {
+export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagView; onAnswer: (pick: string, sure: boolean, picks?: string[]) => void; onContinue: () => void }) {
   const [picked, setPicked] = useState<string | null>(null)
   const [guess, setGuess] = useState(false)
   const [typed, setTyped] = useState('')
+  const [many, setMany] = useState<string[]>([])
   const first = useRef<HTMLButtonElement>(null)
   const opts = view.q.options.filter((o) => o !== DONT)
 
@@ -29,11 +32,21 @@ export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagV
     setPicked(null)
     setGuess(false)
     setTyped('')
+    setMany([])
     first.current?.focus({ preventScroll: true })
   }, [view.q])
 
+  function send() {
+    if (picked || !many.length) return
+    const set = opts.filter((o) => many.includes(o))
+    setPicked(set.join(', '))
+    setTimeout(() => onAnswer(set.join(', '), !guess, set), 420)
+  }
+
   function pick(o: string) {
     if (picked) return
+    /* msq: a tile toggles; Answer (below) sends the set. Don't know still answers at once. */
+    if (view.multi && o !== DONT) return setMany((m) => (m.includes(o) ? m.filter((x) => x !== o) : [...m, o]))
     setPicked(o)
     setTimeout(() => onAnswer(o, o !== DONT && !guess), 420)
   }
@@ -80,8 +93,9 @@ export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagV
               ref={i === 0 ? first : undefined}
               type="button"
               className="v2-tile"
-              data-picked={picked === o || undefined}
-              data-dim={(picked && picked !== o) || undefined}
+              aria-pressed={view.multi ? many.includes(o) : undefined}
+              data-picked={(view.multi ? many.includes(o) : picked === o) || undefined}
+              data-dim={(picked && !(view.multi ? many.includes(o) : picked === o)) || undefined}
               style={{ '--i': i } as CSSProperties}
               onClick={() => pick(o)}
             >
@@ -90,6 +104,11 @@ export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagV
             </button>
           ))}
         </div>
+        {view.multi && !view.end && (
+          <div className="v2-row">
+            <button type="button" className="pill accent matte" disabled={!many.length || !!picked} onClick={send}>Answer</button>
+          </div>
+        )}
         <div className="v2-diag-foot">
           {view.end ? (
             <button type="button" className="pill matte accent v2-diag-go" onClick={onContinue} autoFocus>
