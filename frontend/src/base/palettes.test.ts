@@ -24,6 +24,9 @@ describe.each(PALETTES.map((p) => [p.id, p] as const))('%s', (_, p) => {
   it('keeps card titles readable', () => {
     for (const [fill, ink] of Object.values(p.cards)) expect(contrast(rgbOf(ink), rgbOf(fill))).toBeGreaterThanOrEqual(3)
   })
+  it('keeps text readable on its own card stock', () => {
+    for (const fill of p.stock ?? []) expect(contrast(rgbOf(p.paper), rgbOf(fill))).toBeGreaterThanOrEqual(7)
+  })
   it('runs the sky from dark to light', () => {
     const l = p.sky.map((c) => lum(rgbOf(c)))
     expect([...l].sort((a, b) => a - b)).toEqual(l)

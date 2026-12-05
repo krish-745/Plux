@@ -204,7 +204,7 @@ describe('Make me notes beside the lesson (NAV-05, NB-09)', () => {
   }, 30000)
   it('a topic with no class notes says so, and offers nothing made up', async () => {
     const pane = await openNotes('sql')
-    expect(within(pane).getByText(/No class notes for this topic yet/)).toBeTruthy()
+    expect(within(pane).getByText(/No class notes for this topic/)).toBeTruthy()
     expect(within(pane).queryByRole('button', { name: /Make me notes/ })).toBeNull()
   }, 30000)
 })

@@ -1,6 +1,6 @@
 'use client'
 import { usePathname } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import { versions } from '@/riffs/versions'
 
 /* visual-riffs: the version pager, bottom left. Development only, like Agentation: the production build drops it,
@@ -20,5 +20,12 @@ export default function RiffsMount() {
       destroy?.()
     }
   }, [pathname])
-  return null
+  /* DialKit, top right, on every riff (the riffs register their dials through useDials but never mounted the panel).
+     Development only and loaded on demand, with its stylesheet, so the production build carries neither. */
+  const [Dials, setDials] = useState<ComponentType<{ position: 'top-right'; theme: 'dark'; defaultOpen: boolean }> | null>(null)
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'development' || !pathname?.startsWith('/riffs/') || Dials) return
+    void Promise.all([import('dialkit'), import('@/base/dialkit.css')]).then(([m]) => setDials(() => m.DialRoot))
+  }, [pathname, Dials])
+  return Dials && pathname?.startsWith('/riffs/') ? <Dials position="top-right" theme="dark" defaultOpen={false} /> : null
 }

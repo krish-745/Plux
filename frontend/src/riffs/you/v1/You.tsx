@@ -51,13 +51,14 @@ import { fontsReady, front } from '@/base/pass/badge'
 import { SECTIONS } from './sections'
 import UnderTabs from './Tabs'
 import { record } from './record'
+import { CHALK, tierOf } from './data'
 import { advice, HEX, LIGHTS, useDots } from './Field'
 import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
 
 /* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
 function PassColumn() {
-  useTrack(you)
+  useTrack(you, record)
   const f = face()
   const dots = useDots()
   /* the back of the pass is the overview: every dot Plux holds, and the part the open tab is about lit */
@@ -81,6 +82,7 @@ function PassColumn() {
           size={0.7}
           strapLength={0.5}
           intro={false}
+          chalk={CHALK[tierOf(record.points + record.spent).tier]}
         />
       </div>
       <button type="button" className="pill small matte yo-turn" onClick={() => act.turn()}>

@@ -75,7 +75,7 @@
    so what shows is the braces and the edges of the word either side, moving in the house wind. Fades with the floats
    when the card opens. */
 .ob-drift { display: none; }
-[data-look='ascii'] .ob-drift { display: block; position: absolute; left: 50%; top: 50%; width: max(1500px, 125vw); aspect-ratio: 1; translate: -50% -50%; object-fit: contain; opacity: 0.08; transition: opacity 400ms ease; }
+[data-look='ascii'] .ob-drift { display: block; position: absolute; left: 50%; top: 50%; width: max(1500px, 125vw); aspect-ratio: 1; translate: -50% -50%; object-fit: contain; opacity: 0.08; transition: opacity 400ms ease; filter: var(--drift-tint, url(#drift-alpha)); }
 [data-look='ascii'] .onb.open .ob-drift { opacity: 0; }
 
 /* ---------- Empty states (full views only): the place's own icon, drifting, above the sentence ----------

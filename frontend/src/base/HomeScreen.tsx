@@ -145,7 +145,7 @@ export default function HomeScreen() {
           </a>
         ))}
         {view === 'coming' && (
-          <a className="row-card" href="#fork" data-req="HOME-08" onPointerEnter={(e) => touch('Semester ends soon. We’ll look at both journeys together.', 'asking', e)} onPointerLeave={untouch}>
+          <a className="row-card" href="#fork" data-req="HOME-08" onPointerEnter={(e) => touch('Semester ends soon. Choose how both journeys share the week.', 'asking', e)} onPointerLeave={untouch}>
             <span className="row-face">
               <Face mood="asking" size={44} />
             </span>

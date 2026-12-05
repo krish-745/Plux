@@ -199,3 +199,17 @@
 
 /* the home leaves the dock's room itself (its bottom padding), so the shell's dock spacer would only add a scroll */
 html:not([data-edition='proto']) body:has(.ar1-page)::after { display: none; }
+
+/* ── One Plux: it leaves the header for the ring (usePluxToRing in Arena.tsx) ──
+   While it referees, the header's spot stands empty; it comes back when the student leaves the ring. Before it has
+   landed, the ring's face and its call wait unseen (the flight's own keyframes show the face as it travels). */
+html[data-plux-out] .mascot { opacity: 0; transform: scale(0.3); pointer-events: none; transition: opacity 180ms ease-out, transform 260ms var(--ease-settle); }
+.ar1-stage[data-plux='home'] .ak-ring-ref, .ar1-stage[data-plux='home'] .ak-ref-call { opacity: 0; }
+.ar1-stage[data-plux='ring'] .ak-ref-call { animation: ar1-call-in 320ms var(--m-out, ease-out) both; }
+@keyframes ar1-call-in { from { opacity: 0; translate: 0 6px; scale: 0.96; } }
+.ar1-stage .ak-ring-ref[role='button'] { cursor: pointer; outline: none; }
+.ar1-stage .ak-ring-ref[role='button']:focus-visible .ak-ref-face { outline: 2px solid var(--brand-amber); outline-offset: 4px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-plux-out] .mascot { transition: opacity 120ms linear; transform: none; }
+  .ar1-stage[data-plux='ring'] .ak-ref-call { animation: none; }
+}

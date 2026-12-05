@@ -2,6 +2,8 @@
  * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
  * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
  */
+import { placeHref } from './places'
+import { goPlace } from './placeNav'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
@@ -267,9 +269,9 @@ function createBoard(mvp = false, showTour = true) {
   }
 
   const LEAVE = [
-    { href: '#today', icon: 'home', t: 'Home', i: 2 },
-    { href: '#map', icon: 'map', t: 'Plan', i: 1 },
-    { href: '#you', icon: 'user', t: 'You', i: 0 }
+    { href: placeHref('today'), icon: 'home', t: 'Home', i: 2 },
+    { href: placeHref('map'), icon: 'map', t: 'Plan', i: 1 },
+    { href: placeHref('you'), icon: 'user', t: 'You', i: 0 }
   ]
 
 
@@ -1136,7 +1138,7 @@ function createBoard(mvp = false, showTour = true) {
   /** Out of a lesson goes to a blank board. Out of a blank board goes home. */
   function exitBoard() {
     if (S.phase === 'idle') {
-      location.hash = 'today'
+      void goPlace(placeHref('today'))
       return
     }
     reset()
@@ -1763,7 +1765,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   void b.teach()
                 }}
               >
-                Don’t ask before lessons
+                Skip lesson prompts
               </button>
             </div>
           </section>
@@ -1998,7 +2000,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <button className="pill dark" onClick={() => void b.startLesson()}>
                       Try a fresh tree
                     </button>
-                    <a className="pill outline" href="#today">
+                    <a className="pill outline" href={placeHref('today')}>
                       Back to today
                     </a>
                   </div>
@@ -2223,7 +2225,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   <i style={{ transform: 'scaleX(0.14)' }} />
                 </div>
                 <button className="pill accent" onClick={() => (S.topicsOpen = false)}>
-                  Go to next topic <Icon name="arrow" size={15} />
+                  Next topic <Icon name="arrow" size={15} />
                 </button>
               </div>
               <ul className="units">
@@ -2273,7 +2275,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 ))}
               </div>
               <textarea rows={3} placeholder="Tell us what you saw (optional)" aria-label="Details" />
-              <p className="muted">This moment on the board is attached for you.</p>
+              <p className="muted">This board moment is attached.</p>
               <button className="pill accent block">Send</button>
             </form>
           </div>
@@ -2321,7 +2323,7 @@ function TopicsSheet({ b }: { b: Board }) {
           <ProgressIndicator className="ui-progress-ind" />
         </ProgressTrack>
       </Progress>
-      <p className="mv-topics-next">Next: deleting a node. Then 11 more before the mid-sem.</p>
+      <p className="mv-topics-next">Next: delete a node. 11 more before mid-sem.</p>
       <ul className="mv-topics">
         {units.map((u) => (
           <li key={u.t} className={cx({ now: u.now })} aria-current={u.now ? 'step' : undefined}>
@@ -2389,10 +2391,10 @@ function MakeNotes({ card }: { card: string }) {
     <section className="mv-make-notes" aria-label="Make me notes">
       <h4>From your class notes</h4>
       {!lines.length ? (
-        <p className="muted">No class notes for this topic yet. Add a page in Notebook and Plux can draft from it.</p>
+        <p className="muted">No class notes for this topic. Add a Notebook page for Plux to draft from.</p>
       ) : kept ? (
         <p className="muted">
-          <Icon name="check" size={13} /> Your notes for this are in the Notebook.
+          <Icon name="check" size={13} /> Your notes are in the Notebook.
         </p>
       ) : !open ? (
         <button className="pill small ghosted" onClick={() => makeNotes(`Notes for ${skill}`, [skill!])}>
@@ -2764,7 +2766,7 @@ function SceneEnd({ b }: { b: Board }) {
         {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
         {reveal ? (
           <div className="row">
-            <a className="pill dark" href="#today">
+            <a className="pill dark" href={placeHref('today')}>
               Back to today
             </a>
             <a className="pill outline" href="#board">
@@ -2776,7 +2778,7 @@ function SceneEnd({ b }: { b: Board }) {
           <a className="pill dark" href="#board">
             Another lesson
           </a>
-          <a className="pill outline" href="#today">
+          <a className="pill outline" href={placeHref('today')}>
             Back to today
           </a>
         </div>

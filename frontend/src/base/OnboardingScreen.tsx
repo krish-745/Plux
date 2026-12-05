@@ -50,7 +50,7 @@ const CHECKS: Record<PersonaId, { first: Q; harder: Q; easier: Q }> = {
     easier: { skill: 'arrays', ask: 'Let’s try this one. What is a[2] if a = [4, 9, 1, 7]?', options: ['4', '9', '1', DONT], right: '1' }
   },
   pm: {
-    first: { skill: 'metrics', ask: 'Signups are up 40%, but weekly users are flat. What do you check first?', options: ['Ad spend', 'Whether new signups come back', 'App store rating', DONT], right: 'Whether new signups come back' },
+    first: { skill: 'metrics', ask: 'Signups are up 40%, but weekly use is flat. What do you check first?', options: ['Ad spend', 'Whether new signups come back', 'App store rating', DONT], right: 'Whether new signups come back' },
     harder: { skill: 'interviews', ask: 'Which question gets you the most honest answer?', options: ['Would you pay for this?', 'How did you solve this last time?', 'Do you like the idea?', DONT], right: 'How did you solve this last time?' },
     easier: { skill: 'problem', ask: 'Let’s try this one. Which of these is a problem, not a solution?', options: ['We need an app', 'Students miss deadlines', 'Add a calendar', DONT], right: 'Students miss deadlines' }
   }
@@ -59,7 +59,7 @@ const LINES: Record<PersonaId, Record<string, (n: string) => string>> = {
   sde: {
     Warm: (n) => `${n}, take your time. At 3 you turned left, so let's walk it down together.`,
     Crisp: (n) => `${n}, wrong turn at 3. Smaller goes left. Try again.`,
-    Strict: (n) => `${n}, you've made this mistake twice. Show me the rule first.`
+    Strict: (n) => `${n}, that mistake came up twice. Show me the rule first.`
   },
   pm: {
     Warm: (n) => `${n}, nice start. That question led them a little, so let's rewrite it together.`,
@@ -252,7 +252,7 @@ export default function OnboardingScreen() {
       return v
     })
   })()
-  const cta = step === 'testout' && inBeats ? 'Got it' : step === 'testout' && !testDone ? (tests.length === testQs.length - 1 ? 'Check it' : 'Next question') : step === 'meet' ? 'Sounds good' : step === 'reveal' ? 'Open my plan' : step === 'check' && !results.length ? 'Next question' : 'Continue'
+  const cta = step === 'testout' && inBeats ? 'Got it' : step === 'testout' && !testDone ? (tests.length === testQs.length - 1 ? 'Check it' : 'Next question') : step === 'meet' ? 'Sounds good' : step === 'reveal' ? 'Open plan' : step === 'check' && !results.length ? 'Next question' : 'Continue'
   const skippable = ['sharpen', 'claim'].includes(step)
   const [missing, setMissing] = useState('')
   const wrap = useRef<HTMLElement>(null)

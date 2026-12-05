@@ -37,6 +37,7 @@ import './studio/full.css'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
+import { placeSeen } from '@/base/placeNav'
 import TopBar from '@/base/TopBar'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
@@ -104,6 +105,59 @@ function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => voi
   )
 }
 
+/**
+ * One Plux (taste.md: the mascot lives once, in the header). Plux's home is the top-right of the header; on Arena it
+ * walks out of there and onto the ring to referee, and the header spot stands empty until it goes back (when the
+ * student leaves the ring). First visit: it flies the path (a FLIP from the header face to the ring's), then its call
+ * appears. A revisit or reduced motion: it's simply on the ring. Tapping the referee is tapping the header Plux.
+ */
+function usePluxToRing() {
+  const [at, setAt] = useState<'home' | 'ring'>(() => (placeSeen('arena') ? 'ring' : 'home'))
+  useEffect(() => {
+    const root = document.documentElement
+    const ref = document.querySelector<HTMLElement>('.ar1-stage .ak-ring-ref')
+    const ask = () => document.querySelector<HTMLElement>('.mascot')?.click()
+    const key = (e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), ask())
+    if (ref) {
+      ref.setAttribute('role', 'button')
+      ref.tabIndex = 0
+      ref.setAttribute('aria-label', 'Ask Plux')
+      ref.addEventListener('click', ask)
+      ref.addEventListener('keydown', key)
+    }
+    let anim: Animation | null = null
+    const quiet = placeSeen('arena') || matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = setTimeout(() => {
+      root.dataset.pluxOut = ''
+      const from = document.querySelector('.mascot')?.getBoundingClientRect()
+      const to = ref?.getBoundingClientRect()
+      if (!quiet && ref && from && to && from.width && to.width) {
+        const dx = from.left + from.width / 2 - (to.left + to.width / 2)
+        const dy = from.top + from.height / 2 - (to.top + to.height / 2)
+        const s = from.width / to.width
+        /* out of the header and down in an arc: it lifts a little first, then drops onto the back ropes */
+        anim = ref.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 1 },
+            { transform: `translate(${dx * 0.55}px, ${dy * 0.7 - 36}px) scale(${(s + 1) / 2})`, offset: 0.45 },
+            { transform: 'none', opacity: 1 }
+          ],
+          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        )
+        anim.onfinish = () => setAt('ring')
+      } else setAt('ring')
+    }, quiet ? 0 : 420)
+    return () => {
+      clearTimeout(t)
+      anim?.cancel()
+      delete root.dataset.pluxOut
+      ref?.removeEventListener('click', ask)
+      ref?.removeEventListener('keydown', key)
+    }
+  }, [])
+  return at
+}
+
 function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void }) {
   const offer = OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
@@ -147,6 +201,8 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
     return () => clearTimeout(t)
   }, [looked, pick])
 
+  const plux = usePluxToRing()
+
   /* the bell: the slide waits on Touch gloves, then Go (the clash); the page turns once its check rests in the middle */
   const go = () => new Promise<void>((done) => {
     setBell('set')
@@ -178,7 +234,7 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
           </nav>
         </div>
 
-        <section className="ar1-stage" data-bell={bell} aria-label="The match">
+        <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
           {/* the record, up top on the right: every match so far, one cell each */}
           <section className="ar1-played" aria-labelledby="ar1-played">
             <h2 id="ar1-played">Played <span>{PLAYED.length} matches</span></h2>

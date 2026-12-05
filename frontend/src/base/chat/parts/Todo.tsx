@@ -16,7 +16,7 @@ export function TodoList({ items, title = 'Plux’s plan' }: { items: readonly T
   const running = items.find((t) => t.state === 'running')
   const failed = items.filter((t) => t.state === 'failed').length
   const started = items.filter((t) => t.state !== 'pending')
-  const head = n === 0 ? 'Nothing to plan' : finished ? `Did ${n} ${n === 1 ? 'step' : 'steps'}` : started.length ? `Working through the plan, ${done} of ${n}` : `Planned ${n} steps`
+  const head = n === 0 ? 'Nothing to plan. Add a step.' : finished ? `Did ${n} ${n === 1 ? 'step' : 'steps'}` : started.length ? `Working through the plan, ${done} of ${n}` : `Planned ${n} steps`
   return (
     <div className="cht-pt cht-todo">
       <ToolBox icons={['list']} title={head} label={title} shine={!!running} bad={failed} open={(started.length > 0 && !finished) || failed > 0}>

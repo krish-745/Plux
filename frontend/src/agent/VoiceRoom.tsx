@@ -283,7 +283,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
             <button type="button" className="pill ghosted" onClick={() => (setMode('text'), call.start())}>
               Type instead
             </button>
-            <small>Uses your microphone level only, if you allow it.</small>
+            <small>Uses mic level only, if you allow it.</small>
           </div>
         ) : call.ended ? (
           <div className="vr-end">{end}</div>
@@ -300,7 +300,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
                 onPointerLeave={() => call.mood === 'listening' && call.press(false)}
               >
                 <Icon name="mic" bold size={20} />
-                {call.mood === 'listening' ? 'Let go to send' : 'Hold to talk'}
+                {call.mood === 'listening' ? 'Release to send' : 'Hold to talk'}
                 <kbd className="ui-kbd">Space</kbd>
               </button>
             ) : (
