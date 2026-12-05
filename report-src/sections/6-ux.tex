@@ -25,7 +25,14 @@ the degree route and the skills each course covers, with every change explained.
 with memory settings and data export.
 
 \begin{figure*}[t]\centering
-\placeholder{\textwidth}{6cm}{Figure: four screens from the running v2 build: onboarding, Today, Plan, Arena (to capture)}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{cccc}
+\includegraphics[width=0.235\textwidth]{img/journey-a-onboarding.png} &
+\includegraphics[width=0.235\textwidth]{img/journey-b-today.png} &
+\includegraphics[width=0.235\textwidth]{img/journey-c-plan.png} &
+\includegraphics[width=0.235\textwidth]{img/journey-d-arena.png} \\
+(a) Onboarding & (b) Today & (c) Plan & (d) Arena
+\end{tabular}
 \caption{The journey through Plux: (a) onboarding, (b) Today, (c) Plan, (d)
 Arena.}
 \label{fig:journey}
@@ -52,12 +59,79 @@ blocks any reply that names a course or prerequisite absent from the graph.
 \label{fig:request}
 \end{figure}
 
+The guard and the tool loop are bounded by code, not by the model's judgement.
+The guard has three families of fixed patterns, for abuse, for distress such as
+self-harm, and for questions about whether the buddy is a person or an AI. Each
+is answered with a fixed reply, and a distress message also surfaces campus
+contacts such as the counselling service or a helpline, matched from what the
+student asks about; none of these replies calls the model. The tool loop runs at
+most four rounds. A new round may start only within the first 12 seconds of a
+turn, the whole turn has a 20-second deadline, and a failed provider call is
+retried at most twice inside that deadline. The deadline was raised from 12
+seconds after a real two-round turn took between five and thirteen seconds and
+the earlier, tighter cut-off sent that turn to its fallback. If the deadline is
+reached or the model is unavailable, the student receives a fixed reply with no
+staged writes, so a slow turn can never leave half a change behind.
+
 A vague goal (``something in AI'') produces a clarifying question with options
 drawn from the goals in the graph, never a silent guess. A side question is
 answered from the student's notes where possible, or declined when the notes do
 not support an answer, after which the conversation returns to the plan. In a
 scripted evaluation of 20 side questions against the real model, Plux invented
 no answer, wrongly declined none, and returned to the plan every time.
+
+The lane is chosen by code and never by the model. A message goes to the side
+lane when the student marks it as a side question, types a side-question prefix
+or asks while looking at a practice item; it goes to the off-record lane when the
+student has switched recording off; a system event goes to the system lane; and
+everything else goes to the main lane. In a role-play practice only a single tool
+that ends the exercise is offered, and no write tool is. Table~\ref{tab:lanes}
+shows the allowlists. The off-record lane offers no tools at all, so nothing said
+there can change the plan or be remembered. When a turn contains text the student
+did not type, such as a retrieved passage, the tools that write (profile update,
+plan change, forget) are removed for that turn, so a document containing an
+instruction cannot edit the plan. The main lane alone also offers a read-only
+tool that previews the cost of switching to a different plan.
+
+\begin{table}[t]\centering
+\caption{Tools offered per lane. The three write tools (last row) are dropped on
+a turn that carries untrusted text.}
+\label{tab:lanes}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Tool & Main & Side & Off record \\
+\midrule
+Search notes, remember, recall & yes & yes & no \\
+Start a check, ask a choice, open a lesson & yes & no & no \\
+Show cards, start a modality, explain the path & yes & no & no \\
+Update profile, propose change, forget (writes) & yes & no & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An illustrative exchange, written to follow the behaviour above and not copied
+from a recorded session, is shown in Table~\ref{tab:dialogue}. The vague goal
+produces one multiple-choice question rather than a guess. The side question is
+answered from the student's notes, and the next message returns to the plan,
+where the agent proposes a staged change that code applies only after its checks
+pass.
+
+\begin{table}[t]\centering
+\caption{Illustrative dialogue (not a recorded session): vague goal,
+clarifying question, side question, return to the plan.}
+\label{tab:dialogue}
+\begin{tabular}{@{}lp{0.78\columnwidth}@{}}
+\toprule
+Turn & Message \\
+\midrule
+Student & I want to do something in AI. \\
+Plux & Which is closest: (a) build machine-learning systems, (b) language and vision, (c) research and a higher degree? \\
+Student & (a). \\
+Student (side) & /btw what does overfitting mean? \\
+Plux & From your notes: a model that fits its training data too closely and fails on new data. Back to your plan, I have staged a route change for you to confirm. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Memory across sessions}
 Plux stores five kinds of record: the profile; the append-only evidence history;

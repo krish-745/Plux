@@ -79,8 +79,13 @@
 \clearpage
 
 % ---------------- main content: at most 20 pages ----------------
-\twocolumn
 \pagenumbering{arabic}
+\twocolumn[{\centering\figTeaser\par\vspace{2pt}
+\captionof{figure}{The Plux loop. Free text and answers enter as \emph{evidence}; code
+turns evidence into a belief about each skill, builds a plan with a constraint
+solver and verifies it independently; the language model only interprets the
+student and words the reply. Orange marks model calls, blue marks code, green
+marks stored state.}\label{fig:teaser}\vspace{8pt}}]
 \input{sections/1-intro}
 \input{sections/2-data}
 \input{sections/3-personalisation}

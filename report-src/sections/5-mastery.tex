@@ -31,6 +31,19 @@ with a score of at least 0.70. Practice taps, module completion and self-reports
 cannot satisfy Eq.~\ref{eq:proof} on their own. Proof decays slowly without use
 (0.01 per day), and a proven skill returns for review when it falls due.
 
+\subsection{Review schedule}
+Proof is not permanent. A skill moves from new to practising to proven, and once
+proven it falls due on a fixed spaced ladder of 1, 3, 7, 14, 30, 60 and 120 days,
+in the manner of FSRS-style schedulers. A due review asks one quick question
+that the student has not yet passed on that skill, when such a question exists,
+so a remembered answer cannot stand in for the skill. A pass moves the skill up
+the ladder. A miss sends it back to practising with its score reset and its
+passes cleared, and it is proven again only by the full rule of
+Eq.~\ref{eq:proof}. After a failed review old questions may count again,
+because most skills have fewer than three quick questions and a rule of new
+questions only would make a second proof impossible.
+\todo{confirm the ladder and the 0.01-per-day decay on the submitted build}
+
 \subsection{Adaptive diagnostic}
 Placement must be short. For each subject Plux keeps a posterior over ability
 on a grid of 81 points between $-4$ and $4$ logits, and models a correct answer
@@ -62,6 +75,23 @@ sets mastery directly.
 \end{algorithmic}
 \end{algorithm}
 
+A worked trace shows the rule at work. Take a subject the student marks ``I have done a little'', so the prior mean is
+$-0.3$ logits with a standard deviation of 1.5. The first question is not the one
+that is merely hardest or easiest. Among topics not yet asked, Plux prefers the
+topic in the middle of its prerequisite chain, where the number of open topics
+below and above are both large, because a right answer then marks the
+prerequisites below it as likely known and a wrong answer marks the dependents
+above it as likely unknown. Ties are broken by the item with the largest
+information at the current posterior mean, and then by a stable hash of the
+student's seed, so that two students rarely see the same questions. If the first
+two answers agree, both right or both wrong, the subject stops with the reason
+``clear''; if they disagree, a third question is asked and the subject stops
+with ``enough''. A subject also stops early if it has no unasked question left.
+The result is reported only as what happened (``2 of 2 right''), and a strong
+check (solve chance of at least 0.70) gives nearby topics a weighted claim of
+0.85, a mixed one 0.55 and a weak one (at most 0.40) 0.25. These claims move a
+starting belief and are never proof.
+
 \subsection{Question generation}
 Questions come from past papers, tutorials and assignments in the knowledge
 base, and from a generated set. Generation runs offline and never during a
@@ -69,9 +99,31 @@ student's session. Every generated item first passes code checks: well-formed
 structure, a valid answer key and options, numeric answers that evaluate, no
 leak of the answer, anonymity, licence and near-duplicate detection. A model
 then answers the item blind, without the key, and a checklist judge reviews it,
-with code counting the votes. Only items marked verified or reviewed reach the
+with code counting the votes. Table~
+ef{tab:qgen} lists what the code checks
+reject. Only items marked verified or reviewed reach the
 live bank; 4,949 of the 4,963 generated questions are machine-checked
 (Section~\ref{sec:data}). \todo{judge agreement with human labels (kappa)}
+
+\begin{table}[t]\centering
+\caption{Code checks on a generated question. An item is rejected if any check returns a reason; checks run in this order.}
+\label{tab:qgen}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.65\columnwidth}@{}}
+\toprule
+Check & What it rejects \\
+\midrule
+Shape & Missing fields, an unknown type, Bloom level or difficulty band, an empty stem, or no solution steps \\
+Key & No key, or two keys on a single-answer item; fewer than 3 or more than 6 options; a distractor with no named misconception; a numeric item with options or without a unit \\
+Options & Duplicate options; an option built from two others (``A and B''); a key much longer than every distractor \\
+Source spans & No source, an unknown source chunk, or a quote that does not closely match the chunk text \\
+Numeric & An expression that cannot be evaluated safely, or a key that disagrees with it beyond tolerance \\
+Answer leak & A hint phrase in the stem, or a copied key of four or more words \\
+Anonymity & Personal identifiers or local names in the stem, options or steps \\
+Licence & A passage from an external source whose licence status is not allowed \\
+Near duplicate & Similarity to an existing or past-paper question above a set bar (embedding cosine, or 4-gram overlap if embeddings fail) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Grading}
 Grading is performed by code. The answer key is never sent to the client or to

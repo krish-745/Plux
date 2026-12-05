@@ -11,9 +11,8 @@ require}, \emph{who may take it}, and \emph{which skills does it cover}.
 \subsection{Sources and coverage}
 The knowledge base was assembled from the institute's public course catalogue,
 its academic ordinance, course material, and openly licensed resources. Each
-source has a row in \texttt{data/sources.csv} (322 rows) recording its title,
-section or page, retrieval date, SHA-256 hash, locator and licence, so any fact
-can be followed back to the document it came from. Table~\ref{tab:coverage}
+source has a row in \texttt{data/sources.csv} (321 rows) recording its title,
+section or page, retrieval date, SHA-256 hash, locator and licence. Table~\ref{tab:coverage}
 summarises coverage for the four programmes. In total the base holds 4,987 notes,
 each linked to its source document, and 11,129 packaged questions, of which
 3,268 come from past examination papers and 4,963 were generated
@@ -35,6 +34,38 @@ Economics & 108 & 24 & 21 \\
 \end{tabular}
 \end{table}
 \todo{confirm which programmes the demo and the README claim}
+
+A fact is traced in three hops. A course, note or question node carries
+\texttt{source\_locator}, \texttt{as\_of} and \texttt{verified\_by} fields; the
+locator names a source identifier; and that identifier is a row of
+\texttt{data/sources.csv}, whose \texttt{section\_or\_page} column points to a
+per-file list for sources that cover many files. The rows are of two kinds. Rows
+for the institute's own documents are grouped by type, for example one row for
+1,108 notes files, with the per-file hashes in the linked list; rows for
+external sites are marked ``link only'' and hold no copy. Of the 321 rows, 15
+carry a 64-character SHA-256 hash directly, and the licence column reads
+``proprietary'' for 178, ``unknown'' for 27, MIT for 18 and CC-BY-4.0 for 17.
+The licence gap is the main weakness of the provenance record: we can show where
+a fact came from, but for many sources we cannot yet show that we may
+redistribute it. \todo{state licence clearance plan for institute material}
+
+\subsection{A worked course record}
+The record for the Algorithm course shows what eligibility and credit reasoning
+receive. Course \texttt{CSX06} is a core course of the Computer Science and AI
+and Data Science programmes, taught in semester 3 of the odd term with 4.5
+credits and an L-T-P-C split of 3-0-3-4.5, meaning three lecture hours, no
+tutorial, three practical hours and 4.5 credits, and it has a laboratory. Its
+prerequisites, \texttt{CSX02} and \texttt{CSX03}, are not copied from a
+catalogue field, since the catalogue does not publish them for 92 of 217 courses
+in the course-facts file. They are \emph{derived from skill prerequisites}: the
+build lists the skills that \texttt{CSX06} teaches, follows their \texttt{requires}
+edges to the courses that teach those skills first, and records the result
+together with the basis of each field (the semester is ``stated in packaged
+curriculum'', the term ``derived from curriculum semester''). The same record
+lists 17 registry source identifiers, so a prerequisite shown to a student can be
+challenged against the material it was derived from. A derived prerequisite is
+weaker than a published one, and the planner only trusts prerequisites marked
+reviewed or verified.
 
 \subsection{Schema}
 The graph has three levels (Figure~\ref{fig:schema}). A \emph{course}
@@ -68,14 +99,37 @@ Quality is enforced at two points. When the graph is built, automated checks
 reject cycles, unknown references, duplicate identifiers, prerequisites taught
 in a later semester and broken question links; a single broken link stops the
 load. When the question bank is packaged, release gates check each item: gate G1
-passed 15,045 items and failed 1,603, and gate G3 passed 2,276 and failed 12. In
-all, 6,733 of the 11,129 packaged questions (60.5\%) are machine-checked. The
+passed 15,045 items and failed 1,603, and gate G3 passed 2,276 and failed 12
+(Table~
+ef{tab:gates}). In all, 6,733 of the 11,129 packaged questions (60.5\%) are machine-checked. The
 share is uneven: 4,949 of the 4,963 generated questions are checked, but only
 278 of the 3,268 past-paper questions, and 1,141 past-paper questions carry no
 examination year. A human accuracy audit has a stratified sampling plan but no
 labels yet, so we make no accuracy claim for the knowledge base
 (\texttt{data/data\_quality\_report}). \todo{run the audit sample, or state the
 plan and its size}
+
+\begin{table}[t]\centering
+\caption{Release gates for question bank v59.}
+\label{tab:gates}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Gate & Rule checked & Pass & Fail \\
+\midrule
+G1 & Item passes the bank checks & 15,045 & 1,603 \\
+G3 & Both solvers agree with the key & 2,276 & 12 \\
+G4 & A matching code receipt exists & 10,015 & 467 \\
+G2, G5--G9 & Not built & \multicolumn{2}{c}{no result} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only three of nine gates exist, so a ``pass'' means that an item cleared the
+checks that were built and not that the bank is accurate. The G3 failures are the
+useful signal: in twelve items two independent solvers disagreed with the stored
+answer key, and we quarantine them. The bank release records 12,280 items as
+machine-checked and 4,368 as proposed, a count taken over the gate population
+and not the same as the 11,129 packaged questions above. \todo{reconcile the packaged-question count with the bank v59 totals}
 
 \subsection{Synthetic student profiles}
 We submit 154 synthetic profiles in \texttt{data/student\_profiles.json}; none
@@ -88,7 +142,8 @@ answer was copied. The set spans 14 goal types and contains twin pairs that
 differ in a single lever (score, hours, course, goal, backlog, or CGPA across a
 cut-off), together with tagged edge cases: 24 interest-versus-evidence
 conflicts, 18 students near a CGPA cut-off, 8 with backlogs and 10 goal
-changes. A validator checks value ranges, that every course code exists in the
+changes. Table~
+ef{tab:profiles} gives the goal mix of the 144 profiles that carry a goal label. A validator checks value ranges, that every course code exists in the
 knowledge base, and anonymity; it reports no errors across the 154 profiles.
 Section~\ref{sec:limits} discusses where the set under-represents the survey.
 \todo{out-of-programme count: 52 or 54}

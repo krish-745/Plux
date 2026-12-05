@@ -44,6 +44,23 @@ Self-report, course grade & prior & never alone \\
 \end{tabular}
 \end{table}
 
+A prior is a Beta distribution whose mean is the starting estimate and whose
+total weight is how firmly the system holds it. Plux seeds each skill as
+\begin{equation}
+\alpha_0 = \tau\, m_0, \qquad \beta_0 = \tau\,(1-m_0),
+\label{eq:prior}
+\end{equation}
+with three cases. A verified course grade $g$ gives $\tau = 3.0$ and
+$m_0 = \tfrac12\, g + \tfrac12\,\bar m$, where $\bar m$ is the cohort mean for the
+skill, so a grade is trusted but pulled towards what students usually achieve.
+A self-reported level $\ell$ gives the looser $\tau = 2.0$ and $m_0 = \ell$. A
+student who says nothing starts at the cohort mean with $\tau = 2.0$. Because
+$\tau$ is the pseudo-count behind the mean, a grade-based prior moves less under
+the first few answers than a self-report does, and neither can reach the proof
+line without tested answers. The hidden-Markov layer starts at a mastery
+probability of 0.55 by default, or at the grade clipped to $[0.30, 0.80]$ when a
+grade is known.
+
 For an answer with raw score $y \in [0,1]$ on the student's $k$-th attempt, the
 effective weight is
 \begin{equation}
@@ -97,10 +114,48 @@ for credit caps, prerequisites, and offerings and eligibility (year, semester,
 minimum CGPA). Further groups cover core courses, one course per elective slot,
 contact hours, the online-credit allowance, open-elective limits, mutually
 exclusive course pairs, a lock on the semester already registered, and a cap on
-extra credits for students near a CGPA cut-off. Since 5~December, minors count
-towards the ordinary credit caps. Code then assembles the semester plan and a
-weekly schedule from the solution.
-\todo{state the objective terms exactly from the solver code}
+extra credits for students near a CGPA cut-off. Since 5~December, minors count towards the ordinary credit caps.
+
+Each rule above is a named literal that the solver may assume true. If the
+model is infeasible, Plux searches for a minimal conflicting set of those names
+and drops, in order, a student rule or a programme preference; an institute rule
+is never dropped (Section~\ref{sec:adapt}). Among the feasible plans the solver
+maximises one objective. Let $U$ be the target skills of the goal that are not
+yet proven and not locked out by the student, $w_k$ the weight of skill $k$ in
+the goal, and $d_{c,k}$ the share of skill $k$ that course $c$ teaches. The value
+of a course is
+\begin{equation}
+v_c = \sum_{k \in U} w_k\, d_{c,k} \;+\; \mathbb{1}[c \in \mathcal{G}],
+\label{eq:value}
+\end{equation}
+where $\mathcal{G}$ lists the courses the goal names outright. With $n$ planned
+terms, $t_0$ the first of them, $i_c$ the position of $c$ in code order and
+integer scaling by 100, the objective is
+\begin{equation}
+\max \sum_{c,t} \Bigl( 100\, v_c\,(n+1)\cdot 10 \;-\; 10\,(t - t_0) \;-\; i_c \Bigr)\, x_{c,t}.
+\label{eq:objective}
+\end{equation}
+The three terms are lexicographic in effect. Coverage of unmet goal skills
+dominates, because a single step in $v_c$ outweighs any difference in timing;
+among plans of equal coverage, the second term prefers earlier terms, so
+prerequisites and wanted courses are not postponed without reason; and the last
+term breaks ties by course code so that the same facts always give the same
+plan. The solver runs on one worker with a fixed seed and a fixed search
+budget, which is what makes a plan reproducible and a diff meaningful.
+
+The solution fixes courses by term, which is the semester level. The weekly
+level is composed from it by code, not by the solver. For the current term,
+Plux takes the courses planned in it and the student's weekly hours, and spends
+the minutes in a fixed order: short checks first, since other topics wait on
+them; then repair paths opened by a struggle trigger; then paths that close a
+gap the student chose to close; then lessons. Lessons go first to the topics of
+the current term's courses, up to a fixed share of the week, then to the goal's
+topics, and time that one side leaves unused passes to the other. A topic that
+does not fit is left out with a stated reason: it waits on a check, it waits on
+a struggling prerequisite, it has no time left this week, or the catalogue has no
+material for it. Interests only reorder what is already scheduled. Because the
+week is a function of the current state and the semester plan alone, it is
+rebuilt after every event without calling the solver.
 
 \subsection{Validation against all constraints}
 A solver can be correct while the surrounding code is not, so every plan is

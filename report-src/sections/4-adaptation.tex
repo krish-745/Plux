@@ -24,7 +24,7 @@ an unexplained new plan.
 Trigger & Fires when \\
 \midrule
 T1 Proficiency & a skill is proven \\
-T2 Struggle & ten attempts on a skill without success \\
+T2 Struggle & ten attempts without three correct in a row \\
 T3 No proof & a module is completed without proof \\
 T4 Divergence & interest and evidence disagree (Eq.~\ref{eq:diverge}) \\
 T5 Override & the student changes interests or rules \\
@@ -86,10 +86,101 @@ unpublished, Plux says that it cannot decide rather than guessing.
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{A worked example}
-\todo{one persona over two semesters with real course codes: initial plan, a
-rejected course, a struggle trigger and the resulting diff, generated from the
-running build}
+\subsection{Worked examples}
+\paragraph{On the real catalogue.} We ran the planner offline, with no network
+or model call, on the Computer Science catalogue of the knowledge base for
+synthetic student S028: semester~3, eight hours a week, software-engineering
+goal. Course codes below are the knowledge base's anonymised codes.
+Table~\ref{tab:realplan} shows the first plan. Two overrides follow. Rejecting
+the humanities elective HSX25 in semester~7 produced a new version in which the
+solver refilled the same elective slot with HSX26 and changed nothing else; the
+diff reported exactly one course removed and one added. Rejecting CSX66 was
+refused with the message that it is compulsory in the student's programme and
+still ahead, so the plan was left unchanged.
+
+\begin{table}[t]\centering
+\caption{First plan for synthetic student S028 on the real Computer Science
+catalogue (anonymised course codes). Rejecting HSX25 swaps it for HSX26 in the
+same slot.}
+\label{tab:realplan}
+\begin{tabular}{@{}lp{0.78\columnwidth}@{}}
+\toprule
+Sem. & Courses \\
+\midrule
+3 & CSX06, CSX07, CSX08, CSX09, CSX10, HSX03 \\
+4 & CBX01, CSX11, CSX12, CSX13, CSX14, CSX16 \\
+5 & CBX02, CSX19, CSX20, CSX21, CSX22 \\
+6 & CSX25, CSX26, CSX27, CSX29, CSX64 \\
+7 & CBX03, CSX35, CSX40, CSX65, CSX66, HSX25 $\to$ HSX26 \\
+8 & CSX48, CSX57, CSX62, CSX67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{On the test catalogue: struggle and divergence.} The struggle and
+divergence triggers depend on the week's topics, so we show them on the small
+synthetic test catalogue, whose codes are illustrative rather than real. We
+follow Riya, a synthetic student in semester~3 with a CGPA of 7.4, eight hours a
+week, and the software-engineering goal, which asks for 0.7 on nine skills from
+arrays and pointers to SQL joins.
+
+The first plan places CS201 in semester~3 and MA204 in semester~4; the four later
+terms are empty because nothing else serves the goal and fits her prerequisites
+and CGPA (CS302 needs 7.5). CS201 is her registered course, so it is locked for
+the rest of the term. In her first week, three checks on arrays, pointers and the
+call stack come first, since recursion, trees and dynamic programming wait on
+them, followed by one lesson on sets and logic for MA204; 115 of her 480 minutes
+are used. Table~\ref{tab:example} shows what then happens.
+
+\begin{table}[t]\centering
+\caption{Riya's plan across three versions. Terms 5 and 6 were empty before
+the third change.}
+\label{tab:example}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Version & Event & Term 3, 4 & Terms 5, 6 \\
+\midrule
+v1 & first plan & CS201; MA204 & none \\
+v2 & T5, rejects MA204 & CS201; none & none \\
+v3 & T6, picks Option~B & CS201; none & MA201; ST202 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Version~2 is an override. Riya rejects MA204. It is not compulsory for her
+programme, so the request is accepted, and the solver finds no other eligible
+course that fits: the diff removes MA204 and adds nothing, and the explanation
+says that the slot is left empty and the term carries fewer credits. Trying to
+reject CS201 instead is refused, because it is registered for the current term.
+
+Version~3 follows a struggle. Riya answers ten questions on recursion at a score
+of 0.2 without getting three right in a row. This is the wheel-spin rule: ten
+attempts, the number Beck and Gong use, without a run of three correct answers.
+In the live rule the attempts count across all topics of her current course, so
+a student cannot hide a stuck topic behind an easy neighbour. The semester plan
+does not move, since T2 changes the week: a repair path of arrays, pointers, call
+stack and recursion takes the place of the lesson, and trees, dynamic programming
+and discrete graphs are deferred behind it. The same ten
+misses also satisfy the divergence test of Eq.~\ref{eq:diverge}, since she has
+at least four assessed answers and little chance of reaching 0.7, so the plan
+carries an offer. Option~A is the repair path to a mastery of 0.75; Option~B
+is the data-analytics goal, which does not need recursion. Nothing has changed
+yet. When Riya takes Option~B, her goal changes (T6), the remaining terms are
+solved again, and MA201 and ST202 enter terms~5 and~6, the diff adding both and
+removing nothing further. Had she taken Option~A, the semester plan would have
+stayed as it was and only the week would have been rebuilt.
+
+The offer itself is derived from the current evidence rather than stored, so a
+live answer, an administrator's edit and a replay of the log all produce the same
+offer. Each option is shown with the evidence behind it and what it costs, for
+instance the chance of reaching the goal's level, the minutes that Option~A
+needs, and the courses that Option~B would add and remove. Option~B ranks other goals by the mean lower bound of their
+skills, so a goal whose skills have never been assessed cannot look strong on
+priors alone, and a goal that also needs the failing skill is ranked last and
+says so. If Option~A has no check or lesson material to schedule, the choice
+reopens so the student can pivot instead. The choice is the only thing kept, and
+choosing again, or clearing it, restores the earlier offer as a new forward
+version rather than rolling the log back.
 
 \subsection{Does the plan move as it should?}
 We test adaptation metamorphically on 132 development students: change one

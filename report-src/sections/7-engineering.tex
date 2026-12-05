@@ -81,6 +81,53 @@ and checked, every outgoing sentence is validated, and personal data is redacted
 before any provider call. \todo{latency p50/p95 and cost per student from a
 real-model run; injection result; re-run check}
 
+\subsection{Call types, redaction and the circuit breaker}
+Every model call has a registered type, and the type fixes its retry window and
+its effort (Table~\ref{tab:calls}). Chat calls that a student waits for have a
+12-second retry window, background calls such as memory extraction and
+summarising have 60 seconds, the start-up probe has 20, and embedding calls have
+60 with no chat effort. The retry window is counted from the start of the call,
+so retries never extend past it. Separately, each effort level sets an output cap
+and a provider timeout: 1,200 tokens and 20 seconds at low effort, 4,000 and 45
+seconds at medium, and 8,000 and 90 seconds at high. The shipped configuration
+sets every call type to low effort.
+
+\begin{table}[t]\centering
+\caption{Retry window and effort by call type.}
+\label{tab:calls}
+\begin{tabular}{@{}p{0.50\columnwidth}p{0.20\columnwidth}p{0.18\columnwidth}@{}}
+\toprule
+Call type & Retry window & Effort \\
+\midrule
+Turn, side question, reply, explain, hint, route, guard, rerank, form fill & 12 s & low \\
+Memory extraction, summary, admin digest, course draft & 60 s & low \\
+Start-up probe & 20 s & low \\
+Embeddings and knowledge-base queries & 60 s & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Redaction runs once, at the entry of the model door, before the cache key is
+computed and before the call is logged, so the log shows exactly what left the
+system. It applies to text, structured calls, message lists, tool calls, streams
+and embeddings. Fixed patterns replace email addresses, Indian and international
+phone numbers, two shapes of roll number and pasted secret keys with a labelled
+placeholder such as \texttt{[email removed]}, and a stated name after a phrase
+such as ``my name is'' is replaced while the phrase is kept so that the reply can
+still say it has noted something. The patterns are narrow by design. Grades,
+hours, semesters, course aliases, identifiers and dates pass untouched, because
+a changed fact would make the sentence check reject a good reply, and a test runs
+the redactor over every identifier and name in the course graph to show that none
+is altered.
+
+The circuit breaker is kept per model. After five failed calls within 60 seconds
+the model is treated as down for 30 seconds, and calls during that time fail at
+once into the code fallback instead of each waiting out its own timeout and
+retries. After the 30 seconds one probe call is let through: a success closes the
+breaker, and a failure opens it for another 30 seconds. Only provider failures
+count. A daily cap, a busy slot or a refused call type never reaches the
+provider and so never trips it.
+
 \subsection{Scalability}
 State lives in PostgreSQL and the API keeps only rebuildable caches between
 requests, so further API workers can share one database. The planner is the
