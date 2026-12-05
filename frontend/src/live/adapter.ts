@@ -30,6 +30,19 @@ export const SKILL_OF: Record<string, string> = {
   linalg: 'x_matrix_multiplication',
   contrast: 'des_wcag_contrast_ratios'
 }
+/** How a card asks for its lesson in a turn: words the backend's lesson pick recognises (live.py KEYWORDS). */
+export const TOPIC_OF: Record<string, string> = {
+  bst: 'binary search tree insert',
+  metrics: 'the AARRR funnel',
+  recursion: 'recursion and the call stack',
+  sched: 'shortest job first scheduling',
+  sql: 'the SQL WHERE clause',
+  priority: 'prioritising with a RICE score',
+  unit: 'LTV and CAC',
+  evalmodel: 'precision',
+  linalg: 'matrix multiplication',
+  contrast: 'WCAG contrast ratio'
+}
 export const CARD_OF: Record<string, string> = Object.fromEntries(Object.entries(SKILL_OF).map(([c, s]) => [s, c]))
 export const cardOf = (skill: string) => CARD_OF[skill] ?? skill
 export const skillOf = (card: string) => SKILL_OF[card] ?? card

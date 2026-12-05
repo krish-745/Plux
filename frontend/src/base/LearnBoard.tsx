@@ -44,7 +44,7 @@ import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, makeNotes, not
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
-import { LiveLesson, SKILL_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
+import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
 import { LiveClient, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
 import type { BeatName, ServerEvent, Transport } from '@/live/types'
@@ -1417,7 +1417,7 @@ function createBoard(mvp = false, showTour = true) {
     const client = await connectLive()
     chat = null
     return new Promise<boolean>((ok) => {
-      const timer = setTimeout(() => done(false), 8000)
+      const timer = setTimeout(() => done(false), 15000)
       function done(v: boolean) {
         if (opening !== done) return
         opening = null
@@ -1425,7 +1425,7 @@ function createBoard(mvp = false, showTour = true) {
         ok(v)
       }
       opening = done
-      void client.turn(`Teach me: ${title}`, { voice: !S.muted && client.speechUp, mode: 'type', skill: skillOf(card) })
+      void client.turn(`Teach me ${title}`, { voice: !S.muted && client.speechUp, mode: 'type', skill: skillOf(card) })
     })
   }
   /** A typed line that isn't an answer goes to Plux's agent. The reply streams into the thread and the bubble; if the
@@ -1632,7 +1632,7 @@ export default function LearnBoard({ card }: { card?: string }) {
     }
     /* A card the backend teaches comes over the live channel (or its mock), beat by beat; anything else, or a channel
        that sends nothing, opens the checked stock lesson here. */
-    if (!gen && SKILL_OF[card]) void b.openLive(card, stockFor(card)?.title ?? card).then((ok) => live && !ok && local())
+    if (!gen && SKILL_OF[card]) void b.openLive(card, TOPIC_OF[card] ?? card).then((ok) => live && !ok && local())
     else local()
     return () => {
       live = false
