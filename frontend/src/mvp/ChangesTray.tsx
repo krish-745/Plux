@@ -8,6 +8,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { journey } from '@/base/journey'
+import { bar } from './barLive'
 import { log } from './log'
 import { notebook } from './notebook'
 import { KIND_WORD, trayAccept, trayDecline, trayItems, trayRedo, trayUndo, type TrayItem } from './tray'
@@ -19,7 +20,7 @@ export type TrayLook = 'sheet' | 'ledger'
 
 /** The items, or a dev fixture when `?dev&data=worst|empty|one` is set (break-ui). */
 function useItems(): TrayItem[] {
-  useTrack(log, notebook, journey)
+  useTrack(log, notebook, journey, bar)
   const d = devData()
   if (d === 'empty') return []
   if (d === 'one') return trayItems().slice(0, 1)

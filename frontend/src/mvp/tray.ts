@@ -5,6 +5,7 @@
  */
 import { journey } from '@/base/journey'
 import { approve, decline, keep, log, NOT_THIS, redo, undo, type Change } from './log'
+import { answerLive, bar, isLive } from './barLive'
 import { accept as nbAccept, decline as nbDecline, notebook, undo as nbUndo } from './notebook'
 
 export type TrayKind = 'plan' | 'notebook' | 'memory'
@@ -27,6 +28,7 @@ const SAID: Partial<Record<Change['state'], string>> = { approved: 'You approved
 
 /** Today's changes, newest first. */
 export function trayItems(): TrayItem[] {
+  if (bar.itemsLive) return bar.items
   const plan = log.changes
     .filter((c) => c.persona === journey.personaId && c.day === log.today)
     .map<TrayItem>((c) => ({ id: c.id, kind: 'plan', title: c.title, why: c.why, state: planState(c), said: SAID[c.state], href: c.href }))
@@ -42,10 +44,12 @@ export function trayItems(): TrayItem[] {
 export const waiting = () => trayItems().filter((x) => x.state === 'waiting').length
 
 export function trayAccept(it: TrayItem) {
+  if (isLive(it)) return void answerLive(it, true).catch(() => {})
   if (it.kind === 'plan') approve(it.id)
   else if (it.kind === 'notebook') nbAccept()
 }
 export function trayDecline(it: TrayItem) {
+  if (isLive(it)) return void answerLive(it, false).catch(() => {})
   if (it.kind === 'plan') decline(it.id, NOT_THIS[2]!)
   else if (it.kind === 'notebook') nbDecline()
 }
