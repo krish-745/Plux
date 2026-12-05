@@ -57,7 +57,8 @@ import { DISTS as ALL_DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type 
 import { hideUnbuilt } from '@/base/demoFlags'
 import { act, applyLive, plan } from './state'
 /* demo build: the Semester view is a labelled sample layout, so it is left off the trail */
-const DISTS = hideUnbuilt ? ALL_DISTS.filter((d) => d.id !== 'semester') : ALL_DISTS
+/** the demo build hides the semester only while its live term has not loaded (the live term draws in Semester.tsx) */
+const dists = () => (hideUnbuilt && !plan.live?.semester.semesters?.length ? ALL_DISTS.filter((d) => d.id !== 'semester') : ALL_DISTS)
 import TodayDist from './Today'
 import WeekDist from './Week'
 import SemesterDist from './Semester'
@@ -106,7 +107,7 @@ function offFact(k: (typeof OFF)[number]['k']) {
 const SHORT_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const SHORT_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 /** The small date under each distance: the calendar's own days when the planner answered, else the sample's. */
-function whenOf(d: (typeof DISTS)[number]): string {
+function whenOf(d: (typeof ALL_DISTS)[number]): string {
   const days = plan.live?.days.live ? plan.live.days.days : null
   if (!days?.length) return d.when
   const at = (iso: string) => new Date(`${iso}T12:00:00`)
@@ -131,8 +132,8 @@ function useUrl() {
 /** step to a distance: the page you leave falls back (out) or comes closer (in) and fades, then the next one settles */
 let leaving = false
 function stepTo(body: HTMLElement | null, to: Dist) {
-  const from = DISTS.findIndex((d) => d.id === plan.dist)
-  const k = DISTS.findIndex((d) => d.id === to)
+  const from = dists().findIndex((d) => d.id === plan.dist)
+  const k = dists().findIndex((d) => d.id === to)
   if (k === from || leaving) return
   const dir: StepDir = k > from ? 'next' : 'prev'
   if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return act.go(to, dir)
@@ -152,14 +153,14 @@ function stepTo(body: HTMLElement | null, to: Dist) {
  */
 function Rail({ go }: { go: (to: Dist) => void }) {
   useTrack(plan)
-  const i = DISTS.findIndex((d) => d.id === plan.dist)
+  const i = dists().findIndex((d) => d.id === plan.dist)
   const was = useRef(i)
   const dir = i < was.current ? 'up' : 'down'
   useEffect(() => { was.current = i }, [i])
   return (
     <nav className="pl-rail" aria-label="Plan">
-      <ul className="lu-rail pl-dists" style={{ '--at': i, '--n': DISTS.length, '--rail-row': `${ROW}px` } as CSSProperties} data-dir={dir}>
-        {DISTS.map((d, k) => (
+      <ul className="lu-rail pl-dists" style={{ '--at': i, '--n': dists().length, '--rail-row': `${ROW}px` } as CSSProperties} data-dir={dir}>
+        {dists().map((d, k) => (
           <li key={d.id}>
             <button type="button" className={cx('pl-dist', k === i && 'on', k < i && 'past')} aria-current={k === i ? 'page' : undefined} onClick={() => go(d.id)}>
               <b>{d.word}</b><span>{whenOf(d)}</span>
@@ -168,7 +169,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
         ))}
       </ul>
       <div className="pl-off" aria-label="Off the trail">
-        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards')).map((o) => (
+        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards' && !plan.live?.model.live)).map((o) => (
           <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
             <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
           </button>
@@ -180,15 +181,15 @@ function Rail({ go }: { go: (to: Dist) => void }) {
 
 /** each distance's mark on the pull card */
 const DIST_ICON: Record<Dist, string> = { today: 'clock', week: 'list', semester: 'book', degree: 'flag' }
-const stopOf = (d: (typeof DISTS)[number] | undefined, came: 'next' | 'prev') =>
+const stopOf = (d: (typeof ALL_DISTS)[number] | undefined, came: 'next' | 'prev') =>
   d ? { id: `plan:${d.id}`, label: d.word, icon: DIST_ICON[d.id], href: `?d=${d.id}`, go: () => act.go(d.id, came, true) } : null
 
 function Page() {
   useTrack(plan)
   const body = useRef<HTMLDivElement>(null)
-  const i = DISTS.findIndex((d) => d.id === plan.dist)
-  const next = DISTS[i + 1]
-  const prev = DISTS[i - 1]
+  const i = dists().findIndex((d) => d.id === plan.dist)
+  const next = dists()[i + 1]
+  const prev = dists()[i - 1]
   const go = useCallback((to: Dist) => stepTo(body.current, to), [])
 
   /* every distance opens at its top, whichever way you came (the lead, 5 Dec) */
@@ -227,7 +228,7 @@ export default function Plan() {
   if (first.current) {
     first.current = false
     if (url.sc) act.scenario(url.sc)
-    if (url.d && DISTS.some((d) => d.id === url.d)) plan.dist = url.d
+    if (url.d && dists().some((d) => d.id === url.d)) plan.dist = url.d
   }
   useDials(true)
   const [tries, setTries] = useState(0)
