@@ -410,7 +410,7 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
       <header className="nbr-head">
         <h1>{book.title}</h1>
         <p>
-          {kind} · {f.count} kept{book.exam ? ` · ${book.exam}` : ''}
+          {kind} · {f.count} kept{book.exam && !hideUnbuilt ? ` · ${book.exam}` : ''}
         </p>
         {waitsUnder && view === 'pages' && !find && (
           <button type="button" className="nbr-waits" onClick={() => document.getElementById(`blk-${rewrite!.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
