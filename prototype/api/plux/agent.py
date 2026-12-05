@@ -143,7 +143,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         system = prompt.system_prompt(lane, agent=True)
         messages, out.context = agent_context.messages(
             inp.student_id, text, page, list(ctx.get("history") or []), mem_index, system, offered,
-            inp.untrusted_text, instruction=prompt.talk_note(ctx) if mode == "talk" else "")
+            inp.untrusted_text, instruction=prompt.talk_note(ctx) if mode == "talk" else "",
+            thread_id=None if private else ctx.get("thread_id"))
     else:
         prompt_lane = "roleplay" if rp else lane
         messages = [{"role": "system", "content": prompt.system_prompt(prompt_lane, brief, agent=agentic)},

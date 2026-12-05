@@ -168,6 +168,11 @@ def forget_all(sid: str, include_notebook: bool = False) -> int:
                                 "ON CONFLICT DO NOTHING", (sid, tomb(r["name"])))
             _scrub(cur, sid, [r["source_turn_id"] for r in rows if r["source_turn_id"]], words)
             cur.execute("DELETE FROM p1_session_notes WHERE student_id=%s", (sid,))
+            # 6 Dec: Plux stores its chat in p1_turns, so "everything" blanks every stored turn and title, not only
+            # the ones a memory came from. The rows stay (counts, order), redacted: context and recall skip them.
+            cur.execute("UPDATE p1_turns SET redacted=true, text=%s, reply=NULL, page=NULL "
+                        "WHERE student_id=%s AND NOT redacted", (FORGOTTEN, sid))
+            cur.execute("UPDATE p1_threads SET title=NULL WHERE student_id=%s", (sid,))
             notebook.stop_agent_use(cur, sid)  # Plux stops reading the Notebook; the notes stay unless ticked
             if include_notebook:
                 notebook.forget_all(cur, sid)

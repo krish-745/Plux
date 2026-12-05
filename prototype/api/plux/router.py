@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from prototype.api.modeldoor.door import call_meta
 
+from . import chat_store
 from .agent import TurnIn, run_turn
 
 router = APIRouter(prefix="/api/plux", tags=["plux"])
@@ -20,6 +21,7 @@ class TurnBody(BaseModel):
     student_id: str = Field(min_length=1, max_length=64)
     text: str = Field(max_length=4000)
     session_id: str | None = None
+    thread_id: str | None = None   # the student's chat thread (POST /api/students/{sid}/threads); turns join it
     lane: Literal["main", "side"] | None = None
     page: dict = Field(default_factory=dict)
     end: bool = False   # the role play's End button (T172; ignored outside a role play)
@@ -35,6 +37,9 @@ def events(body: TurnBody) -> Iterator[str]:
     ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end, "off_record": body.off_record}
     if "goal" in body.page:  # null means "no goal yet": the talk lane's front door (YAP-01)
         ctx["goal"] = body.page["goal"]
+    thread = None if body.off_record else chat_store.thread_for(body.student_id, body.thread_id)
+    if thread:
+        ctx["thread_id"] = thread["id"]
     try:
         with call_meta(off_record=body.off_record):
             out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,
@@ -43,6 +48,9 @@ def events(body: TurnBody) -> Iterator[str]:
         yield _ev("text", delta="I'll have that in a moment. Ask me again.")
         yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], sources=[], fallback=True)
         return
+    if thread and out.lane == "main" and out.mode != "roleplay" and not (out.guard or out.fallback_used or out.roleplay):
+        chat_store.record(body.student_id, thread["id"], out.turn_id, body.text, " ".join(out.sentences),
+                          cites=out.cites, sources=out.sources, page=body.page, ms=out.ms)
     for c in out.calls:
         yield _ev("tool", name=c["name"], result=c["result"])
     for s in out.shows:

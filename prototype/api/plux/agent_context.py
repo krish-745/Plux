@@ -1,9 +1,10 @@
 """G-3 (T201): the one agent's call gets the base's context blocks, cut by the base's builder to E4's 50K.
 
 `context.gather` reads the records: tone (S1), the student card (S2), the session goal (3b), recalled past chat (6),
-extra by question type (7) and the live plan (V). It runs on a stand-in thread with no `p1_threads` row: opening a
-real one inserts a row and fires the session-start nudge, and Plux keeps no turns of its own until the cut-over
-(T151). So the session's turns come from the request's history, and the memory index from Plux's ledger.
+extra by question type (7) and the live plan (V). On the live route the turn names the student's own thread
+(chat_store), so the summary, the thread's recent turns, session notes and recalled chat come from `p1_threads` and
+`p1_turns`, the same rows the Professor read. Without a thread (off the record, a bare call) it runs on a stand-in with
+no row, and the turns come from the request's history. The memory index always comes from Plux's ledger.
 `context.build` then applies E4's section caps and shrink order. Its S0 (the Professor's rules, with the
 four-sentence cap G-2 drops) gives way to Plux's rules and persona, and the target leaves room for them and the tool
 schemas.
@@ -37,12 +38,20 @@ def turns_of(history: list[Any]) -> list[dict]:
     return out
 
 
-def gather(student_id: str, text: str, page: dict, memory_lines: list[str], instruction: str) -> context.Inputs:
-    """The base's gather on a stand-in thread (see the module note). Raises when the records can't be read."""
-    from prototype.api import engine
+def gather(student_id: str, text: str, page: dict, memory_lines: list[str], instruction: str,
+           thread_id: str | None = None) -> context.Inputs:
+    """The base's gather. With the student's own thread (chat_store: Plux keeps its turns there since 6 Dec) the
+    thread's summary and unsummarised turns, session notes and recalled chat fill their layers; with none, a
+    stand-in thread. Raises when the records can't be read."""
+    from prototype.api import engine, threads
 
-    thread = {"id": None, "student_id": student_id, "summary": "", "summary_upto": 0, "state": {},
-              "frozen": {"memory_index": list(memory_lines), "session_notes": []}}
+    row = threads.get(thread_id) if thread_id else None
+    if row is not None and row["student_id"] != student_id:
+        row = None
+    notes = [] if row is None else context.snapshot(row)["session_notes"]
+    thread = {**row, "frozen": {"memory_index": list(memory_lines), "session_notes": notes}} if row else {
+        "id": None, "student_id": student_id, "summary": "", "summary_upto": 0, "state": {},
+        "frozen": {"memory_index": list(memory_lines), "session_notes": []}}
     return context.gather(engine.world(), thread, message=text, page=page, instruction=instruction)
 
 
@@ -53,16 +62,17 @@ def tool_tokens(offered: list[str]) -> int:
 
 def messages(student_id: str, text: str, page: dict, history: list[Any], memory_lines: list[str],
              system: str, offered: list[str], untrusted_text: str | None = None,
-             instruction: str = "") -> tuple[list[dict], dict]:
+             instruction: str = "", thread_id: str | None = None) -> tuple[list[dict], dict]:
     """The call's messages and an `about` dict: each block's tokens, the shrink level and the total against the cap."""
     turns = turns_of(history)
     gathered = True
     try:
-        inp = gather(student_id, text, page, memory_lines, instruction)
+        inp = gather(student_id, text, page, memory_lines, instruction, **({"thread_id": thread_id} if thread_id else {}))
     except Exception:  # noqa: BLE001 - no records, the turn still goes on
         gathered = False
         inp = context.Inputs(memory_lines=list(memory_lines), page=page, message=text, instruction=instruction)
-    inp.turns = turns
+    if turns or not thread_id:  # a request's own history wins; else the thread's turns the builder just read
+        inp.turns = turns
     if gathered:  # the student's own Notebook, small; context, never proof (notebook.agent_context)
         try:
             inp.notebook = notebook_port.context(student_id, page)
