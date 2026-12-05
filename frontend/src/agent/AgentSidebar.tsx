@@ -233,7 +233,7 @@ function TurnItem({ at, newest }: { at: AgentTurn; newest: boolean }) {
   return (
     <div ref={me} className={cx('ag-turn', { undone: at.undone })}>
       {at.act && <ActRow at={at} phase={phase} />}
-      {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
+      {at.t.kind !== 'captured' && <TurnBody t={at.t} turnId={at.id} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
     </div>
   )
 }

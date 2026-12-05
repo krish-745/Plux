@@ -11,7 +11,7 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { approve, decline, find, log, NOT_THIS } from './log'
 import { PROOF4, SUBJECT_WORD, dock, takeNearest, type Subject, type Turn } from './dock'
-import { notebook, uncapture } from './notebook'
+import { isStored, isUnsent, notebook, saveTurn, uncapture } from './notebook'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Guard, KeepChip, SideAnswer } from './DockMore'
 import { STREAM_CADENCE } from '@/base/chat/wait'
@@ -77,12 +77,12 @@ export default function DockReply({ q, t, about, onClose, onAsk }: { q: string; 
 
 /** One turn's body without the dock's frame, for the agent sidebar's conversation. A turn already seen renders whole
  *  (`still`), so reopening the sidebar doesn't stream old answers again. */
-export function TurnBody({ t, still, halt, onAsk, onSurface }: { t: Turn; still?: boolean; halt?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean }) {
+export function TurnBody({ t, still, halt, onAsk, onSurface, turnId }: { t: Turn; still?: boolean; halt?: boolean; onAsk?: (draft: string) => void; onSurface?: boolean; turnId?: string }) {
   useTrack(dock)
   const s = useStream(t, still, halt)
   return (
     <div className={cx('fa-reply ag-body', `is-${t.kind}`)} aria-busy={!s.done}>
-      {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} onSurface={onSurface} />}
+      {t.kind === 'reply' && <Answer t={t} s={s} onAsk={onAsk} onSurface={onSurface} turnId={turnId} />}
       {t.kind === 'blocked' && <Blocked t={t} />}
       {t.kind === 'captured' && <Captured t={t} />}
       {t.kind === 'capped' && <Capped />}
@@ -95,9 +95,9 @@ export function TurnBody({ t, still, halt, onAsk, onSurface }: { t: Turn; still?
 
 /** `onSurface`: the agent put the thing it made on the product surface, so the answer names it instead of drawing a
  *  second copy (one object, one place). */
-function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }>; s: ReturnType<typeof useStream>; onAsk?: (draft: string) => void; onSurface?: boolean }) {
+function Answer({ t, s, onAsk, onSurface, turnId }: { t: Extract<Turn, { kind: 'reply' }>; s: ReturnType<typeof useStream>; onAsk?: (draft: string) => void; onSurface?: boolean; turnId?: string }) {
   const r = t.r
-  useTrack(log)
+  useTrack(log, notebook)
   /* The change's state is the log's, so the sidebar, the tray and Today can never disagree. */
   const c = r.kind === 'change' ? find(r.change.id) : undefined
   const state = !c || c.state === 'proposed' ? 'open' : c.state === 'approved' ? 'approved' : c.state === 'undone' ? 'undone' : 'declined'
@@ -188,10 +188,27 @@ function Answer({ t, s, onAsk, onSurface }: { t: Extract<Turn, { kind: 'reply' }
               </ul>
             </details>
           )}
+          {turnId && !t.plain && (r.kind === 'words' || r.kind === 'cards' || r.kind === 'lesson') && (
+            <SaveTurn id={turnId} r={r} />
+          )}
           <small className="mv-sample">Sample reply, worked out from your plan.</small>
         </div>
       )}
     </>
+  )
+}
+
+/** NB-10: keep this answer in the Notebook, word for word, with the notes it cited. Said "Saved" only once the server holds it. */
+function SaveTurn({ id, r }: { id: string; r: Extract<Turn, { kind: 'reply' }>['r'] }) {
+  const kept = isStored(id)
+  const unsent = isUnsent(id)
+  const skills = r.kind === 'cards' ? r.cards.map((c) => c.id) : r.kind === 'lesson' ? [r.card] : []
+  return (
+    <div className="mv-acts">
+      <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id, text: r.text, cites: r.cites, skills })}>
+        <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
+      </button>
+    </div>
   )
 }
 

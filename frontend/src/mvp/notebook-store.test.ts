@@ -98,7 +98,7 @@ describe('one Notebook: every save writes to the server (T297)', () => {
     const s = server()
     const b = capture('heapify goes bottom-up')
     await settle(); await settle()
-    expect(s.rows).toHaveLength(1)
+    expect(s.rows.map((r) => [r.kind, r.author])).toEqual([['own words', 'student']])
     expect(await unkeep(b.src)).toBe(true)
     expect(s.rows).toHaveLength(0)
     expect(isStored(b.src)).toBe(false)
