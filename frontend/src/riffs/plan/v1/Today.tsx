@@ -13,6 +13,7 @@ import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
 import { act, plan } from './state'
+import { reloadStep } from './api'
 import { curveV, faceH, Head, TrailCard, useWidth, type Pt } from './parts'
 import './today.css'
 
@@ -183,6 +184,8 @@ function Evening({ mins }: { mins: number }) {
  */
 function Tonight() {
   useTrack(plan)
+  const lv = plan.live?.today.live ? plan.live.today : null
+  if (lv) return <LiveTonight step={lv.step} />
   const st = STEP[plan.mins]
   const over = plan.mins - FREE.mins
   return (
@@ -210,16 +213,37 @@ function Tonight() {
   )
 }
 
+/** Tonight from the planner: the step for the minutes picked (the plan's first open block that fits), or nothing when none is open. */
+function LiveTonight({ step }: { step: { topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }) {
+  return (
+    <aside className="pl-tonight" aria-label="Tonight">
+      <header className="pl-tonight-h">
+        <span className="pl-tonight-n">{step ? <><b>{step.minutes} min</b> for your next step</> : <b>Nothing open today</b>}</span>
+      </header>
+      <div className="pl-step">
+        <span className="pl-step-t">
+          <h3 key={step?.topic_name ?? 'none'} className="pl-swap">{step ? step.topic_name : 'Every check on this week’s plan is done, or today is a holiday.'}</h3>
+          {step?.why && <span className="pl-fit">{step.why}</span>}
+        </span>
+      </div>
+      <div className="pl-step-acts">
+        <SegmentedControl className="ui-seg pl-mins" aria-label="Minutes" value={String(plan.mins)} onValueChange={(v) => { if (!v) return; plan.mins = Number(v) as 5 | 10 | 30; void reloadStep(Number(v)) }}>
+          <SegmentedControlIndicator className="ui-seg-ind" />
+          {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
+        </SegmentedControl>
+        {step && <button type="button" className="pill matte accent pl-start" onClick={() => toast(`Opens the Board: ${step.topic_name}`, { description: `${step.minutes} min` })}>Start · {step.minutes} min</button>}
+      </div>
+    </aside>
+  )
+}
+
 export default function TodayDist() {
   useTrack(plan)
-  // C31: today's step (/today step, else plan/week blocks[0]); null offline, so the sample shows; '' = live, no step today
-  const here = plan.live?.here ?? null
-  const sub = here == null ? <>You’re at <b>Recursion</b>, and Search trees stands on it.</>
-    : here ? <>You’re at <b>{here}</b>.</> : <>Nothing is on your plan for today.</>
-  // GAP: the trail below (cards, notes, tonight's step) is still the sample: /model has no trail order or "stands on" links
+  // live: where the plan is now is its next open step (the model's first topic is the most proven one, not this); offline the sample shows
+  const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
-      <Head title="Today on your trail" sub={sub} />
+      <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
         <Trail />
         <Tonight />

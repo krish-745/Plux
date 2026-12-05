@@ -11,8 +11,9 @@ import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
-import { BUDGET, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
-import { act, courses as termCourses, days, fmtMin, liveWeek, plan, tintOf, weekMinutes } from './state'
+import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
+import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
+import { approvePlanProposal, declinePlanProposal, reloadPlan } from './api'
 import { Ask, Head } from './parts'
 import './week.css'
 
@@ -38,10 +39,32 @@ function Budget() {
   )
 }
 
+/** Plux's open question, from the live proposals: its own words, answered on the server, then the plan is read again. */
+function LiveProposal() {
+  useTrack(plan)
+  const p = plan.live?.proposals.list[0]
+  const [done, setDone] = useState<'yes' | 'no' | null>(null)
+  if (!p) return null
+  const pv = p.preview ?? {}
+  const list = (xs?: string[]) => (xs ?? []).slice(0, 3).join(', ')
+  const q = pv.added?.length ? `Add ${list(pv.added)} to your week?` : pv.removed?.length ? `Take ${list(pv.removed)} out of your week?` : pv.moved?.length ? `Move ${list(pv.moved)}?` : `${(p.kind ?? 'A change to your plan').replace(/_/g, ' ')}?`
+  const decide = (yes: boolean) => {
+    setDone(yes ? 'yes' : 'no')
+    void (yes ? approvePlanProposal(p.id) : declinePlanProposal(p.id)).then(() => reloadPlan()).catch(() => { setDone(null); toast('Couldn’t save that. Try again.') })
+  }
+  return (
+    <div className="pl-week-note">
+      <Ask q={q} why={[p.reason, p.surprise_words ? `Note: ${p.surprise_words}.` : ''].filter(Boolean).join(' ')}
+        yes={<button type="button" className="pill small accent" onClick={() => decide(true)}>Add it</button>}
+        no={<button type="button" className="pill small ghosted" onClick={() => decide(false)}>Not now</button>}
+        done={done === 'yes' ? 'Added to your plan' : done === 'no' ? 'Left as it was' : null} />
+    </div>
+  )
+}
+
 function Proposal() {
   useTrack(plan)
-  // GAP: open proposals come from GET /api/students/{sid}/proposals (not loaded here); on a live week the sample one is hidden
-  if (liveWeek()) return null
+  if (liveWeek(plan)) return <LiveProposal />
   if (plan.scenario === 'exam') {
     return (
       <div className="pl-ask pl-week-note">
@@ -86,15 +109,26 @@ function Clash() {
   )
 }
 
+/** What the live week leaves out, from the planner's own lists. */
+function liveLeft() {
+  const w = plan.live!
+  const out: typeof LEFT = []
+  const later = w.days.unscheduled ?? []
+  if (later.length) out.push({ icon: 'clock', t: 'Left for later', body: `${later.slice(0, 3).map((x) => x.name).join(', ')}${later.length > 3 ? ` and ${later.length - 3} more` : ''} wait for next week. This one is full.` })
+  if (w.week.noMaterial) out.push({ icon: 'book', t: 'No material yet', body: `${w.week.noMaterial} topics have no notes or papers yet, so they get no sessions.` })
+  if (w.week.outside.length) out.push({ icon: 'rocket', t: 'Outside your courses', body: `${w.week.outside.length} steps sit outside your courses. A person checks those, not a quiz.` })
+  return out
+}
+
 function LeftOut() {
   useTrack(plan)
-  const LEFT = plan.live?.week.left ?? SAMPLE_LEFT
-  if (!LEFT.length) return null
+  const left = liveWeek(plan) ? liveLeft() : LEFT
+  if (!left.length) return null
   return (
     <Popover>
-      <PopoverTrigger className="pl-link pw-left-link">{LEFT.length} things this week leaves out</PopoverTrigger>
+      <PopoverTrigger className="pl-link pw-left-link">{left.length} {left.length === 1 ? 'thing' : 'things'} this week leaves out</PopoverTrigger>
       <PopoverContent className="ui-pop pl-pop pw-left-pop" side="bottom" align="end" sideOffset={8}>
-        {LEFT.map((l) => (
+        {left.map((l) => (
           <div key={l.t} className="pw-left">
             <span className="pl-left-h"><Icon name={l.icon} size={15} />{l.t}</span>
             <p className="pl-note">{l.body}</p>
@@ -110,7 +144,7 @@ function Block({ s, day, k, clash, dim }: { s: Sess; day: number; k: number; cla
   const h = s.m * PX
   return (
     <button type="button" className={cx('pw-blk', s.added && 'added', clash && 'clash', h < 52 && 'short', dim && 'dim')} data-c={s.course}
-      style={{ height: h, '--pl-tint': tintOf(s.course) ?? 'var(--soft)', '--pl-ink': INK[s.course] ?? 'var(--ground)', '--pw-k': k } as CSSProperties}
+      style={{ height: h, '--pl-tint': COURSE_TINT[s.course] ?? 'var(--soft)', '--pl-ink': INK[s.course] ?? 'var(--ground)', '--pw-k': k } as CSSProperties}
       onClick={open} aria-label={`${s.t}, ${s.course}, ${KIND[s.kind]}, ${s.m} min${s.at ? ` at ${s.at}` : ''}`}>
       <b>{s.t}</b>
       <span>{s.m} min{s.at && h >= 52 ? ` · ${s.at}` : ''}</span>
@@ -122,23 +156,25 @@ function Shape() {
   useTrack(plan)
   const ds = days()
   const [hi, setHi] = useState<string | null>(null)
-  const budget = plan.live?.week.budget_minutes ?? BUDGET.min
-  const share = budget / 7
-  const ghost = !liveWeek() && plan.proposal === 'proposed' && plan.scenario !== 'exam'
+  const lw = liveWeek(plan)
+  const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
+  const share = budgetMin / 7
   const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
-  const courses = [...termCourses().map((c) => ({ code: c.code, t: c.t })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal' }] : [])]
+  const courses = lw
+    ? [...new Set(ds.flatMap((d) => d.sessions.map((s) => s.course)))].map((code) => ({ code, t: code === 'Goal' ? 'Your goal' : 'Your courses' }))
+    : [...COURSES.map((c) => ({ code: c.code, t: c.t })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal' }] : [])]
   let k = 0
   return (
     <>
       <div className="pw-shape" style={{ '--pw-floor': `${FLOOR_H}px` } as CSSProperties}>
         <div className="pw-stacks">
-          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budget)}</span></span>
+          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(budgetMin)}</span></span>
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
               <div key={d.d} className={cx('pw-stack', d.d === 'Today' && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
-                {total > 0 && <span className="pw-total">{fmtMin(total)}{d.d === 'Thu' && ghost && <em> +20?</em>}</span>}
-                {d.d === 'Thu' && ghost && (
+                {total > 0 && <span className="pw-total">{fmtMin(total)}{!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
+                {!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
                   <span className="pw-blk pw-ghost" style={{ height: 20 * PX, '--pl-tint': COURSE_TINT.Goal ?? 'var(--soft)' } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
                     <b>Timed sets?</b><span>20 min</span>
                   </span>
@@ -166,9 +202,9 @@ function Shape() {
         {courses.map((c) => {
           const m = mins(c.code)
           return (
-            <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': tintOf(c.code) } as CSSProperties}
+            <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': COURSE_TINT[c.code] } as CSSProperties}
               onMouseEnter={() => setHi(c.code)} onFocus={() => setHi(c.code)} onBlur={() => setHi(null)}
-              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : act.open({ k: 'course', code: c.code }))}>
+              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : liveWeek(plan) ? undefined : act.open({ k: 'course', code: c.code }))}>
               <i aria-hidden="true" /><b>{c.t}</b><span>{m ? fmtMin(m) : 'Nothing this week'}</span>
             </button>
           )
@@ -178,7 +214,7 @@ function Shape() {
   )
 }
 
-const SAMPLE_LEFT = [
+const LEFT: { icon: string; t: string; body: string }[] = [
   { icon: 'clock', t: 'Left for later', body: 'Heaps’ second set moves to next week. Five hours is full.' },
   { icon: 'book', t: 'No material yet', body: 'CS 215 has no notes or papers uploaded, so it gets no sessions.' },
   { icon: 'rocket', t: 'Outside your courses', body: 'Your deployed project: 2 hours on Sunday. A person checks it, not a quiz.' },

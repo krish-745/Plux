@@ -51,7 +51,7 @@ import OpenCardLayer from '@/mvp/holo/OpenCard'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import { DISTS, EXAMS, FORECAST, SCENARIOS, STOPS, type Dist, type Scenario } from './data'
-import { act, plan } from './state'
+import { act, applyLive, plan } from './state'
 import TodayDist from './Today'
 import WeekDist from './Week'
 import SemesterDist from './Semester'
@@ -72,14 +72,41 @@ const OFF = [
 
 /** each off-trail item carries its one live fact, so the rail reads before you open anything */
 function offFact(k: (typeof OFF)[number]['k']) {
-  if (k === 'goals') return <span className="pl-offb-n amber">{FORECAST.ready}%</span>
+  const lv = plan.live
+  if (k === 'goals') {
+    const lead = lv?.goals.live ? lv.goals.goals?.find((g) => g.lead) : null
+    return lv?.goals.live ? (lead ? <span className="pl-offb-n amber">{lead.ready}%</span> : null) : <span className="pl-offb-n amber">{FORECAST.ready}%</span>
+  }
   if (k === 'exams') {
+    if (lv?.exams.live) {
+      const t0 = new Date(`${lv.exams.today ?? new Date().toISOString().slice(0, 10)}T12:00:00`).getTime()
+      const soon = lv.exams.list.map((e) => Math.round((new Date(`${e.exam_date}T12:00:00`).getTime() - t0) / 86400000)).filter((n) => n >= 0).sort((x, y) => x - y)[0]
+      return soon != null ? <span className="pl-offb-n lav">{soon}d</span> : null
+    }
     const next = EXAMS.find((e) => e.inDays != null)
     return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
   }
-  if (k === 'cards') return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
-  if (plan.live?.log.versions) return null // GAP: live waiting proposals are on GET /proposals, not loaded here
-  return plan.proposal === 'proposed' ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
+  if (k === 'cards') {
+    if (lv?.model.live) return <span className="pl-offb-n">{lv.model.topics?.filter((c) => c.state === 'proven').length ?? 0}/{lv.model.topics?.length ?? 0}</span>
+    return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
+  }
+  const waiting = lv?.proposals.live ? lv.proposals.list.length > 0 : plan.proposal === 'proposed'
+  return waiting ? <span className="pl-offb-n dot" aria-label="1 change waiting" /> : null
+}
+
+const SHORT_DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const SHORT_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** The small date under each distance: the calendar's own days when the planner answered, else the sample's. */
+function whenOf(d: (typeof DISTS)[number]): string {
+  const days = plan.live?.days.live ? plan.live.days.days : null
+  if (!days?.length) return d.when
+  const at = (iso: string) => new Date(`${iso}T12:00:00`)
+  const today = at(plan.live!.days.today ?? days[0]!.on)
+  const sem = plan.live!.degree.current_semester
+  if (d.id === 'today') return `${SHORT_DAY[today.getDay()]} ${today.getDate()} ${SHORT_MONTH[today.getMonth()]}`
+  if (d.id === 'week') return `${SHORT_DAY[at(days[0]!.on).getDay()]} ${at(days[0]!.on).getDate()} to ${SHORT_DAY[at(days.at(-1)!.on).getDay()]} ${at(days.at(-1)!.on).getDate()}`
+  if (d.id === 'semester') return sem ? `Sem ${sem}` : d.when
+  return sem && plan.live!.degree.live ? `Sem 1 to ${plan.live!.degree.terms!.length}` : d.when
 }
 
 function useUrl() {
@@ -126,7 +153,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
         {DISTS.map((d, k) => (
           <li key={d.id}>
             <button type="button" className={cx('pl-dist', k === i && 'on', k < i && 'past')} aria-current={k === i ? 'page' : undefined} onClick={() => go(d.id)}>
-              <b>{d.word}</b><span>{d.when}</span>
+              <b>{d.word}</b><span>{whenOf(d)}</span>
             </button>
           </li>
         ))}
@@ -196,7 +223,7 @@ export default function Plan() {
   useDials(true)
   useEffect(() => {
     let alive = true
-    void loadPlan().then((live) => { if (alive) { plan.live = live; if (live.cgpa !== undefined) plan.cgpa = live.cgpa } })
+    void loadPlan().then((live) => { if (alive) applyLive(live) })
     return () => { alive = false }
   }, [])
   useEffect(() => {

@@ -47,25 +47,31 @@ import Play from './Play'
 import Packs from './Packs'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Scenario } from './data'
-import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
+import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
 import { AGENT_AT, hurry, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
-import { reloadToday } from './live'
+import { loadToday } from './api'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 export function wheelItems(): WheelItem[] {
   const s = today
   const st = stepOf(s)
-  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, art: KIND.step.art, tint: KIND.step.tint, done: s.stepDone }
+  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, art: KIND.step.art, tint: KIND.step.tint, done: s.stepDone || stepNone(s) }
   const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, art: c.art ?? KIND[c.kind].art, tint: KIND[c.kind].tint, done: cardDone(s, c.id), optional: c.optional }))
   const day = s.scenario === 'comeback' ? [cards[0]!, step, ...cards.slice(1)] : [step, ...cards]
   /* round the loop: today (its first card on top), the weekend ahead, then Monday to Thursday behind you, so Sunday
      meets Monday at the seam. Back after nine days, the days behind you were missed, not proven. */
   const week = (w: (typeof WEEK_CARDS)[number], when: WheelItem['when']): WheelItem =>
     ({ id: w.id, word: KIND[w.kind].word, title: w.title, art: w.art, tint: KIND[w.kind].tint, done: when === 'past', when, day: w.day })
-  const ahead = WEEK_CARDS.filter((w) => w.day === 'Sat' || w.day === 'Sun').map((w) => week(w, 'coming'))
-  const behind = WEEK_CARDS.filter((w) => w.day !== 'Sat' && w.day !== 'Sun').map((w) => week(w, s.scenario === 'comeback' ? 'missed' : 'past'))
+  /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
+     because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
+  const on = liveOn(s) && s.live.week.on
+  const src = on ? s.live.week.cards : WEEK_CARDS
+  const idx = on ? s.live.week.todayIdx : 4
+  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  const ahead = src.filter((w) => order.indexOf(w.day) > idx).map((w) => week(w, on ? 'planned' : 'coming'))
+  const behind = src.filter((w) => order.indexOf(w.day) <= idx).map((w) => week(w, on ? 'planned' : s.scenario === 'comeback' ? 'missed' : 'past'))
   return [...day, ...ahead, ...behind]
 }
 
@@ -133,7 +139,9 @@ export default function Today() {
   }
   useDials(true)
   useEffect(() => {
-    void reloadToday({ first: true })
+    let alive = true
+    void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) })
+    return () => { alive = false }
   }, [])
   useEffect(() => {
     const d = document.documentElement.dataset

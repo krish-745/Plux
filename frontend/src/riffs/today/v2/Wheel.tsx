@@ -17,7 +17,7 @@ import type { Tint } from '@/mvp/cardArt'
 import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, easeInOut, easeOut, spinEase, spring, stage, stageNow } from './stage'
 
 /** `when` marks this week's other days: past ones are done (or missed), coming ones are ahead. Only today's are picked. */
-export interface WheelItem { id: string; word: string; title: string; art: string; tint: Tint; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed'; day?: string }
+export interface WheelItem { id: string; word: string; title: string; art: string; tint: Tint; done: boolean; optional?: boolean; when?: 'past' | 'coming' | 'missed' | 'planned'; day?: string }
 
 /* wide: the wheel spans well past the column (agentiquette's spans most of its own) */
 export const STAGE_W = 644
@@ -42,6 +42,7 @@ export function arcPoint(s: number) {
 /** A week card's caption: "Wed · Recall: Graphs · proven", "Sat · coming". */
 export function caption(it: WheelItem) {
   if (it.when === 'coming') return `${it.day} · coming`
+  if (it.when === 'planned') return `${it.day} · ${it.word}: ${it.title} · planned`
   return `${it.day} · ${it.word}: ${it.title} · ${it.when === 'missed' ? 'missed' : 'proven'}`
 }
 
@@ -227,7 +228,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
               <div key={k} ref={(el) => void (cards.current[k] = el)} className="td-wcard" style={{ zIndex: COPIES * n - Math.abs(k - Math.floor(COPIES / 2) * n), opacity: 0 }}>
                 <button role={main ? 'tab' : undefined} aria-selected={main ? it.id === sel : undefined} tabIndex={main ? 0 : -1} aria-hidden={main ? undefined : true}
                   aria-label={`${it.word}: ${it.title}${it.done ? ', done' : ''}`}
-                  className={cx('td-wbtn', it.id === sel && 'on', it.done && 'done', it.optional && 'opt', it.when && `is-${it.when}`)}
+                  className={cx('td-wbtn', it.id === sel && 'on', it.done && 'done', it.optional && 'opt', it.when && `is-${it.when === 'planned' ? 'coming' : it.when}`)}
                   onClick={() => !week && pick(it.id, k)} onPointerEnter={() => setCap(it)} onFocus={() => ((live.current.hover = true), setCap(it))} onBlur={() => (live.current.hover = false)}>
                   <Face it={it} />
                   {it.done && <span className="td-wtick"><Icon name="check" size={12} /></span>}

@@ -10,10 +10,10 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
-import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TODOS, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
-import { act, proofs, today, waitingCount, weekProof } from './state'
-import { reloadToday } from './live'
-import { DECLINE_REASONS, approveProposal, declineProposal, markNudge, proposalText, type DeclineReason, type Nudge, type Proposal } from './api'
+import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
+import { act, liveOn, proofDays, proofs, todosOf, today, waitingCount } from './state'
+import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday } from './api'
+import { proofWeek } from './live'
 
 interface RowProps {
   id: string
@@ -63,13 +63,27 @@ function Row({ id, icon, tint, title, meta, status, quick, dim, kicker, heading,
 /** A fact in the sheet: a quiet label over its value. */
 const Fact = ({ k, children }: { k: string; children: ReactNode }) => <div className="td-fact"><dt>{k}</dt><dd>{children}</dd></div>
 
+/** The plan's recent changes as the server tells them (today's change cards), each with whether it can be put back. */
+function liveChanges() {
+  const log = new Map((today.live?.log ?? []).map((e) => [e.version, e]))
+  return ((today.live?.today.changes ?? []) as { version: number; text?: string; why?: string; initial?: boolean }[])
+    .filter((c) => !c.initial)
+    .map((c) => ({ id: `v${c.version}`, version: c.version, what: c.text ?? c.why ?? `Version ${c.version}`, why: '', source: '', canUndo: log.get(c.version)?.can_put_back === true }))
+}
+/** Undo is a put-back of that version on the server; the plan then reloads. Redo has no inverse there, so a live change only undoes once. */
+function undo(c: { id: string; version: number }) {
+  if (!c.version) return act.change(c.id, today.changes[c.id] === 'undone' ? 'applied' : 'undone')
+  if (today.changes[c.id] === 'undone') return
+  putBackVersion(c.version).then(() => { act.change(c.id, 'undone'); return reloadToday(today.min) }).catch(() => toast('That change can’t be put back.'))
+}
+
 /* ── waiting on you ── */
 function TodoRow({ t }: { t: Todo }) {
   useTrack(today)
-  const st = today.todos[t.id]
+  const st = today.todos[t.id] ?? 'open'
   const [skipping, setSkipping] = useState(false)
   const [ans, setAns] = useState<string | null>(null)
-  const add = () => { act.todo(t.id, 'added'); toast('On your plan', { description: t.when, action: { label: 'Undo', onAction: () => act.todo(t.id, 'open') } }) }
+  const add = () => { act.todo(t.id, 'added'); toast('On your plan', { description: t.when, ...(t.liveId ? {} : { action: { label: 'Undo', onAction: () => act.todo(t.id, 'open') } }) }) }
   const status = st === 'added' ? <span className="td-dot amber">On plan</span> : st === 'skipped' ? 'Skipped' : st === 'proven' ? <span className="td-dot green">Proven</span> : null
   const minutes = t.where.split(', ')[1]
   const foot = st === 'open' ? (
@@ -80,8 +94,8 @@ function TodoRow({ t }: { t: Todo }) {
       <button className="pill accent" onClick={add}>Add to plan</button>
       <button className="pill ghosted" onClick={() => setSkipping(true)}>Skip</button>
     </>
-  ) : st === 'skipped' ? <><span className="td-note">Skipped: {today.skipWhy[t.id]}.</span><button className="td-link" onClick={() => act.todo(t.id, 'open')}>Undo</button></>
-    : st === 'added' ? <><span className="td-note">On your plan for {t.when.toLowerCase()}.</span><button className="td-link" onClick={() => act.todo(t.id, 'open')}>Take it off</button></>
+  ) : st === 'skipped' ? <><span className="td-note">Skipped{today.skipWhy[t.id] ? `: ${today.skipWhy[t.id]}` : ''}.</span>{!t.liveId && <button className="td-link" onClick={() => act.todo(t.id, 'open')}>Undo</button>}</>
+    : st === 'added' ? <><span className="td-note">On your plan for {t.when.toLowerCase()}.</span>{t.liveId ? <button className="pill small accent" onClick={() => act.todo(t.id, 'proven')}>Mark done</button> : <button className="td-link" onClick={() => act.todo(t.id, 'open')}>Take it off</button>}</>
     : <span className="td-note">Proven. It counts toward this week.</span>
   return (
     <Row id={t.id} icon={t.type === 'campus' ? 'megaphone' : t.kind === 'Read' ? 'book' : 'code'} tint={t.type === 'campus' ? 'var(--c-pis)' : 'var(--c-lav)'}
@@ -108,90 +122,39 @@ function TodoRow({ t }: { t: Todo }) {
 }
 
 /** Plux's question: a decision, so it's its own small card with both answers on it.
- *  A LIVE proposal (GET proposals) shows its own words; Yes and No are posted, awaited, and the card changes only on
- *  the route's own yes (C24, C25). With the route down, the sample change is shown and the answer stays local, so a
- *  student never approves a change they didn't see, and nothing is posted about a sample. */
-function Ask({ live }: { live?: Proposal }) {
+ *  A LIVE proposal (GET proposals) shows its own words and its answer is posted; with none, the sample change is
+ *  shown and the answer stays local, so a student never approves a change they didn't see. */
+function Ask() {
   useTrack(today)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
+  const live = today.live?.proposals?.[0]
+  /* the planner answered and has no question open: no question is shown, never the sample's */
+  if (liveOn(today) && !live) return null
   const key = live ? `live-${live.id}` : c.id
   const st = today.changes[key] ?? 'proposed'
-  const text = live ? proposalText(live, today.live?.goals) : null
+  const text = live ? proposalText(live) : null
   const what = text?.what ?? c.what
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState<string | null>(null)
-  const [why, setWhy] = useState(false)
-  const yes = async () => {
-    if (!live) return act.change(key, 'approved')
-    setBusy(true); setErr(null)
-    const r = await approveProposal(live.id)
-    setBusy(false)
-    if (r.ok) { act.change(key, 'approved'); toast(`${what}: added`); void refresh(); return }
-    setErr(r.error)
-    if (r.fresh) void refresh()
-  }
-  const no = async (reason: DeclineReason) => {
-    if (!live) { setWhy(false); return act.change(key, 'declined') }
-    setBusy(true); setErr(null)
-    const r = await declineProposal(live.id, reason)
-    setBusy(false)
-    if (r.ok) { setWhy(false); act.change(key, 'declined'); toast(`${what}: not added`) } else setErr(r.error)
+  const decide = (next: 'approved' | 'declined') => {
+    if (live) {
+      void (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id))
+        .then(() => reloadToday(today.min))
+        .catch(() => { act.change(key, 'proposed'); toast('Couldn’t save that. Try again.') })
+    }
+    act.change(key, next)
   }
   return (
     <div className={cx('td-ask', st !== 'proposed' && 'done')}>
       <p className="td-ask-q"><span className="td-ask-k">Plux asks</span>{st === 'approved' ? `${what}: added.` : st === 'declined' ? `${what}: not added.` : `${what}?`}</p>
       {st === 'proposed' ? <>
         <p className="td-faint">{text ? (text.why || 'Plux suggests this change.') : `${c.why} From ${c.source.toLowerCase()}.`}</p>
-        {why ? <>
-          <p className="td-note">Why not?</p>
-          <div className="td-opts start">{DECLINE_REASONS.map((r) => <button key={r.id} disabled={busy} className="pill small ghosted" onClick={() => void no(r.id)}>{r.word}</button>)}</div>
-          <button className="td-link" disabled={busy} onClick={() => setWhy(false)}>Back</button>
-        </> : (
-          <div className="td-ask-acts">
-            <button className="pill small accent" disabled={busy} onClick={() => void yes()}>Yes, add it</button>
-            <button className="pill small ghosted" disabled={busy} onClick={() => setWhy(true)}>No</button>
-          </div>
-        )}
-        {err && <p className="td-note" role="alert">{err}</p>}
+        <div className="td-ask-acts">
+          <button className="pill small accent" onClick={() => decide('approved')}>Yes, add it</button>
+          <button className="pill small ghosted" onClick={() => decide('declined')}>No</button>
+        </div>
       </> : live ? null : <button className="td-link" onClick={() => act.change(key, 'proposed')}>Undo</button>}
     </div>
   )
 }
-
-/** Every waiting ask: each live proposal, or the sample one when the proposals route didn't answer. */
-function Asks() {
-  useTrack(today)
-  const live = today.live
-  if (!live?.proposalsLive) return <Ask />
-  return <>{live.proposals.map((p) => <Ask key={p.id} live={p} />)}</>
-}
-
-/** A nudge from GET /nudges (C20), opened or dismissed through the route (C23); it leaves only on a 2xx. */
-function NudgeCard({ n }: { n: Nudge }) {
-  const [gone, setGone] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState<string | null>(null)
-  if (gone) return null
-  const mark = async (status: 'opened' | 'dismissed') => {
-    setBusy(true); setErr(null)
-    const r = await markNudge(n.id, status)
-    setBusy(false)
-    if (r.ok) setGone(true); else setErr(r.error)
-  }
-  return (
-    <div className="td-ask">
-      <p className="td-ask-q"><span className="td-ask-k">Plux says</span>{n.text}</p>
-      <div className="td-ask-acts">
-        <button className="pill small accent" disabled={busy} onClick={() => void mark('opened')}>Got it</button>
-        <button className="pill small ghosted" disabled={busy} onClick={() => void mark('dismissed')}>Dismiss</button>
-      </div>
-      {err && <p className="td-note" role="alert">{err}</p>}
-    </div>
-  )
-}
-
-/** Reads Today again after a write, so the step and the asks show what the server now holds (live.ts). */
-const refresh = () => reloadToday()
 
 function AddOwn() {
   const [t, setT] = useState('')
@@ -209,16 +172,16 @@ function AddOwn() {
 export function Waiting() {
   useTrack(today)
   const s = today
-  const applied = CHANGES.filter((c) => c.tier === 'applied')
-  const live = applied.filter((c) => s.changes[c.id] === 'applied')
+  const on = liveOn(s)
+  const applied = on ? liveChanges() : CHANGES.filter((c) => c.tier === 'applied').map((c) => ({ ...c, version: 0, canUndo: true }))
+  const live = applied.filter((c) => (s.changes[c.id] ?? 'applied') === 'applied')
   const waiting = waitingCount(s)
   return (
     <section className="td-colm" aria-labelledby="td-wait">
       <header className="td-sec"><h2 id="td-wait">Waiting on you</h2><span>{waiting || 'Nothing'}</span></header>
-      {today.live?.nudges.map((n) => <NudgeCard key={n.id} n={n} />)}
-      <Asks />
+      <Ask />
       <ul className="td-list">
-        {TODOS.map((t) => <TodoRow key={t.id} t={t} />)}
+        {todosOf(s).map((t) => <TodoRow key={t.id} t={t} />)}
         {s.own.map((o, i) => (
           <Row key={o + i} id={`own-${i}`} icon="pen" title={o} meta="Yours · no date yet" kicker="Yours" heading={o}
             foot={<button className="td-link" onClick={() => { s.own.splice(i, 1); today.row = null }}>Remove</button>}>
@@ -232,8 +195,8 @@ export function Waiting() {
           meta={live.length ? live.map((c) => c.what).join(' · ') : 'Your plan is as you left it'} kicker="Plux’s changes" heading="What Plux changed">
           {applied.map((c) => (
             <div key={c.id} className={cx('td-change', s.changes[c.id] === 'undone' && 'dim')}>
-              <div><p>{c.what}</p><p className="td-faint">{c.why} From {c.source.toLowerCase()}.</p></div>
-              <button className="td-link" onClick={() => act.change(c.id, s.changes[c.id] === 'undone' ? 'applied' : 'undone')}>{s.changes[c.id] === 'undone' ? 'Redo' : 'Undo'}</button>
+              <div><p>{c.what}</p><p className="td-faint">{c.why}{c.source ? ` From ${c.source.toLowerCase()}.` : ''}</p></div>
+              {c.canUndo && <button className="td-link" onClick={() => undo(c)}>{s.changes[c.id] === 'undone' ? 'Redo' : 'Undo'}</button>}
             </div>
           ))}
         </Row>
@@ -246,26 +209,34 @@ export function Waiting() {
 export function Week() {
   useTrack(today)
   const s = today
-  const next = EXAMS[0]!
-  const wp = weekProof(s)
+  const on = liveOn(s)
+  const lv = on ? s.live : null
+  const idx = lv?.week.on ? lv.week.todayIdx : DAY.idx
+  const target = lv ? (lv.rewards?.target ?? WEEK.target) : WEEK.target
+  const stopMin = lv ? (lv.rewards?.stopMin ?? WEEK.stopMin) : WEEK.stopMin
+  const proven = lv ? proofWeek(lv.today.progress, lv.today.day, idx) : WEEK.proofDays
+  const labels = lv ? lv.week.labels : DAY_LABEL
+  const exams = lv ? lv.calendar.exams : EXAMS
+  const next = exams[0]
+  const nextWords = next ? { title: `${next.course} ${next.what.split(':')[0]!.toLowerCase()} in ${next.inDays} days`, meta: `${next.what.split(': ')[1] ?? ''} · ${next.when}` } : { title: 'No exam dates yet', meta: 'Your courses’ dates show here once they are set' }
+  const fest = lv?.calendar.reminders.find((r) => r.kind === 'fest')
   return (
     <section className="td-colm" aria-labelledby="td-week">
       <header className="td-sec"><h2 id="td-week">This week</h2><span>{proofs(s)} proofs</span></header>
       {/* the proof object (the sketch's boxed PROOF): this week's days, the ones proven filled, today ringed */}
-      {/* live count and target from GET /rewards. GAP: which days were proven isn't in any route, so live draws no filled
-          day; the "proofs" count, the day labels and the stop line stay sample (no route). */}
-      <div className="td-proof" role="img" aria-label={`${wp.n} of ${wp.target} proof-days this week`}>
-        <p className="td-proof-n"><b>{wp.n}</b><span>of {wp.target} proof-days</span></p>
+      <div className="td-proof" role="img" aria-label={`${proofDays(s)} of ${target} proof-days this week`}>
+        <p className="td-proof-n"><b>{proofDays(s)}</b><span>of {target} proof-days</span></p>
         <div className="td-week">
           {DAYS.map((d, i) => {
-            const on = wp.days ? wp.days.includes(i) || (i === DAY.idx && s.stepDone) : false
-            const lab = DAY_LABEL[i]
-            return <div key={d} className={cx('td-day', on && 'on', i === DAY.idx && 'now', i > DAY.idx && 'later')}><span>{d}</span><i />{lab && <em className={lab.kind}>{lab.word}</em>}</div>
+            const day = proven.includes(i) || (!lv && i === DAY.idx && s.stepDone)
+            const lab = labels[i]
+            return <div key={d} className={cx('td-day', day && 'on', i === idx && 'now', i > idx && 'later')}><span>{d}</span><i />{lab && <em className={lab.kind}>{lab.word}</em>}</div>
           })}
         </div>
-        <p className="td-faint">Today’s line: {WEEK.stopMin} min, then Plux stops asking.</p>
+        <p className="td-faint">Today’s line: {stopMin} min, then Plux stops asking.</p>
       </div>
       <ul className="td-list">
+        {!on && (
         <Row id="week" icon="sunrise" tint="var(--brand-amber)" title="Last week" meta={`${RECKON.planned} planned · ${RECKON.proven} proven · 1 changed`}
           status={s.habit === null ? <span className="td-dot amber">1 question</span> : null} kicker="Your week" heading="Last week"
           foot={s.habit === null ? <>
@@ -280,25 +251,25 @@ export function Week() {
           </dl>
           <p className="td-note">{RECKON.pattern}</p>
         </Row>
-        {/*
-          // GAP: the exams and the missing date are sample (CS 205 is not the student's course), so nothing is posted about them.
-          // A route now exists (GET /api/calendar/student/{sid} `exams`, POST .../exams {course_id, exam_date}, DELETE .../exams/{id});
-          // wiring it needs a product call on which real course Today asks about, and it belongs with the Plan lane's calendar.
-        */}
-        <Row id="exams" icon="flag" tint="var(--c-lav)" title={`${next.course} ${next.what.split(':')[0]!.toLowerCase()} in ${next.inDays} days`} meta={`${next.what.split(': ')[1] ?? ''} · ${next.when}`}
-          status={!s.examDate ? <span className="td-dot amber">1 date missing</span> : null} kicker="Exams" heading="Coming exams"
-          foot={!s.examDate ? <><span className="td-note">{NO_DATE.course} mid-sem: when is it?</span><div className="td-opts start">{NO_DATE.options.map((o) => <button key={o} className="pill small ghosted" onClick={() => (s.examDate = o)}>{o}</button>)}</div></> : undefined}>
-          {EXAMS.map((e) => <div key={e.id} className="td-exam"><span>{e.course} · {e.what}</span><span className="td-faint">{e.when} · {e.inDays} days</span></div>)}
+        )}
+        <Row id="exams" icon="flag" tint="var(--c-lav)" title={nextWords.title} meta={nextWords.meta}
+          status={!on && !s.examDate ? <span className="td-dot amber">1 date missing</span> : null} kicker="Exams" heading="Coming exams"
+          foot={!on && !s.examDate ? <><span className="td-note">{NO_DATE.course} mid-sem: when is it?</span><div className="td-opts start">{NO_DATE.options.map((o) => <button key={o} className="pill small ghosted" onClick={() => (s.examDate = o)}>{o}</button>)}</div></> : undefined}>
+          {exams.map((e) => <div key={e.id} className="td-exam"><span>{e.course} · {e.what}</span><span className="td-faint">{e.when} · {e.inDays} days</span></div>)}
+          {on ? !exams.length && <p className="td-note">No exam has a date yet.</p> : (
           <div className="td-exam">
             <span>{NO_DATE.course} · Mid-sem</span>
             {s.examDate ? <span className="td-faint">{s.examDate} <button className="td-link" onClick={() => (s.examDate = null)}>Change</button></span> : <span className="td-faint">No date yet</span>}
           </div>
+          )}
         </Row>
-        {s.scenario !== 'exam' && (
-          <Row id="weather" icon="storm" tint="var(--c-pis)" title={WEATHER.title} meta={s.smallWeekend ? 'Small days on Saturday and Sunday' : WEATHER.line} kicker="The week ahead" heading={WEATHER.title}
-            foot={s.smallWeekend ? <button className="td-link" onClick={() => (s.smallWeekend = false)}>Undo</button> : <button className="pill accent" onClick={() => (s.smallWeekend = true)}>Use small days</button>}>
-            <p className="td-sheet-label">What slips</p>
-            <ul className="td-ul">{WEATHER.slips.map((x) => <li key={x}>{x}</li>)}</ul>
+        {s.scenario !== 'exam' && (!on || fest) && (
+          <Row id="weather" icon="storm" tint="var(--c-pis)" title={on ? 'Fest this weekend' : WEATHER.title} meta={on ? fest!.message ?? '' : s.smallWeekend ? 'Small days on Saturday and Sunday' : WEATHER.line} kicker="The week ahead" heading={on ? 'Fest this weekend' : WEATHER.title}
+            foot={on ? undefined : s.smallWeekend ? <button className="td-link" onClick={() => (s.smallWeekend = false)}>Undo</button> : <button className="pill accent" onClick={() => (s.smallWeekend = true)}>Use small days</button>}>
+            {on ? <p className="td-note">{fest!.message}</p> : <>
+              <p className="td-sheet-label">What slips</p>
+              <ul className="td-ul">{WEATHER.slips.map((x) => <li key={x}>{x}</li>)}</ul>
+            </>}
           </Row>
         )}
       </ul>

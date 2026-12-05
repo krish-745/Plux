@@ -12,8 +12,8 @@ import { GlassBadge } from '@/base/glass'
 import { activeSkills } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { openPack } from '@/mvp/holo/Pack'
-import { PACKS, type Pack, type Tier } from './data'
-import { act, today } from './state'
+import { type Pack, type Tier } from './data'
+import { act, liveOn, packsOf, today } from './state'
 
 /* the pouch's own colourways (pouch.ts SKINS), one per tier */
 const SKIN: Record<Tier, string> = { bronze: '#b4553d', silver: '#4f7446', gold: '#c9752a' }
@@ -35,7 +35,7 @@ function Pouch({ p }: { p: Pack }) {
 function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
   useTrack(today)
   const st = today.packs[p.tier]
-  const hint = () => onHint(st === 'open' ? `${p.word}: opened.` : `${p.word}: ${p.contents.join(', ')}.`)
+  const hint = () => onHint(st === 'open' ? `${p.word}: opened.` : liveOn(today) ? `${p.word}: ${p.every}.` : `${p.word}: ${p.contents.join(', ')}.`)
   const hover = { onPointerEnter: hint, onPointerLeave: () => onHint(null), onFocus: hint, onBlur: () => onHint(null) }
   if (st === 'open') {
     return <li className="td-sock empty" {...hover}><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note"><span className="ui-status" data-state="done">{p.word} opened</span></span></span></span></li>
@@ -69,13 +69,14 @@ function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
 export default function Packs() {
   useTrack(today)
   const [hint, setHint] = useState<string | null>(null)
-  const ready = PACKS.filter((p) => today.packs[p.tier] === 'ready').length
+  const packs = packsOf(today)
+  const ready = packs.filter((p) => today.packs[p.tier] === 'ready').length
   return (
     <section className="td-colm" aria-labelledby="td-packs">
       <header className="td-sec"><h2 id="td-packs">Packs</h2>{ready ? <span className="ui-status" data-state="needs">{ready} ready</span> : <span className="ui-status" data-state="idle">Charging</span>}</header>
       <ul className="td-shelf">
-        {PACKS.map((p) => <Slot key={p.tier} p={p} onHint={setHint} />)}
-        <li className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>
+        {packs.map((p) => <Slot key={p.tier} p={p} onHint={setHint} />)}
+        {!liveOn(today) && <li className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>}
       </ul>
       <p className="td-faint td-shelf-hint"><span key={hint ?? 'rule'}>{hint ?? RULE}</span></p>
     </section>
