@@ -467,6 +467,16 @@ class CoreLoop:
         """Skills flagged stuck (see stuck.is_stuck), in skill order."""
         return sorted(s["skill_id"] for s in self.states(learner_id, now) if s["stuck"])
 
+    def revision_plan(self, learner_id: str, exams, topics, availability, now: datetime, *,
+                      target_grade: str = "A") -> dict:
+        """A day-by-day revision plan before each exam (revision.plan), from the learner's stored skill states.
+        topics: course -> skills, from the knowledge graph (revision.course_topics). Read-only: nothing is saved."""
+        from .revision import plan
+        with self.store.transaction():
+            states = {st.skill_id: st for st in self.store.load_skills(learner_id)}
+        return plan(exams, topics, states, availability, now, target_grade=target_grade,
+                    weights=self.v.fsrs_weights)
+
 
 def _stable(value):
     if hasattr(value, "model_dump"):
