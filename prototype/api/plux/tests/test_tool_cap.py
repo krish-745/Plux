@@ -8,6 +8,7 @@ APPROVED = {
     "update_profile", "propose_change", "start_check", "search_notes", "remember", "recall", "forget",
     "show_cards", "open_lesson", "ask_choice", "start_modality", "explain_path", "rehearse_switch",
     "end_roleplay",
+    "attach_figure",  # T223: reviewed cited figures; offered only with the figures flag on and search_notes offered
 }
 
 
@@ -19,7 +20,7 @@ def test_agent_tool_catalog_and_turn_caps(monkeypatch):
     assert not unexpected, (
         f"new agent tool {sorted(unexpected)[0]}: needs the tech lead's OK (T225, D1.3)"
     )
-    assert len(schemas) <= 14
+    assert len(schemas) <= 15
     assert schemas == APPROVED
 
     main_offered = lanes.agent_offered("main")
