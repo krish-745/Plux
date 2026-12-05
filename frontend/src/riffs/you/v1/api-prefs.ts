@@ -7,8 +7,8 @@
  */
 import { api, get, liveOr, sid } from '@/api/client'
 import { dispute, record, resetHabits, undispute } from './record'
-import { live } from './state'
-import { loadHabits, more, underTest } from './api-more'
+import { live, you } from './state'
+import { loadHabits, loadRewards, more, underTest } from './api-more'
 import { EFFORTS, LANGS, TONES } from './data'
 
 const U = () => `/api/students/${encodeURIComponent(sid())}/you`
@@ -62,4 +62,20 @@ export async function resetHabitsK() {
   resetHabits()
   if (!more.habits.live) return
   try { await api(`/api/students/${encodeURIComponent(sid())}/habits/reset`, { method: 'POST', json: {} }); void loadHabits() } catch (e) { console.warn('[funda] you habits reset', e) }
+}
+
+/** the front of the pass: name, course line and goal from GET /api/students, this week's proof-days from rewards.
+ *  Tags, the intro and what you can teach come from the onboarding chat, which no route returns yet (sample). */
+interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; goal: string | null }
+export async function loadPass() {
+  if (underTest()) return
+  const c = await liveOr(() => get<CardApi[]>('/api/students'), null, 'you: pass')
+  const me = c.data?.find((s) => s.id === sid())
+  if (me) {
+    if (me.name) you.over.name = me.name
+    if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
+    if (me.goal) you.over.heading = me.goal
+  }
+  const r = await loadRewards()
+  if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }
 }
