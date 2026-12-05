@@ -1,11 +1,12 @@
 /**
  * Arena riff v2 sample data, behind the shapes the kit reads (src/base/arena/types.ts). Rooms and offers are the wires'
  * round-3 fixtures (MOD-10/11/12, 03g §3), with each room's push written on the goal's own axes so the tape can lay
- * the student's level beside it. Levels are sample graded rounds. Nothing here is validated.
+ * the student's level beside it. This is the room catalogue (art, copy, rules, push): the student's own levels, record,
+ * ghost and next exam come from the server (api.ts). LEVELS below only names each goal's axes (its sample numbers are
+ * the Studio rooms' fallback and no longer drawn on the tape).
  */
 import type { CardFace } from '@/base/pass/badge'
 import type { Axis, Opponent } from '@/base/arena'
-import type { PlayedMatch } from '@/base/arena'
 
 export type GoalId = 'backend' | 'quant' | 'founder'
 export const GOALS: { id: GoalId; word: string }[] = [
@@ -54,6 +55,19 @@ export const ROOMS: Record<string, Opponent> = {
     brief: 'A worked scene on the Board, three practice items with hints, then the Quant-format test.',
     rules: ['Learn, then mock', 'Items written by us'],
     push: { Probability: 3, 'Mental maths': 3, Speed: 3, Explaining: 2, 'Problem solving': 2 } },
+  /* T264: live rooms on the backend (ArenaScreen: #arena/rapid, #arena/gate, #arena/quant) */
+  rapid: { id: 'rapid', title: 'Rapid fire', who: 'Three to eight quick questions', art: 'bolt', tint: 'paper', icon: 'bolt', mins: 5, counts: 'checks',
+    brief: 'Questions on your goal, one at a time. It runs once and sets where you start.',
+    rules: ['No hints', 'Once', 'Marked by code'],
+    push: { 'Problem solving': 2, Speed: 3, 'Mental maths': 2, Probability: 1 } },
+  gate: { id: 'gate', title: 'GATE mock', who: 'A full paper, draft', art: 'exam', tint: 'lav', icon: 'checked-doc', mins: 180, counts: 'checks', timed: true,
+    brief: 'A paper in the GATE format. Every answer saves as you go.',
+    rules: ['180 minutes', 'Numeric answers', 'Marked by code'],
+    push: { 'Problem solving': 4, 'Edge cases': 3, Speed: 3 } },
+  quanttest: { id: 'quanttest', title: 'Quant online test', who: 'The reported format', art: 'calculator', tint: 'pis', icon: 'calculator', mins: 60, counts: 'checks', timed: true,
+    brief: 'Timed sections, then a market-making game.',
+    rules: ['Timed sections', 'No going back'],
+    push: { Probability: 3, 'Mental maths': 4, Speed: 4, Numbers: 2 } },
   sprint: { id: 'sprint', title: 'Mental maths sprint', who: 'Your ghost: your own best', art: 'bolt', tint: 'paper', icon: 'bolt', mins: 8, counts: 'checks', timed: true,
     brief: '80 in 8 minutes, no going back. +1 right, −1 wrong.',
     rules: ['80 in 8', 'No going back', 'Ghost after, not during'],
@@ -75,13 +89,6 @@ export const OFFERS: Record<GoalId, { next: string; first: string[]; also: strin
   founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
 }
 
-/** MOCK-01: the plan places a mock before the real date */
-export const UPCOMING: Record<GoalId, { t: string; when: string; days: number }> = {
-  backend: { t: 'your OA', when: '14 Dec', days: 12 },
-  quant: { t: 'the Quant test', when: '9 Jan', days: 38 },
-  founder: { t: 'the incubation interview', when: 'Feb', days: 70 },
-}
-
 /** where each level comes from: the round that graded it, in a few words (evidence one hover away) */
 export const WHY: Record<string, string> = {
   'Problem solving': 'Tuesday’s technical round: picked a real design',
@@ -96,10 +103,6 @@ export const WHY: Record<string, string> = {
   Numbers: 'Unit economics sheet: LTV off by 4x',
   Pitching: 'Seed pitch: ran past 2 minutes',
   Listening: 'Canteen interview: let her finish',
-}
-
-export function axesFor(goal: GoalId, o: Opponent): Axis[] {
-  return Object.entries(LEVELS[goal]).map(([k, you]) => ({ k, you, push: o.push[k] ?? 0, why: WHY[k] }))
 }
 
 /** the counts on the back of the student's pass */
@@ -122,21 +125,6 @@ export const FACE: CardFace = {
   days: { kept: 3, target: 4 },
 }
 
-/** the last four weeks, oldest first: one cell each on the record */
-export const PLAYED: PlayedMatch[] = [
-  { id: 'p1', o: ROOMS.trees!, when: '4 weeks ago', state: 'practice', headline: '2 of 4 alone. Heaps took a nudge.' },
-  { id: 'p2', o: ROOMS.sprint!, when: '26 days ago', state: 'counted', headline: '44, your first ghost.' },
-  { id: 'p3', o: ROOMS.viva!, when: '3 weeks ago', state: 'practice', headline: 'Clear on why, thin on what it cost.' },
-  { id: 'p4', o: { ...ROOMS.oa!, title: 'OA mock: strings' }, when: '18 days ago', state: 'counted', headline: '3 of 5 right. Ran out of time on the last.' },
-  { id: 'p5', o: ROOMS.viva!, when: '2 weeks ago', state: 'split', headline: 'The three gradings disagreed, so it didn’t count.' },
-  { id: 'p6', o: ROOMS.trees!, when: '12 days ago', state: 'practice', headline: '3 of 4 alone.' },
-  { id: 'p7', o: ROOMS.sprint!, when: '10 days ago', state: 'counted', headline: '52, eight past your ghost.' },
-  { id: 'p8', o: { ...ROOMS.oa!, title: 'OA mock: arrays' }, when: '9 days ago', state: 'counted', headline: '4 of 5 right. Hashing went wrong.' },
-  { id: 'p9', o: ROOMS.tech!, when: 'Tuesday', state: 'practice', headline: 'Solid on 2 of 4. Trade-offs is the one to fix.' },
-  { id: 'p10', o: ROOMS.sprint!, when: 'Yesterday', state: 'counted', headline: '61, nine past your ghost.' },
-  { id: 'p11', o: ROOMS.tech!, when: 'Today', state: 'grading', headline: 'Three gradings are still reading it.' },
-]
-
 export const STUDIO: { id: string; word: string; what: string; icon: string; art: string; tint: Opponent['tint'] }[] = [
   { id: 'game', word: 'Game', what: 'Mental maths sprint', icon: 'bolt', art: 'bolt', tint: 'paper' },
   { id: 'sheet', word: 'Sheet', what: 'Is a customer worth it?', icon: 'cells', art: 'pie', tint: 'blue' },
@@ -144,44 +132,6 @@ export const STUDIO: { id: string; word: string; what: string; icon: string; art
   { id: 'pad', word: 'Pad', what: '150 words, both sides', icon: 'notes', art: 'book', tint: 'pis' },
   { id: 'talk', word: 'Talk', what: 'Pitch an angel', icon: 'mic', art: 'megaphone', tint: 'paper' },
 ]
-
-/* ---------- The sprint (M21): 80 items in 8 minutes, four options, forward only; +1 right, −1 wrong, 0 blank ---------- */
-
-export interface SprintItem { q: string; options: number[]; right: number }
-
-/** a small seeded generator, so the set (and the ghost's run on it) is the same every time */
-function rng(seed: number) {
-  let s = seed >>> 0
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32)
-}
-
-export function sprintItems(seed = 7, n = 80): SprintItem[] {
-  const r = rng(seed)
-  const int = (a: number, b: number) => a + Math.floor(r() * (b - a + 1))
-  return Array.from({ length: n }, (_, i) => {
-    const kind = i % 5
-    let q: string, a: number
-    if (kind === 0) { const x = int(24, 96), y = int(17, 89); q = `${x} + ${y}`; a = x + y }
-    else if (kind === 1) { const x = int(120, 480), y = int(36, 119); q = `${x} − ${y}`; a = x - y }
-    else if (kind === 2) { const x = int(12, 39), y = int(3, 9); q = `${x} × ${y}`; a = x * y }
-    else if (kind === 3) { const y = int(3, 9), a0 = int(11, 48); q = `${a0 * y} ÷ ${y}`; a = a0 }
-    else { const p = [10, 20, 25, 50, 75][int(0, 4)]!, x = int(2, 18) * 20; q = `${p}% of ${x}`; a = (p * x) / 100 }
-    const near = [a + 10, a - 10, a + 1, a - 1, a + 2, a - 9].filter((v) => v > 0 && v !== a)
-    const wrong: number[] = []
-    while (wrong.length < 3) { const v = near[int(0, near.length - 1)]!; if (!wrong.includes(v)) wrong.push(v) }
-    const right = int(0, 3)
-    const options = [...wrong]
-    options.splice(right, 0, a)
-    return { q, options, right }
-  })
-}
-
-/** the student's own best run on this set: reached 52, 45 right, 6 wrong, 1 skipped (score 39) */
-export const GHOST: ('right' | 'wrong' | 'skip' | 'blank')[] = Array.from({ length: 80 }, (_, i) =>
-  i >= 68 ? 'blank' : i === 31 ? 'skip' : [15, 40, 59].includes(i) ? 'wrong' : 'right',
-)
-/** yesterday's run (PLAYED: 61, nine past the ghost before it): 64 right, 3 wrong, 1 skipped, 68 reached */
-export const GHOST_SCORE = 61
 
 /** The skills each room tests, by the card set's ids (src/base/cards/set.ts): they show under a room as their creatures. */
 export const ROOM_SKILLS: Record<string, string[]> = {
