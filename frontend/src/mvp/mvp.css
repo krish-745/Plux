@@ -408,6 +408,21 @@
    saying why this lesson now. */
 [data-edition='mvp'] .any a { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: var(--r-pill); background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: var(--t-small); font-weight: 700; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); transition: color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out), transform var(--m-hover) var(--m-out); }
 @media (hover: hover) { [data-edition='mvp'] .any a:hover { color: var(--text); background: rgb(255 255 255 / 0.16); } }
+/* An open family takes the place of the three picks and the starters, so the whole list fits one view. */
+[data-edition='mvp'] .idle:has(.mv-cat-list) .cards, [data-edition='mvp'] .idle:has(.mv-cat-list) .any { display: none; }
+/* Start screen: every lesson, by family. A family opens in place under the chips, so the screen stays one view. */
+.mv-cat { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(720px, 100%); margin: 22px auto 0; }
+.mv-cat-head { color: var(--soft); font-size: var(--t-small); }
+.mv-cat-head b { color: var(--text); font-weight: 700; }
+.mv-cat-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.mv-cat-g { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font: inherit; font-size: var(--t-small); font-weight: 600; transition: background var(--press) ease, color var(--press) ease; }
+.mv-cat-g em { font-style: normal; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.mv-cat-g.on { background: var(--row-up, var(--glass-on)); color: var(--text); border-color: var(--row-line, var(--glass-line)); }
+.mv-cat-g:focus-visible, .mv-cat-list a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (hover: hover) { .mv-cat-g:hover { color: var(--text); background: var(--glass-on); } .mv-cat-list a:hover { background: var(--row-up, var(--glass-on)); } }
+.mv-cat-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.mv-cat-list a { background: var(--row, transparent); display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 40px; padding: 8px 12px; border-radius: var(--r-md); color: var(--text); font-size: var(--t-small); font-weight: 600; }
+.mv-cat-list small { flex: none; color: var(--faint); font-size: var(--t-caption); font-weight: 500; }
 [data-edition='mvp'] .any a:active { transform: scale(0.97); }
 [data-edition='mvp'] .any a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .mv-row-why { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: var(--radius-sm); vertical-align: 2px; font-style: normal; font-size: var(--t-caption); font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.08); white-space: nowrap; }

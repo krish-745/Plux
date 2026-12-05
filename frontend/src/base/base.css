@@ -653,7 +653,8 @@ mark { color: inherit; background: linear-gradient(transparent 91%, color-mix(in
 .rung .blank { font-weight: 400; }
 .choices { display: inline-flex; gap: 8px; font-family: var(--ui); }
 
-.end-wrap { position: absolute; inset: 0; z-index: 35; display: grid; place-items: center; padding: 72px 24px 24px; background: rgb(var(--ground-rgb) / 0.6); -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); font-family: var(--ui); animation: word 200ms ease-out both; }
+.end-wrap { position: absolute; inset: 0; z-index: 19; display: grid; place-items: center; padding: 72px 24px 24px; background: rgb(var(--ground-rgb) / 0.6); -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); font-family: var(--ui); animation: end-in 480ms var(--ease-settle, ease-out) both; }
+@keyframes end-in { from { opacity: 0; } to { opacity: 1; } }
 .end-wrap > .endcard { width: min(520px, 100%); max-height: 100%; overflow-y: auto; background: var(--pane, var(--row-up)); }
 .tile.neutral { --tile: var(--row-up); --tile-ink: var(--soft); --tile-a: var(--soft); --dim-a: var(--soft); --cut: var(--row-up); border: 0.5px solid var(--row-line); }
 .endcard { padding: 8px; border-radius: 28px; background: var(--row-up); border: 0.5px solid var(--row-line); }
@@ -668,6 +669,7 @@ mark { color: inherit; background: linear-gradient(transparent 91%, color-mix(in
 .endcard ul { margin: 12px 14px 16px; }
 .endcard li { display: flex; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); }
 .endcard li span { flex: 0 0 104px; color: var(--soft); }
+.endcard .end-save { margin: 0 14px 12px; }
 .endcard .row { justify-content: stretch; padding: 0 8px 8px; flex-wrap: nowrap; }
 .endcard .row .pill { flex: 1; }
 .endcard .pill.dark { background: var(--primary); color: var(--primary-ink); box-shadow: var(--primary-top); }

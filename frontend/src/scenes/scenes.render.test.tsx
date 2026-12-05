@@ -83,7 +83,7 @@ describe('a lesson runs on the original Board', () => {
     const field = screen.getByRole('textbox') as HTMLInputElement
     await act(async () => void fireEvent.change(field, { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
     await click('Check my answer')
-    await run(2000)
+    await run(5000)
     // A missed check and a wrong first try make the right answer medium: one strong pass isn't the bar (CARD-09).
     expect(screen.getByText('In progress')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')

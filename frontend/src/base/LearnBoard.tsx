@@ -49,8 +49,8 @@ import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
 import { MOCK_LESSONS } from '@/live/mock'
-import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
-import { LiveClient, bases, studentFor } from '@/live/client'
+import { LiveLesson, SKILL_OF, cardOf as cardOfSkill, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
+import { LiveClient, bases, liveScenes, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
 import StageFit from '@/scenes/StageFit'
 import type { BeatName, ServerEvent, Transport, TurnMode } from '@/live/types'
@@ -162,7 +162,7 @@ function createBoard(mvp = false, showTour = true) {
     via: '' as Transport | ''
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
-  const X = { loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '', feedback: null as string | null }
+  const X = { holdUntil: 0, loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '', feedback: null as string | null }
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
@@ -306,6 +306,7 @@ function createBoard(mvp = false, showTour = true) {
 
 
   let run = 0
+  let saying = 0
   const stale = Symbol('stale')
 
   async function wait(ms: number, id: number) {
@@ -338,19 +339,30 @@ function createBoard(mvp = false, showTour = true) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
-    const { voiced } = await voice.line(text, {
-      cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn, lead: c.lead })),
-      minMs,
-      tick: () => lineTick(id),
-      held: () => S.paused || !!S.btw || !!S.interject,
-      show: (n) => {
-        S.line = words.slice(0, n).join(' ')
-        if (span) S.beatFill = span[0] + ((span[1] - span[0]) * n) / words.length
-        face.current?.bob()
-      }
-    })
-    /* A cut line (barge-in) holds the lesson where the voice stopped; the student's turn takes it from there. */
-    await wait(voiced ? 250 : 420, id)
+    saying += 1
+    try {
+      const { voiced } = await voice.line(text, {
+        cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn, lead: c.lead })),
+        minMs,
+        tick: () => lineTick(id),
+        held: () => S.paused || !!S.btw || !!S.interject,
+        show: (n) => {
+          S.line = words.slice(0, n).join(' ')
+          if (span) S.beatFill = span[0] + ((span[1] - span[0]) * n) / words.length
+          face.current?.bob()
+        }
+      })
+      /* A cut line (barge-in) holds the lesson where the voice stopped; the student's turn takes it from there. */
+      await wait(voiced ? 250 : 420, id)
+    } finally {
+      saying -= 1
+    }
+  }
+  /** The end card waits for the last spoken line: the server's closing `say` arrives right after the last grade. It
+   *  shows once that line has finished (audio end, or the word reveal's time with voice off), never on the grade. */
+  async function settleEnd() {
+    const t0 = Date.now()
+    while (Date.now() - t0 < 9000 && (Date.now() < X.holdUntil || saying > 0 || voice.player.speaking || S.paused || S.btw)) await new Promise((r) => setTimeout(r, 80))
   }
 
   async function draw(key: string, at: { x: number; y: number }, id: number) {
@@ -952,7 +964,7 @@ function createBoard(mvp = false, showTour = true) {
     S.showSlots = true
     askScroll()
   }
-  function endScene(text: string) {
+  async function endScene(text: string) {
     const g = gradeSayBack(sc(), text)
     keepEv({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
     S.stage = 'none'
@@ -974,8 +986,8 @@ function createBoard(mvp = false, showTour = true) {
     }
     face.current?.feel(proven ? 'proven' : 'almost')
     S.beatFill = 1
+    await settleEnd()
     S.phase = 'done'
-    scrollDown()
   }
 
   async function startLesson(steps = ['Finding where you left off', 'Setting up the board', 'Pulling this week’s PYQs']) {
@@ -1294,14 +1306,14 @@ function createBoard(mvp = false, showTour = true) {
     setTimeout(() => (S.interject = ''), 4200)
   }
 
-  function endLesson() {
+  async function endLesson() {
     S.stage = 'none'
     S.typing = false
     face.current?.feel('almost')
     award(15, 'said-back')
     S.beatFill = 1
+    await settleEnd()
     S.phase = 'done'
-    scrollDown()
   }
 
   /** Out of a lesson goes to a blank board. Out of a blank board goes home. */
@@ -1449,9 +1461,13 @@ function createBoard(mvp = false, showTour = true) {
         }
         return
       }
-      case 'say':
+      case 'say': {
         X.live?.addSay(e)
+        /* A closing line is coming to the ear: the end card holds until it has played (voice), or until its words
+           have had time to be read (voice off). */
+        if (S.phase === 'lesson') X.holdUntil = Math.max(X.holdUntil, Date.now() + 900 + (S.muted ? e.text.split(' ').length * 60 : 0))
         return
+      }
       case 'turn_end': {
         const ms = e.latency.first_beat_ms
         if (X.live && ms !== null && !S.made.some((x) => x.startsWith('First beat'))) S.made = [...S.made, `First beat in ${ms} ms`]
@@ -2040,6 +2056,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                     </a>
                   ))}
                 </div>
+                <LessonCatalogue />
                 {starts.starters.length > 0 && (
                   <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
                     {starts.starters.map((t) => (
@@ -2307,66 +2324,67 @@ export default function LearnBoard({ card }: { card?: string }) {
                 ))}
               </div>
             )}
-
-            {phase === 'done' && S.scene && b.X.loaded && <SceneEnd b={b} />}
-            {phase === 'done' && !S.scene && (
-              <div className="end-wrap">
-                <div className="endcard pop-in">
-                  <div className="end-top">
-                    <span className={cx('tile', S.nailed ? 'pis' : 'neutral')}>
-                      <Dim name={S.nailed ? 'shield' : 'sprout'} size={60} />
-                    </span>
-                    <div>
-                      <small>{S.nailed ? 'Proven' : 'Almost proven'}</small>
-                      <h2>Inserting into a search tree</h2>
-                    </div>
-                  </div>
-                  {S.nailed ? (
-                    <p>
-                      Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
-                    </p>
-                  ) : S.hint === 4 ? (
-                    <p>
-                      You asked me to show you, so this one is <b>weak evidence</b>. Next time you’ll get an unseen tree to place alone, and passing that counts as proven.
-                    </p>
-                  ) : S.hint ? (
-                    <p>
-                      Right, with a hint. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
-                    </p>
-                  ) : (
-                    <p>
-                      One right placement after a walk-through. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
-                    </p>
-                  )}
-                  <div className="tally">
-                    <span>
-                      <Dim name="bolt" size={22} /> +{S.earned} points
-                    </span>
-                    <span>
-                      <Dim name="flame" size={22} /> Day {journey.streak} kept
-                    </span>
-                  </div>
-                  <ul>
-                    <li>
-                      <span>Next open</span>Deleting a node with two children
-                    </li>
-                    <li>
-                      <span>Comes back</span>Thursday, in your daily set
-                    </li>
-                  </ul>
-                  <div className="row">
-                    <button className="pill dark" onClick={() => void b.startLesson()}>
-                      Try a fresh tree
-                    </button>
-                    <a className="pill outline" href={placeHref('today')}>
-                      Back to today
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
           </section>
         )}
+
+        {/* Outside the scrolling page: the card never moves the drawing, and the scrim covers the whole canvas. */}
+          {phase === 'done' && S.scene && b.X.loaded && <SceneEnd b={b} />}
+          {phase === 'done' && !S.scene && (
+            <div className="end-wrap">
+              <div className="endcard pop-in">
+                <div className="end-top">
+                  <span className={cx('tile', S.nailed ? 'pis' : 'neutral')}>
+                    <Dim name={S.nailed ? 'shield' : 'sprout'} size={60} />
+                  </span>
+                  <div>
+                    <small>{S.nailed ? 'Proven' : 'Almost proven'}</small>
+                    <h2>Inserting into a search tree</h2>
+                  </div>
+                </div>
+                {S.nailed ? (
+                  <p>
+                    Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                  </p>
+                ) : S.hint === 4 ? (
+                  <p>
+                    You asked me to show you, so this one is <b>weak evidence</b>. Next time you’ll get an unseen tree to place alone, and passing that counts as proven.
+                  </p>
+                ) : S.hint ? (
+                  <p>
+                    Right, with a hint. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
+                  </p>
+                ) : (
+                  <p>
+                    One right placement after a walk-through. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
+                  </p>
+                )}
+                <div className="tally">
+                  <span>
+                    <Dim name="bolt" size={22} /> +{S.earned} points
+                  </span>
+                  <span>
+                    <Dim name="flame" size={22} /> Day {journey.streak} kept
+                  </span>
+                </div>
+                <ul>
+                  <li>
+                    <span>Next open</span>Deleting a node with two children
+                  </li>
+                  <li>
+                    <span>Comes back</span>Thursday, in your daily set
+                  </li>
+                </ul>
+                <div className="row">
+                  <button className="pill dark" onClick={() => void b.startLesson()}>
+                    Try a fresh tree
+                  </button>
+                  <a className="pill outline" href={placeHref('today')}>
+                    Back to today
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
 
         {inLesson && (
           <p className={cx('pull-hint glass', { pulling: S.pull > 0 })} style={{ '--pull': S.pull } as CSSProperties} aria-hidden="true">
@@ -2854,6 +2872,63 @@ function lessonCards() {
     return s ? [{ t: `${m.t}: ${s.title.charAt(0).toLowerCase()}${s.title.slice(1)}`, href: boardHref(m.id) }] : []
   })
   return { rows, starters }
+}
+
+type CatalogueGroup = { id: string; name: string; lessons: { card: string; title: string; live: boolean; href: string }[] }
+/** Every lesson the Board can open, grouped by the family it sits under in the journey (a lesson outside every
+ *  family goes under "More lessons"). `live` marks the ones the backend writes live for the student; the rest are
+ *  checked stock scenes that open at once. */
+function catalogue(liveCards: ReadonlySet<string>): CatalogueGroup[] {
+  const families = new Map<string, CatalogueGroup>()
+  const skills = Object.values(journey.personas).flatMap((p) => p.branches.flatMap((br) => [...br.skills, br.more].map((sk) => ({ br, sk }))))
+  for (const s of STOCK) {
+    const hit = skills.find((x) => x.sk.id === s.card)
+    const id = hit?.br.id ?? 'more'
+    const g = families.get(id) ?? { id, name: hit?.br.t ?? 'More lessons', lessons: [] }
+    g.lessons.push({ card: s.card, title: hit?.sk.t ?? s.title, live: liveCards.has(s.card), href: boardHref(s.card) })
+    families.set(id, g)
+  }
+  return [...families.values()].sort((a, b) => (a.id === 'more' ? 1 : b.id === 'more' ? -1 : 0))
+}
+
+/** The start screen's full list: a count per family and a total; a family opens in place, so the screen never scrolls. */
+function LessonCatalogue() {
+  const [live, setLive] = useState<ReadonlySet<string>>(new Set())
+  const [open, setOpen] = useState<string | null>(null)
+  useEffect(() => {
+    let off = false
+    void liveScenes().then((l) => !off && setLive(new Set(l.map((x) => cardOfSkill(x.skill_id)))))
+    return () => void (off = true)
+  }, [])
+  const groups = useMemo(() => catalogue(live), [live])
+  const total = groups.reduce((n, g) => n + g.lessons.length, 0)
+  const shown = groups.find((g) => g.id === open)
+  return (
+    <section className="mv-cat fade-up" style={{ '--i': 6 } as CSSProperties} aria-label="All lessons">
+      <p className="mv-cat-head">
+        <b>All lessons</b> · {total} in {groups.length} groups{live.size ? `, ${live.size} written live` : ''}
+      </p>
+      <div className="mv-cat-groups" role="group" aria-label="Lesson groups">
+        {groups.map((g) => (
+          <button key={g.id} type="button" className={cx('mv-cat-g', { on: g.id === open })} aria-expanded={g.id === open} onClick={() => setOpen(g.id === open ? null : g.id)}>
+            {g.name} <em>{g.lessons.length}</em>
+          </button>
+        ))}
+      </div>
+      {shown && (
+        <ul className="mv-cat-list">
+          {shown.lessons.map((l) => (
+            <li key={l.card}>
+              <a href={l.href}>
+                <span>{l.title}</span>
+                <small>{l.live ? 'Written live' : 'Ready'}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
 }
 
 /** The original lesson teaches where a new key goes: the notebook files its lines under BST insert (NB-03). */
