@@ -2,13 +2,13 @@
 id: T100
 type: task
 owner: tech-pm
-status: doing
+status: done
 stream: 2
 plan: [B-0.5, B-1.3]
 replaces: [T054]
 links: [D021]
 assigned_by: product-lead
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 # T100: Pin the base on main and put the contract file on it
 
@@ -35,3 +35,5 @@ updated: 2026-12-04
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
 
 **Note 2026-12-05 (tech-pm orchestrator):** Checked against the base `7622ecb5`: the contract file with §4.8 routes and the 2 Dec re-pin is already on the base (1-line diff to `wbs/2.9-pin-base`); T054 is superseded and the status active-backend row is gone. `scripts/base-check.sh` lives on main only (not on the base) and passes for a base-derived branch. `entire brain remember` of the base SHA is done (recall returns nothing yet: no brain index is built here).
+
+**Note 2026-12-05 (tech-pm):** done. Contract file and §4.8 routes are on the base, T054 superseded, `scripts/base-check.sh` passes. Closed on the tech-pm's yes.
