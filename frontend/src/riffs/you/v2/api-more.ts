@@ -201,13 +201,26 @@ export async function patchGrade(r: Row, g: Grade): Promise<{ line: string } | n
     return null
   }
 }
+/** POST one typed row (RecordAdd needs credits, grade and result, so a grade is required). Returns an error line or null. */
+export async function addRecordRow(row: { term: number; code: string; credits: number; grade: Grade }): Promise<string | null> {
+  if (underTest() && !seam.sendUnderTest) return 'Not available here.'
+  try {
+    await api<RecordWriteApi>(`${S()}/record`, {
+      method: 'POST', json: { term: row.term, course_code: row.code.trim(), credits: row.credits, grade: GRADE_POINT[row.grade], grade_scale: 10, result: row.grade === 'FF' ? 'failed' : 'passed' },
+    })
+    return null
+  } catch (e) {
+    console.warn('[funda] you record add', e)
+    return e instanceof ApiError && e.status === 409 ? 'That course is already in this term. Change its grade there instead.' : 'Couldn’t save that row. Nothing changed; try again.'
+  }
+}
 /** the CGPA the student typed (onboarding.ProfileUpdate.cgpa); the plan is rebuilt as a student change */
 /** Sent only when the record view itself is live, so a sample view never rebuilds a real student's plan. A blocked or
  *  planning answer (outcomes.blocked_answer / planning_answer: 200 with error) is not a success. */
 /** test seam: lets one vitest drive saveCgpa against a mocked client (nothing else reads it) */
 export const seam = { sendUnderTest: false }
-export async function saveCgpa(cgpa: number): Promise<boolean> {
-  if (!more.record.live || (underTest() && !seam.sendUnderTest)) return false
+export async function saveCgpa(cgpa: number, force = false): Promise<boolean> {
+  if ((!more.record.live && !force) || (underTest() && !seam.sendUnderTest)) return false
   try {
     const r = await post<{ error?: string; detail?: unknown }>(`${S()}/profile`, { cgpa })
     if (r && typeof r === 'object' && 'error' in r) { console.warn('[funda] you cgpa blocked', r); return false }
