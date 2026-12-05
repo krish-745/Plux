@@ -247,6 +247,14 @@ export class LiveLesson {
   variantFront: Front | null = null
   /** Backend beats whose board commands have been applied. */
   readonly applied = new Set<number>()
+  /** Backend beats the server has graded (it grades each once, then moves on), and whether it has said it's done. */
+  readonly graded = new Set<number>()
+  ended = false
+  /** Wakes anything waiting, e.g. after the server says the lesson is done. */
+  end() {
+    this.ended = true
+    this.waiters.splice(0).forEach((w) => w())
+  }
   private waiters: (() => void)[] = []
 
   constructor(start: EventOf<'scene_start'>) {
@@ -290,8 +298,11 @@ export class LiveLesson {
   }
 
   /** Resolves when `name` has arrived (or the lesson is complete), false after `ms`. */
-  waitFor(name: BeatName | 'all', ms = 4000): Promise<boolean> {
-    const has = () => (name === 'all' ? this.complete : this.indexOf(name) >= 0 || this.complete)
+  /** The server paces a lesson: it sends beats up to the next one that asks, then waits for the answer. `next-ask`
+   *  waits for the teaching up to the student's next question after the placement check. */
+  waitFor(name: BeatName | 'all' | 'next-ask', ms = 4000): Promise<boolean> {
+    const asksLater = () => this.beats.some((b, i) => i > 0 && b?.commands.some((c) => c.command === 'board_ask'))
+    const has = () => this.ended || this.complete || (name === 'all' ? false : name === 'next-ask' ? asksLater() : this.indexOf(name) >= 0)
     if (has()) return Promise.resolve(true)
     return new Promise((ok) => {
       const t = setTimeout(() => ok(has()), ms)

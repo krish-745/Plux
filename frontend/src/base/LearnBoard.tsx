@@ -478,10 +478,14 @@ function createBoard(mvp = false, showTour = true) {
     const name: BeatName = S.sCheck ? 'placement' : S.sVar ? 'transfer' : 'your_turn'
     let beat = l.indexOf(name)
     if (beat < 0) beat = l.indexOf('placement')
+    /* The server grades each question once and moves on; a retry after a walk-through is the drawing's own check. */
+    if (l.graded.has(beat)) return local
+    l.graded.add(beat)
     const front = S.sVar ? (l.variantFront ?? l.front!) : l.front!
     const response = responseFor(front, sData(), sAsk(), pick, l.askOf(beat)?.options ?? l.askOf(0)?.options)
     if (response === null) return local
     const g = await client.answer(l.sessionId, beat, response)
+    if (g?.done) l.end()
     if (g && g.correct !== local) S.made = [...S.made, 'Graded on the server; it overruled the drawing’s own check']
     return g ? g.correct : local
   }
@@ -705,7 +709,7 @@ function createBoard(mvp = false, showTour = true) {
       await wait(400, id)
       S.showFocus = true
       /* A live lesson's later beats are usually here by now; if not, wait a moment for them, then teach what came. */
-      if (X.live && !X.live.complete) await X.live.waitFor('all', 3000)
+      if (X.live && !X.live.complete) await X.live.waitFor('next-ask', 4000)
       if (id !== run) return
       const beats = sc().beats
       for (let i = from; i < beats.length; i++) {
@@ -788,6 +792,11 @@ function createBoard(mvp = false, showTour = true) {
           keepEv({ what: 'Checked first', strength: 'strong', right: true })
           S.lit = true
           face.current?.feel('firstTry')
+          /* A live lesson the server has closed on this pass has no unseen one to give. */
+          if (X.live?.ended && X.live.indexOf('transfer') < 0) {
+            await say('First try, no hints. Lesson skipped.', id)
+            return await sayBack(id)
+          }
           await say('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
           return await sceneVariant(id)
         }

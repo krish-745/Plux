@@ -259,8 +259,9 @@ export class LiveClient {
       const r = await fetch(`${this.b.api}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream' }, body: JSON.stringify(body) })
       if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}`)
       if (!(r.headers.get('content-type') ?? '').includes('event-stream')) {
-        const one = (await r.json()) as ServerEvent | ServerEvent[]
-        for (const e of Array.isArray(one) ? one : [one]) this.onMessage(JSON.stringify(e))
+        const one = (await r.json()) as ServerEvent | ServerEvent[] | { events: ServerEvent[] }
+        const list = Array.isArray(one) ? one : 'events' in one ? one.events : [one]
+        for (const e of list) this.onMessage(JSON.stringify(e))
         return
       }
       const reader = r.body.pipeThrough(new TextDecoderStream()).getReader()

@@ -40,7 +40,8 @@ export type Command =
   | { command: 'board_mark'; target: string; style: MarkStyle; from?: string }
   | { command: 'board_point'; target: string; hold_ms?: number }
   | { command: 'board_zoom'; target?: string; slot?: Slot; reset?: boolean; scale?: number; ms?: number }
-  | { command: 'board_say'; text: string; focus?: SceneFocus[] }
+  /** `say_seq`: the seqs of the `say` events this line is spoken as (a long line splits), sent before them. */
+  | { command: 'board_say'; text: string; focus?: SceneFocus[]; say_seq?: number[] }
   /** Compiled: the backend adds the question it computed and, for choose/tap, the options (`option-<i>`). */
   | { command: 'board_ask'; component_id: string; ask: AskKind; prompt?: string; options?: { id: string; label: string }[] }
   | { command: 'board_variant'; component_id: string; data: BackendComponent }
@@ -70,13 +71,18 @@ export type ServerEvent = { turn_id?: string } & (
   | { type: 'tool'; name: string; args?: unknown; result_summary?: string }
   | { type: 'scene_start'; session_id: string; skill_id: string; title: string; source: 'stock' | 'cache' | 'model'; beats: number }
   | { type: 'beat'; session_id: string; index: number; beat: LiveBeat }
-  | { type: 'say'; seq: number; text: string; focus: SayFocus[]; beat?: number }
+  /** `ref`: over the stream fallback (no audio frames) the line's audio is fetched by reference, /api/speech/tts. */
+  | { type: 'say'; seq: number; text: string; focus: SayFocus[]; beat?: number; ref?: string }
   | { type: 'audio_start'; seq: number; rate: number; format: 'pcm_s16le' }
   | { type: 'audio_end'; seq: number; duration_ms: number }
-  | { type: 'graded'; session_id: string; beat: number; correct: boolean; answer?: unknown; feedback_say_seq?: number }
+  /** `answer`: the right option id (or value); `done`: the server has no more beats for this lesson (a pass on the
+   *  placement check ends it). After a grade the server sends the next beats, up to the next one that asks. */
+  | { type: 'graded'; session_id: string; beat: number; correct: boolean; answer?: unknown; answer_label?: string; feedback_say_seq?: number; done?: boolean }
   | { type: 'turn_end'; latency: Latency }
   | { type: 'error'; code: string; message: string }
   | { type: 'speech'; up: boolean }
+  | { type: 'pong' }
+  | { type: 'interrupted'; seq: number | null; stored: boolean; dropped: number[] }
 )
 export type EventOf<T extends ServerEvent['type']> = Extract<ServerEvent, { type: T }>
 
