@@ -53,7 +53,6 @@ def run() -> dict:
     with timemachine._reg_lock:
         timemachine._RUN.clear()
     admin._PROOFS.clear()
-    admin._COVERAGE.clear()
     engine2_store._SHARED.clear()
     memory_store.load_seed()  # Part 3 §3.8: the demo's memories and earlier session notes come back
     return {"ok": True, "course_changes_undone": undone, "upload_notes_removed": uploads,

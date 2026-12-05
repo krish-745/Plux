@@ -929,24 +929,8 @@ def _question_counts(w: World) -> dict[str, set[str]]:
     return per
 
 
-_COVERAGE: dict = {}  # key -> (made_at, result); a dashboard read, so up to 60 s old is fine. reset.run() clears it
-_COVERAGE_TTL_S = 60.0
-
-
 def _coverage(w: World) -> dict:
-    """The coverage rows and gaps, cached for 60 s per (students, catalogue size): /coverage and /coverage.csv both
-    need it and it takes seconds to build."""
-    key = (len(w.student_ids), len(w.kg.resources), len(w.kg.goals))
-    hit = _COVERAGE.get(key)
-    if hit and time.monotonic() - hit[0] < _COVERAGE_TTL_S:
-        return hit[1]
-    out = _coverage_build(w)
-    _COVERAGE.clear()
-    _COVERAGE[key] = (time.monotonic(), out)
-    return out
-
-
-def _coverage_build(w: World) -> dict:
+    # Not cached: a cache keyed on counts went stale when a student changed goal (rows no longer summed to the cohort).
     per = _question_counts(w)
     ids = w.student_ids
     by_goal: dict[str, list[str]] = {}
