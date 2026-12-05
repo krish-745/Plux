@@ -6,32 +6,32 @@
 
 /* the ruler: months, and the plan's own changes as marks on it */
 .ps-ruler { height: 40px; }
-.ps-month { position: absolute; top: 0; font-size: 12.5px; font-weight: 600; color: var(--faint); }
-.ps-after-h { padding-top: 0; font-size: 12.5px; font-weight: 600; color: var(--faint); }
+.ps-month { position: absolute; top: 0; font-size: var(--t-caption); font-weight: 600; color: var(--faint); }
+.ps-after-h { padding-top: 0; font-size: var(--t-caption); font-weight: 600; color: var(--faint); }
 .ps-change { position: absolute; top: 28px; display: grid; place-items: center; width: 24px; height: 24px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
 .ps-change:hover { background: var(--tile-hover); }
 .ps-change i { width: 8px; height: 8px; rotate: 45deg; border-radius: 2px; background: var(--paper); }
 .ps-change i[data-by='Plux'] { background: var(--brand-amber); }
 .ps-change i[data-by='Institute'] { background: var(--c-lav); }
-.ps-pop-when { font-size: 12.5px; color: var(--faint); }
+.ps-pop-when { font-size: var(--t-caption); color: var(--faint); }
 
 /* a row: its label, its bar across the weeks; hover fills the whole row */
-.ps-row { position: relative; z-index: 1; align-items: center; min-height: 96px; margin-inline: -12px; padding-inline: 12px; border-radius: 18px; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.ps-row { position: relative; z-index: 1; align-items: center; min-height: 96px; margin-inline: -12px; padding-inline: 12px; border-radius: var(--r-lg); cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
 @media (hover: hover) and (pointer: fine) { .ps-row:hover { background: var(--tile-hover); } }
 .ps-label { margin-top: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.ps-label b { font-size: 15px; font-weight: 650; line-height: 1.3; }
-.ps-sub { margin-top: 3px; font-size: 12.5px; color: var(--faint); }
-.ps-sub .pl-tally { font-size: 12.5px; color: var(--faint); }
+.ps-label b { font-size: var(--t-body); font-weight: 650; line-height: 1.3; }
+.ps-sub { margin-top: 3px; font-size: var(--t-caption); color: var(--faint); }
+.ps-sub .pl-tally { font-size: var(--t-caption); color: var(--faint); }
 .ps-new { color: var(--brand-amber); }
 .ps-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
-.ps-code { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ps-code { font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ps-name i { align-self: center; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--pl-tint); }
 
 /* the bar: a quiet groove the topics sit in */
-.ps-bar { position: relative; height: 48px; margin-top: 20px; border-radius: 12px; background: rgb(var(--paper-rgb) / 0.04); }
+.ps-bar { position: relative; height: 48px; margin-top: 20px; border-radius: var(--r-md); background: rgb(var(--paper-rgb) / 0.04); }
 
 /* a topic: a segment of the bar, filled as far as it's proven, its proof in words */
-.ps-seg { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; min-width: 0; padding: 0 12px; overflow: hidden; border: 0; border-radius: 10px; text-align: left; font: inherit; cursor: pointer;
+.ps-seg { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; min-width: 0; padding: 0 12px; overflow: hidden; border: 0; border-radius: var(--r-sm); text-align: left; font: inherit; cursor: pointer;
   color: var(--faint); background: color-mix(in oklab, var(--ground) 78%, transparent); box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.1);
   transition: translate var(--m-press) var(--m-out), box-shadow var(--m-hover) var(--m-out), filter var(--m-hover) var(--m-out); }
 /* the term plays out left to right once: each topic wipes in on its own week, so the bars fill up to today */
@@ -40,9 +40,9 @@
 .ps-today { animation: ps-today 420ms var(--m-out) 860ms both; }
 @keyframes ps-today { from { opacity: 0; scale: 1 0.6; } }
 @media (prefers-reduced-motion: reduce) { .ps-seg, .ps-today { animation: none; } }
-.ps-seg b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; color: var(--soft); }
+.ps-seg b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-caption); font-weight: 650; color: var(--soft); }
 .ps-seg:not([data-p='not_started']) b { color: var(--text); }
-.ps-seg span { font-size: 11.5px; white-space: nowrap; }
+.ps-seg span { font-size: var(--t-micro); white-space: nowrap; }
 .ps-seg[data-p='proven'] { color: color-mix(in oklab, var(--pl-ink) 75%, transparent); background: var(--pl-tint); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
 .ps-seg[data-p='proven'] b { color: var(--pl-ink); }
 .ps-seg[data-p='practising'] { background: linear-gradient(90deg, color-mix(in oklab, var(--pl-tint) 55%, var(--ground)) 50%, color-mix(in oklab, var(--ground) 78%, transparent) 50%); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--pl-tint) 40%, transparent); }
@@ -52,19 +52,19 @@
 
 /* an exam: a flag standing over its bar, on its day */
 .ps-flag { position: absolute; bottom: calc(100% + 4px); z-index: 2; translate: -50% 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-.ps-flag span { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 7px; font-size: 11.5px; font-weight: 650; white-space: nowrap; color: var(--c-lav); background: color-mix(in oklab, var(--c-lav) 16%, var(--ground)); transition: background-color var(--m-hover) var(--m-out); }
+.ps-flag span { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: var(--r-xs); font-size: var(--t-micro); font-weight: 650; white-space: nowrap; color: var(--c-lav); background: color-mix(in oklab, var(--c-lav) 16%, var(--ground)); transition: background-color var(--m-hover) var(--m-out); }
 .ps-flag:hover span { background: color-mix(in oklab, var(--c-lav) 28%, var(--ground)); }
-.ps-none { position: absolute; left: 14px; top: 50%; translate: 0 -50%; font-size: 13px; color: var(--faint); }
+.ps-none { position: absolute; left: 14px; top: 50%; translate: 0 -50%; font-size: var(--t-caption); color: var(--faint); }
 
 /* past the term's end: what has no date yet */
 .ps-after { align-self: center; padding-top: 20px; }
 .ps-undated { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.ps-undated span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--c-lav); }
-.ps-undated .pl-link { font-size: 13px; }
+.ps-undated span { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-caption); font-weight: 600; color: var(--c-lav); }
+.ps-undated .pl-link { font-size: var(--t-caption); }
 
 /* the elective, picked on its own row */
 .ps-picks { position: absolute; left: 8px; top: 50%; translate: 0 -50%; display: flex; gap: 6px; }
-.ps-picks .pill.small { height: 32px; font-size: 13px; }
+.ps-picks .pill.small { height: 32px; font-size: var(--t-caption); }
 .ps-fits { margin-left: 6px; color: var(--c-pis); font-weight: 500; }
 
 /* the weeks behind you, faintly shaded so the bars read as done-so-far and still-to-come */
@@ -73,4 +73,4 @@
 /* today: one amber line through every row, named once at the top */
 .ps-over { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .ps-today { position: absolute; left: calc(var(--ps-today) * 100%); top: 26px; bottom: 8px; width: 2px; translate: -1px 0; border-radius: 2px; background: color-mix(in oklab, var(--brand-amber) 75%, transparent); }
-.ps-today b { position: absolute; top: -26px; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: var(--r-pill); font-size: 12px; font-weight: 650; color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); }
+.ps-today b { position: absolute; top: -26px; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: var(--r-pill); font-size: var(--t-caption); font-weight: 650; color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); }

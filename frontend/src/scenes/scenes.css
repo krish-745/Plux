@@ -95,3 +95,5 @@ text.sb-text { fill: var(--soft); }
 .mv-scene [data-ask] { cursor: help; outline: none; }
 .mv-scene [data-ask]:hover .ink, .mv-scene [data-ask]:hover rect { stroke: var(--soft); }
 .mv-scene [data-ask]:focus-visible .ink, .mv-scene [data-ask]:focus-visible rect { stroke: var(--brand-amber); stroke-width: 3px; }
+/* A generated lesson's chapter, from above (Chapters' thumbnail): its own drawing, fitted to the small board. */
+.ch-board .sb-board { width: 388px; max-height: 252px; }

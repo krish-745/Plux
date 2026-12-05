@@ -8,6 +8,7 @@
  * `openCard(from, spec)` from anywhere on /mvp; `<OpenCardLayer />` is mounted once by App.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { proxy, ref } from 'valtio'
 import { useTrack } from '@/base/store'
 import HoloCard, { type HoloHandle } from './HoloCard'
@@ -88,7 +89,6 @@ function startOf(el: Element, w: number) {
   return { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight * 0.46, s: sw / w }
 }
 const focusable = (el: Element) => (el.closest('button, a, [role=button], [tabindex]') ?? el) as HTMLElement
-const TABBABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), .hc-fly'
 /** a tap on these is not a tap on the card */
 const OWN = 'a, button, input, select, textarea, label, [role=button]'
 
@@ -99,7 +99,6 @@ export default function OpenCardLayer() {
 }
 
 function Flight({ card, closing }: { card: Opened; closing: boolean }) {
-  const layer = useRef<HTMLDivElement>(null)
   const fly = useRef<HTMLDivElement>(null)
   const holo = useRef<HoloHandle>(null)
   const [size] = useState(sizeOf)
@@ -135,7 +134,6 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
       /* the calm card turns over on its way to the middle, so the trip is one move */
       if (card.calm && card.back) setFlipped(true)
     })
-    fly.current?.focus({ preventScroll: true })
     return () => {
       cancelAnimationFrame(raf)
       src.removeAttribute('data-hc-away')
@@ -158,10 +156,8 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
   }
 
   function finish() {
-    const back = home && home.isConnected ? focusable(home) : null
     opened.card = null
     opened.closing = false
-    back?.focus?.({ preventScroll: true })
     card.onClose?.()
   }
 
@@ -237,77 +233,80 @@ function Flight({ card, closing }: { card: Opened; closing: boolean }) {
     return () => cancelAnimationFrame(f)
   }, [flipped, landed])
 
-  /* Escape puts it back; Tab stays inside; a new screen takes it away at once */
+  /* A new screen takes it away at once. Dialog handles Escape and Tab. */
   useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return closeCard()
-      if (e.key !== 'Tab' || !layer.current) return
-      const all = [...layer.current.querySelectorAll<HTMLElement>(TABBABLE)].filter((el) => !el.closest('[inert]'))
-      if (!all.length) return
-      const i = all.indexOf(document.activeElement as HTMLElement)
-      const next = e.shiftKey ? (i <= 0 ? all.length - 1 : i - 1) : i === all.length - 1 ? 0 : i + 1
-      e.preventDefault()
-      all[next]!.focus({ preventScroll: true })
-    }
     const gone = () => finish()
-    addEventListener('keydown', key)
     addEventListener('hashchange', gone)
-    return () => {
-      removeEventListener('keydown', key)
-      removeEventListener('hashchange', gone)
-    }
+    return () => removeEventListener('hashchange', gone)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const turn = () => card.back && landed && setFlipped((f) => !f)
 
   return (
-    <div ref={layer} className="hc-layer" data-calm={card.calm ? '' : undefined} data-state={state} data-still={reduce ? '' : undefined} data-bare={card.bare ? '' : undefined} data-fade={fade ? '' : undefined}>
-      {/* only a press that starts on the backdrop closes: the press that opened the card may end over it */}
-      <div
-        className="hc-backdrop"
-        aria-hidden="true"
-        onPointerDown={() => (down.current = true)}
-        onClick={() => {
-          if (down.current) closeCard()
-          down.current = false
-        }}
-      />
-      <div
-        ref={fly}
-        className="hc-fly"
-        role="dialog"
-        aria-modal="true"
+    <Dialog open onOpenChange={(next, details) => {
+      if (next) return
+      details.cancel()
+      if (details.reason === 'escape-key') closeCard()
+    }}>
+      <DialogContent
+        inline
+        className="hc-layer"
         aria-label={card.label}
-        tabIndex={-1}
-        style={{ '--w': `${size.w}px`, '--h': `${size.h}px` } as CSSProperties}
-        onClick={(e) => {
-          const t = e.target as Element
-          if (t.closest(OWN) || (e.currentTarget.querySelector('.hc') as HTMLElement | null)?.dataset.held !== undefined) return
-          turn()
-        }}
-        onKeyDown={(e) => {
-          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault()
-            turn()
-          }
-        }}
+        initialFocus={() => fly.current}
+        finalFocus={() => (home && home.isConnected ? focusable(home) : null)}
+        data-calm={card.calm ? '' : undefined}
+        data-state={state}
+        data-still={reduce ? '' : undefined}
+        data-bare={card.bare ? '' : undefined}
+        data-fade={fade ? '' : undefined}
       >
-        <HoloCard ref={holo} back={card.back} flipped={flipped} foil={card.foil} edge={card.edge} active={landed && !card.calm}>
-          {card.front}
-        </HoloCard>
-      </div>
-      {/* quiet and right under the card: the card is the moment, the buttons only answer it */}
-      <div className="hc-acts" style={{ '--h': `${size.h}px` } as CSSProperties}>
-        {card.back && (
-          <button className="pill small ghosted" onClick={turn} disabled={!landed}>
-            {flipped ? 'See front' : 'Turn over'}
+        {/* only a press that starts on the backdrop closes: the press that opened the card may end over it */}
+        <div
+          className="hc-backdrop"
+          aria-hidden="true"
+          onPointerDown={() => (down.current = true)}
+          onClick={() => {
+            if (down.current) closeCard()
+            down.current = false
+          }}
+        />
+        <div
+          ref={fly}
+          className="hc-fly"
+          role="group"
+          aria-roledescription="card"
+          aria-label={card.label}
+          tabIndex={0}
+          style={{ '--w': `${size.w}px`, '--h': `${size.h}px` } as CSSProperties}
+          onClick={(e) => {
+            const t = e.target as Element
+            if (t.closest(OWN) || (e.currentTarget.querySelector('.hc') as HTMLElement | null)?.dataset.held !== undefined) return
+            turn()
+          }}
+          onKeyDown={(e) => {
+            if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault()
+              turn()
+            }
+          }}
+        >
+          <HoloCard ref={holo} back={card.back} flipped={flipped} foil={card.foil} edge={card.edge} active={landed && !card.calm}>
+            {card.front}
+          </HoloCard>
+        </div>
+        {/* quiet and right under the card: the card is the moment, the buttons only answer it */}
+        <div className="hc-acts" style={{ '--h': `${size.h}px` } as CSSProperties}>
+          {card.back && (
+            <button className="pill small ghosted" onClick={turn} disabled={!landed}>
+              {flipped ? 'See front' : 'Turn over'}
+            </button>
+          )}
+          <button className="pill small ghosted" onClick={closeCard}>
+            Put it back
           </button>
-        )}
-        <button className="pill small ghosted" onClick={closeCard}>
-          Put it back
-        </button>
-      </div>
-    </div>
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }

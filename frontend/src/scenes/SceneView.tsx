@@ -6,12 +6,12 @@ import { cx } from '@/base/cx'
 import { H, W, type Option, type Part } from './types'
 
 const R = 28
-function edge(p: Extract<Part, { t: 'edge' | 'slot' }>, to: { x: number; y: number }) {
+function edge(p: Extract<Part, { t: 'edge' | 'slot' }>, to: { x: number; y: number }, crisp = false) {
   const dx = to.x - p.x1
   const dy = to.y - p.y1
   const len = Math.hypot(dx, dy) || 1
   const [ux, uy] = [dx / len, dy / len]
-  const bow = Math.sin(p.x1 + to.y) * 4
+  const bow = crisp ? 0 : Math.sin(p.x1 + to.y) * 4
   const [sx, sy, ex, ey] = [p.x1 + ux * R, p.y1 + uy * R, to.x - ux * R, to.y - uy * R]
   return `M${sx} ${sy}Q${(sx + ex) / 2 - uy * bow} ${(sy + ey) / 2 + ux * bow} ${ex} ${ey}`
 }
@@ -37,6 +37,10 @@ export function frameOf(parts: Part[], pad = 34) {
   return `${Math.max(0, x0 - pad)} ${Math.max(0, y0 - pad)} ${Math.min(W, x1 + pad) - Math.max(0, x0 - pad)} ${Math.min(H, y1 + pad) - Math.max(0, y0 - pad)}`
 }
 
+/** A node's outline: the original's hand-drawn ring, or a true circle drawn as one path (so the pencil still writes it). */
+const ring = (x: number, y: number, seed: number, crisp: boolean) =>
+  crisp ? `M${x - R} ${y}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0` : wobble(x, y, R, seed)
+
 export interface Tap extends Option {
   /** The parts that stand for this answer on the drawing. */
   parts: string[]
@@ -49,7 +53,7 @@ export function anchorOf(p: Part) {
   return { x: p.x, y: p.y }
 }
 
-export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil, onAsk }: {
+export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil, onAsk, crisp = false }: {
   parts: Part[]
   /** Parts drawn so far. Anything not listed stays off the board. */
   shown: Set<string>
@@ -65,6 +69,8 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
   /** 04b §A.5: when set, every drawn part is a button that asks Plux about itself ("what is this?"). Off while the
    *  student is answering, so a question never gives the answer away. */
   onAsk?: (id: string) => void
+  /** /mvp: clean geometry (true circles, straight lines) instead of the original's hand-drawn wobble. */
+  crisp?: boolean
 }) {
   const [hot, setHot] = useState('')
   const open = new Map(taps.map((t) => [t.id, t]))
@@ -88,7 +94,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
   let order = 0
   const delay = (id: string) => ({ '--d': `${(shown.has(id) ? order++ : 0) * 60}ms` }) as CSSProperties
   return (
-    <svg className="sb-board" viewBox={frameOf(parts)} role="img" aria-label={title}>
+    <svg className={cx('sb-board', { crisp })} viewBox={frameOf(parts)} role="img" aria-label={title}>
       {parts.map((p) => {
         const on = shown.has(p.id)
         const t = tapOf.get(p.id)
@@ -100,11 +106,11 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
           : {}
         switch (p.t) {
           case 'edge':
-            return on ? <path key={p.id} className={cx(cls, 'ink')} d={edge(p, { x: p.x2, y: p.y2 })} pathLength={1} style={delay(p.id)} /> : null
+            return on ? <path key={p.id} className={cx(cls, 'ink')} d={edge(p, { x: p.x2, y: p.y2 }, crisp)} pathLength={1} style={delay(p.id)} /> : null
           case 'node':
             return on ? (
               <g key={p.id} className={cls} style={delay(p.id)} {...ask}>
-                <path className="ink" d={wobble(p.x, p.y, R, p.x / 7 + p.y)} pathLength={1} />
+                <path className="ink" d={ring(p.x, p.y, p.x / 7 + p.y, crisp)} pathLength={1} />
                 <text className="write-in" x={p.x} y={p.y + 10}>{label}</text>
               </g>
             ) : null
@@ -113,7 +119,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             if (!s && !lit.has(p.id)) return null
             return (
               <g key={p.id} className={cx(cls, 'on')}>
-                <path className="ghostline" d={edge(p, p)} />
+                <path className="ghostline" d={edge(p, p, crisp)} />
                 {s ? (
                   <g className="slot sb-tap" {...tapProps(p.id)}>
                     {/* A wider, invisible hit area, so the spot is a full-size target on a phone. */}
@@ -123,7 +129,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
                   </g>
                 ) : (
                   <g className="sb-landed">
-                    <path className="ink" d={wobble(p.x, p.y, R, p.x / 7 + p.y)} pathLength={1} />
+                    <path className="ink" d={ring(p.x, p.y, p.x / 7 + p.y, crisp)} pathLength={1} />
                     <text x={p.x} y={p.y + 10}>{labels?.[p.id] ?? ''}</text>
                   </g>
                 )}
@@ -158,7 +164,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
           case 'key':
             return on ? (
               <g key={p.id} className={cx(cls, 'write-in')} style={delay(p.id)} {...ask}>
-                <path className="ghostline" d={wobble(p.x, p.y, R, 11)} />
+                <path className="ghostline" d={ring(p.x, p.y, 11, crisp)} />
                 <text x={p.x} y={p.y + 10}>{label}</text>
                 <text className="sb-note" x={p.x} y={p.y + R + 26}>{p.note}</text>
               </g>

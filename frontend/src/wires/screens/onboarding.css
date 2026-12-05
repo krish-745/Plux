@@ -1,0 +1,37 @@
+/* Round 3 Onboarding wires: grey kit, desktop width. */
+.ob-talk, .ob-build { min-height: 100vh; display: grid; gap: 48px; padding: 72px 64px; box-sizing: border-box; }
+.ob-talk { grid-template-columns: minmax(0, 640px) 280px; justify-content: center; }
+.ob-build { grid-template-columns: 180px minmax(0, 560px) 260px; justify-content: center; align-items: start; }
+.ob-main { display: grid; gap: 24px; align-content: start; }
+.ob-q { display: grid; gap: 16px; justify-items: start; }
+.ob-q h2 { margin: 0; font-size: 28px; line-height: 1.2; }
+.ob-q h3 { margin: 8px 0 0; font-size: 16px; }
+.ob-in { font: inherit; font-size: 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line, #333); background: transparent; color: inherit; width: 320px; }
+.ob-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.ob-opt { display: grid; gap: 4px; text-align: left; padding: 16px; border-radius: 14px; border: 1px solid transparent; background: var(--sunk, rgba(255,255,255,.05)); color: inherit; font: inherit; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.ob-opt:hover { background: var(--soft, rgba(255,255,255,.09)); }
+.ob-opt:active { transform: scale(.98); }
+.ob-opt[data-on] { border-color: currentColor; }
+.ob-opt small, .ob-trial small { opacity: .65; }
+.ob-unsure { grid-column: 1 / -1; }
+.ob-trials { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; width: 100%; }
+.ob-trial { display: grid; gap: 4px; padding: 16px; border-radius: 14px; background: var(--sunk, rgba(255,255,255,.05)); }
+.ob-warn { opacity: 1 !important; color: #e0b25a; }
+.ob-fear { display: flex; gap: 8px; align-items: center; margin: 0; opacity: .8; }
+.ob-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ob-chips .chip[data-on] { outline: 1px solid currentColor; }
+.ob-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; opacity: .7; cursor: pointer; }
+.ob-knows { display: grid; gap: 12px; align-content: start; padding-top: 72px; }
+.ob-knows ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ob-knows li { padding: 8px 12px; border-radius: 10px; background: var(--sunk, rgba(255,255,255,.05)); animation: ob-in .3s cubic-bezier(.2,.8,.2,1); }
+.ob-rail { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: sticky; top: 72px; }
+.ob-rail li { opacity: .4; }
+.ob-rail li[data-done] { opacity: .7; }
+.ob-rail li[data-on] { opacity: 1; font-weight: 600; }
+.ob-card { display: grid; gap: 8px; justify-items: start; padding: 20px; position: sticky; top: 72px; }
+.ob-card-row { display: flex; justify-content: space-between; width: 100%; opacity: .7; }
+.ob-today { display: grid; gap: 16px; width: 100%; }
+.ob-bubble { display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--sunk, rgba(255,255,255,.06)); justify-self: start; }
+.ob-step { display: grid; gap: 6px; justify-items: start; padding: 20px; }
+@keyframes ob-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .ob-knows li { animation: none; } }

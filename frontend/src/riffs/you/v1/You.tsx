@@ -7,9 +7,9 @@
  * record of what it thinks you know, what it keeps, your grades and your rewards, every line correctable in place.
  * One object with two depths, instead of a pass and a passport competing (research: /tmp/you-research, /tmp/you-refs).
  *
- * The turn: the 3D pass spins on its clip (the lanyard's own flip), and one edge sweeps across the page from the pass
- * outwards, uncovering the other side already laid out underneath. No stagger, no second effect.
- * The back's sections sit on the design system's rail (.lu-rail), as Plan's distances do, so the two read as siblings.
+ * The turn: the 3D pass spins on its clip (the lanyard's own flip), and the page changes sides with /mvp's own page
+ * transition. No stagger, no second effect.
+ * The back's parts are tabs on the page (the glass kit's tabs); the pass column holds only the pass and its turn.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -29,13 +29,13 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './you.css'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { GlassCheckbox, GlassPills, Toaster, toast } from '@/base/glass'
+import { GlassPills, Toaster, toast } from '@/base/glass'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
 import { subscribe } from 'valtio/vanilla'
@@ -46,81 +46,51 @@ import OpenCardLayer from '@/mvp/holo/OpenCard'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import Pass from '@/base/pass/Pass'
+import { Transition } from '@/base/Transition'
 import { fontsReady, front } from '@/base/pass/badge'
 import { SECTIONS } from './sections'
+import UnderTabs from './Tabs'
 import { record } from './record'
-import KnowField, { HEX, useDots } from './Field'
+import { advice, HEX, LIGHTS, useDots } from './Field'
 import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
 
-/** the rail's row pitch */
-const ROW = 52
-/** the sweep across the page: the edge leaves the pass a beat after the card starts to spin */
-const SWEEP = { delay: 90, duration: 380 }
-
-/* ── the pass column ─────────────────────────────────────────────────────────────────────────────── */
+/* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
 function PassColumn() {
   useTrack(you)
   const f = face()
   const dots = useDots()
-  const rear = useMemo(() => ({ line: 'For you only', count: { n: dots.length, words: 'things Plux knows about you' }, dots: dots.map((d) => (d.hollow ? `${HEX[d.kind]}55` : HEX[d.kind])) }), [dots.map((d) => d.id + (d.hollow ? 'h' : '')).join()])
+  /* the back of the pass is the overview: every dot Plux holds, and the part the open tab is about lit */
+  const lit = LIGHTS[you.section]
+  const rear = useMemo(() => ({
+    line: 'For you only',
+    count: { n: dots.length, words: 'things Plux knows about you' },
+    dots: dots.map((d) => `${HEX[d.kind]}${!lit.includes(d.kind) ? '3a' : d.hollow ? '66' : ''}`),
+  }), [dots.map((d) => d.id + (d.hollow ? 'h' : '')).join(), lit.join()])
+  const back = you.side === 'back'
   return (
     <div className="yo-col">
+      {/* the pass lowers in on its strap (no sideways swing in, so it never leaves its column) */}
       <div className="yo-hang">
         <Pass
           className="yo-pass"
           face={f}
           rear={rear}
-          turned={you.side === 'back'}
+          turned={back}
           onTurn={(t) => { const to: Side = t ? 'back' : 'front'; if (to !== you.side) act.turn(to) }}
           size={0.7}
           strapLength={0.5}
+          intro={false}
         />
       </div>
-      <div className="yo-under" key={you.side}>
-        {you.side === 'front' ? <FrontUnder /> : <Rail />}
-      </div>
+      <button type="button" className="pill small matte yo-turn" onClick={() => act.turn()}>
+        <Icon name="cycle" size={14} />{back ? 'Turn it back' : 'Turn it over'}<kbd className="yo-key">T</kbd>
+      </button>
     </div>
   )
 }
 
-function FrontUnder() {
-  return (
-    <div className="yo-front-under">
-      <span className="yo-hint">Tap the pass, or press T, to turn it</span>
-    </div>
-  )
-}
-
-/** the back's sections on the design system's rail, then what lives elsewhere and is one tap away */
-function Rail() {
-  useTrack(you)
-  const i = Math.max(0, SECTIONS.findIndex((s) => s.id === you.section))
-  const was = useRef(i)
-  const dir = i < was.current ? 'up' : 'down'
-  useEffect(() => { was.current = i }, [i])
-  return (
-    <nav className="yo-rail" aria-label="Plux’s side">
-      <ul className="lu-rail yo-secs" style={{ '--at': i, '--n': SECTIONS.length, '--rail-row': `${ROW}px` } as CSSProperties} data-dir={dir}>
-        {SECTIONS.map((s, k) => (
-          <li key={s.id}>
-            <button type="button" className={cx('yo-sec', k === i && 'on')} aria-current={k === i ? 'page' : undefined} onClick={() => act.open(s.id)}>
-              <Icon name={s.icon} size={17} />
-              <b>{s.word}</b>
-              {s.fact && <span className="yo-sec-n">{s.fact()}</span>}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className="yo-off" aria-label="Elsewhere">
-        <a className="yo-offb" href="/riffs/plan/v1?sheet=history"><Icon name="cycle" size={16} />Plan history<Icon name="arrow" size={13} className="yo-out" /></a>
-        <a className="yo-offb" href="/riffs/notebook/v1"><Icon name="book" size={16} />One pages<Icon name="arrow" size={13} className="yo-out" /></a>
-      </div>
-    </nav>
-  )
-}
-
-/* ── the page: one side at a time, and the sweep between them ────────────────────────────────────── */
+/* ── the page: one side at a time ─────────────────────────────────────────────────────────────────── */
 
 function Head({ title, sub, children }: { title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
   return (
@@ -131,7 +101,8 @@ function Head({ title, sub, children }: { title: ReactNode; sub?: ReactNode; chi
   )
 }
 
-/** The front's page: what's on your pass, and what you choose to show. Grades and the record never go on it. */
+/** The front's page: which lines are on your pass, as one row of toggles. The pass in your hand shows the lines
+ *  themselves, so the page never repeats them. Grades and the record never go on it. */
 function FrontPage() {
   useTrack(you)
   const save = async () => {
@@ -142,124 +113,100 @@ function FrontPage() {
     a.click()
     toast.success('Saved your pass', { description: 'my-pass.png, in your downloads' })
   }
+  const shown = FIELDS.filter(({ k }) => you.shown[k]).length
   return (
     <div className="yo-page yo-front">
-      <Head title="Your pass" sub="What you’d show anyone. Untick a line and it comes off.">
+      <Head title="Your pass" sub="What you’d show anyone. Tap a line to hide it or show it.">
         <button type="button" className="pill small ghosted" onClick={save}><Icon name="tray-down" size={15} />Save as image</button>
       </Head>
-      <div className="yo-front-grid">
-        <div className="yo-lines" role="group" aria-label="Lines on your pass">
-          {FIELDS.map(({ k, word }) => <Line key={k} k={k} word={word} />)}
-          <p className="yo-rule"><Icon name="lock" size={14} />Grades and your record never go on it.</p>
-        </div>
-        <div className="yo-peek">
-          <KnowField peek />
-        </div>
-      </div>
+      <section className="yo-on" aria-labelledby="yo-on-h">
+        <h2 id="yo-on-h" className="yo-k">On your pass <span className="num">{shown} of {FIELDS.length}</span></h2>
+        <ul className="yo-lines">
+          {FIELDS.map(({ k, word }) => {
+            const on = you.shown[k]
+            return (
+              <li key={k}>
+                <button type="button" aria-pressed={on} className={cx('yo-line', !on && 'off', you.touched === k && 'touched')} onClick={() => act.toggle(k)}>
+                  <span className="yo-line-k">{word}</span>
+                  <span className="yo-line-v">{line(k)}</span>
+                  <span className="yo-line-s">{on ? 'Shown' : 'Hidden'}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      {!FULL.teach.proven && (
+        <section className="yo-ask">
+          <p>Your pass says you can teach <b>{FULL.teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
+          <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it</button>
+        </section>
+      )}
+      <p className="yo-rule"><Icon name="lock" size={14} />Grades and your record never go on it.</p>
     </div>
   )
 }
 
-/** one line of the pass: tick it on or off and the pass in your hand repaints */
-function Line({ k, word }: { k: Field; word: string }) {
-  useTrack(you)
-  const on = you.shown[k]
+/** a line of the pass as plain words */
+function line(k: Field): string {
+  const v = FULL[k]
+  if (k === 'teach') return FULL.teach.topic
+  if (k === 'days') return `${FULL.days.kept} of ${FULL.days.target} proof-days this week`
+  if (Array.isArray(v)) return v.join(', ')
+  return String(v)
+}
+
+/** Plux's one line on its side: the most useful thing it needs from you, on the tab it's about. */
+function Advice() {
+  useTrack(you, record)
+  const a = advice()
+  if (!a || a.to !== you.section) return null
   return (
-    <div className={cx('yo-line', !on && 'off', you.touched === k && 'touched')} data-k={k}>
-      <span className="yo-line-k"><GlassCheckbox size="sm" color="#d8a25e" checked={on} onChange={() => act.toggle(k)} label={word} /></span>
-      <span className="yo-line-v">{value(k)}</span>
+    <div className="yo-advice" aria-live="polite">
+      <span className="yo-advice-who">Plux</span>
+      <p>{a.line}</p>
     </div>
   )
 }
 
-function value(k: Field): ReactNode {
-  switch (k) {
-    case 'heading': return <b>{FULL.heading}</b>
-    case 'teach': return (
-      <span className="yo-teach">
-        <b>{FULL.teach.topic}</b>
-        <span className="ui-status">{FULL.teach.proven ? 'Proven' : 'You said so'}</span>
-        {!FULL.teach.proven && (
-          <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it · 2 min</button>
-        )}
-      </span>
-    )
-    case 'days': return <Days kept={FULL.days.kept} target={FULL.days.target} />
-    case 'tags': return <span className="yo-tags">{FULL.tags.map((t) => <span key={t} className="pill small ghosted yo-tag">{t}</span>)}</span>
-    case 'intro': return <span className="yo-hand">{FULL.intro}</span>
-    case 'line': return <span>{FULL.line}</span>
-    case 'term': return <span>{FULL.term}</span>
-  }
-}
-
-/** this week's proof-days, as the pass prints them: a dot per day, the kept ones inked */
-function Days({ kept, target }: { kept: number; target: number }) {
-  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-  const done = [0, 2, 3]
-  return (
-    <span className="yo-days">
-      <span className="yo-days-dots" aria-hidden="true">
-        {days.map((d, n) => <span key={n} className={cx('yo-day', done.includes(n) && 'kept', n === 4 && 'today')}><i />{d}</span>)}
-      </span>
-      <span className="yo-days-n"><b>{kept}</b> of {target} proof-days</span>
-    </span>
-  )
-}
-
+/** The back's page: Plux's side, its parts as tabs. An amber dot marks the tab Plux needs you on. */
 function BackPage({ id }: { id: SectionId }) {
+  useTrack(record)
   const s = SECTIONS.find((x) => x.id === id) ?? SECTIONS[0]!
+  const wants = advice()?.to
   return (
-    <div className="yo-page">
-      <KnowField />
-      <Head title={s.title} sub={s.sub} />
-      <div className="yo-body" key={s.id}><s.Body /></div>
+    <div className="yo-page yo-back">
+      <Head title="Plux’s side" sub="What I think you know, and why. Every line is yours to fix." />
+      <UnderTabs
+        className="yo-tabs"
+        label="Plux’s side"
+        value={s.id}
+        onChange={(v) => act.open(v)}
+        items={SECTIONS.map((x) => ({ value: x.id, label: <>{x.word}{wants === x.id && x.id !== s.id && <i className="yo-tab-dot" aria-label="Plux needs you here" />}</> }))}
+      />
+      <div className="yo-body" key={s.id}>
+        <Advice />
+        <s.Body />
+      </div>
     </div>
   )
 }
 
 /**
- * The leaf: the side that's up, and during a turn the side going away under it. The new side is laid out at once and
- * uncovered by one edge that sweeps from the pass outwards (clip-path, the system's settle curve); the old side dims as
- * the edge passes. Reduced motion swaps in place.
+ * The leaf: the side that's up. The pass spins on its clip in your hand, and the page changes sides the way /mvp changes
+ * places (the design system's page transition: the old side fades fast, the new one rises out of a short blur). Light on
+ * purpose: the pass's own spin is the moment, and nothing photographs the page, so the live sky never freezes.
  */
 function Leaf() {
   useTrack(you)
-  const [shown, setShown] = useState<Side>(you.side)
-  const [old, setOld] = useState<Side | null>(null)
-  const top = useRef<HTMLDivElement>(null)
-  const under = useRef<HTMLDivElement>(null)
-
-  useLayoutEffect(() => {
-    if (you.side === shown) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(you.side); return }
-    setOld(shown)
-    setShown(you.side)
-    you.turning = true
-    scrollTo({ top: 0, behavior: 'smooth' })
-  }, [you.side])
-
-  useLayoutEffect(() => {
-    if (!old || !top.current) return
-    const ease = 'cubic-bezier(0.65, 0, 0.35, 1)'
-    const a = top.current.animate(
-      [{ clipPath: 'inset(-40px 100% -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }],
-      { ...SWEEP, easing: ease, fill: 'backwards' },
-    )
-    under.current?.animate(
-      [{ filter: 'brightness(1) blur(0px)' }, { filter: 'brightness(0.55) blur(2px)' }],
-      { ...SWEEP, easing: ease, fill: 'forwards' },
-    )
-    a.onfinish = () => { setOld(null); you.turning = false }
-    return () => a.cancel()
-  }, [old])
-
+  useEffect(() => { scrollTo({ top: 0 }) }, [you.side])
   return (
-    <div className="yo-leaf" data-side={shown}>
-      {old && <div ref={under} className="yo-leaf-old" aria-hidden="true" inert>{old === 'front' ? <FrontPage /> : <BackPage id={you.section} />}</div>}
-      <div ref={top} className="yo-leaf-top" data-turning={old ? '' : undefined}>
-        {shown === 'front' ? <FrontPage /> : <BackPage id={you.section} />}
-        {old && <span className="yo-edge" aria-hidden="true" style={{ animationDelay: `${SWEEP.delay}ms`, animationDuration: `${SWEEP.duration}ms` }} />}
-      </div>
+    <div className="yo-leaf" data-side={you.side}>
+      <Transition name="yo-side" mode="out-in">
+        <div key={you.side} className="yo-leaf-top">
+          {you.side === 'front' ? <FrontPage /> : <BackPage id={you.section} />}
+        </div>
+      </Transition>
     </div>
   )
 }

@@ -13,6 +13,7 @@
  * "Proven" stamp. Nothing happens without input.
  */
 import { useEffect, useRef, useState } from 'react'
+import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { proxy, ref } from 'valtio'
 import { useTrack } from '@/base/store'
 import Drift from '@/base/Drift'
@@ -71,6 +72,7 @@ function Show({ p }: { p: Packed }) {
   const [torn, setTorn] = useState(false)
   const [loud, setLoud] = useState(sound.on)
   const [said, say] = useState('')
+  const skip = useRef(() => {})
 
   function close() {
     setState('out')
@@ -96,18 +98,16 @@ function Show({ p }: { p: Packed }) {
     })
     m.hit.focus({ preventScroll: true })
     /* before it is torn, Escape skips to the end; after, the open card has it. A new screen takes the pack away. */
-    const jump = () => {
+    skip.current = () => {
       if (opened.card) return
       m.skip()
       rushCard()
     }
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && jump()
     const gone = () => clear()
-    addEventListener('keydown', key)
     addEventListener('hashchange', gone)
     return () => {
-      removeEventListener('keydown', key)
       removeEventListener('hashchange', gone)
+      skip.current = () => {}
       m.destroy()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -124,35 +124,37 @@ function Show({ p }: { p: Packed }) {
 
   return (
     <>
-      <div className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} role="dialog" aria-modal="true" aria-label={`A new card: ${p.skill.t}`}>
-        <div className="pk-backdrop" aria-hidden="true" />
-        <Drift id="pack-drift" on={!torn} className={torn ? 'pk-drift torn' : 'pk-drift'} />
-        <div ref={stage} className="pk-stage" />
-        <button className="pk-sound" type="button" aria-pressed={loud} aria-label="Sound" onClick={toggleSound}>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor" />
-            <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              {loud ? (
-                <>
-                  <path d="M15.5 9.2a4 4 0 0 1 0 5.6" />
-                  <path d="M18.2 6.8a7.5 7.5 0 0 1 0 10.4" />
-                </>
-              ) : (
-                <path d="M15.5 9.5l5 5m0-5l-5 5" />
-              )}
-            </g>
-          </svg>
-        </button>
-        {!torn && <p className="pk-hint">{reduce ? 'Press the pack to open it' : 'Drag across the top to tear it open'}</p>}
-        {reduce && torn && (
-          <p className="pk-stamp" aria-hidden="true">
-            Proven
+      <Dialog open modal={!torn} dismissible={false} onDismissAttempt={(details) => details.reason === 'escape-key' && skip.current()}>
+        <DialogContent inline className="pk-layer" data-state={state} data-torn={torn ? '' : undefined} data-still={reduce ? '' : undefined} aria-label={`A new card: ${p.skill.t}`} initialFocus={() => stage.current?.querySelector<HTMLElement>('.pk-hit') ?? null}>
+          <div className="pk-backdrop" aria-hidden="true" />
+          <Drift id="pack-drift" on={!torn} className={torn ? 'pk-drift torn' : 'pk-drift'} />
+          <div ref={stage} className="pk-stage" />
+          <button className="pk-sound" type="button" aria-pressed={loud} aria-label="Sound" onClick={toggleSound}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor" />
+              <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                {loud ? (
+                  <>
+                    <path d="M15.5 9.2a4 4 0 0 1 0 5.6" />
+                    <path d="M18.2 6.8a7.5 7.5 0 0 1 0 10.4" />
+                  </>
+                ) : (
+                  <path d="M15.5 9.5l5 5m0-5l-5 5" />
+                )}
+              </g>
+            </svg>
+          </button>
+          {!torn && <p className="pk-hint">{reduce ? 'Press the pack to open it' : 'Drag across the top to tear it open'}</p>}
+          {reduce && torn && (
+            <p className="pk-stamp" aria-hidden="true">
+              Proven
+            </p>
+          )}
+          <p className="pk-say" aria-live="polite">
+            {said}
           </p>
-        )}
-        <p className="pk-say" aria-live="polite">
-          {said}
-        </p>
-      </div>
+        </DialogContent>
+      </Dialog>
       <div ref={fx} className="pk-fx" aria-hidden="true" />
     </>
   )

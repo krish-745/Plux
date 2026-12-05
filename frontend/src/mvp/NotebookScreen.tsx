@@ -123,9 +123,8 @@ export default function NotebookScreen() {
           </div>
         ) : view === 'history' ? (
           <section className="mv-nb-history" aria-label="Version history">
-            <VersionHistory versions={notebook.versions} />
+            <VersionHistory versions={notebook.versions} onRestore={restore} />
             <p className="an-meta">Every change is kept. Restoring makes a new version; nothing is lost.</p>
-            <HistoryRestore />
           </section>
         ) : view === 'sheet' ? (
           <section className="mv-nb-sheet" aria-label="One page">
@@ -204,17 +203,6 @@ function SceneAgain({ card }: { card: string }) {
       </button>
       {open && <LiveScene card={card} />}
     </li>
-  )
-}
-
-function HistoryRestore() {
-  useTrack(notebook)
-  const v = notebook.versions
-  if (!notebook.undo || !v[1]) return null
-  return (
-    <button type="button" className="pill small" onClick={() => restore(v[1]!.n)}>
-      Go back to v{v[1]!.n}
-    </button>
   )
 }
 

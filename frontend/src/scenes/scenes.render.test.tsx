@@ -50,7 +50,7 @@ describe('a lesson runs on the original Board', () => {
       expect(sessionStorage.getItem('funda-board-intro')).toBeNull()
       history.replaceState(null, '', '#board')
       act(() => window.dispatchEvent(new HashChangeEvent('hashchange')))
-      expect(screen.getByRole('heading', { name: 'I talk to you' })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: 'I teach out loud' })).toBeTruthy()
     } finally {
       history.replaceState(null, '', before)
     }
@@ -289,4 +289,28 @@ describe('evidence', () => {
     expect(verdict([{ what: 'On your own', strength: 'strong', right: true }])).toBe('practising')
     expect(verdict([{ what: 'Your turn', strength: 'strong', right: true }, { what: 'On your own', strength: 'strong', right: true }])).toBe('proven')
   })
+})
+
+describe('pulling back to the chapters (the original Board’s, on a generated lesson)', () => {
+  it('a scroll past the top shows the lesson’s seven chapters with its own drawing, and an earlier one re-teaches', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    const page = document.querySelector('.page')!
+    for (let i = 0; i < 8; i++) act(() => void page.dispatchEvent(new WheelEvent('wheel', { deltaY: -40, bubbles: true, cancelable: true })))
+    await run(600)
+    const list = screen.getByRole('region', { name: 'Chapters' })
+    expect(within(list).getByText('7 chapters')).toBeTruthy()
+    expect(within(list).getByText('Build it')).toBeTruthy()
+    // the thumbnails are the lesson's own drawing, not the hand-made tree
+    expect(list.querySelectorAll('.ch-board .sb-board').length).toBeGreaterThan(0)
+    // the later steps carry on only from where they are
+    expect((within(list).getByRole('button', { name: /Chapter 5: Walk it/ }) as HTMLButtonElement).disabled).toBe(true)
+    await act(async () => void fireEvent.click(within(list).getByRole('button', { name: /Chapter 2: Build it/ })))
+    await run(1200)
+    expect(screen.queryByRole('region', { name: 'Chapters' })).toBeNull()
+  }, 20000)
 })

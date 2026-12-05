@@ -4,6 +4,10 @@ import Icon from './Icon'
 import { useMvp } from '@/mvp/edition'
 import { useTrack } from './store'
 import { navPull } from './navPull'
+import { placeHref } from './places'
+
+/* /mvp's places, each at its latest riff (places.ts); a place with no riff yet (the Board) stays on /mvp by its hash. */
+export { placeHref }
 
 const TABS = [
   { id: 'today', label: 'Today', icon: 'home' },
@@ -19,7 +23,8 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
   const mvp = useMvp()
   useTrack(navPull)
   const tabs = mvp ? MVP_TABS : TABS
-  const href = (id: string) => id
+  /* on /mvp and on its riffs, a place is its latest riff; the old prototype at / keeps its hashes */
+  const href = (id: string) => (mvp ? placeHref(id) : `#${id}`)
   const on = (id: string) => screen === id || (mvp && id === 'board' && screen === 'lessons')
   const at = Math.max(0, tabs.findIndex((t) => on(t.id)))
   /* Which way the pill last moved: its leading edge goes first and the trailing edge catches up, so it stretches. */
@@ -39,13 +44,15 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
         <ul>
           {tabs.map((t) => (
             <li key={t.id}>
-              <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined} data-pull={navPull.id === t.id ? '' : undefined}>
+              <a href={href(t.id)} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined} data-pull={navPull.id === t.id ? '' : undefined}>
                 {navPull.id === t.id && (
                   <svg className="mv-tn-ring" viewBox="0 0 36 36" aria-hidden="true">
                     <circle cx="18" cy="18" r="16" pathLength="1" />
                     <circle cx="18" cy="18" r="16" pathLength="1" />
                   </svg>
                 )}
+                {/* the lit square: its own element so a change of place slides it to the new tile (transitions.css) */}
+                {on(t.id) && <span className="mv-tn-on" aria-hidden="true" />}
                 <Icon name={t.icon} bold size={20} />
                 <span className="mv-tn-label">
                   <span>
@@ -63,7 +70,7 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
       <ul data-dir={dir.current} style={{ '--at': at, '--n': tabs.length } as CSSProperties}>
         {tabs.map((t, i) => (
           <li key={t.id} style={{ '--d': i - (tabs.length - 1) / 2 } as CSSProperties}>
-            <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
+            <a href={href(t.id)} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
               <Icon name={t.icon} bold size={26} />
               <span>{t.label}</span>
             </a>

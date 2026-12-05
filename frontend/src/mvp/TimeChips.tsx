@@ -3,6 +3,7 @@
  * number. The step above follows whatever you pick.
  */
 import { useState } from 'react'
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 import { cx } from '@/base/cx'
 import { NEXT_GAP, TIME_CHIPS } from './next'
 
@@ -11,13 +12,15 @@ export default function TimeChips({ minutes, onChange }: { minutes: number; onCh
   const [typing, setTyping] = useState(!preset)
   return (
     <div className="mv-time">
-      <div className="mv-time-chips" role="radiogroup" aria-label="How long have you got?">
+      <div className="mv-time-chips">
         <span className="mv-time-lead" aria-hidden="true">I have</span>
-        {TIME_CHIPS.map((m) => (
-          <button key={m} type="button" role="radio" aria-checked={preset && minutes === m} className={cx('mv-time-chip', { on: !typing && minutes === m })} onClick={() => (setTyping(false), onChange(m))}>
-            {m} min
-          </button>
-        ))}
+        <RadioGroup className="mv-time-set" aria-label="How long have you got?" value={!typing && preset ? String(minutes) : null} onValueChange={(v) => v != null && (setTyping(false), onChange(Number(v)))}>
+          {TIME_CHIPS.map((m) => (
+            <Radio key={m} value={String(m)} className={cx('mv-time-chip', { on: !typing && minutes === m })}>
+              {m} min
+            </Radio>
+          ))}
+        </RadioGroup>
         {typing ? (
           <label className="mv-time-chip on mv-time-other">
             <input
@@ -37,7 +40,7 @@ export default function TimeChips({ minutes, onChange }: { minutes: number; onCh
             min
           </label>
         ) : (
-          <button type="button" role="radio" aria-checked={false} className="mv-time-chip" onClick={() => (setTyping(true), onChange(15))}>
+          <button type="button" className="mv-time-chip" onClick={() => (setTyping(true), onChange(15))}>
             Other
           </button>
         )}

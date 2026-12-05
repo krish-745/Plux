@@ -5,6 +5,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
+import AnswerChoices from './AnswerChoices'
 import Chapters from './Chapters'
 import Count from './Count'
 import Dim from './Dim'
@@ -22,6 +23,7 @@ import { useMvp } from '@/mvp/edition'
 import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
 import { SideSheet } from './Sheet'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
+import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { AssistantMessage, CitedText, ContextChips, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
@@ -36,7 +38,8 @@ import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
 import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, makeNotes, notebook, notes, saveLine, saveScene } from '@/mvp/notebook'
-import { collect } from '@/mvp/economy'
+import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
+import '@/mvp/board-clean.css'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
@@ -147,12 +150,19 @@ function createBoard(mvp = false, showTour = true) {
     while (later.length) later.shift()!()
   }
 
-  const INTRO = [
-    { art: 'book', t: 'I talk to you', s: 'Turn your sound on. I teach out loud and write as I go.' },
-    { art: 'query', t: 'You can talk back', s: 'Hold Space and interrupt me. Typing works too.' },
-    { art: 'tree', t: 'Just have a conversation', s: 'Ask why, say you’re lost, change the topic.' },
-    ...(mvp ? [{ art: 'shield', t: 'Then you prove it', s: 'Each lesson ends with one you do alone. That’s what moves a card. Help is always free; it just counts a little less.' }] : [])
-  ]
+  /* /mvp: one short line a step; the demo under it does the explaining (taste.md: objects, not paragraphs). */
+  const INTRO = mvp
+    ? [
+        { art: 'book', t: 'I teach out loud', s: 'Sound on.' },
+        { art: 'query', t: 'Cut in any time', s: 'Hold Space, or type.' },
+        { art: 'tree', t: 'Ask anything', s: 'Why, lost, or a new topic.' },
+        { art: 'shield', t: 'Then you prove it', s: 'One on your own moves the card.' }
+      ]
+    : [
+        { art: 'book', t: 'I talk to you', s: 'Turn your sound on. I teach out loud and write as I go.' },
+        { art: 'query', t: 'You can talk back', s: 'Hold Space and interrupt me. Typing works too.' },
+        { art: 'tree', t: 'Just have a conversation', s: 'Ask why, say you’re lost, change the topic.' }
+      ]
 
 
 
@@ -172,7 +182,6 @@ function createBoard(mvp = false, showTour = true) {
      the board shrinks under the hand, and past the catch the chapters take its place until one is picked. */
   let heldPause = false
   function browse(scrolled = false) {
-    if (S.scene) return
     if (S.browsing || (S.phase !== 'lesson' && S.phase !== 'done')) return
     letGo()
     heldPause = S.paused
@@ -568,6 +577,46 @@ function createBoard(mvp = false, showTour = true) {
     S.sMark = []
     S.stage = 'none'
     void openCheck()
+  }
+
+  /** A generated lesson's chapters, for the pull-back view: the arc's seven steps, each with a line from what Plux says
+   *  in it (the opening chapters) or what it asks of the student (the rest). */
+  function sceneChapters() {
+    const scene = sc()
+    const said = (i: number) => {
+      const bt = scene.beats[i]
+      const t = bt ? plain(parseFocus(bt.say).text) : ''
+      return (/^[^.?!]*[.?!]/.exec(t)?.[0] ?? t).trim()
+    }
+    const lines = [said(0) || 'Where this turns up, and today’s one question.', said(1) || 'The drawing goes on the board, a part at a time.', said(2) || scene.rule.replace(/\*/g, ''), sAsk().prompt, 'Through it a line at a time, with Plux.', scene.variant.title ?? 'A fresh one, on your own.', 'One line, in your own words, so it stays.']
+    return ARC.map((t, i) => ({ t, d: lines[i]!, mins: CHAPTERS[i]?.mins ?? 1 }))
+  }
+  /** Which chapters of a generated lesson open: the one you're on, and any of the first four already reached (they
+   *  re-teach from there). The later ones carry on only from where they are. */
+  const sceneOpenable = (i: number) => i === S.beatAt || (i <= FIRST_QUESTION && i <= jumpLimit())
+  /** Jumping back in a generated lesson: the board keeps what the earlier beats drew and teaches on from that chapter. */
+  function jumpScene(to: number) {
+    if (!sceneOpenable(to) || to > FIRST_QUESTION) return
+    const beats = sc().beats
+    const from = Math.min(to, beats.length - 1)
+    S.browsing = false
+    S.paused = false
+    S.stage = 'none'
+    S.sAnswered = false
+    S.sCheck = false
+    S.sVar = false
+    S.showScaffold = false
+    S.showSlots = false
+    S.showRule = false
+    S.sWalk = -1
+    S.sMark = []
+    S.plant = null
+    S.dim = false
+    S.lit = false
+    S.drawn = new Set(beats.slice(0, from).flatMap((x) => x.draw ?? []))
+    face.current?.react('nod')
+    if (to <= 2) nextTick(() => pageEl.current?.scrollTo({ top: 0 }))
+    void teachScene(from)
   }
 
   async function teachScene(from = 0) {
@@ -1013,7 +1062,7 @@ function createBoard(mvp = false, showTour = true) {
 
   /** Jumping to a chapter puts the board where that chapter starts and teaches on from there. Your words and notes stay. */
   function jump(to: number) {
-    if (S.scene) return
+    if (S.scene) return jumpScene(to)
     if (to < 0 || to >= BEATS.length || to > jumpLimit()) return
     const said = S.transcript
     const got = S.reached
@@ -1259,7 +1308,8 @@ function createBoard(mvp = false, showTour = true) {
     if (S.browsing) return 'rest'
     if (S.paused) return 'paused'
     if (S.listening) return 'listening'
-    if (S.phase === 'idle' || S.phase === 'intro') return 'newBoard'
+    /* /mvp: Plux keeps its own shape and cap on every page (lead, 5 Dec: the avatar never changes or resets), so no egg. */
+    if (S.phase === 'idle' || S.phase === 'intro') return mvp ? 'rest' : 'newBoard'
     if (S.phase === 'loading') return 'thinking'
     if (S.phase === 'guess' || S.stage === 'ask' || S.stage === 'ladder' || S.btw) return 'asking'
     if (S.stage === 'sayback') return 'listening'
@@ -1294,7 +1344,7 @@ function createBoard(mvp = false, showTour = true) {
     drafting,
     onLoadStep,
     S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
-    INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
+    INTRO, BEATS, LEAVE, jumpLimit, sceneChapters, sceneOpenable, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     caught, missedSlip, talkMeThrough, askAbout,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
@@ -1389,7 +1439,7 @@ export default function LearnBoard({ card }: { card?: string }) {
 
   return (
     <BoardTalk b={b}>
-    <div className={cx('learn', { 'boards-on': S.boardsOpen })}>
+    <div className={cx('learn', { 'boards-on': S.boardsOpen })} style={mvp ? ({ '--chalk': CHALK[tierOf(lifetime()).tier] } as CSSProperties) : undefined}>
       <div className="learn-sky">
         <Sky />
       </div>
@@ -1958,7 +2008,7 @@ export default function LearnBoard({ card }: { card?: string }) {
           </section>
         )}
 
-        {inLesson && !S.scene && (
+        {inLesson && (
           <p className={cx('pull-hint glass', { pulling: S.pull > 0 })} style={{ '--pull': S.pull } as CSSProperties} aria-hidden="true">
             <Icon name="book" size={16} />
             Keep going for chapters
@@ -1966,7 +2016,12 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         <Transition name="chap">
-          {S.browsing && <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} />}
+          {S.browsing &&
+            (S.scene && b.X.loaded ? (
+              <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} list={b.sceneChapters()} openable={b.sceneOpenable} thumb={(i) => <SceneThumb b={b} i={i} />} />
+            ) : (
+              <Chapters key="chapters" at={S.beatAt} reached={S.reached} limit={b.jumpLimit()} done={phase === 'done'} swallow={S.byScroll} onPick={b.pickChapter} onClose={b.backToLesson} />
+            ))}
         </Transition>
 
         {/* The guide, its words and the dock stay at the bottom left. */}
@@ -1990,38 +2045,40 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         {S.btw && (
-          <div className="btw" role="dialog" aria-label="Side question">
-            <header>
-              <small>btw · lesson paused here</small>
-              <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
-                <Icon name="close" size={16} />
+          <Dialog open modal={false} dismissible={false}>
+            <DialogContent inline initialFocus="none" finalFocus="none" className="btw" aria-label="Side question">
+              <header>
+                <small>btw · lesson paused here</small>
+                <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
+                  <Icon name="close" size={16} />
+                </button>
+              </header>
+              {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
+              {mvp ? (
+                /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
+                <ThreadPrimitive.Root className="cht btw-talk">
+                  <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
+                    <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                  </ThreadPrimitive.Viewport>
+                </ThreadPrimitive.Root>
+              ) : (
+                <>
+                  <p className="q">{S.btw.q}</p>
+                  <p>{S.btw.a}</p>
+                </>
+              )}
+              <button
+                className="pill ghosted small"
+                onClick={() => {
+                  b.save('btw', S.btw!.q + ': ' + S.btw!.a)
+                  if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
+                  S.btw = null
+                }}
+              >
+                Keep as a note
               </button>
-            </header>
-            {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
-            {mvp ? (
-              /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
-              <ThreadPrimitive.Root className="cht btw-talk">
-                <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
-                  <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
-                </ThreadPrimitive.Viewport>
-              </ThreadPrimitive.Root>
-            ) : (
-              <>
-                <p className="q">{S.btw.q}</p>
-                <p>{S.btw.a}</p>
-              </>
-            )}
-            <button
-              className="pill ghosted small"
-              onClick={() => {
-                b.save('btw', S.btw!.q + ': ' + S.btw!.a)
-                if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
-                S.btw = null
-              }}
-            >
-              Keep as a note
-            </button>
-          </div>
+            </DialogContent>
+          </Dialog>
         )}
 
         <div
@@ -2498,11 +2555,40 @@ function LessonRows({ b }: { b: Board }) {
     />
   )
 }
+/** The same question, give or take case, spacing and its question mark. */
+const sameWords = (a: string, b: string) => {
+  const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  return n(a) === n(b)
+}
+/** A chapter of a generated lesson, from above: the lesson's own drawing as it stands when that chapter ends, or its
+ *  words where the chapter is talk (the opening, saying it back). */
+function SceneThumb({ b, i }: { b: Board; i: number }) {
+  const mvp = useMvp()
+  const scene = b.sc()
+  const c = b.comp()
+  const variant = i === 5
+  const data = (variant ? scene.variant.data : scene.data) as never
+  const ask = b.sAsk()
+  const parts = c.parts(data)
+  const beats = scene.beats
+  const drawn = new Set(i >= 3 ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : beats.slice(0, i + 1).flatMap((x) => x.draw ?? []))
+  if (i === 6 || !drawn.size)
+    return (
+      <span className="snap-words">
+        <small>{i === 6 ? 'In your own words' : 'Today’s focus'}</small>
+        <strong>{i === 6 ? 'Say the rule back in one line.' : <mark>{scene.title}</mark>}</strong>
+        {i === 6 && <i className="snap-line" />}
+      </span>
+    )
+  const lit = new Set(i === 4 ? c.shows(scene.data as never, ask) : [])
+  return <SceneView crisp={mvp} parts={parts} shown={drawn} marked={new Set()} lit={lit} taps={[]} title={`${c.name}: ${variant ? 'on your own' : scene.title}`} />
+}
 const IN_PLAN = 'In your plan'
 const OTHER = 'Other lessons'
 
 function ScenePage({ b }: { b: Board }) {
   const S = b.S
+  const mvp = useMvp()
   const scene = b.sc()
   const c = b.comp()
   const data = b.sData() as never
@@ -2518,16 +2604,18 @@ function ScenePage({ b }: { b: Board }) {
   const shown = new Set([...S.drawn, ...(answered ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : [])])
   const lit = new Set(answered ? shows : S.stage === 'ladder' ? shows.slice(0, S.sWalk + 1) : [])
   const lines = b.sWalkLines()
+  const heading = S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title
+  const from = `${b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · ${c.name}`
   return (
     <>
       {S.showFocus && (
-        <div className="focus write-in">
+        <div className="focus write-in" data-tip={mvp ? from : undefined}>
           {/* No eyebrow (craft floor): where the lesson came from is the quiet line under its title. */}
           <h2>
-            <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
+            <mark>{heading}</mark>
           </h2>
           <small className="mv-focus-from">
-            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
+            {from}
             {/* R-045: a fallback says so, once, with the reason a tap away. */}
             {b.X.loaded!.origin === 'stock' && b.X.loaded!.tries > 0 && (
               <span className="mv-fallback" data-tip={b.X.loaded!.errors[0] ?? 'The written lesson didn’t pass its check'}>
@@ -2538,22 +2626,15 @@ function ScenePage({ b }: { b: Board }) {
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} onAsk={S.phase === 'lesson' && S.stage !== 'ask' && S.stage !== 'catch' ? b.askAbout : undefined} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+        <SceneView crisp={mvp} pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} onAsk={S.phase === 'lesson' && S.stage !== 'ask' && S.stage !== 'catch' ? b.askAbout : undefined} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
           {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
-          {(!points || (S.sVar && scene.variant.title)) && <p className="mv-scene-q">{ask.prompt}</p>}
-          {!points && (
-            <div className="choices" role="group" aria-label="Your answer">
-              {options.map((o) => (
-                <button key={o.id} className="pill matte" onClick={() => void b.answerScene(o.id)}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          )}
+          {/* The question once: not again under a heading that already asks it. */}
+          {(!points || (S.sVar && scene.variant.title)) && !sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+          {!points && <AnswerChoices choices={options} onPick={(id) => void b.answerScene(id)} />}
         </div>
       )}
       {S.stage === 'catch' && S.plant && (
@@ -2562,14 +2643,8 @@ function ScenePage({ b }: { b: Board }) {
         <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
           {!points && (
             <>
-              <p className="mv-scene-q">{ask.prompt}</p>
-              <div className="choices mv-plant" aria-label={`Plux’s answer: ${S.plant.label}`}>
-                {options.map((o) => (
-                  <span key={o.id} className={cx('pill matte', { picked: o.id === S.plant!.pick })}>
-                    {o.label}
-                  </span>
-                ))}
-              </div>
+              {!sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+              <AnswerChoices className="mv-plant" choices={options} picked={S.plant.pick} label={`Plux’s answer: ${S.plant.label}`} />
             </>
           )}
           <div className="choices">
@@ -2590,7 +2665,7 @@ function ScenePage({ b }: { b: Board }) {
           <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
             Stuck?
           </button>
-          <span>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
+          <span data-tip={mvp ? (S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.') : undefined}>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
           {S.stage === 'ask' && !S.sVar && (
             <>
               <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
@@ -2607,7 +2682,7 @@ function ScenePage({ b }: { b: Board }) {
           <button className="pill small" onClick={b.showMe}>
             Just show me
           </button>
-          <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>
+          {!mvp && <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>}
         </div>
       )}
       {S.showScaffold && S.sWalk >= 0 && (

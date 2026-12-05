@@ -11,7 +11,7 @@ import {
 } from './data'
 import { buyLive, loadRecord, loadRewards, more, patchGrade, toRewards } from './api-more'
 
-export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'settings'
+export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'shop' | 'settings'
 
 export interface BeliefState {
   state: ProofState

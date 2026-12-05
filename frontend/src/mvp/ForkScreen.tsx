@@ -3,6 +3,7 @@
  * chooses. Funda recommends one path and never chooses for them. Whatever they pick becomes a change card (FORK-08).
  * Riya's two journeys here are the prototype's two sample journeys. The numbers are sample data.
  */
+import { Radio, RadioGroup } from '@ui-sdk/react/radio'
 import { useEffect, useState } from 'react'
 import { GlassBadge, sweepInto } from '@/base/glass'
 import Dim from '@/base/Dim'
@@ -163,14 +164,14 @@ export default function ForkScreen() {
       <section className="mv-choose" data-req="FORK-07">
         <header>
           <h2>Your choice</h2>
-          <div className="mv-lead" role="radiogroup" aria-label="Which journey leads">
-            <span>Leading journey</span>
+          <RadioGroup className="mv-lead" aria-label="Which journey leads" value={lead} onValueChange={(v) => v && setLead(v)}>
+            <span aria-hidden="true">Leading journey</span>
             {rows.map((r) => (
-              <button key={r.id} role="radio" aria-checked={lead === r.id} className={cx('pill small', { picked: lead === r.id })} onClick={() => setLead(r.id)}>
+              <Radio key={r.id} value={r.id} className={cx('pill small', { picked: lead === r.id })}>
                 {r.t}
-              </button>
+              </Radio>
             ))}
-          </div>
+          </RadioGroup>
         </header>
         {done ? (
           <div className="diff mv-done" role="status">

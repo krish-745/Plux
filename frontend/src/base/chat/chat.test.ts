@@ -90,10 +90,11 @@ describe('the demo script', () => {
 })
 
 describe('streamChunks', () => {
-  it('streams a line two words at a time and loses nothing', () => {
+  it('streams a line a word at a time and loses nothing', () => {
     const line = 'Two exams in the next three weeks.'
     const c = streamChunks(line)
-    expect(c[0]).toBe('Two exams ')
+    expect(c[0]).toBe('Two ')
+    expect(c).toHaveLength(7)
     expect(c.join('')).toBe(line)
   })
 })

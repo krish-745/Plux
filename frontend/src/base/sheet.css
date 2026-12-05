@@ -3,16 +3,16 @@
 
 /* ── rows ── */
 .ui-rows { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.ui-row { position: relative; border-radius: 16px; transition: background-color 160ms ease; }
+.ui-row { position: relative; border-radius: var(--r-lg); transition: background-color 160ms ease; }
 .ui-row:hover, .ui-row.on { background: rgb(var(--paper-rgb) / 0.045); }
 .ui-row.on { box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.08); }
 .ui-row-main { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 12px 10px 10px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .ui-row-main:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
 .ui-row.has-quick .ui-row-main { padding-right: 56px; }
-.ui-row-ic, .ui-sheet-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--tint); background: color-mix(in oklab, var(--tint) 13%, transparent); }
+.ui-row-ic, .ui-sheet-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-md); color: var(--tint); background: color-mix(in oklab, var(--tint) 13%, transparent); }
 .ui-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ui-row-title { font-size: 15.5px; font-weight: 550; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-row-meta { font-size: 13.5px; color: var(--soft); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row-title { font-size: var(--t-body); font-weight: 550; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-row-meta { font-size: var(--t-small); color: var(--soft); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-row-status { margin-right: 8px; font-weight: 500; color: var(--faint); }
 .ui-row-chev { flex: none; color: var(--faint); transition: translate 200ms var(--ease-settle), color 160ms ease; }
 .ui-row:hover .ui-row-chev { color: var(--soft); translate: 2px 0; }
@@ -32,7 +32,7 @@
 .ui-sheet-scrim { position: fixed; inset: 0; z-index: 140; background: rgb(0 0 0 / 0.5); transition: opacity 240ms ease; }
 .ui-sheet-scrim[data-starting-style], .ui-sheet-scrim[data-ending-style] { opacity: 0; }
 .ui-sheet { position: fixed; top: 16px; right: 16px; bottom: 16px; z-index: 141; width: min(480px, calc(100vw - 32px)); display: flex; flex-direction: column;
-  border: 1px solid transparent; border-radius: 24px; color: var(--text); font-family: var(--ui);
+  border: 1px solid transparent; border-radius: var(--r-card); color: var(--text); font-family: var(--ui);
   background: var(--face) padding-box, linear-gradient(180deg, var(--lit-rest), rgb(255 255 255 / 0.03) 38%, rgb(255 255 255 / 0.015) 62%, var(--lip-rest)) border-box;
   box-shadow: var(--float), 0 40px 120px -40px rgb(0 0 0 / 0.8); outline: none;
   transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease; }
@@ -41,7 +41,7 @@
 .ui-sheet ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
 .ui-sheet :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
 .ui-sheet-head { position: relative; display: flex; align-items: center; gap: 14px; padding: 22px 64px 14px 24px; }
-.ui-sheet-title { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+.ui-sheet-title { margin: 0; font-size: var(--t-title); line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
 .ui-sheet-x { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; color: var(--soft); background: rgb(var(--paper-rgb) / 0.06); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
 .ui-sheet-x:hover { color: var(--text); background: rgb(var(--paper-rgb) / 0.12); }
 .ui-sheet-body { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 8px 28px 28px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(var(--paper-rgb) / 0.16) transparent; }
@@ -49,7 +49,7 @@
 
 /* facts inside a sheet */
 .ui-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin: 0; }
-.ui-fact dt { font-size: 12.5px; color: var(--faint); margin-bottom: 4px; }
-.ui-fact dd { margin: 0; font-size: 15px; line-height: 1.4; }
+.ui-fact dt { font-size: var(--t-caption); color: var(--faint); margin-bottom: 4px; }
+.ui-fact dd { margin: 0; font-size: var(--t-body); line-height: 1.4; }
 
 @media (prefers-reduced-motion: reduce) { .ui-sheet, .ui-sheet-scrim { transition: none; } .ui-row-chev { transition: none; } }

@@ -3,6 +3,7 @@
  * #studio/system: Plux's design system as it stands, on ui-sdk. The tweaks on the left write CSS variables on this
  * page only, so a radius, a press, a curve or a speed can be judged on every part at once before it becomes a token.
  */
+import AnswerChoices from '@/base/AnswerChoices'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '@ui-sdk/react/button'
 import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field'
@@ -87,13 +88,13 @@ const RAMP = [
 ] as const
 const SPACE = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 56]
 
-/** every hand-rolled control in the app, and the ui-sdk part it would move to */
+/** The controls moved to ui-sdk and the ones that retain their own behavior. */
 const PORT = [
-  { where: 'Tabs.tsx', now: 'Hand-rolled tablist', to: 'Tabs', note: 'Arrow keys, activation direction for the stretch' },
-  { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Hand-rolled radio groups', to: 'SegmentedControl / Radio', note: 'Four copies of the same keyboard code' },
-  { where: 'OnboardingScreen', now: 'role=switch, role=checkbox divs', to: 'Switch, Checkbox', note: 'Form and fieldset support for free' },
-  { where: 'CheckSheet, LearnBoard', now: 'role=dialog', to: 'Dialog', note: 'Focus trap, Escape, scroll lock, exit animation' },
-  { where: 'holo OpenCard, Pack', now: 'role=dialog + own motion', to: 'Dialog behaviour, keep the motion', note: 'The flight and tear stay ours; focus and dismissal move' },
+  { where: 'Tabs.tsx', now: 'GlassTabs on /mvp', to: 'Tabs', note: 'Arrow keys and a single tab stop' },
+  { where: 'TimeChips, VoicePick, ForkScreen, YouScreen', now: 'Radio groups', to: 'Radio', note: 'Arrow keys and selected states' },
+  { where: 'OnboardingScreen, OutsideStep', now: 'SDK controls', to: 'Radio, Switch, Checkbox', note: 'Keyboard selection and form support' },
+  { where: 'CheckSheet, LearnBoard', now: 'SDK dialogs', to: 'Dialog', note: 'The check traps focus. The side question leaves focus in the composer.' },
+  { where: 'holo OpenCard, Pack', now: 'SDK dialogs with custom motion', to: 'Dialog', note: 'The card flies home and the pack waits for the tear.' },
   { where: '.pill buttons', now: '<button className="pill">', to: 'Button', note: 'Pending state from a returned promise' },
   { where: 'Dev strip, Studio', now: 'Done', to: 'Menu (switcher)', note: 'Studio tabs stay links: they navigate' }
 ]
@@ -560,6 +561,17 @@ export default function SystemLab() {
           </section>
 
           <section className="ds-sec">
+            <h2>Answer choices</h2>
+            <p className="ds-note">A question's answers on the board, each drawn as what it is: a numeral in the board's hand, a fraction, a row of cells, a line of text. Chalk tiles, keys 1–4, dealt in. Without onPick it only shows someone's answer, ringed (Plux's in "Catch it?").</p>
+            <div style={{ display: 'grid', gap: 20 }}>
+              <AnswerChoices choices={[{ id: 'a', label: '6' }, { id: 'b', label: '24' }, { id: 'c', label: '0' }, { id: 'd', label: '25' }]} onPick={() => {}} keys={false} />
+              <AnswerChoices choices={[{ id: 'a', label: '3/20' }, { id: 'b', label: '29/100' }, { id: 'c', label: '7/20' }, { id: 'd', label: '7/10' }]} onPick={() => {}} keys={false} />
+              <AnswerChoices choices={[{ id: 'a', label: '2, 1, 5, 3, 8, 9' }, { id: 'b', label: '2, 5, 1, 8, 3, 9' }, { id: 'c', label: '2, 5, 8, 1, 9, 3' }, { id: 'd', label: '5, 2, 8, 1, 9, 3' }]} onPick={() => {}} keys={false} />
+              <AnswerChoices choices={[{ id: 'a', label: 'Shortest job first' }, { id: 'b', label: 'First come, first served' }]} picked="a" />
+            </div>
+          </section>
+
+          <section className="ds-sec">
             <h2>Surfaces</h2>
             <p className="ds-note">Three and nothing else: raised (things you use), sunk (things you put something into), paper (the one action).</p>
             <div className="ds-row">
@@ -579,8 +591,7 @@ export default function SystemLab() {
           </section>
 
           <section className="ds-sec">
-            <h2>Moving the app onto ui-sdk</h2>
-            <p className="st-note">What the screens hand-roll today and the part each would use. Nothing here is moved yet except the dev switcher; this is the list to approve.</p>
+            <h2>Controls on ui-sdk</h2>
             <table className="ds-port">
               <thead>
                 <tr>

@@ -38,6 +38,10 @@ export interface AgentTurn {
   seen: boolean
   /** Said off the record (KNW-35): dropped when the student goes back on the record. */
   off?: boolean
+  /** When it was sent (performance.now()), so the wait can say how long it has been. */
+  started: number
+  /** Stopped by the student before Plux moved the surface: what had arrived stays. */
+  stopped?: boolean
 }
 
 export const agent = proxy({
@@ -94,11 +98,29 @@ export function ask(raw: string, subject: Subject | null = dock.subject): AgentT
   const about = subject && aboutSubject(q, subject) ? { ...subject } : null
   const t = turn(q, subject)
   const act = actOf(t)
-  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, undone: false, seen: false, off: dock.offRecord }
+  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, undone: false, seen: false, off: dock.offRecord, started: now() }
   agent.turns.push(at)
   agent.open = true
   agent.working = !!act || t.kind === 'reply'
   return at
+}
+
+const now = () => (typeof performance === 'undefined' ? 0 : performance.now())
+
+/** Stop, in the place send was: aborts here at once (no wait on anything), keeps what had arrived, and leaves the
+ *  surface where it is. The turn can be sent again from the same place. */
+export function stopTurn(id: string) {
+  const at = agent.turns.find((x) => x.id === id)
+  if (!at || at.seen) return
+  at.stopped = true
+  at.seen = true
+  agent.working = false
+}
+
+/** Sends a stopped turn's words again, as typed. */
+export function retryTurn(id: string) {
+  const at = agent.turns.find((x) => x.id === id)
+  return at ? ask(at.q, at.about) : null
 }
 
 /** KNW-35: back on the record deletes what was said off it. */
