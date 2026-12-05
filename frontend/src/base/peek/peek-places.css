@@ -4,3 +4,7 @@
 .learn + .peek { margin-top: 0; }
 /* and the board's shell draws nothing of its own on /mvp: its ink made an 18px rim round the frame as the page leaned */
 [data-edition='mvp'] .learn { background: transparent; }
+/* Arena is one screen that never scrolls (lead, 5 Dec). Its card lies over the screen instead of under the page,
+   resting just below the bottom edge, so the page has no end to scroll to: it is always at its end and its top, and
+   the first push pulls the card (the next place) up, or the one above (the place before) down, at once. */
+.ar1-page ~ .peek { position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--peek-show)); margin: 0; }

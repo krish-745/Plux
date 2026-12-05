@@ -89,7 +89,7 @@ function pageSlot() {
     that opens: it landed at its end, or pulled straight on to the stop after. The wheel is swallowed until it has been
     quiet for a moment, never longer than the cap, so a new scroll is never lost. */
 const HUSH = { quiet: 260, cap: 3000 }
-export function hushWheel() {
+function hushWheel() {
   const start = performance.now()
   let last = start
   /* quiet is judged by each event's own time: a trackpad's momentum that queued up while the next page was mounting
