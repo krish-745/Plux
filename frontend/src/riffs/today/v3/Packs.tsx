@@ -5,12 +5,12 @@
  * Open, which runs the real tear and lifts out the skill card itself (openSkillPack). The last slot waits for Sunday's pack. Hovering a
  * pouch says what's in it, under the grid. PACK-01 to PACK-09.
  */
-import { useState, type CSSProperties } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { cx } from '@/base/cx'
 import Count from '@/base/Count'
 import { GlassBadge } from '@/base/glass'
 import { activeSkills, persona } from '@/base/journey'
-import { PackPouch, cardOf, detailOf, openSkillPack, proofOf } from '@/base/cards'
+import { PackPouch, packReveal, cardOf, detailOf, openSkillPack, proofOf } from '@/base/cards'
 import { useTrack } from '@/base/store'
 import { PACKS, type Pack, type Tier } from './data'
 import { act, today } from './state'
@@ -34,21 +34,19 @@ function Pouch({ p }: { p: Pack }) {
   )
 }
 
-function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
+function Slot({ p, onHint, at, onOpen }: { p: Pack; onHint: (s: string | null) => void; at: (el: HTMLLIElement | null) => void; onOpen: (t: Tier) => void }) {
   useTrack(today)
   const st = today.packs[p.tier]
-  const hint = () => onHint(st === 'open' ? `${p.word}: opened.` : `${p.word}: ${p.contents.join(', ')}.`)
+  const hint = () => onHint(`${p.word}: ${p.contents.join(', ')}.`)
   const hover = { onPointerEnter: hint, onPointerLeave: () => onHint(null), onFocus: hint, onBlur: () => onHint(null) }
-  if (st === 'open') {
-    return <li className="td-sock empty" {...hover}><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note"><span className="ui-status" data-state="done">{p.word} opened</span></span></span></span></li>
-  }
   const open = (el: HTMLElement) => {
     const skill = packSkill()
+    onOpen(p.tier)
     act.openPack(p.tier)
     void openSkillPack(p.tier, cardOf(skill), proofOf(skill), el, detailOf(skill))
   }
   return (
-    <li className={cx('td-sock', st)} style={{ '--tier': SKIN[p.tier] } as CSSProperties} {...hover}>
+    <li ref={at} className={cx('td-sock', st)} style={{ '--tier': SKIN[p.tier] } as CSSProperties} {...hover}>
       {st === 'ready' ? (
         <button className="td-sock-btn" onClick={(e) => open(e.currentTarget)} aria-label={`Open the ${p.word.toLowerCase()} pack`}>
           <Pouch p={p} />
@@ -70,13 +68,40 @@ function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
 export default function Packs() {
   useTrack(today)
   const [hint, setHint] = useState<string | null>(null)
+  useTrack(packReveal)
   const ready = PACKS.filter((p) => today.packs[p.tier] === 'ready').length
+  /* An opened pack leaves the shelf once its card is put away, never as an empty slot; the rest re-rank (ready first,
+     then the nearest to ready) and slide to their new places. */
+  /* the pack being opened holds its place until its card has been up and put away */
+  const [held, setHeld] = useState<Tier | null>(null)
+  const up = useRef(false)
+  useLayoutEffect(() => {
+    if (packReveal.card) up.current = true
+    else if (up.current) { up.current = false; setHeld(null) }
+  }, [packReveal.card])
+  const shown = PACKS.filter((p) => today.packs[p.tier] !== 'open' || held === p.tier)
+    .map((p, i) => ({ p, i, rank: today.packs[p.tier] !== 'charging' ? -1 : 1 - p.have / p.need }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i).map((x) => x.p)
+  const els = useRef(new Map<string, HTMLLIElement>())
+  const was = useRef(new Map<string, DOMRect>())
+  const order = shown.map((p) => p.tier).join('|')
+  useLayoutEffect(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    for (const [k, el] of els.current) {
+      const a = was.current.get(k)
+      const b = el.getBoundingClientRect()
+      if (a && !reduce && (a.left !== b.left || a.top !== b.top)) {
+        el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+      }
+      was.current.set(k, b)
+    }
+  }, [order])
   return (
     <section className="td-colm" aria-labelledby="td-packs">
       <header className="td-sec"><h2 id="td-packs">Packs</h2>{ready ? <span className="ui-status" data-state="needs">{ready} ready</span> : <span className="ui-status" data-state="idle">Charging</span>}</header>
       <ul className="td-shelf">
-        {PACKS.map((p) => <Slot key={p.tier} p={p} onHint={setHint} />)}
-        <li className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>
+        {shown.map((p) => <Slot key={p.tier} p={p} onHint={setHint} onOpen={setHeld} at={(el) => { if (el) els.current.set(p.tier, el); else { els.current.delete(p.tier); was.current.delete(p.tier) } }} />)}
+        <li ref={(el) => { if (el) els.current.set('sun', el) }} className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>
       </ul>
       <p className="td-faint td-shelf-hint"><span key={hint ?? 'rule'}>{hint ?? RULE}</span></p>
     </section>

@@ -111,7 +111,7 @@ export function SkillCard({ c, proof, size = 'full', w, still, detail, onOpen }:
         edgeSparkle={foil ? 0.6 : 0}
         glare={0.35}
         width={w}
-        radius={size === 'full' ? 16 : Math.max(6, Math.round(w * 0.085))}
+        radius={Math.max(9, Math.round(w * 0.12))}
         tiltMax={size === 'full' ? 14 : 10}
         idle={size === 'full'}
         popLift={look.lift}

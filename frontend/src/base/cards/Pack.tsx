@@ -29,7 +29,8 @@ const STOCK = '#1d2338'
 const METAL: Record<Tier, string> = { bronze: '#c8875a', silver: '#c9d0d8', gold: '#e0b25c' }
 
 /** The card out of a torn pack: the skill card itself, full size, the one you click to turn over. */
-const reveal = proxy({ card: null as null | { c: SetCard; proof: Proof; detail?: Detail; close: () => void; n: number } })
+/** the opened card, while it's up; a shelf waits for it to close before it tidies itself */
+export const reveal = proxy({ card: null as null | { c: SetCard; proof: Proof; detail?: Detail; close: () => void; n: number } })
 let seq = 0
 
 function Reveal() {

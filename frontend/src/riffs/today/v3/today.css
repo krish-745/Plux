@@ -20,9 +20,12 @@ html:has(.td-page) .mascot.centre { visibility: hidden; }
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .td-marks { z-index: 8; pointer-events: none; }
 .td-wheel-bob, .td-wheel, .td-marks { position: absolute; inset: 0; }
+/* headroom: the clip starts well above the top card, so a lifted card and its emblem never meet a cut edge */
+.td-wheel-bob { top: -64px; }
+.td-wheel-bob > .td-wheel { top: 64px; }
 .td-wcard, .td-mark { position: absolute; left: 0; top: 0; width: 64px; height: 86px; transform-origin: 50% 50%; will-change: transform; }
 .td-wbtn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-md); }
-.td-face { position: absolute; left: 0; top: -2px; width: 64px; height: 89.4px; border-radius: 6px; transition: transform 200ms var(--ease-settle), box-shadow 200ms ease, opacity 200ms ease; }
+.td-face { position: absolute; left: 0; top: -2px; width: 64px; height: 89.4px; border-radius: 9px; transition: transform 200ms var(--ease-settle), box-shadow 200ms ease, opacity 200ms ease; }
 .td-wbtn:hover .td-face { transform: translateY(-4px); }
 .td-wbtn.on .td-face { transform: translateY(-6px); box-shadow: 0 0 0 2px var(--paper), 0 12px 24px rgb(0 0 0 / 0.36); }
 .td-wbtn.done:not(.on) .td-face { opacity: 0.55; }
@@ -275,3 +278,6 @@ button.td-sock-btn { cursor: pointer; }
 .td-slippop ul { margin: 0; padding: 0; list-style: none; font-size: var(--t-small); line-height: 1.7; color: var(--soft); }
 .td-slippop li::before { content: '·'; margin-right: 8px; color: var(--faint); }
 
+
+/* an opened pack: gone from its slot while its card is up, then off the shelf */
+.td-sock.open { opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
