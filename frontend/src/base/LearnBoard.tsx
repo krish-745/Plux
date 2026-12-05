@@ -2834,7 +2834,7 @@ function lessonCards() {
   const rows = ordered.slice(0, 3).map(row)
   const starters = ordered.slice(3, 6).flatMap((m) => {
     const s = stockFor(m.id)
-    return s ? [{ t: s.title, href: boardHref(m.id) }] : []
+    return s ? [{ t: `${m.t}: ${s.title.charAt(0).toLowerCase()}${s.title.slice(1)}`, href: boardHref(m.id) }] : []
   })
   return { rows, starters }
 }
