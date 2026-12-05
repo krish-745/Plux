@@ -140,6 +140,7 @@ class Lesson:
     cursor: int = 0                                   # the beat waiting for an answer; len(beats) when done
     answers: list[dict] = field(default_factory=list)
     handoff: Handoff | None = None                    # until the hold after beat 0 (gen/hybrid.py)
+    wrapped: bool = False                             # the closing line has been said
 
     @property
     def done(self) -> bool:
@@ -258,6 +259,8 @@ class AudioWorker:
                 if turn and sent == 0:
                     turn.clock.mark("first_audio_ms")
                 sent += len(data)
+        except Exception:  # a stalled or dropped voice stream: end the line cleanly so the Board never waits on it
+            log.warning("board live audio stream broke after %d bytes", sent, exc_info=True)
         finally:
             close = getattr(stream, "close", None)
             if close:
@@ -707,14 +710,21 @@ class _Gate:
 
         if model_phone(s) or LEAK.search(s) or (self.cap is not None and len(self.sent) >= self.cap):
             return
-        if not claims.check(s, {"tool_results": self.results, "student_text": self.student_text}):
-            if self.backed_off:
-                return
-            self.backed_off, s = True, claims.BACK_OFF
+        if not claims.check(s, {"tool_results": [*self.results, self._board_data()], "student_text": self.student_text}):
+            return  # on the Board an unbacked sentence is dropped, never replaced by a canned back-off line
         self.turn.emit("text_delta", text=s if not self.sent else " " + s)
         self.sent.append(s)
 
+    def _board_data(self) -> dict:
+        """What the open lesson drew, so a number Plux reads off the Board counts as backed."""
+        board = self.turn.conv.board if getattr(self.turn, "conv", None) else None
+        lesson = LESSONS.get(board["session_id"]) if board else None
+        return {"board": [b.payload for b in lesson.scene.beats]} if lesson else {}
+
     def settle(self, sentences: list[str]) -> list[str]:
+        from prototype.api.plux import claims
+
+        sentences = [s for s in sentences if s != claims.BACK_OFF] or sentences
         sentences = sentences[:self.cap] if self.cap is not None else sentences
         with self.lock:
             n = len(self.sent)
@@ -981,6 +991,40 @@ def send_beats(chan: Channel, turn: Turn | None, turn_id: str, session_id: str, 
         if beat.check is not None:
             return
         lesson.cursor += 1
+    if not lesson.wrapped:  # every lesson ends on a spoken line, never a silent cut to the end card
+        lesson.wrapped = True
+        _say_with_seq(chan, turn, turn_id, lesson.conversation_id, next_seq(), wrap_line(lesson), [], voice)
+
+
+def _rule_of(scene: CompiledScene) -> str | None:
+    for beat in scene.beats:
+        for cmd in beat.payload["commands"]:
+            if cmd.get("command") == "board_write" and cmd.get("style") == "rule" and cmd.get("content"):
+                return str(cmd["content"]).strip().rstrip(".")
+    return None
+
+
+def wrap_line(lesson: Lesson) -> str:
+    """The lesson's last spoken line: the rule it taught and how the student did, in at most 2 sentences."""
+    rule = _rule_of(lesson.scene)
+    head = f"So, the rule: {rule}." if rule and len(rule.split()) <= 12 else f"That's {lesson.scene.title.rstrip('.')} done."
+    got, total = sum(a["correct"] for a in lesson.answers), len(lesson.answers)
+    if not total:
+        tail = "Say it back to me in one line when you're ready."
+    elif got == total:
+        tail = f"You got all {total} right."
+    else:
+        tail = f"You got {got} of {total}; the next round starts where you slipped."
+    line = f"{head} {tail}"
+    try:
+        lev.check_line(line)
+        return line
+    except ValueError:  # a rule or title with code or markup in it: the plain close
+        return f"That's this lesson done. {tail}"
+
+
+_YES = ("Yes, {label}.", "Right, it's {label}.", "That's it: {label}.")
+_NO = ("Not quite. It's {label}.", "Close, but it's {label}. Look at the Board.", "It's {label}. Let's see why.")
 
 
 def join_model(lesson: Lesson) -> bool:
@@ -1032,8 +1076,8 @@ def answer(chan: Channel, session_id: str, beat: int, response: Any, voice: bool
     name = lesson.scene.beats[beat].payload["name"]
     lesson.answers.append({"beat": name, "correct": correct})
     joined = beat == 0 and lesson.handoff is not None and join_model(lesson)
-    lesson.cursor = len(lesson.scene.beats) if correct and name == "placement" and not joined else lesson.cursor + 1
-    feedback = f"Yes, {label}." if correct else f"Not this time. It's {label}."
+    lesson.cursor += 1  # a right first answer still gets the lesson: no silent test-out to the end card
+    feedback = (_YES if correct else _NO)[beat % 3].format(label=label)
     seq = next_seq()
     chan.emit(turn_id, "graded", session_id=session_id, beat=beat, correct=correct, answer=right,
               answer_label=label, feedback_say_seq=seq, done=lesson.done)

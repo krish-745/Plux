@@ -28,7 +28,6 @@ import { SideSheet } from './Sheet'
 import { NotebookPane, NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
 import { AssistantMessage, CitedText, ContextChips, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
-import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
 import { candidates, exploring, rank } from '@/mvp/next'
@@ -50,8 +49,8 @@ import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
 import { MOCK_LESSONS } from '@/live/mock'
-import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
-import { LiveClient, bases, studentFor } from '@/live/client'
+import { LiveLesson, SKILL_OF, cardOf as cardOfSkill, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
+import { LiveClient, bases, liveScenes, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
 import StageFit from '@/scenes/StageFit'
 import type { BeatName, ServerEvent, Transport, TurnMode } from '@/live/types'
@@ -63,6 +62,12 @@ type Stage = 'none' | 'ask' | 'ladder' | 'sayback' | 'catch'
 
 /** Typed words that mean "go on" at a step with nothing to answer. */
 const NEXT_WORDS = /^(next|ok|okay|go on|continue|got it|yes|yep|sure|show me|keep going|carry on)\b/i
+/** A line that opens "by the way", "btw" or "/btw" (any case, optional comma) is a side question: returns the question
+ *  without the prefix ('' when nothing follows it), or null when the line isn't one. Typed and spoken lines share it. */
+export function btwQuestion(text: string): string | null {
+  const m = /^\s*(?:\/btw|by the way|btw)(?![\w])[\s,.:;\u2014-]*/i.exec(text)
+  return m ? text.slice(m[0].length).trim() : null
+}
 /** The student plainly asks to learn a topic: that turn may open or switch a lesson (everything else is an aside). */
 const TEACH_WORDS = /^(please\s+)?(teach|show|explain|walk me through|take me through|let'?s learn|i want to learn|help me learn)\b/i
 
@@ -124,7 +129,6 @@ function createBoard(mvp = false, showTour = true) {
     leaveOpen: false,
     btw: null as { q: string; a: string; about?: string } | null,
     /* The dock's "By the way" chip: the next line is a side question, answered in the chat panel. */
-    aside: false,
     /* /mvp: the board's side talk (side questions, questions that aren't answers) as assistant-ui messages. */
     talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number; sources?: Source[] }[],
     pointing: null as { x: number; y: number } | null,
@@ -158,7 +162,7 @@ function createBoard(mvp = false, showTour = true) {
     via: '' as Transport | ''
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
-  const X = { loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '', feedback: null as string | null }
+  const X = { holdUntil: 0, loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '', feedback: null as string | null }
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
@@ -302,6 +306,7 @@ function createBoard(mvp = false, showTour = true) {
 
 
   let run = 0
+  let saying = 0
   const stale = Symbol('stale')
 
   async function wait(ms: number, id: number) {
@@ -334,19 +339,30 @@ function createBoard(mvp = false, showTour = true) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
-    const { voiced } = await voice.line(text, {
-      cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn, lead: c.lead })),
-      minMs,
-      tick: () => lineTick(id),
-      held: () => S.paused || !!S.btw || !!S.interject,
-      show: (n) => {
-        S.line = words.slice(0, n).join(' ')
-        if (span) S.beatFill = span[0] + ((span[1] - span[0]) * n) / words.length
-        face.current?.bob()
-      }
-    })
-    /* A cut line (barge-in) holds the lesson where the voice stopped; the student's turn takes it from there. */
-    await wait(voiced ? 250 : 420, id)
+    saying += 1
+    try {
+      const { voiced } = await voice.line(text, {
+        cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn, lead: c.lead })),
+        minMs,
+        tick: () => lineTick(id),
+        held: () => S.paused || !!S.btw || !!S.interject,
+        show: (n) => {
+          S.line = words.slice(0, n).join(' ')
+          if (span) S.beatFill = span[0] + ((span[1] - span[0]) * n) / words.length
+          face.current?.bob()
+        }
+      })
+      /* A cut line (barge-in) holds the lesson where the voice stopped; the student's turn takes it from there. */
+      await wait(voiced ? 250 : 420, id)
+    } finally {
+      saying -= 1
+    }
+  }
+  /** The end card waits for the last spoken line: the server's closing `say` arrives right after the last grade. It
+   *  shows once that line has finished (audio end, or the word reveal's time with voice off), never on the grade. */
+  async function settleEnd() {
+    const t0 = Date.now()
+    while (Date.now() - t0 < 9000 && (Date.now() < X.holdUntil || saying > 0 || voice.player.speaking || S.paused || S.btw)) await new Promise((r) => setTimeout(r, 80))
   }
 
   async function draw(key: string, at: { x: number; y: number }, id: number) {
@@ -948,7 +964,7 @@ function createBoard(mvp = false, showTour = true) {
     S.showSlots = true
     askScroll()
   }
-  function endScene(text: string) {
+  async function endScene(text: string) {
     const g = gradeSayBack(sc(), text)
     keepEv({ what: 'Say it back', strength: 'medium', right: g.met === g.of })
     S.stage = 'none'
@@ -970,8 +986,8 @@ function createBoard(mvp = false, showTour = true) {
     }
     face.current?.feel(proven ? 'proven' : 'almost')
     S.beatFill = 1
+    await settleEnd()
     S.phase = 'done'
-    scrollDown()
   }
 
   async function startLesson(steps = ['Finding where you left off', 'Setting up the board', 'Pulling this week’s PYQs']) {
@@ -1290,14 +1306,14 @@ function createBoard(mvp = false, showTour = true) {
     setTimeout(() => (S.interject = ''), 4200)
   }
 
-  function endLesson() {
+  async function endLesson() {
     S.stage = 'none'
     S.typing = false
     face.current?.feel('almost')
     award(15, 'said-back')
     S.beatFill = 1
+    await settleEnd()
     S.phase = 'done'
-    scrollDown()
   }
 
   /** Out of a lesson goes to a blank board. Out of a blank board goes home. */
@@ -1336,10 +1352,9 @@ function createBoard(mvp = false, showTour = true) {
     if (!text) return
     S.draft = ''
     composer.clear()
-    if (/^\/btw\b/.test(text) || S.aside) {
-      const q = text.replace(/^\/btw\b/, '').trim()
-      S.aside = false
-      if (q) return void sideTalk(q)
+    const side = btwQuestion(text)
+    if (side !== null) {
+      if (side) sideTalk(side)
       return
     }
     if (S.phase === 'idle' && liveTurn(text)) return
@@ -1380,6 +1395,8 @@ function createBoard(mvp = false, showTour = true) {
   }
   /** A spoken line: an answer to the open question if it reads as one, else a conversation turn. */
   function spoken(t: string, mode: TurnMode) {
+    const side = btwQuestion(t)
+    if (side !== null) return void (side && sideTalk(side, mode))
     if (S.phase === 'idle') return void liveTurn(t, mode)
     if (S.scene && S.stage === 'ask') {
       const pick = matchOption(t)
@@ -1444,9 +1461,13 @@ function createBoard(mvp = false, showTour = true) {
         }
         return
       }
-      case 'say':
+      case 'say': {
         X.live?.addSay(e)
+        /* A closing line is coming to the ear: the end card holds until it has played (voice), or until its words
+           have had time to be read (voice off). */
+        if (S.phase === 'lesson') X.holdUntil = Math.max(X.holdUntil, Date.now() + 900 + (S.muted ? e.text.split(' ').length * 60 : 0))
         return
+      }
       case 'turn_end': {
         const ms = e.latency.first_beat_ms
         if (X.live && ms !== null && !S.made.some((x) => x.startsWith('First beat'))) S.made = [...S.made, `First beat in ${ms} ms`]
@@ -1659,9 +1680,8 @@ function createBoard(mvp = false, showTour = true) {
   const placeholder = () => {
     if (S.phase === 'idle') return 'Ask anything, or paste a question'
     if (S.stage === 'sayback') return 'In your own words…'
-    if (S.aside) return 'A side question for Plux'
     if (S.stage === 'ask' || S.stage === 'ladder') return 'Answer, or ask me anything'
-    return 'Ask anything, or /btw for a side question'
+    return 'Ask anything. Start with “by the way” for a side question'
   }
 
   /* The page takes the wheel natively: React's wheel listener is passive, and a pull has to cancel the scroll. */
@@ -2036,6 +2056,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                     </a>
                   ))}
                 </div>
+                <LessonCatalogue />
                 {starts.starters.length > 0 && (
                   <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
                     {starts.starters.map((t) => (
@@ -2303,74 +2324,67 @@ export default function LearnBoard({ card }: { card?: string }) {
                 ))}
               </div>
             )}
-
-            {phase === 'done' && S.scene && b.X.loaded && <SceneEnd b={b} />}
-            {phase === 'done' && !S.scene && (
-              <div className="end-wrap">
-                <div className="endcard pop-in">
-                  {mvp && S.nailed ? (
-                    <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
-                  ) : (
-                  <div className="end-top">
-                    <span className="tile pis">
-                      <Dim name="shield" size={60} />
-                    </span>
-                    <div>
-                      <small>{S.nailed ? 'Proven' : 'Almost proven'}</small>
-                      <h2>Inserting into a search tree</h2>
-                    </div>
-                  </div>
-                  )}
-                  {mvp && S.nailed ? (
-                    <p>
-                      <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
-                    </p>
-                  ) : S.nailed ? (
-                    <p>
-                      Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
-                    </p>
-                  ) : S.hint === 4 ? (
-                    <p>
-                      You asked me to show you, so this one is <b>weak evidence</b>. Next time you’ll get an unseen tree to place alone, and passing that counts as proven.
-                    </p>
-                  ) : S.hint ? (
-                    <p>
-                      Right, with a hint. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
-                    </p>
-                  ) : (
-                    <p>
-                      One right placement after a walk-through. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
-                    </p>
-                  )}
-                  <div className="tally">
-                    <span>
-                      <Dim name="bolt" size={22} /> +{S.earned} points
-                    </span>
-                    <span>
-                      <Dim name="flame" size={22} /> Day {journey.streak} kept
-                    </span>
-                  </div>
-                  <ul>
-                    <li>
-                      <span>Next open</span>Deleting a node with two children
-                    </li>
-                    <li>
-                      <span>Comes back</span>Thursday, in your daily set
-                    </li>
-                  </ul>
-                  <div className="row">
-                    <button className="pill dark" onClick={() => void b.startLesson()}>
-                      Try a fresh tree
-                    </button>
-                    <a className="pill outline" href={placeHref('today')}>
-                      Back to today
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
           </section>
         )}
+
+        {/* Outside the scrolling page: the card never moves the drawing, and the scrim covers the whole canvas. */}
+          {phase === 'done' && S.scene && b.X.loaded && <SceneEnd b={b} />}
+          {phase === 'done' && !S.scene && (
+            <div className="end-wrap">
+              <div className="endcard pop-in">
+                <div className="end-top">
+                  <span className={cx('tile', S.nailed ? 'pis' : 'neutral')}>
+                    <Dim name={S.nailed ? 'shield' : 'sprout'} size={60} />
+                  </span>
+                  <div>
+                    <small>{S.nailed ? 'Proven' : 'Almost proven'}</small>
+                    <h2>Inserting into a search tree</h2>
+                  </div>
+                </div>
+                {S.nailed ? (
+                  <p>
+                    Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
+                  </p>
+                ) : S.hint === 4 ? (
+                  <p>
+                    You asked me to show you, so this one is <b>weak evidence</b>. Next time you’ll get an unseen tree to place alone, and passing that counts as proven.
+                  </p>
+                ) : S.hint ? (
+                  <p>
+                    Right, with a hint. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
+                  </p>
+                ) : (
+                  <p>
+                    One right placement after a walk-through. <b>Medium evidence:</b> one fresh tree without help and this counts as proven.
+                  </p>
+                )}
+                <div className="tally">
+                  <span>
+                    <Dim name="bolt" size={22} /> +{S.earned} points
+                  </span>
+                  <span>
+                    <Dim name="flame" size={22} /> Day {journey.streak} kept
+                  </span>
+                </div>
+                <ul>
+                  <li>
+                    <span>Next open</span>Deleting a node with two children
+                  </li>
+                  <li>
+                    <span>Comes back</span>Thursday, in your daily set
+                  </li>
+                </ul>
+                <div className="row">
+                  <button className="pill dark" onClick={() => void b.startLesson()}>
+                    Try a fresh tree
+                  </button>
+                  <a className="pill outline" href={placeHref('today')}>
+                    Back to today
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
 
         {inLesson && (
           <p className={cx('pull-hint glass', { pulling: S.pull > 0 })} style={{ '--pull': S.pull } as CSSProperties} aria-hidden="true">
@@ -2424,7 +2438,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
-                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} aside={S.aside} canAside={phase !== 'idle'} onAside={() => (S.aside = !S.aside)} />
+                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
               ) : (
               <form
                 className="field"
@@ -2753,7 +2767,7 @@ function MakeNotes({ card }: { card: string }) {
   const open = notes.draft?.parts.some((p) => p.skill === skill)
   const kept = lines.length > 0 && lines.every((l) => isSaved(`notes-${l.cite}`))
   return (
-    <section className="mv-make-notes" aria-label="Make me notes">
+    <section className={cx('mv-make-notes', { open: open && !kept })} aria-label="Make me notes">
       <h4>From your class notes{sources.length ? ` · ${sources.map((x) => x.where).join(', ')}` : ''}</h4>
       {!lines.length ? (
         <p className="muted">No class notes for this topic. Add a Notebook page for Plux to draft from.</p>
@@ -2858,6 +2872,63 @@ function lessonCards() {
     return s ? [{ t: `${m.t}: ${s.title.charAt(0).toLowerCase()}${s.title.slice(1)}`, href: boardHref(m.id) }] : []
   })
   return { rows, starters }
+}
+
+type CatalogueGroup = { id: string; name: string; lessons: { card: string; title: string; live: boolean; href: string }[] }
+/** Every lesson the Board can open, grouped by the family it sits under in the journey (a lesson outside every
+ *  family goes under "More lessons"). `live` marks the ones the backend writes live for the student; the rest are
+ *  checked stock scenes that open at once. */
+function catalogue(liveCards: ReadonlySet<string>): CatalogueGroup[] {
+  const families = new Map<string, CatalogueGroup>()
+  const skills = Object.values(journey.personas).flatMap((p) => p.branches.flatMap((br) => [...br.skills, br.more].map((sk) => ({ br, sk }))))
+  for (const s of STOCK) {
+    const hit = skills.find((x) => x.sk.id === s.card)
+    const id = hit?.br.id ?? 'more'
+    const g = families.get(id) ?? { id, name: hit?.br.t ?? 'More lessons', lessons: [] }
+    g.lessons.push({ card: s.card, title: hit?.sk.t ?? s.title, live: liveCards.has(s.card), href: boardHref(s.card) })
+    families.set(id, g)
+  }
+  return [...families.values()].sort((a, b) => (a.id === 'more' ? 1 : b.id === 'more' ? -1 : 0))
+}
+
+/** The start screen's full list: a count per family and a total; a family opens in place, so the screen never scrolls. */
+function LessonCatalogue() {
+  const [live, setLive] = useState<ReadonlySet<string>>(new Set())
+  const [open, setOpen] = useState<string | null>(null)
+  useEffect(() => {
+    let off = false
+    void liveScenes().then((l) => !off && setLive(new Set(l.map((x) => cardOfSkill(x.skill_id)))))
+    return () => void (off = true)
+  }, [])
+  const groups = useMemo(() => catalogue(live), [live])
+  const total = groups.reduce((n, g) => n + g.lessons.length, 0)
+  const shown = groups.find((g) => g.id === open)
+  return (
+    <section className="mv-cat fade-up" style={{ '--i': 6 } as CSSProperties} aria-label="All lessons">
+      <p className="mv-cat-head">
+        <b>All lessons</b> · {total} in {groups.length} groups{live.size ? `, ${live.size} written live` : ''}
+      </p>
+      <div className="mv-cat-groups" role="group" aria-label="Lesson groups">
+        {groups.map((g) => (
+          <button key={g.id} type="button" className={cx('mv-cat-g', { on: g.id === open })} aria-expanded={g.id === open} onClick={() => setOpen(g.id === open ? null : g.id)}>
+            {g.name} <em>{g.lessons.length}</em>
+          </button>
+        ))}
+      </div>
+      {shown && (
+        <ul className="mv-cat-list">
+          {shown.lessons.map((l) => (
+            <li key={l.card}>
+              <a href={l.href}>
+                <span>{l.title}</span>
+                <small>{l.live ? 'Written live' : 'Ready'}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
 }
 
 /** The original lesson teaches where a new key goes: the notebook files its lines under BST insert (NB-03). */
@@ -3104,29 +3175,20 @@ function SceneEnd({ b }: { b: Board }) {
   const r = S.sResult
   const mvp = useMvp()
   if (!r) return null
-  /* /mvp (K9): a proven card draws itself in as the end card's top, and the way out is the one main action. */
-  const reveal = mvp && r.proof === 'proven'
+  /* Per-beat result only when it tells the beats apart: right (and how strongly) or missed. */
+  const beatRows = S.sEvidence.map((e) => ({ what: e.what, got: e.right ? STRENGTH[e.strength] : 'Missed' }))
   return (
     <div className="end-wrap">
       <div className="endcard pop-in">
-        {reveal ? (
-          <ProvenReveal card={b.sc().card} title={b.sc().title} line="Two strong passes, one of them an unseen one done alone." />
-        ) : (
         <div className="end-top">
-          <span className="tile pis">
-            <Dim name="shield" size={60} />
+          <span className={cx('tile', r.proof === 'proven' ? 'pis' : 'neutral')}>
+            <Dim name={r.proof === 'proven' ? 'shield' : 'sprout'} size={60} />
           </span>
           <div>
             <small>{r.proof === 'proven' ? 'Proven' : r.proof === 'practising' ? 'In progress' : 'Not yet'}</small>
             <h2>{b.sc().title}</h2>
           </div>
         </div>
-        )}
-        {reveal ? (
-          <p>
-            <b>The card is yours</b>, and it comes back for review before it fades.
-          </p>
-        ) : (
         <p>
           {r.proof === 'proven' ? (
             <>
@@ -3140,7 +3202,6 @@ function SceneEnd({ b }: { b: Board }) {
             <>Nothing lost. Next time starts where you slipped.</>
           )}
         </p>
-        )}
         <div className="tally">
           <span className="tally-points">
             <Dim name="bolt" size={22} /> +{r.paid} points
@@ -3150,25 +3211,17 @@ function SceneEnd({ b }: { b: Board }) {
             <Dim name="flame" size={22} /> Day {journey.streak} kept
           </span>
         </div>
-        <ul>
-          {S.sEvidence.map((e) => (
-            <li key={e.what}>
-              <span>{e.what}</span>
-              {e.right ? STRENGTH[e.strength] : 'Practice'}
-            </li>
-          ))}
-        </ul>
+        {beatRows.length > 1 && new Set(beatRows.map((x) => x.got)).size > 1 && (
+          <ul>
+            {beatRows.map((x) => (
+              <li key={x.what}>
+                <span>{x.what}</span>
+                {x.got}
+              </li>
+            ))}
+          </ul>
+        )}
         {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
-        {reveal ? (
-          <div className="row">
-            <a className="pill dark" href={placeHref('today')}>
-              Back to today
-            </a>
-            <a className="pill outline" href="#board">
-              Another lesson
-            </a>
-          </div>
-        ) : (
         <div className="row">
           <a className="pill dark" href="#board">
             Another lesson
@@ -3177,7 +3230,6 @@ function SceneEnd({ b }: { b: Board }) {
             Back to today
           </a>
         </div>
-        )}
       </div>
     </div>
   )
@@ -3223,17 +3275,12 @@ function IntroDemo({ art }: { art: string }) {
 
 /* The dock's composer, kept out of the board's renders: the board re-renders on every beat, and assistant-ui's input
    (react-textarea-autosize) measured itself, forcing a layout, each time. It only needs its own props. */
-const BoardComposer = memo(function BoardComposer({ typing, placeholder, into, aside, canAside, onAside }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null }; aside: boolean; canAside: boolean; onAside: () => void }) {
+const BoardComposer = memo(function BoardComposer({ typing, placeholder, into }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null } }) {
   const ref = useCallback((el: HTMLTextAreaElement | null) => {
     into.current = el
   }, [into])
   return (
     <ComposerPrimitive.Root className="field" inert={!typing}>
-      {canAside && (
-        <button type="button" className={cx('btw-chip', { on: aside })} aria-pressed={aside} onClick={onAside} tabIndex={typing ? 0 : -1}>
-          By the way
-        </button>
-      )}
       <ComposerPrimitive.Input ref={ref} rows={1} maxRows={1} placeholder={placeholder} aria-label="Your message" tabIndex={typing ? 0 : -1} />
     </ComposerPrimitive.Root>
   )

@@ -83,7 +83,7 @@ describe('a lesson runs on the original Board', () => {
     const field = screen.getByRole('textbox') as HTMLInputElement
     await act(async () => void fireEvent.change(field, { target: { value: 'compare at each node, smaller left, until an empty spot' } }))
     await click('Check my answer')
-    await run(2000)
+    await run(5000)
     // A missed check and a wrong first try make the right answer medium: one strong pass isn't the bar (CARD-09).
     expect(screen.getByText('In progress')).toBeTruthy()
     expect(skill('bst').proof).toBe('practising')
@@ -135,7 +135,7 @@ describe('a lesson runs on the original Board', () => {
     const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLTextAreaElement
     expect(field.tagName).toBe('TEXTAREA')
     expect(document.querySelector('.dock .send-slot .cht-key')).toBeTruthy()
-    await act(async () => void fireEvent.change(field, { target: { value: '/btw is a heap the same?' } }))
+    await act(async () => void fireEvent.change(field, { target: { value: 'By the way, is a heap the same?' } }))
     await act(async () => void fireEvent.submit(field.form!))
     await run(500)
     /* By the way lives in the right-hand chat panel, not a canvas popover; the answer is Plux's real reply (no canned text). */
@@ -313,4 +313,16 @@ describe('pulling back to the chapters (the original Board’s, on a generated l
     await run(1200)
     expect(screen.queryByRole('region', { name: 'Chapters' })).toBeNull()
   }, 20000)
+})
+
+describe('btwQuestion', () => {
+  it('reads by the way / btw / /btw as a side question, case and comma free', async () => {
+    const { btwQuestion } = await import('@/base/LearnBoard')
+    expect(btwQuestion('By the way, what is a heap?')).toBe('what is a heap?')
+    expect(btwQuestion('btw is it the same')).toBe('is it the same')
+    expect(btwQuestion('/btw why')).toBe('why')
+    expect(btwQuestion('by the way')).toBe('')
+    expect(btwQuestion('the btw thing')).toBeNull()
+    expect(btwQuestion('btwx')).toBeNull()
+  })
 })

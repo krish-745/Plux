@@ -408,6 +408,21 @@
    saying why this lesson now. */
 [data-edition='mvp'] .any a { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: var(--r-pill); background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font-size: var(--t-small); font-weight: 700; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); transition: color var(--m-hover) var(--m-out), background-color var(--m-hover) var(--m-out), transform var(--m-hover) var(--m-out); }
 @media (hover: hover) { [data-edition='mvp'] .any a:hover { color: var(--text); background: rgb(255 255 255 / 0.16); } }
+/* An open family takes the place of the three picks and the starters, so the whole list fits one view. */
+[data-edition='mvp'] .idle:has(.mv-cat-list) .cards, [data-edition='mvp'] .idle:has(.mv-cat-list) .any { display: none; }
+/* Start screen: every lesson, by family. A family opens in place under the chips, so the screen stays one view. */
+.mv-cat { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(720px, 100%); margin: 22px auto 0; }
+.mv-cat-head { color: var(--soft); font-size: var(--t-small); }
+.mv-cat-head b { color: var(--text); font-weight: 700; }
+.mv-cat-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.mv-cat-g { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: var(--r-pill); background: var(--glass); border: 1px solid var(--glass-line); color: var(--soft); font: inherit; font-size: var(--t-small); font-weight: 600; transition: background var(--press) ease, color var(--press) ease; }
+.mv-cat-g em { font-style: normal; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.mv-cat-g.on { background: var(--row-up, var(--glass-on)); color: var(--text); border-color: var(--row-line, var(--glass-line)); }
+.mv-cat-g:focus-visible, .mv-cat-list a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (hover: hover) { .mv-cat-g:hover { color: var(--text); background: var(--glass-on); } .mv-cat-list a:hover { background: var(--row-up, var(--glass-on)); } }
+.mv-cat-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.mv-cat-list a { background: var(--row, transparent); display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 40px; padding: 8px 12px; border-radius: var(--r-md); color: var(--text); font-size: var(--t-small); font-weight: 600; }
+.mv-cat-list small { flex: none; color: var(--faint); font-size: var(--t-caption); font-weight: 500; }
 [data-edition='mvp'] .any a:active { transform: scale(0.97); }
 [data-edition='mvp'] .any a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .mv-row-why { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: var(--radius-sm); vertical-align: 2px; font-style: normal; font-size: var(--t-caption); font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.08); white-space: nowrap; }
@@ -462,9 +477,14 @@
 /* ── The header on /mvp: one line, nothing boxed. The mark on the left, the places in the middle, the streak and points
       on the right, all on the same 40px tiles. A soft fade behind it keeps it readable when a page scrolls under. ── */
 /* Plux sits in the bar's right corner, on the bar's line (lead, 6 Dec: "Plux should be up there"). The counts shift left
-   to keep its slot, the same on every page, so nothing glides when the place changes. */
+   to keep its slot. Where Plux isn't in the bar (Today, where it rides the wheel; Arena, once it flies out) the slot
+   would sit empty, so the counts move into the corner (lead, 6 Dec), with a short glide when it changes in place. */
 @media (min-width: 901px) {
-  html[data-edition='mvp'] header.top, html[data-edition='mvp'] header.top.no-m { padding-right: 116px; }
+  html[data-edition='mvp'] header.top { padding-right: 116px; transition: padding-right 260ms var(--ease-settle); }
+  html[data-edition='mvp'] header.top.no-m, html[data-edition='mvp'][data-plux-out] header.top { padding-right: clamp(28px, 4vw, 56px); }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  html[data-edition='mvp'] header.top { transition: none; }
 }
 html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: var(--header-fade); }
 
@@ -1197,21 +1217,15 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 [data-edition='mvp'] .field textarea::placeholder { color: var(--faint); }
 [data-edition='mvp'] .dock .end .send-slot { bottom: 0; display: grid; place-items: center; width: var(--tool); height: 56px; transition: opacity 160ms ease, scale 320ms var(--ease-spring); }
 /* The chat panel (top right): Plux's side talk as a normal thread, on solid card stock. */
-[data-edition='mvp'] .drawer.talk { display: flex; flex-direction: column; background: var(--stock, rgb(var(--ground-rgb))); }
+[data-edition='mvp'] .drawer.talk { display: flex; flex-direction: column; width: min(400px, calc(100% - 16px)); background: var(--stock, rgb(var(--ground-rgb))); }
 [data-edition='mvp'] .drawer.talk header { gap: 10px; }
 [data-edition='mvp'] .drawer.talk header strong { flex: 1; }
 [data-edition='mvp'] .drawer.talk .drawer-hold { color: var(--soft); font-size: var(--t-caption); }
-[data-edition='mvp'] .drawer.talk .btw-talk { height: auto; flex: 1 1 0; min-height: 0; }
+[data-edition='mvp'] .drawer.talk .btw-talk { height: auto; flex: 1 1 0; min-height: 160px; }
 [data-edition='mvp'] .drawer.talk .btw-talk .cht-log { height: 100%; gap: 12px; padding: 10px 2px 6px; }
 [data-edition='mvp'] .drawer.talk .keep { align-self: flex-start; margin: 10px 0 0; }
 /* The dock moves clear of the chat panel while it is open, so the field is never under it. */
-[data-edition='mvp'] .controls.beside-chat { translate: -352px 0; }
-/* "By the way": a small toggle at the start of the prompt field. */
-[data-edition='mvp'] .field:has(.btw-chip) { display: flex; align-items: center; gap: 10px; }
-[data-edition='mvp'] .btw-chip { flex: none; height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgb(var(--paper-rgb) / 0.2); background: none; color: var(--soft); font: inherit; font-size: var(--t-caption); font-weight: 600; transition: background var(--press) ease, color var(--press) ease, border-color var(--press) ease; }
-[data-edition='mvp'] .btw-chip:hover { background: var(--glass-on); color: var(--icon-on); }
-[data-edition='mvp'] .btw-chip.on { background: rgb(240 179 106 / 0.22); border-color: rgb(240 179 106 / 0.5); color: var(--icon-on); }
-[data-edition='mvp'] .btw-chip:focus-visible { outline: 2px solid rgb(240 179 106 / 0.7); outline-offset: 2px; }
+[data-edition='mvp'] .controls.beside-chat { translate: -412px 0; }
 /* Board parts moved onto the system (/mvp): Save to notes reveals on hover like before; the skip under the guess. */
 [data-edition='mvp'] .mv-save { opacity: 0; vertical-align: middle; }
 [data-edition='mvp'] :is(.focus:hover, .rule:hover) .mv-save, [data-edition='mvp'] .mv-save:is(.on, :focus-visible) { opacity: 1; }
@@ -1231,5 +1245,12 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 /* Words and notes on solid stock (matte); Make me notes: cited lines, their sources, then Keep or Not now. */
 [data-edition='mvp'] .drawer { background: var(--stock, rgb(var(--ground-rgb))); }
 .mv-make-notes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+/* In the chat panel the notes take the room: the chat keeps a readable strip, an opened draft gets the rest. */
+[data-edition='mvp'] .drawer.talk .mv-make-notes { flex: 0 0 auto; width: 100%; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+[data-edition='mvp'] .drawer.talk .mv-make-notes.open { flex: 1 1 62%; min-height: 0; overflow-y: auto; }
+[data-edition='mvp'] .drawer.talk .mv-notes-draft { font-size: var(--t-body); line-height: 22px; gap: 12px; }
+[data-edition='mvp'] .drawer.talk .mv-notes-acts { position: sticky; bottom: 0; padding: 8px 0 2px; background: var(--stock, rgb(var(--ground-rgb))); width: 100%; }
 .mv-notes-draft { display: flex; flex-direction: column; gap: 8px; color: var(--text); font-size: var(--t-small); line-height: 20px; }
 .mv-notes-acts { display: flex; gap: 8px; }
+/* Say-it-back: the check button floats just above the dock instead of being pushed under it by the drawing. */
+[data-edition='mvp'] .check-my { position: absolute; left: 50%; bottom: 118px; translate: -50% 0; margin: 0; z-index: 3; }
