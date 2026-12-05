@@ -169,7 +169,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
         ))}
       </ul>
       <div className="pl-off" aria-label="Off the trail">
-        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards')).map((o) => (
+        {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards' && !plan.live?.model.live)).map((o) => (
           <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
             <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
           </button>
