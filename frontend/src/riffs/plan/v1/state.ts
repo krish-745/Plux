@@ -4,8 +4,8 @@
  */
 import { proxy } from 'valtio/vanilla'
 import { runway, TERMS_LEFT } from '@/mvp/planRules'
-import type { LivePlan } from './api'
-import { DAYS, EXAM_DAYS, GOALS, RECORD, SKIPS, VERSIONS, type Dist, type Scenario, type Version } from './data'
+import { loadPlan, objectTo, putBack, tintVar, type LivePlan, type WriteResult } from './api'
+import { COURSE_TINT, COURSES, DAYS, EXAM_DAYS, GOALS, RECORD, SKIPS, VERSIONS, type Course, type Day, type Dist, type Scenario, type Version } from './data'
 
 export type Sheet =
   | { k: 'card'; id: string } | { k: 'course'; code: string } | { k: 'day'; i: number } | { k: 'goals' } | { k: 'probe' }
@@ -57,7 +57,10 @@ export const act = {
   lead(id: string) { plan.lead = id; plan.switching = null },
 }
 
-export const days = (s = plan) => {
+/** true when /plan/week answered: the week shows the backend's days only, never a sample session, clash or proposal */
+export const liveWeek = (s = plan) => s.live?.week.live === true
+export const days = (s = plan): Day[] => {
+  if (s.live?.week.live) return s.live.week.days
   const base = s.scenario === 'exam' ? EXAM_DAYS : DAYS
   return base.map((d) => {
     let sessions = d.sessions
@@ -71,8 +74,16 @@ export const days = (s = plan) => {
 export const weekMinutes = (s = plan) => days(s).reduce((a, d) => a + d.sessions.reduce((b, x) => b + x.m, 0), 0)
 export const fmtMin = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`)
 
-/** the student's own moves become plan versions after the fixture history */
+/** this term's courses: live from /plan/semester when it answered, else the sample */
+export const courses = (s = plan): Course[] => s.live?.semester?.courses ?? COURSES
+export const courseBy = (code: string, s = plan) => courses(s).find((c) => c.code === code)
+/** a course's pastel: the sample's fixed tints, else the live course's own */
+export const tintOf = (code: string, s = plan) => { const c = courseBy(code, s); return COURSE_TINT[code] ?? (c ? tintVar(c) : undefined) }
+
+/** the student's own moves become plan versions after the fixture history. With a live plan-log, ONLY its entries
+ * (no sample version, no local move), so a write can never hit a version the student didn't see. */
 export function versions(s = plan): Version[] {
+  if (s.live?.log.versions) return s.live.log.versions
   const out = VERSIONS.map((v) => (v.tier === 'proposed' ? { ...v, tier: s.proposal === 'accepted' ? ('applied' as const) : v.tier } : v)).filter((v) => !(v.tier === 'proposed' && s.proposal === 'declined'))
   let n = VERSIONS.length + 1
   for (const id of s.added) {
@@ -88,4 +99,17 @@ export function versions(s = plan): Version[] {
 export function runwayOf(s = plan) {
   if (s.cgpa == null) return null
   return runway(s.cgpa, RECORD.done, s.target, TERMS_LEFT)
+}
+
+/**
+ * The two plan-log writes (C32, C33). Each POSTs only for a live entry that allows it (api.ts gates), awaits the answer,
+ * and on success reloads the plan so the card shows the log's own new state. Nothing changes on the screen otherwise:
+ * the caller shows the error. Sample versions never post.
+ */
+export async function writeLog(kind: 'putBack' | 'object', v: number, note?: string, s = plan): Promise<WriteResult> {
+  const log = s.live?.log
+  const r = kind === 'putBack' ? await putBack(log, v) : await objectTo(log, v, note)
+  if (!r) return { ok: false, status: 'not_allowed', error: 'This version can’t be changed from here.' }
+  if (r.ok) s.live = await loadPlan()
+  return r
 }

@@ -23,11 +23,12 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import {
-  BLOCKED, COURSE_ADDED, COURSE_TINT, COURSES, DEEP, ELECTIVES, EXAMS, FACE, GOALS, INTEREST_STEP, NOT_PUBLISHED, PAPERS,
+  BLOCKED, COURSE_ADDED, COURSES, DEEP, ELECTIVES, EXAMS, FACE, GOALS, INTEREST_STEP, NOT_PUBLISHED, PAPERS,
   PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
   type By, type Move, type ProofState, type Version,
 } from './data'
-import { act, days, fmtMin, plan, runwayOf, versions, type Sheet } from './state'
+import { act, courseBy, days, fmtMin, plan, runwayOf, tintOf, versions, writeLog, type Sheet } from './state'
+import { canObject, isLive, liveEntry, type LiveVersion } from './api'
 import { TrailCard } from './parts'
 import './sheets.css'
 
@@ -128,7 +129,7 @@ function CourseSheet({ code }: { code: string }) {
       <Cite held>Course map, not mapped yet</Cite>
     </>
   )
-  const c = COURSES.find((x) => x.code === code)
+  const c = courseBy(code)
   if (!c) return null
   const meta = <span className="pls-faint">{c.cr} credits · {c.kind.toLowerCase()}</span>
   if (!c.syllabus) return (
@@ -167,6 +168,7 @@ function DaySheet({ i }: { i: number }) {
   const d = days()[i]
   if (!d) return null
   const total = d.sessions.reduce((a, s) => a + s.m, 0)
+  // GAP (T279 row 11): moving a clashing session has no route (no session reschedule; nearest is POST /api/engine2/{sid}/levers/{kind}). Sample days only; live days carry no clash.
   const move = () => { plan.clashMoved = true; toast('Search trees moved to Sun, 11 am', { action: { label: 'Undo', onAction: () => (plan.clashMoved = false) } }) }
   return (
     <>
@@ -181,7 +183,7 @@ function DaySheet({ i }: { i: number }) {
             <li key={s.id}>
               <span className="pls-at">{s.at}</span>
               <button type="button" className="pls-sess" onClick={() => s.card && act.open({ k: 'card', id: s.card })} disabled={!s.card}>
-                <i style={{ background: COURSE_TINT[s.course] }} aria-hidden="true" />
+                <i style={{ background: tintOf(s.course) }} aria-hidden="true" />
                 <span><b>{s.t}</b><span className="pls-faint">{s.course} · {s.m} min · {s.added ? 'added back' : s.kind}</span></span>
               </button>
             </li>
@@ -416,16 +418,19 @@ const nodeId = (n: Node) => (n.k === 'v' ? `v${n.x.v}` : n.k)
 function HistorySheet({ focus }: { focus?: number }) {
   useTrack(plan)
   const all = [...versions()].reverse()
+  const live = !!plan.live?.log.versions
   const nodes: Node[] = []
-  if (plan.scenario === 'course') nodes.push({ k: 'added' })
+  if (plan.scenario === 'course' && !live) nodes.push({ k: 'added' })
   all.forEach((x, i) => {
     nodes.push({ k: 'v', x })
+    if (live) return
     /* the stale proposal and the refused change sit beside today's proposal, where they happened */
     if (x.tier === 'proposed' || (i === 0 && !all.some((y) => y.tier === 'proposed'))) nodes.push({ k: 'stale' }, { k: 'blocked' })
   })
-  const first = focus != null ? `v${focus}` : nodeId(nodes.find((n) => n.k === 'v' && n.x.tier === 'proposed') ?? nodes[0]!)
+  const first = focus != null ? `v${focus}` : nodes.length ? nodeId(nodes.find((n) => n.k === 'v' && n.x.tier === 'proposed') ?? nodes[0]!) : ''
   const [sel, setSel] = useState(first)
-  const cur = nodes.find((n) => nodeId(n) === sel) ?? nodes[0]!
+  const cur = nodes.find((n) => nodeId(n) === sel) ?? nodes[0]
+  if (!cur) return <p className="pls-note">No changes to your plan yet.</p>
   return (
     <div className="pls-hist">
       <ol className="pls-trail" aria-label="How your plan has changed">
@@ -442,8 +447,8 @@ function HistorySheet({ focus }: { focus?: number }) {
                 <span className="pls-node-dot" aria-hidden="true" />
                 <span className="pls-node-t">
                   {n.k === 'v' ? <>
-                    <b className={cx(plan.putBack.includes(n.x.v) && 'pls-struck')}>{n.x.why}</b>
-                    <span className="pls-faint">{n.x.when} · {WHO[n.x.by].word}{proposed ? ', asks you' : ''}</span>
+                    <b className={cx((isLive(n.x) ? n.x.status === 'put_back' : plan.putBack.includes(n.x.v)) && 'pls-struck')}>{n.x.why}</b>
+                    <span className="pls-faint">{n.x.when ? `${n.x.when} · ` : ''}{isLive(n.x) ? n.x.source : WHO[n.x.by].word}{proposed ? ', asks you' : ''}</span>
                   </> : n.k === 'stale' ? <>
                     <b className="pls-struck">{STALE.why}</b><span className="pls-faint">Went stale</span>
                   </> : n.k === 'blocked' ? <>
@@ -457,6 +462,7 @@ function HistorySheet({ focus }: { focus?: number }) {
           )
         })}
       </ol>
+      <PastWeeks />
       <div key={sel} className="pls-detail pls-rise">
         {cur.k === 'v' ? <VersionDetail x={cur.x} /> : cur.k === 'stale' ? (
           <>
@@ -485,6 +491,21 @@ function HistorySheet({ focus }: { focus?: number }) {
   )
 }
 
+/** C29: finished weeks from /plan/past, newest first; nothing when the route failed or there are none yet */
+function PastWeeks() {
+  useTrack(plan)
+  const ws = plan.live?.past
+  if (!ws?.length) return null
+  return (
+    <section className="pls-sec">
+      <span className="pls-label">Finished weeks</span>
+      <ul className="pls-list">
+        {ws.map((w) => <li key={w.week} className="pls-line"><b>Week {w.week}</b><span className="pls-faint">{w.done} of {w.blocks} steps done{w.versions ? ` · ${w.versions}` : ''}</span></li>)}
+      </ul>
+    </section>
+  )
+}
+
 /** one move as before → after: the old value struck, the new one plain */
 function MoveRow({ m }: { m: Move }) {
   const before = m.kind === 'added' ? 'Not on the plan' : m.from ?? m.t
@@ -499,12 +520,12 @@ function MoveRow({ m }: { m: Move }) {
 const REASONS = ['It doesn’t fit my week', 'I know this one already', 'The order is wrong']
 function VersionDetail({ x }: { x: Version }) {
   useTrack(plan)
+  if (isLive(x)) return <LiveVersionDetail x={x} />
   const [open, setOpen] = useState(false)
   const back = plan.putBack.includes(x.v)
   const obj = plan.objected[x.v]
   const who = WHO[x.by]
-  // GAP: put-back and object stay local-only. The cards show SAMPLE versions (VERSIONS), so posting would hit whatever live
-  // plan-log version shares the number. Wire putBack/objectTo (api.ts) once the cards are built from GET /plan-log entries.
+  // sample versions only (no live plan-log): local, never posted
   const putBackVersion = () => { plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } }) }
   const object = (r: string) => { plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
   return (
@@ -537,6 +558,49 @@ function VersionDetail({ x }: { x: Version }) {
           </div>
         )
       )}
+    </>
+  )
+}
+
+/** A version from the live plan-log (C30): put back and object POST (C32, C33) only where the entry allows it, and the
+ * card changes only after a 2xx, from the reloaded log. No local Undo: undoing is another server write. */
+function LiveVersionDetail({ x }: { x: LiveVersion }) {
+  useTrack(plan)
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const who = WHO[x.by] ?? WHO.Plux
+  const entry = liveEntry(plan.live?.log, x.v)
+  const run = async (kind: 'putBack' | 'object', note?: string) => {
+    setBusy(true); setErr(null); setOpen(false)
+    const r = await writeLog(kind, x.v, note)
+    setBusy(false)
+    if (r.ok) toast(kind === 'putBack' ? `Put back as it was before v${x.v}` : 'Plux reads this before its next change')
+    else setErr(r.error)
+  }
+  return (
+    <>
+      <span className="pls-who"><Icon name={who.icon} size={14} />{x.source}{x.when ? `, ${x.when}` : ''}<span className="pls-faint"> · v{x.v}</span></span>
+      <p className="pls-big">{x.why}</p>
+      {x.note && x.note !== x.why && <p className="pls-note">{x.note}</p>}
+      {x.slipped.length > 0 && <p className="pls-line"><Icon name="clock" size={15} />{x.slipped.join('. ')}.</p>}
+      {x.objection && <p className="pls-line"><Icon name="quotes" size={15} />You objected: {x.objection}</p>}
+      {x.status === 'put_back' ? <p className="pls-line"><Icon name="undo" size={15} />Put back{entry?.reverted_by ? ` in v${entry.reverted_by}` : ''}.</p>
+        : (x.canPutBack || canObject(entry)) ? (
+          <div className="pls-row">
+            {x.canPutBack && <button type="button" className="pill small ghosted" disabled={busy} onClick={() => void run('putBack')}>Put it back</button>}
+            {canObject(entry) && (
+              <Popover open={open} onOpenChange={setOpen}>
+                <PopoverTrigger className="pill small ghosted" disabled={busy}>Object</PopoverTrigger>
+                <PopoverContent className="ui-pop pls-pop" side="bottom" align="start" sideOffset={8}>
+                  <span className="pls-faint">What’s wrong with it?</span>
+                  {REASONS.map((r) => <button key={r} type="button" className="pls-pop-i" onClick={() => void run('object', r)}>{r}</button>)}
+                </PopoverContent>
+              </Popover>
+            )}
+          </div>
+        ) : !x.objection && x.whyNot && <p className="pls-faint">{x.whyNot}</p>}
+      {err && <p className="pls-line" role="alert"><Icon name="alert" size={15} />{err}</p>}
     </>
   )
 }
@@ -699,7 +763,7 @@ const META: Record<Exclude<K, 'row'>, { icon: string; tint: string; wide?: boole
 function titleOf(s: NonNullable<Sheet>): string {
   switch (s.k) {
     case 'card': return stop(s.id)?.t ?? 'Card'
-    case 'course': { if (s.code === COURSE_ADDED.code) return `${COURSE_ADDED.code} ${COURSE_ADDED.t}`; const c = COURSES.find((x) => x.code === s.code); return c ? `${c.code} ${c.t}` : 'Course' }
+    case 'course': { if (s.code === COURSE_ADDED.code) return `${COURSE_ADDED.code} ${COURSE_ADDED.t}`; const c = courseBy(s.code); return c ? `${c.code} ${c.t}` : 'Course' }
     case 'day': { const d = days()[s.i]; return d ? `${d.d}, ${d.date}` : 'Day' }
     case 'goals': return 'Your goals, side by side'
     case 'probe': return 'Probe sprint: Product or founder'
@@ -744,10 +808,10 @@ function Foot({ s }: { s: NonNullable<Sheet> }) {
     const p = PAPERS.find((x) => x.id === ui.paper)
     return p?.eligible === false ? null : <button type="button" className="pill accent" onClick={() => toast('A timed mock of this paper', { description: 'On the Board' })}>Mock this paper</button>
   }
-  if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
+  if (s.k === 'course' && !courseBy(s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
   return null
 }
-const hasFoot = (s: NonNullable<Sheet>) => s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)
+const hasFoot = (s: NonNullable<Sheet>) => s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !courseBy(s.code)?.syllabus && s.code !== COURSE_ADDED.code)
 
 export default function Sheets() {
   useTrack(plan, ui)
