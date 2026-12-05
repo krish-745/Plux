@@ -38,7 +38,7 @@ Plux has five screens plus onboarding: **Today**, **Notebook**, **Plan**, **Aren
 | ![Talk](docs/img/talk.png) | |
 | Talk: ask the Professor | |
 
-Screenshots show one synthetic student. TODO: recapture from the final `docker compose up` once T288 lands.
+Screenshots show one synthetic student. TO CHECK: a full `docker compose up` on a clean `v2-final` checkout (T288), and an Admin screenshot.
  TODO (T288): say here how `docker compose up` serves them; today compose's `web` service builds `prototype/web`.
 
 **Speech.** Speech in runs in the student's browser (Parakeet); the voice is made by the `tts` container (Supertonic 3) on CPU. Nothing leaves the compose network. `SPEECH=off` hides every speech control.
