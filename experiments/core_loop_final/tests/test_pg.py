@@ -82,7 +82,7 @@ def test_full_lifecycle_persists(store):
     assert v["status"] == "proven" and v["retention"] == "retained" and v["review_due_at"]
     rows = store.conn.execute("SELECT count(*) AS n, bool_or(certified) AS c FROM cl_answer_log").fetchone()
     assert rows["n"] == n and rows["c"]
-    due = datetime.fromisoformat(v["review_due_at"])
+    due = datetime.fromisoformat(v["review_due_at"]) + timedelta(days=1)  # reviews are checked at the start of a day
     assert fresh.due_reviews("A", due)[0]["skill_id"] == "s"
     assert store.conn.execute("SELECT review_due_at FROM cl_skill_state").fetchone()["review_due_at"] is not None
 

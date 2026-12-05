@@ -34,8 +34,10 @@ PROVEN ──FSRS due──> review ── right ──> retained
   variance 1.0, chosen on development learners in the benchmark).
 - **Evidence:** only the first try moves LKT, IRT and calibration. Hints lower IRT's weight (0.7 per hint), a reveal
   halves it. S2 uses every signal: hints, retries, reveals, time, difficulty, repeats, forgetting.
-- **FSRS card:** starts at the skill's first answer; the first answer on each later day is a review graded Again /
-  Hard (hint or slower than 1.5× expected) / Good.
+- **FSRS card:** starts with a Good when the skill is proven; while proven, the first answer on each later day is
+  graded Again / Hard (hint or slower than 1.5× expected) / Good. Practice before the proof does not shape it.
+- **Review check:** once a day. A review is due when its FSRS due time is before the start of the learner's day, so
+  one due at 10:00 is asked the next morning. Both rules are settings (`review_check`, `card_starts`).
 
 ## Nightly jobs (`nightly.run_all`)
 
@@ -109,17 +111,19 @@ The old core loop's simulated cohort (300 learners on the KG bank, 30 days, 200 
 
 | | Old core loop (Fast-K opener) | This package (pooled-LKT opener) |
 |---|---|---|
-| False proofs [95% CI] | 2.0% [0.8, 3.5] | 2.6% [1.2, 4.2] |
-| Masters caught | 89.8% | 87.4% |
-| Questions to proof, mean / median | 11.2 / 7 | 10.1 / 6 |
-| Skills proven per learner | 2.44 | 2.38 |
-| Review questions (same 90 learners, 30 days) | 1,039 | 2,854 |
+| False proofs [95% CI] | 2.0% [0.8, 3.5] | 2.7% [1.2, 4.5] |
+| Masters caught | 89.8% | 89.5% |
+| Questions to proof, mean / median | 11.2 / 7 | 10.0 / 6 |
+| Skills proven per learner | 2.44 | 2.50 |
+| Reviews per proven skill | 3.94 | 5.92 |
+| Lapses (200 learners) | 74 | 170 |
+| Questions per learner (30 days) | 155.9 | 179.3 |
 
-Proof quality is the same within noise. Reviews are about 2.7 times as many because this engine serves a review as
-soon as its FSRS due time passes; the old loop checked only at the start of each day, which stretched many one-day
-intervals to two. A skill whose first answer of the day was wrong starts its card weak (FSRS "Again"), so it comes
-back daily for a while even after it is proven. If that load is too high, the levers are: check due reviews once a
-day, or start the card at the proof. Both are one-line changes; neither is made here.
+Proof quality is the same within noise. The first version served a review the moment it fell due and started the
+card at the first practice answer; that gave 13.67 reviews per proven skill and 285 lapses. Checking reviews once a
+day and starting the card at the proof cut that to 5.92 and 170. It is still above the old loop, and the rest of
+the gap is not yet traced. Most lapses (167 of 170) are learners
+still above the cut, so they come from the two-strike check failing on a slip, not from forgetting.
 
 ## Known limits
 

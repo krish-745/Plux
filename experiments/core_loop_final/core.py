@@ -21,7 +21,7 @@ from .config import LoopConfig
 from .items import ItemConfig, guess_floor, to_b
 from .mastery import MasteryScore, Signal
 from .models import LearnerGlobal, SkillModel, irt_weight
-from .reviews import Card, on_review, on_review_confirm
+from .reviews import GOOD, Card, on_review, on_review_confirm
 
 PRACTICE, REVIEW, CONFIRM, REVIEW_CONFIRM = "practice", "review", "confirm", "review_confirm"
 
@@ -138,6 +138,15 @@ def card_due(st: SkillState, v: Versions, cfg: LoopConfig) -> datetime | None:
     return Card(st.card).due_at(v.fsrs_weights, cfg.desired_retention)
 
 
+def review_due(due: datetime | None, now: datetime, cfg: LoopConfig) -> bool:
+    """daily: reviews are checked once, at the start of the learner's day, so one due at 10:00 waits for tomorrow."""
+    if due is None:
+        return False
+    if cfg.review_check == "daily":
+        return due <= now.replace(hour=0, minute=0, second=0, microsecond=0)
+    return due <= now
+
+
 def irt_ready(st: SkillState, items: list[Item], v: Versions, cfg: LoopConfig) -> bool:
     fresh = sum(1 for it in items if it.split == "practice" and it.id not in st.seen and calibrated(it, v))
     return (v.irt_allowed and st.model.started and st.model.var <= cfg.irt_var_max
@@ -193,7 +202,7 @@ def next_question(st: SkillState, g: LearnerGlobal, items: list[Item], v: Versio
         return ask(pool, REVIEW_CONFIRM, "review failed: one more check decides retained or lapsed")
     if st.status == "proven":
         due = card_due(st, v, cfg)
-        if due is not None and due <= now:
+        if review_due(due, now, cfg):
             pool = _fresh_first(practice, st, True)  # reviews use practice items; holdout is kept for checks
             if not pool:
                 return Decision(None, REVIEW, "none", None, "no practice question registered for this skill")
@@ -249,10 +258,12 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         if clean and calibrated(item, v):
             st.clean_calibrated += 1
 
-    # FSRS card: every answer on the skill; the first on a new day is graded
+    # FSRS card: the first answer on each new day is graded. card_starts=proof: only while proven (the card itself
+    # starts at certification, below); first_answer: from the skill's first answer, practice included.
     slow = bool(e.active_ms and item.expected_ms and e.active_ms > cfg.slow_ratio * item.expected_ms)
+    counts = answered and (cfg.card_starts == "first_answer" or st.status == "proven")
     fsrs_grade = Card(st.card).observe(e.at, bool(e.final_correct and e.first_correct),
-                                       e.hints_before_first > 0 or e.revealed or slow) if answered else None
+                                       e.hints_before_first > 0 or e.revealed or slow) if counts else None
     if fsrs_grade is not None:
         st.card = st.card + [(e.at.isoformat(), fsrs_grade)]
 
@@ -271,6 +282,8 @@ def apply_answer(st: SkillState, g: LearnerGlobal, item: Item, e: AnswerEvent, v
         st.pending = None
         if certified:
             st.status, st.retention, st.proven_at = "proven", "retained", e.at.isoformat()
+            if cfg.card_starts == "proof" and Card(st.card).is_review(e.at):
+                st.card = st.card + [(e.at.isoformat(), GOOD)]  # the proof is the card's first (or next) Good
         elif st.status == "practising" and ms.wants_confirm():
             st.pending = None  # a failed confirm sends the learner back to practice before another check
     elif e.mode == REVIEW:
@@ -314,5 +327,5 @@ def view(st: SkillState, v: Versions, now: datetime, cfg: LoopConfig) -> dict:
             "mastery_bar": ms.to_dict()["params"]["bar"], "wants_confirm": ms.wants_confirm(),
             "theta": st.model.theta, "var": st.model.var, "answers": st.model.n,
             "review_due_at": due.isoformat() if due else None,
-            "review_due_now": bool(st.status == "proven" and due and due <= now),
+            "review_due_now": bool(st.status == "proven" and review_due(due, now, cfg)),
             "recall_now": Card(st.card).recall(now, v.fsrs_weights), "lapses": st.lapses, "proven_at": st.proven_at}

@@ -40,6 +40,8 @@ class LoopConfig:
     # reviews: FSRS-6, desired retention 0.90, two-strike retention for proven skills
     desired_retention: float = 0.90
     slow_ratio: float = 1.5  # an answer slower than 1.5x expected is graded Hard
+    review_check: str = "daily"  # daily: a review is due once its due time is before the start of today; live: any time
+    card_starts: str = "proof"  # proof: the FSRS card starts (Good) when the skill is proven; first_answer: at practice
 
     # nightly jobs
     calib_min_n: int = 10  # first-try answers before an item counts as calibrated

@@ -48,16 +48,14 @@ NOTES = [
     "answers (as the old loop); Items are re-registered each morning with the table so far.",
     "Practice and review questions come from practice items (fresh first), as the old loop; holdout items are kept "
     "for certification and review checks (fresh first, then the least-shown).",
-    "Reviews: the engine serves a review as soon as its FSRS due time passes, including later in the day. The old "
-    "loop checked due reviews only at the start of each day, which turned many 1-day intervals into 2-day ones. On "
-    "the same 90-learner cohort over 30 days this gives 2,854 review questions here against 1,039 in the old loop, "
-    "with the same number of proofs (252 vs 248).",
+    "Reviews (config review_check=daily, card_starts=proof): a review is due once its FSRS due time is before the "
+    "start of the learner's day, and the card starts with a Good at the proof. With review_check=live and "
+    "card_starts=first_answer (the first version) reviews per proven skill were 13.67 and lapses 285.",
     "Prerequisites passed to next_skill are restricted to the learner's course skills, as the old loop's scope rule. "
     "Without this, an out-of-scope prerequisite would never be proven and block its dependents.",
     "A skill that returns no question is skipped for the rest of the day (old loop: _focus moves on). Practice stops "
     "when next_skill returns nothing.",
-    "next_skill puts due reviews first, so a review that falls due during the day can be asked in the practice loop "
-    "(the old loop ran reviews only at the start of each day).",
+    "next_skill puts due reviews first; with the daily check nothing new falls due during the day.",
     "Masters caught follows the old compute_metrics: a skill run counts as caught when a certification happened at "
     "truth >= cut. The looser count (any certification) is reported as well.",
     "Truth at certification is the reference mastery probability at the confirm (assessment does not change states, "

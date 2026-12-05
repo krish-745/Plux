@@ -92,6 +92,12 @@ def test_hinted_answers_never_certify(loop):
         assert d.mode == "practice" and out["status"] != "proven"
 
 
+def morning_after(iso):
+    """Reviews are checked at the start of the learner's day: one due at 10:00 is first asked the next morning."""
+    due = datetime.fromisoformat(iso)
+    return (due + timedelta(days=1)).replace(hour=9, minute=0, second=0, microsecond=0)
+
+
 def prove(loop, learner, skill, at):
     n = 0
     while loop.state(learner, skill, at)["status"] != "proven":
@@ -103,7 +109,7 @@ def prove(loop, learner, skill, at):
 
 def test_two_strike_review_lapses_after_failed_check(loop):
     at = prove(loop, "A", "s", T0)
-    due = datetime.fromisoformat(loop.state("A", "s", at)["review_due_at"])
+    due = morning_after(loop.state("A", "s", at)["review_due_at"])
     assert loop.next_question("A", "s", at).item_id is None  # proven, nothing due yet
     assert loop.due_reviews("A", due + timedelta(hours=1))[0]["skill_id"] == "s"
     d, out = answer(loop, "A", "s", due + timedelta(hours=1), False, "r1")
@@ -115,7 +121,7 @@ def test_two_strike_review_lapses_after_failed_check(loop):
 
 def test_review_check_pass_keeps_proven(loop):
     at = prove(loop, "A", "s", T0)
-    due = datetime.fromisoformat(loop.state("A", "s", at)["review_due_at"])
+    due = morning_after(loop.state("A", "s", at)["review_due_at"])
     answer(loop, "A", "s", due, False, "r1")
     d, out = answer(loop, "A", "s", due + timedelta(minutes=5), True, "r2")
     assert d.mode == "review_confirm" and out["status"] == "proven" and out["retention"] == "retained"
@@ -151,7 +157,7 @@ def test_switch_to_irt_needs_gate_and_readiness():
 def test_next_skill_prefers_due_reviews_then_prerequisites(loop):
     at = prove(loop, "A", "s", T0)
     assert loop.next_skill("A", ["s", "t"], {"t": ["s"]}, at) == "t"
-    due = datetime.fromisoformat(loop.state("A", "s", at)["review_due_at"])
+    due = morning_after(loop.state("A", "s", at)["review_due_at"])
     assert loop.next_skill("A", ["s", "t"], {"t": ["s"]}, due) == "s"
     assert loop.next_skill("B", ["t"], {"t": ["s"]}, at) is None
 
@@ -228,3 +234,36 @@ def test_lkt_refit_adopts_only_when_better_on_held_out():
 def test_fsrs_refit_waits_for_enough_reviews(loop):
     prove(loop, "A", "s", T0)
     assert nightly.refit_fsrs(loop.store, LoopConfig())["action"] == "skipped"
+
+
+def test_card_starts_at_proof(loop):
+    for n in range(3):  # a wrong practice answer the day before must not shape the review card
+        answer(loop, "A", "s", T0 - timedelta(days=1, minutes=-n), False, f"pre{n}")
+    prove(loop, "A", "s", T0)
+    card = loop.store.load_skill("A", "s").card
+    assert len(card) == 1 and card[0][1] == 3  # one Good, at the proof
+    assert datetime.fromisoformat(card[0][0]).date() == T0.date()
+
+
+def test_card_from_first_answer_when_configured():
+    lp = CoreLoop(MemoryStore(), LoopConfig(card_starts="first_answer"))
+    lp.register_items(bank("s"))
+    answer(lp, "A", "s", T0 - timedelta(days=1), False, "pre")
+    prove(lp, "A", "s", T0)
+    card = lp.store.load_skill("A", "s").card
+    assert card[0][1] == 1 and len(card) == 2  # Again the day before, then today's first answer
+
+
+def test_review_waits_for_the_start_of_the_next_day(loop):
+    at = prove(loop, "A", "s", T0)
+    due = datetime.fromisoformat(loop.state("A", "s", at)["review_due_at"])
+    assert loop.due_reviews("A", due + timedelta(minutes=1)) == []  # due mid-morning: not until tomorrow
+    assert loop.due_reviews("A", morning_after(due.isoformat()))[0]["skill_id"] == "s"
+
+
+def test_live_review_check_serves_at_due_time():
+    lp = CoreLoop(MemoryStore(), LoopConfig(review_check="live"))
+    lp.register_items(bank("s"))
+    at = prove(lp, "A", "s", T0)
+    due = datetime.fromisoformat(lp.state("A", "s", at)["review_due_at"])
+    assert lp.due_reviews("A", due + timedelta(minutes=1))[0]["skill_id"] == "s"
