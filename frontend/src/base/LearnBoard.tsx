@@ -28,7 +28,6 @@ import { SideSheet } from './Sheet'
 import { NotebookPane, NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
 import { AssistantMessage, CitedText, ContextChips, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
-import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
 import { candidates, exploring, rank } from '@/mvp/next'
@@ -2308,9 +2307,6 @@ export default function LearnBoard({ card }: { card?: string }) {
             {phase === 'done' && !S.scene && (
               <div className="end-wrap">
                 <div className="endcard pop-in">
-                  {mvp && S.nailed ? (
-                    <ProvenReveal card="bst" title="Inserting into a search tree" line="Right on the first try, with no hints." />
-                  ) : (
                   <div className="end-top">
                     <span className={cx('tile', S.nailed ? 'pis' : 'neutral')}>
                       <Dim name={S.nailed ? 'shield' : 'sprout'} size={60} />
@@ -2320,12 +2316,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                       <h2>Inserting into a search tree</h2>
                     </div>
                   </div>
-                  )}
-                  {mvp && S.nailed ? (
-                    <p>
-                      <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
-                    </p>
-                  ) : S.nailed ? (
+                  {S.nailed ? (
                     <p>
                       Right on the first try, with no hints. <b>Strong evidence.</b> Your Search trees card is yours, and it comes back for review before it fades.
                     </p>
@@ -3104,16 +3095,11 @@ function SceneEnd({ b }: { b: Board }) {
   const r = S.sResult
   const mvp = useMvp()
   if (!r) return null
-  /* /mvp (K9): a proven card draws itself in as the end card's top, and the way out is the one main action. */
-  const reveal = mvp && r.proof === 'proven'
   /* Per-beat result only when it tells the beats apart: right (and how strongly) or missed. */
   const beatRows = S.sEvidence.map((e) => ({ what: e.what, got: e.right ? STRENGTH[e.strength] : 'Missed' }))
   return (
     <div className="end-wrap">
       <div className="endcard pop-in">
-        {reveal ? (
-          <ProvenReveal card={b.sc().card} title={b.sc().title} line="Two strong passes, one of them an unseen one done alone." />
-        ) : (
         <div className="end-top">
           <span className={cx('tile', r.proof === 'proven' ? 'pis' : 'neutral')}>
             <Dim name={r.proof === 'proven' ? 'shield' : 'sprout'} size={60} />
@@ -3123,12 +3109,6 @@ function SceneEnd({ b }: { b: Board }) {
             <h2>{b.sc().title}</h2>
           </div>
         </div>
-        )}
-        {reveal ? (
-          <p>
-            <b>The card is yours</b>, and it comes back for review before it fades.
-          </p>
-        ) : (
         <p>
           {r.proof === 'proven' ? (
             <>
@@ -3142,7 +3122,6 @@ function SceneEnd({ b }: { b: Board }) {
             <>Nothing lost. Next time starts where you slipped.</>
           )}
         </p>
-        )}
         <div className="tally">
           <span className="tally-points">
             <Dim name="bolt" size={22} /> +{r.paid} points
@@ -3163,16 +3142,6 @@ function SceneEnd({ b }: { b: Board }) {
           </ul>
         )}
         {mvp && <SaveScene card={b.sc().card} title={b.sc().title} />}
-        {reveal ? (
-          <div className="row">
-            <a className="pill dark" href={placeHref('today')}>
-              Back to today
-            </a>
-            <a className="pill outline" href="#board">
-              Another lesson
-            </a>
-          </div>
-        ) : (
         <div className="row">
           <a className="pill dark" href="#board">
             Another lesson
@@ -3181,7 +3150,6 @@ function SceneEnd({ b }: { b: Board }) {
             Back to today
           </a>
         </div>
-        )}
       </div>
     </div>
   )
