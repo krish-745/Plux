@@ -15,14 +15,36 @@ export class ApiError extends Error {
 
 const BASE = '/api/onboarding'
 
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const r = await fetch(`${BASE}${path}`, {
-    method,
-    headers: body === undefined ? undefined : { 'content-type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body)
-  })
-  const text = await r.text()
-  const data = text ? JSON.parse(text) : {}
+/** How long one call may take before the screen moves on (T262: a hung backend must not stall the flow). */
+export const TIMEOUT_MS = 6000
+/** finish builds the student and the first plan (about 2 s warm), so it gets longer. */
+export const FINISH_TIMEOUT_MS = 12000
+
+async function call<T>(method: string, path: string, body?: unknown, ms = TIMEOUT_MS): Promise<T> {
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), ms)
+  let r: Response
+  let text: string
+  try {
+    r = await fetch(`${BASE}${path}`, {
+      method,
+      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: ctl.signal
+    })
+    text = await r.text()
+  } catch {
+    /* status 0: no answer at all (timed out, or the server is down) */
+    throw new ApiError(0, ctl.signal.aborted ? `the server didn’t answer in ${Math.round(ms / 1000)} seconds` : 'the server didn’t answer')
+  } finally {
+    clearTimeout(timer)
+  }
+  let data: any = {}
+  try {
+    data = text ? JSON.parse(text) : {}
+  } catch {
+    if (r.ok) throw new ApiError(r.status, 'the server sent something unreadable')
+  }
   if (!r.ok) {
     const d = data?.detail
     /* A plan the rules can't make comes back as {detail: {blocked_by, rule_text, nearest}} (engine2 levers_router). */
@@ -43,6 +65,8 @@ export interface ApiOptions {
   goals: ApiGoal[]
   mapped_goals: ApiGoal[]
   limits: { check_cap: number }
+  learn_by?: { id: string; name: string }[]
+  voices?: { id: string; name: string }[]
   past_cores?: { code: string; name: string; semester: number }[]
 }
 export interface ApiQuestion { item_id: string; format: 'mcq' | 'msq' | 'numeric' | string; text: string; stem: string | null; options: string[] | null }
@@ -90,8 +114,18 @@ export const checkNext = (id: string) => call<ApiNext & { summary?: ApiSubjectRe
 export const checkSkip = (id: string) => call('POST', `/${id}/check/skip`)
 export const about = (id: string, text: string) => call('POST', `/${id}/about`, { text })
 export const describe = (id: string) => call<{ intro: string; tags: string[]; by: 'model' | 'code' }>('POST', `/${id}/describe`)
-export const finish = (id: string) => call<{ student_id: string; reveal: ApiReveal }>('POST', `/${id}/finish`)
+export const finish = (id: string) => call<{ student_id: string; reveal: ApiReveal }>('POST', `/${id}/finish`, undefined, FINISH_TIMEOUT_MS)
 
 /** Grade one answer. `which` is the test-out or the check. `response` is the option's index, or the typed text. */
 export const answer = (id: string, which: 'testout' | 'check', body: { item_id: string; response?: number | string | number[]; dont_know: boolean; seconds: number }) =>
   call<ApiGraded>('POST', `/${id}/${which}/answer`, body)
+
+/**
+ * The answer as `/check/answer` grades it (prototype/api/grading.py): an option index for mcq, the list of indexes for
+ * msq, the typed text for numeric. `picks` are the option texts the student chose (one, or several for msq).
+ */
+export function responseFor(format: string | undefined, options: string[], picks: string[]): number | number[] | string {
+  if (format === 'numeric' || options.length === 0) return (picks[0] ?? '').trim()
+  const ix = picks.map((p) => options.indexOf(p)).filter((n) => n >= 0).sort((a, b) => a - b)
+  return format === 'msq' ? ix : ix[0] ?? -1
+}

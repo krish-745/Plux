@@ -102,6 +102,8 @@ export interface Profile {
   notPassed: string[]
   /** null: not asked; 'unknown' is an answer and is never zero (T132). Never shown on the pass. */
   cgpa: number | 'unknown' | null
+  /** Grade points (0 to 10) for earlier cores they passed, by course code (the contract's `grades`). Never on the pass. */
+  grades: Record<string, number>
   lead: string | null
   others: string[]
   /** The goal the first plan uses when the lead is "not sure" (the contract's `sharpen`). */
@@ -119,7 +121,7 @@ export interface Profile {
 }
 
 export const EMPTY: Profile = {
-  consent: false, name: '', programme: null, semester: null, notPassed: [], cgpa: null, lead: null, others: [], planGoal: null,
+  consent: false, name: '', programme: null, semester: null, notPassed: [], cgpa: null, grades: {}, lead: null, others: [], planGoal: null,
   teach: null, proof: null, hours: null, session: null, learnBy: [], voice: null, about: ''
 }
 
@@ -135,6 +137,14 @@ export function parseName(raw: string): string {
   const first = cleaned.split(/\s+/).find((w) => w.length > 1) ?? ''
   if (!first || first.length > 40) return ''
   return first.charAt(0).toLocaleUpperCase() + first.slice(1)
+}
+
+/** A typed grade point: a number from 0 to 10, else undefined (left blank or not a grade). */
+export function parseGradePoint(raw: string): number | undefined {
+  const s = raw.trim().replace(',', '.')
+  if (!/^\d{1,2}(\.\d{1,2})?$/.test(s)) return undefined
+  const n = Number(s)
+  return n >= 0 && n <= 10 ? n : undefined
 }
 
 /** "8.4", "8,4/10", "around 7" → a number in (0, 10]. Anything else, "idk" included, is unknown: never zero (T132). */
