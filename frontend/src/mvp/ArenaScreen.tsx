@@ -28,7 +28,7 @@ import './places.css'
 import { Deal } from '@/base/motion/Deal'
 import { ApiError } from '@/api/client'
 import { answerRapid, gateForms, gateRead, gateSave, gateStart, gateSubmit, marksText, quantAct, quantForms, quantPlayable, quantRead, quantStart, rapidNext, toRapidStep, writeError, type GateForm, type GateState, type QuantState, type RapidStep, type RapidVerdict } from './arenaApi'
-import { given, gradeMock, gradesOf, isRight, markLive, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, isLivePaper, useLiveMock, type Grades, type LiveQ, type Picks } from './arenaApi'
+import { given, gradeMock, gradesOf, isRight, markLive, pickText, rightText, saveableLive, sprintLive, submitError, submitLive, isLivePaper, paperRoom, useLiveMock, type Grades, type LiveQ, type Picks } from './arenaApi'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -296,7 +296,7 @@ function MockRoom({ paper }: { paper?: string }) {
             <Lock /> Notebook closed
           </span>
           {/* started before the server answered, or with the server down: say so, nothing will be posted */}
-          {!mock.live && isLivePaper(paper) && <span className="an-chip is-warn">Sample questions, not counted</span>}
+          {!mock.live && (isLivePaper(paper) || !!paperRoom(paper)) && <span className="an-chip is-warn">Sample questions, not counted</span>}
           <Timer left={left} total={set.mins * 60} />
         </RoomBar>
         <section className="mv-q-wrap">

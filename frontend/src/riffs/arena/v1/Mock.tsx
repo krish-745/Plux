@@ -1,10 +1,16 @@
 /**
  * The timed mock (M4), on Arena kit v2. The pre-match was the brief and the slide was the commitment, so the room opens
  * on the first question with the clock already running. One question at a time, answered on the app's own pick rows
- * (number keys too); flag quietly; nothing saves until it's over (NB-04). The clock and the cells share one bar.
+ * (number keys too) or typed (a numeric item); flag quietly; nothing saves until it's over (NB-04). The clock and the
+ * cells share one bar.
  *
- * The end is the peak: the cells turn over one by one, then the tape comes back with the student's own row moving, then
- * what went wrong, each with Save (and Undo), then one next step and where to learn it (T222).
+ * The questions and the marking are the server's: the OA mock is GET /mock and POST /mock/answers on the server's
+ * minutes, the OS paper a timed set of past-paper questions on its own route and its own clock (arenaApi.ts). The clock
+ * starts once the questions are here, not on the slide, and they are fixed for the run. A refused or dropped submit
+ * keeps the room open with the answers and says why; nothing is marked until a 2xx.
+ *
+ * The end is the peak: the cells turn over one by one, then the tape comes back with the student's own rows moving
+ * (the server's level before and after), then what went wrong, each with Save (and Undo), then one next step (T222).
  */
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
@@ -12,13 +18,17 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { AskRow, numberKey, rove } from '@/base/chat'
-import { StepLoader } from '@/base/ds/States'
 import { Cells, Clock, FlagKey, TapeMove, Verdict, type CellState, type Opponent } from '@/base/arena'
-import { mockSet } from '@/mvp/arena'
-import { given, gradeMock, gradesOf, markLive, pickText, rightText, saveableLive, submitError, submitLive, useLiveMock, type Grades, type LiveQ, type Picks } from '@/mvp/arenaApi'
+import {
+  fetchMock, fetchPaper, given, gradeMock, gradesOf, markLive, paperRoom, pickText, rightText, saveableLive, submitError, submitLive,
+  toMockQuestions, type Grades, type LiveQ, type Picks,
+} from '@/mvp/arenaApi'
 import { isSaved, notebook, saveMistake } from '@/mvp/notebook'
+import type { ApiLevel } from './api'
+import type { GoalId } from './data'
+import { Loading, Notice, useMoved } from './Wait'
 
-const MARKING = [{ label: 'Marking your answers', secs: 1 }, { label: 'Checking them against the key', secs: 1 }]
+const GETTING = [{ label: 'Getting your questions', secs: 1 }]
 
 function useClock(total: number, on: boolean) {
   const [left, setLeft] = useState(total)
@@ -31,63 +41,70 @@ function useClock(total: number, on: boolean) {
   return left
 }
 
-export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; paper?: string; axis: { k: string; you: number }; onLeave: () => void }) {
+interface Loaded { minutes: number; qs: LiveQ[]; ready: boolean; why: string | null; room: string | null }
+
+/** The OA mock is the server's own (GET /mock, POST /mock/answers); the OS paper is a timed set of past-paper questions. */
+export default function MockRoom({ o, goal, levels, paper, onLeave }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; paper?: string; axis: { k: string; you: number }; onLeave: () => void }) {
+  const room = paperRoom(paper)
+  const [set, setSet] = useState<Loaded | 'loading' | 'failed'>('loading')
+  const [again, setAgain] = useState(0)
+  useEffect(() => {
+    let alive = true
+    setSet('loading')
+    const done = (x: Loaded) => alive && setSet(x)
+    const fail = () => alive && setSet('failed')
+    if (room) fetchPaper(room).then((p) => done({ minutes: p.minutes, qs: toMockQuestions(p), ready: p.ready !== false, why: p.why ?? null, room })).catch(fail)
+    else fetchMock().then((m) => done({ minutes: m.minutes ?? 20, qs: toMockQuestions(m), ready: m.ready !== false, why: m.why ?? null, room: null })).catch(fail)
+    return () => { alive = false }
+  }, [room, again])
+  if (set === 'loading') return <Loading steps={GETTING} />
+  if (set === 'failed') return <Notice title="The mock didn’t load." line="The server couldn’t be reached. Nothing was started and nothing was marked." onRetry={() => setAgain((n) => n + 1)} onLeave={onLeave} />
+  /* C34: the server's own why when the mock is closed; no sample run stands in for it, so nothing uncounted looks counted */
+  if (!set.ready) return <Notice title="Not open yet." line={set.why ?? 'There is nothing fresh to ask yet.'} onLeave={onLeave} />
+  if (!set.qs.length) return <Notice title="Nothing to ask yet." line="None of this mock’s questions can be marked by code right now." onLeave={onLeave} />
+  return <Live o={o} goal={goal} levels={levels} room={set.room} minutes={set.minutes} first={set.qs} onLeave={onLeave} />
+}
+
+function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; goal: GoalId; levels: Record<string, ApiLevel>; room: string | null; minutes: number; first: LiveQ[]; onLeave: () => void }) {
   useTrack(notebook)
-  // T264 / C34: the scheduled mock is the server's (numeric items typed); a paper mock stays on its own questions and clock.
-  const mock = useLiveMock(paper)
-  const set = mock.set
-  const [graded, setGraded] = useState<{ qs: LiveQ[]; grades: Grades } | null>(null)
-  const qs = graded?.qs ?? mock.qs
-  const total = set.mins * 60
-  // the room opens on the first question with the clock running, so it waits for the server's questions first
-  const [phase, setPhase] = useState<'loading' | 'live' | 'marking' | 'done'>(mock.loading ? 'loading' : 'live')
+  /* the questions are fixed when the room opens: only the server's grading replaces them, after a 2xx */
+  const [qs, setQs] = useState(first)
+  const [grades, setGrades] = useState<Grades>(null)
+  const total = minutes * 60
+  const [phase, setPhase] = useState<'live' | 'done'>('live')
   const [failed, setFailed] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const inFlight = useRef(false)
   const [at, setAt] = useState(0)
   const [answers, setAnswers] = useState<Picks>({})
   const [flags, setFlags] = useState<string[]>([])
-  const [step, setStep] = useState(0)
   const left = useClock(total, phase === 'live')
   const list = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (phase === 'loading' && !mock.loading) {
-      mock.lock() // the questions can't change under a running test
-      setPhase('live')
-    }
-  }, [phase, mock])
   const q = qs[at]!
   const cells: CellState[] = qs.map((x) => (flags.includes(x.id) ? 'flag' : given(answers[x.id]) ? 'done' : 'blank'))
   const last = at === qs.length - 1
 
+  /* Marked by the server only, against the key it holds. The room stays live while it posts (the clock keeps its start),
+     so a retry sends the real elapsed time, and a refusal or a dropped line keeps the test open with the answers. */
   const submit = async () => {
-    if (inFlight.current) return
+    if (inFlight.current || phase !== 'live') return
+    inFlight.current = true
+    setSending(true)
     setFailed(null)
-    if (mock.live) {
-      // Marked by the server only. The room stays live while it posts (the clock keeps its start), so a retry sends
-      // the real elapsed time, and a refusal or a dropped line keeps the test open with the answers.
-      inFlight.current = true
-      setSending(true)
-      try {
-        const grading = await submitLive(mock, answers, total - left)
-        setGraded({ qs: gradeMock(mock.qs, answers, grading), grades: gradesOf(grading) })
-        setStep(1)
-        setPhase('done')
-      } catch (e) {
-        setFailed(submitError(e))
-      } finally {
-        inFlight.current = false
-        setSending(false)
-      }
-      return
+    try {
+      const grading = await submitLive({ live: true, qs, room }, answers, total - left)
+      setQs(gradeMock(qs, answers, grading))
+      setGrades(gradesOf(grading))
+      setPhase('done')
+    } catch (e) {
+      setFailed(submitError(e))
+    } finally {
+      inFlight.current = false
+      setSending(false)
     }
-    setPhase('marking')
-    setStep(0)
-    setTimeout(() => setStep(1), 650)
-    setTimeout(() => setPhase('done'), 1400)
   }
-  // the clock runs out once: a failed post at time-out waits for Try again, it doesn't loop
+  /* the clock runs out once: a failed post at time-out waits for Try again, it doesn't loop */
   const timedOut = useRef(false)
   useEffect(() => {
     if (left === 0 && phase === 'live' && !timedOut.current) {
@@ -113,21 +130,7 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
     return () => removeEventListener('keydown', key)
   })
 
-  if (phase === 'loading')
-    return (
-      <main className="ar1-room is-end">
-        <div className="ar1-marking"><StepLoader steps={[{ label: 'Getting your questions', secs: 1 }]} at={0} /></div>
-      </main>
-    )
-  if (phase !== 'live') {
-    if (phase === 'marking')
-      return (
-        <main className="ar1-room is-end">
-          <div className="ar1-marking"><StepLoader steps={MARKING} at={step} /></div>
-        </main>
-      )
-    return <Result o={o} set={set} qs={qs} grades={graded?.grades ?? null} answers={answers} flags={flags} axis={axis} onLeave={onLeave} />
-  }
+  if (phase === 'done') return <Result qs={qs} grades={grades} isPaper={!!room} goal={goal} levels={levels} answers={answers} flags={flags} onLeave={onLeave} />
 
   const pick = (i: number) => setAnswers((a) => ({ ...a, [q.id]: i }))
   return (
@@ -147,7 +150,6 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
 
       <section className="ar1-q" key={q.id} aria-labelledby="ar1-qtext">
         <p className="ar1-q-meta">Question {at + 1} of {qs.length} · {q.skill}</p>
-        {mock.why && at === 0 && <p className="ar1-q-meta" role="status">Your live mock isn’t open yet: {mock.why} These are sample questions. They don’t count.</p>}
         <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}>{q.q}</h2>
         {q.format === 'numeric' ? (
           <div className="mv-type">
@@ -189,13 +191,14 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
   )
 }
 
-function Result({ set, qs, grades, answers, flags, axis, onLeave }: { o: Opponent; set: ReturnType<typeof mockSet>; qs: LiveQ[]; grades: Grades; answers: Picks; flags: string[]; axis: { k: string; you: number }; onLeave: () => void }) {
+function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: { qs: LiveQ[]; grades: Grades; isPaper: boolean; goal: GoalId; levels: Record<string, ApiLevel>; answers: Picks; flags: string[]; onLeave: () => void }) {
   const m = markLive(qs, answers, grades)
   const keep = saveableLive(qs, answers, flags, grades)
   const worst = qs.find((q) => m.wrong.includes(q.id))
   const head = m.right === m.of ? `${m.of} of ${m.of}. Clean.` : `${m.right} of ${m.of}. ${worst?.skill ?? 'One'} went wrong.`
-  const moved = m.right >= m.of - 1
-  const to = moved ? Math.min(4, axis.you + 1) : axis.you
+  /* what it changed: the server's level on each axis this run scored, before it and now */
+  const moves = useMoved(goal, ['Problem solving', 'Speed'], levels, true)
+  const moved = !!moves?.some((x) => x.to > x.from)
   const unsave = (id: string) => { notebook.blocks = notebook.blocks.filter((b) => b.src !== id) }
   return (
     <main className="ar1-room is-end">
@@ -206,8 +209,8 @@ function Result({ set, qs, grades, answers, flags, axis, onLeave }: { o: Opponen
         <div className="ar1-end-row">
           <div className="ar1-end-block">
             <h2>What it changed</h2>
-            <TapeMove k={axis.k} from={axis.you} to={to} />
-            <p>{moved ? `${m.right} checks toward proof on ${set.short}. One run never proves a skill on its own.` : 'Counted as checks. Your level holds until the next run.'}</p>
+            {moves === null ? <p className="ar1-end-sub">Reading your levels</p> : moves.map((x) => <TapeMove key={x.k} k={x.k} from={x.from} to={x.to} />)}
+            <p>{isPaper ? 'Marked by code and recorded as practice, so it never lifts a level past Solid.' : moved ? `${m.right} checks toward proof on the OA mock. One run never proves a skill on its own.` : 'Marked by code and recorded. Your level holds until the next run.'}</p>
           </div>
           {worst && (
             <div className="ar1-end-block">

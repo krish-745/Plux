@@ -103,16 +103,36 @@ describe('the live mock (#arena/mock)', () => {
     expect(calls.filter((c) => c.method !== 'GET')).toEqual([])
   })
 
-  it('C34: a paper mock keeps its own questions and clock, and never calls the server', async () => {
-    const calls = server({ 'GET .*/mock$': () => json(LIVE) })
+  it('C34: with the server down a paper mock plays its sample on its own clock and posts nothing', async () => {
+    const calls = server({ 'GET .*/arena/paper/osmid$': () => Promise.reject(new TypeError('fetch failed')) })
     go('arena/mock/os-midsem')
     mvp(<ArenaScreen />)
-    expect(screen.getByText((_, el) => el?.tagName === 'LI' && /^25\s*minutes$/.test(el.textContent ?? ''))).toBeTruthy()
+    await screen.findByText((_, el) => el?.tagName === 'LI' && /^25\s*minutes$/.test(el.textContent ?? ''))
     fireEvent.click(screen.getByRole('button', { name: /Start/ }))
     expect(screen.getByText(/average waiting time under SJF/)).toBeTruthy()
+    expect(screen.getByText('Sample questions, not counted')).toBeTruthy()
     for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Submit' })))
-    expect(calls).toEqual([])
+    expect(calls.filter((c) => c.method !== 'GET')).toEqual([])
+    expect(calls.some((c) => c.url.endsWith('/mock'))).toBe(false)
+  })
+
+  it('round 3: a paper mock is the server’s past paper, on its minutes, posted to its own route', async () => {
+    const calls = server({
+      'GET .*/arena/paper/osmid$': () => json({ room: 'osmid', minutes: 25, ready: true, why: null, questions: [{ item_id: 'p1', format: 'mcq', text: 'Which avoids convoy?', stem: null, options: ['FCFS', 'RR'], skill: 'Scheduling', source: 'PYQ' }] }),
+      'POST .*/arena/paper/osmid/submit$': () => json({ right: 1, of: 1, results: [{ item_id: 'p1', correct: true, answer: 'B. RR', answer_index: 1, solution: null }] })
+    })
+    go('arena/mock/os-midsem')
+    mvp(<ArenaScreen />)
+    await screen.findByText((_, el) => el?.tagName === 'LI' && /^1\s*questions$/.test(el.textContent ?? ''))
+    fireEvent.click(screen.getByRole('button', { name: /Start/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /RR$/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Submit' })))
+    const post = calls.find((c) => c.method === 'POST')!
+    expect(post.url).toMatch(/\/arena\/paper\/osmid\/submit$/)
+    expect(post.body).toMatchObject({ answers: [{ item_id: 'p1', response: 1 }] })
+    expect(calls.some((c) => /\/mock(\/answers)?$/.test(c.url))).toBe(false)
+    await waitFor(() => expect(arena.results.at(-1)?.agreed).toBe('1 of 1 right'))
   })
 })
 
@@ -121,7 +141,7 @@ describe('the pinned v1 mock room', () => {
     vi.useFakeTimers({ shouldAdvanceTime: false, toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'performance'] })
     const calls = server({ 'GET .*/mock$': () => json(LIVE), 'POST .*/mock/answers$': () => Promise.reject(new TypeError('fetch failed')) })
     try {
-      render(<V1Mock o={ROOMS.oa!} axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
+      render(<V1Mock o={ROOMS.oa!} goal="backend" levels={{}} axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10)
       })
@@ -138,6 +158,39 @@ describe('the pinned v1 mock room', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('round 3: a typed number is posted trimmed, and a 409 keeps the room open with the server’s why', async () => {
+    const calls = server({ 'GET .*/mock$': () => json(LIVE), 'POST .*/mock/answers$': () => json({ detail: 'that is not this mock' }, 409) })
+    render(<V1Mock o={ROOMS.oa!} goal="backend" levels={{}} axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
+    await screen.findByText('Which is linear?')
+    fireEvent.click(screen.getByRole('button', { name: /^Next/ }))
+    fireEvent.change(screen.getByPlaceholderText('Type a number'), { target: { value: ' 14 ' } })
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: /Submit 1 of 2/ })))
+    expect(calls.find((c) => c.method === 'POST')!.body).toMatchObject({ answers: [{ item_id: 'a', response: null }, { item_id: 'n', response: '14' }] })
+    expect((await screen.findByRole('alert')).textContent).toMatch(/that is not this mock/)
+    expect((screen.getByPlaceholderText('Type a number') as HTMLInputElement).value).toBe(' 14 ')
+  })
+
+  it('round 3: a closed mock shows the server’s why and starts nothing', async () => {
+    const calls = server({ 'GET .*/mock$': () => json({ minutes: 20, ready: false, questions: [], why: 'Practise 3 of this week’s topics first.' }) })
+    render(<V1Mock o={ROOMS.oa!} goal="backend" levels={{}} axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Practise 3 of this week’s topics first/)
+    expect(calls.filter((c) => c.method === 'POST')).toEqual([])
+  })
+
+  it('round 3: the OS paper loads from its route and is marked there, with the server’s answer index', async () => {
+    const calls = server({
+      'GET .*/arena/paper/osmid$': () => json({ room: 'osmid', minutes: 25, ready: true, why: null, questions: [{ item_id: 'p1', format: 'mcq', text: 'Which avoids convoy?', stem: null, options: ['FCFS', 'RR'], skill: 'Scheduling', source: 'PYQ' }] }),
+      'POST .*/arena/paper/osmid/submit$': () => json({ right: 0, of: 1, results: [{ item_id: 'p1', correct: false, answer: 'RR', answer_index: 1, solution: null }] }),
+      'GET .*/arena$': () => json({ levels: {} })
+    })
+    render(<V1Mock o={ROOMS.osmid!} goal="backend" levels={{}} paper="os-midsem" axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
+    fireEvent.click(await screen.findByRole('radio', { name: /FCFS$/ }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: /Submit/ })))
+    expect(calls.find((c) => c.method === 'POST')!.url).toMatch(/\/arena\/paper\/osmid\/submit$/)
+    await screen.findByText(/recorded as practice/)
+    expect(screen.getByText(/You: FCFS · Right: RR/)).toBeTruthy()
   })
 })
 
