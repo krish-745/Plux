@@ -727,6 +727,7 @@ class Turn:
         self._idle.set()
         self._lock = threading.Lock()
         self.picked = False
+        self._pick_lock = threading.Lock()
         self.gate = _Gate(self, req.text, lev.MAX_SPOKEN_SENTENCES if req.voice else None)
 
     def audio_pending(self, d: int) -> None:
@@ -775,40 +776,38 @@ class Turn:
         if req.voice:
             page["ask"] += " " + VOICE_ASK
 
-        pool = ThreadPoolExecutor(max_workers=2)
+        pool = ThreadPoolExecutor(max_workers=3)
+        grounded: dict = {"skills": [], "near": []}
         try:
             ground_f = pool.submit(GROUND, sid, gtext)
+            pick_f = None
             if relation:
                 page["ask"] = self._relation(ground_f, board, req.text) + (" " + VOICE_ASK if req.voice else "")
-                grounded: dict = {}
                 agent_f = pool.submit(self._agent, req.text, page, history)
             else:
                 agent_f = pool.submit(self._agent, req.text, page, history)
                 named = next((k for k in keyword_skills(req.text) if has_lesson(k)), None)
                 if named:  # the student's words name a lesson outright: no need to wait for ground()
                     self._lesson(named, "named")
-                try:
-                    grounded = ground_f.result(timeout=GROUND_WAIT_S)
-                except Exception:  # noqa: BLE001
-                    grounded = {"skills": [], "near": []}
-                self.emit("tool", name="ground", args={"text": gtext[:120]},
-                          result_summary=f"{len(grounded.get('skills') or [])} skills in {grounded.get('ms', 0)} ms")
-                picked = None if self.picked else early_pick(gtext, grounded)
-                if picked:
-                    self._lesson(*picked)
+                pick_f = pool.submit(self._ground_pick, ground_f, gtext)  # never holds the reply back
             out = agent_f.result()
+            reply = " ".join(out.sentences) if out is not None else "I couldn't answer that just now. Ask me again."
+            reply = " ".join(self.gate.settle([s for s in (out.sentences if out is not None else [reply])
+                                               if s.strip()]))
+            seqs = [self.chan.say(self, self.id, conv_id, line, voice=req.voice) for line in lev.say_lines(reply)]
+            if pick_f is not None:
+                try:
+                    grounded = pick_f.result(timeout=GROUND_WAIT_S)
+                except Exception:  # noqa: BLE001 - ground() is late: the agent's picks still apply
+                    grounded = {"skills": [], "near": []}
         finally:
             pool.shutdown(wait=False)
-
-        reply = " ".join(out.sentences) if out is not None else "I couldn't answer that just now. Ask me again."
-        reply = " ".join(self.gate.settle([s for s in (out.sentences if out is not None else [reply]) if s.strip()]))
         if not relation and not self.picked:
             late = late_pick(out, grounded)
             if late:
                 self._lesson(*late)
             if not self.picked:
                 self.emit("tool", name="pick_lesson", args={}, result_summary="no card found for this; chat only")
-        seqs = [self.chan.say(self, self.id, conv_id, line, voice=req.voice) for line in lev.say_lines(reply)]
         conv.turns += [{"role": "student", "text": req.text[:1500]},
                        {"role": "professor", "text": reply[:1500], "turn_id": self.id, "seqs": seqs}]
 
@@ -871,8 +870,24 @@ class Turn:
         return (f"The student asks how {board['name']} relates to {_name(b)}. The course graph has no link between "
                 "them. Say so plainly in one or two sentences.")
 
+    def _ground_pick(self, ground_f, gtext: str) -> dict:
+        """ground() beside the agent; its pick lands on the Board whenever it is ready, before or after the reply."""
+        try:
+            grounded = ground_f.result(timeout=GROUND_WAIT_S)
+        except Exception:  # noqa: BLE001
+            grounded = {"skills": [], "near": []}
+        self.emit("tool", name="ground", args={"text": gtext[:120]},
+                  result_summary=f"{len(grounded.get('skills') or [])} skills in {grounded.get('ms', 0)} ms")
+        picked = None if self.picked else early_pick(gtext, grounded)
+        if picked:
+            self._lesson(*picked)
+        return grounded
+
     def _lesson(self, skill: str, why: str) -> None:
-        self.picked = True
+        with self._pick_lock:  # the keyword, ground() and the agent's pick can race: the first one draws
+            if self.picked:
+                return
+            self.picked = True
         board = self.conv.board
         if board and board["skill"] == skill:
             live: Lesson | None = LESSONS.get(board["session_id"])

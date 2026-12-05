@@ -125,4 +125,6 @@ class StreamingTurnModel:
             if "_unparsed" in tc["arguments"]:
                 raise pd.ModelFailure("bad_json", detail=str(tc["arguments"]["_unparsed"])[:100])
             return {"tool": tc["name"], "args": tc["arguments"], "id": tc["id"]}
+        if r.text:
+            self.on_text(" ")  # the stream ended: its last sentence is whole, so it can go out now
         return {"text": r.text or ""}

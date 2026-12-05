@@ -92,7 +92,8 @@ def test_socket_turn_emits_events_in_order(live, monkeypatch):
     assert "frame" not in k and "audio_start" not in k  # voice off: captions only
     first = {name: k.index(name) for name in ("text_delta", "scene_start", "beat", "say")}
     first["tool"] = next(i for i, e in enumerate(events) if e["type"] == "tool" and e["name"] == "open_lesson")
-    assert first["tool"] < first["text_delta"] < first["scene_start"] < first["beat"] < first["say"]
+    # the reply's lines go out as soon as it is checked; a lesson the agent picked follows it
+    assert first["tool"] < first["text_delta"] < first["say"] < first["scene_start"] < first["beat"]
     assert events[first["tool"]]["result_summary"].startswith("opened")
     assert {e["name"] for e in events if e["type"] == "tool"} >= {"ground", "open_lesson", "pick_lesson"}
     assert "".join(e["text"] for e in events if e["type"] == "text_delta") == REPLY
@@ -340,3 +341,35 @@ def test_the_make_ahead_respects_the_daily_cap(live, monkeypatch):
     monkeypatch.setattr(door, "cap_error", lambda: None)
     monkeypatch.setenv("BOARD_LIVE_WARM", "0")
     assert mod.warm("recursion_call_stack") == []
+
+
+# -- runtime lints the live channel relies on (found by lane D's audit) ---------------------------------------------
+
+def _recursion_draft():
+    from prototype.api.board.stock import stock_scripts
+
+    return stock_scripts()["recursion_call_stack"]
+
+
+def test_l8_checks_a_number_that_ends_a_sentence():
+    from prototype.api.board.runtime import SceneRejected, validate_scene
+
+    draft = _recursion_draft()
+    draft["beats"][0]["commands"].insert(-1, {"command": "board_say", "text": "Start from 4."})
+    validate_scene(draft, expected_skill="recursion_call_stack")  # 4 is drawn: grounded
+    draft = _recursion_draft()
+    draft["beats"][0]["commands"].insert(-1, {"command": "board_say", "text": "It ends at 99."})
+    with pytest.raises(SceneRejected, match="L8"):
+        validate_scene(draft, expected_skill="recursion_call_stack")
+
+
+def test_g5_one_component_per_slot():
+    from prototype.api.board.runtime import SceneRejected, validate_scene
+    from prototype.api.board.stock import stock_scenes
+
+    assert len(stock_scenes()) == 10  # every stock lesson still passes
+    draft = _recursion_draft()
+    draft["beats"][0]["commands"].insert(2, {"command": "board_draw", "id": "other", "slot": "main",
+                                             "data": {"component": "stack", "function": "sum", "n": 3}})
+    with pytest.raises(SceneRejected, match="G5"):
+        validate_scene(draft, expected_skill="recursion_call_stack")
