@@ -14,6 +14,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useTrack } from '@/base/store'
 import { agent } from './agent'
+import { TopSlot, useKeptPlace } from '@/base/sharedTop'
 
 export type SurfaceLook = 'frame' | 'card' | 'push'
 export const LOOKS: SurfaceLook[] = ['frame', 'card', 'push']
@@ -27,6 +28,8 @@ export function surfaceLook(): SurfaceLook {
 
 export default function Surface({ children, top, look }: { children: ReactNode; top: ReactNode; look: SurfaceLook }) {
   useTrack(agent)
+  /* a kept place takes the one shared bar (src/base/sharedTop.tsx) instead of drawing its own */
+  const kept = useKeptPlace()
   const scroller = useRef<HTMLDivElement>(null)
   const root = typeof document !== 'undefined' ? document.documentElement : null
 
@@ -96,7 +99,7 @@ export default function Surface({ children, top, look }: { children: ReactNode; 
 
   return (
     <div className="ag-surface" data-agent-surface="">
-      {top}
+      {kept ? <TopSlot on={!!top} /> : top}
       <div className="ag-scroll" ref={scroller}>
         {children}
       </div>

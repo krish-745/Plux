@@ -9,6 +9,7 @@
  * Nothing about a sample item is ever sent. Nothing here calls a model, and nothing in the notebook changes mastery.
  */
 import { useSyncExternalStore } from 'react'
+import { feel } from '@/base/theme'
 import { toast } from '@/base/glass'
 import {
   DOWN, deleteRow, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, saveRow, toSave, versionRows, whyNot,
@@ -143,11 +144,12 @@ async function liveSave(body: Save): Promise<Row | null> {
 function add(b: Blk, what: string, who: By): Promise<boolean> | void {
   if (!ready(state)) return say(NOT_READY())
   if (state.blocks.some((x) => x.src === b.src)) return say('Already in your notebook. Saving it twice keeps one.')
-  if (state.status === 'live') return addLive(b)
+  if (state.status === 'live') return addLive(b).then((ok) => { if (ok) feel(who === 'you' ? 'listening' : 'saved'); return ok })
   const tick = state.tick + 1
   const blk = { ...b, at: -tick, fresh: true }
   set({ ...state, tick, blocks: [...state.blocks, blk], versions: [{ n: nextN(), what, who, when: 'Just now', book: b.home, blk: b.id }, ...state.versions] })
   say(placeWord(blk), () => void remove(blk.id))
+  feel(who === 'you' ? 'listening' : 'saved')
   return Promise.resolve(true)
 }
 async function addLive(b: Blk) {
@@ -250,6 +252,7 @@ export function accept(pid: string, edited?: string) {
   const what = edited ? 'Your edit of Plux’s AVL summary' : p.title
   set({ ...state, undo, blocks: state.blocks.map((x) => (x.id === b.id ? nb : x)), props: { ...state.props, [pid]: 'accepted' }, versions: [{ n: nextN(), what, who: edited ? 'you' : 'plux', when: 'Just now', book: p.book, prop: pid }, ...state.versions] })
   say(p.kind === 'home' ? `Moved to ${p.skill}` : 'Accepted. Version saved.', () => revert(pid))
+  feel(p.kind === 'home' ? 'replan' : 'right')
 }
 export function revert(pid: string) {
   const p = PROPOSALS.find((x) => x.id === pid)!
@@ -258,7 +261,7 @@ export function revert(pid: string) {
   const { [pid]: _gone, ...undo } = state.undo
   set({ ...state, undo, blocks: state.blocks.map((x) => (x.id === p.target ? { ...x, ...u } : x)), props: { ...state.props, [pid]: 'open' }, versions: state.versions.filter((v) => v.prop !== pid) })
 }
-export const decline = (pid: string) => (set({ ...state, props: { ...state.props, [pid]: 'declined' } }), say('Declined. Nothing changed.', () => set({ ...state, props: { ...state.props, [pid]: 'open' } })))
+export const decline = (pid: string) => (feel('sheepish'), set({ ...state, props: { ...state.props, [pid]: 'declined' } }), say('Declined. Nothing changed.', () => set({ ...state, props: { ...state.props, [pid]: 'open' } })))
 
 /** Restore an earlier version: everything recorded after it is undone, then the restore is itself a version. */
 export function restore(n: number) {
@@ -275,12 +278,14 @@ export function restore(n: number) {
   }
   set({ ...state, versions: [{ n: nextN(), what: `Went back to version ${n}`, who: 'you', when: 'Just now', book: later[0]!.book }, ...state.versions.filter((v) => v.n <= n)] })
   say(`Back to version ${n}. ${later.length} change${later.length > 1 ? 's' : ''} undone.`, () => set(before))
+  feel('replan')
 }
 
 /* Make me notes (NB-09) */
 export function makeNotes(book: Book) {
   // GAP: the draft cites sample class notes; the live route (POST /notebook/draft, wbs/6.17) isn't on the base.
   if (state.status !== 'sample') return say('Make me notes isn’t on the server yet.')
+  feel('note')
   set({ ...state, draft: { book: book.id, title: book.kind === 'goal' ? `Notes for your ${book.title} route` : book.kind === 'mix' ? `One set across ${book.title}` : `Notes for ${book.title}`, parts: draft(book.order, state.blocks) } })
 }
 export function acceptNotes() {
@@ -297,9 +302,10 @@ export function acceptNotes() {
   const versions = add.length ? [{ n: nextN(), what: d.title, who: 'plux' as By, when: 'Just now', book: d.book, blks: add.map((b) => b.id) }, ...state.versions] : state.versions
   const before = state
   set({ ...state, tick, draft: null, blocks: [...state.blocks, ...add], versions })
+  feel(add.length ? 'proven' : 'bored')
   say(add.length ? `${add.length} cited lines filed under their skills` : 'Every line was already in your notebook', add.length ? () => set(before) : undefined)
 }
-export const declineNotes = () => (set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
+export const declineNotes = () => (feel('sheepish'), set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
 
 /* Mixes (NB-03): any set of courses or goals, merged in syllabus order */
 // GAP: no mix route (T267 B3, POST/GET /api/students/{sid}/notebook/mixes). Mixes stay in this browser: live, under

@@ -1,8 +1,11 @@
 'use client'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import { Activity, useEffect, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react'
-import { placeHref } from '@/base/places'
+import { Activity, useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { placeHref, placeOf } from '@/base/places'
+import { KeptPlace, topHost, useTopHomed } from '@/base/sharedTop'
+import { Mvp } from '@/mvp/edition'
 import { keepVersion, onKeep, placeGen } from '@/base/placeKeep'
 
 /* Places stay mounted once visited, the way a game keeps its levels loaded: leaving one hides it (React's Activity:
@@ -13,6 +16,8 @@ import { keepVersion, onKeep, placeGen } from '@/base/placeKeep'
    move the <style> elements inside it (border-beam's), and Chrome restyles the whole page for every one, which made a
    revisit slower than a fresh mount. A lookup for the shell (.ag-scroll, #ag-input) uses live() (src/base/placeKeep.ts)
    to skip the hidden copies. */
+/* the shared bar: browser only, as the places are (theme.ts reads the document when it loads) */
+const TopBar = dynamic(() => import('@/base/TopBar'), { ssr: false })
 const hold = () => <div style={{ position: 'fixed', inset: 0, background: '#121815' }} />
 const KEPT: Record<string, ComponentType> = {
   '/riffs/today/v2': dynamic(() => import('@/riffs/today/v2/Today'), { ssr: false, loading: hold }),
@@ -53,6 +58,11 @@ export default function PlaceKeep({ children }: { children: ReactNode }) {
   const [kept, setKept] = useState<string[]>([])
   /* a renewed place (onboarding's sweep into Today, whose opening must play) mounts anew under a new key */
   useSyncExternalStore(onKeep, keepVersion, keepVersion)
+  /* One top bar for all of them, moved into the place on screen (src/base/sharedTop.tsx): a change of place no longer
+     swaps the bar, so the counts, the mark and Plux stay as they are. It names the last kept place while elsewhere. */
+  const homed = useTopHomed()
+  const screen = useRef('today')
+  if (live) screen.current = placeOf(new URL(path, 'http://x')) ?? screen.current
   let list = kept
   if (live && !list.includes(path)) setKept((list = [...list, path]))
   const next = live ? AHEAD.find((p) => !list.includes(p)) : undefined
@@ -71,13 +81,21 @@ export default function PlaceKeep({ children }: { children: ReactNode }) {
   return (
     <>
       {!live && children}
-      {list.map((p) => (
-        <Activity key={`${p}#${placeGen(p)}`} mode={p === path ? 'visible' : 'hidden'}>
-          <div data-keep={p} style={{ display: 'contents' }}>
-            {elOf(p)}
-          </div>
-        </Activity>
-      ))}
+      <KeptPlace value={true}>
+        {list.map((p) => (
+          <Activity key={`${p}#${placeGen(p)}`} mode={p === path ? 'visible' : 'hidden'}>
+            <div data-keep={p} style={{ display: 'contents' }}>
+              {elOf(p)}
+            </div>
+          </Activity>
+        ))}
+      </KeptPlace>
+      {homed && createPortal(
+          <Mvp.Provider value>
+            <TopBar screen={screen.current} />
+          </Mvp.Provider>,
+          topHost()
+        )}
     </>
   )
 }
