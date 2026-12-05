@@ -1,73 +1,62 @@
-# Wired report: front end vs backend, refreshed 5 Dec on today's tips
+# Wired report: front end vs backend on v2-final (the final branch)
 
-For tech-pm. Refresh of the 4 Dec report (base `07968aa5`). **This refresh is mostly "Read"**: routes come from importing each tip's FastAPI app and dumping its OpenAPI (no server started, no request run); front-end calls come from a static scan of `frontend/src`. Nothing here is "Proven" by a request. The old report's runtime proof (174 routes called once, journey 1 in a browser) is not repeated and is not claimed for the new tips.
+For tech-pm. Refresh of the 4 Dec report (base `07968aa5`), redone 5 Dec on `origin/v2-final` only. **Mostly "Read"**: routes come from importing the v2-final app and dumping its OpenAPI (no server, no request); calls come from a static scan of `frontend/src`. Nothing here is "Proven" by a request, and the old runtime proof is not repeated.
 
-Words used. **Proven**: a request was executed. **Read**: code or a route dump was read; nothing ran. **Wired**: a screen calls the route and uses the answer. **Partly wired**: it calls, but part of the screen or answer is still sample.
+## 0. Tip
 
-## 0. Tips (all fetched 5 Dec)
-
-| Role | Branch | Tip |
+| Branch | Tip | Role |
 |---|---|---|
-| Front end (product lead) | `origin/wbs/1.11-prd-v2-build` | `c12d0214` |
-| Backend (tech lead) | `origin/wbs/6.4-unified-backend` | `1aad4645` |
-| 3.14 integration (tech-3) | `origin/wbs/3.14-integration` | `5a84865f` |
-| Reference | `origin/v2-final` | `432525a2` (14:15 IST) |
-
-**Read this first.** The tips do not line up the way the brief says. `v2-final` already contains the whole of 3.14 and the whole of the 6.4 backend, plus 71 more commits: the front end synced to 1.11 (`baaa431d`), onboarding v5 wired to the new onboarding API, and the Today, Plan, Notebook, Arena and You riffs wired to the live backend, with 26 new backend routes. 3.14 itself has none of that: it stops at 2 You v1 commits after its last 6.4 merge and has not taken 6.4's router mounts (`083da7a6`), the onboarding API (`0ac506f7`) or the voice merge. And the 1.11 front end tip makes no API calls at all (the only `/api/` string in its `frontend/` is the Next.js rewrite): it is the design, not the wiring. So the integrated, wired front end today lives on `v2-final`, not on 3.14. Every table below says which tip it describes.
+| `origin/v2-final` | `dd157ed5` (5 Dec 19:09 IST) | **the final branch: every number below is from it** |
+| `origin/wbs/3.14-integration` | `eeb15e4e` | input; fully merged into v2-final |
+| `origin/wbs/1.11-prd-v2-build` | `ef80115a` | input; fully merged into v2-final (front end) |
+| `origin/wbs/6.4-unified-backend` | `302fbdb9` | input; **25 commits not on v2-final**, see section 5 (gaps) |
 
 ## In plain words
 
-- **What we checked.** The routes each backend tip serves, against the API calls each front end tip makes, plus the open tickets. All of it is read from code and route dumps, none of it run.
-- **The backend tip has grown.** 6.4 serves **237** operations (254 with the studio, uploads, board and sharing switches on). The old report had 189. 3.14's own backend has only **179**: it lacks 58 that 6.4 has (calendar, notebook, to-dos, rewards, challenges, academic record, goal mocks, new onboarding steps, admin lab).
-- **The routers that were "not mounted" are mounted on 6.4.** T278's job is done in code on 6.4 (`083da7a6`); the ticket file on main still says open. They are not on 3.14.
-- **3.14 front end.** 61 call sites to 50 distinct routes. Against 3.14's own backend, 4 calls have no route: `record`, `rewards`, `rewards/shop/{item}` (routers 3.14 does not have, 6.4 does) and `/api/engine2/{sid}/levels` (next point).
-- **One real path bug.** The You screen calls `/api/engine2/{sid}/levels`, but the backend serves it at `/engine2/{sid}/levels`, with no `/api`, so the front end's proxy never reaches it. No tip has it right. It falls back to sample. (Read.)
-- **v2-final is where the wiring is.** It holds all of 3.14, all of 6.4 and 71 more commits: front end synced to 1.11, onboarding v5 wired, and Today, Plan, Notebook, Arena and You wired to the live backend, with **26 backend routes that 6.4 does not have**. Its front end makes 129 call sites to 102 routes; 108 of its 263 operations are called.
-- **The 6.4 backend does not yet serve what v2-final's front end calls.** 26 of the front end's routes have no route on 6.4: 25 exist only on v2-final (Arena run record, practice, sprint, talk and hand-in; deck and packs; plan days and degree; goals overview; notebook history and delete; You settings and disputes; habits reset) and 1 is the levels bug.
-- **3.14 is 71 commits behind v2-final** and takes none of that. The 1.11 front end tip (`c12d0214`) makes no API calls at all: it is the design, not the wiring.
-- **Backend routes with no screen.** On 6.4 against the v2-final front end: 154 of 237 are not called (78 admin or test, 76 for students). The old report said 158 of 189. Against 3.14's front end: 183 of 237.
-- **Writes that did not survive a reload.** Of the 20 old ones, a code read of v2-final says: 0 fully save, 6 partly, 13 still local only, 1 gone (the nudge write has no call site). The notebook now posts blocks to the server; the older `mvp` store still keeps notes in localStorage.
-- **Shape gaps.** Today approve and decline are still fire-and-forget on v2-final (`void approveProposal(...)`, `Rows.tsx:139`). Onboarding v5 sends the sharpen choice; I found no grades or CGPA sent. Section 3.4 is a spot check, not the full 9.
-- **Not redone.** The 179-element sample count was not re-derived (a helper failed on it; section 3.3 has file-level numbers instead). The old runtime proof is not repeated.
-- **What to do first.** (1) Tech lead: take the 25 v2-final-only routes onto 6.4, or name v2-final the base. (2) Tech-3: bring 3.14 up to v2-final before merging more. (3) Fix the levels path. (4) Product lead: await and read the approve, decline and nudge calls. (5) Then screens for routes with no screen, easy first.
+- **What we checked.** The routes v2-final serves against the API calls its front end makes. Read, not run.
+- **Backend size.** v2-final serves **279** operations (296 with the studio, uploads, board and sharing switches on). The old report had 189. Every route the 6.4 backend tip serves is also on v2-final; v2-final has 42 more.
+- **Front end.** 162 call sites to 124 distinct paths. 130 of the 279 operations are called by a screen; 149 are not (67 admin or test, 82 for students). The old report said 158 of 189 had no screen.
+- **Calls with no route: one real one.** The You screen asks for the levels view. The backend serves it without the `/api` prefix (details in 3.2). The screen now tries that path first, but the front end's proxy only forwards `/api/*` (`next.config.ts:18`), so it still cannot reach it and falls back to sample. (Two other "no route" hits, the gate and quant mock paths, are my scanner reading a path built with a conditional; routes exist.)
+- **Routers once unmounted are mounted** (notebook, to-dos, rewards, challenges, academic record, goal mocks, quant interview, admin lab). Still off by default behind switches: studio, uploads, board, sharing (+17 operations).
+- **Writes that did not survive a reload** (the old 20): a code read at v2-final `432525a2` found 0 fully saved, 6 partly, 13 local only, 1 gone. **Not re-read at today's tip** (section 4).
+- **Shape gaps.** Today approve and decline were still fire-and-forget at `432525a2`; onboarding v5 sends the sharpen choice but I found no grades or CGPA sent (spot check, section 3.4).
+- **Not redone.** The 179-element sample count (a helper failed on it) and the runtime proof.
+- **What to do first.** (1) Tech lead: decide the 25 commits on 6.4 (section 5), mostly the UPSC and quant finance seed and 132 profile rows. (2) Fix the levels path (proxy `/engine2`, or serve under `/api`). (3) Product lead: await and read the approve, decline and nudge calls. (4) Screens for the routes with no screen, easy first.
 
 ## What changed since 07968aa5
 
-| Item | 4 Dec report | Now |
+| Item | 4 Dec report | Now (v2-final `dd157ed5`) |
 |---|---|---|
-| Backend operations (6.4) | 189 | **237** (+48: onboarding v5 API 7, mounted routers, voice, T256/T257 admin) |
-| Routers not mounted (notebook, todos, rewards, challenges, record, goal mocks, quant interview/arena, admin lab) | unmounted | **mounted on 6.4** (`083da7a6`); flag-gated still off: studio, uploads, board, sharing, outside work (+17 ops with all four switches on) |
-| 3.14 backend | 189 | **179** (no mounts, no calendar, no new onboarding) |
-| Front end calls | 59 call defs | 3.14: 61 call sites (50 routes). v2-final: 129 (102 routes) |
-| Calls with no route | 0 | 3.14 vs own backend: 4. v2-final front end vs 6.4: 26 (25 only on v2-final, 1 levels bug) |
-| 1.11 front end | `1ea453eb`, synced into 3.14 | `c12d0214`, 56 front end commits later, still design only; v2-final took it up to `baaa431d` |
-| Riffs wired live | onboarding v4 only | v2-final: Today v2, Plan v1, Notebook v1, Arena v1, You v1, onboarding v5 |
-| T278 (mount routers) | open | done on 6.4 in code; ticket still open on main |
-| T256/T257 admin | in progress | on 6.4 (`ed32642c`, `f9147de1`) and the Admin tabs on 3.14 (`81b31b2e`, `8a57feb2`); T281 still open |
+| Backend operations | 189 | **279** (296 with the switches on) |
+| Unmounted routers | notebook, to-dos, rewards, challenges, record, goal mocks, quant, admin lab | mounted |
+| Front end calls | 59 call defs | 162 call sites, 124 paths |
+| Riffs live | onboarding v4 only | Today, Plan, Notebook, Arena, You, onboarding v5 |
+| Routes with no screen | 158 of 189 | 149 of 279 (67 admin or test) |
+| Calls with no route | 0 | 1 real (levels path) |
+| 3.14 and 1.11 | separate | merged into v2-final |
 
 ## Who does what next
 
 | Owner | Work | Ticket |
 |---|---|---|
-| tech-lead | Put the 25 v2-final-only routes (26 operations) on 6.4; decide base (6.4 vs v2-final); close T278 on main; contract gate baseline 237 to 263 | T278, T280 |
-| tech-lead | Routes the new screens need that no tip has (You v1 beliefs/proof, Board kinds): 16 elements | T280 |
-| tech-3 | Bring 3.14 up to `v2-final` (it is 71 commits behind); live Notebook, Today, Plan, Arena rows | T259 to T266 |
-| product-lead | Await and read writes: approve, decline, nudge status; add the decline reason picker; CGPA and grades in onboarding v5; fix the levels path (or ask tech-lead to add `/api`) | T279 |
-| product-lead | Screens for routes with no screen (tiers below) | new |
-| tech-3 and tech-lead | Admin catalogue, turns, merge | T265, T281 |
+| tech-lead | Rule on the 25 commits only on 6.4 (section 5); close T278 on main (done in code); contract gate baseline to 279 | T278, T280 |
+| tech-lead | Routes the new You and Board screens need that do not exist (16 elements) | T280 |
+| tech-3 | Live data rows left on Today, Plan, Notebook, Arena; admin rows; sign-in and test hygiene | T259 to T266 |
+| product-lead | Levels path; await and read approve, decline, nudge; CGPA and grades in onboarding v5; screens for routes with no screen | T279, new |
+| tech-lead and tech-3 | Admin course changes and agent turns merge | T281 |
 
-All ticket files on `origin/main` read `status: open`, updated 5 Dec. Owners: T259 to T266 tech-3; T278, T280, T281 tech-lead; T279 product-lead.
+Ticket files on `origin/main` read `open` for T259 to T266 and T278 to T281; owners as in the files (T259 to T266 tech-3; T278, T280, T281 tech-lead; T279 product-lead).
 
 ## Backend endpoints with no screen: how much front end work
 
-Routes on **6.4 that the v2-final front end does not call** (76 student routes; 78 admin or test are listed separately). Days are the old report's rough estimates for one developer; groups that are now partly wired show "re-estimate". They are not measurements.
+Operations on v2-final that its front end does not call: **82 for students** (78 admin or test ones excluded: 67). Days are the old report's rough one-developer estimates; "0 left" means a v2-final screen now calls the group or its routes are flag-gated. Not measurements.
 
-### VERY HIGH (8 groups, 31 operations without a screen)
+### VERY HIGH (8 groups, 30 operations without a screen)
 
 | Group | Ops with no screen | Old days | State |
 |---|---|---|---|
 | Professor chat: turns, streaming, threads, history | 6 | 5 to 8 | no screen yet |
-| Speech and voice | 9 | 5 to 8 | no screen yet |
+| Speech and voice | 8 | 5 to 8 | no screen yet |
 | Board (flag-gated) | 1 | 5 to 8 | no screen yet |
 | Gate mock test | 5 | 4 to 6 | no screen yet |
 | Rapid fire practice | 0 | 0 left; check shape | called by a v2-final screen, or flag-gated only |
@@ -75,7 +64,7 @@ Routes on **6.4 that the v2-final front end does not call** (76 student routes; 
 | Studio rooms (flag-gated) | 0 | 0 left; check shape | called by a v2-final screen, or flag-gated only |
 | Goal mocks, quant interview, mental maths | 10 | 6 to 10 | no screen yet |
 
-### MEDIUM (13 groups, 31 operations without a screen)
+### MEDIUM (13 groups, 34 operations without a screen)
 
 | Group | Ops with no screen | Old days | State |
 |---|---|---|---|
@@ -83,7 +72,7 @@ Routes on **6.4 that the v2-final front end does not call** (76 student routes; 
 | Calendar: slots, settings, week view | 4 | 2 to 3 | no screen yet |
 | Ground an answer in notes | 2 | 1 to 2 | no screen yet |
 | Memory: list and edits | 0 | 0 left; check shape | called by a v2-final screen, or flag-gated only |
-| Lesson blocks | 2 | 2 to 3 | no screen yet |
+| Lesson blocks | 3 | 2 to 3 | no screen yet |
 | Profile, goal, reject course, start session | 3 | 2 to 3 | no screen yet |
 | Outside skills: mini-check | 3 | 1 to 2 | no screen yet |
 | Fit band, plan or blocked, levers | 3 | 2 to 3 | no screen yet |
@@ -91,60 +80,45 @@ Routes on **6.4 that the v2-final front end does not call** (76 student routes; 
 | Notebook save and versions | 1 | 2 to 3 | no screen yet |
 | To-dos and rewards (marks book, shop) | 1 | 2 to 4 | no screen yet |
 | Challenges | 6 | 2 to 3 | no screen yet |
-| Academic record | 0 | 0 left; check shape | called by a v2-final screen, or flag-gated only |
+| Academic record | 2 | 2 to 3 | no screen yet |
 
-### EASY (4 groups, 8 operations without a screen)
+### EASY (4 groups, 9 operations without a screen)
 
 | Group | Ops with no screen | Old days | State |
 |---|---|---|---|
 | Change cards: explain and feedback | 3 | 0.5 to 1 | no screen yet |
-| Question help: hint and flag | 1 | 0.5 to 1 | no screen yet |
+| Question help: hint and flag | 2 | 0.5 to 1 | no screen yet |
 | Progress, gaps, ready next | 2 | 0.5 to 1 | no screen yet |
 | Habits, memory privacy buttons, models, how-tos, past papers, nudges | 2 | 0.5 to 1 each | no screen yet |
 
-Not in a group (6): `GET /api/goals`, `GET /api/students/{sid}/conversation`, `POST /api/sim/{sid}/week`, `POST /api/students/{sid}/clock/advance`, `POST /api/students/{sid}/voice/pending/{pid}/confirm` and `/cancel`.
+Not in a group (9): `GET /api/goals`, `GET /api/skills/{skill_id}/passages`, `GET /api/students/{sid}/arena`, `/conversation`, `/learning`, `POST /api/students/{sid}/attempts/{attempt_id}/answer` and `/hint`, `POST /api/students/{sid}/voice/pending/{pid}/confirm` and `/cancel`.
 
-Admin and internal, no tier: 78 operations (admin console, calendar overrides, turns, lab, time, edits, `/engine2/*` debug views, health).
-
-Flag-gated routes (17 extra operations, off by default; each needs a screen when its switch goes on): studio 8, uploads and consent 3, board 3, sharing 3. Groups in the table whose count is 0 because their route set is flag-gated are in that line, not in the table.
-
+Admin and internal, no tier: 67 operations. Flag-gated, off by default: studio 8, uploads and consent 3, board 3, sharing 3 (17).
 
 ## 3. Lists
 
-### 3.1 Backend routes with no screen
-Section above. Full list per tip: `wired/summary.json` (key `admin_ops`, `groups`, `other`) in the scratchpad; 6.4 vs 3.14 front end 183, vs v2-final front end 154, 3.14 backend vs its own front end 130.
-
 ### 3.2 Front end calls with no backend route
-| Call | Where | On |
-|---|---|---|
-| `GET /api/engine2/{sid}/levels` | `frontend/src/riffs/you/v1/api.ts:163` | no tip: backend path has no `/api` prefix (`levels_router.py:19`) |
-| `GET /api/students/{sid}/record`, `/rewards`, `/rewards/shop/{item}` | `riffs/you/v1/api-more.ts` | 3.14 backend only (on 6.4) |
-| 25 Arena, deck, packs, plan days and degree, goals overview, notebook history and delete, You settings and disputes, habits reset routes | `riffs/arena/v1/api.ts`, `today/v2/api.ts`, `plan/v1/api.ts`, `notebook/v1/api.ts`, `you/v1/api-prefs.ts` | 6.4 backend (on v2-final) |
-
-State on 3.14: the 25 are not started on 3.14 (it has neither the front end nor the routes); the Today, Plan, Notebook and Arena rows are T259 to T264 (tech-3, open). Method detection is crude (one call per line); paths are matched, methods are not.
+`GET /api/engine2/{sid}/levels` (`frontend/src/riffs/you/v1/api.ts:169`): route is `/engine2/{sid}/levels` (`levels_router.py:19`); proxy forwards `/api/*` only. State: mid-fix on v2-final (it tries both paths), still unreachable in the proxied app.
 
 ### 3.3 Screens still on sample or localStorage
-Not re-derived. The old 179 stand as a baseline. Read, file level on v2-final (`riffs/<screen>`): files that import the API client or a local adapter / files that mention "sample": today/v2 5 / 7, plan/v1 6 / 8, notebook/v1 2 / 4, arena/v1 7 / 5, you/v1 5 / 13, onboarding/v5 2 / 4 (plus 16 `mvp` and `base` screens untouched by the riffs). Files with localStorage under `riffs`: arena `studio/Pad.tsx`, notebook `store.ts`, onboarding v4 `api.ts`, v5 `Flow.tsx`. Moving a screen from sample to live needs an element-level pass; ask for it per screen.
+Not re-derived; the old 179 stand as a baseline. Element-level pass needed per screen.
 
-### 3.4 Answer shapes (spot check of the old gaps, Read)
-| Old | State on v2-final |
-|---|---|
-| C08 sharpen for an unmapped lead | v5 sends `{choice}` (`onboarding/v5/Flow.tsx:463`): looks fixed |
-| C09 CGPA and grades never sent | not found in v5 `Flow.tsx` by search: open |
-| C24 approve flips on error | still `void approveProposal(...)` (`today/v2/Rows.tsx:139`): open |
-| C25 decline reason picker | `declinePlanProposal` still sends `something_else`: open |
-| Others (C30, C31, C34, C38, C47) | not re-checked |
+### 3.4 Answer shapes (spot check at `432525a2`, not re-run at `dd157ed5`)
+C08 sharpen: v5 sends `{choice}` (looks fixed). C09 CGPA and grades: not found in v5 `Flow.tsx` (open). C24 approve: `void approveProposal(...)`, `Rows.tsx:139` (open). C25 decline reason: still `something_else` (open). Others not re-checked.
 
-## 4. Unsaved writes (20), v2-final, Read
-Source: helper read of each old row (a spot check of rows 1, 8, 9 matched). Partly 6 (notebook blocks post to `POST /api/students/{sid}/notebook`; Today approve and decline for a live proposal; Plan put-back and object for live entries; Arena mock submit; Admin course edit; Talk thread), local only 13 (older `mvp` notebook, onboarding v4 failures, onboarding bank/CGPA/test-out, Today and Home change cards, Arena flags, tries and evidence, You forget/edit, voice and prefs, Dock Keep this), gone 1 (nudge write, `markNudge` has no call site). Row-by-row evidence: `wired/out-writes.json`. 3.14 state per row: the same or older (`314_state` in that file). Note v2-final also saves You settings, disputes and habits reset through new routes (`you/v1/api-prefs.ts`).
+## 4. Unsaved writes (20), Read at `432525a2`
+0 saved, 6 partly (notebook blocks post to the server; Today approve and decline for a live proposal; Plan put-back and object for live entries; Arena mock submit; Admin course edit; Talk thread), 13 local only, 1 gone (`markNudge` has no call site). Per row: `wired/out-writes.json`. Rerun on `dd157ed5` before quoting as current.
 
-## 7. What is proven and what is read
-Proven: nothing in this refresh. Read: route lists (app imported, OpenAPI dumped, `LLM_FAKE=1`, fastapi 0.115 in a throwaway folder), front end call scan, ticket files, git history. Method gaps: calls built from variables outside the known prefixes are missed; methods are guessed per line.
+## 5. Gaps: on an input branch, not on v2-final
+- **6.4 `302fbdb9`: 25 commits not on v2-final.** No route is missing (every 6.4 operation is on v2-final), but the code is not: kg seed for UPSC and quant finance, bank v60 re-cut (T283, T284, T285), export of 132 synthetic profiles and 12 edge cases (T185), and `sources.csv` removed and restored. Tech-lead and t5m to decide; not used here.
+- 1.11 and 3.14: nothing outstanding (0 commits ahead of v2-final).
+
+## 7. Proven and Read
+Proven: nothing. Read: route dump (app imported with `LLM_FAKE=1`, fastapi 0.115 and sqlalchemy in a throwaway folder), call scan (calls built outside known prefixes are missed; methods guessed per line), ticket files, git history.
 
 ## 9. Open items
-- Ticket files on `origin/main` (T259 to T266, T278 to T281) all read `open`; code shows T278 mounted and parts of T259 to T264 done on v2-final. Ask tech-3 and tech-lead to update them.
-- `wbs/3.14-integration` has no newer commit than `5a84865f`; if tech-3 is merging into it right now, nothing is pushed yet.
-- Which branch is the base for the submission (3.14 or v2-final) is for tech-pm and tech-lead to say.
+- Ticket files on main all read `open` although parts are done in v2-final.
+- Still-open items from the brief: compose web still builds `prototype/web` (T288) and the `PLUX_CUTOVER` default versus ARCHITECTURE 4.9 are stated as neither fact here.
 
 ## 10. Rerun
-`wired/fecalls.py`, `wired/match.py`, `wired/build.py` in the scratchpad; route dumps `be-routes-*.json`. Not wired into `raw/build-314.py`, which needs the old probe JSONs.
+`fecalls.py`, `match.py`, `build.py` and the route dumps in the scratchpad `wired/` folder. They do not feed `raw/build-314.py`, which needs the old probe JSONs.
