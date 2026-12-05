@@ -313,6 +313,7 @@ def test_next_two_cards_are_made_ahead_and_served_from_cache(live, monkeypatch):
     monkeypatch.setattr(mod, "SCENES", cache)
     monkeypatch.setattr(mod, "PREGEN", Pregen(cache, FakeRun))
     monkeypatch.setattr(mod, "WARM_IN_FAKE", True)
+    monkeypatch.setattr(mod, "hybrid_card", lambda skill: None)  # this test is the make-ahead's own
     FakeRun.calls = []
     script(mod, monkeypatch, [{"text": REPLY}])
     with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
@@ -373,3 +374,110 @@ def test_g5_one_component_per_slot():
                                              "data": {"component": "stack", "function": "sum", "n": 3}})
     with pytest.raises(SceneRejected, match="G5"):
         validate_scene(draft, expected_skill="recursion_call_stack")
+
+
+# -- the hybrid lesson: code beat 0 now, the model's beats join (gen/hybrid.py) -------------------------------------
+
+class HeldStream:
+    """The model's stream: nothing arrives until `go` is set (or it fails, if `boom`)."""
+
+    def __init__(self, text: str, go, boom: bool = False) -> None:
+        from prototype.api.board.gen.tests.test_gen import FakeStream
+
+        self.inner, self.go, self.boom = FakeStream(text), go, boom
+
+    def __iter__(self):
+        assert self.go.wait(10), "the test never let the model go"
+        if self.boom:
+            raise RuntimeError("the model broke")
+        yield from self.inner
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+
+@pytest.fixture()
+def hybrid(live, monkeypatch):
+    """A model that may be asked (the fake door), its stream under the test's control, nothing cached."""
+    import threading
+
+    from prototype.api.board.gen import generator
+    from prototype.api.board.gen.cache import SceneCache
+
+    mod, tc = live
+    monkeypatch.setenv("LLM_FAKE", "1")
+    monkeypatch.setattr(mod, "WARM_IN_FAKE", True)
+    monkeypatch.setattr(mod, "SCENES", SceneCache(None))
+    go = threading.Event()
+
+    def model(text: str, boom: bool = False) -> None:
+        monkeypatch.setattr(generator, "_door_stream", lambda msgs: HeldStream(text, go, boom))
+
+    yield mod, tc, go, model
+    go.set()
+
+
+def _say_a_card(mod, monkeypatch, skill: str) -> None:
+    monkeypatch.setattr(mod, "GROUND", lambda sid, text: {"skills": [skill], "near": [], "ms": 0})
+    script(mod, monkeypatch, [{"text": REPLY}])
+
+
+def test_hybrid_beat_zero_comes_before_any_model_beat_and_the_model_follows(hybrid, monkeypatch):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_SLA
+
+    mod, tc, go, model = hybrid
+    model(CONTINUE_SLA)
+    _say_a_card(mod, monkeypatch, "adjacency_matrix")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "What is this matrix for graphs?")  # the model is still held: only beat 0 is out
+        assert [e["index"] for e in events if e["type"] == "beat"] == [0]
+        assert next(e for e in events if e["type"] == "scene_start")["source"] == "model"
+        go.set()
+        later = collect(ws, until="scene_end")
+    beats = [e for e in later if e["type"] == "beat"]
+    assert [(b["index"], b["beat"]["name"]) for b in beats] == [(1, "build"), (2, "say_back")]
+    assert any(c["command"] == "board_draw" for c in beats[0]["beat"]["commands"])
+    end = later[-1]
+    assert (end["source"], end["complete"]) == ("model", True)
+    assert set(end["stats"]) == {"first_command_ms", "first_beat_ms", "total_ms"}
+    assert mod.has_lesson("adjacency_matrix")  # the finished lesson is cached
+
+
+def test_hybrid_model_beats_wait_for_the_answer_to_beat_zero(hybrid, monkeypatch):
+    from prototype.api.board.gen.tests.test_hybrid import CONTINUE_BST
+
+    mod, tc, go, model = hybrid
+    model(CONTINUE_BST)
+    go.set()
+    _say_a_card(mod, monkeypatch, "bst_search_insert")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "Teach me binary search tree insert")
+        session = next(e for e in events if e["type"] == "scene_start")["session_id"]
+        assert [e["index"] for e in events if e["type"] == "beat"] == [0]
+        ws.send_json({"type": "answer", "session_id": session, "beat": 0, "response": "x"})
+        got = collect(ws, until="beat")
+        assert [e["type"] for e in got if e["type"] in ("graded", "beat")] == ["graded", "beat"]
+        assert got[-1]["index"] == 1
+        ws.send_json({"type": "answer", "session_id": session, "beat": 2, "response": "x"})  # the model's own question
+        got = collect(ws, until="graded")  # scene_end came first: the lesson was whole once its last beat was out
+    assert "scene_end" in [e["type"] for e in got]
+    assert (got[-1]["beat"], got[-1]["done"]) == (2, True)
+
+
+def test_hybrid_a_failing_model_leaves_the_code_lesson_playing(hybrid, monkeypatch):
+    mod, tc, go, model = hybrid
+    model("", boom=True)
+    _say_a_card(mod, monkeypatch, "adjacency_matrix")
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "What is this matrix for graphs?")
+        assert [e["index"] for e in events if e["type"] == "beat"] == [0]  # beat 0 is out before the model fails
+        go.set()
+        later = collect(ws, until="scene_end")
+    beats = [e for e in [*events, *later] if e["type"] == "beat"]
+    assert [b["beat"]["name"] for b in beats] == ["why", "build", "say_back"]
+    end = later[-1]
+    assert (end["source"], end["complete"]) == ("explain", True)
+    assert not mod.has_lesson("adjacency_matrix")  # nothing half-written is cached
