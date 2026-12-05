@@ -25,7 +25,8 @@ type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: 
 const isSource = (s: unknown): s is Source => !!s && typeof s === 'object' && typeof (s as Source).label === 'string' && !!(s as Source).label
 
 /** Reads the `data:` lines of POST /api/plux/turn (router.py): text deltas, then one `done`. Cited ids come out of
- *  the shown text, because the sources show as chips under it. Throws when no text came back. */
+ *  the shown text, because the sources show as chips under it. Throws when no text came back, or when the stream
+ *  was cut before `done` (a part reply must never show as a whole one). */
 export function parseTurnStream(raw: string): PluxReply {
   let text = ''
   let done: TurnEvent | null = null
@@ -39,6 +40,7 @@ export function parseTurnStream(raw: string): PluxReply {
       // Ignore a malformed record; the rest of the stream still counts.
     }
   }
+  if (!done) throw new Error('Plux stream ended before done')
   const cites = Array.isArray(done?.cites) ? done.cites.filter((c): c is string => typeof c === 'string') : []
   const sources = Array.isArray(done?.sources) ? done.sources.filter(isSource) : []
   for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
@@ -52,6 +54,8 @@ export interface TurnOpts {
   threadId?: string
   /** The dock's off-the-record switch (KNW-35), read at send time. */
   offRecord?: boolean
+  /** End or leaving the screen aborts the turn. */
+  signal?: AbortSignal
 }
 
 /** One typed or spoken turn. Throws on a non-2xx so the screen shows the error instead of a sample line. */
@@ -59,6 +63,7 @@ export async function pluxTurn(text: string, opts: TurnOpts = {}): Promise<PluxR
   const response = await fetch('/api/plux/turn', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
+    signal: opts.signal,
     body: JSON.stringify({
       student_id: sid(),
       text,
@@ -87,9 +92,15 @@ export interface SpeechConfig {
 }
 export const speechConfig = () => get<SpeechConfig>('/api/speech/config')
 
-/** Why hold-to-talk is off in a live call, or null when it can be used. */
-export function holdOffLine(cfg: SpeechConfig | null): string | null {
-  if (!cfg || !cfg.enabled) return 'Voice is off on this server. Type instead.'
+/** TurnBody.text's max_length (router.py): longer text is a 422. */
+export const TURN_MAX = 4000
+
+/** Why hold-to-talk is off in a live call, or null when it can be used. While the config loads, or when it can't be
+ *  read, the line stays neutral: it doesn't claim voice is off. */
+export function holdOffLine(cfg: SpeechConfig | 'loading' | 'error'): string | null {
+  if (cfg === 'loading') return 'Checking voice. You can type meanwhile.'
+  if (cfg === 'error') return 'Couldn’t check voice just now. Type instead.'
+  if (!cfg.enabled) return 'Voice is off on this server. Type instead.'
   // GAP: speech-to-text runs in the browser (config.stt.device "wasm"), and this build has no STT runtime to load it,
   // and the server has no audio route to send speech to. Until one lands, a live call can't hear the student.
   return 'Plux can’t hear speech yet. Type instead.'

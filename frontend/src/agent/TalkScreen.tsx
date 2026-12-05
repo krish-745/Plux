@@ -9,7 +9,7 @@ import { dock } from '@/mvp/dock'
 import { mvpDials } from '@/mvp/mvpDialState'
 import { agent } from './agent'
 import VoiceRoom, { ORB_LOOKS, useCall, type CallReply, type Exchange } from './VoiceRoom'
-import { holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
+import { TURN_MAX, holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
 
 /** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
 export const TALK: Exchange[] = [
@@ -19,39 +19,46 @@ export const TALK: Exchange[] = [
 ]
 
 /** One live turn, bound to the thread the screen opened and sent off the record when the dock says so. */
-export async function talkTurn(text: string, thread: Promise<string | null>): Promise<CallReply> {
-  const threadId = (await thread) ?? undefined
-  const reply = await pluxTurn(text, { threadId, offRecord: dock.offRecord })
+export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal): Promise<CallReply> {
+  const offRecord = dock.offRecord
+  // Off the record, the turn names no thread: nothing should tie it to a stored conversation.
+  const threadId = offRecord ? undefined : ((await thread) ?? undefined)
+  const reply = await pluxTurn(text, { threadId, offRecord, signal })
   return { text: reply.text, fallback: reply.fallback, sources: reply.sources }
 }
 
 export default function TalkScreen() {
   useTrack(mvpDials)
   useTrack(dock)
-  /* Live means the backend opened (or resumed) the dock thread. Until then, and if it can't, the sample call runs
-     and nothing is posted. */
+  /* Live means the backend answered. On the record that's POST /threads opening (or resuming) the dock thread; off
+     the record no thread is opened, and the speech config read stands in as the check. Start waits until this
+     settles (`ready`); if the backend can't be reached, the sample call runs and nothing is posted. */
   const [live, setLive] = useState(false)
-  const [holdOff, setHoldOff] = useState<string | null>(null)
+  const [ready, setReady] = useState(false)
+  const [holdOff, setHoldOff] = useState<string | null>(holdOffLine('loading'))
   const thread = useRef<Promise<string | null>>(Promise.resolve(null))
   useEffect(() => {
     let alive = true
+    const speech = speechConfig()
     // POST /threads is open-or-resume: it returns the open dock thread, never a closed one from the list.
-    thread.current = openTalkThread()
-      .then((t) => t.id)
-      .catch(() => null)
-    void thread.current.then((id) => {
-      if (!alive || !id) return
-      setLive(true)
-      setHoldOff(holdOffLine(null))
-      speechConfig()
-        .then((cfg) => alive && setHoldOff(holdOffLine(cfg)))
-        .catch(() => undefined)
+    thread.current = dock.offRecord ? Promise.resolve(null) : openTalkThread().then((t) => t.id).catch(() => null)
+    const reached = dock.offRecord ? speech.then(() => true, () => false) : thread.current.then((id) => !!id)
+    void reached.then((ok) => {
+      if (!alive) return
+      setLive(ok)
+      setReady(true)
     })
+    speech.then(
+      (cfg) => alive && setHoldOff(holdOffLine(cfg)),
+      () => alive && setHoldOff(holdOffLine('error'))
+    )
     return () => {
       alive = false
     }
   }, [])
-  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], live ? (text) => talkTurn(text, thread.current) : undefined, { live })
+  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], live ? (text, _step, signal) => talkTurn(text, thread.current, signal) : undefined, { live })
+  // Once the call starts, its own flag decides what the screen says, so a sample call keeps its label.
+  const isLive = call.started ? call.live : live
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
   const leave = () => (agent.talk = false)
   useEffect(() => {
@@ -69,8 +76,10 @@ export default function TalkScreen() {
         orbSize={mvpDials.talkOrbSize}
         onLeave={leave}
         leaveLabel="Back"
-        sample={live ? (dock.offRecord ? 'Off the record. This chat isn’t kept.' : undefined) : 'Sample conversation, worked out from your plan.'}
-        holdOff={live ? holdOff : null}
+        sample={isLive ? (dock.offRecord ? 'Off the record. This chat isn’t kept.' : undefined) : 'Sample conversation, worked out from your plan.'}
+        holdOff={isLive ? holdOff : null}
+        ready={ready}
+        maxLength={TURN_MAX}
         end={
           <>
             <p>Nothing in your plan changed.</p>

@@ -122,8 +122,9 @@ const words = (s: string) => s.split(' ')
 export function useCall(
   script: Exchange[],
   reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.'],
-  onSend?: (text: string, step: number) => Promise<string | CallReply | undefined>,
-  /** `live`: the backend is there, so a failed turn shows an error and never plays a scripted line as Plux's answer. */
+  onSend?: (text: string, step: number, signal: AbortSignal) => Promise<string | CallReply | undefined>,
+  /** `live`: the backend is there, so a failed turn shows an error and never plays a scripted line as Plux's answer.
+   *  Read once, at start(): a call that began as the sample stays the sample, and never starts posting mid-call. */
   opts: { live?: boolean } = {}
 ) {
   const [mood, setMood] = useState<Mood>('ready')
@@ -131,17 +132,30 @@ export function useCall(
   const [step, setStep] = useState(0)
   const [started, setStarted] = useState<number | null>(null)
   const [ended, setEnded] = useState(false)
+  /** Whether this call is live and has a sender, both fixed when it starts (null before). A call that starts with no
+   *  sender stays scripted even if one turns up later. */
+  const [atStart, setAtStart] = useState<{ live: boolean; sends: boolean } | null>(null)
+  const isLive = atStart?.live ?? !!opts.live
+  const sends = useRef(!!onSend)
+  /** The turn in flight: End and unmount abort it, so its reply never lands after the call is over. */
+  const inflight = useRef<AbortController | null>(null)
   /* Once the backend has answered (onSend returned a reply), the call is a live chat: the script no longer paces or
      ends it, and the student can keep typing for as many turns as they like. */
   const [liveChat, setLiveChat] = useState(false)
   const timers = useRef<number[]>([])
-  const live = useRef({ mood, step, liveChat, backend: !!opts.live })
-  live.current = { mood, step, liveChat, backend: !!opts.live }
+  const live = useRef({ mood, step, liveChat, backend: isLive })
+  live.current = { mood, step, liveChat, backend: isLive }
   const stopAll = () => {
     timers.current.forEach((t) => (clearTimeout(t), clearInterval(t)))
     timers.current = []
   }
-  useEffect(() => stopAll, [])
+  useEffect(
+    () => () => {
+      stopAll()
+      inflight.current?.abort()
+    },
+    []
+  )
   const stamp = () => clock(started ? (Date.now() - started) / 1000 : 0)
 
   function speak(n: number) {
@@ -161,6 +175,9 @@ export function useCall(
     timers.current.push(t)
   }
   function start() {
+    setAtStart({ live: !!opts.live, sends: !!onSend })
+    live.current.backend = !!opts.live
+    sends.current = !!onSend
     setStarted(Date.now())
     timers.current.push(window.setTimeout(() => speak(0), 400))
   }
@@ -203,9 +220,14 @@ export function useCall(
     // A scripted call ends when the script runs out; a live chat ends only on End.
     if (!wasLive && n >= script.length) return setEnded(true)
     setMood('thinking')
-    if (onSend) {
+    const sender = sends.current ? onSend : undefined
+    if (sender) {
+      const ctl = new AbortController()
+      inflight.current?.abort()
+      inflight.current = ctl
       try {
-        const got = await onSend(text.trim(), n - 1)
+        const got = await sender(text.trim(), n - 1, ctl.signal)
+        if (ctl.signal.aborted) return
         const reply: CallReply | undefined = typeof got === 'string' ? (got ? { text: got } : undefined) : got
         if (reply?.text) {
           const extra = { ...(reply.fallback ? { fallback: true, name: 'Plux (stand-in)' } : {}), ...(reply.sources?.length ? { sources: reply.sources } : {}) }
@@ -216,7 +238,9 @@ export function useCall(
           return
         }
       } catch {
-        // Keep the scripted call available when the backend is down.
+        if (ctl.signal.aborted) return
+      } finally {
+        if (inflight.current === ctl) inflight.current = null
       }
       if (wasLive || !script[n]) {
         // Mid live chat the script has nothing left to say: say so and keep the input open.
@@ -232,11 +256,13 @@ export function useCall(
   }
   function end() {
     stopAll()
+    inflight.current?.abort()
+    inflight.current = null
     setMood('ready')
     setEnded(true)
   }
   const cut = mood === 'ready' && turns[turns.length - 1]?.cut
-  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || !!opts.live || !!script[step]?.you), start, press, send, end }
+  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || isLive || !!script[step]?.you), live: isLive, start, press, send, end }
 }
 
 /* ---------- The room ---------- */
@@ -263,9 +289,14 @@ export interface VoiceRoomProps {
   /** Hold-to-talk can't be used (a live call with no speech to text): the button is off, Space does nothing, and this
    *  line says why. */
   holdOff?: string | null
+  /** False while the screen is still finding out whether the call is live: Start waits, so it can't begin as the
+   *  sample and turn live halfway. */
+  ready?: boolean
+  /** The longest message the backend takes; the box stops there. */
+  maxLength?: number
 }
 
-export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', orbSize = 176, onLeave, leaveLabel = 'Leave', end, sample, holdOff }: VoiceRoomProps) {
+export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', orbSize = 176, onLeave, leaveLabel = 'Leave', end, sample, holdOff, ready = true, maxLength }: VoiceRoomProps) {
   const [mode, setMode] = useState<'voice' | 'text'>('voice')
   const [draft, setDraft] = useState('')
   const mic = useMicrophone()
@@ -331,6 +362,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
             <button
               type="button"
               className="pill accent"
+              disabled={!ready}
               onClick={() => {
                 if (mode === 'voice' && mic.supported && !holdOff) void mic.start()
                 call.start()
@@ -338,7 +370,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
             >
               {role ? 'I’m ready' : 'Start voice chat'}
             </button>
-            <button type="button" className="pill ghosted" onClick={() => (setMode('text'), call.start())}>
+            <button type="button" className="pill ghosted" disabled={!ready} onClick={() => (setMode('text'), call.start())}>
               Type instead
             </button>
             <small>Uses your microphone level only, if you allow it.</small>
@@ -374,7 +406,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
                 <label className="mv-sr" htmlFor="vr-type">
                   Your answer
                 </label>
-                <input id="vr-type" className="ui-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={call.waiting ? 'Type your reply' : 'Wait for Plux to finish'} autoComplete="off" />
+                <input id="vr-type" className="ui-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={call.waiting ? 'Type your reply' : 'Wait for Plux to finish'} autoComplete="off" maxLength={maxLength} />
                 <button type="submit" className="pill small accent" disabled={!draft.trim() || !call.waiting}>
                   Send
                 </button>

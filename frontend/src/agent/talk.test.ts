@@ -50,20 +50,42 @@ describe('parseTurnStream', () => {
     expect(r.text).toBe(code)
   })
 
+  it('throws when the stream is cut before done, so a part reply never shows as a whole one', () => {
+    expect(() => parseTurnStream(sse({ type: 'status', line: 'Thinking' }, { type: 'text', delta: 'Half a sent' }))).toThrow(/before done/)
+  })
+
   it('throws when the stream has no text', () => {
     expect(() => parseTurnStream(sse({ type: 'done', turn_id: null, fallback: true }))).toThrow()
   })
 })
 
 describe('pluxTurn', () => {
-  it('binds the turn to the thread and sends off_record', async () => {
+  it('binds the turn to the thread and sends off_record: false on the record', async () => {
     const fetchMock = vi.fn(async () => new Response(sse({ type: 'text', delta: 'Hi.' }, { type: 'done', turn_id: 'x', fallback: false, cites: [], sources: [] })))
     vi.stubGlobal('fetch', fetchMock)
-    dock.offRecord = true
     const r = await talkTurn('hello', Promise.resolve('9b6b1ba0557d'))
     expect(r).toEqual({ text: 'Hi.', fallback: false, sources: [] })
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
-    expect(body).toMatchObject({ text: 'hello', session_id: '9b6b1ba0557d', thread_id: '9b6b1ba0557d', off_record: true, lane: 'main' })
+    expect(body).toMatchObject({ text: 'hello', session_id: '9b6b1ba0557d', thread_id: '9b6b1ba0557d', off_record: false, lane: 'main' })
+  })
+
+  it('off the record, names no thread even when one is open', async () => {
+    const fetchMock = vi.fn(async () => new Response(sse({ type: 'text', delta: 'Hi.' }, { type: 'done', turn_id: 'x', fallback: false, cites: [], sources: [] })))
+    vi.stubGlobal('fetch', fetchMock)
+    dock.offRecord = true
+    await talkTurn('hello', Promise.resolve('9b6b1ba0557d'))
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
+    expect(body.off_record).toBe(true)
+    expect(body.thread_id).toBeUndefined()
+    expect(body.session_id).toBeUndefined()
+  })
+
+  it('passes the abort signal to fetch', async () => {
+    const fetchMock = vi.fn(async () => new Response(sse({ type: 'text', delta: 'Hi.' }, { type: 'done', turn_id: 'x', fallback: false, cites: [], sources: [] })))
+    vi.stubGlobal('fetch', fetchMock)
+    const ctl = new AbortController()
+    await pluxTurn('hello', { signal: ctl.signal })
+    expect((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].signal).toBe(ctl.signal)
   })
 
   it('throws on a non-2xx, so the screen shows an error', async () => {
@@ -73,9 +95,11 @@ describe('pluxTurn', () => {
 })
 
 describe('holdOffLine', () => {
-  it('says voice is off when the config is off or unreadable', () => {
-    expect(holdOffLine(null)).toMatch(/Voice is off/)
+  it('says voice is off only when the config says so; neutral while loading or on error', () => {
     expect(holdOffLine({ enabled: false, stt: {} })).toMatch(/Voice is off/)
+    expect(holdOffLine('loading')).not.toMatch(/off/)
+    expect(holdOffLine('error')).not.toMatch(/off/)
+    expect(holdOffLine('error')).toMatch(/Couldn’t check voice/)
   })
   it('stays off with its own line when speech is on, because there is no speech-to-text runtime yet', () => {
     expect(holdOffLine({ enabled: true, stt: { engine: 'whisper', device: 'wasm' } })).toMatch(/can’t hear speech yet/)
