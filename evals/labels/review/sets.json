@@ -7,6 +7,39 @@
  "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
  "sets": [
   {
+   "id": "t303-recheck",
+   "title": "T303 recheck: the 174 wrong keys",
+   "task": "T303 · tech-pm only",
+   "kind": "t303",
+   "ref": "origin/v2-final",
+   "correction": true,
+   "question": "You marked this key wrong. Press 2 again and type the right answer, 1 if the key is fine after all, 3 if it cannot be answered.",
+   "hints": {
+    "key": "Recheck: 1 key is fine, 2 still wrong (type the correct answer first, in the one-at-a-time view), 3 cannot be answered.",
+    "nokey": "No key stored: press 2 and type the correct answer, or 3."
+   },
+   "choices": [
+    {
+     "value": "1",
+     "text": "Key correct",
+     "key": "1"
+    },
+    {
+     "value": "2",
+     "text": "Key wrong",
+     "key": "2"
+    },
+    {
+     "value": "3",
+     "text": "Cannot be answered (retire)",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "Note (optional): what is wrong, or why it cannot be answered.",
+   "group": "T303 · tech-pm only",
+   "only": "evals/t303/out/wrong_keys.jsonl"
+  },
+  {
    "id": "t303-keys",
    "title": "T303 unchecked answer keys",
    "task": "T303 · tech-pm only",

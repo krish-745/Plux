@@ -103,6 +103,9 @@ def t303_items(repo: Path, entry: dict) -> list[dict]:
     except (OSError, ValueError):
         model = {}
     ids = unchecked(bank)
+    if entry.get("only"):  # recheck set: just the questions listed in this file
+        keep = {json.loads(l)["question_id"] for l in (repo / entry["only"]).read_text(encoding="utf-8").splitlines() if l.strip()}
+        ids = [i for i in ids if i in keep]
     zero_checked = defaultdict(int)  # core courses with no checked question at all
     seen = defaultdict(int)
     for qid, q in bank["questions"].items():
