@@ -229,7 +229,9 @@ function LiveGoalsSheet() {
       <header className="pls-goal-h"><b>{g.name}</b><span className="pls-faint">{g.lead ? <span className="pls-role"><Icon name="flag" size={13} />Your lead</span> : g.own ? 'Exploring' : 'In the catalogue'}</span></header>
       <div className="pls-goal-part">
         <span className="pls-label">Evidence</span>
-        <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>
+        {g.of === 0 && g.plan_mode === 'outside'
+          ? <p className="pls-faint">Planned as outside steps (projects and practice beyond your courses), not cards.</p>
+          : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>}
         {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
       </div>
       <footer className="pls-goal-f">
