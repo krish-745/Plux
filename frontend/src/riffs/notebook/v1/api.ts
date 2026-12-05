@@ -40,6 +40,36 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 /** A block the server holds. Sample blocks (b1, in-2, own-3 …) never are, so nothing about them is ever POSTed. */
 export const isServerBlock = (b: Pick<Blk, 'id'>) => UUID.test(b.id)
 
+/** The one upload call (uploads.py, behind FUNDA_NOTE_UPLOADS). A file goes as multipart; the server's own words for each
+    refusal come back as a line to show. */
+export interface UploadOut { id: string; filename: string; media_type: string; text: string; message: string | null }
+export class UploadError extends Error {
+  constructor(public code: 'consent' | 'off' | 'big' | 'type' | 'utf8' | 'down', line: string) { super(line) }
+}
+export async function uploadNote(file: File, onProgress?: (done: number) => void, student = sid()): Promise<UploadOut> {
+  const form = new FormData()
+  form.append('file', file)
+  return new Promise<UploadOut>((resolve, reject) => {
+    const x = new XMLHttpRequest()
+    x.open('POST', `/api/students/${encodeURIComponent(student)}/notebook/uploads`)
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total)
+    x.onerror = () => reject(new UploadError('down', 'The server could not be reached. Nothing was uploaded.'))
+    x.onload = () => {
+      if (x.status === 201) return resolve(JSON.parse(x.responseText) as UploadOut)
+      const s = x.status
+      if (s === 428) return reject(new UploadError('consent', 'Uploads need your OK first.'))
+      if (s === 404) return reject(new UploadError('off', 'Uploads are switched off on this server.'))
+      if (s === 413) return reject(new UploadError('big', 'That file is too big for the server (192 KB).'))
+      if (s === 415) return reject(new UploadError('type', 'Only text notes (.txt, .md) and photos (PNG, JPEG, WebP) can be uploaded.'))
+      if (s === 422) return reject(new UploadError('utf8', 'That text file is not UTF-8, so it could not be read.'))
+      reject(new UploadError('down', 'The upload did not go through. Try again.'))
+    }
+    x.send(form)
+  })
+}
+export const giveConsent = (consented: boolean, student = sid()) =>
+  post<{ consented: boolean }>(`/api/students/${encodeURIComponent(student)}/notebook/consent`, { consented })
+
 const str = (x: unknown) => (typeof x === 'string' ? x : undefined)
 const minutesAgo = (iso: string, now: number) => {
   const t = Date.parse(iso)
@@ -71,7 +101,7 @@ export function fromRow(r: Row, now = Date.now()): Blk {
     home: (home && BOOKS.some((k) => k.id === home) ? home : BOOKS[0]!.id) as BookId,
     by: AUTHOR_IN[r.author] ?? 'saved',
     // content.text is the router's convention (tests, uploads); studio's report card saves a scene as {title, report}.
-    text: str(c.text) ?? str(c.title) ?? str(c.line) ?? str(c.q) ?? '',
+    text: str(c.text) ?? str(c.title) ?? str(c.line) ?? str(c.q) ?? (str(c.filename) ? `${str(c.filename)}: no text was read from this file` : ''),
     from: str(c.from) ?? (str(c.filename) ? `Uploaded ${str(c.filename)}` : 'Saved'),
     at: minutesAgo(r.created_at, now),
   }

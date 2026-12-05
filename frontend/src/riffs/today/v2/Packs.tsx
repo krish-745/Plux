@@ -41,6 +41,9 @@ function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
     return <li className="td-sock empty" {...hover}><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note"><span className="ui-status" data-state="done">{p.word} opened</span></span></span></span></li>
   }
   const open = (el: HTMLElement) => {
+    /* live: the server records the open and the screen says what the pack holds (state.ts openLive); the tear-open
+       ceremony draws a sample card, so it only plays while the backend is away */
+    if (liveOn(today)) return act.openPack(p.tier)
     const skill = activeSkills()[0]
     if (!skill) return
     act.openPack(p.tier)

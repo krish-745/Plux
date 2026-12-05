@@ -104,3 +104,7 @@ export function applyLive(live: LivePlan) {
   plan.live = live
   if (live.degree.live) plan.cgpa = live.degree.cpi ?? null
 }
+
+/** Buttons on sample content (the demo trail, cards and courses) do nothing real. While the student's own data is showing they are disabled, with the reason. */
+export const sampleOnly = () => !!plan.live?.live
+export const SAMPLE_WHY = 'Sample content: this isn’t part of your plan yet'

@@ -38,6 +38,7 @@ import { BEAM_GATHER, BEAM_IN } from './Beam'
 import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
+import { placeHref } from '@/base/places'
 import * as api from './api'
 import { ApiError, responseFor, type ApiNext, type ApiReveal } from './api'
 import { errText, makeSaves } from './saves'
@@ -424,13 +425,18 @@ export default function Flow() {
     }
     alive(run)
     await say(t('teachAsk'))
-    const topic = await ask<string | null>(
+    let topic = await ask<string | null>(
       (done) => <Teach onDone={(s) => done(s, s ?? t('teachNone'))} />,
       (text) => TEACHABLE.find((s) => s.toLowerCase().includes(text.toLowerCase().trim()) || text.toLowerCase().includes(s.toLowerCase().split(' ')[0]!))
     )
+    /* The test-out needs this pick saved first (the backend refuses a test-out without one). If the pick can't be
+       saved, soft() says so, and we carry on as "none": no test-out is offered, so nothing later runs into that refusal. */
     if (!quick()) {
       const code = topic ? TEACH_CODES.get(topic) ?? null : null
-      await use('save_teach', { subject: topic }, await soft<unknown>('save your strength', async () => api.teach(await draft(), code), { error: 'not saved' }))
+      const notSaved = { error: 'not saved' }
+      const saved = await soft<unknown>('save your strength', async () => api.teach(await draft(), code), notSaved)
+      await use('save_teach', { subject: topic }, saved)
+      if (saved === notSaved) topic = null
     }
     if (topic) {
       p.current.teach = topic
@@ -650,6 +656,7 @@ export default function Flow() {
     try {
       localStorage.setItem('funda.sid', rv.student_id) // the key sid() reads, so every page after this shows them
       localStorage.setItem('funda-student-id', rv.student_id)
+      localStorage.setItem('funda.sid', rv.student_id) // the key api/client.ts sid() reads: Today opens as this student
     } catch {
       /* private mode: the id is still on screen */
     }
@@ -658,7 +665,7 @@ export default function Flow() {
     await ask<void>((done) => <PlanCard reveal={rv} onDone={() => done(undefined, t('planGo'))} />)
     setStage('out')
     await wait(reduced() ? 0 : 900)
-    window.location.assign(`/riffs/today/v2?sid=${encodeURIComponent(rv.student_id)}`)
+    window.location.assign(`${placeHref('today')}?sid=${encodeURIComponent(rv.student_id)}`)
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */

@@ -31,6 +31,9 @@ const TOP_Y = CARD_H / 2 + 6
 /* deep enough for the lower ends of the wider arc; Plux's margin (today.css) moves with it */
 export const STAGE_H = 208 + (CARD_H - CARD_W)
 const COPIES = 3
+/** The loop always holds this many slots (the arc shows about ten cards), so a short week leaves gaps and never repeats a card. */
+export const MIN_SLOTS = 11
+export const loopSlots = (n: number) => Math.max(n, MIN_SLOTS)
 const BASE_SPEED = 56
 
 /** Where a card sits, by its distance along the arc from the top. Pure, for the test. */
@@ -61,7 +64,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
   /** real time (performance.now) Plux last started a spin, and how hard */
   spinAt: { at: number; k: number }
 }) {
-  const n = items.length
+  const n = loopSlots(items.length)
   const ring = useRef<HTMLDivElement>(null)
   const bob = useRef<HTMLDivElement>(null)
   const blur = useRef<SVGFEGaussianBlurElement>(null)
@@ -76,8 +79,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
   /* a pick glides the nearest copy of that card to the top */
   const pick = (id: string, k: number) => {
     const L = live.current
-    const i = items.findIndex((x) => x.id === id)
-    if (i < 0) return
+    if (!items.some((x) => x.id === id)) return
     const span = COPIES * n * PITCH
     let a = ((k - Math.floor(COPIES / 2) * n) * PITCH + L.p) % span
     a = ((a + span / 2) % span + span) % span - span / 2
@@ -208,7 +210,7 @@ export default function Wheel({ items, sel, onPick, spinAt }: {
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n, stage.run])
+  }, [n, items.length, stage.run])
 
   const all = Array.from({ length: COPIES }, (_, c) => items.map((it, i) => ({ it, k: c * n + i })))
   /* the dealt cards that fly in are today's, never the week's */

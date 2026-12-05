@@ -4,8 +4,8 @@
  */
 import { proxy } from 'valtio/vanilla'
 import type { LiveToday } from './api'
-import { liveAlts, liveStep, proofWeek, todoStatus } from './live'
-import { answerCard, openPackApi, todoAccept, todoDone, todoSkip } from './api'
+import { adaptPacks, liveAlts, liveStep, proofWeek, todoStatus, type RawPack } from './live'
+import { answerCard, endSession, openPackApi, startSession, todoAccept, todoDone, todoSkip } from './api'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
 export type Answer = 'right' | 'wrong' | 'unsure' | 'done' | 'later'
@@ -92,8 +92,15 @@ export const act = {
   pick(id: string) { today.sel = id },
   time(min: number) { today.min = min; today.alt = null },
   alt(st: Step | null) { today.alt = st },
-  start() { today.started = true },
-  finish() { today.started = false; today.stepDone = true },
+  start() {
+    today.started = true
+    if (liveOn(today)) void startSession(stepOf(today).min).catch(() => say('Couldn’t log the start on the server. Your plan is unchanged.'))
+  },
+  finish() {
+    today.started = false
+    today.stepDone = true
+    if (liveOn(today)) void endSession().catch(() => say('Couldn’t log that on the server. Try “I’m done” again later.'))
+  },
   answer(card: Card, option: string) {
     if (card.live && option !== 'Don’t know') return answerLive(card, option)
     today.picked[card.id] = option
@@ -111,7 +118,7 @@ export const act = {
   change(id: string, st: ChangeState) { today.changes[id] = st },
   openPack(t: Tier) {
     today.packs[t] = 'open'
-    if (liveOn(today)) void openPackApi(t).catch(() => { today.packs[t] = 'ready'; say('Couldn’t open the pack. Try again.') })
+    if (liveOn(today)) void openLive(t)
   },
   scenario(sc: Scenario) {
     Object.assign(today, { scenario: sc, sel: sc === 'comeback' ? WARM.id : 'step', started: false, stepDone: false, deck: {}, picked: {}, why: null, alt: null, slips: true, min: sc === 'slammed' ? 5 : 10 })
@@ -134,7 +141,20 @@ export function ics(title: string, start: string, end: string, where: string): s
 }
 
 /** A short notice on screen (loaded when needed, so the rules above stay free of the glass layer). */
-const say = (m: string) => void import('@/base/glass').then((g) => g.toast(m))
+const say = (m: string, description?: string) => void import('@/base/glass').then((g) => g.toast(m, description ? { description } : undefined))
+
+/** A live pack: the server records the open and answers with the new charge and what the pack holds. */
+async function openLive(t: Tier) {
+  try {
+    const r = (await openPackApi(t)) as { packs?: RawPack[] }
+    const p = r.packs?.find((x) => x.tier === t)
+    if (today.live && r.packs) today.live = { ...today.live, packs: { list: adaptPacks(r), on: true } }
+    say(`${p?.word ?? t} pack opened and counted`, 'Its prizes aren’t handed out yet, so nothing was added to your account.')
+  } catch {
+    today.packs[t] = 'ready'
+    say('Couldn’t open the pack. Try again.')
+  }
+}
 
 /** A live card: the server grades the pick; the reply carries the right answer and its worked solution. */
 async function answerLive(card: Card, option: string) {

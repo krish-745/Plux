@@ -733,7 +733,8 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
 
 @router.post("/{draft_id}/check/skip")
 def check_skip(draft_id: str) -> dict:
-    """The student would rather not be checked now. Claims stay "you said", nothing is recorded as tested."""
+    """The student would rather not be checked now. The rest of the check is skipped: claims stay "you said", and answers
+    already given stay as placement evidence (build_profile reads them). `finish` works after this."""
     d = _open(draft_id)
     w = world()
     subs, cs = _state(w, d["facts"] or {}, d["check_state"] or {})

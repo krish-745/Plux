@@ -63,6 +63,7 @@ import DegreeDist from './Degree'
 import Sheets from './Sheets'
 import { loadPlan } from './api'
 import { live } from '@/base/placeKeep'
+import OfflineNotice from '@/api/OfflineNotice'
 
 /** the rail's row pitch: one distance per row */
 const ROW = 58
@@ -278,6 +279,7 @@ export default function Plan() {
       <OpenCardLayer />
       <GlassPills />
       <Toaster />
+      <OfflineNotice />
       <div className="pl-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', plan.scenario === s.id && 'picked')} onClick={() => (act.scenario(s.id), url.set('sc', s.id))}>{s.word}</button>)}
       </div>
