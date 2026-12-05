@@ -253,6 +253,7 @@ function Report({ v, checks, onLeave, again }: { v: Venture; checks: ApiStudioCh
   return (
     <main className="ar1-room is-end pt1-room">
       <StudioReport
+        saved="Recorded in your Arena record"
         title={title}
         sub="Code checked what it can. The rest is a rubric, and a pitch only ever counts as practice."
         artefact={<Said pitch={pitch} answers={answers} qs={qs} v={v} />}
@@ -267,7 +268,6 @@ function Report({ v, checks, onLeave, again }: { v: Venture; checks: ApiStudioCh
           <button type="button" className="pill small" onClick={again}>Pitch it again</button>
           <button type="button" className="pill small ghosted" onClick={() => toast('Pitching, opened in the Notebook')}><Icon name="book" size={14} /> Learn this</button>
         </>}
-        saved="Saved to your Notebook · Practised"
         onLeave={onLeave}
       />
     </main>

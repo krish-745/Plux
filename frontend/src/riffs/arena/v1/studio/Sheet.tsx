@@ -358,6 +358,7 @@ function Report({ kase, cells, vals, cs, onBack, onLeave }: {
   return (
     <main className="ar1-room is-end sh1-room is-report">
       <StudioReport
+        saved="Recorded in your Arena record"
         title={n === cs.length ? 'The numbers hold.' : `${n} of ${cs.length} hold up.`}
         sub={<>{kase.tab}: at {show(vals.B2, '₹')} a month, one {kase.who} is worth {show(t.ltv, '₹')} and costs {show(vals.B4, '₹')} to get. That’s {show(t.ratio, '×')} back, earned in {show(t.payback, 'months')} months. {yes ? 'Worth getting.' : 'Not yet worth getting.'}</>}
         artefact={<Grid cells={cells} vals={vals} pins={pinsOf(cs)} mini />}
@@ -370,7 +371,6 @@ function Report({ kase, cells, vals, cs, onBack, onLeave }: {
           practised: true,
         }]}
         next={next}
-        saved="Saved to your Notebook, under Numbers"
         acts={<button type="button" className="pill small" onClick={onBack}>Back to the sheet</button>}
         onLeave={onLeave}
       />

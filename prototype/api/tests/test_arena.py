@@ -138,3 +138,35 @@ def test_the_oa_mock_run_is_recorded_as_counted(client):
     assert home["played"][-1]["state"] == "counted" and home["played"][-1]["headline"].startswith("4 of 5")
     assert home["levels"]["Problem solving"]["level"] == 3 and home["levels"]["Speed"]["level"] == 4
     _clear()
+
+
+def test_a_room_only_answers_for_the_questions_it_served(client):
+    _clear()
+    item = "quiz_q_made_up__trees_properties"
+    assert client.post(f"{URL}/practice/trees/check", json={"item_id": item, "response": 0}).status_code == 409  # nothing served yet
+    paper = client.get(f"{URL}/paper/osmid").raise_for_status().json()["questions"][0]["item_id"]
+    desk = client.get(f"{URL}/practice/trees").raise_for_status().json()["questions"]
+    assert paper not in {q["item_id"] for q in desk}
+    # a question from another room is no oracle: no key, no verdict, nothing recorded
+    assert client.post(f"{URL}/practice/trees/check", json={"item_id": paper, "response": 0}).status_code == 403
+    assert client.post(f"{URL}/practice/trees/check", json={"item_id": paper, "shown": True}).status_code == 403
+    assert client.post(f"{URL}/practice/trees/finish", json={"tries": [{"item_id": paper, "response": 0}]}).status_code == 403
+    assert client.post(f"{URL}/paper/osmid/submit", json={"answers": [{"item_id": desk[0]["item_id"], "response": 0}]}).status_code == 403
+    assert client.get(URL).json()["played"] == []
+    # finishing closes the set: the same desk can't be recorded twice
+    q = desk[0]["item_id"]
+    client.post(f"{URL}/practice/trees/finish", json={"tries": [{"item_id": q, "response": 0}]}).raise_for_status()
+    assert client.post(f"{URL}/practice/trees/finish", json={"tries": [{"item_id": q, "response": 0}]}).status_code == 409
+
+
+def test_the_mock_run_follows_what_was_graded(client):
+    """record_mock is what main.mock_submit calls with the graded result: over time is practice, a blank caps Speed."""
+    _clear()
+    arena.record_mock(SID, right=4, of=5, answered=4, seconds=300, minutes=20, within=True)
+    arena.record_mock(SID, right=5, of=5, answered=5, seconds=3600, minutes=20, within=False)
+    arena.record_mock(SID, right=0, of=3, answered=0, seconds=10, minutes=20, within=True)
+    home = client.get(URL).json()
+    first, over, blank = home["played"]
+    assert (first["state"], over["state"], blank["state"]) == ("counted", "practice", "counted") and over["headline"].endswith("so practice.")
+    levels = home["levels"]  # newest run first: the blank, fast submit scored Speed 0, not 4
+    assert levels["Speed"]["level"] == 0 and levels["Problem solving"]["level"] == 0

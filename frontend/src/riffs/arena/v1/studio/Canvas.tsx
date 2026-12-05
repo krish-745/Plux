@@ -320,6 +320,7 @@ export default function CanvasRoom({ goal, onLeave }: { goal: GoalId; onLeave: (
     return (
       <main className="ar1-room cv1-room is-report">
         <StudioReport
+        saved="Recorded in your Arena record"
           title={n === checks.length ? 'Every fix measures right.' : `${WORD[n]} fixed, ${WORD[checks.length - n]!.toLowerCase()} still off.`}
           sub={<>{copy.app}’s sign-up, as you handed it in. Each pin marks where code measured.</>}
           artefact={<div className="cv1-mini"><Board spec={spec} copy={copy} checks={checks} still /></div>}

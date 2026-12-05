@@ -71,6 +71,7 @@ export default function PadRoom({ goal, upcoming, onLeave }: { goal: GoalId; upc
     return (
       <main className="pd1-room is-done">
         <StudioReport
+        saved="Recorded in your Arena record"
           title={passed === checks.length ? 'All five checks pass.' : missWord(miss!, n, q)}
           sub={<>{n} words in {paragraphs(text).length} paragraphs{exam ? `, for ${exam}` : ''}. Code marked the checks first. The read on content after it is Practised, so it doesn’t move a level on its own.</>}
           artefact={<Sheet q={q} text={text} checks={checks} pins mode="report" />}

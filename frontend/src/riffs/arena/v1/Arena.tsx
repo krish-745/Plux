@@ -60,7 +60,7 @@ import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, ROOMS, STUDIO, type GoalId } from './data'
 import { axesLive, loadHome, playedOf, type ApiHome } from './api'
-import { Loading, Notice } from './Wait'
+import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
@@ -220,7 +220,7 @@ export default function Arena() {
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    loadHome().then(setHome).catch(() => setFailed(true))
+    loadHome().then((h) => { fresh.levels = null; setHome(h) }).catch(() => setFailed(true))
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'

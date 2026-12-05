@@ -32,7 +32,7 @@ def test_canvas_measures_contrast_target_grid():
     assert [c["pass"] for c in st.canvas(planted)] == [False] * 5
     fixed = {"bodyInk": "#595959", "buttonH": 44, "gap": 16, "secondary": "link", "error": True}
     out = st.canvas(fixed)
-    assert all(c["pass"] for c in out) and out[0]["note"].startswith("7.")
+    assert all(c["pass"] for c in out) and out[0]["note"] == "7 : 1"  # the browser prints 7, not 7.0
     assert st.contrast("#000000") == 21.0
     assert not st.canvas({**fixed, "bodyInk": "not a colour"})[0]["pass"]
 
@@ -61,6 +61,10 @@ def test_sheet_formulas_are_worked_out_here_not_trusted():
     assert not bad["margin"]["pass"] and bad["margin"]["note"] == "Works out to 140"
     assert not bad["verdict"]["pass"] and not bad["why"]["pass"]
     assert st.evaluate({"B2": "=B2"})["B2"] == {"err": "#CYCLE!"}
+    assert st.evaluate({"B8": "=B2-A2"})["B8"] == {"err": "#VALUE!"}  # a label cell is text
+    assert st.evaluate({"B8": "=B2-"})["B8"] == {"err": "#ERROR!"} and st.evaluate({"B8": "=Z99"})["B8"] == {"err": "#REF!"}
+    assert st.evaluate({"B2": "nan", "B3": "1_000", "B4": "inf"}) | {} and all(
+        isinstance(st.evaluate({"B2": t})["B2"], str) for t in ("nan", "1_000", "inf"))
     assert st.evaluate({"B2": "=1/0"})["B2"] == {"err": "#DIV/0!"}
 
 
@@ -79,3 +83,27 @@ def test_handin_route_rechecks_and_records_practised(client):
     assert [m["room"] for m in home["played"]][-2:] == ["canvas", "pad"] and home["levels"] == {}
     with db.connect() as conn:
         conn.execute("DELETE FROM p1_arena_runs WHERE student_id=%s", (SID,))
+
+
+def test_pad_parity_with_the_browsers_cases():
+    fill = lambda n: " ".join(["word"] * n)  # noqa: E731
+    t = "Four people, one product.\n\nMicroservices help each part scale and deploy alone.\n\nHowever they cost a lot of overhead for four people.\n\nSo I would start with one service and split later."
+    assert st.pad_roles(t) == ["opening", "for", "against", "decision"]
+    assert st.pad_roles("A.\n\nIt helps.\n\nThe end.") == ["opening", "for", "close"]
+    full = f"{fill(30)}\n\nIt helps because {fill(30)}\n\nHowever it costs {fill(30)}\n\nSo I would {fill(37)}"
+    assert [c["pass"] for c in st.pad(full)] == [True] * 5
+    over = st.pad(fill(160))
+    assert not over[0]["pass"] and over[0]["note"] == "160 words"
+
+
+def test_pitch_parity_with_the_browsers_cases():
+    sample = ("College clubs run on WhatsApp and lose every sign-up. I built Huddle for my own club, and about 40,000 colleges "
+              "have the same problem. We are raising ₹25 lakh to hire two campus reps and pay the server bill for a year, "
+              "then grow club by club across every campus that we can reach from here.")
+    answers = ["From the government list of colleges, which I counted myself."] * 4
+    assert [(c["id"], c["pass"]) for c in st.pitch("backend", sample, answers)] == [(k, True) for k in ("time", "cust", "market", "ask", "answers")]
+    assert "40,000 colleges" in st.pitch("backend", sample, answers)[2]["note"] and "₹25 lakh" in st.pitch("backend", sample, answers)[3]["note"]
+    long = " ".join(["clubs ₹20 lakh raising"] * 500)
+    assert not st.pitch("backend", long, [])[0]["pass"]
+    assert not st.pitch("backend", sample, ["Yes.", *answers[1:]])[-1]["pass"]
+    assert st.pitch("backend", sample, answers)[0]["note"].endswith("at 150 words a minute")

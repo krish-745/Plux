@@ -211,6 +211,7 @@ function End({ done, goal, levels, axis, onLeave, again }: { done: SprintDone; g
   return (
     <main className="ar1-room is-end gm1-end">
       <StudioReport
+        saved="Recorded in your Arena record"
         title={<>Score {num(score)}, {reached} reached.</>}
         sub={ghost ? <>{(d ?? 0) > 0 ? `${d} past your best.` : d === 0 ? 'Level with your best.' : `${-(d ?? 0)} short of your best.`} Your ghost waited until now.</> : <>Your first run. It is your ghost from here.</>}
         artefact={

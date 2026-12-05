@@ -93,7 +93,7 @@ def canvas(spec: dict) -> list[dict]:
     h, gap = int(spec.get("buttonH", 0)), int(spec.get("gap", 0))
     link, err = spec.get("secondary") == "link", bool(spec.get("error"))
     return [
-        _check("contrast", "Body text reads at 4.5 : 1", r >= 4.5, f"{r} : 1"),
+        _check("contrast", "Body text reads at 4.5 : 1", r >= 4.5, f"{r:g} : 1"),
         _check("target", "The button is 24 px tall or more", h >= 24, f"{h} px"),
         _check("grid", f"Spacing sits on the {GRID} px grid", gap % GRID == 0, f"{gap} px"),
         _check("primary", "One primary action", link, "Learn more is a link" if link else "Two buttons look equally important"),
@@ -147,6 +147,7 @@ _FIXED_ADDR = {"A1", "B1", "C1", "A2", "A3", "A4", "A5", "A7", "B7", "C7", "A8",
 OUT_ROWS = {"margin": 8, "life": 9, "ltv": 10, "payback": 11, "ratio": 12}
 OUT_LABEL = {"margin": "Margin a month", "life": "Months a customer stays", "ltv": "Lifetime value",
              "payback": "Months to earn it back", "ratio": "Lifetime value ÷ cost"}
+_NUMERIC = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?", re.I)
 _TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?%?)|([A-Z]+\d+)|([+\-*/()]))")
 
 
@@ -180,7 +181,7 @@ def evaluate(cells: dict[str, str]) -> dict[str, object]:
         if a in out:
             return out[a]
         if a in _FIXED_ADDR:
-            return ""
+            return "label"  # a label cell is text, so a formula that reads it is #VALUE!, as in the browser
         m = re.fullmatch(r"([A-D])(\d+)", a)
         if not m or not 1 <= int(m.group(2)) <= SHEET_ROWS:
             return {"err": "#REF!"}
@@ -198,10 +199,7 @@ def evaluate(cells: dict[str, str]) -> dict[str, object]:
             return ""
         if not s.startswith("="):
             t = re.sub(r"[₹,%\s]", "", s).replace("−", "-")
-            try:
-                return float(t) if t else s
-            except ValueError:
-                return s
+            return float(t) if t and _NUMERIC.fullmatch(t) else s
         toks = _lex(s[1:])
         if not toks:
             return {"err": "#ERROR!"}

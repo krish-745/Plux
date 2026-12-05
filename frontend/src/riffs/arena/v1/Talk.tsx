@@ -20,16 +20,19 @@ import { Cells, Clock, OpponentCard, RubricRow, TapeMove, type CellState, type O
 import { scoreTalk, type ApiCriterion, type ApiLevel } from './api'
 import type { GoalId } from './data'
 import { Notice, useMoved } from './Wait'
-import { REFLEX, SCRIPT } from '@/mvp/arena'
+import { REFLEX, sessionOf } from '@/mvp/arena'
+
+type Line = { them: string; you: string }
 
 const SCORING = [{ label: 'Plux steps back out of the part', secs: 1 }, { label: 'Scoring each criterion', secs: 1 }, { label: 'Finding your words for each', secs: 1 }]
 
 type Scored = { headline: string; criteria: ApiCriterion[] }
 
 const studentTurns = (msgs: readonly ChatMsg[]) => msgs.filter((m) => m.role === 'user').length
-const ROUNDS = SCRIPT.length - 1
 
-function script(): Script {
+/* each room plays its own script (the viva asks about your project, the pitch is a pitch), not the rate limiter's */
+function script(SCRIPT: Line[]): Script {
+  const ROUNDS = SCRIPT.length - 1
   return {
     open: [{ say: SCRIPT[0]!.them }],
     suggestions: (msgs) => {
@@ -51,7 +54,8 @@ export default function TalkRoom({ o, room, goal, levels, axis, onLeave }: { o: 
 }
 
 function Round({ o, room, goal, levels, axis, onLeave, again }: { o: Opponent; room: string; goal: GoalId; levels: Record<string, ApiLevel>; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
-  const s = useMemo(script, [])
+  const sc = sessionOf(room).script
+  const s = useMemo(() => script(sc), [sc])
   const [phase, setPhase] = useState<'live' | 'scoring' | 'done'>('live')
   const [scored, setScored] = useState<Scored | 'failed' | null>(null)
   const turns = useRef<{ who: 'you' | 'them'; text: string }[]>([])
@@ -71,7 +75,7 @@ function Round({ o, room, goal, levels, axis, onLeave, again }: { o: Opponent; r
         ? <Report o={o} scored={scored} goal={goal} levels={levels} axis={axis} onLeave={onLeave} again={again} />
         : phase === 'done' && scored === 'failed'
           ? <Notice title="Your round didn’t get scored." line="The server couldn’t be reached. What you said is still here." onRetry={send} onLeave={onLeave} />
-          : <Live o={o} phase={phase === 'scoring' ? 'scoring' : 'live'} ready={scored !== null} onEnd={end} onScored={() => setPhase('done')} onLeave={onLeave} />}
+          : <Live o={o} sc={sc} phase={phase === 'scoring' ? 'scoring' : 'live'} ready={scored !== null} onEnd={end} onScored={() => setPhase('done')} onLeave={onLeave} />}
     </ChatProvider>
   )
 }
@@ -86,10 +90,11 @@ function useClock(total: number) {
   return left
 }
 
-function Live({ o, phase, ready, onEnd, onScored, onLeave }: { o: Opponent; phase: 'live' | 'scoring'; ready: boolean; onEnd: (msgs: readonly ChatMsg[]) => void; onScored: () => void; onLeave: () => void }) {
+function Live({ o, sc, phase, ready, onEnd, onScored, onLeave }: { o: Opponent; sc: Line[]; phase: 'live' | 'scoring'; ready: boolean; onEnd: (msgs: readonly ChatMsg[]) => void; onScored: () => void; onLeave: () => void }) {
   const chat = useChat()
   const left = useClock(o.mins * 60)
   const n = studentTurns(chat.msgs)
+  const ROUNDS = sc.length - 1
   const over = n >= ROUNDS && !chat.running && !chat.typing
   const [held, setHeld] = useState(false)
   const [step, setStep] = useState(0)

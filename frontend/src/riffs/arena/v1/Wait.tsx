@@ -33,6 +33,10 @@ export function Notice({ title, line, onRetry, onLeave }: { title: string; line:
 
 export interface Moved { k: string; from: number; to: number }
 
+/** The levels as the server last said them after a run. A second round in the same room starts from these, not from what the
+ *  room opened with; the page clears it whenever it reads the record again. */
+export const fresh: { levels: Record<string, ApiLevel> | null } = { levels: null }
+
 /** The level of each axis this run scored, before it (what the room opened with) and after it (read from the server now). */
 export function useMoved(goal: GoalId, scored: string[], before: Record<string, ApiLevel>, enabled: boolean): Moved[] | null {
   const [rows, setRows] = useState<Moved[] | null>(null)
@@ -43,7 +47,9 @@ export function useMoved(goal: GoalId, scored: string[], before: Record<string, 
       .then((h) => {
         if (!alive) return
         const mine = scored.filter((k) => k in LEVELS[goal])
-        setRows(mine.map((k) => ({ k, from: before[k]?.level ?? 0, to: h.levels[k]?.level ?? before[k]?.level ?? 0 })))
+        const was = fresh.levels ?? before
+        setRows(mine.map((k) => ({ k, from: was[k]?.level ?? 0, to: h.levels[k]?.level ?? was[k]?.level ?? 0 })))
+        fresh.levels = h.levels
       })
       .catch(() => alive && setRows([]))
     return () => {

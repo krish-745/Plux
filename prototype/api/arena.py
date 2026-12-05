@@ -90,15 +90,20 @@ def _level_of(fraction: float) -> int:
     return max(0, min(4, round(4 * fraction)))
 
 
-def record_mock(sid: str, *, right: int, of: int, seconds: float, minutes: int, room: str = "oa") -> None:
-    """The OA mock's own run, written by the server that graded it (main.mock_submit)."""
+def record_mock(sid: str, *, right: int, of: int, seconds: float, minutes: int, answered: int | None = None,
+                within: bool = True, room: str = "oa") -> None:
+    """The OA mock's own run, written by the server that graded it (main.mock_submit). `of` is what was handed in.
+    Over time it counts as practice, as the engine's own evidence does; Speed needs every question answered."""
     if of <= 0:
         return
+    answered = of if answered is None else answered
     used = seconds / (minutes * 60) if minutes else 1
-    speed = 4 if used <= 0.5 else 3 if used <= 0.75 else 2 if used <= 1.0 else 1
+    speed = 0 if answered == 0 else 4 if used <= 0.5 else 3 if used <= 0.75 else 2 if used <= 1.0 else 1
+    if answered < of:
+        speed = min(speed, 2)
     wrong = of - right
-    head = f"{right} of {of} right." + (" Clean." if not wrong else "")
-    record_run(sid, room=room, kind="mock", state="counted", headline=head, score=right, of=of,
+    head = f"{right} of {of} right." + (" Clean." if not wrong else "") + ("" if within else " Over time, so practice.")
+    record_run(sid, room=room, kind="mock", state="counted" if within else "practice", headline=head, score=right, of=of,
                axes={"Problem solving": {"level": _level_of(right / of), "note": f"{right} of {of} right"},
                      "Speed": {"level": speed, "note": f"{round(seconds / 60, 1)} of {minutes} minutes used"}},
                detail={"seconds": round(seconds), "recipe": RECIPE})
@@ -250,6 +255,33 @@ def _seen_in_practice(sid: str, room: str) -> list[str]:
     return seen
 
 
+def _serve(sid: str, room: str, kind: str, items: list[str]) -> UUID:
+    """Remember which questions this desk or paper handed out, so a check or a submit can only be about those (the
+    answer key never leaves for a question that was not served here). One open set per room; asking again replaces it."""
+    rid = uuid4()
+    with db.connect(autocommit=False) as conn:
+        conn.execute("DELETE FROM p1_arena_runs WHERE student_id=%s AND room=%s AND kind=%s AND finished_at IS NULL", (sid, room, kind))
+        conn.execute("""INSERT INTO p1_arena_runs (id, student_id, room, kind, title, state, headline, detail)
+                        VALUES (%s,%s,%s,%s,%s,'live','',%s)""",
+                     (rid, sid, room, kind, TITLES.get(room, room), Jsonb({"served": items, "served_at": _now()})))
+    return rid
+
+
+def _served(sid: str, room: str, kind: str) -> tuple[UUID, list[str]]:
+    with db.cursor() as cur:
+        cur.execute("SELECT id, detail FROM p1_arena_runs WHERE student_id=%s AND room=%s AND kind=%s AND finished_at IS NULL "
+                    "ORDER BY created_at DESC LIMIT 1", (sid, room, kind))
+        row = cur.fetchone()
+    if row is None:
+        raise HTTPException(409, "open this room first; nothing was served")
+    return row["id"], row["detail"]["served"]
+
+
+def _only_served(items: list[str], ids: list[str]) -> None:
+    if not set(ids) <= set(items):
+        raise HTTPException(403, "that question was not served in this room")
+
+
 @router.get("/practice/{room}")
 def practice_set(sid: str, room: str) -> dict:
     _sid(sid)
@@ -257,6 +289,7 @@ def practice_set(sid: str, room: str) -> dict:
     qs = _questions(cfg["skills"], cfg["n"], past=False, exclude=_seen_in_practice(sid, room))
     if len(qs) < cfg["n"]:  # the desk has run out of fresh questions: start the bank over rather than go empty
         qs = _questions(cfg["skills"], cfg["n"], past=False, exclude=[])
+    _serve(sid, room, "practice", [q["item_id"] for q in qs])
     return {"room": room, "title": TITLES[room], "questions": qs}
 
 
@@ -265,6 +298,7 @@ def practice_check(sid: str, room: str, body: Pick) -> dict:
     """One answer, graded by code; `shown` reveals instead (no evidence either way, remembered like main.submit)."""
     _sid(sid)
     _practice(room)
+    _only_served(_served(sid, room, "practice")[1], [body.item_id])
     out = _check_one(body.item_id, body.response, body.shown)
     if body.shown:
         with db.cursor() as cur:
@@ -278,10 +312,12 @@ def practice_finish(sid: str, room: str, body: Finish) -> dict:
     """Re-grade the desk from the item ids and picks, record it. Practice never moves a level; it feeds the solo rate."""
     _sid(sid)
     _practice(room)
+    served_id, served = _served(sid, room, "practice")
+    _only_served(served, [t.item_id for t in body.tries])
     rows = [{**_check_one(t.item_id, t.response, t.shown), "hints": t.hints} for t in body.tries]
     alone = sum(1 for r in rows if r["correct"] and not r["hints"])
     head = f"{alone} of {len(rows)} alone." + (" Hints cost nothing." if alone < len(rows) else " No nudges needed.")
-    rid = record_run(sid, room=room, kind="practice", state="practice", headline=head, score=alone, of=len(rows),
+    rid = record_run(sid, room=room, kind="practice", state="practice", headline=head, score=alone, of=len(rows), run_id=served_id,
                      detail={"alone": alone, "tried": len(rows), "items": [t.item_id for t in body.tries],
                              "tries": [{"correct": r["correct"], "hints": r["hints"], "shown": r["shown"]} for r in rows]})
     solo = _solo(_runs(sid))
@@ -304,6 +340,7 @@ def paper_set(sid: str, room: str) -> dict:
     qs = _questions(cfg["skills"], cfg["n"], past=True, exclude=_seen_in_practice(sid, room))
     if len(qs) < cfg["n"]:
         qs = _questions(cfg["skills"], cfg["n"], past=True, exclude=[])
+    _serve(sid, room, "paper", [q["item_id"] for q in qs])
     return {"room": room, "title": TITLES[room], "minutes": cfg["minutes"], "questions": qs,
             "ready": len(qs) > 0, "why": None if qs else "No past-paper question of this paper can be graded by code yet."}
 
@@ -320,6 +357,8 @@ def paper_submit(sid: str, room: str, body: Paper) -> dict:
     so this paper does not move a skill's proof on its own."""
     _sid(sid)
     cfg = _paper(room)
+    served_id, served = _served(sid, room, "paper")
+    _only_served(served, [a.item_id for a in body.answers])
     rows = []
     for a in body.answers:
         rows.append(_check_one(a.item_id, a.response, False) if a.response is not None
@@ -327,7 +366,7 @@ def paper_submit(sid: str, room: str, body: Paper) -> dict:
     right = sum(1 for r in rows if r["correct"])
     used = body.seconds / (cfg["minutes"] * 60)
     rid = record_run(sid, room=room, kind="paper", state="practice", headline=f"{right} of {len(rows)} right.",
-                     score=right, of=len(rows),
+                     score=right, of=len(rows), run_id=served_id,
                      axes={"Problem solving": {"level": _level_of(right / max(1, len(rows))), "note": f"{right} of {len(rows)} right"},
                            "Speed": {"level": 4 if used <= 0.5 else 3 if used <= 0.75 else 2 if used <= 1 else 1,
                                      "note": f"{round(body.seconds / 60, 1)} of {cfg['minutes']} minutes used"}},

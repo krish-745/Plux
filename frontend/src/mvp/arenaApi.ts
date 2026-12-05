@@ -29,8 +29,7 @@ export function toMockQuestions(input: MockEnvelope | null | undefined, fallback
 }
 
 export interface MockResult { item_id: string; correct: boolean; answer?: string | null; solution?: string | null; topic_name?: string }
-export interface MockMissed { item_id: string; answer?: string | null; solution?: string | null }
-export interface MockGrading { results?: MockResult[]; missed?: MockMissed[]; right?: number; of?: number }
+export interface MockGrading { results?: MockResult[]; right?: number; of?: number }
 
 /** The option index the server's answer text names: "B. text" (grading.answer_text), else the option with that text. */
 function answerIndex(answer: string | null | undefined, options: string[]): number {
@@ -48,11 +47,8 @@ export function gradeMock(qs: MockQ[], answers: Record<string, number | null | u
   const byId = new Map((grading?.results ?? []).map((r) => [r.item_id, r]))
   return qs.map((q) => {
     const r = byId.get(q.id)
-    // Unanswered items have no result; the server sends their key under `missed` once the test is handed in.
-    if (!r) {
-      const m = (grading?.missed ?? []).find((x) => x.item_id === q.id)
-      return m ? { ...q, right: answerIndex(m.answer, q.options), why: m.solution ?? q.why } : q
-    }
+    // GAP: unanswered items get no result, so their answer stays unknown (backend: no route reveals an item's key).
+    if (!r) return q
     const pick = answers[q.id]
     let right = answerIndex(r.answer, q.options)
     if (r.correct && typeof pick === 'number') right = pick

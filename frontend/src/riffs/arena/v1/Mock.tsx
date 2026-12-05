@@ -129,7 +129,7 @@ function Live({ goal, levels, isPaper, minutes, first, onLeave }: { o: Opponent;
           <div className="ar1-marking"><StepLoader steps={MARKING} at={step} /></div>
         </main>
       )
-    return <Result qs={qs} short={isPaper ? 'the OS paper' : 'the OA mock'} goal={goal} levels={levels} answers={answers} flags={flags} onLeave={onLeave} />
+    return <Result qs={qs} isPaper={isPaper} goal={goal} levels={levels} answers={answers} flags={flags} onLeave={onLeave} />
   }
 
   const pick = (i: number) => setAnswers((a) => ({ ...a, [q.id]: i }))
@@ -175,7 +175,7 @@ function Live({ goal, levels, isPaper, minutes, first, onLeave }: { o: Opponent;
   )
 }
 
-function Result({ qs, short, goal, levels, answers, flags, onLeave }: { qs: MockQ[]; short: string; goal: GoalId; levels: Record<string, ApiLevel>; answers: Answers; flags: string[]; onLeave: () => void }) {
+function Result({ qs, isPaper, goal, levels, answers, flags, onLeave }: { qs: MockQ[]; isPaper: boolean; goal: GoalId; levels: Record<string, ApiLevel>; answers: Answers; flags: string[]; onLeave: () => void }) {
   const m = mark(qs, answers)
   const keep = saveable(qs, answers, flags)
   const worst = qs.find((q) => m.wrong.includes(q.id))
@@ -194,7 +194,7 @@ function Result({ qs, short, goal, levels, answers, flags, onLeave }: { qs: Mock
           <div className="ar1-end-block">
             <h2>What it changed</h2>
             {moves === null ? <p className="ar1-end-sub">Reading your levels</p> : moves.map((x) => <TapeMove key={x.k} k={x.k} from={x.from} to={x.to} />)}
-            <p>{moved ? `${m.right} checks toward proof on ${short}. One run never proves a skill on its own.` : 'Marked by code and recorded. Your level holds until the next run.'}</p>
+            <p>{isPaper ? 'Marked by code and recorded as practice, so it never lifts a level past Solid.' : moved ? `${m.right} checks toward proof on the OA mock. One run never proves a skill on its own.` : 'Marked by code and recorded. Your level holds until the next run.'}</p>
           </div>
           {worst && (
             <div className="ar1-end-block">
