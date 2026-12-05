@@ -9,6 +9,7 @@ import CardFront from '@/mvp/CardFront'
 import { DeckFace, OpenFace } from '@/mvp/PlainCard'
 import { useTrack } from './store'
 import { look } from './look'
+import { boardHref } from '@/live/href'
 
 /** /mvp: one small glyph per proof state, drawn like the icon set (24 grid, 1.75 stroke, round caps), always next to its word. */
 export function ProofGlyph({ proof }: { proof: Proof }) {
@@ -98,7 +99,7 @@ export default function SkillCard({ skill, big, proof, note, style }: { skill: S
               ))}
             </span>
           )}
-          <a href="#board" className="pill small dark sc-go">
+          <a href={boardHref(skill.id)} className="pill small dark sc-go">
             {shown === 'fading' ? 'Review' : shown === 'new' ? 'Start' : 'Practise'}
           </a>
         </span>

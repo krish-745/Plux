@@ -20,3 +20,6 @@ next-env.d.ts
 
 # design-review screenshots (scripts/shots.mjs)
 .shots/
+
+# speech models and runtimes, fetched at build (src/voice/stt.ts); never committed
+/public/speech/

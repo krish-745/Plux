@@ -20,6 +20,7 @@ import PlanRail from '@/mvp/PlanRail'
 import Trail from '@/mvp/Trail'
 import { ExamPaper, GoalsView, Runway } from '@/mvp/PlanMore'
 import { JOURNEY_NAME } from '@/mvp/readiness'
+import { boardHref } from '@/live/href'
 
 type State = 'proven' | 'going' | 'new' | 'shaky'
 interface Skill { id: string; label: string; x: number; y: number; state: State; ev: string }
@@ -301,7 +302,7 @@ export default function MapScreen() {
                         {WORD[sel.state]}. {sel.ev}
                       </small>
                     </div>
-                    <a href="#board" className="pill small paper">
+                    <a href={boardHref(sel.id)} className="pill small paper">
                       {sel.state === 'new' ? 'Start' : 'Practise'}
                     </a>
                   </aside>

@@ -36,7 +36,10 @@ import { candidates, exploring, rank } from '@/mvp/next'
 import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
-import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
+import { LEAD_MS, parseFocus, plain } from '@/scenes/focus'
+import { charOfWord, drawPlan, strokeFloor, voice } from '@/voice'
+import { useMicrophone } from 'voice-glow'
+import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
@@ -45,6 +48,12 @@ import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUn
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
 import '@/mvp/board-clean.css'
 import { useTrack } from './store'
+import { MOCK_LESSONS } from '@/live/mock'
+import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
+import { LiveClient, bases, studentFor } from '@/live/client'
+import LiveStage from '@/live/LiveStage'
+import type { BeatName, ServerEvent, Transport, TurnMode } from '@/live/types'
+import { frameOf } from '@/scenes/SceneView'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
 type Stage = 'none' | 'ask' | 'ladder' | 'sayback' | 'catch'
@@ -132,10 +141,15 @@ function createBoard(mvp = false, showTour = true) {
     sWalk: -1,
     sMark: [] as string[],
     sEvidence: [] as LessonEvidence[],
-    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number; stamp: Stamp | null }
+    sResult: null as null | { proof: 'proven' | 'practising' | 'unchanged'; paid: number; stamp: Stamp | null },
+    /* Live lessons (src/live): what the backend has put on the board around the drawing, and how the lesson was made
+       (the agent's tool calls, the source, the latency), for the quiet "how this was made" line on the title. */
+    board: emptyBoard() as LiveBoardState,
+    made: [] as string[],
+    via: '' as Transport | ''
   })
   /* The scene itself stays out of the store: it's data the loop reads, not state the page tracks. */
-  const X = { loaded: null as Loaded | null }
+  const X = { loaded: null as Loaded | null, live: null as LiveLesson | null, client: null as LiveClient | null, chatReply: '', feedback: null as string | null }
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
@@ -291,23 +305,39 @@ function createBoard(mvp = false, showTour = true) {
     if (id !== run) throw stale
   }
 
-  /** Speaks word by word. `span` is the stretch of the bar these words fill; null leaves the bar to something else. */
-  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void }[] = []) {
+  /* Voice (src/voice/): the Board's listening flag is push to talk, its mute is the voice's, and barge-in holds it. */
+  voice.attach(S)
+  /** One 20 ms tick of a spoken line; a pause or side question holds it. Returns the line ms it covered (speed applies). */
+  async function lineTick(id: number) {
+    do {
+      if (id !== run) throw stale
+      await new Promise((r) => setTimeout(r, 20))
+    } while (S.paused || S.btw || S.interject)
+    if (id !== run) throw stale
+    return 20 * S.speed
+  }
+
+  /** Speaks a line. `span` is the stretch of the bar these words fill; null leaves the bar to something else.
+   *  BRD-22, 04b §A.4: caption, pointer and voice run on one clock per line (src/voice/lineClock.ts). A cue's time is
+   *  its word's char offset ÷ line length × the clip's real duration, and the pencil leaves 150 ms early; voice off,
+   *  the same maths runs on the 52 ms word timer. */
+  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void; lead?: number }[] = [], minMs = 0) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
-    /* BRD-22: a cue fires a lead (150 ms) ahead of its word, so the pencil lands before the word shows (04b §A.4).
-       Words land about every 80 ms (52 ms on a 40 ms wait tick), so the lead is two words, and never past the last cue. */
-    const ahead = Math.max(1, Math.round(LEAD_MS / (WORD_MS * 1.5)))
-    const left = [...cues]
-    for (let i = 1; i <= words.length; i++) {
-      while (left.length && left[0]!.word - ahead <= i - 1) left.shift()!.fn()
-      S.line = words.slice(0, i).join(' ')
-      if (span) S.beatFill = span[0] + ((span[1] - span[0]) * i) / words.length
-      face.current?.bob()
-      await wait(52, id)
-    }
-    await wait(420, id)
+    const { voiced } = await voice.line(text, {
+      cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn, lead: c.lead })),
+      minMs,
+      tick: () => lineTick(id),
+      held: () => S.paused || !!S.btw || !!S.interject,
+      show: (n) => {
+        S.line = words.slice(0, n).join(' ')
+        if (span) S.beatFill = span[0] + ((span[1] - span[0]) * n) / words.length
+        face.current?.bob()
+      }
+    })
+    /* A cut line (barge-in) holds the lesson where the voice stopped; the student's turn takes it from there. */
+    await wait(voiced ? 250 : 420, id)
   }
 
   async function draw(key: string, at: { x: number; y: number }, id: number) {
@@ -376,6 +406,8 @@ function createBoard(mvp = false, showTour = true) {
     S.sTries = 0
     S.sWalk = -1
     S.sMark = []
+    S.board = emptyBoard()
+    X.live?.applied.clear()
   }
 
   function nextIntro() {
@@ -426,7 +458,7 @@ function createBoard(mvp = false, showTour = true) {
   const sc = () => X.loaded!.scene
   const comp = () => componentOf<unknown>(sc().kind)
   const sData = () => (S.sVar ? sc().variant.data : sc().data)
-  const sAsk = () => (S.sVar ? sc().variant.ask : sc().beats.find((x) => x.ask)!.ask!)
+  const sAsk = () => (S.sVar ? sc().variant.ask : (sc().beats.find((x) => x.ask)?.ask ?? sc().variant.ask))
   const sWalkLines = () => comp().walk(sData() as never, sAsk())
   function keepEv(e: LessonEvidence) {
     S.sEvidence = [...S.sEvidence.filter((x) => x.what !== e.what), e]
@@ -435,11 +467,80 @@ function createBoard(mvp = false, showTour = true) {
   function revealAll() {
     S.drawn = new Set(comp().parts(sData() as never).filter((p) => p.t !== 'slot' && !p.secret).map((p) => p.id))
   }
+
+  /* ── live lessons (src/live) ───────────────────────────────── */
+  /** Puts one backend beat's board commands on the board, once: layout, writes, zoom, cites, checkpoints, and a step
+   *  that adds a key to the drawing. Lines, marks and the ask are played by the loop through the adapted scene. */
+  function applyLive(index: number | undefined) {
+    const l = X.live
+    if (!l || index === undefined || index < 0 || l.applied.has(index)) return
+    const bt = l.beats[index]
+    if (!bt) return
+    l.applied.add(index)
+    let st = S.board
+    for (const cmd of bt.commands) {
+      st = applyCommand(st, cmd)
+      if (cmd.command === 'board_step' && l.front?.kind === 'tree') {
+        const d = l.front.data as { keys: number[] }
+        if (!d.keys.includes(cmd.value)) d.keys.push(cmd.value)
+        S.drawn = new Set([...S.drawn, `e${cmd.value}`, `n${cmd.value}`])
+      }
+      if (cmd.command === 'board_checkpoint') S.made = [...S.made, `Checkpoint: ${cmd.name}`]
+    }
+    S.board = st
+  }
+  const liveBeat = (name: BeatName) => X.live && applyLive(X.live.indexOf(name))
+  /** BRD-12 on the server: the answer is graded where the lesson was checked. The Board's own component works out the
+   *  same answer, so a slow or missing grade falls back to it and the student is never left waiting. */
+  async function gradeLive(pick: string, local: boolean) {
+    const l = X.live
+    const client = X.client
+    if (!l || !client) return local
+    const name: BeatName = S.sCheck ? 'placement' : S.sVar ? 'transfer' : 'your_turn'
+    let beat = l.indexOf(name)
+    if (beat < 0) beat = l.indexOf('placement')
+    /* The server grades each question once and moves on; a retry after a walk-through is the drawing's own check. */
+    if (l.graded.has(beat)) return local
+    l.graded.add(beat)
+    const front = S.sVar ? (l.variantFront ?? l.front!) : l.front!
+    const response = responseFor(front, sData(), sAsk(), pick, l.askOf(beat)?.options ?? l.askOf(0)?.options)
+    if (response === null) return local
+    const g = await client.answer(l.sessionId, beat, response)
+    /* The server says its own verdict (feedback_say_seq): the Board speaks that line, so its audio plays in step. */
+    X.feedback = g?.feedback_say_seq !== undefined ? await voice.lineText(g.feedback_say_seq) : null
+    if (g?.done) l.end()
+    if (g && g.correct !== local) S.made = [...S.made, 'Graded on the server; it overruled the drawing’s own check']
+    return g ? g.correct : local
+  }
   /** Opens a lesson on this board. The loading steps say where it came from: checked ahead of time, or written now. */
   async function startScene(l: Loaded) {
     reset()
     paid.clear()
     X.loaded = l
+    if (X.live && X.live.scene !== l.scene) X.live = null
+    if (X.live) {
+      /* A live lesson: the steps named while it was found are the real ones (the agent's tools); beat 0 is here, so
+         it opens now while the later beats are still on their way. */
+      S.scene = true
+      S.sEvidence = []
+      S.sResult = null
+      S.earned = 0
+      S.plant = null
+      S.quiet = mvp && quietFor(l.scene.card)
+      S.phase = 'loading'
+      S.loadingSteps = [...S.loadingSteps.filter((x) => x !== 'Setting up the board'), 'Setting up the board']
+      S.loadingAt = S.loadingSteps.length - 1
+      const id = run
+      try {
+        await wait(150, id)
+        S.loadingAt = S.loadingSteps.length
+        /* An explain lesson has nothing to ask first: it teaches from its opening line. */
+        void (X.live.explain ? teachScene() : openCheck())
+      } catch (e) {
+        if (e !== stale) throw e
+      }
+      return
+    }
     S.scene = true
     S.sEvidence = []
     S.sResult = null
@@ -485,7 +586,9 @@ function createBoard(mvp = false, showTour = true) {
       S.sCheck = true
       S.drawerOpen = false
       revealAll()
-      await say('Before I teach it, one question. Get it and we skip ahead.', id, [0, 0.15])
+      liveBeat('placement')
+      const opening = X.live?.beats[0]?.commands.find((c) => c.command === 'board_say')
+      await say(opening?.command === 'board_say' ? opening.text : 'Before I teach it, one question. Get it and we skip ahead.', id, [0, 0.15])
       S.stage = 'ask'
       S.showSlots = true
       askScroll()
@@ -629,35 +732,49 @@ function createBoard(mvp = false, showTour = true) {
     try {
       await wait(400, id)
       S.showFocus = true
+      /* A live lesson's later beats are usually here by now; if not, wait a moment for them, then teach what came. */
+      if (X.live && !X.live.complete) await X.live.waitFor('next-ask', 4000)
+      if (id !== run) return
       const beats = sc().beats
       for (let i = from; i < beats.length; i++) {
         const bt = beats[i]!
         beat(Math.min(i, 3))
+        applyLive(X.live?.beatOf[i])
         S.sMark = bt.mark ?? []
         /* BRD-22: focus tags come off the line before it's spoken; the pencil goes to each tagged part and arrives
            before the word that names it (04b §A.4). */
         const { text: line, tags } = parseFocus(bt.say)
         if (bt.draw?.length) {
-          const talking = say(line, id, null)
-          talking.catch(() => {})
-          /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
-             list (a table's cells) goes quicker so the line and the drawing finish together. */
+          /* B3 on the line's clock (04b:84-87): the pencil draws each part in, in drawing order, as the line is
+             spoken. Each part is a pair of cues: the pencil leaves 150 ms before its word, the stroke lands on it.
+             No timers of their own: with voice they follow the clip, without it the word timer (src/voice). */
           const all = comp().parts(sData() as never)
-          const quick = bt.draw.length > 8
+          const plan = drawPlan(line, bt.draw, tags)
           let n = 0
-          for (const k of bt.draw) {
-            const p = all.find((x) => x.id === k)
-            if (p) S.pencil = anchorOf(p)
-            /* 04b §A.6: with reduced motion the pencil is gone, so the part it would be drawing holds a steady mark. */
-            if (p && stillMotion()) S.sMark = [...(bt.mark ?? []), k]
-            await wait(quick ? 90 : 260, id)
-            S.drawn = new Set(S.drawn).add(k)
-            S.beatFill = ++n / bt.draw.length
-            await wait(quick ? 110 : 320, id)
-          }
+          const strokes = plan.flatMap((s) => {
+            const p = all.find((x) => x.id === s.ref)
+            return [
+              {
+                word: s.word,
+                fn: () => {
+                  if (p) S.pencil = anchorOf(p)
+                  /* 04b §A.6: with reduced motion the pencil is gone, so the part it would be drawing holds a steady mark. */
+                  if (p && stillMotion()) S.sMark = [...(bt.mark ?? []), s.ref]
+                }
+              },
+              {
+                word: s.word,
+                lead: 0,
+                fn: () => {
+                  S.drawn = new Set(S.drawn).add(s.ref)
+                  S.beatFill = ++n / plan.length
+                }
+              }
+            ]
+          })
+          await say(line, id, null, strokes, strokeFloor(plan.length))
           S.pencil = null
           S.sMark = bt.mark ?? []
-          await talking
         } else {
           /* A line with no tags but a mark still points: at the first marked part, before the first word. */
           const plan = tags.length ? tags : bt.mark?.length ? [{ ref: bt.mark[0]!, word: 0 }] : []
@@ -666,8 +783,9 @@ function createBoard(mvp = false, showTour = true) {
             const all = comp().parts(sData() as never)
             const go = (ref: string) => {
               const p = all.find((x) => x.id === ref)
-              if (!p) return
-              S.pencil = anchorOf(p)
+              /* A block of a composed figure has no pencil point; it takes the mark. */
+              if (!p && !X.live?.hasBlock(ref)) return
+              if (p) S.pencil = anchorOf(p)
               S.sMark = [...new Set([...(bt.mark ?? []), ref])]
             }
             /* Anything due at the first word goes now, and the line waits one lead so the pencil lands first. */
@@ -678,10 +796,12 @@ function createBoard(mvp = false, showTour = true) {
             S.pencil = null
           }
         }
-        if (i >= 2) S.showRule = true
+        if (i >= 2 && !X.live?.explain) S.showRule = true
       }
       S.sMark = []
+      if (X.live?.explain) return
       revealAll()
+      liveBeat('your_turn')
       S.stage = 'ask'
       S.showSlots = true
       askScroll()
@@ -694,10 +814,22 @@ function createBoard(mvp = false, showTour = true) {
     const c = comp()
     const d = sData() as never
     const a = sAsk()
-    const ok = pick === c.answer(d, a)
     const id = ++run
     S.stage = 'none'
     S.showSlots = false
+    face.current?.react('nod')
+    const ok = await gradeLive(pick, pick === c.answer(d, a))
+    /* The verdict: the server's own line when it graded (its audio is in step), then the Board's line after its
+       first sentence; the Board's whole line when it graded locally. */
+    const spoken = X.feedback
+    X.feedback = null
+    async function verdict(local: string, id: number, span: [number, number] | null = [0, 1]) {
+      if (!spoken) return say(local, id, span)
+      await say(spoken, id, span)
+      const rest = local.replace(/^[^.?!]*[.?!]\s*/, '')
+      if (rest) await say(rest, id, span)
+    }
+    if (id !== run) return
     try {
       if (S.sCheck) {
         S.sCheck = false
@@ -706,13 +838,18 @@ function createBoard(mvp = false, showTour = true) {
           keepEv({ what: 'Checked first', strength: 'strong', right: true })
           S.lit = true
           face.current?.feel('firstTry')
-          await say('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
+          /* A live lesson the server has closed on this pass has no unseen one to give. */
+          if (X.live?.ended && X.live.indexOf('transfer') < 0) {
+            await verdict('First try, no hints. Lesson skipped.', id)
+            return await sayBack(id)
+          }
+          await verdict('First try, no hints. Lesson skipped. One new one, on your own, makes it proof.', id)
           return await sceneVariant(id)
         }
         keepEv({ what: 'Checked first', strength: 'weak', right: false })
         face.current?.feel('notYet')
         record('memories', `Missed the opening check: ${sc().title}`, c.why(d, a, pick))
-        await say(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
+        await verdict(`Not yet. ${c.why(d, a, pick)} Let’s build it.`, id, [0, 0.2])
         S.lit = false
         S.drawn = new Set()
         return void teachScene(missStart(sc()))
@@ -722,7 +859,7 @@ function createBoard(mvp = false, showTour = true) {
         S.sAnswered = true
         S.lit = true
         face.current?.feel(ok ? 'firstTry' : 'notYet')
-        await say(ok ? 'Right, with no help at all. That’s the proof.' : `Not this time. ${c.why(d, a, pick)}`, id)
+        await verdict(ok ? 'Right, with no help at all. That’s the proof.' : `Not this time. ${c.why(d, a, pick)}`, id)
         return await sayBack(id)
       }
       S.sTries += 1
@@ -734,13 +871,13 @@ function createBoard(mvp = false, showTour = true) {
         S.dim = false
         S.showScaffold = false
         face.current?.feel(first ? 'firstTry' : 'right')
-        await say(first ? 'First try, no hints. That counts.' : 'That’s it. It counts, a little less because you had help.', id)
+        await verdict(first ? 'First try, no hints. That counts.' : 'That’s it. It counts, a little less because you had help.', id)
         return await sceneVariant(id)
       }
       S.dim = true
       face.current?.feel('notYet')
       record('memories', `Missed: ${sc().title}`, c.why(d, a, pick))
-      await say(`Not yet. ${c.why(d, a, pick)}`, id, [0.5, 1])
+      await verdict(`Not yet. ${c.why(d, a, pick)}`, id, [0.5, 1])
       await walkScene(id)
     } catch (e) {
       if (e !== stale) throw e
@@ -751,6 +888,7 @@ function createBoard(mvp = false, showTour = true) {
     S.sWalk = 0
     S.stage = 'ladder'
     beat(4)
+    liveBeat('feedback')
     scrollTo('.scaffold')
     await say(sWalkLines()[0]!, id, null)
   }
@@ -776,6 +914,14 @@ function createBoard(mvp = false, showTour = true) {
   async function sceneVariant(id: number) {
     beat(5)
     await wait(700, id)
+    /* A live lesson's unseen one is its transfer beat. If it never came, there is nothing unseen to give: go on to
+       saying it back rather than repeat the same drawing. */
+    if (X.live) {
+      await X.live.waitFor('transfer', 3000)
+      if (id !== run) throw stale
+      if (X.live.indexOf('transfer') < 0) return await sayBack(id)
+    }
+    liveBeat('transfer')
     S.sVar = true
     S.sAnswered = false
     /* NB-04, NAV-05: the notes pane closes for a check done alone. */
@@ -866,16 +1012,23 @@ function createBoard(mvp = false, showTour = true) {
       }
       if (from <= 1) {
         beat(1)
-        const start = say('Every key takes the same small test at each node it meets.', id, null)
-        start.catch(() => {})
+        /* The tree draws on the line's clock (04b:84-87): each edge, then its node, as cues of the line. */
+        const line = 'Every key takes the same small test at each node it meets.'
+        const keys = NODES.flatMap((n) => [EDGES.find((e) => e.to === n.id)?.key, n.id].filter((k): k is string => !!k))
+        const at = (k: string) => NODES.find((n) => n.id === k) ?? NODES.find((n) => n.id === EDGES.find((e) => e.key === k)?.to)!
         let done = 0
-        for (const n of NODES) {
-          const edge = EDGES.find((e) => e.to === n.id)
-          if (edge) await draw(edge.key, NODES.find((p) => p.id === edge.to)!, id)
-          await draw(n.id, n, id)
-          S.beatFill = ++done / NODES.length
-        }
-        await start
+        const strokes = drawPlan(line, keys).flatMap((s) => [
+          { word: s.word, fn: () => void (S.pencil = at(s.ref)) },
+          {
+            word: s.word,
+            lead: 0,
+            fn: () => {
+              S.drawn = new Set(S.drawn).add(s.ref)
+              if (NODES.some((n) => n.id === s.ref)) S.beatFill = ++done / NODES.length
+            }
+          }
+        ])
+        await say(line, id, null, strokes, strokeFloor(keys.length))
         S.pencil = null
       }
       S.showRule = true
@@ -990,6 +1143,7 @@ function createBoard(mvp = false, showTour = true) {
     S.typing = true
     S.showWhy = false
     beat(6)
+    liveBeat('say_back')
     focusInput()
     await say(S.scene ? sc().sayBack.prompt : 'Last thing. Say the rule back in one line, your own words.', id, [0, 0.25])
   }
@@ -1146,6 +1300,8 @@ function createBoard(mvp = false, showTour = true) {
     reset()
     S.scene = false
     X.loaded = null
+    X.live = null
+    S.made = []
     S.phase = 'idle'
     if (location.hash.startsWith('#board/') || location.hash.startsWith('#lessons/')) location.hash = 'board'
   }
@@ -1182,6 +1338,7 @@ function createBoard(mvp = false, showTour = true) {
       S.transcript.push(`btw: ${q}`)
       return
     }
+    if (S.phase === 'idle' && liveTurn(text)) return
     if (S.phase === 'idle') return void startLesson(['Reading your question', 'Finding the right starting point', 'Setting up the board'])
     if (S.scene && S.stage === 'ask') {
       const pick = matchOption(text)
@@ -1204,10 +1361,141 @@ function createBoard(mvp = false, showTour = true) {
       return void chooseLadder(t.includes('left') ? 'left' : 'right')
     }
     if (S.stage === 'sayback') return S.scene ? endScene(text) : endLesson()
+    if (liveTurn(text)) return
     S.interject = 'Good question. I’ll answer on this board, then come back here. (Sample reply in this prototype.)'
     talk(text, S.interject)
     setTimeout(() => (S.interject = ''), 2800)
   }
+  /* ── the live channel (src/live): Plux's agent, lessons beat by beat, grading ──────────────── */
+  let opening: ((started: boolean) => void) | null = null
+  let chat: { id: string; text: string } | null = null
+  let turnTools: string[] = []
+  const TOOL_WORDS: Record<string, string> = { find_skill: 'Finding the right lesson', open_lesson: 'Opening a lesson checked ahead of time', ground: 'Reading your notes', recall_student: 'Finding where you left off', select_scene: 'Opening the lesson', write_scene: 'Writing this lesson for you', check_scene: 'Checking every answer' }
+  const toolWords = (name: string) => TOOL_WORDS[name] ?? `${name.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}`
+  function nameStep(w: string) {
+    if (S.loadingSteps.includes(w)) return
+    S.loadingSteps = [...S.loadingSteps, w]
+    S.loadingAt = S.loadingSteps.length - 1
+  }
+  /** Shown while a reply streams: its last two sentences, so the bubble stays one short thought (voice copy rule). */
+  const tail = (t: string) => (t.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) ?? [t]).slice(-2).join('').trim()
+  function onLive(e: ServerEvent) {
+    switch (e.type) {
+      case 'turn_start':
+        turnTools = []
+        return
+      case 'tool':
+        turnTools.push(e.result_summary ? `${e.name}: ${e.result_summary}` : e.name)
+        if (S.phase === 'loading') nameStep(toolWords(e.name))
+        return
+      case 'text_delta': {
+        if (!chat) return
+        chat.text += e.text
+        const m = S.talk.find((x) => x.id === chat!.id)
+        if (m) m.text = chat.text
+        if (S.phase !== 'loading') S.interject = tail(chat.text)
+        return
+      }
+      case 'scene_start': {
+        X.live = new LiveLesson(e)
+        S.made = [...turnTools, e.source === 'model' ? 'Written for you, every answer checked' : e.source === 'cache' ? 'Written for you earlier, opened from cache' : 'Checked ahead of time']
+        if (chat) S.interject = ''
+        if (S.phase !== 'loading') {
+          S.phase = 'loading'
+          S.scene = true
+          S.loadingSteps = turnTools.length ? turnTools.map((t) => toolWords(t.split(':')[0]!)) : ['Finding the right lesson']
+          S.loadingAt = S.loadingSteps.length - 1
+        }
+        return
+      }
+      case 'beat': {
+        const l = X.live
+        if (!l || l.sessionId !== e.session_id) return
+        const had = !!l.scene
+        l.add(e.index, e.beat, e.beats)
+        if (!had && l.scene) {
+          opening?.(true)
+          void startScene({ scene: l.scene, origin: l.source === 'model' ? 'live' : 'stock', tries: 0, errors: [], cached: l.source === 'cache' })
+        }
+        return
+      }
+      case 'say':
+        X.live?.addSay(e)
+        return
+      case 'turn_end': {
+        const ms = e.latency.first_beat_ms
+        if (X.live && ms !== null && !S.made.some((x) => x.startsWith('First beat'))) S.made = [...S.made, `First beat in ${ms} ms`]
+        opening?.(false)
+        if (chat) {
+          const said = S.interject
+          chat = null
+          setTimeout(() => S.interject === said && (S.interject = ''), 4200)
+        }
+        return
+      }
+      case 'error':
+        /* Never a dead end: an opening lesson falls back to the checked one; a chat turn says so in a line. */
+        if (opening) return opening(false)
+        if (chat) {
+          S.interject = 'I can’t reach my notes right now. The board still works.'
+          chat = null
+          setTimeout(() => (S.interject = ''), 3200)
+        }
+        return
+    }
+  }
+  /** Opens the channel for the student the Board follows (journey.personaId → GET /api/board/students). */
+  async function connectLive() {
+    if (X.client) return X.client
+    const client = new LiveClient(null)
+    X.client = client
+    client.on(onLive)
+    voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t), turn: (t, mode) => void liveTurn(t, mode) })
+    const st = studentFor(journey.personaId, await client.students())
+    S.via = (st ? await client.setStudent(st.id) : null) ?? (await client.connect())
+    return client
+  }
+  async function followPersona(personaId: string) {
+    const client = X.client
+    if (!client) return
+    const st = studentFor(personaId, await client.students())
+    if (st) S.via = (await client.setStudent(st.id)) ?? S.via
+  }
+  /** A card opened on the Board asks the live channel for its lesson. Resolves true once beat 0 is drawing; false if
+   *  nothing came (the caller opens the checked stock lesson instead). */
+  async function openLive(card: string, title: string) {
+    S.phase = 'loading'
+    S.scene = true
+    S.loadingSteps = ['Finding where you left off']
+    S.loadingAt = 0
+    const client = await connectLive()
+    chat = null
+    return new Promise<boolean>((ok) => {
+      const timer = setTimeout(() => done(false), 15000)
+      function done(v: boolean) {
+        if (opening !== done) return
+        opening = null
+        clearTimeout(timer)
+        ok(v)
+      }
+      opening = done
+      void client.turn(`Teach me ${title}`, { voice: !S.muted, mode: 'type', skill: skillOf(card) })
+    })
+  }
+  /** A typed line that isn't an answer goes to Plux's agent. The reply streams into the thread and the bubble; if the
+   *  agent opens a lesson, it arrives beat by beat on this board. */
+  function liveTurn(text: string, mode: TurnMode = 'type') {
+    const client = X.client
+    if (!client) return false
+    const at = Date.now()
+    chat = { id: `a${at}-${S.talk.length}`, text: '' }
+    S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text, at }, { id: chat.id, role: 'assistant', text: '', at })
+    S.transcript.push(text)
+    face.current?.feel('listening')
+    void client.turn(text, { voice: !S.muted, mode })
+    return true
+  }
+
   /** A side question and Plux's answer, kept in the board's thread (assistant-ui messages on /mvp). */
   function talk(q: string, a: string, sources?: Source[]) {
     const at = Date.now()
@@ -1342,6 +1630,8 @@ function createBoard(mvp = false, showTour = true) {
   }
   function unmount() {
     run += 1
+    X.client?.close()
+    X.client = null
   }
 
   return {
@@ -1353,7 +1643,11 @@ function createBoard(mvp = false, showTour = true) {
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
-    X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene
+    X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene,
+    connectLive, openLive, followPersona, liveTurn,
+    /** For the voice lane (src/voice/): the live client (setAudioSink, interrupt) and a spoken line's seq. */
+    liveClient: () => X.client,
+    seqOf: (text: string) => X.live?.seqOf(text)
   }
 }
 
@@ -1364,6 +1658,9 @@ function devGenerator(): Generate | undefined {
   const ms = g === 'live' ? 300 : g === 'slow' ? 4000 : 1400
   return (card) => new Promise((ok, no) => setTimeout(() => (g === 'fail' ? no(new Error('The writer timed out')) : ok(stockFor(card))), ms))
 }
+
+/** `?mock#board/<skill_id>`: a recorded mock lesson (like the DNS explain one) opens through the same live path as a stock card. */
+const mockLessonFor = (card: string) => bases().mock && MOCK_LESSONS.has(card)
 
 /** The Board. With `card` (from #board/<card>) it opens that card's lesson, a scene played through the same loop. */
 export default function LearnBoard({ card }: { card?: string }) {
@@ -1380,19 +1677,54 @@ export default function LearnBoard({ card }: { card?: string }) {
        can be seen. No network; the frontend never calls a model. */
     const gen = devGenerator()
     const student = { goal: journey.personas[journey.personaId].goal, level: 'practising' as const, mistakes: [] }
-    /* BRD-20: a cached scene opens at once, so there is nothing to draw out. */
-    const done = gen && !isCached(card, student) ? b.drafting() : () => {}
-    loadScene(card, student, gen, gen && !isCached(card, student) ? b.onLoadStep : undefined).then((l) => {
-      done()
-      if (live && l) void b.startScene(l)
-      /* R-139: write the next two cards ahead while this one is played. */
-      if (live) void prewarm(rank(candidates(), 30, exploring()).map((p) => p.id).filter((id) => id !== card), student, gen)
-    })
+    const local = () => {
+      /* BRD-20: a cached scene opens at once, so there is nothing to draw out. */
+      const done = gen && !isCached(card, student) ? b.drafting() : () => {}
+      loadScene(card, student, gen, gen && !isCached(card, student) ? b.onLoadStep : undefined).then((l) => {
+        done()
+        if (live && l) void b.startScene(l)
+        /* R-139: write the next two cards ahead while this one is played. */
+        if (live) void prewarm(rank(candidates(), 30, exploring()).map((p) => p.id).filter((id) => id !== card), student, gen)
+      })
+    }
+    /* A card the backend teaches comes over the live channel (or its mock), beat by beat; anything else, or a channel
+       that sends nothing, opens the checked stock lesson here. */
+    if (!gen && (SKILL_OF[card] || mockLessonFor(card))) void b.openLive(card, TOPIC_OF[card] ?? MOCK_LESSONS.get(card)?.title ?? card).then((ok) => live && !ok && local())
+    else local()
     return () => {
       live = false
     }
   }, [card, b])
-  useTrack(S, journey, notebook)
+  /* The blank Board talks to Plux's agent too: open the channel once there is no card to open it. */
+  useEffect(() => {
+    if (!card) void b.connectLive()
+  }, [card, b])
+  useTrack(S, journey, notebook, voice.state)
+  /* The voice (src/voice): a mic or speech problem is said once, on the Board's own toast, in words that name the way
+     round it. The listening pill below takes the mic's level for its glow while the student holds to talk. */
+  const V = voice.state
+  useEffect(() => {
+    if (!V.problem) return
+    if (mvp) toast.warning(V.problem)
+    else {
+      const said = (S.toast = V.problem)
+      setTimeout(() => S.toast === said && (S.toast = ''), 4000)
+    }
+    voice.state.problem = ''
+  }, [V.problem, mvp, S])
+  const mic = useMicrophone()
+  const hearing = S.listening && V.sttUp
+  useEffect(() => {
+    if (hearing) void mic.start()
+    else mic.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hearing])
+  const transcribing = V.phase === 'transcribing'
+  /* The Board follows the chosen persona's synthetic student on the backend. */
+  const personaId = journey.personaId
+  useEffect(() => {
+    void b.followPersona(personaId)
+  }, [personaId, b])
   // Run what the script asked to do once the DOM caught up (Vue's nextTick).
   useLayoutEffect(() => b.flush())
 
@@ -2147,8 +2479,13 @@ export default function LearnBoard({ card }: { card?: string }) {
                 </button>
                 )}
               </span>
-              <button className={cx('listen', { on: S.listening })} aria-label="Stop listening" tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
-                <span>Listening</span>
+              {/* The listening pill, in the voice glow VoiceRoom uses: the mic's level while held, gathered while the words
+                  are worked out. Same spot and footprint as before. */}
+              <button className={cx('listen', { on: hearing || transcribing })} aria-label={transcribing ? 'Getting your words' : 'Stop listening'} tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
+                <i className="listen-bloom" aria-hidden="true" />
+                <Voice className="listen-glow" type="pill" stream={hearing ? mic.stream : null} level={0.3} thinking={transcribing} active={hearing || transcribing}>
+                  <span>{transcribing ? 'Getting your words' : 'Listening'}</span>
+                </Voice>
               </button>
             </div>
           </footer>
@@ -2583,7 +2920,25 @@ function ScenePage({ b }: { b: Board }) {
   const lit = new Set(answered ? shows : S.stage === 'ladder' ? shows.slice(0, S.sWalk + 1) : [])
   const lines = b.sWalkLines()
   const heading = S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title
-  const from = `${b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · ${c.name}`
+  const live = b.X.live
+  /* How this was made: for a live lesson, the agent's tool calls, the source and the first-beat time, on the same quiet
+     line that already says where a lesson came from. */
+  const from = `${b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · ${c.name}${live && S.made.length ? ` · ${S.made.join(' · ')}` : ''}`
+  const drawing = (
+    <div className={cx('mv-scene', { dim: S.dim })}>
+      <SceneView crisp={mvp} pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} onAsk={S.phase === 'lesson' && S.stage !== 'ask' && S.stage !== 'catch' ? b.askAbout : undefined} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+    </div>
+  )
+  /* A zoom on a part grows the drawing from that part. */
+  const zt = S.board.zoom?.target && live ? live.resolve(S.board.zoom.target, S.sVar)[0] : undefined
+  const zp = zt ? parts.find((p) => p.id === zt) : undefined
+  const zoomOrigin = zp
+    ? (() => {
+        const [x0, y0, w, h] = frameOf(parts).split(' ').map(Number) as [number, number, number, number]
+        const a = anchorOf(zp)
+        return `${(((a.x - x0) / w) * 100).toFixed(1)}% ${(((a.y - y0) / h) * 100).toFixed(1)}%`
+      })()
+    : undefined
   return (
     <>
       {S.showFocus && (
@@ -2603,9 +2958,7 @@ function ScenePage({ b }: { b: Board }) {
           </small>
         </div>
       )}
-      <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView crisp={mvp} pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} onAsk={S.phase === 'lesson' && S.stage !== 'ask' && S.stage !== 'catch' ? b.askAbout : undefined} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
-      </div>
+      {live ? <LiveStage board={S.board} drawing={live.explain ? null : drawing} marks={S.sMark} zoomOrigin={zoomOrigin} /> : drawing}
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
         <div className="mv-scene-ask fade-up">
