@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const toasts: string[] = []
 vi.mock('@/base/glass', () => ({ toast: (m: string) => void toasts.push(m) }))
+vi.mock('@/base/theme', () => ({ feel: () => {} })) // the real one paints the page when it loads; this test only needs the store
+vi.mock('@/base/ds/Notebook', () => ({ MASTERY_WORD: {} })) // data.ts re-exports one word list from the design-system component; loading its React and CSS took over a second
 
 const ID = '3f2b8c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f'
 const ROW = { block_id: ID, version: 1, kind: 'own words', source_id: 'own-a', skill_id: 'Heaps', author: 'student', content: { kind: 'own', text: 'heapify bottom-up', home: 'ds' }, created_at: new Date().toISOString() }

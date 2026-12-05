@@ -27,6 +27,7 @@ import { useMvp } from '@/mvp/edition'
 import { log } from '@/mvp/log'
 import { NEXT_GAP, RULE_WORD, addOn, candidates, exploring, rank, wordsFor } from '@/mvp/next'
 import TimeChips from '@/mvp/TimeChips'
+import { EmptyState } from '@/base/motion/EmptyState'
 import { Comeback, DailyDeck, FirstQuestion, TodoList, WeekBar, doorAsked } from '@/mvp/Today'
 import { comeback, todaysDeck } from '@/mvp/deck'
 import { Continuity, PackShelf, Reckoning, StopDay, Weather } from '@/mvp/TodayMore'
@@ -225,7 +226,7 @@ export default function HomeScreen() {
                   </button>
                 ))
               ) : (
-                <p className="mv-empty">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</p>
+                <EmptyState scene="clear" size="inline">Nothing else fits {minutes} minutes. Pick a longer slot for a new card.</EmptyState>
               )
             ) : (
               <>

@@ -7,6 +7,9 @@
 import MathText from '@/base/MathText'
 import type { Show } from './api'
 import type { Turn } from '@/mvp/dock'
+import Icon from '@/base/Icon'
+import { useTrack } from '@/base/store'
+import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 
 type Live = Extract<Turn, { kind: 'live' }>
 
@@ -55,7 +58,21 @@ function ShowItem({ s, onAsk }: { s: Show; onAsk?: (draft: string) => void }) {
   return null
 }
 
-export default function LiveReply({ t, onAsk }: { t: Live; onAsk?: (draft: string) => void }) {
+/** NB-10: keep this answer in the Notebook, word for word, with the pages it cited. Said "Saved" only once the server holds it. */
+function SaveLive({ id, t }: { id: string; t: Live }) {
+  const kept = isStored(id)
+  const unsent = isUnsent(id)
+  return (
+    <div className="mv-acts">
+      <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id, text: t.text, cites: t.sources.map((s) => s.label) })}>
+        <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
+      </button>
+    </div>
+  )
+}
+
+export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draft: string) => void; turnId?: string }) {
+  useTrack(notebook)
   return (
     <>
       {t.state === 'wait' && (
@@ -76,6 +93,7 @@ export default function LiveReply({ t, onAsk }: { t: Live; onAsk?: (draft: strin
         </p>
       )}
       {t.fallback && t.state === 'done' && <small className="fa-madeby">Plux is on a stand-in line right now.</small>}
+      {t.state === 'done' && turnId && t.text && !t.fallback && <SaveLive id={turnId} t={t} />}
       {t.state === 'done' && (t.shows.length > 0 || t.sources.length > 0) && (
         <div className="fa-made">
           {t.shows.map((s, i) => (

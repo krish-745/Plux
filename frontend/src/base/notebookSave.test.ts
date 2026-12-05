@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BOOKS, fileBook } from '@/riffs/notebook/v1/data'
+import { resetNotebook, notebook, isUnsent } from '@/mvp/notebook'
 import { kept, payload, saveToNotebook, type NbItem } from './notebookSave'
 
 const item: NbItem = { source: 'today-q-q1', skill: 'Heaps', kind: 'question', author: 'verbatim', text: 'Where is the smallest key?', from: 'Today · a check on Heaps', extra: { yours: 'At a leaf', right: 'At the root' } }
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } })
 
-afterEach(() => { vi.unstubAllGlobals(); kept.ids = {} })
+afterEach(() => { vi.unstubAllGlobals(); kept.ids = {}; resetNotebook() })
 
 describe('save to notebook', () => {
   it('builds the POST body with the source, skill and its book', () => {
@@ -26,13 +27,15 @@ describe('save to notebook', () => {
     expect(posts).toHaveLength(1)
   })
 
-  it('sample data never posts, and a failed save throws and is not marked saved', async () => {
+  it('sample data never posts, and a failed save is queued as Not saved yet, not marked saved', async () => {
     const f = vi.fn(async () => new Response('no', { status: 500 }))
     vi.stubGlobal('fetch', f)
     expect(await saveToNotebook(item, { sample: true })).toBe('sample')
     expect(f).not.toHaveBeenCalled()
-    await expect(saveToNotebook(item, { student: 'S2' })).rejects.toBeTruthy()
+    expect(await saveToNotebook(item, { student: 'S2' })).toBe('queued')
     expect(kept.ids['S2|today-q-q1']).toBeUndefined()
+    expect(isUnsent('today-q-q1')).toBe(true)
+    expect(notebook.blocks.find((b) => b.src === 'today-q-q1')?.sync).toBe('unsent')
   })
 
   it('files a live topic of its own under that skill, not Loose', () => {

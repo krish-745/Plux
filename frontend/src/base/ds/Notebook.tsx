@@ -429,6 +429,13 @@ export type Version = { n: number; what: string; who: 'you' | 'plux' | 'saved'; 
 
 /** Restoring makes a new version on top; nothing is lost. */
 export function VersionHistory({ versions, picked, onRestore }: { versions: Version[]; picked?: number; onRestore?: (n: number) => void }) {
+  if (!versions.length) {
+    return (
+      <EmptyState scene="list" size="inline">
+        No versions yet. Each save or edit adds one here, and Restore brings it back.
+      </EmptyState>
+    )
+  }
   return (
     <ol className="an an-history" aria-label="Version history">
       {versions.map((v, i) => (
@@ -473,7 +480,9 @@ export function CheatSheet({ course, exam, onDownload, sections, misses }: {
           {course} · {exam}
         </h4>
         <p className="an-sheet-sub">Your weak spots first, then what past papers ask</p>
-        {sections ? (
+        {sections && !sections.length && !misses?.length ? (
+          <EmptyState scene="clear" size="inline">Nothing to catch: every skill here is proven. Past papers still count.</EmptyState>
+        ) : sections ? (
           <div className="an-sheet-cols">
             {sections.map((s) => (
               <section key={s.skill}>
@@ -549,12 +558,36 @@ export function CheatSheet({ course, exam, onDownload, sections, misses }: {
 
 /* ---------- Empty, and closed during a check (NB-06) ---------- */
 
-/** `action` replaces the default "Open a lesson" (a book can offer Make me notes instead). */
-export function NotebookEmpty({ state = 'empty', onOpen, action }: { state?: 'empty' | 'closed'; onOpen?: () => void; action?: ReactNode }) {
+/** `action` replaces the default "Open a lesson" (a book can offer Make me notes instead). `failed`: the notebook didn't load, with
+ *  Try again; `nomatch`: a Find with no hits, with Clear. */
+export function NotebookEmpty({ state = 'empty', onOpen, action, onRetry, onClear, query, book, reason }: {
+  state?: 'empty' | 'closed' | 'failed' | 'nomatch'
+  onOpen?: () => void
+  action?: ReactNode
+  onRetry?: () => void
+  onClear?: () => void
+  query?: string
+  book?: string
+  reason?: string
+}) {
   if (state === 'closed') {
     return (
       <EmptyState scene="lock" title="Closed during the check" live>
         Your notes open again when it ends.
+      </EmptyState>
+    )
+  }
+  if (state === 'failed') {
+    return (
+      <EmptyState scene="offline" title={reason ?? 'Your notebook didn’t load'} live action={<button type="button" className="pill small" onClick={onRetry}>Try again</button>}>
+        Nothing can be saved until it loads.
+      </EmptyState>
+    )
+  }
+  if (state === 'nomatch') {
+    return (
+      <EmptyState scene="search" title={`Nothing matched “${query ?? ''}”`} live action={<button type="button" className="pill small" onClick={onClear}>Clear</button>}>
+        Find reads {book ? `${book}, ` : ''}your notes only.
       </EmptyState>
     )
   }

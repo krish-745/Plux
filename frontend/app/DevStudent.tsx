@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ApiError, api, sid as currentSid } from '@/api/client'
 import DevToday from './DevToday'
 import DevPages from './DevPages'
+import { placeHref } from '@/base/places'
 
 /* Dev tools: the student the integration flow runs as. Walk the flow (onboarding → today → plan → notebook → you →
    arena) as them, edit what onboarding set (goal, hours, CGPA, credit headroom), or delete them so onboarding starts
@@ -10,11 +11,11 @@ import DevPages from './DevPages'
 
 const FLOW = [
   ['Onboarding', '/riffs/onboarding/v4'],
-  ['Today', '/riffs/today/v2'],
-  ['Plan', '/riffs/plan/v1'],
-  ['Notebook', '/riffs/notebook/v1'],
-  ['You', '/riffs/you/v1'],
-  ['Arena', '/riffs/arena/v1']
+  ['Today', placeHref('today')],
+  ['Plan', placeHref('map')],
+  ['Notebook', placeHref('notebook')],
+  ['You', placeHref('you')],
+  ['Arena', placeHref('arena')]
 ] as const
 
 interface Profile { goal_id?: string; weekly_hours_available?: number; cgpa?: number; next_sem_credit_headroom?: number; [k: string]: unknown }

@@ -11,7 +11,7 @@ import { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { HELP, KEEP_DAYS, dock, type Sensitive, type Turn } from './dock'
-import { isSaved, saveLine } from './notebook'
+import { isStored, isUnsent, notebook, saveTurn } from './notebook'
 import { memory } from './you'
 import './dock-more.css'
 
@@ -36,17 +36,19 @@ export function Guard({ t }: { t: Extract<Turn, { kind: 'guard' }> }) {
   )
 }
 
-export function SideAnswer({ t }: { t: Extract<Turn, { kind: 'btw' }> }) {
-  useTrack(dock)
-  const src = `btw-dock-${t.q}`
-  const [kept, setKept] = useState(() => isSaved(src))
+/** NB-10: a side answer is saved like a main-lane one: kind citation, word for word, source the turn id, citations kept. */
+export function SideAnswer({ t, turnId }: { t: Extract<Turn, { kind: 'btw' }>; turnId?: string }) {
+  useTrack(dock, notebook)
+  const src = turnId ?? `btw-dock-${t.q}`
+  const kept = isStored(src)
+  const unsent = isUnsent(src)
   return (
     <div className="dk-side" data-req="NAV-02">
       <small className="dk-side-tag">Side question · not added to this chat</small>
       <p>{t.r.text}</p>
       {t.r.cites.length > 0 && <small className="dk-cites">From: {t.r.cites.join(' · ')}</small>}
-      <button type="button" className="pill small ghosted" disabled={kept} onClick={() => (saveLine(src, `${t.q}: ${t.r.text}`, null, 'Side question · in the dock'), setKept(true))}>
-        {kept ? 'In your notebook' : 'Keep as a note'}
+      <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id: src, text: `${t.q}: ${t.r.text}`, cites: t.r.cites, side: true })}>
+        {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
       </button>
     </div>
   )
