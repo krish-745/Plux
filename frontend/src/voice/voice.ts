@@ -259,11 +259,11 @@ export function createVoice(deps: VoiceDeps = {}) {
    * Says one line on one clock. `tick` waits one Board tick (throwing when the run went stale) and returns the Board
    * ms it covered; `held` says the lesson is paused; `show(n)` shows the first n words. Resolves when the line ends.
    */
-  async function line(text: string, o: { cues?: Cue[]; tick: () => Promise<number>; held?: () => boolean; show: (n: number) => void }) {
+  async function line(text: string, o: { cues?: Cue[]; tick: () => Promise<number>; held?: () => boolean; show: (n: number) => void; minMs?: number }) {
     const found = clipFor(text)
     /* No sound in time, or the browser still blocks it: this line is captions only. */
     const clip = found ? await firstSound(found, o.tick) : null
-    const clock: LineClock = clip ?? timerClock(text)
+    const clock: LineClock = clip ?? timerClock(text, undefined, o.minMs)
     if (clip) {
       player.current = clip
       state.phase = 'speaking'

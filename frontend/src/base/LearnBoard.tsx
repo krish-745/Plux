@@ -36,7 +36,7 @@ import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, parseFocus, plain } from '@/scenes/focus'
-import { charOfWord, voice } from '@/voice'
+import { charOfWord, drawPlan, strokeFloor, voice } from '@/voice'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
@@ -48,7 +48,7 @@ import { useTrack } from './store'
 import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
 import { LiveClient, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
-import type { BeatName, ServerEvent, Transport } from '@/live/types'
+import type { BeatName, ServerEvent, Transport, TurnMode } from '@/live/types'
 import { frameOf } from '@/scenes/SceneView'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
@@ -317,12 +317,13 @@ function createBoard(mvp = false, showTour = true) {
    *  BRD-22, 04b §A.4: caption, pointer and voice run on one clock per line (src/voice/lineClock.ts). A cue's time is
    *  its word's char offset ÷ line length × the clip's real duration, and the pencil leaves 150 ms early; voice off,
    *  the same maths runs on the 52 ms word timer. */
-  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void }[] = []) {
+  async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void; lead?: number }[] = [], minMs = 0) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
     const { voiced } = await voice.line(text, {
-      cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn })),
+      cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn, lead: c.lead })),
+      minMs,
       tick: () => lineTick(id),
       held: () => S.paused || !!S.btw || !!S.interject,
       show: (n) => {
@@ -737,26 +738,36 @@ function createBoard(mvp = false, showTour = true) {
            before the word that names it (04b §A.4). */
         const { text: line, tags } = parseFocus(bt.say)
         if (bt.draw?.length) {
-          const talking = say(line, id, null)
-          talking.catch(() => {})
-          /* B3: the pencil draws each part in, in the order the line names them, as on the original Board. A long
-             list (a table's cells) goes quicker so the line and the drawing finish together. */
+          /* B3 on the line's clock (04b:84-87): the pencil draws each part in, in drawing order, as the line is
+             spoken. Each part is a pair of cues: the pencil leaves 150 ms before its word, the stroke lands on it.
+             No timers of their own: with voice they follow the clip, without it the word timer (src/voice). */
           const all = comp().parts(sData() as never)
-          const quick = bt.draw.length > 8
+          const plan = drawPlan(line, bt.draw, tags)
           let n = 0
-          for (const k of bt.draw) {
-            const p = all.find((x) => x.id === k)
-            if (p) S.pencil = anchorOf(p)
-            /* 04b §A.6: with reduced motion the pencil is gone, so the part it would be drawing holds a steady mark. */
-            if (p && stillMotion()) S.sMark = [...(bt.mark ?? []), k]
-            await wait(quick ? 90 : 260, id)
-            S.drawn = new Set(S.drawn).add(k)
-            S.beatFill = ++n / bt.draw.length
-            await wait(quick ? 110 : 320, id)
-          }
+          const strokes = plan.flatMap((s) => {
+            const p = all.find((x) => x.id === s.ref)
+            return [
+              {
+                word: s.word,
+                fn: () => {
+                  if (p) S.pencil = anchorOf(p)
+                  /* 04b §A.6: with reduced motion the pencil is gone, so the part it would be drawing holds a steady mark. */
+                  if (p && stillMotion()) S.sMark = [...(bt.mark ?? []), s.ref]
+                }
+              },
+              {
+                word: s.word,
+                lead: 0,
+                fn: () => {
+                  S.drawn = new Set(S.drawn).add(s.ref)
+                  S.beatFill = ++n / plan.length
+                }
+              }
+            ]
+          })
+          await say(line, id, null, strokes, strokeFloor(plan.length))
           S.pencil = null
           S.sMark = bt.mark ?? []
-          await talking
         } else {
           /* A line with no tags but a mark still points: at the first marked part, before the first word. */
           const plan = tags.length ? tags : bt.mark?.length ? [{ ref: bt.mark[0]!, word: 0 }] : []
@@ -982,16 +993,23 @@ function createBoard(mvp = false, showTour = true) {
       }
       if (from <= 1) {
         beat(1)
-        const start = say('Every key takes the same small test at each node it meets.', id, null)
-        start.catch(() => {})
+        /* The tree draws on the line's clock (04b:84-87): each edge, then its node, as cues of the line. */
+        const line = 'Every key takes the same small test at each node it meets.'
+        const keys = NODES.flatMap((n) => [EDGES.find((e) => e.to === n.id)?.key, n.id].filter((k): k is string => !!k))
+        const at = (k: string) => NODES.find((n) => n.id === k) ?? NODES.find((n) => n.id === EDGES.find((e) => e.key === k)?.to)!
         let done = 0
-        for (const n of NODES) {
-          const edge = EDGES.find((e) => e.to === n.id)
-          if (edge) await draw(edge.key, NODES.find((p) => p.id === edge.to)!, id)
-          await draw(n.id, n, id)
-          S.beatFill = ++done / NODES.length
-        }
-        await start
+        const strokes = drawPlan(line, keys).flatMap((s) => [
+          { word: s.word, fn: () => void (S.pencil = at(s.ref)) },
+          {
+            word: s.word,
+            lead: 0,
+            fn: () => {
+              S.drawn = new Set(S.drawn).add(s.ref)
+              if (NODES.some((n) => n.id === s.ref)) S.beatFill = ++done / NODES.length
+            }
+          }
+        ])
+        await say(line, id, null, strokes, strokeFloor(keys.length))
         S.pencil = null
       }
       S.showRule = true
@@ -1413,7 +1431,7 @@ function createBoard(mvp = false, showTour = true) {
     const client = new LiveClient(null)
     X.client = client
     client.on(onLive)
-    voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t) })
+    voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t), turn: (t, mode) => void liveTurn(t, mode) })
     const st = studentFor(journey.personaId, await client.students())
     S.via = (st ? await client.setStudent(st.id) : null) ?? (await client.connect())
     return client
@@ -1442,12 +1460,12 @@ function createBoard(mvp = false, showTour = true) {
         ok(v)
       }
       opening = done
-      void client.turn(`Teach me ${title}`, { voice: !S.muted && client.speechUp, mode: 'type', skill: skillOf(card) })
+      void client.turn(`Teach me ${title}`, { voice: !S.muted, mode: 'type', skill: skillOf(card) })
     })
   }
   /** A typed line that isn't an answer goes to Plux's agent. The reply streams into the thread and the bubble; if the
    *  agent opens a lesson, it arrives beat by beat on this board. */
-  function liveTurn(text: string) {
+  function liveTurn(text: string, mode: TurnMode = 'type') {
     const client = X.client
     if (!client) return false
     const at = Date.now()
@@ -1455,7 +1473,7 @@ function createBoard(mvp = false, showTour = true) {
     S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text, at }, { id: chat.id, role: 'assistant', text: '', at })
     S.transcript.push(text)
     face.current?.feel('listening')
-    void client.turn(text, { voice: !S.muted && client.speechUp, mode: 'type' })
+    void client.turn(text, { voice: !S.muted, mode })
     return true
   }
 

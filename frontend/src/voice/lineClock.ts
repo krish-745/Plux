@@ -55,11 +55,12 @@ export interface LineClock {
   advance?(ms: number): void
 }
 
-/** Voice off: a clock that moves by the tick, over the word-timer duration. */
-export function timerClock(text: string, wordMs = WORD_MS): LineClock {
+/** Voice off: a clock that moves by the tick, over the word-timer duration (at least `minMs`: a line that draws
+ *  gives each stroke time to land). */
+export function timerClock(text: string, wordMs = WORD_MS, minMs = 0): LineClock {
   let t = 0
   let on = false
-  const d = timerDuration(text, wordMs)
+  const d = Math.max(timerDuration(text, wordMs), minMs)
   return {
     now: () => t,
     duration: () => d,
@@ -72,6 +73,9 @@ export function timerClock(text: string, wordMs = WORD_MS): LineClock {
 export interface Cue {
   char: number
   fn: () => void
+  /** ms ahead of its char this cue fires; the line's lead (150 ms, the pointer's) when unset. A drawing stroke that
+   *  lands on its word uses 0. */
+  lead?: number
 }
 
 export interface LineLog {
@@ -94,16 +98,20 @@ export async function runLine(o: {
   const { text, clock, tick, show } = o
   const lead = o.lead ?? LEAD_MS
   const starts = wordStarts(text)
-  const left = [...o.cues].sort((a, b) => a.char - b.char)
+  /* In the order given (stable): a part's pointer cue stays before its stroke at the same char. */
+  let left = [...o.cues]
+  const due = (c: Cue, d: number) => atChar(text, c.char, d) - (c.lead ?? lead)
   const fire = (t: number, d: number) => {
-    while (left.length && atChar(text, left[0]!.char, d) - lead <= t) {
-      const c = left.shift()!
-      o.log?.('cue', t, { char: c.char, due: Math.round(atChar(text, c.char, d) - lead) })
+    const now = left.filter((c) => due(c, d) <= t).sort((a, b) => due(a, d) - due(b, d))
+    if (!now.length) return
+    left = left.filter((c) => !now.includes(c))
+    for (const c of now) {
+      o.log?.('cue', t, { char: c.char, due: Math.round(due(c, d)), lead: c.lead ?? lead })
       c.fn()
     }
   }
   /* Cues due before the first sound: the pointer goes now, and the line waits out the rest of the lead. */
-  const pre = left.length ? lead - atChar(text, left[0]!.char, clock.duration()) : 0
+  const pre = left.length ? -Math.min(...left.map((c) => due(c, clock.duration()))) : 0
   if (pre > 0) {
     fire(0, clock.duration())
     let waited = 0
@@ -141,4 +149,23 @@ export async function runLine(o: {
   if (shown < starts.length) show(starts.length)
   o.log?.('end', clock.now(), { cut: false, duration: Math.round(clock.duration()), chars: text.length })
   return { cut: false }
+}
+
+/** Voice off, a line that draws: each stroke gets this much of the line (the old pencil's 260 + 320 ms; 200 ms for a
+ *  long list such as a table's cells). */
+export const STROKE_MS = 580
+export const QUICK_STROKE_MS = 200
+export const strokeFloor = (parts: number) => parts * (parts > 8 ? QUICK_STROKE_MS : STROKE_MS)
+
+/**
+ * When each part of a beat's drawing goes in, by word of the line that draws it (04b:84-87: marks run on the line's
+ * clock, never their own timers). A part the line names (a focus tag on it) goes in on that word; the rest spread
+ * evenly over the line in drawing order, the first on the first word.
+ */
+export function drawPlan(line: string, draw: string[], tags: { ref: string; word: number }[] = []): { ref: string; word: number }[] {
+  const words = line.split(' ').length
+  return draw.map((ref, n) => {
+    const tag = tags.find((t) => t.ref === ref)
+    return { ref, word: tag ? tag.word : Math.floor((n * words) / draw.length) }
+  })
 }

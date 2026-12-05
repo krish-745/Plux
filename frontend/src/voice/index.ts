@@ -8,4 +8,4 @@ import { createVoice } from './voice'
 export const voice = createVoice()
 export { createVoice, type Voice } from './voice'
 export type { VoiceIn, VoiceOut, VoiceLink, TurnMode } from './types'
-export { charOfWord } from './lineClock'
+export { charOfWord, drawPlan, strokeFloor } from './lineClock'
