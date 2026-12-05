@@ -1,10 +1,10 @@
 {
  "version": "bank v60",
- "bank_sha": "583b3898f1f1a3bb8e87b7bd0fce700bce996d0059afc39f4eadcb14ed7bda2d",
- "graph_sha": "1e97e799ceca22fcea0b27f081a6afd65a967ecc494a0044a8812c1098cf7fdb",
+ "bank_sha": "99055473a5049b4968ff93f817ebcee34c73e8930f4f51300ba2776500dfbbcf",
+ "graph_sha": "7441bc6aee93f5a1d2157bb1c53d8cf83f9d501b6d62e7ad98aa682a8e46f4d9",
  "tiers": {
-  "machine-checked": 12501,
-  "proposed": 4521
+  "machine-checked": 12772,
+  "proposed": 4375
  },
  "counts": {
   "common": [
@@ -212,25 +212,19 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 1953
+    "items": 2028
    },
    {
     "source": "generated",
     "format": "mcq",
     "tier": "proposed",
-    "items": 76
+    "items": 1
    },
    {
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 6167
-   },
-   {
-    "source": "generated",
-    "format": "numeric",
-    "tier": "proposed",
-    "items": 78
+    "items": 6245
    },
    {
     "source": "pyq",
@@ -440,13 +434,13 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 239
+    "items": 232
    },
    {
     "source": "generated",
     "format": "mcq",
     "tier": "proposed",
-    "items": 2
+    "items": 9
    },
    {
     "source": "generated",
@@ -496,13 +490,13 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 111
+    "items": 150
    },
    {
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 159
+    "items": 245
    },
    {
     "source": "pyq",
@@ -601,15 +595,15 @@
  "gates": {
   "G1": {
    "fail": 1603,
-   "pass": 15419
+   "pass": 15544
   },
   "G3": {
    "fail (both solvers against the key)": 12,
    "pass": 2449
   },
   "G4": {
-   "no matching code receipt": 793,
-   "pass": 10063
+   "no matching code receipt": 647,
+   "pass": 10334
   },
   "G2": "not built",
   "G5": "not built",
@@ -2758,6 +2752,55 @@
    "seeds_1000": "pass",
    "seeds_20": "pass"
   },
+  "csat_verbal": {
+   "commit": "d6b5faac81e89e24521b7f5f721edfec209747a6",
+   "gate_test": "kg/tests/test_upsc_goal.py::test_hand_written_items_carry_two_blind_solve_receipts",
+   "no_network": "not_applicable",
+   "released_items": 47,
+   "seed_zero": "not_applicable",
+   "seeds_1000": "not_applicable",
+   "seeds_20": "not_applicable"
+  },
+  "core_mex14": {
+   "commit": "5750666bad7f878f115563862dc94106d70eb117",
+   "no_network": "pass",
+   "released_items": 23,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "core_mex18": {
+   "commit": "5750666bad7f878f115563862dc94106d70eb117",
+   "no_network": "pass",
+   "released_items": 24,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "core_mex20": {
+   "commit": "5750666bad7f878f115563862dc94106d70eb117",
+   "no_network": "pass",
+   "released_items": 27,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "core_mex24": {
+   "commit": "5750666bad7f878f115563862dc94106d70eb117",
+   "no_network": "pass",
+   "released_items": 24,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "core_mex33": {
+   "commit": "5750666bad7f878f115563862dc94106d70eb117",
+   "no_network": "pass",
+   "released_items": 27,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
   "design_cases": {
    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
    "no_network": "pass",
@@ -4653,6 +4696,15 @@
    "seed_zero": "pass",
    "seeds_1000": "pass",
    "seeds_20": "pass"
+  },
+  "upsc_gs_mcq": {
+   "commit": "d6b5faac81e89e24521b7f5f721edfec209747a6",
+   "gate_test": "kg/tests/test_upsc_goal.py::test_hand_written_items_carry_two_blind_solve_receipts",
+   "no_network": "not_applicable",
+   "released_items": 126,
+   "seed_zero": "not_applicable",
+   "seeds_1000": "not_applicable",
+   "seeds_20": "not_applicable"
   }
  },
  "context_reviewed_item_ids": [
@@ -4732,8 +4784,8 @@
    {
     "goal": "goal_founder",
     "units": 72,
-    "units_with_3_machine_checked": 69,
-    "share": 0.9583
+    "units_with_3_machine_checked": 68,
+    "share": 0.9444
    },
    {
     "goal": "goal_upsc",
@@ -5656,7 +5708,7 @@
    ]
   },
   "founder": {
-   "skills_below_3": 3,
+   "skills_below_3": 4,
    "top": [
     {
      "skill": "fnd_handling_q_and_a",
@@ -5678,11 +5730,18 @@
      "need": 1,
      "dependents": 0,
      "machine_checked": 0
+    },
+    {
+     "skill": "fnd_sanity_checking_an_estimate",
+     "priority": 0.7,
+     "need": 0.7,
+     "dependents": 0,
+     "machine_checked": 0
     }
    ]
   },
   "me": {
-   "skills_below_3": 986,
+   "skills_below_3": 947,
    "top": [
     {
      "skill": "ductile_brittle_fracture_modes",
@@ -5693,13 +5752,6 @@
     },
     {
      "skill": "minimum_total_potential_energy",
-     "priority": 25,
-     "need": 5,
-     "dependents": 4,
-     "machine_checked": 0
-    },
-    {
-     "skill": "plastic_deformation_flow_stress",
      "priority": 25,
      "need": 5,
      "dependents": 4,
@@ -5790,21 +5842,7 @@
      "machine_checked": 0
     },
     {
-     "skill": "slip_systems_crss",
-     "priority": 16,
-     "need": 4,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
      "skill": "sssf_energy_equation",
-     "priority": 16,
-     "need": 4,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
-     "skill": "stefan_boltzmann_law",
      "priority": 16,
      "need": 4,
      "dependents": 3,
@@ -5840,13 +5878,6 @@
     },
     {
      "skill": "alloy_steel_alloying_elements",
-     "priority": 9,
-     "need": 3,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
-     "skill": "analog_to_digital_conversion",
      "priority": 9,
      "need": 3,
      "dependents": 2,
@@ -6014,13 +6045,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "fin_temperature_heat_loss",
-     "priority": 9,
-     "need": 3,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
      "skill": "finite_difference_bvp",
      "priority": 9,
      "need": 3,
@@ -6088,7 +6112,7 @@
      "priority": 9,
      "need": 3,
      "dependents": 2,
-     "machine_checked": 0
+     "machine_checked": 2
     },
     {
      "skill": "kelvin_planck_clausius_statements",
@@ -6106,13 +6130,6 @@
     },
     {
      "skill": "lagrangian_function",
-     "priority": 9,
-     "need": 3,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
-     "skill": "lever_rule_phase_fractions",
      "priority": 9,
      "need": 3,
      "dependents": 2,
@@ -6210,13 +6227,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "phase_rule_gibbs",
-     "priority": 9,
-     "need": 3,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
      "skill": "plate_moments_curvature",
      "priority": 9,
      "need": 3,
@@ -6287,13 +6297,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "second_order_natural_damping",
-     "priority": 9,
-     "need": 3,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
      "skill": "sequence_motion_notation",
      "priority": 9,
      "need": 3,
@@ -6343,13 +6346,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "strain_torque_gauge_bridge",
-     "priority": 9,
-     "need": 3,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
      "skill": "stress_equilibrium_equations",
      "priority": 9,
      "need": 3,
@@ -6382,6 +6378,69 @@
      "priority": 9,
      "need": 3,
      "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "technical_talk_structure",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "thick_cylinder_lame",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "time_study_standard_time",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "tire_construction_terminology",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "tresca_max_shear_theory",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "von_mises_distortion_energy",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 0
+    },
+    {
+     "skill": "acceleration_polygon_method",
+     "priority": 4,
+     "need": 2,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "ackermann_steering_geometry",
+     "priority": 4,
+     "need": 2,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "adhesive_wear_archard",
+     "priority": 4,
+     "need": 2,
+     "dependents": 1,
      "machine_checked": 0
     }
    ]
@@ -7253,6 +7312,131 @@
   "g_ai_units2_0076": 6,
   "g_ai_units2_0077": 10,
   "g_ai_units2_0078": 10,
+  "g_core_mex14_0001": 3,
+  "g_core_mex14_0002": 6,
+  "g_core_mex14_0003": 10,
+  "g_core_mex14_0004": 3,
+  "g_core_mex14_0006": 10,
+  "g_core_mex14_0007": 3,
+  "g_core_mex14_0008": 6,
+  "g_core_mex14_0009": 10,
+  "g_core_mex14_0010": 3,
+  "g_core_mex14_0011": 6,
+  "g_core_mex14_0012": 10,
+  "g_core_mex14_0013": 3,
+  "g_core_mex14_0014": 6,
+  "g_core_mex14_0015": 10,
+  "g_core_mex14_0016": 3,
+  "g_core_mex14_0017": 6,
+  "g_core_mex14_0018": 10,
+  "g_core_mex14_0019": 3,
+  "g_core_mex14_0020": 6,
+  "g_core_mex14_0021": 10,
+  "g_core_mex14_0022": 3,
+  "g_core_mex14_0023": 6,
+  "g_core_mex14_0024": 10,
+  "g_core_mex18_0001": 3,
+  "g_core_mex18_0002": 6,
+  "g_core_mex18_0003": 10,
+  "g_core_mex18_0004": 3,
+  "g_core_mex18_0005": 6,
+  "g_core_mex18_0006": 10,
+  "g_core_mex18_0007": 3,
+  "g_core_mex18_0008": 6,
+  "g_core_mex18_0009": 10,
+  "g_core_mex18_0010": 3,
+  "g_core_mex18_0011": 6,
+  "g_core_mex18_0012": 10,
+  "g_core_mex18_0013": 3,
+  "g_core_mex18_0014": 6,
+  "g_core_mex18_0015": 10,
+  "g_core_mex18_0016": 3,
+  "g_core_mex18_0017": 6,
+  "g_core_mex18_0018": 10,
+  "g_core_mex18_0019": 3,
+  "g_core_mex18_0020": 6,
+  "g_core_mex18_0021": 10,
+  "g_core_mex18_0022": 3,
+  "g_core_mex18_0023": 6,
+  "g_core_mex18_0024": 10,
+  "g_core_mex20_0001": 3,
+  "g_core_mex20_0002": 6,
+  "g_core_mex20_0003": 10,
+  "g_core_mex20_0004": 3,
+  "g_core_mex20_0005": 6,
+  "g_core_mex20_0006": 10,
+  "g_core_mex20_0007": 3,
+  "g_core_mex20_0008": 6,
+  "g_core_mex20_0009": 10,
+  "g_core_mex20_0010": 3,
+  "g_core_mex20_0011": 6,
+  "g_core_mex20_0012": 10,
+  "g_core_mex20_0013": 3,
+  "g_core_mex20_0014": 6,
+  "g_core_mex20_0015": 10,
+  "g_core_mex20_0016": 3,
+  "g_core_mex20_0017": 6,
+  "g_core_mex20_0018": 10,
+  "g_core_mex20_0019": 3,
+  "g_core_mex20_0020": 6,
+  "g_core_mex20_0021": 10,
+  "g_core_mex20_0022": 3,
+  "g_core_mex20_0023": 6,
+  "g_core_mex20_0024": 10,
+  "g_core_mex20_0025": 3,
+  "g_core_mex20_0026": 6,
+  "g_core_mex20_0027": 10,
+  "g_core_mex24_0001": 3,
+  "g_core_mex24_0002": 6,
+  "g_core_mex24_0003": 10,
+  "g_core_mex24_0004": 3,
+  "g_core_mex24_0005": 6,
+  "g_core_mex24_0006": 10,
+  "g_core_mex24_0007": 3,
+  "g_core_mex24_0008": 6,
+  "g_core_mex24_0009": 10,
+  "g_core_mex24_0010": 3,
+  "g_core_mex24_0011": 6,
+  "g_core_mex24_0012": 10,
+  "g_core_mex24_0013": 3,
+  "g_core_mex24_0014": 6,
+  "g_core_mex24_0015": 10,
+  "g_core_mex24_0016": 3,
+  "g_core_mex24_0017": 6,
+  "g_core_mex24_0018": 10,
+  "g_core_mex24_0019": 3,
+  "g_core_mex24_0020": 6,
+  "g_core_mex24_0021": 10,
+  "g_core_mex24_0022": 3,
+  "g_core_mex24_0023": 6,
+  "g_core_mex24_0024": 10,
+  "g_core_mex33_0001": 3,
+  "g_core_mex33_0002": 6,
+  "g_core_mex33_0003": 10,
+  "g_core_mex33_0004": 3,
+  "g_core_mex33_0005": 6,
+  "g_core_mex33_0006": 10,
+  "g_core_mex33_0007": 3,
+  "g_core_mex33_0008": 6,
+  "g_core_mex33_0009": 10,
+  "g_core_mex33_0010": 3,
+  "g_core_mex33_0011": 6,
+  "g_core_mex33_0012": 10,
+  "g_core_mex33_0013": 3,
+  "g_core_mex33_0014": 6,
+  "g_core_mex33_0015": 10,
+  "g_core_mex33_0016": 3,
+  "g_core_mex33_0017": 6,
+  "g_core_mex33_0018": 10,
+  "g_core_mex33_0019": 3,
+  "g_core_mex33_0020": 6,
+  "g_core_mex33_0021": 10,
+  "g_core_mex33_0022": 3,
+  "g_core_mex33_0023": 6,
+  "g_core_mex33_0024": 10,
+  "g_core_mex33_0025": 3,
+  "g_core_mex33_0026": 6,
+  "g_core_mex33_0027": 10,
   "g_cs_automata_0001": 4,
   "g_cs_automata_0002": 5,
   "g_cs_automata_0003": 3,

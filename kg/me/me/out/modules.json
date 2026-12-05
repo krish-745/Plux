@@ -492,8 +492,7 @@
     ],
     "requires_micro": [
       "c_for_loop",
-      "c_function_definition_call",
-      "c_if_else"
+      "c_function_definition_call"
     ],
     "sections": [
       {
@@ -525,8 +524,7 @@
     ],
     "requires_micro": [
       "c_1d_arrays",
-      "c_data_types",
-      "c_pass_by_value"
+      "c_data_types"
     ],
     "sections": [
       {
@@ -821,8 +819,7 @@
     "requires_micro": [
       "big_o",
       "c_free_and_leaks",
-      "c_malloc_calloc",
-      "c_struct_pointers"
+      "c_malloc_calloc"
     ],
     "sections": [
       {
@@ -886,7 +883,6 @@
     ],
     "requires_micro": [
       "adt_interface_vs_implementation",
-      "c_1d_arrays",
       "singly_linked_list"
     ],
     "sections": [
@@ -1491,7 +1487,6 @@
       "transformers"
     ],
     "requires_micro": [
-      "ac_power",
       "circuit_elements",
       "phasors"
     ],
@@ -2474,7 +2469,6 @@
       "moment_of_inertia"
     ],
     "requires_micro": [
-      "eigenvalues_eigenvectors",
       "orthogonal_coordinates"
     ],
     "sections": [
@@ -3360,7 +3354,9 @@
       "system_internal_external_forces",
       "system_of_particles_momentum"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "particle_newton_second_law"
+    ],
     "sections": [
       {
         "heading": null,
@@ -3393,8 +3389,7 @@
       "second_moment_of_mass"
     ],
     "requires_micro": [
-      "angular_velocity_vector",
-      "eigenvalues_eigenvectors"
+      "angular_velocity_vector"
     ],
     "sections": [
       {
@@ -3605,7 +3600,9 @@
       "sssf_energy_equation",
       "usuf_energy_equation"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "heat_boundary_work"
+    ],
     "sections": [
       {
         "heading": null,
@@ -3674,7 +3671,6 @@
       "vapour_compression_cop"
     ],
     "requires_micro": [
-      "enthalpy_definition",
       "entropy_generation_increase",
       "entropy_property_reversible",
       "steam_tables_use"
@@ -3867,7 +3863,8 @@
     ],
     "requires_micro": [
       "area_moment_of_inertia",
-      "centroids"
+      "centroids",
+      "fluid_density_specific_weight"
     ],
     "sections": [
       {
@@ -4574,7 +4571,8 @@
       "path_generation_coupler_curve"
     ],
     "requires_micro": [
-      "graphical_displacement_positions"
+      "graphical_displacement_positions",
+      "kinematic_pair_types"
     ],
     "sections": [
       {
@@ -5098,7 +5096,8 @@
     ],
     "requires_micro": [
       "eigenvalues_eigenvectors",
-      "stress_equilibrium_equations"
+      "stress_equilibrium_equations",
+      "stress_tensor_cauchy"
     ],
     "sections": [
       {
@@ -5382,7 +5381,9 @@
       "measurement_system_elements",
       "signal_types_analog_digital"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "static_accuracy_precision"
+    ],
     "sections": [
       {
         "heading": null,
@@ -6122,7 +6123,6 @@
     ],
     "requires_micro": [
       "flexure_composite_pure_bending",
-      "normal_shear_stress",
       "torsion_circular_shafts"
     ],
     "sections": [
@@ -6702,7 +6702,8 @@
       "sheet_metal_load_analysis"
     ],
     "requires_micro": [
-      "bulk_load_slab_method"
+      "bulk_load_slab_method",
+      "plastic_deformation_flow_stress"
     ],
     "sections": [
       {
@@ -6794,7 +6795,9 @@
       "fem_model_chunking",
       "fem_solid_model_creation"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "cad_2d_3d_transformations"
+    ],
     "sections": [
       {
         "heading": null,
@@ -6869,7 +6872,6 @@
       "cfd_solution_schemes_solvers"
     ],
     "requires_micro": [
-      "differential_mass_momentum",
       "fem_mesh_quality",
       "forced_convection_internal",
       "linear_systems",
@@ -7232,7 +7234,6 @@
     ],
     "requires_micro": [
       "carnot_cycle_efficiency",
-      "enthalpy_definition",
       "psychrometric_chart_reading"
     ],
     "sections": [
@@ -8900,7 +8901,6 @@
       "vehicle_coordinate_systems"
     ],
     "requires_micro": [
-      "dry_friction",
       "equilibrium_equations",
       "work_variable_force_power"
     ],
@@ -9126,7 +9126,6 @@
     ],
     "requires_micro": [
       "coordinate_coupling_two_dof",
-      "equilibrium_equations",
       "euler_equations_application",
       "roll_center_analysis"
     ],
@@ -9277,7 +9276,9 @@
       "csg_boolean_operations",
       "euler_operators"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "geometric_model_types"
+    ],
     "sections": [
       {
         "heading": null,
@@ -9693,6 +9694,7 @@
       "fem_weighted_residual_galerkin"
     ],
     "requires_micro": [
+      "fem_second_order_1d_bvp",
       "variational_principle_intro"
     ],
     "sections": [
@@ -9905,7 +9907,8 @@
     "requires_micro": [
       "cfd_governing_equations_boundary_conditions",
       "lagrange_multipliers",
-      "stress_strain_relation"
+      "stress_strain_relation",
+      "stress_tensor_cauchy"
     ],
     "sections": [
       {
@@ -9968,8 +9971,7 @@
       "vapour_compression_cop"
     ],
     "requires_micro": [
-      "brayton_cycle_efficiency",
-      "enthalpy_definition"
+      "brayton_cycle_efficiency"
     ],
     "sections": [
       {
@@ -10333,6 +10335,7 @@
       "tsai_hill_tsai_wu_interactive"
     ],
     "requires_micro": [
+      "orthotropic_stress_strain_indicial",
       "rankine_max_normal_stress"
     ],
     "sections": [
@@ -10462,6 +10465,7 @@
       "tensile_yield_uts_elongation"
     ],
     "requires_micro": [
+      "elastic_plastic_deformation",
       "stress_strain_relation"
     ],
     "sections": [
@@ -10690,7 +10694,9 @@
       "si_flame_propagation_stages",
       "stoichiometric_adiabatic_flame_temp"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "ic_engine_classification"
+    ],
     "sections": [
       {
         "heading": null,
@@ -10996,7 +11002,9 @@
       "liga_lithography_microfabrication",
       "sputter_deposition_thin_films"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "micro_manufacturing_definition_need"
+    ],
     "sections": [
       {
         "heading": null,
@@ -11698,7 +11706,9 @@
       "hydraulic_crane_working",
       "hydraulic_ram_working"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "hydraulic_machine_classification"
+    ],
     "sections": [
       {
         "heading": null,
@@ -11984,7 +11994,9 @@
       "group_technology_part_families",
       "transfer_lines_buffer_storage"
     ],
-    "requires_micro": [],
+    "requires_micro": [
+      "automation_strategies_integration"
+    ],
     "sections": [
       {
         "heading": null,

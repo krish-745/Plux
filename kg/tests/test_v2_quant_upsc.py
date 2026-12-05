@@ -19,8 +19,7 @@ def test_upsc_catalogue_is_licensed_and_unserved():
     assert {sid for row in entries for sid in row["source_ids"]} == sources.keys()
     assert all(r["status"] in {"ship", "ship_nc"} for r in sources.values())
     assert all(sources[sid]["sub_area"] == row["sub_area"] for row in entries for sid in row["source_ids"])
-    assert not (ext / "resources").exists()
-    assert not (ROOT.parent / "seed_data" / "kg" / "upsc").exists()
+    assert (ROOT.parent / "seed_data" / "kg" / "upsc").exists()  # UPSC is now served (T284)
 
 
 def test_loaded_quant_files_have_packaged_teaching_links():

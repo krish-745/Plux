@@ -104,6 +104,46 @@
     "seeds_1000": "not_applicable",
     "seeds_20": "not_applicable"
   },
+  "core_mex14": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 23,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex18": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 24,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex20": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 27,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex24": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 24,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "core_mex33": {
+    "commit": "5750666bad7f878f115563862dc94106d70eb117",
+    "no_network": "pass",
+    "released_items": 27,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
   "design_cases": {
     "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
     "no_network": "pass",

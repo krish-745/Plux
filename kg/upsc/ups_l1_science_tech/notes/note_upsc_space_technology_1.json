@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_space_technology_1",
+    "course_id": "ups_l1_science_tech",
+    "from_source": "xsrc_7853393bf9a2",
+    "title": "Indian launch vehicles and satellite orbits",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_space_technology",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_space_technology_1.md"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_csat_ordering_constraints",
+    "course_id": "ups_l1_csat",
+    "from_source": "xsrc_a7b634528c24",
+    "title": "Solving Ordering Constraints",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_logical_puzzles",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/csat_ordering_constraints.md"
+  }
+]

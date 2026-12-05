@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_architecture_sculpture_1",
+    "course_id": "ups_l1_history_culture",
+    "from_source": "xsrc_01ad763bdb84",
+    "title": "Stupa, chaitya and vihara traditions",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_architecture_sculpture",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_architecture_sculpture_1.md"
+  }
+]
