@@ -3,25 +3,18 @@
  * becomes the verdict or the next step, the minutes fold away when a step starts, and one button carries the main
  * action from Start to I'm done to Next card. Think before reveal: a card's answer shows only after a pick.
  */
-import { useState, type ReactNode } from 'react'
-import Icon from '@/base/Icon'
+import { useEffect, useState, type ReactNode } from 'react'
+import { agent, ask } from '@/agent/agent'
 import SwapText from '@/base/SwapText'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { ALTS, CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
-import { act, dayDone, dealt, ics, left, proofDays, stepOf, today } from './state'
+import { act, dayDone, dealt, left, proofDays, stepOf, today } from './state'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 
-function download(name: string, body: string) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }))
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-}
 
 interface View {
   title: string
@@ -157,15 +150,9 @@ function useCardView(card: Card, watched: boolean, setWatched: (b: boolean) => v
   if (card.q && (card.kind !== 'checkin' || watched)) {
     const q = card.q
     const verdict = a && <><b>{a === 'right' ? 'Right.' : a === 'wrong' ? `Not quite. It’s ${q.right}.` : `It’s ${q.right}.`}</b> {q.says}{a === 'wrong' ? ' Saved to your notebook.' : ''}</>
-    const after = a && card.kind === 'recap' ? (
-      <div className="td-book">
-        <span>Office hours, Mon 4 pm · CS 201 TA room</span>
-        <button className="pill small ghosted" onClick={() => toast('Booked', { description: 'Mon 4 pm, CS 201 TA room.' })}>Book</button>
-        <button className="pill small ghosted" onClick={() => download('cs201-office-hours.ics', ics('CS 201 office hours', '20261207T103000Z', '20261207T110000Z', 'CS 201 TA room'))}><Icon name="calendar" size={16} />Add to calendar</button>
-      </div>
-    ) : a && card.kind === 'warm' ? <Comeback /> : null
+    const after = a && card.kind === 'warm' ? <Comeback /> : null
     const sub = a ? verdict : card.kind === 'checkin' ? <>Ticked isn’t tested. One question makes it count.</> : intro
-    return { ...base, subKey: a ? `${card.id}-v` : `${card.id}-${watched ? 'w' : 'i'}`, sub, body: <Options card={card} />, after, primary: a ? next : { label: 'Next', hidden: true } }
+    return { ...base, subKey: a ? `${card.id}-v` : `${card.id}-${watched ? 'w' : 'i'}`, sub, body: <Options card={card} />, after, primary: a ? askWhy(card, q.right) : { label: 'Next', hidden: true } }
   }
   if (card.kind === 'teach') {
     return { ...base, subKey: a ? `${card.id}-sent` : base.subKey, sub: a ? <>Filed. Plux reads it before your next {card.title} check.</> : intro, body: <Teach card={card} />, primary: a ? next : { label: 'Next', hidden: true } }
@@ -184,12 +171,40 @@ function useCardView(card: Card, watched: boolean, setWatched: (b: boolean) => v
     secondary: !a && <button className="td-link" onClick={() => act.mark(card.id, 'later')}>Not yet</button> }
 }
 
+/* An answered check: the verdict stays, Plux explains on a tap (grounded, in the sidebar), and with no tap, key or
+ * scroll for IDLE_MS the deck moves on by itself. No Next button (lead, 6 Dec). */
+const IDLE_MS = 4500
+const askWhy = (card: Card, right: string) => ({
+  label: 'Ask Plux why',
+  onClick: () => void ask(`Why is the answer ${right || 'what it is'}? The question: ${card.q!.ask} I picked ${today.picked[card.id] ?? 'nothing'}.`)
+})
+function useIdleNext(answered: boolean, id: string | undefined) {
+  useEffect(() => {
+    if (!answered) return
+    let t = 0
+    const arm = () => {
+      window.clearTimeout(t)
+      t = window.setTimeout(() => {
+        if (!agent.open) act.next()
+      }, IDLE_MS)
+    }
+    const evs = ['pointerdown', 'keydown', 'wheel'] as const
+    arm()
+    evs.forEach((e) => window.addEventListener(e, arm, { passive: true }))
+    return () => {
+      window.clearTimeout(t)
+      evs.forEach((e) => window.removeEventListener(e, arm))
+    }
+  }, [answered, id])
+}
+
 export default function Play() {
   useTrack(today)
   const [why, setWhy] = useState(false)
   const [alts, setAlts] = useState(false)
   const [watchedId, setWatchedId] = useState<string | null>(null)
   const card = dealt(today).find((c) => c.id === today.sel)
+  useIdleNext(!!card?.q && !!today.deck[card.id], card?.id)
   const step = useStepView(why, setWhy, alts, setAlts)
   const cv = useCardView(card ?? dealt(today)[0]!, !!card && watchedId === card.id, (b) => setWatchedId(b && card ? card.id : null))
   const v = card ? cv : step

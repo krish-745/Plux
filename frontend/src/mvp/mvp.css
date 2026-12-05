@@ -1197,11 +1197,22 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 [data-edition='mvp'] .field textarea { display: block; width: 100%; min-width: 0; height: 40px; padding: 9px 0; border: 0; outline: 0; background: none; resize: none; overflow: hidden; color: inherit; font: inherit; font-size: var(--t-body); line-height: 22px; white-space: nowrap; caret-color: var(--accent); }
 [data-edition='mvp'] .field textarea::placeholder { color: var(--faint); }
 [data-edition='mvp'] .dock .end .send-slot { bottom: 0; display: grid; place-items: center; width: var(--tool); height: 56px; transition: opacity 160ms ease, scale 320ms var(--ease-spring); }
-[data-edition='mvp'] .btw .btw-talk { height: auto; }
-[data-edition='mvp'] .btw .btw-talk .cht-log { max-height: 280px; gap: 12px; padding: 10px 2px 6px; }
-[data-edition='mvp'] .boards .cht-threads { margin: 0 4px; }
-/* The side talk sits on solid card stock: the speech bubble behind it never shows through (matte, not glass). */
-[data-edition='mvp'] .btw { background: var(--stock, rgb(var(--ground-rgb))); }
+/* The chat panel (top right): Plux's side talk as a normal thread, on solid card stock. */
+[data-edition='mvp'] .drawer.talk { display: flex; flex-direction: column; background: var(--stock, rgb(var(--ground-rgb))); }
+[data-edition='mvp'] .drawer.talk header { gap: 10px; }
+[data-edition='mvp'] .drawer.talk header strong { flex: 1; }
+[data-edition='mvp'] .drawer.talk .drawer-hold { color: var(--soft); font-size: var(--t-caption); }
+[data-edition='mvp'] .drawer.talk .btw-talk { height: auto; flex: 1 1 0; min-height: 0; }
+[data-edition='mvp'] .drawer.talk .btw-talk .cht-log { height: 100%; gap: 12px; padding: 10px 2px 6px; }
+[data-edition='mvp'] .drawer.talk .keep { align-self: flex-start; margin: 10px 0 0; }
+/* The dock moves clear of the chat panel while it is open, so the field is never under it. */
+[data-edition='mvp'] .controls.beside-chat { translate: -352px 0; }
+/* "By the way": a small toggle at the start of the prompt field. */
+[data-edition='mvp'] .field:has(.btw-chip) { display: flex; align-items: center; gap: 10px; }
+[data-edition='mvp'] .btw-chip { flex: none; height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgb(var(--paper-rgb) / 0.2); background: none; color: var(--soft); font: inherit; font-size: var(--t-caption); font-weight: 600; transition: background var(--press) ease, color var(--press) ease, border-color var(--press) ease; }
+[data-edition='mvp'] .btw-chip:hover { background: var(--glass-on); color: var(--icon-on); }
+[data-edition='mvp'] .btw-chip.on { background: rgb(240 179 106 / 0.22); border-color: rgb(240 179 106 / 0.5); color: var(--icon-on); }
+[data-edition='mvp'] .btw-chip:focus-visible { outline: 2px solid rgb(240 179 106 / 0.7); outline-offset: 2px; }
 /* Board parts moved onto the system (/mvp): Save to notes reveals on hover like before; the skip under the guess. */
 [data-edition='mvp'] .mv-save { opacity: 0; vertical-align: middle; }
 [data-edition='mvp'] :is(.focus:hover, .rule:hover) .mv-save, [data-edition='mvp'] .mv-save:is(.on, :focus-visible) { opacity: 1; }

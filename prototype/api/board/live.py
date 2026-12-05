@@ -59,6 +59,9 @@ RELATION = re.compile(r"\b(?:link(?:ed|s)?|relat(?:e|ed|es|ion|ionship)|connect(
                       r"difference between|similar(?:ity)?|versus|vs)\b", re.I)
 VOICE_ASK = ("Your reply is read aloud: at most 3 short sentences, plain words, numerals, no lists, code or note ids. "
              "Detail goes on the Board.")
+LEARN = re.compile(r"\b(?:teach|learn|show me|explain|walk me through|lesson on|start)\b", re.I)
+ASIDE_ASK = ("The student is chatting or asking a side question while a lesson is open. Answer it in chat, briefly; "
+             "don't start a lesson.")
 TEACH_ASK = ("If the student asks to learn something, teach it straight away; the Board shows the lesson. While you "
              "talk you may draw or point on the Board with the board_* tools (at most 2).")
 # Code's words for the stock lessons: a skill the student's words name outright (whole-word prefixes, lower case).
@@ -519,15 +522,21 @@ def _link(a: str, b: str, hops: int = 3) -> dict:
 
 
 def next_cards(skill: str, k: int = 2) -> list[str]:
-    """The student's next cards along the path (04b A.5): what this card leads to in the course graph, then what its
-    prerequisites lead to, known cards only, not already ready."""
+    """The next cards to write ahead: only cards a student can open on the Board (the linked set, KEYWORDS) whose model
+    lesson isn't written yet, the ones this card leads to or shares a prerequisite with first. Cards no link reaches
+    (MIPS, Hive...) used to be written here and never seen."""
     from prototype.api.plux import kgdata
 
-    base, out = base_skill_ids(), []
-    for c in [*kgdata.dependents(skill), *(d for p in kgdata.prereqs(skill) for d in kgdata.dependents(p))]:
-        if c != skill and c in base and c not in out and not has_lesson(c):
-            out.append(c)
-    return out[:k]
+    reach = [c for c in KEYWORDS if c != skill and SCENES.get(scene_key(c)) is None]
+    near = {*kgdata.dependents(skill), *(d for p in kgdata.prereqs(skill) for d in kgdata.dependents(p))}
+    fam = _family(skill)
+    return sorted(reach, key=lambda c: (c not in near, _family(c) != fam))[:k]
+
+
+def _family(skill: str) -> str:
+    """Founder, design and maths cards carry a prefix; the rest are computing."""
+    head = skill.split("_", 1)[0]
+    return head if head in ("fnd", "des", "x") else "cs"
 
 
 def _may_generate() -> bool:
@@ -726,6 +735,7 @@ class TurnReq(BaseModel):
     conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
     voice: bool = False
     mode: Literal["type", "ptt", "call"] = "type"
+    aside: bool = False  # a side question or chat: Plux answers in chat only and never opens or switches a lesson
 
 
 class Turn:
@@ -781,7 +791,10 @@ class Turn:
         earlier = [t["text"] for t in history if t["role"] == "student"][-1:]
         gtext = req.text if relation else " ".join([*earlier, req.text])
 
-        page: dict = {"screen": "board", "ask": TEACH_ASK}
+        # A lesson opens only when nothing is on the Board or the student asks to learn something; chatting about the
+        # lesson on screen (or a by-the-way) never swaps it out.
+        teach = not req.aside and (not board or bool(LEARN.search(req.text)))
+        page: dict = {"screen": "board", "ask": TEACH_ASK if teach else ASIDE_ASK}
         if board:
             page.update(topic=board["skill"], board=f"The Board is showing a lesson on {board['name']}.")
         if req.voice:
@@ -792,7 +805,9 @@ class Turn:
         try:
             ground_f = pool.submit(GROUND, sid, gtext)
             pick_f = None
-            if relation:
+            if not teach:
+                agent_f = pool.submit(self._agent, req.text, page, history)
+            elif relation:
                 page["ask"] = self._relation(ground_f, board, req.text) + (" " + VOICE_ASK if req.voice else "")
                 agent_f = pool.submit(self._agent, req.text, page, history)
             else:
@@ -805,6 +820,11 @@ class Turn:
             reply = " ".join(out.sentences) if out is not None else "I couldn't answer that just now. Ask me again."
             reply = " ".join(self.gate.settle([s for s in (out.sentences if out is not None else [reply])
                                                if s.strip()]))
+            if not reply.strip():  # the model only called a tool (it opened a lesson): never leave the student in silence
+                opened = self.picked or any(c.get("name") == "open_lesson" for c in (getattr(out, "calls", None) or []))
+                reply = ("Here it is on the Board. Start with the question there." if opened
+                         else "I couldn't answer that just now. Ask me again.")
+                self.emit("text_delta", text=reply)
             seqs = [self.chan.say(self, self.id, conv_id, line, voice=req.voice) for line in lev.say_lines(reply)]
             if pick_f is not None:
                 try:
@@ -813,7 +833,7 @@ class Turn:
                     grounded = {"skills": [], "near": []}
         finally:
             pool.shutdown(wait=False)
-        if not relation and not self.picked:
+        if teach and not relation and not self.picked:
             late = late_pick(out, grounded)
             if late:
                 self._lesson(*late)
@@ -826,7 +846,7 @@ class Turn:
         from prototype.api.modeldoor.door import call_meta
         from prototype.api.plux.agent import TurnIn, run_turn
 
-        ctx = {"page": page, "btw": False, "end": False, "off_record": False, "history": history}
+        ctx = {"page": page, "btw": bool(self.req.aside), "end": False, "off_record": False, "history": history}
 
         def on_tool(name: str, args: dict, result: Any) -> None:
             self.gate.tool_result(result)
