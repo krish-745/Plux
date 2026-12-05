@@ -1548,12 +1548,12 @@ function createBoard(mvp = false, showTour = true) {
     if (inField(e) || S.browsing) return
     if (e.code === 'Space') {
       e.preventDefault()
-      S.listening = true
+      S.listening = voice.state.sttUp
     } else if (e.key === '/') {
       e.preventDefault()
       openTyping()
     } else if (e.key === 'v') {
-      S.listening = !S.listening
+      S.listening = !S.listening && voice.state.sttUp
     }
   }
   function onKeyUp(e: KeyboardEvent) {
@@ -1689,7 +1689,19 @@ export default function LearnBoard({ card }: { card?: string }) {
   useEffect(() => {
     if (!card) void b.connectLive()
   }, [card, b])
-  useTrack(S, journey)
+  useTrack(S, journey, voice.state)
+  /* The voice (src/voice): what the mic and the call are doing, for the dock. A mic or speech problem is said once, as
+     a toast, in words that name the way round it. */
+  const V = voice.state
+  useEffect(() => {
+    if (!V.problem) return
+    if (mvp) toast.warning(V.problem)
+    else {
+      const said = (S.toast = V.problem)
+      setTimeout(() => S.toast === said && (S.toast = ''), 4000)
+    }
+    voice.state.problem = ''
+  }, [V.problem, mvp, S])
   /* The Board follows the chosen persona's synthetic student on the backend. */
   const personaId = journey.personaId
   useEffect(() => {
@@ -2375,7 +2387,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         {phase !== 'done' && phase !== 'intro' && phase !== 'loading' && phase !== 'guess' && (
           <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing })} inert={S.browsing}>
             {/* One element the whole way: the capsule widens, the field opens inside it and the tools slide along. Nothing is swapped out. */}
-            <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
+            <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 4 : 6, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
                 <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
@@ -2419,7 +2431,24 @@ export default function LearnBoard({ card }: { card?: string }) {
                   <Icon name="close" bold size={26} />
                 </span>
               </button>
-              <button className="tool" aria-label="Talk" data-tip="Talk, or hold Space" onClick={() => (S.listening = !S.listening)}>
+              {/* VOX-03: hands-free is opt-in, one tap to start the call and one to end it; push to talk stays the default. */}
+              <button
+                className="tool call"
+                aria-label={V.call ? 'End the call' : 'Call Plux'}
+                aria-pressed={V.call}
+                aria-disabled={!V.sttUp}
+                data-tip={!V.sttUp ? 'Calls need speech on this build' : V.call ? 'End the call' : 'Call Plux, hands-free'}
+                onClick={() => V.sttUp && void voice.call(!V.call)}
+              >
+                <Icon name="spark" size={26} />
+              </button>
+              <button
+                className="tool"
+                aria-label="Talk"
+                aria-disabled={!V.sttUp}
+                data-tip={V.sttUp ? 'Talk, or hold Space' : 'Talk isn’t on this build. Type instead'}
+                onClick={() => V.sttUp && (S.listening = !S.listening)}
+              >
                 <Icon name="mic" bold size={26} />
               </button>
               <span className={cx('end', { on: phase === 'lesson' || (S.typing && !!S.draft) })}>
@@ -2439,8 +2468,14 @@ export default function LearnBoard({ card }: { card?: string }) {
                 </button>
                 )}
               </span>
-              <button className={cx('listen', { on: S.listening })} aria-label="Stop listening" tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
-                <span>Listening</span>
+              {/* The mic's fill says what the voice is doing: listening while held, then the words being worked out. */}
+              <button
+                className={cx('listen', { on: S.listening || V.phase === 'transcribing' })}
+                aria-label={V.phase === 'transcribing' ? 'Getting your words' : 'Stop listening'}
+                tabIndex={S.listening ? 0 : -1}
+                onClick={() => (S.listening = false)}
+              >
+                <span>{V.phase === 'transcribing' ? 'Getting your words' : 'Listening'}</span>
               </button>
             </div>
           </footer>

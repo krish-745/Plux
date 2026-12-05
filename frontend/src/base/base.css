@@ -1004,6 +1004,12 @@ kbd { font: inherit; font-size: var(--t-caption); font-weight: 700; padding: 1px
 .listen.on { visibility: visible; clip-path: circle(160% at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 520ms var(--ease-settle), visibility 0s; }
 .listen span { opacity: 0; translate: -8px 0; transition: opacity 120ms ease, translate 200ms ease; }
 .listen.on span { opacity: 1; translate: 0 0; transition: opacity 240ms ease 150ms, translate 420ms var(--ease-settle) 150ms; }
+/* Voice tools (src/voice). With no speech to text on this build the mic and the call stay put but go quiet: dimmed by
+   filter (never opacity), no hover fill, the tip says why. A live call holds the tool lit in the one accent. */
+.dock .tool[aria-disabled='true'] { filter: saturate(0) brightness(0.55); cursor: not-allowed; }
+.dock .tool[aria-disabled='true']:hover { background: none; color: var(--icon); }
+.dock .tool[aria-disabled='true']:active { transform: none; }
+.dock .tool.call[aria-pressed='true'] { background: var(--glass-on); color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .veil-tint, .veil-page { animation: none; }
