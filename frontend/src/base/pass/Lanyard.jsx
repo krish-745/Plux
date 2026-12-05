@@ -724,6 +724,7 @@ const Lanyard = ({
   intro = true,
   turned,
   onTurn,
+  roam = false,
   className = '',
   style
 }) => {
@@ -753,7 +754,8 @@ const Lanyard = ({
     interactive,
     intro,
     onTurn,
-    turned
+    turned,
+    roam
   };
   const turnRef = useRef(null);
 
@@ -783,7 +785,12 @@ const Lanyard = ({
     const canvas = renderer.domElement;
     canvas.className = 'lanyard-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    container.appendChild(canvas);
+    /* Funda: roam paints on a layer the size of the window, so the card can be pulled anywhere on the page and is never
+       cut at its column's edge. The column still frames it (where it hangs, how big); the layer only takes the pointer
+       while it's over the card, so the page under it clicks as before. */
+    const roam = !!settingsRef.current.roam;
+    if (roam) canvas.classList.add('lanyard-roam');
+    (roam ? document.body : container).appendChild(canvas);
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
@@ -1104,7 +1111,14 @@ const Lanyard = ({
       clampGroup.position.copy(hang);
     };
 
+    /* roam: the column is the frame; the window-sized layer shows that frame at the column's place on screen */
+    const place = () => {
+      const r = container.getBoundingClientRect();
+      camera.setViewOffset(view.width, view.height, -r.left, -r.top, Math.max(1, window.innerWidth), Math.max(1, window.innerHeight));
+    };
+
     const render = () => {
+      if (roam) place();
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
@@ -1263,7 +1277,8 @@ const Lanyard = ({
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      if (roam) renderer.setSize(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), false);
+      else renderer.setSize(view.width, view.height, false);
       apply();
       render();
     };
@@ -1272,6 +1287,7 @@ const Lanyard = ({
     resizeObserver.observe(container);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (roam) canvas.style.visibility = visible ? '' : 'hidden';
       if (visible) start();
     });
     intersectionObserver.observe(container);
@@ -1279,6 +1295,19 @@ const Lanyard = ({
       if (!document.hidden) start();
     };
     document.addEventListener('visibilitychange', onVisibility);
+
+    /* roam: follow the column through scroll and window size, and take the pointer only over the card */
+    const onScroll = () => render();
+    const onWindowMove = event => {
+      if (sim.grab || !settingsRef.current.interactive) return;
+      toPointer(event);
+      canvas.style.pointerEvents = pickCard() ? 'auto' : 'none';
+    };
+    if (roam) {
+      window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', onWindowMove, { passive: true });
+    }
 
     applyRef.current = apply;
     resize();
@@ -1292,6 +1321,9 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onWindowMove);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
