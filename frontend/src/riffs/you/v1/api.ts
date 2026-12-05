@@ -8,6 +8,7 @@
 import { api, get, liveOr, post, sid } from '@/api/client'
 import type { Skill } from '@/base/journey'
 import { DAYS, FACE, type Belief, type Branch, type KeepGroup, type Kept, type ProofState, type Source, type Sure } from './data'
+import { loadPass, loadPrefs } from './api-prefs'
 import { decline, download, edit, forget, forgetAll, keep, record, type BeliefState } from './record'
 import { live, type LiveProof } from './state'
 
@@ -191,7 +192,8 @@ let started = false
 export function loadYou() {
   if (started || underTest()) return
   started = true
-  void loadModel()
+  void loadModel().then(() => loadPrefs())
+  void loadPass()
   void loadMemory()
 }
 
