@@ -1205,12 +1205,6 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 [data-edition='mvp'] .drawer.talk .keep { align-self: flex-start; margin: 10px 0 0; }
 /* The dock moves clear of the chat panel while it is open, so the field is never under it. */
 [data-edition='mvp'] .controls.beside-chat { translate: -352px 0; }
-/* "By the way": a small toggle at the start of the prompt field. */
-[data-edition='mvp'] .field:has(.btw-chip) { display: flex; align-items: center; gap: 10px; }
-[data-edition='mvp'] .btw-chip { flex: none; height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgb(var(--paper-rgb) / 0.2); background: none; color: var(--soft); font: inherit; font-size: var(--t-caption); font-weight: 600; transition: background var(--press) ease, color var(--press) ease, border-color var(--press) ease; }
-[data-edition='mvp'] .btw-chip:hover { background: var(--glass-on); color: var(--icon-on); }
-[data-edition='mvp'] .btw-chip.on { background: rgb(240 179 106 / 0.22); border-color: rgb(240 179 106 / 0.5); color: var(--icon-on); }
-[data-edition='mvp'] .btw-chip:focus-visible { outline: 2px solid rgb(240 179 106 / 0.7); outline-offset: 2px; }
 /* Board parts moved onto the system (/mvp): Save to notes reveals on hover like before; the skip under the guess. */
 [data-edition='mvp'] .mv-save { opacity: 0; vertical-align: middle; }
 [data-edition='mvp'] :is(.focus:hover, .rule:hover) .mv-save, [data-edition='mvp'] .mv-save:is(.on, :focus-visible) { opacity: 1; }

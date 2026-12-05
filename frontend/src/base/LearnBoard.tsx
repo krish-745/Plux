@@ -62,6 +62,12 @@ type Stage = 'none' | 'ask' | 'ladder' | 'sayback' | 'catch'
 
 /** Typed words that mean "go on" at a step with nothing to answer. */
 const NEXT_WORDS = /^(next|ok|okay|go on|continue|got it|yes|yep|sure|show me|keep going|carry on)\b/i
+/** A line that opens "by the way", "btw" or "/btw" (any case, optional comma) is a side question: returns the question
+ *  without the prefix ('' when nothing follows it), or null when the line isn't one. Typed and spoken lines share it. */
+export function btwQuestion(text: string): string | null {
+  const m = /^\s*(?:\/btw|by the way|btw)(?![\w])[\s,.:;\u2014-]*/i.exec(text)
+  return m ? text.slice(m[0].length).trim() : null
+}
 /** The student plainly asks to learn a topic: that turn may open or switch a lesson (everything else is an aside). */
 const TEACH_WORDS = /^(please\s+)?(teach|show|explain|walk me through|take me through|let'?s learn|i want to learn|help me learn)\b/i
 
@@ -123,7 +129,6 @@ function createBoard(mvp = false, showTour = true) {
     leaveOpen: false,
     btw: null as { q: string; a: string; about?: string } | null,
     /* The dock's "By the way" chip: the next line is a side question, answered in the chat panel. */
-    aside: false,
     /* /mvp: the board's side talk (side questions, questions that aren't answers) as assistant-ui messages. */
     talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number; sources?: Source[] }[],
     pointing: null as { x: number; y: number } | null,
@@ -1335,10 +1340,9 @@ function createBoard(mvp = false, showTour = true) {
     if (!text) return
     S.draft = ''
     composer.clear()
-    if (/^\/btw\b/.test(text) || S.aside) {
-      const q = text.replace(/^\/btw\b/, '').trim()
-      S.aside = false
-      if (q) return void sideTalk(q)
+    const side = btwQuestion(text)
+    if (side !== null) {
+      if (side) sideTalk(side)
       return
     }
     if (S.phase === 'idle' && liveTurn(text)) return
@@ -1379,6 +1383,8 @@ function createBoard(mvp = false, showTour = true) {
   }
   /** A spoken line: an answer to the open question if it reads as one, else a conversation turn. */
   function spoken(t: string, mode: TurnMode) {
+    const side = btwQuestion(t)
+    if (side !== null) return void (side && sideTalk(side, mode))
     if (S.phase === 'idle') return void liveTurn(t, mode)
     if (S.scene && S.stage === 'ask') {
       const pick = matchOption(t)
@@ -1658,9 +1664,8 @@ function createBoard(mvp = false, showTour = true) {
   const placeholder = () => {
     if (S.phase === 'idle') return 'Ask anything, or paste a question'
     if (S.stage === 'sayback') return 'In your own words…'
-    if (S.aside) return 'A side question for Plux'
     if (S.stage === 'ask' || S.stage === 'ladder') return 'Answer, or ask me anything'
-    return 'Ask anything, or /btw for a side question'
+    return 'Ask anything. Start with “by the way” for a side question'
   }
 
   /* The page takes the wheel natively: React's wheel listener is passive, and a pull has to cancel the scroll. */
@@ -2415,7 +2420,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
-                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} aside={S.aside} canAside={phase !== 'idle'} onAside={() => (S.aside = !S.aside)} />
+                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
               ) : (
               <form
                 className="field"
@@ -3195,17 +3200,12 @@ function IntroDemo({ art }: { art: string }) {
 
 /* The dock's composer, kept out of the board's renders: the board re-renders on every beat, and assistant-ui's input
    (react-textarea-autosize) measured itself, forcing a layout, each time. It only needs its own props. */
-const BoardComposer = memo(function BoardComposer({ typing, placeholder, into, aside, canAside, onAside }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null }; aside: boolean; canAside: boolean; onAside: () => void }) {
+const BoardComposer = memo(function BoardComposer({ typing, placeholder, into }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null } }) {
   const ref = useCallback((el: HTMLTextAreaElement | null) => {
     into.current = el
   }, [into])
   return (
     <ComposerPrimitive.Root className="field" inert={!typing}>
-      {canAside && (
-        <button type="button" className={cx('btw-chip', { on: aside })} aria-pressed={aside} onClick={onAside} tabIndex={typing ? 0 : -1}>
-          By the way
-        </button>
-      )}
       <ComposerPrimitive.Input ref={ref} rows={1} maxRows={1} placeholder={placeholder} aria-label="Your message" tabIndex={typing ? 0 : -1} />
     </ComposerPrimitive.Root>
   )
