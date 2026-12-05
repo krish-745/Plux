@@ -35,10 +35,14 @@ export const today = proxy({
 export type TodayState = typeof today
 
 /** The step for the minutes chosen, capped at 5 in a slammed week or after "Too hard". */
-export function stepOf(s: Pick<TodayState, 'min' | 'alt' | 'scenario' | 'why'>): Step {
+export function stepOf(s: Pick<TodayState, 'min' | 'alt' | 'scenario' | 'why'> & { live?: TodayState['live'] }): Step {
   if (s.alt) return s.alt
-  if (s.scenario === 'exam') return { id: 'sx', title: 'Revise Graphs for CS 210', why: 'Mid-sem on 14 Dec. Graphs is your shakiest topic on it.', rule: 'Exam week: revision only', min: Math.min(s.min, 30) }
+  /* live: /today's step (or its "no step today"), on the normal day; the dev bar's other days stay sample */
+  const live = s.live?.data.step
   const cap = s.scenario === 'slammed' || s.why === 'Too hard' ? 5 : 30
+  /* live.ts asks /today for the capped minutes; a block that still runs longer is started for the cap only */
+  if (live && s.scenario === 'normal') return live.min > cap ? { ...live, min: cap } : live
+  if (s.scenario === 'exam') return { id: 'sx', title: 'Revise Graphs for CS 210', why: 'Mid-sem on 14 Dec. Graphs is your shakiest topic on it.', rule: 'Exam week: revision only', min: Math.min(s.min, 30) }
   return stepFor(Math.min(s.min, cap))
 }
 
@@ -58,10 +62,24 @@ export const left = (s: TodayState) => core(s).filter((c) => !cardDone(s, c.id))
 
 /** Proof-days this week, counting today once the step is done. */
 export const proofDays = (s: Pick<TodayState, 'stepDone'>) => WEEK.proofDays.length + (s.stepDone ? 1 : 0)
+/** The proof object's numbers: live from GET /rewards (streak.this_week) when it answered, else the sample week.
+ *  GAP: no route says WHICH days were proven, so live `days` is null and no day is filled. */
+export function weekProof(s: Pick<TodayState, 'stepDone' | 'live'>): { n: number; target: number; days: number[] | null } {
+  const w = s.live?.rewards?.streak?.this_week
+  if (w && w.proof_days != null) return { n: w.proof_days, target: w.target ?? WEEK.target, days: null }
+  return { n: proofDays(s), target: WEEK.target, days: WEEK.proofDays }
+}
 export const proofs = (s: TodayState) => WEEK.proofs + (s.stepDone ? 1 : 0) + Object.values(s.deck).filter((a) => a === 'right').length
 
 export const openTodos = (s: TodayState): Todo[] => TODOS.filter((t) => s.todos[t.id] === 'open')
-export const waitingCount = (s: TodayState) => openTodos(s).length + (s.changes['c-timed'] === 'proposed' ? 1 : 0)
+/** The live proposals still waiting, or null when the proposals route didn't answer (then the sample one stands in). */
+export const liveAsks = (s: Pick<TodayState, 'live' | 'changes'>) =>
+  s.live?.proposalsLive ? s.live.proposals.filter((p) => (s.changes[`live-${p.id}`] ?? 'proposed') === 'proposed') : null
+/** GAP: the to-dos are sample (the to-dos router is off on this stack: todos_mode "off", and it has no list GET). */
+export const waitingCount = (s: TodayState) => {
+  const asks = liveAsks(s)
+  return openTodos(s).length + (asks ? asks.length : s.changes['c-timed'] === 'proposed' ? 1 : 0)
+}
 
 /* ── actions ── */
 export const act = {

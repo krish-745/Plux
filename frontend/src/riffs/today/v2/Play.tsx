@@ -9,9 +9,11 @@ import SwapText from '@/base/SwapText'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
-import { ALTS, CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
-import { act, dayDone, dealt, ics, left, proofDays, stepOf, today } from './state'
+import { ALTS, CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WHY_EFFECT, type Card } from './data'
+import { act, dayDone, dealt, ics, left, stepOf, today, weekProof } from './state'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
+import { NO_STEP } from './api'
+import { pickMinutes, pickWhy } from './live'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 
@@ -48,7 +50,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   const lead = {
     open: idle,
     node: (
-      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => v && act.time(Number(v))}>
+      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => v && pickMinutes(Number(v))}>
         <SegmentedControlIndicator className="ui-seg-ind" />
         {TIMES.map((m) => {
           const capped = (s.scenario === 'slammed' || s.why === 'Too hard') && m > 5
@@ -92,7 +94,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
 
   if (dayDone(s)) {
     const choc = dealt(s).find((c) => c.optional && !(c.id in s.deck))
-    return { title: 'That’s today.', subKey: 'stop', sub: `${proofDays(s)} of ${WEEK.target} proof-days this week. Plux stops asking until tomorrow.`, lead, meta,
+    return { title: 'That’s today.', subKey: 'stop', sub: `${weekProof(s).n} of ${weekProof(s).target} proof-days this week. Plux stops asking until tomorrow.`, lead, meta,
       primary: choc ? { label: 'One more, if you want', quiet: true, onClick: () => act.pick(choc.id) } : { label: 'Done', hidden: true } }
   }
   if (s.stepDone) {
@@ -101,10 +103,18 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   }
   if (s.started) {
     return { title: st.title, subKey: 'run', sub: `On the Board, ${st.min} min. Come back when it’s done.`, lead, meta,
-      primary: { label: 'I’m done', onClick: () => { act.finish(); toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
+      primary: { label: 'I’m done', onClick: () => { act.finish(); {
+        /* GAP: finishing the step posts nothing (no route takes it), so a live count can't grow here; say only what the record holds */
+        const wp = weekProof(today)
+        toast(wp.days ? '+1 proof-day' : 'Done', { description: `${wp.n} of ${wp.target} proof-days this week.` })
+      } } },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
-  return { title: st.title, subKey: `idle-${s.scenario}`, sub: CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
+  /* a live step says its own why; a live "no step today" has nothing to start */
+  const isLive = st.id.startsWith('live-')
+  if (st.id === NO_STEP) return { title: st.title, subKey: 'idle-none', sub: st.why, lead, primary: { label: 'Start', hidden: true } }
+  // GAP: the continuity line (B-63) is sample; no route supplies it, so a live step shows its own why instead.
+  return { title: st.title, subKey: `idle-${isLive ? st.id : s.scenario}`, sub: isLive ? st.why : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
 }
 
 /* ── a card ── */
@@ -137,12 +147,12 @@ function Teach({ card }: { card: Card }) {
 
 function Comeback() {
   if (today.why) {
-    return <div className="td-slips"><p className="td-note">{WHY_EFFECT[today.why]}</p><button className="td-link" onClick={() => act.why(null)}>Undo</button></div>
+    return <div className="td-slips"><p className="td-note">{WHY_EFFECT[today.why]}</p><button className="td-link" onClick={() => pickWhy(null)}>Undo</button></div>
   }
   return (
     <div className="td-slips">
       <p className="td-note">What got in the way? Your answer changes the next few days.</p>
-      <div className="td-opts">{GOT_IN_WAY.map((w) => <button key={w} className="pill small ghosted" onClick={() => act.why(w)}>{w}</button>)}</div>
+      <div className="td-opts">{GOT_IN_WAY.map((w) => <button key={w} className="pill small ghosted" onClick={() => pickWhy(w)}>{w}</button>)}</div>
     </div>
   )
 }
