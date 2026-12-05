@@ -6,3 +6,4 @@ export { Pack, PackLayers, openSkillPack, TIER_WORD, TIER_HOLDS, type Tier } fro
 export { Place, roomArt, type Room } from './Place'
 export { FAMILIES, SET, type Family, type SetCard } from './set'
 export { sampleDetail, skill } from './sample'
+export { cardOf, proofOf, detailOf } from './fromJourney'
