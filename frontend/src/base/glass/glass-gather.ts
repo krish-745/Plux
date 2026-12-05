@@ -498,6 +498,8 @@ export function gatherPage(point: { x: number; y: number }, options: GatherOptio
      the nearest every browser has is backdrop-filter, which blurs exactly what is on screen. So the gather is a ring of
      backdrop blur round the point, its strength on the same curve as before; the toast stands above it (z-index). */
   if (typeof window === 'undefined' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return null
+  /* no Web Animations (a test DOM): nothing plays, and the caller turns the page itself */
+  if (typeof Element.prototype.animate !== 'function') return null
   const span = Math.max(120, options.span ?? GATHER.span)
   const reach = span * GATHER.reach
   const haze = options.haze ?? GATHER.haze
