@@ -238,6 +238,7 @@ export default function AdminScreen() {
             ))}
           </tbody>
         </table>
+        {!hideUnbuilt && (
         <details className="mv-ev">
           <summary>Plan history for {personaName()}, with reasons (sample)</summary>
           <ul>
@@ -248,6 +249,7 @@ export default function AdminScreen() {
             ))}
           </ul>
         </details>
+        )}
       </section>
 
       <section data-req="ADM-04">
@@ -255,6 +257,7 @@ export default function AdminScreen() {
         <p className="muted">
           It is {dayLabel(log.today)} for the selected student{log.today ? `, ${log.today} days ahead of the real date` : ''}. Move forward with a simulated student, then inject what happened.
         </p>
+        {!hideUnbuilt && <>
         <p className="adm-sample" role="note">Sample: the clock, the jump and the injected events below change the sample personas in this browser only.</p>
         <AdminClock />
         <div className="mv-row">
@@ -276,6 +279,7 @@ export default function AdminScreen() {
             </button>
           ))}
         </div>
+        </>}
         {/* Only a live student from the list: never a stale or default id the admin didn't see. key: a new student starts clean. */}
         {liveStudentData?.students.some((x) => x.id === liveSid) && !isPersona(liveSid)
           ? <LiveTimeMachine key={liveSid} sid={liveSid} />
