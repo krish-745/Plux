@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fromRow, type Row } from '@/riffs/notebook/v1/api'
-import { capture, isStored, isUnsent, mistakeFor, notebook, resetNotebook, retryUnsent, saveItemMistake, saveLine, saveMistake, saveScene, saveTypedMistake, saveSide, saveTurn, toBody, unkeep } from './notebook'
+import { trayItems, trayUndo } from './tray'
+import { capture, recordEdit, isStored, isUnsent, mistakeFor, notebook, resetNotebook, retryUnsent, saveItemMistake, saveLine, saveMistake, saveScene, saveTypedMistake, saveSide, saveTurn, toBody, unkeep } from './notebook'
 
 /** A tiny stand-in for /api/students/{sid}/notebook: lists, saves and deletes rows. */
 function server() {
@@ -128,5 +129,38 @@ describe('Today mistakes (NB-04, NB-07)', () => {
     saveItemMistake({ item: 'q-78', skill: 'Hashing', text: 'Q?', yours: 'a', right: 'b', options: ['a', 'b', 'Don’t know'] })
     expect(mistakeFor('Hashing')?.ask).toEqual({ options: ['a', 'b'], right: 1 })
     expect(mistakeFor('Heaps')).toBeUndefined()
+  })
+})
+
+describe('the changes tray lists Notebook saves and edits with Undo (NAV-03)', () => {
+  it('a save shows as done by you, says Not saved yet while unsent, and Undo takes it away', async () => {
+    const s = server()
+    s.state.down = true
+    saveLine('board-t', 'Walk up from the new node.', null)
+    await settle(); await settle()
+    let it = trayItems().find((x) => x.id === 'nbs-board-t')!
+    expect([it.kind, it.state, it.you, it.why]).toEqual(['notebook', 'done', true, 'Not saved yet. It will try again.'])
+    s.state.down = false
+    await retryUnsent()
+    it = trayItems().find((x) => x.id === 'nbs-board-t')!
+    expect(it.why).toBe('Saved from the Board')
+    trayUndo(it)
+    await settle(); await settle()
+    expect(trayItems().some((x) => x.id === 'nbs-board-t')).toBe(false)
+    expect(s.rows).toHaveLength(0)
+  })
+
+  it('an edit made on the Notebook screen is listed, and Undo writes the old words back as a new version', async () => {
+    const s = server()
+    s.rows.push({ block_id: '00000000-0000-4000-8000-0000000000aa', version: 1, kind: 'own words', source_id: 'own-1', skill_id: null, author: 'student', content: { text: 'new words' }, created_at: new Date().toISOString() })
+    const post = s.fetchMock.getMockImplementation()!
+    s.fetchMock.mockImplementation(async (u: string, init?: RequestInit) => (u.endsWith('/versions') ? new Response(JSON.stringify(s.rows), { status: 200, headers: { 'content-type': 'application/json' } }) : post(u, init)))
+    recordEdit('00000000-0000-4000-8000-0000000000aa', 'old words', 'new words')
+    const it = trayItems().find((x) => x.id.startsWith('nbe-'))!
+    expect([it.state, it.you]).toEqual(['done', true])
+    trayUndo(it)
+    await settle(); await settle(); await settle()
+    expect(s.rows.at(-1)!.content!.text).toBe('old words')
+    expect(trayItems().find((x) => x.id === it.id)!.state).toBe('undone')
   })
 })

@@ -6,7 +6,7 @@
 import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
-import { deleteRow, keepRow, type Save } from '@/riffs/notebook/v1/api'
+import { deleteRow, editSave, keepRow, saveRow, versionRows, type Save } from '@/riffs/notebook/v1/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
 export interface NbBlock {
@@ -351,6 +351,29 @@ export function saveItemMistake(m: { item: string; skill: string | null; text: s
 /** NB-07: the saved mistake that comes back first when its card is due. Oldest first. */
 export const mistakeFor = (card: string) => notebook.blocks.find((b) => b.kind === 'question' && b.card === card && b.ask)
 
+/* ---------- Edits made on the Notebook screen, for the changes tray (NAV-03) ---------- */
+
+export interface NbEdit { id: string; block: string; before: string; after: string; state: 'done' | 'undone' }
+export const edits = proxy({ list: [] as NbEdit[] })
+/** The Notebook screen calls this after the server took an edit, so the tray lists it with Undo. */
+export function recordEdit(block: string, before: string, after: string) {
+  edits.list.push({ id: `nbe-${block}-${edits.list.length + 1}`, block, before, after, state: 'done' })
+}
+/** Undo an edit: a new version with the old words (history keeps both). */
+export async function undoEdit(id: string): Promise<boolean> {
+  const e = edits.list.find((x) => x.id === id)
+  if (!e || e.state !== 'done') return false
+  try {
+    const latest = (await versionRows(e.block)).at(-1)
+    if (!latest) return false
+    await saveRow(editSave(latest, e.before))
+  } catch {
+    return false
+  }
+  e.state = 'undone'
+  return true
+}
+
 /* ---------- Make me notes (NB-09): a draft from class notes, one proposal ---------- */
 
 /** Which skill each class note is about (the course graph's tag on the note). */
@@ -396,4 +419,5 @@ export function resetNotebook() {
   notebook.versions = VERSIONS.map((v) => ({ ...v }))
   notebook.undo = null
   notebook.edited = ''
+  edits.list = []
 }
