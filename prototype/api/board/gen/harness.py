@@ -93,7 +93,7 @@ def main() -> None:
                 list(again.events())
                 row["cache_replay_first_beat_ms"] = again.stats.first_beat_ms
                 row["cache_replay_source"] = again.stats.source
-        Path(args.out).write_text(json.dumps(out, indent=1, default=str))
+            Path(args.out).write_text(json.dumps(out, indent=1, default=str))
     summary(out)
 
 
