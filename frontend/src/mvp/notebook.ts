@@ -6,7 +6,8 @@
 import { proxy } from 'valtio/vanilla'
 import type { Author, Mastery, Piece, Source } from '@/base/ds/Notebook'
 import type { MockQ } from './arena'
-import { DOWN, deleteRow, editSave, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v1/api'
+import { edits, onRemoval, recordEdit, type NbEdit } from './notebook-edits'
+import { DOWN, deleteRow, editSave, isRemoved, keepRow, listOrDown, saveRow, versionRows, type Save } from '@/riffs/notebook/v2/api'
 
 export type NbKind = 'text' | 'own' | 'scene' | 'question' | 'citation'
 export interface NbBlock {
@@ -189,7 +190,7 @@ export function restore(n: number) {
 }
 
 /* ---------- Saving (NB-01, NB-04, NB-10, T297) ----------
- * One store: the server's notebook (`/api/students/{sid}/notebook`, the same one /riffs/notebook/v1 reads). Every save
+ * One store: the server's notebook (`/api/students/{sid}/notebook`, the same one the Notebook riff reads). Every save
  * below goes through `keep`, which puts the block on screen at once and writes it to the server. `notebook.blocks` is
  * this browser's copy: an optimistic view and the unsent queue, never a second source of truth. A block that could not
  * be written stays `unsent`, shows "Not saved yet" and retries until the server takes it. */
@@ -250,6 +251,8 @@ function keep(b: NbBlock): boolean {
   void send(b.src).then(() => retryUnsent())
   return true
 }
+/** The Notebook screen removed a block: it stops counting as saved here, so saving it again brings it back. */
+onRemoval((src, gone) => { if (gone) notebook.blocks = notebook.blocks.filter((b) => b.src !== src) })
 export const isSaved = (id: string) => notebook.blocks.some((b) => b.src === id)
 /** True once the server holds it. "Saved" in a screen's words means this, never just "on screen". */
 export const isStored = (id: string) => notebook.blocks.some((b) => b.src === id && b.sync !== 'unsent')
@@ -357,7 +360,10 @@ export async function pullMistakes(key: string, force = false): Promise<boolean>
   try {
     const rows = await listOrDown()
     if (rows === DOWN) return false // offline: the local copy answers
-    remote = rows.filter((r) => r.kind === 'question' && Array.isArray(r.content?.options) && typeof r.content?.answer === 'number').map((r) => {
+    // a block whose newest version is removed is gone: not dealt as a reminder, not kept as "saved" here
+    const gone = new Set(rows.filter(isRemoved).map((r) => r.source_id ?? r.block_id))
+    notebook.blocks = notebook.blocks.filter((b) => !(b.sync === 'sent' && gone.has(b.src)))
+    remote = rows.filter((r) => !isRemoved(r) && r.kind === 'question' && Array.isArray(r.content?.options) && typeof r.content?.answer === 'number').map((r) => {
       const c = r.content as Record<string, unknown>
       const text = (k: string) => (typeof c[k] === 'string' ? (c[k] as string) : undefined)
       return { id: r.block_id, kind: 'question' as const, src: r.source_id ?? r.block_id, skill: r.skill_id, by: 'saved' as const, text: text('text') ?? '', yours: text('yours'), right: text('right'), says: text('solution'), from: text('from') ?? 'Saved', card: text('card') ?? r.skill_id ?? undefined, ask: { options: (c.options as unknown[]).filter((o): o is string => typeof o === 'string'), right: c.answer as number }, sync: 'sent' as const, server: r.block_id }
@@ -377,12 +383,7 @@ export function mistakeFor(card: string) {
 
 /* ---------- Edits made on the Notebook screen, for the changes tray (NAV-03) ---------- */
 
-export interface NbEdit { id: string; block: string; before: string; after: string; state: 'done' | 'undone' }
-export const edits = proxy({ list: [] as NbEdit[] })
-/** The Notebook screen calls this after the server took an edit, so the tray lists it with Undo. */
-export function recordEdit(block: string, before: string, after: string) {
-  edits.list.push({ id: `nbe-${block}-${edits.list.length + 1}`, block, before, after, state: 'done' })
-}
+export { edits, recordEdit, type NbEdit }
 /** Undo an edit: a new version with the old words (history keeps both). */
 export async function undoEdit(id: string): Promise<boolean> {
   const e = edits.list.find((x) => x.id === id)

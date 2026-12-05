@@ -26,6 +26,7 @@ import {
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
 } from './data'
 import { isNotebookLocked } from '@/mvp/notebook-lock'
+import { noteRemoval, recordEdit } from '@/mvp/notebook-edits'
 import { propose, staleOf, type EditProposal } from './proposal'
 import { turnToBlk, type PluxTurn } from './turn'
 
@@ -297,6 +298,7 @@ export async function removeBlock(id: string): Promise<boolean> {
   } else {
     set({ ...state, blocks: state.blocks.filter((x) => x.id !== id), removed: [b, ...state.removed], versions: [{ n: nextN(), what, who: 'you', when: 'Just now', book: b.home, blk: id }, ...state.versions] })
   }
+  noteRemoval(b.src, true)
   say('Removed. It’s kept in History, and you can bring it back.', () => void bringBack(id))
   return true
 }
@@ -314,6 +316,7 @@ export async function bringBack(id: string): Promise<boolean> {
   } else {
     set({ ...state, blocks: [...state.blocks, { ...g, removed: undefined }], removed: state.removed.filter((x) => x.id !== id), versions: [{ n: nextN(), what, who: 'you', when: 'Just now', book: g.home, blk: id }, ...state.versions] })
   }
+  noteRemoval(g.src, false)
   say('Brought back.')
   return true
 }
@@ -363,6 +366,7 @@ export async function editBlock(id: string, text: string, who: 'you' | 'plux' = 
   const row = await liveSave(editSave(held, t, who === 'plux' ? 'plux' : 'student'))
   if (!row) return false
   set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(row), fresh: x.fresh } : x)), versions: historyOf(hist) })
+  recordEdit(id, b.text, t) // the changes tray lists it with Undo (T297, NAV-03)
   say('Edited. Version saved.')
   return true
 }

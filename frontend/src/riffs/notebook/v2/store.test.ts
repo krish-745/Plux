@@ -128,6 +128,20 @@ describe('notebook store, live writes', () => {
     expect(snapshot().versions.map((v) => v.n)).toEqual([2, 1])
   })
 
+  it('an edit reaches the changes tray, and a removal tells the rest of the app (T297/T298 integration)', async () => {
+    const edits = await import('@/mvp/notebook-edits')
+    const before = edits.edits.list.length
+    const seen: [string, boolean][] = []
+    edits.onRemoval((src, gone) => void seen.push([src, gone]))
+    backend([ROW], (body) => json({ ...ROW, version: 2, content: body.content }))
+    await nb.hydrate()
+    expect(await nb.editBlock(ID, 'heapify is O(n)')).toBe(true)
+    expect(edits.edits.list.slice(before).map((e) => [e.block, e.before, e.after])).toEqual([[ID, 'heapify bottom-up', 'heapify is O(n)']])
+    expect(await nb.removeBlock(ID)).toBe(true)
+    expect(await nb.bringBack(ID)).toBe(true)
+    expect(seen).toEqual([['own-a', true], ['own-a', false]])
+  })
+
   it('an edit is refused when someone saved a newer version, and the newer words show (review fix 4)', async () => {
     const V2 = { ...ROW, version: 2, content: { ...ROW.content, text: 'changed in another tab' } }
     const calls = backend([ROW], () => json({}), { versions: () => json([ROW, V2]) })

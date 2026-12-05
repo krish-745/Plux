@@ -246,3 +246,33 @@ export interface DraftOut {
 }
 export const draftRows = (skillIds: string[], student = sid()) =>
   post<DraftOut>(`/api/students/${encodeURIComponent(student)}/notebook/draft`, { skill_ids: skillIds })
+
+/* ── Saves from other screens (T297): the one write path for the Board, the deck, Arena and the dock ───────────────── */
+
+export type Kept =
+  | { state: 'saved' | 'already'; blockId: string }
+  /** The backend can't be reached; the caller keeps the line as "Not saved yet" and retries. */
+  | { state: 'offline' }
+  /** The backend answered and refused; `why` is its words. */
+  | { state: 'refused'; why: string }
+
+const unreachable = (e: unknown) => !(e instanceof ApiError) || [502, 503, 504].includes(e.status)
+/** A block whose newest version says `removed` is gone from every read (NB-05, NB-10). */
+export const isRemoved = (r: Pick<Row, 'content'>) => r.content?.removed === true
+
+/**
+ * Keep one block in the student's notebook (POST /notebook). The same source twice keeps one block. A source whose
+ * block was removed comes back as the next version of that block, not as a second block.
+ */
+export async function keepRow(body: Save, student = sid()): Promise<Kept> {
+  try {
+    const all = await listOrDown(student)
+    if (all === DOWN) return { state: 'offline' }
+    const held = body.source_id ? all.find((r) => r.source_id === body.source_id) : undefined
+    if (held && !isRemoved(held)) return { state: 'already', blockId: held.block_id }
+    const row = await saveRow(held ? { ...body, block_id: held.block_id } : body, student)
+    return { state: 'saved', blockId: row.block_id }
+  } catch (e) {
+    return unreachable(e) ? { state: 'offline' } : { state: 'refused', why: whyNot(e) }
+  }
+}

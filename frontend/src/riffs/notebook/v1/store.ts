@@ -11,7 +11,7 @@
 import { ApiError, noteHit, noteMiss, strictLive } from '@/api/client'
 import { useSyncExternalStore } from 'react'
 import { feel } from '@/base/theme'
-import { recordEdit } from '@/mvp/notebook'
+import { recordEdit } from '@/mvp/notebook-edits'
 import { toast } from '@/base/glass'
 import {
   DOWN, deleteMixRow, deleteRow, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, listRows, makeMixRow, mixBook,
