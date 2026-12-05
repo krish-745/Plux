@@ -10,6 +10,8 @@
  */
 import { toast } from '@/base/glass'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useFollowEnd } from '@/agent/follow'
+import { JumpRail } from '@/agent/JumpRail'
 import type { Exchange } from './arena'
 import { add } from './log'
 import Icon from '@/base/Icon'
@@ -501,12 +503,8 @@ function TalkRoom({ id }: { id: string }) {
     }
   })
 
-  /* Keep the newest line in view. */
-  const tail = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = tail.current
-    if (el) el.scrollTop = el.scrollHeight
-  }, [turns])
+  /* Follow the newest line until the student scrolls up to reread; name what came while they were away. */
+  const tail = useFollowEnd<HTMLDivElement>(turns)
 
   if (phase === 'ready') {
     return (
@@ -587,8 +585,9 @@ function TalkRoom({ id }: { id: string }) {
         <TurnCount used={used} cap={12} />
         <Timer left={left} total={room.mins * 60} />
       </RoomBar>
-      <div className="mv-stage" ref={tail}>
+      <div className="mv-stage" ref={tail.ref}>
         <Transcript turns={turns} them={room.role.title} />
+        <JumpRail show={tail.behind} words={`More from the ${room.role.title.toLowerCase()}`} onJump={tail.jump} />
       </div>
       {/* Plux's voice orb (src/agent/VoiceRoom): the same four moods as Talk, its face kept Focused in a room (MOOD-05). */}
       <footer className="mv-talkbar" data-voiceroom-slot>

@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 /**
  * Who owns the sidebar's scroll (after "Designing the scroll", Chloé Maillot). The log follows new content until the
  * reader makes a real gesture upward; it follows again once they are back within one line of the end. A `scroll`
@@ -37,4 +38,91 @@ export function glide(pos: number, end: number, k = 0.28): number {
 export const ELAPSED_AFTER = 4000
 export function elapsedLabel(ms: number): string {
   return ms < ELAPSED_AFTER ? '' : `${Math.floor(ms / 1000)} s`
+}
+
+/**
+ * The same rules for a plain scroller that isn't an assistant-ui thread (a call's transcript, a room's stage). Put
+ * `ref` on the scroller; every direct child is watched for growth. While following, a glide re-aims at the end each
+ * frame; a gesture up hands the scroll to the reader; back within one line of the end, it follows again. `behind`
+ * is true only when something landed below the reader since they left, for a jump pill that says what arrived.
+ */
+export function useFollowEnd<T extends HTMLElement>(dep?: unknown) {
+  const [el, setEl] = useState<T | null>(null)
+  const [behind, setBehind] = useState(false)
+  const following = useRef(true)
+  const raf = useRef(0)
+
+  const follow = useCallback(() => {
+    if (!el) return
+    cancelAnimationFrame(raf.current)
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const step = () => {
+      if (!following.current) return
+      const end = el.scrollHeight - el.clientHeight
+      const next = reduced ? end : glide(el.scrollTop, end)
+      el.scrollTop = next
+      if (Math.abs(end - el.scrollTop) >= 1) raf.current = requestAnimationFrame(step)
+    }
+    step()
+  }, [el])
+
+  const grew = useCallback(() => {
+    if (following.current) follow()
+    else if (el && !atBottom(el, band(el))) setBehind(true)
+  }, [el, follow])
+
+  useEffect(() => {
+    if (!el) return
+    const take = (g: Gesture) => {
+      if (!detaches(g)) return
+      following.current = false
+      cancelAnimationFrame(raf.current)
+    }
+    const wheel = (e: WheelEvent) => take({ type: 'wheel', deltaY: e.deltaY })
+    const touch = () => take({ type: 'touchmove' })
+    const key = (e: KeyboardEvent) => take({ type: 'keydown', key: e.key, shiftKey: e.shiftKey })
+    const press = (e: PointerEvent) => e.target === el && take({ type: 'scrollbar' })
+    /* A measurement only: it can bring the follow back, never take it away. */
+    const scroll = () => {
+      if (following.current || !atBottom(el, band(el))) return
+      following.current = true
+      setBehind(false)
+    }
+    el.addEventListener('wheel', wheel, { passive: true })
+    el.addEventListener('touchmove', touch, { passive: true })
+    el.addEventListener('keydown', key)
+    el.addEventListener('pointerdown', press)
+    el.addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      el.removeEventListener('wheel', wheel)
+      el.removeEventListener('touchmove', touch)
+      el.removeEventListener('keydown', key)
+      el.removeEventListener('pointerdown', press)
+      el.removeEventListener('scroll', scroll)
+      cancelAnimationFrame(raf.current)
+    }
+  }, [el])
+
+  /* Growth from anywhere (a streamed word, a new line), not only when `dep` changes. */
+  useEffect(() => {
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(grew)
+    for (const c of Array.from(el.children)) ro.observe(c)
+    return () => ro.disconnect()
+  }, [el, grew, dep])
+
+  useLayoutEffect(grew, [dep]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const jump = useCallback(() => {
+    following.current = true
+    setBehind(false)
+    follow()
+  }, [follow])
+
+  return { ref: setEl, behind, jump }
+}
+
+/** One line of the scroller's own text. */
+function band(el: HTMLElement): number {
+  return parseFloat(getComputedStyle(el).lineHeight) || 22
 }

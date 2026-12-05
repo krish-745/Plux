@@ -18,6 +18,8 @@ import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { Transcript, clock, type Role, type Turn } from '@/base/ds/Arena'
 import { Beam, Voice, useHidden, useReducedMotion } from './fx'
+import { useFollowEnd } from './follow'
+import { JumpRail } from './JumpRail'
 
 export type Mood = 'ready' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'failed'
 export const MOOD_WORD: Record<Mood, string> = { ready: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', interrupted: 'Cut off', failed: 'No voice' }
@@ -229,10 +231,8 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
     return () => (removeEventListener('keydown', down), removeEventListener('keyup', up))
   })
 
-  const tail = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    tail.current?.scrollTo({ top: tail.current.scrollHeight, behavior: 'smooth' })
-  }, [call.turns])
+  /* The transcript follows the call until the reader scrolls up, and names what came while they were away. */
+  const tail = useFollowEnd<HTMLDivElement>(call.turns)
   const line = [...call.turns].reverse().find((t) => !t.reflex || call.mood === 'thinking')
 
   return (
@@ -330,9 +330,10 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
       </div>
 
       {call.turns.filter((t) => !t.reflex).length > (call.ended ? 0 : 1) && (
-        <div className="vr-log" ref={tail}>
+        <div className="vr-log" ref={tail.ref}>
           {/* The newest line is already under the orb while the call is live; the transcript holds the rest. */}
           <Transcript turns={call.turns.filter((t) => !t.reflex && (call.ended || t !== line))} them={them} />
+          <JumpRail show={tail.behind} words={`More from ${them}`} onJump={tail.jump} />
         </div>
       )}
       {sample && <small className="vr-sample">{sample}</small>}
