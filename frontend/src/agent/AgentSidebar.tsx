@@ -44,8 +44,8 @@ export default function AgentSidebar() {
   const busy = agent.working
   const msgs = useMemo<Msg[]>(() => agent.turns.flatMap((at) => [{ id: `${at.id}-q`, at, role: 'user' as const }, { id: `${at.id}-a`, at, role: 'assistant' as const }]), [agent.turns, n]) // eslint-disable-line react-hooks/exhaustive-deps
   const [rated, setRated] = useState<Record<string, 'positive' | 'negative'>>({})
-  // GAP (T279 C row 18): a reply's thumbs stay in this component. No route takes feedback on a dock reply (the only
-  // feedback route is POST /changes/{version}/feedback, for plan changes), and these replies are samples anyway.
+  // TICKET: no route takes feedback on a dock reply (the only feedback route is POST /changes/{version}/feedback, for
+  // plan changes), so a reply's thumbs stay in this component.
   const feedback = useRef<FeedbackAdapter>({ submit: () => {} })
   feedback.current.submit = ({ message, type }) => setRated((r) => ({ ...r, [message.id]: type }))
   const box = useRef<HTMLDivElement>(null)
@@ -210,6 +210,7 @@ function TurnItem({ at, newest }: { at: AgentTurn; newest: boolean }) {
   useEffect(() => {
     if (at.seen) return
     const timers: number[] = []
+    if (at.t.kind === 'live') return // a live turn ends when its stream does (agent.ts runLive)
     if (!at.act) {
       timers.push(window.setTimeout(() => !at.stopped && ((agent.working = false), (at.seen = true)), 900))
     } else {
@@ -233,6 +234,7 @@ function TurnItem({ at, newest }: { at: AgentTurn; newest: boolean }) {
   return (
     <div ref={me} className={cx('ag-turn', { undone: at.undone })}>
       {at.act && <ActRow at={at} phase={phase} />}
+      {at.offline && <small className="fa-madeby ag-offline">Offline: Plux can’t be reached, so this is a sample answer, not from your record.</small>}
       {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
     </div>
   )
