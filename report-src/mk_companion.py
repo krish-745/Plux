@@ -30,7 +30,7 @@ REP=[("Teaser","figTeaser","Report Fig. 1, title page and Section 1 Introduction
 ("Core loop","figCoreLoop","Report Fig. 7, Section 6 Mastery evaluation"),
 ("Request","figRequest","Report Fig. 9, Section 7 Learning experience and conversation"),
 ("Architecture","figArch","Report Fig. 10, Section 8 System architecture")]
-out=[head,B+"input{companion/ret-figs}"+B+"input{companion/more-figs}"+B+"input{companion/compare}"+B+"input{companion/loop-figs}"+B+"input{companion/results-figs}"]
+out=[head,B+"input{companion/ret-figs}"+B+"input{companion/more-figs}"+B+"input{companion/compare}"+B+"input{companion/fix-figs}"+B+"input{companion/loop-figs}"+B+"input{companion/results-figs}"]
 for n in ("fw","arch","data1","data2","dash","cons","blue","learn","metric","flow"):
     if os.path.exists("companion/%s-figs.tex"%n): out[0]+=B+"input{companion/%s-figs}"%n
 out.append(B+"clearpage"+B+"section*{"+B+"large Part 1. Selected figures (best first)}These ten pages are the figures I recommend for the report. Tick them on the shortlist and tell me which to cut."+B+"par")

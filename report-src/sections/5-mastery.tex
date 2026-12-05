@@ -61,7 +61,7 @@ score under 0.5. Recertification follows Eq.~\ref{eq:proof}.
 \caption{Practice selects an unseen question with a target success probability
 of 70\%. The server grades the answer and updates ability $\theta$ using
 Eq.~\ref{eq:elo}. Once all three checks in Eq.~\ref{eq:proof} pass, Plux creates
-an FSRS-6 card and schedules review when predicted recall falls to 0.90.
+a review card and schedules review when predicted recall falls to 0.90.
 After a missed review, Plux asks one more fresh question before recording a
 lapse.}
 \label{fig:coreloop}
@@ -69,7 +69,7 @@ lapse.}
 
 \subsection{Review schedule}
 Skills move from new to practising to proven (Figure~\ref{fig:coreloop}).
-Each proven skill has one FSRS-6 card, and the proof supplies its first grade,
+Each proven skill has one review card \todo{which scheduler sets student-facing due dates (ticket T304)}, and the proof supplies its first grade,
 Good. The card models recall after $t$ days with stability $S$ as
 \begin{equation}
 R(t) = \Bigl(1 + F\,\tfrac{t}{S}\Bigr)^{\delta},\qquad F = 0.9^{1/\delta} - 1,
