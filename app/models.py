@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, ColumnElement, Float, ForeignKey, Integer, String, Text, or_
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -154,6 +154,14 @@ class Rule(Base):
     params: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     description: Mapped[str] = mapped_column(Text, default="")
     source: Mapped[str] = mapped_column(String(200), default="")
+
+    @classmethod
+    def applies_to(cls, student_id: str) -> ColumnElement[bool]:
+        # Existing databases can still contain institute online-credit limits from earlier seeds.
+        return or_(
+            (cls.scope == "institute") & (cls.kind != "max_online_credits"),
+            (cls.scope != "institute") & (cls.student_id == student_id),
+        )
 
 
 class Calendar(Base):

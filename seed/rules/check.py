@@ -37,6 +37,7 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
     waiting: list[str] = []
     sources = {r["source_key"]: r for r in csv.DictReader((here / "sources.csv").open())}
     minors, rules = load("minor.jsonl", here), load("rule.jsonl", here)
+    references = load("reference_rules.jsonl", here)
 
     # DQ-14: every source row has a title, a section and a hash or an explicit "not on file"
     for k, s in sources.items():
@@ -86,7 +87,7 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
 
     # DQ-01, DQ-02, DQ-06 and DQ-14 for rules
     ids = set()
-    for r in rules:
+    for r in [*rules, *references]:
         rid = r.get("rule_id")
         for f in ("rule_id", "kind", "value", "applies_to", "clause_ref", "quoted_text", "status", "as_of"):
             if f not in r:
@@ -203,13 +204,14 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
     syllabus_unchecked = sum(1 for r in syllabi if not r.get("verified_by"))
 
     # DQ-12
-    kinds = {r["kind"] for r in rules}
+    kinds = {r["kind"] for r in [*rules, *references]}
     for name, need in DQ12.items():
         if not need & kinds:
             errors.append(f"DQ-12: no row for {name}")
 
     # Anonymity: no real address anywhere in these tables (sources.csv masks the host)
-    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "open_elective.jsonl", "course_columns.jsonl"):
+    for f in ("minor.jsonl", "rule.jsonl", "reference_rules.jsonl", "sources.csv", "open_elective.jsonl",
+              "course_columns.jsonl"):
         if not (here / f).exists():
             continue
         for i, line in enumerate((here / f).read_text().splitlines(), 1):

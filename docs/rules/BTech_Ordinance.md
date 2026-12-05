@@ -1,8 +1,8 @@
 # B.Tech Ordinance
 
-This planning reference combines four sources. O is the supplied B.Tech ordinance (cited by clause number). C is the revised curriculum (cited by printed PDF page). N is a student-body notice (8 Jan) on applying for a minor degree. G is the institute's guidelines on credit transfer for NPTEL online courses (cited by item number).
+This planning reference combines the supplied B.Tech ordinance (O, cited by clause number), the revised curriculum (C, cited by printed page), and a student-body notice (N, 8 Jan) on applying for a minor degree.
 
-The machine-readable tables built from this reference are in `seed/rules/` (minors, rules, electives and their sources). The **Electives** section is read from each programme's curriculum PDF.
+The machine-readable tables built from this reference are in `seed/rules/` (minors, rules, electives and their sources). The **Electives** section is read from each programme's curriculum PDF. For institute confirmation of lecture and lab counts or online credit transfer, use the [source extracts](../../seed/rules/reference_rules.jsonl).
 
 O is the supplied 10-page Markdown transcription. Its heading says 2015 batch onwards and its filename says 2019 onwards. C describes the Senate’s NEP-2020 curriculum revision. Use the student’s approved programme and curriculum version when selecting a semester table. The documents alone do not resolve every cohort’s effective date.
 
@@ -29,11 +29,10 @@ C p. 1 gives the common first year for the listed four-year B.Tech/BS and five-y
 
 O §7.2 cites a general B.Tech range of 166–167 and directs students to the programme curriculum. C prints 168 for the two programmes highlighted above. Preserve the published programme total and flag the discrepancy when checking a student's governing curriculum. The sources do not establish a universal formula for adding minor credits to these totals.
 
-### Internship, online credit and other pathways
+### Internship and other pathways
 
 - **Summer internship.** The programme notes place it between semesters VI and VII and describe the duration as “at least 60 days’ (8 weeks)”. Preserve both expressions because eight weeks is 56 days. Work may be hosted by industry, R&D or an academic institution. Evaluation on return in semester VII gives equal weight to the host supervisor’s evaluation, the plagiarism-checked report and the departmental presentation. Use the programme row for alternatives such as the CSE summer project. (C pp. 3–4, 22–23)
-- **Semester VII internship.** A semester-long internship requires DAPC recommendation and competent-authority approval. Under this approved pathway, up to two syllabus-mapped courses equivalent to institute electives may be taken through NPTEL and/or SWAYAM. The provision calls for the other two courses at the institute by overload before or after the internship and/or in the following summer semester. Students taking the two online courses sit the institute examination on the academic calendar. This is a pathway-specific online credit provision. It supplies no two-course overload allowance in a single regular semester. (C pp. 3–4, 22–23; O §8.4(c))
-- **NPTEL credit transfer (general).** Separately from the internship pathway, an undergraduate may earn at most 8 credits through NPTEL courses. Only electives can be substituted, never core courses. The student needs DAPC's prior approval to register, the course must be one DAPC earmarked for that student, and its schedule must not clash with the institute timetable. After completion, DAPC converts the marks to a grade (≥95% AA, 85–94 AB, 75–84 BB, 65–74 BC, 55–64 CC, 45–54 CD, 35–44 DD, fractions rounded up) and sends the transfer to IAPC. (G items 1–9, 11–12)
+- **Semester VII internship.** A semester-long internship requires DAPC recommendation and competent-authority approval. Plan the institute courses around the approved internship using the normal overload rules. Use online transfer credits recorded by the institute. (C pp. 3–4, 22–23; O §8.4(c))
 - **BS Economics specializations.** In semesters VII–VIII, choose at least four courses. To obtain a named specialization, all four must come from one track: Economic Theories, Finance & Risk Management, or Data Analytics. This is distinct from the Financial Analytics minor. (C pp. 38–40)
 - **Engineering Physics.** The starred semester VIII DE-IV entry is valid only for PH4206, shared with M.Sc. (C p. 56)
 - **B.Tech–M.Tech dual degree.** The pathway diverges in semester VII towards the M.Tech specialization. Its project runs from semester VII through X. Use the relevant dual-degree table for later semesters and completion credits. The postgraduate curricula beginning on p. 61 have separate requirements. (C pp. 61, 146–195)
@@ -87,7 +86,7 @@ Example: a Chemical Engineering student with CPI 9.6 and an Engineering Physics 
 ### Planning notes for minors
 
 - A course that appears on two lists (for example CS2202, or EP2203 in three Physics minors) does not count twice unless a source says so.
-- Minor courses sit beside the student's own semester load. The caps in §§7.3 and 8.4(b) apply unless the HoD, Faculty Advisor and course instructor approve going above them (see **Backlogs and credit caps**).
+- Minor courses count toward the student's normal semester credit and contact-hour caps. Refer requests to exceed those caps to the department.
 - **Still unknown:** seat counts per minor, the semester in which applications open, how ties are broken, and whether a minor course counts as an overload under §8.4(c). Mark these as unknown. Do not fill them in with guesses.
 - The minor cutoff of 7.5 is a separate rule. The 7.5 CPI on O p. 9 is about student representatives on DAPC, and it happens to be the same number.
 
@@ -276,10 +275,10 @@ Rules governing failed first-year courses, third-year registration, and semester
 - They cannot register for third-year courses until all first-year courses are cleared (§8.4(a)).
 - The HoD of the department may consider specific cases.
 
-### The 28-credit and 32-hour caps with backlogs, minors and overload
+### The 28-credit and 32-hour caps with backlogs and overload
 
 - The normal caps are 28 credits and 32 contact hours a week (§8.4(b)).
-- A student carrying backlog courses, minor courses or an overload course may go above these caps. This needs approval from the HoD of the department, the Faculty Advisor and the course instructor.
+- A student carrying backlog courses or an overload course may go above these caps with approval from the HoD of the department, the Faculty Advisor and the course instructor (§8.4(b)).
 - Without that approval, the caps apply as usual.
 
 ## Ordinance rules used alongside the curriculum
@@ -287,8 +286,8 @@ Rules governing failed first-year courses, third-year registration, and semester
 | Area | Planning rule | O clauses |
 |---|---|---|
 | Calendar and registration | Use the session calendar for registration, exams and add/drop. Registration goes through the Faculty Advisor and requires dues clearance, current advances and registration clearance. Late registration requires permission and a fee. Add/drop requires advisor concurrence and notice by the deadline. | §§1, 8.1–8.3, 8.8 |
-| Standard semester | Normal registration is 16–28 credits, with up to 32 weekly contact hours. Normally at most six lecture-based courses and four labs. A seventh lecture course requires Faculty Advisor recommendation and DAPC approval. Complete all first-year courses before registering for third-year courses. | §§7.3, 8.4(a–b) |
-| Course overload | From semester 5 and CPI ≥8.00, a student may apply for one extra course above the department’s prescribed list for that semester, via Faculty Advisor and HoD to the Dean/Associate Dean (Academic). Eligibility and approval are separate decisions. Accept the fixed departmental schedule and omit credit/hour checks for the overload. The seventh-lecture clause is a separate course-structure provision. | §8.4(c); §7.3 |
+| Standard semester | Normal registration is 16–28 credits, with up to 32 weekly contact hours. Complete all first-year courses before registering for third-year courses. | §§7.3, 8.4(a–b) |
+| Course overload | From semester 5 and CPI ≥8.00, a student may apply for one extra course above the department’s prescribed list for that semester, via Faculty Advisor and HoD to the Dean/Associate Dean (Academic). Eligibility and approval are separate decisions. Accept the fixed departmental schedule and omit credit/hour checks for the overload. | §8.4(c) |
 | Minor degree | Apply to the department offering the minor, after meeting its HoD. Minimum CPI 7.5. Seats are ranked by CPI across all eligible applicants. Course lists and open questions are in **Minor degrees** above. | N; C (minor pages) |
 | Electives and EAA | Open/science/HSS electives need at least 10 registrations to run, departmental electives 6. Complete extra-academic activities in the first four semesters and record PP/NP outside SPI/CPI. | §§7.4, 8.9 |
 | Attendance and assessment | Require 75% attendance per course. EAA also requires the announced camps/programmes. Approved leave does not restore attendance. Use instructor-declared assessment weights and the calendar for examinations. | §§4, 14–17 |

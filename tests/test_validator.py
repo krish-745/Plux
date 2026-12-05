@@ -13,9 +13,10 @@ from app.config import ROOT
 from app.domain import KeepItem, PlanContent, PlanItem, PlanRequest, TermSummary
 from app.graph.store import GraphStore
 from app.llm.schemas import RuleKind, RuleSpec
-from app.models import Course, Offering
+from app.models import Course, Offering, Rule
 from app.planner.conflicts import plan_or_explain
-from app.validator.check import validate_plan
+from app.planner.problem import load_rules
+from app.validator.check import load_facts, validate_plan
 
 NO_8AM = RuleSpec(kind=RuleKind.no_class_before, hour=9)
 BASE = PlanRequest(student_id="stu-a", goal_ids=["G-SDE"], rules=[NO_8AM])
@@ -52,6 +53,22 @@ def kinds(session: Session, plan: PlanContent, req: PlanRequest = BASE) -> set[s
 
 def term_of(plan: PlanContent, code: str) -> int:
     return next(i.term for i in plan.items if i.course_code == code)
+
+
+def test_institute_online_limit_is_ignored_in_existing_databases(session: Session) -> None:
+    session.add_all([
+        Rule(id="R-ONLINE", kind="max_online_credits", scope="institute", params={"value": 4}),
+        Rule(id="personal-online-cap", kind="max_online_credits", scope="student", student_id="stu-a",
+             params={"value": 6}),
+    ])
+    session.flush()
+
+    assert {r.id for r in load_rules(session, "stu-a", []) if r.spec.kind == RuleKind.max_online_credits} == {
+        "personal-online-cap",
+    }
+    assert {rid for rid, kind, _, _ in load_facts(session, "stu-a").rules if kind == "max_online_credits"} == {
+        "personal-online-cap",
+    }
 
 
 def test_unknown_course(session: Session, base: PlanContent) -> None:

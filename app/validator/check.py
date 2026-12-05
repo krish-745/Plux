@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
 
-from sqlalchemy import or_, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.domain import PlanContent, PlanRequest, Violation
@@ -81,7 +81,7 @@ def load_facts(session: Session, student_id: str) -> Facts:
     mastered = set(session.scalars(select(SkillState.skill_id).where(
         SkillState.student_id == student_id, SkillState.status == "mastered")))
     rules = [(r.id, r.kind, dict(r.params), r.description) for r in session.scalars(
-        select(Rule).where(or_(Rule.scope == "institute", Rule.student_id == student_id)).order_by(Rule.id))]
+        select(Rule).where(Rule.applies_to(student_id)).order_by(Rule.id))]
     return Facts(
         student=student,
         courses={c.code: c for c in session.scalars(select(Course))},

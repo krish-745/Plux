@@ -2,5 +2,4 @@
 id,kind,scope,student_id,params,description,source
 R-MAXCR,max_credits_per_term,institute,,"{""value"": 22}",At most 22 credits in a term,Sample academic regulations 4.2
 R-MINCR,min_credits_per_term,institute,,"{""value"": 6}",At least 6 credits in a term,Sample academic regulations 4.1
-R-ONLINE,max_online_credits,institute,,"{""value"": 4}",At most 4 online credits count towards the degree,Sample academic regulations 7.3
 R-B-MAXC,max_courses_per_term,student,stu-b,"{""value"": 3}",No more than 3 courses a term,Set by the student

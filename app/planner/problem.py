@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from sqlalchemy import or_, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.domain import KeepItem, PlanRequest
@@ -138,7 +138,7 @@ def _rule_id(spec: RuleSpec) -> str:
 
 def load_rules(session: Session, student_id: str, extra: list[RuleSpec]) -> list[RuleInst]:
     rows = session.scalars(
-        select(Rule).where(or_(Rule.scope == "institute", Rule.student_id == student_id)).order_by(Rule.id)
+        select(Rule).where(Rule.applies_to(student_id)).order_by(Rule.id)
     )
     # Rows of a kind the solver has no group for are lever limits (levers.py reads them), not planning rules.
     kinds = {k.value for k in RuleKind}

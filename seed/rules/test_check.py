@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 
 
 def copy(tmp_path):
-    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "rule.csv", "open_elective.jsonl"):
+    for f in ("minor.jsonl", "rule.jsonl", "reference_rules.jsonl", "sources.csv", "rule.csv",
+              "open_elective.jsonl"):
         shutil.copy(HERE / f, tmp_path / f)
     return tmp_path
 
@@ -89,11 +90,22 @@ def test_planner_csv_drift_fails(tmp_path):
     assert any("rule.csv is out of date" in e for e in errors)
 
 
-def test_planner_csv_has_the_four_limits():
+def test_planner_csv_has_only_the_active_limits():
     import export_planner
     text = (HERE / "rule.csv").read_text()
     for kind in export_planner.KIND_MAP.values():
         assert f",{kind},institute," in text
+    assert "max_online_credits" not in text
+    assert "max_online_credits" not in (HERE.parent / "rule.csv").read_text()
+
+
+def test_removed_rules_are_source_references_only():
+    active = {r["rule_id"]: r for r in check.load("rule.jsonl")}
+    reference = {r["rule_id"] for r in check.load("reference_rules.jsonl")}
+    assert {"R005", "R006", "R007", "R018", "R019", "R020", "R021", "R022", "R023"} <= reference
+    assert active.keys().isdisjoint(reference)
+    assert "minor" not in active["R004"]["applies_to"]
+    assert active["R055"]["value"] == ["approved overload", "approved backlog exemption"]
 
 
 def test_elective_bad_slot_and_type_fail(tmp_path):
