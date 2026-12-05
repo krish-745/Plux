@@ -461,10 +461,12 @@
 
 /* ── The header on /mvp: one line, nothing boxed. The mark on the left, the places in the middle, the streak and points
       on the right, all on the same 40px tiles. A soft fade behind it keeps it readable when a page scrolls under. ── */
-html[data-edition='mvp'] header.top { transition: padding-right 560ms var(--ease-settle); } /* matched by eye to the professor's glide: kept as the lead set it */
-/* The bar holds still across places (lead, 5 Dec): on Today, where Plux is the page's and the corner stands empty, the
-   meters keep the spot they have everywhere else instead of sliding into the corner. */
-@media (min-width: 901px) { html[data-edition='mvp'] header.top.no-m { padding-right: 116px; } }
+/* The counts end at the right edge on every page and never move (lead, 6 Dec: flush right, no reserved Plux slot, no
+   glide). Plux's corner sits just under the bar, so on pages where it is there it never covers them. */
+@media (min-width: 901px) {
+  html[data-edition='mvp'] header.top, html[data-edition='mvp'] header.top.no-m { padding-right: clamp(28px, 4vw, 56px); }
+  html[data-edition='mvp'] .mascot:not(.centre) { --mx: calc(100vw - 82px); --my: 76px; }
+}
 html[data-edition='mvp'] header.top::before { content: ''; position: absolute; inset: 0 0 -28px; z-index: -1; pointer-events: none; background: var(--header-fade); }
 
 /*
@@ -1195,11 +1197,22 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 [data-edition='mvp'] .field textarea { display: block; width: 100%; min-width: 0; height: 40px; padding: 9px 0; border: 0; outline: 0; background: none; resize: none; overflow: hidden; color: inherit; font: inherit; font-size: var(--t-body); line-height: 22px; white-space: nowrap; caret-color: var(--accent); }
 [data-edition='mvp'] .field textarea::placeholder { color: var(--faint); }
 [data-edition='mvp'] .dock .end .send-slot { bottom: 0; display: grid; place-items: center; width: var(--tool); height: 56px; transition: opacity 160ms ease, scale 320ms var(--ease-spring); }
-[data-edition='mvp'] .btw .btw-talk { height: auto; }
-[data-edition='mvp'] .btw .btw-talk .cht-log { max-height: 280px; gap: 12px; padding: 10px 2px 6px; }
-[data-edition='mvp'] .boards .cht-threads { margin: 0 4px; }
-/* The side talk sits on solid card stock: the speech bubble behind it never shows through (matte, not glass). */
-[data-edition='mvp'] .btw { background: var(--stock, rgb(var(--ground-rgb))); }
+/* The chat panel (top right): Plux's side talk as a normal thread, on solid card stock. */
+[data-edition='mvp'] .drawer.talk { display: flex; flex-direction: column; background: var(--stock, rgb(var(--ground-rgb))); }
+[data-edition='mvp'] .drawer.talk header { gap: 10px; }
+[data-edition='mvp'] .drawer.talk header strong { flex: 1; }
+[data-edition='mvp'] .drawer.talk .drawer-hold { color: var(--soft); font-size: var(--t-caption); }
+[data-edition='mvp'] .drawer.talk .btw-talk { height: auto; flex: 1 1 0; min-height: 0; }
+[data-edition='mvp'] .drawer.talk .btw-talk .cht-log { height: 100%; gap: 12px; padding: 10px 2px 6px; }
+[data-edition='mvp'] .drawer.talk .keep { align-self: flex-start; margin: 10px 0 0; }
+/* The dock moves clear of the chat panel while it is open, so the field is never under it. */
+[data-edition='mvp'] .controls.beside-chat { translate: -352px 0; }
+/* "By the way": a small toggle at the start of the prompt field. */
+[data-edition='mvp'] .field:has(.btw-chip) { display: flex; align-items: center; gap: 10px; }
+[data-edition='mvp'] .btw-chip { flex: none; height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgb(var(--paper-rgb) / 0.2); background: none; color: var(--soft); font: inherit; font-size: var(--t-caption); font-weight: 600; transition: background var(--press) ease, color var(--press) ease, border-color var(--press) ease; }
+[data-edition='mvp'] .btw-chip:hover { background: var(--glass-on); color: var(--icon-on); }
+[data-edition='mvp'] .btw-chip.on { background: rgb(240 179 106 / 0.22); border-color: rgb(240 179 106 / 0.5); color: var(--icon-on); }
+[data-edition='mvp'] .btw-chip:focus-visible { outline: 2px solid rgb(240 179 106 / 0.7); outline-offset: 2px; }
 /* Board parts moved onto the system (/mvp): Save to notes reveals on hover like before; the skip under the guess. */
 [data-edition='mvp'] .mv-save { opacity: 0; vertical-align: middle; }
 [data-edition='mvp'] :is(.focus:hover, .rule:hover) .mv-save, [data-edition='mvp'] .mv-save:is(.on, :focus-visible) { opacity: 1; }

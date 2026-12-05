@@ -12,22 +12,24 @@ import { GlassBadge } from '@/base/glass'
 import { activeSkills, persona } from '@/base/journey'
 import { PackPouch, packReveal, cardOf, detailOf, openSkillPack, proofOf } from '@/base/cards'
 import { useTrack } from '@/base/store'
-import { PACKS, type Pack, type Tier } from './data'
-import { act, today } from './state'
+import { type Pack, type Tier } from './data'
+import { act, liveOn, packSkill as livePackSkill, packsOf, today } from './state'
 
 /* the tier's metal, for the slot's own tint */
 const SKIN: Record<Tier, string> = { bronze: '#c8875a', silver: '#c9d0d8', gold: '#e0b25c' }
 /** The card a pack holds: a skill the student has proven (the newest proof), or the first one they're on. */
-function packSkill() {
+function sampleSkill() {
   const all = persona().branches.flatMap((b) => b.skills)
   return all.find((s) => s.proof === 'proven') ?? activeSkills()[0] ?? all[0]!
 }
+/** Live: the step's topic or the first due refresh; the sample's pick only while the backend is away. */
+const packSkill = (word?: string) => (liveOn(today) ? livePackSkill(today, word) : undefined) ?? sampleSkill()
 const RULE = 'Proof-days charge packs. Nothing in them expires.'
 
 function Pouch({ p }: { p: Pack }) {
   return (
     <span className="td-pouch" aria-hidden="true">
-      <PackPouch tier={p.tier} done={p.have} need={p.need} card={cardOf(packSkill())} h={172} />
+      <PackPouch tier={p.tier} done={p.have} need={p.need} card={cardOf(packSkill(p.word))} h={172} />
       {/* the badge on its corner: how many cards are inside */}
       <GlassBadge className="td-badge">{String(p.contents.length)}</GlassBadge>
     </span>
@@ -37,10 +39,10 @@ function Pouch({ p }: { p: Pack }) {
 function Slot({ p, onHint, at, onOpen }: { p: Pack; onHint: (s: string | null) => void; at: (el: HTMLLIElement | null) => void; onOpen: (t: Tier) => void }) {
   useTrack(today)
   const st = today.packs[p.tier]
-  const hint = () => onHint(`${p.word}: ${p.contents.join(', ')}.`)
+  const hint = () => onHint(liveOn(today) ? `${p.word}: ${p.every}.` : `${p.word}: ${p.contents.join(', ')}.`)
   const hover = { onPointerEnter: hint, onPointerLeave: () => onHint(null), onFocus: hint, onBlur: () => onHint(null) }
   const open = (el: HTMLElement) => {
-    const skill = packSkill()
+    const skill = packSkill(p.word)
     onOpen(p.tier)
     act.openPack(p.tier)
     void openSkillPack(p.tier, cardOf(skill), proofOf(skill), el, detailOf(skill))
@@ -69,7 +71,8 @@ export default function Packs() {
   useTrack(today)
   const [hint, setHint] = useState<string | null>(null)
   useTrack(packReveal)
-  const ready = PACKS.filter((p) => today.packs[p.tier] === 'ready').length
+  const packs = packsOf(today)
+  const ready = packs.filter((p) => today.packs[p.tier] === 'ready').length
   /* An opened pack leaves the shelf once its card is put away, never as an empty slot; the rest re-rank (ready first,
      then the nearest to ready) and slide to their new places. */
   /* the pack being opened holds its place until its card has been up and put away */
@@ -79,7 +82,7 @@ export default function Packs() {
     if (packReveal.card) up.current = true
     else if (up.current) { up.current = false; setHeld(null) }
   }, [packReveal.card])
-  const shown = PACKS.filter((p) => today.packs[p.tier] !== 'open' || held === p.tier)
+  const shown = packs.filter((p) => today.packs[p.tier] !== 'open' || held === p.tier)
     .map((p, i) => ({ p, i, rank: today.packs[p.tier] !== 'charging' ? -1 : 1 - p.have / p.need }))
     .sort((a, b) => a.rank - b.rank || a.i - b.i).map((x) => x.p)
   const els = useRef(new Map<string, HTMLLIElement>())
@@ -101,7 +104,7 @@ export default function Packs() {
       <header className="td-sec"><h2 id="td-packs">Packs</h2>{ready ? <span className="ui-status" data-state="needs">{ready} ready</span> : <span className="ui-status" data-state="idle">Charging</span>}</header>
       <ul className="td-shelf">
         {shown.map((p) => <Slot key={p.tier} p={p} onHint={setHint} onOpen={setHeld} at={(el) => { if (el) els.current.set(p.tier, el); else { els.current.delete(p.tier); was.current.delete(p.tier) } }} />)}
-        <li ref={(el) => { if (el) els.current.set('sun', el) }} className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>
+        {!liveOn(today) && <li ref={(el) => { if (el) els.current.set('sun', el) }} className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>}
       </ul>
       <p className="td-faint td-shelf-hint"><span key={hint ?? 'rule'}>{hint ?? RULE}</span></p>
     </section>

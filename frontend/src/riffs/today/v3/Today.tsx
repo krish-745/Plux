@@ -46,15 +46,21 @@ import Packs from './Packs'
 import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Kind, type Scenario } from './data'
 import { PackLayers, cardOf, type SetCard, type TaskKind } from '@/base/cards'
-import { persona } from '@/base/journey'
-import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
+import { findSkill, persona } from '@/base/journey'
+import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
+import { loadToday } from './api'
+import OfflineNotice from '@/api/OfflineNotice'
+import LoadError from '@/api/LoadError'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 /** The skill a card names ("Graphs, for CS 210", "CS 201: Search trees"), as its card in the set, so its creature can show. */
-function skillIn(title: string): SetCard | undefined {
+function skillIn(title: string, topic?: string): SetCard | undefined {
+  const known = topic ? findSkill(topic) : undefined
+  if (known) return cardOf(known)
   const t = title.toLowerCase()
   const all = persona().branches.flatMap((b) => [...b.skills, b.more])
   const s = all.find((k) => t.startsWith(k.t.toLowerCase()) || t.includes(`: ${k.t.toLowerCase()}`))
@@ -66,15 +72,22 @@ const kindOf = (c: { id: string; kind: Kind; line?: string }): TaskKind => (c.ki
 export function wheelItems(): WheelItem[] {
   const s = today
   const st = stepOf(s)
-  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title), done: s.stepDone }
-  const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title), done: cardDone(s, c.id), optional: c.optional }))
+  const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
+  const cards = dealt(s).map((c) => ({ id: c.id, word: KIND[c.kind].word, title: c.title, kind: kindOf(c), skill: skillIn(c.title, c.topic), done: cardDone(s, c.id), optional: c.optional }))
   const day = s.scenario === 'comeback' ? [cards[0]!, step, ...cards.slice(1)] : [step, ...cards]
   /* round the loop: today (its first card on top), the weekend ahead, then Monday to Thursday behind you, so Sunday
      meets Monday at the seam. Back after nine days, the days behind you were missed, not proven. */
   const week = (w: (typeof WEEK_CARDS)[number], when: WheelItem['when']): WheelItem =>
     ({ id: w.id, word: KIND[w.kind].word, title: w.title, kind: w.kind, skill: skillIn(w.title), done: when === 'past', when, day: w.day })
-  const ahead = WEEK_CARDS.filter((w) => w.day === 'Sat' || w.day === 'Sun').map((w) => week(w, 'coming'))
-  const behind = WEEK_CARDS.filter((w) => w.day !== 'Sat' && w.day !== 'Sun').map((w) => week(w, s.scenario === 'comeback' ? 'missed' : 'past'))
+  /* live: this week's other days from the planner (a day with nothing is a Free card); the days behind you are "planned",
+     because the plan doesn't say which of them were kept. The sample keeps its own Friday evening. */
+  const on = liveOn(s) && s.live.week.on
+  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  const idx = on ? s.live.week.todayIdx : 4
+  const ahead = on ? s.live.week.cards.filter((w) => order.indexOf(w.day) > idx).map((w) => week(w, 'planned'))
+    : WEEK_CARDS.filter((w) => w.day === 'Sat' || w.day === 'Sun').map((w) => week(w, 'coming'))
+  const behind = on ? s.live.week.cards.filter((w) => order.indexOf(w.day) <= idx).map((w) => week(w, 'planned'))
+    : WEEK_CARDS.filter((w) => w.day !== 'Sat' && w.day !== 'Sun').map((w) => week(w, s.scenario === 'comeback' ? 'missed' : 'past'))
   return [...day, ...ahead, ...behind]
 }
 
@@ -147,6 +160,13 @@ export default function Today() {
     if (placeSeen('today')) stage.played = true
   }
   useDials(true)
+  const [tries, setTries] = useState(0)
+  useEffect(() => {
+    let alive = true
+    /* strict live mode: loadToday rejects (api/client.ts), and <LoadError> below speaks for it */
+    void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) }).catch(() => {})
+    return () => { alive = false }
+  }, [tries])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -183,11 +203,13 @@ export default function Today() {
       <PackLayers />
       <GlassPills />
       <Toaster />
-      <div className="td-dev" aria-label="Riff controls">
+      <OfflineNotice />
+      <LoadError what="your day" onRetry={() => setTries((n) => n + 1)} />
+      {!hideUnbuilt && <div className="td-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', today.scenario === s.id && 'picked')} onClick={() => (url.setSc(s.id), replay())}>{s.word}</button>)}
         <i />
         <button className="pill small ghosted" onClick={replay}><Icon name="undo" size={14} />Replay</button>
-      </div>
+      </div>}
     </Mvp.Provider>
   )
 }

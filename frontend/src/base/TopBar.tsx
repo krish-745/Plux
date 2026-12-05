@@ -1,4 +1,3 @@
-import { ExamTile } from '@/mvp/TodayMore'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Count from './Count'
 import Guide, { type GuideHandle } from './Guide'
@@ -10,7 +9,8 @@ import { logo } from './logoStore'
 import TabBar, { MVP_TABS, placeHref } from './TabBar'
 import { goPlace } from './placeNav'
 import { cx } from './cx'
-import { journey, multiplier, nextMultiplier, persona } from './journey'
+import { journey, persona } from './journey'
+import { loadTopCounts, top } from './topCounts'
 import type { MoodId } from './moods'
 import { useTrack } from './store'
 import { theme } from './theme'
@@ -24,7 +24,6 @@ import { log } from '@/mvp/log'
 import { notebook } from '@/mvp/notebook'
 import { live as liveEl } from './placeKeep'
 
-const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
 /* The dock's resting line, per place on /mvp: what the student is most likely to ask here. Other places keep the plain line. */
 const RESTING: Record<string, string> = {
@@ -39,7 +38,15 @@ const PLACE_CHIPS: Record<string, string[]> = {
 }
 
 export default function TopBar({ screen }: { screen: string }) {
-  useTrack(journey, theme, logo, dock, log, notebook)
+  useTrack(journey, theme, logo, dock, log, notebook, top)
+  const counts = top
+  /* The student's counts: on arrival, on every change of place (a check may have paid out) and when the tab comes back. */
+  useEffect(() => void loadTopCounts(), [screen])
+  useEffect(() => {
+    const back = () => document.visibilityState === 'visible' && void loadTopCounts()
+    document.addEventListener('visibilitychange', back)
+    return () => document.removeEventListener('visibilitychange', back)
+  }, [])
   const chips = PLACE_CHIPS[screen] ?? persona().chips
   const guide = useRef<GuideHandle>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -243,7 +250,6 @@ export default function TopBar({ screen }: { screen: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const next = nextMultiplier()
   return (
     <>
       <header className={cx('top', { 'no-m': home })}>
@@ -254,33 +260,42 @@ export default function TopBar({ screen }: { screen: string }) {
         </a>
         {mvp && <TabBar screen={screen} top />}
         <div className="meters">
-          {mvp && !hideUnbuilt && <ExamTile />}
-          {!hideUnbuilt && <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
-            <Icon name="flame" bold size={18} />
-            <Count value={journey.streak} />
-            <span className="m-pop">
-              <b>{journey.streak} days in a row</b>
-              <small className="m-x">
-                Every check counts ×{multiplier()}
-                {next && (
-                  <>
-                    , ×{next.x} at {next.days} days
-                  </>
-                )}
-              </small>
-              <span className="m-week">
-                {WEEK.map((d, i) => (
-                  <i key={i} className={i < journey.streak ? 'on' : undefined} style={{ '--i': i } as CSSProperties}>
-                    {d}
-                  </i>
-                ))}
+          {/* The student's own counts (src/base/topCounts.ts); none at all until their server answers. */}
+          {mvp && counts.has.calendar && counts.exam && (
+            <span className="m-exam" tabIndex={0} data-req="EXM-02">
+              <Icon name="flag" bold size={18} />
+              <Count value={counts.exam.inDays === 0 ? 'Today' : `${counts.exam.inDays}d`} />
+              <span className="m-pop">
+                <b>{counts.exam.course} exam{counts.exam.inDays === 0 ? ' today' : counts.exam.inDays === 1 ? ' tomorrow' : ` in ${counts.exam.inDays} days`}</b>
+                <small className="m-x">{counts.exam.when}</small>
               </span>
             </span>
-          </span>}
-          {!hideUnbuilt && <span title="Points to spend on deeper chapters" onPointerEnter={() => feel_('right')}>
-            <Icon name="bolt" bold size={18} />
-            <Count value={String(journey.points)} />
-          </span>}
+          )}
+          {counts.has.rewards && (
+            <span className="m-flame" tabIndex={0} onPointerEnter={() => feel_('proven')}>
+              <Icon name="flame" bold size={18} />
+              <Count value={counts.weeks} />
+              <span className="m-pop">
+                <b>{counts.weeks === 1 ? '1 week' : `${counts.weeks} weeks`} in a row</b>
+                {counts.thisWeek.target > 0 && (
+                  <>
+                    <small className="m-x">This week: {counts.thisWeek.done} of {counts.thisWeek.target} proof days</small>
+                    <span className="m-week">
+                      {Array.from({ length: counts.thisWeek.target }, (_, i) => (
+                        <i key={i} className={i < counts.thisWeek.done ? 'on' : undefined} style={{ '--i': i } as CSSProperties} />
+                      ))}
+                    </span>
+                  </>
+                )}
+              </span>
+            </span>
+          )}
+          {counts.has.rewards && (
+            <span title="Points to spend in the shop" onPointerEnter={() => feel_('right')}>
+              <Icon name="bolt" bold size={18} />
+              <Count value={String(counts.wallet)} />
+            </span>
+          )}
         </div>
       </header>
 

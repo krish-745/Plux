@@ -11,6 +11,8 @@
  * transition. No stagger, no second effect.
  * The back's parts are tabs on the page (the glass kit's tabs); the pass column holds only the pass and its turn.
  */
+import LoadError from '@/api/LoadError'
+import { loadYou } from './api'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -54,7 +56,7 @@ import UnderTabs from './Tabs'
 import { record } from './record'
 import { CHALK, tierOf } from './data'
 import { advice, HEX, LIGHTS, useDots } from './Field'
-import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
+import { act, face, fields, full, has, you, type Field, type SectionId, type Side } from './state'
 
 /* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
@@ -117,16 +119,16 @@ function FrontPage() {
     toast.success('Saved your pass', { description: 'my-pass.png, in your downloads' })
     feel('saved')
   }
-  const shown = FIELDS.filter(({ k }) => you.shown[k]).length
+  const shown = fields().filter(({ k }) => you.shown[k]).length
   return (
     <div className="yo-page yo-front">
       <Head title="Your pass" sub="What you’d show anyone. Tap a line to hide it or show it.">
         <button type="button" className="pill small ghosted" onClick={save}><Icon name="tray-down" size={15} />Save as image</button>
       </Head>
       <section className="yo-on" aria-labelledby="yo-on-h">
-        <h2 id="yo-on-h" className="yo-k">On your pass <span className="num">{shown} of {FIELDS.length}</span></h2>
+        <h2 id="yo-on-h" className="yo-k">On your pass <span className="num">{shown} of {fields().length}</span></h2>
         <ul className="yo-lines">
-          {FIELDS.map(({ k, word }) => {
+          {fields().map(({ k, word }) => {
             const on = you.shown[k]
             return (
               <li key={k}>
@@ -140,9 +142,9 @@ function FrontPage() {
           })}
         </ul>
       </section>
-      {!FULL.teach.proven && (
+      {has('teach') && !full().teach.proven && (
         <section className="yo-ask">
-          <p>Your pass says you can teach <b>{FULL.teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
+          <p>Your pass says you can teach <b>{full().teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
           <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it</button>
         </section>
       )}
@@ -153,9 +155,10 @@ function FrontPage() {
 
 /** a line of the pass as plain words */
 function line(k: Field): string {
-  const v = FULL[k]
-  if (k === 'teach') return FULL.teach.topic
-  if (k === 'days') return `${FULL.days.kept} of ${FULL.days.target} proof-days this week`
+  const F = full()
+  const v = F[k]
+  if (k === 'teach') return F.teach.topic
+  if (k === 'days') return `${F.days.kept} of ${F.days.target} proof-days this week`
   if (Array.isArray(v)) return v.join(', ')
   return String(v)
 }
@@ -254,6 +257,7 @@ export default function You() {
     if (url.s && SECTIONS.some((s) => s.id === url.s)) you.section = url.s
   }
   useDials(true)
+  useEffect(loadYou, []) // the pass front reads the live student too, not only the back's sections
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -294,6 +298,7 @@ export default function You() {
       <PackLayers />
       <GlassPills />
       <Toaster />
+      <LoadError what="your profile" />
     </Mvp.Provider>
   )
 }

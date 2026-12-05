@@ -321,14 +321,14 @@ def test_next_two_cards_are_made_ahead_and_served_from_cache(live, monkeypatch):
         events = turn(ws, "Teach me recursion with the call stack")
         made = next(e for e in events if e["type"] == "tool" and e["name"] == "make_ahead")
         mod.PREGEN.pool.shutdown(wait=True)
-        ahead = ["mips_branches_procedures", "recursion_tracing"]  # its first 2 dependents in the course graph
+        # only cards a student can open on the Board, computing ones first (a card nobody links to was never seen)
+        ahead = ["bst_search_insert", "fcfs_sjf_srtf"]
         assert sorted(FakeRun.calls) == sorted(["recursion_call_stack", *ahead]), made
-        assert all(mod.has_lesson(k) for k in ahead)
-        monkeypatch.setattr(mod, "GROUND", lambda sid, text: {"skills": ["recursion_tracing"], "near": [], "ms": 0})
+        assert all(mod.SCENES.get(mod.scene_key(k)) is not None for k in ahead)
         script(mod, monkeypatch, [{"text": REPLY}])
-        again = turn(ws, "And tracing it?")
+        again = turn(ws, "Teach me binary search tree insert")
     scene = next(e for e in again if e["type"] == "scene_start")
-    assert (scene["skill_id"], scene["source"]) == ("recursion_tracing", "cache")
+    assert (scene["skill_id"], scene["source"]) == ("bst_search_insert", "cache")
 
 
 def test_the_make_ahead_respects_the_daily_cap(live, monkeypatch):
@@ -497,3 +497,33 @@ def test_hybrid_a_failed_or_cut_model_never_reaches_the_student(hybrid, monkeypa
         assert _settled(mod)
     assert not mod.has_lesson("adjacency_matrix")  # nothing half-written is cached
     assert mod.lesson_for("adjacency_matrix")[1] == "explain"
+
+
+def test_an_aside_or_chat_about_the_lesson_never_swaps_the_board(live, monkeypatch):
+    mod, tc = live
+    script(mod, monkeypatch, LESSON + [{"text": "Fine, thanks."}, *LESSON])
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        first = turn(ws, "Teach me this one")
+        conv = next(e for e in first if e["type"] == "turn_start")["conversation_id"]
+        assert "scene_start" in kinds(first)
+        ws.send_json({"type": "turn", "text": "hi, how are you? recursion is fun", "conversation_id": conv,
+                      "voice": False, "mode": "type", "aside": True})
+        chat = collect(ws)
+        assert "scene_start" not in kinds(chat) and "beat" not in kinds(chat)
+        assert "".join(e["text"] for e in chat if e["type"] == "text_delta")
+        # no aside flag, but a lesson is open and the student isn't asking to learn: chat only, even if the
+        # agent reaches for open_lesson or the words name another card
+        third = turn(ws, "why is shortest job first unfair to long jobs?", conversation_id=conv)
+        assert "scene_start" not in kinds(third)
+
+
+def test_a_reply_that_is_only_a_tool_call_still_says_a_line(live, monkeypatch):
+    mod, tc = live
+    script(mod, monkeypatch, [LESSON[0], {"text": ""}])
+    with tc.websocket_connect(f"/api/board/live?student_id={STUDENT}") as ws:
+        ws.receive_json()
+        events = turn(ws, "Teach me this one")
+    said = [e["text"] for e in events if e["type"] == "say"]
+    assert said and said[0].strip()
+    assert "".join(e["text"] for e in events if e["type"] == "text_delta").strip()

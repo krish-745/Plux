@@ -18,6 +18,7 @@ import { useStops, type Stop } from './stops'
 import './peek.css'
 import './peek-places.css'
 import { live } from '../placeKeep'
+import { OVERLAY } from '../overlay'
 
 /** The place after this one in the nav's order, or null at the last. */
 export function nextPlace(id: string | null) {
@@ -197,7 +198,7 @@ function Peek({ side, target, deps }: { side: 'end' | 'start'; target: Tab | nul
           curtain?.lift()
         })
       },
-      blocked: () => held(side) || !!live('[role="dialog"], .ui-sheet'),
+      blocked: () => held(side) || !!live(OVERLAY),
       reducedMotion: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
       onStage: (s) => {
         /* the pull has started: warm the next place's route, so the change under the curtain is quick */
