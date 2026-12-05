@@ -4,8 +4,8 @@
 .learn + .peek { margin-top: 0; }
 /* and the board's shell draws nothing of its own on /mvp: its ink made an 18px rim round the frame as the page leaned */
 [data-edition='mvp'] .learn { background: transparent; }
-/* Arena is one screen that never scrolls (lead, 5 Dec). It rests the way every place looks at its end: the page, the
-   gap with the next place's pill, then 96px of its card, all inside the screen. The page is the screen less the
-   footer's share (its 128px margin, the 96px gap and the 96px show, and the 96px of card below the fold), so there is no scroll
-   and the first push pulls the card at once. The page is marked as resting at its end (engine.ts near()). */
-.ar1-page:has(~ .pk-end) { height: calc(100dvh - 320px); min-height: 0; padding-bottom: 0; }
+/* Arena is one screen that never scrolls (lead, 5 Dec), and nothing of the next place shows while it rests. Its card
+   is out of the page's flow, waiting just under the screen's bottom edge, so the page has no end to scroll to and the
+   first push pulls it straight up. As it rises the geometry is every place's: the page's sheet, the 96px gap with the
+   pill, then the card. */
+.ar1-page ~ .pk-end { position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--peek-show)); margin: 0; }
