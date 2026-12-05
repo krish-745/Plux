@@ -1,0 +1,39 @@
+/*
+ * A live lesson's board around the drawing (LiveStage). Extends the Board's chalk look; no new surfaces: writes are
+ * chalk text on the board, the callout is a faint paper tint with a full hairline, code and maths use the faces the
+ * Board already has. Zoom is a transform on the slot, eased out, never a layout change.
+ */
+
+.lv-stage { display: grid; gap: 18px 28px; max-width: 1040px; margin: 4px auto 0; align-items: start; }
+.lv-single { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.lv-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.lv-stack { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.lv-grid2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.lv-slot { min-width: 0; transform-origin: var(--lv-origin, 50% 50%); transition: transform var(--lv-zoom-ms, 150ms) cubic-bezier(0.16, 1, 0.3, 1); }
+.lv-slot.zoomed { transform: scale(var(--lv-zoom, 1)); position: relative; z-index: 1; }
+.lv-slot.drawing .lv-draw .mv-scene { margin-top: 0; }
+/* Beside the drawing, writes sit at the drawing's height and read top to bottom. */
+.lv-split .lv-slot:not(.drawing), .lv-grid2x2 .lv-slot:not(.drawing) { padding-top: 22px; }
+.lv-writes { display: grid; gap: 14px; justify-items: start; }
+.lv-single .lv-writes, .lv-stack .lv-writes { justify-items: center; margin-top: 14px; }
+
+.lv-w { margin: 0; max-width: 46ch; font-family: var(--ui); font-size: 17px; line-height: 1.45; color: var(--text); text-wrap: pretty; }
+.lv-w.muted { color: var(--soft); }
+.lv-w.mark { color: var(--accent); }
+.lv-math { font-family: var(--board); font-size: calc(24px * var(--board-scale, 1)); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.lv-code { padding: 12px 14px; border-radius: 12px; background: rgb(var(--paper-rgb) / 0.05); font-family: var(--mono, ui-monospace, 'SF Mono', Menlo, monospace); font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.lv-code code { font: inherit; }
+.lv-list { padding-left: 1.2em; display: grid; gap: 4px; }
+.lv-list li::marker { color: var(--soft); }
+.lv-callout { padding: 12px 16px; border-radius: 12px; border: 1px solid rgb(var(--paper-rgb) / 0.16); background: rgb(var(--paper-rgb) / 0.05); font-weight: 500; }
+.lv-callout.mark { border-color: var(--accent); }
+.lv-quote { margin: 0; font-family: var(--board); font-size: calc(22px * var(--board-scale, 1)); color: var(--soft); }
+.lv-quote p { margin: 0; }
+
+.lv-cites { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 2px 0 0; }
+.lv-cite { font-family: var(--ui); font-size: 13px; color: var(--soft); padding: 4px 10px; border-radius: 999px; background: rgb(var(--paper-rgb) / 0.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-slot { transition: none; }
+}
