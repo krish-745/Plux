@@ -26,7 +26,7 @@ import { useMvp } from '@/mvp/edition'
 import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
 import { SideSheet } from './Sheet'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
-import { AssistantMessage, CitedText, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
+import { AssistantMessage, CitedText, ContextChips, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -213,7 +213,7 @@ function createBoard(mvp = false, showTour = true) {
     S.paused = true
     S.byScroll = scrolled
     S.typing = false
-    closeDrawer()
+    S.drawerOpen = false
     S.browsing = true
   }
   function backToLesson() {
@@ -591,7 +591,7 @@ function createBoard(mvp = false, showTour = true) {
       await wait(300, id)
       S.showFocus = true
       S.sCheck = true
-      closeDrawer()
+      S.drawerOpen = false
       revealAll()
       liveBeat('placement')
       const opening = X.live?.beats[0]?.commands.find((c) => c.command === 'board_say')
@@ -622,7 +622,7 @@ function createBoard(mvp = false, showTour = true) {
     try {
       await wait(300, id)
       S.showFocus = true
-      closeDrawer()
+      S.drawerOpen = false
       revealAll()
       const p = plantFor()!
       S.plant = p
@@ -932,7 +932,7 @@ function createBoard(mvp = false, showTour = true) {
     S.sVar = true
     S.sAnswered = false
     /* NB-04, NAV-05: the notes pane closes for a check done alone. */
-    closeDrawer()
+    S.drawerOpen = false
     S.lit = false
     S.showScaffold = false
     S.showRule = false
@@ -2495,6 +2495,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <Icon name="close" size={18} />
             </button>
           </header>
+          {mvp && S.btw?.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
           {mvp ? (
             <>
               <ThreadPrimitive.Root className="cht btw-talk">
@@ -2518,6 +2519,16 @@ export default function LearnBoard({ card }: { card?: string }) {
                 >
                   Keep as a note
                 </button>
+              )}
+              {S.transcript.length > 0 && (
+                <details className="said-all">
+                  <summary>What I said in this lesson</summary>
+                  {S.transcript.map((t, i) => (
+                    <p key={i} className="said">
+                      {t}
+                    </p>
+                  ))}
+                </details>
               )}
               {S.notes.length > 0 && (
                 <>
