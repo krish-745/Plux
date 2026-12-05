@@ -7,8 +7,10 @@ covers only the move.
 **One folder.** Everything the loop runs on lives inside `experiments/core_loop_final`: FSRS (`fsrs/`), Prototype 2's
 weekly planner (`planner/`), the degree rules it uses (`degree_rules/`, from Prototype 1) and the academics/goal split
 (`goal_split/`). Nothing is imported from any other folder; `tests/test_self_contained.py` fails if that ever changes.
-Copied alone into an empty directory, the folder passes its own suite: 326 passed, 3 skipped (those 3 compare against
-older code kept elsewhere).
+Copied alone into an empty directory, the folder passes its own suite: 326 passed, 43 skipped, 0 failed. The skips
+are checks against originals kept elsewhere in the research repo: 3 compare with the older loop, and 40 come from
+`tests/test_copies_in_sync.py`, which keeps the copied sub-folders in step with their originals and skips when the
+originals are absent, as they will be on the base. In the research repo all 40 run and pass.
 
 Facts about the unified backend come from `origin/wbs/6.4-unified-backend` as of 6 Dec 2026. Re-check the line numbers
 before editing, because that branch moves fast.
