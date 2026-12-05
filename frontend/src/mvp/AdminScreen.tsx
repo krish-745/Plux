@@ -213,7 +213,7 @@ export default function AdminScreen() {
             </tr>
           </thead>
           <tbody>
-            {[...STUDENTS.map((s) => ({ id: s.id as string, label: s.name })), ...(liveStudentData?.students ?? []).filter((s) => !isPersona(s.id))].map((s) => (
+            {[...(hideUnbuilt ? [] : STUDENTS).map((s) => ({ id: s.id as string, label: s.name })), ...(liveStudentData?.students ?? []).filter((s) => !isPersona(s.id))].map((s) => (
               <tr key={s.id} className={cx({ on: selected(s.id) })}>
                 <td>{isPersona(s.id) ? s.label : s.id}</td>
                 {/* Live rows: readiness from GET /api/admin/lab/readiness, plan changes from GET /api/admin/journey/{sid}, per row on demand.
