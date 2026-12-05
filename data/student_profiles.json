@@ -12177,11 +12177,11 @@
     },
     "constraints": {
       "hours_per_week": {
-        "value": null,
-        "source": "none",
-        "strength": "none",
-        "as_of": "2026-11-29",
-        "reason": "not shared"
+        "value": 6.0,
+        "source": "assumed",
+        "strength": "medium",
+        "as_of": "2026-11-01",
+        "replace_with": "median hours of same-year profiles (missing in source)"
       },
       "open_elective_slots_left": {
         "value": 3,
