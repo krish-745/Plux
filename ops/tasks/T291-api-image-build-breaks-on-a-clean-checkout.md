@@ -30,3 +30,5 @@ Then check the image still stays under 5 GB and the other services (web, tts, vo
 **Deadline:** before the 22:00 window on 5 Dec; every end-term deliverable needs a working build.
 
 **Note 2026-12-05 (tech-pm):** found by the end-term report helper, reproduced from a clean export. Fix verification result is added below when the rebuild finishes.
+
+**Note 2026-12-05 (tech-pm), fix NOT yet verified:** the first clean build showed the 5 missing-path errors above. Re-runs with the patch stopped earlier, at step 7, on a local Docker snapshot error ("failed to stat active key ... snapshot not found", also after a build-cache prune), so this PC never reached the COPY steps. Please test the patch on a healthy Docker (ideally arm64).
