@@ -190,12 +190,19 @@ function renderSets() {
       $("div", { class: "groove" }, $("i", { style: `--p:${pct}` })))));
   }
 }
+function reorder() {
+  const cur = state.items[state.i];
+  state.items.sort((a, b) => (state.flagFirst ? (b.view.flagged ? 1 : 0) - (a.view.flagged ? 1 : 0) : 0) || a.ord - b.ord);
+  const next = state.items.findIndex(it => !it.label);
+  state.i = next >= 0 ? next : Math.max(0, state.items.indexOf(cur));
+  renderMain();
+}
 async function openSet(id) {
   const prev = state.session.sets.find(s => s.id === state.set);
   if (prev) prev.done = done();
   state.set = id; state.i = 0;
   const data = await api("/api/items?set=" + encodeURIComponent(id));
-  state.items = data.items; state.totals[id] = data.items.length;
+  state.items = data.items; state.items.forEach((it, n) => it.ord = n); state.totals[id] = data.items.length; state.flagFirst = false;
   const firstOpen = state.items.findIndex(it => !it.label);
   state.i = firstOpen >= 0 ? firstOpen : 0;
   renderSets(); renderMain();
@@ -382,6 +389,7 @@ function renderMain() {
   main.append($("div", { class: "tools" },
     $("label", {}, $("input", { type: "checkbox", checked: state.batch, onchange: e => { state.batch = e.target.checked; renderMain(); } }), " Batch: 10 per screen "),
     $("label", {}, $("input", { type: "checkbox", checked: state.onlyOpen, onchange: e => { state.onlyOpen = e.target.checked; } }), " Skip labelled items when moving"),
+    state.items.some(x => x.view.flagged) ? $("label", {}, $("input", { type: "checkbox", checked: state.flagFirst, onchange: e => { state.flagFirst = e.target.checked; reorder(); } }), " Helper-flagged first (hints only, never a check) ") : null,
     $("span", {}, "· Go to "), $("input", { class: "ui-input", type: "number", min: 1, max: total, value: state.i + 1,
       onchange: e => go(Math.min(total, Math.max(1, +e.target.value)) - 1) })));
   if (state.batch && s.choices.length) return renderBatch(main, s);
@@ -392,17 +400,23 @@ function renderMain() {
   }
   const hint = (s.hints && s.hints[it.type]) || s.question;
   main.append($("div", { class: "ask" }, hint));
+  if (it.view.group) { const g = state.items.filter(x => x.view.group === it.view.group); const d = g.filter(x => x.label).length;
+    main.append($("div", { class: "ask" }, `${it.view.group}: ${d} of ${g.length} done in this course`)); }
   const v = it.view;
   main.append($("div", { class: "card" }, v.kind === "pack" ? viewPack(v) : v.kind === "edge" ? viewEdge(v) : v.kind === "record" ? viewRecord(v) : viewTag(v)));
   const note = $("textarea", { class: "ui-input", id: "note", placeholder: (s.note_placeholder || "Note (optional): why, in a few words.") + " No names or personal details.",
     onkeydown: e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveNote(true); } else e.stopPropagation(); },
     onblur: () => saveNote(false) });
   note.value = it.note || "";
+  const fix = s.correction ? $("textarea", { class: "ui-input", id: "fix", rows: 2, placeholder: it.view.needs_fix ? "Correct answer (this question has no key: type it, then press 2)" : "Correct answer (optional, used when you press 2)",
+    onkeydown: e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveNote(true); } else e.stopPropagation(); },
+    onblur: () => saveNote(false) }) : null;
+  if (fix) fix.value = it.fix || "";
   main.append($("div", { class: "dock" },
     $("div", { class: "choices", role: "group", "aria-label": "Your answer" }, s.choices.map(c =>
       $("button", { class: "pill", "aria-pressed": it.label === c.value ? "true" : "false", onclick: () => answer(c.value) },
         $("span", { class: "kbd" }, c.key), c.text))),
-    note,
+    fix, note,
     $("div", { class: "row" },
       $("button", { class: "pill ghost", onclick: () => move(-1), disabled: state.i === 0 }, "← Back"),
       $("button", { class: "pill ghost", onclick: () => move(1) }, "Skip ", $("span", { class: "kbd" }, "D")),
@@ -413,8 +427,9 @@ function setStatus(kind, text) {
   const el = document.getElementById("status"); if (!el) return;
   el.replaceChildren($("i", { class: "dot " + kind }), text); if (kind === "warn") el.classList.add("err"); else el.classList.remove("err");
 }
-async function send(it, label, note) {
-  try { await api("/api/rate", { set: state.set, key: it.key, label, note }); it.label = label; it.note = label ? note : ""; return true; }
+async function send(it, label, note, fix) {
+  if (fix === undefined) { const f = document.getElementById("fix"); fix = f ? f.value : (it.fix || ""); }
+  try { await api("/api/rate", { set: state.set, key: it.key, label, note, fix: label === "2" ? fix : "" }); it.label = label; it.note = label ? note : ""; it.fix = label === "2" ? fix : ""; return true; }
   catch (e) { setStatus("warn", "Not saved: " + e.message); return false; }
 }
 async function answer(value) {
@@ -423,7 +438,8 @@ async function answer(value) {
 }
 async function saveNote(next) {
   const it = state.items[state.i]; const el = document.getElementById("note"); if (!el) return;
-  if (el.value === (it.note || "")) { if (next) move(1); return; }
+  const fx = document.getElementById("fix");
+  if (el.value === (it.note || "") && (!fx || fx.value === (it.fix || ""))) { if (next) move(1); return; }
   if (!it.label) { setStatus("warn", "Pick an answer first; the note saves with it."); return; }
   if (await send(it, it.label, el.value)) { setStatus("", "Note saved"); if (next) move(1, true); }
 }

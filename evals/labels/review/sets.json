@@ -7,6 +7,38 @@
  "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
  "sets": [
   {
+   "id": "t303-keys",
+   "title": "T303 unchecked answer keys",
+   "task": "T303 · tech-pm only",
+   "kind": "t303",
+   "ref": "origin/v2-final",
+   "correction": true,
+   "question": "Is the answer key right? Flags are hints only, never checks.",
+   "hints": {
+    "key": "Solve it yourself, then judge the key. 1 right, 2 wrong (type the right answer), 3 cannot be answered as written.",
+    "nokey": "No key stored. Press 2 and type the correct answer, or 3 if it cannot be answered as written."
+   },
+   "choices": [
+    {
+     "value": "1",
+     "text": "Key correct",
+     "key": "1"
+    },
+    {
+     "value": "2",
+     "text": "Key wrong",
+     "key": "2"
+    },
+    {
+     "value": "3",
+     "text": "Cannot be answered (retire)",
+     "key": "3"
+    }
+   ],
+   "note_placeholder": "Note (optional): what is wrong, or why it cannot be answered.",
+   "group": "T303 · tech-pm only"
+  },
+  {
    "id": "t236-summary",
    "title": "A · Skill summaries (30)",
    "task": "T236 / T126",
