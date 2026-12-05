@@ -16,6 +16,7 @@ import { beliefOf, beliefs, claimShown, live, you } from '../state'
 import { loadYou } from '../api'
 import { disputeK, errorAt, prefs, undisputeK } from '../api-prefs'
 import { explain } from '../explain'
+import LiveClaim from './LiveClaim'
 import {
   cancelCheck, claimLater, claimPick, claimStart, nextQ, pick, record, startCheck,
 } from '../record'
@@ -205,6 +206,7 @@ export default function Beliefs() {
       <Summary />
       {errorAt('beliefs') && <p className="yr-receipt" role="alert">{errorAt('beliefs')}</p>}
       {claimShown() && !hideUnbuilt && <Claim />}
+      {hideUnbuilt && <LiveClaim />}
       <ul className="yr-list" aria-label="Skills">
         {ids.map((id) => <Row key={id} id={id} on={on === id} onPick={() => setOn(id)} />)}
       </ul>
