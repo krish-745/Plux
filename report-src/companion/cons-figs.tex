@@ -1,0 +1,93 @@
+﻿% Consulting figures: all quantitative labels are transcribed from facts/differences.md.
+\newcommand{\consPanel}[3]{%
+ \fill[greyc] (111,0) rectangle (166,85);
+ \node[anchor=north west,text width=49mm,font=\normalsize\bfseries,text=codeline] at (114,82) {SO WHAT};
+ \draw[greyline!35] (114,76)--(163,76);
+ \node[anchor=north west,text width=48mm,align=left] at (114,73) {\textcolor{maroonc}{\bfseries 1}\quad #1};
+ \node[anchor=north west,text width=48mm,align=left] at (114,51) {\textcolor{maroonc}{\bfseries 2}\quad #2};
+ \node[anchor=north west,text width=48mm,align=left] at (114,29) {\textcolor{maroonc}{\bfseries 3}\quad #3};}
+\newcommand{\consFoot}[1]{\draw[greyline!40] (0,-25)--(166,-25); \node[anchor=north west,text=greyline] at (0,-27) {Source: \texttt{#1}};}
+\newcommand{\consBridge}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\consPanel{34 dropped a plan once.}{30 dropped one twice or more.}{27 said they never dropped a plan.}
+\node[anchor=west,font=\bfseries] at (0,81) {Survey response bridge};
+\draw[greyline!40] (2,10)--(105,10);
+\fill[codeline] (5,10) rectangle (24,68); \node[above] at (14.5,68) {92};
+\node[below,align=center] at (14.5,9) {Included\\ responses};
+\draw[dashed,greyline] (24,53)--(32,53);
+\fill[greyline!60] (32,36) rectangle (51,53); \node[above] at (41.5,53) {27};
+\node[below,align=center] at (41.5,9) {Never\\ dropped};
+\draw[dashed,greyline] (51,36)--(58,36);
+\fill[tealc] (58,15) rectangle (77,36); \node[above] at (67.5,36) {34};
+\node[below,align=center] at (67.5,9) {Dropped\\ once};
+\draw[dashed,greyline] (77,15)--(84,15);
+\fill[maroonc] (84,-4) rectangle (103,15); \node[above] at (93.5,15) {30};
+\node[below,align=center] at (93.5,-5) {Twice or\\ more};
+\node[anchor=west,text width=103mm,align=left] at (0,96) {Responses can be skipped; the bridge leaves the unanswered remainder visible.};
+\consFoot{report-src/facts/differences.md}
+\end{tikzpicture}}
+\newcommand{\consMekko}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\consPanel{Generated: 4,650 of 4,664 checked.}{Past papers: 278 of 3,268 checked.}{The source mix matters for coverage.}
+\node[anchor=west,font=\bfseries] at (0,86) {Bank v35: size $\times$ checked share};
+\draw[greyline] (0,10) rectangle (104,70);
+% Widths proportional to present counts; heights to reported checked shares.
+\fill[tealc] (0,10) rectangle (44.8,69.82); \fill[greyline!20] (0,69.82) rectangle (44.8,70);
+\fill[tealc] (44.8,10) rectangle (60.5,64.36); \fill[greyline!20] (44.8,64.36) rectangle (60.5,70);
+\fill[tealc] (60.5,10) rectangle (91.9,15.1); \fill[greyline!20] (60.5,15.1) rectangle (91.9,70);
+\fill[tealc] (91.9,10) rectangle (99.2,10.24); \fill[greyline!20] (91.9,10.24) rectangle (99.2,70);
+\fill[tealc] (99.2,10) rectangle (104,12.46); \fill[greyline!20] (99.2,12.46) rectangle (104,70);
+\draw[white,thick] (44.8,10)--(44.8,70) (60.5,10)--(60.5,70) (91.9,10)--(91.9,70) (99.2,10)--(99.2,70);
+\node[white,align=center,font=\bfseries] at (22,39) {Generated\\ 99.7\%};
+\node[rotate=90,white] at (52.6,37) {Derived 90.6\%};
+\node[align=center] at (76,38) {Past papers\\ 8.5\%};
+\draw[greyline,->] (95.5,65)--(89,78); \node[anchor=east] at (89,78) {Assignments 0.4\%};
+\draw[greyline,->] (102,58)--(104,76); \node[anchor=east] at (104,82) {Tutorials 4.1\%};
+\node[anchor=west] at (0,3) {Width: items present}; \node[anchor=west] at (0,-3) {Teal: checked; grey: proposed};
+\consFoot{report-src/facts/differences.md}
+\end{tikzpicture}}
+\newcommand{\consTimeline}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\consPanel{The sequence is illustrative.}{Research informs the build.}{The status file does not date these stages.}
+\node[anchor=west,font=\bfseries] at (0,84) {Research to build: illustrative stages};
+\draw[greyline!40] (28,15)--(104,15) (28,70)--(104,70);
+\node[anchor=east] at (26,58) {Research}; \node[anchor=east] at (26,32) {Build};
+\fill[codeline!20] (30,51) rectangle (64,65); \node at (47,58) {Discover};
+\fill[tealc!25] (55,25) rectangle (78,39); \node at (66.5,32) {Shape};
+\fill[storeline!25] (78,25) rectangle (102,39); \node at (90,32) {Build};
+\draw[-{Latex},maroonc,thick] (47,48)--(60,41);
+\node[anchor=west,text width=98mm,align=left] at (0,3) {Order and overlap are illustrative; bar widths do not encode duration.};
+\consFoot{ops/status.md}
+\end{tikzpicture}}
+\newcommand{\consBubble}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\consPanel{Practice problems: 39 prefer them.}{Notes or books: 36 prefer them.}{Formats are multi-select; totals overlap.}
+\node[anchor=west,font=\bfseries] at (0,85) {Preferred formats: survey selections};
+\draw[greyline!35] (0,17) grid[xstep=35,ystep=30] (105,77);
+\fill[tealc!55] (17.5,62) circle (7mm); \node at (17.5,62) {39};
+\fill[codeline!35] (52.5,62) circle (6.7mm); \node at (52.5,62) {36};
+\fill[llmline!35] (87.5,62) circle (6.2mm); \node at (87.5,62) {31};
+\fill[tealc!35] (17.5,32) circle (5.6mm); \node at (17.5,32) {25};
+\fill[storeline!35] (52.5,32) circle (5.5mm); \node at (52.5,32) {24};
+\fill[greyline!35] (87.5,32) circle (3.9mm); \node at (87.5,32) {12};
+\node[align=center] at (17.5,51) {Practice}; \node[align=center] at (52.5,51) {Notes}; \node at (87.5,51) {Lectures};
+\node at (17.5,21) {Videos}; \node at (52.5,21) {Projects}; \node at (87.5,21) {Talk};
+\node[anchor=west] at (0,7) {Bubble area represents selections.};
+\node[anchor=west] at (0,0) {Survey: 92 included responses.};
+\consFoot{report-src/facts/differences.md}
+\end{tikzpicture}}
+\newcommand{\consTree}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize]
+\consPanel{58 reported no recent mock tests.}{33 reported no recent goal action.}{Potential responses are illustrative.}
+\node[anchor=west,font=\bfseries] at (0,84) {Issue tree: translate signals into questions};
+\node[draw=codeline,fill=codec,align=center,text width=23mm,minimum height=18mm] (root) at (13,46) {How to\\ support\\ follow-through?};
+\node[draw=tealc,fill=tealc!8,align=center,text width=28mm] (act) at (53,65) {Goal action\\ 33: nothing yet};
+\node[draw=maroonc,fill=maroonc!5,align=center,text width=28mm] (mock) at (53,28) {Timed practice\\ 58: none};
+\node[draw=greyline,align=center,text width=25mm] (a) at (91,65) {Lower the\\ start barrier?};
+\node[draw=greyline,align=center,text width=25mm] (b) at (91,28) {Make practice\\ easier to start?};
+\draw[-{Latex},greyline] (root.east)--++(4,0)|-(act.west); \draw[-{Latex},greyline] (root.east)--++(4,0)|-(mock.west);
+\draw[-{Latex},greyline] (act.east)--(a.west); \draw[-{Latex},greyline] (mock.east)--(b.west);
+\node[anchor=west] at (0,5) {Questions and links are illustrative, not causal claims.};
+\consFoot{report-src/facts/differences.md}
+\end{tikzpicture}}
+
