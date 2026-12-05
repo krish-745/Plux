@@ -236,6 +236,7 @@ The planner it needs is not on the base. Checked file by file against `origin/wb
 | `weekly.py`, `calendar_plan.py`, `semester.py`, `split_allocator.py`, `ide_permissions.py`, `minor_catalogue.py` | **Missing** |
 | `store.py`, `engine.py`, `config.py`, `belief.py`, `evidence.py`, `item_params.py`, `mastery.py`, `memory.py`, `prior.py` | Present, but an older version |
 | `__init__.py` | Same |
+| Prototype 1 files that `semester.py` imports: `ordinance.py` (degree rules), `macro.py`, `backlog.py`, `graph.py`, `rules.py`, `schemas.py`, `__init__.py` | **Missing** (no `experiments/prototype_1` on the base) |
 
 The planner also reads data files beside its code: `academic_calendar_2026.json`, `minor_courses.json`,
 `minor_curriculum.json`, `minor_syllabi.json` and Prototype 2's `schema.sql`. The image copies none of
@@ -245,20 +246,23 @@ Phase 1 is unaffected: the weekly imports sit inside the weekly functions, so on
 
 ### Steps
 
-1. **Bring Prototype 2 up to the research branch.** Copy `experiments/prototype_2/*.py`, its `schema.sql` and the four
+1. **Bring the Prototype 1 files above.** Copy those seven files from `experiments/prototype_1` on `wbs/5.1-research`.
+   `semester.py` uses them for the degree rules (ordinances) and semester planning. They read no data file at import.
+2. **Bring Prototype 2 up to the research branch.** Copy `experiments/prototype_2/*.py`, its `schema.sql` and the four
    JSON files above from `wbs/5.1-research`. Skip the large simulated-data folders (`simulated_learner_data/`,
    `simulated_learner_suite_4x/`, `benchmark_sim/`, `benchmark_bank/`); the runtime does not read them.
-2. **Re-test what already uses Prototype 2 on the base.** The base's `prototype/api/engine2/tests` and the
+3. **Re-test what already uses Prototype 2 on the base.** The base's `prototype/api/engine2/tests` and the
    `experiments/prototype_2` jobs (`calibrate.py`, `tuner.py`) import it. Run `prototype/api/engine2/tests` and
    `experiments/prototype_2/tests` (they need `DATABASE_URL`; each test uses its own schema). On the research branch,
    178 of 179 Prototype 2 tests pass; the one failure (`test_the_database_holds_the_graph_we_pulled`) checks the local
    graph data and fails there too.
-3. **Copy `experiments/academics_goal_split`.**
-4. **Dockerfile:** add `COPY experiments/prototype_2 ./experiments/prototype_2` (or only the files from step 1) and
+4. **Copy `experiments/academics_goal_split`.**
+5. **Dockerfile:** add `COPY experiments/prototype_1 ./experiments/prototype_1` (or the seven files),
+   `COPY experiments/prototype_2 ./experiments/prototype_2` (or only the files from step 2) and
    `COPY experiments/academics_goal_split ./experiments/academics_goal_split`.
-5. **Product decision:** whether this split replaces the base's fixed 60/40 split
+6. **Product decision:** whether this split replaces the base's fixed 60/40 split
    (`experiments/prototype_1_3/micro.py`, `ACADEMIC_SHARE`). That is the product lead's call.
-6. **Routes:** `router.py` already has `POST /api/core-loop/{sid}/weekly-plan` (plan or re-plan the week from an
+7. **Routes:** `router.py` already has `POST /api/core-loop/{sid}/weekly-plan` (plan or re-plan the week from an
    event) and `POST /api/core-loop/{sid}/weekly-answer` (record an answer and re-plan in one transaction), plus
    `GET /api/core-loop/{sid}/preview/{skill_id}`. They import Prototype 2 inside the handler, so they only work after
    step 1. Policy flags are described in [README.md](README.md) ("Weekly planning candidate policies"). Wiring the plan
