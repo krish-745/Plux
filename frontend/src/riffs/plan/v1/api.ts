@@ -1,4 +1,4 @@
-import { api, get, post, sid, liveOr } from '@/api/client'
+import { api, get, post, sid, liveOr, missed } from '@/api/client'
 import { DAYS, type Day, type ProofState } from './data'
 import type { RawDegree, RawGoals, RawLogEntry, RawPlanDays } from './live'
 import { applyLive, plan } from './state'
@@ -23,10 +23,11 @@ export function adaptModelTopic(raw: ModelResponse, live: boolean): string | nul
 }
 
 export type LivePlan = Awaited<ReturnType<typeof loadPlan>>
-export type RawProposal = { id: number; kind?: string; reason?: string; surprise_words?: string; preview?: { added?: string[]; removed?: string[]; moved?: string[] } }
+export type RawProposal = { id: number; kind?: string; payload?: { version?: number }; reason?: string; surprise_words?: string; preview?: { added?: string[]; removed?: string[]; moved?: string[] } }
 export type CalExam = { id: string; exam_date: string; course_id: string }
 
 export async function loadPlan() {
+  missed.clear() // a new page load starts with a clean slate (see api/OfflineNotice.tsx)
   const student = sid()
   const base = `/api/students/${student}`
   const [week, semester, past, log, model, days, degree, goals, today, proposals, calendar] = await Promise.all([

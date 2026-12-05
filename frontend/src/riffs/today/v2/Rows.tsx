@@ -74,7 +74,14 @@ function liveChanges() {
 function undo(c: { id: string; version: number }) {
   if (!c.version) return act.change(c.id, today.changes[c.id] === 'undone' ? 'applied' : 'undone')
   if (today.changes[c.id] === 'undone') return
-  putBackVersion(c.version).then(() => { act.change(c.id, 'undone'); return reloadToday(today.min) }).catch(() => toast('That change can’t be put back.'))
+  /* a put-back is a proposal: it applies at once only when nothing surprising moves. Otherwise it waits for a Yes in
+     the "Plux asks" card above, and nothing is marked undone until then. */
+  putBackVersion(c.version).then(async (r) => {
+    const waits = (r as { status?: string } | undefined)?.status === 'proposed'
+    if (!waits) act.change(c.id, 'undone')
+    await reloadToday(today.min)
+    if (waits) toast('Waiting for your OK', { description: 'Answer the question at the top of Waiting on you.' })
+  }).catch(() => toast('That change can’t be put back.'))
 }
 
 /* ── waiting on you ── */
@@ -185,7 +192,7 @@ export function Waiting() {
         {s.own.map((o, i) => (
           <Row key={o + i} id={`own-${i}`} icon="pen" title={o} meta="Yours · no date yet" kicker="Yours" heading={o}
             foot={<button className="td-link" onClick={() => { s.own.splice(i, 1); today.row = null }}>Remove</button>}>
-            <p className="td-note">Plux finds it a slot when you give it a date.</p>
+            <p className="td-note">Only on this page for now: it isn’t saved to your plan and goes when you leave.</p>
           </Row>
         ))}
         <AddOwn />
