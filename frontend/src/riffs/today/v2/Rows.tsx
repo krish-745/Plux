@@ -133,6 +133,7 @@ function TodoRow({ t }: { t: Todo }) {
  *  shown and the answer stays local, so a student never approves a change they didn't see. */
 function Ask() {
   useTrack(today)
+  const [busy, setBusy] = useState(false)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
   const live = today.live?.proposals?.[0]
   /* the planner answered and has no question open: no question is shown, never the sample's */
@@ -141,7 +142,6 @@ function Ask() {
   const st = today.changes[key] ?? 'proposed'
   const text = live ? proposalText(live) : null
   const what = text?.what ?? c.what
-  const [busy, setBusy] = useState(false)
   /* A live answer is posted and awaited: the card changes only from the server's reply (a reload of Today); a refusal
      leaves it open and says why. The sample's answer stays local (nothing to save). */
   const decide = async (next: 'approved' | 'declined') => {
