@@ -307,6 +307,7 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
         assert _read_stored_result() == (stored, (version, plan))
         if score == 10:
+            assert SKILL in [block["micro"] for block in plan["week"]["blocks"]], plan["week"]
             practice = client.get(route).raise_for_status().json()
             assert practice["support"] == "guided" and practice["reason_words"]
         topics = [block["micro"] for block in plan["week"]["blocks"]]

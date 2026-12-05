@@ -737,8 +737,11 @@ def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
     except PlanInvalid:
         blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
         return JSONResponse(blocked, status_code=409)
-    except _Blocked as refused:  # a published rule refused the goal: same blocked answer, not a 200
-        return JSONResponse({"error": "blocked", "detail": refused.args[0]["detail"]}, status_code=409)
+    except _Blocked as refused:  # the planner refused the goal: the same blocked answer as above, never a 200
+        detail = refused.args[0]["detail"]
+        if detail["blocked_by"] == "solver_unknown":  # out of time: 503, named as the raised timeout is
+            return levers_router.planning_blocked(PlanningTimeout())
+        return levers_router.refusal_response({"error": "blocked", "detail": detail})
     if out.get("changed"):  # memory v2 (Part 3 §3.8): goals memories learned before the change ask "Still true?"
         from prototype.api import memory_store
 
