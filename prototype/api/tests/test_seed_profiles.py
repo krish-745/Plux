@@ -26,8 +26,9 @@ def unfiltered_world(client, monkeypatch):
 
 def test_fresh_world_seeds_all_visible_profiles_and_notes_unmapped_goals(unfiltered_world, client):
     world = unfiltered_world
-    assert len(world.seed_ids) == 132
-    assert {"S026", "S028", "N01", "C001", "N04", "T01"} <= set(world.seed_ids)
+    assert len(world.seed_ids) == 169
+    assert {"S026", "S028", "N01", "C001", "N04", "T01", "C145", "E001"} <= set(world.seed_ids)
+    print(f"Extra profiles with unmapped courses or no plan: {world.extra_unplanned}")
 
     for sid in ("C026", "N06", "C039"):
         plan = world.latest(sid)[1]
