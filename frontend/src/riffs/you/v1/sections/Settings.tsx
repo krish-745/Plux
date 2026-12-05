@@ -26,7 +26,7 @@ function Seg<T extends string>({ label, value, options, onChange }: { label: str
 /** live: opted_in from GET /habits; a switch sends POST /habits/opt-in and goes back if the server refuses */
 async function switchHabits(on: boolean) {
   record.habits = on
-  if (more.habits.live && !(await setHabitsOptIn(on))) { record.habits = !on; refused('the habits switch', null, 'settings') }
+  if (more.habits.live && !(await setHabitsOptIn(on))) { record.habits = !on; refused(on ? 'Couldn’t turn habit learning on.' : 'Couldn’t turn habit learning off.', null, 'settings') }
   else if (on && more.habits.live && !underTest()) void loadHabits()
 }
 

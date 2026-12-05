@@ -10,7 +10,7 @@ import Count from '@/base/Count'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { SHOP, type ShopItem } from '../data'
-import { blockedReason, buy, record } from '../record'
+import { blockedReason, buyNow, record } from '../record'
 
 /** each place an item shows has its colour, so the shelf reads by where a buy lands */
 const TINT: Record<ShopItem['where'], string> = { Board: 'var(--c-lav)', Today: 'var(--brand-amber)', Arena: 'var(--c-mar)' }
@@ -37,24 +37,37 @@ function Tile({ it, onOpen }: { it: ShopItem; onOpen: () => void }) {
 /** one item, picked up: what it does, where it shows, the rule on it, and Buy */
 function Sheet({ it, onClose }: { it: ShopItem | null; onClose: () => void }) {
   useTrack(record)
+  /* live, the toast and the new points wait for the server; a refusal stays in the sheet */
+  const [busy, setBusy] = useState(false)
+  const [said, setSaid] = useState<string | null>(null)
+  const close = () => { setSaid(null); onClose() }
+  const onBuy = async (x: ShopItem) => {
+    setBusy(true)
+    const no = await buyNow(x.id)
+    setBusy(false)
+    if (no) { setSaid(no); return }
+    toast(`Bought: ${x.t}`, { description: `${x.effect}. On ${x.where}.` })
+    close()
+  }
   const why = it ? blockedReason(it.id) : null
   const mine = it ? owned(it) : false
   return (
-    <GlassDialog open={!!it} onOpenChange={(o) => !o && onClose()}>
+    <GlassDialog open={!!it} onOpenChange={(o) => !o && close()}>
       {it && (
         <GlassDialogContent className="yr-ware-sheet" style={{ '--tint': TINT[it.where] } as CSSProperties}>
           <span className="yr-ware-ic big" aria-hidden><Icon name={it.icon} size={34} /></span>
           <GlassDialogTitle>{it.t}</GlassDialogTitle>
           <GlassDialogDescription>{it.effect}. It shows on {it.where}.</GlassDialogDescription>
           {it.limit && <p className="yr-ware-rule"><Icon name="lock" size={13} />{it.limit}</p>}
+          {said && <p className="yr-receipt" role="alert">{said}</p>}
           <GlassDialogFooter>
             <GlassDialogClose>Not now</GlassDialogClose>
             {mine ? <span className="yr-ware-mine"><Icon name="check" size={13} />Yours already</span> : (
               <button
                 type="button"
                 className="pill matte accent"
-                disabled={!!why}
-                onClick={() => { if (buy(it.id)) { toast(`Bought: ${it.t}`, { description: `${it.effect}. On ${it.where}.` }); onClose() } }}
+                disabled={!!why || busy}
+                onClick={() => void onBuy(it)}
               >
                 {why ?? `Buy for ${it.price} points`}
               </button>

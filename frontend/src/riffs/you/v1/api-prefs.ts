@@ -3,10 +3,11 @@
  * Settings (language, tone, how long it thinks, the model, pick-ups), the habit view's reset, and the beliefs the
  * student disputes. These are the student's own words: they never move a level or a proof, only a check does.
  * Live, each save waits for the server and changes the screen only after a 2xx; a refusal leaves the screen as it was
- * and shows a line saying so (prefs.error). With no backend (or under vitest) everything stays local, as before. Sample ids (the sample beliefs) are never sent.
+ * and shows a line saying so (errors.ts). With no backend (or under vitest) everything stays local, as before. Sample ids (the sample beliefs) are never sent.
  */
-import { proxy } from 'valtio'
-import { ApiError, api, get, liveOr, sid } from '@/api/client'
+import { api, get, liveOr, sid } from '@/api/client'
+import { cleared, refused } from './errors'
+export { errorAt, prefs, refused, cleared, type Where } from './errors'
 import { dispute, record, resetHabits, undispute } from './record'
 import { live, you } from './state'
 import { loadHabits, loadRewards, more, underTest } from './api-more'
@@ -42,19 +43,8 @@ export async function loadPrefs() {
 }
 
 type Pref = 'lang' | 'tone' | 'effort' | 'model' | 'pick_ups'
-const WHAT: Record<Pref, string> = { lang: 'the language', tone: 'the tone', effort: 'how long it thinks', model: 'the model', pick_ups: 'pick-ups' }
+const WHAT: Record<Pref, string> = { lang: 'Couldn’t change the language.', tone: 'Couldn’t change the tone.', effort: 'Couldn’t change how long it thinks.', model: 'Couldn’t change the model.', pick_ups: 'Couldn’t change how often I bring things up.' }
 
-/** the last save the server refused, shown only on the section that sent it; cleared by the next save that lands */
-export type Where = 'beliefs' | 'settings' | 'keeps'
-export const prefs = proxy({ error: null as { at: Where; text: string } | null })
-export const errorAt = (at: Where) => (prefs.error?.at === at ? prefs.error.text : null)
-/** a save that landed clears its own section's refusal line, not another section's */
-export const cleared = (at: Where) => { if (prefs.error?.at === at) prefs.error = null }
-export const refused = (what: string, e: unknown, at: Where) => {
-  console.warn(`[funda] you: ${what}`, e)
-  const why = e instanceof ApiError ? (e.status === 422 ? 'The server didn’t accept that value.' : `The server said ${e.status}.`) : 'The server didn’t answer.'
-  prefs.error = { at, text: `Couldn’t save ${what}. ${why} Nothing changed.` }
-}
 /** test seam: vitest never runs loadPrefs, so a test marks the server reachable itself (with @/api/client mocked) */
 export function setReachable(on: boolean) { reachable = on }
 
@@ -76,7 +66,7 @@ export async function disputeK(id: string, yours = 'I know this'): Promise<boole
   if (!reachable || !isLive(id)) { dispute(id, yours); return true }
   try {
     await api(`${U()}/disputes/${encodeURIComponent(id)}`, { method: 'PUT', json: { yours } })
-  } catch (e) { refused('your dispute', e, 'beliefs'); return false }
+  } catch (e) { refused('Couldn’t mark it disputed.', e, 'beliefs'); return false }
   dispute(id, yours)
   cleared('beliefs')
   return true
@@ -85,7 +75,7 @@ export async function undisputeK(id: string): Promise<boolean> {
   if (!reachable || !isLive(id)) { undispute(id); return true }
   try {
     await api(`${U()}/disputes/${encodeURIComponent(id)}`, { method: 'DELETE' })
-  } catch (e) { refused('dropping the dispute', e, 'beliefs'); return false }
+  } catch (e) { refused('Couldn’t drop the dispute.', e, 'beliefs'); return false }
   undispute(id)
   cleared('beliefs')
   return true
@@ -95,7 +85,7 @@ export async function resetHabitsK(): Promise<boolean> {
   if (!more.habits.live) { resetHabits(); return true }
   try {
     await api(`/api/students/${encodeURIComponent(sid())}/habits/reset`, { method: 'POST', json: {} })
-  } catch (e) { refused('the habit reset', e, 'settings'); return false }
+  } catch (e) { refused('Couldn’t start your habits over.', e, 'settings'); return false }
   resetHabits()
   cleared('settings')
   if (!underTest()) void loadHabits()

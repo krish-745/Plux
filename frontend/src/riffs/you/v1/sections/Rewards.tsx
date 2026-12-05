@@ -76,7 +76,7 @@ function Book() {
   const count = (m: (typeof MARKS)[number]) => more.rewards.stamps?.[m.t] ?? m.count
   return (
     <div className="yr-book" role="list" aria-label="Your marks">
-      {MARKS.filter((m) => m.count).map((m) => (
+      {MARKS.filter((m) => count(m)).map((m) => (
         <button
           key={m.id}
           type="button"
@@ -92,7 +92,7 @@ function Book() {
           <span className="num">{count(m) ? `×${count(m)}` : 'Not yet'}</span>
         </button>
       ))}
-      {MARKS.some((m) => !m.count) && <p className="yr-more">Not yet: {MARKS.filter((m) => !m.count).map((m) => m.t).join(', ')}</p>}
+      {MARKS.some((m) => !count(m)) && <p className="yr-more">Not yet: {MARKS.filter((m) => !count(m)).map((m) => m.t).join(', ')}</p>}
     </div>
   )
 }

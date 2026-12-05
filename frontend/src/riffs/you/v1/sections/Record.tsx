@@ -14,6 +14,7 @@ import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
 import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
 import { more, saveCgpa, underTest } from '../api-more'
+import { errorAt, prefs } from '../errors'
 
 const termSpi = (term: string) => {
   const rows = record.rows.filter((r) => r.term === term && r.grade)
@@ -41,7 +42,7 @@ function GradePick({ r }: { r: Row }) {
 }
 
 function Terms() {
-  useTrack(record, more)
+  useTrack(record, more, prefs)
   // live: a term has a record when the backend has rows for it
   const recordTerms: readonly string[] = more.record.live ? [...new Set(record.rows.map((r) => r.term))] : RECORD_TERMS
   return (
@@ -85,6 +86,7 @@ function Courses() {
           </tbody>
         </table>
       )}
+      {errorAt('record') && <p className="yr-receipt" role="alert">{errorAt('record')}</p>}
       <p className="yr-replan" aria-live="polite">
         {record.replan ? <><span className="ui-status" data-state="needs">Plan moved</span><span>{record.replan.line}</span><button type="button" className="yr-link" onClick={undoGrade}><Icon name="undo" size={14} />Undo</button></> : <span className="yr-faint">Grades shape your plan. Only checks make something Proven.</span>}
       </p>

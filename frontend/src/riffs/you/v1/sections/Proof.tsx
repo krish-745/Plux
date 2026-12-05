@@ -88,7 +88,6 @@ function Day() {
 export default function Proof() {
   useTrack(record, live)
   useEffect(loadYou, [])
-  useEffect(loadYou, [])
   return (
     <div className="yr-proof">
       <div className="yr-proof-top">

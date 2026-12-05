@@ -28,6 +28,9 @@ function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
   const pinned = !!live.pinned[k.id]
   const [editing, setEditing] = useState(false)
   const [v, setV] = useState(k.fact)
+  const [saving, setSaving] = useState(false)
+  /* the editor stays open with what was typed until the server took it; a refusal shows at the top of Keeps */
+  const save = async () => { setSaving(true); const ok = await editK(k.id, v); setSaving(false); if (ok) setEditing(false) }
   const where = () => {
     onPick()
     explain(`Where did you hear “${k.fact.length > 48 ? `${k.fact.slice(0, 47).trimEnd()}…` : k.fact}”?`,
@@ -36,9 +39,9 @@ function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
   }
   if (editing) return (
     <li className="yr-t on editing">
-      <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); void editK(k.id, v); setEditing(false) }}>
+      <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); void save() }}>
         <input className="yr-input" value={v} onChange={(e) => setV(e.target.value)} aria-label="Edit what Plux keeps" autoFocus />
-        <button type="submit" className="pill small matte accent">Save</button>
+        <button type="submit" className="pill small matte accent" disabled={saving}>Save</button>
         <button type="button" className="yr-link" onClick={() => (setV(k.fact), setEditing(false))}>Cancel</button>
       </form>
     </li>
@@ -161,7 +164,7 @@ function HowIRemember() {
 }
 
 export default function Keeps() {
-  useTrack(record)
+  useTrack(record, prefs)
   useEffect(loadYou, [])
   const active = record.kept.filter((k) => k.status !== 'proposed')
   const waiting = record.kept.length - active.length
@@ -171,6 +174,7 @@ export default function Keeps() {
     <div className="yr-keeps">
       <p className="yr-sum"><span className="yr-sum-part"><b className="num">{active.length}</b> things I keep about you</span>{waiting > 0 && <span className="yr-sum-part" data-tone="mid"><i aria-hidden /><b className="num">{waiting}</b> waiting for your yes</span>}</p>
       {record.receipt && <p className="yr-receipt" aria-live="polite">{record.receipt}</p>}
+      {errorAt('memory') && <p className="yr-receipt" role="alert">{errorAt('memory')}</p>}
       <Proposed />
       <StillTrue />
       <div className="yr-groups">

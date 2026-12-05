@@ -10,6 +10,7 @@ import {
   type Effort, type Grade, type ItemId, type Kept, type Lang, type ProofState, type Row, type Sure, type Tone,
 } from './data'
 import { buyLive, loadRecord, loadRewards, more, patchGrade, toRewards } from './api-more'
+import { cleared, refused } from './errors'
 
 export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | 'shop' | 'settings'
 
@@ -211,18 +212,28 @@ async function sendGrade(r: Row, g: Grade) {
   const was = record.replan?.rowId === r.id ? record.replan.was : null
   const res = await patchGrade(r, g)
   const row = record.rows.find((x) => x.id === r.id)
-  if (res) { if (record.replan?.rowId === r.id) record.replan.line = res.line; return }
+  if (res) { if (record.replan?.rowId === r.id) record.replan.line = res.line; cleared('record'); return }
   if (row && row.grade === g) { row.grade = was; row.revs.shift(); record.replan = null }
+  refused(`Couldn’t change ${r.code}’s grade.`, null, 'record')
 }
 export function undoGrade() {
   const p = record.replan
   const r = p && record.rows.find((x) => x.id === p.rowId)
   if (!p || !r) return
+  /* live: undo is one more PATCH back to the old grade, and the row goes back only once the server took it.
+     GAP: an empty grade can't be sent (no delete-row route), so undoing a first grade on a live row is refused here. */
+  if (more.record.live && more.record.revision[r.id] != null) return void undoLive(r, p.was)
   r.grade = p.was
   r.revs.shift()
   record.replan = null
-  // live: undo is one more PATCH back to the old grade (an empty grade can't be sent: GAP, no delete-row route)
-  if (more.record.live && more.record.revision[r.id] != null && p.was) void patchGrade(r, p.was)
+}
+async function undoLive(r: Row, was: Grade | null) {
+  const res = was ? await patchGrade(r, was) : null
+  if (!res) { refused(was ? `Couldn’t undo ${r.code}’s grade.` : `Couldn’t undo ${r.code}’s first grade: there’s no way to clear it yet.`, null, 'record'); return }
+  r.grade = was
+  r.revs.shift()
+  record.replan = null
+  cleared('record')
 }
 export function importStep(step: ImportFlow['step']) {
   record.importFlow.step = step
@@ -266,6 +277,19 @@ export function blockedReason(id: ItemId): string | null {
   if (record.points < it.price) return `${it.price - record.points} more points`
   return null
 }
+/** buy from the shop. Live: nothing changes until the server answers; then the wallet is the server's, or the
+ *  answer is its refusal. Sample: points come off at once, as before. Resolves to null when bought, else why not. */
+export async function buyNow(id: ItemId): Promise<string | null> {
+  const why = blockedReason(id)
+  if (why) return why
+  if (!more.rewards.live) return buy(id) ? null : 'Couldn’t buy that.'
+  const res = await buyLive(id)
+  /* rewards answers a refusal as {detail: {reason}}: re-read the wallet, and say it in the shop's own words when it can */
+  if ('refused' in res) { await reloadRewards(); const now = blockedReason(id); return now ? `${now}. Nothing was spent.`.replace('.. ', '. ') : res.refused }
+  applyRewards(res.d)
+  return null
+}
+/** the sample buy (no backend): local only */
 export function buy(id: ItemId) {
   const it = SHOP.find((x) => x.id === id)
   if (!it || blockedReason(id)) return false
@@ -274,7 +298,6 @@ export function buy(id: ItemId) {
   record.bought.push(id)
   if (id === 'pack') record.packThisWeek = true
   if (id === 'freeze') record.freezes += 1
-  if (more.rewards.live) void buyLive(id).then((d) => { if (d) applyRewards(d); else void reloadRewards() })
   return true
 }
 

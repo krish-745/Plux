@@ -7,30 +7,35 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const calls: { path: string; method?: string; json?: unknown }[] = []
 let fail: number | null = null
+let failBody = '{"detail":"no"}'
+let body: unknown = { ok: true }
 vi.mock('@/api/client', async (orig) => {
   const real = await orig<typeof import('@/api/client')>()
   const api = vi.fn(async (path: string, init?: { method?: string; json?: unknown }) => {
     calls.push({ path, method: init?.method, json: init?.json })
-    if (fail != null) throw new real.ApiError(fail, path, '{"detail":"no"}')
-    return { ok: true }
+    if (fail != null) throw new real.ApiError(fail, path, failBody)
+    return body
   })
   return { ...real, sid: () => 'SX01', api, get: (p: string) => api(p), post: (p: string, json?: unknown) => api(p, { method: 'POST', json }) }
 })
 
 import { BELIEFS, type Belief } from './data'
 import { disputeK, errorAt, prefs, resetHabitsK, savePref, setReachable, undisputeK } from './api-prefs'
-import { declineK, forgetK } from './api'
-import { more } from './api-more'
-import { record, reset } from './record'
+import { declineK, editK, forgetK } from './api'
+import { more, saveCgpa, seam } from './api-more'
+import { buyNow, record, reset, setGrade, undoGrade } from './record'
 import { live } from './state'
 import Keeps from './sections/Keeps'
 import Record from './sections/Record'
+import Rewards from './sections/Rewards'
+import { MARKS } from './data'
 import { fireEvent } from '@testing-library/react'
 
 vi.spyOn(console, 'warn').mockImplementation(() => {})
 afterEach(cleanup)
 beforeEach(() => {
-  reset(); calls.length = 0; fail = null; prefs.error = null
+  reset(); calls.length = 0; fail = null; failBody = '{"detail":"no"}'; body = { ok: true }; prefs.error = null
+  seam.sendUnderTest = false; more.rewards.live = false; more.rewards.stamps = null; more.record.revision = {}
   setReachable(true)
   more.habits.live = false; more.record.live = false
   live.beliefs = null; live.memIds = {}; live.replacing = {}
@@ -47,7 +52,7 @@ describe('settings', () => {
     fail = 422
     expect(await savePref('lang', 'Hindi', () => (record.lang = 'Hindi'))).toBe(false)
     expect(record.lang).toBe(was)
-    expect(errorAt('settings')).toMatch(/Couldn’t save the language/)
+    expect(errorAt('settings')).toMatch(/Couldn’t change the language\. That wasn’t accepted/)
     expect(errorAt('beliefs')).toBeNull()
   })
   it('with no backend, changes locally and sends nothing', async () => {
@@ -118,18 +123,102 @@ describe('memory actions', () => {
     fail = 500
     await forgetK('m9')
     expect(record.receipt).toBeNull()
-    expect(errorAt('keeps')).toMatch(/Couldn’t save the forget/)
+    expect(errorAt('memory')).toMatch(/Couldn’t forget that\./)
   })
 })
 
 describe('CGPA', () => {
-  it('live, a CGPA the server did not take is not shown, and the refusal is', async () => {
+  it('a blocked or planning answer (200 with error) is not a success; a plain 200 is', async () => {
     more.record.live = true
+    seam.sendUnderTest = true
+    body = { error: 'blocked', detail: 'needs a check first' }
+    expect(await saveCgpa(7.7)).toBe(false)
+    expect(calls.at(-1)).toMatchObject({ path: '/api/students/SX01/profile', method: 'POST', json: { cgpa: 7.7 } })
+    body = { version: 2, changed: true }
+    expect(await saveCgpa(7.7)).toBe(true)
+  })
+  it('sends nothing when the record is sample', async () => {
+    seam.sendUnderTest = true
+    expect(await saveCgpa(7.7)).toBe(false)
+    expect(calls).toHaveLength(0)
+  })
+  it('live, the screen shows the CGPA only once saved, and the refusal otherwise', async () => {
+    more.record.live = true
+    seam.sendUnderTest = true
     record.cgpaKnown = false
+    body = { error: 'blocked' }
     render(<Record />)
     fireEvent.change(screen.getByLabelText('Your CGPA'), { target: { value: '7.7' } })
     fireEvent.submit(screen.getByLabelText('Your CGPA').closest('form')!)
     expect(await screen.findByRole('alert')).toBeTruthy()
     expect(record.cgpaTyped).toBeNull()
+  })
+})
+
+describe('grades', () => {
+  const live1 = () => { more.record.live = true; const r = record.rows.find((x) => x.grade)!; more.record.revision[r.id] = 1; return r }
+  it('a refused grade change goes back and says so', async () => {
+    const r = live1(); const was = r.grade
+    fail = 409
+    setGrade(r.id, was === 'AA' ? 'AB' : 'AA')
+    await vi.waitFor(() => expect(errorAt('record')).toMatch(/Couldn’t change .*’s grade/))
+    expect(record.rows.find((x) => x.id === r.id)!.grade).toBe(was)
+  })
+  it('live undo keeps the new grade until the server takes the old one back', async () => {
+    const r = live1(); const was = r.grade; const to = was === 'AA' ? 'AB' : 'AA'
+    body = { row: { revision: 2 }, replan: { status: 'unchanged', version: 1 } }
+    setGrade(r.id, to)
+    await vi.waitFor(() => expect(calls).toHaveLength(1))
+    fail = 409
+    undoGrade()
+    await vi.waitFor(() => expect(errorAt('record')).toMatch(/Couldn’t undo/))
+    expect(record.rows.find((x) => x.id === r.id)!.grade).toBe(to)
+    fail = null
+    undoGrade()
+    await vi.waitFor(() => expect(record.rows.find((x) => x.id === r.id)!.grade).toBe(was))
+    expect(record.replan).toBeNull()
+  })
+})
+
+describe('shop', () => {
+  it('live, spends nothing until the server says yes, and hands back its refusal', async () => {
+    more.rewards.live = true
+    const pts = record.points
+    fail = 409; failBody = '{"detail":"One a week."}'
+    expect(await buyNow('pack')).toBe('One a week. Nothing was spent.')
+    expect(record.points).toBe(pts)
+    expect(record.bought).not.toContain('pack')
+    fail = null
+    body = { stamps: {}, chalk: { total: 0, tier: 0, to_next: 0 }, wallet: pts - 10, streak: { streak: 0, kept_weeks: 0, this_week: { proof_days: 0, target: 4, kept: false } }, comeback: { count: 0 }, shop: [], bought: [{ item: 'pack', price: 10, day: 1 }] }
+    expect(await buyNow('pack')).toBeNull()
+    expect(record.points).toBe(pts - 10)
+    expect(record.bought).toContain('pack')
+  })
+})
+
+describe('marks', () => {
+  it('lists and leaves out marks by the live count, not the sample one', () => {
+    const [a, b] = MARKS.filter((m) => m.count) as [typeof MARKS[number], typeof MARKS[number]]
+    more.rewards.stamps = { [a.t]: 0, [b.t]: 97 }
+    render(<Rewards />)
+    expect(screen.getByText(/Not yet:/).textContent).toContain(a.t)
+    expect(screen.getByText('×97')).toBeTruthy()
+    const book = screen.getByRole('list', { name: 'Your marks' })
+    expect(book.textContent).not.toContain(a.line)
+  })
+})
+
+describe('editing what Plux keeps', () => {
+  it('a refused edit keeps the editor open with the typed words', async () => {
+    record.kept = [{ id: 'm9', group: 'About you', fact: 'Lives in hostel B', from: 'Chat', day: 'today', status: 'active' }]
+    live.memIds = { m9: 9 }
+    fail = 500
+    render(<Keeps />)
+    fireEvent.click(screen.getByText('Edit'))
+    fireEvent.change(screen.getByLabelText('Edit what Plux keeps'), { target: { value: 'Lives in hostel C' } })
+    fireEvent.submit(screen.getByLabelText('Edit what Plux keeps').closest('form')!)
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect((screen.getByLabelText('Edit what Plux keeps') as HTMLInputElement).value).toBe('Lives in hostel C')
+    expect(await editK('m9', 'x')).toBe(false)
   })
 })
