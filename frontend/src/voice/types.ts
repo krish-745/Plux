@@ -1,24 +1,30 @@
 /**
- * The slice of the live contract (docs: /tmp brief, "The live contract"; backend `prototype/api/board/live.py`) the
- * voice reads and writes. Lane B's `src/live/types.ts` holds the whole contract; once it lands these narrow to
- * re-exports of it. Shapes here follow the backend, never a screen.
+ * The slice of the live contract the voice reads and writes. The whole contract is lane B's `src/live/types.ts`
+ * (built from the backend's `prototype/api/board/live.py`); these are narrowed views of it.
  */
+import type { AudioSink, ServerEvent, TurnMode } from '@/live/types'
 
-export type TurnMode = 'type' | 'ptt' | 'call'
+export type { AudioSink, TurnMode }
 
 export type VoiceOut =
   | { type: 'turn'; text: string; conversation_id: string | null; voice: boolean; mode: TurnMode }
   | { type: 'interrupt'; seq: number; spoken_upto_ms: number }
 
-export type VoiceIn =
-  | { type: 'speech'; up: boolean }
-  | { type: 'turn_start'; turn_id?: string; conversation_id?: string }
-  | { type: 'say'; turn_id?: string; seq: number; text: string; focus?: { ref: string; do: string; char: number }[] }
-  | { type: 'audio_start'; turn_id?: string; seq: number; rate: number; format: string }
-  | { type: 'audio_end'; turn_id?: string; seq: number; duration_ms: number }
+/** The events the voice listens to. */
+export type VoiceIn = Extract<ServerEvent, { type: 'speech' | 'say' | 'audio_start' | 'audio_end' | 'turn_start' }>
 
-/** What the voice needs from the live client: a way to send, and the conversation it is in. */
+/** What the voice needs to talk back: a way to send, and the conversation it is in. */
 export interface VoiceLink {
   send(msg: VoiceOut): void
   conversationId?(): string | null
+}
+
+/** The live client's surface the voice binds to (src/live/client.ts LiveClient). */
+export interface LiveClientLike {
+  speechUp: boolean
+  conversationId: string | null
+  setAudioSink(sink: AudioSink | null): void
+  on(fn: (e: ServerEvent) => void): () => void
+  turn(text: string, opts?: { voice?: boolean; mode?: TurnMode }): unknown
+  interrupt(seq: number, spoken_upto_ms: number): void
 }

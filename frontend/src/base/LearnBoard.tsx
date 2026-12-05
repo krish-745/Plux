@@ -1413,6 +1413,7 @@ function createBoard(mvp = false, showTour = true) {
     const client = new LiveClient(null)
     X.client = client
     client.on(onLive)
+    voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t) })
     const st = studentFor(journey.personaId, await client.students())
     S.via = (st ? await client.setStudent(st.id) : null) ?? (await client.connect())
     return client

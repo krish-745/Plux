@@ -16,7 +16,7 @@ import { PcmPlayer, type Clip, type Ctx } from './player'
 import { runLine, timerClock, type Cue, type LineClock, type LineLog } from './lineClock'
 import { Detector, joinFrames, openMic, type Mic } from './mic'
 import { createStt, sttAvailable, type Stt } from './stt'
-import type { TurnMode, VoiceIn, VoiceLink } from './types'
+import type { AudioSink, LiveClientLike, TurnMode, VoiceIn, VoiceLink } from './types'
 
 /** How long a line waits for its clip's first frame before it goes on as captions only. */
 export const FIRST_FRAME_WAIT_MS = 1500
@@ -56,6 +56,8 @@ export function createVoice(deps: VoiceDeps = {}) {
   let link: VoiceLink | null = null
   let board: BoardVoice | null = null
   let synthSeq = 1_000_000
+  /** The server's own `speech {up}` (the synthetic run never overrides a real voice). */
+  let serverSpeech = false
 
   const state = proxy({
     /** The server said speech is up (`speech {up}`); the synthetic timing run turns it on too. */
@@ -87,25 +89,74 @@ export function createVoice(deps: VoiceDeps = {}) {
   /* ---------- voice out ---------- */
 
   function onEvent(ev: VoiceIn) {
-    if (ev.type === 'speech') state.speechUp = ev.up || flag('funda.voice.synth')
-    else if (ev.type === 'say') player.expect(ev.seq, ev.text)
+    if (ev.type === 'speech') {
+      serverSpeech = ev.up
+      state.speechUp = ev.up || flag('funda.voice.synth')
+    }
+    else if (ev.type === 'say') {
+      const clip = player.expect(ev.seq, ev.text)
+      /* A chat-reply line (no beat) isn't on the Board: it plays on its own, in order, between Board lines. */
+      if (clip && ev.beat === undefined && voiceOn()) loose(clip)
+    }
     else if (ev.type === 'audio_start') player.audioStart(ev.seq)
     else if (ev.type === 'audio_end') player.audioEnd(ev.seq, ev.duration_ms)
   }
-  /** The brief's interface with the live client: PCM bytes for a line, and its end with the real duration. */
-  const onAudio = (seq: number, frames: Uint8Array) => player.audio(seq, frames)
+  /** PCM for a line (s16le bytes, or the samples as the live client hands them), and its end with the real duration. */
+  const onAudio = (seq: number, frames: Uint8Array | Int16Array) =>
+    player.audio(seq, frames instanceof Int16Array ? new Uint8Array(frames.buffer, frames.byteOffset, frames.byteLength) : frames)
   const onAudioEnd = (seq: number, ms: number) => player.audioEnd(seq, ms)
+  /** The live client's audio hand-off (src/live AudioSink). */
+  const sink: AudioSink = {
+    onAudioStart: (seq) => void player.audioStart(seq),
+    onAudio,
+    onAudioEnd
+  }
+
+  /** A spoken line's seq from its text, when the Board knows it (b.seqOf); otherwise the clip is found by its text. */
+  let seqOf: ((text: string) => number | undefined) | null = null
+  let unbind: (() => void) | null = null
+  /**
+   * Plugs the voice into the live client: its audio sink, its `speech` and `say` events, and turns and interrupts
+   * going back through it. `opts.turn` lets the Board send a heard turn its own way (so it shows in the thread).
+   */
+  function bindClient(client: LiveClientLike | null, opts: { seqOf?: (text: string) => number | undefined; turn?: (text: string, mode: TurnMode) => void } = {}) {
+    unbind?.()
+    unbind = null
+    if (!client) return void (link = null)
+    seqOf = opts.seqOf ?? null
+    client.setAudioSink(sink)
+    const off = client.on((e) => {
+      if (e.type === 'speech' || e.type === 'say' || e.type === 'audio_start' || e.type === 'audio_end' || e.type === 'turn_start') onEvent(e as VoiceIn)
+    })
+    serverSpeech = client.speechUp
+    state.speechUp = client.speechUp || flag('funda.voice.synth')
+    link = {
+      send: (m) => {
+        if (m.type === 'interrupt') client.interrupt(m.seq, m.spoken_upto_ms)
+        else if (opts.turn) opts.turn(m.text, m.mode)
+        else void client.turn(m.text, { voice: m.voice, mode: m.mode })
+      },
+      conversationId: () => client.conversationId
+    }
+    unbind = () => {
+      off()
+      client.setAudioSink(null)
+      link = null
+      seqOf = null
+    }
+  }
   /** A binary socket frame as it came (4-byte seq, then PCM). */
   function onBinary(buf: ArrayBuffer | Uint8Array) {
     const f = splitFrame(buf)
     if (f) player.audio(f.seq, f.pcm)
   }
 
-  /** Timing run only: a line with no server clip gets a synthetic one, streamed in 100 ms chunks like the server's. */
-  function synthFor(text: string): Clip | null {
-    if (!flag('funda.voice.synth')) return null
-    const seq = ++synthSeq
-    const clip = player.expect(seq, text)
+  /** Timing run only: a line the server can't voice gets a synthetic clip, streamed in 100 ms chunks like the
+   *  server's (into the line's own clip when it has a seq). Off, the line keeps what it had. */
+  function synthFor(text: string, into: Clip | null): Clip | null {
+    if (!flag('funda.voice.synth')) return into
+    const seq = into?.seq ?? ++synthSeq
+    const clip = into ?? player.expect(seq, text)
     const pcm = encodeS16(synthLine(text))
     const step = (RATE / 10) * 2
     let at = 0
@@ -132,24 +183,70 @@ export function createVoice(deps: VoiceDeps = {}) {
     if (audioCtx?.state === 'suspended') void audioCtx.resume().catch(() => {})
   }
 
+  /** This line's clip: by its seq when the Board knows it, else by its text; none when the voice is off. */
+  function clipFor(text: string): Clip | null {
+    if (!voiceOn()) return null
+    const seq = seqOf?.(text)
+    const bySeq = seq !== undefined ? player.get(seq) : null
+    const found = (bySeq && !bySeq.claimed && !bySeq.stopped ? bySeq : null) ?? player.find(text)
+    return found && (found.hasAudio || serverSpeech) ? found : synthFor(text, found)
+  }
+
+  /** Waits (on the Board's ticks) for the clip's first frame; null when none came in time or sound is blocked. */
+  async function firstSound(clip: Clip, tick: () => Promise<number>): Promise<Clip | null> {
+    clip.claimed = true
+    ensureCtx()
+    /* A chat-reply line still playing finishes first (the Board waits on its own ticks), then this line's sound. */
+    while (player.speaking) await tick()
+    let waited = 0
+    while (!clip.hasAudio && !clip.ended && !clip.stopped && waited < FIRST_FRAME_WAIT_MS) waited += Math.max(1, await tick())
+    if (clip.hasAudio && !clip.stopped && ctx()?.state === 'running') return clip
+    log('fallback', 0, { why: !clip.hasAudio ? 'no_audio' : 'blocked' })
+    clip.stop()
+    return null
+  }
+
+  /* Chat-reply lines: one at a time, never over a Board line, each from its first frame to its end. */
+  const queue: Clip[] = []
+  let pumping = false
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+  function loose(clip: Clip) {
+    queue.push(clip)
+    if (!pumping) void pump()
+  }
+  async function pump() {
+    pumping = true
+    try {
+      for (let c = queue.shift(); c; c = queue.shift()) await playLoose(c)
+    } finally {
+      pumping = false
+    }
+  }
+  async function playLoose(c: Clip) {
+    while (player.speaking) await sleep(50)
+    if (c.claimed || c.stopped) return
+    c.claimed = true
+    ensureCtx()
+    await Promise.race([c.firstFrame(), sleep(4000)])
+    if (!c.hasAudio || c.stopped || ctx()?.state !== 'running') return void c.stop()
+    player.current = c
+    state.phase = 'speaking'
+    c.start()
+    log('loose', 0, { seq: c.seq })
+    while (!c.done()) await sleep(50)
+    if (player.current !== c) return
+    player.current = null
+    if (state.phase === 'speaking') state.phase = 'idle'
+  }
+
   /**
    * Says one line on one clock. `tick` waits one Board tick (throwing when the run went stale) and returns the Board
    * ms it covered; `held` says the lesson is paused; `show(n)` shows the first n words. Resolves when the line ends.
    */
   async function line(text: string, o: { cues?: Cue[]; tick: () => Promise<number>; held?: () => boolean; show: (n: number) => void }) {
-    let clip = voiceOn() ? (player.find(text) ?? synthFor(text)) : null
-    if (clip) {
-      clip.claimed = true
-      ensureCtx()
-      let waited = 0
-      while (!clip.hasAudio && !clip.ended && !clip.stopped && waited < FIRST_FRAME_WAIT_MS) waited += Math.max(1, await o.tick())
-      /* No sound in time, or the browser still blocks it: this line is captions only. */
-      if (!clip.hasAudio || clip.stopped || ctx()?.state !== 'running') {
-        log('fallback', 0, { why: !clip.hasAudio ? 'no_audio' : 'blocked' })
-        clip.stop()
-        clip = null
-      }
-    }
+    const found = clipFor(text)
+    /* No sound in time, or the browser still blocks it: this line is captions only. */
+    const clip = found ? await firstSound(found, o.tick) : null
     const clock: LineClock = clip ?? timerClock(text)
     if (clip) {
       player.current = clip
@@ -353,6 +450,9 @@ export function createVoice(deps: VoiceDeps = {}) {
     player,
     /** The live client registers itself here (send + conversation id). */
     connect: (l: VoiceLink | null) => void (link = l),
+    /** The Board's hook-up: `voice.bindClient(client, { seqOf })` once the live client exists. */
+    bindClient,
+    sink,
     onEvent,
     onAudio,
     onAudioEnd,

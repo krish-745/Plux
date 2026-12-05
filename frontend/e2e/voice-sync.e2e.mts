@@ -21,7 +21,7 @@ test('caption words and pointer cues sit on the clip’s real duration', async (
     localStorage.setItem('funda.debug.voice', '1')
     sessionStorage.setItem('funda-board-intro', '1')
   })
-  await page.goto('/mvp#board/bst')
+  await page.goto('/mvp?mock#board/bst')
   const log = () => page.evaluate(() => ((window as unknown as { __fundaVoiceLog?: unknown[] }).__fundaVoiceLog ?? []) as Ev[])
   /* The lesson opens with a check; a wrong pick makes Plux teach it, line after line with focus tags. */
   await page.getByRole('button', { name: 'Left of 10', exact: true }).click({ timeout: 60_000 })
@@ -82,24 +82,22 @@ test.describe('push to talk', () => {
       localStorage.setItem('funda.voice.fakeStt', 'why does seven go left')
       sessionStorage.setItem('funda-board-intro', '1')
     })
-    await page.goto('/mvp#board/bst')
-    type W = { __fundaVoice: { connect(l: unknown): void; player: { speaking: boolean } }; __sent: unknown[] }
+    await page.goto('/mvp?mock#board/bst')
+    type W = { __fundaVoice: { player: { speaking: boolean }; state: { phase: string; heard: string } }; __fundaVoiceLog?: Ev[] }
     await page.waitForFunction(() => !!(window as unknown as Partial<W>).__fundaVoice)
-    await page.evaluate(() => {
-      const w = window as unknown as W
-      w.__sent = []
-      w.__fundaVoice.connect({ send: (m: unknown) => w.__sent.push(m), conversationId: () => null })
-    })
-    const sent = () => page.evaluate(() => (window as unknown as W).__sent)
+    /* The live client (the mock here) gets what the voice sends; the voice logs each interrupt and turn it sends. */
+    const sent = () => page.evaluate(() => ((window as unknown as W).__fundaVoiceLog ?? []).filter((e) => e.what === 'barge' || e.what === 'turn'))
     /* Wait until Plux is speaking a line, then talk over it. */
     await expect.poll(() => page.evaluate(() => (window as unknown as W).__fundaVoice.player.speaking), { timeout: 60_000 }).toBe(true)
     await page.keyboard.down('Space')
-    await expect.poll(() => page.evaluate(() => (window as unknown as { __fundaVoice: { state: { phase: string } } }).__fundaVoice.state.phase)).toBe('recording')
+    await expect.poll(() => page.evaluate(() => (window as unknown as W).__fundaVoice.state.phase)).toBe('recording')
+    expect(await page.evaluate(() => (window as unknown as W).__fundaVoice.player.speaking)).toBe(false) // stopped at once
     await page.waitForTimeout(1200)
     await page.keyboard.up('Space')
-    await expect.poll(sent, { timeout: 15_000 }).toContainEqual({ type: 'turn', text: 'why does seven go left', conversation_id: null, voice: true, mode: 'ptt' })
-    const first = (await sent())[0] as { type: string; spoken_upto_ms: number }
-    expect(first.type).toBe('interrupt')
-    expect(first.spoken_upto_ms).toBeGreaterThan(0)
+    await expect.poll(async () => (await sent()).map((e) => e.what), { timeout: 15_000 }).toEqual(['barge', 'turn'])
+    const [barge, turn] = (await sent()) as (Ev & { mode?: string })[]
+    expect(barge!.at).toBeGreaterThan(0) // spoken_upto_ms
+    expect(turn!.mode).toBe('ptt')
+    expect(await page.evaluate(() => (window as unknown as W).__fundaVoice.state.heard)).toBe('why does seven go left')
   })
 })

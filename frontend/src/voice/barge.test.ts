@@ -4,7 +4,8 @@ import { createVoice } from './voice'
 import { encodeS16, makeFrame } from './pcm'
 import { fakeCtx } from './fakeCtx'
 import { Detector } from './mic'
-import type { VoiceOut } from './types'
+import type { AudioSink, VoiceOut } from './types'
+import type { ServerEvent } from '@/live/types'
 
 const LINE = 'Every key left of the root is smaller.'
 const tone = (ms: number) => encodeS16(new Float32Array(Math.round(24 * ms)).fill(0.1))
@@ -32,7 +33,7 @@ function rig(opts: { stt?: string } = {}) {
 
 /** Starts LINE on the voice with a clip streaming in; returns the running line and a clock mover. */
 function speak(r: ReturnType<typeof rig>, seq = 3) {
-  r.v.onEvent({ type: 'say', seq, text: LINE })
+  r.v.onEvent({ type: 'say', seq, text: LINE, focus: [], beat: 1 })
   r.v.onEvent({ type: 'audio_start', seq, rate: 24000, format: 'pcm_s16le' })
   r.v.onBinary(makeFrame(seq, tone(1000)))
   r.v.onAudio(seq, tone(1500))
@@ -136,5 +137,74 @@ describe('barge-in', () => {
     }
     expect(out).toBe('start')
     expect(ms).toBeLessThan(350)
+  })
+})
+
+describe('on the live client (src/live AudioSink)', () => {
+  it('takes Int16 frames through the sink, finds the line by seq, and sends interrupt and ptt turns back through the client', async () => {
+    const { c, started } = fakeCtx()
+    const calls: unknown[] = []
+    let emit: (e: ServerEvent) => void = () => {}
+    let sink: AudioSink | null = null
+    const client = {
+      speechUp: true,
+      conversationId: 'conv-9',
+      setAudioSink: (s: AudioSink | null) => void (sink = s),
+      on: (fn: (e: ServerEvent) => void) => ((emit = fn), () => {}),
+      turn: (text: string, opts?: unknown) => void calls.push({ turn: text, opts }),
+      interrupt: (seq: number, ms: number) => void calls.push({ interrupt: seq, ms })
+    }
+    const frames: ((f: Float32Array, db: number) => void)[] = []
+    const v = createVoice({
+      ctx: () => c,
+      sttAvailable: async () => true,
+      stt: { ready: () => true, load: async () => {}, transcribe: async () => 'show me again' },
+      mic: async (onFrame) => (frames.push(onFrame), { rate: 16000, close() {} })
+    })
+    const S = proxy({ listening: false, muted: false, paused: false })
+    v.attach(S)
+    v.bindClient(client, { seqOf: (t) => (t === 'Seven is smaller than eight.' ? 12 : undefined) })
+    expect(sink).not.toBeNull()
+    emit({ type: 'say', seq: 12, text: 'Seven is smaller than eight.', focus: [], beat: 2 })
+    sink!.onAudioStart?.(12, 24000, 'pcm_s16le')
+    sink!.onAudio(12, new Int16Array(24 * 1500).fill(3000))
+    sink!.onAudioEnd(12, 1500)
+    const running = v.line('Seven is smaller than eight.', {
+      tick: async () => {
+        c.currentTime += 0.01
+        await flush()
+        return 10
+      },
+      show: () => {}
+    })
+    while (c.currentTime < 0.5) await flush()
+    expect(started.length).toBeGreaterThan(0)
+    S.listening = true
+    await flush()
+    await flush()
+    expect(calls[0]).toMatchObject({ interrupt: 12 })
+    expect((calls[0] as { ms: number }).ms).toBeGreaterThan(400)
+    expect(await running).toMatchObject({ cut: true, voiced: true })
+    for (let i = 0; i < 10; i++) frames[0]!(new Float32Array(1600).fill(0.05), -26)
+    S.listening = false
+    await flush()
+    await flush()
+    expect(calls[1]).toEqual({ turn: 'show me again', opts: { voice: true, mode: 'ptt' } })
+  })
+})
+
+describe('chat-reply lines', () => {
+  it('a say with no beat plays on its own, and barge-in stops it too', async () => {
+    const r = rig()
+    r.v.onEvent({ type: 'say', seq: 20, text: 'Smaller keys go left.', focus: [] })
+    r.v.onAudio(20, tone(800))
+    r.v.onAudioEnd(20, 800)
+    await new Promise((res) => setTimeout(res, 20))
+    expect(r.started.length).toBeGreaterThan(0)
+    expect(r.v.state.phase).toBe('speaking')
+    r.c.currentTime += 0.3
+    r.v.barge()
+    expect(r.sent[0]).toMatchObject({ type: 'interrupt', seq: 20 })
+    expect(r.started.every((s) => s.stopped)).toBe(true)
   })
 })
