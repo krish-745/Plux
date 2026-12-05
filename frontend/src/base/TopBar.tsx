@@ -332,10 +332,10 @@ export default function TopBar({ screen }: { screen: string }) {
           {mvp ? (
             /* On /mvp the places live in the header, so the dock at rest is the dock: the tray on its left, the ask in the middle. */
             <div className="fa-dock-rest" inert={open}>
-              <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
+              {!hideUnbuilt && <button type="button" className={cx('ghost fa-tray-btn', { on: tray, counted: waiting() > 0 })} aria-label={`Today’s changes${waiting() ? `, ${waiting()} waiting for you` : ''}`} aria-expanded={tray} onClick={() => setTray((x) => !x)}>
                 <Icon name="bell" bold size={20} />
                 {waiting() > 0 && <GlassBadge className="fa-count">{String(waiting())}</GlassBadge>}
-              </button>
+              </button>}
               <button type="button" className="fa-ask" onClick={reveal}>
                 {RESTING[screen] ?? 'Ask me anything'}
                 <kbd className="ui-kbd" data-down={slash ? '' : undefined}>
