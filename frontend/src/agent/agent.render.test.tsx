@@ -9,7 +9,7 @@ import AgentSidebar from './AgentSidebar'
 import { agent, ask, clearAgent, closeAgent } from './agent'
 import { Beam, Voice } from './fx'
 import { sweepInto } from '@/base/glass/sweep'
-import VoiceRoom, { VoiceOrb, useCall, type Exchange } from './VoiceRoom'
+import VoiceRoom, { FALLBACK_LABEL, UNREACHED_LINE, VoiceOrb, useCall, type CallReply, type Exchange } from './VoiceRoom'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -115,5 +115,57 @@ describe('the voice room', () => {
     expect(asked).toEqual(['Question 1', 'Question 2', 'Question 3'])
     expect(screen.queryByText('Done here.')).toBeNull()
     expect((screen.getByLabelText('Your answer') as HTMLInputElement).placeholder).toBe('Type your reply')
+  })
+})
+
+describe('the voice room, live (T263, C38)', () => {
+  function LiveRoom({ reply, holdOff }: { reply: () => Promise<CallReply>; holdOff?: string }) {
+    const call = useCall(SCRIPT, ['Okay.'], reply, { live: true })
+    return <VoiceRoom title="Just talk" call={call} onLeave={() => {}} end={<p>Done here.</p>} holdOff={holdOff} />
+  }
+  async function typeOne(text: string) {
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'Type instead' })))
+    await act(async () => void vi.advanceTimersByTime(2000))
+    const box = screen.getByLabelText('Your answer')
+    act(() => fireEvent.change(box, { target: { value: text } }))
+    await act(async () => void fireEvent.submit(box.closest('form')!))
+    await act(async () => void vi.advanceTimersByTime(100))
+  }
+
+  it('labels a fallback reply as a backup line, under the orb and in the transcript', async () => {
+    render(<LiveRoom reply={async () => ({ text: 'I’ll have that in a moment.', fallback: true })} />)
+    await typeOne('Why this order?')
+    expect(screen.getByText(FALLBACK_LABEL)).toBeTruthy()
+  })
+
+  it('shows the turn’s sources as chips, linked when they have a url', async () => {
+    render(<LiveRoom reply={async () => ({ text: 'O(1) on average.', sources: [{ label: 'CLRS p. 253' }, { label: 'Hashing lecture', url: 'http://example.invalid/h' }] })} />)
+    await typeOne('How fast is hashing?')
+    expect(screen.queryByText(FALLBACK_LABEL)).toBeNull()
+    expect(screen.getByText('CLRS p. 253')).toBeTruthy()
+    expect(screen.getByText('Hashing lecture').closest('a')?.getAttribute('href')).toBe('http://example.invalid/h')
+  })
+
+  it('a failed first turn shows the error, never a scripted line as Plux’s answer', async () => {
+    render(<LiveRoom reply={async () => Promise.reject(new Error('Plux turn failed: 500'))} />)
+    await typeOne('Why this order?')
+    await act(async () => void vi.advanceTimersByTime(3000))
+    expect(screen.getAllByText(UNREACHED_LINE).length).toBeGreaterThan(0)
+    expect(screen.queryByText(SCRIPT[1]!.them)).toBeNull()
+  })
+
+  it('with holdOff, the hold button is off, Space sends nothing, and the line says why', async () => {
+    const reply = vi.fn(async () => ({ text: 'Live.' }))
+    render(<LiveRoom reply={reply} holdOff="Voice is off on this server. Type instead." />)
+    act(() => fireEvent.click(screen.getByRole('button', { name: 'Start voice chat' })))
+    await act(async () => void vi.advanceTimersByTime(3000))
+    const hold = screen.getByRole('button', { name: /Hold to talk/ }) as HTMLButtonElement
+    expect(hold.disabled).toBe(true)
+    expect(screen.getByText('Voice is off on this server. Type instead.')).toBeTruthy()
+    act(() => void fireEvent.keyDown(window, { key: ' ' }))
+    await act(async () => void vi.advanceTimersByTime(2000))
+    act(() => void fireEvent.keyUp(window, { key: ' ' }))
+    await act(async () => void vi.advanceTimersByTime(2000))
+    expect(reply).not.toHaveBeenCalled()
   })
 })
