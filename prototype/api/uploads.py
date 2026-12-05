@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import base64
+import sys
 from uuid import uuid4
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
 from prototype.api import db, notebook
@@ -15,6 +17,28 @@ router = APIRouter(prefix="/api/students/{sid}/notebook", tags=["notebook-upload
 MAX_UPLOAD_BYTES = 192 * 1024  # leave multipart framing room under main.py's 256 KiB request cap
 TEXT_TYPES = {"text/plain", "text/markdown"}
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
+
+
+NO_IMAGE_READING = "This model can't read images; upload typed notes or a text PDF."
+
+
+def _read_photo(raw: bytes) -> tuple[str, str | None]:
+    """(text, message) for a photo of notes, read by the ingest page reader. Never raises: a model that is missing,
+    fails or can't see images gives ("", clear message). The text is kept as the student's note only; it never feeds
+    mastery, proof or the plan."""
+    try:
+        from kb.ingest import model, read
+
+        png = read.image_png(raw)
+        b64 = base64.b64encode(png).decode("ascii")
+        out = model.complete([{"role": "user", "content": [
+            {"type": "text", "text": read.OCR_PROMPT},
+            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}}]}], 4000)
+        return (out.get("text") or "").strip(), None
+    except Exception as e:  # noqa: BLE001  a bad image, no model, or a text-only model all end the same way
+        if isinstance(e, getattr(sys.modules.get("kb.ingest.read"), "Unreadable", ())):
+            return "", str(e)
+        return "", NO_IMAGE_READING
 
 
 class Consent(BaseModel):
@@ -68,6 +92,9 @@ async def upload(sid: str, file: UploadFile = File(...)) -> dict:
         text = raw.decode("utf-8") if media_type in TEXT_TYPES else ""
     except UnicodeDecodeError:
         raise HTTPException(422, {"code": "note_upload_text_not_utf8"}) from None
+    message = None
+    if media_type in IMAGE_TYPES:
+        text, message = await run_in_threadpool(_read_photo, raw)
     source_id = "upload:" + uuid4().hex
     block = notebook.BlockSave(
         kind="text",
@@ -82,7 +109,7 @@ async def upload(sid: str, file: UploadFile = File(...)) -> dict:
     )
     saved = notebook.save(sid, block)
     return {"id": str(saved["block_id"]), "filename": file.filename, "media_type": media_type,
-            "text": text, "created_at": saved["created_at"].isoformat()}
+            "text": text, "message": message, "created_at": saved["created_at"].isoformat()}
 
 
 @router.get("/uploads")

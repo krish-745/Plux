@@ -54,6 +54,7 @@ def test_photo_upload_is_kept_local_behind_the_ocr_stub(upload_client):
     assert saved.status_code == 201
     assert saved.json()["media_type"] == "image/png"
     assert saved.json()["text"] == ""
+    assert "can't read images" in saved.json()["message"]  # no LLM_MODEL here: a clear message, not a crash
 
 
 def test_upload_type_and_size_limits_are_typed(upload_client):

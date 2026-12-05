@@ -45,6 +45,18 @@ def test_latest_blocks_and_version_history(client, notebook_urls):
     assert _get(client, f"{url}/{first['block_id']}/versions") == [first, revised]
 
 
+def test_history_lists_every_version_and_delete_removes_one_block(client, notebook_urls):
+    mine, other = notebook_urls
+    first = _save(client, mine)
+    _save(client, mine, block_id=first["block_id"], content={"text": "edited"})
+    keep = _save(client, mine)
+    assert [r["version"] for r in _get(client, f"{mine}/history")] == [1, 2, 1]
+    assert client.delete(f"{other}/{first['block_id']}").status_code == 404
+    assert client.delete(f"{mine}/{first['block_id']}").status_code == 200
+    assert client.delete(f"{mine}/{first['block_id']}").status_code == 404
+    assert [r["block_id"] for r in _get(client, mine)] == [keep["block_id"]]
+
+
 def test_another_student_cannot_read_or_append_to_a_block(client, notebook_urls):
     owner_url, other_url = notebook_urls
     block = _save(client, owner_url)
