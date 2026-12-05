@@ -262,7 +262,6 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Couldn’t reach the server, so this is a sample notebook.</p>}
-        {s.status === 'failed' && <p className="nbr-key" role="alert">{s.error}. Nothing can be saved until it loads.</p>}
         {s.status === 'live' && <p className="nbr-key" role="note">The books, skills and dots on the shelf are a preview. What you keep below is real.</p>}
       </header>
       <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
@@ -273,7 +272,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         </p>
       )}
       {s.status === 'live' && <Upload />}
-      {ready(s) && s.blocks.length === 0 ? <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} /> : <NotebookLog items={items} onOpen={openBlock} />}
+      {s.status === 'failed' ? <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} /> : ready(s) && s.blocks.length === 0 ? <NotebookEmpty onOpen={() => { location.href = '/mvp#board' }} /> : s.status === 'loading' ? null : <NotebookLog items={items} onOpen={openBlock} />}
     </div>
   )
 }
@@ -518,10 +517,7 @@ function Pages({ book, focus, find, onClear }: { book: Book; focus?: string; fin
   }, [focus])
   if (hits && !sections.length) {
     return (
-      <p className="nbr-none" role="status">
-        Nothing matched “{find.trim()}” in {book.title}. Find reads your notes only.{' '}
-        <button type="button" className="pill small ghosted" onClick={onClear}>Clear</button>
-      </p>
+      <NotebookEmpty state="nomatch" query={find.trim()} book={book.title} onClear={onClear} />
     )
   }
   return (

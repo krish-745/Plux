@@ -1,5 +1,5 @@
 /**
- * Plan riff v2: sample data for the same student as Today v2 (src/riffs/today/v2/data.ts): Backend engineer, Sem 5,
+ * Plan riff v1: sample data for the same student as Today v2 (src/riffs/today/v2/data.ts): Backend engineer, Sem 5,
  * on Friday 4 Dec in the evening, the CS 201 quiz on Monday. Shapes follow the backend's contracts where they exist
  * (wbs/6.4-unified-backend@5539aa8f, /tmp/plan-v1/reports/SHAPES.md): the proof state is the model's `state`
  * (`not_started | you_said_so | practising | proven | review_due`) with its strength band; the rest is shaped like
@@ -85,6 +85,7 @@ export const COURSES: Course[] = [
 export const SHARED = { topic: 'Recursion', places: ['CS 201', 'Backend engineer'] }
 
 /* ── this week (T206/T207): seven days from today, sessions, the calendar's weather ── */
+// GAP: the live /plan/week route returns planner blocks and items, but no seven-day weather/session presentation model. Keep DAYS as the fixture until that route lands.
 export type SessKind = 'review' | 'practice' | 'new' | 'revision'
 export interface Sess { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; added?: boolean }
 export interface Day { d: string; date: string; label?: { word: string; kind: 'event' | 'exam' | 'holiday' }; busy?: string; sessions: Sess[]; clash?: { with: string; at: string; move: string } }
@@ -100,7 +101,7 @@ export const DAYS: Day[] = [
 /** revision-only, the week before CS 210's mid-sem (the exam scenario) */
 export const EXAM_DAYS: Day[] = DAYS.map((d) => ({ ...d, sessions: d.sessions.filter((s) => s.course !== 'CS 205').map((s) => ({ ...s, kind: 'revision' as const, t: s.kind === 'new' ? `${s.t}, revision` : s.t })) }))
 export const BUDGET = { min: 300, word: '5 hours a week' }
-export const COURSE_TINT: Record<string, string> = { 'CS 201': 'var(--c-pis)', 'CS 210': 'var(--c-lav)', 'CS 205': 'var(--c-blue)', 'CS 215': 'var(--note)', Goal: 'var(--brand-amber)' }
+export const COURSE_TINT: Record<string, string> = { 'CS 201': 'var(--c-pis)', 'CS 210': 'var(--c-lav)', 'CS 205': 'var(--c-blue)', 'CS 215': 'var(--note)', Course: 'var(--c-pis)', Goal: 'var(--brand-amber)' }
 
 /* ── exams (EXM-02, T207/T249): a countdown only to a real date ── */
 export interface Exam { id: string; course: string; what: string; when: string | null; inDays: number | null; paper?: string }
@@ -112,7 +113,12 @@ export const EXAMS: Exam[] = [
 export const NOT_PUBLISHED = ['Mon 14 Dec', 'Wed 16 Dec', 'Fri 18 Dec']
 
 /* ── the semester (T042 part 1): weeks Aug to Dec, where each card sat ── */
+// /plan/semester now sends `timeline` (term start, week now, weeks, spans); `liveSem` overlays it on this sample. Exam presentation stays sample.
 export const SEM = { n: 'Sem 5', when: 'Aug to Dec 2026', weekNow: 15, weeks: 18, months: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec'] }
+/** The live term's week numbers over the sample SEM (kept as the fallback when the route sends no timeline). */
+export function liveSem(t?: { term_start?: string | null; week_now?: number; weeks?: number }) {
+  return t?.term_start && t.week_now && t.weeks ? { ...SEM, weekNow: t.week_now, weeks: t.weeks } : SEM
+}
 /** the week each trail stop falls in (1 to 18) */
 export const SEM_AT: Record<string, number> = { arrays: 2, git: 5, recursion: 9, bst: 14, graphs: 16, sched: 12 }
 export const EXAM_WEEK: Record<string, number> = { cs201q: 15.5, cs210m: 16.5 }

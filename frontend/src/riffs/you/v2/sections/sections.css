@@ -689,3 +689,6 @@
 .yr-ware-sheet { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .yr-ware-rule { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--t-caption); color: var(--soft); }
 .yr-to-shop { align-self: flex-start; }
+
+/* a save the server refused: the receipt's line, in the warning colour, so it never reads as done */
+.yr-receipt[role='alert'] { color: var(--brand-amber); }

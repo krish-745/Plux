@@ -115,6 +115,8 @@ html[data-agent='open'][data-agent-look='push'] .app-stage { clip-path: inset(0 
 .ag-a-body { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 /* The dock's reply parts, without the dock's frame. */
 .ag-body.fa-reply { position: static; inset: auto; width: auto; max-height: none; margin: 0; padding: 0; background: none; box-shadow: none; border: 0; animation: none; transform: none; opacity: 1; overflow: visible; }
+.ag-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ag-body > *, .ag-body .cht-doc { min-width: 0; max-width: 100%; }
 .ag-body .mv-reply-text { font-size: var(--t-body); line-height: 22px; }
 
 /* What Plux did on the surface */

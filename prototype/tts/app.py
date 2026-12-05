@@ -26,6 +26,7 @@ from collections.abc import Iterator
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
+from starlette.background import BackgroundTask
 from pydantic import BaseModel, Field
 
 import engines as E
@@ -39,6 +40,36 @@ MEDIA = "audio/L16;rate=24000;channels=1"
 app = FastAPI(title="Funda server voice")
 _engines: dict = {}
 _busy = {e: threading.Semaphore(1) for e in E.ENGINES}
+
+
+STALE_S = 30.0  # no line takes this long; a turn held longer was dropped mid-stream and is reclaimed
+_holds: dict[str, tuple[float, "_Hold"]] = {}
+
+
+def _acquire(engine: str) -> bool:
+    if _busy[engine].acquire(timeout=WAIT_S):
+        return True
+    held = _holds.get(engine)
+    if held and time.monotonic() - held[0] > STALE_S:
+        held[1].release()
+        return _busy[engine].acquire(timeout=WAIT_S)
+    return False
+
+
+class _Hold:
+    """The engine's turn, released exactly once: when synthesis ends, or when the response ends even though its
+    stream never started (a client that hung up before the first byte used to keep the voice busy for good)."""
+
+    def __init__(self, engine: str) -> None:
+        self.engine, self._lock, self._done = engine, threading.Lock(), False
+        _holds[engine] = (time.monotonic(), self)
+
+    def release(self) -> None:
+        with self._lock:
+            if self._done:
+                return
+            self._done = True
+        _busy[self.engine].release()
 _warm_s: dict[str, float] = {}
 _cache: OrderedDict[str, bytes] = OrderedDict()
 _cache_size = 0
@@ -87,7 +118,7 @@ def _pcm16(x: np.ndarray) -> bytes:
     return (np.clip(x, -1.0, 1.0) * 32767.0).astype(np.int16).tobytes()
 
 
-def _synth(eng, b: TTSIn, voice: str, key: str) -> Iterator[bytes]:
+def _synth(eng, b: TTSIn, voice: str, key: str, hold: _Hold) -> Iterator[bytes]:
     parts: list[bytes] = []
     complete = False
     try:
@@ -97,7 +128,7 @@ def _synth(eng, b: TTSIn, voice: str, key: str) -> Iterator[bytes]:
             yield pcm
         complete = True
     finally:  # a client that disconnects closes this generator: synthesis stops before the next sentence
-        _busy[b.engine].release()
+        hold.release()
         if complete:
             _remember(key, b"".join(parts))
 
@@ -119,9 +150,10 @@ def tts_stream(body: TTSIn):
             _cache.move_to_end(key)
     if hit is not None:
         return StreamingResponse(iter([hit]), media_type=MEDIA, headers={"x-cache": "hit"})
-    if not _busy[body.engine].acquire(timeout=WAIT_S):
+    if not _acquire(body.engine):
         raise HTTPException(503, "the voice is busy; showing text only")
-    return StreamingResponse(_synth(eng, body, voice, key), media_type=MEDIA)
+    hold = _Hold(body.engine)
+    return StreamingResponse(_synth(eng, body, voice, key, hold), media_type=MEDIA, background=BackgroundTask(hold.release))
 
 
 @app.get("/health")

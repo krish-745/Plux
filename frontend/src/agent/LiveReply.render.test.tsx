@@ -1,0 +1,56 @@
+// @vitest-environment happy-dom
+/* A live turn (POST /api/plux/turn) draws with the chat layer: its tools in a ToolBox, its words in the streaming part,
+   what it asks as the suggestion row and its page cites as doc cards. No hand-rolled tool line is left. */
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { Turn } from '@/mvp/dock'
+import LiveReply from './LiveReply'
+
+afterEach(cleanup)
+
+type Live = Extract<Turn, { kind: 'live' }>
+const done: Live = {
+  kind: 'live',
+  state: 'done',
+  text: 'Two cards are shaky, so redo convolution first.',
+  tools: ['search_notes', 'show_cards', 'propose_change'],
+  shows: [
+    { kind: 'lesson', data: { card: 'conv-1' } },
+    { kind: 'cards', data: { ids: ['a', 'b'] } },
+    { kind: 'choice', data: { question: 'Which first?', options: ['Convolution', 'Sampling'] } }
+  ],
+  sources: [{ kind: 'note', label: 'Signals notes p.12' }, { kind: 'web', label: 'Lecture 4', url: 'https://example.com' }],
+  fallback: false
+}
+
+describe('LiveReply', () => {
+  it('shows the tools as a design-system box with the shared labels', () => {
+    const { container } = render(<LiveReply t={done} turnId="t1" />)
+    expect(container.querySelector('.fa-tool')).toBeNull()
+    const head = screen.getByRole('button', { name: /Used 3 tools/ })
+    fireEvent.click(head)
+    expect(screen.getByText('Read your notes')).toBeTruthy()
+    expect(screen.getByText('Read your cards')).toBeTruthy()
+  })
+
+  it('draws the words, the links, the choice and the cites with the chat parts', () => {
+    const ask = vi.fn()
+    const { container } = render(<LiveReply t={done} onAsk={ask} turnId="t1" />)
+    expect(container.querySelector('.cht-said')?.textContent).toContain('Two cards are shaky')
+    expect(screen.getByRole('link', { name: /Open the lesson on the Board/ }).getAttribute('href')).toBe('#board/conv-1')
+    expect(screen.getByRole('link', { name: /See 2 on your plan/ }).getAttribute('href')).toBe('#map')
+    fireEvent.click(screen.getByRole('button', { name: 'Sampling' }))
+    expect(ask).toHaveBeenCalledWith('Sampling')
+    expect(screen.getByText('Signals notes p.12')).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Open' }).length).toBe(1)
+    expect(screen.getByRole('button', { name: /Save to notebook/ })).toBeTruthy()
+  })
+
+  it('streams without links, cites or tools until it is done, and names an error', () => {
+    const { container, rerender } = render(<LiveReply t={{ ...done, state: 'stream', tools: [], shows: [], sources: [], text: 'Warming' }} turnId="t1" />)
+    expect(container.querySelector('.cht-caret-live')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Save to notebook/ })).toBeNull()
+    rerender(<LiveReply t={{ ...done, state: 'error', error: '500', text: '', tools: [], shows: [], sources: [] }} />)
+    expect(screen.getByRole('alert').textContent).toContain('couldn’t answer')
+  })
+})

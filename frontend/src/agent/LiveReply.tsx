@@ -1,61 +1,59 @@
 /**
- * The real Professor's reply in the sidebar (POST /api/plux/turn): the words as they stream, the tools it ran, what
- * it asks drawn next to the words (`show` events), and its page cites. It only offers: a lesson or a place is a link
- * the student taps, never a move (Professor suggests, student decides). A backend error is one line here, never a
- * made-up answer.
+ * The real Professor's reply in the sidebar (POST /api/plux/turn), drawn with the chat layer (src/base/chat): the tools
+ * it ran in a ToolBox, its words in StreamingText, what it asks drawn as the layer's suggestion row, and its page cites
+ * as DocRefs. It only offers: a lesson or a place is a link the student taps, never a move (Professor suggests, student
+ * decides). A backend error is one line here, never a made-up answer.
  */
 import MathText from '@/base/MathText'
-import type { Show } from './api'
+import type { Show, Source } from './api'
 import type { Turn } from '@/mvp/dock'
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
+import { DocRef, StreamingText, ToolRun, type Doc } from '@/base/chat'
+import type { DocKind } from '@/base/chat/parts/types'
 import { isStored, isUnsent, notebook, saveTurn } from '@/mvp/notebook'
 
 type Live = Extract<Turn, { kind: 'live' }>
 
-const TOOL_WORD: Record<string, string> = {
-  search_notes: 'Reading your notes',
-  show_cards: 'Reading your cards',
-  show_lesson: 'Finding a board lesson',
-  propose_change: 'Drafting a plan change',
-  start_check: 'Starting a check',
-  recall: 'Recalling what you told me',
-  remember: 'Noting what you told me',
-  update_profile: 'Updating your profile'
-}
-const toolWord = (n: string) => TOOL_WORD[n] ?? `${n.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}`
-
 const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
 
-function ShowItem({ s, onAsk }: { s: Show; onAsk?: (draft: string) => void }) {
+const KINDS: readonly DocKind[] = ['pdf', 'note', 'slides', 'page', 'web']
+/** A backend page cite as a chat doc: its kind when we draw it, a web page when it has a link, else a page. */
+export const docOf = (s: Source, i: number): Doc => ({ id: `${i}-${s.label}`, name: s.label, kind: KINDS.find((k) => k === s.kind) ?? (s.url ? 'web' : 'page') })
+
+/** Maths between dollar signs and **bold** need MathText; every other line streams word by word in the chat's own part. */
+const needsMath = (t: string) => /\$|\*\*/.test(t)
+
+function ShowItem({ s }: { s: Show }) {
   if (s.kind === 'lesson' && s.data.card != null)
     return (
       <a className="pill small ghosted" href={`#board/${String(s.data.card)}`}>
-        Open the lesson on the Board
+        <Icon name="board" size={13} /> Open the lesson on the Board
       </a>
     )
   if (s.kind === 'cards' || s.kind === 'map')
     return (
       <a className="pill small ghosted" href="#map">
-        See {asArray(s.data.ids).length || 'them'} on your plan
+        <Icon name="map" size={13} /> See {asArray(s.data.ids).length || 'them'} on your plan
       </a>
     )
-  if (s.kind === 'choice') {
-    const opts = asArray(s.data.options).filter((o): o is string => typeof o === 'string')
-    return (
-      <div className="fa-choice">
-        {typeof s.data.question === 'string' && <MathText text={s.data.question} className="mv-reply-text" />}
-        <div className="vr-start">
-          {opts.map((o) => (
-            <button key={o} type="button" className="pill small ghosted" onClick={() => onAsk?.(o)}>
-              <MathText text={o} />
-            </button>
-          ))}
-        </div>
-      </div>
-    )
-  }
   return null
+}
+
+function Choice({ s, onAsk }: { s: Show; onAsk?: (draft: string) => void }) {
+  const opts = asArray(s.data.options).filter((o): o is string => typeof o === 'string')
+  return (
+    <>
+      {typeof s.data.question === 'string' && <MathText text={s.data.question} className="cht-text" />}
+      <div className="cht-suggest">
+        {opts.map((o) => (
+          <button key={o} type="button" className="pill small ghosted" onClick={() => onAsk?.(o)}>
+            <MathText text={o} />
+          </button>
+        ))}
+      </div>
+    </>
+  )
 }
 
 /** NB-10: keep this answer in the Notebook, word for word, with the pages it cited. Said "Saved" only once the server holds it. */
@@ -63,58 +61,50 @@ function SaveLive({ id, t }: { id: string; t: Live }) {
   const kept = isStored(id)
   const unsent = isUnsent(id)
   return (
-    <div className="mv-acts">
-      <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id, text: t.text, cites: t.sources.map((s) => s.label) })}>
-        <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
-      </button>
-    </div>
+    <button type="button" className="pill small ghosted" disabled={kept || unsent} onClick={() => saveTurn({ id, text: t.text, cites: t.sources.map((s) => s.label) })}>
+      <Icon name={kept ? 'check' : 'plus'} size={13} /> {kept ? 'Saved' : unsent ? 'Not saved yet' : 'Save to notebook'}
+    </button>
   )
 }
 
 export default function LiveReply({ t, onAsk, turnId }: { t: Live; onAsk?: (draft: string) => void; turnId?: string }) {
   useTrack(notebook)
+  const links = t.shows.filter((s) => s.kind !== 'choice')
+  const choices = t.shows.filter((s) => s.kind === 'choice')
+  const save = t.state === 'done' && !!turnId && !!t.text && !t.fallback
   return (
     <>
-      {t.state === 'wait' && (
-        <p className="fa-tool" role="status">
-          <span className="ui-status" data-state="working" aria-hidden="true" />
-          Thinking it through
-        </p>
-      )}
-      {t.tools.map((n, i) => (
-        <p key={`${n}-${i}`} className="fa-tool" role="status">
-          {toolWord(n)}
-        </p>
-      ))}
-      {t.text && <MathText text={t.text} className="mv-reply-text fa-stream" />}
+      {/* The wait before any words is the chat layer's own dots (the thread shows them while a turn runs). */}
+      <ToolRun names={t.tools} />
+      {t.text &&
+        (needsMath(t.text) ? <MathText text={t.text} className="cht-text cht-said" /> : <StreamingText text={t.text} live={t.state === 'stream'} />)}
       {t.state === 'error' && (
-        <p className="mv-reply-text" role="alert">
-          Plux couldn’t answer just now ({t.error}). Ask again in a moment.
+        <p className="cht-text" role="alert">
+          <span title={t.error}>Plux couldn’t answer just now. Ask again in a moment.</span>
         </p>
       )}
-      {t.fallback && t.state === 'done' && <small className="fa-madeby">Plux is on a stand-in line right now.</small>}
-      {t.state === 'done' && turnId && t.text && !t.fallback && <SaveLive id={turnId} t={t} />}
-      {t.state === 'done' && (t.shows.length > 0 || t.sources.length > 0) && (
-        <div className="fa-made">
-          {t.shows.map((s, i) => (
-            <ShowItem key={i} s={s} onAsk={onAsk} />
+      {t.fallback && t.state === 'done' && <p className="cht-faint">Plux is on a stand-in line right now.</p>}
+      {t.state === 'done' && (
+        <>
+          {choices.map((s, i) => (
+            <Choice key={i} s={s} onAsk={onAsk} />
           ))}
-          {t.sources.length > 0 && (
-            <div className="vr-start" aria-label="Sources">
-              {t.sources.map((s, i) =>
-                s.url ? (
-                  <a key={i} className="pill small ghosted" href={s.url} target="_blank" rel="noreferrer">
-                    {s.label}
-                  </a>
-                ) : (
-                  <span key={i} className="pill small ghosted">
-                    {s.label}
-                  </span>
-                )
-              )}
+          {(links.length > 0 || save) && (
+            <div className="cht-suggest">
+              {links.map((s, i) => (
+                <ShowItem key={i} s={s} />
+              ))}
+              {save && <SaveLive id={turnId!} t={t} />}
             </div>
           )}
-        </div>
+          {t.sources.length > 0 && (
+            <div className="cht-docs" aria-label="Sources">
+              {t.sources.map((src, i) => (
+                <DocRef key={i} doc={docOf(src, i)} onOpen={src.url ? () => window.open(src.url!, '_blank', 'noreferrer') : undefined} />
+              ))}
+            </div>
+          )}
+        </>
       )}
     </>
   )

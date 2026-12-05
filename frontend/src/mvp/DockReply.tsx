@@ -16,6 +16,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { Guard, KeepChip, SideAnswer } from './DockMore'
 import LiveReply from '@/agent/LiveReply'
 import { STREAM_CADENCE } from '@/base/chat/wait'
+import { SourceList, StreamingText, ToolRun } from '@/base/chat'
 import './screens-a.css'
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -105,23 +106,12 @@ function Answer({ t, s, onAsk, onSurface, turnId }: { t: Extract<Turn, { kind: '
   const state = !c || c.state === 'proposed' ? 'open' : c.state === 'approved' ? 'approved' : c.state === 'undone' ? 'undone' : 'declined'
   return (
     <>
-      {s.phase !== 'words' && !onSurface && (
-        <p className="fa-tool" role="status">
-          <span className="ui-status" data-state="working" aria-hidden="true" />
-          {s.phase === 'slow' ? 'Slower than usual. Still on it.' : (t.tool?.doing ?? 'Thinking it through')}
-        </p>
-      )}
+      {s.phase !== 'words' && !onSurface && (s.phase === 'slow' || t.tool) && <ToolRun names={[]} running doing={s.phase === 'slow' ? 'Slower than usual. Still on it.' : t.tool?.doing} />}
       {t.plain ? (
         /* R-012, PRN-12: the model isn't answering, so code does, and says so (Lustre's state). */
         <ModelDown reply={r.text} />
       ) : (
-      <p className="mv-reply-text fa-stream" aria-live="polite">
-        {s.parts.slice(0, s.n).map((p, i) => (
-          <span key={i} className="fa-sent">
-            {p}{' '}
-          </span>
-        ))}
-      </p>
+        s.n > 0 && <StreamingText text={s.parts.slice(0, s.n).join(' ')} live={!s.done} />
       )}
 
       {s.done && (
@@ -170,7 +160,7 @@ function Answer({ t, s, onAsk, onSurface, turnId }: { t: Extract<Turn, { kind: '
               </span>
             </a>
           )}
-          {t.tool && !onSurface && r.kind !== 'words' && r.kind !== 'decline' && <small className="fa-madeby">{t.tool.made}</small>}
+          {t.tool && !onSurface && r.kind !== 'words' && r.kind !== 'decline' && <p className="cht-faint">{t.tool.made}</p>}
           {r.kind === 'words' && r.cites.length === 0 && onAsk && (
             <div className="fa-tries">
               {['What should I improve?', 'Why this order?'].map((x) => (
@@ -180,20 +170,11 @@ function Answer({ t, s, onAsk, onSurface, turnId }: { t: Extract<Turn, { kind: '
               ))}
             </div>
           )}
-          {r.cites.length > 0 && (
-            <details className="mv-cites">
-              <summary>Where this comes from ({r.cites.length})</summary>
-              <ul>
-                {r.cites.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </details>
-          )}
+          <SourceList sources={r.cites.map((c, i) => ({ id: c, n: i + 1, title: c, snippet: '', where: '', kind: 'note' as const }))} />
           {turnId && !t.plain && (r.kind === 'words' || r.kind === 'cards' || r.kind === 'lesson') && (
             <SaveTurn id={turnId} r={r} />
           )}
-          <small className="mv-sample">Sample reply, worked out from your plan.</small>
+          <p className="cht-faint">Sample reply, worked out from your plan.</p>
         </div>
       )}
     </>

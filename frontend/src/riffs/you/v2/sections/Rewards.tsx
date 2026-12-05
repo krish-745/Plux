@@ -3,13 +3,15 @@
  * count), the points you can spend apart from the lifetime total that sets your chalk, the marks you've earned (each
  * opens its day in Proof). The shop is its own tab (Shop.tsx).
  */
-import { type CSSProperties, type JSX } from 'react'
+import { useEffect, type CSSProperties, type JSX } from 'react'
 import Icon from '@/base/Icon'
 import Count from '@/base/Count'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CHALK, CHALK_NAME, MARKS, WEEKS, shortDay, tierOf } from '../data'
-import { record } from '../record'
+import { EmptyState } from '@/base/motion/EmptyState'
+import { record, reloadRewards } from '../record'
+import { loadProgress, more, underTest } from '../api-more'
 
 /** the weeks kept, as chalk tally marks on the slate: four strokes and a gate, then the rest */
 function Tally({ n, color }: { n: number; color: string }) {
@@ -48,14 +50,16 @@ function Chalk() {
 
 /** the two numbers that move week to week */
 function Figures() {
-  useTrack(record)
+  useTrack(record, more)
   const t = tierOf(record.points + record.spent)
+  // live: rewards.streak (or this week's proof-days from /progress); GAP: no route gives the best run of weeks (WEEKS.best stays sample)
+  const w = { thisWeek: more.week.thisWeek ?? WEEKS.thisWeek, target: more.week.target ?? WEEKS.target, kept: more.week.kept ?? WEEKS.kept }
   return (
     <div className="yr-figs">
       <div className="yr-figbox">
         <span className="yr-h">Weeks kept in a row</span>
-        <p className="yr-figrow"><b className="num">{WEEKS.kept}</b><Tally n={WEEKS.kept} color={CHALK[t.tier]!} /></p>
-        <p className="yr-faint num">{WEEKS.thisWeek} of {WEEKS.target} proof-days this week · best run {WEEKS.best} · {record.freezes} freeze held</p>
+        <p className="yr-figrow"><b className="num">{w.kept}</b><Tally n={w.kept} color={CHALK[t.tier]!} /></p>
+        <p className="yr-faint num">{w.thisWeek} of {w.target} proof-days this week{more.week.kept == null ? ` · best run ${WEEKS.best} (preview)` : ''} · {record.freezes} freeze held</p>
       </div>
       <div className="yr-figbox">
         <span className="yr-h">Points to spend</span>
@@ -67,15 +71,19 @@ function Figures() {
 }
 
 function Book() {
-  useTrack(record)
+  useTrack(record, more)
+  // live: counts from rewards.stamps (keyed by the mark's name). GAP: no route gives the day each mark was last earned,
+  // so lastDay (which opens Proof) stays sample.
+  const count = (m: (typeof MARKS)[number]) => more.rewards.stamps?.[m.t] ?? m.count
+  if (!MARKS.some((m) => count(m))) return <EmptyState scene="results" title="No marks yet">Prove a card and your first mark lands here.</EmptyState>
   return (
     <div className="yr-book" role="list" aria-label="Your marks">
-      {MARKS.filter((m) => m.count).map((m) => (
+      {MARKS.filter((m) => count(m)).map((m) => (
         <button
           key={m.id}
           type="button"
           role="listitem"
-          className={cx('yr-mark', !m.count && 'none')}
+          className={cx('yr-mark', !count(m) && 'none')}
           disabled={m.lastDay == null}
           data-tip={m.lastDay != null ? `Opens ${shortDay(m.lastDay)} in Proof` : m.line}
           onClick={() => { if (m.lastDay != null) { record.branch = 'All'; record.day = m.lastDay; record.jump = 'proof' } }}
@@ -83,15 +91,16 @@ function Book() {
           <span className="yr-mark-ic"><Icon name={m.icon} size={20} /></span>
           <b>{m.t}</b>
           <span className="yr-faint">{m.line}</span>
-          <span className="num">{m.count ? `×${m.count}` : 'Not yet'}</span>
+          <span className="num">{count(m) ? `×${count(m)}` : 'Not yet'}</span>
         </button>
       ))}
-      {MARKS.some((m) => !m.count) && <p className="yr-more">Not yet: {MARKS.filter((m) => !m.count).map((m) => m.t).join(', ')}</p>}
+      {MARKS.some((m) => !count(m)) && <p className="yr-more">Not yet: {MARKS.filter((m) => !count(m)).map((m) => m.t).join(', ')}</p>}
     </div>
   )
 }
 
 export default function Rewards() {
+  useEffect(() => { if (!underTest()) void reloadRewards().then(() => loadProgress()) }, [])
   return (
     <div className="yr-rewards">
       <Chalk />

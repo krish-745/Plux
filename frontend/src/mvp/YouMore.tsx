@@ -4,7 +4,6 @@
  */
 import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, GlassSelect, GlassSlideToConfirm, GlassSwitch, GlassTabs, toast } from '@/base/glass'
 import { useState, type CSSProperties } from 'react'
-import Drift from '@/base/Drift'
 import Icon from '@/base/Icon'
 import { TransitionGroup } from '@/base/Transition'
 import { cx } from '@/base/cx'
@@ -52,10 +51,7 @@ export function Observations() {
     <section data-req="YOU-03">
       <h3>What I’ve noticed</h3>
       {list.length === 0 ? (
-        <>
-          <Drift id="empty-drift-spark" loop={false} className="empty-drift" />
-          <p className="muted">Nothing noticed right now. I’ll only mention a pattern once I’ve seen it a few times.</p>
-        </>
+        <EmptyState scene="clear" title="Nothing noticed right now">I only mention a pattern once I’ve seen it a few times.</EmptyState>
       ) : (
         <TransitionGroup tag="ul" name="forget" className="knows mv-obs">
           {list.map((o) => (

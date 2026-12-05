@@ -11,6 +11,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { cx } from '@/base/cx'
 import type { BlockT, ComposeLayoutT, ComposeT, LayoutBoxT } from '@/live/schema/blocks'
+import { useStageRoom } from '../StageFit'
 import { contentView, fitScale, stageHeight, type View } from './fit'
 import { boxExit, connector } from './svg'
 import './blocks.css'
@@ -48,14 +49,17 @@ function sheetOf(cells: LayoutBoxT[]): View | null {
 
 /** The stage a figure fits: its column's width, and the height under the title and above the dock. */
 function useFit(view: View) {
+  const room = useStageRoom()
   const ref = useRef<HTMLDivElement>(null)
+  const roomH = useRef<number | null>(null)
+  roomH.current = room ? Math.floor(room.h) : null
   const [stage, setStage] = useState({ w: 0, h: 0 })
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
     const measure = () =>
       setStage((p) => {
-        const n = { w: Math.floor(el.getBoundingClientRect().width), h: stageHeight(window.innerHeight) }
+        const n = { w: Math.floor(el.getBoundingClientRect().width), h: roomH.current ?? stageHeight(window.innerHeight) }
         return n.w === p.w && n.h === p.h ? p : n
       })
     measure()
@@ -66,7 +70,7 @@ function useFit(view: View) {
       window.removeEventListener('resize', measure)
       ro?.disconnect()
     }
-  }, [])
+  }, [room?.h])
   return { ref, stage, scale: fitScale(view, stage) }
 }
 
