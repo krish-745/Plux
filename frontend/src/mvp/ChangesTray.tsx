@@ -11,7 +11,7 @@ import { cx } from '@/base/cx'
 import { ActRow, RowGroup } from '@/base/Sheet'
 import { useTrack } from '@/base/store'
 import { journey } from '@/base/journey'
-import { bar } from './barLive'
+import { bar, loadBar } from './barLive'
 import { log } from './log'
 import { edits, notebook } from './notebook'
 import { KIND_WORD, trayAccept, trayDecline, trayItems, trayRedo, trayUndo, type TrayItem } from './tray'
@@ -24,6 +24,7 @@ export type TrayLook = 'sheet' | 'ledger'
 /** The items, or a dev fixture when `?dev&data=worst|empty|one` is set (break-ui). */
 function useItems(): TrayItem[] {
   useTrack(log, notebook, journey, edits, bar)
+  useEffect(() => void loadBar(), [])  // the student's own proposals and plan history (the top bar loads its own counts)
   const d = devData()
   if (d === 'empty') return []
   if (d === 'one') return trayItems().slice(0, 1)
