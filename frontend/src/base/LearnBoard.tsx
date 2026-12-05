@@ -35,7 +35,8 @@ import { candidates, exploring, rank } from '@/mvp/next'
 import { ARC, asRecords, type Evidence as LessonEvidence, type Strength } from '@/scenes/arc'
 import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
-import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
+import { LEAD_MS, parseFocus, plain } from '@/scenes/focus'
+import { charOfWord, voice } from '@/voice'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
@@ -300,23 +301,38 @@ function createBoard(mvp = false, showTour = true) {
     if (id !== run) throw stale
   }
 
-  /** Speaks word by word. `span` is the stretch of the bar these words fill; null leaves the bar to something else. */
+  /* Voice (src/voice/): the Board's listening flag is push to talk, its mute is the voice's, and barge-in holds it. */
+  voice.attach(S)
+  /** One 40 ms tick of a spoken line; a pause or side question holds it. Returns the line ms it covered (speed applies). */
+  async function lineTick(id: number) {
+    do {
+      if (id !== run) throw stale
+      await new Promise((r) => setTimeout(r, 40))
+    } while (S.paused || S.btw || S.interject)
+    if (id !== run) throw stale
+    return 40 * S.speed
+  }
+
+  /** Speaks a line. `span` is the stretch of the bar these words fill; null leaves the bar to something else.
+   *  BRD-22, 04b §A.4: caption, pointer and voice run on one clock per line (src/voice/lineClock.ts). A cue's time is
+   *  its word's char offset ÷ line length × the clip's real duration, and the pencil leaves 150 ms early; voice off,
+   *  the same maths runs on the 52 ms word timer. */
   async function say(text: string, id: number, span: [number, number] | null = [0, 1], cues: { word: number; fn: () => void }[] = []) {
     S.transcript.push(text)
     S.lineKey += 1
     const words = text.split(' ')
-    /* BRD-22: a cue fires a lead (150 ms) ahead of its word, so the pencil lands before the word shows (04b §A.4).
-       Words land about every 80 ms (52 ms on a 40 ms wait tick), so the lead is two words, and never past the last cue. */
-    const ahead = Math.max(1, Math.round(LEAD_MS / (WORD_MS * 1.5)))
-    const left = [...cues]
-    for (let i = 1; i <= words.length; i++) {
-      while (left.length && left[0]!.word - ahead <= i - 1) left.shift()!.fn()
-      S.line = words.slice(0, i).join(' ')
-      if (span) S.beatFill = span[0] + ((span[1] - span[0]) * i) / words.length
-      face.current?.bob()
-      await wait(52, id)
-    }
-    await wait(420, id)
+    const { voiced } = await voice.line(text, {
+      cues: cues.map((c) => ({ char: charOfWord(text, c.word), fn: c.fn })),
+      tick: () => lineTick(id),
+      held: () => S.paused || !!S.btw || !!S.interject,
+      show: (n) => {
+        S.line = words.slice(0, n).join(' ')
+        if (span) S.beatFill = span[0] + ((span[1] - span[0]) * n) / words.length
+        face.current?.bob()
+      }
+    })
+    /* A cut line (barge-in) holds the lesson where the voice stopped; the student's turn takes it from there. */
+    await wait(voiced ? 250 : 420, id)
   }
 
   async function draw(key: string, at: { x: number; y: number }, id: number) {
