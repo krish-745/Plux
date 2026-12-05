@@ -1,0 +1,54 @@
+/*
+ * A live lesson's board around the drawing (LiveStage). Extends the Board's chalk look on the shared tokens only:
+ * sizes on the type scale (ui.css --t-*), corners on the radius scale (--r-*), spacing on --sp-*, colours and text
+ * tones as palette tokens, motion on --m-*. Writes are chalk text on the board; the callout and code are the
+ * design system's sheets (a laminated callout with its sheen, a sunk well for code), the cites its small pills.
+ * Zoom is a transform on the slot, eased out, never a layout change.
+ */
+
+.lv-stage { display: grid; gap: var(--sp-20) var(--sp-32); max-width: 1040px; margin: var(--sp-4) auto 0; align-items: start; }
+.lv-single { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.lv-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.lv-stack { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.lv-grid2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Zoom grows the slot's contents inside the slot's own frame, so it never covers the title or the writes beside it. */
+.lv-slot { min-width: 0; overflow: clip; overflow-clip-margin: var(--sp-12); }
+.lv-slot > * { transform-origin: var(--lv-origin, 50% 50%); transition: transform var(--lv-zoom-ms, var(--m-hover)) var(--m-out); }
+.lv-slot.zoomed > * { transform: scale(var(--lv-zoom, 1)); }
+.lv-slot.drawing .lv-draw .mv-scene { margin-top: 0; }
+/* A composed figure fills its slot's width; the writes sit under it. */
+.lv-fig { margin-bottom: var(--sp-12); }
+/* Beside the drawing, writes sit at the drawing's height and read top to bottom. */
+.lv-split .lv-slot:not(.drawing), .lv-grid2x2 .lv-slot:not(.drawing) { padding-top: var(--sp-24); }
+.lv-writes { display: grid; gap: var(--sp-12); justify-items: start; }
+.lv-single .lv-writes, .lv-stack .lv-writes { justify-items: center; margin-top: var(--sp-12); }
+
+.lv-w { margin: 0; max-width: 46ch; font-family: var(--ui); font-size: var(--t-lead); line-height: 1.45; color: var(--text); text-wrap: pretty; }
+.lv-w.muted { color: var(--soft); }
+.lv-w.mark { color: var(--accent); }
+.lv-math { font-family: var(--board); font-size: calc(var(--t-h2) * var(--board-scale, 1)); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+/* Code sits in a well: the sunk surface fields use, so it reads as something to look into, not a card. */
+.lv-code {
+  padding: var(--sp-12) var(--sp-16); border-radius: var(--r-md); background: var(--well); box-shadow: var(--well-shadow);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: var(--t-small); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
+}
+.lv-code code { font: inherit; }
+.lv-list { padding-left: 1.2em; display: grid; gap: var(--sp-4); }
+.lv-list li::marker { color: var(--soft); }
+/* The callout is a laminated sheet, like the shelf's books: one raised elevation, a broad sheen across the top. */
+.lv-callout {
+  padding: var(--sp-12) var(--sp-16); border-radius: var(--r-lg); font-weight: 500;
+  background: linear-gradient(115deg, transparent 30%, rgb(var(--paper-rgb) / 0.07) 44%, transparent 60%), linear-gradient(180deg, rgb(var(--paper-rgb) / 0.06), transparent 45%), var(--glass-on);
+  box-shadow: var(--raised), inset 0 1px 0 rgb(var(--paper-rgb) / 0.12);
+}
+.lv-callout.mark { color: var(--accent); box-shadow: var(--raised), inset 0 1px 0 rgb(var(--paper-rgb) / 0.12), inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.lv-quote { margin: 0; font-family: var(--board); font-size: calc(var(--t-title) * var(--board-scale, 1)); color: var(--soft); }
+.lv-quote p { margin: 0; }
+
+.lv-cites { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-8); margin: var(--sp-2) 0 0; }
+.lv-cite { font-family: var(--ui); font-size: var(--t-caption); color: var(--soft); padding: var(--sp-4) var(--sp-12); border-radius: var(--r-pill); background: var(--glass-on); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-slot > * { transition: none; }
+}

@@ -12,6 +12,7 @@ import { useTrack } from './store'
 import { feel } from './theme'
 import { useMvp } from '@/mvp/edition'
 import { openSkill } from '@/mvp/holo/skill'
+import { boardHref } from '@/live/href'
 
 type Ask = { b: Branch; act: Shelf | 'restore'; impact: Impact }
 const MOOD: Record<Skill['proof'], MoodId> = { proven: 'proven', practising: 'listening', fading: 'notYet', new: 'notStarted', claimed: 'sheepish' }
@@ -168,7 +169,7 @@ export default function JourneyTree() {
                 {sel.courses.length > 0 && <>. Earned through {sel.courses.map((c) => `${c.code} ${c.t}`).join(', ')}</>}.
               </small>
             </div>
-            <a href="#board" className="pill small dark">
+            <a href={boardHref(sel.id)} className="pill small dark">
               {sel.proof === 'fading' ? 'Review' : sel.proof === 'new' ? 'Start' : 'Practise'}
             </a>
           </aside>
