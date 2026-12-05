@@ -8,7 +8,8 @@
  * takes it back. Pure apart from `location.hash`, so it has tests (`agent.test.ts`).
  */
 import { proxy, ref } from 'valtio/vanilla'
-import { aboutSubject, dock, turn, type Subject, type Turn } from '@/mvp/dock'
+import { aboutSubject, dock, guard, turn, type Subject, type Turn } from '@/mvp/dock'
+import { isUnreachable, pluxTurn } from './api'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
 
@@ -42,6 +43,8 @@ export interface AgentTurn {
   started: number
   /** Stopped by the student before Plux moved the surface: what had arrived stays. */
   stopped?: boolean
+  /** The backend couldn't be reached, so the words are the offline sample (labelled on screen), not the Professor's. */
+  offline?: boolean
 }
 
 export const agent = proxy({
@@ -91,21 +94,71 @@ export function actOf(t: Turn, from = here()): Act | null {
   return null
 }
 
-/** Sends a prompt: runs the turn, remembers it, opens the sidebar and moves the surface to where the answer lives. */
-export function ask(raw: string, subject: Subject | null = dock.subject): AgentTurn | null {
-  // GAP (T279 C row 18): sidebar turns run on mvp/dock.ts's sample replies and never reach POST /api/plux/turn, so
-  // off_record has nothing to send and nothing is stored. Wiring them needs dock.ts (another lane) to take the
-  // streamed reply; Talk's turns (TalkScreen.tsx) do send off_record.
+/** The place the student is on, as TurnBody.page.screen names it. */
+export function screenOf(h = here()): string {
+  const p = place(h)
+  return p === 'map' ? 'plan' : p || 'today'
+}
+
+const aborts = new Map<string, AbortController>()
+
+/** Sends a prompt. The fixed guard replies (distress, harassment) stay by code. Everything else is a real turn,
+ *  POST /api/plux/turn with the place and the selected subject; its words stream into the sidebar. Only when the
+ *  backend can't be reached does the offline sample answer (labelled), and a backend error is an error line.
+ *  `offline` is what to show in that case instead of the dock's sample reply (You's rows pass their own). */
+export function ask(raw: string, subject: Subject | null = dock.subject, offline?: Turn): AgentTurn | null {
   const q = raw.trim()
   if (!q) return null
   const about = subject && aboutSubject(q, subject) ? { ...subject } : null
-  const t = turn(q, subject)
-  const act = actOf(t)
-  const at: AgentTurn = { id: `at-${++ids}`, q, t: ref(t), about, act, undone: false, seen: false, off: dock.offRecord, started: now() }
+  const g = guard(q)
+  const live: Turn = { kind: 'live', text: '', state: 'wait', sources: [], tools: [], shows: [], fallback: false }
+  const t = g ?? live
+  const at: AgentTurn = { id: `at-${++ids}`, q, t: g ? ref(g) : live, about, act: null, undone: false, seen: false, off: dock.offRecord, started: now() }
   agent.turns.push(at)
   agent.open = true
-  agent.working = !!act || t.kind === 'reply'
-  return at
+  agent.working = true
+  if (t === live) void runLive(at.id, q, subject, offline)
+  return agent.turns[agent.turns.length - 1]!
+}
+
+async function runLive(id: string, q: string, subject: Subject | null, offline?: Turn) {
+  const ctl = new AbortController()
+  aborts.set(id, ctl)
+  const mine = () => agent.turns.find((x) => x.id === id)
+  const finish = () => {
+    const at = mine()
+    if (at) at.seen = true
+    if (agent.turns.at(-1)?.id === id) agent.working = false
+    aborts.delete(id)
+  }
+  try {
+    const r = await pluxTurn(q, {
+      signal: ctl.signal,
+      offRecord: dock.offRecord,
+      page: { screen: screenOf(), subject },
+      onText: (soFar) => {
+        const at = mine()
+        if (at && at.t.kind === 'live' && !at.stopped) (at.t.state = 'stream'), (at.t.text = soFar)
+      }
+    })
+    const at = mine()
+    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback })
+  } catch (e) {
+    const at = mine()
+    if (at && !at.stopped) {
+      if (isUnreachable(e)) {
+        // Offline: the sample answers, and says so. Nothing is filed or drafted from a sample.
+        const t = offline ?? turn(q, subject)
+        at.t = ref(t)
+        at.act = actOf(t)
+        at.offline = true
+      } else if (at.t.kind === 'live') {
+        at.t.state = 'error'
+        at.t.error = e instanceof Error ? e.message : 'Something went wrong'
+      }
+    }
+  }
+  finish()
 }
 
 const now = () => (typeof performance === 'undefined' ? 0 : performance.now())
@@ -118,12 +171,14 @@ export function stopTurn(id: string) {
   at.stopped = true
   at.seen = true
   agent.working = false
+  aborts.get(id)?.abort()
+  aborts.delete(id)
 }
 
 /** Sends a stopped turn's words again, as typed. */
 export function retryTurn(id: string) {
   const at = agent.turns.find((x) => x.id === id)
-  return at ? ask(at.q, at.about) : null
+  return at ? ask(at.q, at.about ?? dock.subject) : null
 }
 
 /** KNW-35: back on the record deletes what was said off it. */

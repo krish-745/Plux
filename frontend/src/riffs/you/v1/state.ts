@@ -44,16 +44,34 @@ export const you = proxy({
   touched: null as Field | null,
   /** what the server knows of the student, laid over the sample pass (name, course line, goal, this week) */
   over: {} as Partial<typeof FULL>,
+  /** set once GET /api/students answers for this student: the pass then shows only what the server knows, never the sample Riya */
+  live: false,
+  /** the student's current semester and weekly hours, from GET /api/students (live only) */
+  semester: null as number | null,
+  hours: null as number | null,
 })
 
-/** the pass's lines: the sample, with whatever the server filled in */
-export const full = (): Required<CardFace> => ({ ...FULL, ...you.over })
+/** no sample line in live mode: a field the server doesn't know stays empty (and off the pass) */
+const BLANK: Required<CardFace> = { name: '', line: '', intro: '', tags: [], teach: { topic: '', proven: false }, heading: '', term: '', days: { kept: 0, target: 4 } }
+/** the pass's lines: the sample (backend down), or live: only what the server filled in */
+export const full = (): Required<CardFace> => ({ ...(you.live ? BLANK : FULL), ...you.over })
+
+/** does the pass have this line to show? Live, tags and "can teach" have no route yet, and an empty line is hidden */
+export function has(k: Field): boolean {
+  if (!you.live) return true
+  const v = full()[k]
+  if (k === 'tags' || k === 'teach') return false
+  if (k === 'days') return you.over.days != null
+  return typeof v === 'string' ? v !== '' : true
+}
+/** the lines the pass can show right now */
+export const fields = () => FIELDS.filter(({ k }) => has(k))
 
 /** the face the pass draws: only what the student chose to show */
 export function face(): CardFace {
   const all = full()
   const f: CardFace = { name: all.name }
-  for (const { k } of FIELDS) if (you.shown[k]) (f as Record<string, unknown>)[k] = all[k]
+  for (const { k } of fields()) if (you.shown[k]) (f as Record<string, unknown>)[k] = all[k]
   return f
 }
 
@@ -93,3 +111,8 @@ export const heatTotal = (): number => (live.heat ?? HEAT).reduce((a, b) => a + 
 export const proofsAt = (i: number): LiveProof[] => (live.proofs ? live.proofs[i] ?? [] : proofsOn(i))
 // GAP: no route gives a topic's branch (Data structures, Systems...); live days all read as the first branch.
 export const branchAt = (i: number): Branch => (live.proofs ? live.proofs[i]?.[0]?.branch ?? 'Data structures' : heatBranch(i))
+
+/** the "Prove it · 60 s" claim offer is one sample (Heaps): no route lists a student's open claims, so live it never shows */
+export const claimShown = (): boolean => !you.live && live.beliefs === null
+/** the term the student is in: live from the server, else the sample's Sem 5 */
+export const nowTerm = (): string => `Sem ${you.live ? you.semester ?? 0 : 5}`

@@ -16,6 +16,41 @@ const press = (key: string, target: EventTarget = window, extra: KeyboardEventIn
   act(() => void target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, ...extra })))
 afterEach(() => host.remove())
 
+describe('diagnostic formats', () => {
+  it('numeric shows an input and sends the typed text on Submit', () => {
+    vi.useFakeTimers()
+    host = document.createElement('div')
+    document.body.append(host)
+    const onAnswer = vi.fn()
+    const nq = { ask: 'Value of $x^2$ at 3?', options: [], right: '', format: 'numeric' } as never
+    act(() => createRoot(host).render(<Diagnostic view={{ q: nq, where: 'Warm-up · 1', say: 'Go' }} onAnswer={onAnswer} onContinue={vi.fn()} />))
+    const input = host.querySelector('input') as HTMLInputElement
+    expect(input).toBeTruthy()
+    expect(host.querySelector('.katex')).toBeTruthy()
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+    act(() => { set.call(input, '9'); input.dispatchEvent(new Event('input', { bubbles: true })) })
+    act(() => void (host.querySelector('button[type=submit]') as HTMLButtonElement).click())
+    act(() => void vi.advanceTimersByTime(500))
+    expect(onAnswer).toHaveBeenCalledWith('9', true)
+    vi.useRealTimers()
+  })
+  it('msq toggles tiles and sends the picks on Submit', () => {
+    vi.useFakeTimers()
+    host = document.createElement('div')
+    document.body.append(host)
+    const onAnswer = vi.fn()
+    const mq = { ask: 'Pick all', options: ['A one', 'B two', 'C three'], right: '', format: 'msq' } as never
+    act(() => createRoot(host).render(<Diagnostic view={{ q: mq, where: 'Warm-up · 1', say: 'Go' }} onAnswer={onAnswer} onContinue={vi.fn()} />))
+    const tiles = host.querySelectorAll<HTMLButtonElement>('.v2-tile')
+    act(() => void tiles[2]!.click())
+    act(() => void tiles[0]!.click())
+    act(() => void (host.querySelector('.v2-diag-submit') as HTMLButtonElement).click())
+    act(() => void vi.advanceTimersByTime(500))
+    expect(onAnswer).toHaveBeenCalledWith('["A one","C three"]', true)
+    vi.useRealTimers()
+  })
+})
+
 describe('diagnostic keys', () => {
   it('answers with B and with 3', () => {
     vi.useFakeTimers()

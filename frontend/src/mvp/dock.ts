@@ -12,11 +12,13 @@
  *
  * Everything here is pure or a small valtio store, and has tests (`dock.test.ts`).
  */
+import { captureExternal } from '@/riffs/notebook/v1/api'
 import { proxy } from 'valtio/vanilla'
 import { activeSkills, PERSONAS, type Proof, type Skill } from '@/base/journey'
 import { add } from './log'
 import { RULES, reply, type Reply } from './professor'
 import { capture } from './notebook'
+import type { Show, Source } from '@/agent/api'
 
 /* ---------- The four proof words (MOD-01, G3) ---------- */
 
@@ -111,6 +113,9 @@ export type Turn =
   | { kind: 'capped'; text: string }
   | { kind: 'guard'; why: 'distress' | 'harassment' | 'ended'; text: string }
   | { kind: 'btw'; q: string; r: Reply }
+  /** The real Professor (POST /api/plux/turn), filled in as the stream arrives. `error` is the backend's refusal or a
+   *  cut stream: a line, never a made-up answer. */
+  | { kind: 'live'; text: string; state: 'wait' | 'stream' | 'done' | 'error'; sources: Source[]; tools: string[]; shows: Show[]; fallback: boolean; error?: string }
 
 /** The tool a reply ran, named while it runs ("Reading your cards") and on the card it made. */
 export interface Tool { doing: string; made: string }
@@ -228,6 +233,8 @@ export function turn(raw: string, subject: Subject | null = dock.subject): Turn 
   const note = captureText(raw)
   if (note) {
     const b = capture(note)
+    // the live notebook keeps it too (offline: only the local copy above)
+    void captureExternal(note, b.skill ?? null).catch(() => {})
     return { kind: 'captured', text: 'Filed.', block: b.id, where: b.skill ?? 'Loose notes' }
   }
   dock.asked += 1

@@ -1,0 +1,8 @@
+/* A studio is a workspace you sit in: full screen. Arena.tsx drops the header, the nav and the dock and sets
+   html[data-studio]; the room takes back the space they held (96px over it, about as much under it). */
+html[data-studio] :is(.cv1-room, .gm1-room, .pd1-room, .pt1-room, .sh1-room) { padding: 32px 32px 32px; }
+html[data-studio] :is(.cv1-room, .sh1-room, .pd1-room).is-report,
+html[data-studio] .pd1-room.is-done { padding-top: 48px; }
+/* The matches are rooms you sit in too (lead, 5 Dec): full screen, the same take-back of the space. */
+html[data-studio] .ar1-room { padding: 32px 32px 32px; }
+html[data-studio] .ar1-room.is-end { padding-top: 48px; }

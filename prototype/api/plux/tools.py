@@ -15,7 +15,7 @@ from prototype.api import memory  # the base's memory rules (N2): types, the gat
 
 import logging
 
-from . import kgdata, lanes, modality, progress_view, roleplay, switch
+from . import kgdata, lanes, modality, notebook_port, progress_view, roleplay, switch
 
 log = logging.getLogger(__name__)
 NOTES_K = 4  # passages per search: the Professor's search tool asks for 4 too (prototype/api/tools.py)
@@ -47,8 +47,11 @@ TOOLS: list[dict] = [
        "Propose a plan change. The student approves it in the app.", "propose_change"),
     _o({"kind": {"type": S, "enum": ["placement", "prove_it", "review", "test_out"]}, "card": {"type": [S, N]}},
        "Start a check; its question shows as stored and the turn ends.", "start_check"),
-    _o({"query": {"type": S, "maxLength": 300}, "card": {"type": [S, N]}},
-       "Cite [id]. query: text|learn_this|source_passages|make_notes", "search_notes"),
+    _o({"query": {"type": S, "maxLength": 300}, "card": {"type": [S, N]},
+        "where": {"type": [S, N], "enum": ["class", "notebook", None]}},
+       "Search notes. where=class (default): study material, cite [id]. where=notebook: the student's own saved "
+       "Notebook blocks (card limits to one skill); say 'in your notebook'; empty means they saved nothing; never "
+       "proof of a skill.", "search_notes"),
     _o({"type": {"type": S, "enum": list(memory.TYPES)}, "name": {"type": S, "pattern": "^[a-z0-9-]{3,40}$"},
         "description": {"type": S, "maxLength": 120}, "body": {"type": [S, N], "maxLength": 600}},
        "Save one fact the student chose to tell you.", "remember"),
@@ -263,6 +266,14 @@ def _search_notes(a: dict, c: Ctx) -> dict:
     embedding, no retrieval event, no rerank call."""
     from prototype.api import retrieval_port
 
+    if a.get("where") == "notebook":  # the student's own saved blocks, through the port main.py registers
+        if c.lane == "offrecord":
+            return error("refused", reason="this chat is off the record")
+        try:
+            return {**notebook_port.search(c.student_id, a["query"], a.get("card"), c.page), "untrusted": True}
+        except Exception:  # noqa: BLE001
+            log.warning("plux notebook search failed", exc_info=True)
+            return error("timeout", what="notebook")
     try:
         notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.note_vector(a["query"]),
                                         off_record=c.lane == "offrecord")

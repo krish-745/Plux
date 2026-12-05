@@ -146,9 +146,11 @@ export const START: Blk[] = [
 export function fileBook(book: Book, blocks: Blk[], books: Book[]) {
   const order = book.kind === 'mix' ? mixOrder(book.of ?? [], books) : book.order
   const inOrder = new Set(order)
-  const sections = order.map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill).sort((a, b) => b.at - a.at) }))
   const homes = book.kind === 'mix' ? new Set(book.of) : new Set([book.id])
-  const loose = blocks.filter((b) => (!b.skill || (!skillOf(b.skill) && !inOrder.has(b.skill))) && homes.has(b.home))
+  /* a skill the sample syllabus doesn't list (a live student's own topic) gets its own section after the listed ones, never Loose */
+  const extra = [...new Set(blocks.filter((b) => b.skill && !skillOf(b.skill) && !inOrder.has(b.skill) && homes.has(b.home)).map((b) => b.skill!))]
+  const sections = [...order, ...extra].map((skill) => ({ skill, blocks: blocks.filter((b) => b.skill === skill && (inOrder.has(skill) || homes.has(b.home))).sort((a, b) => b.at - a.at) }))
+  const loose = blocks.filter((b) => !b.skill && homes.has(b.home))
   const count = sections.reduce((n, s) => n + s.blocks.length, 0) + loose.length
   return { order, sections, loose, count }
 }
@@ -169,7 +171,7 @@ export function guessSkill(text: string) {
 }
 
 /* Make me notes (NB-09, R-186): weak skills first, then the rest in order; every line a class note; no notes, say so. */
-export interface DraftPart { skill: string; mastery: Mastery; lines: { text: string; cite: string; label: string }[]; saved: number }
+export interface DraftPart { skill: string; mastery: Mastery; lines: { text: string; cite: string; label: string; src?: { id: string; label: string; title: string; line: string } }[]; saved: number }
 export function draft(order: string[], blocks: Blk[]): DraftPart[] {
   const weak = (m: Mastery) => (m === 'proven' ? 1 : 0)
   return order

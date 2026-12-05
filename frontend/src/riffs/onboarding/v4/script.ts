@@ -142,7 +142,9 @@ export function parseProgramme(raw: string): string | null {
 
 /* ── the check (samples in the contract's shape; the backend picks items adaptively) ── */
 
-export interface Item extends Q { subject: string; source: string }
+/** `format` is the backend's (absent on samples = multiple choice). numeric: a typed answer; msq: several options. */
+export type ItemFormat = 'mcq' | 'numeric' | 'msq'
+export interface Item extends Q { subject: string; source: string; format?: ItemFormat }
 const S = (subject: string, source: string, q: Q): Item => ({ ...q, subject, source })
 const SRC = 'Sample item · riff v2'
 export const BANK: Item[] = [
@@ -211,7 +213,7 @@ export const isRight = (a: Answer) => !a.dontKnow && a.pick === a.item.right
     motion doesn't shorten it: it's reading time, not animation. */
 export const feedbackHoldMs = (text: string) => Math.min(6000, Math.max(1800, 1200 + text.length * 45))
 
-export const answerLine = (a: Answer) => (isRight(a) ? 'Right.' : a.dontKnow ? 'Noted. Your plan will cover it.' : `Not this time. The answer: ${a.item.right}.`)
+export const answerLine = (a: Answer) => (isRight(a) ? 'Right.' : a.dontKnow ? 'Noted. Your plan will cover it.' : `Not this time.${a.item.right ? ` The answer: ${a.item.right}.` : ''}`)
 
 export interface SubjectResult { subject: string; right: number; asked: number; level: 'strong' | 'mixed' | 'needs_work' }
 /** Per subject, in the contract's words: "2 of 2 right in Algorithms." Only what happened, never "you know this". */

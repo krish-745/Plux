@@ -1,0 +1,214 @@
+/**
+ * This week: the week's shape. Seven days side by side, each one's sessions stacked up from a shared floor, every block
+ * as tall as its minutes, so a heavy day stands tall and a light one sits low before you read a word. A faint line marks
+ * the daily share that keeps the week at its budget. Under the floor, each day's name and its weather (classes kept
+ * free, the fest, Monday's quiz), and Saturday's clash said where it happens. The courses sit in one row underneath;
+ * pointing at one lights its blocks across the week. Then what the week leaves out, and why.
+ */
+import { useState, type CSSProperties } from 'react'
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
+import Icon from '@/base/Icon'
+import { useTrack } from '@/base/store'
+import { toast } from '@/base/glass'
+import { cx } from '@/base/cx'
+import { findSkill } from '@/base/journey'
+import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
+import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
+import { act, days, fmtMin, plan, weekMinutes } from './state'
+import { Ask, Head } from './parts'
+import './week.css'
+
+/** px per minute of a session: 5 min is a one-line block, 30 min stands tall */
+const PX = 4.4
+const FLOOR_H = 230
+/** the dark ink each course's pastel takes, as on the card faces */
+/** each session takes its task kind's look: the kind's bright field and clay emblem */
+const TASK: Record<Sess['kind'], TaskKind> = { review: 'recall', practice: 'checkin', new: 'quest', revision: 'recap' }
+/** a skill's bare creature at a fixed size; nothing when the skill has no art */
+export function Creature({ id, s }: { id?: string; s: number }) {
+  const sk = id ? findSkill(id) : null
+  if (!sk) return null
+  const c = cardOf(sk)
+  return c.art ? <SkillCoin c={c} s={s} /> : null
+}
+const KIND: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
+
+function Budget() {
+  useTrack(plan)
+  const m = weekMinutes()
+  const v = Math.min(1, m / BUDGET.min)
+  return (
+    <div className="ui-progress ui-meter pl-budget" data-tone={m > BUDGET.min ? 'warn' : undefined} style={{ '--meter-value': `${v * 100}%` } as CSSProperties}>
+      <span className="ui-progress-label">Planned this week</span>
+      <span className="ui-progress-value">{fmtMin(m)} of {fmtMin(BUDGET.min)}</span>
+      <div className="ui-progress-track"><div className="ui-progress-ind" /></div>
+    </div>
+  )
+}
+
+function Proposal() {
+  useTrack(plan)
+  if (plan.scenario === 'exam') {
+    return (
+      <div className="pl-ask pl-week-note">
+        <p className="pl-ask-q">Only revision until CS 210’s mid-sem on Mon 14 Dec.</p>
+        <p className="pl-faint">New topics wait, and CS 205 sits out. Your streak pauses on exam days.</p>
+      </div>
+    )
+  }
+  const v5 = VERSIONS.find((v) => v.tier === 'proposed')!
+  const set = (p: typeof plan.proposal) => { plan.proposal = p }
+  return (
+    <div className="pl-week-note">
+      <Ask
+        q="Add 20 minutes of timed sets on Thursdays?"
+        why={`From your ${v5.source.toLowerCase()}: you ran out of time on the last question. ${v5.slipped[0]}.`}
+        yes={<button type="button" className="pill small accent" onClick={() => set('accepted')}>Add it</button>}
+        no={<button type="button" className="pill small ghosted" onClick={() => set('declined')}>Not now</button>}
+        done={plan.proposal === 'accepted' ? 'Timed sets are on Thursdays, 20 min' : plan.proposal === 'declined' ? 'Left as it was' : null}
+        onUndo={() => set('proposed')}
+      />
+    </div>
+  )
+}
+
+/** Saturday's clash, as a decision beside the proposal: what it clashes with, and the move */
+function Clash() {
+  useTrack(plan)
+  const d = days().find((x) => x.clash)
+  if (!d?.clash && !plan.clashMoved) return null
+  const move = () => {
+    plan.clashMoved = true
+    toast('Search trees moved to Sun, 11 am', { description: 'Off the coding club mock round', action: { label: 'Undo', onAction: () => (plan.clashMoved = false) } })
+  }
+  return (
+    <Ask
+      q={d?.clash ? `Saturday’s Search trees clashes with the ${d.clash.with.toLowerCase()}` : ''}
+      why={d?.clash ? `Both at ${d.clash.at}. Sunday at 11 am is free.` : ''}
+      yes={<button type="button" className="pill small" onClick={move}>Move to {d?.clash?.move ?? 'Sun, 11 am'}</button>}
+      done={plan.clashMoved ? 'Search trees is on Sunday, 11 am' : null}
+      onUndo={() => (plan.clashMoved = false)}
+    />
+  )
+}
+
+function LeftOut() {
+  return (
+    <Popover>
+      <PopoverTrigger className="pl-link pw-left-link">{LEFT.length} things this week leaves out</PopoverTrigger>
+      <PopoverContent className="ui-pop pl-pop pw-left-pop" side="bottom" align="end" sideOffset={8}>
+        {LEFT.map((l) => (
+          <div key={l.t} className="pw-left">
+            <span className="pl-left-h"><Icon name={l.icon} size={15} />{l.t}</span>
+            <p className="pl-note">{l.body}</p>
+          </div>
+        ))}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+function Block({ s, day, k, clash, dim }: { s: Sess; day: number; k: number; clash?: boolean; dim?: boolean }) {
+  const open = () => (s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
+  const h = s.m * PX
+  const kind: TaskKind = s.added ? 'quest' : TASK[s.kind]
+  const size = h < 30 ? 'short' : h < 60 ? 'mid' : 'tall'
+  return (
+    <button type="button" className={cx('pw-blk', `k-${kind}`, s.added && 'added', clash && 'clash', size, dim && 'dim')} data-c={s.course}
+      style={{ height: h, '--pl-tint': COURSE_TINT[s.course] ?? 'var(--soft)', '--pw-k': k } as CSSProperties}
+      onClick={open} aria-label={`${s.t}, ${s.course}, ${KIND[s.kind]}, ${s.m} min${s.at ? ` at ${s.at}` : ''}`}>
+      {size === 'tall' ? (
+        <>
+          <span className="pw-top"><img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />{s.card && <span className="pw-coin"><Creature id={s.card} s={30} /></span>}</span>
+          <span className="pw-txt"><b>{s.t}</b><span>{s.m} min{s.at ? ` · ${s.at}` : ''}</span></span>
+        </>
+      ) : (
+        <>
+          <img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />
+          <span className="pw-txt"><b>{s.t}</b>{size === 'mid' && <span>{s.m} min</span>}</span>
+          {s.card && <span className="pw-coin"><Creature id={s.card} s={size === 'mid' ? 24 : 20} /></span>}
+        </>
+      )}
+    </button>
+  )
+}
+
+function Shape() {
+  useTrack(plan)
+  const ds = days()
+  const [hi, setHi] = useState<string | null>(null)
+  const share = BUDGET.min / 7
+  const mins = (code: string) => ds.reduce((a, d) => a + d.sessions.filter((s) => s.course === code).reduce((b, s) => b + s.m, 0), 0)
+  const courses = [...COURSES.map((c) => ({ code: c.code, t: c.t, lead: c.topics.find((x) => x.card)?.card })), ...(ds.some((d) => d.sessions.some((s) => s.course === 'Goal')) ? [{ code: 'Goal', t: 'Your goal', lead: 'timed' as string | undefined }] : [])]
+  let k = 0
+  return (
+    <>
+      <div className="pw-shape" style={{ '--pw-floor': `${FLOOR_H}px` } as CSSProperties}>
+        <div className="pw-stacks">
+          <span className="pw-share" style={{ bottom: share * PX }} aria-hidden="true"><span>{Math.round(share)} min a day keeps the week at {fmtMin(BUDGET.min)}</span></span>
+          {ds.map((d, i) => {
+            const total = d.sessions.reduce((a, s) => a + s.m, 0)
+            return (
+              <div key={d.d} className={cx('pw-stack', i === 0 && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
+                {total > 0 && <span className="pw-total">{fmtMin(total)}{d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
+                {d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
+                  <span className="pw-blk pw-ghost k-elite" style={{ height: 20 * PX } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
+                    <span className="pw-top"><img className="pw-emb" src={kindArt('elite')} alt="" draggable={false} /><span className="pw-coin"><Creature id="timed" s={30} /></span></span>
+                    <span className="pw-txt"><b>Timed sets?</b><span>20 min</span></span>
+                  </span>
+                )}
+                {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== s.course} />)
+                  : <span className="pw-free">Free</span>}
+              </div>
+            )
+          })}
+        </div>
+        <div className="pw-foots">
+          {ds.map((d, i) => (
+            <div key={d.d} className={cx('pw-foot', i === 0 && 'now')}>
+              <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
+              <div className="pw-weather">
+                {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
+                {d.busy && <span className="pw-busy"><Icon name="lock" size={12} />{d.busy}</span>}
+              </div>
+              {d.clash && <span className="pw-clash-tag"><Icon name="alert" size={12} />Clash at {d.clash.at}</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="pw-courses" onMouseLeave={() => setHi(null)}>
+        {courses.map((c) => {
+          const m = mins(c.code)
+          return (
+            <button key={c.code} type="button" className={cx('pw-course', hi === c.code && 'on', !m && 'none')} style={{ '--pl-tint': COURSE_TINT[c.code] } as CSSProperties}
+              onMouseEnter={() => setHi(c.code)} onFocus={() => setHi(c.code)} onBlur={() => setHi(null)}
+              onClick={() => (c.code === 'Goal' ? act.open({ k: 'goals' }) : act.open({ k: 'course', code: c.code }))}>
+              <i aria-hidden="true">{c.lead && <Creature id={c.lead} s={26} />}</i><b>{c.t}</b><span>{m ? fmtMin(m) : 'Nothing this week'}</span>
+            </button>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+const LEFT = [
+  { icon: 'clock', t: 'Left for later', body: 'Heaps’ second set moves to next week. Five hours is full.' },
+  { icon: 'book', t: 'No material yet', body: 'CS 215 has no notes or papers uploaded, so it gets no sessions.' },
+  { icon: 'rocket', t: 'Outside your courses', body: 'Your deployed project: 2 hours on Sunday. A person checks it, not a quiz.' },
+]
+
+export default function WeekDist() {
+  return (
+    <>
+      <Head title="This week on your trail" sub={<Budget />}>
+        <LeftOut />
+      </Head>
+      <section className="pw-decide" aria-label="To decide this week">
+        <Proposal />
+        <Clash />
+      </section>
+      <Shape />
+    </>
+  )
+}

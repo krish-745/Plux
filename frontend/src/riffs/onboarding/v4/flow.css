@@ -156,6 +156,11 @@
 .v2-tile[data-picked] kbd { background: rgb(30 30 30 / 0.1); color: var(--ground); }
 .v2-tile[data-dim] { opacity: 0.35; }
 @media (hover: hover) { .v2-tile:not([data-picked]):hover { background: rgb(var(--paper-rgb) / 0.12); } }
+.v2-diag-num { display: flex; gap: 10px; align-items: center; }
+.v2-diag-input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: var(--r-lg); border: 1px solid var(--glass-line); background: rgb(var(--paper-rgb) / 0.06); color: var(--text); font: 500 var(--t-body) var(--ui); font-variant-numeric: tabular-nums; }
+.v2-diag-input:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.v2-diag-hint { font: 500 var(--t-caption) var(--ui); color: var(--faint); }
+.v2-diag-submit { justify-self: start; }
 .v2-diag-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 /* the end of a run: Continue on the right, its key beside the word */
 .v2-diag-go { margin-left: auto; gap: 10px; animation: v2-fade 320ms var(--ease-settle) both; }

@@ -46,7 +46,8 @@ describe('effects', () => {
 })
 
 describe('the sidebar', () => {
-  it('shows each turn, and a capture gets a tool card with Undo', async () => {
+  it('shows each turn, and a capture gets a tool card with Undo (offline: the labelled sample)', async () => {
+    vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')))
     render(
       <Mvp.Provider value>
         <AgentSidebar />
@@ -57,6 +58,7 @@ describe('the sidebar', () => {
     await act(async () => void vi.advanceTimersByTime(3000))
     expect(screen.getByText('note: hashing is O(1) on average')).toBeTruthy()
     expect(screen.getByText(/Filed under/)).toBeTruthy()
+    expect(screen.getAllByText(/Offline: Plux can’t be reached/).length).toBe(2)
     act(() => fireEvent.click(screen.getByRole('button', { name: 'Undo' })))
     expect(screen.getByText('Taken back.')).toBeTruthy()
     expect(agent.turns[0]!.undone).toBe(true)

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { backgroundValue, checkAnswerBody, finishLive, goalsValue, sharpenValue, toCheckItem, type Options } from './api'
+import { backgroundValue, checkAnswerBody, finishLive, goalsValue, packPicks, sharpenValue, teachCode, toCheckItem, type Options } from './api'
 import { GOALS, NOT_SURE, PROGRAMMES } from './script'
 
 /* The live shapes, trimmed, as GET /api/onboarding/options returned them on 2026-12-05. */
@@ -46,15 +46,35 @@ describe('onboarding v4 adapters make the bodies the live curl run accepted', ()
     // sample course names (backend down) are never sent as codes
     expect(backgroundValue(cse, 3, ['Calculus'], null, OPTS).not_passed).toEqual([])
   })
-  it('MCQ answers send the option index; numeric items do not render', () => {
+  it('MCQ answers send the option index', () => {
     const item = toCheckItem({ item_id: 'q1', format: 'mcq', text: 'Pick one', options: ['A', 'B', 'C'] }, 'Data Structure')!
     expect(item.subject).toBe('Data Structure')
     expect(checkAnswerBody(item, 'C', false, 3)).toEqual({ item_id: 'q1', response: 2, dont_know: false, seconds: 3 })
     expect(checkAnswerBody(item, 'Don’t know', true)).toEqual({ item_id: 'q1', response: null, dont_know: true, seconds: 0 })
     expect(() => checkAnswerBody(item, 'Z', false)).toThrow()
     expect(checkAnswerBody(item, 'A', false, 99999).seconds).toBe(3600)
-    expect(toCheckItem({ item_id: 'q2', format: 'numeric', text: 'Give an exact integer.', options: null })).toBeNull()
-    expect(toCheckItem({ item_id: 'q3', format: 'msq', text: 'Pick all', options: ['A', 'B'] })).toBeNull()
+    expect(toCheckItem({ item_id: 'q4', format: 'essay', text: 'Explain', options: null })).toBeNull()
+  })
+  it('numeric answers send the typed text', () => {
+    const item = toCheckItem({ item_id: 'q2', format: 'numeric', text: 'Give an exact integer.', options: null })!
+    expect(item.format).toBe('numeric')
+    expect(checkAnswerBody(item, ' 42 ', false, 5)).toEqual({ item_id: 'q2', response: '42', dont_know: false, seconds: 5 })
+    expect(() => checkAnswerBody(item, '  ', false)).toThrow()
+  })
+  it('msq answers send the sorted option indexes', () => {
+    const item = toCheckItem({ item_id: 'q3', format: 'msq', text: 'Pick all', options: ['A', 'B', 'C'] })!
+    expect(checkAnswerBody(item, packPicks(['C', 'A']), false, 2)).toEqual({ item_id: 'q3', response: [0, 2], dont_know: false, seconds: 2 })
+    expect(() => checkAnswerBody(item, packPicks([]), false)).toThrow()
+  })
+  it('a typed CGPA rides the background step, only when it is a number in range', () => {
+    const cse = PROGRAMMES.find((p) => p.id === 'cse')!.name
+    expect((backgroundValue(cse, 3, [], null, OPTS, 8.2) as { cgpa?: number }).cgpa).toBe(8.2)
+    expect('cgpa' in backgroundValue(cse, 3, [], null, OPTS, null)).toBe(false)
+    expect('cgpa' in backgroundValue(cse, 3, [], null, OPTS, 11)).toBe(false)
+  })
+  it('a sample topic finds its live teachable code', () => {
+    expect(teachCode('Data Structures', [{ code: 'CSX03', name: 'Data Structure' }])).toBe('CSX03')
+    expect(teachCode('Metrics', [{ code: 'CSX03', name: 'Data Structure' }])).toBeNull()
   })
 })
 

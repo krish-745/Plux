@@ -33,6 +33,7 @@
     "@ui-sdk/react": "0.1.0-beta.19",
     "border-beam": "1.4.1",
     "dialkit": "2.2.0",
+    "katex": "0.19.1",
     "kubai-icons": "0.17.0",
     "kubai-icons-react": "0.17.0",
     "motion": "14.10.1",

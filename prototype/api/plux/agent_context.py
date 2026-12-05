@@ -18,7 +18,7 @@ from typing import Any
 
 from prototype.api import context
 
-from . import budget, calls, tools
+from . import budget, calls, notebook_port, tools
 
 
 def turns_of(history: list[Any]) -> list[dict]:
@@ -63,6 +63,11 @@ def messages(student_id: str, text: str, page: dict, history: list[Any], memory_
         gathered = False
         inp = context.Inputs(memory_lines=list(memory_lines), page=page, message=text, instruction=instruction)
     inp.turns = turns
+    if gathered:  # the student's own Notebook, small; context, never proof (notebook.agent_context)
+        try:
+            inp.notebook = notebook_port.context(student_id, page)
+        except Exception:  # noqa: BLE001 - a nicety; the turn goes on without it
+            inp.notebook = {}
     untrusted = f"\n\n<untrusted>\n{untrusted_text}\n</untrusted>" if untrusted_text else ""
     cap = calls.CALLS["agent"].in_cap
     fixed = budget.tokens(system) + tool_tokens(offered) + budget.tokens(untrusted)

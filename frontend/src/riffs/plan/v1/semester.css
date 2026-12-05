@@ -74,4 +74,10 @@
 .ps-over { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .ps-today { position: absolute; left: calc(var(--ps-today) * 100%); top: 26px; bottom: 8px; width: 2px; translate: -1px 0; border-radius: 2px; background: color-mix(in oklab, var(--brand-amber) 75%, transparent); }
 .ps-today b { position: absolute; top: -26px; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: var(--r-pill); font-size: var(--t-caption); font-weight: 650; color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); }
+
+/* the live term: topics as a plain list, no weeks (the backend has no term start yet) */
+.ps-live-topics { display: flex; flex-wrap: wrap; align-content: center; gap: 6px; padding: 14px 0; }
+.ps-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: var(--r-pill); font-size: var(--t-caption); color: var(--soft); background: rgb(var(--paper-rgb) / 0.05); }
+.ps-chip.more { color: var(--faint); background: none; }
+.ps-chip.exam { color: var(--brand-amber); background: color-mix(in oklab, var(--brand-amber) 14%, var(--ground)); font-weight: 600; }
 .ps-preview { margin: 0 0 10px; font-size: var(--t-caption); color: var(--faint); max-width: 70ch; }
