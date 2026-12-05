@@ -407,10 +407,19 @@ def adjust_week(blocks: list[dict], budget: int, calendar_week: dict,
         if goal:
             goal_used += minutes
     if not selected and original_blocks and budget > 0:
-        # D08: never an empty Today in an exam or fest week (a new student has no revision blocks yet):
-        # keep the shortest planned block as it is
-        keep = min(original_blocks, key=_block_minutes)
-        selected, selected_ids = [keep], {keep.get("micro")}
+        # D08: never an empty Today in an exam or fest week. A new student has no revision blocks yet (and often no
+        # known exam schedule, so the institute's default window applies): keep a light week of the planned blocks,
+        # course blocks first in plan order, up to the exam-window share of the budget, and at least one block
+        light = max(0, int(budget * CALENDAR_RULES["day_weights"]["exam_window"]))
+        ordered = sorted(enumerate(original_blocks), key=lambda row: (
+            0 if row[1].get("reason") in ("COURSE_PATH", "BRIDGE_VERIFY") or row[1].get("course") else 1, row[0]))
+        for _, block in ordered:
+            minutes = _block_minutes(block)
+            if selected and used + minutes > light:
+                continue
+            selected.append(block)
+            selected_ids.add(block.get("micro"))
+            used += minutes
     deferred = [block.get("micro") for block in original_blocks if block.get("micro") not in selected_ids]
     return selected, deferred
 
