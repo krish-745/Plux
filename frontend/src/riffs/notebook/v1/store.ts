@@ -1,9 +1,12 @@
 /*
  * Notebook riff v1's state, ported from /wires round 3: saved to this browser so a reload keeps what you saved,
- * accepted or made (R-178). Sample data only; nothing here calls a model or a server.
+ * accepted or made (R-178). Blocks and their versions are live (api.ts, T167 routes); when the server doesn't answer the
+ * page falls back to the sample notebook, as before. Books, skills, dots, class notes and proposals are still sample.
+ * Nothing here calls a model, and nothing in the notebook ever changes mastery.
  */
 import { useSyncExternalStore } from 'react'
 import { toast } from '@/base/glass'
+import { deleteBlock, fromRow, listBlocks, listHistory, saveBlock, versionsOf } from './api'
 import {
   BOOKS, INCOMING, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
@@ -18,6 +21,8 @@ export interface NbState {
   mixes: Book[]
   draft: null | { book: BookId; title: string; parts: DraftPart[] }
   tick: number
+  /** loading: asking the server; live: your real notebook; sample: the server did not answer, so the fixtures show. */
+  status: 'loading' | 'live' | 'sample'
 }
 
 const KEY = 'riff-notebook-v1'
@@ -29,6 +34,7 @@ const fresh = (): NbState => ({
   mixes: [{ id: 'mix-ds-os', title: 'DS and OS', kind: 'mix', code: 'Mix', of: ['ds', 'os'], order: [] }],
   draft: null,
   tick: 0,
+  status: 'sample',
 })
 function load(): NbState {
   try {
@@ -38,12 +44,76 @@ function load(): NbState {
   return fresh()
 }
 
-let state: NbState = typeof window === 'undefined' ? fresh() : load()
+/* Until the server has answered there is nothing to show: no fixtures flash in front of a real notebook. */
+let state: NbState = { ...fresh(), blocks: [], versions: [], props: {}, status: typeof window === 'undefined' ? 'sample' : 'loading' }
 const subs = new Set<() => void>()
 const emit = () => subs.forEach((f) => f())
+const MIXES = 'riff-notebook-v1-mixes'
 function set(next: NbState) {
+  const prev = state
   state = next
-  try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {}
+  if (state.status === 'live') {
+    sync(prev.blocks, next.blocks)
+    try { localStorage.setItem(MIXES, JSON.stringify(state.mixes)) } catch {}
+  } else if (state.status === 'sample') {
+    try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {}
+  }
+  emit()
+}
+
+/* ── Live blocks: every add, edit and remove reaches the server, in order per block ── */
+const idMap = new Map<string, string>()
+const tail = new Map<string, Promise<unknown>>()
+const fail = (e: unknown) => {
+  console.warn('[funda] notebook: could not save', e)
+  toast('Could not save that to your notebook. It is only on this page for now.')
+}
+function enqueue(id: string, run: (real: string) => Promise<unknown>) {
+  const next = (tail.get(id) ?? Promise.resolve()).then(() => run(idMap.get(id) ?? id)).catch(fail)
+  tail.set(id, next)
+}
+function rename(from: string, to: string) {
+  const swap = (id: string) => (id === from ? to : id)
+  state = {
+    ...state,
+    blocks: state.blocks.map((b) => ({ ...b, id: swap(b.id) })),
+    versions: state.versions.map((v) => ({ ...v, blk: v.blk ? swap(v.blk) : v.blk, blks: v.blks?.map(swap) })),
+  }
+  tail.set(to, tail.get(from) ?? Promise.resolve())
+  emit()
+}
+const whatFor = (id: string) => state.versions.find((v) => v.blk === id || v.blks?.includes(id))?.what ?? state.versions[0]?.what ?? 'Saved a note'
+function sync(prev: Blk[], next: Blk[]) {
+  const before = new Map(prev.map((b) => [b.id, b]))
+  const after = new Map(next.map((b) => [b.id, b]))
+  for (const b of prev) if (!after.has(b.id)) enqueue(b.id, (real) => deleteBlock(real))
+  for (const b of next) {
+    const was = before.get(b.id)
+    if (!was) {
+      const what = whatFor(b.id)
+      enqueue(b.id, async (tmp) => {
+        const r = await saveBlock(b, what)
+        idMap.set(tmp, r.block_id)
+        rename(tmp, r.block_id)
+      })
+    } else if (was.text !== b.text || was.skill !== b.skill || was.by !== b.by) {
+      const what = whatFor(b.id)
+      enqueue(b.id, (real) => saveBlock(b, what, real))
+    }
+  }
+}
+
+/** Ask the server for the notebook; if it doesn't answer, show the sample one (as every wired page does). */
+export async function loadNotebook() {
+  try {
+    const [rows, hist] = await Promise.all([listBlocks(), listHistory()])
+    let mixes = state.mixes
+    try { mixes = JSON.parse(localStorage.getItem(MIXES) ?? 'null') ?? mixes } catch {}
+    state = { ...fresh(), props: Object.fromEntries(PROPOSALS.map((p) => [p.id, 'open' as PropState])), mixes, blocks: rows.map(fromRow), versions: versionsOf(hist), status: 'live' }
+  } catch (e) {
+    console.warn('[funda] notebook: using sample data', e)
+    state = { ...load(), status: 'sample' }
+  }
   emit()
 }
 /** Every change is acknowledged by the app's one toast stack, with Undo when it can be undone. */
@@ -168,6 +238,10 @@ export function makeMix(of: BookId[]) {
 }
 
 export function reset() {
+  if (state.status === 'live') {
+    void loadNotebook().then(() => say('Notebook reloaded'))
+    return
+  }
   try { localStorage.removeItem(KEY) } catch {}
   set(fresh())
   say('Notebook fixtures reset')

@@ -85,6 +85,25 @@ def blocks(sid: str) -> list[dict]:
         return cur.fetchall()
 
 
+@router.get("/history")
+def history(sid: str) -> list[dict]:
+    """Every saved version of every block, oldest first: the Notebook's History list."""
+    with db.cursor() as cur:
+        cur.execute(f"SELECT {_COLUMNS} FROM p1_notebook_versions WHERE student_id=%s ORDER BY id", (sid,))
+        return cur.fetchall()
+
+
+@router.delete("/{block_id}")
+def delete_block(sid: str, block_id: UUID) -> dict:
+    """Take one block out of the student's own notebook (all its versions). Never touches proof or plans."""
+    with db.cursor() as cur, cur.connection.transaction():
+        _lock_student(cur, sid)
+        cur.execute("DELETE FROM p1_notebook_versions WHERE student_id=%s AND block_id=%s", (sid, block_id))
+        if cur.rowcount == 0:
+            raise HTTPException(404, "no such notebook block")
+    return {"deleted": str(block_id)}
+
+
 @router.get("/{block_id}/versions")
 def versions(sid: str, block_id: UUID) -> list[dict]:
     with db.cursor() as cur:
