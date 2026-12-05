@@ -58,6 +58,7 @@ import {
   type NbState,
 } from './store'
 import { SceneArt } from './scenes'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { giveConsent, uploadNote, UploadError } from './api'
 import { shrinkPhoto } from './compress'
 
@@ -202,7 +203,7 @@ function Peek({ book }: { book: Book | null }) {
   const s = useNb()
   if (!book) {
     return (
-      <p className="nbr-key">
+      hideUnbuilt ? null : <p className="nbr-key">
         <span className="ui-status" data-state="needs" /> A saved mistake comes back soon
       </p>
     )
@@ -732,7 +733,7 @@ export default function NotebookRiff() {
       <GlassPills />
       <Toaster />
       <LoadError what="your notebook" onRetry={() => void hydrate()} />
-      <Dev />
+      {!hideUnbuilt && <Dev />}
     </Mvp.Provider>
   )
 }
