@@ -2749,7 +2749,7 @@ function MakeNotes({ card }: { card: string }) {
   const open = notes.draft?.parts.some((p) => p.skill === skill)
   const kept = lines.length > 0 && lines.every((l) => isSaved(`notes-${l.cite}`))
   return (
-    <section className="mv-make-notes" aria-label="Make me notes">
+    <section className={cx('mv-make-notes', { open: open && !kept })} aria-label="Make me notes">
       <h4>From your class notes{sources.length ? ` · ${sources.map((x) => x.where).join(', ')}` : ''}</h4>
       {!lines.length ? (
         <p className="muted">No class notes for this topic. Add a Notebook page for Plux to draft from.</p>
