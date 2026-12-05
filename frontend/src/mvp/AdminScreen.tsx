@@ -17,6 +17,7 @@ import { resetLab } from './evalLab'
 import { BackendStatus, LiveFlags, LiveRowStats, LiveTag, LiveTimeMachine, RecentCalls, resetBackend } from './AdminLive'
 import { liveStudents, type AdminStudents } from './adminApi'
 import { sid } from '@/api/client'
+import { hideUnbuilt } from '@/base/demoFlags'
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
 
@@ -285,6 +286,7 @@ export default function AdminScreen() {
       )}
       {tab === 'catalogue' && (
       <>
+      {!hideUnbuilt && (
       <section data-req="ADM-01 ADM-02">
         <h2>Catalogue: courses (sample)</h2>
         <p className="adm-sample" role="note">Sample rows; an edit here is not saved. Real catalogue edits, with their impact preview, are in <a href="#admin/courses">Course changes</a>.</p>
@@ -350,12 +352,14 @@ export default function AdminScreen() {
         )}
         {saved && <p className="mv-ok">{saved}</p>}
       </section>
+      )}
 
       <QuestionBank />
       </>
       )}
       {tab === 'students' && (
       <>
+      {!hideUnbuilt && (
       <section>
         <h2>Flagged and contested (sample)</h2>
         {flagged.length === 0 ? (
@@ -370,6 +374,7 @@ export default function AdminScreen() {
           </ul>
         )}
       </section>
+      )}
 
       <LiveFlags />
 
