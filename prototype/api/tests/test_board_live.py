@@ -147,6 +147,10 @@ def test_answers_are_graded_on_the_server(live, monkeypatch):
         ws.send_json({"type": "answer", "session_id": session, "beat": 2, "response": "3"})
         graded = collect(ws, until="graded")[-1]
         assert (graded["correct"], graded["done"]) == (True, True)
+        # the lesson closes on a spoken line after the feedback, never a silent cut to the end card
+        says = [ws.receive_json(), ws.receive_json()]
+        assert [e["type"] for e in says] == ["say", "say"]
+        assert "1 of 2" in says[1]["text"]
 
 
 def test_interrupt_stops_queued_audio(live, monkeypatch):
@@ -213,7 +217,7 @@ def test_sse_fallback_emits_the_same_events(live, monkeypatch):
     got = tc.post("/api/board/live/answer",
                   json={"student_id": STUDENT, "session_id": session, "beat": 0, "response": "5"}).json()["events"]
     graded = next(e for e in got if e["type"] == "graded")
-    assert graded["correct"] is True and graded["done"] is True  # placement right: the lesson is done
+    assert graded["correct"] is True and graded["done"] is False  # placement right: the lesson still goes on
     assert tc.post("/api/board/live/interrupt",
                    json={"student_id": STUDENT, "seq": say["seq"], "spoken_upto_ms": 0}).json()["stored"] is True
 
