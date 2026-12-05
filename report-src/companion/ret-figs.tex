@@ -1,0 +1,16 @@
+\input{companion/retention-data}
+% Variant A: linear days 0-120; source: facts/gen_retention.py (engine/review.py formula)
+\newcommand{\retA}{%
+\begin{tikzpicture}[x=1.15mm,y=62mm]
+ \foreach \y in {0,0.25,0.5,0.75,1}{\draw[gray!25](0,\y)--(121,\y);\node[left,font=\normalsize]at(0,\y){\pgfmathprint{int(\y*100)}\%};}
+ \foreach \x in {0,30,60,90,120}{\node[below,font=\normalsize]at(\x,0){\x};}
+ \draw[dashed,codeline,line width=0.7pt](0,0.9)--(121,0.9);
+ \node[codeline,font=\normalsize,anchor=south east,fill=white,inner sep=1pt]at(121,0.9){review due at 90\% recall};
+ \draw[llmline,line width=1.2pt]plot[domain=0:120]coordinates{\dataNoReview};
+ \foreach \s in {A,B,C,D,E,F,G}{\draw[codeline,line width=1.4pt]plot coordinates{\csname dataSaw\s\endcsname};}
+ \foreach \x in {0,1,4,11,25,55,115}{\fill[codeline](\x,1)circle(0.8mm);}
+ \node[llmline,font=\normalsize\bfseries,anchor=west]at(9,0.12){Without review: recall is 55\% by day 10 and 31\% by day 40};
+ \node[codeline,font=\normalsize\bfseries,anchor=west]at(8,0.72){Reviews at days 1, 4, 11, 25, 55, 115};
+ \node[rotate=90,font=\normalsize]at(-12,0.5){Expected recall};
+ \node[font=\normalsize]at(60,-0.17){Days since first learning};
+\end{tikzpicture}}
