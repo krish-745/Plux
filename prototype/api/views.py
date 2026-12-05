@@ -168,6 +168,13 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     }
 
 
+def _reviews_due(w: World, sid: str, wk: dict) -> list:
+    """The plan's reviews plus CoreLoop's FSRS reviews due now (core_loop_runtime), once each, plan order first."""
+    from prototype.api import core_loop_runtime
+
+    return list(dict.fromkeys([*(wk.get("reviews_due") or []), *core_loop_runtime.due_topics(w, sid)]))
+
+
 def week(w: World, sid: str) -> dict:
     from prototype.api.assessment_formats import assessment_formats
 
@@ -197,7 +204,7 @@ def week(w: World, sid: str) -> dict:
         "budget_minutes": wk.get("budget_minutes") or wk.get("budget"),
         "minutes": sum(b["minutes"] for b in blocks),
         "blocks": blocks,
-        "reviews_due": wk.get("reviews_due", []),
+        "reviews_due": _reviews_due(w, sid, wk),
         "no_material": [{"topic": t, "name": topic_name(t)} for t in (wk.get("no_material") or [])][:50],
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": list(dict.fromkeys([*(wk.get("deferred") or []), *calendar_deferred])),

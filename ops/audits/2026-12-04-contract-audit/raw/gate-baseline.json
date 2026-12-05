@@ -1469,6 +1469,233 @@
     }
    }
   },
+  "/api/students/{sid}/learning": {
+   "get": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Learning",
+    "description": "CoreLoop's state for every topic this student has answered on, and the reviews due now.",
+    "operationId": "learning_api_students__sid__learning_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Learning Api Students  Sid  Learning Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/blocks/{topic}/next": {
+   "post": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Next Question",
+    "description": "One question for this topic: the open one if there is one (a reload gets the same question), else CoreLoop's\npick. `question` is null with a `reason` when there is nothing to ask (proven and not due, or no questions).",
+    "operationId": "next_question_api_students__sid__blocks__topic__next_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Topic"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Next Question Api Students  Sid  Blocks  Topic  Next Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/attempts/{attempt_id}/hint": {
+   "post": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Attempt Hint",
+    "description": "A stored hint (rungs 1-2) or the first solution step (rung 3), counted on the attempt before any answer.",
+    "operationId": "attempt_hint_api_students__sid__attempts__attempt_id__hint_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "attempt_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Attempt Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/prototype__api__core_loop_runtime__HintReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Attempt Hint Api Students  Sid  Attempts  Attempt Id  Hint Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/attempts/{attempt_id}/answer": {
+   "post": {
+    "tags": [
+     "core-loop"
+    ],
+    "summary": "Answer",
+    "description": "Grade on the server and record the answer once. The same answer sent again returns the first result; a\ndifferent one for an answered question is a 409.",
+    "operationId": "answer_api_students__sid__attempts__attempt_id__answer_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "attempt_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Attempt Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AttemptAnswer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Answer Api Students  Sid  Attempts  Attempt Id  Answer Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/onboarding/{draft_id}/teachable": {
    "get": {
     "tags": [
@@ -10034,7 +10261,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/HintReq"
+        "$ref": "#/components/schemas/prototype__api__main__HintReq"
        }
       }
      }
@@ -13284,6 +13511,54 @@
     ],
     "title": "AssessIn"
    },
+   "AttemptAnswer": {
+    "properties": {
+     "response": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Response"
+     },
+     "seconds": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Seconds",
+      "default": 0
+     },
+     "shown": {
+      "type": "boolean",
+      "title": "Shown",
+      "default": false
+     },
+     "session": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Session"
+     }
+    },
+    "type": "object",
+    "title": "AttemptAnswer"
+   },
    "AttemptRef": {
     "properties": {
      "attempt_id": {
@@ -14461,41 +14736,6 @@
     "additionalProperties": false,
     "type": "object",
     "title": "Handin"
-   },
-   "HintReq": {
-    "properties": {
-     "rung": {
-      "type": "integer",
-      "maximum": 3.0,
-      "minimum": 1.0,
-      "title": "Rung",
-      "default": 1
-     },
-     "student_id": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Student Id"
-     },
-     "session": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Session"
-     }
-    },
-    "type": "object",
-    "title": "HintReq"
    },
    "IssuedCheck": {
     "properties": {
@@ -17384,6 +17624,19 @@
     ],
     "title": "WeekRequest"
    },
+   "prototype__api__core_loop_runtime__HintReq": {
+    "properties": {
+     "rung": {
+      "type": "integer",
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "Rung",
+      "default": 1
+     }
+    },
+    "type": "object",
+    "title": "HintReq"
+   },
    "prototype__api__engine2__loop_router__Answer": {
     "properties": {
      "item_id": {
@@ -17606,6 +17859,41 @@
      "item_id"
     ],
     "title": "Answer"
+   },
+   "prototype__api__main__HintReq": {
+    "properties": {
+     "rung": {
+      "type": "integer",
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "Rung",
+      "default": 1
+     },
+     "student_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Student Id"
+     },
+     "session": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Session"
+     }
+    },
+    "type": "object",
+    "title": "HintReq"
    },
    "prototype__api__onboarding__CheckAnswer": {
     "properties": {

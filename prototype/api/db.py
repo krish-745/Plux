@@ -320,6 +320,9 @@ def migrate() -> None:
 
         conn.execute(spoken.SCHEMA)
         conn.execute(pending.SCHEMA)
+        from prototype.api import core_loop_runtime  # the live learning engine's cl_* tables
+
+        core_loop_runtime.migrate(conn)
         vectors.migrate(conn)  # pgvector; a database without it means vectors are off, nothing else changes
         for f in sorted(QGEN_MIGRATIONS.glob("*.sql")):  # 6.4: the question bank lives in the same database
             conn.execute(f.read_text(encoding="utf-8"))

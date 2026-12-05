@@ -59,6 +59,7 @@ from prototype.api import (
     livesim,
     onboarding,
     onboarding_v4,
+    core_loop_runtime,
     outside,
     progress,
     mock,
@@ -133,6 +134,7 @@ async def lifespan(app: FastAPI):
     kg_read.preload()
     world()
     admin_edit.sync(world(), force=True)  # C1: re-apply retired questions and pick up Adminer edits made while down
+    core_loop_runtime.start(world())  # the live learning engine: its bank from the synced catalogue, the nightly job
     threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
     threading.Thread(target=retrieve.embed_on_start, daemon=True).start()  # vectors seed + missing rows; search is word-only until then
     from prototype.api import course_map
@@ -163,6 +165,7 @@ app.include_router(academic_record.router)  # T198 academic record (Plan: degree
 app.include_router(transcript_routes.router)  # T205 upload and confirm
 app.include_router(source_material.router)  # T221/T222 teaching sources and passages
 app.include_router(onboarding.router)
+app.include_router(core_loop_runtime.router)  # CoreLoop practice: one question at a time, graded on the server
 app.include_router(onboarding_v4.router)  # the chat onboarding (frontend riff onboarding/v5)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
@@ -1587,7 +1590,8 @@ def admin_status() -> dict:
             "degraded": degraded.summary(), "failed_jobs": jobs.failed(10),
             # T156 (F2): today's real calls, embeddings and dollars against the caps, and the students nearest theirs
             "budget": llm_budget(),
-            "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
+            "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"],
+                       "learning": core_loop_runtime.status()},  # the live learning engine, its bank and versions
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,
             "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}
