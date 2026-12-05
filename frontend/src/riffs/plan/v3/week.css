@@ -11,7 +11,7 @@
 
 .pw-shape { --pw-gap: 14px; margin-top: 40px; }
 .pw-stacks, .pw-foots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--pw-gap); }
-.pw-stacks { position: relative; height: var(--pw-floor); box-shadow: inset 0 -1px 0 rgb(var(--paper-rgb) / 0.16); }
+.pw-stacks { position: relative; height: var(--pw-floor); overflow: hidden; box-shadow: inset 0 -1px 0 rgb(var(--paper-rgb) / 0.16); }
 
 /* the daily share: a faint line across every day at the height that keeps the week on budget */
 .pw-share { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed rgb(var(--paper-rgb) / 0.14); pointer-events: none; }

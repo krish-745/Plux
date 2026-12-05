@@ -15,6 +15,7 @@ import { findSkill } from '@/base/journey'
 import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
 import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
+import { ApiError } from '@/api/client'
 import { approvePlanProposal, declinePlanProposal, reloadPlan } from './api'
 import { Ask, Head } from './parts'
 import './week.css'
@@ -65,13 +66,18 @@ function LiveProposal() {
   useTrack(plan)
   const p = plan.live?.proposals.list[0]
   const [done, setDone] = useState<'yes' | 'no' | null>(null)
+  const [busy, setBusy] = useState(false)
   if (!p) return null
   const pv = p.preview ?? {}
   const list = (xs?: string[]) => (xs ?? []).slice(0, 3).join(', ')
   const q = p.kind === 'revert' ? `Put back an earlier change${p.payload?.version != null ? ` (v${p.payload.version})` : ''}?` : pv.added?.length ? `Add ${list(pv.added)} to your week?` : pv.removed?.length ? `Take ${list(pv.removed)} out of your week?` : pv.moved?.length ? `Move ${list(pv.moved)}?` : `${(p.kind ?? 'A change to your plan').replace(/_/g, ' ')}?`
   const decide = (yes: boolean) => {
-    setDone(yes ? 'yes' : 'no')
-    void (yes ? approvePlanProposal(p.id) : declinePlanProposal(p.id)).then(() => reloadPlan()).catch(() => { setDone(null); toast('Couldn’t save that. Try again.') })
+    if (busy) return
+    setBusy(true)
+    void (yes ? approvePlanProposal(p.id) : declinePlanProposal(p.id))
+      .then(() => { setDone(yes ? 'yes' : 'no'); return reloadPlan() })
+      .catch((e) => toast('Couldn’t save that', { description: e instanceof ApiError ? `${e.status}: ${e.body.slice(0, 160)}` : 'the server didn’t answer' }))
+      .finally(() => setBusy(false))
   }
   return (
     <div className="pl-week-note">
@@ -206,7 +212,7 @@ function Shape() {
           {ds.map((d, i) => {
             const total = d.sessions.reduce((a, s) => a + s.m, 0)
             return (
-              <div key={d.d} className={cx('pw-stack', i === 0 && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
+              <div key={d.d} className={cx('pw-stack', (d.d === 'Today' || (!lw && i === 0)) && 'now')} aria-label={`${d.d} ${d.date}, ${total ? fmtMin(total) : 'free'}`} role="group">
                 {total > 0 && <span className="pw-total">{fmtMin(total)}{!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && <em> +20?</em>}</span>}
                 {!lw && d.d === 'Thu' && plan.proposal === 'proposed' && plan.scenario !== 'exam' && (
                   <span className="pw-blk pw-ghost k-elite" style={{ height: Math.max(MIN_H, 20 * px) } as CSSProperties} aria-label="Proposed: timed sets, 20 min, if you add them">
@@ -222,7 +228,7 @@ function Shape() {
         </div>
         <div className="pw-foots">
           {ds.map((d, i) => (
-            <div key={d.d} className={cx('pw-foot', i === 0 && 'now')}>
+            <div key={d.d} className={cx('pw-foot', (d.d === 'Today' || (!lw && i === 0)) && 'now')}>
               <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
               <div className="pw-weather">
                 {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
