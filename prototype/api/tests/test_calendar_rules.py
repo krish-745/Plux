@@ -180,6 +180,9 @@ def test_autumn_calendar_rules_cover_every_day_and_keep_source_facts():
                       if block.get("reason") == "BRIDGE_VERIFY")
         assert "goal-new" not in {block["micro"] for block in selected}
         assert total and revised / total >= CALENDAR_RULES["exam_revision_share"]
+        # D08: a new student (no revision blocks yet) still gets something on an exam-window day
+        fresh, _ = calendar_student.adjust_week(_class_blocks(), 210, context, revision_blocks=[])
+        assert fresh
 
 
 def test_every_exam_block_has_a_preparation_and_recovery_ramp():
