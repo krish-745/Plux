@@ -810,6 +810,34 @@ class World:
                 if cur.fetchone()["ok"]:
                     cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
 
+    def remove_student(self, sid: str) -> dict:
+        """Dev tools: delete a student who joined through onboarding, everywhere `drop` reaches plus every public
+        table with a student_id column (p1_onboarding included), so onboarding can be run again from nothing.
+        Seed students and copies are refused: the seed comes back only through the admin reset."""
+        if sid in self.raw or sid in self.seed_ids:
+            raise ValueError(f"{sid} is a seed student; use the admin reset")
+        if "~" in sid:
+            raise ValueError("a copy is dropped, not removed")
+        removed: dict[str, int] = {}
+        with self.lock:
+            for t in ("students", "evidence_log", "student_skill_state", "plan_versions"):
+                n = self.store.db.execute(f"DELETE FROM {t} WHERE student_id=?", (sid,)).rowcount
+                if n:
+                    removed[f"engine.{t}"] = n
+            self.store.db.commit()
+        with db.cursor() as cur:
+            cur.execute("SELECT table_name FROM information_schema.columns WHERE table_schema='public' "
+                        "AND column_name='student_id' ORDER BY table_name")
+            tables = [r["table_name"] for r in cur.fetchall()]
+            for t in tables:
+                cur.execute(f'DELETE FROM "{t}" WHERE student_id=%s', (sid,))
+                if cur.rowcount:
+                    removed[t] = cur.rowcount
+        from prototype.api import offrecord
+
+        offrecord.forget_student(sid)
+        return removed
+
     @staticmethod
     def _refused(out: dict) -> dict:
         detail = out["detail"]

@@ -648,6 +648,7 @@ export default function Flow() {
     const rv: ApiReveal = out.reveal
     setFinished(true) // the draft is closed now: no more Edits
     try {
+      localStorage.setItem('funda.sid', rv.student_id) // the key sid() reads, so every page after this shows them
       localStorage.setItem('funda-student-id', rv.student_id)
     } catch {
       /* private mode: the id is still on screen */
@@ -657,7 +658,7 @@ export default function Flow() {
     await ask<void>((done) => <PlanCard reveal={rv} onDone={() => done(undefined, t('planGo'))} />)
     setStage('out')
     await wait(reduced() ? 0 : 900)
-    window.location.assign('/mvp#today')
+    window.location.assign(`/riffs/today/v2?sid=${encodeURIComponent(rv.student_id)}`)
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */
