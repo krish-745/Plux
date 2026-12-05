@@ -85,12 +85,8 @@ def _save_report_card(conn, sid, project_id, task, report):
     """Save the code-authored card in the same transaction as project completion."""
     block_id = uuid5(NAMESPACE_URL, f"funda:studio:{project_id}")
     with conn.cursor() as cur:
-        notebook._lock_student(cur, sid)
-        cur.execute("""INSERT INTO p1_notebook_versions
-                       (student_id, block_id, version, kind, source_id, author, content)
-                       VALUES (%s, %s, 1, 'scene', %s, 'verbatim', %s) ON CONFLICT DO NOTHING""",
-                    (sid, block_id, task.id, Jsonb({"title": task.title, "report": report,
-                                                  "studio_project_id": str(project_id)})))
+        notebook.save_scene_once(cur, sid, block_id, task.id,
+                                 {"title": task.title, "report": report, "studio_project_id": str(project_id)})
 
 
 @router.get("/tasks")

@@ -78,7 +78,8 @@ def test_fake_mode_classification_works_without_a_provider(monkeypatch, tmp_path
 def test_flag_off_leaves_studio_out_of_app():
     from prototype.api.main import app
 
-    assert not any("/studio" in path for path in app.openapi()["paths"])
+    # the Studio feature's own routes; Arena's studio hand-in (/arena/studio/...) is a different, always-on route
+    assert not any(path.startswith("/api/students/{sid}/studio") for path in app.openapi()["paths"])
     assert TestClient(app).get("/api/students/S026/studio/tasks").status_code == 404
 
 
