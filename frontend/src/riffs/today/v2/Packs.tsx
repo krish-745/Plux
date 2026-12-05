@@ -9,11 +9,10 @@ import { useState, type CSSProperties } from 'react'
 import { cx } from '@/base/cx'
 import Count from '@/base/Count'
 import { GlassBadge } from '@/base/glass'
-import { activeSkills } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { openPack } from '@/mvp/holo/Pack'
 import { type Pack, type Tier } from './data'
-import { act, liveOn, packsOf, today } from './state'
+import { act, liveOn, packSkill, packsOf, today } from './state'
 
 /* the pouch's own colourways (pouch.ts SKINS), one per tier */
 const SKIN: Record<Tier, string> = { bronze: '#b4553d', silver: '#4f7446', gold: '#c9752a' }
@@ -41,7 +40,7 @@ function Slot({ p, onHint }: { p: Pack; onHint: (s: string | null) => void }) {
     return <li className="td-sock empty" {...hover}><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note"><span className="ui-status" data-state="done">{p.word} opened</span></span></span></span></li>
   }
   const open = (el: HTMLElement) => {
-    const skill = activeSkills()[0]
+    const skill = packSkill(today, p.word)
     if (!skill) return
     act.openPack(p.tier)
     void openPack(skill, { home: el })
