@@ -1222,7 +1222,7 @@
      "onboarding"
     ],
     "summary": "Check Skip",
-    "description": "The student would rather not be checked now. Claims stay \"you said\", nothing is recorded as tested.",
+    "description": "The student would rather not be checked now. The rest of the check is skipped: claims stay \"you said\", and answers\nalready given stay as placement evidence (build_profile reads them). `finish` works after this.",
     "operationId": "check_skip_api_onboarding__draft_id__check_skip_post",
     "parameters": [
      {
@@ -10673,6 +10673,160 @@
     }
    }
   },
+  "/api/students/{sid}/pass": {
+   "get": {
+    "summary": "Pass Front",
+    "description": "The You page's pass front (intro, tags, what they can teach), as onboarding's finish saved it.",
+    "operationId": "pass_front_api_students__sid__pass_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Pass Front Api Students  Sid  Pass Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/topics/{topic}/check": {
+   "get": {
+    "summary": "Topic Check",
+    "description": "A short gradable check for one topic. Questions only: the answers come back after grading.",
+    "operationId": "topic_check_api_students__sid__topics__topic__check_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Topic"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Topic Check Api Students  Sid  Topics  Topic  Check Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/topics/{topic}/check/answers": {
+   "post": {
+    "summary": "Topic Check Answers",
+    "description": "Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the\nstudent where they stand and writes no evidence.",
+    "operationId": "topic_check_answers_api_students__sid__topics__topic__check_answers_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Topic"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlockAnswers"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Topic Check Answers Api Students  Sid  Topics  Topic  Check Answers Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/items/{item_id}/hint": {
    "post": {
     "summary": "Hint",
@@ -11988,6 +12142,16 @@
       "schema": {
        "type": "string",
        "title": "Sid"
+      }
+     },
+     {
+      "name": "include_notebook",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Notebook"
       }
      }
     ],
@@ -15166,11 +15330,7 @@
     "properties": {
      "goal": {
       "type": "string",
-      "enum": [
-       "backend",
-       "quant",
-       "founder"
-      ],
+      "maxLength": 60,
       "title": "Goal",
       "default": "backend"
      },
