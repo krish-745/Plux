@@ -167,7 +167,8 @@ export function gradeMock(qs: LiveQ[], picks: Picks, grading: MockGrading | null
   const byId = new Map((grading?.results ?? []).map((r) => [r.item_id, r]))
   return qs.map((q) => {
     const r = byId.get(q.id)
-    // GAP: unanswered items get no result, so their answer stays unknown (backend: no route reveals an item's key).
+    // GAP (backend): POST /mock/answers returns no result for a blank, so its answer stays unknown here. The past-paper
+    // route does return one (with answer_index), so a paper's blanks show their answer.
     if (!r) return q
     const pick = picks[q.id]
     let right = q.format === 'numeric' ? -1 : typeof r.answer_index === 'number' && r.answer_index >= 0 ? r.answer_index : answerIndex(r.answer, q.options)

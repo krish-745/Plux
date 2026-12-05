@@ -238,7 +238,8 @@ function MockRoom({ paper }: { paper?: string }) {
       setGrades(gradesNow)
     }
     const m = markLive(qs, answers, gradesNow)
-    // GAP: the result lives in memory (arena.results); no route lists past mock results (backend).
+    // GAP (frontend): the result here lives in memory (arena.results). The server records the run, and GET /arena/ lists it
+    // under `played` (the v1 page reads it); this /mvp screen's Past results isn't wired to it yet.
     addResult({ room: 'oa', title: set.result, state: 'done', agreed: `${m.right} of ${m.of} right`, level: Math.max(1, Math.round((m.right / m.of) * 4)) })
     setPhase('results')
     window.scrollTo(0, 0)
@@ -1348,8 +1349,9 @@ function PracticeRoom() {
   const [rung, setRung] = useState(0)
   const [checked, setChecked] = useState(false)
   const [log, setLog] = useState<{ ok: boolean; hints: number }[]>([])
-  // GAP (T279 row 14): this hint ladder runs on the sample PRACTICE set, so nothing here is posted. The live questions are
-  // in the rapid-fire room (#arena/rapid); live practice with hints needs a block's item ids (POST /blocks/{topic}/answers).
+  // GAP (frontend, T279 row 14): this hint ladder runs on the sample PRACTICE set, so nothing here is posted. The routes
+  // exist (GET /arena/practice/{room}, .../check, .../finish, POST /api/items/{id}/hint) and the v1 Practice room uses
+  // them; this /mvp room isn't wired to them yet.
   const q = PRACTICE[at]
   if (!q) {
     const clean = log.filter((l) => l.ok && !l.hints).length
