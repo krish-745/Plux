@@ -1,0 +1,80 @@
+{
+ "course_id": "ups_l1_history_culture",
+ "course_name": "History, art and culture",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_ancient_medieval",
+   "name": "Ancient and medieval India",
+   "children": [
+    {
+     "id": "ups_ancient_india",
+     "name": "Ancient India: Indus Valley to the Guptas"
+    },
+    {
+     "id": "ups_medieval_india",
+     "name": "Medieval India: Sultanate, Mughals and regional kingdoms",
+     "requires": [
+      "ups_ancient_india"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_modern_india",
+   "name": "Modern India and the freedom struggle",
+   "children": [
+    {
+     "id": "ups_colonial_rule",
+     "name": "Colonial rule and its economic impact"
+    },
+    {
+     "id": "ups_freedom_struggle",
+     "name": "The national movement and its phases",
+     "requires": [
+      "ups_colonial_rule"
+     ]
+    },
+    {
+     "id": "ups_post_independence",
+     "name": "Consolidation after independence",
+     "requires": [
+      "ups_freedom_struggle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_art_culture",
+   "name": "Art and culture",
+   "children": [
+    {
+     "id": "ups_architecture_sculpture",
+     "name": "Architecture and sculpture"
+    },
+    {
+     "id": "ups_performing_arts_literature",
+     "name": "Performing arts, literature and religions"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_world_history",
+   "name": "World history",
+   "children": [
+    {
+     "id": "ups_world_history_revolutions",
+     "name": "Industrial revolution, world wars and decolonisation"
+    },
+    {
+     "id": "ups_migration_diaspora",
+     "name": "Migration and the South Asian diaspora"
+    }
+   ]
+  }
+ ]
+}

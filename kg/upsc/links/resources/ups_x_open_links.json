@@ -1,0 +1,239 @@
+{
+ "course": {
+  "id": "ups_x_open_links",
+  "name": "Open reading links for UPSC skills without held files",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_l_001",
+   "title": "Carbon price",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Carbon_price",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_carbon_pricing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_002",
+   "title": "Emissions trading",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Emissions_trading",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_carbon_pricing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_003",
+   "title": "Indian rock-cut architecture",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Indian_rock-cut_architecture",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_architecture_sculpture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_004",
+   "title": "Hindu temple architecture",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Hindu_temple_architecture",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_architecture_sculpture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_005",
+   "title": "Indian classical dance",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Indian_classical_dance",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_performing_arts_literature",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_006",
+   "title": "Indian classical music",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Indian_classical_music",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_performing_arts_literature",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_007",
+   "title": "Geography of India",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Geography_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_mapping_locations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_008",
+   "title": "List of rivers of India",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/List_of_rivers_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_mapping_locations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_009",
+   "title": "Rate (mathematics)",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Rate_(mathematics)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_rates_work_time",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_010",
+   "title": "Harmonic mean",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Harmonic_mean",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_rates_work_time",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_011",
+   "title": "Data and information visualization",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikipedia.org/wiki/Data_and_information_visualization",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_data_interpretation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  },
+  {
+   "id": "ups_l_012",
+   "title": "Percentage",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ups_data_interpretation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude (T245 gap fill)"
+   }
+  }
+ ]
+}

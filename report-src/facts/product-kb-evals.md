@@ -1,0 +1,16 @@
+# Product, survey, KB, evals (helper fact sheet, v2-final 432525a2). Aggregates only.
+Problem (docs/product/why.md): many branch/elective choices, little guidance; goals unstable; useful electives found late via seniors; self-study stops at exams; free resources unordered; AI tools generic, not tied to the institute. Positioning "learn anywhere, prove here".
+Personas (fictional, docs/product/students.md s6): Riya switcher Mech Y2; Kabir builder CS Y3; Meher explorer CS Y1.
+Scope drift: scope.md says 2 programmes; KB covers 4 (CSE, AI&DS, Mech, Econ) per docs/data-completeness-report.md -> TODO which the report claims.
+Survey (ops/insights/I-508, evals/survey_counts.py): anonymous opt-in form, 18+; 97 responses, 92 used (5 no consent), 3 Dec. Q5 goal: software/IT 29 (32%), AI/ML/data 19 (21%), undecided 10 (11%). Q9 goal changes: never 43 (47%), once 27 (29%), twice+ 22 (24%). Q10 nothing yet in 3 months 33 (36%). Q16 no mock/timed sets 58 (63%). Q15 plans dropped last sem: once 34 (37%), twice+ 30 (33%). Q21 AI chat tools 72 (78%), YouTube 63 (68%). Q13 pushed to strength outside interests: yes 48 (52%). Q20 never online courses 72 (78%).
+Requirements: MVP-01..13 (scope.md); DEMO-01..09; NFR-01 next step without waiting on model; NFR-02 first lesson ~3 s; NFR-03 plan ~10 s; NFR-04 no error on timeout; NFR-05 same state same plan. Measures M-01..13 all [untested]: M-02 first proof <10 min; M-03 plans valid 100%; M-07 <=12 questions; M-08 10/10 grading agreement.
+Learning: loop Plan, Do, Prove, Adapt at session/week/semester gears (loop.md). Surfaces Today, Notebook, Plan, Arena, You + onboarding (story intake -> claims; placement <=12 questions). Help lowers evidence strength, never costs points (BRD-15).
+KB (docs/data-completeness-report.md, 2 Dec, "release status incomplete"): 4,987 notes with source docs. Catalogue/courses with notes/with PYQs: CSE 129/30/29; AI&DS 126/30/30; Mech 111/29/27; Econ 108/24/21. Questions 11,129 packaged, 6,733 machine-checked (60.5%); past papers 3,268 (278 checked, 8.5%); generated 4,963 (4,949 checked). 1,141 PYQs lack exam year. Release gates kg/releases/bank_v59.json: G1 15,045 pass/1,603 fail; G3 2,276/12; G4 10,015 pass/467 no receipt; G2,G5-G9 not built. data/sources.csv 322 lines, licence mostly unknown. kg/audit sample: 0 labels assessed -> no accuracy result. Schema kg/SCHEMA.md.
+Evals (evals/out unless noted):
+- metamorphic (1 Dec) PASS: fewer_hours 97/97; better_prereq_score 97/97; removed_course 96/96; goal_switch 132/132; nearer_exam not implemented.
+- side_questions (16 Nov, real): 20 q, 15 answerable, 0 made up, 0 wrongly declined, 4 declined, 20/20 returned to plan.
+- cost_latency: fake mode only -> no real cost (TODO).
+- noncreep_forget: 0/9 bait offers stored; 0/9 forgets kept fact; 3 runs.
+- t020_plus sim1: 63 students, 15 cards, seeds 1-3; baseline false_proven 0.0666 (sd 0.0071), proven_share 0.4709.
+- README only (no JSON): half-weight replay false proofs 18/44 (40.9%) > 5% ceiling; sim-1 bars calibration gap 0.021, decay drop 0.22, practice gain 0.21, semester corr 0.52; diagnose median 4 questions, belief within 0.15 of truth 37% (guess 16%); keyword parser exact 42/87, recall 0.43.
+- No result file: data_quality, retrieval_port, plux, bank_readiness, judge, compare, students, scorecard.

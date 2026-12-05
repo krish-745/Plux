@@ -1,0 +1,1199 @@
+{
+ "course": {
+  "id": "ups_x_prs_legislative_research_bills_budgets_vital_stats_monthly_p",
+  "name": "PRS Legislative Research (Bills, Budgets, Vital Stats, Monthly Policy Reviews)",
+  "url": "https://prsindia.org/",
+  "licence": "CC-BY-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_b818eba1a07a",
+   "title": "Code on Wages (Central) Rules, 2026",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://prsindia.org/billtrack/code-on-wages-central-rules-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b818eba1a07a",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_welfare_schemes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_33bc6f0ecfe4",
+   "title": "Foreign Contribution (Regulation) Amendment Rules, 2026",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://prsindia.org/billtrack/foreign-contribution-regulation-amendment-rules-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_33bc6f0ecfe4",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e0d9c8a494f8",
+   "title": "Industrial Relations (Central) Rules, 2026",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://prsindia.org/billtrack/industrial-relations-central-rules-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e0d9c8a494f8",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_vulnerable_sections",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f22574b9238b",
+   "title": "The Andhra Pradesh Reorganisation (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://prsindia.org/billtrack/the-andhra-pradesh-reorganisation-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f22574b9238b",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9033983c1ce6",
+   "title": "The Central Armed Police Forces (General Administration) Bill, 2026",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://prsindia.org/billtrack/the-central-armed-police-forces-general-administration-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9033983c1ce6",
+   "covers": [
+    {
+     "skill": "ups_security_challenges",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_654fcbb89ed2",
+   "title": "The Central Excise (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://prsindia.org/billtrack/the-central-excise-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_654fcbb89ed2",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b9789808f40b",
+   "title": "The Constitution (130th Amendment) Bill, 2025 [Removal of Ministers upon Detention]",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://prsindia.org/billtrack/the-constitution-one-hundred-and-thirtieth-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b9789808f40b",
+   "covers": [
+    {
+     "skill": "ups_basic_structure",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4f2f9f3de697",
+   "title": "The Constitution (131st Amendment) Bill, 2026 [Delimitation Bills of 2026]",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4f2f9f3de697",
+   "covers": [
+    {
+     "skill": "ups_basic_structure",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f5f6ea3ee45d",
+   "title": "The Constitution (132nd Amendment) Bill, 2026 [Delimitation Bills of November 2026]",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f5f6ea3ee45d",
+   "covers": [
+    {
+     "skill": "ups_basic_structure",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c4dbe43b16dc",
+   "title": "The Corporate Laws (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://prsindia.org/billtrack/the-corporate-laws-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c4dbe43b16dc",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_845007cd78d4",
+   "title": "The Delimitation (Second) Bill, 2026",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://prsindia.org/billtrack/the-delimitation-second-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_845007cd78d4",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3ac0b96b7965",
+   "title": "The Delimitation Bill, 2026",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://prsindia.org/billtrack/the-delimitation-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3ac0b96b7965",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c400408c110e",
+   "title": "The Draft Electricity (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://prsindia.org/billtrack/the-draft-electricity-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c400408c110e",
+   "covers": [
+    {
+     "skill": "ups_energy_technology",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_580e6641f076",
+   "title": "The Foreign Contribution (Regulation) Amendment Bill, 2026",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://prsindia.org/billtrack/the-foreign-contribution-regulation-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_580e6641f076",
+   "covers": [
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bdba96d48398",
+   "title": "The Government of Union Territories (Amendment) Bill, 2025 [Removal of Ministers upon Detention]",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://prsindia.org/billtrack/the-government-of-union-territories-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bdba96d48398",
+   "covers": [
+    {
+     "skill": "ups_executive_judiciary",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a1349b784a7d",
+   "title": "The Health Security se National Security Cess Bill, 2025",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://prsindia.org/billtrack/the-health-security-se-national-security-cess-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a1349b784a7d",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6642bc02eea9",
+   "title": "The Income-Tax (No.2) Bill, 2025",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://prsindia.org/billtrack/the-income-tax-no2-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6642bc02eea9",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_601f7dd18d09",
+   "title": "The Indian Institutes of Management (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://prsindia.org/billtrack/the-indian-institutes-of-management-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_601f7dd18d09",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_federalism",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e72e4c0a0593",
+   "title": "The Indian Ports Bill, 2025",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://prsindia.org/billtrack/the-indian-ports-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e72e4c0a0593",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5d1617cde0bf",
+   "title": "The Indian Statistical Institute Bill, 2026",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://prsindia.org/billtrack/the-indian-statistical-institute-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5d1617cde0bf",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_607afa781192",
+   "title": "The Industrial Relations Code (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://prsindia.org/billtrack/the-industrial-relations-code-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_607afa781192",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5f8deac70e47",
+   "title": "The Insolvency and Bankruptcy Code (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://prsindia.org/billtrack/the-insolvency-and-bankruptcy-code-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5f8deac70e47",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_69596343809e",
+   "title": "The Jammu and Kashmir Reorganisation (Amendment) Bill, 2025 [Removal of Ministers upon Detention]",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://prsindia.org/billtrack/the-jammu-and-kashmir-reorganisation-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_69596343809e",
+   "covers": [
+    {
+     "skill": "ups_executive_judiciary",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_84572f32d3d9",
+   "title": "The Jan Vishwas (Amendment of Provisions) Bill, 2025",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://prsindia.org/billtrack/the-jan-vishwas-amendment-of-provisions-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_84572f32d3d9",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_869ca91ee320",
+   "title": "The Jan Vishwas (Amendment of Provisions) Bill, 2026",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://prsindia.org/billtrack/the-jan-vishwas-amendment-of-provisions-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_869ca91ee320",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1912f4cf2474",
+   "title": "The Kerala (Alteration of Name) Bill, 2026",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://prsindia.org/billtrack/the-kerala-alteration-of-name-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1912f4cf2474",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ca080d2cc489",
+   "title": "The Manipur Goods and Services Tax (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://prsindia.org/billtrack/the-manipur-goods-and-services-tax-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ca080d2cc489",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_41657225e4ef",
+   "title": "The Manipur Goods and Services Tax (Second Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://prsindia.org/billtrack/the-manipur-goods-and-services-tax-second-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_41657225e4ef",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9155e6ad59af",
+   "title": "The Micro, Small and Medium Enterprises Development (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://prsindia.org/billtrack/the-micro-small-and-medium-enterprises-development-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9155e6ad59af",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a843afdc5da9",
+   "title": "The Mines and Minerals (Development and Regulation) Amendment Bill, 2025",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://prsindia.org/billtrack/the-mines-and-minerals-development-and-regulation-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a843afdc5da9",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7b67a1301ee7",
+   "title": "The Mines and Minerals (Development and Regulation) Amendment Bill, 2026",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://prsindia.org/billtrack/the-mines-and-minerals-development-and-regulation-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7b67a1301ee7",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f7322d01c3a0",
+   "title": "The National Anti-Doping (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://prsindia.org/billtrack/the-national-anti-doping-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f7322d01c3a0",
+   "covers": [
+    {
+     "skill": "ups_constitutional_bodies",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_59db116045ce",
+   "title": "The National Co-operative Development Corporation (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://prsindia.org/billtrack/the-national-co-operative-development-corporation-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_59db116045ce",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6130e2405eea",
+   "title": "The National Sports Governance Bill, 2025",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://prsindia.org/billtrack/the-national-sports-governance-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6130e2405eea",
+   "covers": [
+    {
+     "skill": "ups_constitutional_bodies",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ecb529b5a8cc",
+   "title": "The Occupational Safety, Health and Working Conditions (Central) Rules, 2026",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://prsindia.org/billtrack/the-occupational-safety-health-and-working-conditions-central-rules-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ecb529b5a8cc",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_87b50ff29a6b",
+   "title": "The Prevention of Insults to National Honour (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://prsindia.org/billtrack/the-prevention-of-insults-to-national-honour-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_87b50ff29a6b",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_67e09e91186a",
+   "title": "The Promotion and Regulation of Online Gaming Bill, 2025",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://prsindia.org/billtrack/the-promotion-and-regulation-of-online-gaming-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_67e09e91186a",
+   "covers": [
+    {
+     "skill": "ups_it_cyber",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_03e8730547b7",
+   "title": "The Public Examinations (Prevention of Unfair Means) Amendment Bill, 2026",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://prsindia.org/billtrack/the-public-examinations-prevention-of-unfair-means-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_03e8730547b7",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2c1f6498ce2c",
+   "title": "The Registration of Births and Deaths (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://prsindia.org/billtrack/the-registration-of-births-and-deaths-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2c1f6498ce2c",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e5e84c615656",
+   "title": "The Repealing and Amending Bill, 2025",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://prsindia.org/billtrack/the-repealing-and-amending-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e5e84c615656",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_47a778707a89",
+   "title": "The Sabka Bima Sabki Raksha (Amendment of Insurance Laws) Bill, 2025",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://prsindia.org/billtrack/the-sabka-bima-sabki-raksha-amendment-of-insurance-laws-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_47a778707a89",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_05457a101d7b",
+   "title": "The Securities Markets Code, 2025",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://prsindia.org/billtrack/the-securities-markets-code-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_05457a101d7b",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_7c8b97318c18",
+   "title": "The Social Security (Central) Rules, 2026",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://prsindia.org/billtrack/the-social-security-central-rules-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7c8b97318c18",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3df2506674c5",
+   "title": "The Supreme Court (Number of Judges) Amendment Bill, 2026",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://prsindia.org/billtrack/the-supreme-court-number-of-judges-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3df2506674c5",
+   "covers": [
+    {
+     "skill": "ups_executive_judiciary",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a5d9eaba2072",
+   "title": "The Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India Bill, 2025",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://prsindia.org/billtrack/the-sustainable-harnessing-and-advancementof-nuclear-energy-for-transforming-india-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a5d9eaba2072",
+   "covers": [
+    {
+     "skill": "ups_energy_technology",
+     "w": 0.55
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.45
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f324ee75d9e6",
+   "title": "The Taxation and Other Laws (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://prsindia.org/billtrack/the-taxation-and-other-laws-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f324ee75d9e6",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6373e4600fe0",
+   "title": "The Taxation Laws (Amendment) Bill, 2025",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://prsindia.org/billtrack/the-taxation-laws-amendment-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6373e4600fe0",
+   "covers": [
+    {
+     "skill": "ups_taxation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dd7d1cba76b1",
+   "title": "The Transgender Persons (Protection of Rights) Amendment Bill, 2026",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://prsindia.org/billtrack/the-transgender-persons-protection-of-rights-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd7d1cba76b1",
+   "covers": [
+    {
+     "skill": "ups_fundamental_rights_dpsp",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_faf4b57a4c19",
+   "title": "The Tribunals Reforms Bill, 2026",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://prsindia.org/billtrack/the-tribunals-reforms-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_faf4b57a4c19",
+   "covers": [
+    {
+     "skill": "ups_executive_judiciary",
+     "w": 0.75
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_311c3fe29fce",
+   "title": "The Union Territories Laws (Amendment) Bill, 2026",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://prsindia.org/billtrack/the-union-territories-laws-amendment-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_311c3fe29fce",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_77e4a9ec41ed",
+   "title": "The Union Territories Laws (Amendment) Second Bill, 2026",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://prsindia.org/billtrack/the-union-territories-laws-amendment-second-bill-2026",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_77e4a9ec41ed",
+   "covers": [
+    {
+     "skill": "ups_federalism",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_34226cd6d2e1",
+   "title": "The Viksit Bharat Shiksha Adhishthan Bill, 2025",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://prsindia.org/billtrack/the-viksit-bharat-shiksha-adhishthan-bill-2025",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_34226cd6d2e1",
+   "covers": [
+    {
+     "skill": "ups_parliament_legislation",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

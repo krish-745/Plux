@@ -1,0 +1,32 @@
+{
+ "course_id": "ups_l1_strategy",
+ "course_name": "Current affairs and preparation strategy",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_sources",
+   "name": "Current affairs",
+   "children": [
+    {
+     "id": "ups_official_sources",
+     "name": "Reading official sources: PIB, PRS, Economic Survey"
+    },
+    {
+     "id": "ups_exam_pattern_strategy",
+     "name": "Exam pattern, syllabus and a study plan"
+    },
+    {
+     "id": "ups_mcq_technique",
+     "name": "MCQ technique and negative marking",
+     "requires": [
+      "ups_exam_pattern_strategy"
+     ]
+    }
+   ]
+  }
+ ]
+}

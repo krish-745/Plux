@@ -1,0 +1,149 @@
+{
+ "course": {
+  "id": "ups_x_wikibooks_ethics_for_it_professionals",
+  "name": "Wikibooks - Ethics for IT Professionals",
+  "url": "https://en.wikibooks.org/",
+  "licence": null,
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_b786b78d5220",
+   "title": "Ethics for IT Professionals",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Ethics_for_IT_Professionals",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b786b78d5220",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0790a12b00c0",
+   "title": "Ethics for IT Professionals/Blockchain",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikibooks.org/wiki/Ethics_for_IT_Professionals/Blockchain",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0790a12b00c0",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dae382731202",
+   "title": "Ethics for IT Professionals/History of Cryptocurrency",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Ethics_for_IT_Professionals/History_of_Cryptocurrency",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dae382731202",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f3edb823db5a",
+   "title": "Ethics for IT Professionals/Professional Code of Ethics",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Ethics_for_IT_Professionals/Professional_Code_of_Ethics",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3edb823db5a",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.65
+    },
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c2af2662d510",
+   "title": "Ethics for IT Professionals/Social Networking, Virtual reality and Crime",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Ethics_for_IT_Professionals/Social_Networking,_Virtual_reality_and_Crime",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c2af2662d510",
+   "covers": [
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_it_cyber",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8793c59f56da",
+   "title": "Ethics for IT Professionals/What Is Ethics",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Ethics_for_IT_Professionals/What_Is_Ethics",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8793c59f56da",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

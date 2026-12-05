@@ -1,0 +1,310 @@
+{
+ "course": {
+  "id": "ups_x_wikibooks_indian_civil_services_examination_handbook",
+  "name": "Wikibooks - Indian Civil Services Examination Handbook",
+  "url": "https://en.wikibooks.org/",
+  "licence": "CC-BY-SA-3.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_5241a70d8c2d",
+   "title": "Indian Civil Services Examination Handbook/Aptitude",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Aptitude",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5241a70d8c2d",
+   "covers": [
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_official_sources",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_74ac8aae0ad7",
+   "title": "Indian Civil Services Examination Handbook/Case Studies",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Case_Studies",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_74ac8aae0ad7",
+   "covers": [
+    {
+     "skill": "ups_ethics_case_studies",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9081e213fda0",
+   "title": "Indian Civil Services Examination Handbook/Ethics in Public Administration",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Ethics_in_Public_Administration",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9081e213fda0",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_26e80c282800",
+   "title": "Indian Civil Services Examination Handbook/Human Values",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Human_Values",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_26e80c282800",
+   "covers": [
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_186349a899eb",
+   "title": "Indian Civil Services Examination Handbook/Key natural resources",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Key_natural_resources",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_186349a899eb",
+   "covers": [
+    {
+     "skill": "ups_resources_distribution",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b1d2509b116a",
+   "title": "Indian Civil Services Examination Handbook/Location of industries",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Location_of_industries",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b1d2509b116a",
+   "covers": [
+    {
+     "skill": "ups_resources_distribution",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c14113d5ad2e",
+   "title": "Indian Civil Services Examination Handbook/Modern Indian history",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Modern_Indian_history",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c14113d5ad2e",
+   "covers": [
+    {
+     "skill": "ups_colonial_rule",
+     "w": 0.6
+    },
+    {
+     "skill": "ups_freedom_struggle",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2ad4c0cf2e91",
+   "title": "Indian Civil Services Examination Handbook/Moral Thinkers and Philosophers",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Moral_Thinkers_and_Philosophers",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2ad4c0cf2e91",
+   "covers": [
+    {
+     "skill": "ups_moral_thinkers",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_normative_ethics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9815a85cf7cc",
+   "title": "Indian Civil Services Examination Handbook/Post\u2010independence consolidation",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Post\u2010independence_consolidation",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9815a85cf7cc",
+   "covers": [
+    {
+     "skill": "ups_post_independence",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2efa5642a19b",
+   "title": "Indian Civil Services Examination Handbook/Probity in Governance",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Probity_in_Governance",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2efa5642a19b",
+   "covers": [
+    {
+     "skill": "ups_integrity_probity",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_d1559300b579",
+   "title": "Indian Civil Services Examination Handbook/Role of women",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/Role_of_women",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d1559300b579",
+   "covers": [
+    {
+     "skill": "ups_vulnerable_sections",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_54637e8a305a",
+   "title": "Indian Civil Services Examination Handbook/The Freedom Struggle",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/The_Freedom_Struggle",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_54637e8a305a",
+   "covers": [
+    {
+     "skill": "ups_freedom_struggle",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_exam_pattern_strategy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ed98439ae18a",
+   "title": "Indian Civil Services Examination Handbook/World\u2019s physical geography",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Indian_Civil_Services_Examination_Handbook/World\u2019s_physical_geography",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ed98439ae18a",
+   "covers": [
+    {
+     "skill": "ups_geomorphology",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

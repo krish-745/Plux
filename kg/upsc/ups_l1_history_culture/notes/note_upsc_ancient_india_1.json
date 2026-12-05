@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_ancient_india_1",
+    "course_id": "ups_l1_history_culture",
+    "from_source": "xsrc_3b9edcea9690",
+    "title": "Mauryan state and Ashokan dhamma",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_ancient_india",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/note_upsc_ancient_india_1.md"
+  }
+]

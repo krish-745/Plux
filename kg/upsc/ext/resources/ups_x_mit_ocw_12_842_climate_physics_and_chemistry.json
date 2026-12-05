@@ -1,0 +1,680 @@
+{
+ "course": {
+  "id": "ups_x_mit_ocw_12_842_climate_physics_and_chemistry",
+  "name": "MIT OCW 12.842 Climate Physics and Chemistry",
+  "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/",
+  "licence": "CC-BY-NC-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_07f6bbcabe87",
+   "title": "Atmospheric Chemistry I: Ozone, Chlorofluorocarbons, Nitrogen Oxides, and Dimethyl Sulfide",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_07f6bbcabe87",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_ee35fcbda03d",
+   "title": "Atmospheric Chemistry I: Ozone, Chlorofluorocarbons, Nitrogen Oxides, and Dimethyl Sulfide",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part5_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee35fcbda03d",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_70972b0e3f22",
+   "title": "Atmospheric Chemistry II: Methane",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70972b0e3f22",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e28dd9fc04ca",
+   "title": "Atmospheric Chemistry II: Methane",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part5_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e28dd9fc04ca",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2dccc6abc208",
+   "title": "Carbon Cycle 1: Summary Outline",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/handout/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2dccc6abc208",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_9801628c662a",
+   "title": "Changes in CO2 During the Past Million Years",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part4_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9801628c662a",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b4770c5f7c33",
+   "title": "Climate on Geologic Time Scales and the CO2-Climate Connection",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b4770c5f7c33",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_a83561c41807",
+   "title": "Climate Physics and Chemistry",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a83561c41807",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_90119498a908",
+   "title": "Climate Physics Solutions",
+   "role": "practice",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/hw1_sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90119498a908",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b2354d7c0f65",
+   "title": "Entropy Problem Solutions",
+   "role": "practice",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/hw2_sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b2354d7c0f65",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_1397a1844251",
+   "title": "Flux of Water",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part6_4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1397a1844251",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_17f8a0d40158",
+   "title": "Flux of Water",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17f8a0d40158",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8fb5f232ec7a",
+   "title": "Heat Transport",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part6_5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8fb5f232ec7a",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_dcd19ec3fcd7",
+   "title": "Heat Transport",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_lec5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dcd19ec3fcd7",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f507aa2b2d61",
+   "title": "Ice Sheet Paleoclimatology",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f507aa2b2d61",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_97b7ede3974b",
+   "title": "Long-term Climate Cycles and the Proterozoic Glaciations (\"Snowball Earth\")",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_97b7ede3974b",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_394de7e4483d",
+   "title": "Moist Convection",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part6_3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_394de7e4483d",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_e29429780c9f",
+   "title": "Moist Convection",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e29429780c9f",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_025246fa9b2c",
+   "title": "Natural and Fossil Fuel CO2 in the Ocean I",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part4_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_025246fa9b2c",
+   "covers": [
+    {
+     "skill": "ups_oceanography",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_fb4cc17b93c2",
+   "title": "Natural and Fossil Fuel CO2 in the Ocean II",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part4_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb4cc17b93c2",
+   "covers": [
+    {
+     "skill": "ups_oceanography",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_b432bfd641c7",
+   "title": "Notes on the Ocean Circulation for Climate Understanding",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b432bfd641c7",
+   "covers": [
+    {
+     "skill": "ups_oceanography",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_c04a73a518b6",
+   "title": "Ocean and Climate Solution",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/hw3_sol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c04a73a518b6",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_oceanography",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_5e11ff60f727",
+   "title": "Pleistocene Ice Age Cycles 0-2.65 ma",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e11ff60f727",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_316b21e725d4",
+   "title": "Radiative Transfer",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_316b21e725d4",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_f546e60a66f8",
+   "title": "Radiative Transfer",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part6_2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f546e60a66f8",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_0c7aeec40fa9",
+   "title": "Randomness and Chaos in the Climate System",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c7aeec40fa9",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_18d42c223c35",
+   "title": "The Co-evolution of Life, Ocean and Atmospheric Chemistry, and Sedimentary Rocks",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_18d42c223c35",
+   "covers": [
+    {
+     "skill": "ups_oceanography",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_8bd11ba64578",
+   "title": "The Early Geochemical evolution of the Earth and the Origin of Life",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8bd11ba64578",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_2e3a60be3e93",
+   "title": "The Faint Young Sun Paradox, The Geochemical C Cycle and Climate on Geologic Time Scale",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e3a60be3e93",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_4a0c5469e105",
+   "title": "The Origin of the Earth, Atmosphere and Life",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part1_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a0c5469e105",
+   "covers": [
+    {
+     "skill": "ups_climate_science",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_climatology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_bb095430bb33",
+   "title": "What Controls the Temperature Gradient in Middle and High Latitudes?",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/12-842-climate-physics-and-chemistry-fall-2008/resources/part3_lec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb095430bb33",
+   "covers": [
+    {
+     "skill": "ups_climatology",
+     "w": 0.7
+    },
+    {
+     "skill": "ups_climate_science",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}
