@@ -1,6 +1,6 @@
 /* Notebook riff v1: the page only. Every control is a system part (.pill, .ui-input, GlassTabs, the ds Notebook and Shelf
  * parts); this file lays them out. Screen custom properties are prefixed --nbr-. One left edge per column. */
-.nbr-page { position: relative; display: flex; justify-content: center; padding: 132px 48px 180px; color: var(--text); font-family: var(--ui); }
+.nbr-page { position: relative; display: flex; justify-content: center; padding: var(--page-top) 48px 180px; color: var(--text); font-family: var(--ui); }
 .nbr-page ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
 /* One outer frame for both views, so the page's edges never move. Home: the log, then the shelf. Reading: the book
  * you took down and its contents in a rail on the left, the header and notes running wide to its right. */
@@ -12,7 +12,7 @@
 
 /* ---------- Left: the log, or the open book ---------- */
 .nbr-main { min-width: 0; }
-.nbr-head h1 { margin: 0; font: 750 var(--t-display) / 1.1 var(--ui); letter-spacing: -0.025em; text-wrap: balance; }
+.nbr-head h1 { margin: 0; font: var(--page-title); letter-spacing: var(--page-title-track); text-wrap: balance; }
 .nbr-head p { margin: 12px 0 0; color: var(--soft); font-size: var(--t-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .nbr-capture { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 28px; }
@@ -31,7 +31,7 @@
 .nbr-tools-end { display: flex; align-items: center; gap: 8px; }
 .nbr-find { position: relative; display: flex; align-items: center; }
 /* Compact until you use it: room for the word, then it widens while you type or while it has focus. */
-.nbr-find .ui-input { width: 128px; height: 34px; padding: 0 14px 0 36px; border-radius: 999px; font-size: 13.5px; transition: width 240ms var(--ease-settle); }
+.nbr-find .ui-input { width: 128px; height: 34px; padding: 0 14px 0 36px; border-radius: var(--r-pill); font-size: var(--t-small); transition: width 240ms var(--ease-settle); }
 .nbr-find:is(:focus-within, .is-on) .ui-input { width: 232px; }
 .nbr-find .nbr-find-ic { left: 13px; }
 .nbr-reader > .an-draft { margin-top: 20px; max-width: none; }
@@ -45,7 +45,7 @@
 .nbr-doc { margin-top: 24px; }
 .nbr-sec { display: grid; gap: 16px; scroll-margin-top: 120px; }
 .nbr-none { margin: 0; color: var(--faint); font-size: var(--t-small); }
-.nbr-doc .an-block { scroll-margin-top: 140px; border-radius: 14px; transition: background-color 600ms var(--ease-settle), box-shadow 600ms var(--ease-settle); }
+.nbr-doc .an-block { scroll-margin-top: 140px; border-radius: var(--r-md); transition: background-color 600ms var(--ease-settle), box-shadow 600ms var(--ease-settle); }
 /* Arrived here from the log or the contents: the block glows warm for a moment, then settles. */
 .nbr-doc .an-block.is-focus { animation: nbr-focus 2.4s var(--ease-settle) both; }
 @keyframes nbr-focus {
@@ -94,7 +94,7 @@
 @keyframes nbr-peek-in { from { opacity: 0; translate: 0 6px; filter: blur(3px); } }
 @media (prefers-reduced-motion: reduce) { .nbr-peek li, .nbr-rail .nbr-contents { animation: nbr-fade 160ms ease-out both; } }
 .nbr-label { padding-left: 10px; color: var(--faint); font: 650 var(--t-caption) / 1 var(--ui); }
-.nbr-mix { display: grid; gap: 10px; width: min(100%, 380px); padding: 18px; border-radius: 20px; }
+.nbr-mix { display: grid; gap: 10px; width: min(100%, 380px); padding: 18px; border-radius: var(--r-lg); }
 .nbr-mix b { font-size: var(--t-body); }
 .nbr-mix p { margin: 0; color: var(--soft); font-size: var(--t-small); line-height: 1.4; }
 .nbr-mix-pick,
@@ -104,7 +104,7 @@
 .nbr-edge { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nbr-draw 420ms var(--ease-settle) both; animation-delay: calc(var(--k) * 160ms + 80ms); }
 .nbr-node { opacity: 0; animation: nbr-pop 300ms var(--ease-settle) both; animation-delay: calc(var(--k) * 160ms); transform-box: fill-box; transform-origin: center; }
 .nbr-run { fill: color-mix(in oklab, var(--c-pis) 42%, var(--stock-up)); transform-box: fill-box; transform-origin: left center; animation: nbr-grow 360ms var(--ease-settle) both; animation-delay: calc(var(--k) * 140ms); }
-.an-scene svg text.nbr-tick { fill: var(--faint); font-size: 11px; font-weight: 600; }
+.an-scene svg text.nbr-tick { fill: var(--faint); font-size: var(--t-micro); font-weight: 600; }
 @keyframes nbr-draw { to { stroke-dashoffset: 0; } }
 @keyframes nbr-pop { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
 @keyframes nbr-grow { from { scale: 0 1; } to { scale: 1 1; } }
@@ -123,9 +123,9 @@
 @keyframes nbr-fade { from { opacity: 0; } }
 
 /* ---------- The riff's own controls (dev only): saves arriving from elsewhere ---------- */
-.nbr-dev { position: fixed; left: 16px; bottom: 72px; z-index: 40; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px; border-radius: 20px; background: rgb(0 0 0 / 0.5); }
+.nbr-dev { position: fixed; left: 16px; bottom: 72px; z-index: 40; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: rgb(0 0 0 / 0.5); }
 .nbr-dev i { height: 1px; margin: 4px 6px; background: var(--line); }
-.nbr-dev .pill.small { height: 30px; font-size: 12.5px; box-shadow: none; }
+.nbr-dev .pill.small { height: 30px; font-size: var(--t-caption); box-shadow: none; }
 
 /* ---------- The ground: /mvp's sky, held as calm as Today's so the log and the pages read over it ---------- */
 [data-look='ascii'][data-screen='notebook'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }

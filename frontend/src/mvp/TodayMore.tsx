@@ -14,6 +14,7 @@ import { RollingNumber } from '@/base/motion/RollingNumber'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
+import { placeHref } from '@/base/places'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
@@ -61,7 +62,7 @@ export function BookNext({ minutes }: { minutes: number }) {
   useTrack(rhythm)
   const [booked, setBooked] = useState(false)
   const book = () => {
-    downloadIcs(icsFor(log.today + 1, rhythm.moment, minutes, `${location.origin}/mvp#today`))
+    downloadIcs(icsFor(log.today + 1, rhythm.moment, minutes, `${location.origin}${placeHref('today')}`))
     setBooked(true)
   }
   return (

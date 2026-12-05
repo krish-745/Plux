@@ -16,7 +16,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cx } from '@/base/cx'
 import Icon from '@/base/Icon'
-import { toast } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { Clock, RunStrip, StudioBar, StudioReport, TapeMove, type Opponent, type StudioCheck, type Tick } from '@/base/arena'
 import { GHOST, GHOST_SCORE, sprintItems } from './data'
@@ -109,7 +108,7 @@ function Run({ o, axis, onLeave, again }: { o: Opponent; axis: { k: string; you:
         icon="bolt"
         word="Game"
         brief={<>80 sums in 8 minutes. <b>+1 right, −1 wrong</b>, a skip costs nothing. Your best is <b>{GHOST_SCORE}</b>, from yesterday.</>}
-        onLeave={() => { onLeave(); toast('Left the sprint. It didn’t count.') }}
+        onLeave={onLeave}
         end={<>
           <Clock left={left} total={total} />
           <span className="gm1-score" aria-live="off">

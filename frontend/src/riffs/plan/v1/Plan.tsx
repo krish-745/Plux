@@ -90,7 +90,7 @@ function useUrl() {
   return { sc: q.get('sc') as Scenario | null, d: q.get('d') as Dist | null, set }
 }
 
-/** step to a distance: the page you leave falls back (out) or comes closer (in) and blurs, then the next one settles */
+/** step to a distance: the page you leave falls back (out) or comes closer (in) and fades, then the next one settles */
 let leaving = false
 function stepTo(body: HTMLElement | null, to: Dist, edge = false) {
   const from = DISTS.findIndex((d) => d.id === plan.dist)
@@ -101,7 +101,8 @@ function stepTo(body: HTMLElement | null, to: Dist, edge = false) {
   leaving = true
   body.style.transformOrigin = `50% ${scrollY + innerHeight * 0.42 - (body.getBoundingClientRect().top + scrollY)}px`
   const a = body.animate(
-    [{ opacity: 1, scale: '1', filter: 'blur(0px)' }, { opacity: 0, scale: dir === 'next' ? '0.9' : '1.07', filter: 'blur(6px)' }],
+    /* opacity and scale only: a blur on a page-sized layer repainted it every frame (a 667 ms frame on the step) */
+    [{ opacity: 1, scale: '1' }, { opacity: 0, scale: dir === 'next' ? '0.9' : '1.07' }],
     { duration: LEAVE, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
   )
   a.onfinish = () => { leaving = false; act.go(to, dir, edge) }

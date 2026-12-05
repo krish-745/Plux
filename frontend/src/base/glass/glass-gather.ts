@@ -39,7 +39,7 @@
 // first gather. Nothing happens under reduced motion, or without WebGL2.
 // COPY THIS FILE VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
 
-import { drawDom } from './dom-snapshot'
+import { drawDom, warmSources } from './dom-snapshot'
 import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 
 /**
@@ -60,16 +60,17 @@ import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 export const GATHER = {
   span: 420,
   reach: 1.15,
-  in: 360,
-  release: 220,
-  run: 1100,
+  in: 240,
+  release: 200,
+  run: 820,
   ramp: 140,
   ringIn: 120,
   peek: 0.08,
   tight: 28,
   pull: 0.16,
   falloff: 0.45,
-  haze: 16,
+  /* the toast's wide ring, for everything that leans the page (it was 16 everywhere but a toast) */
+  haze: 40,
   crest: 22,
   trough: 8,
   wake: 14,
@@ -437,6 +438,15 @@ function play(
   return { end, canvas }
 }
 
+/**
+ * Readies the page's picture while nothing is happening, so the first gather does not pay for it: each image and canvas
+ * is tested once for whether it can be read (a readback from the GPU), and that is what made the first press of a key
+ * wait a third of a second. Call it when the page is idle.
+ */
+export function warmGather() {
+  if (canGather()) warmSources(document.body)
+}
+
 /** Whether the page can be gathered here and now: not under reduced motion, not on a hidden page, and with WebGL2. */
 export function canGather() {
   if (typeof window === 'undefined' || document.hidden) return false
@@ -452,19 +462,18 @@ export function canGather() {
 export function gatherPage(point: { x: number; y: number }, options: GatherOptions = {}): (() => void) | null {
   /** How far in the page was when it was let go. */
   let top0 = 1
-  const run = play(point, options, (t, from, reach) => {
+  const run = play(point, options, (t, from) => {
     if (t < GATHER.in) {
       const pull = t / GATHER.in
       top0 = from + (1 - from) * ease(pull) * pull
       return { gather: top0, haze: top0, front: 0, ring: 0 }
     }
+    /* No crest runs out of it (lead, 5 Dec: "the wider blur ring in everything, no ripple"): the page leans in, softens
+       in a wide ring round the point, and lets go. That is all. */
     const since = t - GATHER.in
-    const k = clamp(since / GATHER.run)
-    if (k >= 1) return null
+    if (since >= GATHER.release) return null
     const gather = top0 * Math.max(0, 1 - since / GATHER.release) ** 2
-    const front = (GATHER.peek + (1 - GATHER.peek) * (1 - (1 - k) ** 2.4)) * reach
-    const ring = (1 - k) ** 1.2 * ease(clamp(since / GATHER.ramp)) * ease(clamp(since / GATHER.ringIn))
-    return { gather, haze: gather, front, ring }
+    return { gather, haze: gather, front: 0, ring: 0 }
   })
   return run && run.end
 }

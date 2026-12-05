@@ -25,7 +25,7 @@
 .pk-bit.k2 { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 /* reduced motion: the card fades in under a stamp */
 .pk-stamp { position: fixed; left: 50%; top: max(24px, calc(50% - min(240px, 36vh) - 56px)); z-index: 97; margin: 0; padding: 6px 16px; translate: -50% 0;
-  border: 2px solid currentColor; border-radius: 10px; color: var(--c-pis, #b9d68a); font: 800 18px/1 var(--ui, system-ui); letter-spacing: 0.12em; text-transform: uppercase;
+  border: 2px solid currentColor; border-radius: var(--r-sm); color: var(--c-pis, #b9d68a); font: 800 var(--t-lead)/1 var(--ui, system-ui); letter-spacing: 0.12em; text-transform: uppercase;
   animation: pk-stamp 150ms ease-out both; pointer-events: none; }
 @keyframes pk-stamp { from { opacity: 0; } }
 
@@ -99,10 +99,10 @@
 .pk-lips { position: absolute; inset: 0; z-index: 2; filter: drop-shadow(0 1.5px 1.2px rgb(0 0 0 / 0.42)); }
 .pk-lip { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 0); background: linear-gradient(100deg, #fbf7f0, #fff 14%, #d6cdbf 27%, #fff 42%, #ddd4c7 58%, #fffdf8 72%, #d1c7b8 86%, #f4efe6); }
 /* reaches past the edges: people grab a pack by its top */
-.pk-hit { position: absolute; inset: -24px -16px -8px; margin: 0; padding: 0; border: 0; border-radius: 14px; background: none; appearance: none; cursor: grab; touch-action: none; pointer-events: auto; transform: translateZ(calc(var(--d) / 2 + 1px)); -webkit-tap-highlight-color: transparent; }
+.pk-hit { position: absolute; inset: -24px -16px -8px; margin: 0; padding: 0; border: 0; border-radius: var(--r-md); background: none; appearance: none; cursor: grab; touch-action: none; pointer-events: auto; transform: translateZ(calc(var(--d) / 2 + 1px)); -webkit-tap-highlight-color: transparent; }
 .pk-hit:focus-visible { outline: none; }
 /* the ring hugs the pouch, not the wider grab area around it */
-.pk-hit:focus-visible::after { content: ''; position: absolute; inset: 24px 16px 8px; border-radius: 6px; outline: 2px solid var(--paper); outline-offset: 6px; }
+.pk-hit:focus-visible::after { content: ''; position: absolute; inset: 24px 16px 8px; border-radius: var(--r-xs); outline: 2px solid var(--paper); outline-offset: 6px; }
 .pk-pack.held .pk-hit, .pk-pack.tug .pk-hit { cursor: grabbing; }
 .pk-hit:disabled { pointer-events: none; }
 
@@ -114,7 +114,7 @@
 .pk-sound:active { scale: 0.96; }
 .pk-sound:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 @media (hover: hover) { .pk-sound:hover { background: rgb(var(--paper-rgb, 244 241 236) / 0.22); } }
-.pk-hint { position: absolute; left: 0; right: 0; bottom: max(28px, 6vh); margin: 0; text-align: center; color: var(--soft); font-size: 15px; line-height: 22px; transition: opacity 200ms ease-out; }
+.pk-hint { position: absolute; left: 0; right: 0; bottom: max(28px, 6vh); margin: 0; text-align: center; color: var(--soft); font-size: var(--t-body); line-height: 22px; transition: opacity 200ms ease-out; }
 .pk-layer[data-torn] .pk-hint { opacity: 0; }
 .pk-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
