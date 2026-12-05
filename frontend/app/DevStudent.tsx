@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
-import { ApiError, api, sid as currentSid } from '@/api/client'
+import { ApiError, ONBOARDING_HREF, api, sid as currentSid } from '@/api/client'
 import DevToday from './DevToday'
 import DevPages from './DevPages'
 import { placeHref } from '@/base/places'
@@ -10,7 +10,7 @@ import { placeHref } from '@/base/places'
    from nothing. Development only: mounted by DevFeedback, which the production build drops. */
 
 const FLOW = [
-  ['Onboarding', '/riffs/onboarding/v4'],
+  ['Onboarding', ONBOARDING_HREF],
   ['Today', placeHref('today')],
   ['Plan', placeHref('map')],
   ['Notebook', placeHref('notebook')],
@@ -107,7 +107,7 @@ export default function DevStudent() {
     try {
       await api(`/api/admin/students/${enc(sid)}`, { method: 'DELETE' })
       forgetLocal()
-      window.location.assign('/riffs/onboarding/v4')
+      window.location.assign(ONBOARDING_HREF)
     } catch (e) {
       setMsg(`Delete failed: ${why(e)}`)
       setBusy(false)
@@ -169,7 +169,7 @@ export default function DevStudent() {
               title={data?.seed ? 'Seed students come back only through the admin reset' : 'Delete this student on the server'}>
               Delete student
             </button>
-            <button type="button" style={btn} onClick={() => { forgetLocal(); window.location.assign('/riffs/onboarding/v4') }}
+            <button type="button" style={btn} onClick={() => { forgetLocal(); window.location.assign(ONBOARDING_HREF) }}
               title="Clear the saved student id in this browser only and start onboarding">
               Forget here, start over
             </button>

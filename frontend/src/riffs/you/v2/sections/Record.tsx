@@ -5,6 +5,7 @@
  * Beside it the runway: credits, the rules with their sources, and the completed CGPA kept apart from the projection.
  * An unknown CGPA is asked for, never assumed. Grades shape the plan; only checks make something Proven.
  */
+import { placeHref } from '@/base/places'
 import { useState, type CSSProperties } from 'react'
 import UnderTabs from '../Tabs'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
@@ -189,7 +190,7 @@ function Rules() {
           </li>
         ))}
       </ul>
-      <p className="yr-elsewhere"><span className="yr-faint">Every change to your plan is kept in</span><a className="yr-link" href="/riffs/plan/v1?d=degree">Plan history<Icon name="arrow" size={13} /></a></p>
+      <p className="yr-elsewhere"><span className="yr-faint">Every change to your plan is kept in</span><a className="yr-link" href={`${placeHref('map')}?d=degree`}>Plan history<Icon name="arrow" size={13} /></a></p>
     </section>
   )
 }
