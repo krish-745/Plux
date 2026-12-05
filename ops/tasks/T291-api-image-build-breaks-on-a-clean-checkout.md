@@ -1,0 +1,32 @@
+---
+id: T291
+type: task
+owner: tech-lead
+status: open
+stream: 6
+approver: tech-pm
+links: [T288, T159, T157]
+assigned_by: tech-pm
+updated: 2026-12-05
+---
+# T291: `docker compose build api` fails on a clean checkout of v2-final (submission blocker)
+
+**Why:** A fresh `git archive origin/v2-final` (tip dd157ed5, 5 Dec) run with `docker compose -f prototype/compose.yaml build api` fails: `failed to compute cache key ... not found` for 5 paths. Cause: `prototype/api/Dockerfile.dockerignore` is an allowlist (ignore all, then `!` re-includes) and does not re-include paths the Dockerfile COPYs (lines 29, 40, 42, 43, 44). The files are tracked; Docker never sees them. A judge's `docker compose up` would fail the same way.
+
+**Fix (tested on a scratch copy, see note):** append to `prototype/api/Dockerfile.dockerignore`:
+```
+!bank/scripts/design_ranges/**
+!bank/scripts/flows/first_version/**
+!bank/scripts/flows/first_version_briefs.json
+!bank/scripts/framing_cases/**
+!seed/dated/**
+```
+Then check the image still stays under 5 GB and the other services (web, tts, voice) build the same way on a clean export.
+
+**Done when:**
+- `docker compose build` and `docker compose up` succeed from a clean `git archive` of the submission tip, with no arguments.
+- A note names the commit and the build result.
+
+**Deadline:** before the 22:00 window on 5 Dec; every end-term deliverable needs a working build.
+
+**Note 2026-12-05 (tech-pm):** found by the end-term report helper, reproduced from a clean export. Fix verification result is added below when the rebuild finishes.
