@@ -25,6 +25,7 @@ import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
 import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
 import { SideSheet } from './Sheet'
+import { NotebookPane, NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
 import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { AssistantMessage, CitedText, ContextChips, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
@@ -1452,6 +1453,7 @@ export default function LearnBoard({ card }: { card?: string }) {
       <div className="learn-sky">
         <Sky />
       </div>
+      <NotebookPane />
       {/* The shell: it lives under the board, and the board slides over to uncover it. The three icons move in here, the panel button exactly where it was. */}
       <aside className={cx('boards', { open: S.boardsOpen })} inert={!S.boardsOpen} aria-label="Boards">
         <header className="b-tools">
@@ -1520,6 +1522,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <button className="ghost" style={{ '--d': 1 } as CSSProperties} aria-label="Flag this" title="Flag this" onClick={() => (S.flagOpen = true)}>
               <Icon name="flag" />
             </button>
+            <NotebookPaneButton className="ghost" bare label="Notebook" />
           </div>
           {inLesson && (
             <StepPlayer

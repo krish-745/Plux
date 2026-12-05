@@ -37,6 +37,8 @@ import '@/mvp/holo/pack.css'
 import './arena.css'
 import './studio/full.css'
 import { useEffect, useState, type CSSProperties } from 'react'
+import { lockNotebook, unlockNotebook } from '@/mvp/notebook-lock'
+import { NotebookPane } from '@/riffs/notebook/v2/Pane'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
 import { placeSeen } from '@/base/placeNav'
@@ -369,6 +371,8 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
 export default function Arena() {
   useTrack(mvpDials)
   const hash = useHash()
+  /* NB-06: the notebook is closed during rapid fire and the GATE and Quant checks */
+  useEffect(() => { const r = hash === 'arena/rapid' ? 'rapid-fire' : /^arena\/(gate|quant)/.test(hash) ? 'check' : null; if (r) { lockNotebook(r); return unlockNotebook } }, [hash])
   /* the record, read from the server each time the page is the home (and once on a direct link into a room) */
   const [home, setHome] = useState<ApiHome | null>(null)
   const [failed, setFailed] = useState(false)
@@ -494,6 +498,7 @@ export default function Arena() {
       </Surface>
       {!studio && <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />}
       {opening && <Entering art={<Icon name={opening.icon} size={28} />} title={opening.title} steps={opening.steps} at={opening.at} phase={opening.phase} tint={TINT(opening.tint)} />}
+      <NotebookPane />
       <GlassPills />
       <Toaster />
     </Mvp.Provider>
