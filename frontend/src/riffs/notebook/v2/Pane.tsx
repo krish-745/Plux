@@ -66,6 +66,8 @@ export function NotebookPane() {
           <NotebookEmpty state="closed" />
         ) : s.status === 'loading' ? (
           <p className="nbp-none" role="status">Opening your notebook</p>
+        ) : s.status === 'failed' ? (
+          <NotebookEmpty state="failed" reason={s.error} onRetry={() => void hydrate()} />
         ) : !book ? (
           <EmptyState scene="tray" title="Nothing saved yet">
             Save a line, a scene or a mistake and it files itself here. Each has a Save button where it shows up.
