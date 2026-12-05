@@ -602,6 +602,65 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
             "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
 
 
+@app.get("/api/students/{sid}/pass")
+def pass_front(sid: str) -> dict:
+    """The You page's pass front (intro, tags, what they can teach), as onboarding's finish saved it."""
+    _sid(sid)
+    with db.cursor() as cur:
+        cur.execute("SELECT reveal FROM p1_onboarding WHERE student_id = %s", (sid,))
+        r = cur.fetchone()
+    p = ((r or {}).get("reveal") or {}).get("pass")
+    if p is None:
+        raise HTTPException(404, "no pass was written for this student")
+    return p
+
+
+CHECK_SIZE = 3  # a 60-second check: a few short questions
+
+
+def _check_items(w, topic: str) -> list:
+    """Trusted, gradable multiple-choice items for one topic: the same pool onboarding's check draws from."""
+    if topic not in w.kg.micro:
+        raise HTTPException(404, "no such topic")
+    pool = sorted(onboarding.trusted_items_by_micro(w).get(topic, []), key=lambda i: i.item_id)
+    pool = [i for i in pool if (pub := kg_read.item_public(i.item_id)) and pub["gradable"] and pub["format"] == "mcq"]
+    if not pool:
+        raise HTTPException(404, "no check for this topic yet")
+    return kg_read.prefer_short(pool, need=CHECK_SIZE)[:CHECK_SIZE]
+
+
+@app.get("/api/students/{sid}/topics/{topic}/check")
+def topic_check(sid: str, topic: str) -> dict:
+    """A short gradable check for one topic. Questions only: the answers come back after grading."""
+    w = world()
+    _sid(sid)
+    return {"topic": topic, "topic_name": explain.topic_name(topic),
+            "questions": [kg_read.item_public(i.item_id) for i in _check_items(w, topic)]}
+
+
+@app.post("/api/students/{sid}/topics/{topic}/check/answers")
+def topic_check_answers(sid: str, topic: str, body: BlockAnswers) -> dict:
+    """Grade a topic check on the server, as a block's answers are graded (same key, same grader). It shows the
+    student where they stand and writes no evidence."""
+    w = world()
+    _sid(sid)
+    items = {i.item_id for i in _check_items(w, topic)}
+    if len(body.answers) > len(items):
+        raise HTTPException(422, f"this check has {len(items)} questions; got {len(body.answers)} answers")
+    results, seen = [], set()
+    for a in body.answers:
+        if a.item_id not in items:
+            raise HTTPException(400, f"{a.item_id} isn't in this check")
+        qid = kg_read.question_id(a.item_id)
+        if qid in seen:
+            continue
+        seen.add(qid)
+        k = kg_read.key_for(qid)
+        correct = None if (k is None or a.shown) else grading.grade(k[0], a.response)
+        results.append({"item_id": a.item_id, "correct": correct, "shown": a.shown, **kg_read.item_reveal(a.item_id)})
+    return {"topic": topic, "results": results, "right": sum(1 for r in results if r["correct"]), "of": len(items)}
+
+
 class HintReq(BaseModel):
     rung: int = Field(1, ge=1, le=3)
     student_id: str | None = None  # p1.1 C2

@@ -861,6 +861,9 @@ def finish(draft_id: str) -> dict:
                        control="log_only")  # Part 4 §4.7.3: the first plan is in the log
         finish_guide(w, sid, draft_id, facts)  # Part 4 §4.4: close the guide's thread, keep what they told it
         rv = reveal(w, sid, facts, subs, cs)
+        from prototype.api import onboarding_v4
+
+        rv["pass"] = onboarding_v4.pass_facts(w, facts)  # the You page's pass front, read back by GET /pass
         with db.cursor() as cur:
             cur.execute("UPDATE p1_onboarding SET student_id=%s, check_state=%s, reveal=%s, finished_at=now() "
                         "WHERE id=%s", (sid, Jsonb(cs), Jsonb(rv), draft_id))

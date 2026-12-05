@@ -94,7 +94,7 @@ export function toBeliefs(m: ApiModel, lv: ApiLevels | null): { list: Belief[]; 
       id: t.topic, line: lineOf(t), why: whyOf(t, units.get(t.topic)), sure: sureOf(t),
       n: Math.max(t.progress?.checks ?? 0, ev.length), sources: ev.map(sourceOf),
       ...(t.claimed_level != null ? { say: 'I’ve done it' } : {}),
-      // GAP: no gradable 60-second check per topic on this route (a practice block, /blocks/{topic}, could supply one)
+      // the 60-second check is served by topicCheck() below (GET .../topics/{topic}/check); the answers are graded by the server
     }
     list.push(b)
     names[t.topic] = t.name
@@ -102,6 +102,14 @@ export function toBeliefs(m: ApiModel, lv: ApiLevels | null): { list: Belief[]; 
   }
   return { list, seeds, names }
 }
+
+/** a short gradable check for one topic: questions only, the answers come back from gradeTopicCheck */
+export interface ApiCheckQ { item_id: string; text: string; stem: string | null; options: string[] | null }
+export interface ApiCheckResult { item_id: string; correct: boolean | null; answer: string | null; solution: string | null }
+export const topicCheck = (topic: string) =>
+  get<{ topic: string; topic_name: string; questions: ApiCheckQ[] }>(`/api/students/${encodeURIComponent(sid())}/topics/${encodeURIComponent(topic)}/check`)
+export const gradeTopicCheck = (topic: string, picked: { item_id: string; response: number }[]) =>
+  post<{ results: ApiCheckResult[]; right: number; of: number }>(`/api/students/${encodeURIComponent(sid())}/topics/${encodeURIComponent(topic)}/check/answers`, { answers: picked })
 
 /** the wall's card for a live topic: the sample skills are looked up by id, a live topic gets a plain card */
 export function skillFor(id: string, state: ProofState, name: string, line: string): Skill {
