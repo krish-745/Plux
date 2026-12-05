@@ -123,7 +123,7 @@ export default function DevPages({ sid, btn, field }: { sid: string; btn: React.
               <button type="button" style={btn} disabled={busy} aria-label="Delete this block" onClick={() => run('Deleted a block', () => deleteRow(r.block_id, sid))}>×</button>
             </div>
           ))}
-          <div style={row}>{link('/riffs/notebook/v2', 'Open Notebook')}</div>
+          <div style={row}>{link(placeHref('notebook'), 'Open Notebook')}</div>
         </div>
       </details>
 
