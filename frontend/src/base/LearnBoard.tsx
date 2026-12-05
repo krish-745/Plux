@@ -2467,6 +2467,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               {/* The listening pill, in the voice glow VoiceRoom uses: the mic's level while held, gathered while the words
                   are worked out. Same spot and footprint as before. */}
               <button className={cx('listen', { on: hearing || transcribing })} aria-label={transcribing ? 'Getting your words' : 'Stop listening'} tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
+                <i className="listen-bloom" aria-hidden="true" />
                 <Voice className="listen-glow" type="pill" stream={hearing ? mic.stream : null} level={0.3} thinking={transcribing} active={hearing || transcribing}>
                   <span>{transcribing ? 'Getting your words' : 'Listening'}</span>
                 </Voice>

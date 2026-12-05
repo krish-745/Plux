@@ -1006,6 +1006,9 @@ kbd { font: inherit; font-size: var(--t-caption); font-weight: 700; padding: 1px
 .listen.on { visibility: visible; clip-path: circle(160% at calc(100% - var(--mic-r, 32px)) 50%); transition: clip-path 520ms var(--ease-settle), visibility 0s; }
 .listen span { opacity: 0; translate: -8px 0; transition: opacity 120ms ease, translate 200ms ease; }
 .listen.on span { opacity: 1; translate: 0 0; transition: opacity 240ms ease 150ms, translate 420ms var(--ease-settle) 150ms; }
+/* The voice orb's bloom (VoiceRoom's .vo-bloom): the glow's warm light and the sky's blue spill past the pill's edge, so it
+   reads as light and not a dark pill. Behind the label, over the sheet; the pill's reveal clip is wide enough to let it out. */
+.listen-bloom { position: absolute; inset: -60% -8% -110%; z-index: -1; border-radius: var(--r-pill); pointer-events: none; background: radial-gradient(60% 55% at 50% 62%, color-mix(in srgb, var(--brand-amber) 42%, transparent), color-mix(in srgb, var(--c-mar) 18%, transparent) 45%, color-mix(in srgb, var(--c-blue) 10%, transparent) 65%, transparent 80%); }
 .listen > .listen-glow { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 30px; border-radius: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
