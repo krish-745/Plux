@@ -147,7 +147,7 @@ textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top:
 <script>
 "use strict";
 const TOKEN = "__TOKEN__";
-const GA = "asdfhjklg;", GR = "qweryuiotp", LANES = 10;
+const GA = "asdfjkl;gh", GR = "qweruiopty", LANES = 10;
 const state = { grid: true, slots: [], session: null, set: null, items: [], i: 0, onlyOpen: false, batch: false, totals: {} };
 const $ = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -196,6 +196,7 @@ function renderSets() {
 }
 function reorder() {
   const cur = state.items[state.i];
+  state.queue = null;
   state.items.sort((a, b) => (state.flagFirst ? (b.view.flagged ? 1 : 0) - (a.view.flagged ? 1 : 0) : 0) || a.ord - b.ord);
   const next = state.items.findIndex(it => !it.label);
   state.i = next >= 0 ? next : Math.max(0, state.items.indexOf(cur));
@@ -206,7 +207,7 @@ async function openSet(id) {
   if (prev) prev.done = done();
   state.set = id; state.i = 0;
   const data = await api("/api/items?set=" + encodeURIComponent(id));
-  state.items = data.items; state.items.forEach((it, n) => it.ord = n); state.totals[id] = data.items.length; state.flagFirst = false;
+  state.items = data.items; state.items.forEach((it, n) => it.ord = n); state.queue = null; state.totals[id] = data.items.length; state.flagFirst = false;
   const firstOpen = state.items.findIndex(it => !it.label);
   state.i = firstOpen >= 0 ? firstOpen : 0;
   renderSets(); renderMain();
@@ -383,22 +384,20 @@ async function saveBatch() {
 }
 function fillSlots() {
   // Lane k holds questions k, k+10, k+20 ...: its next question shows only when the one before is done.
+  // The queue is the questions still open when the set was opened or reordered: re-divided evenly into 10 sections.
+  if (!state.queue) state.queue = state.items.filter(it => !it.label);
   state.slots = [];
-  for (let k = 0; k < LANES; k++) {
-    let cur = null;
-    for (let i = k; i < state.items.length; i += LANES) if (!state.items[i].label) { cur = state.items[i]; break; }
-    state.slots.push(cur);
-  }
+  for (let k = 0; k < LANES; k++) state.slots.push(state.queue.filter((_, i) => i % LANES === k).find(it => !it.label) || null);
 }
 function renderGrid(main, s) {
   fillSlots();
   main.append($("div", { class: "ask" }, "10 sections. Approve: A S D F H J K L G ; · Reject: Q W E R Y U I O T P (same position = same section). Answer one and only that section moves on. Flags are hints only."));
   const wrap = $("div", { class: "grid8" });
   state.slots.forEach((it, k) => {
-    const lane = state.items.filter((_, i) => i % LANES === k), d = lane.filter(x => x.label).length;
+    const lane = state.queue.filter((_, i) => i % LANES === k), d = lane.filter(x => x.label).length;
     if (!it) return wrap.append($("div", { class: "card gcard" }, $("div", { class: "bnum" }, `Section ${k + 1}`), $("p", { class: "empty" }, "Section finished.")));
     wrap.append($("div", { class: "card gcard" },
-      $("div", { class: "bnum" }, `Section ${k + 1} · question ${state.items.indexOf(it) + 1} · ${d} of ${lane.length} done · ${GA[k].toUpperCase()} approve · ${GR[k].toUpperCase()} reject`),
+      $("div", { class: "bnum" }, `Section ${k + 1} · question ${state.items.indexOf(it) + 1} of ${state.items.length} · ${d} of ${lane.length} done this round · ${GA[k].toUpperCase()} approve · ${GR[k].toUpperCase()} reject`),
       $("div", { class: "gbody" }, itemView(it.view)),
       $("div", { class: "row" },
         $("button", { class: "pill accent small", onclick: () => gridAnswer(k, "1") }, "Approve ", $("span", { class: "kbd" }, GA[k].toUpperCase())),
