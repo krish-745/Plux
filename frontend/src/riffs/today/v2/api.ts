@@ -1,4 +1,4 @@
-import { get, post, sid, liveOr } from '@/api/client'
+import { get, post, sid, liveOr, missed } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { adaptDeck, dayLabels, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
@@ -44,7 +44,12 @@ export type PlanLogRow = { version: number; can_put_back?: boolean; what?: strin
 export type ChangeCard = { version: number; text?: string; why?: string; trigger_words?: string; initial?: boolean }
 export type LiveToday = Awaited<ReturnType<typeof loadToday>>
 
+/* One to-do refresh at a time per student: a double mount (dev) or a quick reload shares the call instead of sending two. */
+let refreshing: Promise<RawTodos> | null = null
+const refreshTodos = (base: string) => (refreshing ??= post<RawTodos>(`${base}/todos/refresh`).finally(() => { refreshing = null }))
+
 export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[] } = { step: stepFor(10), cards: DECK }) {
+  missed.clear() // a new page load starts with a clean slate: the notice only speaks for this page's calls
   const student = sid()
   const base = `/api/students/${student}`
   const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog] = await Promise.all([
@@ -53,7 +58,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     liveOr(() => get<Proposal[]>(`${base}/proposals`), [], 'proposals'),
     liveOr(() => get<Record<string, unknown>>(`${base}/options`), {}, 'options'),
     liveOr(() => get<RawDeck>(`${base}/deck`), {}, 'deck'),
-    liveOr(() => post<RawTodos>(`${base}/todos/refresh`), {}, 'todos'),
+    liveOr(() => refreshTodos(base), {}, 'todos'),
     liveOr(() => get<{ packs?: RawPack[] }>(`${base}/packs`), {}, 'packs'),
     liveOr(() => get<RawDays>(`${base}/plan/days`), {}, 'plan/days'),
     liveOr(() => get<{ streak?: { this_week?: { proof_days: number; target: number } }; stop_line?: { budget_minutes?: number } }>(`${base}/rewards`), {}, 'rewards'),
@@ -106,3 +111,17 @@ export const approveProposal = (id: number) => post(`/api/students/${sid()}/prop
 export const declineProposal = (id: number, reason = 'something_else') => post(`/api/students/${sid()}/proposals/${id}/decline`, { reason })
 /** Picks option A or B for a topic (POST /options/choose). Not for exam dates. */
 export const chooseOption = (choice: 'A' | 'B', topic: string) => post(`/api/students/${sid()}/options/choose`, { choice, topic })
+
+/* Start and "I'm done" are recorded as a session (POST /students/{sid}/sessions, behaviour.py): the same route the Board uses.
+   It writes p1_sessions and a session_started / session_ended event; it never grades and never touches mastery. */
+let session: string | null = null
+const newSession = () => `today-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+export async function startSession(minutes: number) {
+  session = newSession()
+  await post(`/api/students/${sid()}/sessions`, { session, planned_minutes: minutes })
+}
+export async function endSession() {
+  const s = session ?? newSession()
+  session = null
+  await post(`/api/students/${sid()}/sessions`, { session: s, ended: true })
+}

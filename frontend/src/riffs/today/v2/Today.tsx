@@ -52,6 +52,7 @@ import { AGENT_AT, hurry, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
 import { loadToday } from './api'
+import OfflineNotice from '@/api/OfflineNotice'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 export function wheelItems(): WheelItem[] {
@@ -178,6 +179,7 @@ export default function Today() {
       <OpenCardLayer />
       <GlassPills />
       <Toaster />
+      <OfflineNotice />
       <div className="td-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', today.scenario === s.id && 'picked')} onClick={() => (url.setSc(s.id), replay())}>{s.word}</button>)}
         <i />

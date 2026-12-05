@@ -38,6 +38,7 @@ import { BEAM_GATHER, BEAM_IN } from './Beam'
 import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
+import { placeHref } from '@/base/places'
 import * as api from './api'
 import { ApiError, type ApiNext, type ApiReveal } from './api'
 
@@ -413,11 +414,21 @@ export default function Flow() {
     }
     alive(run)
     await say(t('teachAsk'))
-    const topic = await ask<string | null>(
+    let topic = await ask<string | null>(
       (done) => <Teach onDone={(s) => done(s, s ?? t('teachNone'))} />,
       (text) => TEACHABLE.find((s) => s.toLowerCase().includes(text.toLowerCase().trim()) || text.toLowerCase().includes(s.toLowerCase().split(' ')[0]!))
     )
-    if (!quick()) await use('save_teach', { subject: topic }, await api.teach(await draft(), topic ? TEACH_CODES.get(topic) ?? null : null))
+    /* The test-out needs this pick saved first (the backend refuses a test-out without one). If the pick can't be
+       saved, carry on as "none": no test-out is offered, so nothing later runs into that refusal. */
+    if (!quick()) {
+      try {
+        await use('save_teach', { subject: topic }, await api.teach(await draft(), topic ? TEACH_CODES.get(topic) ?? null : null))
+      } catch (e) {
+        alive(run)
+        toast.error(e instanceof ApiError ? e.message : 'That pick didn’t reach the server.', { duration: 3000 })
+        topic = null
+      }
+    }
     if (topic) {
       p.current.teach = topic
       stamp({ teach: { topic, proven: false } })
@@ -624,6 +635,7 @@ export default function Flow() {
     setFinished(true) // the draft is closed now: no more Edits
     try {
       localStorage.setItem('funda-student-id', rv.student_id)
+      localStorage.setItem('funda.sid', rv.student_id) // the key api/client.ts sid() reads: Today opens as this student
     } catch {
       /* private mode: the id is still on screen */
     }
@@ -632,7 +644,7 @@ export default function Flow() {
     await ask<void>((done) => <PlanCard reveal={rv} onDone={() => done(undefined, t('planGo'))} />)
     setStage('out')
     await wait(reduced() ? 0 : 900)
-    window.location.assign('/mvp#today')
+    window.location.assign(`${placeHref('today')}?sid=${encodeURIComponent(rv.student_id)}`)
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */

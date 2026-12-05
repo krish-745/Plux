@@ -12,7 +12,7 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
-import { act, plan, runwayOf } from './state'
+import { act, plan, runwayOf, sampleOnly, SAMPLE_WHY } from './state'
 import { liveTerms } from './live'
 import { Ask, Head, TrailCard } from './parts'
 import { Tally } from './Today'
@@ -85,10 +85,14 @@ export default function DegreeDist() {
 
       {!known && <AskCgpa />}
 
-      <div className="pd-end">
-        <LeftOut />
-        <Letter />
-      </div>
+      {plan.live?.degree.live ? (
+        <p className="pl-faint" role="note"><b>Preview.</b> “Left out on purpose” and the note to yourself are sample content, so they are hidden while your own degree is showing.</p>
+      ) : (
+        <div className="pd-end">
+          <LeftOut />
+          <Letter />
+        </div>
+      )}
     </>
   )
 }
@@ -121,7 +125,7 @@ function Goal() {
             <span className="pd-after-k">A peek, not a plan</span>
             <ol className="pd-peek">{PEEK.map((p, i) => <li key={p} style={{ '--pd-i': i } as CSSProperties}>{p}</li>)}</ol>
             <p className="pd-404"><b>404</b> You’re on your own from here.</p>
-            <button type="button" className="pl-link" onClick={() => toast(`${NEXT_GOAL} is on your goals`, { description: 'Exploring, not your lead' })}>Add {NEXT_GOAL} as a goal</button>
+            <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pl-link" onClick={() => toast(`${NEXT_GOAL} is on your goals`, { description: 'Exploring, not your lead' })}>Add {NEXT_GOAL} as a goal</button>
           </PopoverContent>
         </Popover>
       </div>}
