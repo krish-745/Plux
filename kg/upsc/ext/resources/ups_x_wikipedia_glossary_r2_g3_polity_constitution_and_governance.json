@@ -1,0 +1,122 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_r2_g3_polity_constitution_and_governance",
+  "name": "Wikipedia glossary R2 (G3 - Polity Constitution and governance)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_8ab9e06a4756",
+   "title": "Basic structure doctrine",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Basic_structure_doctrine",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8ab9e06a4756",
+   "covers": [
+    {
+     "skill": "ups_basic_structure",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_aef9fc1105e6",
+   "title": "Citizen's Charter",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Citizen's_Charter",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aef9fc1105e6",
+   "covers": [
+    {
+     "skill": "ups_rti_accountability",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_11cafbef4223",
+   "title": "Civil Services of India",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Civil_Services_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_11cafbef4223",
+   "covers": [
+    {
+     "skill": "ups_civil_services_role",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_constitutional_bodies",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_3215c504d526",
+   "title": "Constitution of India",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Constitution_of_India",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3215c504d526",
+   "covers": [
+    {
+     "skill": "ups_constitution_making",
+     "w": 0.4
+    },
+    {
+     "skill": "ups_fundamental_rights_dpsp",
+     "w": 0.3
+    },
+    {
+     "skill": "ups_federalism",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_19a42a13f813",
+   "title": "Right to Information Act, 2005",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Right_to_Information_Act%2C_2005",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_19a42a13f813",
+   "covers": [
+    {
+     "skill": "ups_rti_accountability",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

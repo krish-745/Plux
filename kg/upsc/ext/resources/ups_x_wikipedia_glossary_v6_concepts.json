@@ -1,0 +1,99 @@
+{
+ "course": {
+  "id": "ups_x_wikipedia_glossary_v6_concepts",
+  "name": "Wikipedia glossary (V6 concepts)",
+  "url": "https://en.wikipedia.org/",
+  "licence": "CC-BY-SA-4.0",
+  "item": null
+ },
+ "resources": [
+  {
+   "id": "ups_r_1a6efe5de3f8",
+   "title": "Biotechnology",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Biotechnology",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1a6efe5de3f8",
+   "covers": [
+    {
+     "skill": "ups_biotech_health",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_cdadf10e137e",
+   "title": "Chandrayaan-3",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cdadf10e137e",
+   "covers": [
+    {
+     "skill": "ups_space_technology",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_6f566d367317",
+   "title": "Indian Space Research Organisation",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Indian_Space_Research_Organisation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6f566d367317",
+   "covers": [
+    {
+     "skill": "ups_space_technology",
+     "w": 0.8
+    },
+    {
+     "skill": "ups_biotech_health",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  },
+  {
+   "id": "ups_r_46e3ad25ae92",
+   "title": "Intellectual property",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Intellectual_property",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_46e3ad25ae92",
+   "covers": [
+    {
+     "skill": "ups_it_cyber",
+     "w": 0.5
+    },
+    {
+     "skill": "ups_biotech_health",
+     "w": 0.25
+    },
+    {
+     "skill": "ups_space_technology",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "codex gpt-5.6-terra"
+   }
+  }
+ ]
+}

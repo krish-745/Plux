@@ -73027,12 +73027,18 @@
       "id": "goal_quant",
       "type": "goal",
       "name": "Quant",
-      "status": "approved"
+      "status": "proposed"
     },
     {
       "id": "goal_gate_cs",
       "type": "goal",
       "name": "GATE CS",
+      "status": "proposed"
+    },
+    {
+      "id": "goal_ms",
+      "type": "goal",
+      "name": "MS",
       "status": "proposed"
     }
   ],
@@ -84765,11 +84771,6 @@
     {
       "from": "c_pass_by_reference",
       "type": "requires",
-      "to": "c_pass_by_value"
-    },
-    {
-      "from": "c_pass_by_reference",
-      "type": "requires",
       "to": "c_pointer_basics"
     },
     {
@@ -84808,11 +84809,6 @@
       "to": "c_compile_errors"
     },
     {
-      "from": "c_scope_lifetime",
-      "type": "requires",
-      "to": "c_function_definition_call"
-    },
-    {
       "from": "c_string_char_arrays",
       "type": "requires",
       "to": "c_1d_arrays"
@@ -84841,11 +84837,6 @@
       "from": "c_struct_arrays_nesting",
       "type": "requires",
       "to": "c_1d_arrays"
-    },
-    {
-      "from": "c_struct_arrays_nesting",
-      "type": "requires",
-      "to": "c_struct_basics"
     },
     {
       "from": "c_struct_basics",
@@ -85096,16 +85087,6 @@
       "from": "circuit_design",
       "type": "requires",
       "to": "multi_qubit_gates"
-    },
-    {
-      "from": "circular_linked_list",
-      "type": "requires",
-      "to": "singly_linked_list"
-    },
-    {
-      "from": "circular_queue",
-      "type": "requires",
-      "to": "c_1d_arrays"
     },
     {
       "from": "circular_queue",
@@ -86688,11 +86669,6 @@
       "to": "partial_derivatives"
     },
     {
-      "from": "exact_equations_integrating_factor",
-      "type": "requires",
-      "to": "separable_linear_first_order"
-    },
-    {
       "from": "exceptions",
       "type": "requires",
       "to": "c_error_handling"
@@ -87791,11 +87767,6 @@
       "from": "inertia_tensor_principal_axes",
       "type": "requires",
       "to": "angular_velocity_vector"
-    },
-    {
-      "from": "inertia_tensor_principal_axes",
-      "type": "requires",
-      "to": "eigenvalues_eigenvectors"
     },
     {
       "from": "influence_maximization",
@@ -90078,11 +90049,6 @@
       "to": "sum_product_rules"
     },
     {
-      "from": "persuasion_negotiation",
-      "type": "requires",
-      "to": "advanced_vocabulary"
-    },
-    {
       "from": "peterson_hardware_sync",
       "type": "requires",
       "to": "critical_section_problem"
@@ -90918,11 +90884,6 @@
       "to": "c_function_definition_call"
     },
     {
-      "from": "recursion_base_and_recursive_case",
-      "type": "requires",
-      "to": "c_if_else"
-    },
-    {
       "from": "recursion_call_stack",
       "type": "requires",
       "to": "recursion_base_and_recursive_case"
@@ -91691,11 +91652,6 @@
       "from": "singly_linked_list",
       "type": "requires",
       "to": "c_malloc_calloc"
-    },
-    {
-      "from": "singly_linked_list",
-      "type": "requires",
-      "to": "c_struct_pointers"
     },
     {
       "from": "small_signal_amplifiers",
@@ -92541,11 +92497,6 @@
       "from": "three_address_code",
       "type": "requires",
       "to": "ast_construction"
-    },
-    {
-      "from": "three_phase_circuits",
-      "type": "requires",
-      "to": "ac_power"
     },
     {
       "from": "time_dilation_length_contraction",
@@ -160728,6 +160679,12 @@
     {
       "from": "goal_quant",
       "type": "needs",
+      "to": "linear_systems",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
       "to": "markov_chains_basics",
       "w": 1.0
     },
@@ -161779,12 +161736,6 @@
       "from": "goal_quant",
       "type": "needs",
       "to": "linear_inverse_problems",
-      "w": 0.7
-    },
-    {
-      "from": "goal_quant",
-      "type": "needs",
-      "to": "linear_systems",
       "w": 0.7
     },
     {
@@ -165596,6 +165547,36 @@
       "type": "needs",
       "to": "vlans",
       "w": 0.2
+    },
+    {
+      "from": "goal_ms",
+      "type": "needs",
+      "to": "area_volume_applications",
+      "w": 1.0
+    },
+    {
+      "from": "goal_ms",
+      "type": "needs",
+      "to": "linear_systems",
+      "w": 1.0
+    },
+    {
+      "from": "goal_ms",
+      "type": "needs",
+      "to": "reading_comprehension",
+      "w": 1.0
+    },
+    {
+      "from": "goal_ms",
+      "type": "needs",
+      "to": "statement_of_purpose",
+      "w": 1.0
+    },
+    {
+      "from": "goal_ms",
+      "type": "needs",
+      "to": "summarisation_precis",
+      "w": 1.0
     }
   ]
 }

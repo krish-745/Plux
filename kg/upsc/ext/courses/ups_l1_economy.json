@@ -1,0 +1,88 @@
+{
+ "course_id": "ups_l1_economy",
+ "course_name": "Indian economy",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_macro",
+   "name": "Macroeconomic basics",
+   "children": [
+    {
+     "id": "ups_national_income",
+     "name": "GDP, growth and national income"
+    },
+    {
+     "id": "ups_inflation_money",
+     "name": "Money, banking and inflation",
+     "requires": [
+      "ups_national_income"
+     ]
+    },
+    {
+     "id": "ups_is_lm_policy",
+     "name": "Monetary and fiscal policy",
+     "requires": [
+      "ups_inflation_money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_public_finance",
+   "name": "Public finance",
+   "children": [
+    {
+     "id": "ups_budget_deficits",
+     "name": "The budget, deficits and debt",
+     "requires": [
+      "ups_national_income"
+     ]
+    },
+    {
+     "id": "ups_taxation",
+     "name": "Direct and indirect taxes"
+    },
+    {
+     "id": "ups_fiscal_federalism",
+     "name": "Finance Commission and grants to states",
+     "requires": [
+      "ups_budget_deficits"
+     ]
+    },
+    {
+     "id": "ups_public_goods_externalities",
+     "name": "Public goods and externalities"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_development",
+   "name": "Growth and development",
+   "children": [
+    {
+     "id": "ups_development_measurement",
+     "name": "Measuring poverty and development"
+    },
+    {
+     "id": "ups_agriculture_food",
+     "name": "Agriculture, food security and the PDS"
+    },
+    {
+     "id": "ups_infrastructure_investment",
+     "name": "Infrastructure and investment"
+    },
+    {
+     "id": "ups_external_sector",
+     "name": "Trade, balance of payments and the rupee",
+     "requires": [
+      "ups_national_income"
+     ]
+    }
+   ]
+  }
+ ]
+}

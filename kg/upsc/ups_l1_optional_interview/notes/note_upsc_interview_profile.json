@@ -1,0 +1,21 @@
+[
+  {
+    "id": "note_upsc_interview_profile",
+    "course_id": "ups_l1_optional_interview",
+    "from_source": "xsrc_dae966f47af7",
+    "title": "Discussing fictional experience clearly",
+    "pages": [],
+    "covers": [
+      {
+        "skill": "ups_interview_communication",
+        "w": 1
+      }
+    ],
+    "review": {
+      "status": "proposed",
+      "tagged_by": "Y2b-upsc-notes",
+      "tagged_from": "authored_note"
+    },
+    "text_path": "kg/packs/notes/upsc_interview_profile.md"
+  }
+]

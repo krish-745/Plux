@@ -3243,8 +3243,6 @@
 {"src":"n_phx01_e5667a_885362c6_d1","dst":"n_phx01_e5667a_885362c6","type":"derived_from","w":null},
 {"src":"n_phx01_e5667a_e1c4af0f_d1","dst":"n_phx01_e5667a_e1c4af0f","type":"derived_from","w":null},
 {"src":"n_phx01_e5667a_e49d949f_d1","dst":"n_phx01_e5667a_e49d949f","type":"derived_from","w":null},
-{"src":"goal_upsc","dst":"reading_comprehension","type":"needs","w":1},
-{"src":"goal_upsc","dst":"summarisation_precis","type":"needs","w":1},
 {"src":"abstract_data_types","dst":"CSX03","type":"part_of","w":null},
 {"src":"ac_circuits","dst":"EEX02","type":"part_of","w":null},
 {"src":"ac_power","dst":"ac_circuits","type":"part_of","w":0.431},

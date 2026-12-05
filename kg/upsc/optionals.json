@@ -1,0 +1,1153 @@
+[
+ {
+  "subject": "Agriculture",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 152,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Animal Husbandry and Veterinary Science",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 10,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Anthropology",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 1800,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX07",
+    "name": "Language Human Mind and Indian Society"
+   },
+   {
+    "id": "HSX09",
+    "name": "Introduction to Demography"
+   },
+   {
+    "id": "HSX14",
+    "name": "Science, Technology and Society"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Botany",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 36,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Chemistry",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 169,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CHX02",
+    "name": "Chemistry"
+   },
+   {
+    "id": "CHX05",
+    "name": "Analytical Chemistry"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Civil Engineering",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 155,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CEX01",
+    "name": "Engineering Graphics"
+   },
+   {
+    "id": "CEX04",
+    "name": "Construction Technology and Management"
+   },
+   {
+    "id": "CEX05",
+    "name": "Green Building"
+   },
+   {
+    "id": "CEX06",
+    "name": "Smart Transportation"
+   },
+   {
+    "id": "CEX07",
+    "name": "Industrial Pollution and Control"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Commerce and Accountancy",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 255,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX23",
+    "name": "Financial Economics"
+   },
+   {
+    "id": "HSX51",
+    "name": "Indian Financial System"
+   },
+   {
+    "id": "HSX58",
+    "name": "Financial Analytics"
+   },
+   {
+    "id": "HSX61",
+    "name": "Corporate Finance"
+   },
+   {
+    "id": "HSX72",
+    "name": "Financial Market and Derivative"
+   },
+   {
+    "id": "HSX73",
+    "name": "Wealth Management"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Economics",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 272,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX12",
+    "name": "Introductory Microeconomics"
+   },
+   {
+    "id": "HSX13",
+    "name": "International Economics"
+   },
+   {
+    "id": "HSX23",
+    "name": "Financial Economics"
+   },
+   {
+    "id": "HSX24",
+    "name": "Development Economics"
+   },
+   {
+    "id": "HSX29",
+    "name": "Sociology of Development"
+   },
+   {
+    "id": "HSX36",
+    "name": "Fundamentals of Economics"
+   },
+   {
+    "id": "HSX37",
+    "name": "Multivariate Analysis and Introductory Econometrics"
+   },
+   {
+    "id": "HSX38",
+    "name": "History of Economic Thought"
+   },
+   {
+    "id": "HSX40",
+    "name": "Growth and Development"
+   },
+   {
+    "id": "HSX41",
+    "name": "Microeconomic Theory"
+   },
+   {
+    "id": "HSX42",
+    "name": "Macroeconomic Theory"
+   },
+   {
+    "id": "HSX43",
+    "name": "Econometrics -I"
+   },
+   {
+    "id": "HSX44",
+    "name": "Econometrics - II"
+   },
+   {
+    "id": "HSX45",
+    "name": "Mathematical Economics"
+   },
+   {
+    "id": "HSX46",
+    "name": "International Trade and Investment"
+   },
+   {
+    "id": "HSX47",
+    "name": "Debates in Indian Economy"
+   },
+   {
+    "id": "HSX49",
+    "name": "Environmental Economics"
+   },
+   {
+    "id": "HSX50",
+    "name": "Critical Economic Reading and Seminar"
+   },
+   {
+    "id": "HSX51",
+    "name": "Indian Financial System"
+   },
+   {
+    "id": "HSX52",
+    "name": "Health Economics"
+   },
+   {
+    "id": "HSX54",
+    "name": "Energy Economics"
+   },
+   {
+    "id": "HSX55",
+    "name": "Labour Economics"
+   },
+   {
+    "id": "HSX56",
+    "name": "Business Law and Economics"
+   },
+   {
+    "id": "HSX57",
+    "name": "Advanced Macroeconomics"
+   },
+   {
+    "id": "HSX58",
+    "name": "Financial Analytics"
+   },
+   {
+    "id": "HSX59",
+    "name": "Behavioural Economics and Finance"
+   },
+   {
+    "id": "HSX61",
+    "name": "Corporate Finance"
+   },
+   {
+    "id": "HSX67",
+    "name": "Institutional Economics"
+   },
+   {
+    "id": "HSX68",
+    "name": "Public Finance and Policy"
+   },
+   {
+    "id": "HSX69",
+    "name": "Agrarian Economics"
+   },
+   {
+    "id": "HSX70",
+    "name": "Political Economy and Development"
+   },
+   {
+    "id": "HSX72",
+    "name": "Financial Market and Derivative"
+   },
+   {
+    "id": "MEX50",
+    "name": "Micro-manufacturing"
+   },
+   {
+    "id": "MMX02",
+    "name": "Microscopy and X-ray Diffraction"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Electrical Engineering",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 142,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "ECX01",
+    "name": "Introduction to Communication System"
+   },
+   {
+    "id": "ECX02",
+    "name": "Quantum Computing Fundamentals"
+   },
+   {
+    "id": "EEX02",
+    "name": "Electrical Sciences"
+   },
+   {
+    "id": "EEX04",
+    "name": "Introduction to Electric Vehicle Technology"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Geography",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 1260,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CBX01",
+    "name": "Environmental Science and Engineering"
+   },
+   {
+    "id": "HSX49",
+    "name": "Environmental Economics"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Geology",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 76,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "History",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 636,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX38",
+    "name": "History of Economic Thought"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Law",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 263,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX25",
+    "name": "IPR: Introduction, Application and Protection"
+   },
+   {
+    "id": "HSX56",
+    "name": "Business Law and Economics"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Management",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 30,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CEX04",
+    "name": "Construction Technology and Management"
+   },
+   {
+    "id": "HSX10",
+    "name": "Fundamentals of Management"
+   },
+   {
+    "id": "HSX15",
+    "name": "Healthcare Management"
+   },
+   {
+    "id": "HSX16",
+    "name": "Entrepreneurship"
+   },
+   {
+    "id": "HSX17",
+    "name": "Operations Management"
+   },
+   {
+    "id": "HSX18",
+    "name": "People Management"
+   },
+   {
+    "id": "HSX22",
+    "name": "Innovation and Entrepreneurship"
+   },
+   {
+    "id": "HSX26",
+    "name": "3Ls: Leadership, Literature and Life"
+   },
+   {
+    "id": "HSX34",
+    "name": "Supply Chain Management"
+   },
+   {
+    "id": "HSX63",
+    "name": "HR Analytics"
+   },
+   {
+    "id": "HSX73",
+    "name": "Wealth Management"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Mathematics",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 839,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CSX09",
+    "name": "Discrete Mathematics"
+   },
+   {
+    "id": "HSX39",
+    "name": "Probability and Stochastic Processes"
+   },
+   {
+    "id": "MAX01",
+    "name": "Calculus and Linear Algebra"
+   },
+   {
+    "id": "MAX02",
+    "name": "Probability Theory and Ordinary Differential Equations"
+   },
+   {
+    "id": "MAX04",
+    "name": "Introduction to Numerical Methods"
+   },
+   {
+    "id": "MAX05",
+    "name": "Complex Analysis"
+   },
+   {
+    "id": "MAX06",
+    "name": "An Introduction to Computational Commutative Algebra"
+   },
+   {
+    "id": "MAX07",
+    "name": "Partial Differential Equations"
+   },
+   {
+    "id": "MAX08",
+    "name": "Number Theory and Algebra"
+   },
+   {
+    "id": "MAX09",
+    "name": "Theory of Relativity"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Mechanical Engineering",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 184,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "MEX03",
+    "name": "Mechanical Fabrication"
+   },
+   {
+    "id": "MEX04",
+    "name": "Engineering Mechanics"
+   },
+   {
+    "id": "MEX05",
+    "name": "Dynamics"
+   },
+   {
+    "id": "MEX12",
+    "name": "Thermodynamics"
+   },
+   {
+    "id": "MEX13",
+    "name": "Fluid Mechanics"
+   },
+   {
+    "id": "MEX14",
+    "name": "Engineering Materials"
+   },
+   {
+    "id": "MEX17",
+    "name": "Kinematics and Dynamics of Machines"
+   },
+   {
+    "id": "MEX18",
+    "name": "Heat and Mass Transfer"
+   },
+   {
+    "id": "MEX19",
+    "name": "Mechanics of Solids"
+   },
+   {
+    "id": "MEX20",
+    "name": "Mechanical Measurements and Instrumentation"
+   },
+   {
+    "id": "MEX22",
+    "name": "Data Analytics and Machine Learning Tools for Engineers"
+   },
+   {
+    "id": "MEX23",
+    "name": "Design of Machine Elements"
+   },
+   {
+    "id": "MEX24",
+    "name": "Manufacturing Technology - I"
+   },
+   {
+    "id": "MEX25",
+    "name": "Engineering Software Laboratory"
+   },
+   {
+    "id": "MEX26",
+    "name": "Numerical Methods for Engineers"
+   },
+   {
+    "id": "MEX31",
+    "name": "Applied Thermodynamics and Turbomachinery"
+   },
+   {
+    "id": "MEX32",
+    "name": "System Dynamics and Control"
+   },
+   {
+    "id": "MEX33",
+    "name": "Manufacturing Technology - II"
+   },
+   {
+    "id": "MEX34",
+    "name": "Industrial Engineering and Operations Research"
+   },
+   {
+    "id": "MEX35",
+    "name": "Technical Writing and Presentations"
+   },
+   {
+    "id": "MEX39",
+    "name": "Tribology and Surface Engineering"
+   },
+   {
+    "id": "MEX40",
+    "name": "Basics of Computational Fluid Dynamics"
+   },
+   {
+    "id": "MEX41",
+    "name": "Nonlinear Dynamics and Chaos"
+   },
+   {
+    "id": "MEX42",
+    "name": "Vehicle Dynamics"
+   },
+   {
+    "id": "MEX43",
+    "name": "Mathematical Modelling of Computer Aided Design"
+   },
+   {
+    "id": "MEX44",
+    "name": "Energy Engineering"
+   },
+   {
+    "id": "MEX45",
+    "name": "Finite Element Method"
+   },
+   {
+    "id": "MEX46",
+    "name": "Refrigeration and Cryogenics"
+   },
+   {
+    "id": "MEX47",
+    "name": "Mechanics, Processing and failure of Composite Materials"
+   },
+   {
+    "id": "MEX48",
+    "name": "Mechanical Characterization of Materials"
+   },
+   {
+    "id": "MEX49",
+    "name": "Internal Combustion Engines"
+   },
+   {
+    "id": "MEX50",
+    "name": "Micro-manufacturing"
+   },
+   {
+    "id": "MEX51",
+    "name": "Energy Methods and Variational Principles in Applied Mechanics"
+   },
+   {
+    "id": "MEX52",
+    "name": "Failure Analysis of Engineering Materials"
+   },
+   {
+    "id": "MEX53",
+    "name": "Hydraulic Machines"
+   },
+   {
+    "id": "MEX57",
+    "name": "Manufacturing Processes for Metallic Materials"
+   },
+   {
+    "id": "MEX58",
+    "name": "Automotive Technology"
+   },
+   {
+    "id": "MEX59",
+    "name": "Summer Internship"
+   },
+   {
+    "id": "MEX60",
+    "name": "Project - I"
+   },
+   {
+    "id": "MEX61",
+    "name": "Project - II"
+   },
+   {
+    "id": "MEX62",
+    "name": "Industrial Automation"
+   },
+   {
+    "id": "PHX07",
+    "name": "Mechanics in Physics"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Medical Science",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 199,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Philosophy",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 380,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX31",
+    "name": "Business Ethics"
+   },
+   {
+    "id": "HSX38",
+    "name": "History of Economic Thought"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Physics",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 181,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CSX53",
+    "name": "Quantum Computing"
+   },
+   {
+    "id": "ECX02",
+    "name": "Quantum Computing Fundamentals"
+   },
+   {
+    "id": "MEX12",
+    "name": "Thermodynamics"
+   },
+   {
+    "id": "MEX31",
+    "name": "Applied Thermodynamics and Turbomachinery"
+   },
+   {
+    "id": "PHX01",
+    "name": "Physics"
+   },
+   {
+    "id": "PHX03",
+    "name": "Fundamentals of Electromagnetism"
+   },
+   {
+    "id": "PHX04",
+    "name": "Waves and Particles"
+   },
+   {
+    "id": "PHX05",
+    "name": "Fuel Cell Fundamentals"
+   },
+   {
+    "id": "PHX06",
+    "name": "Energy Materials Processing"
+   },
+   {
+    "id": "PHX07",
+    "name": "Mechanics in Physics"
+   },
+   {
+    "id": "PHX08",
+    "name": "Photovoltaics and Fuel Cell Technology"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Political Science and International Relations",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 2378,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX70",
+    "name": "Political Economy and Development"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Psychology",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 197,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX07",
+    "name": "Language Human Mind and Indian Society"
+   },
+   {
+    "id": "HSX30",
+    "name": "Industrial Psychology"
+   },
+   {
+    "id": "HSX59",
+    "name": "Behavioural Economics and Finance"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Public Administration",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 521,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX68",
+    "name": "Public Finance and Policy"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Sociology",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 1836,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "HSX08",
+    "name": "Introductory Sociology"
+   },
+   {
+    "id": "HSX09",
+    "name": "Introduction to Demography"
+   },
+   {
+    "id": "HSX19",
+    "name": "Gender and Women's Studies: An Introduction"
+   },
+   {
+    "id": "HSX21",
+    "name": "Globalization and Social Change"
+   },
+   {
+    "id": "HSX27",
+    "name": "Gender in Indian Cinema"
+   },
+   {
+    "id": "HSX29",
+    "name": "Sociology of Development"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Statistics",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 6,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [
+   {
+    "id": "CSX32",
+    "name": "Bayesian Data Analysis"
+   },
+   {
+    "id": "CSX43",
+    "name": "Computational Data Analysis"
+   },
+   {
+    "id": "CSX47",
+    "name": "Data Analysis and Visualization"
+   },
+   {
+    "id": "CSX50",
+    "name": "Statistical Machine Learning"
+   },
+   {
+    "id": "HSX35",
+    "name": "Mathematical Statistics"
+   },
+   {
+    "id": "HSX37",
+    "name": "Multivariate Analysis and Introductory Econometrics"
+   },
+   {
+    "id": "HSX39",
+    "name": "Probability and Stochastic Processes"
+   },
+   {
+    "id": "HSX43",
+    "name": "Econometrics -I"
+   },
+   {
+    "id": "HSX44",
+    "name": "Econometrics - II"
+   },
+   {
+    "id": "HSX48",
+    "name": "Categorical Data Analysis"
+   },
+   {
+    "id": "HSX75",
+    "name": "Statistical Decision Theory"
+   },
+   {
+    "id": "MAX02",
+    "name": "Probability Theory and Ordinary Differential Equations"
+   }
+  ],
+  "matched_by": "course title keywords and department, proposed"
+ },
+ {
+  "subject": "Zoology",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 69,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Assamese Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 1,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Bengali Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 2,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Bodo Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Dogri Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Gujarati Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 43,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Hindi Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 288,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Kannada Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 77,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Kashmiri Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Konkani Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Maithili Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 10,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Malayalam Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 104,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Manipuri Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 4,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Marathi Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 5,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Nepali Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Odia Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Punjabi Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 30,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Sanskrit Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 36,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Santhali Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Sindhi Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 2,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Tamil Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 35,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Telugu Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 24,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of Urdu Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 14,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ },
+ {
+  "subject": "Literature of English Language",
+  "papers": 2,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "chosen_by": 54,
+  "report_year": "2023-24",
+  "chosen_by_exam_year": 2022,
+  "chosen_by_source_url": "https://www.upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf",
+  "campus_courses": [],
+  "matched_by": null
+ }
+]
