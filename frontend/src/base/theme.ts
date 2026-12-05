@@ -2,7 +2,7 @@
 import { proxy, ref, subscribe } from 'valtio/vanilla'
 import { TONES } from '@/funda/ink'
 import type { MoodId } from './moods'
-import { BUTTON_STYLES, PALETTES, rgbOf } from './palettes'
+import { BUTTON_STYLES, PALETTES, rgbOf, type Palette } from './palettes'
 
 function load() {
   try {
@@ -17,6 +17,8 @@ export interface Asked { draft?: string; talk?: boolean; n: number }
 
 export const theme = proxy({
   paletteId: PALETTES[0]!.id as string,
+  /** DialKit's Colours folder: the picked palette as edited live. Null until the dials mount. */
+  override: null as Palette | null,
   buttonStyle: BUTTON_STYLES[0]! as string,
   accentId: load(),
   /** Lets any screen ask the one mascot in the top bar to react or look at something. Wrapped in `ref` so elements stay unproxied. */
@@ -25,7 +27,7 @@ export const theme = proxy({
   asked: ref<Asked>({ n: 0 })
 })
 
-const palette = () => PALETTES.find((p) => p.id === theme.paletteId) ?? PALETTES[0]!
+const palette = () => (theme.override?.id === theme.paletteId ? theme.override : null) ?? PALETTES.find((p) => p.id === theme.paletteId) ?? PALETTES[0]!
 export const skyTones = () => palette().sky as string[]
 
 /** The first swatch follows the palette. The others are the student's own pick. */
@@ -64,6 +66,26 @@ export function rest(mood: MoodId | null) {
 
 TONES.Moon!.face = '#1e1e1e'
 
+/** The onboarding drift loop is filmed in amber. A palette with its own brand recolours it: the loop's brightness, lit
+ *  in that colour, through the same alpha-from-brightness as `#drift-alpha` (Drift.tsx). No brand, no filter. */
+function tintDrift(brand?: string) {
+  const root = document.documentElement.style
+  if (!brand) return root.removeProperty('--drift-tint')
+  let f = document.getElementById('drift-tint')
+  if (!f) {
+    const box = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    box.setAttribute('aria-hidden', 'true')
+    box.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden')
+    box.innerHTML = '<filter id="drift-tint" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter>'
+    document.body.appendChild(box)
+    f = document.getElementById('drift-tint')!
+  }
+  const row = (c: number) => { const k = (c / 255) * 1.6; return `${0.3 * k} ${0.59 * k} ${0.11 * k} 0 0` }
+  const [r, g, b] = rgbOf(brand)
+  f.firstElementChild!.setAttribute('values', `${row(r)}  ${row(g)}  ${row(b)}  0.9 0.9 0.9 0 -0.06`)
+  root.setProperty('--drift-tint', 'url(#drift-tint)')
+}
+
 /** The one place that writes colour tokens. */
 function paint() {
   const p = palette()
@@ -89,6 +111,14 @@ function paint() {
     set(`--c-${slot}`, fill)
     set(`--c-${slot}-ink`, ink)
   }
+  /* The look declares its stock on body, so a palette's own stock goes there too; a palette without one hands it back. */
+  const b = document.body?.style
+  const own = (name: string, v?: string) => (v ? b?.setProperty(name, v) : b?.removeProperty(name))
+  own('--stock', p.stock?.[0])
+  own('--stock-up', p.stock?.[1])
+  own('--stock-sunk', p.stock?.[2])
+  own('--brand-amber', p.brand)
+  tintDrift(p.brand)
   set('--accent', c.dot)
   set('--accent-ink', c.ink)
   root.dataset.btn = theme.buttonStyle
@@ -104,7 +134,7 @@ subscribe(
       lastPalette = theme.paletteId
       if (theme.accentId !== OWN) setAccent(OWN)
     }
-    const key = `${theme.paletteId}|${theme.buttonStyle}|${theme.accentId}`
+    const key = `${theme.paletteId}|${theme.buttonStyle}|${theme.accentId}|${JSON.stringify(theme.override)}`
     if (key !== lastPaint) {
       lastPaint = key
       paint()
@@ -112,5 +142,5 @@ subscribe(
   },
   true
 )
-lastPaint = `${theme.paletteId}|${theme.buttonStyle}|${theme.accentId}`
+lastPaint = `${theme.paletteId}|${theme.buttonStyle}|${theme.accentId}|${JSON.stringify(theme.override)}`
 paint()

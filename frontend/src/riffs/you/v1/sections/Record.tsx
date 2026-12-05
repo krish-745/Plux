@@ -14,6 +14,7 @@ import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
 import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
 import { more, saveCgpa, underTest } from '../api-more'
+import { errorAt, prefs } from '../errors'
 
 const termSpi = (term: string) => {
   const rows = record.rows.filter((r) => r.term === term && r.grade)
@@ -41,7 +42,7 @@ function GradePick({ r }: { r: Row }) {
 }
 
 function Terms() {
-  useTrack(record, more)
+  useTrack(record, more, prefs)
   // live: a term has a record when the backend has rows for it
   const recordTerms: readonly string[] = more.record.live ? [...new Set(record.rows.map((r) => r.term))] : RECORD_TERMS
   return (
@@ -85,6 +86,7 @@ function Courses() {
           </tbody>
         </table>
       )}
+      {errorAt('record') && <p className="yr-receipt" role="alert">{errorAt('record')}</p>}
       <p className="yr-replan" aria-live="polite">
         {record.replan ? <><span className="ui-status" data-state="needs">Plan moved</span><span>{record.replan.line}</span><button type="button" className="yr-link" onClick={undoGrade}><Icon name="undo" size={14} />Undo</button></> : <span className="yr-faint">Grades shape your plan. Only checks make something Proven.</span>}
       </p>
@@ -144,6 +146,7 @@ function Standing() {
   useTrack(record, more)
   const c = cgpa()
   const [typed, setTyped] = useState('')
+  const [cgpaErr, setCgpaErr] = useState<string | null>(null)
   // live: credits done from credits_done_by_term. GAP: the total and the terms ahead have no student route (sample).
   const done = more.record.creditsDone ?? CREDITS.done
   const left = CREDITS.total - done
@@ -162,13 +165,18 @@ function Standing() {
           </p>
           <span className="yr-acts"><button type="button" className="yr-link" onClick={() => (record.cgpaKnown = false, record.cgpaTyped = null)}>I don’t know mine</button></span>
         </> : (
-          <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (n > 0 && n <= 10) { record.cgpaTyped = n; void saveCgpa(n) } }}>
+          <form className="yr-ask" onSubmit={(e) => { e.preventDefault(); const n = Number(typed); if (!(n > 0 && n <= 10)) return
+            /* live: the CGPA shows only once the server took it; a sample record keeps it local and sends nothing */
+            if (!more.record.live) { record.cgpaTyped = n; return }
+            void saveCgpa(n).then((ok) => { if (ok) { record.cgpaTyped = n; setCgpaErr(null) } else setCgpaErr('Couldn’t save your CGPA. Nothing changed; try again.') })
+          }}>
             <p><b>What’s your CGPA so far?</b> <span className="yr-faint">Plux won’t guess. Until you say, the plan leaves the cut-off out.</span></p>
             <span className="yr-prop-acts">
               <input className="yr-input num" inputMode="decimal" placeholder="7.7" value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Your CGPA" />
               <button type="submit" className="pill small matte accent">Save</button>
               <button type="button" className="yr-link" onClick={() => (record.cgpaKnown = true)}>Use the record</button>
             </span>
+            {cgpaErr && <p className="yr-receipt" role="alert">{cgpaErr}</p>}
           </form>
         )}
       </div>

@@ -3,12 +3,13 @@
  * "Why is this here?" (YAP-03) and a switch rehearsal (YAP-02); Plux answers from the plan's reasons and never
  * changes the plan on its own (YAP-05). Esc or Back returns to where the student was.
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTrack } from '@/base/store'
+import { dock } from '@/mvp/dock'
 import { mvpDials } from '@/mvp/mvpDialState'
 import { agent } from './agent'
-import VoiceRoom, { ORB_LOOKS, useCall, type Exchange } from './VoiceRoom'
-import { listTalkThreads, openTalkThread, pluxTurn } from './api'
+import VoiceRoom, { ORB_LOOKS, useCall, type CallReply, type Exchange } from './VoiceRoom'
+import { TURN_MAX, holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
 
 /** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
 export const TALK: Exchange[] = [
@@ -17,26 +18,47 @@ export const TALK: Exchange[] = [
   { them: 'Recursion, Hashing and SQL carry over, so you keep 31%. It’s about 40 more hours. Nothing changes unless you pick it. Want the numbers on your plan?' }
 ]
 
+/** One live turn, bound to the thread the screen opened and sent off the record when the dock says so. */
+export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal): Promise<CallReply> {
+  const offRecord = dock.offRecord
+  // Off the record, the turn names no thread: nothing should tie it to a stored conversation.
+  const threadId = offRecord ? undefined : ((await thread) ?? undefined)
+  const reply = await pluxTurn(text, { threadId, offRecord, signal })
+  return { text: reply.text, fallback: reply.fallback, sources: reply.sources }
+}
+
 export default function TalkScreen() {
   useTrack(mvpDials)
-  const [threadId, setThreadId] = useState<string>()
+  useTrack(dock)
+  /* Live means the backend answered. On the record that's POST /threads opening (or resuming) the dock thread; off
+     the record no thread is opened, and the speech config read stands in as the check. Start waits until this
+     settles (`ready`); if the backend can't be reached, the sample call runs and nothing is posted. */
+  const [live, setLive] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [holdOff, setHoldOff] = useState<string | null>(holdOffLine('loading'))
+  const thread = useRef<Promise<string | null>>(Promise.resolve(null))
   useEffect(() => {
     let alive = true
-    // Reuse the student's dock thread; open one when the list is empty (200 []) or can't be read.
-    listTalkThreads()
-      .catch(() => [])
-      .then((threads) => threads[0]?.id ?? openTalkThread().then((thread) => thread.id))
-      .then((id) => alive && id && setThreadId(id))
-      .catch(() => undefined)
+    const speech = speechConfig()
+    // POST /threads is open-or-resume: it returns the open dock thread, never a closed one from the list.
+    thread.current = dock.offRecord ? Promise.resolve(null) : openTalkThread().then((t) => t.id).catch(() => null)
+    const reached = dock.offRecord ? speech.then(() => true, () => false) : thread.current.then((id) => !!id)
+    void reached.then((ok) => {
+      if (!alive) return
+      setLive(ok)
+      setReady(true)
+    })
+    speech.then(
+      (cfg) => alive && setHoldOff(holdOffLine(cfg)),
+      () => alive && setHoldOff(holdOffLine('error'))
+    )
     return () => {
       alive = false
     }
   }, [])
-  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], async (text) => {
-    // The thread comes from GET/POST /threads; the turn stream's done event carries only a turn_id.
-    const reply = await pluxTurn(text, threadId)
-    return reply.text
-  })
+  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], live ? (text, _step, signal) => talkTurn(text, thread.current, signal) : undefined, { live })
+  // Once the call starts, its own flag decides what the screen says, so a sample call keeps its label.
+  const isLive = call.started ? call.live : live
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'
   const leave = () => (agent.talk = false)
   useEffect(() => {
@@ -54,7 +76,10 @@ export default function TalkScreen() {
         orbSize={mvpDials.talkOrbSize}
         onLeave={leave}
         leaveLabel="Back"
-        sample="Sample conversation, worked out from your plan."
+        sample={isLive ? (dock.offRecord ? 'Off the record. This chat isn’t kept.' : undefined) : 'Sample conversation, worked out from your plan.'}
+        holdOff={isLive ? holdOff : null}
+        ready={ready}
+        maxLength={TURN_MAX}
         end={
           <>
             <p>Nothing in your plan changed.</p>

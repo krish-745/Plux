@@ -250,7 +250,7 @@ export default function SheetRoom({ goal, onLeave }: { goal: GoalId; onLeave: ()
         brief={kase.brief}
         checks={barChecks}
         ready={all}
-        onLeave={() => { onLeave(); toast('Left the sheet. Nothing was handed in.') }}
+        onLeave={onLeave}
         onHand={phase === 'work' ? hand : undefined}
         end={phase === 'marking' ? <span className="ui-status" data-state="busy">Code is checking</span> : undefined}
       />

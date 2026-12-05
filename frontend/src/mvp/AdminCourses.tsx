@@ -73,6 +73,7 @@ export default function AdminCourses() {
   const [hist, setHist] = useState<api.HistoryRow[] | 'off' | null>(null)
   const [tick, setTick] = useState(0)
   const [showAll, setShowAll] = useState(false)
+  const [graphs, setGraphs] = useState<Record<string, string | null>>({})
 
   useEffect(() => {
     let live = true
@@ -80,7 +81,15 @@ export default function AdminCourses() {
     return () => { live = false }
   }, [tick])
 
-  const built = mode === 'add' ? cc.addCourseSet(add) : mode === 'edit' ? cc.editCourseSet(edit) : cc.moveCourseSet(move)
+  const picked = mode === 'edit' ? edit.courseId : mode === 'move' ? move.courseId : ''
+  useEffect(() => {
+    if (!picked || picked in graphs) return
+    let live = true
+    api.courseGraph(picked).then((g) => live && setGraphs((m) => ({ ...m, [picked]: g })), () => live && setGraphs((m) => ({ ...m, [picked]: null })))
+    return () => { live = false }
+  }, [picked, graphs])
+  const raw = mode === 'add' ? cc.addCourseSet(add) : mode === 'edit' ? cc.editCourseSet(edit) : cc.moveCourseSet(move)
+  const built = typeof raw === 'string' || !picked ? raw : api.inGraph(raw, graphs[picked])
   const key = typeof built === 'string' ? '' : JSON.stringify(built)
   const fresh = pv !== null && key !== '' && pv.key === key
 

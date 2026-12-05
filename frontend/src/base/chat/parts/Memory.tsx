@@ -52,7 +52,7 @@ export function MemoryList({ memories, forgotten = [], now, onForget, onUndo, lo
           <i className="cht-spin" aria-hidden="true" /> Getting what Plux remembers
         </p>
       ) : memories.length === 0 ? (
-        <p className="cht-part-empty">Nothing yet. When Plux keeps something about you, it says so in the chat and it shows up here.</p>
+        <p className="cht-part-empty">Nothing yet. Plux marks saved details in chat. They appear here.</p>
       ) : (
         <ul className="cht-mems-list">
           {memories.map((m) => {

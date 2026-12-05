@@ -345,7 +345,7 @@ export default function CanvasRoom({ goal, onLeave }: { goal: GoalId; onLeave: (
         brief={<><b>{copy.app}</b>’s sign-up, the one your prep group sends round. Five things are off; code measures each fix as you make it.</>}
         checks={checks}
         ready={all}
-        onLeave={() => { onLeave(); toast('Left the canvas. Nothing was handed in.') }}
+        onLeave={onLeave}
         onHand={marking ? undefined : hand}
       />
 

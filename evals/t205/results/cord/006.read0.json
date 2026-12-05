@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "name": "EGG TART",
+   "count": "1",
+   "price": "13,000"
+  },
+  {
+   "name": "CHOCO CUSTARD PASTRY",
+   "count": "2",
+   "price": "24,000"
+  },
+  {
+   "name": "REDBEAN BREAD",
+   "count": "1",
+   "price": "9,000"
+  }
+ ],
+ "total": "46,000"
+}

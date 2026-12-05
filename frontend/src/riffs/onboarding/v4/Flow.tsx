@@ -21,8 +21,9 @@ import './flow.css'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from '@/base/glass'
-import { GlassToaster } from '@/base/glass/glass-toast'
-import { GLASS_OPTICS } from '@/base/glass/GlassPills'
+import Toaster from '@/base/glass/Toaster'
+import { placeHref } from '@/base/places'
+import { goPlace } from '@/base/placeNav'
 import Guide, { type GuideHandle } from '@/base/Guide'
 import { GATHER, gatherPage } from '@/base/glass/glass-gather'
 import Sky from '@/base/Sky'
@@ -592,8 +593,12 @@ export default function Flow() {
     alive(run)
     guide.current?.settle(null)
     setStage('out')
-    await wait(reduced() ? 0 : 900)
-    window.location.assign('/mvp#today')
+    /* Today's code loads while the glow rises over the screen, so the hold under it is short. */
+    const ready = import('@/riffs/today/v2/Today').catch(() => {})
+    await Promise.all([wait(reduced() ? 0 : 900), ready])
+    /* Onward to Today where it lives now (its pinned version, places.ts), in place: the glow stays over the swap, then
+       rises off the top to show Today (placeNav.ts 'sweep', transitions.css). A reload here flashed a blank page. */
+    void goPlace(placeHref('today'), 'sweep')
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */
@@ -694,10 +699,11 @@ export default function Flow() {
     const plux = document.querySelector<HTMLElement>('.v2-plux')
     const box = plux?.getBoundingClientRect()
     const at = box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: innerWidth / 2, y: innerHeight * 0.44 }
-    /* Plux is left out of the picture and stands over the field while it runs, live and whole. */
-    if (!gatherPage(at, { span: Math.max(innerWidth, innerHeight), skip: (el) => el === plux })) return
+    /* Plux is left out of the picture and stands over the field while it runs, live and whole. The span is the kit's
+       own, as on a toast and the / bar: one ripple across the app (lead, 5 Dec). */
+    if (!gatherPage(at, { skip: (el) => el === plux })) return
     setOver(true)
-    setTimeout(() => setOver(false), GATHER.in + GATHER.run + 60)
+    setTimeout(() => setOver(false), GATHER.in + GATHER.release + 60)
   }
 
   const skip = useCallback(() => {
@@ -754,8 +760,8 @@ export default function Flow() {
       )}
       {diag && <Diagnostic view={diag} onAnswer={(pick, sure) => answerQ.current?.(pick, sure)} onContinue={() => continueQ.current?.()} />}
       <div className="v2-sweep" aria-hidden="true" />
-      {/* The design system's glass toaster, top right here: the chat's composer holds the bottom. */}
-      <GlassToaster side="top" align="end" tint={0.5} optics={GLASS_OPTICS} labels={{ less: 'Show less', clear: 'Clear all' }} className="glass-toasts" />
+      {/* The app's one toast stack, where it sits on every page: bottom centre with the ripple. The composer is in the left column, so the centre is clear. */}
+      <Toaster />
     </div>
   )
 }

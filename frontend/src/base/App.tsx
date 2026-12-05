@@ -1,5 +1,7 @@
 'use client'
 /* What base.html's main.ts loaded, in the same order: Funda's face first, then tokens, fonts, styles and the theme. */
+import { PLACES, placeHref } from './places'
+import { goPlace } from './placeNav'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -77,6 +79,19 @@ const SCREENS = [
 /* On /mvp the Board takes a card (#board/<card>) and plays its lesson; #lessons/<card> is kept as an alias. */
 const MVP_SCREENS = [...SCREENS.map((s) => (s.id === 'board' ? { ...s, c: LessonsScreen } : s)), { id: 'arena', label: 'Arena', c: ArenaScreen }, { id: 'notebook', label: 'Notebook', c: NotebookScreen }, { id: 'lessons', label: 'Lessons', c: LessonsScreen }, { id: 'fork', label: 'Fork', c: ForkScreen }, { id: 'admin', label: 'Admin', c: AdminScreen }, { id: 'dev', label: 'Card art', c: DevScreen }, { id: 'studio', label: 'Studio', c: StudioScreen }, { id: 'todo', label: 'To design', c: TodoScreen }]
 /** The hash names the screen; anything after a slash is for the screen itself (`#board/bst`). */
+/** On /mvp, a bare place hash whose place now lives at a pinned riff (#today, #map, #you…) goes there instead of the
+    old hash screen. Returns true when it left. */
+const toRiff = (first = false) => {
+  const id = location.hash.slice(1)
+  const href = placeHref(id)
+  if (!(PLACES as readonly string[]).includes(id) || href === `/mvp#${id}`) return false
+  if (first) location.replace(href)
+  else void goPlace(href)
+  return true
+}
+
+const Blank = () => null
+
 const read = (list: typeof SCREENS) => {
   const id = location.hash.slice(1).split('/')[0]
   return list.some((s) => s.id === id) ? id! : 'landing'
@@ -87,11 +102,13 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   edition.mvp = mvp
   useDials(mvp)
   const list = mvp ? MVP_SCREENS : SCREENS
+  const [leaving] = useState(() => mvp && toRiff(true))
   const [screen, setScreen] = useState(() => read(list))
   /* The Studio and the briefs draw a different page per sub-hash, so they re-key on the whole hash. */
   const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
     const sync = () => {
+      if (mvp && toRiff()) return
       setScreen(read(list))
       setHash(location.hash)
       window.scrollTo(0, 0)
@@ -106,7 +123,8 @@ export default function App({ mvp = false }: { mvp?: boolean }) {
   }, [mvp])
   /* /mvp remembers what the student entered across reloads (gap 4); / stays a fresh demo every time. */
   useEffect(() => (mvp ? startPersist() : undefined), [mvp])
-  const Current = list.find((s) => s.id === screen)!.c
+  /* leaving for a riff: draw nothing while the browser goes */
+  const Current = leaving ? Blank : list.find((s) => s.id === screen)!.c
   /* Arena's rooms (#arena/mock, #arena/room/…) are sessions: the sky stays, the top bar and tabs go, as on the Board. */
   const room = screen === 'arena' && !!hash.split('/')[1]
   const inApp = ['today', 'map', 'you', 'fork', 'arena', 'notebook'].includes(screen)

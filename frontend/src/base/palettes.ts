@@ -14,6 +14,10 @@ export interface Palette {
   warm: string
   /** The coloured cards and tiles, as [fill, ink]. The names are slots, not literal colours. */
   cards: Record<'blue' | 'lav' | 'mar' | 'pis', [string, string]>
+  /** Optional. The card stock every surface is cut from, as [stock, raised, sunk]; left out, the look's warm charcoal stays. */
+  stock?: [string, string, string]
+  /** Optional. The brand colour (logo braces, picked answers, the onboarding city); left out, Plux's amber stays. */
+  brand?: string
 }
 
 export const PALETTES: Palette[] = [
@@ -65,6 +69,33 @@ export const PALETTES: Palette[] = [
     ground: '#1f1719', row: '#2c2224', rowUp: '#372c2e', paper: '#f6eee8',
     accent: '#eab9a3', accentInk: '#3b1518', good: '#bcd09a', note: '#f3e2a8', warm: '#dc9455',
     cards: { blue: ['#a8bccd', '#1a2a3a'], lav: ['#d0b0c0', '#38202e'], mar: ['#b0603f', '#fff1e8'], pis: ['#bcd09a', '#27361c'] }
+  },
+  /* Adobe explorations (lead, 5 Dec): the brief is Adobe's, so three schemes taken from its products' colour.
+     Spectrum is Learning Manager's own system (Spectrum 2 greys and accent blue); Red is Acrobat and Creative Cloud;
+     Express is the violet-to-pink of Express and Firefly. */
+  {
+    id: 'Adobe Spectrum',
+    sky: ['#0b0f1e', '#1a3278', '#3b63fb', '#b5c8ff'],
+    ground: '#1b1b1b', row: '#252525', rowUp: '#2f2f2f', paper: '#f8f8f8',
+    accent: '#3b63fb', accentInk: '#ffffff', good: '#6bd6a0', note: '#ffe17a', warm: '#f68511',
+    cards: { blue: ['#b5c8ff', '#0f1f5c'], lav: ['#d1c4ff', '#2a1a66'], mar: ['#f68511', '#2a1200'], pis: ['#9fe2bf', '#0e3b28'] },
+    stock: ['#262626', '#303030', '#1b1b1b'], brand: '#6e93ff'
+  },
+  {
+    id: 'Adobe Red',
+    sky: ['#0e0b0c', '#5a0712', '#eb1000', '#ffb4a3'],
+    ground: '#1b1b1b', row: '#262626', rowUp: '#303030', paper: '#fafafa',
+    accent: '#eb1000', accentInk: '#ffffff', good: '#7fd49b', note: '#ffe08a', warm: '#ff9a3c',
+    cards: { blue: ['#a9c3e8', '#13284a'], lav: ['#d8bde6', '#341a45'], mar: ['#eb1000', '#ffffff'], pis: ['#b8dba0', '#20381a'] },
+    stock: ['#272727', '#313131', '#1c1c1c'], brand: '#ff6a4d'
+  },
+  {
+    id: 'Adobe Express',
+    sky: ['#0c0718', '#2e1470', '#a63ad8', '#ffa8cf'],
+    ground: '#18161d', row: '#24212b', rowUp: '#2e2a36', paper: '#f7f4fb',
+    accent: '#c9a8ff', accentInk: '#250a5c', good: '#9be3b9', note: '#ffe6a3', warm: '#ff7a59',
+    cards: { blue: ['#9ec8ff', '#0e2a55'], lav: ['#c9a8ff', '#250a5c'], mar: ['#ff6f91', '#3a0716'], pis: ['#a8e3b5', '#173a22'] },
+    stock: ['#26232d', '#302b39', '#1c1a22'], brand: '#ff7ab8'
   }
 ]
 

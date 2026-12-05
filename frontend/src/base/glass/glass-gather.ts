@@ -39,7 +39,7 @@
 // first gather. Nothing happens under reduced motion, or without WebGL2.
 // COPY THIS FILE VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
 
-import { drawDom } from './dom-snapshot'
+import { drawDom, warmSources } from './dom-snapshot'
 import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 
 /**
@@ -60,16 +60,17 @@ import { clamp, getGlassEngine, surfaceColorOf } from './engine'
 export const GATHER = {
   span: 420,
   reach: 1.15,
-  in: 360,
-  release: 220,
-  run: 1100,
+  in: 240,
+  release: 200,
+  run: 820,
   ramp: 140,
   ringIn: 120,
   peek: 0.08,
   tight: 28,
   pull: 0.16,
   falloff: 0.45,
-  haze: 16,
+  /* the toast's wide ring, for everything that leans the page (it was 16 everywhere but a toast) */
+  haze: 40,
   crest: 22,
   trough: 8,
   wake: 14,
@@ -192,15 +193,19 @@ type Field = {
 
 let field: Field | null | undefined
 
-/** The one field of the page: its canvas, its context and its program, made on the first gather. `null`: no WebGL2. */
-function fieldOf(): Field | null {
-  if (field !== undefined) return field
-  field = null
+/** A field whose program is compiling (begun by the warm-up, KHR_parallel_shader_compile): finished on first use. */
+type Begun = { canvas: HTMLCanvasElement; gl: WebGL2RenderingContext; picture: HTMLCanvasElement; ctx: CanvasRenderingContext2D; program: WebGLProgram; vs: WebGLShader; fs: WebGLShader }
+let begun: Begun | null = null
+
+/** Starts the field's program compiling, without asking whether it has (asking waits for the driver). */
+function beginField(): Begun | null {
+  if (begun) return begun
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false })
   const picture = document.createElement('canvas')
   const ctx = picture.getContext('2d')
   if (!gl || !ctx) return null
+  gl.getExtension('KHR_parallel_shader_compile')
   const compile = (type: number, source: string) => {
     const shader = gl.createShader(type)
     if (!shader) return null
@@ -215,6 +220,24 @@ function fieldOf(): Field | null {
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
   gl.linkProgram(program)
+  begun = { canvas, gl, picture, ctx, program, vs, fs }
+  return begun
+}
+
+/** Whether a begun program is ready to be asked about without a wait (always, where the extension is missing). */
+function compiled(b: Begun) {
+  const ext = b.gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null
+  return !ext || !!b.gl.getProgramParameter(b.program, ext.COMPLETION_STATUS_KHR)
+}
+
+/** The one field of the page: its canvas, its context and its program, made on the first gather. `null`: no WebGL2. */
+function fieldOf(): Field | null {
+  if (field !== undefined) return field
+  field = null
+  const b = beginField()
+  begun = null
+  if (!b) return null
+  const { canvas, gl, picture, ctx, program, vs, fs } = b
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     for (const s of [vs, fs]) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn('[liquid-glass] gather shader failed to compile', gl.getShaderInfoLog(s))
     return null
@@ -437,6 +460,25 @@ function play(
   return { end, canvas }
 }
 
+/**
+ * Readies the page's picture while nothing is happening, so the first gather does not pay for it: each image and canvas
+ * is tested once for whether it can be read (a readback from the GPU), and that is what made the first press of a key
+ * wait a third of a second. Call it when the page is idle.
+ */
+export function warmGather() {
+  if (typeof window === 'undefined' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches || !getGlassEngine()) return
+  /* as three.js's compileAsync: the driver compiles the field's program off the main thread, and the field is finished
+     only once it has, so the warm-up never waits on a compile (it was 50 to 150 ms of the idle callback at load) */
+  const b = field === undefined ? beginField() : null
+  const done = () => {
+    if (fieldOf()) warmSources(document.body)
+  }
+  if (!b) return done()
+  let tries = 0
+  const poll = () => (compiled(b) || ++tries > 120 ? done() : requestAnimationFrame(poll))
+  requestAnimationFrame(poll)
+}
+
 /** Whether the page can be gathered here and now: not under reduced motion, not on a hidden page, and with WebGL2. */
 export function canGather() {
   if (typeof window === 'undefined' || document.hidden) return false
@@ -452,19 +494,18 @@ export function canGather() {
 export function gatherPage(point: { x: number; y: number }, options: GatherOptions = {}): (() => void) | null {
   /** How far in the page was when it was let go. */
   let top0 = 1
-  const run = play(point, options, (t, from, reach) => {
+  const run = play(point, options, (t, from) => {
     if (t < GATHER.in) {
       const pull = t / GATHER.in
       top0 = from + (1 - from) * ease(pull) * pull
       return { gather: top0, haze: top0, front: 0, ring: 0 }
     }
+    /* No crest runs out of it (lead, 5 Dec: "the wider blur ring in everything, no ripple"): the page leans in, softens
+       in a wide ring round the point, and lets go. That is all. */
     const since = t - GATHER.in
-    const k = clamp(since / GATHER.run)
-    if (k >= 1) return null
+    if (since >= GATHER.release) return null
     const gather = top0 * Math.max(0, 1 - since / GATHER.release) ** 2
-    const front = (GATHER.peek + (1 - GATHER.peek) * (1 - (1 - k) ** 2.4)) * reach
-    const ring = (1 - k) ** 1.2 * ease(clamp(since / GATHER.ramp)) * ease(clamp(since / GATHER.ringIn))
-    return { gather, haze: gather, front, ring }
+    return { gather, haze: gather, front: 0, ring: 0 }
   })
   return run && run.end
 }

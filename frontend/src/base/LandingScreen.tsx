@@ -17,7 +17,7 @@ const SCRIPT: { line: string; mood: MoodId; at: number }[] = [
   { line: 'Binary search trees today.', mood: 'listening', at: 900 },
   { line: 'Where does 7 go?', mood: 'asking', at: 2600 },
   { line: 'Not yet. At 3 you turned left.', mood: 'notYet', at: 5200 },
-  { line: 'Walk it down with me.', mood: 'listening', at: 7600 },
+  { line: 'Trace it with me.', mood: 'listening', at: 7600 },
   { line: 'There. Bigger than 6, so right of it.', mood: 'right', at: 10000 }
 ]
 const NODES = [
@@ -34,15 +34,15 @@ const MOMENTS: { t: string; s: string; mood: MoodId; say: string }[] = [
   { t: 'It’s building your lesson', s: 'Every step is named', mood: 'thinking', say: 'Pulling this week’s past papers.' },
   { t: 'You’re talking', s: 'Interrupt it any time', mood: 'listening', say: 'Go on, I’m listening.' },
   { t: 'Your answer’s off', s: 'It finds where you turned', mood: 'notYet', say: 'Not yet. Show me what you did at 3.' },
-  { t: 'You got it first try', s: 'That counts for more', mood: 'firstTry', say: 'First try. Okay, show-off.' },
-  { t: 'An exam is close', s: 'The plan moves before you panic', mood: 'deadline', say: 'OS in 19 days. I’ve started saving time.' },
+  { t: 'You got it first try', s: 'That counts as proof', mood: 'firstTry', say: 'First try. Okay, show-off.' },
+  { t: 'An exam is close', s: 'Plan adjusts before exam day', mood: 'deadline', say: 'OS in 19 days. I’ve started saving time.' },
   { t: 'Your plan changed', s: 'It says what, why and how to undo it', mood: 'note', say: 'I moved Databases up. Undo if you’d rather not.' },
   { t: 'You’ve really got it', s: 'Proven means shown, not clicked', mood: 'proven', say: 'That one’s proven. I saw you do it.' },
   { t: 'It’s late', s: 'Short sets before bed', mood: 'tonight', say: 'Six cards, then sleep.' },
   { t: 'You delete a memory', s: 'It’s your record', mood: 'forgot', say: 'Gone. I’ve forgotten it.' }
 ]
 const FAQ: { q: string; a: string; mood: MoodId }[] = [
-  { q: 'Is it another chatbot?', mood: 'recheck', a: 'No. It teaches on a board, asks you to work things out, and checks that you did before it counts anything as learned.' },
+  { q: 'Is it another chatbot?', mood: 'recheck', a: 'No. It teaches on a board, asks you to work things out, then counts what you can do.' },
   { q: 'What happens when I fall behind?', mood: 'replan', a: 'The plan changes, and it tells you what changed and why. You can undo any of it.' },
   { q: 'Can I see what it knows about me?', mood: 'sheepish', a: 'Yes. Everything sits on one page, where you can edit or delete it.' }
 ]
@@ -60,9 +60,9 @@ const CHANGES: { t: string; s: string; mood: MoodId }[] = [
 
 /* /mvp: the loop in three steps, each a real moment from the product, instead of five long sections. */
 const LOOP: { n: string; t: string; s: string; mood: MoodId }[] = [
-  { n: '1', t: 'One next step', s: 'For the time you have, with the reason it was chosen. Never a list of ten.', mood: 'listening' },
+  { n: '1', t: 'One next step', s: 'One next step, picked for your time and goal.', mood: 'listening' },
   { n: '2', t: 'Prove it on the board', s: 'A short lesson, then one you do alone. Only that counts as proof.', mood: 'proven' },
-  { n: '3', t: 'The plan keeps up', s: 'When the evidence changes, so does the plan. It says what, why, and lets you undo it.', mood: 'replan' }
+  { n: '3', t: 'The plan keeps up', s: 'See what changed, why, and undo it.', mood: 'replan' }
 ]
 
 export default function LandingScreen() {
@@ -215,8 +215,8 @@ export default function LandingScreen() {
 
       <section className="land-grad">
         <div className="lg-copy">
-          <h2>Stays on the one goal you care about</h2>
-          <p>Tell it you want a backend job. Your semester, your daily set and your mock interviews all line up behind that.</p>
+          <h2>Stays focused on your goal</h2>
+          <p>Set a backend job goal. Your semester, daily set and mock interviews align.</p>
           <a href="#welcome" className="pill paper">
             Tell it your goal
           </a>
@@ -241,7 +241,7 @@ export default function LandingScreen() {
 
       <section className="land-light">
         <h2>Yours won’t look like anyone else’s</h2>
-        <p>It learns what you’re good at, how long you’ve got and what you keep getting wrong.</p>
+        <p>It learns your strengths, time and sticking points.</p>
         <div className="land-fan">
           <CardStack
             cards={YOURS}

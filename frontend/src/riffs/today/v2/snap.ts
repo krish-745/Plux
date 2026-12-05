@@ -1,8 +1,13 @@
 /**
  * Two resting places on Today: the hero (the wheel and the step) and the three columns. A scroll down from the hero, or
  * up from the top of the columns, glides to the other one and settles there; past the top of the columns the page
- * scrolls as usual. A trackpad's momentum after a glide is swallowed until it stops, so one flick never lands twice.
+ * scrolls as usual. A trackpad's momentum after a glide is swallowed for a fixed moment, so one flick never lands twice
+ * and the page never goes dead under a long one.
  * Reduced motion jumps. Only the window scrolls here (the agent sidebar's inner scroller is left alone).
+ *
+ * Nothing is measured on a scroll (5 Dec): where the columns rest is worked out when the page changes size, and a
+ * scroll only does arithmetic. The hero's fade is written on the hero alone: a custom property on the page's wrapper
+ * restyled every element under it on every scroll event, and Plux's cut then forced that style pass mid-frame.
  */
 import { useEffect, type RefObject } from 'react'
 
@@ -22,7 +27,7 @@ export function useSnap(cols: RefObject<HTMLElement | null>, run: number) {
     let quietUntil = 0
     let lastWheel = 0
     /** the columns' resting place: their content centred in the room under the header (top-aligned when it's taller) */
-    const colsY = () => {
+    const measure = () => {
       const el = cols.current
       if (!el) return 0
       /* measure the content, not the section: the section is a screen tall and centres its columns itself */
@@ -33,6 +38,21 @@ export function useSnap(cols: RefObject<HTMLElement | null>, run: number) {
       const room = innerHeight - UNDER_BAR - OVER_DOCK
       return Math.max(0, top + scrollY - UNDER_BAR - Math.max(0, (room - tall) / 2))
     }
+    /* measured when something changes size (the page, the columns, the window), at most once a frame */
+    let restY = 0
+    let dirty = true
+    const colsY = () => {
+      if (dirty) (restY = measure()), (dirty = false)
+      return restY
+    }
+    const ro = new ResizeObserver(() => {
+      dirty = true
+      onScroll()
+    })
+    if (cols.current) ro.observe(cols.current)
+    if (cols.current?.parentElement) ro.observe(cols.current.parentElement)
+    ro.observe(document.documentElement)
+    const onResize = () => void (dirty = true)
     const glide = (to: number) => {
       cancelAnimationFrame(raf)
       if (reduce) return void scrollTo(0, to)
@@ -59,18 +79,17 @@ export function useSnap(cols: RefObject<HTMLElement | null>, run: number) {
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return
       const now = performance.now()
-      const gap = now - lastWheel
+      /* a gesture starts after a pause: only its first tick may glide, so a long scroll is never caught halfway */
+      const fresh = now - lastWheel > 200
       lastWheel = now
-      /* swallow the rest of a flick: anything during a glide, and the momentum tail after it until a 160 ms pause */
-      if (gliding || (now < quietUntil && gap < 160)) {
-        e.preventDefault()
-        quietUntil = now + 160
-        return
-      }
+      /* during a glide, and for a fixed moment after it, the flick that started it is swallowed. The moment never
+         grows: extending it with every tick made a trackpad's momentum hold the page still for a second or two */
+      if (gliding || now < quietUntil) return void e.preventDefault()
+      if (!fresh) return
       const to = target(e.deltaY > 0)
       if (to === null) return
       e.preventDefault()
-      quietUntil = now + GLIDE + 160
+      quietUntil = now + GLIDE + 250
       glide(to)
     }
     const onKey = (e: KeyboardEvent) => {
@@ -85,17 +104,28 @@ export function useSnap(cols: RefObject<HTMLElement | null>, run: number) {
       glide(to)
     }
     /* the hero fades as the columns come to rest, so its tail never sits under the header beside them */
+    let away = ''
     const onScroll = () => {
       const c = colsY()
       const k = c < 40 ? 0 : Math.min(1, Math.max(0, (scrollY - c * 0.35) / (c * 0.6)))
-      cols.current?.parentElement?.style.setProperty('--td-away', k.toFixed(3))
+      const v = k.toFixed(3)
+      if (v === away) return
+      away = v
+      const hero = cols.current?.parentElement?.querySelector<HTMLElement>('.td-hero')
+      if (!hero) return
+      hero.style.opacity = k ? String(1 - k) : ''
+      hero.style.scale = k ? String(1 - k * 0.03) : ''
+      hero.style.pointerEvents = k >= 1 ? 'none' : ''
     }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('resize', onResize)
     addEventListener('wheel', onWheel, { passive: false })
     addEventListener('keydown', onKey)
     return () => {
       cancelAnimationFrame(raf)
+      ro.disconnect()
+      removeEventListener('resize', onResize)
       removeEventListener('wheel', onWheel)
       removeEventListener('keydown', onKey)
       removeEventListener('scroll', onScroll)

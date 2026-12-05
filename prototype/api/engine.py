@@ -121,13 +121,13 @@ class P1Store(Store):
         from experiments.prototype_1_3 import kt_engine as kt
 
         if self.now_days is None:
-            return super().planning_states(student_id)
+            return _core_loop_overlay(student_id, super().planning_states(student_id))
         key = (self._gen.get(student_id, 0), self.now_days, id(kt.project_state_at))
         hit = self._plan_cache.get(student_id)
         if hit is None or hit[0] != key:
             hit = (key, super().planning_states(student_id))
             self._plan_cache[student_id] = hit
-        return dict(hit[1])
+        return _core_loop_overlay(student_id, dict(hit[1]))
 
     # ---- S6: answers on a flagged generated question are held out of the evidence (flags.py) ----
 
@@ -444,6 +444,9 @@ class World:
         self.kg = self.buddy.kg
         index_resources(self.kg)  # V8 latency
         db.reset_p1_tables()
+        from prototype.api import core_loop_runtime
+
+        core_loop_runtime.reset_learners()  # CoreLoop's learner state goes with the rest; its bank and versions stay
         self._event_id = 0
         aliases = R.load_aliases()
         for sid in self.seed_ids:
@@ -810,6 +813,34 @@ class World:
                 if cur.fetchone()["ok"]:
                     cur.execute(f"DELETE FROM {t} WHERE student_id=%s", (cid,))
 
+    def remove_student(self, sid: str) -> dict:
+        """Dev tools: delete a student who joined through onboarding, everywhere `drop` reaches plus every public
+        table with a student_id column (p1_onboarding included), so onboarding can be run again from nothing.
+        Seed students and copies are refused: the seed comes back only through the admin reset."""
+        if sid in self.raw or sid in self.seed_ids:
+            raise ValueError(f"{sid} is a seed student; use the admin reset")
+        if "~" in sid:
+            raise ValueError("a copy is dropped, not removed")
+        removed: dict[str, int] = {}
+        with self.lock:
+            for t in ("students", "evidence_log", "student_skill_state", "plan_versions"):
+                n = self.store.db.execute(f"DELETE FROM {t} WHERE student_id=?", (sid,)).rowcount
+                if n:
+                    removed[f"engine.{t}"] = n
+            self.store.db.commit()
+        with db.cursor() as cur:
+            cur.execute("SELECT table_name FROM information_schema.columns WHERE table_schema='public' "
+                        "AND column_name='student_id' ORDER BY table_name")
+            tables = [r["table_name"] for r in cur.fetchall()]
+            for t in tables:
+                cur.execute(f'DELETE FROM "{t}" WHERE student_id=%s', (sid,))
+                if cur.rowcount:
+                    removed[t] = cur.rowcount
+        from prototype.api import offrecord
+
+        offrecord.forget_student(sid)
+        return removed
+
     @staticmethod
     def _refused(out: dict) -> dict:
         detail = out["detail"]
@@ -1129,6 +1160,19 @@ _world_lock = threading.Lock()
 def current_world() -> World | None:
     """Return the running engine without starting it or seeding its store."""
     return _world
+
+
+def _core_loop_overlay(student_id: str, states: dict) -> dict:
+    """CoreLoop (experiments/core_loop_final) is the live learning engine: every planning read sees its proof and
+    review dates on the topics it has seen (core_loop_runtime.overlay). Off while the world is being built or reset."""
+    w = _world
+    if w is None or getattr(w, "resetting", False):
+        return states
+    from prototype.api import core_loop_runtime
+
+    if not core_loop_runtime.enabled():
+        return states
+    return core_loop_runtime.overlay(w, student_id, states)
 
 
 def world() -> World:

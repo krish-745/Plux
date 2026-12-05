@@ -4,6 +4,7 @@ import { skyDials } from './skyDials'
 import { skyTones } from './theme'
 import { look } from './look'
 import { useMvp } from '@/mvp/edition'
+import { livePaint } from './glass/dom-snapshot'
 
 /** Light to dense, set in Allo: the ramp the ASCII glow picks from (look 'ascii'). */
 const RAMP = ' .·:-=+*#%'
@@ -70,6 +71,11 @@ c+=(h(gl_FragCoord.xy)-.5)*G;gl_FragColor=vec4(c,1.);}`
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number]
 const DIR: Record<string, [number, number]> = { Up: [0, -1], Right: [-1, 0], Down: [0, 1], Left: [1, 0] }
 
+/* The clouds' clock, shared by every sky this page load draws. Each place mounts its own sky (placeNav.ts swaps routes
+   in place), and one starting from the same moment snapped the clouds back to the same picture on every move, which
+   read as a new page loading. Carried on, the sky under the bar simply keeps drifting. */
+let skyClock = 40
+
 export default function Sky({ tones, still }: { tones?: string[]; still?: boolean }) {
   const el = useRef<HTMLCanvasElement>(null)
   // The frame loop reads the latest props without restarting.
@@ -135,14 +141,26 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
     g.uniform2f(U.CELL, 10, 15)
     colours = target().map(rgb)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let t = 40
+    let t = skyClock
     let last = 0
+    let lastMs = 0
+    let size = c.getBoundingClientRect()
+    const sized = new ResizeObserver(() => (size = c.getBoundingClientRect()))
+    sized.observe(c)
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame)
-      if (document.hidden) return
+      /* hidden tab, or a full-screen entrance over the page (Entering): nothing of the sky is seen, so it holds still,
+         which also leaves the entrance's scrim blur a still picture to blur */
+      if (document.hidden || document.documentElement.hasAttribute('data-entering')) return
+      lastMs = ms
+      draw(ms, false)
+    }
+    /* `force`: a picture of the page is being taken (the ripple's), and the buffer is empty between frames */
+    const draw = (ms: number, force: boolean) => {
       const dt = last ? Math.min((ms - last) / 1000, 0.05) : 0
       last = ms
-      const box = c.getBoundingClientRect()
+      /* the size comes from a ResizeObserver: reading the rect every frame forced a layout on every place */
+      const box = size
       /* Hidden (the desk look) or settled under reduced motion: nothing changes on screen, so skip the draw. */
       if (box.width === 0 || box.height === 0) return
       /* Half resolution is enough for a soft sky; the ASCII glow needs whole pixels so its glyphs stay crisp. */
@@ -155,12 +173,13 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
         c.height = h
         g.viewport(0, 0, w, h)
       }
-      if (!reduced && !live_.current.still) t += dt * skyDials.speed
+      if (!reduced && !live_.current.still) skyClock = t += dt * skyDials.speed
       const goal = target().map(rgb)
       const moving = (!reduced && !live_.current.still) || ptr.e > 0.01
       const off = colours.some((v, i) => v.some((x, k) => Math.abs(goal[i]![k]! - x) > 0.002))
-      if (!moving && !off && c.dataset.drawn === `${w}x${h}${ascii}`) return
-      c.dataset.drawn = `${w}x${h}${ascii}`
+      if (!force && !moving && !off && c.dataset.drawn === `${w}x${h}${ascii}`) return
+      const drawn = `${w}x${h}${ascii}`
+      if (c.dataset.drawn !== drawn) c.dataset.drawn = drawn
       colours = colours.map((v, i) => v.map((x, k) => x + (goal[i]![k]! - x) * Math.min(1, dt * 7)) as [number, number, number])
       g.uniform2f(U.R, w, h)
       g.uniform1f(U.T, t)
@@ -183,9 +202,12 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       g.drawArrays(g.TRIANGLES, 0, 3)
     }
     raf = requestAnimationFrame(frame)
+    livePaint.set(c, () => draw(lastMs, true))
 
     return () => {
       cancelAnimationFrame(raf)
+      livePaint.delete(c)
+      sized.disconnect()
       removeEventListener('pointermove', onMove)
       /* No loseContext(): a hot reload re-runs this effect on the same canvas and would get a dead context back. */
       /* Changing place swaps routes without a reload (placeNav.ts), so a sky that left the page frees its context, or

@@ -1,0 +1,26 @@
+# 25 strings from the design prototype (wbs/1.3-holo-card), as they are on 2026-11-21. Moments assigned by us.
+{"id":"p01","moment":"label","text":"Coming up"}
+{"id":"p02","moment":"button","text":"Something else"}
+{"id":"p03","moment":"empty","text":"Nothing else fits {n} minutes. Pick a longer slot for a new card."}
+{"id":"p04","moment":"label","text":"Ask me anything, or show me a problem"}
+{"id":"p05","moment":"empty","text":"Nothing new. When I move something in your plan, it shows up here first."}
+{"id":"p06","moment":"empty","text":"Pick a skill to see the evidence behind it."}
+{"id":"p07","moment":"plan","text":"I moved Databases up to Sem 5"}
+{"id":"p08","moment":"button","text":"Move it back"}
+{"id":"p09","moment":"button","text":"Save to notes"}
+{"id":"p10","moment":"empty","text":"The guide's words show up here as it talks."}
+{"id":"p11","moment":"celebration","text":"Right, with no help at all. That's the proof."}
+{"id":"p12","moment":"celebration","text":"First try, no hints. That counts."}
+{"id":"p13","moment":"miss","text":"Not yet. Walk it down:"}
+{"id":"p14","moment":"miss","text":"Nothing lost. Next time starts where you slipped."}
+{"id":"p15","moment":"label","text":"What's wrong here?"}
+{"id":"p16","moment":"plux","text":"Flagged. This moment goes to review with the board attached."}
+{"id":"p17","moment":"celebration","text":"That's proof."}
+{"id":"p18","moment":"button","text":"Replay the card"}
+{"id":"p19","moment":"miss","text":"Wrong turn at 3. Smaller goes left. Try again."}
+{"id":"p20","moment":"plux","text":"Meet your professor."}
+{"id":"p21","moment":"plux","text":"Got it. That goes in your plan."}
+{"id":"p22","moment":"teaching","text":"Tap what you'd claim. It stays an outline until you've been tested on it."}
+{"id":"p23","moment":"label","text":"Get ready for what you actually want"}
+{"id":"p24","moment":"empty","text":"Blank board. What are we working out?"}
+{"id":"p25","moment":"empty","text":"No cards yet"}

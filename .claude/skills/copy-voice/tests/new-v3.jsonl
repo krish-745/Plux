@@ -1,0 +1,19 @@
+# The same 18 moments, rewritten with copy-voice v3 (round-2 findings and the measured grounding), 2026-11-21.
+{"id":"n01","moment":"button","text":"Save to notebook"}
+{"id":"n02","moment":"celebration","text":"Saved to {course}. +1 for future you."}
+{"id":"n03","moment":"empty","text":"Empty, for now. Tap Save on any Board line to start your {course} notebook."}
+{"id":"n04","moment":"plux","text":"{n} notes on {topic} say much the same thing. Shall I merge them?"}
+{"id":"n05","moment":"button","text":"Preview the merge"}
+{"id":"n06","moment":"plux","text":"You got this wrong on {day} and saved it. It's due today. One quick question?"}
+{"id":"n07","moment":"plux","text":"I drafted {unit} from your class notes, weak spots first. Read it through?"}
+{"id":"n08","moment":"serious","text":"I have no class notes for {skill} yet, so I won't invent any. Add a photo of yours?"}
+{"id":"n09","moment":"celebration","text":"End-sem page ready: {n} topics, weakest first. Start at the top?"}
+{"id":"n10","moment":"button","text":"Snap the board"}
+{"id":"n11","moment":"loading","text":"Reading your photo… corners included."}
+{"id":"n12","moment":"plux","text":"That's {topic}, from {course}. I filed it there. {k} questions on it tomorrow?"}
+{"id":"n13","moment":"error","text":"I couldn't read this one. Step closer so the board fills the frame, then retake."}
+{"id":"n14","moment":"serious","text":"That looks like an exam paper, so it stays on your laptop. Type the question instead?"}
+{"id":"n15","moment":"plan","text":"Your class covered {topic} on {day}, so I cut its lesson to a {review_mins}-minute review. Undo?"}
+{"id":"n16","moment":"label","text":"Flag for later"}
+{"id":"n17","moment":"plux","text":"{n} flagged, {m} wrong. Save any of them with the worked answer."}
+{"id":"n18","moment":"plux","lang":"hinglish","text":"Photo mil gayi. Yeh {topic} hai, main ise {course} mein rakh deti hoon. Theek?"}

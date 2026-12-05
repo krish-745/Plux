@@ -2,10 +2,12 @@
  * You v1: what the student says about themselves, saved on the server (prototype/api/you_prefs.py).
  * Settings (language, tone, how long it thinks, the model, pick-ups), the habit view's reset, and the beliefs the
  * student disputes. These are the student's own words: they never move a level or a proof, only a check does.
- * Each save answers locally first and goes back to what the server says if it refuses; with no backend (or under
- * vitest) everything stays local, exactly as before. Sample ids (the sample beliefs) are never sent.
+ * Live, each save waits for the server and changes the screen only after a 2xx; a refusal leaves the screen as it was
+ * and shows a line saying so (errors.ts). With no backend (or under vitest) everything stays local, as before. Sample ids (the sample beliefs) are never sent.
  */
 import { api, get, liveOr, sid } from '@/api/client'
+import { cleared, refused } from './errors'
+export { errorAt, prefs, refused, cleared, type Where } from './errors'
 import { dispute, record, resetHabits, undispute } from './record'
 import { live, you } from './state'
 import { loadHabits, loadRewards, more, underTest } from './api-more'
@@ -41,27 +43,53 @@ export async function loadPrefs() {
 }
 
 type Pref = 'lang' | 'tone' | 'effort' | 'model' | 'pick_ups'
-/** save one setting; the page already shows it, so a refusal only logs (the next load shows what the server has) */
-export async function savePref(key: Pref, value: string) {
-  if (!reachable) return
-  try { await api(`${U()}/settings`, { method: 'PUT', json: { [key]: value } }) } catch (e) { console.warn('[funda] you settings', e) }
+const WHAT: Record<Pref, string> = { lang: 'Couldn’t change the language.', tone: 'Couldn’t change the tone.', effort: 'Couldn’t change how long it thinks.', model: 'Couldn’t change the model.', pick_ups: 'Couldn’t change how often I bring things up.' }
+
+/** test seam: vitest never runs loadPrefs, so a test marks the server reachable itself (with @/api/client mocked) */
+export function setReachable(on: boolean) { reachable = on }
+
+/** save one setting. Live: the screen changes only after the server says yes; a refusal leaves it as it was and says
+ *  so. No backend (or under vitest): it changes locally at once, as before. */
+export async function savePref(key: Pref, value: string, apply: () => void): Promise<boolean> {
+  if (!reachable) { apply(); return true }
+  try {
+    await api(`${U()}/settings`, { method: 'PUT', json: { [key]: value } })
+  } catch (e) { refused(WHAT[key], e, key === 'pick_ups' ? 'keeps' : 'settings'); return false }
+  apply()
+  cleared(key === 'pick_ups' ? 'keeps' : 'settings')
+  return true
 }
 
 const isLive = (id: string) => !!live.beliefs?.some((b) => b.id === id)
-export async function disputeK(id: string, yours = 'I know this') {
+/** a dispute on a live belief is marked only once the server keeps it; a sample belief stays local and is never sent */
+export async function disputeK(id: string, yours = 'I know this'): Promise<boolean> {
+  if (!reachable || !isLive(id)) { dispute(id, yours); return true }
+  try {
+    await api(`${U()}/disputes/${encodeURIComponent(id)}`, { method: 'PUT', json: { yours } })
+  } catch (e) { refused('Couldn’t mark it disputed.', e, 'beliefs'); return false }
   dispute(id, yours)
-  if (!reachable || !isLive(id)) return
-  try { await api(`${U()}/disputes/${encodeURIComponent(id)}`, { method: 'PUT', json: { yours } }) } catch (e) { console.warn('[funda] you dispute', e) }
+  cleared('beliefs')
+  return true
 }
-export async function undisputeK(id: string) {
+export async function undisputeK(id: string): Promise<boolean> {
+  if (!reachable || !isLive(id)) { undispute(id); return true }
+  try {
+    await api(`${U()}/disputes/${encodeURIComponent(id)}`, { method: 'DELETE' })
+  } catch (e) { refused('Couldn’t drop the dispute.', e, 'beliefs'); return false }
   undispute(id)
-  if (!reachable || !isLive(id)) return
-  try { await api(`${U()}/disputes/${encodeURIComponent(id)}`, { method: 'DELETE' }) } catch (e) { console.warn('[funda] you undispute', e) }
+  cleared('beliefs')
+  return true
 }
-export async function resetHabitsK() {
+/** "Start learning over": live, the habit view says Reset only after POST /habits/reset lands, then re-reads */
+export async function resetHabitsK(): Promise<boolean> {
+  if (!more.habits.live) { resetHabits(); return true }
+  try {
+    await api(`/api/students/${encodeURIComponent(sid())}/habits/reset`, { method: 'POST', json: {} })
+  } catch (e) { refused('Couldn’t start your habits over.', e, 'settings'); return false }
   resetHabits()
-  if (!more.habits.live) return
-  try { await api(`/api/students/${encodeURIComponent(sid())}/habits/reset`, { method: 'POST', json: {} }); void loadHabits() } catch (e) { console.warn('[funda] you habits reset', e) }
+  cleared('settings')
+  if (!underTest()) void loadHabits()
+  return true
 }
 
 /** the front of the pass: name, course line and goal from GET /api/students, this week's proof-days from rewards.

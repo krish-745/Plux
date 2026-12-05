@@ -11,11 +11,9 @@
 
 # the model door's local cache and call log (prompts can hold institute text): never commit
 prototype/data/
-
 # Python bytecode
 __pycache__/
 *.pyc
-
 # from wbs/4.1 (tech-1): raw sources, pipeline work files and private tables, never committed
 # pipeline intermediates (OCR output, chunks): never commit
 work/
@@ -35,13 +33,14 @@ docs/sources/private/
 .venv/
 node_modules/
 .next/
-prototype/data/
 prototype/*.log
 funda_planner.egg-info/
-
 # local-only notes (over the docs size limit)
 local/
-
 # new-data audit (Dec 2026): the 10 GB zip, its extract, the unused-file links and the reports: never commit
 Data_*.zip
 New Data Audit/
+# T205: real transcripts and the reader output never go into git
+transcripts/
+# T205 eval: generated made-up transcripts (python evals/t205/make_fakes.py)
+evals/t205/files/

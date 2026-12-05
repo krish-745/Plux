@@ -9,7 +9,9 @@
  * Every feature from the wires carries over: books that file themselves (course, goal, mix), blocks of every kind,
  * scenes that draw again, mistakes you try again, Plux's diffs, Make me notes, One page for exams, History with
  * restore, Find, quick capture, mixes, Loose with a suggested home, and saves arriving from elsewhere (the dev bar).
- * Blocks and History are live on `/api/students/{sid}/notebook` (api.ts); the shelf's books, dots and class notes are sample.
+ * Blocks and History are live on `/api/students/{sid}/notebook` (store.ts, api.ts): loaded on mount, and a save, edit or
+ * remove changes the screen only after the server keeps it. The sample shows only when the backend can't be reached.
+ * The shelf's books, dots and class notes are sample; what has no route yet (restore, mixes, Make me notes) is GAP.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -49,8 +51,9 @@ import {
 } from '@/base/ds/Notebook'
 import { BOOKS, INCOMING, KIND_WORD, PAPER, PROPOSALS, SCENES, afterText, masteryOf, noteById, type Blk, type Book } from './data'
 import {
-  accept, acceptNotes, allBooks, bookById, byNewest, capture, decline, declineNotes, dueIn, filed, makeMix, makeNotes, newIn,
-  loadNotebook, receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
+  accept, acceptNotes, allBooks, bookById, byNewest, canEdit, canRemove, capture, decline, declineNotes, dueIn, editBlock, filed,
+  hydrate, makeMix, makeNotes, newIn, ready, receive, removeBlock, reset, restore, revert, search, seen, useNb, where,
+  type NbState,
 } from './store'
 import { SceneArt } from './scenes'
 
@@ -108,6 +111,7 @@ function shelfBook(s: NbState, b: Book): ShelfBook {
 
 function Page() {
   const s = useNb()
+  useEffect(() => void hydrate(), [])
   const [open, setOpen] = useState<Open | null>(null)
   const [lit, setLit] = useState<string | null>(null)
   const [mix, setMix] = useState(false)
@@ -254,6 +258,7 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
         {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
         {s.status === 'sample' && <p className="nbr-key" role="status">Your notebook did not load, so this is a sample.</p>}
+        {s.status === 'failed' && <p className="nbr-key" role="alert">{s.error}. Nothing can be saved until it loads.</p>}
       </header>
       <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
       {fresh.length > 0 && (
@@ -268,12 +273,26 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
 
 /** Quick capture: your own words, filed by code under the skill they name, else Loose (NB-03). Never proof (NB-06). */
 function Capture({ home, label }: { home: string; label?: string }) {
+  /* Nothing can be typed in until the notebook has loaded: a line added while loading would be lost. */
+  const on = ready(useNb())
   const [t, setT] = useState('')
+  const [busy, setBusy] = useState(false)
+  /* Live, the line clears only once the server has kept it; a refusal leaves your words in the box. */
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy || !on) return
+    setBusy(true)
+    try {
+      if (await capture(t, home)) setT('')
+    } finally {
+      setBusy(false)
+    }
+  }
   return (
-    <form className="nbr-capture" onSubmit={(e) => (e.preventDefault(), capture(t, home), setT(''))}>
+    <form className="nbr-capture" onSubmit={submit} aria-busy={busy}>
       <Icon name="pen" size={18} className="nbr-capture-ic" />
-      <input className="ui-input" value={t} onChange={(e) => setT(e.target.value)} placeholder={label ?? 'Add a line; name a skill to file it'} aria-label={label ?? 'Add a line in your own words'} />
-      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim()} icon={<Icon name="plus" size={16} />} />
+      <input className="ui-input" value={t} onChange={(e) => setT(e.target.value)} placeholder={label ?? 'Add a line; name a skill to file it'} aria-label={label ?? 'Add a line in your own words'} disabled={!on} />
+      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim() || busy || !on} icon={<Icon name="plus" size={16} />} />
     </form>
   )
 }
@@ -414,13 +433,45 @@ function Filed({ b, focus }: { b: Blk; focus: boolean }) {
   const p = PROPOSALS.find((x) => x.kind === 'rewrite' && x.target === b.id)
   const st = p ? s.props[p.id] : undefined
   const [editing, setEditing] = useState(false)
+  const [words, setWords] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  /* Live, Remove deletes the line and all its versions on the server, so it asks once more. */
+  const [sure, setSure] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy || words === null) return
+    setBusy(true)
+    try {
+      if (await editBlock(b.id, words)) setWords(null)
+    } finally {
+      setBusy(false)
+    }
+  }
   const meta = (
     <>
       {b.cite && <Cite src={src(b.cite)} />}
-      <button type="button" className="pill small ghosted nbr-rm" onClick={() => removeBlock(b.id)}>Remove</button>
+      {canEdit(s, b) && words === null && <button type="button" className="pill small ghosted nbr-rm" onClick={() => setWords(b.text)}>Edit</button>}
+      {canRemove(s, b) && (s.status === 'live' && !sure
+        ? <button type="button" className="pill small ghosted nbr-rm" onClick={() => setSure(true)}>Remove</button>
+        : <button type="button" className="pill small ghosted nbr-rm" disabled={busy} onBlur={() => setSure(false)} onClick={async () => {
+            setBusy(true)
+            try { await removeBlock(b.id) } finally { setBusy(false); setSure(false) }
+          }}>{s.status === 'live' ? 'Remove for good' : 'Remove'}</button>)}
     </>
   )
+  if (words !== null) {
+    return (
+      <li id={`blk-${b.id}`} className={cx({ 'is-focus': focus })}>
+        <form className="nbr-capture" onSubmit={save} aria-busy={busy}>
+          <Icon name="pen" size={18} className="nbr-capture-ic" />
+          <input className="ui-input" value={words} onChange={(e) => setWords(e.target.value)} aria-label="Edit this line" autoFocus />
+          <button type="submit" className="pill small accent" disabled={busy || !words.trim() || words.trim() === b.text}>Save</button>
+          <button type="button" className="pill small ghosted" disabled={busy} onClick={() => setWords(null)}>Cancel</button>
+        </form>
+      </li>
+    )
+  }
   if (p && (st === 'open' || editing)) {
     return (
       <li id={`blk-${b.id}`} className={cx('nbr-pending', { 'is-focus': focus })}>
@@ -465,6 +516,7 @@ function OnePage({ book }: { book: Book }) {
   const weak = f.sections.filter((x) => masteryOf(x.skill) !== 'proven')
   const key = (sk: string) => f.sections.find((x) => x.skill === sk)?.blocks.find((b) => b.kind === 'text' || b.kind === 'citation' || b.kind === 'side' || b.kind === 'own')
   const misses = f.sections.flatMap((x) => x.blocks).filter((b) => b.kind === 'question')
+  // GAP: download builds the page here from sample PAPER counts; no export route (A-149, T267 B4).
   const download = () => {
     const md = [`# ${book.title}: one page`, '', ...weak.map((x) => `- **${x.skill}**${PAPER[x.skill] ? ` (asked ${PAPER[x.skill]}×)` : ''}: ${key(x.skill)?.text ?? 'nothing kept yet'}`), '', '## Your mistakes', ...misses.map((b) => `- ${b.text} → ${b.right}`)].join('\n')
     const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }))
@@ -562,7 +614,6 @@ function Dev() {
 export default function NotebookRiff() {
   /* /mvp's own dial defaults (palette, logo, type, sky), as App and Today v2 apply them. */
   useDials(true)
-  useEffect(() => { void loadNotebook() }, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

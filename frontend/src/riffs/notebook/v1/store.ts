@@ -1,18 +1,26 @@
 /*
- * Notebook riff v1's state, ported from /wires round 3: saved to this browser so a reload keeps what you saved,
- * accepted or made (R-178). Blocks and their versions are live (api.ts, T167 routes); when the server doesn't answer the
- * page falls back to the sample notebook, as before. Books, skills, dots, class notes and proposals are still sample.
- * Nothing here calls a model, and nothing in the notebook ever changes mastery.
+ * Notebook riff v1's state, ported from /wires round 3.
+ * Live (T259, T267, and the tech lead's riffs-all routes): `hydrate()` loads the student's blocks from
+ * /api/students/{sid}/notebook and the History from /notebook/history, one GET each. While live, a save, an edit or a
+ * remove is sent and the screen changes only after a 2xx; a refusal shows as a toast and nothing moves. Live blocks
+ * are never written to this browser (only the mixes are, which have no route).
+ * status: loading (asking; nothing can be written yet), live, sample (the backend can't be reached, so the /wires
+ * fixtures show, saved to this browser, R-178), failed (the backend answered with an error: no fixtures, nothing written).
+ * Nothing about a sample item is ever sent. Nothing here calls a model, and nothing in the notebook changes mastery.
  */
 import { useSyncExternalStore } from 'react'
 import { toast } from '@/base/glass'
-import { deleteBlock, fromRow, listBlocks, listHistory, saveBlock, versionsOf } from './api'
+import {
+  DOWN, deleteRow, editSave, fromRow, historyOf, historyRows, isServerBlock, listOrDown, saveRow, toSave, versionRows, whyNot,
+  type Row, type Save,
+} from './api'
 import {
   BOOKS, INCOMING, PROPOSALS, START, VERSIONS, afterText, blocksIn, booksFor, draft, fileBook, guessSkill, mixOrder,
   type Blk, type Book, type BookId, type By, type DraftPart, type Version,
 } from './data'
 
 type PropState = 'open' | 'accepted' | 'declined'
+export type NbStatus = 'loading' | 'live' | 'sample' | 'failed'
 export interface NbState {
   blocks: Blk[]
   versions: (Version & { blk?: string; blks?: string[]; prop?: string })[]
@@ -21,11 +29,13 @@ export interface NbState {
   mixes: Book[]
   draft: null | { book: BookId; title: string; parts: DraftPart[] }
   tick: number
-  /** loading: asking the server; live: your real notebook; sample: the server did not answer, so the fixtures show. */
-  status: 'loading' | 'live' | 'sample'
+  status: NbStatus
+  /** Why the notebook didn't load, when status is failed. */
+  error?: string
 }
 
 const KEY = 'riff-notebook-v1'
+const MIXES = 'riff-notebook-v1-mixes'
 const fresh = (): NbState => ({
   blocks: START.map((b) => ({ ...b })),
   versions: VERSIONS.map((v) => ({ ...v })),
@@ -39,81 +49,19 @@ const fresh = (): NbState => ({
 function load(): NbState {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return { ...fresh(), ...JSON.parse(raw) }
+    if (raw) return { ...fresh(), ...JSON.parse(raw), status: 'sample', error: undefined }
   } catch {}
   return fresh()
 }
+const empty = (status: NbStatus, error?: string): NbState => ({ ...fresh(), blocks: [], versions: [], props: {}, status, error })
 
-/* Until the server has answered there is nothing to show: no fixtures flash in front of a real notebook. */
-let state: NbState = { ...fresh(), blocks: [], versions: [], props: {}, status: typeof window === 'undefined' ? 'sample' : 'loading' }
+/* In a browser nothing shows until the server has answered, so no fixtures flash in front of a real notebook. */
+let state: NbState = typeof window === 'undefined' ? fresh() : empty('loading')
 const subs = new Set<() => void>()
 const emit = () => subs.forEach((f) => f())
-const MIXES = 'riff-notebook-v1-mixes'
 function set(next: NbState) {
-  const prev = state
   state = next
-  if (state.status === 'live') {
-    sync(prev.blocks, next.blocks)
-    try { localStorage.setItem(MIXES, JSON.stringify(state.mixes)) } catch {}
-  } else if (state.status === 'sample') {
-    try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {}
-  }
-  emit()
-}
-
-/* ── Live blocks: every add, edit and remove reaches the server, in order per block ── */
-const idMap = new Map<string, string>()
-const tail = new Map<string, Promise<unknown>>()
-const fail = (e: unknown) => {
-  console.warn('[funda] notebook: could not save', e)
-  toast('Could not save that to your notebook. It is only on this page for now.')
-}
-function enqueue(id: string, run: (real: string) => Promise<unknown>) {
-  const next = (tail.get(id) ?? Promise.resolve()).then(() => run(idMap.get(id) ?? id)).catch(fail)
-  tail.set(id, next)
-}
-function rename(from: string, to: string) {
-  const swap = (id: string) => (id === from ? to : id)
-  state = {
-    ...state,
-    blocks: state.blocks.map((b) => ({ ...b, id: swap(b.id) })),
-    versions: state.versions.map((v) => ({ ...v, blk: v.blk ? swap(v.blk) : v.blk, blks: v.blks?.map(swap) })),
-  }
-  tail.set(to, tail.get(from) ?? Promise.resolve())
-  emit()
-}
-const whatFor = (id: string) => state.versions.find((v) => v.blk === id || v.blks?.includes(id))?.what ?? state.versions[0]?.what ?? 'Saved a note'
-function sync(prev: Blk[], next: Blk[]) {
-  const before = new Map(prev.map((b) => [b.id, b]))
-  const after = new Map(next.map((b) => [b.id, b]))
-  for (const b of prev) if (!after.has(b.id)) enqueue(b.id, (real) => deleteBlock(real))
-  for (const b of next) {
-    const was = before.get(b.id)
-    if (!was) {
-      const what = whatFor(b.id)
-      enqueue(b.id, async (tmp) => {
-        const r = await saveBlock(b, what)
-        idMap.set(tmp, r.block_id)
-        rename(tmp, r.block_id)
-      })
-    } else if (was.text !== b.text || was.skill !== b.skill || was.by !== b.by) {
-      const what = whatFor(b.id)
-      enqueue(b.id, (real) => saveBlock(b, what, real))
-    }
-  }
-}
-
-/** Ask the server for the notebook; if it doesn't answer, show the sample one (as every wired page does). */
-export async function loadNotebook() {
-  try {
-    const [rows, hist] = await Promise.all([listBlocks(), listHistory()])
-    let mixes = state.mixes
-    try { mixes = JSON.parse(localStorage.getItem(MIXES) ?? 'null') ?? mixes } catch {}
-    state = { ...fresh(), props: Object.fromEntries(PROPOSALS.map((p) => [p.id, 'open' as PropState])), mixes, blocks: rows.map(fromRow), versions: versionsOf(hist), status: 'live' }
-  } catch (e) {
-    console.warn('[funda] notebook: using sample data', e)
-    state = { ...load(), status: 'sample' }
-  }
+  if (next.status === 'sample') try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {}
   emit()
 }
 /** Every change is acknowledged by the app's one toast stack, with Undo when it can be undone. */
@@ -140,29 +88,148 @@ const placeWord = (b: Blk) => {
   return b.skill && bs.length ? `Filed under ${b.skill} in ${books}` : `Kept in Loose in ${bookById(state, b.home).title}, until it has a skill`
 }
 
-function add(b: Blk, what: string, who: By) {
+/** The rows as the server last returned them, by block id: an edit is built from these, not from the screen's Blk. */
+const rows = new Map<string, Row>()
+/** Every version row (GET /history), kept so a write updates History without another GET. */
+let hist: Row[] = []
+const keep = (r: Row) => (rows.set(r.block_id, r), fromRow(r))
+
+/** Writes wait until the load has settled: a line typed while loading would land in the sample, then vanish. */
+export const ready = (s: NbState) => s.status === 'live' || s.status === 'sample'
+const NOT_READY = () =>
+  state.status === 'loading' ? 'Your notebook is still opening. Try again in a moment.' : 'Your notebook didn’t load, so nothing can be saved right now.'
+
+/**
+ * Load the student's notebook. Live, even when empty: a new student sees an empty notebook, not the sample.
+ * The sample shows only when the backend can't be reached; an error answer stays live-empty with an error line.
+ */
+export async function hydrate() {
+  let r: Row[] | typeof DOWN
+  try {
+    r = await listOrDown()
+  } catch (e) {
+    rows.clear()
+    hist = []
+    set(empty('failed', whyNot(e, 'Your notebook didn’t load')))
+    return false
+  }
+  if (r === DOWN) {
+    set(load())
+    return false
+  }
+  rows.clear()
+  // One GET for the whole History; if it fails, each block's latest row stands in, so the blocks still show.
+  hist = await historyRows().catch(() => r)
+  let mixes = fresh().mixes
+  try { mixes = JSON.parse(localStorage.getItem(MIXES) ?? 'null') ?? mixes } catch {}
+  set({ ...fresh(), status: 'live', mixes, blocks: r.map(keep), versions: historyOf(hist) })
+  return true
+}
+export const loadNotebook = hydrate
+
+/* Live writes: await the request, read the row back, and only then change the screen. */
+async function liveSave(body: Save): Promise<Row | null> {
+  try {
+    const row = await saveRow(body)
+    rows.set(row.block_id, row)
+    hist = [...hist, row]
+    return row
+  } catch (e) {
+    say(whyNot(e))
+    return null
+  }
+}
+
+function add(b: Blk, what: string, who: By): Promise<boolean> | void {
+  if (!ready(state)) return say(NOT_READY())
   if (state.blocks.some((x) => x.src === b.src)) return say('Already in your notebook. Saving it twice keeps one.')
+  if (state.status === 'live') return addLive(b)
   const tick = state.tick + 1
   const blk = { ...b, at: -tick, fresh: true }
   set({ ...state, tick, blocks: [...state.blocks, blk], versions: [{ n: nextN(), what, who, when: 'Just now', book: b.home, blk: b.id }, ...state.versions] })
-  say(placeWord(blk), () => remove(blk.id))
+  say(placeWord(blk), () => void remove(blk.id))
+  return Promise.resolve(true)
 }
-function remove(id: string) {
+async function addLive(b: Blk) {
+  const row = await liveSave(toSave(b))
+  if (!row) return false
+  const blk = fromRow(row)
+  set({ ...state, blocks: [...state.blocks, { ...blk, fresh: true }], versions: historyOf(hist) })
+  say(placeWord(blk), () => void remove(blk.id))
+  return true
+}
+/** Remove a block. Live: DELETE takes it and all its versions off the server, and the screen changes after a 2xx. */
+async function remove(id: string): Promise<boolean> {
+  if (!ready(state)) return (say(NOT_READY()), false)
+  if (state.status === 'live') {
+    if (!isServerBlock({ id })) return false
+    try {
+      await deleteRow(id)
+    } catch (e) {
+      say(whyNot(e, 'Not removed'))
+      return false
+    }
+    rows.delete(id)
+    hist = hist.filter((r) => r.block_id !== id)
+    set({ ...state, blocks: state.blocks.filter((b) => b.id !== id), versions: historyOf(hist) })
+    say('Removed from your notebook, with its versions.')
+    return true
+  }
   set({ ...state, blocks: state.blocks.filter((b) => b.id !== id), versions: state.versions.filter((v) => v.blk !== id) })
+  return true
 }
 
 /** A save arriving from the Board, the deck, a mock review or /btw (fixture buttons in /wires). */
+// GAP: the Board, deck, mock review and /btw don't POST here yet (A-140, B-46, A-129, A-157); these are dev fixtures.
 export function receive(i: number) {
+  if (state.status !== 'sample') return say('These are sample saves; they aren’t sent to your real notebook.')
   const { label: _l, ...b } = INCOMING[i]!
   add({ ...b, at: 0 }, b.kind === 'scene' ? `Saved the scene “${b.text}”` : `Saved from ${b.from.split(' · ')[0]}`, 'saved')
 }
 /** Quick capture: your own words, filed by code (NB-03), never proof (NB-06). */
-export function capture(text: string, home: BookId) {
+export async function capture(text: string, home: BookId): Promise<boolean> {
   const t = text.trim()
-  if (!t) return
-  const id = `own-${state.tick + 1}`
-  add({ id, kind: 'own', src: id, skill: guessSkill(t), home, by: 'you', text: t, from: 'Typed just now', at: 0 }, 'Added your own line', 'you')
+  if (!t) return false
+  const id = state.status === 'live' ? `own-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}` : `own-${state.tick + 1}`
+  const r = add({ id, kind: 'own', src: id, skill: guessSkill(t), home, by: 'you', text: t, from: 'Typed just now', at: 0 }, 'Added your own line', 'you')
+  return r ? await r : false
 }
+
+/**
+ * Edit a live block's words: POSTs the whole block with its block_id, so the server keeps it as the next version.
+ * The server writes latest+1 with no version check, so the block's versions are re-read first: if someone saved a
+ * newer one (another tab, another screen), the edit is refused and the newer words are shown instead.
+ */
+export async function editBlock(id: string, text: string): Promise<boolean> {
+  const t = text.trim()
+  const b = state.blocks.find((x) => x.id === id)
+  if (!b || !t || t === b.text) return false
+  if (!ready(state)) return (say(NOT_READY()), false)
+  const held = rows.get(id)
+  if (state.status !== 'live' || !isServerBlock(b) || !held) return (say('Sample lines can’t be edited.'), false)
+  let latest: Row | undefined
+  try {
+    latest = (await versionRows(id)).at(-1)
+  } catch (e) {
+    return (say(whyNot(e)), false)
+  }
+  if (!latest || latest.version !== held.version) {
+    if (latest) {
+      rows.set(id, latest)
+      if (!hist.some((r) => r.block_id === id && r.version === latest!.version)) hist = [...hist, latest]
+      set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(latest!), fresh: x.fresh } : x)), versions: historyOf(hist) })
+    }
+    return (say('This line changed somewhere else since it loaded. Here are the newer words; edit again if you still want to.'), false)
+  }
+  const row = await liveSave(editSave(held, t))
+  if (!row) return false
+  set({ ...state, blocks: state.blocks.map((x) => (x.id === id ? { ...fromRow(row), fresh: x.fresh } : x)), versions: historyOf(hist) })
+  say('Edited. Version saved.')
+  return true
+}
+export const canEdit = (s: NbState, b: Blk) => s.status === 'live' && isServerBlock(b) && (b.kind === 'own' || b.kind === 'text' || b.kind === 'side')
+/** Remove shows on sample lines, and on live lines the server holds (DELETE /notebook/{block_id}). */
+export const canRemove = (s: NbState, b: Blk) => (s.status === 'live' ? isServerBlock(b) : s.status === 'sample')
 export const removeBlock = (id: string) => remove(id)
 
 export function seen(book: Book) {
@@ -171,6 +238,9 @@ export function seen(book: Book) {
 }
 
 /* Proposals (NB-05) */
+// GAP: Plux's proposals are sample (PROPOSALS targets sample blocks b9 and b13). No route lists them for the notebook,
+// and accepting an edited one needs a body (A-141/A-142 shape gap). Live, no proposal matches a block, so none shows.
+// Revert (A-143) needs the restore route (T267 B2).
 export function accept(pid: string, edited?: string) {
   const p = PROPOSALS.find((x) => x.id === pid)!
   const b = state.blocks.find((x) => x.id === p.target)
@@ -192,6 +262,9 @@ export const decline = (pid: string) => (set({ ...state, props: { ...state.props
 
 /** Restore an earlier version: everything recorded after it is undone, then the restore is itself a version. */
 export function restore(n: number) {
+  // GAP: no restore route (T267 B2, POST /api/students/{sid}/notebook/restore {to_version}). DELETE now exists, but it
+  // could only drop whole blocks saved after n, not undo the edits made since. Live, refuse rather than half-restore.
+  if (state.status !== 'sample') return say('Going back isn’t saved on the server yet. Nothing changed.')
   const later = state.versions.filter((v) => v.n > n)
   if (!later.length) return
   const before = state
@@ -206,6 +279,8 @@ export function restore(n: number) {
 
 /* Make me notes (NB-09) */
 export function makeNotes(book: Book) {
+  // GAP: the draft cites sample class notes; the live route (POST /notebook/draft, wbs/6.17) isn't on the base.
+  if (state.status !== 'sample') return say('Make me notes isn’t on the server yet.')
   set({ ...state, draft: { book: book.id, title: book.kind === 'goal' ? `Notes for your ${book.title} route` : book.kind === 'mix' ? `One set across ${book.title}` : `Notes for ${book.title}`, parts: draft(book.order, state.blocks) } })
 }
 export function acceptNotes() {
@@ -227,26 +302,33 @@ export function acceptNotes() {
 export const declineNotes = () => (set({ ...state, draft: null }), say('Draft declined. Nothing was added.'))
 
 /* Mixes (NB-03): any set of courses or goals, merged in syllabus order */
+// GAP: no mix route (T267 B3, POST/GET /api/students/{sid}/notebook/mixes). Mixes stay in this browser: live, under
+// their own key (riffs-all), written only here, so live blocks still never reach localStorage.
+const keepMixes = (mixes: Book[]) => {
+  if (state.status === 'live') try { localStorage.setItem(MIXES, JSON.stringify(mixes)) } catch {}
+}
 export function makeMix(of: BookId[]) {
   if (of.length < 2) return
   const names = of.map((id) => BOOKS.find((b) => b.id === id)?.title.split(' ')[0]).join(' + ')
   const m: Book = { id: `mix-${of.join('-')}`, title: names, kind: 'mix', code: 'Mix', of, order: [] }
   if (state.mixes.some((x) => x.id === m.id)) return say('You already have that mix')
   set({ ...state, mixes: [...state.mixes, m] })
-  say(`Made the mix ${names}. Nothing was copied; it shows the same blocks.`, () => set({ ...state, mixes: state.mixes.filter((x) => x.id !== m.id) }))
+  keepMixes(state.mixes)
+  say(`Made the mix ${names}. Nothing was copied; it shows the same blocks.`, () => {
+    set({ ...state, mixes: state.mixes.filter((x) => x.id !== m.id) })
+    keepMixes(state.mixes)
+  })
   return m.id
 }
 
 export function reset() {
-  if (state.status === 'live') {
-    void loadNotebook().then(() => say('Notebook reloaded'))
-    return
-  }
+  if (state.status !== 'sample') return void hydrate().then(() => say('Reloaded from the server'))
   try { localStorage.removeItem(KEY) } catch {}
   set(fresh())
   say('Notebook fixtures reset')
 }
 
+// GAP: no search route (T267 B5, GET /notebook/search); Find filters the blocks already loaded, live or sample.
 /** Search your own notes (`search_notes`): a keyword match over saved blocks and their cited lines. Code only. */
 export function search(q: string, scope: Book | null) {
   const t = q.trim().toLowerCase()

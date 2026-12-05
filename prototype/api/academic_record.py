@@ -67,7 +67,7 @@ def _known(w: World, sid: str) -> None:
 
 
 def write_record(
-    w: World, sid: str, body: RecordAdd | RecordEdit, *, source: Literal["student", "admin"],
+    w: World, sid: str, body: RecordAdd | RecordEdit, *, source: Literal["student", "transcript", "admin"],
     before_commit: Callable[[AcademicRecordRow | None, RecordWrite], None] | None = None,
 ) -> tuple[AcademicRecordRow | None, RecordWrite]:
     """Validate the record, replay the priors and verify the new plan in one transaction."""

@@ -14,6 +14,7 @@ import { RollingNumber } from '@/base/motion/RollingNumber'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
+import { placeHref } from '@/base/places'
 import { activeSkills, journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { feel } from '@/base/theme'
@@ -61,7 +62,7 @@ export function BookNext({ minutes }: { minutes: number }) {
   useTrack(rhythm)
   const [booked, setBooked] = useState(false)
   const book = () => {
-    downloadIcs(icsFor(log.today + 1, rhythm.moment, minutes, `${location.origin}/mvp#today`))
+    downloadIcs(icsFor(log.today + 1, rhythm.moment, minutes, `${location.origin}${placeHref('today')}`))
     setBooked(true)
   }
   return (
@@ -134,7 +135,7 @@ const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
  * Today is outlined, each dated exam sits on its own day with its short name, days gone are sunk. A course still
  * missing its date asks right on the calendar: tap its day (no date field), and the toast can undo it.
  */
-function ExamWeeks({ ask }: { ask: Exam | null }) {
+function ExamWeeks({ ask, onPicked }: { ask: Exam | null; onPicked?: () => void }) {
   const today = log.today
   const start = today - weekday(today)
   const last = Math.max(today + 20, ...exams.list.filter((e) => e.day !== null).map((e) => e.day!))
@@ -143,6 +144,7 @@ function ExamWeeks({ ask }: { ask: Exam | null }) {
   const pick = (d: number) => {
     if (!ask) return
     setExamDay(ask.course, d)
+    onPicked?.()
     toast(`${ask.short} ${ask.kind}, ${dayLabel(d)}`, { action: { label: 'Undo', onAction: () => { ask.day = null } } })
   }
   return (
@@ -185,9 +187,7 @@ export function ExamTile() {
           <span className="r-exam-head"><b>No exam dated yet</b></span>
         )}
         <ExamWeeks ask={ask} />
-        {ask ? (
-          <small className="r-exam-ask">When’s your {ask.short} {ask.kind}? Tap its day.</small>
-        ) : null}
+        {ask && <small className="r-exam-ask">Tap the day of your {ask.short} {ask.kind}.</small>}
         {next && (
           /* EXM-03: the paper behind the countdown */
           <a className="pill small ghosted r-exam-link" href="#map/exam">

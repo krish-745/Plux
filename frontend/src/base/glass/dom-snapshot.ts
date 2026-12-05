@@ -17,6 +17,13 @@
 type Box = { x: number; y: number; w: number; h: number }
 type Drawable = HTMLImageElement | HTMLCanvasElement | HTMLVideoElement
 
+/**
+ * Canvases that draw with WebGL and keep no drawing buffer (the sky): read between two of their frames they are empty,
+ * and the picture would show a flat colour where they are. Each registers what draws it again, at once, so the picture
+ * reads it the moment after it has drawn.
+ */
+export const livePaint = new WeakMap<HTMLCanvasElement, () => void>()
+
 const isVisibleColor = (color: string) =>
   !!color && color !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(color) && !/\/\s*0\)$/.test(color)
 
@@ -86,6 +93,57 @@ function isClean(source: Drawable, key = '') {
   }
   verdicts.set(source, { key, ok })
   return ok
+}
+
+/**
+ * Tests every image, canvas and video under `root` once, ahead of a picture, so the picture does not pay for it: each
+ * test is a read back from the GPU, and a page's first picture paid for all of them at once. Nothing is painted.
+ *
+ * Done in slices, inside the browser's idle time (a few ms each, as a game spreads its warm-up over frames): run as one
+ * block it was a 100 to 150 ms freeze of its own, right as a place's opening played.
+ */
+export function warmSources(root: Element) {
+  const jobs: (() => void)[] = []
+  for (const el of root.querySelectorAll('img, canvas, video')) {
+    if (el.closest('[data-glass-skip]')) continue
+    jobs.push(() => {
+      if (!el.isConnected) return
+      if (el instanceof HTMLCanvasElement) {
+        if (el.width && el.height) isClean(el)
+      } else if (el instanceof HTMLImageElement) {
+        const src = el.currentSrc || el.src
+        if (src && el.complete && el.naturalWidth) isClean(el, src)
+      } else if (el instanceof HTMLVideoElement) {
+        if (el.readyState >= 2) isClean(el, el.currentSrc)
+      }
+    })
+  }
+  // Icons are turned into images, which load a moment later: made now, they are ready for the first picture.
+  const scratch = document.createElement('canvas').getContext('2d')
+  const cacheKey = document.documentElement.className
+  if (scratch)
+    for (const svg of root.querySelectorAll('svg')) {
+      if (svg.parentElement?.closest('svg, [data-glass-skip]')) continue
+      jobs.push(() => {
+        if (!svg.isConnected) return
+        const rect = svg.getBoundingClientRect()
+        if (isEmpty(rect) || rect.bottom < 0 || rect.top > innerHeight || rect.right < 0 || rect.left > innerWidth) return
+        drawSvg(scratch, svg, getComputedStyle(svg).color, { x: 0, y: 0, w: rect.width, h: rect.height }, undefined, cacheKey)
+      })
+    }
+  inIdleSlices(jobs)
+}
+
+/** Runs `jobs` a few at a time while the browser is idle, leaving each frame its time; without idle callbacks, ~4 ms per task. */
+function inIdleSlices(jobs: (() => void)[]) {
+  let i = 0
+  const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : null
+  const slice = (deadline?: IdleDeadline) => {
+    const until = performance.now() + 4
+    while (i < jobs.length && (deadline ? deadline.timeRemaining() > 2 : performance.now() < until)) jobs[i++]!()
+    if (i < jobs.length) idle ? idle(slice, { timeout: 1000 }) : setTimeout(slice, 16)
+  }
+  slice()
 }
 
 const waiting = new WeakMap<HTMLImageElement, Set<() => void>>()
@@ -668,12 +726,17 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
   const lang = localeOf(document.documentElement.lang)
   const range = document.createRange()
 
+  /** An empty box that does not clip, with elements in it: they may overflow it into the region (an anchor of 0 height). */
+  const hollow = (element: Element, rect: DOMRect, style: CSSStyleDeclaration) =>
+    isEmpty(rect) && style.overflow === 'visible' && style.clipPath === 'none' && element.childElementCount > 0
   const walk = (element: Element, parentOpacity: number, isDeferred = false, style = getComputedStyle(element), measured?: DOMRect) => {
     if (skip?.(element)) return
     if (style.display === 'none' || style.visibility === 'hidden') return
     const opacity = parentOpacity * Number(style.opacity)
     if (opacity < 0.01) return
-    if (!isDeferred && element !== root && (style.position === 'fixed' || style.position === 'sticky')) {
+    // What is pinned is painted last, over the page, unless it sits under it (a negative z-index: the sky behind every
+    // place). That is painted where it is met, first among its siblings, or it would cover everything in the picture.
+    if (!isDeferred && element !== root && (style.position === 'fixed' || style.position === 'sticky') && !((parseInt(style.zIndex, 10) || 0) < 0)) {
       deferred.push({ element, opacity: parentOpacity })
       found?.pinned.push(element)
       return
@@ -695,7 +758,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         let rect: DOMRect | undefined
         if (childStyle.position !== 'fixed' && childStyle.position !== 'sticky' && childStyle.display !== 'contents') {
           rect = node.getBoundingClientRect()
-          if (isEmpty(rect) || !intersects(rect)) continue
+          if ((isEmpty(rect) || !intersects(rect)) && !hollow(node, rect, childStyle)) continue
         }
         const [layer, z] = layerOf(childStyle, inFlexOrGrid)
         children.push({ node, childStyle, layer, z, rect })
@@ -718,14 +781,21 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     const rect = measured ?? element.getBoundingClientRect()
     // Screen-reader-only text (a 1 px square) and empty boxes are not painted, a hairline is;
     // nothing outside the region is visited.
-    if (isEmpty(rect) || !intersects(rect)) return
+    if (isEmpty(rect) || !intersects(rect)) {
+      // Nothing of its own to paint, but what overflows it is on the page: a 0-tall anchor for cards placed absolutely.
+      if (hollow(element, rect, style)) drawChildren()
+      return
+    }
     if (found) {
       if (isDeferred) found.touched = true
       else if (!found.loose) {
         // A transform from a stylesheet stays put (a centred box); one written inline is a script's, and may follow the scroll.
         const inline = (element as HTMLElement).style as CSSStyleDeclaration | undefined
+        // An entrance that has finished (a fill of `both` keeps its name on the box) moves nothing: only a running
+        // animation makes the box loose. Plan's distances kept their entrance's name, and their glass took a new
+        // picture of the page on every frame of a scroll.
         found.loose =
-          style.animationName !== 'none' ||
+          (style.animationName !== 'none' && element.getAnimations().some((a) => a.playState === 'running')) ||
           (style.backgroundImage !== 'none' && style.backgroundAttachment.includes('fixed')) ||
           (!!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale))
       }
@@ -791,6 +861,8 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       return
     }
     if (element instanceof HTMLCanvasElement) {
+      // A WebGL canvas that keeps no drawing buffer reads back empty between its frames: it draws now, in this task.
+      livePaint.get(element)?.()
       if (element.width && element.height && isClean(element)) ctx.drawImage(element, box.x, box.y, box.w, box.h)
       return
     }

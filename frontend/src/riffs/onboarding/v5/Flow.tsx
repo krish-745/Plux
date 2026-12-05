@@ -39,13 +39,14 @@ import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
 import * as api from './api'
-import { ApiError, type ApiNext, type ApiReveal } from './api'
+import { ApiError, responseFor, type ApiNext, type ApiReveal } from './api'
+import { errText, makeSaves } from './saves'
 
 /* The theme boots on the first palette (Walnut, brown) and the dials only switch it once they mount, so the splash
    flashed brown. Pin the app's default before the first paint. */
 theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
-import { Background, Consent, Cores, Goals, Grades, Offer, One, PlanCard, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
+import { Background, Consent, CoreGrades, Cores, Goals, Grades, Offer, One, PlanCard, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
 import { t } from './copy'
 import type { CardFace } from '@/base/pass/badge'
 import {
@@ -109,7 +110,7 @@ export default function Flow() {
   const p = useRef<Profile>({ ...EMPTY })
   const cards = useRef(new Map<string, () => ReactNode>())
   const listen = useRef<((text: string) => boolean) | null>(null)
-  const answerQ = useRef<((pick: string, sure: boolean) => void) | null>(null)
+  const answerQ = useRef<((pick: string, sure: boolean, picks?: string[]) => void) | null>(null)
   const loaded = useRef<(() => void) | null>(null)
   const continueQ = useRef<(() => void) | null>(null)
   const ids = useRef(0)
@@ -260,7 +261,14 @@ export default function Flow() {
     const id = await draft()
     const next = which === 'testout' ? api.testoutNext : api.checkNext
     const answers: Answer[] = []
-    let n: ApiNext = await next(id)
+    /* A next that fails or times out ends the run here, said out loud, and the backend is told to skip the rest of
+       the check (or that's queued for finish), so finish isn't refused (saves.ts). */
+    const nextQ = async (): Promise<ApiNext> => {
+      const out = await saves.next<ApiNext>(id, which, () => next(id))
+      alive(r)
+      return out
+    }
+    let n: ApiNext = await nextQ()
     alive(r)
     if (n.done || !n.question) {
       log.current.push({ v: answers })
@@ -274,17 +282,18 @@ export default function Flow() {
     while (!n.done && n.question) {
       const item = toItem(n)
       last = item
-      setDiag({ q: item, where: label(answers.length, item), say: line })
+      setDiag({ q: item, where: label(answers.length, item), say: line, multi: item.format === 'msq' })
       const shown = Date.now()
-      const [pick, sure] = await new Promise<[string, boolean]>((res) => (answerQ.current = (a, b) => res([a, b])))
+      const [pick, sure, picks] = await new Promise<[string, boolean, string[] | undefined]>((res) => (answerQ.current = (a, b, c) => res([a, b, c])))
       alive(r)
       const dontKnow = pick === DONT
       const graded = await api.answer(id, which, {
         item_id: item.itemId!, dont_know: dontKnow, seconds: Math.round((Date.now() - shown) / 100) / 10,
-        ...(dontKnow ? {} : { response: item.format === 'numeric' ? pick : item.format === 'msq' ? [item.options.indexOf(pick)] : item.options.indexOf(pick) })
+        ...(dontKnow ? {} : { response: responseFor(item.format, item.options, picks ?? [pick]) })
       }).catch((e: unknown) => {
         /* a grade that didn't land counts as not right; the check goes on (the backend asks the next one) */
-        toast.error(e instanceof ApiError ? e.message : 'That answer didn’t reach the server.', { duration: 3000 })
+        if (e === ABORT) throw e
+        toast.error(`That answer wasn’t graded: ${errText(e)}`, { duration: 4000 })
         return { correct: false, dont_know: dontKnow, answer: null }
       })
       alive(r)
@@ -292,7 +301,7 @@ export default function Flow() {
       answers.push(a)
       line = answerLine(a)
       guide.current?.feel(isRight(a) ? (sure ? 'firstTry' : 'right') : a.dontKnow ? 'saved' : 'notYet')
-      n = await next(id)
+      n = await nextQ()
       alive(r)
     }
     /* The last answer's feedback stays long enough to read (reduced motion doesn't shorten reading), or until Continue. */
@@ -328,20 +337,22 @@ export default function Flow() {
     })
     return drafting.current
   }
+  /** Failed writes: shown, and the ones that got no answer are sent again before finish (saves.ts). */
+  const saves = useRef(makeSaves(api, (msg) => toast.error(msg, { duration: 4000 }))).current
   /** Saves one step through the backend's own validation. Replayed steps (after an Edit) are already saved. */
   async function save(step: string, value: unknown): Promise<unknown> {
     if (quick()) return { saved: step }
     const r = runRef.current
-    try {
-      const out = await api.step(await draft(), step, value)
-      alive(r)
-      return out
-    } catch (e) {
-      if (e === ABORT) throw e
-      const msg = e instanceof ApiError ? e.message : 'the server didn’t answer'
-      toast.error(`Couldn’t save ${step}: ${msg}`, { duration: 4000 })
-      return { error: msg }
-    }
+    const out = await saves.save(await draft(), step, value)
+    alive(r)
+    return out
+  }
+  /** A call the conversation can go on without: its error is shown and the fallback stands in. */
+  async function soft<T>(what: string, call: () => Promise<T>, fallback: T): Promise<T> {
+    const r = runRef.current
+    const out = await saves.soft(what, call, fallback)
+    alive(r)
+    return out
   }
 
   /* ── the script ───────────────────────────────────────────────────────── */
@@ -409,7 +420,7 @@ export default function Flow() {
     if (!quick()) {
       const list = teachList.current ?? api.teachable(await draft())
       teachList.current = null
-      setTeachable((await list.catch(() => api.teachable(draftId.current!))).subjects)
+      setTeachable((await soft('load the subjects', () => list.catch(() => api.teachable(draftId.current!)), { subjects: [] })).subjects)
     }
     alive(run)
     await say(t('teachAsk'))
@@ -417,7 +428,10 @@ export default function Flow() {
       (done) => <Teach onDone={(s) => done(s, s ?? t('teachNone'))} />,
       (text) => TEACHABLE.find((s) => s.toLowerCase().includes(text.toLowerCase().trim()) || text.toLowerCase().includes(s.toLowerCase().split(' ')[0]!))
     )
-    if (!quick()) await use('save_teach', { subject: topic }, await api.teach(await draft(), topic ? TEACH_CODES.get(topic) ?? null : null))
+    if (!quick()) {
+      const code = topic ? TEACH_CODES.get(topic) ?? null : null
+      await use('save_teach', { subject: topic }, await soft<unknown>('save your strength', async () => api.teach(await draft(), code), { error: 'not saved' }))
+    }
     if (topic) {
       p.current.teach = topic
       stamp({ teach: { topic, proven: false } })
@@ -482,11 +496,12 @@ export default function Flow() {
     stamp({ line: `${programme(prog)?.short} · Semester ${sem}` })
     const progName = programme(prog)?.name ?? prog
     const bg = () => ({ programme: progName, semester: sem, not_passed: p.current.notPassed,
-      ...(typeof p.current.cgpa === 'number' ? { cgpa: p.current.cgpa } : {}) })
+      ...(typeof p.current.cgpa === 'number' ? { cgpa: p.current.cgpa } : {}),
+      ...(Object.keys(p.current.grades).length ? { grades: p.current.grades } : {}) })
     if (!quick()) {
       await save('background', bg())
-      setCores(prog, sem, (await api.options({ semester: sem, programme: progName })).past_cores ?? [])
-      alive(run)
+      const o = await soft('load your earlier courses', () => api.options({ semester: sem, programme: progName }), { past_cores: [] } as Partial<api.ApiOptions>)
+      setCores(prog, sem, o.past_cores ?? [])
     }
     await use('look_up_programme', { programme: progName, semester: sem }, { saved: 'background', cores_so_far: pastCores(prog, sem).length }, 500)
     await redescribe()
@@ -511,6 +526,15 @@ export default function Flow() {
       p.current.cgpa = cgpa
       if (cgpa !== 'unknown') await use('save_step', { step: 'background', cgpa: '(kept off your pass)' }, await save('background', bg()), 400)
       await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
+      /* T262: a grade point per earlier core they passed, optional; the backend sets the starting levels from them */
+      const passed = coreRows(prog, sem).filter((c) => !p.current.notPassed.includes(c.code))
+      if (passed.length) {
+        const grades = await ask<Record<string, number>>((done) => (
+          <CoreGrades rows={passed} onDone={(g) => done(g, Object.keys(g).length ? t('gradesTyped', { grades_n: Object.keys(g).length }) : t('gradesSkip'))} />
+        ))
+        p.current.grades = grades
+        if (Object.keys(grades).length) await use('save_step', { step: 'background', grades: '(kept off your pass)' }, await save('background', bg()), 400)
+      }
     } else if (way === 'upload') {
       await say(t('readSaid', { file_name: file ?? 'the file', rows_n: SAMPLE_ROWS.length }))
       await ask<void>((done) => <Review rows={SAMPLE_ROWS} onDone={() => done(undefined, t('readGo'))} />)
@@ -518,14 +542,14 @@ export default function Flow() {
     }
 
     /* rapid fire on the goal's top subjects: the backend's check, after the claims step (filled from the strength) */
-    if (!quick()) await use('save_step', { step: 'claims', from: 'your strength' }, await api.claimsAuto(await draft()), 400)
+    if (!quick()) await use('save_step', { step: 'claims', from: 'your strength' }, await saves.claims(await draft()), 400)
     let gap: string | null = null
     let rapidN = 0
     {
       const cap = LIMITS.checkCap
       await say(t('checkOffer', { rapid_secs: RAPID_SECS, rapid_n: cap }))
       const go = await ask<boolean>((done) => <Offer go={t('checkGo')} later={t('checkSkip')} onPick={(g) => done(g, g ? t('checkGo') : t('checkSkip'))} />)
-      if (!go && !quick()) await api.checkSkip(await draft())
+      if (!go && !quick()) await saves.skipCheck(await draft())
       if (go) {
         const answers = await check('check', (i, item) => t('checkWhere', { subject: item.subject, at: i + 1, n: cap }))
         const rows = summary(answers)
@@ -561,7 +585,7 @@ export default function Flow() {
     p.current.voice = await ask<string>((done) => (
       <Voice onHear={() => guide.current?.feel('right')} onDone={(v) => done(v, t('voiceGo'))} />
     ))
-    await save('voice', { voice: p.current.voice })
+    await use('save_step', { step: 'voice', voice: p.current.voice }, await save('voice', { voice: p.current.voice }), 300)
 
     /* their own line, optional */
     await say(t('aboutAsk'))
@@ -571,7 +595,7 @@ export default function Flow() {
       t('aboutHint')
     )
     p.current.about = about
-    if (!quick()) await api.about(await draft(), about)
+    if (!quick()) await soft('save your line', async () => api.about(await draft(), about), null)
     /* The pass's lines, now from the backend: a model writes them from what they chose to share (never grades). */
     if (!quick()) {
       const d = await api.describe(await draft()).catch(() => null)
@@ -601,9 +625,10 @@ export default function Flow() {
       t('loadHours', { hours }),
       t('loadToday')
     ])
-    /* finish runs while the loader plays: the student, their starting skill levels and the first plan */
+    /* finish runs while the loader plays: the student, their starting skill levels and the first plan. Any step whose
+       write got no answer earlier is sent once more first. */
     const draftNow = await draft()
-    const made = api.finish(draftNow).then((r) => ({ ok: true as const, reveal: r.reveal }), async (e: unknown) => {
+    const made = saves.flush().then(() => api.finish(draftNow)).then((r) => ({ ok: true as const, reveal: r.reveal }), async (e: unknown) => {
       /* the proxy can give up while finish still completes: the draft then holds the student and the reveal */
       const d = await api.get(draftNow).catch(() => null)
       return d?.student_id && d.reveal ? { ok: true as const, reveal: d.reveal } : { ok: false as const, error: e }
@@ -623,6 +648,7 @@ export default function Flow() {
     const rv: ApiReveal = out.reveal
     setFinished(true) // the draft is closed now: no more Edits
     try {
+      localStorage.setItem('funda.sid', rv.student_id) // the key sid() reads, so every page after this shows them
       localStorage.setItem('funda-student-id', rv.student_id)
     } catch {
       /* private mode: the id is still on screen */
@@ -632,7 +658,7 @@ export default function Flow() {
     await ask<void>((done) => <PlanCard reveal={rv} onDone={() => done(undefined, t('planGo'))} />)
     setStage('out')
     await wait(reduced() ? 0 : 900)
-    window.location.assign('/mvp#today')
+    window.location.assign(`/riffs/today/v2?sid=${encodeURIComponent(rv.student_id)}`)
   }
 
   /* ── the splash, as a script ─────────────────────────────────────────── */

@@ -224,11 +224,12 @@ export const cases: Component<CasesData> = {
   askErrors: (d) => (bestOf(d).ties > 1 ? ['Two cases tie for best'] : []),
   parts(d) {
     const parts: Part[] = [{ id: 'must', t: 'text', x: W / 2, y: 30, label: `Must have: ${mustWord(d)}. Then the ${d.best.by === 'max' ? 'most' : 'least'} ${d.cols[d.best.col]!.name.toLowerCase()}.`, size: 17 }]
-    d.cols.forEach((c, r) => parts.push({ id: `k${r}`, t: 'cell', x: 20, y: 110 + r * 56, w: 120, h: 50, label: c.name, head: true }))
+    d.cols.forEach((c, r) => parts.push({ id: `k${r}`, t: 'cell', x: 5, y: 110 + r * 56, w: 100, h: 50, label: c.name, head: true }))
+    // The three case columns sit centred on the board; the row names hang to their left.
     d.cases.forEach((c, i) => {
-      const x = 150 + i * 160
-      parts.push({ id: `h${i}`, t: 'cell', x, y: 56, w: 150, h: 50, label: c.name, head: true })
-      c.v.forEach((v, r) => parts.push({ id: `c${i}_${r}`, t: 'cell', x, y: 110 + r * 56, w: 150, h: 50, label: valWord(d, r, v) }))
+      const x = (W - 410) / 2 + i * 140
+      parts.push({ id: `h${i}`, t: 'cell', x, y: 56, w: 130, h: 50, label: c.name, head: true })
+      c.v.forEach((v, r) => parts.push({ id: `c${i}_${r}`, t: 'cell', x, y: 110 + r * 56, w: 130, h: 50, label: valWord(d, r, v) }))
     })
     return parts
   },

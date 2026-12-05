@@ -31,6 +31,40 @@ export interface FundaAvatarProps {
 
 const blocks = () => defaultCycle().blocks.filter((b) => !CUT.has(b.state))
 
+/* One Plux across the app (lead, 5 Dec: "the avatar should not change or reset when I go to the next page").
+   A live avatar that unmounts hands its engine and clock on; the next live one to mount takes them and morphs to its
+   own state from where Plux actually was, instead of starting over. Across a full page load, the last pose is kept in
+   sessionStorage and the new engine starts from it. Frozen avatars (lab thumbnails) neither give nor take. */
+type Live = {
+  engine: BotEngine
+  clock: number
+  block: number
+  nextAt: number
+  blocks: ReturnType<typeof blocks>
+  pointer: { x: number; y: number } | null
+  glance: { x: number; y: number; until: number } | null
+  aiming: boolean
+  turnSince: number
+}
+let carried: Live | null = null
+const POSE = 'plux-pose'
+function lastPose(): { state: StateId; expression: string | null } | null {
+  try {
+    const raw = sessionStorage.getItem(POSE)
+    const v = raw ? JSON.parse(raw) : null
+    return v && STATE_BY_ID.has(v.state) ? v : null
+  } catch {
+    return null
+  }
+}
+function keepPose(state: StateId, expression: string | null) {
+  try {
+    sessionStorage.setItem(POSE, JSON.stringify({ state, expression }))
+  } catch {
+    /* private window: the in-memory hand-off still works */
+  }
+}
+
 /** The engine draws on a canvas every frame; React only hands it props. Nothing here re-renders per frame. */
 export default function FundaAvatar({ state, size = 320, expression = 'neutre', tone = 'Ink', frozenAt, playing = false, follow = false, onStateChange, className, ref }: FundaAvatarProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -72,21 +106,15 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
   const props = useRef({ state, tone, frozenAt, playing, follow, px, onStateChange })
   props.current = { state, tone, frozenAt, playing, follow, px, onStateChange }
 
-  const live = useRef<{
-    engine: BotEngine
-    clock: number
-    block: number
-    nextAt: number
-    blocks: ReturnType<typeof blocks>
-    pointer: { x: number; y: number } | null
-    glance: { x: number; y: number; until: number } | null
-    aiming: boolean
-    turnSince: number
-  } | null>(null)
+  const live = useRef<Live | null>(null)
   if (!live.current) {
     const shape = SHAPE_BY_ID.get('funda-head')!.radii
+    /* After a full load, start where Plux was and morph to this page's state, rather than appearing fresh. */
+    const was = frozenAt === undefined ? lastPose() : null
+    const startState = was?.state ?? state
+    const startExpr = was ? was.expression : expression
     live.current = {
-      engine: new BotEngine(RAYON, state, shape, EXPRESSION_BY_ID.get(expression) ?? null),
+      engine: new BotEngine(RAYON, startState, shape, EXPRESSION_BY_ID.get(startExpr ?? '') ?? null),
       clock: 0,
       block: 0,
       nextAt: Infinity,
@@ -120,13 +148,24 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
       L.engine.setLook(null, L.clock, TURN_TIME)
       L.aiming = false
     }
+    let box: DOMRect | null = null
+    let boxAt = 0
+    const rebox = () => void (boxAt = 0)
+    addEventListener('scroll', rebox, { passive: true, capture: true })
+    addEventListener('resize', rebox)
     /** Upstream's follow, facing the viewer: no quarter turn towards its settings panel, no spin. */
     const aim = () => {
       if (!STATE_BY_ID.get(L.engine.state)?.baseFace) {
         release()
         return
       }
-      const box = canvas.current?.getBoundingClientRect()
+      /* Where the face sits, read a few times a second, not every frame: a per-frame read forced a whole layout
+         whenever anything else on the page was animating (a page lean, a studio's entrance). */
+      const now = performance.now()
+      if (!boxAt || now - boxAt > 200) {
+        box = canvas.current?.getBoundingClientRect() ?? null
+        boxAt = now
+      }
       if (!box || box.width === 0 || box.height === 0) return
       if (!L.aiming) L.turnSince = L.clock
       if (L.glance && L.clock > L.glance.until) L.glance = null
@@ -143,7 +182,7 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
     if (io && canvas.current) io.observe(canvas.current)
     const tick = (ms: number) => {
       raf = requestAnimationFrame(tick)
-      if (!shown || document.hidden) {
+      if (!shown || document.hidden || document.documentElement.hasAttribute('data-entering')) {
         last = 0
         return
       }
@@ -170,12 +209,29 @@ export default function FundaAvatar({ state, size = 320, expression = 'neutre', 
     window.addEventListener('pointermove', onMove)
     document.addEventListener('pointerleave', onLeave)
     if (props.current.frozenAt !== undefined) draw(props.current.frozenAt)
-    else raf = requestAnimationFrame(tick)
+    else {
+      /* The last page's Plux unmounted just before this one mounted (React runs every cleanup first): take its engine
+         and clock, so Plux carries on rather than starting over. */
+      if (carried && carried !== L) {
+        Object.assign(L, carried, { pointer: null, glance: null, nextAt: Infinity, aiming: false })
+        carried = null
+      }
+      /* From where Plux was (carried, or the last pose after a full load), morph to this page's state and face. */
+      if (L.engine.state !== props.current.state) L.engine.setState(props.current.state, L.clock)
+      L.engine.setExpression(EXPRESSION_BY_ID.get(seen.current.expression) ?? null, L.clock)
+      raf = requestAnimationFrame(tick)
+    }
     return () => {
+      removeEventListener('scroll', rebox, { capture: true })
+      removeEventListener('resize', rebox)
       cancelAnimationFrame(raf)
       io?.disconnect()
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
+      if (props.current.frozenAt === undefined) {
+        keepPose(L.engine.state, seen.current.expression)
+        carried = L
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

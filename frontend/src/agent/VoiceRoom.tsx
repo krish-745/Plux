@@ -29,6 +29,25 @@ export interface Exchange {
   you?: string
 }
 
+/** A page cite under a live reply (the turn's `sources`). */
+export interface CallSource {
+  label: string
+  url?: string | null
+}
+/** What a live backend gave back for one turn. A plain string is a normal reply. */
+export interface CallReply {
+  text: string
+  /** The model didn't answer: the text is the backend's stand-in line. Shown as that, not as a reply. */
+  fallback?: boolean
+  sources?: CallSource[]
+}
+/** A transcript turn, plus what a live reply carried. Transcript ignores the extra fields. */
+export type CallTurn = Turn & { fallback?: boolean; sources?: CallSource[] }
+
+/** Labels a stand-in reply wherever the reply shows. */
+export const FALLBACK_LABEL = 'The model didn’t answer, so this is a stand-in reply.'
+export const UNREACHED_LINE = 'I couldn’t reach Plux just now. Try again in a moment.'
+
 /* ---------- The level the glow follows ---------- */
 
 /** A level for the glow: the microphone's while listening (if allowed), a made-up meter from the words while
@@ -100,23 +119,43 @@ const words = (s: string) => s.split(' ')
 
 /** Runs a call from a script: Plux (or the part it plays) speaks word by word, the student holds to talk or types,
  *  a short true-whatever-you-said line fills the wait (the reflex lane), and the call closes after the last line. */
-export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.'], onSend?: (text: string, step: number) => Promise<string | undefined>) {
+export function useCall(
+  script: Exchange[],
+  reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.'],
+  onSend?: (text: string, step: number, signal: AbortSignal) => Promise<string | CallReply | undefined>,
+  /** `live`: the backend is there, so a failed turn shows an error and never plays a scripted line as Plux's answer.
+   *  Read once, at start(): a call that began as the sample stays the sample, and never starts posting mid-call. */
+  opts: { live?: boolean } = {}
+) {
   const [mood, setMood] = useState<Mood>('ready')
-  const [turns, setTurns] = useState<Turn[]>([])
+  const [turns, setTurns] = useState<CallTurn[]>([])
   const [step, setStep] = useState(0)
   const [started, setStarted] = useState<number | null>(null)
   const [ended, setEnded] = useState(false)
+  /** Whether this call is live and has a sender, both fixed when it starts (null before). A call that starts with no
+   *  sender stays scripted even if one turns up later. */
+  const [atStart, setAtStart] = useState<{ live: boolean; sends: boolean } | null>(null)
+  const isLive = atStart?.live ?? !!opts.live
+  const sends = useRef(!!onSend)
+  /** The turn in flight: End and unmount abort it, so its reply never lands after the call is over. */
+  const inflight = useRef<AbortController | null>(null)
   /* Once the backend has answered (onSend returned a reply), the call is a live chat: the script no longer paces or
      ends it, and the student can keep typing for as many turns as they like. */
   const [liveChat, setLiveChat] = useState(false)
   const timers = useRef<number[]>([])
-  const live = useRef({ mood, step, liveChat })
-  live.current = { mood, step, liveChat }
+  const live = useRef({ mood, step, liveChat, backend: isLive })
+  live.current = { mood, step, liveChat, backend: isLive }
   const stopAll = () => {
     timers.current.forEach((t) => (clearTimeout(t), clearInterval(t)))
     timers.current = []
   }
-  useEffect(() => stopAll, [])
+  useEffect(
+    () => () => {
+      stopAll()
+      inflight.current?.abort()
+    },
+    []
+  )
   const stamp = () => clock(started ? (Date.now() - started) / 1000 : 0)
 
   function speak(n: number) {
@@ -136,6 +175,9 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
     timers.current.push(t)
   }
   function start() {
+    setAtStart({ live: !!opts.live, sends: !!onSend })
+    live.current.backend = !!opts.live
+    sends.current = !!onSend
     setStarted(Date.now())
     timers.current.push(window.setTimeout(() => speak(0), 400))
   }
@@ -173,27 +215,36 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
       return last?.who === 'you' && last.partial ? [...ts.slice(0, -1), mine] : [...ts, mine]
     })
     const n = live.current.step + 1
-    const wasLive = live.current.liveChat
+    const wasLive = live.current.liveChat || live.current.backend
     setStep(n)
     // A scripted call ends when the script runs out; a live chat ends only on End.
     if (!wasLive && n >= script.length) return setEnded(true)
     setMood('thinking')
-    if (onSend) {
+    const sender = sends.current ? onSend : undefined
+    if (sender) {
+      const ctl = new AbortController()
+      inflight.current?.abort()
+      inflight.current = ctl
       try {
-        const reply = await onSend(text.trim(), n - 1)
-        if (reply) {
-          setTurns((ts) => [...ts, { who: 'them', text: reply, at: stamp() }])
+        const got = await sender(text.trim(), n - 1, ctl.signal)
+        if (ctl.signal.aborted) return
+        const reply: CallReply | undefined = typeof got === 'string' ? (got ? { text: got } : undefined) : got
+        if (reply?.text) {
+          const extra = { ...(reply.fallback ? { fallback: true, name: 'Plux (stand-in)' } : {}), ...(reply.sources?.length ? { sources: reply.sources } : {}) }
+          setTurns((ts) => [...ts, { who: 'them', text: reply.text, at: stamp(), ...extra }])
           setLiveChat(true)
           live.current.liveChat = true
           setMood('ready')
           return
         }
       } catch {
-        // Keep the scripted call available when the backend is down.
+        if (ctl.signal.aborted) return
+      } finally {
+        if (inflight.current === ctl) inflight.current = null
       }
       if (wasLive || !script[n]) {
         // Mid live chat the script has nothing left to say: say so and keep the input open.
-        setTurns((ts) => [...ts, { who: 'them', text: 'I couldn’t reach Plux just now. Try again in a moment.', at: stamp() }])
+        setTurns((ts) => [...ts, { who: 'them', text: UNREACHED_LINE, at: stamp() }])
         setMood('ready')
         return
       }
@@ -205,11 +256,13 @@ export function useCall(script: Exchange[], reflex: string[] = ['Okay.', 'Achha,
   }
   function end() {
     stopAll()
+    inflight.current?.abort()
+    inflight.current = null
     setMood('ready')
     setEnded(true)
   }
   const cut = mood === 'ready' && turns[turns.length - 1]?.cut
-  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || !!script[step]?.you), start, press, send, end }
+  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || isLive || !!script[step]?.you), live: isLive, start, press, send, end }
 }
 
 /* ---------- The room ---------- */
@@ -233,9 +286,17 @@ export interface VoiceRoomProps {
   /** The close: what happens when the call ends (a report, a summary, back). */
   end?: ReactNode
   sample?: string
+  /** Hold-to-talk can't be used (a live call with no speech to text): the button is off, Space does nothing, and this
+   *  line says why. */
+  holdOff?: string | null
+  /** False while the screen is still finding out whether the call is live: Start waits, so it can't begin as the
+   *  sample and turn live halfway. */
+  ready?: boolean
+  /** The longest message the backend takes; the box stops there. */
+  maxLength?: number
 }
 
-export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', orbSize = 176, onLeave, leaveLabel = 'Leave', end, sample }: VoiceRoomProps) {
+export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, limit, look = 'face', orbSize = 176, onLeave, leaveLabel = 'Leave', end, sample, holdOff, ready = true, maxLength }: VoiceRoomProps) {
   const [mode, setMode] = useState<'voice' | 'text'>('voice')
   const [draft, setDraft] = useState('')
   const mic = useMicrophone()
@@ -245,7 +306,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
 
   /* Space holds to talk, except while typing. */
   useEffect(() => {
-    if (!call.started || mode !== 'voice') return
+    if (!call.started || mode !== 'voice' || holdOff) return
     const typing = (e: KeyboardEvent) => e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target as HTMLElement)?.closest?.('button')
     const down = (e: KeyboardEvent) => e.key === ' ' && !e.repeat && !typing(e) && (e.preventDefault(), call.press(true))
     const up = (e: KeyboardEvent) => e.key === ' ' && !typing(e) && (e.preventDefault(), call.press(false))
@@ -258,7 +319,8 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
   useEffect(() => {
     tail.current?.scrollTo({ top: tail.current.scrollHeight, behavior: 'smooth' })
   }, [call.turns])
-  const line = [...call.turns].reverse().find((t) => !t.reflex || call.mood === 'thinking')
+  const line: CallTurn | undefined = [...call.turns].reverse().find((t) => !t.reflex || call.mood === 'thinking')
+  const shown = call.started && line?.who === 'them' && !line.partial ? line : undefined
 
   return (
     <section className={cx('vr', { 'is-live': !!call.started })} aria-label={title}>
@@ -291,6 +353,8 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
           <p className="vr-line" aria-live="polite">
             {call.started ? (line?.text ?? '') : (stepOut ?? '')}
           </p>
+          {shown?.fallback && <small className="vr-sample">{FALLBACK_LABEL}</small>}
+          {!!shown?.sources?.length && <Sources sources={shown.sources} />}
         </div>
 
         {!call.started ? (
@@ -298,17 +362,18 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
             <button
               type="button"
               className="pill accent"
+              disabled={!ready}
               onClick={() => {
-                if (mode === 'voice' && mic.supported) void mic.start()
+                if (mode === 'voice' && mic.supported && !holdOff) void mic.start()
                 call.start()
               }}
             >
               {role ? 'I’m ready' : 'Start voice chat'}
             </button>
-            <button type="button" className="pill ghosted" onClick={() => (setMode('text'), call.start())}>
+            <button type="button" className="pill ghosted" disabled={!ready} onClick={() => (setMode('text'), call.start())}>
               Type instead
             </button>
-            <small>Uses your microphone level only, if you allow it.</small>
+            <small>Uses mic level only, if you allow it.</small>
           </div>
         ) : call.ended ? (
           <div className="vr-end">{end}</div>
@@ -319,13 +384,13 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
                 type="button"
                 className={cx('vr-hold', { on: call.mood === 'listening' })}
                 aria-pressed={call.mood === 'listening'}
-                disabled={!call.waiting && call.mood !== 'speaking' && call.mood !== 'listening'}
-                onPointerDown={() => call.press(true)}
-                onPointerUp={() => call.press(false)}
-                onPointerLeave={() => call.mood === 'listening' && call.press(false)}
+                disabled={!!holdOff || (!call.waiting && call.mood !== 'speaking' && call.mood !== 'listening')}
+                onPointerDown={() => !holdOff && call.press(true)}
+                onPointerUp={() => !holdOff && call.press(false)}
+                onPointerLeave={() => !holdOff && call.mood === 'listening' && call.press(false)}
               >
                 <Icon name="mic" bold size={20} />
-                {call.mood === 'listening' ? 'Let go to send' : 'Hold to talk'}
+                {call.mood === 'listening' ? 'Release to send' : 'Hold to talk'}
                 <kbd className="ui-kbd">Space</kbd>
               </button>
             ) : (
@@ -341,7 +406,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
                 <label className="mv-sr" htmlFor="vr-type">
                   Your answer
                 </label>
-                <input id="vr-type" className="ui-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={call.waiting ? 'Type your reply' : 'Wait for Plux to finish'} autoComplete="off" />
+                <input id="vr-type" className="ui-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={call.waiting ? 'Type your reply' : 'Wait for Plux to finish'} autoComplete="off" maxLength={maxLength} />
                 <button type="submit" className="pill small accent" disabled={!draft.trim() || !call.waiting}>
                   Send
                 </button>
@@ -350,6 +415,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
             <button type="button" className="pill small ghosted" onClick={() => setMode((m) => (m === 'voice' ? 'text' : 'voice'))}>
               {mode === 'voice' ? 'Type instead' : 'Talk instead'}
             </button>
+            {mode === 'voice' && holdOff && <small className="vr-sample">{holdOff}</small>}
           </div>
         )}
       </div>
@@ -362,6 +428,25 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
       )}
       {sample && <small className="vr-sample">{sample}</small>}
     </section>
+  )
+}
+
+/** A live reply's page cites, as chips under the line. */
+function Sources({ sources }: { sources: CallSource[] }) {
+  return (
+    <div className="vr-start" aria-label="Sources">
+      {sources.map((s, i) =>
+        s.url ? (
+          <a key={i} className="pill small ghosted" href={s.url} target="_blank" rel="noreferrer">
+            {s.label}
+          </a>
+        ) : (
+          <span key={i} className="pill small ghosted">
+            {s.label}
+          </span>
+        )
+      )}
+    </div>
   )
 }
 

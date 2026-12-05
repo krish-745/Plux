@@ -5,7 +5,7 @@ import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
 import { GlassBadge } from './glass'
-import { gatherPage } from './glass/glass-gather'
+import { warmGather } from './glass/glass-gather'
 import { logo } from './logoStore'
 import TabBar, { MVP_TABS, placeHref } from './TabBar'
 import { goPlace } from './placeNav'
@@ -99,6 +99,15 @@ export default function TopBar({ screen }: { screen: string }) {
     }
   }, [cue])
 
+  /* The ripple's picture of the page is warmed while the page is idle, so pressing / doesn't wait on it. */
+  useEffect(() => {
+    if (!mvp) return
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1200))
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout
+    const id = idle(() => warmGather(), { timeout: 2500 })
+    return () => cancel(id)
+  }, [mvp])
+
   // Focus and glance at the field once it is open.
   const [focusN, setFocusN] = useState(0)
   useEffect(() => {
@@ -114,12 +123,7 @@ export default function TopBar({ screen }: { screen: string }) {
     const fromText = sel && subjectOfText(sel)
     if (fromText) dock.subject = fromText
     setTray(false)
-    /* On /mvp the kit's ripple, the one a toast lands with, runs out of the bar as it opens. The bar stays live through it. */
-    const bar = input.current?.closest('form')
-    if (mvp && !live.current.open && bar) {
-      const box = bar.getBoundingClientRect()
-      gatherPage({ x: box.left + box.width / 2, y: box.top + box.height / 2 }, { span: Math.max(innerWidth, innerHeight), keep: bar })
-    }
+    /* the bar just opens: no lean or ripple on the page behind it (lead, 5 Dec) */
     setOpen(true)
     setFocusN((n) => n + 1)
   }
@@ -241,7 +245,7 @@ export default function TopBar({ screen }: { screen: string }) {
   return (
     <>
       <header className={cx('top', { 'no-m': home })}>
-        <a href="#today" className="mark" aria-label="Funda home">
+        <a href={mvp ? placeHref('today') : '#today'} className="mark" aria-label="Funda home">
           {/* /mvp: the vector mark, no drift. On Today the big professor is the mascot, so the mark is the braced word;
               everywhere else the mascot slides in beside the word. A DialKit override still wins. */}
           {mvp ? <Logo variant={logo.override === 'auto' ? (home ? 'braced' : 'lockup') : undefined} /> : <Logo live />}
@@ -283,7 +287,9 @@ export default function TopBar({ screen }: { screen: string }) {
       </button>
 
       {/* After Nexus Loop's veil: a bloom anchored at the bottom centre that rises over the whole page, a band of the palette riding its edge, a little chalk dust going up with it. */}
-      <div className={cx('veil', { open })} aria-hidden="true">
+      {/* closed, it paints nothing: glass on the page leaves it out, or a screen-sized pinned box over every pill made each
+          one picture the page again on every frame of a scroll */}
+      <div className={cx('veil', { open })} aria-hidden="true" data-glass-skip={open ? undefined : ''}>
         <i className="veil-pool" />
         <i className="veil-tint" />
         <div className="veil-rise">
@@ -300,7 +306,7 @@ export default function TopBar({ screen }: { screen: string }) {
           {mvp && dock.subject && (
             <span className="fa-subject" style={{ '--i': 0 } as CSSProperties}>
               <small>{SUBJECT_WORD[dock.subject.kind]}</small> {dock.subject.label}
-              <button type="button" aria-label="Clear what’s selected" onClick={() => (dock.subject = null)}>
+              <button type="button" aria-label="Clear selection" onClick={() => (dock.subject = null)}>
                 <Icon name="close" size={12} />
               </button>
             </span>

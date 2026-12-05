@@ -221,7 +221,9 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
       card.style.transform = `translate3d(0, ${n}px, 0) scale(${(cardScale + (1 - cardScale) * 0.45 * share).toFixed(5)})`
       for (const el of chrome) el.style.translate = ride(dir * e)
     }
-    if (start) for (const el of chrome) el.toggleAttribute('data-shown', R > 0.5)
+    /* the pill shows near the end, or once the card is coming (a page that never scrolls, as Arena, has no scroll to
+       show it by) */
+    for (const el of chrome) el.toggleAttribute('data-shown', (!start && approach > 0.92) || R > 0.5)
     if (!going) setStage(R > 0.5 ? 'pull' : 'rest')
   }
 
@@ -360,7 +362,8 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
   let lastWheel = performance.now()
   let lastDir = 0
   /* when the page came to rest at this edge (0: it isn't there) */
-  let edgeSince = 0
+  /* a page that opens at this edge (one that never scrolls, as Arena) has rested there since it opened */
+  let edgeSince = toEnd() <= 2 ? performance.now() : 0
   let atEnd = false
   let ticks: Tick[] = []
   const armedAt = performance.now() + PEEK.ARM_MS
@@ -417,10 +420,14 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
     else run()
   }
 
+  /* at the end when the page last scrolled, and where: a page that grows keeps you at its end, but only if nothing
+     else has moved the scroll since (a page that swaps its content and scrolls itself to the top must stay there) */
   let stuck = false
+  let stuckAt = -1
   const onScroll = () => {
     const left = toEnd()
     stuck = !start && left <= 2 && k.scrollTop > 0
+    stuckAt = stuck ? k.scrollTop : -1
     if (left > 2) edgeSince = 0
     else if (!edgeSince) edgeSince = performance.now()
     if (!going && mode === 'follow' && left > 2) drain()
@@ -468,7 +475,7 @@ export function mountPeek(opt: PeekOptions): PeekHandle {
     if (going) return
     fit()
     seat()
-    if (stuck && toEnd() > 2) k.scrollTop = k.scrollHeight
+    if (stuck && Math.abs(k.scrollTop - stuckAt) < 1 && toEnd() > 2) k.scrollTop = k.scrollHeight
   })
   ro.observe(pageEl)
   ro.observe(k)

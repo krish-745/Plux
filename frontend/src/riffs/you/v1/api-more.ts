@@ -6,7 +6,7 @@
  * Import direction: record.ts and the sections import this file; this file never imports record.ts.
  */
 import { proxy } from 'valtio/vanilla'
-import { api, get, liveOr, post, sid } from '@/api/client'
+import { ApiError, api, get, liveOr, post, sid } from '@/api/client'
 import { GRADE_POINT, HOWTOS, SHOP, type Grade, type ItemId, type Row } from './data'
 
 const S = () => `/api/students/${encodeURIComponent(sid())}`
@@ -148,14 +148,20 @@ function applyRewardsMore(d: ReturnType<typeof toRewards>) {
   Object.assign(more.week, { live: true, ...d.week })
 }
 /** the server's answer to a buy (the whole rewards view), or null when it refused or wasn't reached */
-export async function buyLive(item: ItemId) {
+/** POST the buy. The answer is the new wallet, or the server's refusal in words (its `detail`, when it sends one). */
+export async function buyLive(item: ItemId): Promise<{ d: ReturnType<typeof toRewards> } | { refused: string }> {
   try {
     const d = toRewards(await post<RewardsApi>(`${S()}/rewards/shop/${encodeURIComponent(item)}`))
     applyRewardsMore(d)
-    return d
+    return { d }
   } catch (e) {
     console.warn('[funda] you shop buy', e)
-    return null
+    let why = 'The shop didn’t answer. Nothing was spent; try again in a moment.'
+    if (e instanceof ApiError) {
+      try { const b = JSON.parse(e.body) as { detail?: unknown }; if (typeof b.detail === 'string') why = `${b.detail} Nothing was spent.` } catch { /* not JSON */ }
+      if (e.status >= 400 && e.status < 500 && why.startsWith('The shop')) why = 'The shop said no. Nothing was spent.'
+    }
+    return { refused: why }
   }
 }
 export async function loadProgress() {
@@ -184,7 +190,7 @@ export async function patchGrade(r: Row, g: Grade): Promise<{ line: string } | n
   const term = Number(r.term.replace(/\D/g, ''))
   try {
     const w = await api<RecordWriteApi>(`${S()}/record`, {
-      method: 'PATCH', json: { term, course_code: r.code, expected_revision: expected, grade: GRADE_POINT[g], grade_scale: 10 },
+      method: 'PATCH', json: { term, course_code: r.code, expected_revision: expected, grade: GRADE_POINT[g], grade_scale: 10, result: g === 'FF' ? 'failed' : 'passed' },
     })
     more.record.revision[r.id] = w.row.revision
     if (w.replan.status === 'unchanged') return { line: 'Your plan didn’t need to move.' }
@@ -196,8 +202,17 @@ export async function patchGrade(r: Row, g: Grade): Promise<{ line: string } | n
   }
 }
 /** the CGPA the student typed (onboarding.ProfileUpdate.cgpa); the plan is rebuilt as a student change */
+/** Sent only when the record view itself is live, so a sample view never rebuilds a real student's plan. A blocked or
+ *  planning answer (outcomes.blocked_answer / planning_answer: 200 with error) is not a success. */
+/** test seam: lets one vitest drive saveCgpa against a mocked client (nothing else reads it) */
+export const seam = { sendUnderTest: false }
 export async function saveCgpa(cgpa: number): Promise<boolean> {
-  try { await post(`${S()}/profile`, { cgpa }); return true } catch (e) { console.warn('[funda] you cgpa', e); return false }
+  if (!more.record.live || (underTest() && !seam.sendUnderTest)) return false
+  try {
+    const r = await post<{ error?: string; detail?: unknown }>(`${S()}/profile`, { cgpa })
+    if (r && typeof r === 'object' && 'error' in r) { console.warn('[funda] you cgpa blocked', r); return false }
+    return true
+  } catch (e) { console.warn('[funda] you cgpa', e); return false }
 }
 export async function loadHowtos() {
   const { data, live } = await liveOr(async () => toHowtos(await get<HowtoApi[]>('/api/howtos')), null, 'you howtos')

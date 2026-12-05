@@ -13,7 +13,7 @@ import { useTrack } from '@/base/store'
 import { CLAIM, PROOF_WORD, READS, STOPS, SURE_WORD } from '../data'
 import { beliefOf, beliefs, live } from '../state'
 import { loadYou } from '../api'
-import { disputeK, undisputeK } from '../api-prefs'
+import { disputeK, errorAt, prefs, undisputeK } from '../api-prefs'
 import { explain } from '../explain'
 import {
   cancelCheck, claimLater, claimPick, claimStart, nextQ, pick, record, startCheck,
@@ -89,7 +89,7 @@ function Row({ id, on, onPick }: { id: string; on: boolean; onPick: () => void }
               {b.check
                 ? <button type="button" className="pill small matte accent" onClick={() => { setArguing(false); startCheck(id) }}>Take the check</button>
                 : <span className="yr-faint">No check for this yet, so it stays your word.</span>}
-              <button type="button" className="yr-link" onClick={() => { void disputeK(id); setArguing(false) }}>Mark disputed for now</button>
+              <button type="button" className="yr-link" onClick={() => void disputeK(id).then((ok) => ok && setArguing(false))}>Mark disputed for now</button>
               <button type="button" className="yr-link" onClick={() => setArguing(false)}>Never mind</button>
             </>
           ) : st.disputed ? (
@@ -195,13 +195,14 @@ function Reads() {
 }
 
 export default function Beliefs() {
-  useTrack(record, live)
+  useTrack(record, live, prefs)
   useEffect(loadYou, [])
   const [on, setOn] = useState<string | null>(null)
   const ids = [...beliefs()].sort((a, b) => (stOf(a.id).disputed ? -1 : 0) - (stOf(b.id).disputed ? -1 : 0) || RANK[stOf(a.id).state]! - RANK[stOf(b.id).state]!).map((b) => b.id)
   return (
     <div className="yr-beliefs">
       <Summary />
+      {errorAt('beliefs') && <p className="yr-receipt" role="alert">{errorAt('beliefs')}</p>}
       <Claim />
       <ul className="yr-list" aria-label="Skills">
         {ids.map((id) => <Row key={id} id={id} on={on === id} onPick={() => setOn(id)} />)}

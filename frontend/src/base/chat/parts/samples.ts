@@ -83,15 +83,15 @@ export const SAMPLE_CONTEXT: ContextItem[] = [
 export const SAMPLE_PROMPTS: SavedPrompt[] = [
   { id: 'p1', title: 'Explain like a friend', tag: 'Explain', text: 'Explain this like a friend who took the course last year. One example, no jargon.' },
   { id: 'p2', title: 'Quiz me, three questions', tag: 'Practice', text: 'Ask me three questions on this, one at a time, and wait for my answer each time.' },
-  { id: 'p3', title: 'Where did I go wrong?', tag: 'Review', text: 'Look at my last answer and tell me the first step where it went wrong.' },
-  { id: 'p4', title: 'Make it a card', tag: 'Board', text: 'Turn this into one flash card: a question on the front, a short answer on the back.' },
-  { id: 'p5', title: 'Plan 20 minutes', tag: 'Plan', text: 'I have 20 minutes. Plan what to do with this topic, in order.' }
+  { id: 'p3', title: 'Where did I go wrong?', tag: 'Review', text: 'Find the first wrong step in my answer.' },
+  { id: 'p4', title: 'Make it a card', tag: 'Board', text: 'Make one flash card: question front, answer back.' },
+  { id: 'p5', title: 'Plan 20 minutes', tag: 'Plan', text: 'Plan this topic for 20 minutes, in order.' }
 ]
 
 export const SAMPLE_THREADS: ThreadInfo[] = [
   { id: 'th1', title: 'Reaction rates', last: 'A catalyst lowers the barrier and leaves the equilibrium alone.', at: ago(2) },
   { id: 'th2', title: 'Integration by parts', last: 'Pick u as the part that gets simpler when you differentiate.', at: ago(60 * 5) },
-  { id: 'th3', title: 'Week plan', last: 'Moved Thursday’s review to Friday morning.', at: ago(60 * 22) },
+  { id: 'th3', title: 'Week plan', last: 'I moved Thursday’s review to Friday morning.', at: ago(60 * 22) },
   { id: 'th4', title: 'Organic naming', last: 'Longest chain first, then number from the end nearest a branch.', at: ago(60 * 24 * 3) },
   { id: 'th5', title: 'Mock exam debrief', last: 'Question 4 cost the most marks. Start there.', at: ago(60 * 24 * 9), archived: true }
 ]

@@ -470,6 +470,115 @@ def student_list() -> dict:
             "students": [{"id": s, "label": label_of(w, s), "tag": tag_for(w, s, tagged)} for s in w.student_ids]}
 
 
+@router.get("/students/{sid}/onboarding")
+def student_onboarding(sid: str) -> dict:
+    """Dev tools: what onboarding saved for this student (answers, reveal) and the profile the engine plans from."""
+    w = _w()
+    with db.cursor() as cur:
+        cur.execute("SELECT id, facts, reveal, created_at, finished_at FROM p1_onboarding WHERE student_id=%s "
+                    "ORDER BY finished_at DESC NULLS LAST LIMIT 1", (sid,))
+        row = cur.fetchone()
+    try:
+        prof = w.profile(sid)
+        profile = prof.model_dump(mode="json") if hasattr(prof, "model_dump") else dict(prof)
+    except Exception:
+        profile = None
+    if row is None and profile is None:
+        raise HTTPException(404, f"no student {sid!r}")
+    return {"student_id": sid, "seed": w.is_seed(sid), "draft_id": row["id"] if row else None,
+            "facts": row["facts"] if row else None, "reveal": row["reveal"] if row else None,
+            "finished_at": row["finished_at"].isoformat() if row and row["finished_at"] else None,
+            "profile": profile}
+
+
+@router.delete("/students/{sid}")
+def student_delete(sid: str) -> dict:
+    """Dev tools: delete an onboarded student and everything saved for them. Seed students are refused (409)."""
+    w = _w()
+    try:
+        removed = w.remove_student(sid)
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
+    if not removed:
+        raise HTTPException(404, f"no student {sid!r}")
+    return {"ok": True, "student_id": sid, "removed": removed}
+
+
+class DevNudge(BaseModel):
+    text: str = Field(min_length=1, max_length=300)
+
+
+class DevProposal(BaseModel):
+    kind: str = Field(pattern="^(set_hours|reject_course|choose_option)$")
+    payload: dict = Field(default_factory=dict)
+
+
+def _dev_sid(w: World, sid: str) -> str:
+    if sid not in w.student_ids:
+        raise HTTPException(404, f"no student {sid!r}")
+    return sid
+
+
+@router.post("/students/{sid}/dev/nudge")
+def dev_nudge(sid: str, body: DevNudge) -> dict:
+    """Dev tools: put a nudge in Today's Waiting on you. The usual per-session limits apply (409 when they refuse)."""
+    from prototype.api import nudges
+
+    out = nudges._raise(_dev_sid(_w(), sid), "dev", {"dev": True}, body.text)
+    if out is None:
+        raise HTTPException(409, "the nudge limit for this session refused it; clear Waiting on you first")
+    return out
+
+
+@router.post("/students/{sid}/dev/proposal")
+def dev_proposal(sid: str, body: DevProposal) -> dict:
+    """Dev tools: a proposal as Plux would make it, so it waits for the student on Today."""
+    from prototype.api import proposals
+
+    w = _w()
+    return proposals.create(w, _dev_sid(w, sid), body.kind, body.payload, origin="professor",
+                            reason="Dev tools: a test proposal")
+
+
+class DevArenaRun(BaseModel):
+    axes: dict[str, int] = Field(min_length=1, max_length=12)
+
+
+@router.post("/students/{sid}/dev/arena-run")
+def dev_arena_run(sid: str, body: DevArenaRun) -> dict:
+    """Dev tools: a counted run that sets Arena levels per axis (0..4), so the tape and record can be checked."""
+    from prototype.api import arena
+
+    _dev_sid(_w(), sid)
+    if any(not 0 <= v <= 4 for v in body.axes.values()):
+        raise HTTPException(422, "a level is 0 to 4")
+    rid = arena.record_run(sid, room="dev", kind="practice", state="counted", title="Dev tools",
+                           headline="Levels set from dev tools",
+                           axes={k: {"level": v, "note": "set from dev tools"} for k, v in body.axes.items()})
+    return {"run_id": rid}
+
+
+@router.delete("/students/{sid}/dev/arena-runs")
+def dev_arena_clear(sid: str) -> dict:
+    """Dev tools: remove only the runs dev tools made."""
+    _dev_sid(_w(), sid)
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM p1_arena_runs WHERE student_id=%s AND room='dev'", (sid,))
+        return {"removed": cur.rowcount}
+
+
+@router.post("/students/{sid}/dev/clear-today")
+def dev_clear_today(sid: str) -> dict:
+    """Dev tools: empty Waiting on you. Rows are marked, not deleted, so the logs stay whole."""
+    _dev_sid(_w(), sid)
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_nudges SET status='dismissed' WHERE student_id=%s AND status IN ('ready','shown')", (sid,))
+        n = cur.rowcount
+        cur.execute("UPDATE p1_proposals SET status='stale', decided_at=now() WHERE student_id=%s AND status='proposed'",
+                    (sid,))
+        return {"nudges": n, "proposals": cur.rowcount}
+
+
 # ---------------------------------------------------------------- V6: better or worse?
 
 RUNS = OUT / "admin_runs"

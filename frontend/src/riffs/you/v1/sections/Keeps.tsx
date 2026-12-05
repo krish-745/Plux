@@ -14,7 +14,7 @@ import { KEEP_GROUPS, STILL_TRUE, type Kept } from '../data'
 import { explain } from '../explain'
 import { answerStillTrue, record } from '../record'
 import { live } from '../state'
-import { savePref } from '../api-prefs'
+import { errorAt, prefs, savePref } from '../api-prefs'
 import { declineK, downloadK, editK, forgetAllK, forgetK, keepK, loadYou, pauseK, pinK } from '../api'
 
 const ICON: Record<string, string> = { Goals: 'flag', 'About you': 'user', 'How you like to learn': 'bulb', 'Coming up': 'calendar', 'This semester': 'book', Changed: 'cycle' }
@@ -28,6 +28,9 @@ function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
   const pinned = !!live.pinned[k.id]
   const [editing, setEditing] = useState(false)
   const [v, setV] = useState(k.fact)
+  const [saving, setSaving] = useState(false)
+  /* the editor stays open with what was typed until the server took it; a refusal shows at the top of Keeps */
+  const save = async () => { setSaving(true); const ok = await editK(k.id, v); setSaving(false); if (ok) setEditing(false) }
   const where = () => {
     onPick()
     explain(`Where did you hear “${k.fact.length > 48 ? `${k.fact.slice(0, 47).trimEnd()}…` : k.fact}”?`,
@@ -36,9 +39,9 @@ function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
   }
   if (editing) return (
     <li className="yr-t on editing">
-      <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); void editK(k.id, v); setEditing(false) }}>
+      <form className="yr-fact-edit" onSubmit={(e) => { e.preventDefault(); void save() }}>
         <input className="yr-input" value={v} onChange={(e) => setV(e.target.value)} aria-label="Edit what Plux keeps" autoFocus />
-        <button type="submit" className="pill small matte accent">Save</button>
+        <button type="submit" className="pill small matte accent" disabled={saving}>Save</button>
         <button type="button" className="yr-link" onClick={() => (setV(k.fact), setEditing(false))}>Cancel</button>
       </form>
     </li>
@@ -63,8 +66,9 @@ function Fact({ k, on, onPick }: { k: Kept; on: boolean; onPick: () => void }) {
 
 /** heard, not kept: waits for a yes, one at a time (the next comes up when you answer). Paused memory keeps nothing new. */
 function Proposed() {
-  useTrack(record)
-  const rows = record.kept.filter((k) => k.status === 'proposed')
+  useTrack(record, live)
+  /* a would-replace proposal has no Don't keep (no discard route), so it waits behind the ones that can be declined */
+  const rows = record.kept.filter((k) => k.status === 'proposed').sort((a, b) => Number(!!live.replacing[a.id]) - Number(!!live.replacing[b.id]))
   const k = rows[0]
   if (!k) return null
   return (
@@ -75,7 +79,8 @@ function Proposed() {
         <p className="yr-fact-from"><span>{k.from}</span><span className="num">{k.day}</span></p>
         <span className="yr-acts">
           <button type="button" className="pill small matte accent" disabled={record.paused} onClick={() => void keepK(k.id)}>Keep this</button>
-          <button type="button" className="yr-link" onClick={() => void declineK(k.id)}>Don’t keep</button>
+          {/* GAP: no discard route for a would-replace proposal (needs one on the backend); Don't keep is hidden there */}
+          {!live.replacing[k.id] && <button type="button" className="yr-link" onClick={() => void declineK(k.id)}>Don’t keep</button>}
         </span>
         {record.paused && <span className="yr-faint">Memory is paused, so nothing new is kept.</span>}
       </div>
@@ -133,17 +138,18 @@ function ForgetAll() {
 
 /** how Plux remembers, in plain words: each control says what it does */
 function HowIRemember() {
-  useTrack(record)
+  useTrack(record, prefs)
   return (
     <section className="yr-prefs" aria-labelledby="yr-how">
       <h3 id="yr-how" className="yr-h">How I remember</h3>
+      {errorAt('keeps') && <p className="yr-receipt" role="alert">{errorAt('keeps')}</p>}
       <div className="yr-pref">
         <span className="yr-pref-t"><b>Remember new things</b><span>{record.paused ? 'Paused. I keep nothing new; what I keep stays.' : 'I keep what you tell me, once you say yes to anything personal.'}</span></span>
         <GlassSwitch size="sm" label="" checked={!record.paused} onChange={(on) => void pauseK(!on)} />
       </div>
       <div className="yr-pref">
         <span className="yr-pref-t"><b>Bring things back up</b><span>I check in on what you mentioned, like an exam you were worried about.</span></span>
-        <SegmentedControl className="ui-seg" aria-label="Bring things back up" value={record.pickUps} onValueChange={(v) => { if (v) { record.pickUps = v as 'On' | 'Fewer' | 'Off'; void savePref('pick_ups', v) } }}>
+        <SegmentedControl className="ui-seg" aria-label="Bring things back up" value={record.pickUps} onValueChange={(v) => { if (v) void savePref('pick_ups', v, () => (record.pickUps = v as 'On' | 'Fewer' | 'Off')) }}>
           <SegmentedControlIndicator className="ui-seg-ind" />
           {['On', 'Fewer', 'Off'].map((x) => <SegmentedControlItem key={x} value={x} className="ui-seg-item">{x}</SegmentedControlItem>)}
         </SegmentedControl>
@@ -158,7 +164,7 @@ function HowIRemember() {
 }
 
 export default function Keeps() {
-  useTrack(record)
+  useTrack(record, prefs)
   useEffect(loadYou, [])
   const active = record.kept.filter((k) => k.status !== 'proposed')
   const waiting = record.kept.length - active.length
@@ -168,6 +174,7 @@ export default function Keeps() {
     <div className="yr-keeps">
       <p className="yr-sum"><span className="yr-sum-part"><b className="num">{active.length}</b> things I keep about you</span>{waiting > 0 && <span className="yr-sum-part" data-tone="mid"><i aria-hidden /><b className="num">{waiting}</b> waiting for your yes</span>}</p>
       {record.receipt && <p className="yr-receipt" aria-live="polite">{record.receipt}</p>}
+      {errorAt('memory') && <p className="yr-receipt" role="alert">{errorAt('memory')}</p>}
       <Proposed />
       <StillTrue />
       <div className="yr-groups">

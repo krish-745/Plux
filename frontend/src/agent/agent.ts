@@ -93,6 +93,9 @@ export function actOf(t: Turn, from = here()): Act | null {
 
 /** Sends a prompt: runs the turn, remembers it, opens the sidebar and moves the surface to where the answer lives. */
 export function ask(raw: string, subject: Subject | null = dock.subject): AgentTurn | null {
+  // GAP (T279 C row 18): sidebar turns run on mvp/dock.ts's sample replies and never reach POST /api/plux/turn, so
+  // off_record has nothing to send and nothing is stored. Wiring them needs dock.ts (another lane) to take the
+  // streamed reply; Talk's turns (TalkScreen.tsx) do send off_record.
   const q = raw.trim()
   if (!q) return null
   const about = subject && aboutSubject(q, subject) ? { ...subject } : null

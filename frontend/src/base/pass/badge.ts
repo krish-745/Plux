@@ -10,7 +10,7 @@ export interface CardFace {
   name?: string
   /** "B.Tech Mechanical · year 3", under the name. */
   line?: string
-  /** One line in Plux's hand. */
+  /** Plux's one line about them, printed as a quote. */
   intro?: string
   /** What they're into, at most three, printed as plain words. */
   tags?: string[]
@@ -35,10 +35,9 @@ const GHOST = 'rgba(244,241,236,0.07)'
 const AMBER = '#d8a25e'
 
 const F = {
-  /* The brand face (base.css): Allo for every printed word, Virgil for Plux's hand, as on the Board. */
+  /* The brand face (base.css): Allo for every printed word. No hand-lettering on the pass (lead, 5 Dec). */
   head: 'Allo, system-ui, sans-serif',
-  ui: 'Allo, system-ui, sans-serif',
-  hand: 'Virgil, Allo, system-ui, sans-serif'
+  ui: 'Allo, system-ui, sans-serif'
 }
 
 /** Canvas text needs the faces loaded first, or the first paint uses a fallback and never repaints. */
@@ -46,8 +45,8 @@ export async function fontsReady() {
   if (typeof document === 'undefined' || !document.fonts) return
   await Promise.all([
     document.fonts.load(`700 64px ${F.head}`),
-    document.fonts.load(`500 24px ${F.ui}`),
-    document.fonts.load(`500 28px ${F.hand}`)
+    document.fonts.load(`600 24px ${F.ui}`),
+    document.fonts.load(`800 40px ${F.head}`)
   ]).catch(() => undefined)
 }
 
@@ -133,124 +132,271 @@ const slot = (x: CanvasRenderingContext2D) => {
   x.fill()
 }
 
-export function front(f: CardFace) {
+/** Initials for the monogram: the first letter of up to two words. */
+const initialsOf = (name: string) =>
+  name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('')
+
+/** A small chip: a rounded tile with its words, `filled` for what they're into, outlined for facts. Returns its width. */
+function chip(x: CanvasRenderingContext2D, l: number, mid: number, text: string, filled: boolean) {
+  x.font = `600 22px ${F.ui}`
+  const w = x.measureText(text).width + 34
+  rounded(x, l, mid - 22, w, 44, 22)
+  if (filled) {
+    x.fillStyle = 'rgba(244,241,236,0.09)'
+    x.fill()
+  } else {
+    x.strokeStyle = 'rgba(244,241,236,0.16)'
+    x.lineWidth = 1.5
+    x.stroke()
+  }
+  x.fillStyle = filled ? 'rgba(244,241,236,0.9)' : MUTE
+  x.textBaseline = 'middle'
+  x.fillText(text, l + 17, mid + 1)
+  x.textBaseline = 'alphabetic'
+  return w
+}
+
+/** Chips in a row from `l`, stopping before the edge; empty, three ghost chips hold the place. */
+function chips(x: CanvasRenderingContext2D, l: number, mid: number, words: string[] | undefined, filled: boolean, ghost: number[]) {
+  if (!words?.length) {
+    for (const w of ghost) {
+      x.fillStyle = GHOST
+      rounded(x, l, mid - 22, w, 44, 22)
+      x.fill()
+      l += w + 10
+    }
+    return
+  }
+  for (const t of words) {
+    x.font = `600 22px ${F.ui}`
+    if (l + x.measureText(t).width + 34 > W - 44) break
+    l += chip(x, l, mid, t, filled) + 10
+  }
+}
+
+/** The teach seal: a ring of ticks in amber while claimed; a filled amber seal with a check once proven. */
+function seal(x: CanvasRenderingContext2D, cx: number, cy: number, r: number, state: 'none' | 'claimed' | 'proven') {
+  if (state === 'none') {
+    x.beginPath()
+    x.arc(cx, cy, r, 0, Math.PI * 2)
+    x.fillStyle = GHOST
+    x.fill()
+    return
+  }
+  /* the seal's toothed edge: short ticks round the rim */
+  x.strokeStyle = AMBER
+  x.lineCap = 'round'
+  x.lineWidth = 3
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2
+    x.beginPath()
+    x.moveTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4))
+    x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r)
+    x.stroke()
+  }
+  x.beginPath()
+  x.arc(cx, cy, r - 10, 0, Math.PI * 2)
+  if (state === 'proven') {
+    x.fillStyle = AMBER
+    x.fill()
+    x.strokeStyle = GROUND
+    x.lineWidth = 4.5
+    x.lineJoin = 'round'
+    x.beginPath()
+    x.moveTo(cx - 10, cy + 1)
+    x.lineTo(cx - 3, cy + 8)
+    x.lineTo(cx + 11, cy - 8)
+    x.stroke()
+  } else {
+    x.strokeStyle = AMBER
+    x.lineWidth = 2.5
+    x.stroke()
+    /* claimed: an open dot in the middle, waiting for the check */
+    x.beginPath()
+    x.arc(cx, cy, 5, 0, Math.PI * 2)
+    x.fillStyle = AMBER
+    x.fill()
+  }
+  x.lineCap = 'butt'
+}
+
+/** A small flag: where they're heading. */
+function flag(x: CanvasRenderingContext2D, l: number, base: number) {
+  x.strokeStyle = AMBER
+  x.lineWidth = 2.5
+  x.lineCap = 'round'
+  x.beginPath()
+  x.moveTo(l, base)
+  x.lineTo(l, base - 18)
+  x.stroke()
+  x.fillStyle = AMBER
+  x.beginPath()
+  x.moveTo(l + 1, base - 18)
+  x.lineTo(l + 13, base - 14)
+  x.lineTo(l + 1, base - 10)
+  x.closePath()
+  x.fill()
+  x.lineCap = 'butt'
+}
+
+/** `chalk`: the colour their points earned (economy.ts CHALK), as #rrggbb, for the monogram. Default white (tier 0). */
+export function front(f: CardFace, chalk = PAPER) {
   const [c, x] = canvas(W, H)
   x.fillStyle = GROUND
   x.fillRect(0, 0, W, H)
   glow(x, 0.3)
   slot(x)
 
+  /* the head: the braced mark, and the term as a quiet outlined tag */
   mark(x, 44, 78, 40)
   x.textBaseline = 'alphabetic'
-  x.textAlign = 'right'
-  x.fillStyle = MUTE
-  x.font = `600 18px ${F.ui}`
-  if (f.term) x.fillText(f.term, W - 44, 108)
-  x.textAlign = 'left'
-
-  let y = 290
-  if (f.name) {
-    x.fillStyle = PAPER
-    let size = 80
-    x.font = `800 ${size}px ${F.head}`
-    while (x.measureText(f.name).width > W - 88 && size > 40) x.font = `800 ${(size -= 4)}px ${F.head}`
-    x.fillText(f.name, 44, y)
-  } else bar(x, 44, y - 56, 300, 56)
-
-  y += 48
-  if (f.line) {
+  if (f.term) {
+    x.font = `600 17px ${F.ui}`
+    const tw = x.measureText(f.term).width + 28
+    rounded(x, W - 44 - tw, 80, tw, 34, 17)
+    x.strokeStyle = 'rgba(244,241,236,0.14)'
+    x.lineWidth = 1.5
+    x.stroke()
     x.fillStyle = MUTE
-    x.font = `500 24px ${F.ui}`
-    x.fillText(f.line, 44, y)
-  } else bar(x, 44, y - 20, 240, 22)
-
-  /* Plux's line, in its hand, as on the Board. */
-  y += 70
-  if (f.intro) {
-    x.fillStyle = 'rgba(244,241,236,0.9)'
-    x.font = `500 30px ${F.hand}`
-    for (const l of wrap(x, f.intro, W - 88, 3)) {
-      x.fillText(l, 44, y)
-      y += 42
-    }
-  } else {
-    bar(x, 44, y - 22, W - 130, 24)
-    bar(x, 44, y + 20, W - 230, 24)
-    y += 84
+    x.textBaseline = 'middle'
+    x.fillText(f.term, W - 44 - tw + 14, 98)
+    x.textBaseline = 'alphabetic'
   }
 
-  /* What they're into: plain words, not stamps. */
-  y += 8
-  if (f.tags?.length) {
-    x.fillStyle = MUTE
-    x.font = `600 21px ${F.ui}`
-    x.fillText(wrap(x, f.tags.join('  ·  '), W - 88, 1)[0]!, 44, y)
-  } else bar(x, 44, y - 18, 260, 20)
+  /* who: a monogram in their chalk, then the name, big */
+  const mx = 44 + 50
+  const my = 288
+  x.beginPath()
+  x.arc(mx, my, 50, 0, Math.PI * 2)
+  if (f.name) {
+    const g = x.createLinearGradient(mx, my - 50, mx, my + 50)
+    g.addColorStop(0, chalk)
+    g.addColorStop(1, shade(chalk, 0.72))
+    x.fillStyle = g
+    x.fill()
+    x.fillStyle = GROUND
+    x.font = `800 40px ${F.head}`
+    x.textAlign = 'center'
+    x.textBaseline = 'middle'
+    x.fillText(initialsOf(f.name), mx, my + 2)
+    x.textAlign = 'left'
+    x.textBaseline = 'alphabetic'
+  } else {
+    x.fillStyle = GHOST
+    x.fill()
+  }
 
-  /* Can teach: the goal card's amber ring while claimed, filled once a check proves it. */
-  if (f.teach) {
-    const ty = 676
-    x.beginPath()
-    x.arc(53, ty - 9, 9, 0, Math.PI * 2)
-    if (f.teach.proven) {
-      x.fillStyle = AMBER
-      x.fill()
-    } else {
-      x.strokeStyle = AMBER
-      x.lineWidth = 3
-      x.stroke()
+  let y = 498
+  const nx = mx + 50 + 28
+  if (f.name) {
+    x.fillStyle = PAPER
+    let size = 76
+    x.font = `800 ${size}px ${F.head}`
+    while (x.measureText(f.name).width > W - 44 - nx && size > 36) x.font = `800 ${(size -= 4)}px ${F.head}`
+    x.textBaseline = 'middle'
+    x.fillText(f.name, nx, my + 4)
+    x.textBaseline = 'alphabetic'
+  } else bar(x, nx, my - 27, 300, 54)
+
+  /* the degree, as outlined facts */
+  chips(x, 44, 418, f.line?.split(/\s*·\s*/).filter(Boolean), false, [130, 110])
+
+  /* Plux's line: a quote, in the app's own type */
+  y = 498
+  x.fillStyle = AMBER
+  x.font = `800 72px ${F.head}`
+  x.fillText('“', 40, y + 34)
+  if (f.intro) {
+    x.fillStyle = 'rgba(244,241,236,0.92)'
+    x.font = `600 27px ${F.ui}`
+    let ly = y + 22
+    for (const l of wrap(x, f.intro, W - 88 - 44, 2)) {
+      x.fillText(l, 88, ly)
+      ly += 37
     }
+  } else {
+    bar(x, 88, y + 2, W - 176, 22)
+    bar(x, 88, y + 38, W - 260, 22)
+  }
+
+  /* what they're into: filled chips */
+  chips(x, 44, 618, f.tags, true, [112, 96, 84])
+
+  /* can teach: the seal, the topic beside it */
+  const sy = 712
+  seal(x, 44 + 36, sy, 36, f.teach ? (f.teach.proven ? 'proven' : 'claimed') : 'none')
+  if (f.teach) {
     x.fillStyle = MUTE
-    x.font = `600 18px ${F.ui}`
-    x.fillText(f.teach.proven ? 'Proven, can teach' : 'Can teach', 74, ty - 2)
+    x.font = `600 17px ${F.ui}`
+    x.fillText(f.teach.proven ? 'Proven · can teach' : 'Can teach', 134, sy - 8)
     x.fillStyle = PAPER
     let size = 30
     x.font = `700 ${size}px ${F.head}`
-    while (x.measureText(f.teach.topic).width > W - 120 && size > 18) x.font = `700 ${(size -= 2)}px ${F.head}`
-    x.fillText(f.teach.topic, 74, ty + 34)
+    while (x.measureText(f.teach.topic).width > W - 178 && size > 18) x.font = `700 ${(size -= 2)}px ${F.head}`
+    x.fillText(f.teach.topic, 134, sy + 26)
+  } else {
+    bar(x, 134, sy - 24, 110, 16)
+    bar(x, 134, sy + 2, 200, 24)
   }
 
-  /* Footer: where they're heading, and the week's proof-days as the goal card's dots. */
+  /* footer: where they're heading, and the week's proof-days as a meter */
   x.strokeStyle = 'rgba(244,241,236,0.1)'
   x.lineWidth = 2
   x.beginPath()
-  x.moveTo(44, 770)
-  x.lineTo(W - 44, 770)
+  x.moveTo(44, 786)
+  x.lineTo(W - 44, 786)
   x.stroke()
+  flag(x, 46, 826)
   x.fillStyle = MUTE
-  x.font = `600 17px ${F.ui}`
-  x.fillText('Heading for', 44, 808)
+  x.font = `600 16px ${F.ui}`
+  x.fillText('Heading for', 66, 824)
   if (f.heading) {
     x.fillStyle = PAPER
-    x.font = `700 27px ${F.head}`
-    x.fillText(wrap(x, f.heading, 330, 1)[0]!, 44, 846)
-  } else bar(x, 44, 822, 220, 26)
+    x.font = `700 26px ${F.head}`
+    x.fillText(wrap(x, f.heading, 300, 1)[0]!, 44, 860)
+  } else bar(x, 44, 838, 220, 24)
 
   const target = f.days?.target ?? 5
   const kept = f.days?.kept ?? 0
-  x.fillStyle = MUTE
+  const seg = 22
+  const gap = 6
+  const right = W - 44
+  const left = right - 7 * seg - 6 * gap
   x.textAlign = 'right'
-  x.fillText('Proof-days', W - 44, 808)
+  x.fillStyle = PAPER
+  x.font = `700 20px ${F.ui}`
+  const count = `${kept}/${target}`
+  x.fillText(count, right, 825)
+  const cw = x.measureText(count).width
+  x.fillStyle = MUTE
+  x.font = `600 16px ${F.ui}`
+  x.fillText('Proof-days', right - cw - 10, 824)
   x.textAlign = 'left'
   for (let i = 0; i < 7; i++) {
-    const cx = W - 44 - (6 - i) * 26 - 9
-    x.beginPath()
-    x.arc(cx, 836, 9, 0, Math.PI * 2)
+    const l = left + i * (seg + gap)
+    rounded(x, l, 842, seg, 14, 4)
     if (i < kept) {
-      x.fillStyle = PAPER
+      x.fillStyle = '#8fd3a6'
       x.fill()
     } else if (i < target) {
-      x.strokeStyle = AMBER
-      x.lineWidth = 2.5
+      x.strokeStyle = 'rgba(216,162,94,0.8)'
+      x.lineWidth = 2
       x.stroke()
     } else {
-      x.fillStyle = 'rgba(244,241,236,0.1)'
+      x.fillStyle = 'rgba(244,241,236,0.07)'
       x.fill()
     }
   }
 
   grain(x, W, H, 0.035)
   return c.toDataURL('image/png')
+}
+
+/** A hex colour darkened by `k` (0..1), for the monogram's fall-off. */
+function shade(hex: string, k: number) {
+  const n = parseInt(hex.slice(1), 16)
+  const ch = (v: number) => Math.round(v * k).toString(16).padStart(2, '0')
+  return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`
 }
 
 /** The back: the braced mark and a line. On You it's Plux's side, with a few counts of what's behind it. */

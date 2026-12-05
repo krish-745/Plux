@@ -1,0 +1,147 @@
+-- Core loop (final) tables. Prefix cl_. No foreign keys into kg_* or p1_*/p2_* tables, so it can sit beside them.
+-- Append-only: cl_answer_log and every *_version table. One active row per version table.
+
+CREATE TABLE IF NOT EXISTS cl_item (
+  item_id     text PRIMARY KEY,
+  skill_id    text NOT NULL,
+  family      text NOT NULL,
+  format      text NOT NULL,
+  n_options   integer,
+  difficulty  double precision,            -- authored 1..10
+  split       text NOT NULL DEFAULT 'practice' CHECK (split IN ('practice', 'holdout')),
+  expected_ms double precision,
+  seed_b      double precision NOT NULL,   -- difficulty mapped to b at registration; never changes
+  active      boolean NOT NULL DEFAULT true,
+  registered_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS cl_item_skill ON cl_item (skill_id) WHERE active;
+
+CREATE TABLE IF NOT EXISTS cl_item_version (
+  version    serial PRIMARY KEY,
+  active     boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  meta       jsonb NOT NULL DEFAULT '{}'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS cl_item_version_one_active ON cl_item_version (active) WHERE active;
+
+CREATE TABLE IF NOT EXISTS cl_item_param (
+  version     integer NOT NULL REFERENCES cl_item_version (version),
+  item_id     text NOT NULL,
+  b           double precision NOT NULL,
+  var         double precision NOT NULL CHECK (var > 0),
+  n_answers   integer NOT NULL DEFAULT 0,
+  calibrated  boolean NOT NULL DEFAULT false,
+  through_log_id bigint NOT NULL DEFAULT 0, -- answers up to this log id are in b
+  PRIMARY KEY (version, item_id)
+);
+
+CREATE TABLE IF NOT EXISTS cl_fsrs_params (
+  version    serial PRIMARY KEY,
+  active     boolean NOT NULL DEFAULT false,
+  weights    double precision[] NOT NULL CHECK (cardinality(weights) = 21),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  meta       jsonb NOT NULL DEFAULT '{}'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS cl_fsrs_one_active ON cl_fsrs_params (active) WHERE active;
+
+CREATE TABLE IF NOT EXISTS cl_lkt_params (
+  version    serial PRIMARY KEY,
+  active     boolean NOT NULL DEFAULT false,
+  weights    double precision[] NOT NULL CHECK (cardinality(weights) = 9),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  meta       jsonb NOT NULL DEFAULT '{}'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS cl_lkt_one_active ON cl_lkt_params (active) WHERE active;
+
+CREATE TABLE IF NOT EXISTS cl_gate (
+  version     serial PRIMARY KEY,
+  active      boolean NOT NULL DEFAULT false,
+  irt_allowed boolean NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  meta        jsonb NOT NULL DEFAULT '{}'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS cl_gate_one_active ON cl_gate (active) WHERE active;
+
+CREATE TABLE IF NOT EXISTS cl_learner (
+  learner_id text PRIMARY KEY,
+  wins       double precision NOT NULL DEFAULT 0,
+  fails      double precision NOT NULL DEFAULT 0,
+  trace      double precision NOT NULL DEFAULT 0,
+  n          integer NOT NULL DEFAULT 0,
+  theta      double precision NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS cl_skill_state (
+  learner_id text NOT NULL,
+  skill_id   text NOT NULL,
+  status     text NOT NULL CHECK (status IN ('new', 'practising', 'proven')),
+  retention  text CHECK (retention IN ('retained', 'at_risk')),
+  pending    text CHECK (pending IN ('confirm', 'review_confirm')),
+  stage      text NOT NULL CHECK (stage IN ('lkt', 'irt')),
+  model      jsonb NOT NULL,
+  mastery    jsonb,
+  card       jsonb NOT NULL DEFAULT '[]',
+  seen       jsonb NOT NULL DEFAULT '{}',
+  clean_calibrated integer NOT NULL DEFAULT 0,
+  lapses     integer NOT NULL DEFAULT 0,
+  proven_at  timestamptz,
+  review_due_at timestamptz,
+  last_at    timestamptz,
+  engine_version text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (learner_id, skill_id)
+);
+CREATE INDEX IF NOT EXISTS cl_skill_due ON cl_skill_state (learner_id, review_due_at) WHERE status = 'proven';
+
+CREATE TABLE IF NOT EXISTS cl_answer_log (
+  id          bigserial PRIMARY KEY,
+  event_id    text NOT NULL UNIQUE,
+  learner_id  text NOT NULL,
+  skill_id    text NOT NULL,
+  item_id     text NOT NULL,
+  at          timestamptz NOT NULL,
+  mode        text NOT NULL,
+  stage       text NOT NULL,
+  first_correct boolean,
+  final_correct boolean,
+  hints       integer NOT NULL,
+  revealed    boolean NOT NULL,
+  active_ms   integer,
+  first_exposure boolean NOT NULL,
+  b           double precision NOT NULL,
+  c           double precision NOT NULL,
+  item_calibrated boolean NOT NULL,
+  p_lkt       double precision NOT NULL,
+  p_irt       double precision NOT NULL,
+  x_lkt       double precision[] NOT NULL,
+  theta_before double precision NOT NULL,
+  var_before  double precision NOT NULL,
+  theta_after double precision NOT NULL,
+  var_after   double precision NOT NULL,
+  learner_theta_before double precision NOT NULL,
+  calib_ok    boolean NOT NULL,
+  mastery_score double precision NOT NULL,
+  certified   boolean NOT NULL,
+  fsrs_grade  smallint,
+  status_before text NOT NULL,
+  status_after  text NOT NULL,
+  retention_before text,
+  retention_after  text,
+  item_version integer NOT NULL,
+  fsrs_version integer NOT NULL,
+  lkt_version  integer NOT NULL,
+  gate_version integer NOT NULL,
+  config      text NOT NULL,
+  engine_version text NOT NULL,
+  logged_at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS cl_log_learner ON cl_answer_log (learner_id, skill_id, id);
+CREATE INDEX IF NOT EXISTS cl_log_calib ON cl_answer_log (item_id, id) WHERE calib_ok;
+
+CREATE TABLE IF NOT EXISTS cl_job_run (
+  id         bigserial PRIMARY KEY,
+  job        text NOT NULL,
+  started_at timestamptz NOT NULL DEFAULT now(),
+  result     jsonb NOT NULL
+);
