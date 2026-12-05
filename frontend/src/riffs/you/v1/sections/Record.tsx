@@ -12,6 +12,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type Grade, type Row } from '../data'
+import { nowTerm, you } from '../state'
 import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
 import { more, saveCgpa, underTest } from '../api-more'
 import { errorAt, prefs } from '../errors'
@@ -66,12 +67,12 @@ function Terms() {
 }
 
 function Courses() {
-  useTrack(record)
+  useTrack(record, you)
   const rows = record.rows.filter((r) => r.term === record.term)
-  const now = record.term === 'Sem 5'
+  const now = record.term === nowTerm()
   return (
     <div className="yr-courses">
-      {now ? <p className="yr-faint">Sem 5 is under way. Its grades land here when the term ends.</p> : (
+      {now ? <p className="yr-faint">{record.term} is under way. Its grades land here when the term ends.</p> : (
         <table className="yr-table">
           <thead><tr><th>Course</th><th className="num">Credits</th><th>Source</th><th className="yr-r">Grade</th></tr></thead>
           <tbody>
@@ -184,7 +185,7 @@ function Standing() {
         <span className="yr-h">Credits</span>
         <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num">of {CREDITS.total}</span></p>
         <span className="yr-bar" style={{ '--v': done / CREDITS.total } as CSSProperties}><i /></span>
-        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
+        <p className="yr-faint num">{left} left over {terms} terms, {nowTerm()} included.</p>
       </div>
     </div>
   )

@@ -11,7 +11,7 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { CLAIM, PROOF_WORD, READS, STOPS, SURE_WORD } from '../data'
-import { beliefOf, beliefs, live } from '../state'
+import { beliefOf, beliefs, claimShown, live, you } from '../state'
 import { loadYou } from '../api'
 import { disputeK, errorAt, prefs, undisputeK } from '../api-prefs'
 import { explain } from '../explain'
@@ -195,7 +195,7 @@ function Reads() {
 }
 
 export default function Beliefs() {
-  useTrack(record, live, prefs)
+  useTrack(record, live, prefs, you)
   useEffect(loadYou, [])
   const [on, setOn] = useState<string | null>(null)
   const ids = [...beliefs()].sort((a, b) => (stOf(a.id).disputed ? -1 : 0) - (stOf(b.id).disputed ? -1 : 0) || RANK[stOf(a.id).state]! - RANK[stOf(b.id).state]!).map((b) => b.id)
@@ -203,11 +203,11 @@ export default function Beliefs() {
     <div className="yr-beliefs">
       <Summary />
       {errorAt('beliefs') && <p className="yr-receipt" role="alert">{errorAt('beliefs')}</p>}
-      <Claim />
+      {claimShown() && <Claim />}
       <ul className="yr-list" aria-label="Skills">
         {ids.map((id) => <Row key={id} id={id} on={on === id} onPick={() => setOn(id)} />)}
       </ul>
-      <Reads />
+      {claimShown() && <Reads />}
     </div>
   )
 }
