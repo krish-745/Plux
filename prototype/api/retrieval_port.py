@@ -293,7 +293,8 @@ def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None
     got = _cosines([r["id"] for r in rows + pref], grounded.query_vector)
     fl = floors(got[1]) if got else None
     if fl is None:  # audit P3: the cosine check is off for this search; say why, so the lab can show it
-        degraded.note("retrieval", f"no_floor:{got[1]}" if got else "no_vectors")
+        if got or not off_record:  # an off-record turn skips the vector on purpose: not a degraded retrieval
+            degraded.note("retrieval", f"no_floor:{got[1]}" if got else "no_vectors")
         if _off_topic(graphs, text):
             return []
     else:

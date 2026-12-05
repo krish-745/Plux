@@ -52,6 +52,7 @@ import { loadToday } from './api'
 import OfflineNotice from '@/api/OfflineNotice'
 import LoadError from '@/api/LoadError'
 import { hideUnbuilt } from '@/base/demoFlags'
+import { useDevScenarios } from '../../../../app/devTools'
 import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
@@ -150,6 +151,7 @@ function Page({ run }: { run: number }) {
 export default function Today() {
   useTrack(today, mvpDials)
   const url = useUrl()
+  const scenarios = useDevScenarios()
   const [run, setRun] = useState(0)
   const first = useRef(true)
   if (first.current) {
@@ -205,7 +207,7 @@ export default function Today() {
       <Toaster />
       <OfflineNotice />
       <LoadError what="your day" onRetry={() => setTries((n) => n + 1)} />
-      {!hideUnbuilt && <div className="td-dev" aria-label="Riff controls">
+      {scenarios && !hideUnbuilt && <div className="td-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', today.scenario === s.id && 'picked')} onClick={() => (url.setSc(s.id), replay())}>{s.word}</button>)}
         <i />
         <button className="pill small ghosted" onClick={replay}><Icon name="undo" size={14} />Replay</button>

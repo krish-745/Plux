@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ApiError, ONBOARDING_HREF, api, sid as currentSid } from '@/api/client'
 import DevToday from './DevToday'
 import DevPages from './DevPages'
+import { setDevScenarios, useDevScenarios } from './devTools'
 import { placeHref } from '@/base/places'
 
 /* Dev tools: the student the integration flow runs as. Walk the flow (onboarding → today → plan → notebook → you →
@@ -39,6 +40,7 @@ function why(e: unknown) {
 
 export default function DevStudent() {
   const [open, setOpen] = useState(false)
+  const scenarios = useDevScenarios()
   const [sid, setSid] = useState('')
   const [data, setData] = useState<Onb | null>(null)
   const [msg, setMsg] = useState('')
@@ -120,17 +122,22 @@ export default function DevStudent() {
   return (
     <>
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
-        style={{ ...btn, position: 'fixed', top: 8, right: 118, zIndex: 2147483647, font: '12px/1.2 system-ui, sans-serif', background: 'rgba(20,20,20,0.75)' }}>
+        style={{ ...btn, position: 'fixed', top: 88, right: 118, zIndex: 2147483647, font: '12px/1.2 system-ui, sans-serif', background: 'rgba(20,20,20,0.75)' }}>
         Student {open ? '▴' : '▾'}
       </button>
       {open && (
-        <div style={{ position: 'fixed', top: 40, right: 8, zIndex: 2147483647, width: 'min(340px, calc(100vw - 16px))', maxHeight: 'calc(100vh - 56px)', overflow: 'auto',
+        <div style={{ position: 'fixed', top: 120, right: 8, zIndex: 2147483647, width: 'min(340px, calc(100vw - 16px))', maxHeight: 'calc(100vh - 136px)', overflow: 'auto',
           padding: 12, font: '12px/1.4 system-ui, sans-serif', color: '#eee', background: 'rgba(16,16,16,0.96)', border: '1px solid #444', borderRadius: 8, display: 'grid', gap: 10 }}>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <b>Student</b>
             <input style={{ ...field, flex: 1 }} value={sid} onChange={(e) => setSid(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && use(sid)} />
             <button type="button" style={btn} onClick={() => use(sid)}>Use</button>
           </div>
+
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center', cursor: 'pointer' }}>
+            <input type="checkbox" checked={scenarios} onChange={(e) => setDevScenarios(e.target.checked)} />
+            Show Today's scenario sheet (Normal, Back after 9 days, Slammed, Exam week, Replay)
+          </label>
 
           <div>
             <div style={{ opacity: 0.7, marginBottom: 4 }}>Flow, as {sid || '…'}</div>
