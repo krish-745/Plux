@@ -5,7 +5,7 @@
 import { proxy } from 'valtio/vanilla'
 import type { LiveToday } from './api'
 import { adaptPacks, liveAlts, liveStep, proofWeek, todoStatus, type RawPack } from './live'
-import { answerCard, endSession, openPackApi, startSession, todoAccept, todoDone, todoSkip } from './api'
+import { addTopicToPlan, answerCard, endSession, openPackApi, reloadToday, startSession, todoAccept, todoDone, todoSkip } from './api'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
 export type Answer = 'right' | 'wrong' | 'unsure' | 'done' | 'later'
@@ -107,6 +107,11 @@ export const act = {
     today.deck[card.id] = option === 'Don’t know' ? 'unsure' : option === card.q?.right ? 'right' : 'wrong'
   },
   mark(id: string, a: Answer) { today.deck[id] = a },
+  /** "Add to plan" on a card that names a topic: the server records it; a refusal puts the card back and says so. */
+  addToPlan(card: Card) {
+    today.deck[card.id] = 'done'
+    if (card.topic && liveOn(today)) void liveAdd(card)
+  },
   next() { today.sel = nextOpen(today) ?? 'step' },
   todo(id: string, st: TodoState, why?: string) {
     today.todos[id] = st
@@ -169,6 +174,17 @@ async function answerLive(card: Card, option: string) {
   } catch {
     delete today.picked[card.id]
     say('Couldn’t save that answer. Try again.')
+  }
+}
+
+/** Add a card's topic to the plan on the server. A failure puts the card back open and says why. */
+async function liveAdd(card: Card) {
+  try {
+    await addTopicToPlan(card.topic!)
+    void reloadToday(today.min)
+  } catch {
+    delete today.deck[card.id]
+    say('Couldn’t add that to your plan. Nothing changed. Try again.')
   }
 }
 

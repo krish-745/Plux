@@ -16,10 +16,11 @@ import math
 from datetime import date
 
 from fastapi import APIRouter, HTTPException
+from psycopg.types.json import Jsonb
 
 from prototype.api import calendar_research, challenges, db, goal_graphs, kg_read, progress, views
 from prototype.api.engine import world
-from prototype.api.explain import topic_name
+from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/students/{sid}", tags=["riff pages"])
 
@@ -31,14 +32,16 @@ CREATE TABLE IF NOT EXISTS p1_pack_opens (
   day double precision NOT NULL CHECK (day >= 0)
 );
 CREATE INDEX IF NOT EXISTS p1_pack_opens_student ON p1_pack_opens (student_id, tier, id);
+ALTER TABLE p1_pack_opens ADD COLUMN IF NOT EXISTS contents jsonb;
 """
 
-# tier -> (proof-days needed, inside how many days, what is inside)
+# tier -> (proof-days needed, inside how many days, the generic wording; `pack_contents` names this student's own)
 PACKS = {
     "bronze": (2, 3, ["3 recall cards on your shakiest skills", "A hard one on your goal", "20 chalk"]),
     "silver": (4, 7, ["A mock round seat in Arena", "A one-pager on your weakest topic", "60 chalk"]),
     "gold": (12, 30, ["A full Studio room", "A semester one-pager", "200 chalk"]),
 }
+CHALK = {"bronze": 20, "silver": 60, "gold": 200}
 PACK_WORD = {"bronze": "Bronze", "silver": "Silver", "gold": "Gold"}
 GOAL_REASONS = {"GOAL_PATH", "GOAL_GAP", "OPTION_A"}
 REVIEW_REASONS = {"REVIEW", "BRIDGE_VERIFY"}
@@ -210,6 +213,31 @@ def proof_days(w, sid: str) -> set[int]:
     return {math.floor(e.timestamp_days) for e in w.store.events(sid) if e.raw_score >= progress.PASS}
 
 
+def _shaky(w, sid: str, n: int = 3) -> list[str]:
+    """Topic ids the student has been checked on and not yet proven, weakest first (ties by id, so it is stable)."""
+    states = w.states(sid)
+    pool = [(st.p_mastery, t) for t, st in states.items()
+            if t in w.kg.micro and st.assessments_taken > 0 and not st.proficiency_demonstrated]
+    return [t for _, t in sorted(pool)[:n]]
+
+
+def pack_contents(w, sid: str, tier: str) -> list[str]:
+    """What a pack holds for this student: named from their own checks, goal and rewards. Deterministic: the same
+    evidence gives the same list, so what GET shows is what opening hands over. Falls back to the generic wording."""
+    generic = PACKS[tier][2]
+    p = w.profile(sid)
+    goal = goal_name(p.goal_id) if p.goal_id else ""
+    shaky = [topic_name(t) for t in _shaky(w, sid)]
+    chalk = f"{CHALK[tier]} chalk"
+    if tier == "bronze":
+        cards = f"3 recall cards on {', '.join(shaky)}" if shaky else generic[0]
+        return [cards, f"A hard one on {goal}" if goal else generic[1], chalk]
+    if tier == "silver":
+        return [f"A mock round seat in Arena for {goal}" if goal else generic[0],
+                f"A one-pager on {shaky[0]}" if shaky else generic[1], chalk]
+    return ["A full Studio room", f"A semester one-pager on {goal}" if goal else generic[1], chalk]
+
+
 def packs(w, sid: str) -> dict:
     today = math.floor(w.clock(sid))
     days = proof_days(w, sid)
@@ -217,11 +245,13 @@ def packs(w, sid: str) -> dict:
         cur.execute("SELECT tier, max(day) AS day FROM p1_pack_opens WHERE student_id=%s GROUP BY tier", (sid,))
         opened = {r["tier"]: r["day"] for r in cur.fetchall()}
     out = []
-    for tier, (need, window, contents) in PACKS.items():
+    for tier, (need, window, _generic) in PACKS.items():
         since = max(today - window + 1, math.floor(opened[tier]) + 1 if tier in opened else 0)
         have = sum(1 for d in days if since <= d <= today)
         out.append({"tier": tier, "word": PACK_WORD[tier], "every": f"{need} proof-days in {window} days",
-                    "have": min(have, need), "need": need, "ready": have >= need, "contents": contents})
+                    "have": min(have, need), "need": need, "ready": have >= need,
+                    "contents": pack_contents(w, sid, tier),
+                    "opened_day": math.floor(opened[tier]) if tier in opened else None})
     return {"day": today, "packs": out}
 
 
@@ -262,9 +292,15 @@ def open_pack(sid: str, tier: str) -> dict:
         state = packs(w, sid)
         if not next(p for p in state["packs"] if p["tier"] == tier)["ready"]:
             raise HTTPException(409, "that pack is still charging")
-        with db.cursor() as cur:
-            cur.execute("INSERT INTO p1_pack_opens (student_id, tier, day) VALUES (%s,%s,%s)", (sid, tier, w.clock(sid)))
-        return packs(w, sid)
+        contents = next(p for p in state["packs"] if p["tier"] == tier)["contents"]
+        with db.cursor() as cur:  # one open per tier per day: a repeat tap is refused, never recorded twice
+            cur.execute("SELECT 1 FROM p1_pack_opens WHERE student_id=%s AND tier=%s AND day >= %s",
+                        (sid, tier, math.floor(w.clock(sid))))
+            if cur.fetchone():
+                raise HTTPException(409, "that pack is already open")
+            cur.execute("INSERT INTO p1_pack_opens (student_id, tier, day, contents) VALUES (%s,%s,%s,%s)",
+                        (sid, tier, w.clock(sid), Jsonb(contents)))
+        return {**packs(w, sid), "opened": {"tier": tier, "contents": contents}}
 
 
 @router.get("/deck")

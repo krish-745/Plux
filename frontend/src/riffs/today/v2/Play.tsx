@@ -184,7 +184,7 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
   }
   if (card.kind === 'quest') {
     return { ...base, subKey: a ? `${card.id}-${a}` : base.subKey, sub: a ? (a === 'done' ? <>On your plan. {card.due}.</> : <>Left for later.</>) : intro, body: !a && <p className="td-faint">{card.due}</p>,
-      primary: a ? next : { label: 'Add to plan', onClick: () => act.mark(card.id, 'done') },
+      primary: a ? next : { label: 'Add to plan', onClick: () => act.addToPlan(card) },
       secondary: !a && <button className="td-link" onClick={() => act.mark(card.id, 'later')}>Not now</button> }
   }
   /* the check-in, before the student says they watched it */

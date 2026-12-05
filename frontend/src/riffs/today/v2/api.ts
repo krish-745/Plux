@@ -103,6 +103,8 @@ export const answerCard = (questionId: string, day: number, response: number) =>
 export const todoAccept = (id: number) => post(`/api/students/${sid()}/todos/${id}/accept`)
 export const todoSkip = (id: number, why: string) => post(`/api/students/${sid()}/todos/${id}/skip`, { reason: SKIP_REASON[why] ?? 'other' })
 export const todoDone = (id: number) => post(`/api/students/${sid()}/todos/${id}/done`)
+/** "Add to plan": the server records the topic through the plan's normal change path (a change-log row). */
+export const addTopicToPlan = (topic: string) => post<{ changed: boolean; already?: boolean }>(`/api/students/${sid()}/plan/add`, { topic })
 export const openPackApi = (tier: Tier) => post(`/api/students/${sid()}/packs/${tier}/open`)
 export const putBackVersion = (version: number) => post(`/api/students/${sid()}/plan-log/${version}/put-back`)
 

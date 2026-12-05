@@ -762,6 +762,29 @@ def choose(sid: str, body: Choice) -> dict:
     return _ui_change(sid, "choose_option", {"choice": body.choice, "topic": body.topic})
 
 
+class PlanAdd(BaseModel):
+    topic: str = Field(min_length=1, max_length=200)  # a topic id, or its name as the screen shows it
+
+
+@app.post("/api/students/{sid}/plan/add")
+def plan_add(sid: str, body: PlanAdd) -> dict:
+    """"Add to plan": the student names a topic and it joins their declared topics (`set_interests`), so the week puts
+    it in the earliest free lesson slot, prerequisites first. Applies at once like any tap: a change-log row when the
+    week moves. A topic already on the plan, or already first in line, answers `changed: false` and no new version."""
+    w = world()
+    sid = _sid(sid)
+    want = body.topic.strip().lower()
+    topic = next((t for t in w.kg.micro if t.lower() == want), None) or next(
+        (t for t, m in w.kg.micro.items() if str(m.get("name") or "").lower() == want), None)
+    if topic is None:
+        raise HTTPException(422, f"unknown topic {body.topic!r}")
+    have = list(w.profile(sid).interests)
+    if topic in have:
+        return {"changed": False, "already": True, "topic": topic, "topic_name": explain.topic_name(topic)}
+    out = _ui_change(sid, "set_interests", {"micro_ids": [*have, topic]})
+    return {**out, "topic": topic, "topic_name": explain.topic_name(topic), "already": False}
+
+
 @app.post("/api/students/{sid}/profile")
 def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
     """Stage B of onboarding: grades for passed courses and limits, asked later from the Plan tab."""
