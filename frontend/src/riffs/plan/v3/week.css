@@ -1,0 +1,85 @@
+/* This week: the week's shape. Seven stacks on one floor, each block as tall as its minutes; the days' weather under it. */
+.pl-budget { width: 320px; margin-top: 6px; }
+.pl-week-note .pl-ask { margin: 0; height: 100%; }
+/* the week's decisions, side by side under the title: each one names its change, its reason and its move */
+.pw-decide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.pw-decide > .pl-ask, .pw-decide > .pl-week-note { margin: 0; }
+.pw-left-link { font-size: var(--t-small); }
+.pw-left-pop { gap: 14px; max-width: 360px; }
+.pw-left { display: flex; flex-direction: column; gap: 4px; }
+.pw-clash-tag { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-caption); font-weight: 600; color: var(--brand-amber); }
+
+.pw-shape { --pw-gap: 14px; margin-top: 40px; }
+.pw-stacks, .pw-foots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--pw-gap); }
+.pw-stacks { position: relative; height: var(--pw-floor); box-shadow: inset 0 -1px 0 rgb(var(--paper-rgb) / 0.16); }
+
+/* the daily share: a faint line across every day at the height that keeps the week on budget */
+.pw-share { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed rgb(var(--paper-rgb) / 0.14); pointer-events: none; }
+.pw-share span { position: absolute; left: 0; bottom: 6px; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+
+.pw-stack { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding-bottom: 6px; min-width: 0; }
+.pw-total { margin-bottom: 4px; font-size: var(--t-caption); font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-total em { font-style: normal; font-weight: 500; opacity: 0.7; }
+.pw-free { align-self: flex-start; font-size: var(--t-caption); color: var(--faint); }
+
+/* a session block, a small card: its task kind's bright ray field and clay emblem, its name, its skill's creature */
+.pw-blk { --kt: #f2a43c; position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2px; min-height: 0; padding: 7px 9px 8px; overflow: hidden; border: 0; border-radius: 12px; text-align: left; color: #1d1409; cursor: pointer;
+  background: radial-gradient(70% 90% at 28% 30%, color-mix(in srgb, var(--kt) 55%, #fff6e0), transparent 78%), radial-gradient(130% 110% at 30% 30%, var(--kt), color-mix(in srgb, var(--kt) 66%, #14151c) 92%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 6px 14px -8px rgb(0 0 0 / 0.6);
+  transform-origin: 50% 100%; animation: pw-rise 520ms var(--m-out) both; animation-delay: calc(120ms + var(--pw-k) * 45ms);
+  transition: opacity var(--m-hover) var(--m-out), filter var(--m-hover) var(--m-out), translate var(--m-press) var(--m-out); }
+.pw-blk.k-step { --kt: #f2a43c; } .pw-blk.k-recall { --kt: #8e7cf2; } .pw-blk.k-recap { --kt: #e2ae52; } .pw-blk.k-quest { --kt: #ff8a36; } .pw-blk.k-elite { --kt: #f4c23e; } .pw-blk.k-checkin { --kt: #2fc0a6; }
+.pw-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.pw-emb { flex: none; width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.35)); pointer-events: none; }
+.pw-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.pw-coin { flex: none; display: grid; place-items: center; width: 30px; height: 30px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35)); }
+.pw-coin:empty { display: none; }
+@keyframes pw-rise { from { scale: 1 0.2; opacity: 0; } }
+.pw-blk b { flex: none; min-width: 0; font-size: var(--t-small); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-txt > span { font-size: var(--t-caption); font-weight: 600; color: rgb(29 20 9 / 0.72); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw-blk.short, .pw-blk.mid { flex-direction: row; align-items: center; justify-content: flex-start; gap: 7px; padding-block: 0; }
+.pw-blk.short .pw-emb { width: 20px; height: 20px; }
+.pw-blk.mid .pw-emb { width: 28px; height: 28px; }
+.pw-blk.short .pw-txt, .pw-blk.mid .pw-txt { flex: 1; justify-content: center; }
+.pw-blk.short b, .pw-blk.mid b { font-size: var(--t-caption); }
+.pw-blk.short .pw-coin { width: 20px; height: 20px; }
+.pw-blk.mid .pw-coin { width: 24px; height: 24px; }
+.pw-blk.short .pw-coin, .pw-blk.mid .pw-coin { margin-left: auto; }
+.pw-txt > span { font-size: var(--t-micro); }
+.pw-blk.added { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 2px #fff7e0, 0 6px 14px -8px rgb(0 0 0 / 0.6); }
+.pw-blk.clash { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber); }
+.pw-ghost { color: var(--soft); background: rgb(var(--paper-rgb) / 0.03); box-shadow: none; outline: 1.5px dashed rgb(var(--paper-rgb) / 0.3); outline-offset: -1.5px; cursor: default; animation-name: pw-ghost; }
+@keyframes pw-ghost { from { opacity: 0; } }
+.pw-ghost .pw-emb, .pw-ghost .pw-coin { opacity: 0.55; filter: saturate(0.6); }
+.pw-ghost b { color: var(--soft); } .pw-ghost .pw-txt > span { color: var(--faint); }
+.pw-blk.dim { opacity: 0.22; filter: saturate(0.4); }
+@media (hover: hover) and (pointer: fine) { .pw-blk:not(.pw-ghost):hover { translate: 0 -2px; filter: brightness(1.08); } }
+.pw-blk:active { translate: 0 1px; }
+
+/* under the floor: the day, its weather, and Saturday's clash where it happens */
+.pw-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; padding-top: 12px; }
+.pw-day-h { display: flex; align-items: baseline; gap: 6px; margin-left: -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.pw-day-h:hover { background: var(--tile-hover, var(--glass-on)); }
+.pw-day-h b { font-size: var(--t-body); font-weight: 650; }
+.pw-day-h span { font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-foot.now .pw-day-h b { color: var(--brand-amber); }
+.pw-weather { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.pw-busy { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-caption); color: var(--faint); }
+
+/* the courses, in one row: pointing at one lights its blocks across the week */
+.pw-courses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.pw-course { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px 0 14px; white-space: nowrap; border: 0; border-radius: var(--r-pill); color: var(--text); font: inherit; cursor: pointer;
+  background: rgb(var(--paper-rgb) / 0.05); transition: background-color var(--m-hover) var(--m-out); }
+.pw-course i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-left: -6px; border-radius: 50%; background: color-mix(in oklab, var(--pl-tint) 22%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--pl-tint) 60%, transparent); transition: scale var(--m-pop) var(--m-out); }
+.pw-course b { font-size: var(--t-small); font-weight: 600; }
+.pw-course span { font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-course:is(:hover, .on) { background: color-mix(in oklab, var(--pl-tint) 18%, transparent); }
+.pw-course.on i { scale: 1.3; }
+.pw-course.none b { color: var(--soft); }
+
+.pl-left-h { display: flex; align-items: center; gap: 8px; font-size: var(--t-small); font-weight: 600; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) { .pw-blk { animation: none; } }
+
+/* a one-line block keeps its name whole: the kind's emblem stays, the creature waits for a taller block */
+.pw-blk.short .pw-coin, .pw-blk.mid .pw-coin { display: none; }

@@ -21,8 +21,8 @@ export const PROOFS: Proof[] = ['new', 'progress', 'shaky', 'proven', 'advanced'
 const LEVEL: Record<Proof, number> = { new: 0, progress: 1, shaky: 1, proven: 2, advanced: 3 }
 const LEVEL_WORD = ['Not started', 'Beginner', 'Intermediate', 'Advanced']
 
-export const skillArt = (c: SetCard) => `/assets/cards/skills/${c.id}.webp`
-export const skillChalk = (c: SetCard) => `/assets/cards/chalk/${c.id}.webp`
+export const skillArt = (c: SetCard) => `/assets/cards/skills-n/${c.id}.webp`
+export const skillChalk = (c: SetCard) => `/assets/cards/chalk-n/${c.id}.webp`
 const bg = (c: SetCard) => `/assets/cards/bg/${c.family}.webp`
 
 /** Proof as a shape, so it reads without colour: empty circle, circle, faded circle, diamond, gold star. */

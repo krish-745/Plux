@@ -5,8 +5,8 @@
  * glint, the braced plux mark, and the card's creature pressed into the front. It charges on proof-days (PACK-04) and says what's
  * inside (PACK-05). Mount <PackLayers /> once on a page that opens packs (Today already mounts both layers).
  */
-import { useEffect, useState, type CSSProperties } from 'react'
-import { proxy } from 'valtio'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { proxy, ref } from 'valtio'
 import { useTrack } from '../store'
 import PackLayer, { openPack } from '@/mvp/holo/Pack'
 import OpenCardLayer from '@/mvp/holo/OpenCard'
@@ -30,14 +30,39 @@ const METAL: Record<Tier, string> = { bronze: '#c8875a', silver: '#c9d0d8', gold
 
 /** The card out of a torn pack: the skill card itself, full size, the one you click to turn over. */
 /** the opened card, while it's up; a shelf waits for it to close before it tidies itself */
-export const reveal = proxy({ card: null as null | { c: SetCard; proof: Proof; detail?: Detail; close: () => void; n: number } })
+export const reveal = proxy({ card: null as null | { c: SetCard; proof: Proof; detail?: Detail; close: () => void; n: number; word?: string; lone?: boolean; from?: Element | null } })
 let seq = 0
+
+/* where a picked-up card came from: the last thing pressed, so a card flies out of its place and back into it */
+let pressed: Element | null = null
+if (typeof window !== 'undefined') addEventListener('pointerdown', (e) => { pressed = e.target instanceof Element ? e.target : null }, true)
+const placeOf = (el: Element | null) => (el?.closest('.kc-hold, .kt-hold, button, [role="button"]') ?? null) as Element | null
+
+/** the move between the card at full size and its place on the page: centre to centre, scaled by width */
+function between(card: HTMLElement, from: Element) {
+  const a = card.getBoundingClientRect()
+  const b = from.getBoundingClientRect()
+  if (!b.width || !a.width) return null
+  const k = b.width / a.width
+  return `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${k})`
+}
+const FLY = 'cubic-bezier(0.22, 1, 0.36, 1)'
+/* an element rides in the store untouched (valtio would try to proxy a DOM node) */
+const wrapEl = (el: Element | null) => (el ? ref(el) : null)
 
 function Reveal() {
   useTrack(reveal)
   const r = reveal.card
   const [out, setOut] = useState(false)
+  const hold = useRef<HTMLDivElement>(null)
   useEffect(() => setOut(false), [r?.n])
+  /* picked up: the card flies out of its place to the middle */
+  useLayoutEffect(() => {
+    const el = hold.current
+    if (!r?.from || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = between(el, r.from)
+    if (t) el.animate([{ transform: t, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: FLY })
+  }, [r?.n])
   useEffect(() => {
     if (!r) return
     const key = (e: KeyboardEvent) => e.key === 'Escape' && done()
@@ -46,16 +71,32 @@ function Reveal() {
   })
   if (!r) return null
   function done() {
+    const el = hold.current
+    const from = r!.from && r!.from.isConnected ? r!.from : null
+    const t = el && from && !matchMedia('(prefers-reduced-motion: reduce)').matches ? between(el, from) : null
     setOut(true)
+    if (el && t) {
+      el.closest('.kp-reveal')?.classList.add('home')
+      /* put back: it flies home and lands in its place */
+      el.animate([{ transform: 'none', opacity: 1 }, { transform: t, opacity: 1, offset: 0.85 }, { transform: t, opacity: 0 }], { duration: 420, easing: FLY, fill: 'forwards' })
+        .onfinish = () => { r!.close(); reveal.card = null }
+      return
+    }
     setTimeout(() => { r!.close(); reveal.card = null }, 220)
   }
   return (
-    <div className={`kp-reveal${out ? ' out' : ''}`} role="dialog" aria-label={`A new card: ${r.c.name}`}>
-      <div className="kp-reveal-card"><SkillCard key={r.n} c={r.c} proof={r.proof} detail={r.detail} w={340} /></div>
+    <div className={`kp-reveal${out ? ' out' : ''}${r.lone ? ' lone' : ''}`} role="dialog" aria-label={r.lone ? r.c.name : `A new card: ${r.c.name}`}>
+      {r.lone && <button type="button" className="kp-scrim" aria-label="Put it back" onClick={done} />}
+      <div ref={hold} className={`kp-reveal-card${r.from ? ' flown' : ''}`}><SkillCard key={r.n} c={r.c} proof={r.proof} detail={r.detail} w={340} /></div>
       <p className="kp-reveal-cap">Click the card to turn it over</p>
-      <button type="button" className="pill kp-reveal-done" onClick={done}>Keep it</button>
+      <button type="button" className="pill kp-reveal-done" onClick={done}>{r.word ?? 'Keep it'}</button>
     </div>
   )
+}
+
+/** Any skill card, picked up off a page: the same full face as a pack's, over a dimmed page; tilt it, turn it, put it back. */
+export function openSkillCard(c: SetCard, proof: Proof, detail?: Detail) {
+  reveal.card = { c, proof, detail, close: () => {}, n: ++seq, word: 'Put it back', lone: true, from: wrapEl(placeOf(pressed)) }
 }
 
 export const PackLayers = () => <><PackLayer /><OpenCardLayer /><Reveal /></>
