@@ -1,0 +1,35 @@
+company,month(1-12),goal,type(internship|placement|fellowship),source_url,repo_licence,as_of,inferred(yes/no),note
+Flipkart (Runway / Girls Wanna Code),1,software_engineer,internship,https://github.com/this-vishalsingh/Open-Source-Internship-Programs-and-OFFCampus-opportunities,MIT,2026-12-06,yes,Early career women-in-tech pathways often open Jan-Mar
+Flipkart (Runway),2,software_engineer,internship,https://github.com/this-vishalsingh/Open-Source-Internship-Programs-and-OFFCampus-opportunities,MIT,2026-12-06,yes,Season 5 opened in February
+GATE CS (Exam),2,gate_cs,placement,https://gate2027.iitm.ac.in,N/A (official_page),2026-12-06,no,GATE CS exam conducted across weekends in February
+Microsoft Research India,2,ai_engineer,internship,https://www.microsoft.com/en-us/research/lab/microsoft-research-india/,N/A (official_page),2026-12-06,yes,Rolling research intern intake extends through Feb-Mar
+JPMorgan Chase (Code for Good),3,software_engineer,internship,https://github.com/Sarthzk/internship-tracker,NOASSERTION,2026-12-06,yes,Campus/TNP applications typically open in March
+GATE CS (Results & PSU Applications),3,gate_cs,placement,https://gate2027.iitm.ac.in,N/A (official_page),2026-12-06,no,GATE results declared mid-March; PSUs (IOCL/NTPC/POWERGRID/GAIL/NPCIL) open portals
+Microsoft Research India,3,ai_engineer,internship,https://www.microsoft.com/en-us/research/lab/microsoft-research-india/,N/A (official_page),2026-12-06,yes,Rolling research intern intake for summer/off-cycle
+Razorpay,4,designer,internship,https://github.com/abhayclasher/internships-india,NOASSERTION/NONE,2026-12-06,yes,6-month UI/UX & Product Design intern hiring (Bengaluru)
+Amazon (ML Summer School),5,ai_engineer,fellowship,https://www.aboutamazon.in,N/A (official_page),2026-12-06,yes,Applications historically open late May to mid-June
+Amazon (ML Summer School),6,ai_engineer,fellowship,https://www.aboutamazon.in,N/A (official_page),2026-12-06,no,Application deadline typically mid-June; virtual weekend sessions Jul-Aug
+Peak XV (Future Founders Fellowship),6,founder,fellowship,https://www.peakxv.com,N/A (official_page),2026-12-06,no,8-week summer fellowship (Jun-Aug) embedding students in portfolio startups
+JPMorgan Chase (Code for Good Hackathon),6,software_engineer,internship,https://github.com/Sarthzk/internship-tracker,NOASSERTION,2026-12-06,yes,Hackathon legs in India typically run Jun-Aug
+Graviton Research Capital,7,quant,internship,https://github.com/VikashPR/Global-Internship-List,NOASSERTION/NONE,2026-12-06,yes,IIT/top-campus autumn intern drive starts Jul-Sep
+Quadeye,7,quant,internship,https://github.com/VikashPR/Global-Internship-List,NOASSERTION/NONE,2026-12-06,yes,Campus quant & C++ intern hiring Jul-Sep
+Tower Research Capital,7,quant,internship,https://github.com/VikashPR/Global-Internship-List,NOASSERTION/NONE,2026-12-06,yes,Campus & portal quant/SWE intern hiring Jul-Oct
+Goldman Sachs (Engineering Campus Hiring),8,software_engineer,internship,https://github.com/Sarthzk/internship-tracker,NOASSERTION,2026-12-06,yes,Applications typically open mid-August to early September
+D. E. Shaw India,8,quant,internship,https://github.com/VikashPR/Global-Internship-List,NOASSERTION/NONE,2026-12-06,yes,Campus quant & tech intern hiring Aug-Nov
+Graviton Research Capital,8,quant,placement,https://github.com/VikashPR/Global-Internship-List,NOASSERTION/NONE,2026-12-06,yes,Peak campus written tests & interviews Aug-Sep
+GATE CS (GOAPS Registration),8,gate_cs,placement,https://gate2027.iitm.ac.in,N/A (official_page),2026-12-06,no,Online registration opens late Aug / early Sep
+GATE CS (GOAPS Registration),9,gate_cs,placement,https://gate2027.iitm.ac.in,N/A (official_page),2026-12-06,no,Regular registration closes late Sep / early Oct
+Peak XV Surge,9,founder,fellowship,https://www.peakxv.com,N/A (official_page),2026-12-06,yes,Major seed cohorts typically unveiled around September
+Google Research India (Student Researcher),9,ai_engineer,internship,https://research.google,N/A (official_page),2026-12-06,yes,Rolling applications open Sep-Nov/Dec
+Adobe Research India,9,ai_engineer,internship,https://research.adobe.com,N/A (official_page),2026-12-06,yes,PhD/Masters research intern applications open Sep-Nov
+Google (UX Design Intern India),9,designer,internship,https://www.google.com/about/careers/applications/,N/A (official_page),2026-12-06,yes,Summer UX Design intern postings open fall/autumn
+Microsoft (Product/UX Design Intern India),10,designer,internship,https://careers.microsoft.com,N/A (official_page),2026-12-06,yes,University design intern hiring in Bengaluru/Hyderabad
+Adobe (UX/UI Design Intern India),10,designer,internship,https://careers.adobe.com,N/A (official_page),2026-12-06,yes,Design intern hiring in Noida/Bengaluru
+Tower Research Capital,10,quant,internship,https://github.com/SuryaHarikrishnan/2027-internship-tracker,NOASSERTION,2026-12-06,yes,Secondary wave / portal applications Jul-Oct
+Google STEP India,11,software_engineer,internship,https://www.google.com/about/careers/applications/,N/A (official_page),2026-12-06,no,Applications typically go live late November
+Google Research India (Student Researcher),11,ai_engineer,internship,https://research.google,N/A (official_page),2026-12-06,no,Peak application window late Nov to early Dec
+Google STEP India,12,software_engineer,internship,https://www.google.com/about/careers/applications/,N/A (official_page),2026-12-06,no,Typical application deadline mid-December
+GradCapital (Atomic Fellowship / Cohort),12,founder,fellowship,https://www.gradcapital.in,N/A (official_page),2026-12-06,yes,Rolling student founder grants ($5k equity-free) and 4-week cohort
+Antler India Fellowship,12,founder,fellowship,https://www.antler.co,N/A (official_page),2026-12-06,yes,Rolling/periodic intake for student & recent-grad founders
+Accel Atoms India,12,founder,fellowship,https://www.accel.com,N/A (official_page),2026-12-06,yes,Periodic/rolling pre-seed cohort applications
+Flipkart (Design Intern),12,designer,internship,https://github.com/JakkulaVeerababu/fresher-jobs-2027,NOASSERTION/NONE,2026-12-06,yes,Bengaluru design intern roles via careers portal & challenges
