@@ -27,7 +27,6 @@ import random
 import re
 import time
 from datetime import date
-from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
@@ -44,7 +43,10 @@ router = APIRouter(prefix="/api/students/{sid}/arena", tags=["arena"])
 RECIPE = "arena-1"
 LEVEL_CAP_PRACTICE = 3  # a room that counts as practice never lifts an axis past Solid
 GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "goal_gate_cs": "backend",
-         "goal_quant": "quant", "goal_founder": "founder"}
+         "goal_quant": "quant", "goal_founder": "founder",
+         # the engine's own goal ids (what a student's profile holds), the same three tracks
+         "GOAL_SDE": "backend", "GOAL_AI": "backend", "GOAL_GATE_CS": "backend",
+         "GOAL_QUANT": "quant", "GOAL_FOUNDER": "founder"}
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
           "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint"}
 
@@ -647,7 +649,7 @@ STUDIO_WS = {"sheet": "Sheet", "canvas": "Canvas", "pad": "Pad", "talk": "Talk"}
 
 class Handin(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    goal: Literal["backend", "quant", "founder"] = "backend"
+    goal: str = Field("backend", max_length=60)  # a track, or a profile goal id: mapped below, never a 422 for a goal
     text: str = Field("", max_length=24_000)  # the Pad's page, or the Talk's pitch
     answers: list[str] = Field(default_factory=list, max_length=8)  # the Talk's replies to the panel
     cells: dict[str, str] = Field(default_factory=dict, max_length=80)  # the Sheet, as typed
@@ -660,6 +662,7 @@ def studio_handin(sid: str, ws: str, body: Handin) -> dict:
     _sid(sid)
     if ws not in STUDIO_WS:
         raise HTTPException(404, "no such workspace")
+    body.goal = body.goal if body.goal in ("backend", "quant", "founder") else GOALS.get(body.goal, "backend")
     if any(len(k) > 4 or len(v) > 600 for k, v in body.cells.items()):
         raise HTTPException(422, "a sheet cell is too long")
     if any(len(a) > 4000 for a in body.answers):

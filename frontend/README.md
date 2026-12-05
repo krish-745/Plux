@@ -13,6 +13,11 @@ pnpm dev
 
 Then open http://localhost:5190.
 
+**Strict live mode.** Set `NEXT_PUBLIC_STRICT_LIVE=1` (in your shell or `.env.local`; off by default) for a demo that must
+never show sample data: a failed live call is not replaced by a sample, and the page shows "Could not load ... Retry"
+instead (`src/api/LoadError.tsx`). In development a small badge in the bottom-right corner counts the failed or sample
+fallbacks on the current page (`src/api/FallbackBadge.tsx`); it should read 0 on a healthy stack.
+
 ```bash
 pnpm test       # unit tests and one render test per screen
 pnpm typecheck

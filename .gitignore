@@ -44,3 +44,5 @@ New Data Audit/
 transcripts/
 # T205 eval: generated made-up transcripts (python evals/t205/make_fakes.py)
 evals/t205/files/
+.dev-api.log
+.dev-web.log

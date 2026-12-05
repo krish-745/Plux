@@ -52,6 +52,9 @@ import { AGENT_AT, hurry, onReady, restart, stage } from './stage'
 import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
 import { loadToday } from './api'
+import OfflineNotice from '@/api/OfflineNotice'
+import LoadError from '@/api/LoadError'
+import { hideUnbuilt } from '@/base/demoFlags'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 export function wheelItems(): WheelItem[] {
@@ -144,11 +147,13 @@ export default function Today() {
     if (placeSeen('today')) stage.played = true
   }
   useDials(true)
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     let alive = true
-    void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) })
+    /* strict live mode: loadToday rejects (api/client.ts), and <LoadError> below speaks for it */
+    void loadToday(today.min).then((live) => { if (!alive) return; today.live = live; applyLive(live) }).catch(() => {})
     return () => { alive = false }
-  }, [])
+  }, [tries])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
@@ -186,11 +191,13 @@ export default function Today() {
       <OpenCardLayer />
       <GlassPills />
       <Toaster />
-      <div className="td-dev" aria-label="Riff controls">
+      <OfflineNotice />
+      <LoadError what="your day" onRetry={() => setTries((n) => n + 1)} />
+      {!hideUnbuilt && <div className="td-dev" aria-label="Riff controls">
         {SCENARIOS.map((s) => <button key={s.id} className={cx('pill small ghosted', today.scenario === s.id && 'picked')} onClick={() => (url.setSc(s.id), replay())}>{s.word}</button>)}
         <i />
         <button className="pill small ghosted" onClick={replay}><Icon name="undo" size={14} />Replay</button>
-      </div>
+      </div>}
     </Mvp.Provider>
   )
 }

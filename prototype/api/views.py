@@ -240,7 +240,7 @@ def semester_eligibility(w: World, profile: StudentProfile, plan: dict) -> dict:
 
 
 def semester(w: World, sid: str) -> dict:
-    from prototype.api import goal_graphs, programmes
+    from prototype.api import calendar_student, goal_graphs, programmes
 
     v, plan = w.latest(sid)
     names = kg_read.course_names()
@@ -289,6 +289,7 @@ def semester(w: World, sid: str) -> dict:
                      "programme_scope": programme_coverage, "programme_note": programme_note},
         "standing": plan.get("standing"),
         "options": plan.get("options", {}),
+        "timeline": calendar_student.term_timeline(w, sid),
     }
 
 
@@ -392,7 +393,10 @@ def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:
 
     held = flags.held_questions(sid)
     evs = w.store.events(sid)[-limit:]
-    return [{"held": kg_read.question_id(e.item_id) in held, "event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
+    from prototype.api import calendar_student
+
+    anchor = calendar_student.student_anchor(w, sid)  # `day` counts from the student's start; `date` is that day on the calendar
+    return [{"date": calendar_student.date_of_day(w, sid, e.timestamp_days, anchor=anchor), "held": kg_read.question_id(e.item_id) in held, "event_id": e.event_id, "topic": e.node_id, "topic_name": topic_name(e.node_id), "item_id": e.item_id,
              "score": e.raw_score, "attempts": e.attempts, "day": round(e.timestamp_days, 2)} for e in reversed(evs)]
 
 

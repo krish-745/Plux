@@ -5,11 +5,14 @@
  *   GET  /history              every version of every block, oldest first (the History list, one GET)
  *   GET  /{block_id}/versions  every version of one block, oldest first (the re-check before an edit)
  *   DELETE /{block_id}         takes one block out, with all its versions
+ *   POST /restore {to_version} go back to History version n: appends versions, takes out later blocks (B2)
+ *   POST /mixes {of}           a mix of 2+ books (membership only; 409 when it already exists), GET /mixes, DELETE /mixes/{id} (B3)
+ *   GET  /search?q=&skill=&book=&source=  plain text match over the student's latest blocks (B5)
  * Rows saved by the tech lead's riffs-all page carry `content.ui` and `content.what`; both are read here.
  * No React and no toast here, so the adapters test plainly. The store decides what the screen does with a refusal.
  */
 import { ApiError, api, get, post, sid } from '@/api/client'
-import { BOOKS, type BookId, type Blk, type By, type Kind, type SceneId, type Version } from './data'
+import { BOOKS, type Book, type BookId, type Blk, type By, type Kind, type SceneId, type Version } from './data'
 
 /** One row as notebook.py `_COLUMNS` returns it. */
 export interface Row {
@@ -39,6 +42,36 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /** A block the server holds. Sample blocks (b1, in-2, own-3 …) never are, so nothing about them is ever POSTed. */
 export const isServerBlock = (b: Pick<Blk, 'id'>) => UUID.test(b.id)
+
+/** The one upload call (uploads.py, behind FUNDA_NOTE_UPLOADS). A file goes as multipart; the server's own words for each
+    refusal come back as a line to show. */
+export interface UploadOut { id: string; filename: string; media_type: string; text: string; message: string | null }
+export class UploadError extends Error {
+  constructor(public code: 'consent' | 'off' | 'big' | 'type' | 'utf8' | 'down', line: string) { super(line) }
+}
+export async function uploadNote(file: File, onProgress?: (done: number) => void, student = sid()): Promise<UploadOut> {
+  const form = new FormData()
+  form.append('file', file)
+  return new Promise<UploadOut>((resolve, reject) => {
+    const x = new XMLHttpRequest()
+    x.open('POST', `/api/students/${encodeURIComponent(student)}/notebook/uploads`)
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total)
+    x.onerror = () => reject(new UploadError('down', 'The server could not be reached. Nothing was uploaded.'))
+    x.onload = () => {
+      if (x.status === 201) return resolve(JSON.parse(x.responseText) as UploadOut)
+      const s = x.status
+      if (s === 428) return reject(new UploadError('consent', 'Uploads need your OK first.'))
+      if (s === 404) return reject(new UploadError('off', 'Uploads are switched off on this server.'))
+      if (s === 413) return reject(new UploadError('big', 'That file is too big for the server (192 KB).'))
+      if (s === 415) return reject(new UploadError('type', 'Only text notes (.txt, .md) and photos (PNG, JPEG, WebP) can be uploaded.'))
+      if (s === 422) return reject(new UploadError('utf8', 'That text file is not UTF-8, so it could not be read.'))
+      reject(new UploadError('down', 'The upload did not go through. Try again.'))
+    }
+    x.send(form)
+  })
+}
+export const giveConsent = (consented: boolean, student = sid()) =>
+  post<{ consented: boolean }>(`/api/students/${encodeURIComponent(student)}/notebook/consent`, { consented })
 
 const str = (x: unknown) => (typeof x === 'string' ? x : undefined)
 const minutesAgo = (iso: string, now: number) => {
@@ -71,7 +104,7 @@ export function fromRow(r: Row, now = Date.now()): Blk {
     home: (home && BOOKS.some((k) => k.id === home) ? home : BOOKS[0]!.id) as BookId,
     by: AUTHOR_IN[r.author] ?? 'saved',
     // content.text is the router's convention (tests, uploads); studio's report card saves a scene as {title, report}.
-    text: str(c.text) ?? str(c.title) ?? str(c.line) ?? str(c.q) ?? '',
+    text: str(c.text) ?? str(c.title) ?? str(c.line) ?? str(c.q) ?? (str(c.filename) ? `${str(c.filename)}: no text was read from this file` : ''),
     from: str(c.from) ?? (str(c.filename) ? `Uploaded ${str(c.filename)}` : 'Saved'),
     at: minutesAgo(r.created_at, now),
   }
@@ -122,6 +155,32 @@ export const saveRow = (body: Save, student = sid()) => post<Row>(`/api/students
 export const versionRows = (blockId: string, student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}/versions`)
 export const historyRows = (student = sid()) => get<Row[]>(`/api/students/${encodeURIComponent(student)}/notebook/history`)
 export const deleteRow = (blockId: string, student = sid()) => api<{ deleted: string }>(`/api/students/${encodeURIComponent(student)}/notebook/${encodeURIComponent(blockId)}`, { method: 'DELETE' })
+
+/** POST /restore: the rows it appended and the block ids it took out. */
+export interface Restored { to_version: number; restored: Row[]; removed: string[] }
+export const restoreRows = (toVersion: number, student = sid()) => post<Restored>(`/api/students/${encodeURIComponent(student)}/notebook/restore`, { to_version: toVersion })
+
+/** A mix as the server holds it: membership only. Title and syllabus order are made here (mixOrder, data.ts). */
+export interface MixRow { id: string; kind: 'mix'; code: 'Mix'; of: string[]; created_at: string }
+export const mixBook = (m: MixRow): Book => ({
+  id: m.id,
+  title: m.of.map((id) => BOOKS.find((b) => b.id === id)?.title.split(' ')[0] ?? id).join(' + '),
+  kind: 'mix',
+  code: 'Mix',
+  of: m.of,
+  order: [],
+})
+/** Total: a body that isn't a mix list gives no mixes, so a failed GET never costs the notebook. */
+export const mixBooks = (rows: unknown): Book[] =>
+  Array.isArray(rows) ? rows.filter((m): m is MixRow => typeof m?.id === 'string' && Array.isArray(m.of)).map(mixBook) : []
+export const mixRows = (student = sid()) => get<MixRow[]>(`/api/students/${encodeURIComponent(student)}/notebook/mixes`)
+export const makeMixRow = (of: string[], student = sid()) => post<MixRow>(`/api/students/${encodeURIComponent(student)}/notebook/mixes`, { of })
+export const deleteMixRow = (id: string, student = sid()) => api<{ deleted: string }>(`/api/students/${encodeURIComponent(student)}/notebook/mixes/${encodeURIComponent(id)}`, { method: 'DELETE' })
+
+/** GET /search: the blocks whose own text matches; book may be a course, goal or mix id. */
+export interface SearchHit { block_id: string; version: number; kind: string; skill_id: string | null; book: string | null; snippet: string; source_id: string | null }
+export const searchRows = (q: string, book?: string, student = sid()) =>
+  get<{ results: SearchHit[] }>(`/api/students/${encodeURIComponent(student)}/notebook/search?q=${encodeURIComponent(q)}${book ? `&book=${encodeURIComponent(book)}` : ''}`)
 
 /** The backend can't be reached at all: the only case where the sample stands in for the notebook. */
 export const DOWN = Symbol('down')

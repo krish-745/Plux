@@ -10,9 +10,12 @@ import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } fro
 import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
+import { goPlace } from '@/base/placeNav'
+import { placeHref } from '@/base/places'
 import { cx } from '@/base/cx'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
-import { act, plan } from './state'
+import { act, plan, sampleOnly, SAMPLE_WHY } from './state'
+import { hideUnbuilt } from '@/base/demoFlags'
 import { reloadStep } from './api'
 import { curveV, faceH, Head, TrailCard, useWidth, type Pt } from './parts'
 import './today.css'
@@ -55,11 +58,11 @@ function notes(): Record<(typeof IDS)[number], Note> {
   const added = plan.added.map((id) => SKIPS.find((s) => s.id === id)).filter((s) => !!s)
   return {
     arrays: { tip: 'Your head start, shown on day one',
-      acts: <button type="button" className="pl-link" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review on Sunday' })}>Put it back</button> },
+      acts: <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pl-link" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review on Sunday' })}>Put it back</button> },
     git: { tip: 'No check exists for it yet, so it counts as told' },
     recursion: { tip: `Counts for ${SHARED.places[0]} and your ${SHARED.places[1]} goal`,
       line: <Tally n={2} of={4}>2 of 4 checks since August</Tally>,
-      acts: <button type="button" className="pill small" onClick={() => toast('A 3-question check on Recursion', { description: '2 min' })}>Check it · 2 min</button> },
+      acts: <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill small" onClick={() => toast('A 3-question check on Recursion', { description: '2 min' })}>Check it · 2 min</button> },
     bst: { tip: 'One walk-through left, then a 2-minute check',
       line: <Tally n={4} of={4}>In 4 of 4 past quizzes</Tally> },
     graphs: { tip: 'Starts once Search trees is proven', line: <span className="pl-tnote-k">Tue 8 Dec</span>,
@@ -232,11 +235,11 @@ function LiveTonight({ step }: { step: { topic_name?: string; reason_words?: str
         </span>
       </div>
       <div className="pl-step-acts">
-        <SegmentedControl className="ui-seg pl-mins" aria-label="Minutes" value={String(plan.mins)} onValueChange={(v) => { if (!v) return; plan.mins = Number(v) as 5 | 10 | 30; void reloadStep(Number(v)) }}>
+        <SegmentedControl className="ui-seg pl-mins" aria-label="Minutes" value={String(plan.mins)} onValueChange={(v) => { if (!v) return; plan.mins = Number(v) as 5 | 10 | 30; void reloadStep(Number(v)).catch(() => {}) }}>
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>
-        {step && <button type="button" className="pill matte accent pl-start" onClick={() => toast(`Opens the Board: ${step.topic_name}`, { description: `${step.minutes} min` })}>Start · {step.minutes} min</button>}
+        {step && <button type="button" className="pill matte accent pl-start" onClick={() => void goPlace(placeHref('today'))}>Start · {step.minutes} min</button>}
       </div>
     </aside>
   )
@@ -248,9 +251,10 @@ export default function TodayDist() {
   const liveTopic = plan.live?.today.live ? (plan.live.today.step?.topic_name ?? null) : null
   return (
     <>
+      {plan.live?.today.live && !hideUnbuilt && <p className="pl-faint" role="note"><b>Preview.</b> The trail of cards is a sample path, not your own cards. Your real next step is the one beside it; Start opens it on Today.</p>}
       <Head title="Today on your trail" sub={plan.live?.today.live ? (liveTopic ? <>Your next step is <b>{liveTopic}</b>.</> : <>Nothing is open today.</>) : <>You’re at <b>Recursion</b>, and Search trees stands on it.</>} />
       <div className="pl-today">
-        <Trail />
+        {!(hideUnbuilt && plan.live?.today.live) && <Trail />}
         <Tonight />
       </div>
     </>

@@ -18,6 +18,15 @@ SKILL = "memory_hierarchy"
 TRUSTED = {"machine-checked", "person-checked", "calibrated"}
 
 
+@pytest.fixture(autouse=True)
+def _whole_week(monkeypatch):
+    """S026's reset week can fall in an exam or fest week, where the calendar keeps only a short block and the
+    answer route refuses the rest. This file tests score replay, not the calendar, so every planned block stays open."""
+    from prototype.api.engine import World
+
+    monkeypatch.setattr(World, "calendar_blocks", lambda self, sid, week, context=None: (week["blocks"], []))
+
+
 def _select_preset(monkeypatch, w, preset):
     monkeypatch.setattr(w, "preset", preset)
     monkeypatch.setattr(settings, "ACTIVE", dict(settings.PRESETS[preset]))
@@ -298,6 +307,7 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
         assert _read_stored_result() == (stored, (version, plan))
         if score == 10:
+            assert SKILL in [block["micro"] for block in plan["week"]["blocks"]], plan["week"]
             practice = client.get(route).raise_for_status().json()
             assert practice["support"] == "guided" and practice["reason_words"]
         topics = [block["micro"] for block in plan["week"]["blocks"]]

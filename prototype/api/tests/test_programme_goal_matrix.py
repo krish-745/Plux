@@ -63,7 +63,7 @@ def test_onboarding_and_goal_switch_matrix(client, programme, scope, required, e
             assert len(client.get(f"{base}/mock/quant").raise_for_status().json()) == 3
         if goal == "GOAL_GATE_CS":
             assert row["mapped"] and row["mock"] == {"id": "gate", "available": False, "draft": True}
-        if goal in {"GOAL_FINANCE", "GOAL_HIGHER_STUDIES", "GOAL_CIVIL_SERVICES"}:
+        if goal in {"GOAL_FINANCE", "GOAL_HIGHER_STUDIES"}:  # GOAL_CIVIL_SERVICES has a published map now (kg/upsc)
             assert row["plan_mode"] == "guidance" and today["coverage"]["missing"]
             assert row["resources"] and all(link["url"].startswith("https://") for link in row["resources"])
 

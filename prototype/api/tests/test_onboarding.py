@@ -78,7 +78,8 @@ def _finish(client, d, hours=6):
 
 def test_options_offer_goals_cores_and_checkable_subjects(client):
     o = client.get("/api/onboarding/options", params={"semester": 3, "goal_id": "GOAL_SDE"}).json()
-    assert {g["id"] for g in o["mapped_goals"]} == {"GOAL_SDE", "GOAL_AI", "GOAL_DESIGNER", "GOAL_FOUNDER", "GOAL_GATE_CS", "GOAL_QUANT"}
+    assert {g["id"] for g in o["mapped_goals"]} == {"GOAL_SDE", "GOAL_AI", "GOAL_DESIGNER", "GOAL_FOUNDER", "GOAL_GATE_CS", "GOAL_QUANT",
+                                                    "GOAL_CIVIL_SERVICES"}
     assert any(not g["mapped"] for g in o["goals"])
     assert o["past_cores"] and all(c["semester"] < 3 for c in o["past_cores"])
     assert sum(s["checkable"] for s in o["subjects"]) >= 4
@@ -146,13 +147,13 @@ def test_not_sure_needs_the_sharpen_step_before_finishing(client):
 
 
 def test_an_unmapped_goal_is_kept_or_swapped_openly(client):
-    d = _start(client, goal="GOAL_CIVIL_SERVICES")
+    d = _start(client, goal="GOAL_FINANCE")  # no map yet: guidance links only (Civil services has one now)
     assert client.get(f"/api/onboarding/{d}").json()["next_step"] == "sharpen"
     assert client.patch(f"/api/onboarding/{d}", json={"step": "sharpen", "value": {"choice": "GOAL_SDE"}}).status_code == 200
     client.patch(f"/api/onboarding/{d}", json={"step": "claims", "value": {"levels": {}}})
     _run_check(client, d)
     out = _finish(client, d)
-    assert out["reveal"]["goal_id"] == "GOAL_SDE" and out["reveal"]["wanted_goal"] == "Civil services"
+    assert out["reveal"]["goal_id"] == "GOAL_SDE" and out["reveal"]["wanted_goal"] == "Finance or consulting"
 
 
 def test_unticked_core_is_not_counted_as_passed(client):

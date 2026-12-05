@@ -407,6 +407,9 @@ class World:
             self.store.now_days = day
             self.store.add_student(p)
             self.store.db.commit()
+            from prototype.api import calendar_student
+
+            calendar_student.pin_anchor(p.student_id, day, p)  # day 0 is the join date, so Today starts on the real date
             for event in pending:
                 self.store.append_event(event)
             return self.buddy.save_initial_plan(p.student_id, out["plan"])["version"]
@@ -950,6 +953,9 @@ class World:
                     raise  # the goal endpoint returns a structured first-plan refusal
                 msg = infeasible_words(e) or (e.args[0] if e.args else type(e).__name__)
                 return {"valid": False, "blocked_by": str(msg), "changed": False}
+            if isinstance(out, dict) and out.get("error") == "blocked":  # a rule refused it (outcomes.blocked)
+                self.store.update_profile(before)
+                return self._refused(out)
             return {**_plain(out), "valid": True}
 
     def preview(self, sid: str, kind: str, payload: dict) -> dict:

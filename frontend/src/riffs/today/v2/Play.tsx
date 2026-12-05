@@ -5,6 +5,7 @@
  */
 import { useState, type ReactNode } from 'react'
 import Icon from '@/base/Icon'
+import { hideUnbuilt } from '@/base/demoFlags'
 import SwapText from '@/base/SwapText'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -165,7 +166,7 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
     const said = today.verdict[card.id]
     const right = said?.right || q.right
     const verdict = a && <><b>{a === 'right' ? 'Right.' : right ? (a === 'wrong' ? `Not quite. It’s ${right}.` : `It’s ${right}.`) : 'Not quite.'}</b> {said?.says || q.says}{a === 'wrong' && !card.live ? ' Saved to your notebook.' : ''}</>
-    const after = a && card.kind === 'recap' ? (
+    const after = a && card.kind === 'recap' && !hideUnbuilt ? (
       <div className="td-book">
         <span>Office hours, Mon 4 pm · CS 201 TA room</span>
         <button className="pill small ghosted" onClick={() => toast('Booked', { description: 'Mon 4 pm, CS 201 TA room.' })}>Book</button>
@@ -183,7 +184,7 @@ function cardView(card: Card, watched: boolean, setWatched: (b: boolean) => void
   }
   if (card.kind === 'quest') {
     return { ...base, subKey: a ? `${card.id}-${a}` : base.subKey, sub: a ? (a === 'done' ? <>On your plan. {card.due}.</> : <>Left for later.</>) : intro, body: !a && <p className="td-faint">{card.due}</p>,
-      primary: a ? next : { label: 'Add to plan', onClick: () => act.mark(card.id, 'done') },
+      primary: a ? next : { label: 'Add to plan', onClick: () => act.addToPlan(card) },
       secondary: !a && <button className="td-link" onClick={() => act.mark(card.id, 'later')}>Not now</button> }
   }
   /* the check-in, before the student says they watched it */

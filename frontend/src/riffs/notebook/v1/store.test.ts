@@ -183,13 +183,12 @@ describe('notebook store, live writes', () => {
     const calls = backend([ROW], () => json({}))
     await nb.hydrate()
     nb.receive(0)
-    nb.restore(0)
     await nb.removeBlock('b1')
     expect(calls.filter((c) => c.method !== 'GET')).toEqual([])
     expect(snapshot().blocks.map((b) => b.id)).toEqual([ID])
   })
 
-  it('live blocks are never written to localStorage (review fix 5)', async () => {
+  it('live blocks are never written to localStorage (review fix 5; mixes now live on the server)', async () => {
     const setItem = vi.fn()
     vi.stubGlobal('localStorage', { getItem: () => null, setItem, removeItem: () => {} })
     backend([ROW], (body) => json({ ...ROW, block_id: body.block_id ?? '11111111-2222-4333-8444-555555555555', version: body.block_id ? 2 : 1, content: body.content }))
@@ -199,8 +198,8 @@ describe('notebook store, live writes', () => {
     expect(await nb.removeBlock(ID)).toBe(true)
     expect(snapshot().status).toBe('live')
     expect(setItem).not.toHaveBeenCalled()
-    nb.makeMix(['ds', 'os', 'cn'] as never)
-    expect(setItem.mock.calls.map((c) => c[0])).toEqual(['riff-notebook-v1-mixes'])
+    await nb.makeMix(['ds', 'os', 'cn'] as never)
+    expect(setItem).not.toHaveBeenCalled()
   })
 })
 

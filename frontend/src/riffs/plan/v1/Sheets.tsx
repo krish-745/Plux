@@ -28,8 +28,8 @@ import {
   PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
   type By, type Move, type ProofState, type Version,
 } from './data'
-import { act, days, fmtMin, plan, runwayOf, versions, type Sheet } from './state'
-import { addExam, deleteExam, objectTo, putBack as putBackLive, reloadPlan, switchGoal } from './api'
+import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
+import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
 import { liveTerms, type LiveVersion } from './live'
 import { ApiError } from '@/api/client'
 import { TrailCard } from './parts'
@@ -114,11 +114,11 @@ function CardSheet({ id }: { id: string }) {
 function cardFoot(id: string) {
   const s = stop(id)
   if (!s) return null
-  if (s.headStart) return <button type="button" className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
+  if (s.headStart) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
   if (s.noCheck) return null
   return <>
-    <button type="button" className="pill accent" onClick={() => toast(`Opens the Board: ${s.t}`, { description: '10 min' })}>Practise</button>
-    {s.state !== 'not_started' && <button type="button" className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
+    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast(`Opens the Board: ${s.t}`, { description: '10 min' })}>Practise</button>
+    {s.state !== 'not_started' && <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
   </>
 }
 
@@ -336,7 +336,7 @@ function GoalsSheet() {
               </div>
               <footer className="pls-goal-f">
                 {role === 'lead' ? <span className="pls-line tight"><Icon name="check" size={14} />{g.ready}% ready</span>
-                  : role === 'paused' ? <button type="button" className="pill small ghosted" onClick={() => toast(`${g.t} is back to exploring`, { description: 'It pushes nothing on your plan yet', action: { label: 'Undo', onAction: () => toast(`${g.t} is paused again`) } })}>Resume</button>
+                  : role === 'paused' ? <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill small ghosted" onClick={() => toast(`${g.t} is back to exploring`, { description: 'It pushes nothing on your plan yet', action: { label: 'Undo', onAction: () => toast(`${g.t} is paused again`) } })}>Resume</button>
                   : <button type="button" className={cx('pill small', plan.switching === g.id ? 'picked' : 'ghosted')} aria-expanded={plan.switching === g.id} onClick={() => (plan.switching = plan.switching === g.id ? null : g.id)}>Make it my lead</button>}
               </footer>
             </article>
@@ -492,6 +492,8 @@ function CardsSheet() {
         ]} />
       </div>
       <p className="pls-faint">{proven} of {STOPS.length} proven. A card is proven by a check, never by saying so.</p>
+      <p className="pls-note" role="note"><b>Preview.</b> These faces are a sample deck, not your own cards.
+        {plan.live?.model.live && plan.live.model.topics?.length ? <> From your record: {plan.live.model.topics.filter((c) => c.state === 'proven').length} of {plan.live.model.topics.length} topics proven.</> : null}</p>
       {groups.length ? groups.map((g) => (
         <section key={g.k} className="pls-sec">
           <H aside={`${g.ids.length} ${g.ids.length === 1 ? 'card' : 'cards'}`}>{g.t}{g.sub && <span className="pls-h-sub"> {g.sub}</span>}</H>
@@ -571,7 +573,7 @@ function HistorySheet({ focus }: { focus?: number }) {
             <p className="pls-big">{BLOCKED.ask}</p>
             <p className="pls-note">{BLOCKED.rule}</p>
             <div className="pls-sec"><span className="pls-label">The nearest plan they allow</span><p className="pls-lead">{BLOCKED.nearest}</p></div>
-            <div className="pls-row"><button type="button" className="pill small accent" onClick={() => toast('Recursion: 5 minutes a day until Monday', { action: { label: 'Undo', onAction: () => toast('Back as it was') } })}>Use that plan</button></div>
+            <div className="pls-row"><button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill small accent" onClick={() => toast('Recursion: 5 minutes a day until Monday', { action: { label: 'Undo', onAction: () => toast('Back as it was') } })}>Use that plan</button></div>
           </>
         ) : (
           <>
@@ -610,7 +612,12 @@ function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
     if (live) {
       const call = putBackLive(plan.live!.log, x.v)
       if (!call) return toast('This change can’t be put back.')
-      call.then(() => reloadPlan()).then(() => toast(`Put back as it was before v${x.v}`)).catch(() => toast('This change can’t be put back.'))
+      /* a put-back is a proposal: it applies at once only when nothing surprising moves, else it waits for approval here */
+      call.then(async (r) => {
+        await reloadPlan()
+        const status = (r as { status?: string } | undefined)?.status
+        toast(status === 'proposed' ? `Put-back of v${x.v} is waiting for your OK` : `Put back as it was before v${x.v}`)
+      }).catch(() => toast('This change can’t be put back.'))
       return
     }
     plan.putBack = [...plan.putBack, x.v]; toast(`Put back as it was before v${x.v}`, { action: { label: 'Undo', onAction: () => (plan.putBack = plan.putBack.filter((n) => n !== x.v)) } })
@@ -621,8 +628,22 @@ function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
       return
     }
     plan.objected[x.v] = r.toLowerCase(); setOpen(false); toast('Plux reads this before its next change', { action: { label: 'Undo', onAction: () => { delete plan.objected[x.v] } } }) }
+  /* a put-back that needs approval: approve or decline it right here, then read the plan again */
+  const waiting = live0 ? plan.live?.proposals?.list?.find((p) => p.kind === 'revert' && p.payload?.version === x.v) : undefined
+  const decide = (yes: boolean) => {
+    if (!waiting) return
+    void (yes ? approvePlanProposal(waiting.id) : declinePlanProposal(waiting.id))
+      .then(() => reloadPlan()).then(() => toast(yes ? `Put back as it was before v${x.v}` : 'Left as it was'))
+      .catch(() => toast('Couldn’t save that. Try again.'))
+  }
   /* live: the plan-log says whether a change can be put back, and why not when it can't; nothing is undone locally */
-  const liveFoot = back ? <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}.</p>
+  const liveFoot = waiting ? (
+    <div className="pls-row">
+      <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}? {waiting.reason && waiting.reason !== 'put back' ? waiting.reason : 'Approve it to apply, or leave the plan as it is.'}</p>
+      <button type="button" className="pill small accent" onClick={() => decide(true)}>Approve</button>
+      <button type="button" className="pill small ghosted" onClick={() => decide(false)}>Decline</button>
+    </div>
+  ) : back ? <p className="pls-line"><Icon name="undo" size={15} />Put back as it was before v{x.v}.</p>
     : obj ? <p className="pls-line"><Icon name="quotes" size={15} />You objected: {obj}.</p>
     : (
       <div className="pls-row">
@@ -680,7 +701,7 @@ function RunwaySheet() {
       <Icon name="calculator" size={22} />
       <p className="pls-lead">Your CGPA isn’t on your record yet.</p>
       <p className="pls-note">The runway needs it. Type it in and the plan works out the rest.</p>
-      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) { plan.cgpa = n; toast(`CGPA ${n} saved`, { action: { label: 'Undo', onAction: () => (plan.cgpa = null) } }) } }}>
+      <form className="pls-row" onSubmit={(e) => { e.preventDefault(); const n = Number(draft); if (n > 0 && n <= 10) void saveCgpa(n).then((how) => toast(how === 'saved' ? `CGPA ${n} saved` : `CGPA ${n} used here`, how === 'sample' ? { description: 'Sample view: not saved to a record' } : undefined)).catch((err) => toast('Couldn’t save your CGPA', { description: err instanceof ApiError ? `${err.status}: ${err.body.slice(0, 160)}` : 'the server didn’t answer' })) }}>
         <input className="ui-input pls-num" inputMode="decimal" placeholder="7.73" aria-label="Your CGPA" value={draft} onChange={(e) => setDraft(e.target.value)} />
         <button type="submit" className="pill small accent">Save</button>
       </form>
@@ -741,7 +762,7 @@ function ElectivesSheet() {
         {ELECTIVES.map((e) => {
           const on = plan.electivePick === e.code
           return (
-            <button key={e.code} type="button" role="radio" aria-checked={on} className={cx('pls-pick', on && 'on')} onClick={() => { const prev = plan.electivePick; plan.electivePick = on ? null : e.code; if (!on) toast(`${e.t} is your Sem 6 pick`, { action: { label: 'Undo', onAction: () => (plan.electivePick = prev) } }) }}>
+            <button key={e.code} type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} role="radio" aria-checked={on} className={cx('pls-pick', on && 'on')} onClick={() => { const prev = plan.electivePick; plan.electivePick = on ? null : e.code; if (!on) toast(`${e.t} is your Sem 6 pick`, { action: { label: 'Undo', onAction: () => (plan.electivePick = prev) } }) }}>
               <span className="pls-radio" aria-hidden="true" />
               <span className="pls-col"><b>{e.t} <span className="pls-code">{e.code}</span></b><span className="pls-faint">{e.line}</span></span>
               {e.fits && <span className="ui-dot green pls-push">Fits your goal</span>}
@@ -874,9 +895,9 @@ function Foot({ s }: { s: NonNullable<Sheet> }) {
   if (s.k === 'exams') {
     /* one action, and only when the papers can carry a mock */
     const p = PAPERS.find((x) => x.id === ui.paper)
-    return p?.eligible === false ? null : <button type="button" className="pill accent" onClick={() => toast('A timed mock of this paper', { description: 'On the Board' })}>Mock this paper</button>
+    return p?.eligible === false ? null : <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast('A timed mock of this paper', { description: 'On the Board' })}>Mock this paper</button>
   }
-  if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
+  if (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => toast('Add the topics', { description: 'From the syllabus or your notes' })}>Add the topics</button>
   return null
 }
 const hasFoot = (s: NonNullable<Sheet>) => s.k === 'card' ? !!cardFoot(s.id) : s.k === 'exams' ? PAPERS.find((x) => x.id === ui.paper)?.eligible !== false : (s.k === 'course' && !COURSES.find((c) => c.code === s.code)?.syllabus && s.code !== COURSE_ADDED.code)

@@ -15,6 +15,7 @@ import { CREDITS, GRADES, GRADE_POINT, RECORD, RECORD_TERMS, RULES, TERMS, type 
 import { addTypedRow, cgpa, importConfirm, importFix, importStep, record, reloadRecord, setGrade, undoGrade } from '../record'
 import { more, saveCgpa, underTest } from '../api-more'
 import { errorAt, prefs } from '../errors'
+import { hideUnbuilt } from '@/base/demoFlags'
 
 const termSpi = (term: string) => {
   const rows = record.rows.filter((r) => r.term === term && r.grade)
@@ -102,7 +103,9 @@ function Import() {
   const f = record.importFlow
   if (f.step === 'idle') return (
     <div className="yr-import idle">
-      <button type="button" className="pill small matte" onClick={() => importStep('consent')}><Icon name="plus" size={14} />Add a term</button>
+      {!hideUnbuilt && (
+        <button type="button" className="pill small matte" disabled data-tip="Reading a transcript file is coming. The rows it would show here are a preview, so it is switched off."><Icon name="plus" size={14} />Add a term from a transcript (coming)</button>
+      )}
       <button type="button" className="yr-link" onClick={() => addTypedRow(record.term)}>Type a course instead</button>
     </div>
   )
@@ -182,9 +185,11 @@ function Standing() {
       </div>
       <div className="yr-figbox">
         <span className="yr-h">Credits</span>
-        <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num">of {CREDITS.total}</span></p>
+        {hideUnbuilt ? <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of">done</span></p> : <>
+        <p className="yr-figrow"><b className="num">{done}</b><span className="yr-of num" data-tip="The degree total is a preview figure: no route gives it yet.">of {CREDITS.total} (preview)</span></p>
         <span className="yr-bar" style={{ '--v': done / CREDITS.total } as CSSProperties}><i /></span>
-        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included.</p>
+        <p className="yr-faint num">{left} left over {terms} terms, Sem 5 included. Preview: the total and the terms ahead aren’t from your record yet.</p>
+        </>}
       </div>
     </div>
   )
@@ -210,7 +215,10 @@ function Rules() {
 }
 
 export default function Record() {
+  useTrack(more)
   useEffect(() => { if (!underTest()) void reloadRecord() }, [])
+  /* no rows from the server yet: the sample record (CGPA 7.99, CS 299 AA) is not this student's, so the demo build shows none */
+  if (hideUnbuilt && !more.record.live) return <p className="yr-still">No grades on file yet. Your record shows here once a term’s grades are in.</p>
   return (
     <div className="yr-record">
       <Standing />
@@ -219,7 +227,7 @@ export default function Record() {
         <Courses />
         <Import />
       </div>
-      <Rules />
+      {!hideUnbuilt && <Rules />}
     </div>
   )
 }

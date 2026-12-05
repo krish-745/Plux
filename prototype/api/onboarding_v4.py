@@ -297,17 +297,37 @@ def describe(draft_id: str) -> dict:
     if llm is None:
         note_off("onboard_fill")
     if llm is None or llm.ds.llm_fake:
-        return fallback
+        return _keep_pass(draft_id, d, fallback)
     try:
         got = json.loads(llm.json("onboard_fill", system=DESCRIBE_SYSTEM,
                                   user=json.dumps({k: v for k, v in s.items() if v and k != "name"}, ensure_ascii=False),
                                   schema=DESCRIBE_SCHEMA, name="onboard_describe"))
     except Exception as e:  # noqa: BLE001 - the pass always has its code lines
         llm.note_fallback("onboard_fill", type(e).__name__)
-        return fallback
+        return _keep_pass(draft_id, d, fallback)
     intro = " ".join(str(got.get("intro") or "").split())
     tags = [" ".join(str(t).split()).lower() for t in got.get("tags") or []]
     tags = [t for t in tags if 0 < len(t) <= 32 and not _BAD.search(t)][:DESCRIBE_TAGS]
     if not intro or len(intro) > 120 or _BAD.search(intro):
-        return fallback
-    return {"intro": intro, "tags": tags or fallback["tags"], "by": "model"}
+        return _keep_pass(draft_id, d, fallback)
+    return _keep_pass(draft_id, d, {"intro": intro, "tags": tags or fallback["tags"], "by": "model"})
+
+
+def _keep_pass(draft_id: str, d: dict, lines: dict) -> dict:
+    """Remember the lines the student was shown, so finish saves those and not a second draw."""
+    if not d.get("student_id"):
+        facts = dict(d["facts"] or {})
+        facts["pass"] = {"value": {"intro": lines["intro"], "tags": list(lines["tags"])}, "source": lines["by"],
+                         "at": O._now()}
+        O._save(draft_id, facts=facts)
+    return lines
+
+
+def pass_facts(w: World, facts: dict) -> dict:
+    """What the You page's pass front holds, saved at finish: the intro and tags the student saw (else the code
+    lines) and the subject they said they can teach."""
+    s = _shared(w, facts)
+    kept = (facts.get("pass") or {}).get("value") or describe_code(s)
+    code = _teach_code(facts)
+    return {"intro": kept["intro"], "tags": list(kept["tags"]),
+            "teach": {"code": code, "topic": s["could_teach"]} if code and s["could_teach"] else None}
