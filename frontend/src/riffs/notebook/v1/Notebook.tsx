@@ -9,8 +9,9 @@
  * Every feature from the wires carries over: books that file themselves (course, goal, mix), blocks of every kind,
  * scenes that draw again, mistakes you try again, Plux's diffs, Make me notes, One page for exams, History with
  * restore, Find, quick capture, mixes, Loose with a suggested home, and saves arriving from elsewhere (the dev bar).
- * Live (T259): the store loads /api/students/{sid}/notebook on mount and POSTs saves and edits; with the backend down
- * it shows the sample. What has no route yet (remove, restore, mixes, Make me notes) is marked GAP in store.ts.
+ * Blocks and History are live on `/api/students/{sid}/notebook` (store.ts, api.ts): loaded on mount, and a save, edit or
+ * remove changes the screen only after the server keeps it. The sample shows only when the backend can't be reached.
+ * The shelf's books, dots and class notes are sample; what has no route yet (restore, mixes, Make me notes) is GAP.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -50,10 +51,10 @@ import {
 } from '@/base/ds/Notebook'
 import { BOOKS, INCOMING, KIND_WORD, PAPER, PROPOSALS, SCENES, afterText, masteryOf, noteById, type Blk, type Book } from './data'
 import {
-  accept, acceptNotes, allBooks, bookById, byNewest, canEdit, capture, decline, declineNotes, dueIn, editBlock, filed, hydrate,
-  makeMix, makeNotes, newIn, receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
+  accept, acceptNotes, allBooks, bookById, byNewest, canEdit, canRemove, capture, decline, declineNotes, dueIn, editBlock, filed,
+  hydrate, makeMix, makeNotes, newIn, ready, receive, removeBlock, reset, restore, revert, search, seen, useNb, where,
+  type NbState,
 } from './store'
-import { isServerBlock } from './api'
 import { SceneArt } from './scenes'
 
 type View = 'pages' | 'one' | 'history'
@@ -255,6 +256,9 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
       <header className="nbr-head">
         <h1>Everything you kept</h1>
         <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
+        {s.status === 'loading' && <p className="nbr-key" role="status">Opening your notebook</p>}
+        {s.status === 'sample' && <p className="nbr-key" role="status">Your notebook did not load, so this is a sample.</p>}
+        {s.status === 'failed' && <p className="nbr-key" role="alert">{s.error}. Nothing can be saved until it loads.</p>}
       </header>
       <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
       {fresh.length > 0 && (
@@ -269,12 +273,14 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
 
 /** Quick capture: your own words, filed by code under the skill they name, else Loose (NB-03). Never proof (NB-06). */
 function Capture({ home, label }: { home: string; label?: string }) {
+  /* Nothing can be typed in until the notebook has loaded: a line added while loading would be lost. */
+  const on = ready(useNb())
   const [t, setT] = useState('')
   const [busy, setBusy] = useState(false)
   /* Live, the line clears only once the server has kept it; a refusal leaves your words in the box. */
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (busy) return
+    if (busy || !on) return
     setBusy(true)
     try {
       if (await capture(t, home)) setT('')
@@ -285,8 +291,8 @@ function Capture({ home, label }: { home: string; label?: string }) {
   return (
     <form className="nbr-capture" onSubmit={submit} aria-busy={busy}>
       <Icon name="pen" size={18} className="nbr-capture-ic" />
-      <input className="ui-input" value={t} onChange={(e) => setT(e.target.value)} placeholder={label ?? 'Add a line; name a skill to file it'} aria-label={label ?? 'Add a line in your own words'} />
-      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim() || busy} icon={<Icon name="plus" size={16} />} />
+      <input className="ui-input" value={t} onChange={(e) => setT(e.target.value)} placeholder={label ?? 'Add a line; name a skill to file it'} aria-label={label ?? 'Add a line in your own words'} disabled={!on} />
+      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim() || busy || !on} icon={<Icon name="plus" size={16} />} />
     </form>
   )
 }
@@ -429,6 +435,8 @@ function Filed({ b, focus }: { b: Blk; focus: boolean }) {
   const [editing, setEditing] = useState(false)
   const [words, setWords] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  /* Live, Remove deletes the line and all its versions on the server, so it asks once more. */
+  const [sure, setSure] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
   const save = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -444,8 +452,12 @@ function Filed({ b, focus }: { b: Blk; focus: boolean }) {
     <>
       {b.cite && <Cite src={src(b.cite)} />}
       {canEdit(s, b) && words === null && <button type="button" className="pill small ghosted nbr-rm" onClick={() => setWords(b.text)}>Edit</button>}
-      {/* GAP: no DELETE route for a live block (T267 B1), so Remove shows only on sample lines. */}
-      {!isServerBlock(b) && <button type="button" className="pill small ghosted nbr-rm" onClick={() => removeBlock(b.id)}>Remove</button>}
+      {canRemove(s, b) && (s.status === 'live' && !sure
+        ? <button type="button" className="pill small ghosted nbr-rm" onClick={() => setSure(true)}>Remove</button>
+        : <button type="button" className="pill small ghosted nbr-rm" disabled={busy} onBlur={() => setSure(false)} onClick={async () => {
+            setBusy(true)
+            try { await removeBlock(b.id) } finally { setBusy(false); setSure(false) }
+          }}>{s.status === 'live' ? 'Remove for good' : 'Remove'}</button>)}
     </>
   )
   if (words !== null) {

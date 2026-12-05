@@ -58,15 +58,29 @@ describe('notebook adapters', () => {
     const a1 = row({ created_at: '2026-12-05T10:00:00Z' })
     const a2 = row({ version: 2, created_at: '2026-12-05T10:05:00Z', content: { kind: 'own', text: 'edited', home: 'ds' } })
     const b1 = row({ block_id: 'b', created_at: '2026-12-05T10:02:00Z', kind: 'text', author: 'verbatim', content: { text: 'saved', home: 'os' } })
-    const h = historyOf([[a1, a2], [b1]], Date.parse('2026-12-05T10:06:00Z'))
+    const h = historyOf([a1, b1, a2], Date.parse('2026-12-05T10:06:00Z'))
     expect(h.map((v) => [v.n, v.blk, v.book])).toEqual([[3, ID, 'ds'], [2, 'b', 'os'], [1, ID, 'ds']])
     expect(h[0]!.what).toContain('Edited')
     expect(h[1]!.who).toBe('saved')
+  })
+
+  it('reads rows the riffs-all page saved (content.ui, content.what) and uploads', () => {
+    const theirs = row({ kind: 'text', content: { ui: 'side', text: 'open addressing', home: 'ds', what: 'Saved from /btw' } })
+    expect(fromRow(theirs).kind).toBe('side')
+    expect(historyOf([theirs])[0]!.what).toBe('Saved from /btw')
+    const up = row({ kind: 'text', source_id: 'upload:ab', content: { text: 'photo words', filename: 'p.png', media_type: 'image/png' } })
+    expect(fromRow(up).from).toBe('Uploaded p.png')
+  })
+
+  it('an edit drops the old History label, so History calls it an edit', () => {
+    const e = editSave(row({ content: { text: 'x', what: 'Saved from /btw', filename: 'n.txt' } }), 'y')
+    expect(e.content).toEqual({ text: 'y', filename: 'n.txt' })
   })
 
   it('says why a write was refused', () => {
     expect(whyNot(new ApiError(404, '/x', '{"detail":"no such notebook block"}'))).toBe('Not saved (404): no such notebook block')
     expect(whyNot(new ApiError(422, '/x', '{"detail":[{"msg":"bad kind"}]}'))).toBe('Not saved (422): bad kind')
     expect(whyNot(new TypeError('fetch failed'))).toMatch(/didn’t answer/)
+    expect(whyNot(new ApiError(404, '/x', '{"detail":"no such notebook block"}'), 'Not removed')).toBe('Not removed (404): no such notebook block')
   })
 })
