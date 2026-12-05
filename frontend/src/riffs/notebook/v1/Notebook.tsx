@@ -9,7 +9,8 @@
  * Every feature from the wires carries over: books that file themselves (course, goal, mix), blocks of every kind,
  * scenes that draw again, mistakes you try again, Plux's diffs, Make me notes, One page for exams, History with
  * restore, Find, quick capture, mixes, Loose with a suggested home, and saves arriving from elsewhere (the dev bar).
- * Sample data behind the T167 contract's shape (`/api/students/{sid}/notebook`): nothing here calls a server.
+ * Live (T259): the store loads /api/students/{sid}/notebook on mount and POSTs saves and edits; with the backend down
+ * it shows the sample. What has no route yet (remove, restore, mixes, Make me notes) is marked GAP in store.ts.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -49,9 +50,10 @@ import {
 } from '@/base/ds/Notebook'
 import { BOOKS, INCOMING, KIND_WORD, PAPER, PROPOSALS, SCENES, afterText, masteryOf, noteById, type Blk, type Book } from './data'
 import {
-  accept, acceptNotes, allBooks, bookById, byNewest, capture, decline, declineNotes, dueIn, filed, makeMix, makeNotes, newIn,
-  receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
+  accept, acceptNotes, allBooks, bookById, byNewest, canEdit, capture, decline, declineNotes, dueIn, editBlock, filed, hydrate,
+  makeMix, makeNotes, newIn, receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
 } from './store'
+import { isServerBlock } from './api'
 import { SceneArt } from './scenes'
 
 type View = 'pages' | 'one' | 'history'
@@ -108,6 +110,7 @@ function shelfBook(s: NbState, b: Book): ShelfBook {
 
 function Page() {
   const s = useNb()
+  useEffect(() => void hydrate(), [])
   const [open, setOpen] = useState<Open | null>(null)
   const [lit, setLit] = useState<string | null>(null)
   const [mix, setMix] = useState(false)
@@ -267,11 +270,21 @@ function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: st
 /** Quick capture: your own words, filed by code under the skill they name, else Loose (NB-03). Never proof (NB-06). */
 function Capture({ home, label }: { home: string; label?: string }) {
   const [t, setT] = useState('')
+  const [busy, setBusy] = useState(false)
+  /* Live, the line clears only once the server has kept it; a refusal leaves your words in the box. */
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true)
+    const ok = await capture(t, home)
+    setBusy(false)
+    if (ok) setT('')
+  }
   return (
-    <form className="nbr-capture" onSubmit={(e) => (e.preventDefault(), capture(t, home), setT(''))}>
+    <form className="nbr-capture" onSubmit={submit} aria-busy={busy}>
       <Icon name="pen" size={18} className="nbr-capture-ic" />
       <input className="ui-input" value={t} onChange={(e) => setT(e.target.value)} placeholder={label ?? 'Add a line; name a skill to file it'} aria-label={label ?? 'Add a line in your own words'} />
-      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim()} icon={<Icon name="plus" size={16} />} />
+      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim() || busy} icon={<Icon name="plus" size={16} />} />
     </form>
   )
 }
@@ -412,13 +425,37 @@ function Filed({ b, focus }: { b: Blk; focus: boolean }) {
   const p = PROPOSALS.find((x) => x.kind === 'rewrite' && x.target === b.id)
   const st = p ? s.props[p.id] : undefined
   const [editing, setEditing] = useState(false)
+  const [words, setWords] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (busy || words === null) return
+    setBusy(true)
+    const ok = await editBlock(b.id, words)
+    setBusy(false)
+    if (ok) setWords(null)
+  }
   const meta = (
     <>
       {b.cite && <Cite src={src(b.cite)} />}
-      <button type="button" className="pill small ghosted nbr-rm" onClick={() => removeBlock(b.id)}>Remove</button>
+      {canEdit(s, b) && words === null && <button type="button" className="pill small ghosted nbr-rm" onClick={() => setWords(b.text)}>Edit</button>}
+      {/* GAP: no DELETE route for a live block (T267 B1), so Remove shows only on sample lines. */}
+      {!isServerBlock(b) && <button type="button" className="pill small ghosted nbr-rm" onClick={() => removeBlock(b.id)}>Remove</button>}
     </>
   )
+  if (words !== null) {
+    return (
+      <li id={`blk-${b.id}`} className={cx({ 'is-focus': focus })}>
+        <form className="nbr-capture" onSubmit={save} aria-busy={busy}>
+          <Icon name="pen" size={18} className="nbr-capture-ic" />
+          <input className="ui-input" value={words} onChange={(e) => setWords(e.target.value)} aria-label="Edit this line" autoFocus />
+          <button type="submit" className="pill small accent" disabled={busy || !words.trim() || words.trim() === b.text}>Save</button>
+          <button type="button" className="pill small ghosted" disabled={busy} onClick={() => setWords(null)}>Cancel</button>
+        </form>
+      </li>
+    )
+  }
   if (p && (st === 'open' || editing)) {
     return (
       <li id={`blk-${b.id}`} className={cx('nbr-pending', { 'is-focus': focus })}>

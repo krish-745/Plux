@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest'
+import { fromRow, historyOf, isServerBlock, toSave, whyNot, type Row } from './api'
+import { ApiError } from '@/api/client'
+import type { Blk } from './data'
+
+const ID = '3f2b8c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f'
+const row = (o: Partial<Row> = {}): Row => ({
+  block_id: ID, version: 1, kind: 'own words', source_id: 'own-x', skill_id: 'Heaps', author: 'student',
+  content: { kind: 'own', text: 'heapify goes bottom-up', from: 'Typed just now', home: 'ds' }, created_at: '2026-12-05T10:00:00Z', ...o,
+})
+
+describe('notebook adapters', () => {
+  it('round-trips an own line', () => {
+    const b = fromRow(row(), Date.parse('2026-12-05T10:30:00Z'))
+    expect(b).toMatchObject({ id: ID, kind: 'own', src: 'own-x', skill: 'Heaps', home: 'ds', by: 'you', text: 'heapify goes bottom-up', at: 30 })
+    expect(toSave(b)).toEqual({ block_id: ID, kind: 'own words', source_id: 'own-x', skill_id: 'Heaps', author: 'student', content: { kind: 'own', text: 'heapify goes bottom-up', from: 'Typed just now', home: 'ds' } })
+  })
+
+  it('sends a side answer as text and keeps its kind in content', () => {
+    const side: Blk = { id: 'in-5', kind: 'side', src: 'btw-hash', skill: 'Hashing', home: 'ds', by: 'saved', text: 'Open addressing', from: '/btw', at: 0 }
+    const s = toSave(side)
+    expect(s).toMatchObject({ kind: 'text', author: 'verbatim', content: { kind: 'side' } })
+    expect(s.block_id).toBeUndefined()
+    expect(fromRow(row({ kind: s.kind, author: s.author, content: s.content })).kind).toBe('side')
+  })
+
+  it('keeps a question’s fields', () => {
+    const q: Blk = { id: 'x', kind: 'question', src: 'q', skill: null, home: 'os', by: 'saved', text: 'Q?', yours: 'a', right: 'b', options: ['a', 'b'], answer: 1, from: 'mock', at: 0 }
+    const back = fromRow(row({ ...toSave(q), block_id: ID }))
+    expect(back).toMatchObject({ kind: 'question', yours: 'a', right: 'b', options: ['a', 'b'], answer: 1, home: 'os', skill: null })
+  })
+
+  it('never throws on a row another screen saved', () => {
+    const b = fromRow(row({ kind: 'scene', author: 'robot', source_id: null, content: {} }))
+    expect(b).toMatchObject({ kind: 'scene', by: 'saved', text: '', src: ID, home: 'ds', from: 'Saved' })
+    expect(fromRow(row({ content: null, created_at: 'garbage', kind: 'odd' })).kind).toBe('text')
+    expect(fromRow(row({ content: { home: 'not-a-book' } })).home).toBe('ds')
+  })
+
+  it('tells server blocks from sample ones', () => {
+    expect(isServerBlock({ id: ID })).toBe(true)
+    for (const id of ['b1', 'in-2', 'own-3', 'notes-cn-11']) expect(isServerBlock({ id })).toBe(false)
+  })
+
+  it('numbers the history across blocks, newest first', () => {
+    const a1 = row({ created_at: '2026-12-05T10:00:00Z' })
+    const a2 = row({ version: 2, created_at: '2026-12-05T10:05:00Z', content: { kind: 'own', text: 'edited', home: 'ds' } })
+    const b1 = row({ block_id: 'b', created_at: '2026-12-05T10:02:00Z', kind: 'text', author: 'verbatim', content: { text: 'saved', home: 'os' } })
+    const h = historyOf([[a1, a2], [b1]], Date.parse('2026-12-05T10:06:00Z'))
+    expect(h.map((v) => [v.n, v.blk, v.book])).toEqual([[3, ID, 'ds'], [2, 'b', 'os'], [1, ID, 'ds']])
+    expect(h[0]!.what).toContain('Edited')
+    expect(h[1]!.who).toBe('saved')
+  })
+
+  it('says why a write was refused', () => {
+    expect(whyNot(new ApiError(404, '/x', '{"detail":"no such notebook block"}'))).toBe('Not saved (404): no such notebook block')
+    expect(whyNot(new ApiError(422, '/x', '{"detail":[{"msg":"bad kind"}]}'))).toBe('Not saved (422): bad kind')
+    expect(whyNot(new TypeError('fetch failed'))).toMatch(/didn’t answer/)
+  })
+})
