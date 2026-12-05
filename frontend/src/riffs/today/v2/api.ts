@@ -1,4 +1,4 @@
-import { get, post, sid, liveOr, missed } from '@/api/client'
+import { ApiError, get, post, sid, liveOr, missed } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { adaptDeck, dayLabels, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
@@ -109,6 +109,16 @@ export const putBackVersion = (version: number) => post(`/api/students/${sid()}/
 export const markNudge = (id: number, status: string) => post<{ ok: boolean }>(`/api/students/${sid()}/nudges/${id}/${status}`)
 export const approveProposal = (id: number) => post(`/api/students/${sid()}/proposals/${id}/approve`)
 export const declineProposal = (id: number, reason = 'something_else') => post(`/api/students/${sid()}/proposals/${id}/decline`, { reason })
+/** The words a failed write shows: the server's own detail when it sent one. */
+export function whyFailed(e: unknown): string {
+  if (e instanceof ApiError) {
+    let d: unknown = e.body
+    try { d = (JSON.parse(e.body) as { detail?: unknown })?.detail ?? e.body } catch { /* plain text */ }
+    const text = typeof d === 'string' ? d : Array.isArray(d) ? d.map((x) => (x as { msg?: string })?.msg).filter(Boolean).join('; ') : ''
+    return `${e.status}${text ? `: ${text}` : ''}`
+  }
+  return 'the server didn’t answer'
+}
 /** Picks option A or B for a topic (POST /options/choose). Not for exam dates. */
 export const chooseOption = (choice: 'A' | 'B', topic: string) => post(`/api/students/${sid()}/options/choose`, { choice, topic })
 
