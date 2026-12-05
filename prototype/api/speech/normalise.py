@@ -105,6 +105,27 @@ def _split(sentence: str, limit: int = MAX_CHARS) -> list[str]:
     return [x[0].upper() + x[1:] if x and x[0].islower() else x for x in out]
 
 
+_CALL = re.compile(r"\b([A-Za-z]\w{0,30})\(([^()]{1,24})\)")
+_OPS = [(r"\s*(?:!=|≠)\s*", " is not equal to "), (r"\s*(?:<=|≤)\s*", " is at most "), (r"\s*(?:>=|≥)\s*", " is at least "),
+        (r"\s*==?\s*", " equals "), (r"\s*[×*·]\s*", " times "), (r"\s*÷\s*", " divided by "),
+        (r"(?<=[\w)])\s*\+\s*(?=[\w(])", " plus "), (r"(?<=[\w)])\s*\^\s*(?=[\w(])", " to the power "),
+        (r"(?<=\b[A-Za-z])-(?=\d)|(?<=\))-(?=\w)|(?<=[0-9A-Za-z)])\s+-\s+(?=(?:\d|[A-Za-z]\b|\())", " minus "),
+        (r"\s+>\s+", " greater than "), (r"\s+<\s+", " less than "),
+        (r"(?<=[A-Za-z0-9)])\s*/\s*(?=[A-Za-z0-9(])", " over ")]
+
+
+def _math(t: str) -> str:
+    """Maths read as words: f(n-1) is "f of n minus 1", = is "equals", × is "times". The TTS reads symbols literally."""
+    for _ in range(3):  # nested calls, innermost first
+        t2 = _CALL.sub(lambda m: f"{m.group(1)} of {m.group(2)}", t)
+        if t2 == t:
+            break
+        t = t2
+    for pat, word in _OPS:
+        t = re.sub(pat, word, t)
+    return t
+
+
 def speakable(text: str, lang: str | None = None, name_of: Callable[[str], str | None] | None = None,
               named: set[str] | None = None) -> list[str]:
     """The spoken form, as a list of sentences of at most 160 characters. `named` carries the course codes already
@@ -129,6 +150,7 @@ def speakable(text: str, lang: str | None = None, name_of: Callable[[str], str |
     t = CODE.sub(code, t)
     t = TOPIC.sub(lambda m: m.group(0).replace("_", " "), t)
     if lang == "en":
+        t = _math(t)
         t = re.sub(r"(?<![\w.])v(\d+)\b", lambda m: "version " + int_words(int(m.group(1))), t)
         t = re.sub(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|(?<![\w.])\d+(?:\.\d+)?%?",
                    lambda m: number_words(m.group(0)), t)

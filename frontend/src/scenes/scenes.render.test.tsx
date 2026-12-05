@@ -138,11 +138,11 @@ describe('a lesson runs on the original Board', () => {
     await act(async () => void fireEvent.change(field, { target: { value: '/btw is a heap the same?' } }))
     await act(async () => void fireEvent.submit(field.form!))
     await run(500)
-    const panel = document.querySelector('.btw')!
+    /* By the way lives in the right-hand chat panel, not a canvas popover; the answer is Plux's real reply (no canned text). */
+    expect(document.querySelector('.btw')).toBeNull()
+    const panel = document.querySelector('.drawer.open')!
     expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain('is a heap the same?')
-    expect(panel.querySelector('.cht-msg.cht-a')?.textContent).toContain('A heap only promises')
-    /* T221: the side answer cites its source as the kit's citation, not a bare [1]. */
-    expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe('Source 1: Your class notes: heaps')
+    expect(document.body.textContent).not.toContain('Sample answer')
   }, 20000)
 
   it('asks about a drawn part: the part goes along as context, Plux points at it, the answer cites the lesson', async () => {
@@ -164,7 +164,7 @@ describe('a lesson runs on the original Board', () => {
     const label = part!.getAttribute('aria-label')!.replace('Ask about ', '')
     await act(async () => void fireEvent.click(part!))
     await run(500)
-    const panel = document.querySelector('.btw')!
+    const panel = document.querySelector('.drawer.open')!
     expect(panel.querySelector('.cht-ctx-name')?.textContent).toBe(`${label} on the board`)
     expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain(`What is ${label} here?`)
     expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe(`Source 1: ${STOCK.find((s) => s.card === 'bst')!.title}`)

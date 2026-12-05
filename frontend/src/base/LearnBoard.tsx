@@ -27,7 +27,6 @@ import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDia
 import { SideSheet } from './Sheet'
 import { NotebookPane, NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
-import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { AssistantMessage, CitedText, ContextChips, JumpToLatest, LineBand, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
@@ -43,6 +42,8 @@ import { Voice } from '@/agent/fx'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
+import { SkillCoin, cardOf } from '@/base/cards'
+import { boardHref } from '@/live/href'
 import { gradeSayBack } from '@/scenes/validate'
 import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLine, saveScene, saveSide } from '@/mvp/notebook'
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
@@ -52,12 +53,18 @@ import { MOCK_LESSONS } from '@/live/mock'
 import { LiveLesson, SKILL_OF, TOPIC_OF, applyCommand, emptyBoard, responseFor, skillOf, type LiveBoardState } from '@/live/adapter'
 import { LiveClient, bases, studentFor } from '@/live/client'
 import LiveStage from '@/live/LiveStage'
+import StageFit from '@/scenes/StageFit'
 import type { BeatName, ServerEvent, Transport, TurnMode } from '@/live/types'
 import { frameOf } from '@/scenes/SceneView'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
 type Stage = 'none' | 'ask' | 'ladder' | 'sayback' | 'catch'
 
+
+/** Typed words that mean "go on" at a step with nothing to answer. */
+const NEXT_WORDS = /^(next|ok|okay|go on|continue|got it|yes|yep|sure|show me|keep going|carry on)\b/i
+/** The student plainly asks to learn a topic: that turn may open or switch a lesson (everything else is an aside). */
+const TEACH_WORDS = /^(please\s+)?(teach|show|explain|walk me through|take me through|let'?s learn|i want to learn|help me learn)\b/i
 
 function createBoard(mvp = false, showTour = true) {
   function seenIntro() {
@@ -116,6 +123,8 @@ function createBoard(mvp = false, showTour = true) {
     pull: 0,
     leaveOpen: false,
     btw: null as { q: string; a: string; about?: string } | null,
+    /* The dock's "By the way" chip: the next line is a side question, answered in the chat panel. */
+    aside: false,
     /* /mvp: the board's side talk (side questions, questions that aren't answers) as assistant-ui messages. */
     talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number; sources?: Source[] }[],
     pointing: null as { x: number; y: number } | null,
@@ -1327,15 +1336,10 @@ function createBoard(mvp = false, showTour = true) {
     if (!text) return
     S.draft = ''
     composer.clear()
-    if (text.startsWith('/btw')) {
-      const q = text.replace('/btw', '').trim() || 'how is a heap different?'
-      S.btw = {
-        q,
-        a: 'A heap only promises that a parent beats its children. A search tree orders left against right, which is why it can find a key and a heap can’t. (Sample answer in this prototype.)'
-      }
-      /* NAV-05, T221: a side answer cites where it comes from; code builds the link, never the model. */
-      talk(q, S.btw.a.replace(' (Sample', ' [1] (Sample'), [{ id: 'notes-heaps', n: 1, title: 'Your class notes: heaps', snippet: 'A heap keeps each parent at least as big as its children; nothing orders left against right.', where: 'Unit 3, page 14 (sample)', kind: 'note' }])
-      S.transcript.push(`btw: ${q}`)
+    if (/^\/btw\b/.test(text) || S.aside) {
+      const q = text.replace(/^\/btw\b/, '').trim()
+      S.aside = false
+      if (q) return void sideTalk(q)
       return
     }
     if (S.phase === 'idle' && liveTurn(text)) return
@@ -1343,32 +1347,51 @@ function createBoard(mvp = false, showTour = true) {
     if (S.scene && S.stage === 'ask') {
       const pick = matchOption(text)
       if (pick) return void answerScene(pick)
-      S.interject = 'Tap an answer, or type it the way it reads on the board.'
-      setTimeout(() => (S.interject = ''), 2600)
-      return
+      return void converse(text)
     }
-    if (S.scene && S.stage === 'ladder') return stepScene()
+    if (S.scene && S.stage === 'ladder') return NEXT_WORDS.test(text) ? stepScene() : void converse(text)
     if (S.stage === 'ask') {
       const t = text.toLowerCase()
       const slot = SLOTS.find((s) => s.match.test(t))
       if (slot) return void answer(slot)
-      S.interject = 'Tap a spot on the board, or say something like "left of 10".'
-      setTimeout(() => (S.interject = ''), 2600)
-      return
+      return void converse(text)
     }
     if (S.stage === 'ladder') {
       const t = text.toLowerCase()
+      if (!/\b(left|right)\b/.test(t)) return void converse(text)
       return void chooseLadder(t.includes('left') ? 'left' : 'right')
     }
     if (S.stage === 'sayback') return S.scene ? endScene(text) : endLesson()
-    if (liveTurn(text)) return
-    S.interject = 'Good question. I’ll answer on this board, then come back here. (Sample reply in this prototype.)'
-    talk(text, S.interject)
+    converse(text)
+  }
+  /** A line that isn't an answer: a conversation turn. While a lesson is on the board it is an aside (the server
+   *  answers in chat and never opens or switches the lesson) unless the student plainly asks to learn something. */
+  function converse(text: string, mode: TurnMode = 'type') {
+    const aside = S.phase !== 'idle' && !TEACH_WORDS.test(text.trim())
+    if (liveTurn(text, mode, aside)) return
+    S.interject = 'I can’t reach my notes right now. The board still works.'
     setTimeout(() => (S.interject = ''), 2800)
+  }
+  /** "By the way": a side conversation in the chat panel. The lesson waits while it is open. */
+  function sideTalk(q: string, mode: TurnMode = 'type') {
+    S.btw = { q, a: '' }
+    S.drawerOpen = true
+    liveTurn(q, mode, true, true)
+  }
+  /** A spoken line: an answer to the open question if it reads as one, else a conversation turn. */
+  function spoken(t: string, mode: TurnMode) {
+    if (S.phase === 'idle') return void liveTurn(t, mode)
+    if (S.scene && S.stage === 'ask') {
+      const pick = matchOption(t)
+      if (pick) return void answerScene(pick)
+    }
+    converse(t, mode)
   }
   /* ── the live channel (src/live): Plux's agent, lessons beat by beat, grading ──────────────── */
   let opening: ((started: boolean) => void) | null = null
-  let chat: { id: string; text: string } | null = null
+  let chat: { id: string; text: string; side?: boolean; turn?: string } | null = null
+  /** A late event from an earlier turn (a lesson's opening) must not touch the reply being written now. */
+  const mine = (e: ServerEvent) => !chat?.turn || !e.turn_id || chat.turn === e.turn_id
   let turnTools: string[] = []
   const TOOL_WORDS: Record<string, string> = { find_skill: 'Finding the right lesson', open_lesson: 'Opening a lesson checked ahead of time', ground: 'Reading your notes', recall_student: 'Finding where you left off', select_scene: 'Opening the lesson', write_scene: 'Writing this lesson for you', check_scene: 'Checking every answer' }
   const toolWords = (name: string) => TOOL_WORDS[name] ?? `${name.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase())}`
@@ -1383,17 +1406,19 @@ function createBoard(mvp = false, showTour = true) {
     switch (e.type) {
       case 'turn_start':
         turnTools = []
+        if (chat && !chat.turn && e.turn_id) chat.turn = e.turn_id
         return
       case 'tool':
         turnTools.push(e.result_summary ? `${e.name}: ${e.result_summary}` : e.name)
         if (S.phase === 'loading') nameStep(toolWords(e.name))
         return
       case 'text_delta': {
-        if (!chat) return
+        if (!chat || !mine(e)) return
         chat.text += e.text
         const m = S.talk.find((x) => x.id === chat!.id)
         if (m) m.text = chat.text
-        if (S.phase !== 'loading') S.interject = tail(chat.text)
+        if (chat.side && S.btw) S.btw.a = chat.text
+        else if (S.phase !== 'loading') S.interject = tail(chat.text)
         return
       }
       case 'scene_start': {
@@ -1426,7 +1451,10 @@ function createBoard(mvp = false, showTour = true) {
         const ms = e.latency.first_beat_ms
         if (X.live && ms !== null && !S.made.some((x) => x.startsWith('First beat'))) S.made = [...S.made, `First beat in ${ms} ms`]
         opening?.(false)
-        if (chat) {
+        if (chat && !mine(e)) {
+          /* an earlier turn ended; the reply being written goes on */
+        } else if (chat?.side) chat = null
+        else if (chat) {
           const said = S.interject
           chat = null
           setTimeout(() => S.interject === said && (S.interject = ''), 4200)
@@ -1436,8 +1464,11 @@ function createBoard(mvp = false, showTour = true) {
       case 'error':
         /* Never a dead end: an opening lesson falls back to the checked one; a chat turn says so in a line. */
         if (opening) return opening(false)
-        if (chat) {
-          S.interject = 'I can’t reach my notes right now. The board still works.'
+        if (chat && mine(e)) {
+          const m = S.talk.find((x) => x.id === chat!.id)
+          if (m && !m.text) m.text = 'I can’t reach my notes right now. The board still works.'
+          if (chat.side && S.btw) S.btw.a = m?.text ?? ''
+          else S.interject = 'I can’t reach my notes right now. The board still works.'
           chat = null
           setTimeout(() => (S.interject = ''), 3200)
         }
@@ -1450,7 +1481,7 @@ function createBoard(mvp = false, showTour = true) {
     const client = new LiveClient(null)
     X.client = client
     client.on(onLive)
-    voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t), turn: (t, mode) => void liveTurn(t, mode) })
+    voice.bindClient(client, { seqOf: (t) => X.live?.seqOf(t), turn: (t, mode) => void spoken(t, mode) })
     const st = studentFor(journey.personaId, await client.students())
     S.via = (st ? await client.setStudent(st.id) : null) ?? (await client.connect())
     return client
@@ -1484,15 +1515,16 @@ function createBoard(mvp = false, showTour = true) {
   }
   /** A typed line that isn't an answer goes to Plux's agent. The reply streams into the thread and the bubble; if the
    *  agent opens a lesson, it arrives beat by beat on this board. */
-  function liveTurn(text: string, mode: TurnMode = 'type') {
-    const client = X.client
-    if (!client) return false
+  function liveTurn(text: string, mode: TurnMode = 'type', aside = false, side = false) {
+    if (!X.client && !mvp) return false
     const at = Date.now()
-    chat = { id: `a${at}-${S.talk.length}`, text: '' }
+    chat = { id: `a${at}-${S.talk.length}`, text: '', side }
     S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text, at }, { id: chat.id, role: 'assistant', text: '', at })
     S.transcript.push(text)
     face.current?.feel('listening')
-    void client.turn(text, { voice: !S.muted, mode })
+    const send = (c: LiveClient) => void c.turn(text, { voice: !S.muted, mode, ...(aside ? { aside: true } : {}) })
+    if (X.client) send(X.client)
+    else void connectLive().then(send)
     return true
   }
 
@@ -1514,10 +1546,20 @@ function createBoard(mvp = false, showTour = true) {
     S.pencil = anchorOf(part)
     S.sMark = [partId]
     S.btw = { q, a, about: label }
+    S.drawerOpen = true
     talk(q, a, [{ id: `lesson-${sc().card}`, n: 1, title: sc().title, snippet: rule, where: X.loaded?.origin === 'stock' ? 'Checked lesson' : 'Written for you', kind: 'note' }])
     S.transcript.push(`asked about ${label}`)
   }
 
+  /** Closing the chat panel ends a side talk: the lesson picks up where it paused. */
+  function closeDrawer() {
+    S.drawerOpen = false
+    if (S.btw) {
+      S.btw = null
+      S.sMark = []
+      S.pencil = null
+    }
+  }
   function focusInput() {
     nextTick(() => inputEl.current?.focus())
   }
@@ -1545,10 +1587,9 @@ function createBoard(mvp = false, showTour = true) {
   function onKeyDown(e: KeyboardEvent) {
     if (e.key === 'Escape') {
       if (S.browsing) backToLesson()
-      else if (S.btw) S.btw = null
       else if (S.flagOpen) S.flagOpen = false
       else if (S.topicsOpen) S.topicsOpen = false
-      else if (S.drawerOpen) S.drawerOpen = false
+      else if (S.drawerOpen) closeDrawer()
       else if (S.typing) S.typing = false
       return
     }
@@ -1618,8 +1659,9 @@ function createBoard(mvp = false, showTour = true) {
   const placeholder = () => {
     if (S.phase === 'idle') return 'Ask anything, or paste a question'
     if (S.stage === 'sayback') return 'In your own words…'
-    if (S.stage === 'ask' || S.stage === 'ladder') return '…answer and I’ll check'
-    return 'Ask, or /btw for a side question'
+    if (S.aside) return 'A side question for Plux'
+    if (S.stage === 'ask' || S.stage === 'ladder') return 'Answer, or ask me anything'
+    return 'Ask anything, or /btw for a side question'
   }
 
   /* The page takes the wheel natively: React's wheel listener is passive, and a pull has to cancel the scroll. */
@@ -1641,7 +1683,7 @@ function createBoard(mvp = false, showTour = true) {
     INTRO, BEATS, LEAVE, jumpLimit, sceneChapters, sceneOpenable, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     caught, missedSlip, talkMeThrough, askAbout,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
-    submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
+    submit, closeDrawer, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene,
     connectLive, openLive, followPersona, liveTurn,
@@ -1668,6 +1710,7 @@ export default function LearnBoard({ card }: { card?: string }) {
   // A named lesson is already a choice to start; the tour belongs to the blank Board.
   const [b] = useState(() => createBoard(mvp, !card))
   const S = b.S
+  const starts = S.phase === 'idle' && mvp ? lessonCards() : { rows: [], starters: [] }
   /* NB-04, NAV-05: the notes pane stays shut while a check is answered alone (the opening check, the unseen one). */
   const closedForCheck = S.stage === 'ask' && (S.sCheck || S.sVar)
   useEffect(() => {
@@ -1894,7 +1937,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <button className="ghost" aria-label="What's left to cover" title="What's left" onClick={() => (S.topicsOpen = true)}>
                 <Icon name="list" />
               </button>
-              <button className="ghost" aria-label="Words and notes" title={closedForCheck ? 'Closed during the check' : 'Words and notes'} disabled={closedForCheck} onClick={() => (S.drawerOpen = !S.drawerOpen)}>
+              <button className="ghost" aria-label="Words and notes" title={closedForCheck ? 'Closed during the check' : 'Words and notes'} disabled={closedForCheck} onClick={() => (S.drawerOpen ? b.closeDrawer() : (S.drawerOpen = true))}>
                 <Icon name="notes" />
               </button>
             </div>
@@ -1975,10 +2018,10 @@ export default function LearnBoard({ card }: { card?: string }) {
             {mvp ? (
               <>
                 <div className="cards">
-                  {lessonCards().map((l, i) => (
-                    <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#board/${l.card}`}>
-                      <span className={cx('tile', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
-                        <Dim name={l.art} size={56} />
+                  {starts.rows.map((l, i) => (
+                    <a key={l.card} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={l.href}>
+                      <span className={cx('tile art', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
+                        {cardOf(l.skill).art ? <SkillCoin c={cardOf(l.skill)} s={64} /> : <Dim name="tree" size={56} />}
                       </span>
                       <span className="row-copy">
                         <b>
@@ -1993,13 +2036,15 @@ export default function LearnBoard({ card }: { card?: string }) {
                     </a>
                   ))}
                 </div>
-                <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
-                  {STARTERS.map((t) => (
-                    <a key={t.t} href={`#board/${t.card}`}>
-                      {t.t}
-                    </a>
-                  ))}
-                </div>
+                {starts.starters.length > 0 && (
+                  <div className="any fade-up" style={{ '--i': 7 } as CSSProperties}>
+                    {starts.starters.map((t) => (
+                      <a key={t.t} href={t.href}>
+                        {t.t}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </>
             ) : (
             <div className="cards">
@@ -2089,7 +2134,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         ) : (
           <section
             ref={b.setPage}
-            className={cx('page', { quiet: phase === 'done', away: S.browsing, pulling: S.pull > 0 })}
+            className={cx('page', { quiet: phase === 'done', away: S.browsing, pulling: S.pull > 0, stage: !!S.scene && b.X.loaded })}
             style={{ '--pull': S.pull } as CSSProperties}
             inert={S.browsing}
             onTouchStart={(e) => b.onTouchStart(e.nativeEvent)}
@@ -2206,13 +2251,13 @@ export default function LearnBoard({ card }: { card?: string }) {
                 <span>Stuck?</span>
                 {stage === 'ask' && (
                   <>
-                    <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                    <button className={cx('pill small ghosted', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
                       A nudge
                     </button>
-                    <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                    <button className={cx('pill small ghosted', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
                       One step
                     </button>
-                    <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                    <button className="pill small ghosted" disabled={S.hint < 2} onClick={() => b.help(3)}>
                       Walk me through
                     </button>
                   </>
@@ -2363,45 +2408,6 @@ export default function LearnBoard({ card }: { card?: string }) {
           </div>
         )}
 
-        {S.btw && (
-          <Dialog open modal={false} dismissible={false}>
-            <DialogContent inline initialFocus="none" finalFocus="none" className="btw" aria-label="Side question">
-              <header>
-                <small>btw · lesson paused here</small>
-                <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
-                  <Icon name="close" size={16} />
-                </button>
-              </header>
-              {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
-              {mvp ? (
-                /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
-                <ThreadPrimitive.Root className="cht btw-talk">
-                  <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
-                    <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
-                    <LineBand />
-                    <JumpToLatest />
-                  </ThreadPrimitive.Viewport>
-                </ThreadPrimitive.Root>
-              ) : (
-                <>
-                  <p className="q">{S.btw.q}</p>
-                  <p>{S.btw.a}</p>
-                </>
-              )}
-              <button
-                className="pill ghosted small"
-                onClick={() => {
-                  b.save('btw', S.btw!.q + ': ' + S.btw!.a)
-                  if (mvp) saveSide(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL)
-                  S.btw = null
-                }}
-              >
-                Keep as a note
-              </button>
-            </DialogContent>
-          </Dialog>
-        )}
-
         <div
           ref={(el) => {
             b.guideEl.current = el
@@ -2413,12 +2419,12 @@ export default function LearnBoard({ card }: { card?: string }) {
         </div>
 
         {phase !== 'done' && phase !== 'intro' && phase !== 'loading' && phase !== 'guess' && (
-          <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing })} inert={S.browsing}>
+          <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing, 'beside-chat': mvp && S.drawerOpen })} inert={S.browsing}>
             {/* One element the whole way: the capsule widens, the field opens inside it and the tools slide along. Nothing is swapped out. */}
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
               {mvp ? (
                 /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
-                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} />
+                <BoardComposer typing={S.typing} placeholder={b.placeholder()} into={b.inputEl} aside={S.aside} canAside={phase !== 'idle'} onAside={() => (S.aside = !S.aside)} />
               ) : (
               <form
                 className="field"
@@ -2491,33 +2497,79 @@ export default function LearnBoard({ card }: { card?: string }) {
           </footer>
         )}
 
-        <aside className={cx('drawer', { open: S.drawerOpen })} aria-label="Words and notes">
+        <aside className={cx('drawer', { open: S.drawerOpen, talk: mvp })} aria-label={mvp ? 'Chat with Plux' : 'Words and notes'}>
           <header>
-            <strong>Words and notes</strong>
-            <button className="ghost" aria-label="Close" onClick={() => (S.drawerOpen = false)}>
+            <strong>{mvp ? (S.btw ? 'By the way' : 'Chat with Plux') : 'Words and notes'}</strong>
+            {S.btw && <small className="drawer-hold">Lesson paused here</small>}
+            <button className="ghost" aria-label="Close" onClick={() => b.closeDrawer()}>
               <Icon name="close" size={18} />
             </button>
           </header>
-          {!S.transcript.length && <p className="muted">The guide’s words show up here as it talks.</p>}
-          {S.transcript.map((t, i) => (
-            <p key={i} className="said">
-              {t}
-            </p>
-          ))}
-          {S.notes.length > 0 && (
+          {mvp && S.btw?.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
+          {mvp ? (
             <>
-              <h4>Saved</h4>
-              {S.notes.map((n) => (
-                <p key={n} className="said">
-                  {n}
-                </p>
-              ))}
+              <ThreadPrimitive.Root className="cht btw-talk">
+                <ThreadPrimitive.Viewport className="cht-log" aria-label="Your chat with Plux">
+                  <ThreadPrimitive.Empty>
+                    <p className="muted">Ask anything while you learn. Your questions and my answers stay here.</p>
+                  </ThreadPrimitive.Empty>
+                  <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                  <LineBand />
+                  <JumpToLatest />
+                </ThreadPrimitive.Viewport>
+              </ThreadPrimitive.Root>
+              {S.btw && S.btw.a && (
+                <button
+                  className="pill ghosted small keep"
+                  onClick={() => {
+                    b.save('btw', S.btw!.q + ': ' + S.btw!.a)
+                    saveSide(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL)
+                    b.closeDrawer()
+                  }}
+                >
+                  Keep as a note
+                </button>
+              )}
+              {S.transcript.length > 0 && (
+                <details className="said-all">
+                  <summary>What I said in this lesson</summary>
+                  {S.transcript.map((t, i) => (
+                    <p key={i} className="said">
+                      {t}
+                    </p>
+                  ))}
+                </details>
+              )}
+              {S.notes.length > 0 && (
+                <>
+                  <h4>Saved</h4>
+                  {S.notes.map((n) => (
+                    <p key={n} className="said">
+                      {n}
+                    </p>
+                  ))}
+                </>
+              )}
+              {S.scene && b.X.loaded && !S.btw && <MakeNotes card={b.X.loaded.scene.card} />}
             </>
-          )}
-          {mvp && S.scene && b.X.loaded ? (
-            <MakeNotes card={b.X.loaded.scene.card} />
           ) : (
             <>
+              {!S.transcript.length && <p className="muted">The guide’s words show up here as it talks.</p>}
+              {S.transcript.map((t, i) => (
+                <p key={i} className="said">
+                  {t}
+                </p>
+              ))}
+              {S.notes.length > 0 && (
+                <>
+                  <h4>Saved</h4>
+                  {S.notes.map((n) => (
+                    <p key={n} className="said">
+                      {n}
+                    </p>
+                  ))}
+                </>
+              )}
               <h4>From the class notes · example</h4>
               <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
             </>
@@ -2743,10 +2795,12 @@ function MakeNotes({ card }: { card: string }) {
 function BoardTalk({ b, children }: { b: Board; children: ReactNode }) {
   const S = b.S
   const n = S.talk.length
+  /* a reply streams into its message in place, so the thread follows the text too */
+  const grown = S.talk.reduce((t, m) => t + m.text.length, 0)
   const messages = useMemo<ThreadMessageLike[]>(
     () => S.talk.map((m) => ({ id: m.id, role: m.role, content: [{ type: 'text', text: m.text }], createdAt: new Date(m.at), ...(m.sources ? { metadata: { custom: { sources: m.sources } } } : {}) })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [n]
+    [n, grown]
   )
   const runtime = useExternalStoreRuntime<ThreadMessageLike>({
     messages,
@@ -2782,28 +2836,29 @@ function DraftSync({ b }: { b: Board }) {
 const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack', graph: 'globe', sort: 'stack', probtree: 'tree', confusion: 'chart' }
 const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
 
-/** The new-board list on /mvp (review B5): rows titled by the topic the student knows, the question as the line under
- * it, and one tag saying why this one now. The plan's pick comes first, then the others in this journey. */
+/** The new-board list on /mvp (review B5): the chosen student's own cards that a lesson teaches, the plan's pick first,
+ * then the ones that need work (fading, practising, new). Each row is titled by the topic, the question as the line
+ * under it, and one tag says why this one now. What's left over become the starter questions. */
+const PROOF_ORDER: Record<string, number> = { fading: 0, practising: 1, new: 2, claimed: 3, proven: 4 }
 function lessonCards() {
-  const mine = journey.personas[journey.personaId].branches.flatMap((b) => b.skills)
-  const top = rank(candidates(), 30, exploring()).find((p) => stockFor(p.id))
-  const rest = STOCK.filter((s) => s.card !== top?.id && mine.some((m) => m.id === s.card))
-  return [...(top ? [stockFor(top.id)!] : []), ...rest].slice(0, 3).map((s, i) => {
-    const m = mine.find((x) => x.id === s.card)
-    const q = s.title.charAt(0).toLowerCase() + s.title.slice(1)
-    const started = !!m && m.proof !== 'new'
-    const why =
-      i === 0 && top ? 'Your plan’s pick' : m?.proof === 'practising' ? 'One more to prove it' : m?.proof === 'fading' ? 'Fading' : m?.proof === 'proven' ? 'Proven' : m ? 'New' : ''
-    return { card: s.card, topic: m?.t ?? s.title, line: `${started ? 'Continue' : 'Start'}: ${q}`, art: ART[s.kind] ?? 'tree', why }
+  const mine = activeSkills()
+  const top = rank(candidates(), 30, exploring()).find((p) => boardHref(p.id) !== '#board')
+  const teachable = mine.filter((m) => boardHref(m.id) !== '#board')
+  const ordered = [...(top ? teachable.filter((m) => m.id === top.id) : []), ...teachable.filter((m) => m.id !== top?.id).sort((a, b) => (PROOF_ORDER[a.proof] ?? 5) - (PROOF_ORDER[b.proof] ?? 5))]
+  const row = (m: (typeof mine)[number], i: number) => {
+    const s = stockFor(m.id)
+    const q = s ? s.title.charAt(0).toLowerCase() + s.title.slice(1) : ''
+    const started = m.proof !== 'new'
+    const why = i === 0 && top ? 'Your plan’s pick' : m.proof === 'practising' ? 'One more to prove it' : m.proof === 'fading' ? 'Fading' : m.proof === 'proven' ? 'Proven' : 'New'
+    return { card: m.id, href: boardHref(m.id), topic: m.t, line: q ? `${started ? 'Continue' : 'Start'}: ${q}` : started ? 'Pick up where you left off' : 'Start from the first step', skill: m, why }
+  }
+  const rows = ordered.slice(0, 3).map(row)
+  const starters = ordered.slice(3, 6).flatMap((m) => {
+    const s = stockFor(m.id)
+    return s ? [{ t: `${m.t}: ${s.title.charAt(0).toLowerCase()}${s.title.slice(1)}`, href: boardHref(m.id) }] : []
   })
+  return { rows, starters }
 }
-/** The original's three starter questions, kept under the list. Live lessons aren't connected, so each opens the
- * checked lesson that answers it. */
-const STARTERS = [
-  { t: 'What does a WHERE return?', card: 'sql' },
-  { t: 'Why does recursion need a base case?', card: 'recursion' },
-  { t: 'Can everyone read this text?', card: 'contrast' }
-]
 
 /** The original lesson teaches where a new key goes: the notebook files its lines under BST insert (NB-03). */
 const BOARD_SKILL = 'BST insert'
@@ -2841,7 +2896,6 @@ const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key
  * lesson's question under it. New board goes back to the blank Board. */
 function LessonRows({ b }: { b: Board }) {
   const S = b.S
-  useTrack(journey)
   const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : undefined
   const mine = new Set(journey.personas[journey.personaId].branches.flatMap((x) => x.skills).map((x) => x.id))
   /* A lesson outside every journey has no topic name: its question is the title, said once. */
@@ -2939,8 +2993,10 @@ function ScenePage({ b }: { b: Board }) {
         return `${(((a.x - x0) / w) * 100).toFixed(1)}% ${(((a.y - y0) / h) * 100).toFixed(1)}%`
       })()
     : undefined
+  const walking = S.stage === 'ladder' && S.showScaffold && S.sWalk >= 0
+  const help = (S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck
   return (
-    <>
+    <div className={cx('cv', { walking })}>
       {S.showFocus && (
         <div className="focus write-in" data-tip={mvp ? from : undefined}>
           {/* No eyebrow (craft floor): where the lesson came from is the quiet line under its title. */}
@@ -2958,78 +3014,88 @@ function ScenePage({ b }: { b: Board }) {
           </small>
         </div>
       )}
-      {live ? <LiveStage board={S.board} drawing={live.explain ? null : drawing} marks={S.sMark} zoomOrigin={zoomOrigin} /> : drawing}
-      {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
-      {asking && (
-        <div className="mv-scene-ask fade-up">
-          {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
-          {/* The question once: not again under a heading that already asks it. */}
-          {(!points || (S.sVar && scene.variant.title)) && !sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
-          {!points && <AnswerChoices choices={options} onPick={(id) => void b.answerScene(id)} />}
-        </div>
-      )}
-      {S.stage === 'catch' && S.plant && (
-        /* R-224: Plux's answer is an object: marked on the drawing, or picked among the choices when the answer has no
-           place to point at. Then one question, two answers, and the way back to a talked-through lesson. */
-        <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
-          {!points && (
-            <>
-              {!sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
-              <AnswerChoices className="mv-plant" choices={options} picked={S.plant.pick} label={`Plux’s answer: ${S.plant.label}`} />
-            </>
-          )}
-          <div className="choices">
-            <button className="pill accent" onClick={() => void b.caught()}>
-              That’s wrong
-            </button>
-            <button className="pill ghosted" onClick={() => void b.missedSlip()}>
-              Looks right
-            </button>
-          </div>
-          <button className="pill small ghosted" onClick={b.talkMeThrough}>
-            Talk me through it
-          </button>
-        </div>
-      )}
-      {(S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck && (
-        <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
-          <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
-            Stuck?
-          </button>
-          <span data-tip={mvp ? (S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.') : undefined}>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
-          {S.stage === 'ask' && !S.sVar && (
-            <>
-              <button className={cx('pill small', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
-                A nudge
-              </button>
-              <button className={cx('pill small', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
-                One step
-              </button>
-              <button className="pill small" disabled={S.hint < 2} onClick={() => b.help(3)}>
-                Walk me through
-              </button>
-            </>
-          )}
-          <button className="pill small" onClick={b.showMe}>
-            Just show me
-          </button>
-          {!mvp && <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>}
-        </div>
-      )}
-      {S.showScaffold && S.sWalk >= 0 && (
-        <div className="scaffold fade-up">
-          <p className="notyet">{S.hint === 3 ? 'Walk it with me:' : 'Not yet. Walk it with me:'}</p>
-          {lines.slice(0, S.sWalk + 1).map((w, i) => (
-            <div key={i} className={cx('rung mv-rung', { done: i < S.sWalk, now: i === S.sWalk })}>
-              <span>{w}</span>
+      {/* One stage: the drawing and the walk-through share it. Walking opens the second column and the drawing
+          steps aside into the first; putting the walk away closes it again. Nothing is added under the fold. */}
+      <div className="cv-main">
+        <StageFit className="cv-art" align={walking ? 'top' : 'center'}>
+          <div className="cv-group">
+          {live ? <LiveStage board={S.board} drawing={live.explain ? null : drawing} marks={S.sMark} zoomOrigin={zoomOrigin} /> : drawing}
+          {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
+          {asking && (
+            <div className="mv-scene-ask fade-up">
+              {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
+              {/* The question once: not again under a heading that already asks it. */}
+              {(!points || (S.sVar && scene.variant.title)) && !sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+              {!points && <AnswerChoices choices={options} onPick={(id) => void b.answerScene(id)} />}
             </div>
-          ))}
-          <button className="pill matte" onClick={b.stepScene}>
-            {S.sWalk + 1 < lines.length ? 'Next step' : 'Try it now'}
-          </button>
-        </div>
-      )}
-    </>
+          )}
+          {S.stage === 'catch' && S.plant && (
+            /* R-224: Plux's answer is an object: marked on the drawing, or picked among the choices when the answer has no
+               place to point at. Then one question, two answers, and the way back to a talked-through lesson. */
+            <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
+              {!points && (
+                <>
+                  {!sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+                  <AnswerChoices className="mv-plant" choices={options} picked={S.plant.pick} label={`Plux’s answer: ${S.plant.label}`} />
+                </>
+              )}
+              <div className="choices">
+                <button className="pill accent" onClick={() => void b.caught()}>
+                  That’s wrong
+                </button>
+                <button className="pill ghosted" onClick={() => void b.missedSlip()}>
+                  Looks right
+                </button>
+                <button className="pill small ghosted" onClick={b.talkMeThrough}>
+                  Talk me through it
+                </button>
+              </div>
+            </div>
+          )}
+          {help && (
+            <div className={cx('mv-help fade-up', { shut: !S.helpOpen })} data-req="BRD-15" role="group" aria-label="Help">
+              <button className="pill small mv-stuck" aria-expanded={S.helpOpen} onClick={b.toggleHelp}>
+                Stuck?
+              </button>
+              <span data-tip={mvp ? (S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.') : undefined}>{S.sVar ? 'This one is yours alone.' : 'Stuck?'}</span>
+              {S.stage === 'ask' && !S.sVar && (
+                <>
+                  <button className={cx('pill small ghosted', { picked: S.hint >= 1 })} onClick={() => b.help(1)}>
+                    A nudge
+                  </button>
+                  <button className={cx('pill small ghosted', { picked: S.hint >= 2 })} disabled={S.hint < 1} onClick={() => b.help(2)}>
+                    One step
+                  </button>
+                  <button className="pill small ghosted" disabled={S.hint < 2} onClick={() => b.help(3)}>
+                    Walk me through
+                  </button>
+                </>
+              )}
+              <button className="pill small ghosted" onClick={b.showMe}>
+                Just show me
+              </button>
+              {!mvp && <small>{S.sVar ? 'Showing it is always allowed; it just won’t count as proof.' : 'Help never costs points. It only changes how strongly this counts.'}</small>}
+            </div>
+          )}
+          </div>
+        </StageFit>
+        <StageFit className="cv-walk" natural={400} align="top" hAlign="start">
+          <div className="scaffold" inert={!walking} aria-hidden={!walking}>
+            <p className="notyet">{S.hint === 3 ? 'Walk it with me' : 'Not yet. Walk it with me'}</p>
+            {lines.slice(0, Math.max(S.sWalk, 0) + 1).map((w, i) => (
+              <div key={i} className={cx('rung mv-rung', { done: i < S.sWalk, now: i === S.sWalk })}>
+                <span>{w}</span>
+              </div>
+            ))}
+            {walking && (
+              <button className="pill accent cv-next" onClick={b.stepScene}>
+                {S.sWalk + 1 < lines.length ? 'Next step' : 'Try it now'}
+              </button>
+            )}
+          </div>
+        </StageFit>
+      </div>
+    </div>
   )
 }
 
@@ -3157,12 +3223,17 @@ function IntroDemo({ art }: { art: string }) {
 
 /* The dock's composer, kept out of the board's renders: the board re-renders on every beat, and assistant-ui's input
    (react-textarea-autosize) measured itself, forcing a layout, each time. It only needs its own props. */
-const BoardComposer = memo(function BoardComposer({ typing, placeholder, into }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null } }) {
+const BoardComposer = memo(function BoardComposer({ typing, placeholder, into, aside, canAside, onAside }: { typing: boolean; placeholder: string; into: { current: HTMLInputElement | HTMLTextAreaElement | null }; aside: boolean; canAside: boolean; onAside: () => void }) {
   const ref = useCallback((el: HTMLTextAreaElement | null) => {
     into.current = el
   }, [into])
   return (
     <ComposerPrimitive.Root className="field" inert={!typing}>
+      {canAside && (
+        <button type="button" className={cx('btw-chip', { on: aside })} aria-pressed={aside} onClick={onAside} tabIndex={typing ? 0 : -1}>
+          By the way
+        </button>
+      )}
       <ComposerPrimitive.Input ref={ref} rows={1} maxRows={1} placeholder={placeholder} aria-label="Your message" tabIndex={typing ? 0 : -1} />
     </ComposerPrimitive.Root>
   )
