@@ -97,6 +97,7 @@ class StreamCompiler:
         self.open: OpenBeat | None = None
         self.drawn = False
         self.finished = False
+        self.normalised = 0  # ask types set by code from the computed exercise
 
     # ── beats ──
     def open_beat(self, name: str | None) -> None:
@@ -178,6 +179,7 @@ class StreamCompiler:
                 raise SceneRejected("L5: only graded beats ask")
             if beat.name == "transfer" and cmd.component_id not in self.c.variants:
                 raise SceneRejected("L7: transfer must use a checked variant")
+            cmd = self._ask_kind(cmd)
         snapshot = copy.deepcopy(self.c)
         try:
             public, check = self.c.command(cmd)
@@ -200,6 +202,18 @@ class StreamCompiler:
             beat.closed_by_ask = True
             return public, True
         return public, False
+
+    def _ask_kind(self, cmd: Ask) -> Ask:
+        """The ask type follows from the component's computed exercise (labels → choose, a number → fill), so code
+        sets it instead of failing the line: it was the commonest single rejection in the live runs."""
+        check = self.c.checks.get(cmd.component_id)
+        if check is None:
+            return cmd
+        want = "choose" if check.choices else "fill"
+        if (cmd.ask in {"choose", "tap"}) == bool(check.choices):
+            return cmd
+        self.normalised += 1
+        return cmd.model_copy(update={"ask": want})
 
     def _grounded(self, text: str) -> None:
         """L8 again, with a number pattern that also catches a number ending a sentence ("right of 99."): the

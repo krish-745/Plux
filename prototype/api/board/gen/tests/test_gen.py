@@ -376,3 +376,9 @@ def test_scene_call_type_is_registered_with_the_04g_budget():
     ensure_call_type()
     spec = registry.get("scene")
     assert spec.max_tokens == 2500 and spec.retry_s == 20.0 and spec.cache
+
+
+def test_code_sets_the_ask_type_from_the_computed_answer():
+    sc = _ready()
+    public, closed = sc.command({"command": "board_ask", "component_id": "ex", "ask": "fill"})
+    assert closed and public["ask"] == "choose" and public["options"] and sc.normalised == 1

@@ -18,7 +18,7 @@ from prototype.api.config import ROOT
 
 from . import catalog
 
-PROMPT_VERSION = "scene-ndjson-2"
+PROMPT_VERSION = "scene-ndjson-3"
 
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "tree": ("binary search tree", "bst", "search tree", "avl", "heap"),
@@ -114,7 +114,7 @@ Rules:
 2. Code computes every answer. Never state, hint or write the answer to an open ask. Never write "answer:" or "solution".
 3. Every number in a board_say must already appear in a drawn component's data.
 4. One component per slot. To show a second one, board_clear the slot first (keep what stays), or start with a split layout. Every board_write needs an id.
-5. One idea per lesson. Short lines, numerals, everyday words. No markdown, links, or angle brackets except <f> tags.
+5. One idea per lesson. Short lines, numerals, everyday words. No markdown, links, or angle brackets except <f> tags: write comparisons in words ("more than 3", not "> 3").
 {mode_rules}
 6. Use 3 to 6 beats and at most 8 commands per beat. Keep it under 5 minutes."""
 
