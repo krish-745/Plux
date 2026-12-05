@@ -15,16 +15,17 @@
 
 /* the daily share: a faint line across every day at the height that keeps the week on budget */
 .pw-share { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed rgb(var(--paper-rgb) / 0.14); pointer-events: none; }
-.pw-share span { position: absolute; left: 0; bottom: 6px; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-share span { position: absolute; left: 0; bottom: 6px; font-size: var(--t-caption); color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .pw-stack { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding-bottom: 6px; min-width: 0; }
-.pw-total { margin-bottom: 4px; font-size: var(--t-caption); font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-total { margin-bottom: 4px; font-size: var(--t-caption); font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; }
 .pw-total em { font-style: normal; font-weight: 500; opacity: 0.7; }
-.pw-free { align-self: flex-start; font-size: var(--t-caption); color: var(--faint); }
+.pw-free { align-self: flex-start; font-size: var(--t-caption); color: var(--soft); }
 
 /* a session block, a small card: its task kind's bright ray field and clay emblem, its name, its skill's creature */
-.pw-blk { --kt: #f2a43c; position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2px; min-height: 0; padding: 7px 9px 8px; overflow: hidden; border: 0; border-radius: 12px; text-align: left; color: #1d1409; cursor: pointer;
-  background: radial-gradient(70% 90% at 28% 30%, color-mix(in srgb, var(--kt) 55%, #fff6e0), transparent 78%), radial-gradient(130% 110% at 30% 30%, var(--kt), color-mix(in srgb, var(--kt) 66%, #14151c) 92%);
+.pw-blk { --kt: #f2a43c; position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2px; min-height: 0; padding: 7px 9px 8px; overflow: hidden; border: 0; border-radius: 12px; text-align: left; color: #140d05; cursor: pointer;
+  /* the field stays bright to its edges, so the dark ink on it reads (about 5:1 on the purple, more on the rest) */
+  background: radial-gradient(70% 90% at 28% 30%, color-mix(in srgb, var(--kt) 62%, #fff6e0), transparent 78%), linear-gradient(160deg, var(--kt), color-mix(in srgb, var(--kt) 88%, #000));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 6px 14px -8px rgb(0 0 0 / 0.6);
   transform-origin: 50% 100%; animation: pw-rise 520ms var(--m-out) both; animation-delay: calc(120ms + var(--pw-k) * 45ms);
   transition: opacity var(--m-hover) var(--m-out), filter var(--m-hover) var(--m-out), translate var(--m-press) var(--m-out); }
@@ -36,7 +37,7 @@
 .pw-coin:empty { display: none; }
 @keyframes pw-rise { from { scale: 1 0.2; opacity: 0; } }
 .pw-blk b { flex: none; min-width: 0; font-size: var(--t-small); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pw-txt > span { font-size: var(--t-caption); font-weight: 600; color: rgb(29 20 9 / 0.72); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pw-txt > span { font-size: var(--t-caption); font-weight: 650; color: rgb(20 13 5 / 0.82); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pw-blk.short, .pw-blk.mid { flex-direction: row; align-items: center; justify-content: flex-start; gap: 7px; padding-block: 0; }
 .pw-blk.short .pw-emb { width: 20px; height: 20px; }
 .pw-blk.mid .pw-emb { width: 28px; height: 28px; }
@@ -51,7 +52,7 @@
 .pw-ghost { color: var(--soft); background: rgb(var(--paper-rgb) / 0.03); box-shadow: none; outline: 1.5px dashed rgb(var(--paper-rgb) / 0.3); outline-offset: -1.5px; cursor: default; animation-name: pw-ghost; }
 @keyframes pw-ghost { from { opacity: 0; } }
 .pw-ghost .pw-emb, .pw-ghost .pw-coin { opacity: 0.55; filter: saturate(0.6); }
-.pw-ghost b { color: var(--soft); } .pw-ghost .pw-txt > span { color: var(--faint); }
+.pw-ghost b { color: var(--text); } .pw-ghost .pw-txt > span { color: var(--soft); }
 .pw-blk.dim { opacity: 0.22; filter: saturate(0.4); }
 @media (hover: hover) and (pointer: fine) { .pw-blk:not(.pw-ghost):hover { translate: 0 -2px; filter: brightness(1.08); } }
 .pw-blk:active { translate: 0 1px; }
@@ -61,10 +62,10 @@
 .pw-day-h { display: flex; align-items: baseline; gap: 6px; margin-left: -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
 .pw-day-h:hover { background: var(--tile-hover, var(--glass-on)); }
 .pw-day-h b { font-size: var(--t-body); font-weight: 650; }
-.pw-day-h span { font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-day-h span { font-size: var(--t-small); color: var(--soft); font-variant-numeric: tabular-nums; }
 .pw-foot.now .pw-day-h b { color: var(--brand-amber); }
 .pw-weather { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.pw-busy { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-caption); color: var(--faint); }
+.pw-busy { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-caption); color: var(--soft); }
 
 /* the courses, in one row: pointing at one lights its blocks across the week */
 .pw-courses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
@@ -72,7 +73,7 @@
   background: rgb(var(--paper-rgb) / 0.05); transition: background-color var(--m-hover) var(--m-out); }
 .pw-course i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-left: -6px; border-radius: 50%; background: color-mix(in oklab, var(--pl-tint) 22%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--pl-tint) 60%, transparent); transition: scale var(--m-pop) var(--m-out); }
 .pw-course b { font-size: var(--t-small); font-weight: 600; }
-.pw-course span { font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pw-course span { font-size: var(--t-caption); color: var(--soft); font-variant-numeric: tabular-nums; }
 .pw-course:is(:hover, .on) { background: color-mix(in oklab, var(--pl-tint) 18%, transparent); }
 .pw-course.on i { scale: 1.3; }
 .pw-course.none b { color: var(--soft); }
