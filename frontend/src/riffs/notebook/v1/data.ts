@@ -45,6 +45,9 @@ export const SKILLS: Skill[] = [
 export const skillOf = (id: string | null) => (id ? SKILLS.find((s) => s.id === id) : undefined)
 export const masteryOf = (id: string) => skillOf(id)?.mastery ?? 'new'
 
+// GAP: books, skills, mastery and exam lines are sample. The notebook router stores blocks only; the student's own
+// courses, goal route and mastery would come from their plan and engine routes (a product call: which books show).
+// Live blocks are filed into these books by skill_id and content.home.
 export const BOOKS: Book[] = [
   { id: 'ds', title: 'Data Structures', kind: 'course', code: 'CS 201', exam: 'End-sem in 19 days', order: ['BST insert', 'BST delete', 'Traversals', 'AVL rotations', 'Heaps', 'Hashing'] },
   { id: 'os', title: 'Operating Systems', kind: 'course', code: 'CS 202', exam: 'Mid-sem in 6 days', order: ['Processes', 'Scheduling', 'Deadlocks', 'Paging'] },
@@ -90,6 +93,8 @@ export interface Blk {
 }
 
 /* Class notes: the only source Make me notes may cite (NB-09). Hashing, Paging, Graphs and Caching have none. */
+// GAP: class notes for citations and Make me notes are sample (A-148: /items/{id}/teaching-sources and
+// /skills/{id}/passages are on wbs/6.17, not on the base).
 export const NOTES: { id: string; skill: string; label: string; line: string }[] = [
   { id: 'cn-11', skill: 'BST insert', label: 'Lec 11', line: 'A new key walks down from the root, left when smaller, right when bigger, and lands in the first empty slot.' },
   { id: 'cn-12', skill: 'BST delete', label: 'Lec 12', line: 'To delete a node with two children, replace it with its in-order successor, then delete that node.' },
@@ -106,6 +111,7 @@ export const NOTES: { id: string; skill: string; label: string; line: string }[]
 export const noteById = (id?: string) => NOTES.find((n) => n.id === id)
 
 /** Past-paper counts for the one-page (EXM-01). Fixture: labelled as such wherever shown. */
+// GAP: past-paper counts have no route (A-149 one-page export, T267 B4).
 export const PAPER: Record<string, number> = { 'BST delete': 4, 'AVL rotations': 3, Heaps: 2, Hashing: 3, Scheduling: 5, Deadlocks: 3, Paging: 2, Recursion: 4 }
 
 /* Scenes: each saved scene keeps its card and drawing id, so "Draw it again" draws that drawing, not a stock one (NB-02). */
