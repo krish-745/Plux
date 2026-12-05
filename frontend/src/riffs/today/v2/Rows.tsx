@@ -11,8 +11,8 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TODOS, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
-import { act, proofDays, proofs, today, waitingCount } from './state'
-import { approveProposal, declineProposal, proposalText } from './api'
+import { act, proofs, today, waitingCount, weekProof } from './state'
+import { DECLINE_REASONS, approveProposal, declineProposal, loadToday, markNudge, proposalText, type DeclineReason, type Nudge, type Proposal } from './api'
 
 interface RowProps {
   id: string
@@ -107,32 +107,92 @@ function TodoRow({ t }: { t: Todo }) {
 }
 
 /** Plux's question: a decision, so it's its own small card with both answers on it.
- *  A LIVE proposal (GET proposals) shows its own words and its answer is posted; with none, the sample change is
- *  shown and the answer stays local, so a student never approves a change they didn't see. */
-function Ask() {
+ *  A LIVE proposal (GET proposals) shows its own words; Yes and No are posted, awaited, and the card changes only on
+ *  the route's own yes (C24, C25). With the route down, the sample change is shown and the answer stays local, so a
+ *  student never approves a change they didn't see, and nothing is posted about a sample. */
+function Ask({ live }: { live?: Proposal }) {
   useTrack(today)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
-  const live = today.live?.proposals?.[0]
   const key = live ? `live-${live.id}` : c.id
   const st = today.changes[key] ?? 'proposed'
-  const text = live ? proposalText(live) : null
+  const text = live ? proposalText(live, today.live?.goals) : null
   const what = text?.what ?? c.what
-  const decide = (next: 'approved' | 'declined') => {
-    if (live) void (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id)).catch(() => undefined)
-    act.change(key, next)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const [why, setWhy] = useState(false)
+  const yes = async () => {
+    if (!live) return act.change(key, 'approved')
+    setBusy(true); setErr(null)
+    const r = await approveProposal(live.id)
+    setBusy(false)
+    if (r.ok) { act.change(key, 'approved'); toast(`${what}: added`); void refresh(); return }
+    setErr(r.error)
+    if (r.fresh) void refresh()
+  }
+  const no = async (reason: DeclineReason) => {
+    if (!live) { setWhy(false); return act.change(key, 'declined') }
+    setBusy(true); setErr(null)
+    const r = await declineProposal(live.id, reason)
+    setBusy(false)
+    if (r.ok) { setWhy(false); act.change(key, 'declined'); toast(`${what}: not added`) } else setErr(r.error)
   }
   return (
     <div className={cx('td-ask', st !== 'proposed' && 'done')}>
       <p className="td-ask-q"><span className="td-ask-k">Plux asks</span>{st === 'approved' ? `${what}: added.` : st === 'declined' ? `${what}: not added.` : `${what}?`}</p>
       {st === 'proposed' ? <>
         <p className="td-faint">{text ? (text.why || 'Plux suggests this change.') : `${c.why} From ${c.source.toLowerCase()}.`}</p>
-        <div className="td-ask-acts">
-          <button className="pill small accent" onClick={() => decide('approved')}>Yes, add it</button>
-          <button className="pill small ghosted" onClick={() => decide('declined')}>No</button>
-        </div>
+        {why ? <>
+          <p className="td-note">Why not?</p>
+          <div className="td-opts start">{DECLINE_REASONS.map((r) => <button key={r.id} disabled={busy} className="pill small ghosted" onClick={() => void no(r.id)}>{r.word}</button>)}</div>
+          <button className="td-link" disabled={busy} onClick={() => setWhy(false)}>Back</button>
+        </> : (
+          <div className="td-ask-acts">
+            <button className="pill small accent" disabled={busy} onClick={() => void yes()}>Yes, add it</button>
+            <button className="pill small ghosted" disabled={busy} onClick={() => setWhy(true)}>No</button>
+          </div>
+        )}
+        {err && <p className="td-note" role="alert">{err}</p>}
       </> : live ? null : <button className="td-link" onClick={() => act.change(key, 'proposed')}>Undo</button>}
     </div>
   )
+}
+
+/** Every waiting ask: each live proposal, or the sample one when the proposals route didn't answer. */
+function Asks() {
+  useTrack(today)
+  const live = today.live
+  if (!live?.proposalsLive) return <Ask />
+  return <>{live.proposals.map((p) => <Ask key={p.id} live={p} />)}</>
+}
+
+/** A nudge from GET /nudges (C20), opened or dismissed through the route (C23); it leaves only on a 2xx. */
+function NudgeCard({ n }: { n: Nudge }) {
+  const [gone, setGone] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  if (gone) return null
+  const mark = async (status: 'opened' | 'dismissed') => {
+    setBusy(true); setErr(null)
+    const r = await markNudge(n.id, status)
+    setBusy(false)
+    if (r.ok) setGone(true); else setErr(r.error)
+  }
+  return (
+    <div className="td-ask">
+      <p className="td-ask-q"><span className="td-ask-k">Plux says</span>{n.text}</p>
+      <div className="td-ask-acts">
+        <button className="pill small accent" disabled={busy} onClick={() => void mark('opened')}>Got it</button>
+        <button className="pill small ghosted" disabled={busy} onClick={() => void mark('dismissed')}>Dismiss</button>
+      </div>
+      {err && <p className="td-note" role="alert">{err}</p>}
+    </div>
+  )
+}
+
+/** Reads Today again after a write, so the step and the asks show what the server now holds. */
+async function refresh() {
+  const next = await loadToday(undefined, today.min)
+  today.live = next
 }
 
 function AddOwn() {
@@ -157,7 +217,8 @@ export function Waiting() {
   return (
     <section className="td-colm" aria-labelledby="td-wait">
       <header className="td-sec"><h2 id="td-wait">Waiting on you</h2><span>{waiting || 'Nothing'}</span></header>
-      <Ask />
+      {today.live?.nudges.map((n) => <NudgeCard key={n.id} n={n} />)}
+      <Asks />
       <ul className="td-list">
         {TODOS.map((t) => <TodoRow key={t.id} t={t} />)}
         {s.own.map((o, i) => (
@@ -188,15 +249,18 @@ export function Week() {
   useTrack(today)
   const s = today
   const next = EXAMS[0]!
+  const wp = weekProof(s)
   return (
     <section className="td-colm" aria-labelledby="td-week">
       <header className="td-sec"><h2 id="td-week">This week</h2><span>{proofs(s)} proofs</span></header>
       {/* the proof object (the sketch's boxed PROOF): this week's days, the ones proven filled, today ringed */}
-      <div className="td-proof" role="img" aria-label={`${proofDays(s)} of ${WEEK.target} proof-days this week`}>
-        <p className="td-proof-n"><b>{proofDays(s)}</b><span>of {WEEK.target} proof-days</span></p>
+      {/* live count and target from GET /rewards. GAP: which days were proven isn't in any route, so live draws no filled
+          day; the "proofs" count, the day labels and the stop line stay sample (no route). */}
+      <div className="td-proof" role="img" aria-label={`${wp.n} of ${wp.target} proof-days this week`}>
+        <p className="td-proof-n"><b>{wp.n}</b><span>of {wp.target} proof-days</span></p>
         <div className="td-week">
           {DAYS.map((d, i) => {
-            const on = WEEK.proofDays.includes(i) || (i === DAY.idx && s.stepDone)
+            const on = wp.days ? wp.days.includes(i) || (i === DAY.idx && s.stepDone) : false
             const lab = DAY_LABEL[i]
             return <div key={d} className={cx('td-day', on && 'on', i === DAY.idx && 'now', i > DAY.idx && 'later')}><span>{d}</span><i />{lab && <em className={lab.kind}>{lab.word}</em>}</div>
           })}
@@ -219,7 +283,9 @@ export function Week() {
           <p className="td-note">{RECKON.pattern}</p>
         </Row>
         {/*
-          // GAP: no route stores an exam date; /options/choose takes {choice: 'A'|'B', topic}, not a date. Needs a backend route (e.g. POST /students/{sid}/exams). Exam-date buttons are local only for now.
+          // GAP: the exams and the missing date are sample (CS 205 is not the student's course), so nothing is posted about them.
+          // A route now exists (GET /api/calendar/student/{sid} `exams`, POST .../exams {course_id, exam_date}, DELETE .../exams/{id});
+          // wiring it needs a product call on which real course Today asks about, and it belongs with the Plan lane's calendar.
         */}
         <Row id="exams" icon="flag" tint="var(--c-lav)" title={`${next.course} ${next.what.split(':')[0]!.toLowerCase()} in ${next.inDays} days`} meta={`${next.what.split(': ')[1] ?? ''} · ${next.when}`}
           status={!s.examDate ? <span className="td-dot amber">1 date missing</span> : null} kicker="Exams" heading="Coming exams"

@@ -12,6 +12,7 @@ import { toast } from '@/base/glass'
 import { ALTS, CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT, type Card } from './data'
 import { act, dayDone, dealt, ics, left, proofDays, stepOf, today } from './state'
 import { AutoHeight, FoldX, MorphPill } from './Morph'
+import { NO_STEP, fetchStep } from './api'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 
@@ -40,6 +41,14 @@ interface View {
 
 const nextLabel = () => (dayDone(today) ? 'Finish' : 'Next')
 
+/** The minutes picker: on a live day, ask /today again for those minutes, and show its step only once it answers. */
+function pickTime(min: number) {
+  act.time(min)
+  const live = today.live
+  if (!live || live.data.step === undefined || today.scenario !== 'normal') return
+  void fetchStep(min).then((st) => { if (st && today.min === min && today.live === live) live.data.step = st })
+}
+
 /* ── the step ── */
 function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, setAlts: (b: boolean) => void): View {
   const s = today
@@ -48,7 +57,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
   const lead = {
     open: idle,
     node: (
-      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => v && act.time(Number(v))}>
+      <SegmentedControl className="ui-seg td-time" aria-label="Minutes you have" value={s.alt ? '' : String(s.min)} onValueChange={(v) => v && pickTime(Number(v))}>
         <SegmentedControlIndicator className="ui-seg-ind" />
         {TIMES.map((m) => {
           const capped = (s.scenario === 'slammed' || s.why === 'Too hard') && m > 5
@@ -104,7 +113,11 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       primary: { label: 'I’m done', onClick: () => { act.finish(); toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) } },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
-  return { title: st.title, subKey: `idle-${s.scenario}`, sub: CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
+  /* a live step says its own why; a live "no step today" has nothing to start */
+  const isLive = st.id.startsWith('live-')
+  if (st.id === NO_STEP) return { title: st.title, subKey: 'idle-none', sub: st.why, lead, primary: { label: 'Start', hidden: true } }
+  // GAP: the continuity line (B-63) is sample; no route supplies it, so a live step shows its own why instead.
+  return { title: st.title, subKey: `idle-${isLive ? st.id : s.scenario}`, sub: isLive ? st.why : CONTINUITY[s.scenario], lead, meta, primary: { label: `Start · ${st.min} min`, onClick: () => act.start() } }
 }
 
 /* ── a card ── */
