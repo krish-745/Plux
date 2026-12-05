@@ -2,7 +2,15 @@
 \section{Architecture}
 \covers{Engineering 10\%}
 \slot{Overview}{system diagram: services, stores, LLM gateway}
+\begin{figure*}[t]\centering
+\placeholder{\textwidth}{7.5cm}{Figure: Plux architecture}
+\caption{Plux architecture: services, stores and the single LiteLLM gateway.}
+\end{figure*}
 \slot{Core models}{LLM and embedding models, why these}
 \slot{Data flow}{from catalogue and evidence to plan and answer}
 \slot{Handling a conversation request}{one request end to end: intent, retrieval, tools, validation, reply}
+\begin{figure}[t]\centering
+\placeholder{\columnwidth}{7cm}{Figure: One request end to end}
+\caption{One request end to end: intent, retrieval, tool calls, deterministic validation, reply.}
+\end{figure}
 \reserve{5}

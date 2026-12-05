@@ -5,19 +5,35 @@
 \usepackage[margin=18mm,columnsep=7mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault} % Latin Modern Sans throughout
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[font=normalsize,labelfont=bf,skip=4pt]{caption}
 \usepackage[hidelinks]{hyperref}
+
+% House rule: no text below 10pt. Every smaller size maps to \normalsize.
+\let\small\normalsize \let\footnotesize\normalsize
+\let\scriptsize\normalsize \let\tiny\normalsize
 
 \input{teamcode.tex} % defines \teamcode; written by build.sh
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\textfloatsep}{10pt plus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt}
 
 % ---- skeleton helpers (remove once a section has real prose) ----
-\newcommand{\covers}[1]{{\small\color{gray}\textit{Rubric: #1}\par}\medskip}
-\newcommand{\slot}[2]{\subsection{#1}{\small\color{gray}[#2]\par}\vspace{1.2em}}
+\newcommand{\covers}[1]{{\color{gray}\textit{Rubric: #1}\par}\medskip}
+\newcommand{\slot}[2]{\subsection{#1}{\color{gray}[#2]\par}\vspace{1.2em}}
+% \placeholder{width}{height}{label}: dashed box where a figure or table will go.
+\newcommand{\placeholder}[3]{\begin{tikzpicture}
+  \draw[gray!60,dashed,rounded corners=2pt] (0,0) rectangle (#1-2pt,#2);
+  \node[gray,align=center,text width=0.8*#1] at (0.5*#1,0.5*#2) {#3};
+\end{tikzpicture}}
 \newcount\colsleft
 % \reserve{n}: end the section after exactly n columns (2 columns = 1 page).
 \newcommand{\reserve}[1]{\colsleft=#1\relax
