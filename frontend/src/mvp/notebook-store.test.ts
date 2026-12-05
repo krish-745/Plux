@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fromRow, type Row } from '@/riffs/notebook/v1/api'
-import { capture, isStored, isUnsent, mistakeFor, notebook, resetNotebook, retryUnsent, saveItemMistake, saveLine, saveMistake, saveScene, saveSide, saveTurn, toBody, unkeep } from './notebook'
+import { capture, isStored, isUnsent, mistakeFor, notebook, resetNotebook, retryUnsent, saveItemMistake, saveLine, saveMistake, saveScene, saveTypedMistake, saveSide, saveTurn, toBody, unkeep } from './notebook'
 
 /** A tiny stand-in for /api/students/{sid}/notebook: lists, saves and deletes rows. */
 function server() {
@@ -50,6 +50,14 @@ describe('one Notebook: every save writes to the server (T297)', () => {
     await settle(); await settle()
     const b = fromRow(s.rows[0]!)
     expect([b.kind, b.yours, b.right, b.skill]).toEqual(['question', 'Left', 'Right', 'AVL rotations'])
+  })
+
+  it('saves a typed mock answer as the words typed, with the right answer the server showed', async () => {
+    const s = server()
+    saveTypedMistake({ id: 'q-num', q: 'How many leaves has a full binary tree of 15 nodes?', skill: 'Trees' }, ' 7 ', '8')
+    saveTypedMistake({ id: 'q-blank', q: 'Blank one', skill: null }, '', undefined)
+    await settle(); await settle(); await settle()
+    expect(s.rows.map((r) => [r.source_id, r.content!.yours, r.content!.right])).toEqual([['q-num', ' 7 ', '8'], ['q-blank', 'No answer', undefined]])
   })
 
   it('keeps one block when the same source is saved twice, here and on the server', async () => {
