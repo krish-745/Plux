@@ -8,6 +8,7 @@
 import { api, get, liveOr, post, sid } from '@/api/client'
 import type { Skill } from '@/base/journey'
 import { DAYS, FACE, type Belief, type Branch, type KeepGroup, type Kept, type ProofState, type Source, type Sure } from './data'
+import { cleared, loadPass, loadPrefs, refused } from './api-prefs'
 import { decline, download, edit, forget, forgetAll, keep, record, type BeliefState } from './record'
 import { live, type LiveProof } from './state'
 
@@ -196,18 +197,23 @@ let started = false
 export function loadYou() {
   if (started || underTest()) return
   started = true
-  void loadModel()
+  void loadModel().then(() => loadPrefs())
+  void loadPass()
   void loadMemory()
 }
 
 /* ── memory actions: live ids call the route then re-read (PATCH and confirm change ids); sample ids stay local ── */
 const idOf = (k: string) => live.memIds[k]
+/** each memory action in the refusal line's words ("Couldn't save …") */
+const SAID: Record<string, string> = { confirm: 'that you want this kept', reject: 'that you don’t want this kept', edit: 'your edit', forget: 'the forget', 'forget-all': 'forget everything', pin: 'the pin', pause: 'the memory switch' }
 async function act(label: string, run: () => Promise<unknown>): Promise<boolean> {
   try {
     await run()
+    cleared('keeps')
     return true
   } catch (e) {
     console.warn(`[funda] you: ${label} failed`, e)
+    refused(SAID[label] ?? label, e, 'keeps')
     return false
   } finally {
     await loadMemory()
