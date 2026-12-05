@@ -37,6 +37,8 @@
 \input{companion/data2-figs}
 \input{companion/arch-figs}
 \input{companion/blue-figs}
+\input{companion/rev-a-figs}
+\input{companion/rev-b-figs}
 \input{teamcode.tex} % defines \teamcode; written by build.sh
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
@@ -44,12 +46,11 @@
 \titlespacing*{\section}{0pt}{10pt plus 2pt}{5pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
 \setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{3pt}
 \setlength{\textfloatsep}{10pt plus 2pt}
 \setlength{\dbltextfloatsep}{10pt plus 2pt}
 \algrenewcommand\algorithmiccomment[1]{\hfill{\color{black!55}$\triangleright$ #1}}
 
-% \todo{what is missing}: red marker for a claim the repo can't back yet. Remove all before submitting.
-\newcommand{\todo}[1]{{\color{red!75!black}\textbf{[TODO: #1]}}\typeout{FUNDA-TODO: #1}}
 % \placeholder{width}{height}{label}: dashed box where a figure will go.
 \newcommand{\placeholder}[3]{\begin{tikzpicture}
   \draw[gray!60,dashed,rounded corners=2pt] (0,0) rectangle (#1-2pt,#2);

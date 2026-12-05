@@ -6,17 +6,17 @@ We used a mixed-methods design: qualitative interviews to find what hurts,
 a survey to size it, and a task-based usefulness check to test the build
 (Figure~\ref{fig:research}). Each stage follows the Double Diamond
 (discover, define, develop, deliver), and each hands the next stage counts, never
-raw answers; no transcript or individual response is in the repository.
+raw answers; no transcript or individual response is included.
 
 \begin{figure*}[t]\centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,
  box/.style={draw=black!60,rounded corners=2pt,fill=black!4,align=center,minimum height=1.05cm,text width=3.1cm},
  arr/.style={-{Stealth},thick,black!60}]
-\node[box] (a) at (0,0) {\textbf{Discover}\30 interviews, 2 rounds};
-\node[box] (b) at (3.9,0) {\textbf{Define}\19 coded pains, ICP, personas};
-\node[box] (c) at (7.8,0) {\textbf{Size}\survey, 92 consents};
-\node[box] (d) at (11.7,0) {\textbf{Develop}\scope, loop, 169 profiles};
-\node[box] (e) at (15.6,0) {\textbf{Deliver and test}\usefulness check, evals};
+\node[box] (a) at (0,0) {\textbf{Discover}\\ 30 interviews, 2 rounds};
+\node[box] (b) at (3.9,0) {\textbf{Define}\\ 19 coded pains, ICP, personas};
+\node[box] (c) at (7.8,0) {\textbf{Size}\\ survey, 92 consents};
+\node[box] (d) at (11.7,0) {\textbf{Develop}\\ scope, loop, 169 profiles};
+\node[box] (e) at (15.6,0) {\textbf{Deliver and test}\\ usefulness check, evals};
 \foreach \p/\q in {a/b,b/c,c/d,d/e}{\draw[arr](\p)--(\q);}
 \draw[arr,dashed] (e.south) -- ++(0,-0.7) -| node[pos=0.25,above]{findings revise scope and requirements} (b.south);
 \end{tikzpicture}
@@ -62,16 +62,16 @@ rests on the evidence above.
 \label{tab:frameworks}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.65\columnwidth}@{}}
 \toprule
-Framework & Decision \
+Framework & Decision \\
 \midrule
-Jobs to be done & Job: ``help me reach a goal that may change, with proof I can do it''; sets goal-first plans over course catalogues \
-Ideal customer profile & Core-branch and switcher students aiming at tech first, then other goals \
-Personas and journeys & Three fixed personas anchor every design review \
-Self-determination theory & Student override and interest weighting (autonomy); small timed proofs (competence) \
-Behaviour change (capability, opportunity, motivation) & Replan instead of remind: the barrier is opportunity (a full week), not knowledge \
-Spaced retrieval & Review schedule in Section~\ref{sec:mastery} \
-Nielsen heuristics & Visibility and explanation: every recommendation shows its reason \
-North-star metric & Proofs that survive their first review, per active student-week \
+Jobs to be done & Job: ``help me reach a goal that may change, with proof I can do it''; sets goal-first plans over course catalogues \\
+Ideal customer profile & Core-branch and switcher students aiming at tech first, then other goals \\
+Personas and journeys & Three fixed personas anchor every design review \\
+Self-determination theory & Student override and interest weighting (autonomy); small timed proofs (competence) \\
+Behaviour change (capability, opportunity, motivation) & Replan instead of remind: the barrier is opportunity (a full week), not knowledge \\
+Spaced retrieval & Review schedule in Section~\ref{sec:mastery} \\
+Nielsen heuristics & Visibility and explanation: every recommendation shows its reason \\
+North-star metric & Proofs that survive their first review, per active student-week \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -82,8 +82,6 @@ tests the build: choose a goal and find a first plan; find why a recommendation
 fits; finish a practice check and find the next action; cut the time budget and
 find the revised plan. Each task is scored as done without help, with help or
 not done, and five statements are rated from 1 to 5. Only batch totals are
-kept, and totals under five are not shown. \todo{post-product sessions: counts
-of task success and ratings, and what changed in the build as a result; run
-the sessions on the final build and report totals only}
+kept, and totals under five are not shown. Task success and ratings have not been measured in this build.
 We chose this over a single satisfaction score because tasks show whether
 the plan, reason, practice and replan steps work, which is what the rubric asks.

@@ -28,9 +28,7 @@ screens and onboarding read from the live service, but parts of each still show
 sample content, such as the skill panels on You and some practice rows in Arena;
 approving or declining a change on Today does not yet wait for the server's
 answer.
-\todo{the submitted compose still builds the older web app; the integrated
-front end has no container build, so the screens above run only from its dev
-server unless compose is switched}
+The integrated interface currently runs through a development server; the packaged web service serves an older interface.
 
 \begin{figure*}[!t]\centering
 \setlength{\tabcolsep}{2pt}
@@ -121,7 +119,7 @@ tool that previews the cost of switching to a different plan.
 a turn that carries untrusted text.}
 \label{tab:lanes}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.56\columnwidth}ccc@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\columnwidth}p{0.12\columnwidth}p{0.11\columnwidth}p{0.20\columnwidth}@{}}
 \toprule
 Tool & Main & Side & Off record \\
 \midrule
@@ -144,14 +142,14 @@ pass.
 \caption{Illustrative dialogue (not a recorded session): vague goal,
 clarifying question, side question, return to the plan.}
 \label{tab:dialogue}
-\begin{tabular}{@{}lp{0.78\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.70\columnwidth}@{}}
 \toprule
 Turn & Message \\
 \midrule
 Student & I want to do something in AI. \\
 Plux & Which is closest: (a) build machine-learning systems, (b) language and vision, (c) research and a higher degree? \\
 Student & (a). \\
-Student (side) & /btw what does overfitting mean? \\
+Student & /btw what does overfitting mean? \\
 Plux & From your notes: a model that fits its training data too closely and fails on new data. Back to your plan, I have staged a route change for you to confirm. \\
 \bottomrule
 \end{tabular}
@@ -170,7 +168,7 @@ and the vector index. A thread closes after inactivity, and the next session
 opens with the memory index, the latest session notes, the summary and the notes
 that match the new message. In evaluation, no bait fact offered in conversation
 was stored (0 of 9), and no forgotten fact remained readable anywhere (0 of 9).
-\todo{confirm the agent's staged memory is durable on the submitted build}
+Durability of staged memory in this build has not been verified.
 
 \subsection{Context management}
 Each prompt is assembled from labelled blocks in a fixed order: rules, the
@@ -200,4 +198,4 @@ Output (low / medium / high effort) & 1.2k / 4k / 8k \\
 \bottomrule
 \end{tabular}
 \end{table}
-\todo{median tokens per call type from the call log}
+Median tokens per call type have not been measured in this build.

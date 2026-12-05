@@ -41,6 +41,10 @@ conversation. Our contributions are:
 \end{enumerate}
 
 \subsection{Users and survey findings}
+\begin{figure}[!t]\centering\resizebox{\columnwidth}{!}{\bridgeN}
+\caption{Of 92 respondents, 64 dropped a study plan last semester.}\label{fig:bridge}
+\end{figure}
+
 \begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\toolsN}
 \caption{Tools students use to study (survey Q21, 92 consenting responses; multiple answers allowed). AI chat tools lead coaching by 70 points. Groups are ours.}\label{fig:tools}
 \end{figure*}
@@ -49,8 +53,7 @@ Our users are undergraduate engineering students from the first to the final
 year who want a goal-directed plan and evidence of skill rather than another
 content library. To understand them we ran an anonymous, opt-in survey for
 students aged 18 or over. It received 97 responses, of which 92 gave consent;
-counts were computed by a script from a file kept outside the repository, so no
-individual answer ships with the submission (\texttt{data/survey\_summary.pdf}).
+counts were computed from anonymised responses; individual answers are not included.
 
 Five findings shaped the product, and Table~\ref{tab:survey} lists the counts
 behind them together with five further questions that bear on design. First,
@@ -86,7 +89,7 @@ and multiple-choice questions (Q10, Q17, Q21) allow more than one answer.
 \begin{table}[t]\centering
 \caption{Survey findings used in design (92 consenting responses).}
 \label{tab:survey}
-\begin{tabular}{@{}p{0.5\columnwidth}lrr@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.58\columnwidth}p{0.10\columnwidth}rr@{}}
 \toprule
 Finding & Q & $n$ & \% \\
 \midrule
@@ -128,6 +131,10 @@ options open; avoid wasted credits \\
 \end{table}
 
 \subsection{Requirements and acceptance criteria}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\moscowN}
+\caption{Requirements by priority (Must, Should, Could): what breaks the promise to the student if it is missing. Details are in Table~\ref{tab:req}.}\label{fig:moscow}
+\end{figure*}
+
 We prioritised requirements by two tests: whether a failure would cost the
 student's trust, and whether Adobe's brief demands it. \emph{Must}
 requirements break the product or the brief when they fail; \emph{should}
@@ -140,21 +147,21 @@ present status without rounding untested items up.
 \caption{Prioritised requirements, acceptance criteria, the evidence that motivates them and status at
 submission. Q numbers refer to the survey (Table~\ref{tab:survey}).}
 \label{tab:req}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.155\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
 \toprule
 Pri. & Requirement & Acceptance criterion & Basis & Status \\
 \midrule
 Must & Plans obey every hard rule & 100\% of plans pass the independent
-verifier; a rejected plan is never stored & Brief; 28\% unsure of minor rules (Q18) & Enforced in code \\
+verifier; a rejected plan is never stored & Brief; 28\% unsure of minor rules (Q18) & Enforced \\
 Must & Only real courses & Every course in a plan or reply exists in the
-knowledge base and is cited by code & Brief; 36\% chose an elective for easy grading (Q19) & Claims check on replies \\
+knowledge base and is cited by code & Brief; 36\% chose an elective for easy grading (Q19) & Reply checks \\
 Must & Plans adapt to change & Fewer hours, a better prerequisite score, a
 removed course or a new goal each move the plan as expected & 53\% changed goal (Q9); 70\% dropped a plan (Q15) & 422/422 cases
 (Sec.~\ref{sec:eval}) \\
 Must & Honest refusals & An infeasible request returns the blocking rule and a
-verified nearest alternative & Brief; 52\% pushed off their interests (Q13) & Enforced in code \\
+verified nearest alternative & Brief; 52\% pushed off their interests (Q13) & Enforced \\
 Must & Mastery from tested evidence & No self-report or practice tap alone can
-prove a skill & 63\% no timed practice (Q16) & Enforced in code \\
+prove a skill & 63\% no timed practice (Q16) & Enforced \\
 Must & Memory across sessions & Facts persist; unwanted facts are not stored;
 a forget leaves no trace & Brief; 70\% dropped a plan (Q15) & 0/9 bait stored; 0/9 leaks \\
 Should & Short placement & At most 12 questions & 27\% study 0 to 2 hours a week (Q14) & Capped at 8 \\
@@ -162,15 +169,19 @@ Should & Side questions & Answered from notes or declined, then back to the
 plan & 78\% use AI chat tools (Q21) & 0 invented; 20/20 returned \\
 Should & Fast first proof & First proven skill within 10 minutes & 36\% did nothing towards their goal (Q10) & Untested \\
 Should & Graceful failure & A model timeout never surfaces as an error &
-Brief & Fallbacks in code \\
-Should & Reproducible plans & Same state yields the same plan & Brief & Same plan hash on every run (fake-model mode) \\
+Brief & Fallbacks \\
+Should & Reproducible plans & Same state yields the same plan & Brief & Same hash (model off) \\
 Could & Responsiveness & First lesson in $\approx$3\,s; a plan in
-$\approx$10\,s & Brief & Routes without a model call: p95 184\,ms; real model \todo{measure} \\
+$\approx$10\,s & Brief & p95 184\,ms without model; real model unmeasured \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \subsection{Success metrics}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\kanoN}
+\caption{Kano view of the planned features: basic expectations, performance features and delighters. Placements are hypotheses to test with learners.}\label{fig:kano}
+\end{figure*}
+
 We measure whether students reach their goals with proven skills, not time spent
 in the app. Four metrics lead. \emph{Activation} is the share of new students
 whose first proven skill is logged within ten minutes of sign-up; the target is
@@ -189,4 +200,4 @@ second session against stored memory. A fifth operational check, grading
 agreement, is specified as 10 of 10 agreement between the code grader and a reference
 grading, and is untested. Engineering metrics (latency, cost per student,
 reproducibility) sit beneath these (Section~\ref{sec:eng}); the evaluation
-protocol is in Section~\ref{sec:eval}. \todo{name the logged events that compute activation and return}
+protocol is in Section~\ref{sec:eval}. The events needed to calculate activation and return have not been verified.

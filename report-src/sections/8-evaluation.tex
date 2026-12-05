@@ -2,8 +2,7 @@
 \section{Evaluation}
 \label{sec:eval}
 
-Our evaluation process is fully scripted. Every evaluation runs from the repository and writes a dated result file under
-\texttt{evals/out/}. Three methods are combined. \emph{Simulation} on synthetic
+Our evaluation process is fully scripted. Each evaluation records dated results. Three methods are combined. \emph{Simulation} on synthetic
 students of known true skill tests mastery and proof, because only known truth
 reveals when the system is confidently wrong. \emph{Metamorphic testing} of the
 planner changes one input and checks the direction of the change in the plan.
@@ -13,7 +12,7 @@ Figure~\ref{fig:results} report every result for which a dated file exists, and
 list explicitly what has not been measured.
 
 \begin{table*}[!t]\centering
-\caption{Recorded results, copied from the dated result files under \texttt{evals/}.}
+\caption{Recorded evaluation results.}
 \label{tab:results}
 \begin{tabular}{@{}p{0.14\textwidth}p{0.55\textwidth}p{0.23\textwidth}@{}}
 \toprule
@@ -32,9 +31,9 @@ Mastery & False proofs, previous rule (63 students, 3 seeds) & 6.7\% (sd 0.7) \\
 Engineering & Plan hash identical on every run; route p95 without a model call
 (fake-model mode, 17 Nov) & identical; 184\,ms (bar 400) \\
 Engineering & Provider down: template reply and explanation in time (fake-model mode) & pass \\
-Engineering & Latency and cost per student, real model & \todo{measure} \\
+Engineering & Latency and cost per student, real model & not measured in this build \\
 Transcript reading & Course, term, credits and grade read from made-up transcripts: 10 clean PDFs; 10 phone-style photos & 100\%; 100\% \\
-Data & Human accuracy audit of the knowledge base & \todo{measure} \\
+Data & Human accuracy audit of the knowledge base & not measured in this build \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -44,7 +43,7 @@ Data & Human accuracy audit of the knowledge base & \todo{measure} \\
 \caption{One row per area, one square per check. Filled squares passed in every counted run; the pink square is a measured rate; dashed squares are not measured yet.}
 \label{fig:results}
 \end{figure*}
-\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataRevision}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\reviseN}
 \caption{Simulated exam mark gain by reserved revision share. A 10\% share lifts the mark by about 0.28; more adds little.}\label{fig:revision}
 \end{figure*}
 \begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataFalseProof}
@@ -54,7 +53,7 @@ Data & Human accuracy audit of the knowledge base & \todo{measure} \\
 
 \section{Limitations}
 \begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataSeven}
-\caption{Goal changes: 53\% of surveyed students against 14\% of synthetic profiles. The generator is ticketed for a fix; read all synthetic-profile results with this gap in mind.}\label{fig:realsyn}
+\caption{Goal changes: 53\% of surveyed students against 14\% of synthetic profiles. Goal-change results from synthetic profiles are therefore a lower bound on coverage of this behaviour.}\label{fig:realsyn}
 \end{figure*}
 
 \label{sec:limits}
@@ -64,12 +63,10 @@ synthetic. They follow survey quotas, but they under-represent goal changes:
 14\% of profiles (23 of 169) include a goal change, against 53\% of survey
 respondents. The export holds 169 profiles, 144 that the evaluations ran on and 25
 supplementary ones, and the 23 with a goal history include 17 of the 25
-supplementary profiles. A generator change that raises the share is scheduled
-after the submission deadline (T289). Second,
+supplementary profiles. Results on goal change therefore cover this behaviour less often than the survey suggests. Second,
 the evidence weights and the proof threshold were chosen in simulation, not
 fitted to real learning data. Third, the current proof rule's false-proof rate
 on fresh seeds, real-model latency and cost, and the knowledge-base accuracy
 audit are not yet measured. Fourth, activation and return require real students
-over several weeks, which a two-week build cannot supply, although the product
-records the events needed to measure both from the first day. Fifth,
+over several weeks, which a two-week build cannot supply, and the events needed to calculate them have not been verified. Fifth,
 only 9.4\% of past-paper questions (306 of 3,268) are machine-checked so far.

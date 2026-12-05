@@ -6,7 +6,7 @@ Plux records each plan update as a version linked to the event that triggered
 it. Students can compare versions, see why the plan changed and undo changes.
 
 \subsection{Triggers and plan versions}
-\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\dataPlan}
+\begin{figure*}[!t]\centering\resizebox{\textwidth}{!}{\latencyN}
 \caption{Plan-change latency from p50 to p95 by trigger (simulation, one machine, no model). Goal switches are 1,148 ms slower at p50 than no-trigger turns.}\label{fig:planlat}
 \end{figure*}
 
@@ -23,13 +23,13 @@ were added, removed or moved, which skills were gained or lost, and why.
 \toprule
 Trigger & Fires when \\
 \midrule
-T1 Proficiency & a skill is proven \\
-T2 Struggle & ten attempts without three correct in a row \\
-T3 No proof & a module is completed without proof \\
-T4 Divergence & interest and evidence disagree (Eq.~\ref{eq:diverge}) \\
-T5 Override & the student changes interests or rules \\
-T6 Goal switch & the student changes goal \\
-T7 Admin edit & a course fact changes \\
+Proficiency & a skill is proven \\
+Struggle & ten attempts without three correct in a row \\
+No proof & a module is completed without proof \\
+Divergence & interest and evidence disagree (Eq.~\ref{eq:diverge}) \\
+Override & the student changes interests or rules \\
+Goal switch & the student changes goal \\
+Admin edit & a course fact changes \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -37,7 +37,7 @@ T7 Admin edit & a course fact changes \\
 \subsection{Interest versus grades}
 Interests and goals order the week and select target skills. Only tested
 evidence updates mastery estimates. For a goal with target level $g$ on its
-skills, trigger T4 fires when
+skills, the divergence trigger fires when
 \begin{equation}
 n \ge 4 \quad\text{and}\quad \Pr(m \ge g \mid \alpha,\beta) < 0.20,
 \label{eq:diverge}
@@ -130,13 +130,13 @@ the subsequent versions.
 \caption{Riya's plan across three versions. Terms 5 and 6 were empty before
 the third change.}
 \label{tab:example}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\columnwidth}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.23\columnwidth}>{\raggedright\arraybackslash}p{0.23\columnwidth}@{}}
 \toprule
-Version & Event & Term 3, 4 & Terms 5, 6 \\
+Ver. & Event & Terms 3, 4 & Terms 5, 6 \\
 \midrule
 v1 & first plan & CS201; MA204 & none \\
-v2 & T5, rejects MA204 & CS201; none & none \\
-v3 & T6, picks Option~B & CS201; none & MA201; ST202 \\
+v2 & Rejects MA204 & CS201; none & none \\
+v3 & Picks Option~B & CS201; none & MA201; ST202 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -149,13 +149,13 @@ because it is registered for the current term.
 Before version~3, Riya answers ten recursion questions at a score of 0.2
 without getting three right in a row. The wheel-spin rule uses the published
 threshold of ten attempts and counts them separately for each topic. A run of
-three correct answers ends the count. T2 updates only the week. A repair path
+three correct answers ends the count. The struggle trigger updates only the week. A repair path
 through arrays, pointers, the call stack and recursion replaces the lesson.
 Trees, dynamic programming and discrete graphs are deferred until after the
 repair. The same ten misses satisfy Eq.~\ref{eq:diverge}: Riya has at least
 four assessed answers and a low probability of reaching 0.7. Plux offers
 Option~A, a weekly repair path targeting 0.75, and Option~B, a data-analytics
-goal that requires no recursion. Riya chooses Option~B, which triggers T6.
+goal that requires no recursion. Riya chooses Option~B, which triggers a goal switch.
 The solver adds MA201 and ST202 in terms~5 and~6 without further removals.
 Option~A would have rebuilt only the week.
 
@@ -189,4 +189,4 @@ in 96 of 96 cases, and a goal switch changed the plan in all 132 cases. The
 fifth test checks whether an examination within 10 days triggers a sprint
 week. The stored run predates the hook for this behaviour and reports it as
 unimplemented.
-\todo{rerun the metamorphic suite on the submitted build, with the core loop live and the exam-date relation}
+The current build and examination-date relation have not been evaluated by the metamorphic suite.
