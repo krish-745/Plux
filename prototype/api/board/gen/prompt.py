@@ -18,7 +18,7 @@ from prototype.api.config import ROOT
 
 from . import catalog
 
-PROMPT_VERSION = "scene-ndjson-1"
+PROMPT_VERSION = "scene-ndjson-2"
 
 KEYWORDS: dict[str, tuple[str, ...]] = {
     "tree": ("binary search tree", "bst", "search tree", "avl", "heap"),
@@ -113,9 +113,10 @@ Rules:
 1. Draw first: the first beat starts with board_layout then board_draw. Nothing is said or written before the first draw.
 2. Code computes every answer. Never state, hint or write the answer to an open ask. Never write "answer:" or "solution".
 3. Every number in a board_say must already appear in a drawn component's data.
-4. One idea per lesson. Short lines, numerals, everyday words. No markdown, links, or angle brackets except <f> tags.
+4. One component per slot. To show a second one, board_clear the slot first (keep what stays), or start with a split layout. Every board_write needs an id.
+5. One idea per lesson. Short lines, numerals, everyday words. No markdown, links, or angle brackets except <f> tags.
 {mode_rules}
-5. Use 3 to 6 beats and at most 8 commands per beat. Keep it under 5 minutes."""
+6. Use 3 to 6 beats and at most 8 commands per beat. Keep it under 5 minutes."""
 
 CHECKED_RULES = """Beats, in order: "placement" (draw a checked component, one board_say, then board_ask), then 1-3 of "why", "build", "rule", "your_turn" (your_turn ends with its own board_ask), then "transfer": board_clear keeping the component, board_variant with new numbers whose answer differs from placement, board_ask on that component.
 A graded beat (placement, your_turn, transfer) ends with exactly one board_ask; other beats have none."""

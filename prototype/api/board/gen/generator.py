@@ -50,6 +50,7 @@ def ensure_call_type() -> None:
 class Stats:
     source: str = "model"
     mode: str = "checked"
+    first_piece_ms: int | None = None    # the first text chunk from the door
     first_command_ms: int | None = None
     first_beat_ms: int | None = None
     total_ms: int | None = None
@@ -167,6 +168,8 @@ class SceneRun:
         stream = self.stream_fn(self.msgs)
         try:
             for piece in stream:
+                if self.stats.first_piece_ms is None and piece.strip():
+                    self.stats.first_piece_ms = self._ms()
                 for ev in parser.feed(piece):
                     yield from self._event(ev)
                 if self.sc.finished:

@@ -163,6 +163,9 @@ class StreamCompiler:
             raise SceneRejected(f"L1: {_first_error(exc)}") from exc
         if not self.drawn and not isinstance(cmd, (Layout, Draw)):
             raise SceneRejected("G1: draw the component before any narration or marks")
+        if isinstance(cmd, Draw) and any(self.c.locations.get(i) == cmd.slot
+                                         for i in {*self.c.components, *self.c.explain}):
+            raise SceneRejected("G5: that slot already holds a component; board_clear it or use another slot")
         if isinstance(cmd, Say):
             words = len(cmd.text.split())
             sentences = len([s for s in re.split(r"(?<=[.!?])\s+", cmd.text.strip()) if s])

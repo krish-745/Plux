@@ -216,11 +216,13 @@ def _ready():
     ({"command": "board_point", "target": "ghost"}, "L2"),
     ({"command": "board_say", "text": 'Look at <f ref="nope">this</f>.'}, "L2"),
     ({"command": "board_say", "text": "The answer is right of 6."}, "L6"),
-    ({"command": "board_draw", "id": "ex", "slot": "main", "data": TREE}, "L1"),
+    ({"command": "board_write", "id": "ex", "slot": "main", "content": "Hi"}, "L1"),
     ({"command": "board_draw", "id": "two", "slot": "left", "data": TREE}, "L2"),
-    ({"command": "board_draw", "id": "b", "slot": "main", "data": {"component": "tree", "keys": [1, 1], "insert": 2}},
+    ({"command": "board_variant", "component_id": "ex", "data": {"component": "tree", "keys": [1, 1], "insert": 2}},
      "L1"),
     ({"command": "board_fly", "id": "x"}, "L1"),
+    ({"command": "board_draw", "id": "s", "slot": "main", "data": {"component": "steps", "items": ["a", "b"]}},
+     "G5"),
 ])
 def test_each_line_is_linted_on_arrival_and_leaves_state_unchanged(cmd, rule):
     sc = _ready()
