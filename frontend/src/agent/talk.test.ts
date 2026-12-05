@@ -44,6 +44,12 @@ describe('parseTurnStream', () => {
     expect(r.sources.map((s) => s.label)).toEqual(['CLRS ch. 11, p. 253', 'Hashing lecture'])
   })
 
+  it('leaves a reply with no cites exactly as sent (code, spacing)', () => {
+    const code = 'Use `x ? y : z` here.\n    if (a) {  b  }'
+    const r = parseTurnStream(sse({ type: 'text', delta: code }, { type: 'done', turn_id: 't', fallback: false, cites: [], sources: [] }))
+    expect(r.text).toBe(code)
+  })
+
   it('throws when the stream has no text', () => {
     expect(() => parseTurnStream(sse({ type: 'done', turn_id: null, fallback: true }))).toThrow()
   })
@@ -72,6 +78,6 @@ describe('holdOffLine', () => {
     expect(holdOffLine({ enabled: false, stt: {} })).toMatch(/Voice is off/)
   })
   it('stays off with its own line when speech is on, because there is no speech-to-text runtime yet', () => {
-    expect(holdOffLine({ enabled: true, stt: { engine: 'whisper', device: 'wasm' } })).toMatch(/isn’t ready/)
+    expect(holdOffLine({ enabled: true, stt: { engine: 'whisper', device: 'wasm' } })).toMatch(/can’t hear speech yet/)
   })
 })

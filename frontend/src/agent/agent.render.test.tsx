@@ -132,7 +132,7 @@ describe('the voice room, live (T263, C38)', () => {
     await act(async () => void vi.advanceTimersByTime(100))
   }
 
-  it('labels a fallback reply as a backup line, under the orb and in the transcript', async () => {
+  it('labels a fallback reply as a stand-in, under the orb and in the transcript', async () => {
     render(<LiveRoom reply={async () => ({ text: 'I’ll have that in a moment.', fallback: true })} />)
     await typeOne('Why this order?')
     expect(screen.getByText(FALLBACK_LABEL)).toBeTruthy()
@@ -152,6 +152,16 @@ describe('the voice room, live (T263, C38)', () => {
     await act(async () => void vi.advanceTimersByTime(3000))
     expect(screen.getAllByText(UNREACHED_LINE).length).toBeGreaterThan(0)
     expect(screen.queryByText(SCRIPT[1]!.them)).toBeNull()
+    // The input stays open after a failure, turn after turn (it used to lock once the script ran out).
+    for (const n of [2, 3]) {
+      const box = screen.getByLabelText('Your answer') as HTMLInputElement
+      expect(box.placeholder).toBe('Type your reply')
+      act(() => fireEvent.change(box, { target: { value: `Again ${n}` } }))
+      expect((box.closest('form')!.querySelector('button[type="submit"]') as HTMLButtonElement).disabled).toBe(false)
+      await act(async () => void fireEvent.submit(box.closest('form')!))
+      await act(async () => void vi.advanceTimersByTime(100))
+    }
+    expect(screen.getAllByText(UNREACHED_LINE).length).toBeGreaterThanOrEqual(2)
   })
 
   it('with holdOff, the hold button is off, Space sends nothing, and the line says why', async () => {

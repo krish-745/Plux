@@ -41,8 +41,8 @@ export function parseTurnStream(raw: string): PluxReply {
   }
   const cites = Array.isArray(done?.cites) ? done.cites.filter((c): c is string => typeof c === 'string') : []
   const sources = Array.isArray(done?.sources) ? done.sources.filter(isSource) : []
-  for (const c of cites) text = text.split(`[${c}]`).join('')
-  text = text.replace(/ +([.,;:?!])/g, '$1').replace(/ {2,}/g, ' ').trim()
+  for (const c of cites) text = text.split(` [${c}]`).join('').split(`[${c}]`).join('')
+  text = text.trim()
   if (!text) throw new Error('Plux returned no text')
   return { text, turnId: done?.turn_id ?? undefined, fallback: Boolean(done?.fallback), lane: done?.lane, cites, sources }
 }
@@ -92,5 +92,5 @@ export function holdOffLine(cfg: SpeechConfig | null): string | null {
   if (!cfg || !cfg.enabled) return 'Voice is off on this server. Type instead.'
   // GAP: speech-to-text runs in the browser (config.stt.device "wasm"), and this build has no STT runtime to load it,
   // and the server has no audio route to send speech to. Until one lands, a live call can't hear the student.
-  return 'Speaking isn’t ready in this build yet. Type instead.'
+  return 'Plux can’t hear speech yet. Type instead.'
 }

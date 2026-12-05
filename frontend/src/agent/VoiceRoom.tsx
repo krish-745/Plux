@@ -45,7 +45,7 @@ export interface CallReply {
 export type CallTurn = Turn & { fallback?: boolean; sources?: CallSource[] }
 
 /** Labels a stand-in reply wherever the reply shows. */
-export const FALLBACK_LABEL = 'Backup line. The model didn’t answer this one.'
+export const FALLBACK_LABEL = 'The model didn’t answer, so this is a stand-in reply.'
 export const UNREACHED_LINE = 'I couldn’t reach Plux just now. Try again in a moment.'
 
 /* ---------- The level the glow follows ---------- */
@@ -208,7 +208,7 @@ export function useCall(
         const got = await onSend(text.trim(), n - 1)
         const reply: CallReply | undefined = typeof got === 'string' ? (got ? { text: got } : undefined) : got
         if (reply?.text) {
-          const extra = { ...(reply.fallback ? { fallback: true, name: 'Plux (backup line)' } : {}), ...(reply.sources?.length ? { sources: reply.sources } : {}) }
+          const extra = { ...(reply.fallback ? { fallback: true, name: 'Plux (stand-in)' } : {}), ...(reply.sources?.length ? { sources: reply.sources } : {}) }
           setTurns((ts) => [...ts, { who: 'them', text: reply.text, at: stamp(), ...extra }])
           setLiveChat(true)
           live.current.liveChat = true
@@ -236,7 +236,7 @@ export function useCall(
     setEnded(true)
   }
   const cut = mood === 'ready' && turns[turns.length - 1]?.cut
-  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || !!script[step]?.you), start, press, send, end }
+  return { mood: (cut ? 'interrupted' : mood) as Mood, turns, started, ended, waiting: !!started && !ended && mood === 'ready' && (liveChat || !!opts.live || !!script[step]?.you), start, press, send, end }
 }
 
 /* ---------- The room ---------- */
@@ -332,7 +332,7 @@ export default function VoiceRoom({ title, role, stepOut, them = 'Plux', call, l
               type="button"
               className="pill accent"
               onClick={() => {
-                if (mode === 'voice' && mic.supported) void mic.start()
+                if (mode === 'voice' && mic.supported && !holdOff) void mic.start()
                 call.start()
               }}
             >
