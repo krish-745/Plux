@@ -24,7 +24,7 @@
 .ar1-roster { flex: 0 1 auto; min-height: 0; margin: -4px -6px 0; padding: 4px 6px 12px; overflow-y: auto; scrollbar-width: none; mask: linear-gradient(#000 calc(100% - 20px), transparent); }
 .ar1-roster::-webkit-scrollbar { display: none; }
 .ar1-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.ar1-stage > .ak-ring-wrap { --ak-ring-h: 318px; width: min(100%, 820px); align-self: center; margin-block: auto; }
+.ar1-stage > .ak-ring-wrap { --ak-ring-h: 250px; width: min(100%, 660px); align-self: center; margin-block: auto; }
 
 /* ---------- The Studio: five workspaces as cells, under the roster ---------- */
 .ar1-studio { display: grid; gap: 4px; padding-top: clamp(16px, 4vh, 40px); }
@@ -62,8 +62,8 @@
 
 /* the bell dims everything but the ring: the room goes dark around the fight */
 /* (the record dims too: only the ring is lit) */
-.ar1-head, .ar1-roster, .ar1-studio, .ar1-played { transition: filter 420ms var(--m-out); }
-.ar1-page:not([data-bell='idle']) :is(.ar1-head, .ar1-roster, .ar1-studio, .ar1-played) { filter: brightness(0.45) saturate(0.6); }
+.ar1-head, .ar1-roster, .ar1-studio, .ar1-tron { transition: filter 420ms var(--m-out); }
+.ar1-page:not([data-bell='idle']) :is(.ar1-head, .ar1-roster, .ar1-studio, .ar1-tron) { filter: brightness(0.45) saturate(0.6); }
 @media (prefers-reduced-motion: reduce) {
   .ar1-stage[data-bell='go'] :is(.ak-cells, .ak-axis) { animation: none; }
 }
@@ -181,8 +181,7 @@
 @media (max-height: 800px) {
   .ar1-page { padding-top: 116px; }
   .ar1-head { margin-bottom: 22px; }
-  .ar1-played { margin-bottom: 56px; }
-  .ar1-stage > .ak-ring-wrap { --ak-ring-h: 260px; width: min(100%, 700px); }
+  .ar1-stage > .ak-ring-wrap { --ak-ring-h: 200px; width: min(100%, 560px); }
   .ar1-stage .ak-tape { --ak-row: 25px; --ak-cell-h: 13px; }
   .ar1-stage .ak-tape-rows { gap: 3px; }
   .ar1-side .ak-roster-list { gap: 8px; }
@@ -212,39 +211,68 @@ html[data-edition='mvp'][data-plux-out] header.top:not(.no-m) { padding-right: c
   .ar1-stage[data-plux='ring'] .ak-ref-call { animation: none; }
 }
 
-/* ── The screen cube over the ring (Jumbotron in Arena.tsx; lead, 5 Dec, after WWE's hung screens): three faces, the
-   sides angled away, hung on two cables from the top of the page, with a lit band running every match under it.
-   The faces are screens, so they carry a faint LED pitch; nothing else on the page does. ── */
+/* ── The screens over the ring (Jumbotron in Arena.tsx; lead, 5 Dec, after WWE's and AEW's hung screens): a cube of
+   three LED screens in one black housing, the sides angled back round the ring, hung on two cables, with a ring of
+   LEDs under it running every match. Every face is the same housing: one bezel, one radius, so the joins meet. The
+   screens are the only place on the page with an LED pitch, because they are screens. ── */
 .ar1-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ar1-tron { --tron-face: #0c1210; --tron-edge: rgb(var(--paper-rgb) / 0.1); position: relative; display: grid; justify-items: center; gap: 6px; align-self: center; width: min(100%, 600px); margin: 4px 0 28px; animation: ar1-tron-lower 720ms var(--m-out) both; }
-/* the cables it hangs from */
-.ar1-tron::before, .ar1-tron::after { content: ''; position: absolute; bottom: 100%; width: 2px; height: 120px; background: linear-gradient(rgb(var(--paper-rgb) / 0), rgb(var(--paper-rgb) / 0.22)); }
-.ar1-tron::before { left: 30%; }
-.ar1-tron::after { right: 30%; }
-.ar1-tron-box { display: flex; align-items: stretch; justify-content: center; perspective: 900px; }
-.ar1-tron-face { position: relative; display: grid; place-content: center; padding: 12px 16px; background: radial-gradient(circle at 1px 1px, rgb(var(--paper-rgb) / 0.05) 0.6px, transparent 1px) 0 0 / 3px 3px, var(--tron-face); border: 1px solid var(--tron-edge); box-shadow: 0 10px 24px rgb(0 0 0 / 0.4); }
-.ar1-tron-main { z-index: 1; padding: 12px 18px 10px; border-radius: var(--r-md); }
-.ar1-tron-main .ak-record { width: 336px; }
-.ar1-tron-l, .ar1-tron-r { justify-items: center; gap: 2px; width: 96px; text-align: center; }
-.ar1-tron-l { margin-right: -2px; border-radius: var(--r-md) 0 0 var(--r-md); transform: rotateY(28deg); transform-origin: right center; }
-.ar1-tron-r { margin-left: -2px; border-radius: 0 var(--r-md) var(--r-md) 0; transform: rotateY(-28deg); transform-origin: left center; }
-.ar1-tron-face small { color: var(--faint); font: 600 var(--t-micro)/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; }
-.ar1-tron-face > b { color: var(--paper); font: 800 34px/1 var(--display, var(--ui)); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.ar1-tron-r > b { color: var(--brand-amber); }
-/* the band under the cube: every match, newest first, rolling slowly; a hover holds it */
-.ar1-tron-band { position: relative; width: 82%; height: 26px; overflow: hidden; border-radius: 6px; background: var(--tron-face); border: 1px solid var(--tron-edge); mask: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
-.ar1-tron-roll { display: flex; width: max-content; height: 100%; animation: ar1-tron-roll 60s linear infinite; }
+.ar1-tron { --tron-housing: #0d0f10; --tron-led: #040606; --tron-r: 10px; --tron-h: 124px; position: relative; display: grid; justify-items: center; gap: 10px; align-self: center; width: min(100%, 680px); margin: 0 0 64px; animation: ar1-tron-lower 820ms var(--m-out) both; }
+/* the cables */
+.ar1-tron::before, .ar1-tron::after { content: ''; position: absolute; bottom: calc(100% - 2px); width: 2px; height: 40px; background: linear-gradient(rgb(var(--paper-rgb) / 0), rgb(var(--paper-rgb) / 0.24)); }
+.ar1-tron::before { left: calc(50% - 150px); }
+.ar1-tron::after { right: calc(50% - 150px); }
+.ar1-tron-cube { position: relative; display: flex; justify-content: center; perspective: 1000px; filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.5)); }
+/* the housing: the same bezel and radius on every face */
+.ar1-tron-face { height: var(--tron-h); padding: 6px; box-sizing: border-box; border-radius: var(--tron-r); background: var(--tron-housing); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.08), inset 0 0 0 1px rgb(var(--paper-rgb) / 0.05); }
+.ar1-tron-main { z-index: 1; width: 320px; }
+.ar1-tron-l, .ar1-tron-r { width: 184px; }
+/* the sides turn back from the main screen's edges and tuck behind it, so no join shows */
+.ar1-tron-l { margin-right: -14px; transform: rotateY(34deg); transform-origin: right center; }
+.ar1-tron-r { margin-left: -14px; transform: rotateY(-34deg); transform-origin: left center; }
+/* the screen: black LEDs, the picture lit on them, the pitch drawn over it */
+.ar1-tron-screen { position: relative; display: grid; place-content: center; justify-items: center; gap: 6px; height: 100%; overflow: hidden; border-radius: calc(var(--tron-r) - 5px); background: radial-gradient(120% 90% at 50% 0%, rgb(var(--paper-rgb) / 0.05), transparent 60%), var(--tron-led); color: var(--paper); text-align: center; animation: ar1-tron-on 520ms var(--m-out) both; }
+.ar1-tron-screen > * { position: relative; text-shadow: 0 0 12px rgb(var(--paper-rgb) / 0.35); }
+.ar1-tron-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at center, transparent 0.9px, rgb(0 0 0 / 0.22) 1.3px) 0 0 / 3px 3px; mix-blend-mode: multiply; }
+.ar1-tron-screen small { color: rgb(var(--paper-rgb) / 0.72); font: 700 var(--t-micro)/1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; }
+.ar1-tron-num { color: #fff; font: 800 38px/0.95 var(--display, var(--ui)); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ar1-tron-num.is-amber { color: var(--brand-amber); text-shadow: 0 0 12px color-mix(in srgb, var(--brand-amber) 45%, transparent); }
+.ar1-tron-meta { color: rgb(var(--paper-rgb) / 0.8); font: 500 var(--t-caption)/1.2 var(--ui); }
+/* the main screen: the opponent, its icon in its tile, its name as the loudest thing on the page's right */
+.ar1-tron-opp { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-width: 0; padding: 0 12px; box-sizing: border-box; }
+.ar1-tron-opp > b { color: #fff; font: 800 20px/1.15 var(--display, var(--ui)); letter-spacing: -0.01em; white-space: nowrap; text-shadow: 0 0 14px rgb(var(--paper-rgb) / 0.55), 0 0 2px rgb(var(--paper-rgb) / 0.6); text-align: left; }
+.ar1-tron-ic { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border-radius: var(--r-sm, 10px); background: rgb(var(--paper-rgb) / 0.14); color: #fff; }
+/* the record's cells on the left screen: lit, unlit, amber, dashed, as the record keeps them */
+.ar1-tron-cells { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 14px); gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ar1-tron-cells button { all: unset; box-sizing: border-box; display: block; width: 14px; height: 10px; border-radius: 2px; cursor: pointer; transition: transform var(--m-press) var(--m-out); }
+.ar1-tron-cells button[data-state='counted'] { background: var(--paper); box-shadow: 0 0 6px rgb(var(--paper-rgb) / 0.45); }
+.ar1-tron-cells button[data-state='practice'] { box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.55); }
+.ar1-tron-cells button[data-state='split'] { background: var(--brand-amber); box-shadow: 0 0 6px color-mix(in srgb, var(--brand-amber) 50%, transparent); }
+.ar1-tron-cells button[data-state='grading'] { outline: 1.5px dashed rgb(var(--paper-rgb) / 0.45); outline-offset: -1.5px; }
+@media (hover: hover) and (pointer: fine) { .ar1-tron-cells button:hover { transform: scale(1.25); } }
+.ar1-tron-cells button:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+/* the ring of LEDs under the cube */
+.ar1-tron-band { position: relative; width: 100%; height: 30px; overflow: hidden; padding: 4px; box-sizing: border-box; border-radius: 8px; background: var(--tron-housing); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.08), 0 10px 20px rgb(0 0 0 / 0.35); }
+.ar1-tron-band::before { content: ''; position: absolute; inset: 4px; z-index: 0; border-radius: 4px; background: var(--tron-led); }
+.ar1-tron-band::after { content: ''; position: absolute; inset: 4px; z-index: 2; border-radius: 4px; pointer-events: none; background: radial-gradient(circle at center, transparent 0.9px, rgb(0 0 0 / 0.22) 1.3px) 0 0 / 3px 3px, linear-gradient(to right, var(--tron-led), transparent 40px, transparent calc(100% - 40px), var(--tron-led)); }
+.ar1-tron-roll { position: relative; z-index: 1; display: flex; width: max-content; height: 100%; animation: ar1-tron-roll 70s linear infinite; }
 .ar1-tron-band:hover .ar1-tron-roll { animation-play-state: paused; }
 .ar1-tron-run { display: flex; align-items: center; }
-.ar1-tron-tick { display: inline-flex; align-items: center; gap: 6px; padding: 0 22px; color: var(--soft); font: 500 var(--t-caption)/1 var(--ui); white-space: nowrap; }
-.ar1-tron-tick > b { color: var(--paper); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: var(--t-micro); }
+.ar1-tron-tick { display: inline-flex; align-items: center; gap: 7px; padding: 0 24px; color: rgb(var(--paper-rgb) / 0.88); font: 600 var(--t-caption)/1 var(--ui); white-space: nowrap; text-shadow: 0 0 8px rgb(var(--paper-rgb) / 0.3); }
+.ar1-tron-tick > b { color: var(--paper); font-size: var(--t-micro); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .ar1-tron-tick[data-state='split'] > b { color: var(--brand-amber); }
-.ar1-tron-tick[data-state='grading'] > b { color: var(--faint); }
-.ar1-tron-tick + .ar1-tron-tick::before { content: ''; width: 4px; height: 4px; margin-right: 18px; border-radius: 50%; background: rgb(var(--paper-rgb) / 0.25); order: -1; }
-@keyframes ar1-tron-lower { from { opacity: 0; translate: 0 -36px; } }
+.ar1-tron-tick[data-state='grading'] > b { color: rgb(var(--paper-rgb) / 0.5); }
+.ar1-tron-tick + .ar1-tron-tick::before { content: ''; order: -1; width: 4px; height: 4px; margin-right: 20px; border-radius: 50%; background: var(--brand-amber); box-shadow: 0 0 6px var(--brand-amber); }
+@keyframes ar1-tron-lower { from { opacity: 0; translate: 0 -48px; } }
+@keyframes ar1-tron-on { from { opacity: 0.2; filter: brightness(2.2) blur(2px); } }
 @keyframes ar1-tron-fade { from { opacity: 0; } }
 @keyframes ar1-tron-roll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .ar1-tron { animation: ar1-tron-fade 160ms linear both; }
+  .ar1-tron, .ar1-tron-screen { animation: ar1-tron-fade 160ms linear both; }
   .ar1-tron-roll { animation: none; }
+}
+/* a short window: the screens give way too, after their own rules so these win */
+@media (max-height: 800px) {
+  .ar1-tron { --tron-h: 108px; margin-bottom: 44px; }
+  .ar1-tron-num { font-size: 30px; }
+  .ar1-tron-screen { gap: 4px; }
 }

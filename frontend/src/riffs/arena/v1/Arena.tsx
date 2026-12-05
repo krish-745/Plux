@@ -52,7 +52,7 @@ import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import { agent } from '@/agent/agent'
 import ArenaScreen from '@/mvp/ArenaScreen'
-import { EnterKey, Record, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
+import { EnterKey, Ring, Roster, Tape, hardest, type Bell, type Opponent, type PlayedMatch } from '@/base/arena'
 import type { MoodId } from '@/base/moods'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
@@ -170,7 +170,7 @@ function usePluxToRing() {
 
 const TICK_WORD: Record<PlayedMatch['state'], string> = { counted: 'Counted', practice: 'Practice', split: 'Split', grading: 'Grading' }
 
-function Jumbotron({ onOpen }: { onOpen: (m: PlayedMatch) => void }) {
+function Jumbotron({ o, onOpen }: { o: Opponent; onOpen: (m: PlayedMatch) => void }) {
   const counted = PLAYED.filter((m) => m.state === 'counted').length
   const ticks = [...PLAYED].reverse()
   const line = (copy: boolean) => (
@@ -183,21 +183,43 @@ function Jumbotron({ onOpen }: { onOpen: (m: PlayedMatch) => void }) {
     </span>
   )
   return (
-    <section className="ar1-tron" aria-labelledby="ar1-played">
-      <h2 id="ar1-played" className="ar1-sr">Played, {PLAYED.length} matches, {counted} counted</h2>
-      <div className="ar1-tron-box">
-        <div className="ar1-tron-face ar1-tron-l" aria-hidden="true">
-          <small>Played</small>
-          <b>{PLAYED.length}</b>
+    <section className="ar1-tron" aria-label="The arena's screens">
+      <div className="ar1-tron-cube">
+        {/* left screen: the record, a cell a match, each opening its report */}
+        <div className="ar1-tron-face ar1-tron-l">
+          <div className="ar1-tron-screen">
+            <small>Played</small>
+            <b className="ar1-tron-num">{PLAYED.length}</b>
+            <ol className="ar1-tron-cells" aria-label={`${PLAYED.length} matches played`}>
+              {PLAYED.map((m) => (
+                <li key={m.id}>
+                  <button type="button" data-state={m.state} aria-label={`${m.o.title}, ${m.when}: ${TICK_WORD[m.state]}. ${m.headline}`} data-tip={`${m.o.title}, ${m.when.toLowerCase()}`} onClick={() => onOpen(m)} />
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
+        {/* the main screen: who you face next, loud */}
         <div className="ar1-tron-face ar1-tron-main">
-          <Record matches={PLAYED} onOpen={onOpen} />
+          <div className="ar1-tron-screen" key={o.id}>
+            <small>Next opponent</small>
+            <span className="ar1-tron-opp">
+              <span className="ar1-tron-ic"><Icon name={o.icon} size={22} /></span>
+              <b>{o.title}</b>
+            </span>
+            <span className="ar1-tron-meta">{o.who} · {o.mins} min{o.timed ? ' · timed' : ''}</span>
+          </div>
         </div>
-        <div className="ar1-tron-face ar1-tron-r" aria-hidden="true">
-          <small>Counted</small>
-          <b>{counted}</b>
+        {/* right screen: what counted */}
+        <div className="ar1-tron-face ar1-tron-r">
+          <div className="ar1-tron-screen">
+            <small>Counted</small>
+            <b className="ar1-tron-num is-amber">{counted}</b>
+            <span className="ar1-tron-meta">of {PLAYED.length} toward proof</span>
+          </div>
         </div>
       </div>
+      {/* the ring of LEDs under it: every match, newest first */}
       <div className="ar1-tron-band">
         <div className="ar1-tron-roll">
           {line(false)}
@@ -298,7 +320,7 @@ function Home({ goal, setGoal, onEnter, onStudio }: { goal: GoalId; setGoal: (g:
         <section className="ar1-stage" data-bell={bell} data-plux={plux} aria-label="The match">
           {/* the record hangs over the ring like an arena's screen cube (lead, 5 Dec: WWE's big screens): played on the
               left face, the cells in the middle, counted on the right, and every match running on the band under it */}
-          <Jumbotron onOpen={setOpen} />
+          <Jumbotron o={o} onOpen={setOpen} />
           <Ring
             bell={bell}
             referee={{ call, mood }}
