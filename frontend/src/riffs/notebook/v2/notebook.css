@@ -99,6 +99,10 @@
 .nbr-mix p { margin: 0; color: var(--soft); font-size: var(--t-small); line-height: 1.4; }
 .nbr-mix-pick,
 .nbr-mix-foot { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+/* a picked book reads as picked, not as a hover (6 Dec: picks looked unchanged, so Make the mix seemed dead) */
+.nbr-mix-book { display: inline-flex; align-items: center; gap: 6px; }
+.nbr-mix-book.picked { background: color-mix(in oklab, var(--brand-amber) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--brand-amber); color: var(--text); }
+.nbr-mix-book.picked svg { color: var(--brand-amber); }
 
 /* ---------- Scenes drawn again (scenes.tsx): lines draw in, nodes follow ---------- */
 .nbr-edge { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nbr-draw 420ms var(--ease-settle) both; animation-delay: calc(var(--k) * 160ms + 80ms); }

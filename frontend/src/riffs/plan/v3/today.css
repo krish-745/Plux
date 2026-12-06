@@ -120,3 +120,24 @@
 .pl-step-live .pl-fit { display: block; height: auto; line-height: 1.35; }
 /* a long step name wraps to two lines inside the note, clear of the Tonight panel */
 .pl-tnote-name b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 280px; white-space: normal; }
+
+/* ── Today as a list (List.tsx) and the Trail | List toggle ── */
+.pl-view { width: fit-content; margin-top: 20px; }
+.pl-plan { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pl-plan-day { padding: 14px 16px; border-radius: 16px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.pl-plan-day.now { background: color-mix(in oklab, var(--brand-amber) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand-amber) 40%, transparent); }
+.pl-plan-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.pl-plan-h b { font-size: var(--t-body); font-weight: 600; }
+.pl-plan-h b span { font-weight: 400; color: var(--faint); }
+.pl-plan-sum { margin-left: auto; font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; }
+.pl-plan-tag { font-style: normal; font-size: var(--t-caption); padding: 1px 8px; border-radius: 999px; background: rgb(var(--paper-rgb) / 0.08); color: var(--soft); }
+.pl-plan-busy, .pl-plan-empty { margin: 0 0 4px; }
+.pl-plan-next { margin: 10px 0 -4px; padding: 0 4px; font-size: var(--t-body); font-weight: 500; color: var(--soft); }
+.pl-plan-ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.pl-li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 38px; padding: 4px 0; border-top: 1px solid var(--line); }
+.pl-li:first-child { border-top: 0; }
+.pl-li:has(.pl-li-go) { grid-template-columns: 76px minmax(0, 1fr) auto auto; }
+.pl-li-kind { font-size: var(--t-caption); color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; }
+.pl-li-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-small); }
+.pl-li-m { font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 560px) { .pl-li, .pl-li:has(.pl-li-go) { grid-template-columns: minmax(0, 1fr) auto auto; } .pl-li-kind { display: none; } }

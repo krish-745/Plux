@@ -10,6 +10,7 @@
  *   POST /api/items/{id}/hint                              hint rungs 1 and 2 (stored hints)
  *   POST /api/students/{sid}/arena/talk/{room}/score       a talk room's rubric
  *   POST /api/students/{sid}/arena/sprint, .../answer, .../finish
+ *   POST /api/students/{sid}/arena/market, .../quote, .../finish   the market-making room
  */
 import { get, post, sid } from '@/api/client'
 import type { MockQ } from '@/mvp/arena'
@@ -38,6 +39,8 @@ export interface ApiHome {
   /** the student's own goal name and this semester's course names (GET /plan/semester); filled by loadSemester */
   goalName?: string | null
   courses?: string[]
+  /** what the plan desk draws from: the first topic names and how many open topics the plan has (6 Dec) */
+  plan?: { topics: string[]; n: number }
 }
 export async function loadSemester(): Promise<{ goalName: string | null; courses: string[] }> {
   const r = await get<{ goal?: string; semesters?: { courses: { name: string }[] }[] }>(`/api/students/${encodeURIComponent(sid())}/plan/semester`)
@@ -131,6 +134,20 @@ export const startSprint = () => post<SprintRun>(`${base()}/sprint`)
 export const answerSprint = (run: string, i: number, choice: number | null) => post<{ t: 'right' | 'wrong' | 'skip' }>(`${base()}/sprint/${run}/answer`, { i, choice })
 export interface SprintDone { score: number; right: number; wrong: number; reached: number; ticks: Tick[]; accuracy: number; headline: string; ghost: ApiGhost | null; past_ghost: number | null }
 export const finishSprint = (run: string) => post<SprintDone>(`${base()}/sprint/${run}/finish`)
+
+/* ── market-making: prices are integer half-points (21 = 10.5); the hidden value stays on the server until finish ── */
+export interface MarketFill { side: 'buy' | 'sell'; price: number; size: number }
+export interface MarketRound { bid: number; ask: number; size: number; fills: MarketFill[] }
+export interface MarketState {
+  turn: number; turns: number; done: boolean; dice_shown: number[]; new_die: number | null; prior: number; unit: string
+  inventory: number; inventory_limit: number; cash: number; rounds: MarketRound[]
+}
+export interface MarketRun extends MarketState { run_id: string }
+export interface MarketMetrics { pnl: number; average_spread: number; mean_abs_inventory: number; max_abs_inventory: number; spread_discipline: number; update_speed: number | null; adverse_selection: number }
+export interface MarketDone { run_id: string; headline: string; pnl: number; metrics: MarketMetrics; dice: number[]; sum: number; fair: number; fair_value: number; rounds: MarketRound[] }
+export const startMarket = () => post<MarketRun>(`${base()}/market`)
+export const quoteMarket = (run: string, bid: number, ask: number) => post<MarketState & { fills: MarketFill[] }>(`${base()}/market/${run}/quote`, { bid, ask })
+export const finishMarket = (run: string) => post<MarketDone>(`${base()}/market/${run}/finish`)
 
 /** a failed call, in words for the room's error line */
 export const said = (e: unknown) => (e instanceof Error && 'body' in e && typeof (e as { body: string }).body === 'string' && (e as { body: string }).body.includes('detail')

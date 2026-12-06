@@ -25,16 +25,31 @@ export type RawLogEntry = {
 /** A day the student keeps free (calendar_busy): on /plan/days as `busy`, and on GET /api/calendar/student/{sid} as busy[]. */
 export type RawBusy = { on?: string; label?: string | null; minutes_free?: number | null }
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-/** The week's days. A kept-free day ("a hackathon on Saturday") comes from the day's own `busy`, else the calendar's
- *  busy list, and reads as its label ("Hackathon"), not as an empty, free day. */
-export const liveDays = (raw: RawPlanDays | undefined, kept: RawBusy[] = []): Day[] =>
-  (raw?.days ?? []).map((d) => {
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+/** The planner's week runs Monday to Sunday. The screen rolls it from today: today first, then the days after it, then
+ *  the days already gone, moved on a week (same weekday, date + 7) so the next six days always show. A moved day has
+ *  no sessions yet (the planner hasn't planned past this Sunday) and keeps only its timetable, not last week's events.
+ *  A kept-free day ("a hackathon on Saturday") comes from the day's own `busy`, else the calendar's busy list (`kept`),
+ *  and reads as its label ("Hackathon"), not as an empty, free day. */
+export const liveDays = (raw: RawPlanDays | undefined, kept: RawBusy[] = []): Day[] => {
+  const ds = (raw?.days ?? []).map((d) => {
     const b = d.busy && typeof d.busy === 'object' ? d.busy : kept.find((x) => x.on === d.on)
     return {
-      d: d.d, date: d.date, label: d.label ?? undefined, busy: typeof d.busy === 'string' ? d.busy : undefined, sessions: d.sessions,
+      on: d.on, d: d.d, date: d.date, label: d.label ?? undefined, busy: typeof d.busy === 'string' ? d.busy : undefined, sessions: d.sessions,
       ...(b ? { kept: { label: capital((b.label ?? '').trim() || 'Busy'), free: Math.max(0, b.minutes_free ?? 0) } } : {}),
     }
   })
+  const t = ds.findIndex((d) => d.d === 'Today' || (!!raw?.today && d.on === raw.today))
+  const strip = ({ on: _on, ...d }: (typeof ds)[number]): Day => d
+  if (t <= 0) return ds.map(strip)
+  const ahead = ds.slice(0, t).map((d): Day => {
+    const at = new Date(`${d.on}T00:00:00Z`)
+    at.setUTCDate(at.getUTCDate() + 7)
+    return { d: WEEKDAY[at.getUTCDay()]!, date: String(at.getUTCDate()), busy: d.busy, sessions: [], ahead: true }
+  })
+  return [...ds.slice(t).map(strip), ...ahead]
+}
 
 const BY: Record<string, By> = { student_ui: 'You', student_chat: 'You', professor: 'Plux', evidence: 'Plux', admin: 'Institute', system: 'Plux' }
 const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']

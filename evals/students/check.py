@@ -33,7 +33,7 @@ def ok(cond, msg):
 
 
 def load(sub):
-    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((HERE / sub).glob("*.yaml"))}
+    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted((HERE / sub).glob("*.yaml")) if p.name != "distress_chat.yaml"}  # T185 gold, not a student key
 
 
 def walk(o, path=""):

@@ -239,7 +239,9 @@ def _reviews_due(w: World, sid: str, wk: dict) -> list:
     return list(dict.fromkeys([*(wk.get("reviews_due") or []), *core_loop_runtime.due_topics(w, sid)]))
 
 
-def week(w: World, sid: str) -> dict:
+def week(w: World, sid: str, rolling: bool = False) -> dict:
+    """The week's blocks on the calendar. `rolling` (the Plan's day view, 6 Dec) lays them on today and the six days
+    after it instead of Monday to Sunday, so late in the week the plan still has days to spread over."""
     from prototype.api.assessment_formats import assessment_formats
 
     from prototype.api import calendar_student
@@ -247,7 +249,7 @@ def week(w: World, sid: str) -> dict:
     wk = plan.get("week", {})
     profile = w.profile(sid)
     graphs = retrieve.graphs_for(profile)  # R1 hook (A3)
-    calendar_week = calendar_student.week(w, sid)
+    calendar_week = calendar_student.week(w, sid, aligned=not rolling)
     calendar_week["day_targets"] = calendar_student.day_budgets(
         calendar_week, int(wk.get("budget_minutes") or wk.get("budget") or 0))
     selected, calendar_deferred = w.calendar_blocks(sid, wk, calendar_week)

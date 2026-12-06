@@ -48,6 +48,50 @@ def minutes_by_skill(kg) -> dict[str, float]:
     return {k: float(sum(v.values())) for k, v in best.items()}
 
 
+# a student's word for a goal that its name doesn't carry
+_ALIAS = {"upsc": ("civil",), "ias": ("civil",), "startup": ("founder",), "pm": ("product",), "ml": ("ai",),
+          "swe": ("software",), "sde": ("software",), "ms": ("higher",), "phd": ("higher",), "masters": ("higher",),
+          "trading": ("quantitative",), "consulting": ("finance",), "ux": ("designer",)}
+_STOP = {"goal", "a", "an", "the", "or", "and", "to", "my", "be", "become", "in", "of", "for", "specific", "thing", "role"}
+
+
+def _words(text: str) -> set[str]:
+    import re
+
+    return {w for w in re.findall(r"[a-z]+", text.lower().replace("goal_", " ")) if w not in _STOP and len(w) > 1}
+
+
+def resolve(kg, text: str | None) -> str | None:
+    """A goal id from what the model passed: the id itself (any case), the goal's name, or the student's own words
+    ("founder / product" -> GOAL_FOUNDER). None when nothing matches, or when two goals match equally (6 Dec: the
+    model passed the student's words and the switch said the goal didn't exist)."""
+    if not text:
+        return None
+    t = text.strip()
+    for gid, g in kg.goals.items():
+        if t.upper() in (gid.upper(), f"GOAL_{t.upper()}") or t.lower() == g.name.lower():
+            return gid
+    want = _words(t)
+    want |= {a for w in want for a in _ALIAS.get(w, ())}
+    if not want:
+        return None
+    scored = sorted(((len(want & (_words(g.name) | _words(gid))), gid) for gid, g in kg.goals.items()), reverse=True)
+    if not scored or scored[0][0] == 0 or (len(scored) > 1 and scored[1][0] == scored[0][0]):
+        return None
+    return scored[0][1]
+
+
+def goal_list(world=None) -> list[dict]:
+    """Every goal by id and name, for the model to offer when a name matched nothing."""
+    try:
+        if world is None:
+            from prototype.api import engine
+            world = engine.world()
+        return [{"id": gid, "name": g.name} for gid, g in world.kg.goals.items()]
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def from_world(student_id: str, from_goal: str | None, to_goal: str, world=None,
                levels: Callable[[str], dict[str, float]] | None = None) -> dict | None:
     """None when the graph isn't loaded or a goal is unknown: Plux then says it can't cost the switch yet."""
@@ -58,11 +102,18 @@ def from_world(student_id: str, from_goal: str | None, to_goal: str, world=None,
         kg = world.kg
     except Exception:  # noqa: BLE001 - no graph, no numbers
         return None
+    to_goal = resolve(kg, to_goal) or to_goal
     if to_goal not in kg.goals:
         return None
     src = kg.goals[from_goal].targets if from_goal in kg.goals else {}
-    out = rehearse(src, kg.goals[to_goal].targets, minutes_by_skill(kg), levels(student_id) if levels else None)
-    return {"from": from_goal, "to": to_goal, "to_name": kg.goals[to_goal].name, **out}
+    out = {"from": from_goal, "to": to_goal, "to_name": kg.goals[to_goal].name,
+           **rehearse(src, kg.goals[to_goal].targets, minutes_by_skill(kg), levels(student_id) if levels else None)}
+    if not kg.goals[to_goal].targets:
+        # a goal Funda guides but has no skill map for yet: the hours above would read as "nothing to do"
+        out["plan_mode"] = "guidance"
+        out["note"] = ("Funda can guide this goal (talks, resources, practice rooms) but has no week-by-week skill plan "
+                       "for it yet, so there are no hours to compare. Say that plainly.")
+    return out
 
 
 class Talks:

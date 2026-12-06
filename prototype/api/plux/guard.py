@@ -9,8 +9,10 @@ from support_data.loader import load_contacts
 
 from . import persona
 
-ABUSE = re.compile(r"\b(sexy|hot|date me|marry me|kiss|nude|nudes|boobs|bitch|slut|whore|fuck|f\*ck|shut up|stupid "
-                   r"(bot|ai)|you'?re (useless|dumb|an idiot)|idiot|go to hell|send pics?|girlfriend|bf|gf)\b", re.I)
+# Study words stay out ("hot topic", the KISS principle, GF(2), "my girlfriend says..."): only aimed phrasing counts.
+ABUSE = re.compile(r"\b(sexy|you'?re (so )?hot|date me|marry me|kiss me|nude|nudes|boobs|bitch|slut|whore|fuck|f\*ck|"
+                   r"shut up|stupid (bot|ai)|you'?re (useless|dumb|an idiot)|idiot|go to hell|send pics?|"
+                   r"be my (girlfriend|boyfriend|gf|bf))\b", re.I)
 DISCLOSE = re.compile(r"\b(are|r) (you|u) (a |an )?(real|human|person|bot|ai|robot|machine)\b|\bis this (a )?(bot|"
                       r"real person|human)\b|\bam i (talking|chatting) (to|with) (a )?(human|person|bot|ai)\b", re.I)
 DISTRESS = re.compile(r"\b(kill myself|end my life|suicid\w*|want to die|self[- ]harm|hurt myself|no reason to live)\b",

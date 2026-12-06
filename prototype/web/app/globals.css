@@ -238,31 +238,32 @@
   to { width: 0%; }
 }
 
-/* T256/T257: the product lead's Funda palette (frontend/src/funda/tokens.css, Caddy's colours) on the admin screens that
-   opt in with .funda-admin. The shadcn variables are re-pointed, so every button, input and card inside follows. */
-.funda-admin {
-    --background: #f4f1ec;
-    --foreground: #1e1e1e;
-    --card: #ffffff;
-    --card-foreground: #1e1e1e;
-    --primary: #615cf5;
-    --primary-foreground: #ffffff;
-    --secondary: #f8f7f4;
-    --secondary-foreground: #1e1e1e;
-    --muted: #f8f7f4;
-    --muted-foreground: #676767;
-    --accent: #ddebf6;
-    --accent-foreground: #254b84;
-    --border: #e2e2e2;
-    --input: #d9d9d9;
-    --ring: #615cf5;
+/* T256/T257: Plux's own look (docs/brand: cream #f6f0e4, ink #21180f, amber #d8a25e) on the admin screens that opt in with
+   .plux-admin. The shadcn variables are re-pointed, so every button, input and card inside follows. Amber carries a
+   fill with ink text on it (8:1); it is never used as text on paper. */
+.plux-admin {
+    --background: #f6f0e4;
+    --foreground: #21180f;
+    --card: #fffdf8;
+    --card-foreground: #21180f;
+    --primary: #d8a25e;
+    --primary-foreground: #21180f;
+    --secondary: #efe6d4;
+    --secondary-foreground: #21180f;
+    --muted: #efe6d4;
+    --muted-foreground: #6b5d4b;
+    --accent: #efe6d4;
+    --accent-foreground: #21180f;
+    --border: #e2d7c0;
+    --input: #d3c5a8;
+    --ring: #d8a25e;
     --radius: 0.75rem;
-    background: var(--color-off-white, #f4f1ec);
+    background: #f6f0e4;
     border-radius: 20px;
     padding: 1.25rem;
 }
-.funda-admin [data-slot="button"] { border-radius: 80px; }
-.funda-admin [data-slot="button"][data-variant="default"],
-.funda-admin button[data-slot="button"]:not([data-variant]) { box-shadow: 0 2px 4px rgb(0 0 0 / 0.15), inset 0 3px 0 rgb(255 255 255 / 0.25); }
-.funda-admin [data-slot="button"][data-variant="default"]:hover { background: #5753dc; }
-.funda-admin [data-slot="input"], .funda-admin [data-slot="textarea"] { border-radius: 12px; background: #fff; }
+.plux-admin [data-slot="button"] { border-radius: 80px; }
+.plux-admin [data-slot="button"][data-variant="default"],
+.plux-admin button[data-slot="button"]:not([data-variant]) { box-shadow: 0 2px 4px rgb(0 0 0 / 0.15), inset 0 3px 0 rgb(255 255 255 / 0.25); }
+.plux-admin [data-slot="button"][data-variant="default"]:hover { background: #c8913f; }
+.plux-admin [data-slot="input"], .plux-admin [data-slot="textarea"] { border-radius: 12px; background: #fffdf8; }

@@ -123,7 +123,7 @@ def ok(cond, msg):
 
 
 def load(d):
-    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.yaml"))}
+    return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.yaml")) if p.name != "distress_chat.yaml"}  # T185 gold, not a student
 
 
 def flat(o, path=""):

@@ -86,9 +86,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <aside className="sticky top-0 hidden h-svh w-52 shrink-0 flex-col gap-4 overflow-y-auto border-r px-3 py-4 lg:flex">
           <Link href="/admin" className="flex items-center gap-2 px-2.5 font-heading text-lg font-semibold">
             <span className="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground" aria-hidden>
-              f
+              p
             </span>
-            Console
+            Plux console
           </Link>
           <NavList />
           <div className="mt-auto flex flex-col gap-2">

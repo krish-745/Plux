@@ -321,5 +321,10 @@ def edge_sheet_items(repo: Path, entry: dict) -> list[dict]:
     return items
 
 
-LOADERS = {"edge_sheet": edge_sheet_items, "t126": t126_items, "figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
+def t303_items(repo, entry):
+    from evals.labels.review.t303 import t303_items as load
+    return load(repo, entry)
+
+
+LOADERS = {"t303": t303_items, "edge_sheet": edge_sheet_items, "t126": t126_items, "figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
            "blocked": blocked}

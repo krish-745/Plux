@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byTopic, adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, withKept, type RawDays } from './live'
+import { byTopic, adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, weekPlan, withCalendarWeek, withKept, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('says where the student is on the step, never its title or reason again', () => {
@@ -47,16 +47,43 @@ describe('Today v3 live adapters', () => {
       { on: '2026-12-05', d: 'Sat', date: '5', label: { word: 'Fest', kind: 'event' }, sessions: [] },
     ] }
     const w = weekCards(days)
-    expect(w.todayIdx).toBe(1)
+    expect(w.todayIdx).toBe(4) // Friday, by weekday
     expect(w.cards.map((c) => c.day)).toEqual(['Thu', 'Sat'])
+    expect([w.behind.map((c) => c.day), w.ahead.map((c) => c.day)]).toEqual([['Thu'], ['Sat']])
     expect(w.cards[1]!.title).toBe('Fest')
-    expect(dayLabels(days)).toEqual({ 2: { word: 'Fest', kind: 'event' } })
+    expect(dayLabels(days)).toEqual({ 5: { word: 'Fest', kind: 'event' } })
+    // a rolling week: today is Sunday, the days after it are next week's, in date order, and their labels stay off this week's strip
+    const roll: RawDays = { today: '2026-12-06', days: [
+      { on: '2026-12-06', d: 'Today', date: 'Sun 6', label: null, sessions: [] },
+      { on: '2026-12-07', d: 'Mon', date: '7', label: { word: 'Quiz', kind: 'exam' }, sessions: [{ id: 'b', t: 'Graphs', kind: 'review', m: 10 }] },
+      { on: '2026-12-08', d: 'Tue', date: '8', label: null, sessions: [] },
+    ] }
+    const r = weekCards(roll)
+    expect([r.todayIdx, r.behind.length, r.ahead.map((c) => c.day)]).toEqual([6, 0, ['Mon', 'Tue']])
+    expect(dayLabels(roll)).toEqual({})
     const e = liveExams({ today: '2026-12-04', exams: [{ id: 'b', exam_date: '2026-12-14', course_id: 'CS 210' }, { id: 'a', exam_date: '2026-12-07', course_id: 'CS 201' }, { id: 'old', exam_date: '2026-11-01', course_id: 'X' }] })
     expect(e.map((x) => [x.course, x.inDays])).toEqual([['CS 201', 3], ['CS 210', 10]])
   })
 
   it('counts this week’s proof days from the heatmap, by weekday', () => {
     expect(proofWeek({ heatmap: [{ day: 10, checks: 2 }, { day: 11, checks: 0 }, { day: 12, checks: 1 }, { day: 5, checks: 3 }] }, 12, 4)).toEqual([2, 4])
+  })
+
+  it('keeps this calendar week\u2019s holidays before today on the strip and the nothing-placed row when the plan rolls from today', () => {
+    const days: RawDays = { today: '2026-10-21', minutes: 30, days: [
+      { on: '2026-10-21', d: 'Today', date: 'Wed 21', label: null, sessions: [{ id: 'a', t: 'Graphs', kind: 'new', m: 30 }] },
+      { on: '2026-10-26', d: 'Mon', date: '26', label: { word: 'Quiz', kind: 'exam' }, sessions: [] },
+    ] }
+    const cal = { today: '2026-10-21', days: [
+      { on: '2026-10-19', holiday: { name: 'Holiday' }, events: [] }, { on: '2026-10-20', holiday: { name: 'Holiday' }, events: [] },
+      { on: '2026-10-21', holiday: null, events: [] },
+    ] }
+    const merged = withCalendarWeek(days, cal)
+    expect(dayLabels(merged)).toEqual({ 0: { word: 'Holiday', kind: 'holiday' }, 1: { word: 'Holiday', kind: 'holiday' } }) // next Monday's quiz stays off this week's strip
+    const p = weekPlan(merged)
+    expect(p.off.map((d) => d.day)).toEqual(['Mon 19', 'Tue 20', 'Mon 26'])
+    expect([p.sessions, p.minutes]).toEqual([1, 30])
+    expect(withCalendarWeek(days, undefined)).toBe(days)
   })
 })
 
@@ -124,6 +151,6 @@ describe('a day kept free in the week', () => {
     const w = withKept(raw, [{ on: '2026-10-24', label: 'hackathon', minutes_free: 0 }, { on: '2026-10-26', label: 'fest' }])!
     expect(w.days!.map((d) => d.label?.word ?? null)).toEqual([null, 'Hackathon', 'Holiday'])
     expect(weekCards(w).cards.some((c) => c.title.startsWith('Hackathon'))).toBe(true)
-    expect(dayLabels(w)[1]).toEqual({ word: 'Hackathon', kind: 'event' })
+    expect(dayLabels(w)[5]).toEqual({ word: 'Hackathon', kind: 'event' }) // keyed by weekday: Sat
   })
 })

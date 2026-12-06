@@ -54,7 +54,7 @@ describe('NB-07 across devices', () => {
     return new Response(JSON.stringify(rows), { status: 200, headers: { 'content-type': 'application/json' } })
   }))
   const row = { block_id: '00000000-0000-4000-8000-0000000000bb', version: 1, kind: 'question', source_id: 'item-far', skill_id: 'Hashing', author: 'verbatim', created_at: new Date().toISOString(), content: { text: 'Server question?', yours: 'a', right: 'b', options: ['a', 'b'], answer: 1, card: 'Hashing', solution: 'because' } }
-  const live = () => Object.assign(today, { live: { reached: true, deck: { cards: [{ ...DECK[0]!, id: 'dk-z', skill: 'Hashing', live: undefined }], answered: {}, day: 9 }, todos: { cards: [] }, packs: { list: [] } } })
+  const live = () => Object.assign(today, { live: { reached: true, deck: { cards: [{ ...DECK[0]!, id: 'dk-z', skill: 'Hashing', live: undefined }], answered: {}, day: 9 }, todos: { cards: [], own: [] }, packs: { list: [] } } })
 
   it('a question saved on another device comes first, read once from the server', async () => {
     stub([row]); live()

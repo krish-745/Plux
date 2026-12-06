@@ -1,0 +1,21 @@
+[
+{"id":"fnd_l1_business","kind":"area","name":"Business"},
+{"id":"fnd_l1_customers","kind":"area","name":"Customers"},
+{"id":"fnd_l1_launch","kind":"area","name":"Launch"},
+{"id":"fnd_l1_product","kind":"area","name":"Product"},
+{"id":"fnd_l2_a_first_version","kind":"topic","name":"A first version"},
+{"id":"fnd_l2_customer_interviews","kind":"topic","name":"Customer interviews"},
+{"id":"fnd_l2_framing_a_problem","kind":"topic","name":"Framing a problem"},
+{"id":"fnd_l2_getting_users","kind":"topic","name":"Getting users"},
+{"id":"fnd_l2_jobs_to_be_done","kind":"topic","name":"Jobs to be done"},
+{"id":"fnd_l2_market_sizing","kind":"topic","name":"Market sizing"},
+{"id":"fnd_l2_metrics","kind":"topic","name":"Metrics"},
+{"id":"fnd_l2_mock_investor_round","kind":"topic","name":"Mock investor round"},
+{"id":"fnd_l2_picking_a_segment","kind":"topic","name":"Picking a segment"},
+{"id":"fnd_l2_pitching","kind":"topic","name":"Pitching"},
+{"id":"fnd_l2_pricing_tests","kind":"topic","name":"Pricing tests"},
+{"id":"fnd_l2_prioritising","kind":"topic","name":"Prioritising"},
+{"id":"fnd_l2_prototyping","kind":"topic","name":"Prototyping"},
+{"id":"fnd_l2_term_sheets","kind":"topic","name":"Term sheets"},
+{"id":"fnd_l2_unit_economics","kind":"topic","name":"Unit economics"}
+]
