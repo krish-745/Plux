@@ -42,7 +42,7 @@ article.picked{outline:3px solid var(--pine);outline-offset:-1px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff}
 .t-Engineering{background:var(--navy)}.t-Maths{background:var(--pine)}.t-Statistics{background:#8a6a2f}.t-Product{background:#5a4a7a}
 .setname{font-size:12px;color:var(--grey);border:1px solid var(--rule);border-radius:4px;padding:1px 7px}
-.fig{background:#fff;border:1px solid #e7e3da;border-radius:6px;padding:8px;overflow:auto}
+.fig{background:#fff;border:1px solid #E8E3DA;border-radius:6px;padding:8px;overflow:auto}
 svg{width:100%;height:auto;display:block;font-family:system-ui,sans-serif}
 .fig img{max-width:900px;margin:0 auto}
 .chip:disabled{opacity:.45;cursor:default}
@@ -73,17 +73,23 @@ footer{padding-bottom:40px;color:var(--grey);font-size:13px}
 <footer class="wrap">Picks are saved in this browser only. No network calls are made. Rebuild the imported figures with <code>report-src/lab/build-figs.sh</code>.</footer>
 
 <script>
-const C={navy:'#254B84',pine:'#457958',amber:'#D8A25E',ink:'#1E1E1E',grey:'#6B6A66',rule:'#BDB9B0',paper:'#F4F1EC'};
+// Figure tokens = report-src/figstyle.tex (the Plux design system, printed): strong steps for marks, soft pastels for cards.
+const C={navy:'#2F66B8',pine:'#5E9440',amber:'#C9742A',lav:'#9A6FB0',ink:'#1E1E1E',grey:'#5C5953',rule:'#D6D0C6',paper:'#F4F1EC',wash:'#E8E3DA',
+ blueSoft:'#C6DEFB',pisSoft:'#DCE8C6',marSoft:'#F4E3D4',lavSoft:'#E5DAEA',blueInk:'#10264A',pisInk:'#254B3A',marInk:'#5A3110',lavInk:'#40242B'};
+const SOFT={[C.navy]:C.blueSoft,[C.pine]:C.pisSoft,[C.amber]:C.marSoft,[C.lav]:C.lavSoft};
+const INK={[C.navy]:C.blueInk,[C.pine]:C.pisInk,[C.amber]:C.marInk,[C.lav]:C.lavInk};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 // ---- svg helpers
 const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${C.ink}"/></marker>
-<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${C.pine}"/></marker></defs>${body}</svg>`;
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="${C.grey}" stroke="${C.grey}" stroke-linejoin="round"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1L9,5L1,9z" fill="${C.pine}" stroke="${C.pine}" stroke-linejoin="round"/></marker></defs>${body}</svg>`;
 const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||13}" fill="${o.fill||C.ink}" font-weight="${o.bold?700:400}" text-anchor="${o.anchor||'start'}" ${o.mono?'font-family="ui-monospace,Consolas,monospace"':''}>${esc(s)}</text>`;
 const Ls=(x,y,lines,o={})=>lines.map((l,i)=>T(x,y+i*(o.lh||16),l,Object.assign({},o,{bold:o.bold&&i===0}))).join('');
-const B=(x,y,w,h,lines,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${o.fill||'#fff'}" stroke="${o.stroke||C.grey}" stroke-width="${o.sw||1.2}" ${o.dash?'stroke-dasharray="5 4"':''}/>`+Ls(x+8,y+18,lines,{bold:true,size:o.size||12.5,fill:o.tfill});
-const A=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.stroke||C.ink}" stroke-width="1.4" ${o.dash?'stroke-dasharray="5 4"':''} marker-end="url(#${o.pine?'ahp':'ah'})"/>`;
-const P=(d,o={})=>`<path d="${d}" fill="none" stroke="${o.stroke||C.ink}" stroke-width="${o.sw||1.4}" ${o.dash?'stroke-dasharray="5 4"':''} ${o.end?`marker-end="url(#${o.pine?'ahp':'ah'})"`:''}/>`;
+// cards: soft pastel fill of the role, no outline, generous radius; a neutral card is paper
+const B=(x,y,w,h,lines,o={})=>{const st=o.stroke||C.grey,loud=o.loud||!!SOFT[o.fill],soft=SOFT[st],fill=loud?(o.fill||st):(soft||(o.fill&&o.fill!=='#fff'?o.fill:'#fff')),tf=loud?'#fff':(o.tfill&&o.tfill!=='#fff'?o.tfill:(INK[st]||C.ink));
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" ${o.dash?`stroke="${C.grey}" stroke-width="1" stroke-dasharray="4 4"`:''}/>`+Ls(x+12,y+20,lines,{bold:true,size:o.size||12.5,fill:tf})};
+const A=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.stroke||C.grey}" stroke-width="1.6" stroke-linecap="round" ${o.dash?'stroke-dasharray="5 4"':''} marker-end="url(#${o.pine?'ahp':'ah'})"/>`;
+const P=(d,o={})=>`<path d="${d}" fill="none" stroke="${o.stroke||C.grey}" stroke-width="${o.sw||1.6}" stroke-linecap="round" ${o.dash?'stroke-dasharray="5 4"':''} ${o.end?`marker-end="url(#${o.pine?'ahp':'ah'})"`:''}/>`;
 const wilson=(k,n)=>{const z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-m)/d,(c+m)/d]};
 const sigm=x=>1/(1+Math.exp(-x));
 
@@ -94,11 +100,11 @@ const add=d=>D.push(d);
 // 1 Engineering: three layers
 add({id:'arch',type:'Engineering',title:'Who decides: model proposes, code decides, verifier checks',
 fig:()=>svg(860,420,
-`<rect x="10" y="10" width="840" height="120" fill="${C.paper}"/><rect x="10" y="140" width="840" height="130" fill="${C.navy}" opacity=".07"/><rect x="10" y="280" width="840" height="120" fill="${C.pine}" opacity=".09"/>`+
-T(20,30,'MODEL PROPOSES',{bold:true,fill:C.grey})+T(20,160,'CODE DECIDES',{bold:true,fill:C.navy})+T(20,300,'VERIFIER CHECKS',{bold:true,fill:C.pine})+
+`<rect x="10" y="10" width="840" height="120" rx="16" fill="${C.paper}"/><rect x="10" y="140" width="840" height="130" rx="16" fill="${C.navy}" opacity=".07"/><rect x="10" y="280" width="840" height="120" rx="16" fill="${C.pine}" opacity=".09"/>`+
+T(20,30,'Model proposes',{bold:true,fill:C.grey})+T(20,160,'Code decides',{bold:true,fill:C.navy})+T(20,300,'Verifier checks',{bold:true,fill:C.pine})+
 B(40,45,230,70,['Reads the request','free text into schema fields'],{stroke:C.grey})+B(300,45,240,70,['Tool loop','look up, read the plan,','propose a change'],{stroke:C.grey})+B(570,45,260,70,['Words the reply','explanations, hints'],{stroke:C.grey})+
-B(40,175,170,80,['Guard','fixed replies, no','model call'],{stroke:C.navy,fill:'#eef2f9'})+B(225,175,170,80,['Lane','tools per lane,','capped prompt'],{stroke:C.navy,fill:'#eef2f9'})+B(410,175,200,80,['Planner','CP-SAT solves','every rule'],{stroke:C.navy,fill:'#eef2f9'})+B(625,175,205,80,['Core loop','grades, belief, proof'],{stroke:C.navy,fill:'#eef2f9'})+
-B(40,315,230,70,['Item checks','nine code checks on','generated questions'],{stroke:C.pine,fill:'#eef5f0'})+B(300,315,240,70,['Plan verifier','re-checks every rule','from scratch'],{stroke:C.pine,fill:'#eef5f0'})+B(570,315,260,70,['Claims check','blocks a course or step','absent from the graph'],{stroke:C.pine,fill:'#eef5f0'})+
+B(40,175,170,80,['Guard','fixed replies, no','model call'],{stroke:C.navy,fill:'#C6DEFB'})+B(225,175,170,80,['Lane','tools per lane,','capped prompt'],{stroke:C.navy,fill:'#C6DEFB'})+B(410,175,200,80,['Planner','CP-SAT solves','every rule'],{stroke:C.navy,fill:'#C6DEFB'})+B(625,175,205,80,['Core loop','grades, belief, proof'],{stroke:C.navy,fill:'#C6DEFB'})+
+B(40,315,230,70,['Item checks','nine code checks on','generated questions'],{stroke:C.pine,fill:'#DCE8C6'})+B(300,315,240,70,['Plan verifier','re-checks every rule','from scratch'],{stroke:C.pine,fill:'#DCE8C6'})+B(570,315,260,70,['Claims check','blocks a course or step','absent from the graph'],{stroke:C.pine,fill:'#DCE8C6'})+
 A(155,115,125,175)+A(420,115,500,175)+A(520,255,430,315,{pine:true})+A(720,175,700,115,{dash:true}),
 ),
 what:'The system is split into three layers. Only the top layer talks to a language model, and it only proposes. Code makes every decision. A separate verifier checks every plan and claim before a student sees it.',
@@ -110,12 +116,12 @@ judge:'Answers “can the model make things up?”: it cannot decide anything, a
 // 2 Engineering: mastery state machine
 add({id:'state',type:'Engineering',title:'Mastery as a state machine with its gate formulas',
 fig:()=>svg(860,330,
-B(20,120,150,70,['New','first estimate','from placement'])+B(210,110,200,90,['Practising','questions aimed at','a 70% chance of success'],{stroke:C.navy,fill:'#eef2f9'})+
+B(20,120,150,70,['New','first estimate','from placement'])+B(210,110,200,90,['Practising','questions aimed at','a 70% chance of success'],{stroke:C.navy,fill:'#C6DEFB'})+
 `<polygon points="470,155 490,135 510,155 490,175" fill="#fff" stroke="${C.navy}" stroke-width="1.6"/>`+T(490,127,'gate',{anchor:'middle',size:12,fill:C.navy})+
 B(560,110,270,90,['Proven','one review card;','the first grade is Good'],{stroke:C.navy,fill:C.navy,tfill:'#fff'})+
 A(170,155,210,155)+A(410,155,470,155)+A(510,155,560,155)+
 B(150,15,560,70,['Proof gate: all three','[1] score s ≥ 0.75, n_eff ≥ 3    [2] C ≥ 2 clean passes, |F| ≥ 2 families','[3] a fresh question, first try, no hint'],{stroke:C.navy,size:12})+A(490,85,490,135,{dash:true})+
-B(560,240,270,70,['At risk','one more fresh question'],{stroke:C.pine,fill:'#eef5f0'})+A(760,200,760,240,{pine:true})+T(770,225,'review missed',{size:11,fill:C.grey})+
+B(560,240,270,70,['At risk','one more fresh question'],{stroke:C.pine,fill:'#DCE8C6'})+A(760,200,760,240,{pine:true})+T(770,225,'review missed',{size:11,fill:C.grey})+
 P('M830,240 L845,240 L845,155 L832,155',{stroke:C.pine,end:true,pine:true})+T(800,262,'',{})+
 P('M560,275 L330,275 L330,200',{stroke:C.grey,dash:true,end:true})+T(335,268,'second miss: score resets, card kept',{size:11,fill:C.grey})+
 P('M490,175 L490,215 L350,215 L350,200',{stroke:C.grey,dash:true,end:true})+T(360,232,'miss at the gate: back to practice',{size:11,fill:C.grey}),
@@ -129,10 +135,10 @@ judge:'Shows that “proven” is a rule you can audit, with a measured false-pr
 // 3 Engineering: nightly FSRS pipeline with pseudo-code
 add({id:'nightly',type:'Engineering',title:'Nightly weight learning with three safety checks (pseudo-code)',
 fig:()=>svg(860,360,
-B(20,20,170,70,['Answer graded','Again / Hard / Good','kept on the card'])+B(215,20,170,70,['Nightly batch','once, after 03:00 IST'])+B(410,20,170,70,['Count reviews','stop if fewer than 1,000'],{stroke:C.navy,fill:'#eef2f9'})+B(605,20,230,70,['Split by id hash','75% fit, 25% held out'],{stroke:C.navy,fill:'#eef2f9'})+
+B(20,20,170,70,['Answer graded','Again / Hard / Good','kept on the card'])+B(215,20,170,70,['Nightly batch','once, after 03:00 IST'])+B(410,20,170,70,['Count reviews','stop if fewer than 1,000'],{stroke:C.navy,fill:'#C6DEFB'})+B(605,20,230,70,['Split by id hash','75% fit, 25% held out'],{stroke:C.navy,fill:'#C6DEFB'})+
 A(190,55,215,55)+A(385,55,410,55)+A(580,55,605,55)+
-B(20,130,240,90,['Fit 31 of 34 weights','start at live weights,','pulled to the standard ones'],{stroke:C.navy,fill:'#eef2f9'})+
-B(290,125,300,110,['Three checks on held-out students','(1) at least 1,000 reviews','(2) beats live weights by 0.002','(3) recall at 30 d ≥ 0.05 below day 1'],{stroke:C.pine,fill:'#eef5f0'})+
+B(20,130,240,90,['Fit 31 of 34 weights','start at live weights,','pulled to the standard ones'],{stroke:C.navy,fill:'#C6DEFB'})+
+B(290,125,300,110,['Three checks on held-out students','(1) at least 1,000 reviews','(2) beats live weights by 0.002','(3) recall at 30 d ≥ 0.05 below day 1'],{stroke:C.pine,fill:'#DCE8C6'})+
 B(620,130,215,90,['All pass','new numbered version;','every due date recomputed'],{stroke:C.pine})+
 P('M720,90 L720,110 L140,110 L140,130',{end:true})+A(260,175,290,175)+A(590,175,620,175,{pine:true})+
 B(290,265,300,50,['Any fails: nothing changes, retry tomorrow'],{stroke:C.grey,dash:true})+A(440,235,440,265,{dash:true})+
@@ -148,7 +154,7 @@ judge:'Shows the system learns without being able to drift or break itself.'});
 add({id:'irt',type:'Maths',title:'Chance of a right answer: IRT with a guessing floor',
 ctrl:`<div class="ctrl"><label>ability θ <input type="range" min="-3" max="3" step="0.1" value="0.4" data-k="th"> <b data-o="th">0.4</b></label><label>guess g <input type="range" min="0" max="0.5" step="0.05" value="0.25" data-k="g"> <b data-o="g">0.25</b></label></div>`,
 fig:(s)=>{const th=+s.th,g=+s.g;const X=b=>60+(b+4)/8*740,Y=p=>270-p*230;let body='';
-for(let p=0;p<=1;p+=.25)body+=`<line x1="60" x2="800" y1="${Y(p)}" y2="${Y(p)}" stroke="#e7e3da"/>`+T(52,Y(p)+4,Math.round(p*100)+'%',{anchor:'end',size:11,fill:C.grey});
+for(let p=0;p<=1;p+=.25)body+=`<line x1="60" x2="800" y1="${Y(p)}" y2="${Y(p)}" stroke="#E8E3DA"/>`+T(52,Y(p)+4,Math.round(p*100)+'%',{anchor:'end',size:11,fill:C.grey});
 for(let b=-4;b<=4;b+=2)body+=T(X(b),292,String(b),{anchor:'middle',size:11,fill:C.grey});
 body+=T(430,312,'question difficulty b (logits)',{anchor:'middle',size:12,fill:C.grey});
 let d='';for(let b=-4;b<=4.01;b+=.1){d+=(d?'L':'M')+X(b).toFixed(1)+','+Y(g+(1-g)*sigm(th-b)).toFixed(1)}
@@ -169,10 +175,10 @@ add({id:'update',type:'Maths',title:'One answer moves the ability estimate (work
 ctrl:`<div class="ctrl"><label>ability θ <input type="range" min="-3" max="3" step="0.1" value="0" data-k="th"> <b data-o="th">0</b></label><label>difficulty b <input type="range" min="-3" max="3" step="0.1" value="0.5" data-k="b"> <b data-o="b">0.5</b></label><label>answer <select data-k="y"><option value="1">right (1)</option><option value="0">wrong (0)</option></select></label></div>`,
 fig:(s)=>{const th=+s.th,b=+s.b,y=+s.y;const p=sigm(th-b),e=y-p;
 return svg(860,260,
-B(20,20,200,90,['Predict','P(correct) = σ(θ − b)','= σ('+(th-b).toFixed(1)+') = '+p.toFixed(2)],{stroke:C.navy,fill:'#eef2f9'})+A(220,65,270,65)+
+B(20,20,200,90,['Predict','P(correct) = σ(θ − b)','= σ('+(th-b).toFixed(1)+') = '+p.toFixed(2)],{stroke:C.navy,fill:'#C6DEFB'})+A(220,65,270,65)+
 B(270,20,200,90,['Observe','y = '+y,'error e = y − P = '+e.toFixed(2)],{stroke:C.grey})+A(470,65,520,65)+
-B(520,20,320,90,['Update','θ ← θ + K·w·(y − P)','direction: '+(e>0?'up':'down')+', size ∝ |e| = '+Math.abs(e).toFixed(2)],{stroke:C.pine,fill:'#eef5f0'})+
-`<rect x="20" y="140" width="820" height="26" fill="#eee3"/>`+
+B(520,20,320,90,['Update','θ ← θ + K·w·(y − P)','direction: '+(e>0?'up':'down')+', size ∝ |e| = '+Math.abs(e).toFixed(2)],{stroke:C.pine,fill:'#DCE8C6'})+
+`<rect x="20" y="140" width="820" height="26" rx="16" fill="#eee3"/>`+
 `<line x1="40" x2="820" y1="190" y2="190" stroke="${C.rule}" stroke-width="2"/>`+
 `<circle cx="${430+th*80}" cy="190" r="7" fill="${C.navy}"/>`+T(430+th*80,176,'θ now',{anchor:'middle',size:12,fill:C.navy})+
 `<circle cx="${430+(th+0.6*e)*80}" cy="190" r="7" fill="none" stroke="${C.pine}" stroke-width="2.5"/>`+T(430+(th+0.6*e)*80,222,'θ after (step shown for K·w = 0.6)',{anchor:'middle',size:12,fill:C.pine})+
@@ -187,7 +193,7 @@ judge:'Makes the update rule concrete: a judge can try an easy and a hard case.'
 // 6 Maths: forgetting curve
 add({id:'forget',type:'Maths',title:'Spaced review keeps recall near 90% (simulated card)',
 fig:()=>{const X=d=>70+d/120*730,Y=r=>270-r*230;const days=[0,1,4,11,25,55,115];let body='';
-for(let p=0;p<=1;p+=.25)body+=`<line x1="70" x2="800" y1="${Y(p)}" y2="${Y(p)}" stroke="#e7e3da"/>`+T(62,Y(p)+4,Math.round(p*100)+'%',{anchor:'end',size:11,fill:C.grey});
+for(let p=0;p<=1;p+=.25)body+=`<line x1="70" x2="800" y1="${Y(p)}" y2="${Y(p)}" stroke="#E8E3DA"/>`+T(62,Y(p)+4,Math.round(p*100)+'%',{anchor:'end',size:11,fill:C.grey});
 [0,30,60,90,120].forEach(d=>body+=T(X(d),292,String(d),{anchor:'middle',size:11,fill:C.grey}));
 body+=T(435,312,'days since first learning',{anchor:'middle',size:12,fill:C.grey});
 let d0='M'+X(0)+','+Y(1);for(let t=.5;t<=120;t+=.5)d0+='L'+X(t).toFixed(1)+','+Y(Math.pow(1+0.0555*t/0.6,-1)*1).toFixed(1);body+=P(d0,{stroke:C.rule,sw:2});
@@ -207,7 +213,7 @@ judge:'Why reviews are timed the way they are, in one picture.'});
 add({id:'agree',type:'Statistics',title:'How often the two answer sets agree, with 95% intervals',
 fig:()=>{const rows=[['Answer keys',6021,6166],['Audit rows',181,187],['Prerequisite links',173,200],['Question drafts',406,494],['Tag sets',20,20]];
 const X=p=>260+(p-.7)/.3*480;let body=T(20,24,'agreement of two answer sets (Wilson 95% interval)',{bold:true,fill:C.navy,size:13});
-[.7,.8,.9,1].forEach(p=>body+=`<line x1="${X(p)}" x2="${X(p)}" y1="40" y2="236" stroke="#e7e3da"/>`+T(X(p),254,Math.round(p*100)+'%',{anchor:'middle',size:11,fill:C.grey}));
+[.7,.8,.9,1].forEach(p=>body+=`<line x1="${X(p)}" x2="${X(p)}" y1="40" y2="236" stroke="#E8E3DA"/>`+T(X(p),254,Math.round(p*100)+'%',{anchor:'middle',size:11,fill:C.grey}));
 rows.forEach((r,i)=>{const y=70+i*38,p=r[1]/r[2],[lo,hi]=wilson(r[1],r[2]);body+=T(250,y+4,r[0],{anchor:'end'})+`<line x1="${X(Math.max(lo,.7))}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="${C.navy}" stroke-width="3"/><circle cx="${X(p)}" cy="${y}" r="6" fill="${C.navy}"/>`+T(X(1)+14,y+4,r[1]+' / '+r[2]+'  ('+(p*100).toFixed(1)+'%)',{size:12})});
 body+=T(20,286,'Chance-corrected kappa is about 0 on every set because the second answer set is almost all one label, so raw agreement is the number to read.',{size:12,fill:C.grey});
 return svg(860,300,body)},
@@ -261,7 +267,7 @@ judge:'Links numbers to decisions without overclaiming.'});
 add({id:'trace',type:'Product',title:'From evidence to decision: why each feature exists',
 fig:()=>{const rows=[['Goals move','49 of 92 changed goal; 10 of 30','Goal is an editable input'],['Plans break','64 of 92 dropped a plan; 9 of 10','Cheap restart; replan, do not remind'],['Timed practice is rare','58 of 92 had no mock; 0 of 7 took one','Timed proofs in every journey'],['AI is the first tutor','72 of 92 use AI chat; 7 of 10','Practise in the course’s own pattern']];
 let body=T(30,22,'Survey and interview finding',{bold:true,fill:C.grey,size:12})+T(330,22,'Evidence',{bold:true,fill:C.grey,size:12})+T(630,22,'Plux decision',{bold:true,fill:C.grey,size:12});
-rows.forEach((r,i)=>{const y=40+i*62;body+=B(20,y,260,48,[r[0]],{stroke:C.grey})+B(320,y,260,48,[r[1]],{stroke:C.navy,fill:'#eef2f9',size:11.5})+B(620,y,220,48,[r[2]],{stroke:C.pine,fill:'#eef5f0',size:11.5})+A(280,y+24,320,y+24)+A(580,y+24,620,y+24,{pine:true})});
+rows.forEach((r,i)=>{const y=40+i*62;body+=B(20,y,260,48,[r[0]],{stroke:C.grey})+B(320,y,260,48,[r[1]],{stroke:C.navy,fill:'#C6DEFB',size:11.5})+B(620,y,220,48,[r[2]],{stroke:C.pine,fill:'#DCE8C6',size:11.5})+A(280,y+24,320,y+24)+A(580,y+24,620,y+24,{pine:true})});
 return svg(860,290,body)},
 what:'Each product decision is tied to a survey number and an interview reason, so no feature rests on opinion.',
 read:'Left to right: what students said, the numbers behind it, what we built.',
@@ -286,7 +292,7 @@ add({id:'review',type:'Product',title:'Human review: every set judged twice (7,4
 fig:()=>{const parts=[['6,166 answer keys',6166,C.navy],['429 queue',429,C.grey],['494 drafts',494,C.navy],['200 links',200,C.navy],['187 audit',187,C.pine],['20 tags',20,C.navy]];let x=20,body=T(20,24,'items with two sets of verdicts',{bold:true,fill:C.navy});
 parts.forEach(p=>{const w=Math.max(p[1]/7496*820,6);body+=`<rect x="${x}" y="40" width="${w}" height="36" fill="${p[2]}" opacity=".22" stroke="${p[2]}"/>`;x+=w});
 body+=Ls(20,110,['Left to right: 6,166 answer keys · 429 review-queue items · 494 question drafts · 200 prerequisite links · 187 audit rows · 20 tag sets'],{size:12,fill:C.grey});
-body+=B(20,140,250,70,['Still open','710 answer keys held back','23 figure matches held back'],{stroke:C.grey,dash:true})+B(290,140,270,70,['Found real faults','88 of 494 drafts rejected','2 of 4 programmes missed the link bar'],{stroke:C.amber,fill:'#fff8ee'})+B(580,140,260,70,['Reviewed on a page we built','one key, one verdict, saved at','every click; own answers only'],{stroke:C.pine,fill:'#eef5f0'});
+body+=B(20,140,250,70,['Still open','710 answer keys held back','23 figure matches held back'],{stroke:C.grey,dash:true})+B(290,140,270,70,['Found real faults','88 of 494 drafts rejected','2 of 4 programmes missed the link bar'],{stroke:C.amber,fill:'#F4E3D4'})+B(580,140,260,70,['Reviewed on a page we built','one key, one verdict, saved at','every click; own answers only'],{stroke:C.pine,fill:'#DCE8C6'});
 return svg(860,235,body)},
 what:'The scale of human checking behind the gated claims, what it found, and what is still open.',
 read:'The strip is proportional: the 6,166 keys dominate. The three boxes underneath say what the review found and what is left.',
@@ -297,7 +303,7 @@ judge:'Not only models: people checked what the claims rest on.'});
 // 14 Engineering: data flow / provenance chain
 add({id:'prov',type:'Engineering',title:'Every claim traces back to a source (provenance chain)',
 fig:()=>svg(860,230,
-B(20,20,150,64,['Source','institute catalogue,','past papers'])+B(205,20,150,64,['Parse','course graph with','source, date, licence'])+B(390,20,150,64,['Check','gates G1 to G3:','shape, key, source'],{stroke:C.navy,fill:'#eef2f9'})+B(575,20,150,64,['Human review','people verify what','gates a claim'],{stroke:C.pine,fill:'#eef5f0'})+B(745,20,95,64,['Student','sees it'],{stroke:C.navy,fill:C.navy,tfill:'#fff'})+
+B(20,20,150,64,['Source','institute catalogue,','past papers'])+B(205,20,150,64,['Parse','course graph with','source, date, licence'])+B(390,20,150,64,['Check','gates G1 to G3:','shape, key, source'],{stroke:C.navy,fill:'#C6DEFB'})+B(575,20,150,64,['Human review','people verify what','gates a claim'],{stroke:C.pine,fill:'#DCE8C6'})+B(745,20,95,64,['Student','sees it'],{stroke:C.navy,fill:C.navy,tfill:'#fff'})+
 A(170,52,205,52)+A(355,52,390,52)+A(540,52,575,52,{pine:true})+A(725,52,745,52)+
 B(20,115,820,100,['Rules the chain enforces','a plan may only name a course or prerequisite that exists in the graph','an answer key is held back if it has no usable format or conflicts (710 held)','generated questions reach students only after code checks and review'],{stroke:C.grey,dash:true,size:12}),),
 what:'Nothing reaches a student unless it can be traced to a dated source and has passed code checks and, where a claim rests on it, a person.',
@@ -324,7 +330,7 @@ judge:'Explains the main metric so the tables make sense.'});
 add({id:'ledger',type:'Product',title:'Decision ledger: what we chose and what we rejected',
 fig:()=>{const rows=[['Code builds and verifies every plan','Model drafts a plan and code checks it'],['Proof needs distinct passes and a fresh confirm','A single score threshold (falsely proved 6.7% of skills)'],['Spaced review on FSRS-7','Fixed ladder (worse than a flat guess)'],['Questions picked by IRT alone','LKT opener plus a switch (fired on 14 of 299,566 answers)'],['Interest orders the week; evidence proves','Let interest raise mastery']];
 let body=T(30,22,'We chose',{bold:true,fill:C.pine,size:12})+T(450,22,'We rejected, and why',{bold:true,fill:C.amber,size:12});
-rows.forEach((r,i)=>{const y=36+i*54;body+=B(20,y,400,44,[r[0]],{stroke:C.pine,fill:'#eef5f0',size:12})+B(440,y,400,44,[r[1]],{stroke:C.amber,fill:'#fff8ee',size:12})+A(420,y+22,440,y+22)});
+rows.forEach((r,i)=>{const y=36+i*54;body+=B(20,y,400,44,[r[0]],{stroke:C.pine,fill:'#DCE8C6',size:12})+B(440,y,400,44,[r[1]],{stroke:C.amber,fill:'#F4E3D4',size:12})+A(420,y+22,440,y+22)});
 return svg(860,310,body)},
 what:'The big decisions as pairs: what we picked and the alternative we dropped, with the reason in numbers.',
 read:'Green is the choice, amber the rejected alternative.',
@@ -360,9 +366,9 @@ add({"id": "cs-figGoals", "set": "Creative survey", "type": "Statistics", "title
 add({"id": "pd-figPersona", "set": "Product v2", "type": "Product", "title": "Persona storyboard: a dropped plan ends in one choice", "img": "lab-figs/pd-figPersona.svg", "cap": "A dropped plan ends in one choice, not a lost term. The persona is fictional; the counts are from our survey of 92 students (Q15, Q16). Her scores and the two options come from the adaptation example.", "where": "Report introduction or adaptation section.", "srcfile": "report-src/figs-product2.tex \\\\figPersona"});
 add({"id": "pd-figLandscape", "set": "Product v2", "type": "Product", "title": "Competitor 2x2", "img": "lab-figs/pd-figLandscape.svg", "cap": "No group we found both knows the degree and spares the student the work. Names come from our market scan and reading lists; every position is our judgement, not measured.", "where": "Report introduction (related work) or the competitor slide.", "srcfile": "report-src/figs-product2.tex \\\\figLandscape"});
 add({"id": "pd-figMarket", "set": "Product v2", "type": "Product", "title": "Market sizing frame (numbers pending)", "img": "lab-figs/pd-figMarket.svg", "cap": "Market size is still open: the frame is drawn, the numbers are not. To be filled from the market-research board.", "where": "Only once the market-research numbers land.", "srcfile": "report-src/figs-product2.tex \\\\figMarket"});
-add({"id": "sys-p1", "set": "System v2", "type": "Engineering", "title": "System V1 Blueprint", "img": "lab-figs/sys-p1.svg", "cap": "One Today request in a web browser, drawn as a technical sheet. Best for a methods or engineering page where the reader wants to trace parts. Weakest on warmth; the mono labels read as a spec, not a story.", "where": "Section 7 (Architecture), if the methods page wants parts and ports.", "srcfile": "report/system_figs_v2.pdf"});
-add({"id": "sys-p2", "set": "System v2", "type": "Engineering", "title": "System V2 Zones", "img": "lab-figs/sys-p2.svg", "cap": "The same request, grouped into client, app, data, model gateway and human review. Colour tells who owns what; the amber zone shows where people check. Weakest at showing order.", "where": "Main report and slides, where the reader needs the idea in a glance.", "srcfile": "report/system_figs_v2.pdf"});
-add({"id": "sys-p3", "set": "System v2", "type": "Engineering", "title": "System V3 Layers", "img": "lab-figs/sys-p3.svg", "cap": "The same request as a layer cake, with vertical request and reply arrows. Trust and checks sit under every layer. Weakest on port and service detail.", "where": "Explaining the architecture to a non-engineer.", "srcfile": "report/system_figs_v2.pdf"});
+add({"id": "sys-figSysVone", "set": "System v2", "type": "Engineering", "title": "System V1 Blueprint", "img": "lab-figs/sys-figSysVone.svg", "cap": "One Today request in a web browser, drawn as a technical sheet. Best for a methods or engineering page where the reader wants to trace parts. Weakest on warmth; the mono labels read as a spec, not a story.", "where": "Section 7 (Architecture), if the methods page wants parts and ports.", "srcfile": "report-src/figs-system2.tex"});
+add({"id": "sys-figSysVtwo", "set": "System v2", "type": "Engineering", "title": "System V2 Zones", "img": "lab-figs/sys-figSysVtwo.svg", "cap": "The same request, grouped into client, app, data, model gateway and human review. Colour tells who owns what; the amber zone shows where people check. Weakest at showing order.", "where": "Main report and slides, where the reader needs the idea in a glance.", "srcfile": "report-src/figs-system2.tex"});
+add({"id": "sys-figSysVthree", "set": "System v2", "type": "Engineering", "title": "System V3 Layers", "img": "lab-figs/sys-figSysVthree.svg", "cap": "The same request as a layer cake, with vertical request and reply arrows. Trust and checks sit under every layer. Weakest on port and service detail.", "where": "Explaining the architecture to a non-engineer.", "srcfile": "report-src/figs-system2.tex"});
 D.forEach(d=>{if(!d.set)d.set='Studio originals';if(d.img)d.fig=()=>`<img src="${d.img}" alt="${esc(d.title)}" style="width:100%;display:block" loading="lazy">`});
 
 // ---- UI

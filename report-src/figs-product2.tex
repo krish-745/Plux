@@ -1,9 +1,7 @@
 % Product figures v2: persona storyboard with UI mini-screens, competitor 2x2 (many names), market-sizing frame.
-% Palette: navy 254B84, pine 457958, ink 1E1E1E, paper F4F1EC, rust A5472B. All text normalsize (10pt).
+% Style: figstyle.tex roles (pd* names map onto them). All text normalsize (10pt).
 \usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
-\definecolor{pdNavy}{HTML}{254B84}\definecolor{pdPine}{HTML}{457958}
-\definecolor{pdInk}{HTML}{1E1E1E}\definecolor{pdPaper}{HTML}{F4F1EC}\definecolor{pdRust}{HTML}{A5472B}
-\tikzset{pdchip/.style={draw=pdNavy,rounded corners=6pt,fill=white,inner xsep=7pt,inner ysep=3pt,text=pdInk},
+\tikzset{pdchip/.style={rounded rectangle,draw=none,fill=fsDecideSoft,inner xsep=2.6mm,inner ysep=1.3mm,text=fsDecideInk},
  pdnum/.style={circle,fill=pdNavy,text=white,inner sep=0pt,minimum size=0.52cm,font=\bfseries\normalsize}}
 
 % ---------- A. Persona storyboard: Riya (width 17.4cm). Facts: 1-intro (personas, Q15, Q16), 4-adaptation example. ----------
@@ -13,12 +11,11 @@
  \node[anchor=north west,text width=3.9cm,align=left,inner sep=0pt,text=pdInk] at (#1+0.15,#2) {\hspace*{0.72cm}#4};}
 % card: x y(top) w h  -- soft raised card, 4pt corners
 \newcommand{\pdCard}[4]{%
- \fill[black!9,rounded corners=4pt] (#1+0.04,#2-0.05) rectangle (#1+#3+0.04,#2-#4-0.05);
- \filldraw[fill=white,draw=black!14,rounded corners=4pt] (#1,#2) rectangle (#1+#3,#2-#4);}
+ \fill[white,rounded corners=2.2mm] (#1,#2) rectangle (#1+#3,#2-#4);}
 \newcommand{\pdTitle}[4]{\node[anchor=west,font=\bfseries\normalsize] at (#1+0.2,#2-0.32) {#4};}
 \newcommand{\pdRowL}[4]{% x y(centre) w left-text ; thin rule above
  \node[anchor=west,inner sep=0pt] at (#1+0.2,#2) {#4};}
-\newcommand{\pdRule}[3]{\draw[black!12] (#1+0.1,#2) -- (#1+#3-0.1,#2);}
+\newcommand{\pdRule}[3]{\draw[fsRule,line width=0.4pt] (#1+0.1,#2) -- (#1+#3-0.1,#2);}
 % status chip: shape colour word  (shape+word, never colour alone)
 \newcommand{\pdOk}[3]{\filldraw[fill=pdPine,draw=pdPine] (#1+0.12,#2) circle (0.1);
  \node[anchor=west,inner sep=0pt,text=pdPine,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
@@ -26,43 +23,43 @@
  \node[anchor=west,inner sep=0pt,text=pdRust,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
 \newcommand{\pdStop}[3]{\filldraw[fill=pdRust,draw=pdRust] (#1+0.03,#2-0.09) rectangle (#1+0.21,#2+0.09);
  \node[anchor=west,inner sep=0pt,text=pdRust,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
-\newcommand{\pdHollow}[3]{\draw[draw=black!60,thick] (#1+0.12,#2) circle (0.1);
- \node[anchor=west,inner sep=0pt,text=black!70,font=\bfseries\normalsize] at (#1+0.3,#2) {#3};}
+\newcommand{\pdHollow}[3]{\draw[draw=fsInk2,line width=0.6pt] (#1+0.12,#2) circle (0.1);
+ \node[anchor=west,inner sep=0pt,text=fsInk2] at (#1+0.3,#2) {#3};}
 \newcommand{\pdBtn}[5]{% x y w text style(fill)  -- navy primary or outline
- \node[anchor=north west,minimum width=#3 cm,minimum height=0.62cm,rounded corners=4pt,inner sep=0pt,#5] at (#1,#2) {#4};}
-\tikzset{pdPrimary/.style={fill=pdNavy,text=white,font=\bfseries\normalsize},pdSecondary/.style={draw=pdNavy,text=pdNavy,fill=white,font=\bfseries\normalsize}}
+ \node[anchor=north west,minimum width=#3 cm,minimum height=0.62cm,rounded corners=3pt,inner sep=0pt,#5] at (#1,#2) {#4};}
+\tikzset{pdPrimary/.style={fill=pdNavy,text=white,font=\bfseries\normalsize},pdSecondary/.style={draw=fsDecide,line width=0.6pt,text=fsDecide,fill=white,font=\bfseries\normalsize}}
 
 \newcommand{\figPersona}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=pdInk]
 % header
-\fill[pdNavy] (0.55,-0.6) circle (0.5); \node[text=white,font=\bfseries\normalsize] at (0.55,-0.6) {R};
+\filldraw[fill=fsPeople!12,draw=fsPeople,line width=0.6pt] (0.55,-0.6) circle (0.5); \node[text=fsInk,font=\bfseries\normalsize] at (0.55,-0.6) {R};
 \node[anchor=west,font=\bfseries\normalsize] at (1.3,-0.35) {Riya};
-\node[anchor=west] at (1.3,-0.85) {Mech., year 2, semester 3};
+\node[anchor=west,text=fsInk2] at (1.3,-0.85) {Mech., year 2, semester 3 \textperiodcentered\ fictional persona};
 \node[pdchip,anchor=west] (c1) at (6.4,-0.6) {Wants software};
 \node[pdchip,anchor=west] (c2) at ($(c1.east)+(0.25,0)$) {8 hours a week};
 \node[pdchip,anchor=west] (c3) at ($(c2.east)+(0.25,0)$) {CGPA 7.4};
 % four columns (pitch 4.4, width 4.2)
-\foreach \i/\t/\fc/\hc/\tc in {0/The Picture/black!7/black!22/pdInk,1/The Dilemma/black!7/black!22/pdInk,2/The Frustration/black!7/black!22/pdInk,3/The Solution/pdPine!14/pdPine/white}{
+\foreach \i/\t/\fc/\hc/\tc in {0/The picture/fsPaper/fsWash/fsInk,1/The dilemma/fsPaper/fsWash/fsInk,2/The frustration/fsPaper/fsWash/fsInk,3/The solution/fsCheckSoft!45/fsCheck/white}{
  \pgfmathsetmacro{\x}{\i*4.4}
- \fill[\fc] (\x,-1.7) rectangle (\x+4.2,-15.4);
- \fill[\hc] (\x,-1.7) rectangle (\x+4.2,-2.45);
+ \fill[\fc,rounded corners=3.5mm] (\x,-1.7) rectangle (\x+4.2,-15.4);
+ \fill[\hc,rounded corners=3.5mm] (\x,-1.7) rectangle (\x+4.2,-2.45);\fill[\hc] (\x,-2.1) rectangle (\x+4.2,-2.45);
  \node[anchor=west,font=\bfseries\normalsize,text=\tc] at (\x+0.18,-2.075) {\t};}
 % ---- column 1: x0 = 0
 \pdStep{0}{-2.65}{1}{Riya studies mechanical engineering and wants to work in software.}
 \begin{scope}[yshift=-0.55cm]\pdStep{0}{-4.55}{2}{She sets a software goal and plans eight hours a week.}\end{scope}\begin{scope}[yshift=-1.1cm]
 \pdCard{0.15}{-5.95}{3.9}{3.35}
 \pdTitle{0.15}{-5.95}{}{Your plan}
-\node[anchor=east,inner sep=0pt,text=black!60] at (3.95,-6.27) {v1};
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (3.95,-6.27) {v1};
 \pdRule{0.15}{-6.65}{3.9}
 \node[anchor=west,inner sep=0pt] at (0.35,-6.95) {CS201}; \node[anchor=east,inner sep=0pt] at (3.95,-6.95) {Sem 3};
 \pdRule{0.15}{-7.3}{3.9}
 \node[anchor=west,inner sep=0pt] at (0.35,-7.6) {MA204}; \node[anchor=east,inner sep=0pt] at (3.95,-7.6) {Sem 4};
 \pdRule{0.15}{-7.95}{3.9}
-\node[anchor=west,inner sep=0pt,text=black!60] at (0.35,-8.25) {Terms 5, 6}; \node[anchor=east,inner sep=0pt,text=black!60] at (3.95,-8.25) {none};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (0.35,-8.25) {Terms 5, 6}; \node[anchor=east,inner sep=0pt,text=fsInk2] at (3.95,-8.25) {none};
 \pdRule{0.15}{-8.6}{3.9}
 \node[anchor=west,inner sep=0pt] at (0.35,-8.9) {Week}; \node[anchor=east,inner sep=0pt] at (3.95,-8.9) {115 of 480 min};
 \end{scope}\begin{scope}[yshift=-0.9cm]\pdStep{0}{-9.7}{3}{She rejects MA204. No course fits, so the slot stays empty.}\end{scope}\begin{scope}[yshift=-1.3cm]
 \pdCard{0.15}{-11.1}{3.9}{1.55}
-\fill[pdRust!10] (0.15,-11.1) rectangle (4.05,-11.75);
+\fill[fsStop!8,rounded corners=3pt] (0.15,-11.1) rectangle (4.05,-11.75);\fill[fsStop!8] (0.15,-11.4) rectangle (4.05,-11.75);
 \node[anchor=west,inner sep=0pt] at (0.35,-11.42) {\textcolor{pdRust}{$-$} MA204 \hspace{0.2cm} Sem 4};
 \pdRule{0.15}{-11.75}{3.9}
 \pdWarn{0.3}{-12.15}{Fewer credits}
@@ -80,15 +77,15 @@
 \node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (4.75,-9.27) {Recursion check};
 
 \pdRule{4.55}{-9.65}{3.9}
-\fill[black!14,rounded corners=2pt] (4.75,-9.95) rectangle (7.95,-10.1);
-\fill[black!14,rounded corners=2pt] (4.75,-10.22) rectangle (6.9,-10.37);
-\draw[black!25,rounded corners=4pt] (4.75,-10.65) rectangle (8.25,-11.1);
-\draw[black!25,rounded corners=4pt] (4.75,-11.22) rectangle (8.25,-11.67);
+\fill[fsWash,rounded corners=1pt] (4.75,-9.95) rectangle (7.95,-10.1);
+\fill[fsWash,rounded corners=1pt] (4.75,-10.22) rectangle (6.9,-10.37);
+\draw[fsRule,line width=0.6pt,rounded corners=3pt] (4.75,-10.65) rectangle (8.25,-11.1);
+\draw[fsRule,line width=0.6pt,rounded corners=3pt] (4.75,-11.22) rectangle (8.25,-11.67);
 \node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (4.75,-12.1) {Score 0.2};
-\node[anchor=east,inner sep=0pt,text=black!70] at (8.35,-12.1) {goal 0.7};
-\fill[black!10,rounded corners=2pt] (4.75,-12.45) rectangle (8.35,-12.6);
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (8.35,-12.1) {goal 0.7};
+\fill[fsWash,rounded corners=1pt] (4.75,-12.45) rectangle (8.35,-12.6);
 \fill[pdRust,rounded corners=2pt] (4.75,-12.45) rectangle (4.75+3.6*0.2,-12.6);
-\draw[pdNavy,thick] (4.75+3.6*0.7,-12.35) -- (4.75+3.6*0.7,-12.7);\end{scope}
+\draw[fsInk,line width=0.9pt] (4.75+3.6*0.7,-12.35) -- (4.75+3.6*0.7,-12.7);\end{scope}
 % ---- column 3: x0 = 8.8
 \pdStep{8.8}{-2.65}{6}{No three right in a row. She cannot tell whether to push on or change her goal.}
 \pdCard{8.95}{-4.85}{3.9}{1.6}
@@ -99,9 +96,9 @@
 \pdTitle{8.95}{-8.6}{}{Plan status}
 \foreach \k in {0,1,2,3,4,5,6}{
  \ifnum\k<3 \fill[pdPine,rounded corners=2pt] (9.15+\k*0.5,-9.45) rectangle (9.5+\k*0.5,-9.8);
- \else \draw[black!40,rounded corners=2pt,dashed] (9.15+\k*0.5,-9.45) rectangle (9.5+\k*0.5,-9.8);\fi}
+ \else \draw[fsInk2!70,rounded corners=2pt,dash pattern=on 1.2pt off 1pt] (9.15+\k*0.5,-9.45) rectangle (9.5+\k*0.5,-9.8);\fi}
 \pdStop{9.1}{-10.35}{Plan dropped}
-\node[anchor=east,inner sep=0pt,text=black!70] at (12.75,-10.35) {70\%};
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (12.75,-10.35) {70\%};
 \pdStep{8.8}{-11.5}{8}{And \textbf{58 of 92} took no mock test in three months, so she cannot see where she stands.}
 \pdCard{8.95}{-13.7}{3.9}{1.2}
 \pdHollow{9.1}{-14.3}{No mock, 3 months}
@@ -111,63 +108,62 @@
 \pdTitle{13.35}{-4.2}{}{Two options}
 \pdRule{13.35}{-4.85}{3.9}
 \node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (13.55,-5.15) {A  Repair path};
-\node[anchor=west,inner sep=0pt,text=black!70] at (13.55,-5.6) {Weekly, aims at 0.75};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (13.55,-5.6) {Weekly, aims at 0.75};
 \pdBtn{13.55}{-5.85}{3.5}{Choose A}{pdSecondary}
 \pdRule{13.35}{-6.7}{3.9}
 \node[anchor=west,inner sep=0pt,font=\bfseries\normalsize] at (13.55,-7.0) {B  Data analytics};
-\node[anchor=west,inner sep=0pt,text=black!70] at (13.55,-7.45) {No recursion needed};
+\node[anchor=west,inner sep=0pt,text=fsInk2] at (13.55,-7.45) {No recursion needed};
 \pdBtn{13.55}{-7.7}{3.5}{Choose B}{pdPrimary}
 \pdStep{13.2}{-9.8}{10}{She picks B. Two courses join terms 5 and 6, and the diff shows what changed.}
 \pdCard{13.35}{-11.95}{3.9}{3.2}
 \pdTitle{13.35}{-11.95}{}{Your plan}
-\node[anchor=east,inner sep=0pt,text=black!60] at (17.15,-12.27) {v3};
-\fill[pdPine!12] (13.35,-12.6) rectangle (17.25,-13.25);
+\node[anchor=east,inner sep=0pt,text=fsInk2] at (17.15,-12.27) {v3};
+\fill[fsCheck!10] (13.35,-12.6) rectangle (17.25,-13.25);
 \node[anchor=west,inner sep=0pt] at (13.55,-12.92) {\textcolor{pdPine}{+} MA201 \hspace{0.2cm} Term 5};
-\fill[pdPine!12] (13.35,-13.25) rectangle (17.25,-13.9);
+\fill[fsCheck!10] (13.35,-13.25) rectangle (17.25,-13.9);
 \node[anchor=west,inner sep=0pt] at (13.55,-13.57) {\textcolor{pdPine}{+} ST202 \hspace{0.2cm} Term 6};
 \pdOk{13.5}{-14.45}{Plan updated}
 % mood line
-\fill[black!4] (0,-15.7) rectangle (17.4,-18.7);
-\node[anchor=north west] at (0.15,-15.75) {How Riya feels};
-\draw[black!22,dashed] (0,-17.2) -- (17.4,-17.2);
-\node[anchor=south west,text=black!65] at (0.25,-18.65) {stuck};
-\node[anchor=north west,text=black!65] at (14.0,-16.3) {hopeful};
+\fill[fsPaper,rounded corners=3.5mm] (0,-15.7) rectangle (17.4,-18.7);
+\node[anchor=north west] at (0.15,-15.75) {\fsKicker{How Riya feels}};
+\draw[fsRule,dash pattern=on 2pt off 2pt] (0,-17.2) -- (17.4,-17.2);
+\node[anchor=south west,text=fsInk2] at (0.25,-18.65) {stuck};
+\node[anchor=north west,text=fsInk2] at (14.0,-16.3) {hopeful};
 \foreach \k/\mx/\my in {1/0.9/-16.9,2/2.7/-16.7,3/4.5/-17.2,4/6.3/-17.6,5/8.1/-18.0,6/9.9/-18.2,7/11.7/-18.3,8/13.5/-18.0,9/15.2/-17.1,10/16.9/-16.5}{\coordinate (m\k) at (\mx,\my);}
-\draw[pdNavy,line width=1.4pt] plot[smooth] coordinates {(m1) (m2) (m3) (m4) (m5) (m6) (m7) (m8)};
+\draw[fsInk2,line width=1.4pt] plot[smooth] coordinates {(m1) (m2) (m3) (m4) (m5) (m6) (m7) (m8)};
 \draw[pdPine,line width=1.4pt] plot[smooth] coordinates {(m8) (m9) (m10)};
-\foreach \k/\fcol in {1/pdNavy,2/pdNavy,3/pdNavy,4/pdNavy,5/pdNavy,6/pdNavy,7/pdNavy,8/pdNavy,9/pdPine,10/pdPine}{\node[pdnum,fill=\fcol] at (m\k) {\k};}
+\foreach \k/\fcol in {1/fsInk2,2/fsInk2,3/fsInk2,4/fsInk2,5/fsInk2,6/fsInk2,7/fsInk2,8/fsInk2,9/fsCheck,10/fsCheck}{\node[pdnum,fill=\fcol,draw=fsPaper,line width=1pt] at (m\k) {\k};}
 \end{tikzpicture}}
 
 % ---------- B. Competitor landscape (width 17cm). Names from docs/prd_v2/01 1.3, architecture part8, research 05/05c. ----------
 \newcommand{\pdDotL}[4]{% x y text-width text
- \fill[pdInk] (#1,#2) circle (0.12);
+ \fill[fsInk2] (#1,#2) circle (0.11);
  \node[anchor=west,text width=#3 cm,align=left,inner sep=0pt,xshift=0.2cm] at (#1,#2) {#4};}
 \newcommand{\figLandscape}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=pdInk]
-\fill[pdPine!14] (0,0) rectangle (8.2,5.6);
-\fill[black!6] (-8.2,0) rectangle (0,5.6);
-\fill[black!6] (-8.2,-5.6) rectangle (0,0);
-\fill[black!6] (0,-5.6) rectangle (8.2,0);
-\draw[black!35,thick] (-8.2,0) -- (8.2,0); \draw[black!35,thick] (0,-5.6) -- (0,5.6);
-\draw[-{Stealth},thick,pdNavy] (-8.2,-5.9) -- (8.4,-5.9);
-\draw[-{Stealth},thick,pdNavy] (-8.5,-5.6) -- (-8.5,5.8);
-\node[anchor=north west,text=pdNavy,font=\bfseries\normalsize] at (-8.2,-6.0) {Student does a lot of work for a valid plan};
-\node[anchor=north east,text=pdNavy,font=\bfseries\normalsize] at (8.2,-6.0) {Little work};
-\node[anchor=north east,text=black!70] at (8.2,-6.65) {Positions are our judgement, not measured.};
-\node[anchor=south,rotate=90,text=pdNavy,font=\bfseries\normalsize] at (-8.65,-1.4) {Knows the programme rules};
-\node[anchor=south,rotate=90,text=pdNavy] at (-8.65,-5.5) {Low};
-\node[anchor=south,rotate=90,text=pdNavy] at (-8.65,4.0) {High};
+\fill[fsCheck!9,rounded corners=4mm] (0.06,0.06) rectangle (8.2,5.6);
+\fill[fsPaper,rounded corners=4mm] (-8.2,0.06) rectangle (-0.06,5.6);
+\fill[fsPaper,rounded corners=4mm] (-8.2,-5.6) rectangle (-0.06,-0.06);
+\fill[fsPaper,rounded corners=4mm] (0.06,-5.6) rectangle (8.2,-0.06);
+\draw[fs flow=fsInk2,line width=0.6pt] (-8.2,-5.9) -- (8.4,-5.9);
+\draw[fs flow=fsInk2,line width=0.6pt] (-8.5,-5.6) -- (-8.5,5.8);
+\node[anchor=north west,text=fsInk,font=\bfseries\normalsize] at (-8.2,-6.0) {Student does a lot of work for a valid plan};
+\node[anchor=north east,text=fsInk,font=\bfseries\normalsize] at (8.2,-6.0) {Little work};
+\node[anchor=north east,text=fsInk2] at (8.2,-6.65) {Positions are our judgement, not measured.};
+\node[anchor=south,rotate=90,text=fsInk,font=\bfseries\normalsize] at (-8.65,-1.4) {Knows the programme rules};
+\node[anchor=south,rotate=90,text=fsInk2] at (-8.65,-5.5) {Low};
+\node[anchor=south,rotate=90,text=fsInk2] at (-8.65,4.0) {High};
 \node[anchor=north west,font=\bfseries\normalsize] at (-8.0,5.4) {Rules on paper};
-\node[anchor=north east,font=\bfseries\normalsize,text=pdPine] at (8.0,5.4) {A plan built for you};
+\node[anchor=north east,font=\bfseries\normalsize,text=fsCheck] at (8.0,5.4) {A plan built for you};
 \node[anchor=south west,font=\bfseries\normalsize] at (-8.0,-5.4) {Content, no plan};
 \node[anchor=south east,font=\bfseries\normalsize] at (8.0,-5.4) {Fast but generic};
-\node[fill=pdPaper,draw=black!35,inner sep=4pt,text width=4.0cm,align=center,font=\bfseries\normalsize] at (0,0) {Who knows the degree, and who does the work};
+\node[fill=white,draw=none,rounded corners=2.8mm,inner sep=2.4mm,text width=4.0cm,align=center,font=\bfseries\normalsize] at (0,0) {Who knows the degree, and who does the work};
 % Plux
-\fill[pdPine] (4.6,2.9) circle (0.34); \node[text=white,font=\bfseries\normalsize] at (4.6,2.9) {P};
+\fill[fsDecide] (4.6,2.9) circle (0.34); \node[text=white,font=\bfseries\normalsize] at (4.6,2.9) {P};
 \node[anchor=north,text width=3.6cm,align=center,font=\bfseries\normalsize] at (4.6,2.45) {Plux};
 % upper left: rules on paper
 \pdDotL{-7.6}{3.3}{3.3}{Stellic}
 \pdDotL{-7.6}{2.3}{3.6}{Programme documents}
-\node[anchor=north west,text width=3.6cm,text=black!70] at (-7.4,1.9) {(no tool found in our scan)};
+\node[anchor=north west,text width=3.6cm,text=fsInk2] at (-7.4,1.9) {(no tool found in our scan)};
 % lower left: content, no plan, much work
 \pdDotL{-7.9}{-1.6}{3.4}{NPTEL, SWAYAM}
 \pdDotL{-7.9}{-2.4}{3.4}{LeetCode}
@@ -191,24 +187,24 @@
 
 % ---------- C. Market-sizing frame, NO numbers: none exist in the repo (width 17.4cm). ----------
 \newcommand{\pdDonut}[4]{%
- \fill[black!10,even odd rule] (#1,#2) circle (#3) (#1,#2) circle (#3*0.62);
- \draw[pdNavy,dashed,thick] (#1,#2) circle (#3); \draw[pdNavy,dashed,thick] (#1,#2) circle (#3*0.62);
- \node[font=\bfseries\normalsize,text=pdNavy] at (#1,#2) {#4};}
+ \fill[fsPaper,even odd rule] (#1,#2) circle (#3) (#1,#2) circle (#3*0.62);
+ \draw[fsInk2,dash pattern=on 2pt off 1.5pt,line width=0.6pt] (#1,#2) circle (#3); \draw[fsInk2,dash pattern=on 2pt off 1.5pt,line width=0.6pt] (#1,#2) circle (#3*0.62);
+ \node[font=\bfseries\normalsize,text=fsInk] at (#1,#2) {#4};}
 \newcommand{\figMarket}{\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize,text=pdInk]
-\node[anchor=north west,font=\bfseries\normalsize] at (0,0) {Market value over time};
-\node[pdchip,anchor=north west,draw=pdRust,text=pdRust,font=\bfseries\normalsize] at (8.9,0.1) {Numbers pending the market-research board};
-\draw[-{Stealth},thick,black!60] (0.6,-7.3) -- (0.6,-0.9); \draw[-{Stealth},thick,black!60] (0.6,-7.3) -- (7.6,-7.3);
-\node[anchor=north east,text=black!70] at (7.6,-7.4) {Years};
-\node[anchor=south,rotate=90,text=black!70] at (0.2,-4.1) {Value};
-\draw[pdNavy!70,dashed,very thick] (0.6,-6.4) .. controls (3,-6.3) and (5,-6.0) .. (6.0,-5.7);
-\draw[pdNavy,dashed,very thick] (0.6,-6.4) .. controls (3,-5.8) and (5,-4.5) .. (6.0,-3.7);
-\draw[pdPine,dashed,very thick] (0.6,-6.4) .. controls (3,-5.2) and (5,-2.9) .. (6.0,-1.7);
-\node[anchor=west,text=pdPine,font=\bfseries\normalsize] at (6.1,-1.7) {Bullish};
-\node[anchor=west,text=pdNavy,font=\bfseries\normalsize] at (6.1,-3.7) {Projected};
-\node[anchor=west,text=pdNavy!70,font=\bfseries\normalsize] at (6.1,-5.7) {Bearish};
+\node[anchor=north west] at (0,0) {\fsKicker{Market value over time}};
+\node[pdchip,anchor=north west,fill=fsNote,text=fsInk,font=\bfseries\normalsize] at (8.9,0.1) {Frame only: numbers pending};
+\draw[fs flow=fsInk2,line width=0.6pt] (0.6,-7.3) -- (0.6,-0.9); \draw[fs flow=fsInk2,line width=0.6pt] (0.6,-7.3) -- (7.6,-7.3);
+\node[anchor=north east,text=fsInk2] at (7.6,-7.4) {Years};
+\node[anchor=south,rotate=90,text=fsInk2] at (0.2,-4.1) {Value};
+\draw[fsMute,dash pattern=on 3pt off 2pt,line width=1.4pt] (0.6,-6.4) .. controls (3,-6.3) and (5,-6.0) .. (6.0,-5.7);
+\draw[fsS1,dash pattern=on 3pt off 2pt,line width=1.4pt] (0.6,-6.4) .. controls (3,-5.8) and (5,-4.5) .. (6.0,-3.7);
+\draw[fsS4,dash pattern=on 3pt off 2pt,line width=1.4pt] (0.6,-6.4) .. controls (3,-5.2) and (5,-2.9) .. (6.0,-1.7);
+\node[anchor=west,font=\bfseries\normalsize] at (6.1,-1.7) {Bullish};
+\node[anchor=west,font=\bfseries\normalsize] at (6.1,-3.7) {Projected};
+\node[anchor=west,text=fsInk2,font=\bfseries\normalsize] at (6.1,-5.7) {Bearish};
 \node[anchor=north west,text width=7.0cm] at (0.6,-7.9) {Growth rate and start value to be filled from the market-research board.};
 \foreach \y/\r/\n/\d in {-2.5/1.15/TAM/{Total demand for this kind of product},-4.9/0.95/SAM/{The part our product can serve},-6.9/0.8/SOM/{The part we can win}}{
  \pdDonut{10.2}{\y}{\r}{\n}
- \node[anchor=west,text width=4.8cm,align=left] at (11.6,\y) {\textbf{\n}\\ \d\\[2pt]\textcolor{black!70}{to be filled}};}
+ \node[anchor=west,text width=4.8cm,align=left] at (11.6,\y) {\textbf{\n}\\ \d\\[2pt]\textcolor{fsInk2}{to be filled}};}
 \node[anchor=north west,text width=7.0cm] at (9.3,-7.9) {No market number exists in our repo yet.};
 \end{tikzpicture}}

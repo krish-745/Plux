@@ -14,9 +14,11 @@ pre='\documentclass[border=6pt,varwidth=19cm]{standalone}
 \usetikzlibrary{arrows.meta}
 \definecolor{lnAcc}{HTML}{254B84}\definecolor{lnSec}{HTML}{457958}\definecolor{lnInk}{HTML}{1E1E1E}\definecolor{lnPaper}{HTML}{F4F1EC}
 \graphicspath{{'"$here"'/}}\setlength{\parindent}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000'
-one(){ # src macro id
+one(){ # src macro id   (ONLY=cs- builds just the ids starting with cs-)
+  case "$3" in "${ONLY:-}"*) ;; *) return ;; esac
   f="$tmp/$3.tex"
-  printf '%s\n\\input{%s}\n\\begin{document}\\color{lnInk}\\%s\\end{document}\n' "$pre" "$here/$1" "$2" > "$f"
+  ins=""; IFS=, read -ra srcs <<< "$1"; for x in "${srcs[@]}"; do ins="$ins\\input{$here/$x}"; done
+  printf '%s\n\\input{%s/figstyle}\n%s\n\\begin{document}\\color{fsInk}\\%s\\end{document}\n' "$pre" "$here" "$ins" "$2" > "$f"
   if (cd "$here" && tectonic --outdir "$tmp" "$f" >"$tmp/$3.log" 2>&1); then
     pdftocairo -svg "$tmp/$3.pdf" "$out/$3.svg" && echo "ok   $3"
   else echo "FAIL $3 ($(grep -m1 '^error\|^!' "$tmp/$3.log"))"; fi
@@ -25,6 +27,4 @@ for m in crArch crPlanner crMastery crUX crReview crEvidence figReviewPage figRe
 for m in crArch crPlanner crMastery crUX crReview crEvidence; do one figs-cr-eng $m eng-$m; done
 for m in figJourney figFlow figMatrix figSemester figWaffles figGoals; do one figs-creative-survey $m cs-$m; done
 for m in figPersona figLandscape figMarket; do one figs-product2 $m pd-$m; done
-# system figures: figs-system.tex is not in the repo, so use the committed PDF pages
-n=$(pdfinfo "$root/report/system_figs_v2.pdf" 2>/dev/null | awk '/^Pages/{print $2}'); n=${n:-3}
-for i in $(seq 1 "$n"); do pdftocairo -svg -f $i -l $i "$root/report/system_figs_v2.pdf" "$out/sys-p$i.svg" && echo "ok   sys-p$i"; done
+for m in figSysVone figSysVtwo figSysVthree; do one figs-system,figs-system2 $m sys-$m; done
