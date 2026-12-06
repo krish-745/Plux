@@ -40,6 +40,7 @@ import { usePluxArrive, usePluxCues } from '@/base/pluxCues'
 import { nextExam } from '@/mvp/rhythm'
 import { log as dayLog } from '@/mvp/log'
 import { PROBE } from './data'
+import { liveSetDeck } from './live'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { GlassPills, Toaster } from '@/base/glass'
@@ -97,7 +98,7 @@ function offFact(k: (typeof OFF)[number]['k']) {
     return next ? <span className="pl-offb-n lav">{next.inDays}d</span> : null
   }
   if (k === 'cards') {
-    if (lv?.model.live) return <span className="pl-offb-n">{lv.model.topics?.filter((c) => c.state === 'proven').length ?? 0}/{lv.model.topics?.length ?? 0}</span>
+    if (lv?.model.live) { const s = liveSetDeck(lv.model.topics); return <span className="pl-offb-n" title={`${s.proven} of ${s.cards} cards proven`}>{s.proven}/{s.cards}</span> }
     return <span className="pl-offb-n">{STOPS.filter((c) => c.state === 'proven').length}/{STOPS.length}</span>
   }
   const waiting = lv?.proposals.live ? lv.proposals.list.length > 0 : plan.proposal === 'proposed'

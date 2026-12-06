@@ -4,6 +4,8 @@
  */
 import type { By, Day, ProofState, SessKind, Term, Version } from './data'
 import { SET } from '@/base/cards/set'
+import type { Detail } from '@/base/cards'
+import { setCards, type RawModelTopic } from '@/riffs/cards/v2/live'
 
 export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string; card_id?: string | null }
 export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | null; sessions: RawSession[]; free_windows?: { from: string; minutes: number }[] }
@@ -79,6 +81,34 @@ export function liveTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | u
 }
 
 /** Every topic card the model holds for the student, as the deck draws them. */
+/** One face in Every card: a skill card holding the topics that feed it, or a course's topics that feed no card (a class-recap face). */
+export type DeckFace = LiveCardData & { n: number; proven: number; detail?: Detail }
+/**
+ * The student's cards, grouped the way the Cards page groups them (setCards): one face per skill card, its topics
+ * counted on it; topics with no card gathered by their course (from /plan/semester feeds) under a task face, never a blank one.
+ * `cards` and `proven` count skill cards only, the same numbers the Cards page shows.
+ */
+export function liveSetDeck(topics: RawTopic[] | undefined, courses?: { name: string; feeds?: string[] }[]): { faces: DeckFace[]; cards: number; proven: number; loose: number } {
+  const { cards, loose } = setCards(topics as RawModelTopic[] | undefined)
+  const isProven = (s: ProofState) => s === 'proven'
+  const faces: DeckFace[] = cards.map((c) => ({
+    id: c.id, card: c.id, t: c.t, state: c.state, forGoal: c.group === 'goal', n: c.topics.length,
+    proven: c.topics.filter((x) => isProven(x.state)).length, detail: c.detail,
+  }))
+  const course = new Map<string, string>()
+  for (const c of courses ?? []) for (const f of c.feeds ?? []) course.set(f.toLowerCase(), c.name)
+  const by = new Map<string, typeof loose>()
+  for (const t of loose) {
+    const k = course.get(t.t.toLowerCase()) ?? 'Other topics'
+    by.set(k, [...(by.get(k) ?? []), t])
+  }
+  for (const [k, list] of by) {
+    const best = list.reduce((a, b) => (RANK[b.state] > RANK[a.state] ? b : a))
+    faces.push({ id: `course-${k}`, t: k, task: 'recap', state: best.state, forGoal: list.some((x) => x.group === 'goal'), n: list.length, proven: list.filter((x) => isProven(x.state)).length })
+  }
+  return { faces, cards: cards.length, proven: cards.filter((c) => c.proof === 'proven' || c.proof === 'advanced').length, loose: loose.length }
+}
+
 export const liveDeck = (topics: RawTopic[] | undefined): LiveCardData[] =>
   (topics ?? []).map((t) => ({ id: t.topic, t: t.name ?? t.topic, state: t.state, forGoal: !!t.for_goal }))
 

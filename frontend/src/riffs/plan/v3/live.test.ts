@@ -86,3 +86,23 @@ describe('plan v3 live card trail', () => {
     expect(cards[here]).toMatchObject({ card: 'linear_algebra', t: 'Linear algebra', topic: 'Matrix operations', checks: [1, 3] })
   })
 })
+
+describe('liveSetDeck (Every card)', () => {
+  it('one face per skill card with its topics counted; card-less topics grouped by course under a task face', async () => {
+    const { liveSetDeck } = await import('./live')
+    const topics = [
+      { topic: 'a1', name: 'Arrays intro', state: 'proven' as const, card: 'arrays', for_goal: true },
+      { topic: 'a2', name: 'Two pointers', state: 'not_started' as const, card: 'arrays', for_goal: true },
+      { topic: 't1', name: 'Entropy', state: 'not_started' as const, card: null },
+      { topic: 't2', name: 'Carnot cycle', state: 'you_said_so' as const, card: null },
+      { topic: 'x1', name: 'Loose end', state: 'not_started' as const, card: null },
+    ]
+    const d = liveSetDeck(topics, [{ name: 'Thermodynamics', feeds: ['Entropy', 'Carnot cycle'] }])
+    expect(d.cards).toBe(1)
+    expect(d.proven).toBe(1)
+    expect(d.loose).toBe(3)
+    expect(d.faces.find((f) => f.card === 'arrays')).toMatchObject({ n: 2, proven: 1, forGoal: true })
+    expect(d.faces.find((f) => f.t === 'Thermodynamics')).toMatchObject({ task: 'recap', n: 2, state: 'you_said_so' })
+    expect(d.faces.find((f) => f.t === 'Other topics')).toMatchObject({ task: 'recap', n: 1 })
+  })
+})
