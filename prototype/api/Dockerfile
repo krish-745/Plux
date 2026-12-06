@@ -65,4 +65,5 @@ RUN useradd -m funda && mkdir -p /data && chown funda /data
 USER funda
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=60s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"
-CMD ["uvicorn", "prototype.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# keep idle sockets open past the Next /api rewrite's reuse window (uvicorn's 5 s default gave ECONNRESET -> 500)
+CMD ["uvicorn", "prototype.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "75"]

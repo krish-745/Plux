@@ -34,3 +34,10 @@ def test_image_never_copies_hidden_truth():
     assert not any("hidden" in c for c in _copied())
     ignore = IGNORE.read_text().splitlines()
     assert not any(l.startswith("!") and "hidden" in l for l in ignore)
+
+
+def test_image_keeps_idle_sockets_open_long_enough():
+    """The Next /api rewrite reuses sockets: uvicorn's 5 s keep-alive closed them under it (ECONNRESET -> 500)."""
+    cmd = next(line for line in (ROOT / "prototype" / "api" / "Dockerfile").read_text().splitlines()
+               if line.startswith("CMD ["))
+    assert '"--timeout-keep-alive", "75"' in cmd
