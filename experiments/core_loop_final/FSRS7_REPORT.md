@@ -2,7 +2,18 @@
 
 Decided 6 Dec 2026: spaced reviews in the core loop use FSRS-7 (the official version), fed every answer, same-day ones included, starting from the standard FSRS-7 weights. A nightly auto-tuner refits the weights on Funda's own review logs and adopts them only when three checks pass. The tuning runs once a night as a batch, started by the server itself after 03:00 India time. FSRS-6 has been removed from the core loop.
 
-Every test behind the decision is below with its numbers. The full study, with code and generated tables, is in [`experiments/fsrs_real_data/`](../fsrs_real_data/README.md).
+Every test behind the decision is below with its numbers. Section 7 explains how the weights will update once Funda's own students use it. The full study, with code and generated tables, is in [`experiments/fsrs_real_data/`](../fsrs_real_data/README.md).
+
+## The decision at a glance
+
+| Choice | What we picked | Main evidence |
+|---|---|---|
+| Memory model | FSRS-7 | Beats FSRS-6 by 0.031 to 0.038 log loss with standard and tuned weights, in both splits, with error bars well clear of zero (section 4) |
+| Which FSRS-7 code | The official version (fsrs-rs, ported line by line) | Matches the official golden test values to 1e-11; scores the same as our first version to within 0.0004 (section 4.3) |
+| Same-day answers | Fed to the model | Better in every test: −0.018 to −0.021 log loss with standard weights, all 5 folds (section 4) |
+| Starting weights | The standard FSRS-7 weights | Weights tuned on the public data switch forgetting off, because that data shows almost none (section 5) |
+| Later weights | Tuned nightly on Funda's own logs, behind three checks | The tuner refused the public-data weights without anyone stepping in (section 7) |
+| Our old review ladder | Dropped | The worst model in every test, worse even than a flat guess (section 4) |
 
 ## 1. The question
 
@@ -11,6 +22,13 @@ Funda brings back a skill a student has proven, just before they are likely to f
 1. Our review ladder: fixed review steps (`engine/review.py`).
 2. FSRS-6: the 21-weight model the core loop used until now.
 3. FSRS-7: the 34-weight successor, released in fsrs-rs v7.0.0 (Nov 2026). It keeps two memory traces (short- and long-term) and counts time in fractional days, so answers on the same day carry information.
+
+### What these models are, in plain words
+
+- **A memory model** predicts, for one student and one skill, the chance they still remember it now, from the history of their answers on it. Funda asks a review question when that chance falls to 90%.
+- **FSRS** (Free Spaced Repetition Scheduler) is the open-source memory model behind Anki's scheduler. It keeps a few numbers per card, chiefly *stability* (how slowly the memory fades) and *difficulty*, and updates them after each graded answer. Its standard weights were fitted by the FSRS authors on large collections of Anki flashcard reviews.
+- **FSRS-6 vs FSRS-7.** FSRS-6 keeps one stability per card and counts time in whole days. It handles repeat answers on the same day with a small add-on rule, and our old engine skipped them altogether. FSRS-7 keeps two, a fast-fading short-term memory and a slow-fading long-term one, and blends two forgetting curves. It counts time in fractions of a day.
+- **Same-day answers.** Say a student answers four questions on recursion on Monday (right, wrong, right, right) and one more on Thursday. Without same-day answers, the model only sees Monday's first answer. With them, it sees all four, including the slip and the recovery. Either way, what we score is the prediction for Thursday.
 
 Each model was tested with its standard weights and with weights tuned on the data. We also tested each with and without same-day answers. Two baselines sit alongside: a flat guess, which predicts the average pass rate for everyone, and a model that knows only each question's difficulty.
 
@@ -113,7 +131,7 @@ The flat guess beats every FSRS-6 variant, and only FSRS-7 beats it. To find out
 
 Shipped, the tuned weights would space reviews as if students never forget. The standard FSRS-7 weights still forget at a normal rate, and real tuning waits for Funda's own logs, guarded as in section 6.
 
-## 6. What was built
+## 6. What was built (the code)
 
 | Part | File | What it does |
 |---|---|---|
@@ -125,16 +143,6 @@ Shipped, the tuned weights would space reviews as if students never forget. The 
 | Storage | `store.py`, `schema.sql` | Weights are versioned as before. A database that still holds FSRS-6 weights switches to the FSRS-7 defaults on the next start; the old row stays as history. |
 | Settings | `config.py` | `fsrs_min_reviews` 1,000; `fsrs_held_out_share` 0.25; `fsrs_margin` 0.002; `fsrs_min_forgetting` 0.05; `nightly_hour` 3; `nightly_tz` Asia/Kolkata |
 
-### The auto-tuner's three checks (on held-out learners)
-
-1. Enough data: at least 1,000 reviews.
-2. Beats the weights live now, by at least 0.002 in log loss. A new version must be a real improvement, not noise.
-3. Still forgets: after one Good answer, predicted recall at 30 days must be at least 0.05 below recall at 1 day. The standard weights give 0.124.
-
-The tuner also reports whether the fit beats a flat guess, but that doesn't block adoption. Check 2 already compares the fit with the live weights, so a flat-guess check could only block a fit that beats the live weights while both lose to the flat guess. Refusing it would keep the worse of the two. The standard FSRS-7 weights lost to the flat guess on DBE-KT22 (0.5687 vs 0.5442), so this case is realistic. The flat-guess number stays in the report as a warning sign that the model isn't learning much from histories.
-
-We ran the tuner on DBE-KT22. The tuned weights beat the current weights (0.513 vs 0.544) and the flat guess (0.519) on held-out students. But their curve forgets only 0.023 in a month, so the tuner refused them, and four weights sat at their bounds (24, 25, 26, 29). Check 3 caught the problem from section 5 without any help.
-
 ### Same-day slips
 
 FSRS-7 treats every wrong answer as a lapse, including one on the same day as a right answer.
@@ -145,7 +153,42 @@ In the core loop, a proven skill gets one review question a day, plus one confir
 
 `tests/test_fsrs7.py` pins this behaviour, so any change to it has to be deliberate.
 
-## 7. Checks that pass
+## 7. How the weights update from Funda's own students
+
+Funda starts every student on the standard FSRS-7 weights. From then on the weights are relearnt from our own students' answers, once a night, and a new set goes live only when it is better and still sensible.
+
+### Step by step
+
+1. **Every answer is recorded.** While a skill is proven, each answer is graded (Again, Hard or Good) and appended with its time to that student's card for the skill (`cl_skill_state.card`). The answer log also records the grade and which weight version was live (`cl_answer_log.fsrs_grade`, `fsrs_version`), so every scheduling decision can be traced to its weights.
+2. **Once a night, the batch starts.** After 03:00 India time, the first request to the server starts the nightly batch in the background. A Postgres lock and a "ran tonight" record make sure it runs once, even with several servers. If nobody uses the app at night, it runs on the first request after 03:00. Students never wait for it.
+3. **The tuner counts reviews.** A review is the first answer on a skill on a later day than the card's previous answer. Until all students together have 1,000 reviews, the tuner stops here and the standard weights stay.
+4. **Students are split.** A hash of each student's id puts 75% in a fit group and 25% in a held-out group. The split is stable night to night, and no student is in both.
+5. **The weights are fitted on the fit group.**
+   - All of each card's answers are replayed, same-day ones included, and the model is scored on the reviews.
+   - The fitting method is coordinate descent: each weight is nudged up and down in steps of 50%, then 25%, then 10%, keeping any change that improves the score. It starts from the weights live now.
+   - A prior gently pulls every weight towards the standard FSRS-7 value. With little data, weights stay near the standard; as data grows, the data wins.
+   - Every weight stays inside the official FSRS-7 bounds. 31 of the 34 weights are fitted; the other 3 only matter for an "Easy" grade, which our grading never gives.
+6. **The new weights are checked on the held-out group.** All three checks must pass:
+   1. at least 1,000 reviews;
+   2. better than the weights live now, by at least 0.002 in log loss, so a new version is a real improvement and not noise;
+   3. still forgets: after one Good answer, predicted recall at 30 days must be at least 0.05 below recall at 1 day. The standard weights give 0.124.
+7. **If any check fails,** nothing changes. The result and the reason are logged (`cl_job_run`), and the tuner tries again the next night with more data.
+8. **If all pass,** the new weights are saved as the next numbered version (`cl_fsrs_params`) and the old version is switched off but kept. The version records its held-out scores, the check results, how much the curve forgets, which weights hit a bound, and how many reviews it was fitted on.
+9. **Students get the new weights from their next request.** Each request loads the active version when it starts, so no request mixes two versions. A card stores only its answer history, so every existing card's due date and recall are recomputed under the new weights straight away, not just new answers.
+
+Each night repeats from step 2 with more data. A later fit starts from the live weights but is still pulled towards the standard ones, so the weights can't drift away a little more each night.
+
+The nightly batch also runs the other learning jobs (question difficulty, the knowledge-tracing model and its gate), each in its own database transaction, so a failure in one doesn't undo the others. It can also be run from cron (`python -m experiments.core_loop_final.nightly --if-due`) or the backend's job queue. Both share the same once-a-night record.
+
+### Why there's no flat-guess check
+
+The tuner also reports whether the fit beats a flat guess, but that doesn't block adoption. Check 2 already compares the fit with the live weights, so a flat-guess check could only block a fit that beats the live weights while both lose to the flat guess. Refusing it would keep the worse of the two. The standard FSRS-7 weights lost to the flat guess on DBE-KT22 (0.5687 vs 0.5442), so this case is realistic. The flat-guess number stays in the report as a warning sign that the model isn't learning much from histories.
+
+### The checks, tried on the public data
+
+We ran the tuner on DBE-KT22. The tuned weights beat the current weights (0.513 vs 0.544) and the flat guess (0.519) on held-out students. But their curve forgets only 0.023 in a month, so the tuner refused them, and four weights sat at their bounds (24, 25, 26, 29). Check 3 caught the problem from section 5 without any help.
+
+## 8. Checks that pass
 
 `tests/test_fsrs7.py` (11 tests) and the updated core-loop tests:
 
@@ -159,6 +202,7 @@ In the core loop, a proven skill gets one review question a day, plus one confir
   - Same-day answers are kept on the card.
   - FSRS-6 weights are refused.
   - On Postgres, a database holding FSRS-6 weights switches to FSRS-7.
+- The nightly batch runs once per night after 03:00 India time, a second server waits instead of running it again, and the same holds on real Postgres.
 - The tuner:
   - It skips when there is too little data.
   - On simulated learners who forget faster than the defaults assume, it improves on held-out learners and reports all three checks.
@@ -166,14 +210,15 @@ In the core loop, a proven skill gets one review question a day, plus one confir
 
 On the committed branch, 118 core-loop and study tests pass, including the Postgres tests against a real database. Two are skipped because they compare with an older experiment folder (`experiments/core_loop`) that is not committed.
 
-## 8. Limits
+## 9. Limits
 
 - One public dataset, one course, one subject. Its students show little forgetting, so it ranks the models but can't tell us how fast our students forget. The tuner will, once real logs reach 1,000 reviews.
 - Grades come from our rule (hints and slow answers), not from students rating themselves.
 - The tuner is coordinate descent with a prior, as before, not the gradient descent the FSRS authors use. Our tests show it recovers faster forgetting from simulated logs, and it runs in about 15 seconds on 12,000 reviews.
+- There is no admin command to switch back to an older weight version. Old versions are kept in `cl_fsrs_params`, so it can be done by hand in the database.
 - The same-day test scored later-day reviews only. How well FSRS-7 predicts the next answer within a session was not tested, so the loop does not use those predictions to pick questions.
 
-## 9. Sources
+## 10. Sources
 
 - FSRS-7 official code: open-spaced-repetition/fsrs-rs v7.0.0 (BSD-3-Clause), pull request #426.
 - Haskell transcription with golden vectors: kutyel/haskell-fsrs (MIT).
