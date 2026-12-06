@@ -100,3 +100,5 @@
 .pd-letter-acts { display: flex; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) { .pd-term, .pd-fill, .pd-peek li, .pd-404 { animation: none; } }
+/* a high target sits its label under the line, clear of the terms' SPI numbers */
+.pd-target.under span { bottom: auto; top: 5px; }
