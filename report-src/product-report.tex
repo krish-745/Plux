@@ -1,276 +1,201 @@
 % Product and UX design report (submission item: UX design PDF).
 % Build: tectonic product-report.tex (from report-src/). Same house style as main.tex.
+% Layout: figure first (DESIGN.md s9, layout 5). Each section opens on its own page
+% under the dark head with its key figures; text follows in two columns, with
+% column-width screens and figures set in the flow next to the text that cites them.
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=17mm,top=19mm,bottom=19mm,headsep=6mm]{geometry}
 \usepackage{plux-doc}
-\usepackage{placeins}\usepackage{float}\usepackage{multicol}\usepackage{pdfpages}
+\usepackage{float}\usepackage{multicol}\usepackage{pdfpages}
 \setlength{\columnsep}{7mm}\floatplacement{figure}{H}\floatplacement{table}{H}
-% Figure first (DESIGN.md s9, layout 5): each section opens with its figures; text follows in two columns.
+\setlength{\multicolsep}{3mm plus 1mm minus 1mm}
 \newenvironment{txt}{\begin{multicols}{2}\raggedcolumns}{\end{multicols}}
+% \colfig{content}{caption}: a column-width figure set in the text flow.
+\newcommand{\colfig}[2]{\par\vspace{2.4mm}\noindent\begin{minipage}{\linewidth}\centering#1%
+  \captionof{figure}{#2}\end{minipage}\par\vspace{2.4mm}}
+\newcommand{\colshot}[3]{\colfig{\screen{\linewidth}{#1}{#2}\par\vspace{5mm}}{#3}}
 \plxdoc{Product and UX design}
+\secimg{Who it is for}{survey}\secimg{From hello to proof}{today}
+\secimg{Change, by conversation or by event}{voice}\secimg{How we design, and why it is hard to copy}{ux}
 \input{figs-cards}
 \input{figs-studio}
 \input{figs-creative-report}
 \input{figs-creative-survey}
 \input{figs-product2}
 \input{figs-alpha}
+\pretocmd{\subsection}{\needspace{55mm}}{}{}
+\newcommand{\widefig}[2]{\par\vspace{2.4mm}\noindent\begin{minipage}{\textwidth}\centering#1%
+  \captionof{figure}{#2}\end{minipage}\par\vspace{2.4mm}}
+\newcommand{\shotfloat}{\shotrow}
+\renewcommand{\bottomfraction}{0.8}
 \newcommand{\src}[1]{{\plxNote\color{plxInk2}Source: #1\par}}
-% A full-width shot, a pair and a triple, all at 16:10.
-\newcommand{\shotA}[2]{\screen{170mm}{#1}{#2}}
-\newcommand{\shotB}[4]{\screen{83mm}{#1}{#2}\hfill\screen{83mm}{#3}{#4}}
-\newcommand{\shotC}[6]{\screen{54.5mm}{#1}{#2}\hfill\screen{54.5mm}{#3}{#4}\hfill\screen{54.5mm}{#5}{#6}}
+% A pair and a triple of shots across the page, all at 16:10.
+\newcommand{\shotB}[4]{\screen{84.5mm}{#1}{#2}\hfill\screen{84.5mm}{#3}{#4}}
+\newcommand{\shotC}[6]{\screen{56mm}{#1}{#2}\hfill\screen{56mm}{#3}{#4}\hfill\screen{56mm}{#5}{#6}}
+\newcommand{\shotrow}[2]{\par\vspace{1.6mm}\noindent\begin{minipage}{\textwidth}#1\par\vspace{7mm}%
+  \captionof{figure}{#2}\end{minipage}\par\vspace{2.4mm}}
 
 \begin{document}
 \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{../report/cover/r7/cover-ux.pdf}
-\thispagestyle{plain}
-{\plxLabel\fontsize{12.5}{15}\selectfont\color{plxInk}The student's experience, screen by screen\par}
-{\plxNote\color{plxInk2}Screens from the demo build, 6 December 2026\par}
-\vspace{3mm}
 
-\lede{A student opens Plux after a bad week. They don't get a dashboard of
-everything they missed. They get one question, one next step and a plan that has
-already moved. This report walks through the product as a student meets it, using
-real screens from our build, and says why each part is the way it is.}
-
-\keyrow{64 of 92}{students dropped a study plan last semester, so Plux re-plans instead of reminding}{58 of 92}{did no timed practice in three months, so proof lives in every goal}{72 of 92}{already study with an AI chat tool, so Plux must know what a chat tool can't}
+\section{Who it is for}
+\keyrow{64 of 92}{students dropped a study plan last semester, so Plux re-plans instead of reminding}{58 of 92}{did no timed practice in three months, so proof sits inside every goal}{72 of 92}{already study with an AI chat tool, so Plux has to know what a chat tool can't}
 \src{anonymous student survey, 92 consenting responses (\texttt{ops/insights/I-508-student-survey-counts.md}).}
-
-\section{Who it is for, and what we heard}
-\begin{figure}[H]\centering
-\begin{minipage}[t]{84mm}\fig{\figJourney}\captionof{figure}{Plans break at three points in a semester.}\label{fig:p-journey}\end{minipage}\hfill
-\begin{minipage}[t]{84mm}\fig{\figWaffles}\captionof{figure}{Eight in ten already study with an AI chat tool.}\label{fig:p-waffles}\end{minipage}
-\end{figure}
+\vspace{2mm}
+\lede{A student opens Plux after a bad week. There is no dashboard of everything they
+missed: just one question, one next step and a plan that has already moved. This
+report walks through the product as a student meets it, on real screens from our
+build of 6 December 2026, and says why each part works the way it does.}
+\noindent\begin{minipage}[t]{84.5mm}\centering\figJourney\captionof{figure}{Plans break at three points in a semester.}\label{fig:p-journey}\end{minipage}\hfill
+\begin{minipage}[t]{84.5mm}\centering\figWaffles\captionof{figure}{Eight in ten already study with an AI chat tool.}\label{fig:p-waffles}\end{minipage}
+\par\vspace{2mm}
 \begin{txt}
-Plux is for undergraduates who want to reach a goal that may change, and want
-proof they can do it. We started by listening. Thirty students told us how their
-last semester went; we coded each conversation on fixed fields and kept no quote
-or name. 21 of 30 had dropped or cut a study plan, and 17 of those restarted it.
-12 of 30 had already abandoned a planner app. Then an anonymous survey of 92
-students sized what we heard (Figures~\ref{fig:p-journey} and~\ref{fig:p-waffles}).
-
+Plux is for undergraduates who want to reach a goal that may change, and who want
+proof they can do it. We started by listening. Thirty students told us how their last
+semester went. We coded each conversation on fixed fields and kept no quote or name.
+21 of 30 had dropped or cut a study plan, and 17 of those restarted it; 12 of 30 had
+already given up on a planner app. An anonymous survey of 92 students then sized what
+we heard (Figures~\ref{fig:p-journey} and~\ref{fig:p-waffles}).
 
 Three synthetic students carry the walkthrough, each from a different programme and
-each mapped to a persona in Adobe's brief: \textbf{N01}, a Mechanical student aiming
-at software; \textbf{C011}, an Economics student aiming at quant; and \textbf{S037},
-a Computer Science student who wants to found a company. The screens below are
-S037's unless a caption says otherwise.
+each mapped to a persona in Adobe's brief: \textbf{N01}, a Mechanical student aiming at
+software; \textbf{C011}, an Economics student aiming at quant; and \textbf{S037}, a
+Computer Science student who wants to found a company. Screens are S037's unless a
+caption says otherwise.
+
 \end{txt}
 
-
-\section{The principles behind the screens}
-\begin{txt}
-Each principle came from something we measured or heard, and each is written down
-in our product requirements so the whole team builds to it.
-\begin{itemize}
-\item \textbf{One next step.} Today shows one primary action sized to the time the
-student has, with a \emph{Why this} line. It never waits on a model call.
-\item \textbf{Check first, then the lesson.} A lesson opens with its own short check.
-A pass proves the card and skips the lesson; a miss starts the lesson where the miss
-points.
-\item \textbf{The plan bends, it doesn't break.} Every change is a new plan version
-with what moved and why, and it can be undone. A lapse costs nothing.
-\item \textbf{Claims are not proof.} What a student says they know shows as
-\emph{you said so}, beside what they have shown. Only tested answers move a card
-up.
-\item \textbf{The model proposes; the student decides.} The agent suggests a change
-as a card. Nothing moves until the student taps Approve; a spoken ``yes'' never
-approves a plan change.
-\item \textbf{Live, or honest about it.} Every place shows the student's own data,
-waits for it, or says it did not load. No screen falls back to sample content.
-\end{itemize}
-\end{txt}
-\src{\texttt{docs/prd\_v2/03-experience.md} (LOOP-28, LOOP-29, MOD-08, VOX-02) and \texttt{docs/prd\_v2/04h-contracts.md}.}
-
-\section{From hello to a first proof}
-\begin{figure}[H]\centering
-\shotC{walkthrough-s037-01a-onboarding-start}{Plux asks one thing at a time}{walkthrough-s037-01b-onboarding-replay}{The story becomes a pass}{walkthrough-s037-01c-onboarding-landed-top}{Landing on Today with a first check}
-\caption{Onboarding: in a few minutes the student has a plan and a first proof to earn.}
-\end{figure}
-\begin{figure}[H]\centering
-\begin{minipage}[c]{84mm}\fig{\alProveIt}\end{minipage}\hfill
-\begin{minipage}[c]{80mm}\captionof{figure}{Three onboarding answers lift the estimate by 0.09 to 0.13 and re-plan. N01's ``double and triple integrals'' goes from 0.662 to 0.762, and their week swaps two sessions.}\label{fig:p-prove}\end{minipage}
-\end{figure}
+\section{From hello to proof}
+\subsection{Onboarding and the plan}
+\shotrow{\shotC{walkthrough-s037-01a-onboarding-start}{Plux asks one thing at a time}{walkthrough-s037-01b-onboarding-replay}{The story becomes a pass}{walkthrough-s037-01c-onboarding-landed-top}{Landing on Today with a first check}}{Onboarding: within a few minutes the student has a plan and a first proof to earn.}
 \begin{txt}
 Onboarding is a conversation, not a form. Plux asks one thing at a time: a name, a
-goal in the student's own words, the programme and semester, and one thing the
-student could teach a junior today. As the student answers, their \emph{pass} fills
-in line by line. Before any plan, the student can prove that strength on the spot
-with three live questions. Three right, and they hold a proof before they have told
-Plux a single plan.
+goal in the student's own words, the programme and semester, and one thing the student
+could teach a junior today. As they answer, their \emph{pass} fills in line by line.
+Before any plan, the student can prove that strength on the spot with three live
+questions. Three right, and they hold a proof before they have told Plux a single plan.
 
+Those three answers go on the record as tested evidence. They move the estimate and
+re-plan, but never count as proof on their own (Figure~\ref{fig:p-prove}).
+\colfig{\alProveIt}{Three answers lift the estimate by 0.09 to 0.13 and re-plan.\label{fig:p-prove}}
 
-Those three answers go on the student's record as tested evidence. They move the
-estimate and re-plan, but never count as proof on their own (Figure~\ref{fig:p-prove}).
-\end{txt}
-
-
-\section{Today, Plan and the trail}
-\begin{figure}[H]\centering
-\shotB{walkthrough-s037-02-today-top}{Today: one check, its time and why}{walkthrough-s037-03a-plan-today-top}{The trail: today's step among the skills it leads to}
-\caption{Today and the trail.}
-\end{figure}
-\begin{figure}[H]\centering
-\shotA{walkthrough-s037-03b-plan-week-top}{This week on the trail: 480 of 480 minutes, day by day}
-\caption{The week fills the student's own hours and names what it leaves out.}
-\end{figure}
-\begin{figure}[H]\centering
-\shotC{walkthrough-s037-03c-plan-semester-top}{Semester: real course codes and credits}{walkthrough-s037-03d-plan-degree-top}{Degree: eight semesters to the goal}{walkthrough-s037-03e-plan-goals}{Goals side by side, with evidence}
-\caption{The semester, the degree and the goals. Every course is a code from the knowledge base.}
-\end{figure}
-\begin{figure}[H]\centering
-\begin{minipage}[c]{84mm}\fig{\alGoalWaffle}\end{minipage}\hfill
-\begin{minipage}[c]{80mm}\captionof{figure}{Three goal maps, one square per topic: proven, practising, \emph{you said so}, not started. N01's software goal has 67 topics, 16 already proven from their record.}\label{fig:p-goalmap}\end{minipage}
-\end{figure}
-\begin{txt}
-\emph{Today} answers ``what now?''. It opens on the first check of the day, the time
-it takes, and a one-line reason. \emph{Plan} answers ``what's ahead?'' at five
-scales: today on the trail, the week, the semester, the degree and the goals.
-
+\emph{Today} answers ``what now?''. It opens on the day's first check, the time it
+takes and a one-line reason. \emph{Plan} answers ``what's ahead?'' at five scales:
+today on the trail, the week, the semester, the degree and the goals.
+\colshot{walkthrough-s037-02-today-top}{Today: one check, its time and why}{Today opens on one check.}
+\colshot{walkthrough-s037-03a-plan-today-top}{Today's step among the skills it leads to}{The trail.}
 
 The week is drawn as tiles on the days the student studies, filled to the hours they
-gave: 8 h of 8 h for S037. Orange tiles are the student's courses, lavender tiles
-are reviews, and a strip under the week says what it leaves out and why (``no free
-time for 9 topics'').
+gave: 8 h of 8 h for S037. Course tiles and review tiles each have their own colour,
+and a strip under the week says what it leaves out and why (``no free time for 9
+topics'').
+\colshot{walkthrough-s037-03b-plan-week-top}{480 of 480 minutes, day by day}{The week fills the student's own hours.}
 
-
-
-The goals view puts the student's goal beside the others in the catalogue, each with
-how many of its topics the student has already proven. A student who wonders ``what
-if I switched?'' sees the cost before deciding, and only the student can change a
-goal. Each goal map is the student's own (Figure~\ref{fig:p-goalmap}).
+The semester and degree views use real course codes and credits from the knowledge
+base, eight semesters to the goal. The goals view puts the student's goal beside the
+others in the catalogue, each with how many of its topics the student has already
+proven. A student who wonders ``what if I switched?'' sees the cost first, and only
+the student can change a goal (Figure~\ref{fig:p-goalmap}).
+\colfig{\alGoalWaffle}{Goal maps, one square per topic.\label{fig:p-goalmap}}
+N01's software goal has 67 topics, 16 already proven from their record. Each square is
+proven, practising, \emph{you said so} or not started, told apart by shape as well as
+colour.
 \end{txt}
 
-
-\section{Skills as cards}
-\begin{figure}[H]
-\fig{\cdKinds}
-\caption{Skill cards and task cards, as the app draws them.}
-\end{figure}
-\begin{figure}[H]
-\fig{\cdAnatomy}
-\caption{A skill card, front and back.}
-\end{figure}
-\begin{figure}[H]
-\fig{\cdLadderLoop}
-\caption{The proof ladder, with the way back down.}
-\end{figure}
-\begin{figure}[H]\centering
-\begin{minipage}[c]{84mm}\fig{\cdGlyphs}\end{minipage}\hfill
-\begin{minipage}[c]{83mm}\screen{83mm}{walkthrough-s037-03f-plan-every-card}{Every card: filter by proven, in progress, shaky, not started}\end{minipage}
-\caption{Proof marks, and the place where a student sees every card at once.}
-\end{figure}
+\subsection{Cards, and the places proof lives}
+\widefig{\cdKinds}{Skill cards and task cards, as the app draws them.}
 \begin{txt}
-Progress needs a shape a student can hold. Each skill is a card: its front says what
-the skill is and where it stands; its back says what it stands on and what it
-unlocks. Task cards say what to do next. The cards are drawn from the app's own
+Progress needs a shape a student can hold. Each skill is a card. Its front says what
+the skill is and where it stands; its back says what it rests on and what it unlocks.
+Task cards say what to do next. The cards in these figures are drawn from the app's own
 styles.
 
+A card climbs a proof ladder: not started, in progress, proven, advanced. Only tested
+answers move it up. When a due review is missed, a proven card slips to \emph{shaky},
+and one passed review brings it back (Figure~\ref{fig:p-ladder}). Each state has a
+shape, a word and a value, so it never depends on colour alone. What a student only
+claims stays apart, marked \emph{you said so}. The every-card
+view lets a student filter by proven, in progress, shaky or not started.
 
-
-A card climbs a proof ladder and can slip back down when a review is missed. Each
-state has a shape, a word and a value, so it never depends on colour alone.
 \end{txt}
-
-
-\section{Arena, Notebook, You and the Board}
-\begin{figure}[H]\centering
-\shotC{walkthrough-s037-05a-arena}{Arena: who do you want to face?}{walkthrough-s037-05b-notebook-top}{Notebook: what you kept}{walkthrough-s037-05c-you-top}{You: your pass}
-\caption{Proof, memory and identity each have their own place.}
-\end{figure}
-\begin{figure}[H]\centering
-\shotB{walkthrough-s037-05e-board-top}{The Board teaches out loud}{walkthrough-s037-05d-cards-top}{The card collection}
-\caption{The Board and the cards a student has earned.}
-\end{figure}
+\widefig{\cdLadderLoop}{The proof ladder, with the way back down.\label{fig:p-ladder}}
 \begin{txt}
-\emph{Arena} answers ``can I do it?'': timed practice and mocks for the student's
-goal, where proof is earned. \emph{Notebook} answers ``what did I keep?'': saved
-lines, mistakes and notes, filed by syllabus. \emph{You} answers ``what does Plux
-think of me?'': the student's pass, with each line shown or hidden by the student.
-
+\emph{Arena} answers ``can I do it?'': timed practice and mocks for the student's goal,
+where proof is earned. \emph{Notebook} answers ``what did I keep?'': saved lines,
+mistakes and notes, filed by syllabus. \emph{You} answers ``what does Plux think of
+me?'': the student's pass, with each line shown or hidden by the student.
 
 The \emph{Board} teaches out loud, and Talk speaks too: hold to talk. Speech to text
 runs in the student's browser (Parakeet); text to speech (Supertonic) runs in the
-deployment on CPU. Only the text of the turn reaches the model. Voice off, or a
-failed voice service, leaves everything working in text.
+deployment on CPU. Only the text of the turn reaches the model. With voice off, or a
+voice service down, everything still works in text.
+\colshot{walkthrough-s037-05e-board-top}{The Board teaches out loud}{The Board.}
 \end{txt}
+\shotfloat{\shotC{walkthrough-s037-05a-arena}{Arena: who do you want to face?}{walkthrough-s037-05b-notebook-top}{Notebook: what you kept}{walkthrough-s037-05c-you-top}{You: your pass}}{Proof, memory and identity each have their own place.}
 
-
-\section{A conversation that remembers}
-\begin{figure}[H]\centering
-\shotC{walkthrough-s037-04b-typed-top}{Asked once, in plain words}{walkthrough-s037-04c-reply}{The proposal card: Approve or Not now}{walkthrough-s037-04e-week-after-top}{The week after: Saturday kept free}
-\caption{The live agent moment, on the real model. Nothing moved until the student approved.}
-\end{figure}
-\begin{figure}[H]\centering
-\begin{minipage}[c]{84mm}\fig{\alHackathon}\end{minipage}\hfill
-\begin{minipage}[c]{80mm}\captionof{figure}{What the card did: the week keeps all 480 minutes. The model only proposed a \texttt{busy\_day} change; code computed the new week; the student's tap applied it.}\end{minipage}
-\end{figure}
+\section{Change, by conversation or by event}
+\subsection{A conversation that remembers}
+\shotrow{\shotC{walkthrough-s037-04b-typed-top}{Asked once, in plain words}{walkthrough-s037-04c-reply}{The proposal card: Approve or Not now}{walkthrough-s037-04e-week-after-top}{The week after: Saturday kept free}}{The live agent moment, on the real model. Nothing moved until the student approved.}
 \begin{txt}
-Adobe's brief asks a buddy to hold a multi-turn conversation, remember the student
-across sessions, answer side questions and come back to the plan, and ask when a
-goal is vague. Here is how Plux does each.
+Adobe's brief asks a buddy to hold a conversation over many turns, remember the student
+across sessions, answer side questions and come back to the plan, and ask when a goal
+is vague. Here is how Plux does each.
 
 \paragraph{One sentence moves the week} On the week view, S037 types: ``I have a
 hackathon this Saturday, can you move my plan around it?'' The reply carries a card:
 Saturday 24 October kept free, 1 h 8 of study moved to Friday and Sunday. S037 taps
 Approve. ``Done. Your plan has moved.'' After a reload, Saturday is marked \emph{kept
 free} with a Hackathon chip, and the week still holds 8 h of 8 h.
-
-
+\colfig{\alHackathon}{The week keeps all 480 minutes.}
+The model only proposed a \texttt{busy\_day} change. Code computed the new week, and
+the student's tap applied it.
 
 \paragraph{Vague goals} ``Something in AI'' gets one clarifying question with options
 drawn from the goals in the graph, never a silent guess.
 
-\paragraph{Side questions} Plux searches the student's notes before it calls the
-model. A main-lane reply that cites no note is labelled \emph{Not from your notes} and
-gets a deeper pass, which the student can end with \emph{Stop searching}. A side
-question is answered from the notes, or
-declined when the notes do not support it, and the conversation returns to the plan.
-In a scripted test of 20 side questions against the real model, Plux invented no
-answer, wrongly declined none and returned to the plan all 20 times.
+\paragraph{Side questions} Plux searches the student's notes before it calls the model.
+A main-lane reply that cites no note is labelled \emph{Not from your notes} and gets a
+deeper pass, which the student can end with \emph{Stop searching}. A side question is
+answered from the notes, or declined when the notes don't support it, and the
+conversation returns to the plan. In a scripted test of 20 side questions against the
+real model, Plux invented no answer, wrongly declined none and came back to the plan
+all 20 times.
 
-\paragraph{Memory} Plux remembers the profile, the evidence history, plan versions
-with their reasons, past decisions, and short notes about the student, their goals
-and how they learn. The student can pause memory, export it or forget a note, and a
-forget removes it everywhere. In testing, no bait fact offered in chat was stored (0
-of 9), and no forgotten fact stayed readable (0 of 9).
-\end{txt}
+\paragraph{Memory} Plux remembers the profile, the evidence history, plan versions with
+their reasons, past decisions, and short notes about the student, their goals and how
+they learn. The student can pause memory, export it or forget a note, and a forget
+removes it everywhere. In testing, no bait fact offered in chat was stored (0 of 9),
+and no forgotten fact stayed readable (0 of 9).
 \src{\texttt{docs/prd\_v2/04d-retrieval-and-memory.md}; side-question and memory evals as in the end-term report, Section 6.}
+\end{txt}
 
-\section{Change you can see}
-\begin{figure}[H]\centering
-\begin{minipage}[c]{84mm}\fig{\alCasesStrip}\end{minipage}\hfill
-\begin{minipage}[c]{84mm}\fig{\alHoursDumbbell}\end{minipage}
-\caption{Left: 21 of 24 case changes re-plan; 3 are refused. Right: cut the hours and the week keeps the same share of them.}
-\label{fig:p-cases}
-\end{figure}
-\begin{figure}[H]\centering
-\shotB{case-proofs-art-N01-c3-before}{N01 before: CGPA 7.4, just under the minor's 7.5}{case-proofs-art-N01-c3-after}{After: CGPA 7.6, a minor course joins semester 4}
-\caption{A CGPA crosses the minor line, and the degree view re-plans.}
-\end{figure}
-\begin{figure}[H]\centering
-\shotB{case-proofs-art-C011-c1-before}{C011 before: 5 h a week, 300 min planned}{case-proofs-art-C011-c1-after}{After: 2 h a week, 119 min, nothing silently dropped}
-\caption{Fewer hours shrink the week in proportion.}
-\end{figure}
-\begin{figure}[H]\centering
-\shotB{walkthrough-s037-06b-admin-hours-4-top}{The admin page: students, catalogue, course changes, agent turns, edit log}{walkthrough-s037-06d-week-after-hours-top}{S037's week after an admin sets 4 h a week}
-\caption{An admin edit reaches the student's week on the next request.}
-\end{figure}
+\subsection{Eight changes, on three students}
+\noindent\begin{minipage}[t]{84.5mm}\centering\alCasesStrip\end{minipage}\hfill
+\begin{minipage}[t]{84.5mm}\centering\alHoursDumbbell\end{minipage}
+\captionof{figure}{Left: 21 of 24 case changes re-plan and 3 are refused. Right: cut the hours and the week keeps the same share.}\label{fig:p-cases}
 \begin{txt}
 Adobe names eight changes a plan must handle. We ran all eight on each of our three
 students and recorded the screens before and after. 21 of 24 re-plan from the
-student's own data; 3 are refused, with the rule named, and the plan does not change
-(Figure~\ref{fig:p-cases}).
-
-
-
-
-\paragraph{Data control} The same changes can come from an admin. The admin page
-shows each student's plan, week and standing; an edit there, or straight in the
-database viewer, triggers re-processing, so the student's next screen reflects it.
+student's own data. The other 3 are refused with the rule named, and the plan does not
+change (Figure~\ref{fig:p-cases}).
 \end{txt}
+\paragraph{A CGPA crosses a line} When N01's CGPA goes from 7.4 to 7.6 it crosses the minor's 7.5 line, and
+a minor course joins semester 4 in the degree view. Nothing else in the degree moves.
+\shotfloat{\shotB{case-proofs-art-N01-c3-before}{N01 before: CGPA 7.4, just under the minor's 7.5}{case-proofs-art-N01-c3-after}{After: CGPA 7.6, a minor course joins semester 4}}{A CGPA crosses the minor line, and the degree view re-plans.}
+\paragraph{Fewer hours} When C011 cuts their hours from 5 to 2 a week, the week shrinks from 300 to 119
+minutes in proportion, and nothing is silently dropped: topics that no longer fit are
+listed by name.
+\shotfloat{\shotB{case-proofs-art-C011-c1-before}{C011 before: 5 h a week, 300 min planned}{case-proofs-art-C011-c1-after}{After: 2 h a week, 119 min, nothing silently dropped}}{Fewer hours shrink the week in proportion.}
+\begin{txt}
+\paragraph{Data control} The same changes can come from an admin. The admin page lists
+students, the catalogue, course changes, agent turns and an edit log. An edit there, or
+straight in the database viewer, triggers re-processing, so the student's next screen
+shows it. When an admin sets S037 to 4 hours a week, the week re-plans on the next
+request.
+\end{txt}
+\shotfloat{\shotB{walkthrough-s037-06b-admin-hours-4-top}{The admin page: students, catalogue, changes, turns, edit log}{walkthrough-s037-06d-week-after-hours-top}{S037's week after an admin sets 4 h a week}}{An admin edit reaches the student's week on the next request.}
 
-
-\section{The design system}
+\section{How we design, and why it is hard to copy}
 \begin{table}[H]
 \caption{Colour roles, used the same way on screen and in print.}
 \label{tab:p-roles}
@@ -288,48 +213,65 @@ Stop & \textcolor{fsStop}{\rule{8mm}{3mm}} & refused or failed, always with a wo
 \src{\texttt{report-src/FIGSTYLE.md}; app tokens in \texttt{frontend/src}.}
 \end{table}
 \begin{txt}
-The look is matte and soft, in the app's own colours, and colour has one meaning
-everywhere (Table~\ref{tab:p-roles}). The same tokens draw the app, the figures in
-our reports and this document.
+\paragraph{Six rules} Each rule came from something we measured or heard, and each is
+written into our product requirements so the whole team builds to it.
+\begin{itemize}
+\item \textbf{One next step.} Today shows one main action, sized to the time the
+student has, with a \emph{Why this} line. It never waits on a model call.
+\item \textbf{Check first, then the lesson.} A lesson opens with its own short check.
+A pass proves the card and skips the lesson; a miss starts the lesson where the miss
+points.
+\item \textbf{The plan bends.} Every change is a new plan version with what moved and
+why, and it can be undone. A lapse costs nothing.
+\item \textbf{Claims are not proof.} What a student says they know shows as \emph{you
+said so}, beside what they have shown. Only tested answers move a card up.
+\item \textbf{The model proposes; the student decides.} The agent suggests a change as
+a card. Nothing moves until the student taps Approve, and a spoken ``yes'' never
+approves a plan change.
+\item \textbf{Live, or honest about it.} Every place shows the student's own data,
+waits for it, or says it did not load. No screen falls back to sample content.
+\end{itemize}
+\src{\texttt{docs/prd\_v2/03-experience.md} (LOOP-28, LOOP-29, MOD-08, VOX-02) and \texttt{docs/prd\_v2/04h-contracts.md}.}
 
+The look is matte and soft, in the app's own colours, and each colour means one thing
+everywhere (Table~\ref{tab:p-roles}). The same tokens draw the app, the figures in our
+reports and this document.
 
 \paragraph{Type} One family, Allo, in four cuts: Text for reading, Label for names and
-headings, Display for the one big number on a screen, Note for quiet support lines.
+headings, Display for the one big number on a screen, and Note for quiet support lines.
 Nothing in print goes below 10 pt.
 
-\paragraph{Shape} Cards are filled, not outlined, with small corner radii. At most one
-loud element per view: the thing the view is about. No shadows or gloss on data.
+\paragraph{Shape} Cards are filled, not outlined, with small corner radii. Each view has
+at most one loud element: the thing the view is about. Data gets no shadows or gloss.
 
 \paragraph{Motion} A place's entrance plays once per visit, not on every return. Hover
-never moves the layout. Glows mark what is live, such as the listening state of voice,
-and never decorate.
-\end{txt}
+never moves the layout. Glows mark what is live, such as voice listening, and never
+decorate.
 
-
-\section{Why it is hard to copy, and how it got here}
-\begin{txt}
+\paragraph{Why it is hard to copy} Four things take more than a prompt.
 \begin{enumerate}
 \item \textbf{Plans checked against real rules.} Four programmes' catalogues and
 ordinances, every fact hashed to its source, and a verifier that rejects any plan that
-breaks a rule. A chat tool can describe a degree; it cannot promise a plan is legal.
+breaks a rule. A chat tool can describe a degree; it can't promise a plan is legal.
 \item \textbf{Claims kept apart from proof.} The goal map shows what the student said
 and what they showed, side by side.
-\item \textbf{Proof measured on real learners.} The mastery rule was chosen by replaying
+\item \textbf{Proof measured on real learners.} We chose the mastery rule by replaying
 public data from real students against the brief's own test, completed or proficient.
-\item \textbf{An agent that cannot act alone.} It proposes; the student approves; code
-applies. Everything still works with the model off.
+\item \textbf{An agent that can't act alone.} It proposes, the student approves, and
+code applies. Everything still works with the model off.
 \end{enumerate}
 
-We built in short loops and let numbers change the design. Reviews that arrived the
-moment they fell due buried students in 13.67 reviews per proven skill; checking once a
-day and starting the card at proof brought it to 5.92. A real agent turn took up to 13
-seconds and hit a 12-second cut-off, so the turn deadline went to 20 seconds. Every
-catalogue move was once refused by a contact-hour check; it now reads the institute's
-real limit. The survey turned ``remind'' into ``re-plan''.
-\end{txt}
+\paragraph{How it got here} We built in short loops and let numbers change the design.
+Reviews that arrived the moment they fell due buried students in 13.67 reviews per
+proven skill; checking once a day and starting the card at proof brought that to 5.92.
+A real agent turn took up to 13 seconds and hit a 12-second cut-off, so the turn
+deadline went to 20 seconds. Every catalogue move was once refused by a contact-hour
+check; it now reads the institute's real limit. And the survey turned ``remind'' into
+``re-plan''.
 \open{The usefulness check (four tasks with five to eight consenting students on the
 final build, scored done unaided, done with help or not done) has not been run yet. We
 make no usability claim until it is, and we will report batch totals only.}
 \src{iteration numbers from \texttt{experiments/core\_loop\_final/README.md} and \texttt{docs/prd\_v2/04h-contracts.md} (v2-final).}
+\end{txt}
 
 \end{document}
