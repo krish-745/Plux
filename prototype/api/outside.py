@@ -24,6 +24,9 @@ CHECK_GOALS = {
     "GOAL_AI": "cs",
     "GOAL_GATE_CS": "cs",
     "GOAL_QUANT": "cs",
+    "GOAL_HIGHER_STUDIES": "cs",  # goal_ms lives in the cs graph (matches retrieve.ENGINE_GOALS)
+    "GOAL_FINANCE": "cs",  # no finance node; retrieve maps it to goal_quant, a cs-graph goal
+    "GOAL_CIVIL_SERVICES": "upsc",
 }
 CANDIDATE_LIMIT = 40
 
