@@ -83,19 +83,27 @@ def readiness(w: World, sid: str) -> dict:
     p = w.profile(sid)
     g = _profile_goal(w, p)
     states = w.states(sid)
-    total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
-    proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
-    practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
     ext = set(w.kg.ext_goal_targets.get(p.goal_id, {}))
     claimed, checked = pts.outside_status(sid) if ext else (set(), set())
+    # the same count as riff_pages.goals_overview: outside skills not already a course target weigh 1 each and count
+    # as proven once their return check passed (a claim alone never does)
+    ext_only = ext - set(g.targets)
+    outside_proven = len(ext_only & checked)
+    total = (sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0) + len(ext_only)
+    proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
+    practising = sum(1 for t in g.targets if t in states and states[t].assessments_taken > 0)
+    course_proven = sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated)
     return {
         "goal_id": p.goal_id,
         "goal": g.name,
-        "topics": len(g.targets),
-        "proven_share": round(proven / total, 3) if total else 0.0,
-        "proven": sum(1 for t in g.targets if t in states and states[t].proficiency_demonstrated),
+        "topics": len(g.targets) + len(ext_only),
+        "proven_share": round((proven + outside_proven) / total, 3) if total else 0.0,
+        "proven": course_proven + outside_proven,
+        "course_topics": len(g.targets),
+        "course_proven": course_proven,
+        "outside_proven": outside_proven,
         "practising": practising,
-        "has_topic_map": bool(g.targets),
+        "has_topic_map": bool(g.targets or ext_only),
         "outside_total": len(ext),
         "outside_done": len(ext & (claimed | checked)),
         "outside_checked": len(ext & checked),
@@ -404,6 +412,7 @@ def model(w: World, sid: str) -> dict:
             "strength": "strong" if s.proficiency_demonstrated else ("medium" if has else ("weak" if claimed else None)),
             "prior_diagnostic": round(prior * 100) if prior is not None else None,
         })
+    rows += outside_cards(w, sid, p, now)
     order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}
     rows.sort(key=lambda r: (order.get(r["state"], 9), not r["for_goal"], r["name"]))
     return {"topics": rows, "readiness": readiness(w, sid), "strength_note": strength.COPY["faded_note"],
@@ -413,6 +422,57 @@ def model(w: World, sid: str) -> dict:
                                    **({"simulated": True} if c in p.simulated_completed_courses else {}),
                                    **({"not_on_record": True} if c in p.courses_not_on_record else {})}
                                   for c, gp in sorted(p.completed_courses.items())]}
+
+
+_OUTSIDE_PARENT: dict[str, tuple[str, str]] = {}
+
+
+def _outside_parent(skill: str) -> tuple[str, str] | None:
+    """An outside skill's card: its parent topic in the outside graph (id, name), read once from the KG tables."""
+    if not _OUTSIDE_PARENT:
+        with db.cursor() as cur:
+            cur.execute("SELECT e.src, e.dst, t.name FROM kg_edges e JOIN kg_topics t ON t.id = e.dst "
+                        "WHERE e.type = 'part_of' AND t.kind = 'topic' AND e.graph = e.dst_graph "
+                        "AND e.src IN (SELECT id FROM kg_skills WHERE source IS DISTINCT FROM 'syllabus')")
+            for r in cur.fetchall():
+                _OUTSIDE_PARENT.setdefault(r["src"], (r["dst"], r["name"]))
+    return _OUTSIDE_PARENT.get(skill)
+
+
+def outside_cards(w: World, sid: str, p, now: float) -> list[dict]:
+    """The goal's outside-the-syllabus skills as cards, one per parent topic (e.g. Customer interviews), shown like
+    course topics: proven when every skill under it passed its return check, practising when some did, you_said_so
+    when only claimed, not_started when this week asks for one. Only cards the student has touched or has this week."""
+    ext = w.kg.ext_goal_targets.get(p.goal_id, {})
+    if not ext:
+        return []
+    claimed, checked = pts.outside_status(sid)
+    wk = w.latest(sid)[1].get("week", {})
+    this_week = {s["skill"] for s in pts.outside_steps(wk, sid, now)}
+    cards: dict[str, dict] = {}
+    for skill in ext:
+        par = _outside_parent(skill)
+        if par is None:
+            continue
+        c = cards.setdefault(par[0], {"name": par[1], "skills": [], "checked": 0, "claimed": 0, "week": False})
+        c["skills"].append(skill)
+        c["checked"] += skill in checked
+        c["claimed"] += skill in claimed or skill in checked
+        c["week"] |= skill in this_week
+    rows = []
+    for cid, c in cards.items():
+        n = len(c["skills"])
+        if not (c["claimed"] or c["week"]):
+            continue
+        state = ("proven" if c["checked"] == n else "practising" if c["checked"] else
+                 "you_said_so" if c["claimed"] else "not_started")
+        rows.append({"topic": cid, "name": c["name"], "state": state, "for_goal": True, "goal_level": None,
+                     "progress": {"checks": c["checked"], "checks_needed": n,
+                                  "evidence": f"{c['checked']} of {n} skills checked outside your courses."},
+                     "bar": None, "claimed_level": None, "outside": True,
+                     "evidence_source": "your checks" if c["checked"] else ("you said" if c["claimed"] else None),
+                     "strength": "strong" if state == "proven" else ("medium" if c["checked"] else None)})
+    return rows
 
 
 def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:

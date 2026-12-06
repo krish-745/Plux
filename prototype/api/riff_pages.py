@@ -199,16 +199,21 @@ def goals_overview(w, sid: str) -> dict:
     p = w.profile(sid)
     states = w.states(sid)
     own = list(dict.fromkeys([p.goal_id, *p.goal_ids]))
+    _claimed, checked = progress.outside_status(sid)  # an outside skill counts as proven once its return check passed
     out = []
     for gid, goal in w.kg.goals.items():
         targets = list(goal.targets)
+        ext = [t for t in w.kg.ext_goal_targets.get(gid, {}) if t not in goal.targets]
         scope = goal_graphs.plan_scope(w.kg, gid)
-        total = sum(goal.weights.get(t, 1.0) for t in targets)
+        total = sum(goal.weights.get(t, 1.0) for t in targets) + len(ext)
+        in_course = sum(1 for t in targets if t in states and states[t].proficiency_demonstrated)
+        outside_proven = sum(1 for t in ext if t in checked)
         share = sum(goal.weights.get(t, 1.0) for t in targets if t in states and states[t].proficiency_demonstrated)
         out.append({"id": gid, "name": goal.name, "lead": gid == p.goal_id, "own": gid in own,
-                    "ready": round(100 * share / total) if total else 0,
-                    "proven": sum(1 for t in targets if t in states and states[t].proficiency_demonstrated),
-                    "of": len(targets), "mapped": scope["mapped"], "plan_mode": scope["plan_mode"]})
+                    "ready": round(100 * (share + outside_proven) / total) if total else 0,
+                    "proven": in_course + outside_proven, "of": len(targets) + len(ext),
+                    "outside_proven": outside_proven, "outside_of": len(ext),
+                    "mapped": scope["mapped"], "plan_mode": scope["plan_mode"]})
     out.sort(key=lambda g: (own.index(g["id"]) if g["own"] else len(own), g["name"]))
     return {"goal_id": p.goal_id, "goals": out}
 
