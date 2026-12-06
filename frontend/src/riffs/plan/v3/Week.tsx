@@ -245,7 +245,7 @@ function Shape() {
                   </span>
                 )}
                 {d.sessions.length ? [...d.sessions].reverse().map((s) => <Block key={s.id} s={s} day={i} k={k++} px={px} clash={!!d.clash && s.id === 's1'} dim={!!hi && hi !== (lw ? s.kind : s.course)} />)
-                  : <span className="pw-free">Free</span>}
+                  : d.kept ? <span className="pw-free pw-kept"><Icon name="lock" size={12} />Kept free</span> : <span className="pw-free">Free</span>}
               </div>
             )
           })}
@@ -256,6 +256,7 @@ function Shape() {
               <button type="button" className="pw-day-h" onClick={() => act.open({ k: 'day', i })}><b>{d.d}</b><span>{d.date}</span></button>
               <div className="pw-weather">
                 {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.kind === 'exam' && <Icon name="flag" size={12} />}{d.label.word}</span>}
+                {d.kept && <span className="pl-tag event" title={d.kept.free ? `${fmtMin(d.kept.free)} of study kept` : 'Kept free for it'}>{d.kept.label}</span>}
                 {d.busy && <span className="pw-busy"><Icon name="lock" size={12} />{d.busy}</span>}
               </div>
               {d.clash && <span className="pw-clash-tag"><Icon name="alert" size={12} />Clash at {d.clash.at}</span>}

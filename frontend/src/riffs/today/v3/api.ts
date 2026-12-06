@@ -2,7 +2,7 @@ import { ApiError, get, post, sid, liveOr, missed, offAs } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { MIN_SLOTS } from './Wheel'
 import type { Course } from '@/base/cards/family'
-import { adaptDeck, sessionCourses, dayLabels, weekPlan, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
+import { adaptDeck, sessionCourses, dayLabels, weekPlan, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, withKept, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
 
 export type TodayResponse = RawToday & { changes?: ChangeCard[]; day?: number; progress?: { heatmap?: { day: number; checks: number }[]; this_week?: { checks: number; topics: number } }; coverage?: unknown }
@@ -70,6 +70,8 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     /* the term's courses only colour card-less faces by subject: a failure leaves them in their kind's colour */
     get<{ semesters?: { courses?: Course[] }[] }>(`${base}/plan/semester`).catch(() => null),
   ])
+  /* a day kept free (a hackathon) is named like a holiday in the week, not drawn as an empty, free day */
+  const week = withKept(days.data, calendar.data.busy)
   return {
     today: today.data, data: adaptToday(today.data, sample), nudges: nudges.data, proposals: proposals.data, options: options.data,
     /** the planner answered: from here on the screen shows its answers, and an empty answer is an empty section */
@@ -77,7 +79,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     deck: { ...adaptDeck(deck.data), on: deck.live },
     todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
     packs: { list: adaptPacks(packs.data), on: packs.live },
-    week: { ...weekCards(days.data, MIN_SLOTS - 1, new Set([today.data.step?.topic, ...(deck.data.cards ?? []).map((c) => c.topic)].filter((x): x is string => !!x))), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
+    week: { ...weekCards(week, MIN_SLOTS - 1, new Set([today.data.step?.topic, ...(deck.data.cards ?? []).map((c) => c.topic)].filter((x): x is string => !!x))), labels: dayLabels(week), plan: weekPlan(week), on: days.live },
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],

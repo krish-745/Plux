@@ -5,7 +5,6 @@
  */
 import { useEffect, useState } from 'react'
 import Icon from '@/base/Icon'
-import { GlassActionButton } from '@/base/glass'
 import { planChanged } from '@/api/planChanged'
 import { approveProposal, declineProposal, openProposals, type ProposalCard } from './api'
 
@@ -62,14 +61,22 @@ const first = (p: ProposalCard): Phase => (p.applied || p.status === 'applied' ?
 
 export function ProposalCardView({ p }: { p: ProposalCard }) {
   const [state, setState] = useState(() => answered.get(p.id) ?? { phase: first(p) })
+  const [busy, setBusy] = useState(false)
   const set = (s: { phase: Phase; why?: string }) => (answered.set(p.id, s), setState(s))
   const { title, note } = proposalWords(p)
   const approve = async () => {
-    const r = await approveProposal(p.id)
-    if (r.status === 'applied') {
-      set({ phase: 'applied' })
-      planChanged()
-    } else set({ phase: 'refused', why: (r as { blocked_by?: string }).blocked_by })
+    setBusy(true)
+    try {
+      const r = await approveProposal(p.id)
+      if (r.status === 'applied') {
+        set({ phase: 'applied' })
+        planChanged()
+      } else set({ phase: 'refused', why: (r as { blocked_by?: string }).blocked_by })
+    } catch {
+      /* the card stays open: the student can answer again */
+    } finally {
+      setBusy(false)
+    }
   }
   const decline = async () => {
     try {
@@ -85,10 +92,11 @@ export function ProposalCardView({ p }: { p: ProposalCard }) {
       {note && <p className="cht-card-note">{note}</p>}
       {state.phase === 'open' ? (
         <div className="cht-card-foot">
-          <GlassActionButton material="tinted" size="sm" className="cht-key" pendingLabel="Moving your week" onAction={approve} onActionError={() => {}}>
-            Approve
-          </GlassActionButton>
-          <button type="button" className="pill small ghosted" onClick={() => void decline()}>
+          {/* one main action: Approve; Not now stays quiet beside it */}
+          <button type="button" className="pill small accent" disabled={busy} aria-busy={busy || undefined} onClick={() => void approve()}>
+            {busy ? 'Moving your week' : 'Approve'}
+          </button>
+          <button type="button" className="pill small ghosted" disabled={busy} onClick={() => void decline()}>
             Not now
           </button>
         </div>

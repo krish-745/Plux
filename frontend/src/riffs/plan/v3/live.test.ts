@@ -20,6 +20,19 @@ describe('Plan v3 live adapters', () => {
     expect(d[1]).toMatchObject({ label: { word: 'Fest' }, busy: 'Classes 9 am to 5 pm', sessions: [] })
   })
 
+  it('names a day kept free from its own busy, else from the calendar’s busy list', () => {
+    const raw = { days: [
+      { on: '2026-10-24', d: 'Sat', date: '24', label: null, busy: null, sessions: [] },
+      { on: '2026-10-25', d: 'Sun', date: '25', label: null, busy: { label: 'demo day', minutes_free: 30 }, sessions: [] },
+      { on: '2026-10-26', d: 'Mon', date: '26', label: null, busy: 'Classes 9 to 5', sessions: [] },
+    ] }
+    const [sat, sun, mon] = liveDays(raw as never, [{ on: '2026-10-24', label: 'hackathon', minutes_free: 0 }])
+    expect(sat!.kept).toEqual({ label: 'Hackathon', free: 0 })
+    expect(sun!.kept).toEqual({ label: 'Demo day', free: 30 })
+    expect(mon!.kept).toBeUndefined()
+    expect(mon!.busy).toBe('Classes 9 to 5')
+  })
+
   it('turns plan-log entries into version cards, oldest first, with the server’s put-back answer', () => {
     const v = liveVersions([
       { version: 3, day: 12.4, origin: 'professor', what: 'Weekly hours: 8 to 5', why: 'x', effects: ['1 step added to your week'], can_put_back: true, change: { named: { inserted: [{ name: 'Heaps' }] } } },

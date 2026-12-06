@@ -212,6 +212,7 @@ function DaySheet({ i }: { i: number }) {
       <div className="pls-row wrap">
         {d.label && <span className={cx('pl-tag', d.label.kind === 'exam' ? 'exam' : 'event')}>{d.label.word}</span>}
         {d.busy && <span className="pls-line tight"><Icon name="lock" size={13} />{d.busy}</span>}
+        {d.kept && <span className="pls-line tight"><Icon name="lock" size={13} />Kept free for {d.kept.label.toLowerCase()}{d.kept.free ? `, ${fmtMin(d.kept.free)} of study` : ''}</span>}
         <span className="pls-faint pls-push">{total ? `${fmtMin(total)} planned` : 'Nothing planned'}</span>
       </div>
       {d.sessions.length ? (

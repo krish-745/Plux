@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byTopic, adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
+import { byTopic, adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, withKept, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('says where the student is on the step, never its title or reason again', () => {
@@ -111,5 +111,19 @@ describe('byTopic: two deck questions on one topic are one face', () => {
   it('stands for the picked question, else the next open one', () => {
     expect(byTopic(deck, 'q3', () => false)[0]!.card.id).toBe('q3')
     expect(byTopic(deck, 'step', (id) => id === 'q1')[0]!.card.id).toBe('q3')
+  })
+})
+
+describe('a day kept free in the week', () => {
+  it('reads as its label, like a holiday, and a labelled day keeps its own word', () => {
+    const raw = { today: '2026-10-21', days: [
+      { on: '2026-10-21', d: 'Today', date: '21', label: null, sessions: [] },
+      { on: '2026-10-24', d: 'Sat', date: '24', label: null, sessions: [] },
+      { on: '2026-10-26', d: 'Mon', date: '26', label: { word: 'Holiday', kind: 'holiday' as const }, sessions: [] },
+    ] } as RawDays
+    const w = withKept(raw, [{ on: '2026-10-24', label: 'hackathon', minutes_free: 0 }, { on: '2026-10-26', label: 'fest' }])!
+    expect(w.days!.map((d) => d.label?.word ?? null)).toEqual([null, 'Hackathon', 'Holiday'])
+    expect(weekCards(w).cards.some((c) => c.title.startsWith('Hackathon'))).toBe(true)
+    expect(dayLabels(w)[1]).toEqual({ word: 'Hackathon', kind: 'event' })
   })
 })

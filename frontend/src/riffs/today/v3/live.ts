@@ -16,9 +16,27 @@ export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
 export type RawPack = { tier: Tier; word: string; every: string; have: number; need: number; ready: boolean; contents: string[] }
 export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string; at?: string; course?: string | null; course_code?: string | null }[] }
 export type RawDays = { today?: string; days?: RawDay[]; budget_minutes?: number; minutes?: number; unscheduled?: { topic: string; name: string; reason?: string }[] }
-export type RawCalendar = { today?: string; exams?: { id: string; exam_date: string; course_id: string }[]; days?: { on: string }[] }
-
 const cap = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s)
+
+export type RawCalendar = { today?: string; exams?: { id: string; exam_date: string; course_id: string }[]; days?: { on: string }[]; busy?: KeptDay[] }
+/** A day the student keeps free (calendar_busy): the day's own `busy` on /plan/days, or the calendar's busy[]. */
+export type KeptDay = { on?: string; label?: string | null; minutes_free?: number | null }
+
+/** The week with each kept-free day named by its label ("Hackathon"), the way a holiday is, so the wheel and the week
+ *  row say it instead of showing an empty, free day. A day the calendar already labels keeps its label. */
+export function withKept(raw: RawDays | undefined, kept: KeptDay[] = []): RawDays | undefined {
+  if (!raw?.days) return raw
+  return {
+    ...raw,
+    days: raw.days.map((d) => {
+      const own = (d as { busy?: unknown }).busy
+      const b = own && typeof own === 'object' ? (own as KeptDay) : kept.find((x) => x.on === d.on)
+      const word = b?.label?.trim()
+      return d.label || !word ? d : { ...d, label: { word: cap(word), kind: 'event' as const } }
+    }),
+  }
+}
+
 
 /** The step for the minutes asked: the planner's first open block. null when there is nothing open (a holiday, or every check done). */
 export function liveStep(raw: RawToday | undefined): Step | null {
