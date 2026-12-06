@@ -20,6 +20,23 @@ from experiments.prototype_1_3.rules import DEFAULT_RULES
 from experiments.prototype_1_3.schemas import CgpaAsk, CgpaGate, SkillKTState, StudentProfile
 
 SCALE = 100
+# A programme's open (interdisciplinary) elective slots: IDE-I, IDE-II ... An IDE course is open to B.Tech/BS students
+# outside the offering department (rule R059) and the release lists each one as an open elective of its IDE group.
+OPEN_SLOT_PREFIX = "IDE-"
+OPEN_SLOTS_USED = "OPEN_ELECTIVE_SLOTS_USED"  # why an open slot over the student's open elective slots left stays empty
+
+
+def open_slot(slot: str) -> bool:
+    return slot.startswith(OPEN_SLOT_PREFIX)
+
+
+def open_slots_kept(req: "Requirements", kg, profile) -> tuple[list[str], list[str]]:
+    """The programme's open elective slots still ahead, split into those the student's open elective slots left can
+    fill (earliest semester first) and those that are over it. `remaining_open_electives` counts what is left to take."""
+    ahead = sorted((s for s in req.slots if open_slot(s)),
+                   key=lambda s: (kg.courses[req.slots[s][0]].semester or 0, s))
+    keep = transcript_rules.open_elective_limit(profile)
+    return ahead[:keep], ahead[keep:]
 
 
 class RulesInfeasible(RuntimeError):
@@ -268,7 +285,10 @@ class _Model:
                 self.blocked[c] = why
             elif c in cands:
                 m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_CORE_{c}"))
+        _, self.over_open = open_slots_kept(req, registration.home, profile)
         for slot, opts in req.slots.items():  # exactly one course in every elective slot still ahead
+            if slot in self.over_open:  # no open elective slot left for it: its options count against the cap below
+                continue
             live = [c for c in opts if c in cands and not blocked(c, profile, kg, registration=registration)]
             if not live and opts:
                 self.blocked[slot] = blocked(opts[0], profile, kg, registration=registration) or "no option can be planned"
@@ -341,7 +361,9 @@ class _Model:
         if profile.max_remaining_credits is not None:  # a student or admin ceiling on all credits left to plan
             total = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in cands for s in sems)
             m.Add(total <= floor(profile.max_remaining_credits * 10 + 1e-9)).OnlyEnforceIf(group("REMAINING_CREDITS"))
-        electives = [c for c in cands if registration.open_elective(kg.courses[c]) and c not in own]
+        # every open elective counts: an extra one, and one filling the programme's own open (IDE) slots
+        electives = [c for c in cands if registration.open_elective(kg.courses[c])
+                     and (c not in own or open_slot(registration.home.courses[c].elective_slot or ""))]
         m.Add(sum(x[c, s] for c in electives for s in sems) <= transcript_rules.open_elective_limit(profile)).OnlyEnforceIf(
             group("OPEN_ELECTIVE_SLOTS")
         )
@@ -496,6 +518,9 @@ def _programme_report(model: _Model, plan, excluded, dropped, profile, kg) -> di
             slots[slot] = {"course": pick[0], "pick": "goal fit" if fits else "no goal signal: first option"}
         elif all(o in profile.locked_out_nodes for o in opts):
             not_placed[slot] = "ALL_OPTIONS_REJECTED"
+        elif slot in model.over_open:
+            left = transcript_rules.open_elective_limit(profile)
+            not_placed[slot] = f"{OPEN_SLOTS_USED}: {left} open elective slot{'s' if left != 1 else ''} left"
         elif slot in model.blocked:
             not_placed[slot] = model.blocked[slot]
         elif f"PROGRAMME_SLOT_{slot}" in dropped:

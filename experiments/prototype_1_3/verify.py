@@ -115,8 +115,10 @@ def verify_plan(
                 ref = f" per {source.reference}" if source else ""
                 v.append(f"{c} in semester {s} needs {p} first{ref}")
     v += _programme_violations(plan, profile, registration.home, placed)
+    # an open elective is one: an extra course, or one filling the programme's own open (IDE-) slots
     electives = sum(
-        1 for c in placed if c in kg.courses and registration.open_elective(kg.courses[c]) and c not in own
+        1 for c in placed if c in kg.courses and registration.open_elective(kg.courses[c])
+        and (c not in own or (registration.home.courses[c].elective_slot or "").startswith("IDE-"))
     )
     slots = profile.remaining_open_electives
     if near_floor:
