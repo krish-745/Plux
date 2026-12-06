@@ -23,6 +23,8 @@ CITE = re.compile(r"\[([^\[\]\s]+)\]")
 LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
+# a reply that teaches (a worked example, an equation): a dropped sentence leaves it quietly, with no BACK_OFF
+LESSON = re.compile(r"\b(?:for example|example:|e\.g\.|suppose|worked example)|^\s*[A-Za-z]\w*\s*=|[≤≥]", re.I | re.M)
 
 
 @dataclass
@@ -244,10 +246,11 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 out.blocked.append({"validator": "leak", "sentence": s})
             elif not claims.check(s, vctx):
                 out.blocked.append({"validator": "claim", "sentence": s})
-                if claims.BACK_OFF not in out.sentences:
-                    out.sentences.append(claims.BACK_OFF)
             else:
                 out.sentences.append(s)
+        # one BACK_OFF, at the end: a dropped sentence never gets a line spliced into the middle of an answer
+        if any(b["validator"] == "claim" for b in out.blocked) and not LESSON.search(reply):
+            out.sentences.append(claims.BACK_OFF)
         if any(s != claims.BACK_OFF for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
             for g in tc.rehearsed:
                 switch.TALKS.record(inp.student_id, g, out.turn_id)

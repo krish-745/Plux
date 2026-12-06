@@ -140,3 +140,63 @@ def test_the_agent_still_drops_an_invented_cgpa(agent_on):
     out = run_turn(TurnIn(student_id="U9", text="what's my CGPA?", context={"page": {"screen": "talk"}}),
                    model=Says("Your CGPA is 9.7."), ledger=MemoryLedger())
     assert out.sentences == [claims.BACK_OFF] and out.blocked[0]["validator"] == "claim"
+
+
+# 6 Dec: an LP lesson on /api/plux/turn lost its labour-hours line and got BACK_OFF spliced mid-example. The text is
+# the stored reply; the dropped line is put back where BACK_OFF stood.
+LP_LESSON = """Let’s do LP formulation from scratch. Linear Programming means: choose values for some decision variables to maximize or minimize a linear objective, while obeying linear constraints. Template:
+
+Let
+x = quantity of product A
+y = quantity of product B
+
+Objective:
+Maximize Z = profit from A × x + profit from B × y
+
+Constraints:
+resource use for A × x + resource use for B × y ≤ available resource
+
+Plus:
+x ≥ 0, y ≥ 0
+
+Example:
+A workshop makes chairs and tables. - A chair gives ₹30 profit and takes 2 hours. - A table gives ₹50 profit and takes 4 hours. - The workshop has 40 hours of labour available. Decision variables:
+x = number of chairs
+y = number of tables
+
+Objective:
+Maximize Z = 30x + 50y
+
+Constraint:
+2x + 4y ≤ 40
+
+Non-negativity:
+x, y ≥ 0
+
+That’s the formulation. The maths is short; translating the words correctly is the actual boss fight. Next step: for a delivery company trying to minimize cost, would its objective begin with “Maximize” or “Minimize”?"""
+
+
+def test_a_worked_examples_numbers_are_not_claims_about_the_student():
+    ctx = {"tool_results": [], "student_text": "teach me LP formulation", "shown": f"Student card: {CARD}"}
+    for s in ("- The workshop has 40 hours of labour available.", "- A table gives ₹50 profit and takes 4 hours.",
+              "If you had 40 hours, how many chairs could you make?", "Suppose you study 9 hours a week."):
+        assert claims.check(s, ctx), s
+    assert not claims.check("You study 9 hours a week.", ctx)  # the student's own figure still needs a source
+
+
+def test_the_lp_lesson_comes_through_whole(agent_on):
+    out = run_turn(TurnIn(student_id="U9", text="teach me LP formulation", context={"page": {"screen": "talk"}}),
+                   model=Says(LP_LESSON), ledger=MemoryLedger())
+    said = " ".join(out.sentences)
+    assert not out.fallback_used and claims.BACK_OFF not in said and not out.blocked
+    assert "40 hours of labour" in said and "₹50 profit" in said and said.endswith("“Minimize”?")
+
+
+def test_back_off_goes_at_the_end_of_an_answer_never_inside_a_lesson(agent_on):
+    out = run_turn(TurnIn(student_id="U9", text="how am I doing?", context={"page": {"screen": "talk"}}),
+                   model=Says("Your CGPA is 9.7. Keep going with graphs this week."), ledger=MemoryLedger())
+    assert out.sentences == ["Keep going with graphs this week.", claims.BACK_OFF]
+    lesson = LP_LESSON.replace("- The workshop has 40 hours", "- You have 40 hours")
+    out = run_turn(TurnIn(student_id="U9", text="teach me LP", context={"page": {"screen": "talk"}}),
+                   model=Says(lesson), ledger=MemoryLedger())
+    assert out.blocked and claims.BACK_OFF not in out.sentences
