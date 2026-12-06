@@ -1,5 +1,6 @@
 """POST /api/plux/turn (contract docs/architecture/v2-contracts-2026-12-01.md §3.1): an event stream, one JSON object
-per `data:` line: status, text, tool, show, resume, done. After the stream opens, a failure is `done` with
+per `data:` line: status, text, tool, show, resume, done; with `voice`, also reflex (first) and say {say, ref}.
+POST /api/plux/heard trims a voiced reply to what was heard after a barge-in. After the stream opens, a failure is `done` with
 fallback true, never an HTTP error."""
 from __future__ import annotations
 
@@ -141,6 +142,19 @@ def room(about: dict | None) -> dict | None:
         return None
     return {"used": int(about.get("total_tokens") or 0), "cap": int(about["cap"]), "sees": list(about.get("sees") or []),
             "gathered": bool(about.get("gathered"))}
+
+
+class HeardBody(BaseModel):
+    student_id: str = Field(min_length=1, max_length=64)
+    turn_id: str = Field(min_length=1, max_length=64)
+    upto: int = Field(ge=0, le=500)   # say lines fully played before the student talked over Plux
+
+
+@router.post("/heard")
+def heard(body: HeardBody) -> dict:
+    """Barge-in (R-102): the stored reply becomes what the student heard. Talk and Arena call it when they cut Plux
+    off; `stored` false means nothing matched (off the record, or a turn that was never voiced)."""
+    return {"stored": chat_store.cut_to_heard(body.student_id, body.turn_id, body.upto)}
 
 
 @router.post("/turn")

@@ -88,8 +88,73 @@ def test_the_reflex_is_stable_for_one_question():
 
 
 def test_plux_has_no_tool_that_approves_a_plan_change():
-    """R-103: a spoken yes can't approve a change because the agent can only propose one; approving is a tap."""
+    """R-103: a spoken yes can't approve a change because the agent's only plan tool proposes one; approving is the
+    card's tap. Reads the real tool registry, so a new approve-like tool fails this."""
     from prototype.api.plux import tools
-    src = open(tools.__file__).read()
-    assert "propose_change" in src
-    assert not any(n in src for n in ('"approve_change"', '"apply_change"', '"accept_change"'))
+    names = {t["function"]["name"] for t in tools.TOOLS}
+    assert "propose_change" in names
+    assert not [n for n in names if any(w in n for w in ("approve", "apply", "accept", "confirm"))]
+
+
+def test_a_voiced_turn_with_the_agent_tools_on_still_speaks(monkeypatch):
+    c, _ = _client(monkeypatch)
+    monkeypatch.setenv("PLUX_AGENT_TOOLS", "1")
+    ev = _turn(c, mode="ptt", voice=True)
+    assert ev[1]["type"] == "reflex" and ev[-1]["type"] == "done"
+    if any(e["type"] == "text" for e in ev):
+        assert [e for e in ev if e["type"] == "say"]
+
+
+def test_heard_route_trims_through_the_store(monkeypatch):
+    from prototype.api.plux import chat_store
+    c, _ = _client(monkeypatch)
+    got = {}
+    monkeypatch.setattr(chat_store, "cut_to_heard", lambda sid, tid, upto: got.update(a=(sid, tid, upto)) or True)
+    r = c.post("/api/plux/heard", json={"student_id": "S001", "turn_id": "abc", "upto": 1})
+    assert r.json() == {"stored": True} and got["a"] == ("S001", "abc", 1)
+
+
+class _Cur:
+    """Just enough of a cursor for cut_to_heard: p1_spoken rows in, the p1_turns update out."""
+    def __init__(self, spoken_rows, log):
+        self.rows, self.log, self.rowcount, self._out = spoken_rows, log, 0, []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def execute(self, sql, args):
+        if sql.startswith("SELECT"):
+            sid, refs = args
+            self._out = [{"ref": r, "say": s} for r, s in self.rows if r in refs]
+        else:
+            self.log.append(args)
+            self.rowcount = 1
+
+    def fetchall(self):
+        return self._out
+
+
+def test_cut_to_heard_keeps_only_the_lines_played_in_order(monkeypatch):
+    from prototype.api import db
+    from prototype.api.plux import chat_store
+    log: list = []
+    rows = [("turn:pT1:2", "Second line."), ("turn:pT1:1", "First line."), ("turn:pT1:3", "Third line.")]
+    monkeypatch.setattr(db, "cursor", lambda: _Cur(rows, log))
+    assert chat_store.cut_to_heard("S001", "T1", 2) is True
+    text, _tokens, reply, sid, tid = log[0]
+    assert text == "First line. Second line. [cut off]" and "Third" not in text
+    assert json.loads(reply) == {"spoken_upto": 2, "cut": True} and (sid, tid) == ("S001", "T1")
+
+
+def test_cut_to_heard_never_raises(monkeypatch):
+    from prototype.api import db
+    from prototype.api.plux import chat_store
+
+    def boom():
+        raise RuntimeError("db down")
+
+    monkeypatch.setattr(db, "cursor", boom)
+    assert chat_store.cut_to_heard("S001", "T1", 1) is False
