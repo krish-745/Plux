@@ -113,6 +113,10 @@ export const listMemories = () => get<{ paused?: boolean; active: ApiMemoryRow[]
 /** Forget one memory (main.py DELETE /api/students/{sid}/memory/{id}). */
 export const forgetMemory = (id: number) => api<{ ok: boolean }>(`/api/students/${encodeURIComponent(sid())}/memory/${id}`, { method: 'DELETE' })
 
+/** What a finished live turn carries beyond the dock's Turn type: the lane that answered and the passage ids it cited.
+ *  Set only on a turn that finished here (agent.ts runLive); a restored history turn has neither. */
+export type LiveMeta = { lane?: string; cites?: string[] }
+
 type TurnEvent = { type?: string; delta?: string; fallback?: boolean; turn_id?: string | null; lane?: string; cites?: unknown; sources?: unknown; name?: string; kind?: string; data?: unknown; context?: unknown; remembered?: unknown; thread_id?: string | null; result?: unknown }
 
 /** A `show` event (tools.py): something the reply wants drawn next to its words (lesson, cards, map, choice, …). */

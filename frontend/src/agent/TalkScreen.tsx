@@ -9,6 +9,8 @@ import { dock } from '@/mvp/dock'
 import { mvpDials } from '@/mvp/mvpDialState'
 import SaveToNotebook from '@/base/SaveToNotebook'
 import { agent } from './agent'
+import { goPlace } from '@/base/placeNav'
+import { placeHref } from '@/base/places'
 import VoiceRoom, { ORB_LOOKS, useCall, type CallReply, type Exchange } from './VoiceRoom'
 import { TURN_MAX, holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
 
@@ -94,7 +96,7 @@ export default function TalkScreen() {
             {isLive && kept.slice(-3).map((k) => (
               <SaveToNotebook key={k.id} item={{ source: `plux-${k.id}`, skill: null, kind: 'citation', author: 'plux', text: k.text, from: 'Plux · in Talk', extra: { cite: k.cites.join(' · '), cites: k.cites } }} />
             ))}
-            <a className="pill small accent" href="#map" onClick={leave}>
+            <a className="pill small accent" href={placeHref('map')} onClick={(e) => { e.preventDefault(); leave(); void goPlace(placeHref('map')) }}>
               Open your plan
             </a>
           </>

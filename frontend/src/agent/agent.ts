@@ -10,6 +10,7 @@
 import { proxy, ref } from 'valtio/vanilla'
 import { aboutSubject, dock, guard, turn, type Subject, type Turn } from '@/mvp/dock'
 import { chatTurns, closeChat, isUnreachable, pluxTurn, type ApiTurn, type Source } from './api'
+import { emitPlanChanged } from '@/base/planChanged'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
 
@@ -145,8 +146,11 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
       }
     })
     const at = mine()
-    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads })
+    // lane and cites ride along (LiveMeta) so the reply can say when it isn't from the student's notes
+    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads, lane: r.lane, cites: r.cites })
     if (r.threadId && !at?.off) agent.threadId = r.threadId
+    /* A turn that ran a tool or drew something may have changed the plan: the pages showing it reload. */
+    if ((r.tools?.length || r.shows?.length) && !r.fallback) emitPlanChanged({ from: 'plux' })
   } catch (e) {
     const at = mine()
     if (at && !at.stopped) {
