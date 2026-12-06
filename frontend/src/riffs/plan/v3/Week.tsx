@@ -12,7 +12,7 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { findSkill } from '@/base/journey'
-import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
+import { SET, SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
 import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
 import { ApiError } from '@/api/client'
@@ -33,12 +33,24 @@ function scaleFor(ds: { sessions: { m: number }[] }[]) {
     const total = d.sessions.reduce((a, s) => a + s.m, 0)
     if (total > 0) px = Math.min(px, (FLOOR_H - HEAD - 10 - 4 * d.sessions.length) / total)
   }
+  /* short blocks never go below MIN_H, so shrink until the tallest day's stack (floors included) fits */
+  const fits = (p: number) => ds.every((d) => d.sessions.reduce((a, s) => a + Math.max(MIN_H, s.m * p) + 4, 0) <= FLOOR_H - HEAD - 10)
+  while (px > 0.2 && !fits(px)) px *= 0.9
   return Math.max(px, 0.2)
+}
+/** A day holds at most this many blocks; the rest fold into one "+N more" block, so a busy live day never spills out of its column. */
+const MAX_BLOCKS = 5
+export function foldDay<T extends { id: string; t: string; course: string; m: number; kind: Sess['kind'] }>(ss: T[]): (T | Sess)[] {
+  if (ss.length <= MAX_BLOCKS) return ss
+  const rest = ss.slice(MAX_BLOCKS - 1)
+  return [...ss.slice(0, MAX_BLOCKS - 1), { id: `more-${rest[0]!.id}`, t: `${rest.length} more`, course: rest[0]!.course, m: rest.reduce((a, x) => a + x.m, 0), kind: 'revision', more: rest.length }]
 }
 /** each session takes its task kind's look: the kind's bright field and clay emblem */
 const TASK: Record<Sess['kind'], TaskKind> = { review: 'recall', practice: 'checkin', new: 'quest', revision: 'recap' }
 /** a skill's bare creature at a fixed size; nothing when the skill has no art */
-export function Creature({ id, s }: { id?: string; s: number }) {
+export function Creature({ id, skill, s }: { id?: string; skill?: string; s: number }) {
+  const own = skill ? SET.find((k) => k.id === skill) : undefined
+  if (own) return own.art ? <SkillCoin c={own} s={s} /> : null
   const sk = id ? findSkill(id) : null
   if (!sk) return null
   const c = cardOf(sk)
@@ -167,7 +179,7 @@ function LeftOut() {
 }
 
 function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number; px: number; clash?: boolean; dim?: boolean }) {
-  const open = () => (s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
+  const open = () => (!s.more && s.card && stop(s.card) ? act.open({ k: 'card', id: s.card }) : act.open({ k: 'day', i: day }))
   const h = Math.max(MIN_H, s.m * px)
   const kind: TaskKind = s.added ? 'quest' : TASK[s.kind]
   const size = h < 30 ? 'short' : h < 60 ? 'mid' : 'tall'
@@ -177,14 +189,14 @@ function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number;
       onClick={open} aria-label={`${s.t}, ${s.course}, ${KIND[s.kind]}, ${s.m} min${s.at ? ` at ${s.at}` : ''}`}>
       {size === 'tall' ? (
         <>
-          <span className="pw-top"><img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />{s.card && <span className="pw-coin"><Creature id={s.card} s={30} /></span>}</span>
+          <span className="pw-top"><img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />{s.card && <span className="pw-coin"><Creature id={s.card} skill={s.skill} s={30} /></span>}</span>
           <span className="pw-txt"><b>{s.t}</b><span>{s.m} min{s.at ? ` · ${s.at}` : ''}</span></span>
         </>
       ) : (
         <>
           <img className="pw-emb" src={kindArt(kind)} alt="" draggable={false} />
           <span className="pw-txt"><b>{s.t}</b>{size === 'mid' && <span>{s.m} min</span>}</span>
-          {s.card && <span className="pw-coin"><Creature id={s.card} s={size === 'mid' ? 24 : 20} /></span>}
+          {s.card && <span className="pw-coin"><Creature id={s.card} skill={s.skill} s={size === 'mid' ? 24 : 20} /></span>}
         </>
       )}
     </button>
@@ -193,9 +205,9 @@ function Block({ s, day, k, px, clash, dim }: { s: Sess; day: number; k: number;
 
 function Shape() {
   useTrack(plan)
-  const ds = days()
-  const [hi, setHi] = useState<string | null>(null)
   const lw = liveWeek(plan)
+  const ds = days().map((d) => (lw ? { ...d, sessions: foldDay(d.sessions) } : d))
+  const [hi, setHi] = useState<string | null>(null)
   const budgetMin = lw?.days.budget_minutes ?? plan.live?.week.budget_minutes ?? BUDGET.min
   const share = budgetMin / 7
   const px = scaleFor(ds)
