@@ -316,7 +316,7 @@ export function TurnsTab({ sid }: { sid: string }) {
   const turns = [...first.data.turns, ...older]
   const cursor = next === undefined ? first.data.next_before : next
   return (
-    <div className="funda-admin">
+    <div className="plux-admin">
       <Section
         title="Tutor turns, newest first"
         hint="Each card is one question: what it used, what it checked and what the model was sent."
