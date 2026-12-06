@@ -6,3 +6,4 @@ export { Pack, PackPouch, PackLayers, openSkillPack, openSkillCard, reveal as pa
 export { FAMILIES, SET, type Family, type SetCard } from './set'
 export { sampleDetail, skill } from './sample'
 export { cardOf, proofOf, detailOf } from './fromJourney'
+export { courseFamily, familyArt, topicFamily, type Course, type FamilyKey } from './family'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
+import { byTopic, adaptDeck, adaptPacks, adaptTodos, todoTitle, dayLabels, liveExams, liveStep, noStepWords, proofWeek, stepLine, weekCards, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('says where the student is on the step, never its title or reason again', () => {
@@ -71,12 +71,45 @@ describe('todoTitle: the minutes are said once, in the meta', () => {
 describe('weekCards fills the wheel loop from the plan, so the fan has no hole', () => {
   const day = (on: string, n: number) => ({ on, sessions: Array.from({ length: n }, (_, i) => ({ id: `${on}-${i}`, kind: 'new', t: `Topic ${on} ${i}`, card: `t_${on}_${i}` })) })
   const raw = { today: '2026-10-21', days: [day('2026-10-19', 0), day('2026-10-20', 0), day('2026-10-21', 2), day('2026-10-22', 1), day('2026-10-23', 4), day('2026-10-24', 4), day('2026-10-25', 1)] } as unknown as RawDays
-  it('keeps two a day when that is enough', () => expect(weekCards(raw).cards).toHaveLength(2 + 1 + 2 + 2 + 1))
+  it('keeps two a day when that is enough; two days off in a row are one card', () => {
+    const { cards } = weekCards(raw)
+    expect(cards).toHaveLength(1 + 1 + 2 + 2 + 1)
+    expect(cards[0]).toMatchObject({ day: 'Mon', title: 'Free · Mon and Tue' })
+  })
   it('takes more real sessions, a day at a time, up to the loop size', () => {
     const { cards } = weekCards(raw, 10)
     expect(cards).toHaveLength(10)
     expect(new Set(cards.map((c) => c.id)).size).toBe(10)
-    expect(cards.map((c) => c.day)).toEqual(['Mon', 'Tue', 'Thu', 'Fri', 'Fri', 'Fri', 'Sat', 'Sat', 'Sat', 'Sun'])
+    expect(cards.map((c) => c.day)).toEqual(['Mon', 'Thu', 'Fri', 'Fri', 'Fri', 'Fri', 'Sat', 'Sat', 'Sat', 'Sun'])
   })
-  it('never makes up a session the plan does not have', () => expect(weekCards(raw, 40).cards).toHaveLength(2 + 1 + 4 + 4 + 1))
+  it('never makes up a session the plan does not have', () => expect(weekCards(raw, 40).cards).toHaveLength(1 + 1 + 4 + 4 + 1))
+})
+
+describe('weekCards: one face per thing', () => {
+  const s = (id: string, card: string) => ({ id, kind: 'review', t: card.replace(/_/g, ' '), m: 10, card })
+  const raw = { today: '2026-10-21', days: [
+    { on: '2026-10-21', sessions: [s('a', 'deque')] },
+    { on: '2026-10-22', sessions: [s('b', 'huffman'), s('c', 'deque')] },
+    { on: '2026-10-24', sessions: [s('d', 'huffman'), s('e', 'heaps')] },
+  ] } as unknown as RawDays
+  it('a topic planned on two days is one card that names both days', () => {
+    const { cards } = weekCards(raw)
+    expect(cards.filter((c) => c.topic === 'huffman')).toHaveLength(1)
+    expect(cards.find((c) => c.topic === 'huffman')?.days).toEqual(['Thu', 'Sat'])
+  })
+  it('a topic already in today’s deck is not drawn again', () => {
+    expect(weekCards(raw, 0, new Set(['deque'])).cards.map((c) => c.topic)).toEqual(['huffman', 'heaps'])
+  })
+})
+
+describe('byTopic: two deck questions on one topic are one face', () => {
+  const deck = [{ id: 'q1', topic: 'huffman' }, { id: 'q2', topic: 'deque' }, { id: 'q3', topic: 'huffman' }]
+  it('groups in dealt order and counts the questions', () => {
+    const g = byTopic(deck, 'step', () => false)
+    expect(g.map((x) => [x.card.id, x.all.length])).toEqual([['q1', 2], ['q2', 1]])
+  })
+  it('stands for the picked question, else the next open one', () => {
+    expect(byTopic(deck, 'q3', () => false)[0]!.card.id).toBe('q3')
+    expect(byTopic(deck, 'step', (id) => id === 'q1')[0]!.card.id).toBe('q3')
+  })
 })

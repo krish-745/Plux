@@ -1,7 +1,8 @@
 import { ApiError, get, post, sid, liveOr, missed, offAs } from '@/api/client'
 import { DECK, stepFor, type Card, type Step, type Tier } from './data'
 import { MIN_SLOTS } from './Wheel'
-import { adaptDeck, dayLabels, weekPlan, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
+import type { Course } from '@/base/cards/family'
+import { adaptDeck, sessionCourses, dayLabels, weekPlan, adaptPacks, adaptTodos, liveExams, SKIP_REASON, weekCards, type RawCalendar, type RawDays, type RawDeck, type RawPack, type RawToday, type RawTodos } from './live'
 import { applyLive, today } from './state'
 
 export type TodayResponse = RawToday & { changes?: ChangeCard[]; day?: number; progress?: { heatmap?: { day: number; checks: number }[]; this_week?: { checks: number; topics: number } }; coverage?: unknown }
@@ -53,7 +54,7 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
   missed.clear() // a new page load starts with a clean slate: the notice only speaks for this page's calls
   const student = sid()
   const base = `/api/students/${student}`
-  const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog, model] = await Promise.all([
+  const [today, nudges, proposals, options, deck, todos, packs, days, rewards, calendar, planLog, model, term] = await Promise.all([
     liveOr(() => get<TodayResponse>(`${base}/today?minutes=${minutes}`), {}, 'today'),
     liveOr(() => get<Nudge[]>(`${base}/nudges`), [], 'nudges'),
     liveOr(() => get<Proposal[]>(`${base}/proposals`), [], 'proposals'),
@@ -66,6 +67,8 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     liveOr(() => get<RawCalendar & { reminders?: { kind?: string; message?: string }[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
     liveOr(() => get<{ entries?: PlanLogRow[] }>(`${base}/plan-log`), { entries: [] }, 'plan-log'),
     liveOr(() => get<{ topics?: { topic: string; card?: string | null }[] }>(`${base}/model`), { topics: [] }, 'model'),
+    /* the term's courses only colour card-less faces by subject: a failure leaves them in their kind's colour */
+    get<{ semesters?: { courses?: Course[] }[] }>(`${base}/plan/semester`).catch(() => null),
   ])
   return {
     today: today.data, data: adaptToday(today.data, sample), nudges: nudges.data, proposals: proposals.data, options: options.data,
@@ -74,12 +77,14 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     deck: { ...adaptDeck(deck.data), on: deck.live },
     todos: { cards: adaptTodos(todos.data), on: todos.live && todos.data.status === 'ready' },
     packs: { list: adaptPacks(packs.data), on: packs.live },
-    week: { ...weekCards(days.data, MIN_SLOTS - 1), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
+    week: { ...weekCards(days.data, MIN_SLOTS - 1, new Set([today.data.step?.topic, ...(deck.data.cards ?? []).map((c) => c.topic)].filter((x): x is string => !!x))), labels: dayLabels(days.data), plan: weekPlan(days.data), on: days.live },
     rewards: rewards.data.streak?.this_week ? { ...rewards.data.streak.this_week, stopMin: rewards.data.stop_line?.budget_minutes ?? 30 } : null,
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],
     /** topic id → the skill card it feeds (/model `card`), so a live card shows its own skill, never the sample persona's */
     cards: Object.fromEntries((model.data.topics ?? []).filter((t) => t.card).map((t) => [t.topic, t.card as string])) as Record<string, string>,
+    /** this term's courses and the topics they feed, for a card-less topic's subject (base/cards/family.ts) */
+    courses: [...sessionCourses(days.data), ...(term?.semesters?.[0]?.courses ?? [])],
     live: today.live || nudges.live || proposals.live || options.live || deck.live || todos.live || packs.live || days.live,
   }
 }

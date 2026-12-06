@@ -16,6 +16,7 @@ import { act, plan, versions, sampleOnly, SAMPLE_WHY } from './state'
 import { Head } from './parts'
 import { Creature } from './Week'
 import { kindArt } from '@/base/cards/TaskCard'
+import { courseFamily, familyArt } from '@/base/cards/family'
 import { Tally } from './Today'
 import './semester.css'
 
@@ -116,6 +117,9 @@ function LiveSemester() {
           const pick = new Set(feeds.map((f, k) => ({ k, w: (f.t?.card ? 2 : 0) + (f.t && f.t.state !== 'not_started' ? 1 : 0) }))
             .sort((a, b) => b.w - a.w || a.k - b.k).slice(0, CHIPS).map((x) => x.k))
           const shown = feeds.filter((_, k) => pick.has(k))
+          /* a card-less topic's chip sits on its course's subject field (base/cards/family.ts) */
+          const fam = courseFamily(c)
+          const field: CSSProperties | undefined = fam ? { background: `url(${familyArt(fam)}) center / cover`, borderRadius: 8 } : undefined
           const more = feeds.length - shown.length
           /* chips share the whole term lane (the bar runs past the teaching weeks), so three of them read about 22 characters a line */
           const span = weeks / Math.max(1, shown.length + (more ? MORE_W : 0))
@@ -134,7 +138,7 @@ function LiveSemester() {
                   return (
                     <span key={f.n} className="ps-seg" data-p={state} title={f.n}
                       style={{ left: wPos(a), width: `calc(${(wAt(a + span) - wAt(a)) * 100}% - 4px)`, '--pl-ink': 'var(--c-pis-ink)', '--ps-a': wAt(a) } as CSSProperties}>
-                      {f.t?.card ? <Creature skill={f.t.card} s={36} /> : <img className="ps-kind" src={kindArt('recap')} alt="" />}
+                      {f.t?.card ? <Creature skill={f.t.card} s={36} /> : <img className="ps-kind" src={kindArt('recap')} alt="" style={field} />}
                       <span className="ps-seg-t"><b>{shortTopic(f.n)}</b><span>{state === 'you_said_so' ? 'You said so' : PROOF_WORD[state]}</span></span>
                     </span>
                   )

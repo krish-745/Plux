@@ -4,11 +4,11 @@
  * running down the page or across it, a canvas that measures its own width, a page head, and Plux's question card.
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { SET, SkillCard, SkillCoin, TaskCard, cardOf, detailOf, proofOf, type Detail } from '@/base/cards'
+import { SET, SkillCard, SkillCoin, TaskCard, cardOf, detailOf, proofOf, topicFamily, type Course, type Detail } from '@/base/cards'
 import { findSkill, type Proof as JProof, type Skill } from '@/base/journey'
 import { cx } from '@/base/cx'
 import { FACE, PROOF_WORD, stop } from './data'
-import { act } from './state'
+import { act, plan } from './state'
 import type { LiveCardData } from './live'
 
 export type Pt = { x: number; y: number }
@@ -101,6 +101,13 @@ export function TrailCard({ id, w = 72, here, label = true, style, className }: 
     </div>
   )
 }
+/** The week's sessions (each names its course) and this term's courses: a card-less topic's subject (base/cards/family.ts). */
+function planCourses(): Course[] {
+  const lv = plan.live
+  const wk = (lv?.days.days ?? []) as { sessions?: { t: string; card?: string; course?: string | null; course_code?: string | null }[] }[]
+  const term = lv?.semester.semesters?.find((x) => x.current) ?? lv?.semester.semesters?.[0]
+  return [...wk.flatMap((d) => (d.sessions ?? []).filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] }))), ...(term?.courses ?? [])]
+}
 /** A card of the student's own (a topic from their plan or model): the same face, its name and proof word. Not always a journey skill, so it opens nothing. */
 export function LiveCard({ c, w = 72, here, label = true, sub, detail, style, className }: { c: LiveCardData; w?: number; here?: boolean; label?: boolean; sub?: string; detail?: Detail; style?: CSSProperties; className?: string }) {
   const skill: Skill = (c.card ? undefined : findSkill(c.id)) ?? { id: c.id, t: c.t, art: 'bolt', weight: 'core', proof: FACE[c.state], ev: c.evidence ?? '', courses: [] }
@@ -111,7 +118,7 @@ export function LiveCard({ c, w = 72, here, label = true, sub, detail, style, cl
   const task = c.task ?? (card.art ? undefined : 'recap')
   return (
     <div className={cx('pl-card', here && 'here', className)} style={{ ...style, '--cf-w': `${w}px` } as CSSProperties}>
-      {task && (!c.card || !card.art) ? <TaskCard t={{ kind: task, title: c.t, mins: c.minutes }} size="deck" w={w} still={!here} />
+      {task && (!c.card || !card.art) ? <TaskCard t={{ kind: task, title: c.t, mins: c.minutes, family: topicFamily({ card: c.card, topic: c.topicId ?? c.id, name: c.t }, planCourses()) }} size="deck" w={w} still={!here} />
         : w < 48 ? <SkillCoin c={card} s={Math.round(w * 1.25)} /> : <SkillCard c={card} proof={proof} size="deck" w={w} still={!here} detail={detail ?? detailOf({ ...skill, proof: FACE[c.state] })} />}
       {label && (
         <span className="pl-card-label">

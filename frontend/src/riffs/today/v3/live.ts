@@ -14,7 +14,7 @@ export type RawDeck = { day?: number; status?: string; cards?: RawDeckCard[]; re
 export type RawTodoCard = { id: number; kind?: string; status?: string; title?: string; action?: string; minutes?: number; by?: string; why?: { goal?: string; card?: string }; source?: { label?: string; citation?: string }; check?: string }
 export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
 export type RawPack = { tier: Tier; word: string; every: string; have: number; need: number; ready: boolean; contents: string[] }
-export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string; at?: string }[] }
+export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; sessions: { id: string; t: string; kind: 'review' | 'practice' | 'new' | 'revision'; m: number; card?: string; at?: string; course?: string | null; course_code?: string | null }[] }
 export type RawDays = { today?: string; days?: RawDay[]; budget_minutes?: number; minutes?: number; unscheduled?: { topic: string; name: string; reason?: string }[] }
 export type RawCalendar = { today?: string; exams?: { id: string; exam_date: string; course_id: string }[]; days?: { on: string }[] }
 
@@ -120,30 +120,60 @@ const SESSION_KIND: Record<string, Kind> = { review: 'recall', practice: 'checki
 const ART_BY_KIND: Record<Kind, string> = { step: 'rocket', warm: 'chai', recall: 'loop', recap: 'book', teach: 'pencil', insider: 'megaphone', chocolate: 'bolt', quest: 'flag', checkin: 'exam' }
 
 /** This week's other days as wheel cards: up to two sessions a day, and a Free card for a day with none. Today is the deck's. */
-export function weekCards(raw: RawDays | undefined, min = 0): { cards: WeekCard[]; todayIdx: number } {
+export function weekCards(raw: RawDays | undefined, min = 0, shown: ReadonlySet<string> = new Set()): { cards: WeekCard[]; todayIdx: number } {
   const days = raw?.days ?? []
-  const cards: WeekCard[] = []
-  let todayIdx = 4
+  const at = days.findIndex((d) => d.on === raw?.today)
+  const todayIdx = at < 0 ? 4 : at
+  const others = days.filter((d) => d.on !== raw?.today)
+  /* One face per thing: days off in a row under one word are one card ("Holiday · Mon and Tue"), and a topic planned
+     on two days (or already in today's deck, `shown`) is one card that names its days, never the same face twice. */
+  const build = (take: ReadonlyMap<string, number>) => {
+    const cards: (WeekCard & { word?: string; on?: string })[] = []
+    const byTopic = new Map<string, WeekCard>()
+    days.forEach((d, i) => {
+      if (d.on === raw?.today) return
+      const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
+      const ss = d.sessions.slice(0, take.get(d.on))
+      const word = d.label?.word ?? 'Free'
+      const prev = cards[cards.length - 1]
+      if (!ss.length && prev?.id.endsWith('-free') && prev.word === word && days[i - 1]?.on === prev.on) {
+        prev.days!.push(wd)
+        prev.title = `${word} · ${prev.days!.length > 2 ? prev.days!.join(', ') : prev.days!.join(' and ')}`
+        prev.on = d.on
+        return
+      }
+      if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: word, art: 'chai', word, days: [wd], on: d.on })
+      for (const s of ss) {
+        const key = s.card ?? s.t
+        if (shown.has(key)) continue
+        const seen = byTopic.get(key)
+        if (seen) { seen.days!.push(wd); continue }
+        const kind = SESSION_KIND[s.kind] ?? 'recall'
+        const c: WeekCard = { id: `wk-${d.on}-${s.id}`, day: wd, days: [wd], kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }
+        byTopic.set(key, c)
+        cards.push(c)
+      }
+    })
+    return cards
+  }
   /* two sessions a day; a short week takes more of its real sessions, a day at a time, until the wheel's loop is
      full (`min` cards), so the fan has no hole while the plan has sessions to show */
-  const others = days.filter((d) => d.on !== raw?.today)
   const take = new Map(others.map((d) => [d.on, Math.min(2, d.sessions.length)]))
-  const count = () => others.reduce((n, d) => n + Math.max(1, take.get(d.on)!), 0)
-  for (let grew = true; grew && count() < min;) {
+  let cards = build(take)
+  for (let grew = true; grew && cards.length < min;) {
     grew = false
     for (const d of others) {
-      if (count() >= min) break
-      if (take.get(d.on)! < d.sessions.length) { take.set(d.on, take.get(d.on)! + 1); grew = true }
+      if (cards.length >= min) break
+      if (take.get(d.on)! < d.sessions.length) { take.set(d.on, take.get(d.on)! + 1); grew = true; cards = build(take) }
     }
   }
-  days.forEach((d, i) => {
-    const wd = SHORT[(new Date(`${d.on}T12:00:00`).getDay() + 6) % 7]!
-    if (d.on === raw?.today) { todayIdx = i; return }
-    const ss = d.sessions.slice(0, take.get(d.on))
-    if (!ss.length) cards.push({ id: `wk-${d.on}-free`, day: wd, kind: 'warm', title: d.label?.word ?? 'Free', art: 'chai' })
-    for (const s of ss) { const kind = SESSION_KIND[s.kind] ?? 'recall'; cards.push({ id: `wk-${d.on}-${s.id}`, day: wd, kind, title: s.t, art: ART_BY_KIND[kind], topic: s.card }) }
-  })
-  return { cards, todayIdx }
+  return { cards: cards.map(({ word: _w, on: _o, ...c }) => c), todayIdx }
+}
+
+/** The week's sessions as the courses that teach them (each session names its course), for a card-less topic's
+ *  subject (base/cards/family.ts): a course per session, feeding that session's topic by name and by id. */
+export function sessionCourses(raw: RawDays | undefined): { code?: string | null; name?: string | null; feeds: string[] }[] {
+  return (raw?.days ?? []).flatMap((d) => d.sessions.filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] })))
 }
 
 /** The proof-days of this week, by weekday index (0 = Monday): days the student passed a check, from the heatmap. */
@@ -184,4 +214,12 @@ export function weekPlan(raw: RawDays | undefined) {
     tonight: tonight[0]?.at ? { at: tonight[0].at, n: tonight.length } : null,
     off,
   }
+}
+
+/** Today's deck by topic, in dealt order: two questions on one topic are one face. The face stands for the picked
+ *  question, else the next open one, else the first, so the play order inside stays as dealt. */
+export function byTopic<T extends { id: string; topic?: string }>(cards: readonly T[], sel: string, done: (id: string) => boolean): { card: T; all: T[] }[] {
+  const groups = new Map<string, T[]>()
+  for (const c of cards) { const k = c.topic ?? c.id; groups.set(k, [...(groups.get(k) ?? []), c]) }
+  return [...groups.values()].map((all) => ({ card: all.find((x) => x.id === sel) ?? all.find((x) => !done(x.id)) ?? all[0]!, all }))
 }
