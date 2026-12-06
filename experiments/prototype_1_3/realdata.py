@@ -375,7 +375,9 @@ def build_seed(
                 d = owner.get(r)
                 if d and d != code and sem.get(d, 99) < sem[code]:
                     links[d] += 1
-        hours = 0.0 if code in SUMMER_COURSES else sum(float(x) for x in c["ltpc"].split("-")[:3])
+        # a summer course (the graph's summer flag: CSX65, MEX59, HSX65) runs before the term: no weekly contact hours
+        summer = code in SUMMER_COURSES or c.get("summer")
+        hours = 0.0 if summer else sum(float(x) for x in c["ltpc"].split("-")[:3])
         courses.append(
             dict(
                 code=code,

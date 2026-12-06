@@ -66,3 +66,23 @@ def test_the_published_release_sizes_the_economics_specialisation_group():
     from prototype.api import pg_graph
 
     assert pg_graph.spec_size() == 4  # R049, verified in seed/rules/rule.jsonl
+
+
+def test_summer_courses_add_no_term_contact_hours():
+    import os
+
+    import psycopg
+    import pytest
+    from psycopg.rows import dict_row
+
+    try:
+        conn = psycopg.connect(os.environ.get("DATABASE_URL", ""), row_factory=dict_row, connect_timeout=3)
+    except Exception:
+        pytest.skip("no Postgres with the kg tables")
+    from prototype.api import pg_graph
+
+    with conn:
+        kg, _ = pg_graph.make_world("cse", conn=conn)
+    for code in ("CSX65", "MEX59", "HSX65"):  # the summer internships of each programme
+        if code in kg.courses:
+            assert kg.courses[code].weekly_workload_hrs == 0.0, code
