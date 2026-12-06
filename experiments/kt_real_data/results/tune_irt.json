@@ -1,0 +1,155 @@
+{
+ "pooled_test": {
+  "events": 299566,
+  "students": 1261,
+  "default_log_loss": 0.4290952353310343,
+  "tuned_log_loss": 0.42779049265620556,
+  "tuned_minus_default": {
+   "diff": -0.0013047426748286934,
+   "lo": -0.001538118835410145,
+   "hi": -0.0010577246245132188,
+   "p_better": 1.0
+  }
+ },
+ "predict_json_core_irt_cv_log_loss": 0.4290952353310343,
+ "folds": [
+  {
+   "split": "cv0",
+   "tuned_params": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_learner_prior_shrink": 1.0,
+    "irt_hint_factor": 1.0
+   },
+   "changed_from_default": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_hint_factor": 1.0
+   },
+   "train_ll_default": 0.42558148340628654,
+   "train_ll_tuned": 0.4241779084377306,
+   "test_ll_default": 0.43620391555171256,
+   "test_ll_tuned": 0.43524038695065576,
+   "test_events": 61419,
+   "test_students": 253,
+   "seconds": 45.3
+  },
+  {
+   "split": "cv1",
+   "tuned_params": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_learner_prior_shrink": 1.0,
+    "irt_hint_factor": 1.0
+   },
+   "changed_from_default": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_hint_factor": 1.0
+   },
+   "train_ll_default": 0.4295102765816028,
+   "train_ll_tuned": 0.4281724937110795,
+   "test_ll_default": 0.4217169889424381,
+   "test_ll_tuned": 0.42005015531773465,
+   "test_events": 60868,
+   "test_students": 252,
+   "seconds": 45.9
+  },
+  {
+   "split": "cv2",
+   "tuned_params": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_learner_prior_shrink": 1.0,
+    "irt_hint_factor": 1.0
+   },
+   "changed_from_default": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_hint_factor": 1.0
+   },
+   "train_ll_default": 0.4264800355999323,
+   "train_ll_tuned": 0.4250747603782726,
+   "test_ll_default": 0.4317286108588101,
+   "test_ll_tuned": 0.43095649425761623,
+   "test_events": 63101,
+   "test_students": 252,
+   "seconds": 46.2
+  },
+  {
+   "split": "cv3",
+   "tuned_params": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.0,
+    "irt_learner_prior_shrink": 1.0,
+    "irt_hint_factor": 1.0
+   },
+   "changed_from_default": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.0,
+    "irt_hint_factor": 1.0
+   },
+   "train_ll_default": 0.427759580553331,
+   "train_ll_tuned": 0.42634114793768374,
+   "test_ll_default": 0.434086498691111,
+   "test_ll_tuned": 0.4323012034395108,
+   "test_events": 58597,
+   "test_students": 252,
+   "seconds": 46.6
+  },
+  {
+   "split": "cv4",
+   "tuned_params": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_learner_prior_shrink": 1.0,
+    "irt_hint_factor": 1.0
+   },
+   "changed_from_default": {
+    "irt_var0": 0.5,
+    "irt_process_noise": 0.01,
+    "irt_hint_factor": 1.0
+   },
+   "train_ll_default": 0.4296148103525133,
+   "train_ll_tuned": 0.4282207549592948,
+   "test_ll_default": 0.4210682005964781,
+   "test_ll_tuned": 0.4196848775831996,
+   "test_events": 55581,
+   "test_students": 252,
+   "seconds": 47.4
+  }
+ ],
+ "grid": {
+  "irt_var0": [
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "irt_process_noise": [
+   0.0,
+   0.01,
+   0.03,
+   0.1,
+   0.3
+  ],
+  "irt_learner_prior_shrink": [
+   0.5,
+   0.75,
+   0.9,
+   1.0,
+   1.1
+  ],
+  "irt_hint_factor": [
+   0.3,
+   0.5,
+   0.7,
+   0.85,
+   1.0
+  ]
+ },
+ "passes": 2,
+ "minutes": 0.87,
+ "workers": 6
+}
