@@ -775,7 +775,7 @@ function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
     )
   return (
     <>
-      <span className="pls-who"><Icon name={who.icon} size={14} />{x.tier === 'proposed' ? `${who.word} proposes, ${x.when.toLowerCase()}` : `${who.word}, ${x.when}`}<span className="pls-faint"> · v{x.v}</span></span>
+      <span className="pls-who"><Icon name={who.icon} size={14} />{x.tier === 'proposed' ? `${who.word} proposes, ${x.when.toLowerCase()}` : `${who.word}, ${x.when.replace(/^(At the start|Earlier)/, (m) => m.toLowerCase())}`}<span className="pls-faint"> · v{x.v}</span></span>
       <p className="pls-big">{x.why}</p>
       <Cite>{x.source}</Cite>
       {x.said && <blockquote className="pls-said"><Icon name="quotes" size={15} />{x.said.replace(/[“”]/g, '')}</blockquote>}
