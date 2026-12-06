@@ -141,3 +141,7 @@
 .pl-li-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-small); }
 .pl-li-m { font-size: var(--t-small); color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 560px) { .pl-li, .pl-li:has(.pl-li-go) { grid-template-columns: minmax(0, 1fr) auto auto; } .pl-li-kind { display: none; } }
+
+/* the steps added from Today (Added.tsx): under the trail, in the plan list's look */
+.pl-added { grid-column: 1; }
+.pl-added-more { margin-top: 10px; }
