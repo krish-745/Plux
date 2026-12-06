@@ -17,7 +17,7 @@ HIDDEN = Path(__file__).resolve().parents[1] / "students" / "hidden"
 
 
 def load_hidden() -> list[dict]:
-    return [yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(HIDDEN.glob("*.yaml"))]
+    return [yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(HIDDEN.glob("*.yaml")) if p.name != "distress_chat.yaml"]  # T185 gold, not a student
 
 
 def _students(hidden, seed=0):

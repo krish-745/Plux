@@ -64,10 +64,13 @@ def test_original_unchanged_and_copies_hidden(client):
 
 
 def test_strong_beats_struggling(client):
+    client.post("/api/admin/reset")  # own seed: the twins start from the seeded student, whatever ran before (T204)
     s = _run(client, "strong", 14)["per_student"][0]
     k = _run(client, "struggling", 14)["per_student"][0]
     print(f"D1: strong proven {s['diff']['proven_after']} (answers {s['answers']}), struggling {k['diff']['proven_after']} (answers {k['answers']})")
-    assert s["diff"]["proven_after"] > k["diff"]["proven_after"]
+    # 14 days is too short for either twin to reach "proven" (3+ assessments, 0.85 Elo bar, D017), so compare
+    # the mean belief at the end of the run instead (T204).
+    assert s["series"]["mean_belief"][-1]["value"] > k["series"]["mean_belief"][-1]["value"]
     assert s["accuracy"] > k["accuracy"]
     _drop_all(client)
 
