@@ -46,7 +46,10 @@ GOALS = {"goal_software_engineer": "backend", "goal_ai_engineer": "backend", "go
          "goal_quant": "quant", "goal_founder": "founder",
          # the engine's own goal ids (what a student's profile holds), the same three tracks
          "GOAL_SDE": "backend", "GOAL_AI": "backend", "GOAL_GATE_CS": "backend",
-         "GOAL_QUANT": "quant", "GOAL_FOUNDER": "founder"}
+         "GOAL_QUANT": "quant", "GOAL_FOUNDER": "founder",
+         # nearest of the three tracks; civil services (goal_upsc / GOAL_CIVIL_SERVICES) has none, so it stays null
+         "goal_designer": "founder", "goal_ms": "backend", "GOAL_DESIGNER": "founder",
+         "GOAL_HIGHER_STUDIES": "backend", "GOAL_FINANCE": "quant"}
 TITLES = {"oa": "Online assessment mock", "osmid": "OS mid-sem paper", "tech": "Technical round", "viva": "Project viva",
           "pitch": "Seed pitch", "prof": "Meet a professor", "trees": "Practice: trees", "sprint": "Mental maths sprint"}
 
