@@ -6,8 +6,7 @@ import Logo from './Logo'
 import { GlassBadge } from './glass'
 import { warmGather } from './glass/glass-gather'
 import { logo } from './logoStore'
-import TabBar, { MVP_TABS, placeHref } from './TabBar'
-import { goPlace } from './placeNav'
+import TabBar, { placeHref } from './TabBar'
 import { cx } from './cx'
 import { journey, persona } from './journey'
 import { loadTopCounts, top } from './topCounts'
@@ -212,12 +211,7 @@ export default function TopBar({ screen }: { screen: string }) {
       /* a part that used the key (a pick's number keys, a mock's answers) has the last word */
       if (e.defaultPrevented) return
       const field = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
-      const typing = field || (e.target as HTMLElement).isContentEditable
-      /* NAV-06: 1 to 6 jump between places. Never with a modifier (Cmd+1 switches browser tabs), never while typing. */
-      if (mvp && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && /^[1-6]$/.test(e.key)) {
-        goPlace(placeHref(MVP_TABS[Number(e.key) - 1]!.id), 'key')
-        return
-      }
+      /* Number keys no longer jump between places (lead, 6 Dec): pressing 1–6 does nothing here. */
       if (e.key === '/' && !field) {
         e.preventDefault()
         setSlash(true)
