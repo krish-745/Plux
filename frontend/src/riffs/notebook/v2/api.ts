@@ -13,6 +13,7 @@
  */
 import { ApiError, api, get, post, sid } from '@/api/client'
 import { BOOKS, type Book, type BookId, type Blk, type By, type Kind, type SceneId, type Version } from './data'
+import { shelfHome, topicName } from './mastery'
 
 /** One row as notebook.py `_COLUMNS` returns it. */
 export interface Row {
@@ -97,12 +98,12 @@ export function fromRow(r: Row, now = Date.now()): Blk {
   const c = r.content ?? {}
   const ck = (str(c.kind) ?? str(c.ui)) as Kind | undefined
   const kind: Kind = ck && LEGACY[ck] ? LEGACY[ck]! : ck && KINDS.includes(ck) ? ck : r.kind === 'own words' ? 'own' : KINDS.includes(r.kind as Kind) ? (r.kind as Kind) : 'text'
-  const home = str(c.home)
+  const home = shelfHome(str(c.home))
   const b: Blk = {
     id: r.block_id,
     kind,
     src: r.source_id ?? r.block_id,
-    skill: r.skill_id ?? null,
+    skill: r.skill_id ? topicName(r.skill_id) : null,
     home: (home && BOOKS.some((k) => k.id === home) ? home : BOOKS[0]!.id) as BookId,
     by: AUTHOR_IN[r.author] ?? 'saved',
     // content.text is the router's convention (tests, uploads); studio's report card saves a scene as {title, report}.
