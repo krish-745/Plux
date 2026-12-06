@@ -127,7 +127,7 @@
 
 % ============ 3. Mastery: the state machine with its numbers ============
 % Facts: sections/5-mastery.tex (Eq. elo, Eq. proof, ladder 1-3-7-14-30-60-120, due at R = 0.9); false proofs
-% 6.7% with the score alone and 2.7% with the full gate (simulation). Needs figs-studio.tex (\stbox).
+% B1PL belief and gate (core loop 1.2, v2-final 12873af0); proofs failing the next 3 new questions: B1PL 3.3% vs completed 7.1% on DBE-KT22 (experiments/mastery_bench/results/SUMMARY.md, wbs/5.1-research). Needs figs-studio.tex (\stbox).
 \newcommand{\crMastery}{\begin{tikzpicture}[x=1cm,y=1cm,fs]\hyphenpenalty=10000 \exhyphenpenalty=10000
 % states
 \stbox{0}{3.6}{2.4}{4.9}{fs card=stGrey}{\textbf{New}\\prior from placement}
@@ -143,8 +143,8 @@
 \draw[fs back] (gate.north)--(8.9,5.45)--(5.6,5.45)--(5.6,4.9);\node[anchor=south,inner sep=2pt,text=fsInk2] at (7.25,5.47) {miss};
 \draw[fs back] (16.15,4.9)--(16.15,6.0)--(4.2,6.0)--(4.2,4.9);\node[anchor=south,inner sep=2pt,text=fsInk2] at (10.2,6.02) {second miss: the score resets, the card is kept};
 % the numbers under each part
-\node[fs card=stGrey,anchor=north west,text width=5.0cm,align=left] at (0,3.0) {\textbf{Score}\\$s=\sigma(\theta)$\\$\theta\leftarrow\theta+K_n\,w\,\bigl(y-\sigma(\theta-b)\bigr)$};
-\node[fs card=fsDecide,anchor=north,text width=4.6cm,align=left] (gc) at (8.9,3.0) {\textbf{Gate, all three}\\$s\ge0.75,\ n_{\mathrm{eff}}\ge3$\\$C\ge2$ clean passes, $|F|\ge2$\\fresh item, first try, no hint};
+\node[fs card=stGrey,anchor=north west,text width=5.0cm,align=left] at (0,3.0) {\textbf{Belief (B1PL)}\\posterior over ability $\theta$\\each answer: credit $y$, weight $w$};
+\node[fs card=fsDecide,anchor=north,text width=4.6cm,align=left] (gc) at (8.9,3.0) {\textbf{Gate, all three}\\$\Pr[\sigma(\theta-\bar b)\ge0.7]\ge0.8$\\$C\ge2$ clean passes, $|F|\ge2$\\fresh item, first try, no hint};
 \draw[fs leader] (gc.north)--(gate.south);
 % the review ladder hangs off Proven (log scale)
 \draw[fs flow=fsCheck] (11.8,3.6)--(11.8,1.3);
@@ -154,7 +154,7 @@
 \foreach \d in {1,3,7,14,30,60,120}{\pgfmathsetmacro{\lx}{11.8+5.4*ln(\d)/ln(120)}
  \node[fs dot=fsCheck] at (\lx,1.05) {};\node[anchor=north,inner sep=2pt] at (\lx,0.88) {\fsNum{\d}};}
 % the one number
-\node[anchor=north west,inner sep=0] at (0,0.62) {\fsKicker{False proofs}\enspace score alone \textbf{6.7\%}, full gate \textbf{2.7\%}\enspace\fsNote{simulation}};
+\node[anchor=north west,inner sep=0] at (0,0.62) {\fsKicker{False proofs}\enspace real students (DBE-KT22) \textbf{3.3\%}, ``completed'' \textbf{7.1\%}};
 \end{tikzpicture}}
 
 % ============ 4. UX: the five places as the real screens, and how a student moves between them ============
