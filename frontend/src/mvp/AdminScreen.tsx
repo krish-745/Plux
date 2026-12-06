@@ -22,6 +22,9 @@ import { demoLocked, isDemoStudent } from '@/api/demoStudents'
 import { LiveCatalogue, LiveEvalBars, LiveJudgePresets, LiveProofRule } from './AdminLiveTabs'
 import AdminCourses from './AdminCourses'
 import AdminTurns from './AdminTurns'
+import { InTheDemo, StudentPanel } from './AdminDemo'
+import { loadDemoIds } from './adminDemoApi'
+import { DEMO_STUDENTS } from '@/api/demoStudents'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
@@ -117,6 +120,8 @@ export default function AdminScreen() {
   const [resetLine, setResetLine] = useState('')
   const tab = useTab()
 
+  const [demoIds, setDemoIds] = useState<string[]>([...DEMO_STUDENTS])
+  useEffect(() => { void loadDemoIds().then(setDemoIds) }, [])
   useEffect(() => {
     /* Sample personas always show (they drive the sample screens); live students join them when the backend answers. */
     void liveStudents({ students: [] }).then((result) => setLiveStudentData(result.data))
@@ -204,8 +209,11 @@ export default function AdminScreen() {
 
       {tab === 'students' && (
       <>
+      {/* decision 3: the demo students first, the picked student under them, then every student in the Appendix */}
+      <InTheDemo cards={demoIds.map((id) => { const x = liveStudentData?.students.find((s) => s.id === id); return { id, label: x?.label ?? '' } })} sel={liveSid} onPick={select} />
+      {liveStudentData?.students.some((x) => x.id === liveSid) && <StudentPanel key={liveSid} sid={liveSid} />}
       <section data-req="ADM-03">
-        <h2>Students</h2>
+        <h2>Appendix (All)</h2>
         <table className="mv-table plain">
           <thead>
             <tr>
