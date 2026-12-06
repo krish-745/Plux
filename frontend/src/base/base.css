@@ -1385,7 +1385,7 @@ html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 
 /* Board tour (6 Dec): two try-it steps, kept small. */
 .mv-demo-space .ui-kbd.on { background: rgb(76 175 125 / 0.22); border-color: #4caf7d; }
-.mv-demo-check { display: grid; gap: 10px; justify-items: center; width: min(320px, 100%); margin-inline: auto; }
+.mv-demo.mv-demo-check { display: grid; grid-template-columns: 1fr; gap: 10px; justify-items: center; width: min(340px, 100%); margin-inline: auto; }
 .mv-demo-check p { margin: 0; font-size: 15px; color: rgb(var(--paper-rgb) / 0.85); }
 .mv-demo-check > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .mv-demo-check .bp-opt { justify-content: center; padding: 9px 10px; }
