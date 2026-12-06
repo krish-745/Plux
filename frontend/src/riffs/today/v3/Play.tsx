@@ -78,7 +78,7 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
       <>
         <p className="td-meta">
           <button className="td-link" aria-expanded={why} onClick={() => setWhy(!why)}>Why this</button>
-          {s.scenario === 'slammed' && !liveOn(s) ? slips : liveOn(s) ? <span>{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
+          {s.scenario === 'slammed' && !liveOn(s) ? slips : liveOn(s) ? <span>{s.live.week.plan.tonight ? `Tonight at ${s.live.week.plan.tonight.at} · ` : ''}{s.live.today.blocks_open ?? 0} open this week</span> : <span>Next gap: {NEXT_GAP.min} min at {NEXT_GAP.at}</span>}
           <button className="td-link" aria-expanded={alts} onClick={() => setAlts(!alts)}>Something else</button>
         </p>
         <div className={cx('td-fold', why && 'open')}><div><p className="td-note td-why"><b>{st.rule}.</b> {st.why}</p></div></div>
