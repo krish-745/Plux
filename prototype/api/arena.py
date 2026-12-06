@@ -334,7 +334,7 @@ def practice_loop(sid: str, room: str) -> dict:
 
     w = world()
     _sid(sid)
-    cfg = _practice(room)
+    cfg = _practice(room, sid)
     if not cl.loop_desk():
         raise HTTPException(409, "this desk is the fixed set of questions (P1_PRACTISE=blocks)")
     topics = cfg["skills"]
@@ -381,11 +381,11 @@ def practice_finish_loop(sid: str, room: str, body: LoopFinish) -> dict:
     from uuid import uuid5, NAMESPACE_URL
 
     _sid(sid)
-    cfg = _practice(room)
+    _practice(room, sid)
     with db.cursor() as cur:
         cur.execute("SELECT attempt_id, resource_id, hints, hints_at_first, tries, first_correct, shown, result FROM cl_attempt "
-                    "WHERE learner_id=%s AND attempt_id = ANY(%s) AND answered_at IS NOT NULL AND skill_id = ANY(%s)",
-                    (sid, body.attempts, cfg["skills"]))
+                    "WHERE learner_id=%s AND attempt_id = ANY(%s) AND answered_at IS NOT NULL AND room=%s",
+                    (sid, body.attempts, room))
         found = {r["attempt_id"]: r for r in cur.fetchall()}
     rows = []
     for a in body.attempts:

@@ -86,6 +86,7 @@ ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS tries int NOT NULL DEFAULT 0;
 ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS first_response jsonb;
 ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS first_correct boolean;
 ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS hints_at_first int;
+ALTER TABLE cl_attempt ADD COLUMN IF NOT EXISTS room text;  -- the Arena desk that asked it, so a sitting is recorded from its own attempts
 """
 CARRY_DROP = (3, 0.5)  # a carried proof gives way after this many CoreLoop answers with a mastery score under this
 HOLDOUT_SHARE = 4  # one family in four is kept for the certifying check, when a topic has at least three families
@@ -415,7 +416,12 @@ def room_next(w, sid: str, skills: list[str]) -> str | None:
         ordered = [s for s in skills if s in have]
         if not ordered:
             return None
-        prereqs = {s: [p for p in w.kg.prereqs(s) if p in have] for s in ordered}
+        prereqs = {}
+        for s in ordered:
+            try:
+                prereqs[s] = [p for p in w.kg.prereqs(s) if p in have]
+            except Exception:  # noqa: BLE001  (a topic the graph does not know: no prerequisites)
+                prereqs[s] = []
         here = copy.copy(loop)
         here.due_reviews = lambda learner, at: [d for d in CoreLoop.due_reviews(loop, learner, at) if d["skill_id"] in have]
         return here.next_skill(sid, ordered, prereqs, now)
@@ -441,8 +447,12 @@ def _allowed(w, sid: str, topic: str, room: str | None = None) -> bool:
 
     if topic in views_for(w, sid):  # already asking on it: a pending confirm or review stays reachable
         return True
-    if room and topic in (arena.PRACTICE.get(room) or {}).get("skills", ()):  # a practice desk's own topics
-        return True
+    if room:  # a practice desk's own topics (the plan desk's are the plan's)
+        try:
+            if topic in arena._practice(room, sid)["skills"]:
+                return True
+        except HTTPException:
+            pass
     wk = views.week(w, sid)
     return topic in {b["topic"] for b in wk["blocks"]} or topic in set(wk.get("reviews_due") or [])
 
@@ -573,6 +583,8 @@ def next_question(sid: str, topic: str, room: str | None = None) -> dict:
         if row:
             active = conn.execute("SELECT active FROM cl_item WHERE item_id=%s", (row["item_id"],)).fetchone()
             if active and active["active"]:
+                if room and row["room"] is None:
+                    conn.execute("UPDATE cl_attempt SET room=%s WHERE attempt_id=%s", (room, row["attempt_id"]))
                 return {**_attempt_out(row), "resumed": True}
             # the question left the bank since it was issued: close it without evidence
             conn.execute("UPDATE cl_attempt SET answered_at=%s, result=%s WHERE attempt_id=%s",
@@ -586,9 +598,9 @@ def next_question(sid: str, topic: str, room: str | None = None) -> dict:
 
         row = conn.execute(
             "INSERT INTO cl_attempt (attempt_id, learner_id, skill_id, item_id, resource_id, question_id, mode, model,"
-            " p, reason, issued_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
+            " p, reason, issued_at, room) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
             (uuid.uuid4().hex, sid, topic, d.item_id, rid, kg_read.question_id(rid), d.mode, d.model, d.p, d.reason,
-             now)).fetchone()
+             now, room)).fetchone()
         return {**_attempt_out(row), "resumed": False}
 
 

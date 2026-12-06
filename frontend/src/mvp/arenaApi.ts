@@ -398,7 +398,9 @@ export const finishDesk = (room: string, tries: DeskTry[]) =>
 /* The desk on the core loop (P1_PRACTISE unset): one question at a time through the loop's own routes. */
 export type LoopMode = 'practice' | 'confirm' | 'review' | 'review_confirm'
 export interface LoopDesk { room: string; title: string; loop: true; n: number; topics: Array<{ topic: string; name: string }>; next_topic: string | null }
-export interface LoopQuestion { item_id: string; text: string; stem: string | null; options: string[]; format?: string; source?: string; sources?: Array<{ label?: string }> }
+/** What the student gave: a pick (mcq), picks (msq), or a typed number (numeric). */
+export type LoopGiven = number | number[] | string | null
+export interface LoopQuestion { item_id: string; text: string; stem: string | null; options: string[] | null; format?: string; source?: string; sources?: Array<{ label?: string }> }
 export interface LoopAsk { attempt_id: string | null; topic: string; mode: LoopMode; reason: string | null; hints: number; tries: number; retry: boolean; question: LoopQuestion | null }
 export interface LoopResult {
   attempt_id: string; topic: string; mode: LoopMode
@@ -412,7 +414,7 @@ export const fetchLoopDesk = (room: string) => get<LoopDesk>(`${desk(room)}/loop
 export const loopNext = (room: string, topic: string) => post<LoopAsk>(`${base()}/blocks/${encodeURIComponent(topic)}/next?room=${encodeURIComponent(room)}`)
 export const loopHint = (attempt: string, rung: 1 | 2) => post<{ rung: number; text: string | null }>(`${base()}/attempts/${encodeURIComponent(attempt)}/hint`, { rung })
 /** One answer; `shown` is "Show me" (a give-up, recorded as one). `seconds` is time on this question only. */
-export const loopAnswer = (attempt: string, response: number | null, seconds: number, shown = false) =>
+export const loopAnswer = (attempt: string, response: LoopGiven, seconds: number, shown = false) =>
   post<LoopResult>(`${base()}/attempts/${encodeURIComponent(attempt)}/answer`, { response: shown ? null : response, seconds: Math.max(0, Math.round(seconds * 10) / 10), shown })
 export const loopFinish = (room: string, attempts: string[]) => post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${desk(room)}/finish-loop`, { attempts })
 /** The index of the right option from the server's answer text ("B. text" or the option itself); -1 when unknown. */
