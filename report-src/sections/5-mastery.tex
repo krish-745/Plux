@@ -94,8 +94,8 @@ once: one more fresh question decides. A pass keeps the skill; a second miss
 sends it back to practice with its card kept.
 
 \begin{figure*}[!t]
-\fig{\stForget}
-\caption{Spaced reviews keep recall near 90\% (simulated card).}
+\centering\includegraphics[width=0.74\textwidth]{figs/fig21_fsrs7.pdf}
+\caption{One simulated card under FSRS-7 (standard weights, target recall 90\%). Each review lengthens the next gap; recall stays near 90\% while an unreviewed card fades to 73\% by day 120. FSRS-7 is a port of fsrs-rs v7 \cite{fsrs2026}; it beats FSRS-6 by 0.031 to 0.038 log loss on held-out answers. The spacing effect is long established \cite{cepeda2006}. Weights refit nightly and are adopted only if three checks pass.}
 \label{fig:forget}
 \end{figure*}
 
