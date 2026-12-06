@@ -114,3 +114,7 @@
   .pl-eve-step, .pl-eve-spill { transition: none; }
 }
 
+/* live: a topic's name runs longer than a card's, so the step row grows instead of overlapping; a topic under a card's name stays one line */
+.pl-step.pl-step-live { height: auto; min-height: 68px; }
+.pl-tnote-topic { display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-step-live .pl-fit { display: block; height: auto; line-height: 1.35; }

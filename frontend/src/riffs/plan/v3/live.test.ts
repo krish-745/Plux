@@ -58,3 +58,22 @@ describe('Plan v3 store with live answers', () => {
     expect(runwayOf()).toBeNull()
   })
 })
+
+describe('plan v3 live card trail', () => {
+  it('draws only card-bearing topics: held cards behind, then this week by card, here on the first open one', async () => {
+    const { liveCardTrail } = await import('./live')
+    const topics = [
+      { topic: 'mental', name: 'Mental arithmetic', state: 'proven' as const, card: 'q_mental_arithmetic', evidence_source: 'from your diagnostic, 1 Nov 2026' },
+      { topic: 'rec', name: 'Recursion basics', state: 'you_said_so' as const, card: 'recursion', evidence_source: 'you said', claim_level: 'intermediate' },
+      { topic: 'mat', name: 'Matrix operations', state: 'not_started' as const, card: 'linear_algebra', progress: { checks: 1, checks_needed: 3 } },
+      { topic: 'eig', name: 'Eigenvalues', state: 'not_started' as const, card: 'linear_algebra' },
+      { topic: 'gibbs', name: 'Gibbs phase rule', state: 'not_started' as const, card: null },
+    ]
+    const blocks = [{ topic: 'gibbs', minutes: 17 }, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 }, { topic: 'eig', minutes: 10 }]
+    const { cards, here } = liveCardTrail(blocks, topics)
+    expect(cards.map((c) => [c.card, c.state])).toEqual([['q_mental_arithmetic', 'proven'], ['recursion', 'you_said_so'], ['linear_algebra', 'not_started']])
+    expect(here).toBe(2)
+    expect(cards[2]).toMatchObject({ t: 'Linear algebra', topic: 'Matrix operations', checks: [1, 3], minutes: 6 })
+    expect(cards[1]!.evidence).toBe('You said intermediate')
+  })
+})

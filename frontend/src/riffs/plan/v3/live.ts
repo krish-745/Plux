@@ -3,6 +3,7 @@
  * Pure: no fetch, no store. A live answer that is empty stays empty; the sample only shows while the backend is away.
  */
 import type { By, Day, ProofState, SessKind, Term, Version } from './data'
+import { SET } from '@/base/cards/set'
 
 export type RawSession = { id: string; t: string; course: string; m: number; kind: SessKind; at?: string; card?: string }
 export type RawDay = { on: string; d: string; date: string; label: { word: string; kind: 'event' | 'exam' | 'holiday' } | null; busy: string | null; sessions: RawSession[] }
@@ -49,9 +50,21 @@ export const liveTerms = (raw: RawDegree | undefined): Term[] =>
   (raw?.terms ?? []).map((t) => ({ n: t.n, state: t.state, spi: t.spi ?? undefined, credits: t.credits, courses: t.courses, cards: [] }))
 
 export type RawBlock = { topic?: string; topic_name?: string; minutes?: number; done?: boolean }
-export type RawTopic = { topic: string; name?: string; state: ProofState; for_goal?: boolean }
-/** One card of the student's own: a topic, its name and where its proof stands. */
-export type LiveCardData = { id: string; t: string; state: ProofState; minutes?: number; done?: boolean; forGoal?: boolean }
+export type RawTopic = {
+  topic: string; name?: string; state: ProofState; for_goal?: boolean; outside?: boolean
+  /** the skill card the topic feeds (a set id), when it feeds one */
+  card?: string | null
+  /** where its proof comes from, in words: "you said intermediate", "from your diagnostic, 1 Nov 2026",
+   *  "You said intermediate; your diagnostic on 29 Nov showed 72%" */
+  evidence_source?: string | null; diagnostic_pct?: number | null; claim_level?: string | null
+  progress?: { checks?: number; checks_needed?: number; evidence?: string } | null
+}
+/** One card of the student's own: a topic, its name and where its proof stands. `card` is the skill card it feeds;
+ *  `topic` is the topic's own name when the card stands for several; `evidence`, `checks` and `when` are its notes. */
+export type LiveCardData = {
+  id: string; t: string; state: ProofState; minutes?: number; done?: boolean; forGoal?: boolean
+  card?: string; topic?: string; topicId?: string; evidence?: string; checks?: [number, number]; when?: string
+}
 
 /** This week's blocks in plan order as a trail, each with its topic's proof state from the model. `here` is the first block not done (the last when all are). */
 export function liveTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, max = 6): { cards: LiveCardData[]; here: number } {
@@ -66,3 +79,58 @@ export function liveTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | u
 /** Every topic card the model holds for the student, as the deck draws them. */
 export const liveDeck = (topics: RawTopic[] | undefined): LiveCardData[] =>
   (topics ?? []).map((t) => ({ id: t.topic, t: t.name ?? t.topic, state: t.state, forGoal: !!t.for_goal }))
+
+const RANK: Record<ProofState, number> = { not_started: 0, you_said_so: 1, review_due: 2, practising: 3, proven: 4 }
+const cap = (x: string) => (x ? x[0]!.toUpperCase() + x.slice(1) : x)
+/** The day a topic is planned this week, from /plan/days: "Thu 22", "Today". */
+function dayOf(days: RawPlanDays | undefined, topic: string): string | undefined {
+  const d = days?.days?.find((x) => x.sessions.some((s) => s.card === topic))
+  return d ? (d.d === 'Today' ? 'Today' : `${d.d} ${d.date.replace(/^\D+\s*/, '')}`.trim()) : undefined
+}
+/** "you said" + "intermediate" → "You said intermediate"; a sentence that already says more stays as it is. */
+export const evidenceWords = (t: Pick<RawTopic, 'evidence_source' | 'claim_level'>) => {
+  const e = (t.evidence_source ?? '').trim()
+  if (!e) return undefined
+  return cap(/^you said$/i.test(e) && t.claim_level ? `${e} ${t.claim_level}` : e)
+}
+const asCard = (t: RawTopic, extra: Partial<LiveCardData> = {}): LiveCardData => ({
+  id: t.card!, card: t.card!, t: SET.find((k) => k.id === t.card)?.name ?? t.name ?? t.topic, topic: t.name ?? t.topic, topicId: t.topic, state: t.state, forGoal: !!t.for_goal,
+  evidence: evidenceWords(t),
+  checks: t.progress?.checks_needed ? [t.progress.checks ?? 0, t.progress.checks_needed] : undefined, ...extra,
+})
+
+/**
+ * The trail of the student's own skill cards (only topics that feed a card: a card with no art is never drawn).
+ * Behind you: up to two cards you already hold (proven first, then the ones you said you know). Then this week's blocks in
+ * plan order, one card per skill card. `here` is the first block not done. With no card in this week's plan, the goal's
+ * cards still to prove stand in, so the trail is never the sample's.
+ */
+export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, days?: RawPlanDays, max = 6): { cards: LiveCardData[]; here: number } {
+  const by = new Map((topics ?? []).map((t) => [t.topic, t]))
+  const seen = new Set<string>()
+  const week: LiveCardData[] = []
+  for (const b of blocks ?? []) {
+    const t = b.topic ? by.get(b.topic) : undefined
+    if (!t?.card || seen.has(t.card)) continue
+    seen.add(t.card)
+    week.push(asCard(t, { minutes: b.minutes, done: !!b.done, topic: b.topic_name ?? t.name ?? t.topic, when: dayOf(days, t.topic) }))
+  }
+  /* the best topic per card the student already holds, off this week's plan */
+  const held = new Map<string, RawTopic>()
+  for (const t of topics ?? []) {
+    if (!t.card || seen.has(t.card) || RANK[t.state] < 1) continue
+    const cur = held.get(t.card)
+    if (!cur || RANK[t.state] > RANK[cur.state]) held.set(t.card, t)
+  }
+  const behind = [...held.values()].sort((a, b) => RANK[b.state] - RANK[a.state]).slice(0, 2).map((t) => asCard(t, { done: true }))
+  if (!week.length) {
+    for (const t of topics ?? []) {
+      if (!t.card || seen.has(t.card) || held.has(t.card) || RANK[t.state] >= RANK.proven) continue
+      seen.add(t.card)
+      week.push(asCard(t))
+    }
+  }
+  const cards = [...behind, ...week].slice(0, max)
+  const first = cards.findIndex((c, i) => i >= behind.length && !c.done)
+  return { cards, here: first < 0 ? Math.max(0, cards.length - 1) : first }
+}
