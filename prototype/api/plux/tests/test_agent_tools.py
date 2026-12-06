@@ -682,3 +682,19 @@ def test_a_side_answer_stands_only_on_notes_searched_this_turn(on, monkeypatch):
 
     bare = turn("/btw what is a heap", model=Script({"text": "A heap is a tree."}))
     assert any(b["validator"] == "citation" for b in bare.blocked)
+
+
+def test_a_goal_in_the_students_own_words_resolves_to_its_id():
+    """6 Dec: "Founder / product" was not_found, so Plux said the goal didn't exist. Names and plain words resolve;
+    an ambiguous word doesn't guess."""
+    from types import SimpleNamespace as NS
+
+    kg = NS(goals={"GOAL_SDE": NS(name="Software engineer", targets={"a": 1}), "GOAL_AI": NS(name="AI engineer", targets={}),
+                   "GOAL_FOUNDER": NS(name="Product or founder", targets={}), "GOAL_CIVIL_SERVICES": NS(name="Civil services", targets={})})
+    assert switch.resolve(kg, "Founder / product") == "GOAL_FOUNDER"
+    assert switch.resolve(kg, "goal_sde") == "GOAL_SDE" and switch.resolve(kg, "software engineer") == "GOAL_SDE"
+    assert switch.resolve(kg, "UPSC") == "GOAL_CIVIL_SERVICES"
+    assert switch.resolve(kg, "engineer") is None and switch.resolve(kg, "astronaut") is None
+    w = NS(kg=NS(goals=kg.goals, skills={}, micro={}))
+    out = switch.from_world("S1", "GOAL_SDE", "founder", world=w)
+    assert out["to"] == "GOAL_FOUNDER" and out["plan_mode"] == "guidance"
