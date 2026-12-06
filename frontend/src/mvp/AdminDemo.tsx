@@ -10,6 +10,7 @@ import { cx } from '@/base/cx'
 import { toast } from '@/base/glass'
 import { errorText } from './adminApi'
 import { arenaHome, makeTodos, snapshot, todos, type ArenaHome, type Snapshot, type Todos } from './adminDemoApi'
+import { Cases } from './AdminCases'
 import './admin-demo.css'
 
 export interface DemoCard { id: string; label: string }
@@ -80,6 +81,7 @@ export function StudentPanel({ sid }: { sid: string }) {
             {view === 'todos' && <TodosView sid={sid} t={got.todos} onMade={(t) => setGot({ ...got, todos: t })} />}
             {view === 'arena' && <ArenaView a={got.arena} />}
           </div>
+          <Cases sid={sid} before={got.snap} onSaved={(snap) => setGot({ ...got, snap })} />
         </>}
     </section>
   )
