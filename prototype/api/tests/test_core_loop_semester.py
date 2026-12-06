@@ -59,3 +59,33 @@ def test_a_seeded_students_core_loop_plan_passes_the_degree_rules_verifier(clien
     kg = cls.to_graph(programmes.registered_view(w.kg, profile))
     rules = {**macro.DEFAULT_RULES, **{k: v for k, v in w.buddy.rules.items() if k != "academic_rules"}}
     assert verify_plan(plan, cls.to_profile(profile), kg, cls.to_states(states), rules) == []
+
+
+def _s037_plan(client, monkeypatch, **changes):
+    monkeypatch.delenv("P1_SEMESTER_PLANNER", raising=False)
+    w = _world(client)
+    proposed = w.profile("S037").model_copy(update=changes)
+    plan, _ = w.buddy.prepare_profile(proposed, w.store.planning_states("S037"))
+    return w, plan
+
+
+def test_s037_at_zero_elective_slots_loses_the_open_electives_under_the_core_loop(client, monkeypatch):
+    w, base = _s037_plan(client, monkeypatch)
+    _, plan = _s037_plan(client, monkeypatch, remaining_open_electives=0)
+    assert plan["semester_planner"] == "core_loop"
+    cbx = {c for cs in plan["semesters"].values() for c in cs if c.startswith("CBX")}
+    assert not cbx
+    assert any(c.startswith("CBX") for cs in base["semesters"].values() for c in cs)
+
+
+def test_s037_at_zero_remaining_credits_is_blocked_nearest_121(client, monkeypatch):
+    import pytest
+
+    from prototype.api.engine2 import rule_levers
+
+    monkeypatch.delenv("P1_SEMESTER_PLANNER", raising=False)
+    w = _world(client)
+    with pytest.raises(rule_levers.RuleBlocked) as err:
+        rule_levers.credits(w, "S037", 0, None)
+    assert "REMAINING_CREDITS" in str(err.value.args[0])
+    assert "121" in str(err.value.args[-1])

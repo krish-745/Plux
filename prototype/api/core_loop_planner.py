@@ -154,6 +154,7 @@ def set_preset(w, sid: str, preset: str) -> str:
         options = {**old.constraints.get("semester_plan", {}), "split_preset": preset}
         p2.set_profile(conn, sid, SYNC_AT, constraints={**old.constraints, "semester_plan": options})
         conn.commit()
+    forget(sid)  # the next read plans with the new split, not the cached week
     return preset
 
 
