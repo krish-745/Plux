@@ -12,6 +12,7 @@
  * The end is the peak: the cells turn over one by one, then the tape comes back with the student's own rows moving
  * (the server's level before and after), then what went wrong, each with Save (and Undo), then one next step (T222).
  */
+import MathText from '@/base/MathText'
 import { useEffect, useRef, useState } from 'react'
 import { lockNotebook, unlockNotebook } from '@/mvp/notebook-lock'
 import { NotebookPaneButton } from '@/riffs/notebook/v2/Pane'
@@ -161,7 +162,7 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
 
       <section className="ar1-q" key={q.id} aria-labelledby="ar1-qtext">
         <p className="ar1-q-meta">Question {at + 1} of {qs.length} · {q.skill}</p>
-        <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}>{q.q}</h2>
+        <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}><MathText text={q.q} /></h2>
         {q.format === 'numeric' ? (
           <div className="mv-type">
             <input
@@ -247,7 +248,7 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
                 return (
                   <li key={q.id} className={cx('ar1-keep-row', saved && 'is-saved')}>
                     <span className="ar1-keep-q">
-                      <b>{q.q}</b>
+                      <b><MathText text={q.q} /></b>
                       <small>{yours == null ? 'No answer' : `You: ${yours}`} · Right: {rightText(q) ?? 'not shown'}{flags.includes(q.id) ? ' · Flagged' : ''}</small>
                     </span>
                     {/* NB-04: this is the result, after the run is marked, so nothing here is timed. A typed answer saves as words. The source is the item id, the key every mock save uses. */}

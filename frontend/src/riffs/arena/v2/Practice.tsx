@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { toast } from '@/base/glass'
 import { AskRow, numberKey, rove } from '@/base/chat'
+import MathText from '@/base/MathText'
 import { Cells, HintStack, type CellState, type Opponent } from '@/base/arena'
 import { HINT_RUNGS } from '@/mvp/arena'
 import { checkAnswer, finishDesk, hintText, loadDesk, type ApiCheck, type ApiQuestion } from './api'
@@ -88,7 +89,10 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
             {d.log.map((t, i) => (
               <li key={i}>
                 <Cells cells={[t.shown ? 'shown' : !t.ok ? 'wrong' : t.hints ? 'hint' : 'done']} at={-1} label={desk.topics.find((x) => x.topic === t.topic)?.name ?? t.topic} />
-                <b>{desk.topics.find((x) => x.topic === t.topic)?.name ?? t.topic}</b>
+                <span className="ar1-tally-q">
+                  <b>{t.question ? <MathText text={t.question} /> : desk.topics.find((x) => x.topic === t.topic)?.name ?? t.topic}</b>
+                  {t.question && <small>{desk.topics.find((x) => x.topic === t.topic)?.name ?? t.topic}{t.answer ? <> · Answer: <MathText text={t.answer} /></> : null}</small>}
+                </span>
                 <span>{t.shown ? 'Shown, given up' : !t.ok ? 'Not this one' : t.hints ? `With ${t.hints} hint${t.hints > 1 ? 's' : ''}` : 'Alone'}</span>
               </li>
             ))}
@@ -111,7 +115,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
     return i === d.position - 1 && d.res ? (d.shown ? 'shown' : !d.ok ? 'wrong' : d.rung ? 'hint' : 'done')
       : t ? (t.shown ? 'shown' : !t.ok ? 'wrong' : t.hints ? 'hint' : 'done') : 'blank'
   })
-  const rungs = HINT_RUNGS.map((label, i) => ({ label, body: i < 2 ? (d.texts[i] ?? '…') : d.answerText ? <><b>{d.answerText}.</b> {d.res?.solution}</> : '…' }))
+  const rungs = HINT_RUNGS.map((label, i) => ({ label, body: i < 2 ? (d.texts[i] ? <MathText text={d.texts[i]} /> : '…') : d.answerText ? <><b><MathText text={d.answerText} />.</b> <MathText text={d.res?.solution} /></> : '…' }))
   const lead = d.verdict
   return (
     <main className="ar1-room">
@@ -125,7 +129,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
       <div className="ar1-desk">
         <section className="ar1-q is-desk" key={q.attempt_id} aria-labelledby="ar1-qtext" aria-busy={d.busy}>
           <p className="ar1-q-meta">{desk.topics.find((t) => t.topic === q.topic)?.name ?? q.topic} · Question {d.position} of {d.total} · {qu.source ?? qu.sources?.[0]?.label ?? 'Question bank'}</p>
-          <h2 id="ar1-qtext">{qu.stem ? `${qu.stem}\n\n${qu.text}` : qu.text}</h2>
+          <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}><MathText text={qu.stem ? `${qu.stem}\n\n${qu.text}` : qu.text} /></h2>
           {d.fmt === 'numeric' ? (
             <div className="ar1-type">
               <input className="ui-input" inputMode="decimal" autoComplete="off" aria-label="Your answer" placeholder="Type the number"
@@ -168,7 +172,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
           )}
           {d.res && (
             <div className="ar1-said" role="status">
-              <p><b>{lead}</b> {d.res.solution}</p>
+              <p><b>{lead}</b> <MathText text={d.res.solution} /></p>
               <button type="button" className={d.last ? 'pill matte accent' : 'pill matte'} onClick={d.next}>
                 {d.last ? 'Finish' : 'Next question'} <kbd className="ui-kbd">↵</kbd>
               </button>
@@ -262,7 +266,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
 
   const rungs = HINT_RUNGS.map((label, i) => ({
     label,
-    body: i < 2 ? (texts[i] ?? '…') : right >= 0 ? <><b>{q.options[right]}.</b> {res?.solution}</> : '…',
+    body: i < 2 ? (texts[i] ? <MathText text={texts[i]} /> : '…') : right >= 0 ? <><b><MathText text={q.options[right]} />.</b> <MathText text={res?.solution} /></> : '…',
   }))
   const said = shown ? 'Shown, not counted.' : ok ? (rung ? `Right, with ${rung} hint${rung > 1 ? 's' : ''}.` : 'Right, alone.') : 'Not this one.'
 
@@ -283,7 +287,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
       <div className="ar1-desk">
         <section className="ar1-q is-desk" key={q.item_id} aria-labelledby="ar1-qtext" aria-busy={busy}>
           <p className="ar1-q-meta">Question {at + 1} of {qs.length} · {q.source}</p>
-          <h2 id="ar1-qtext">{q.stem ? `${q.stem}\n\n${q.text}` : q.text}</h2>
+          <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}><MathText text={q.stem ? `${q.stem}\n\n${q.text}` : q.text} /></h2>
           <div
             ref={list}
             className="cht-rows ar1-opts"
@@ -310,7 +314,7 @@ function Desk({ o, room, qs, onLeave }: { o: Opponent; room: string; qs: ApiQues
           )}
           {answered && (
             <div className="ar1-said" role="status">
-              <p><b>{said}</b> {res?.solution}</p>
+              <p><b>{said}</b> <MathText text={res?.solution} /></p>
               <button type="button" className={last ? 'pill matte accent' : 'pill matte'} onClick={next}>
                 {last ? 'Finish' : 'Next question'} <kbd className="ui-kbd">↵</kbd>
               </button>

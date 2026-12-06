@@ -8,6 +8,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type K
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { GlassCheckbox } from '@/base/glass'
+import MathText from '@/base/MathText'
 import type { Answer, AskSpec, Opt, StepQ } from './types'
 
 export type Foot = {
@@ -71,7 +72,7 @@ export function Row({ opt, i, on, multi, mark, onPress }: { opt: Opt; i: number;
       <div className={cx('cht-row cht-check', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
         <kbd className="cht-row-key" aria-hidden="true">{i + 1}</kbd>
         <span className="cht-row-text">
-          <b>{opt.label}</b>
+          <b><MathText text={opt.label} /></b>
           {opt.hint && <small>{opt.hint}</small>}
         </span>
         {/* The box answers its own click and keys; the row's click covers the rest of the row. */}
@@ -84,7 +85,7 @@ export function Row({ opt, i, on, multi, mark, onPress }: { opt: Opt; i: number;
     <button type="button" data-row="" role="radio" aria-checked={on} data-mark={mark} aria-description={mark === 'right' ? 'The right answer' : mark === 'wrong' ? 'Your pick, not right' : undefined} className={cx('cht-row', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
       <kbd className="cht-row-key" aria-hidden="true">{mark === 'right' ? <Icon name="check" size={12} /> : i + 1}</kbd>
       <span className="cht-row-text">
-        <b>{opt.label}</b>
+        <b><MathText text={opt.label} /></b>
         {opt.hint && <small>{opt.hint}</small>}
       </span>
       <span className="cht-row-mark dot" aria-hidden="true" />
