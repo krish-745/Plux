@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic'
 import { setDevOverlays, useDevOverlays } from './devTools'
 import DevStudent from './DevStudent'
+import { hideUnbuilt } from '@/base/demoFlags'
 
 /* Agentation: click anything in the running app, leave a note, and Claude Code reads it through the
    agentation MCP server on localhost:4747. Development only: the production build drops this branch,
@@ -12,7 +13,8 @@ const Agentation = dynamic(() => import('agentation').then((m) => m.Agentation),
 export default function DevFeedback() {
   const on = useDevOverlays()
 
-  if (process.env.NODE_ENV !== 'development') return null
+  /* the judges' build (NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1) hides the dev chrome even under next dev */
+  if (process.env.NODE_ENV !== 'development' || hideUnbuilt) return null
 
   return (
     <>
