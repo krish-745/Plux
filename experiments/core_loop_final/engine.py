@@ -262,6 +262,11 @@ class CoreLoop:
                 weekly_minutes = latest_availability["weekly_minutes"]
                 day_overrides = latest_availability.get("day_overrides", {})
                 merge_day_overrides(day_overrides)
+            previous_budget = max(
+                prior_settings.get("previous_budget_minutes", 0),
+                (previous or {}).get("plan", {}).get("budget_minutes", 0),
+                event.get("previous_weekly_minutes") or 0 if event.get("type") == "availability_change" else 0,
+            )
             week_end_at = datetime.combine(week_start(at) + timedelta(days=7),
                                            datetime.min.time(), calendar_plan.TIMEZONE)
             week_start_at = datetime.combine(week_start(at), datetime.min.time(), calendar_plan.TIMEZONE)
@@ -338,14 +343,15 @@ class CoreLoop:
                           spent_minutes=spent_minutes, today_spent_minutes=today_spent_minutes,
                           session_history=session_history, preset_override=preset_override,
                           planning_options=planning_options,
-                          weekly_budget_minutes=weekly_minutes)
+                          weekly_budget_minutes=weekly_minutes, previous_budget_minutes=previous_budget)
             scenarios = {}
             for mode in ("PROTECT_CPI", "BALANCED", "GOAL_SPRINT"):
                 candidate = _build(onboarding, learner_id, at, plan.get("term_plan"),
                     learning=self.learning_adapter(), week_options=week_options,
                     spent_minutes=spent_minutes, today_spent_minutes=today_spent_minutes,
                     session_history=session_history, preset_override=mode,
-                    planning_options=planning_options, weekly_budget_minutes=weekly_minutes)
+                    planning_options=planning_options, weekly_budget_minutes=weekly_minutes,
+                    previous_budget_minutes=previous_budget)
                 if candidate["budget_minutes"] != plan["budget_minutes"]:
                     raise RuntimeError("scenario previews must use the same weekly budget")
                 split = candidate["split"]
@@ -379,7 +385,7 @@ class CoreLoop:
                                 "skills": learning.snapshot(learner_id,
                                     {b.get("skill_id") for b in plan.get("blocks", []) if b.get("skill_id")}, at)},
                    "settings": {"preset_override": preset_override, "planning_options": _stable(planning_options),
-                                "week_options": _stable(week_options)},
+                                "week_options": _stable(week_options), "previous_budget_minutes": previous_budget},
                    "plan": plan, "scenarios": scenarios}
             return self.store.save_week_plan(learner_id, start, event_id, row)
 
