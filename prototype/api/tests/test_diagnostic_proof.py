@@ -81,10 +81,11 @@ def test_demo_students(world):
     _, p = _profile(world, "C011")
     assert any(diagnostic.proves(s) for s in p["diagnostic_strong"].values())
     assert set(p["diagnostic_as_of"]) == set(p["prior_diagnostic"])
-    _, p = _profile(world, "S037")
-    assert not any(diagnostic.proves(s) for s in p["diagnostic_strong"].values())
-    _, p = _profile(world, "N01")
-    assert not p["diagnostic_strong"] and not p["prior_diagnostic"]
+    _, p = _profile(world, "N01")  # arrays 80% proves, recursion 41% does not
+    assert any(diagnostic.proves(s) for s in p["diagnostic_strong"].values())
+    assert not all(diagnostic.proves(s) for s in p["diagnostic_strong"].values())
+    for sid in ("N01", "C011", "S037"):  # onboarding diagnostics, dated before the demo date
+        assert set(_profile(world, sid)[1]["diagnostic_as_of"].values()) <= {"2026-10-01"}, sid
 
 
 def test_label_names_the_diagnostic_and_its_date():
