@@ -105,6 +105,8 @@ const EVENTS = (): Event[] => {
 const SEMS = [4, 5, 6, 7, 8].map((s) => ({ value: String(s), label: `Sem ${s}` }))
 
 /** 'S028 · Year 2 · Software engineer' from the backend's long label. */
+/** the route writes the programme in capitals ("B.TECH MECHANICAL ENGINEERING"); cards write it as the pass does ("B.Tech Mechanical Engineering") */
+export const normalCase = (label: string) => label.replace(/\b[A-Z][A-Z.]{2,}\b/g, (w) => (w === 'AND' || w === 'OF' ? w.toLowerCase() : w.split('.').map((p) => (p ? p[0] + p.slice(1).toLowerCase() : p)).join('.')))
 const shortStudent = (id: string, label: string) => {
   const year = /year (\d)/.exec(label)?.[1]
   const goal = /goal: (.*)$/.exec(label)?.[1]
@@ -164,7 +166,7 @@ export default function AdminScreen() {
       <LoadError what="the admin console" />
       <header className="mv-a-head">
         <div>
-          <small>Admin · sample parts are marked</small>
+          {!hideUnbuilt && <small>Admin · sample parts are marked</small>}
           <h1>Plux admin</h1>
           <LiveTag />
         </div>
@@ -213,7 +215,7 @@ export default function AdminScreen() {
       {tab === 'students' && (
       <>
       {/* decision 3: the demo students first, the picked student under them, then every student in the Appendix */}
-      <InTheDemo cards={demoIds.map((id) => { const x = liveStudentData?.students.find((s) => s.id === id); return { id, label: x?.label ?? '' } })} sel={liveSid} onPick={select} />
+      <InTheDemo cards={demoIds.map((id) => { const x = liveStudentData?.students.find((s) => s.id === id); return { id, label: normalCase(x?.label ?? '') } })} sel={liveSid} onPick={select} />
       {liveStudentData?.students.some((x) => x.id === liveSid) && <StudentPanel key={liveSid} sid={liveSid} />}
       <section data-req="ADM-03">
         <h2>Appendix (All)</h2>
