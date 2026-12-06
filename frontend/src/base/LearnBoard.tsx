@@ -2373,9 +2373,11 @@ export default function LearnBoard({ card }: { card?: string }) {
                   <span>
                     <Dim name="bolt" size={22} /> +{S.earned} points
                   </span>
-                  <span>
-                    <Dim name="flame" size={22} /> Day {journey.streak} kept
-                  </span>
+                  {counts && (
+                    <span>
+                      <Dim name="flame" size={22} /> {top.weeks} {top.weeks === 1 ? 'week' : 'weeks'} in a row
+                    </span>
+                  )}
                 </div>
                 <ul>
                   <li>
@@ -3181,6 +3183,9 @@ function ScenePage({ b }: { b: Board }) {
   )
 }
 
+/* the student's own streak (GET /rewards via topCounts), never journey's fixed sample day (6 Dec, audit) */
+const liveCounts = () => { const me = chosenSid(); return !!me && top.of === me && top.has.rewards }
+
 function SceneEnd({ b }: { b: Board }) {
   const S = b.S
   const r = S.sResult
@@ -3218,9 +3223,11 @@ function SceneEnd({ b }: { b: Board }) {
             <Dim name="bolt" size={22} /> +{r.paid} points
             {r.stamp && <GlassBadge className="mv-stamp">{r.stamp}</GlassBadge>}
           </span>
-          <span>
-            <Dim name="flame" size={22} /> Day {journey.streak} kept
-          </span>
+          {liveCounts() && (
+            <span>
+              <Dim name="flame" size={22} /> {top.weeks} {top.weeks === 1 ? 'week' : 'weeks'} in a row
+            </span>
+          )}
         </div>
         {beatRows.length > 1 && new Set(beatRows.map((x) => x.got)).size > 1 && (
           <ul>

@@ -101,7 +101,7 @@ export default function Packs() {
   }, [order])
   return (
     <section className="td-colm" aria-labelledby="td-packs">
-      <header className="td-sec"><h2 id="td-packs">Packs</h2>{ready ? <span className="ui-status" data-state="needs">{ready} ready</span> : <span className="ui-status" data-state="idle">Charging</span>}</header>
+      <header className="td-sec"><h2 id="td-packs">Packs</h2>{ready ? <span className="ui-status" data-state="needs">{ready} ready</span> : shown.length ? <span className="ui-status" data-state="idle">Charging</span> : null}</header>
       <ul className="td-shelf">
         {shown.map((p) => <Slot key={p.tier} p={p} onHint={setHint} onOpen={setHeld} at={(el) => { if (el) els.current.set(p.tier, el); else { els.current.delete(p.tier); was.current.delete(p.tier) } }} />)}
         {!liveOn(today) && <li ref={(el) => { if (el) els.current.set('sun', el) }} className="td-sock empty"><span className="td-sock-btn"><span className="td-hollow"><span className="td-sock-note">Next on Sunday</span></span><span className="pill small ghosted td-tab">in 2 days</span></span></li>}

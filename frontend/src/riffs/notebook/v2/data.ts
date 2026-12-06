@@ -5,6 +5,7 @@
  */
 
 import type { Mastery } from '@/base/ds/Notebook'
+import { chosenSid } from '@/api/client'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { liveMastery } from './mastery'
 export type { Mastery }
@@ -49,7 +50,9 @@ export const OTHER_UNIT = 'Other'
 export const unitOf = (skill: string | null) => (skill ? skillOf(skill)?.unit : undefined) ?? OTHER_UNIT
 export const skillOf = (id: string | null) => (id ? SKILLS.find((s) => s.id === id) : undefined)
 /* the student's own proof levels (mastery.ts) win; the sample states are not theirs, so in the demo build (hideUnbuilt) an unknown skill reads Not started */
-export const masteryOf = (id: string): Mastery => liveMastery(id) ?? (hideUnbuilt ? 'new' : skillOf(id)?.mastery ?? 'new')
+/* the sample's mastery only with no student chosen: a real student's skill named like a sample one (Recursion) got a
+   sample dot (6 Dec, audit) */
+export const masteryOf = (id: string): Mastery => liveMastery(id) ?? (hideUnbuilt || chosenSid() ? 'new' : skillOf(id)?.mastery ?? 'new')
 
 // GAP: books, skills, mastery and exam lines are sample. The notebook router stores blocks only; the student's own
 // courses, goal route and mastery would come from their plan and engine routes (a product call: which books show).

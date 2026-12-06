@@ -3,6 +3,7 @@
  * The record's contents live in record.ts (the sections lane); this file is only the object the student holds.
  */
 import { proxy } from 'valtio'
+import { chosenSid } from '@/api/client'
 import type { CardFace } from '@/base/pass/badge'
 import { BELIEFS, HEAT, heatBranch, proofsOn, type Belief, type Branch } from './data'
 
@@ -104,5 +105,6 @@ export const branchAt = (i: number): Branch => (live.proofs ? live.proofs[i]?.[0
 
 /** the "Prove it · 60 s" claim offer is one sample (Heaps): no route lists a student's open claims, so live it never shows */
 export const claimShown = (): boolean => !you.live && live.beliefs === null
-/** the term the student is in: live from the server, else the sample's Sem 5 */
-export const nowTerm = (): string => `Sem ${you.live ? you.semester ?? 0 : 5}`
+/** the term the student is in: live from the server; the sample's Sem 5 only with no student chosen (6 Dec, audit: a
+ *  real student whose card hadn't loaded read "Sem 5") */
+export const nowTerm = (): string => you.live ? `Sem ${you.semester ?? 0}` : chosenSid() ? 'this term' : 'Sem 5'

@@ -935,7 +935,7 @@ function body(s: NonNullable<Sheet>) {
     case 'probe': return <ProbeSheet />
     case 'exams': return plan.live?.exams.live ? <LiveExamsSheet /> : sampleView() ? <ExamsSheet start={s.paper} /> : <NotLoaded what="your exams" />
     case 'cards': return plan.live?.model.live ? <LiveCardsSheet /> : sampleView() ? <CardsSheet /> : <NotLoaded what="your cards" />
-    case 'history': return <HistorySheet focus={s.v} />
+    case 'history': return plan.live?.log.live || sampleView() ? <HistorySheet focus={s.v} /> : <NotLoaded what="your plan's history" />
     case 'runway': return <RunwaySheet />
     case 'terms': return <TermsSheet term={s.term} />
     case 'electives': return <ElectivesSheet />
