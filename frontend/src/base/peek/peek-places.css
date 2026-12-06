@@ -8,4 +8,8 @@
    is out of the page's flow, waiting just under the screen's bottom edge, so the page has no end to scroll to and the
    first push pulls it straight up. As it rises the geometry is every place's: the page's sheet, the 96px gap with the
    pill, then the card. */
-.ar1-page ~ .pk-end { position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--peek-show)); margin: 0; }
+.ar1-page ~ .pk-end { position: fixed; left: 0; right: 0; bottom: calc(-1 * var(--peek-show)); margin: 0; pointer-events: none; }
+/* Out of the flow, the card has no page end to fill, so its cap (the spacer fit() sizes) stays empty. Leaving a room,
+   fit() measured the swapped page and grew the cap to ~390px: an invisible box over the Arena that ate every click.
+   The footer itself takes no clicks either; only the card and its pill do (pointer-events: auto in peek.css). */
+.ar1-page ~ .pk-end > :first-child { height: 0 !important; }
