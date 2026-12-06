@@ -42,11 +42,15 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const { json, ...rest } = init ?? {}
-  const res = await fetch(path, {
+  const go = () => fetch(path, {
     ...rest,
     headers: { ...(json !== undefined ? { 'content-type': 'application/json' } : {}), ...(rest.headers ?? {}) },
     body: json !== undefined ? JSON.stringify(json) : rest.body
   })
+  let res = await go()
+  // A read that 500s/502s is tried once more: the /api rewrite reuses a kept-alive socket the backend has just
+  // closed (uvicorn drops idle ones after 5 s), the proxy answers 500 ECONNRESET, and a whole page fell to "Could not load".
+  if ((res.status === 500 || res.status === 502) && (rest.method ?? 'GET').toUpperCase() === 'GET') res = await go()
   if (!res.ok) {
     const body = await res.text()
     if (res.status === 404) forgetUnknownStudent(body)
