@@ -47,23 +47,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS cl_fsrs_one_active ON cl_fsrs_params (active) 
 ALTER TABLE cl_fsrs_params DROP CONSTRAINT IF EXISTS cl_fsrs_params_weights_check;
 ALTER TABLE cl_fsrs_params ADD CONSTRAINT cl_fsrs_params_weights_check CHECK (cardinality(weights) IN (21, 34));
 
-CREATE TABLE IF NOT EXISTS cl_lkt_params (
-  version    serial PRIMARY KEY,
-  active     boolean NOT NULL DEFAULT false,
-  weights    double precision[] NOT NULL CHECK (cardinality(weights) = 9),
-  created_at timestamptz NOT NULL DEFAULT now(),
-  meta       jsonb NOT NULL DEFAULT '{}'
-);
-CREATE UNIQUE INDEX IF NOT EXISTS cl_lkt_one_active ON cl_lkt_params (active) WHERE active;
-
-CREATE TABLE IF NOT EXISTS cl_gate (
-  version     serial PRIMARY KEY,
-  active      boolean NOT NULL DEFAULT false,
-  irt_allowed boolean NOT NULL,
-  created_at  timestamptz NOT NULL DEFAULT now(),
-  meta        jsonb NOT NULL DEFAULT '{}'
-);
-CREATE UNIQUE INDEX IF NOT EXISTS cl_gate_one_active ON cl_gate (active) WHERE active;
+-- IRT only (engine 1.1): no LKT weights table and no LKT -> IRT gate table. Databases made before keep
+-- cl_lkt_params and cl_gate, unused; nothing reads or writes them now.
 
 CREATE TABLE IF NOT EXISTS cl_learner (
   learner_id text PRIMARY KEY,
@@ -118,9 +103,7 @@ CREATE TABLE IF NOT EXISTS cl_answer_log (
   b           double precision NOT NULL,
   c           double precision NOT NULL,
   item_calibrated boolean NOT NULL,
-  p_lkt       double precision NOT NULL,
   p_irt       double precision NOT NULL,
-  x_lkt       double precision[] NOT NULL,
   theta_before double precision NOT NULL,
   var_before  double precision NOT NULL,
   theta_after double precision NOT NULL,
@@ -136,13 +119,23 @@ CREATE TABLE IF NOT EXISTS cl_answer_log (
   retention_after  text,
   item_version integer NOT NULL,
   fsrs_version integer NOT NULL,
-  lkt_version  integer NOT NULL,
-  gate_version integer NOT NULL,
   config      text NOT NULL,
   engine_version text NOT NULL,
   logged_at   timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS cl_log_learner ON cl_answer_log (learner_id, skill_id, id);
+-- IRT only (engine 1.1): logs made before have LKT columns that new rows leave empty. They are kept (old rows'
+-- LKT predictions stay readable) and only lose NOT NULL.
+DO $$
+DECLARE col text;
+BEGIN
+  FOREACH col IN ARRAY ARRAY['p_lkt', 'x_lkt', 'lkt_version', 'gate_version'] LOOP
+    IF EXISTS (SELECT 1 FROM information_schema.columns
+               WHERE table_name = 'cl_answer_log' AND column_name = col AND table_schema = current_schema()) THEN
+      EXECUTE format('ALTER TABLE cl_answer_log ALTER COLUMN %I DROP NOT NULL', col);
+    END IF;
+  END LOOP;
+END $$;
 CREATE INDEX IF NOT EXISTS cl_log_calib ON cl_answer_log (item_id, id) WHERE calib_ok;
 ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS rapid_guess BOOLEAN NOT NULL DEFAULT FALSE;
 

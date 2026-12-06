@@ -32,7 +32,6 @@ from experiments.core_loop.loop import BUDGET_MS, PREREQ_BAR, STEP, _course_orde
 from experiments.core_loop_final import nightly
 from experiments.core_loop_final.core import CONFIRM, PRACTICE, REVIEW, REVIEW_CONFIRM, AnswerEvent, Decision, Item
 from experiments.core_loop_final.engine import CoreLoop
-from experiments.core_loop_final.items import ItemConfig
 from experiments.core_loop_final.store import MemoryStore
 try:
     from experiments.core_loop_final.planner.simulated_learner_suite_4x import learner_model as lm
@@ -64,8 +63,7 @@ NOTES = [
     "Truth at certification is the reference mastery probability at the confirm (assessment does not change states, "
     "so it equals the truth after the practice answer).",
     "Calibration is the new nightly calibrate_items (watermarked Newton update, min 10 answers), not the old "
-    "ItemBank. IRT takes over only when the nightly gate allows it (500 paired calibrated answers, log loss at least "
-    "as good as LKT).",
+    "ItemBank. IRT picks every question from the first answer (no separate model to switch to).",
 ]
 
 
@@ -290,7 +288,6 @@ class _Sim:
             self.nightly_days.append({
                 "day": day,
                 "calibrate": cal.get("action"), "calibrate_updated": cal.get("updated", 0),
-                "gate": out["gate"].get("action"), "irt_allowed": out["gate"].get("irt_allowed"),
                 "calibrated_total": sum(1 for v in self.store.item_param_rows().values() if v[3]),
             })
 
@@ -324,23 +321,19 @@ def _metrics(sim: _Sim, cut: float) -> dict:
     # Picker: practice answers on evaluation learners, from the log (stage = who picked).
     practice_rows = [r for r in sim.store.log if r["mode"] == PRACTICE and r["learner_id"] in eval_ids]
     by_stage = {}
-    for stage in ("lkt", "irt"):
-        rows = [r for r in practice_rows if r["stage"] == stage and r["first_correct"] is not None]
-        if not rows:
-            by_stage[stage] = {"n": 0}
-            continue
-        p = np.array([r["p_irt"] if stage == "irt" else r["p_lkt"] for r in rows], float)
+    rows = [r for r in practice_rows if r["stage"] == "irt" and r["first_correct"] is not None]
+    if not rows:
+        by_stage["irt"] = {"n": 0}
+    else:
+        p = np.array([r["p_irt"] for r in rows], float)
         y = np.array([float(r["first_correct"]) for r in rows], float)
-        by_stage[stage] = {"n": len(rows), "observed_success": float(y.mean()), "mean_predicted_p": float(p.mean()),
+        by_stage["irt"] = {"n": len(rows), "observed_success": float(y.mean()), "mean_predicted_p": float(p.mean()),
                            "brier": float(np.mean((p - y) ** 2))}
 
     n_cert_confirm = sum(1 for p in pres if p["mode"] == CONFIRM)
     n_review = sum(1 for p in pres if p["mode"] == REVIEW)
     n_review_confirm = sum(1 for p in pres if p["mode"] == REVIEW_CONFIRM)
     lapses_at_cut = sum(1 for x in lapses if x["truth"] >= cut)
-    final_version = sim.store.load_versions(ItemConfig())
-    final_stage_irt = sum(1 for L in eval_learners for sk in L.skills
-                          if (st_ := sim.store.load_skill(L.learner_id, sk)) is not None and st_.stage == "irt")
     cal_final = sum(1 for v in sim.store.item_param_rows().values() if v[3])
     return {
         "cut": cut,
@@ -366,9 +359,6 @@ def _metrics(sim: _Sim, cut: float) -> dict:
                      "per_proof": _share(n_cert_confirm, len(proofs))},
         "reviews": {"review_questions": n_review, "per_proof": _share(n_review, len(proofs)),
                     "lapses": len(lapses), "lapses_truth_at_or_above_cut": lapses_at_cut},
-        "gate": {"irt_allowed": final_version.irt_allowed, "version": final_version.gate_version,
-                 "nights_irt_allowed": sum(1 for d in sim.nightly_days if d["irt_allowed"]),
-                 "skill_runs_on_irt_at_end": final_stage_irt},
         "calibration": {"items_calibrated_final": cal_final,
                         "calibrated_by_day": [d["calibrated_total"] for d in sim.nightly_days],
                         "nights_with_updates": sum(1 for d in sim.nightly_days if d["calibrate_updated"])},
@@ -445,8 +435,6 @@ def write_md(new: dict, old: dict | None, runtime_s: float) -> str:
          _num(new["questions_per_learner_mean"])),
         ("IRT share of practice questions", _pct(old["irt_answer_share"]) if old else "n/a",
          _pct(new["practice"]["irt_share"])),
-        ("Practice success, LKT (first try)", "n/a",
-         f"{_pct(st['lkt'].get('observed_success'))} (n {st['lkt']['n']}, brier {_num(st['lkt'].get('brier'), 3)})"),
         ("Practice success, IRT (first try)", "n/a",
          f"{_pct(st['irt'].get('observed_success'))} (n {st['irt']['n']})" if st["irt"]["n"] else "no IRT answers"),
         ("Confirms per proof", _num(old["confirms_per_proof"], 2) if old else "n/a",
@@ -456,7 +444,6 @@ def write_md(new: dict, old: dict | None, runtime_s: float) -> str:
         ("Lapses (evaluation learners)", str(old["lapses"]) if old else "n/a", str(new["reviews"]["lapses"])),
         ("Items calibrated at end", str(old["calibrated_items"]) if old else "n/a",
          str(new["calibration"]["items_calibrated_final"])),
-        ("IRT gate open at end", "n/a", f"{new['gate']['irt_allowed']} (nights open {new['gate']['nights_irt_allowed']})"),
     ]
     lines = [
         "# Core loop (final) simulator vs old loop",

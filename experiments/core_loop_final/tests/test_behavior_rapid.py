@@ -88,12 +88,12 @@ def test_rapid_wrong_answer_moves_nothing_but_normal_answer_does():
     assert row["rapid_guess"] is False and row["calib_ok"] is True
 
 
-def test_rapid_rows_are_excluded_from_lkt_and_gate_reads():
+def test_rapid_rows_are_excluded_from_calibration_reads():
     loop = CoreLoop(MemoryStore())
     loop.register_items(mcq_bank())
     ask(loop, "A", "s", 1, correct=True, active_ms=9000)
     ask(loop, "A", "s", 2, correct=False, active_ms=800)  # rapid
-    ids = [r["event_id"] for r in loop.store.lkt_rows()]
+    ids = [r["event_id"] for r in loop.store.calib_rows({})]
     assert ids == ["A-1"]
 
 

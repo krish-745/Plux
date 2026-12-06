@@ -6,7 +6,7 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass, field
 
-ENGINE_VERSION = "core-loop-final-1.0"
+ENGINE_VERSION = "core-loop-final-1.1"  # 1.1: IRT only (no LKT opener, no switch)
 
 
 @dataclass(frozen=True)
@@ -16,20 +16,19 @@ class LoopConfig:
     band: float = 0.20  # inside target +- band, prefer the item with fewest answers (helps calibration)
     fresh_seen_ok: bool = True  # when unseen practice items run out, reuse seen ones (oldest first)
 
-    # LKT -> IRT switch, per (learner, skill), only while the nightly evidence gate allows IRT
-    irt_var_max: float = 0.50
-    irt_min_clean_calibrated: int = 4
-    irt_min_fresh_calibrated: int = 3
-
-    # IRT belief (1PL with guess floor, a = 1). A new skill starts at the learner's ability on other skills
-    # (XES3G5M cold-start benchmark: shrink 1.0 and start variance 1.0 chosen on development learners).
-    irt_var0: float = 1.0
+    # IRT belief (1PL with guess floor, a = 1) predicts every first try and picks every question, from a skill's
+    # first answer (IRT_REPORT.md). A new skill starts at the learner's ability on other skills. Start variance and
+    # process noise were tuned on DBE-KT22 training students (experiments/kt_real_data/tune_irt.py: held-out log
+    # loss 0.4291 -> 0.4278); shrink 1.0 was kept by that tuning.
+    irt_var0: float = 0.5
     irt_learner_prior_shrink: float = 1.0
-    irt_hint_factor: float = 0.7  # evidence weight 0.7 ** hints before the first try (prototype_2 hint_factor)
+    # evidence weight 0.7 ** hints before the first try (prototype_2 hint_factor). DBE tuning preferred 1.0 (hints
+    # discount nothing); kept at 0.7 until Funda's own answers confirm it (IRT_REPORT.md)
+    irt_hint_factor: float = 0.7
     irt_reveal_weight: float = 0.5
     irt_newton_steps: int = 3
     irt_max_step: float = 0.60
-    irt_process_noise: float = 0.030
+    irt_process_noise: float = 0.010
 
     # learner-wide ability used as the prior for a new skill (XES3G5M benchmark LearnerState)
     learner_k_floor: float = 0.1
@@ -69,7 +68,6 @@ class LoopConfig:
     card_starts: str = "proof"  # proof: the FSRS card starts (Good) when the skill is proven; first_answer: at practice
 
     # nightly jobs
-    calib_min_n: int = 10  # first-try answers before an item counts as calibrated
     fsrs_min_reviews: int = 1000
     fsrs_held_out_share: float = 0.25
     fsrs_margin: float = 0.002  # nats per review a refit must beat the current weights by
@@ -79,12 +77,6 @@ class LoopConfig:
     nightly_hour: int = 3
     nightly_tz: str = "Asia/Kolkata"
     nightly_poll_minutes: int = 15  # how often one server process checks whether tonight's run is due
-    lkt_min_answers: int = 5000
-    lkt_held_out_share: float = 0.25
-    lkt_margin: float = 0.002  # nats per answer a refit must win by
-    gate_min_pairs: int = 500  # answers where both LKT and IRT predicted, before IRT may take over
-    gate_window_days: int = 30
-    gate_margin: float = 0.0  # IRT may take over when its log loss <= LKT's - margin
 
     extra: dict = field(default_factory=dict)
 

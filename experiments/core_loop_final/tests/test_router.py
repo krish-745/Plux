@@ -47,7 +47,7 @@ def test_register_next_answer_state(client):
     r = client.post("/api/core-loop/items", json=items)
     assert r.status_code == 200 and r.json()["new"] == 13
     d = client.get("/api/core-loop/A/next", params={"skill_id": "s"}).json()
-    assert d["mode"] == "practice" and d["model"] == "lkt" and d["item_id"].startswith("p")
+    assert d["mode"] == "practice" and d["model"] == "irt" and d["item_id"].startswith("p")
     body = {"event_id": "e1", "skill_id": "s", "item_id": d["item_id"], "mode": "practice",
             "first_correct": True, "final_correct": True}
     r = client.post("/api/core-loop/A/answer", json=body)
@@ -58,7 +58,7 @@ def test_register_next_answer_state(client):
     bad = dict(body, event_id="e2", item_id="nope")
     assert client.post("/api/core-loop/A/answer", json=bad).status_code == 422
     nightly = client.post("/api/core-loop/admin/nightly").json()
-    assert set(nightly) == {"calibrate_items", "refit_fsrs", "refit_lkt", "gate"}
+    assert set(nightly) == {"calibrate_items", "refit_fsrs"}
 
 
 def test_behaviour_route_summarises_answers(client):

@@ -1,13 +1,13 @@
 """The core loop's public API. Callers (an API route, the agent's tools, the simulator) use only this class.
 
-    loop = CoreLoop(PgStore(conn))            # pins item, FSRS, LKT and gate versions for its lifetime
+    loop = CoreLoop(PgStore(conn))            # pins item and FSRS versions for its lifetime
     loop.register_items([...])                # once per bank change; seeds difficulty from the authored 1-10
     d = loop.next_question(learner, skill, now)   # Decision(item_id, mode, model, p, reason)
     loop.record_answer(AnswerEvent(...))      # idempotent on event_id; returns the skill view
     loop.due_reviews(learner, now)            # proven skills whose FSRS review is due
     loop.state(learner, skill, now)           # read only
 
-Nightly (nightly.py): item calibration, FSRS refit, LKT refit, the LKT -> IRT evidence gate. A new CoreLoop picks up
+Nightly (nightly.py): item calibration and the FSRS refit. Questions are picked by IRT alone. A new CoreLoop picks up
 their new versions; one already running keeps the versions it pinned (so one request never mixes versions).
 """
 
@@ -16,7 +16,6 @@ from __future__ import annotations
 import hashlib
 import json
 from copy import deepcopy
-from dataclasses import asdict
 from datetime import datetime, timedelta
 
 from . import core
@@ -52,9 +51,9 @@ class CoreLoop:
             items = self.store.items_for_skill(skill_id)
             if not items:
                 return Decision(None, core.PRACTICE, "none", None, f"no questions registered for {skill_id}")
-            stage_before = st.stage
+            before = (st.stage, st.pending)
             d = core.next_question(st, g, items, self.v, now, self.icfg, self.cfg)
-            if st.stage != stage_before:  # the switch is part of state: record it
+            if (st.stage, st.pending) != before:  # an old row's stage lkt becomes irt; a confirm with no question left
                 self.store.save_skill(st, core.card_due(st, self.v, self.cfg))
             return d
 
@@ -184,8 +183,8 @@ class CoreLoop:
         `onboarding` supplies verified Prototype 2 calendar/course facts. CoreLoop evidence is read-only;
         capacity changes and session events are explicit inputs. Reusing an event ID returns its stored response.
         """
-        from experiments.core_loop_final.planner.weekly import _build, week_start
         from experiments.core_loop_final.planner import calendar_plan
+        from experiments.core_loop_final.planner.weekly import _build, week_start
 
         event = dict(event or {})
         event_id = event_id or event.get("event_id")
@@ -370,8 +369,7 @@ class CoreLoop:
             row = {"version": (previous or {}).get("version", 0) + 1, "event_id": event_id,
                    "request_hash": request_hash,
                    "event": event, "planned_at": at.isoformat(), "week_start": start,
-                   "versions": {"engine": self.v.item_version, "fsrs": self.v.fsrs_version,
-                                "lkt": self.v.lkt_version, "gate": self.v.gate_version},
+                   "versions": {"engine": self.v.item_version, "fsrs": self.v.fsrs_version},
                    "snapshot": {"availability": weekly_minutes if weekly_minutes is not None else event.get("availability"),
                                 "capacity_minutes": capacity,
                                 "spent_minutes": consumed, "remaining_minutes": max(0, capacity - consumed),
@@ -388,8 +386,8 @@ class CoreLoop:
     def answer_and_replan(self, onboarding, answer: AnswerEvent, *, week_options=None, session_history=None,
                           preset_override=None, planning_options=None) -> dict:
         """Validate a scheduled CoreLoop item, record it, and replan atomically."""
-        from experiments.core_loop_final.planner.weekly import week_start
         from experiments.core_loop_final.planner import calendar_plan
+        from experiments.core_loop_final.planner.weekly import week_start
 
         start = week_start(answer.at).isoformat()
         with self.store.transaction():

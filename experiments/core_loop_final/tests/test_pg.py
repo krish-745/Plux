@@ -61,8 +61,19 @@ def run_to_proven(loop, at):
 def test_migrate_twice_and_default_versions(store):
     store.migrate()
     loop = CoreLoop(store)
-    assert loop.v.item_version == 1 and loop.v.fsrs_version == 1 and loop.v.lkt_version == 1
-    assert loop.v.irt_allowed is False and len(loop.v.lkt_weights) == 9 and len(loop.v.fsrs_weights) == 34
+    assert loop.v.item_version == 1 and loop.v.fsrs_version == 1 and len(loop.v.fsrs_weights) == 34
+
+
+def test_an_old_log_with_lkt_columns_accepts_irt_only_rows(store):
+    """A database made before the IRT-only engine has NOT NULL LKT columns; migrate keeps them but drops NOT NULL."""
+    store.migrate()
+    store.conn.execute("ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS p_lkt double precision NOT NULL")
+    store.conn.execute("ALTER TABLE cl_answer_log ADD COLUMN IF NOT EXISTS lkt_version integer NOT NULL")
+    store.migrate()
+    rows = store.conn.execute("SELECT column_name, is_nullable FROM information_schema.columns WHERE table_name ="
+                              " 'cl_answer_log' AND column_name IN ('p_lkt', 'lkt_version')"
+                              " AND table_schema = current_schema()").fetchall()
+    assert sorted((r["column_name"], r["is_nullable"]) for r in rows) == [("lkt_version", "YES"), ("p_lkt", "YES")]
 
 
 def test_old_fsrs6_weights_are_replaced_by_fsrs7_on_migrate(store):
@@ -132,12 +143,12 @@ def test_nightly_adopts_new_item_version_and_pins(store):
     out = nightly.run_all(store, at + timedelta(days=1))
     store.conn.commit()
     assert out["calibrate_items"]["action"] == "adopted"
-    assert out["refit_fsrs"]["action"] == "skipped" and out["refit_lkt"]["action"] == "skipped"
+    assert out["refit_fsrs"]["action"] == "skipped" and set(out) == {"calibrate_items", "refit_fsrs"}
     assert loop.v.item_version == 1  # a running instance keeps its pinned version
     newer = CoreLoop(store)
     assert newer.v.item_version == 2 and any(p.n > 0 for p in newer.v.items.values())
     jobs = store.conn.execute("SELECT job FROM cl_job_run ORDER BY id").fetchall()
-    assert [j["job"] for j in jobs] == ["calibrate_items", "refit_fsrs", "refit_lkt", "gate"]
+    assert [j["job"] for j in jobs] == ["calibrate_items", "refit_fsrs"]
     again = nightly.run_all(store, at + timedelta(days=1))
     assert again["calibrate_items"]["action"] in ("skipped", "adopted")
 

@@ -12,12 +12,11 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-
 from .config import ENGINE_VERSION
 from .core import Item, ItemParams, SkillState, Versions
 from .fsrs7 import DEFAULT_WEIGHTS, N_WEIGHTS
 from .items import ItemConfig, to_b
-from .models import LearnerGlobal, SkillModel, load_lkt_weights
+from .models import LearnerGlobal, SkillModel
 from .resources import ResourceEvent
 
 FSRS7_NOTE = "FSRS-7 default (fsrs-rs v7.0.0)"
@@ -47,8 +46,6 @@ class MemoryStore:
         self.item_versions: list[dict] = []  # {"version", "params": {id: (b, var, n, calibrated, through)}, meta}
         self.fsrs: list[dict] = []
         self._locks: dict[str, threading.Lock] = {}
-        self.lkt: list[dict] = []
-        self.gate: list[dict] = []
         self.learners: dict[str, LearnerGlobal] = {}
         self.skills: dict[tuple[str, str], dict] = {}
         self.log: list[dict] = []
@@ -91,17 +88,12 @@ class MemoryStore:
             self.item_versions.append({"version": 1, "params": {}, "meta": {"note": "seed"}})
         if not self.fsrs:
             self.fsrs.append({"version": 1, "weights": tuple(DEFAULT_WEIGHTS), "meta": {"note": FSRS7_NOTE}})
-        if not self.lkt:
-            self.lkt.append({"version": 1, "weights": load_lkt_weights(), "meta": {"note": "XES3G5M pooled"}})
-        if not self.gate:
-            self.gate.append({"version": 1, "irt_allowed": False, "meta": {"note": "LKT until evidence"}})
 
     def load_versions(self, icfg: ItemConfig) -> Versions:
         self._ensure(icfg)
-        iv, fv, lv, gv = self.item_versions[-1], self.fsrs[-1], self.lkt[-1], self.gate[-1]
+        iv, fv = self.item_versions[-1], self.fsrs[-1]
         items = {k: ItemParams(b, var, n, cal) for k, (b, var, n, cal, _) in iv["params"].items()}
-        return Versions(items, iv["version"], fv["weights"], fv["version"], lv["weights"], lv["version"],
-                        gv["irt_allowed"], gv["version"])
+        return Versions(items, iv["version"], fv["weights"], fv["version"])
 
     def item_param_rows(self) -> dict[str, tuple]:
         return dict(self.item_versions[-1]["params"]) if self.item_versions else {}
@@ -114,14 +106,6 @@ class MemoryStore:
     def adopt_fsrs(self, weights, meta) -> int:
         self.fsrs.append({"version": len(self.fsrs) + 1, "weights": tuple(weights), "meta": meta})
         return self.fsrs[-1]["version"]
-
-    def adopt_lkt(self, weights, meta) -> int:
-        self.lkt.append({"version": len(self.lkt) + 1, "weights": tuple(weights), "meta": meta})
-        return self.lkt[-1]["version"]
-
-    def adopt_gate(self, allowed: bool, meta) -> int:
-        self.gate.append({"version": len(self.gate) + 1, "irt_allowed": allowed, "meta": meta})
-        return self.gate[-1]["version"]
 
     # learner state
     def lock_learner(self, learner_id: str) -> LearnerGlobal:
@@ -264,13 +248,6 @@ class MemoryStore:
     def cards(self) -> list[tuple[str, str, list]]:
         return [(lid, sid, r["card"]) for (lid, sid), r in sorted(self.skills.items())]
 
-    def lkt_rows(self) -> list[dict]:
-        return [r for r in self.log if r["first_correct"] is not None and not r.get("rapid_guess")]
-
-    def gate_pairs(self, since: datetime) -> list[dict]:
-        return [r for r in self.log if r["first_correct"] is not None and r["item_calibrated"] and r["at"] >= since
-                and not r.get("rapid_guess")]
-
     def log_job(self, job: str, result: dict):
         self.jobs.append({"job": job, "result": result})
 
@@ -391,20 +368,13 @@ class PgStore:
                 self.conn.execute("UPDATE cl_fsrs_params SET active=false WHERE active")
             self.conn.execute("INSERT INTO cl_fsrs_params (active, weights, meta) VALUES (true, %s, %s)",
                               (list(DEFAULT_WEIGHTS), Jsonb({"note": FSRS7_NOTE})))
-        if not self._active("cl_lkt_params"):
-            self.conn.execute("INSERT INTO cl_lkt_params (active, weights, meta) VALUES (true, %s, %s)",
-                              (list(load_lkt_weights()), Jsonb({"note": "XES3G5M pooled"})))
-        if not self._active("cl_gate"):
-            self.conn.execute("INSERT INTO cl_gate (active, irt_allowed, meta) VALUES (true, false, %s)",
-                              (Jsonb({"note": "LKT until evidence"}),))
 
     def load_versions(self, icfg: ItemConfig) -> Versions:
         self._ensure()
-        iv, fv, lv, gv = (self._active(t) for t in ("cl_item_version", "cl_fsrs_params", "cl_lkt_params", "cl_gate"))
+        iv, fv = self._active("cl_item_version"), self._active("cl_fsrs_params")
         items = {r["item_id"]: ItemParams(r["b"], r["var"], r["n_answers"], r["calibrated"])
                  for r in self._q("SELECT * FROM cl_item_param WHERE version=%s", (iv["version"],))}
-        return Versions(items, iv["version"], tuple(fv["weights"]), fv["version"], tuple(lv["weights"]), lv["version"],
-                        gv["irt_allowed"], gv["version"])
+        return Versions(items, iv["version"], tuple(fv["weights"]), fv["version"])
 
     def item_param_rows(self) -> dict[str, tuple]:
         self._ensure()
@@ -432,12 +402,6 @@ class PgStore:
 
     def adopt_fsrs(self, weights, meta) -> int:
         return self._adopt("cl_fsrs_params", ("weights",), (list(weights),), meta)
-
-    def adopt_lkt(self, weights, meta) -> int:
-        return self._adopt("cl_lkt_params", ("weights",), (list(weights),), meta)
-
-    def adopt_gate(self, allowed: bool, meta) -> int:
-        return self._adopt("cl_gate", ("irt_allowed",), (allowed,), meta)
 
     # learner state
     def lock_learner(self, learner_id: str) -> LearnerGlobal:
@@ -627,14 +591,6 @@ class PgStore:
     def cards(self) -> list[tuple[str, str, list]]:
         return [(r["learner_id"], r["skill_id"], r["card"]) for r in
                 self._q("SELECT learner_id, skill_id, card FROM cl_skill_state ORDER BY learner_id, skill_id")]
-
-    def lkt_rows(self) -> list[dict]:
-        return self._q("SELECT learner_id, x_lkt, first_correct, c FROM cl_answer_log WHERE first_correct IS NOT NULL"
-                       " AND NOT rapid_guess ORDER BY id")
-
-    def gate_pairs(self, since: datetime) -> list[dict]:
-        return self._q("SELECT p_lkt, p_irt, first_correct FROM cl_answer_log WHERE first_correct IS NOT NULL"
-                       " AND item_calibrated AND NOT rapid_guess AND at >= %s", (since,))
 
     def log_job(self, job: str, result: dict):
         from psycopg.types.json import Jsonb

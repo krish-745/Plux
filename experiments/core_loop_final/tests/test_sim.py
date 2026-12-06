@@ -4,7 +4,7 @@ import pytest
 
 REQUIRED = {
     "false_proof", "masters_caught", "questions_to_proof", "skills_proven_per_learner", "practice", "confirms",
-    "reviews", "gate", "calibration", "certifications",
+    "reviews", "calibration", "certifications",
 }
 
 
