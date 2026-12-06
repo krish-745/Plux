@@ -111,7 +111,7 @@ def test_a_slow_search_is_left_behind(agent_on, monkeypatch):
     out = run_turn(turn(), model=m, ledger=MemoryLedger())
     assert time.monotonic() - started < 0.45
     assert all(msg.get("role") != "tool" for msg in m.seen[0][1])
-    assert not out.fallback_used and not out.deeper
+    assert not out.fallback_used and out.deeper  # an uncited teaching answer: the deeper pass may still help
 
 
 def test_an_acknowledgement_or_the_flag_off_skips_the_search(agent_on, monkeypatch):
@@ -129,6 +129,31 @@ def test_a_follow_up_searches_with_the_last_reply(monkeypatch):
     assert seen["searches"][0][0].startswith("explain that again A binary search tree")
     agent._presearch("U9", "what is a heap", "t1")
     assert seen["searches"][1][0] == "what is a heap"
+    agent._presearch("U9", "explain recursion", "t1")  # a topic of its own: not a follow-up
+    assert seen["searches"][2][0] == "explain recursion"
+
+
+def test_only_a_topic_free_follow_up_refers_back():
+    for t in ("explain that again", "why?", "give me another example", "can you explain it simpler"):
+        assert agent._refers_back(t), t
+    for t in ("explain recursion", "why is quicksort fast", "another example of a heap", "what is a heap"):
+        assert not agent._refers_back(t), t
+
+
+@pytest.mark.parametrize("text", ["what's my CGPA?", "what's my plan on Tuesday", "when is my exam"])
+def test_a_record_question_never_asks_for_a_deeper_pass(agent_on, monkeypatch, text):
+    stub_search(monkeypatch)  # notes pass the floor anyway: the gate, not retrieval, must stop it
+    out = run_turn(turn(text), model=Script({"text": "That's on your Plan page."}), ledger=MemoryLedger())
+    assert not out.deeper
+
+
+def test_a_turn_that_ran_another_tool_never_asks_for_a_deeper_pass(agent_on, monkeypatch):
+    stub_search(monkeypatch)
+    m = Script({"tool": "show_cards", "args": {"ids": None, "around": None}, "id": "c1"},
+               {"text": "Recursion is up next."})
+    monkeypatch.setattr(tools, "_RUN", {**tools._RUN, "show_cards": lambda a, c: {"cards": []}})
+    out = run_turn(turn("explain recursion"), model=m, ledger=MemoryLedger())
+    assert not out.deeper
 
 
 # -- the deeper pass -------------------------------------------------------------------------------------------------

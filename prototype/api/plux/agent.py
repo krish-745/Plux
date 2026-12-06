@@ -273,7 +273,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
             out.sentences = [NO_NOTES]
             cites, sources = [], []
-        if lane == "main" and not rp and not cites and (handed or (withheld and not _searched(out))):
+        if (lane == "main" and not rp and not cites and (handed or (withheld and not _searched(out)))
+                and _wants_deeper(out, tc, mode, inp.text)):  # a teaching answer only, never a record question
             out.blocked.append({"validator": "citation_main", "sentence": "main answer cited no note"})
             out.deeper = not inp.deep  # kept, never swapped for a canned line; the dock may search deeper
         out.improved = bool(inp.deep and cites)
@@ -301,6 +302,15 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
 DEEP_TOOLS = {"search_notes", "recall", "show_cards", "explain_path", "attach_figure"}
 ACKS = {"ok", "okay", "k", "thanks", "thank you", "thx", "yes", "no", "yep", "nope", "cool", "great", "hi", "hello", "bye"}
 REFERS_BACK = re.compile(r"\b(that|this|it|again|why|simpler|more|another|example|elaborate|explain)\b", re.I)
+# words that carry no topic: a follow-up made only of these ("explain that again", "why?") means the last reply's topic
+FILLER = {"that", "this", "it", "again", "why", "simpler", "more", "another", "example", "elaborate", "explain", "please",
+          "can", "you", "could", "give", "me", "an", "a", "the", "one", "some", "say", "in", "way", "words", "how",
+          "what", "do", "does", "is", "mean", "means", "i", "dont", "don't", "get", "understand", "still", "so", "and",
+          "with", "of", "to", "simple", "simply", "bit", "little", "detail", "details", "also", "other", "ok", "okay"}
+# the student's record, plan and app: answered from context, never a reason to search the notes deeper
+RECORD_ASK = re.compile(r"\b(c?gpa|sgpa|cpi|grades?|marks?|credits?|semesters?|streak|points|plan|schedule|today|"
+                        r"tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|deadline|exams?|"
+                        r"goal|transcript|record|notebook)\b", re.I)
 _POOL = concurrent.futures.ThreadPoolExecutor(max_workers=4, thread_name_prefix="plux-presearch")
 
 
@@ -322,9 +332,23 @@ def _ack(text: str) -> bool:
 def _query(text: str, last_reply: str) -> str:
     """The search words: the student's own; a short or referring-back follow-up ("explain that again") also carries
     the start of Plux's last reply, so the search finds the topic the student means."""
-    if last_reply and len(text.split()) <= 6 and REFERS_BACK.search(text):
+    if last_reply and _refers_back(text):
         return f"{text} {last_reply[:200]}"
     return text
+
+
+def _refers_back(text: str) -> bool:
+    """A short follow-up with no topic word of its own: "explain that again" yes, "explain recursion" no."""
+    words = re.findall(r"[a-z']+", text.lower())
+    return len(words) <= 6 and bool(REFERS_BACK.search(text)) and all(w in FILLER for w in words)
+
+
+def _wants_deeper(out: TurnOut, tc, mode: str | None, text: str) -> bool:
+    """Only a teaching answer is worth a deeper search: not a talk turn, a record or plan question, a turn that ran
+    another tool or staged a write (it acted on the record), or a fallback."""
+    if mode or out.fallback_used or tc.staged or RECORD_ASK.search(text):
+        return False
+    return all(c["name"] == "search_notes" for c in out.calls)
 
 
 def _presearch(student_id: str, text: str, thread_id: str | None) -> dict:
@@ -334,7 +358,7 @@ def _presearch(student_id: str, text: str, thread_id: str | None) -> dict:
 
     from . import chat_store
 
-    last = chat_store.last_reply(thread_id) if thread_id and REFERS_BACK.search(text) else ""
+    last = chat_store.last_reply(thread_id) if thread_id and _refers_back(text) else ""
     q = _query(text, last)
     vec, _mode = vectors.message_vector(student_id, q)
     notes = retrieval_port.passages(tools._profile(student_id), q, tools.NOTES_K, qvec=vec if vec else False)
@@ -349,8 +373,8 @@ def _hand_over(fast, messages: list[dict], results: list, out: TurnOut, tc) -> t
         return False, False
     try:
         got = fast.result(timeout=presearch_wait())
-    except Exception:  # noqa: BLE001 - slow or failed: the turn goes on without notes, as today
-        return False, False
+    except Exception:  # noqa: BLE001 - slow or failed: the turn goes on without notes; a deeper pass may follow
+        return False, True
     notes = got.get("notes") or []
     if not notes:
         return False, False

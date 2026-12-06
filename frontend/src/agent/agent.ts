@@ -127,6 +127,7 @@ export function ask(raw: string, subject: Subject | null = dock.subject, offline
   const live: Turn = { kind: 'live', text: '', state: 'wait', sources: [], tools: [], shows: [], fallback: false }
   const t = g ?? live
   const at: AgentTurn = { id: `at-${++ids}`, q, t: g ? ref(g) : live, about, act: null, undone: false, seen: false, off: dock.offRecord, started: now() }
+  for (const id of [...deepAborts.keys()]) stopDeepen(id) // a new question: the last answer stays as it is
   agent.turns.push(at)
   agent.open = true
   agent.working = true
