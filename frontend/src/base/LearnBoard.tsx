@@ -6,6 +6,7 @@ import { ENTER, Entering } from './Entering'
 import { placeHref } from './places'
 import { goPlace } from './placeNav'
 import { chosenSid } from '@/api/client'
+import { loadTopCounts, top } from './topCounts'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
@@ -1765,7 +1766,14 @@ export default function LearnBoard({ card }: { card?: string }) {
   useEffect(() => {
     if (!card) void b.connectLive()
   }, [card, b])
-  useTrack(S, journey, notebook, voice.state)
+  useTrack(S, journey, notebook, voice.state, top)
+  /* The streak and points are the student's own (GET /rewards, topCounts.ts), refreshed after a gain; with no chosen
+     student, or until they load, no counts show (never journey's fixed sample numbers). */
+  const me = chosenSid()
+  useEffect(() => {
+    if (me) void loadTopCounts(me)
+  }, [me, S.earned])
+  const counts = !!me && top.of === me && top.has.rewards
   /* The voice (src/voice): a mic or speech problem is said once, on the Board's own toast, in words that name the way
      round it. The listening pill below takes the mic's level for its glow while the student holds to talk. */
   const V = voice.state
@@ -1940,15 +1948,15 @@ export default function LearnBoard({ card }: { card?: string }) {
             </StepPlayer>
           )}
           <div className="tools-r">
-            {inLesson && (
+            {inLesson && counts && (
               <span className="meters board-meters">
-                <span>
+                <span title="Weeks in a row">
                   <Icon name="flame" bold size={18} />
-                  <Count value={journey.streak} />
+                  <Count value={top.weeks} />
                 </span>
-                <span className="xp">
+                <span className="xp" title="Points">
                   <Icon name="bolt" bold size={18} />
-                  <Count value={journey.points} />
+                  <Count value={top.wallet} />
                   {S.gain && <em className="gain">{S.gain}</em>}
                 </span>
               </span>
