@@ -86,6 +86,17 @@ def test_an_uncited_reply_is_kept_and_asks_for_a_deeper_pass(agent_on, monkeypat
     assert out.deeper and {"validator": "citation_main", "sentence": "main answer cited no note"} in out.blocked
 
 
+def test_a_talk_turn_asks_for_a_deeper_pass_too_but_a_role_play_never_does(agent_on, monkeypatch):
+    from prototype.api.plux import agent as agent_mod
+
+    stub_search(monkeypatch)
+    talk = TurnIn(student_id="U9", text="explain recursion", context={"page": {"screen": "talk"}})
+    out = run_turn(talk, model=Script({"text": "Recursion is when a function calls itself."}), ledger=MemoryLedger())
+    assert out.deeper  # voice on the Talk screen searches deeper too (6 Dec)
+    tc = type("TC", (), {"staged": []})()
+    assert not agent_mod._wants_deeper(out, tc, "roleplay", "explain recursion")
+
+
 def test_word_match_notes_are_withheld_but_still_ask_for_a_deeper_pass(agent_on, monkeypatch):
     seen = stub_search(monkeypatch, vector=False)
     m = Script({"text": "Recursion is when a function calls itself."})
