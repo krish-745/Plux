@@ -12,7 +12,9 @@ import { agent } from './agent'
 import { goPlace } from '@/base/placeNav'
 import { placeHref } from '@/base/places'
 import VoiceRoom, { ORB_LOOKS, useCall, type CallReply, type Exchange } from './VoiceRoom'
-import { TURN_MAX, holdOffLine, openTalkThread, pluxTurn, speechConfig } from './api'
+import { TURN_MAX, holdOffLine, markHeard, openTalkThread, pluxTurn, speechConfig } from './api'
+import { createTalkVoice, type TalkVoice } from '@/voice/talk'
+import { sid } from '@/api/client'
 
 /** A sample call, worked out from the sample plan. Labelled as a sample on screen. */
 export const TALK: Exchange[] = [
@@ -26,14 +28,16 @@ export const TALK: Exchange[] = [
 const kept: { id: string; text: string; cites: string[] }[] = []
 const hash = (x: string) => { let h = 5381; for (let i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0; return h.toString(36) }
 
-export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal): Promise<CallReply> {
+export async function talkTurn(text: string, thread: Promise<string | null>, signal?: AbortSignal, voice?: TalkVoice | null): Promise<CallReply> {
   const offRecord = dock.offRecord
   // Off the record, the turn names no thread: nothing should tie it to a stored conversation.
   const threadId = offRecord ? undefined : ((await thread) ?? undefined)
-  const reply = await pluxTurn(text, { threadId, offRecord, signal })
+  // A spoken turn (PRD v2 §3.4): the reflex plays while Plux thinks, and the reply comes back as lines to play.
+  const spoken = voice ? { voice: true, mode: 'ptt' as const, onReflex: (ref: string) => voice.reflex(ref) } : {}
+  const reply = await pluxTurn(text, { threadId, offRecord, signal, ...spoken })
   /* NB-01: only a real answer, on the record, can be kept; a stand-in line or an off-the-record turn never is */
   if (!reply.fallback && !offRecord) kept.push({ id: reply.turnId ?? `t${reply.text.length}-${hash(reply.text)}`, text: reply.text, cites: reply.sources.map((x) => x.label) })
-  return { text: reply.text, fallback: reply.fallback, sources: reply.sources }
+  return { text: reply.text, fallback: reply.fallback, sources: reply.sources, ...(reply.says ? { says: reply.says, turnId: reply.turnId } : {}) }
 }
 
 export default function TalkScreen() {
@@ -46,6 +50,8 @@ export default function TalkScreen() {
   const [ready, setReady] = useState(false)
   const [holdOff, setHoldOff] = useState<string | null>(holdOffLine('loading'))
   const thread = useRef<Promise<string | null>>(Promise.resolve(null))
+  /** The device's voice, once speech to text is known to be on this build (SPEECH=parakeet). */
+  const [voice, setVoice] = useState<TalkVoice | null>(null)
   useEffect(() => {
     kept.length = 0
     let alive = true
@@ -58,15 +64,28 @@ export default function TalkScreen() {
       setLive(ok)
       setReady(true)
     })
+    const tv = createTalkVoice({ sid })
     speech.then(
-      (cfg) => alive && setHoldOff(holdOffLine(cfg)),
+      async (cfg) => {
+        const hears = cfg.enabled ? await tv.canHear() : false
+        if (!alive) return
+        setHoldOff(holdOffLine(cfg, hears))
+        // The model (about 0.66 GB) loads on the first hold, not when Talk opens.
+        if (hears) setVoice(tv)
+      },
       () => alive && setHoldOff(holdOffLine('error'))
     )
     return () => {
       alive = false
+      tv.close()
     }
   }, [])
-  const call = useCall(TALK, ['Okay.', 'Achha, okay.', 'Right.'], live ? (text, _step, signal) => talkTurn(text, thread.current, signal) : undefined, { live })
+  const call = useCall(
+    TALK,
+    ['Okay.', 'Achha, okay.', 'Right.'],
+    live ? (text, _step, signal, how) => talkTurn(text, thread.current, signal, how === 'ptt' ? voice : null) : undefined,
+    { live, voice: live ? voice : null, onHeard: (t, upto) => void markHeard(t, upto) }
+  )
   // Once the call starts, its own flag decides what the screen says, so a sample call keeps its label.
   const isLive = call.started ? call.live : live
   const proto = new URLSearchParams(location.search).has('dev') && new URLSearchParams(location.search).get('proto') === 'orb'

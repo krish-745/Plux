@@ -20,6 +20,7 @@ import { Transcript, clock, type Role, type Turn } from '@/base/ds/Arena'
 import { Beam, Voice, useHidden, useReducedMotion } from './fx'
 import { useFollowEnd } from './follow'
 import { JumpRail } from './JumpRail'
+import type { Say, TalkVoice } from '@/voice/talk'
 
 export type Mood = 'ready' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'failed'
 export const MOOD_WORD: Record<Mood, string> = { ready: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', interrupted: 'Cut off', failed: 'No voice' }
@@ -42,6 +43,10 @@ export interface CallReply {
   /** The model didn't answer: the text is the backend's stand-in line. Shown as that, not as a reply. */
   fallback?: boolean
   sources?: CallSource[]
+  /** The backend's turn id, for barge-in (POST /api/plux/heard). */
+  turnId?: string
+  /** A voiced reply's lines, played by ref (voice/talk.ts). */
+  says?: Say[]
 }
 /** A transcript turn, plus what a live reply carried. Transcript ignores the extra fields. */
 export type CallTurn = Turn & { fallback?: boolean; sources?: CallSource[] }
@@ -124,10 +129,16 @@ const words = (s: string) => s.split(' ')
 export function useCall(
   script: Exchange[],
   reflex: string[] = ['Okay.', 'Achha, okay.', 'Right.'],
-  onSend?: (text: string, step: number, signal: AbortSignal) => Promise<string | CallReply | undefined>,
+  onSend?: (text: string, step: number, signal: AbortSignal, how?: 'type' | 'ptt') => Promise<string | CallReply | undefined>,
   /** `live`: the backend is there, so a failed turn shows an error and never plays a scripted line as Plux's answer.
    *  Read once, at start(): a call that began as the sample stays the sample, and never starts posting mid-call. */
-  opts: { live?: boolean } = {}
+  opts: {
+    live?: boolean
+    /** PRD v2 §3.4: the device can hear (speech to text on this build) and Plux's replies are spoken. Live calls only. */
+    voice?: TalkVoice | null
+    /** Barge-in: how many lines of a turn were heard before the student cut in. */
+    onHeard?: (turnId: string, upto: number) => void
+  } = {}
 ) {
   const [mood, setMood] = useState<Mood>('ready')
   const [turns, setTurns] = useState<CallTurn[]>([])
@@ -186,6 +197,8 @@ export function useCall(
   /** Hold to talk. Cutting in while Plux speaks stops it and keeps only what was heard (VOX-03). */
   function press(down: boolean) {
     const s = live.current.mood
+    const v = opts.voice
+    if (v && (live.current.liveChat || live.current.backend)) return void pressVoice(down, v)
     const mine = script[live.current.step]?.you
     if (down) {
       if (s === 'thinking' || !started || ended || !mine) return
@@ -209,7 +222,39 @@ export function useCall(
     stopAll()
     send(mine!)
   }
-  async function send(text: string) {
+  /** Hold to talk in a live call: the mic records, the clip becomes text on this device, and that text is the turn.
+   *  Cutting in stops Plux's voice and tells the backend how much was heard (VOX-03, R-102). */
+  async function pressVoice(down: boolean, v: TalkVoice) {
+    const s = live.current.mood
+    if (down) {
+      if (s === 'thinking' || !started || ended) return
+      if (s === 'speaking') {
+        const heard = v.stop()
+        if (heard) opts.onHeard?.(heard.turnId, heard.upto)
+        setTurns((ts) => ts.map((x, i) => (i === ts.length - 1 && x.who === 'them' ? { ...x, partial: false, cut: true } : x)))
+      }
+      setMood('listening')
+      live.current.mood = 'listening'
+      try {
+        await v.hold()
+      } catch {
+        setMood('failed')
+      }
+      return
+    }
+    if (s !== 'listening') return
+    setMood('thinking')
+    live.current.mood = 'thinking'
+    let text = ''
+    try {
+      text = await v.release()
+    } catch {
+      text = ''
+    }
+    if (!text) return setMood('ready')
+    void send(text, 'ptt')
+  }
+  async function send(text: string, how: 'type' | 'ptt' = 'type') {
     if (!text.trim() || ended) return
     setTurns((ts) => {
       const last = ts[ts.length - 1]
@@ -228,7 +273,7 @@ export function useCall(
       inflight.current?.abort()
       inflight.current = ctl
       try {
-        const got = await sender(text.trim(), n - 1, ctl.signal)
+        const got = await sender(text.trim(), n - 1, ctl.signal, how)
         if (ctl.signal.aborted) return
         const reply: CallReply | undefined = typeof got === 'string' ? (got ? { text: got } : undefined) : got
         if (reply?.text) {
@@ -236,6 +281,13 @@ export function useCall(
           setTurns((ts) => [...ts, { who: 'them', text: reply.text, at: stamp(), ...extra }])
           setLiveChat(true)
           live.current.liveChat = true
+          if (opts.voice && reply.says?.length) {
+            setMood('speaking')
+            live.current.mood = 'speaking'
+            await opts.voice.speak(reply.turnId, reply.says)
+            if (live.current.mood === 'speaking') setMood('ready')
+            return
+          }
           setMood('ready')
           return
         }
@@ -258,6 +310,7 @@ export function useCall(
   }
   function end() {
     stopAll()
+    opts.voice?.stop()
     inflight.current?.abort()
     inflight.current = null
     setMood('ready')
