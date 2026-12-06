@@ -25,7 +25,7 @@
  \draw[line width=0.9pt] (-2.2,-1.5) circle (0.8) (-1.4,-1.5)--(2.6,-1.5) (1.4,-1.5)--(1.4,-2.5) (2.4,-1.5)--(2.4,-2.5);
  \end{scope}}
 \newcommand{\icoQueue}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
- \draw[fill=white,rounded corners=2.2mm] (-7,-2.6) rectangle (7,2.6);
+ \draw[fill=white,rounded corners=1.2mm] (-7,-2.6) rectangle (7,2.6);
  \foreach \i in {-4.2,-0.6,3.0}{\draw[line width=1pt] (\i,-1.6)--(\i+1.8,0)--(\i,1.6);}
  \draw[fill=white] (-5,-3.7) circle (0.8) (0,-3.7) circle (0.8) (5,-3.7) circle (0.8);
  \end{scope}}
@@ -66,18 +66,18 @@
  \end{scope}}
 \newcommand{\icoLock}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.8pt]
  \draw[line width=1.3pt] (-1.9,0.4)--(-1.9,1.8) arc(180:0:1.9) -- (1.9,0.4);
- \draw[fill=#3!22,rounded corners=2.2mm] (-3.1,-4) rectangle (3.1,0.6);
+ \draw[fill=#3!22,rounded corners=1.2mm] (-3.1,-4) rectangle (3.1,0.6);
  \fill[#3] (0,-1.5) circle (0.75); \draw[line width=0.7pt] (0,-1.5)--(0,-2.9);
  \end{scope}}
 \newcommand{\icoTable}[4]{\begin{scope}[shift={(#1,#2)},scale=#4,draw=#3,line width=0.7pt]
- \draw[fill=white,rounded corners=2.2mm] (-4.5,-3.5) rectangle (4.5,3.5); \fill[#3!18] (-4.5,1.4) rectangle (4.5,3.5);
+ \draw[fill=white,rounded corners=1.2mm] (-4.5,-3.5) rectangle (4.5,3.5); \fill[#3!18] (-4.5,1.4) rectangle (4.5,3.5);
  \draw (-4.5,1.4)--(4.5,1.4) (-4.5,-0.5)--(4.5,-0.5) (-4.5,-2.2)--(4.5,-2.2) (-1.5,3.5)--(-1.5,-3.5);
- \draw[rounded corners=2.2mm] (-4.5,-3.5) rectangle (4.5,3.5);
+ \draw[rounded corners=1.2mm] (-4.5,-3.5) rectangle (4.5,3.5);
  \end{scope}}
 \newcommand{\sxEgress}[4]{% x1 x2 y colour: thick arrow with a padlock on it
  \pgfmathsetmacro{\sxmid}{(#1+#2)/2}\pgfmathsetmacro{\sxly}{#3-0.4}
  \draw[-{Stealth[length=6pt,width=5.5pt,round]},line width=1.6pt,draw=#4,line cap=round] (#1,#3)--(#2,#3);
- \fill[white,rounded corners=2.2mm] (\sxmid-2.6,#3-2.8) rectangle (\sxmid+2.6,#3+2.8);
+ \fill[white,rounded corners=1.2mm] (\sxmid-2.6,#3-2.8) rectangle (\sxmid+2.6,#3+2.8);
  \icoLock{\sxmid}{\sxly}{#4}{0.55}}
 
 % ------------------------------------------------------------------ SMALL PARTS
@@ -85,7 +85,7 @@
 \newcommand{\sxPort}[4]{\node[rounded rectangle,draw=#4!45!white,fill=white,line width=0.6pt,inner xsep=1.6mm,inner ysep=0.8mm,font=\sxtt,text=fsInk] at (#1,#2) {#3};}
 \newcommand{\sxChip}[4]{\node[anchor=west,rounded rectangle,draw=none,fill=#4!20!white,inner xsep=2.4mm,inner ysep=1.2mm,font=\syfont,text=fsInk] at (#1,#2) {#3};}
 \newcommand{\sxRack}[6]{% x y(bottom-left) w h name colour
- \begin{scope}\clip[rounded corners=2.8mm] (#1,#2) rectangle (#1+#3,#2+#4); \fill[white] (#1,#2) rectangle (#1+#3,#2+#4); \fill[#6!22!white] (#1,#2+#4-5.4) rectangle (#1+#3,#2+#4);\end{scope}
+ \begin{scope}\clip[rounded corners=1.6mm] (#1,#2) rectangle (#1+#3,#2+#4); \fill[white] (#1,#2) rectangle (#1+#3,#2+#4); \fill[#6!22!white] (#1,#2+#4-5.4) rectangle (#1+#3,#2+#4);\end{scope}
  \fill[#6] (#1+#3-2.8,#2+#4-2.7) circle (0.7); \fill[#6!35!white] (#1+#3-5.2,#2+#4-2.7) circle (0.7);
  \node[anchor=west,inner sep=0,font=\syfont\bfseries] at (#1+1.8,#2+#4-2.7) {#5};}
 \newcommand{\sxCap}[4]{\node[align=center,inner sep=0,font=\syfont\bfseries,text=syInk,text width=#4mm] at (#1,#2) {#3};}
@@ -94,109 +94,93 @@
 % x y = top-left, w = width; the callout macro \sxcall maps pixels of the capture onto the window.
 \newcommand{\sxBrowser}[4]{% x y w colour
  \pgfmathsetmacro{\sxk}{#3/1440}\pgfmathsetmacro{\sxbx}{#1}\pgfmathsetmacro{\sxby}{#2-11}\pgfmathsetmacro{\sxih}{#3*0.625}
- \begin{scope}\clip[rounded corners=3.5mm] (#1,#2) rectangle (#1+#3,#2-11-\sxih);
+ \begin{scope}\clip[rounded corners=2.2mm] (#1,#2) rectangle (#1+#3,#2-11-\sxih);
   \fill[fsPaper] (#1,#2) rectangle (#1+#3,#2-11);
   % the Today screen, drawn (a wireframe in the app's colours; the callouts sit on these parts)
   \fill[fsDecideSoft!35] (#1,#2-11) rectangle (#1+#3,#2-11-\sxih);
   \def\sxR(##1,##2,##3,##4){(\sxbx+\sxk*##1,\sxby-\sxk*##2) rectangle (\sxbx+\sxk*##3,\sxby-\sxk*##4)}
-  \fill[white,rounded corners=1.2mm] \sxR(30,14,1410,70);
-  \fill[fsDecide,rounded corners=0.8mm] \sxR(760,22,920,60);
-  \fill[white,rounded corners=2mm] \sxR(360,150,1080,420);
-  \fill[fsWash,rounded corners=0.6mm] \sxR(420,200,860,230);\fill[fsWash,rounded corners=0.6mm] \sxR(420,250,760,275);
-  \fill[white,rounded corners=2mm] \sxR(470,450,700,640);\fill[white,rounded corners=2mm] \sxR(720,450,970,640);
-  \fill[fsCheckSoft,rounded corners=1.6mm] \sxR(860,465,950,500);
-  \fill[fsDecideSoft,rounded corners=1.6mm] \sxR(740,535,860,570);\fill[fsDecideSoft,rounded corners=1.6mm] \sxR(490,535,610,570);
-  \fill[white,rounded corners=3mm] \sxR(380,740,1060,800);
+  \fill[white,rounded corners=0.6mm] \sxR(30,14,1410,70);
+  \fill[fsDecide,rounded corners=0.4mm] \sxR(760,22,920,60);
+  \fill[white,rounded corners=1.2mm] \sxR(360,150,1080,420);
+  \fill[fsWash,rounded corners=0.4mm] \sxR(420,200,860,230);\fill[fsWash,rounded corners=0.4mm] \sxR(420,250,760,275);
+  \fill[white,rounded corners=1.2mm] \sxR(470,450,700,640);\fill[white,rounded corners=1.2mm] \sxR(720,450,970,640);
+  \fill[fsCheckSoft,rounded corners=0.6mm] \sxR(860,465,950,500);
+  \fill[fsDecideSoft,rounded corners=0.6mm] \sxR(740,535,860,570);\fill[fsDecideSoft,rounded corners=0.6mm] \sxR(490,535,610,570);
+  \fill[white,rounded corners=1.6mm] \sxR(380,740,1060,800);
  \end{scope}
- \draw[draw=fsRule,line width=0.6pt,rounded corners=3.5mm] (#1,#2) rectangle (#1+#3,#2-11-\sxih);
+ \draw[draw=fsRule,line width=0.6pt,rounded corners=2.2mm] (#1,#2) rectangle (#1+#3,#2-11-\sxih);
  
  \fill[fsWash] (#1+3.6,#2-3) circle (0.95); \fill[fsWash] (#1+6.6,#2-3) circle (0.95); \fill[fsWash] (#1+9.6,#2-3) circle (0.95);
- \fill[white,rounded corners=2.2mm] (#1+13,#2-0.9) rectangle (#1+45,#2-6);
+ \fill[white,rounded corners=1.2mm] (#1+13,#2-0.9) rectangle (#1+45,#2-6);
  \node[anchor=west,inner sep=0,font=\syfont] at (#1+15,#2-3.3) {Today};
  \node[anchor=west,inner sep=0,font=\syfont\bfseries,text=#4] at (#1+39.5,#2-3.3) {+};
  \node[inner sep=0,font=\syfont,text=#4] at (#1+3.5,#2-8.5) {$\leftarrow$}; \node[inner sep=0,font=\syfont,text=#4] at (#1+8.3,#2-8.5) {$\rightarrow$};
- \fill[white,rounded corners=2.2mm] (#1+13,#2-6.9) rectangle (#1+#3-4,#2-10.1);
+ \fill[white,rounded corners=1.2mm] (#1+13,#2-6.9) rectangle (#1+#3-4,#2-10.1);
  \node[anchor=west,inner sep=0,font=\syfont,text=syInk] at (#1+15.5,#2-8.5) {plux.app/today};}
 \newcommand{\sxcall}[3]{\node[sxn] at ({\sxbx+\sxk*#2},{\sxby-\sxk*#3}) {#1};}
 \newcommand{\sxcalls}{\sxcall{1}{840}{40}\sxcall{2}{898}{481}\sxcall{3}{643}{481}\sxcall{4}{798}{553}\sxcall{5}{526}{553}\sxcall{6}{540}{770}}
 % numbered key: x y(top) text-width offsets  (offsets list "1/0,2/5.6,...")
 \newcommand{\sxKey}[4]{\foreach \n/\o in {#4}{\node[sxn] at (#1+2.5,#2-\o-2.2) {\n};
-  \node[sylb,anchor=north west,text width=#3mm] at (#1+6,#2-\o+0.2) {\ifcase\n\or Next.js draws the screen\or Start sends one request to the API\or The 10 min chip is the time budget the planner packs\or The verifier checks that the plan fits the free slot\or Model wording; template text if the model fails\or Ticks come from evidence kept in Postgres\fi};}}
+  \node[sylb,anchor=north west,text width=#3mm] at (#1+6,#2-\o+0.2) {\ifcase\n\or Next.js draws the screen\or Start sends one request to the API\or The 10 min chip is the planner's budget\or The verifier checks the plan fits the slot\or Model words it; a template if it fails\or Ticks come from evidence in Postgres\fi};}}
 \newcommand{\sxLegend}[3]{% x y colour: 174 mm strip
- \fill[fsPaper,rounded corners=4mm] (#1,#2) rectangle (#1+174,#2+8);
+ \fill[fsPaper,rounded corners=2.2mm] (#1,#2) rectangle (#1+174,#2+8);
  \node[sylb,anchor=west] at (#1+2,#2+4) {\textbf{Legend}};
  \draw[sxar] (#1+22,#2+4)--(#1+32,#2+4); \node[sylb,anchor=west] at (#1+33,#2+4) {call};
  \draw[sxad] (#1+47,#2+4)--(#1+57,#2+4); \node[sylb,anchor=west] at (#1+58,#2+4) {optional};
  \sxPill{#1+84}{#2+4}{HTTP}{#3}; \node[sylb,anchor=west] at (#1+93,#2+4) {protocol};
  \node[sxn] at (#1+119,#2+4) {n}; \node[sylb,anchor=west] at (#1+122,#2+4) {step};
- \fill[fsPeopleSoft,rounded corners=2.2mm] (#1+139,#2+2) rectangle (#1+147,#2+6); \node[sylb,anchor=west] at (#1+148,#2+4) {human review};}
+ \fill[fsPeopleSoft,rounded corners=1.2mm] (#1+139,#2+2) rectangle (#1+147,#2+6); \node[sylb,anchor=west] at (#1+148,#2+4) {human review};}
 \newcommand{\sxTitle}[2]{\node[anchor=north west,font=\syfont\bfseries,inner sep=0] at (0,205) {#1};
  \node[anchor=north west,font=\syfont,text=fsInk2,inner sep=0] at (0,199.8) {#2};}
 
 % =================================================================== V2: ZONES
-% facts: prototype/compose.yaml on origin/v2-final-demo (6 Dec): services db (pgvector pg16, 5433:5432), api (FastAPI,
-% 8001:8000), voice (:8010), tts (:8020), web (Next.js 16, 3000:3000), adminer (8080:8080); volumes pgdata, engine;
-% host ports bind 127.0.0.1. The only outbound call is the model through LiteLLM (PS section 5).
-% TO RE-CHECK AT REPORT LOCK: services, ports and modules follow the code on that day (FIGURE-NOTES.md).
-\newcommand{\sxSvc}[8]{% x1 y1 x2 y2 role name sub port
- \fill[#5Soft,rounded corners=2.8mm] (#1,#2) rectangle (#3,#4);
- \node[anchor=north west,inner sep=0pt,font=\sxtt,text=#5Ink] at (#1+2.6,#4-2.6) {#6};
- \node[anchor=north west,inner sep=0pt,font=\fsSmall,text=#5Ink,text width=(#3-#1-5)*1mm,align=left] at (#1+2.6,#4-7.4) {#7};
- \node[anchor=south east,rounded rectangle,fill=white,inner xsep=1.5mm,inner ysep=0.7mm,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (#3-2,#2+2) {#8};}
-\newcommand{\sxMod}[4]{% x y role name: a module inside the api
- \node[anchor=west,rounded rectangle,fill=white,font=\fsSmall,text=fsInk,inner xsep=2.4mm,inner ysep=1.2mm,minimum width=27.5mm,text width=23.5mm,align=left] at (#1,#2) {\hspace*{2.8mm}#4};
- \fill[#3] (#1+3.4,#2) circle (0.95);}
-\newcommand{\figSysVtwo}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-% client
-\node[anchor=south west,inner sep=0pt] at (0,101) {\fsKicker{Client}};
-\fill[fsPeopleSoft,rounded corners=2.8mm] (0,78) rectangle (24,98);
-\node[anchor=north west,inner sep=0pt,text=fsPeopleInk] at (2.6,95.4) {\textbf{Browser}};
-\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsPeopleInk] at (2.6,90) {desktop};
-% compose boundary
-\draw[fsInk2!55,line width=0.7pt,dash pattern=on 3pt off 2pt,rounded corners=4mm] (30,0) rectangle (140,106);
-\node[anchor=south west,inner sep=0pt] at (34,101) {\fsKicker{One Compose project}\enspace{\sxtt\fontsize{8.5}{10}\selectfont\color{fsInk2}docker compose up}};
-% services
-\sxSvc{35}{80}{61}{98}{fsDecide}{web}{Next.js 16}{3000:3000}
-\sxSvc{35}{60}{61}{76}{fsModel}{voice}{speech in}{:8010}
-\sxSvc{35}{40}{61}{56}{fsModel}{tts}{voice out}{:8020}
-\sxSvc{72}{46}{135}{98}{fsDecide}{api}{FastAPI}{8001:8000}
-\sxMod{75}{83}{fsDecide}{Plux agent}
-\sxMod{104.5}{83}{fsDecide}{Planner}
-\sxMod{75}{74}{fsCheck}{Verifier}
-\sxMod{104.5}{74}{fsCheck}{Claim check}
-\sxMod{75}{65}{fsDecide}{Retrieval}
-\sxMod{104.5}{65}{fsModel}{LLM client}
-\sxSvc{72}{5}{113}{36}{fsCheck}{db}{Postgres 16 + pgvector: graph, student state, plans, call log}{5433:5432}
-\fill[fsPaper,rounded corners=2.8mm] (118,20) rectangle (135,36);
-\node[anchor=north west,inner sep=0pt,font=\sxtt,text=fsInk] at (120.6,33.4) {adminer};
-\node[anchor=south east,rounded rectangle,fill=white,inner xsep=1.5mm,inner ysep=0.7mm,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (133,22) {8080};
-% volumes
-\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsInk2] at (35,33) {volumes};
-\node[fs pill plain,anchor=north west,font=\sxtt\fontsize{8.5}{10}\selectfont] at (35,28.5) {pgdata};
-\node[fs pill plain,anchor=north west,font=\sxtt\fontsize{8.5}{10}\selectfont] at (35,20) {engine};
-% provider, outside
-\node[anchor=south west,inner sep=0pt] at (148,101) {\fsKicker{Outside}};
-\fill[fsModelSoft,rounded corners=2.8mm] (148,78) rectangle (174,98);
-\node[anchor=north west,inner sep=0pt,text=fsModelInk] at (150.6,95.4) {\textbf{LLM provider}};
-\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsModelInk,text width=22mm] at (150.6,90) {any model};
-% calls
-\draw[fs flow] (24,89)--(34.5,89);
-\draw[fs flow] (61,89)--(71.5,89);
-\draw[fs flow] (72,68)--(61.5,68);
-\draw[fs flow] (72,52)--(61.5,52);
-\draw[fs flow] (95,46)--(95,36.5);
-\draw[fs flow] (118,28)--(113.5,28);
-\draw[fs flow=fsModel,line width=1.3pt] (135,65)--(144,65)--(144,88)--(147.5,88);
-\node[anchor=south,inner sep=0pt,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (29.3,90.2) {HTTP};
-\node[anchor=south,inner sep=0pt,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (66.5,90.2) {SSE};
-\node[anchor=west,inner sep=0pt,font=\sxtt\fontsize{8.5}{10}\selectfont,text=fsInk2] at (96.5,41.5) {SQL};
-\node[anchor=north west,inner sep=0pt,text width=26mm,align=left] at (148,74) {{\sxtt\fontsize{8.5}{10}\selectfont\color{fsModel}HTTPS}\\[1pt]\fsNote{the only call that leaves}};
-\node[anchor=south west,inner sep=0pt] at (148,39) {\fsKicker{Host}};
-\fill[fsPaper,rounded corners=2.8mm] (148,5) rectangle (174,36);
-\node[anchor=north west,inner sep=0pt] at (150.6,33.4) {\textbf{Nightly job}};
-\node[anchor=north west,inner sep=0pt,font=\fsSmall,text=fsInk2,text width=21mm,align=left] at (150.6,28) {recalibrates question difficulty and review timing};
-\draw[fs flow] (148,12)--(113.5,12);
-\fsSource{0}{-4}{174mm}{prototype/compose.yaml. Ports are host:container, bound to this machine; :port is inside the network only.}
+% facts: prototype/compose.yaml on origin/v2-final-demo (6 Dec): db (pgvector pg16, 5433:5432), api (FastAPI, 8001:8000),
+% voice (:8010) and tts (:8020) inside the network, web (Next.js, 3000:3000), adminer (8080). The only outbound call is the
+% model through LiteLLM (PS section 5). TO RE-CHECK AT REPORT LOCK: services, ports, p95 (184 vs 237 ms), see FIGURE-NOTES.md.
+\newcommand{\figSysVtwo}{\begin{tikzpicture}[x=1mm,y=1mm,font=\syfont,text=syInk]
+ \fill[syzc] (0,119.5) rectangle (174,193); \node[sylz] at (3,190.3) {Client: a desktop browser tab};
+ \fill[syza] (0,67) rectangle (82,111); \node[sylz] at (19,108.3) {App: Compose services};
+ \fill[syzd] (0,6) rectangle (82,61); \node[sylz] at (3,58.3) {Data};
+ \fill[syzg] (90,67) rectangle (174,111); \node[sylz] at (93,108.3) {Model gateway: the only way out};
+ \fill[syzh] (90,6) rectangle (174,61); \node[sylz] at (93,58.3) {People};
+ % client
+ \sxBrowser{4}{184.8}{84}{syNavy}\sxcalls
+ \sxKey{94}{184}{72}{1/0,2/6.4,3/12.8,4/19.2,5/25.6,6/32}
+ \icoWatch{98}{138}{syNavy}{1.0}
+ \node[sylb,anchor=west,text width=66mm] at (104.5,138) {Server p95: 184 ms before the model};
+ % app
+ \sxRack{3}{78}{22}{26}{web}{syNavy}\node[sylb,align=center,text width=20mm] at (14,89.5) {Next.js};\sxPort{14}{78}{3000}{syNavy}
+ \sxRack{31}{78}{48}{26}{api: FastAPI}{syNavy}
+ \icoGear{41}{92.5}{syNavy}{0.95}\sxCap{41}{85.2}{Planner}{18}
+ \icoShield{63}{92.5}{syPine}{0.95}\sxCap{63}{85.2}{Verifier}{18}
+ \draw[sxar] (46,92.5)--(57,92.5); \sxPort{65}{78}{8001:8000}{syNavy}
+ \sxRack{3}{68.5}{37}{6.5}{voice\enspace\fsNote{speech in}}{syNavy}\sxRack{42}{68.5}{37}{6.5}{tts\enspace\fsNote{voice out}}{syNavy}
+ % data
+ \sxRack{3}{36}{76}{18}{db: PostgreSQL 16}{syPine}\icoDb{11}{43}{syPine}{0.78}
+ \sxPill{26}{43}{pgvector}{syPine}\node[sylb,anchor=west,text width=38mm] at (38,43) {graph, student state, plans, call log};\sxPort{66}{36}{5433:5432}{syPine}
+ \icoDocs{11}{28.5}{syPine}{0.8}\sxCap{11}{20.5}{Questions}{24}
+ \icoMag{31.5}{28.5}{syPine}{0.85}\sxCap{31.5}{20.5}{Retrieval}{20}
+ \icoDrum{52}{28.5}{syPine}{0.85}\sxCap{52}{20.5}{Call cache}{22}
+ \icoTable{72.5}{28.5}{syPine}{0.8}\sxCap{72.5}{20.5}{Adminer}{20}
+ \sxPort{72.5}{13.5}{8080}{syPine}
+ % gateway
+ \icoFunnel{102}{94}{syInk}{1.0}\sxCap{102}{85}{Model door}{22}
+ \draw[draw=fsInk2,fill=white,line width=0.7pt,rounded corners=1.2mm] (117,88.5) rectangle (139,99.5); \node[font=\syfont\bfseries] at (128,94) {LiteLLM};
+ \sxEgress{140}{154}{94}{syInk}\sxPill{147}{101}{HTTPS}{syInk}
+ \icoCloud{162}{94}{syInk}{1.0}\sxCap{162}{85}{LLM provider}{24}
+ \icoLock{95.2}{74.3}{syInk}{0.75}\node[sylb,anchor=west,text width=72mm] at (100,74.3) {Redact, retry twice, 30 s breaker. No key: template words.};
+ % people
+ \icoPerson{101}{44}{syAmber!80!black}{0.95}\node[sylb,anchor=west,text width=60mm] at (109,44) {\textbf{Review page}\\people check questions before students see them};
+ \icoQueue{102}{24}{syAmber!80!black}{0.9}\node[sylb,anchor=west,text width=58mm] at (111.5,24) {\textbf{Review queue}\\flagged items wait here};
+ % arrows
+ \draw[sxar] (14,124.5)--(14,104); \sxPill{14}{116}{HTTP}{syNavy}
+ \draw[sxar] (65,104)--(65,124.5); \sxPill{65}{116}{SSE}{syNavy}
+ \draw[sxar] (25,91)--(31,91);
+ \draw[sxar] (79,94)--(96.5,94);
+ \draw[sxar] (107,94)--(117,94);
+ \draw[sxar,<->] (40,78)--(40,54); \sxPill{40}{64.5}{SQL}{syPine}
+ \draw[sxad] (90,40)--(79,40);
+ \fsSource{0}{1.5}{174mm}{One Compose project, host ports on 127.0.0.1. Dashed: optional. Numbers follow one Today request.}
 \end{tikzpicture}}
 
 % =================================================================== V1: BLUEPRINT
@@ -258,7 +242,7 @@
 
 % =================================================================== V3: LAYERS
 \newcommand{\sxBand}[6]{% y-bottom y-top fill draw label textcolour
- \fill[#4!13!white,rounded corners=4mm] (0,#1) rectangle (174,#2);
+ \fill[#4!13!white,rounded corners=2.2mm] (0,#1) rectangle (174,#2);
  \node[rotate=90,text=#4!60!black,font=\syfont\bfseries,inner sep=0] at (6.5,{(#1+#2)/2}) {#5};}
 \newcommand{\figSysVthree}{\begin{tikzpicture}[x=1mm,y=1mm,font=\syfont,text=syInk]
  \sxTitle{Plux, one Today request: layers}{The request goes down five layers and the answer comes back up. Trust and checks sit under all of them.}
@@ -283,7 +267,7 @@
  % intelligence
  \icoMag{28}{81}{syInk}{0.85}\sxCap{28}{73}{Retrieval}{22}
  \icoFunnel{58}{81}{syInk}{0.9}\sxCap{58}{73}{Model door}{22}
- \draw[draw=fsInk2,fill=white,line width=0.7pt,rounded corners=2.2mm] (74,77) rectangle (96,85); \node[font=\syfont\bfseries] at (85,81) {LiteLLM};
+ \draw[draw=fsInk2,fill=white,line width=0.7pt,rounded corners=1.2mm] (74,77) rectangle (96,85); \node[font=\syfont\bfseries] at (85,81) {LiteLLM};
  \sxEgress{97}{112}{81}{syInk}\sxPill{104.5}{87.5}{HTTPS}{syInk}
  \icoCloud{121}{81}{syInk}{0.95}\sxCap{121}{73}{LLM provider}{26}
  \icoDrum{158}{81}{syInk}{0.85}\sxCap{158}{73}{Call cache}{22}

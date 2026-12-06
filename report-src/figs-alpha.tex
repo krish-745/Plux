@@ -8,10 +8,10 @@
 % \alCell{x}{y}{ok=1 or refused=0}{text}
 \newcommand{\alCell}[4]{%
  \ifnum#3=1
-  \fill[fsCheckSoft,rounded corners=2.4mm] (#1,#2-4.8) rectangle ++(45,9.6);
+  \fill[fsCheckSoft,rounded corners=1.2mm] (#1,#2-4.8) rectangle ++(45,9.6);
   \fill[fsCheck] (#1+3.4,#2) circle(1.1);
  \else
-  \fill[fsStopSoft,rounded corners=2.4mm] (#1,#2-4.8) rectangle ++(45,9.6);
+  \fill[fsStopSoft,rounded corners=1.2mm] (#1,#2-4.8) rectangle ++(45,9.6);
   \draw[fsStop,line width=0.9pt] (#1+2.4,#2-1)--(#1+4.4,#2+1) (#1+2.4,#2+1)--(#1+4.4,#2-1);
  \fi
  \node[anchor=west,inner sep=0pt,text width=38.5mm,align=left] at (#1+6,#2) {#4};}
@@ -115,16 +115,16 @@
 % ============ C. Prove it: three answers move the estimate, not the proof (one column) ============
 % facts: docs/demo/CONTRACT.md section 5 (scripts/demo/prove_effect.py on the clean state)
 \newcommand{\alProveIt}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-% scale 0.60..0.85 over 60 mm from x=22 -> 240 mm per unit
-\foreach \v/\l in {0.60/0.60,0.65/0.65,0.70/0.70,0.75/0.75,0.80/0.80,0.85/0.85}{\pgfmathsetmacro{\xx}{22+(\v-0.6)*240}\draw[fs grid] (\xx,4)--(\xx,47);\node[anchor=north,inner sep=0pt,text=fsInk2] at (\xx,2.5) {\fsNum{\l}};}
-\node[anchor=north,inner sep=0pt,text=fsInk2] at (52,-2.5) {belief that the topic is known};
+% scale 0.60..0.85 over 76 mm from x=4 (304 mm per unit): the plot spans the slot, so it sits centred
+\foreach \v in {0.60,0.65,0.70,0.75,0.80,0.85}{\pgfmathsetmacro{\xx}{4+(\v-0.6)*304}\draw[fs grid] (\xx,4)--(\xx,47);\node[anchor=north,inner sep=0pt,text=fsInk2] at (\xx,2.5) {\fsNum{\v}};}
+\node[anchor=north,inner sep=0pt,text=fsInk2] at (42,-2.5) {belief that the topic is known};
 \foreach \y/\n/\t/\a/\b in {38/N01/Double and triple integrals/0.662/0.762,25/C011/Binomial distribution/0.658/0.791,12/C011/Random variables/0.704/0.791}{%
- \pgfmathsetmacro{\xa}{22+(\a-0.6)*240}\pgfmathsetmacro{\xb}{22+(\b-0.6)*240}
+ \pgfmathsetmacro{\xa}{4+(\a-0.6)*304}\pgfmathsetmacro{\xb}{4+(\b-0.6)*304}
  \draw[fsS1,line width=1.4pt,-{Stealth[length=3.6pt,width=3.2pt]}] (\xa+1.3,\y)--(\xb-1.5,\y);
  \draw[fsS1,line width=0.9pt,fill=white] (\xa,\y) circle(1.3);\fill[fsS1] (\xb,\y) circle(1.4);
- \node[anchor=south west,fill=white,inner sep=0.6pt] at (21.4,\y+3.6) {\textbf{\n}\enspace\t};
- \node[anchor=east,inner sep=0pt,text=fsInk2] at (\xa-2,\y) {\fsNum{\a}};
- \node[anchor=west,inner sep=0pt] at (\xb+2,\y) {\textbf{\fsNum{\b}}};}
+ \node[anchor=south west,fill=white,inner sep=0.6pt] at (3.4,\y+3.4) {\textbf{\n}\enspace\t};
+ \node[anchor=east,fill=white,inner sep=0.6pt,text=fsInk2] at (\xa-1.8,\y) {\fsNum{\a}};
+ \node[anchor=west,fill=white,inner sep=0.6pt] at (\xb+1.8,\y) {\textbf{\fsNum{\b}}};}
 \fsSource{0}{-8}{84mm}{Hollow: before. Solid: after three onboarding answers.}
 \end{tikzpicture}}
 
@@ -134,7 +134,7 @@
 % \alStack{y}{name}{line2}{proven}{practising}{said}{not}{total}  scale 1.6 mm per topic from x=40
 \newcommand{\alStack}[8]{%
  \pgfmathsetmacro{\xa}{40+#4*1.6}\pgfmathsetmacro{\xb}{\xa+#5*1.6}\pgfmathsetmacro{\xc}{\xb+#6*1.6}\pgfmathsetmacro{\xd}{\xc+#7*1.6}
- \begin{scope}\clip[rounded corners=1.6mm] (40,#1-3) rectangle (\xd,#1+3);
+ \begin{scope}\clip[rounded corners=0.6mm] (40,#1-3) rectangle (\xd,#1+3);
  \ifnum#4>0 \fill[fsSeq4] (40,#1-3) rectangle (\xa,#1+3);\fi
  \fill[fsSeq2] (\xa,#1-3) rectangle (\xb,#1+3);
  \fill[fsS2] (\xb,#1-3) rectangle (\xc,#1+3);
@@ -145,10 +145,10 @@
  \node[anchor=west,inner sep=0pt] at (\xd+2,#1) {\textbf{\fsNum{#8}} topics};}
 \newcommand{\alGoalBars}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
 % legend once, above, in segment order
-\fill[fsSeq4,rounded corners=0.9mm] (40,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (44.6,48.7) {proven};
-\fill[fsSeq2,rounded corners=0.9mm] (62,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (66.6,48.7) {practising};
-\fill[fsS2,rounded corners=0.9mm] (88,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (92.6,48.7) {you said so};
-\fill[fsWash,rounded corners=0.9mm] (118,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (122.6,48.7) {not started};
+\fill[fsSeq4,rounded corners=0.4mm] (40,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (44.6,48.7) {proven};
+\fill[fsSeq2,rounded corners=0.4mm] (62,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (66.6,48.7) {practising};
+\fill[fsS2,rounded corners=0.4mm] (88,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (92.6,48.7) {you said so};
+\fill[fsWash,rounded corners=0.4mm] (118,47) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (122.6,48.7) {not started};
 \alStack{36}{N01}{software goal}{16}{1}{5}{45}{67}
 \alStack{22}{C011}{quant goal}{4}{1}{12}{29}{46}
 \alStack{8}{S037}{founder goal}{0}{2}{4}{32}{38}
@@ -165,17 +165,27 @@
  \pgfmathtruncatemacro{\pa}{#4}\pgfmathtruncatemacro{\pb}{#4+#5}\pgfmathtruncatemacro{\pc}{#4+#5+#6}\pgfmathtruncatemacro{\last}{#7-1}
  \foreach \i in {0,...,\last}{\pgfmathtruncatemacro{\r}{int(\i/10)}\pgfmathtruncatemacro{\c}{mod(\i,10)}%
   \ifnum\i<\pa \def\col{fsSeq4}\else\ifnum\i<\pb \def\col{fsSeq2}\else\ifnum\i<\pc \def\col{fsS2}\else\def\col{fsWash}\fi\fi\fi
-  \fill[\col,rounded corners=0.9mm] (#1+\c*4.2,#2-\r*4.2-3.6) rectangle ++(3.6,3.6);}}
+  \fill[\col,rounded corners=0.4mm] (#1+\c*4.2,#2-\r*4.2-3.6) rectangle ++(3.6,3.6);}}
 \newcommand{\alGoalWaffle}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-\alWaffle{0}{40}{N01}{16}{1}{5}{67}
-\alWaffle{60}{40}{C011}{4}{1}{12}{46}
-\alWaffle{120}{40}{S037}{0}{2}{4}{38}
-\fill[fsSeq4,rounded corners=0.9mm] (0,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (4.6,0.7) {proven};
-\fill[fsSeq2,rounded corners=0.9mm] (24,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (28.6,0.7) {practising};
-\fill[fsS2,rounded corners=0.9mm] (52,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (56.6,0.7) {you said so};
-\fill[fsWash,rounded corners=0.9mm] (84,-1) rectangle ++(3.4,3.4);\node[anchor=west,inner sep=0pt] at (88.6,0.7) {not started};
-\fsSource{0}{-4}{172mm}{One square is one topic on the student's goal map. Demo state, 21 Oct 2026 (docs/demo/PROFILES.md).}
+% one contribution-style grid: each student is three rows of topics, filled column by column, most proof first
+\alGrid{34}{N01}{67}{16}{1}{5}
+\alGrid{21}{C011}{46}{4}{1}{12}
+\alGrid{8}{S037}{38}{0}{2}{4}
+% legend, contribution-graph style: light to dark is weak to strong evidence
+\foreach \i/\c/\l in {0/fsWash/not started,1/fsSeq2/you said so,2/fsSeq3/practising,3/fsSeq4/proven}{%
+ \pgfmathsetmacro{\lx}{mod(\i,2)*42}\pgfmathsetmacro{\ly}{-5-int(\i/2)*6}
+ \fill[\c,rounded corners=0.4mm] (\lx,\ly-1.4) rectangle ++(2.8,2.8);
+ \node[anchor=west,inner sep=0pt] at (\lx+4.2,\ly) {\l};}
+\fsSource{0}{-16}{84mm}{One square is one topic on the goal map. Demo students, 21 Oct.}
 \end{tikzpicture}}
+% \alGrid{ytop}{name}{total}{proven}{practising}{said}: 3 rows x up to 23 columns, pitch 2.85 mm from x=19
+\newcommand{\alGrid}[6]{%
+ \node[anchor=north west,inner sep=0pt] at (0,#1+0.2) {\textbf{#2}};
+ \node[anchor=north west,inner sep=0pt,text=fsInk2] at (0,#1-4.4) {\fsNum{#3}};
+ \pgfmathtruncatemacro{\pa}{#4}\pgfmathtruncatemacro{\pb}{#4+#5}\pgfmathtruncatemacro{\pc}{#4+#5+#6}\pgfmathtruncatemacro{\last}{#3-1}
+ \foreach \i in {0,...,\last}{\pgfmathtruncatemacro{\c}{int(\i/3)}\pgfmathtruncatemacro{\r}{mod(\i,3)}%
+  \ifnum\i<\pa \def\col{fsSeq4}\else\ifnum\i<\pb \def\col{fsSeq3}\else\ifnum\i<\pc \def\col{fsSeq2}\else\def\col{fsWash}\fi\fi\fi
+  \fill[\col,rounded corners=0.4mm] (19+\c*2.85,#1-\r*2.85-2.45) rectangle ++(2.45,2.45);}}
 
 % ============ D3. One goal map as a build-up waterfall (one column) ============
 % facts: docs/demo/PROFILES.md: N01 67 = 45 not started + 5 you said so + 1 practising + 16 proven
@@ -183,11 +193,11 @@
 % 0.6 mm per topic; columns 11 mm wide, step 15 mm from x=6
 \foreach \i/\lab/\a/\b/\col in {0/Not started/0/45/fsWash,1/You said so/45/50/fsS2,2/Practising/50/51/fsSeq2,3/Proven/51/67/fsSeq4}{%
  \pgfmathsetmacro{\x}{4+\i*16}\pgfmathsetmacro{\ya}{6+\a*0.6}\pgfmathsetmacro{\yb}{6+\b*0.6}\pgfmathtruncatemacro{\n}{\b-\a}
- \fill[\col,rounded corners=1mm] (\x,\ya) rectangle (\x+12,\yb);
+ \fill[\col,rounded corners=0.6mm] (\x,\ya) rectangle (\x+12,\yb);
  \node[anchor=south,inner sep=0pt] at (\x+6,\yb+1.2) {\textbf{\fsNum{\n}}};
  \node[anchor=north,inner sep=0pt,text width=15mm,align=center] at (\x+6,4.5) {\lab};
  \ifnum\i<3 \draw[fs hair] (\x+12,\yb)--(\x+16,\yb);\fi}
-\fill[fsDecideInk,rounded corners=1mm] (68,6) rectangle (80,6+67*0.6);
+\fill[fsDecideInk,rounded corners=0.6mm] (68,6) rectangle (80,6+67*0.6);
 \node[anchor=south,inner sep=0pt] at (74,6+67*0.6+1.2) {\textbf{67}};
 \node[anchor=north,inner sep=0pt] at (74,4.5) {N01's map};
 \draw[fs axis] (2,6)--(82,6);
@@ -231,59 +241,51 @@
 % ============ F. The live agent moment: a hackathon moves the week (full width) ============
 % facts: docs/demo/CONTRACT.md section 3 (S037, real model): card text, Approve reply, Sat 24 kept free,
 % 1 h 8 of study moves to Fri 23 and Sun 25, after: Fri 1 h 42, Sun 1 h 39, week stays 480 of 480 min
-\newcommand{\alDay}[4]{% x, day, minutes (0 = kept free), right label
- \fill[fsPaper,rounded corners=2.8mm] (#1,0) rectangle (#1+34,25);
- \node[anchor=north west,inner sep=0pt] at (#1+3,22) {\textbf{#2}};
- \node[anchor=north east,inner sep=0pt] at (#1+31,22) {#4};
- \ifnum#3>0 \fill[fsS1,rounded corners=1mm] (#1+11,3) rectangle (#1+23,3+#3*0.1);\fi}
+\newcommand{\alDay}[4]{% x, day, minutes (0 = kept free), value label: a 26 mm paper tile, bar at 0.2 mm a minute
+ \fill[fsPaper,rounded corners=1.6mm] (#1,-4) rectangle (#1+26,34);
+ \node[anchor=north west,inner sep=0pt] at (#1+3,31) {\textbf{#2}};
+ \node[anchor=north east,inner sep=0pt] at (#1+23,31) {\fsNum{#4}};
+ \ifnum#3>0 \fill[fsS1,rounded corners=0.6mm] (#1+8,3) rectangle (#1+18,3+#3*0.2);\fi}
 \newcommand{\alHackathon}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-% 1. the ask
-\node[anchor=south west,inner sep=0pt] at (0,66) {\fsKicker{Student asks}};
-\node[fs card=fsPeople,anchor=north west,text width=40mm] (ask) at (0,63) {I have a hackathon this Saturday, can you move my plan around it?};
-\fill[fsPeopleSoft] ([xshift=5mm]ask.south west) -- ++(0,-3) -- ++(4,3) -- cycle;
-% 2. the proposal card, as the app draws it: the one thing at full strength
-\node[anchor=south west,inner sep=0pt] at (56,66) {\fsKicker{Plux proposes}};
-\fill[white,rounded corners=2.8mm] (56,63) rectangle (116,33);
-\draw[fsDecide,line width=1pt,rounded corners=2.8mm] (56,63) rectangle (116,33);
-\node[anchor=north west,inner sep=0pt,text width=54mm,align=left] at (59.5,59.5) {\textbf{Sat 24 Oct kept free for Hackathon}\\[2pt]\fsNote{1 h 8 of study moves to Fri 23 and Sun 25}};
-\node[rounded rectangle,fill=fsDecide,text=white,font=\fsSmall,inner xsep=3mm,inner ysep=1.3mm,anchor=south west] at (59.5,36) {Approve};
-\node[fs pill plain,anchor=south west] at (80,36) {Not now};
-% 3. the reply
-\node[anchor=south west,inner sep=0pt] at (128,66) {\fsKicker{Student approves}};
-\node[fs card=fsDecide,anchor=north west,text width=40mm] (done) at (128,63) {Done.\ Your plan has moved.};
-\fill[fsDecideSoft] ([xshift=-9mm]done.south east) -- ++(0,-3) -- ++(4,3) -- cycle;
-\draw[fs flow] (45.5,52)--(53.5,52);
-\draw[fs flow] (118.5,52)--(125.5,52);
-% the weekend after
-\node[anchor=south west,inner sep=0pt] at (0,27.5) {\fsKicker{The weekend after}\enspace\fsNote{study per day}};
-\alDay{0}{Fri 23}{102}{1 h 42}
-\alDay{40}{Sat 24}{0}{\fsNote{was 1 h 8}}
-\alDay{80}{Sun 25}{99}{1 h 39}
-\node[fs pill=fsPeople,anchor=north west] at (42.2,18.5) {Hackathon};
-\draw[fsInk2!55,dash pattern=on 2pt off 1.5pt,line width=0.6pt,rounded corners=1mm] (51,3) rectangle (63,3+68*0.1);
-\draw[fs back=fsS1] (50.5,6.5)--(24,6.5);
-\draw[fs back=fsS1] (63.5,6.5)--(90,6.5);
-\node[anchor=north west,inner sep=0pt,text width=44mm,align=left] at (128,22) {\fsBig{480 min}\\[3pt]\fsNote{in the week, before and after}};
-\fsSource{0}{-3}{174mm}{S037 on the real model, one ask in a fresh chat (demo contract, section 3).}
+% 1. the ask, as a chat bubble on the student's side
+\node[fs card=fsPeople,anchor=north east,text width=50mm] (ask) at (84,80) {I have a hackathon this Saturday, can you move my plan around it?};
+\fill[fsPeopleSoft] ([xshift=-6mm]ask.south east) -- ++(0,-2.6) -- ++(-3.6,2.6) -- cycle;
+% 2. Plux's proposal card, the one thing at full strength
+\fill[white,rounded corners=1.6mm] (0,64) rectangle (62,41);
+\draw[fsDecide,line width=1pt,rounded corners=1.6mm] (0,64) rectangle (62,41);
+\node[anchor=north west,inner sep=0pt,text width=56mm,align=left] at (3.2,60.6) {\textbf{Sat 24 kept free for Hackathon}\\[1.5pt]\fsNote{1 h 8 moves to Fri and Sun}};
+\node[rounded rectangle,fill=fsDecide,text=white,font=\fsSmall,inner xsep=3mm,inner ysep=1.3mm,anchor=south west] (ok) at (3.2,44) {Approve};
+\node[fs pill plain,anchor=south west] at (25,44) {Not now};
+% 3. the weekend after Approve
+\draw[fs flow=fsDecide] (ok.south) -- (ok.south |- 0,35.5);
+\alDay{0}{Fri}{102}{1 h 42}
+\alDay{29}{Sat}{0}{}
+\alDay{58}{Sun}{99}{1 h 39}
+\node[fs pill=fsPeople,anchor=center] at (42,23.5) {Hackathon};
+\draw[fsInk2!55,dash pattern=on 2pt off 1.5pt,line width=0.6pt,rounded corners=0.6mm] (37,3) rectangle (47,3+68*0.2);
+\node[anchor=north,inner sep=0pt,text=fsInk2] at (42,1.5) {was 1 h 8};
+\draw[fs back=fsS1] (36.5,7)--(21,7);
+\draw[fs back=fsS1] (47.5,7)--(63,7);
+\fsSource{0}{-6}{84mm}{The week stays at 480 min. S037 on the real model, one ask.}
 \end{tikzpicture}}
 
 % ============ G. Retrieval by programme, against the bar (one column) ============
 % facts: evals/retrieval_port/README.md: right item in top 3, 69 of 86 (bar 72): common 12/12, cs 21/22, me 13/16,
 % econ 7/10, design 9/13, founder 7/13; off-topic rows answered 1 of 60 (bar 0)
 \newcommand{\alRetrieval}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-% 0..100% over 50 mm from x=24
-\pgfmathsetmacro{\bx}{24+72/86*50}
-\foreach \y/\n/\k/\t/\c in {48/Common/12/12/fsMute,40/CSE/21/22/fsMute,32/Mechanical/13/16/fsS1,24/Economics/7/10/fsS1,16/Design/9/13/fsS1,8/Founder/7/13/fsS1}{%
- \pgfmathsetmacro{\w}{\k/\t*50}
- \fill[fsWash,rounded corners=1mm] (24,\y-2.4) rectangle (74,\y+2.4);
- \fill[\c,rounded corners=1mm] (24,\y-2.4) rectangle (24+\w,\y+2.4);
- \node[anchor=east,inner sep=0pt] at (22,\y) {\n};
- \node[anchor=west,inner sep=0pt] at (75.5,\y) {\fsNum{\k/\t}};}
-\draw[fsInk,line width=0.9pt] (\bx,4)--(\bx,53);
-\node[anchor=south,inner sep=0pt,text width=40mm,align=center] at (\bx,54) {bar: 72 of 86};
-\node[anchor=north west,inner sep=0pt,text width=84mm,align=left] at (0,1) {\textbf{69 of 86} found the right item in the top 3, \textbf{3 short} of the bar. Off-topic: 1 of 60 answered (bar 0).};
-\fsSource{0}{-9}{84mm}{evals/retrieval\_port/README.md. Blue: programmes under the bar's 84\%.}
+% \alMeter{ytop}{label}{n}{N}{bar}{right text}: 0..N over 84 mm; the bar is a thin ink tick
+\alMeter{46}{The right note is in the first 15}{80}{86}{80}{80 of 86}
+\alMeter{31}{It ranks in the top 3}{69}{86}{72}{69 of 86}
+\alMeter{16}{Off-topic questions turned away}{59}{60}{60}{59 of 60}
+\fsSource{0}{2}{84mm}{Ticks mark the bars. 86 questions with known answers, 60 off-topic.}
 \end{tikzpicture}}
+\newcommand{\alMeter}[6]{%
+ \node[anchor=north west,inner sep=0pt] at (0,#1) {#2};
+ \node[anchor=north east,inner sep=0pt] at (84,#1) {\textbf{\fsNum{#6}}};
+ \pgfmathsetmacro{\w}{#3/#4*84}\pgfmathsetmacro{\bx}{#5/#4*84}
+ \fill[fsWash,rounded corners=0.6mm] (0,#1-10) rectangle (84,#1-5.4);
+ \fill[fsS1,rounded corners=0.6mm] (0,#1-10) rectangle (\w,#1-5.4);
+ \draw[fsInk,line width=0.9pt] (\bx,#1-11.2)--(\bx,#1-4.2);}
 
 % ============ H. Transcript reading under bad photos (one column) ============
 % facts: evals/t205/results/RESULTS.md section 2 (made-up transcripts, 8 kinds x 3 layouts, 4 Dec); photo bar 85% from section 1
@@ -295,12 +297,11 @@
 \foreach \y/\n/\v in {68/PDF/100,61.5/Phone photo/100,48/Dust and grain/100,41.5/Phone EXIF turn/100,35/Upside down/100,28.5/Very dark/99,22/Sideways left/87.5,15.5/Sideways right/83,9/Heavy blur/27.5,2.5/{600 px, JPEG 30}/21.4}{%
  \pgfmathsetmacro{\w}{\v/100*38}
  \pgfmathparse{\v<85?1:0}\ifnum\pgfmathresult=1 \def\col{fsS1}\else\def\col{fsMute}\fi
- \fill[fsWash,rounded corners=1mm] (34,\y-2.3) rectangle (72,\y+2.3);
- \fill[\col,rounded corners=1mm] (34,\y-2.3) rectangle (34+\w,\y+2.3);
+ \fill[fsWash,rounded corners=0.6mm] (34,\y-2.3) rectangle (72,\y+2.3);
+ \fill[\col,rounded corners=0.6mm] (34,\y-2.3) rectangle (34+\w,\y+2.3);
  \node[anchor=east,inner sep=0pt] at (32,\y) {\n};
  \node[anchor=west,inner sep=0pt] at (73.5,\y) {\fsNum{\v}\%};}
 \draw[fsInk,line width=0.9pt] (\bx,-1.5)--(\bx,73);
 \node[anchor=south,inner sep=0pt] at (\bx,74) {bar 85\%};
-\node[fs pill=fsPeople,anchor=north west] at (0,-4) {Every row waits for the student's Confirm};
-\fsSource{0}{-12}{84mm}{Made-up transcripts, 3 and 4 Dec (evals/t205).}
+\fsSource{0}{-4}{84mm}{Test transcripts, 3 and 4 Dec (evals/t205).}
 \end{tikzpicture}}

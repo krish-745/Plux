@@ -2,21 +2,21 @@
 
 Values live in `figstyle.tex`; the diagram studio (`report/IIT_5709_diagram_studio.html`) uses the same tokens. These are the rules.
 
-The look is the Plux design system, printed: friendly, soft and rounded, in the app's own colours. Every figure is TikZ (or a PDF with live text), so the PDF stays machine-readable: real text, selectable and searchable, with no rasters.
+The look is the Plux design system, printed: friendly and soft, lightly rounded, in the app's own colours. Every figure is TikZ (or a PDF with live text), so the PDF stays machine-readable: real text, selectable and searchable, with no rasters.
 
 ## Page fit
 - Full width 17.4 cm (`figure*`), one column 8.4 cm. Draw 1:1 at that width; never `\resizebox` a figure that has text.
-- Four steps of hierarchy, set once in `figstyle.tex`: one display number (`\fsBig`, 20 pt, at most one per figure); headings and names (10 pt bold ink, `\fsKicker`); content (10 pt ink); support (9 pt ink2: `\fsNote`, pills, tags). The source line is the quietest text: 8.5 pt ink2, centred.
+- **Nothing below 10 pt**, in figures as in the text (body line spacing 1.15). Hierarchy comes from weight, ink and the Allo cuts, not from size. Four steps, set once in `figstyle.tex`: one display number (`\fsBig`, 20 pt, Allo Display 720, at most one per figure); headings and names (10 pt bold ink, `\fsKicker`); content (10 pt regular ink); support (10 pt Allo Note 360 in ink2: `\fsNote`, pills, tags and the centred source line).
+- The cuts are static instances of the Allo variable font (axes opsz, wght, ROND; the file name gives them): Text 14-420-40 (body), Label 14-640-60 (bold), Note 12-360-40 (support), Display 28-720-60 (the one big number).
 - Captions are one sentence: the finding and its number. Report captions are small and centred (`caption` package). Inside a figure, never a paragraph: if it needs explaining, the drawing is wrong.
 - No source tags or badges on data ("AISHE", "assumed"): say it once in the source line.
 - Fill the slot. Draw a one-column figure at 84 mm, not a full-width one with an empty half.
 - Sentence case everywhere, kickers too (`\fsKicker`: bold, ink2). No em dashes. Use the real × and ….
 
 ## Shape
-- Cards are filled, not outlined: a pastel fill in the role colour with that role's ink for text (`fs card=<role>`). Corners 2.8 mm.
-- Zones are paper with 4 mm corners (`fs zone`). Chips and verdicts are full pills (`fs pill=<role>`).
-- At most one loud card per figure (`fs loud`: strong fill, white text). It's the thing the figure is about.
-- Bars and tracks have rounded ends. Waffle squares and week blocks have small rounded corners.
+- Don't round too much. Cards are filled, not outlined: a pastel fill in the role colour with that role's ink for text (`fs card=<role>`). Corners 1.6 mm.
+- Zones are paper with 2.2 mm corners (`fs zone`). Full pills only for true chips: a verdict, a button, a tag in the UI (`fs pill=<role>`).
+- Bars and tracks get a small 0.6 mm radius at the ends, never a round cap. Waffle squares and week blocks: 0.3 to 0.4 mm.
 - Lines are soft: round caps and joins, 0.9 pt arrows with round stealth heads (`fs flow`), 0.5 pt leaders. Return paths are dashed.
 - No shadows, gradients, glow, gloss, skeuomorphic props or thick left stripes. The finish is matte, like the app.
 

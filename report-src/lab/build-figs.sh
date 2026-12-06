@@ -13,7 +13,7 @@ pre='\documentclass[border=6pt,varwidth=19cm]{standalone}
 \let\small\normalsize \let\footnotesize\normalsize \let\scriptsize\normalsize \let\tiny\normalsize
 \usetikzlibrary{arrows.meta}
 \definecolor{lnAcc}{HTML}{254B84}\definecolor{lnSec}{HTML}{457958}\definecolor{lnInk}{HTML}{1E1E1E}\definecolor{lnPaper}{HTML}{F4F1EC}
-\makeatletter\def\input@path{{'"$here"'/}}\makeatother\graphicspath{{'"$here"'/}}\setlength{\parindent}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000'
+\newcommand\fsFontPath{'"$here"'/fonts/}\makeatletter\def\input@path{{'"$here"'/}}\makeatother\graphicspath{{'"$here"'/}}\setlength{\parindent}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000'
 one(){ # src macro id   (ONLY=cs- builds just the ids starting with cs-)
   case "$3" in "${ONLY:-}"*) ;; *) return ;; esac
   f="$tmp/$3.tex"

@@ -4,7 +4,7 @@
 % composite student in \figSemester, which the caption marks as illustrative.
 
 % Track with a filled share: \cfTrack{x}{y}{width}{n}{N}{colour}
-\newcommand{\cfTrack}[6]{\pgfmathsetmacro{\cfw}{#3*#4/#5}\fill[fsWash,rounded corners=1.5mm] (#1,#2) rectangle ++(#3,3);\fill[#6,rounded corners=1.5mm] (#1,#2) rectangle ++(\cfw,3);}
+\newcommand{\cfTrack}[6]{\pgfmathsetmacro{\cfw}{#3*#4/#5}\fill[fsWash,rounded corners=0.6mm] (#1,#2) rectangle ++(#3,3);\fill[#6,rounded corners=0.6mm] (#1,#2) rectangle ++(\cfw,3);}
 
 % ---------- (1) Journey map ----------
 % \cfCall{x}{title}{text}{n}{leader x}{dip y}
@@ -14,31 +14,31 @@
  \draw[fs leader] (#5,70.5) -- (#5,#6+2.4);}
 
 \newcommand{\figJourney}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-\draw[fsPaper,line width=10pt,line cap=round] (4,54)--(166,54);
-\draw[fsS1,line width=1.4pt,-{Stealth[length=2.4mm]}] plot[smooth] coordinates {(4,54)(18,54.5)(31,46)(44,54)(66,54.5)(87,46)(104,54)(125,54.5)(143,46)(156,54)(168,55)};
-\foreach \x in {31,87,143}{\node[fs dot=fsS1] at (\x,46) {};}
-\cfCall{4}{Goals move (Q9)}{49 of 92 changed their main goal; 22 did so twice or more.}{49}{31}{46}
-\cfCall{60}{Plans break (Q15)}{64 of 92 dropped a plan last term; 30 did so twice or more.}{64}{87}{46}
-\cfCall{116}{Proof is missing (Q16)}{58 of 92 sat no mock or timed set in three months.}{58}{143}{46}
-\node[anchor=north,text=fsInk2] at (31,42) {\textbf{1}\enspace Pick a goal};
-\node[anchor=north,text=fsInk2] at (87,42) {\textbf{2}\enspace Plan the term};
-\node[anchor=north,text=fsInk2] at (143,42) {\textbf{3}\enspace Practise under a clock};
-\draw[fs axis] (4,28)--(166,28);
-\foreach \x/\lab/\n in {20/First year/15,66/Second year/33,112/Third year/36,158/Fourth year/6}{%
- \draw[fs axis] (\x,28)--(\x,29.5);
- \node[anchor=south] at (\x,30) {\lab};
- \pgfmathsetmacro{\hh}{\n*0.25}
- \fill[fsMute,rounded corners=1mm] (\x-9,27) rectangle (\x+9,27-\hh);
- \node[anchor=north,text=fsInk2] at (\x,15.5) {\fsNum{\n} answers};}
-\fsSource{0}{9}{170mm}{Survey, 92 students. Grey columns: who answered, by year (Q1). The three stages sit along the years for illustration only.}
+% one column. The path through the degree breaks three times; under each break, the 92 students as a waffle.
+\fill[fsPaper,rounded corners=2.2mm] (0,-1) rectangle (84,57);
+\foreach \a/\b in {3/10.6,17.4/38.6,45.4/66.6,73.4/81}{\draw[fsS1,line width=2.4pt,line cap=round] (\a,45)--(\b,45);}
+\draw[fsS1,line width=2.4pt,-{Stealth[length=3.2mm,width=3mm,round]}] (73.4,45)--(82.6,45);
+\foreach \x in {14,42,70}{\draw[fsInk2,line width=0.9pt,line cap=round] (\x-1.9,42.4)--(\x-0.5,47.6) (\x+0.5,42.4)--(\x+1.9,47.6);}
+\cfBreak{14}{Goal}{49}{changed goal}
+\cfBreak{42}{Plan}{64}{dropped a plan}
+\cfBreak{70}{Proof}{58}{no timed test}
+\fsSource{0}{-4}{84mm}{Survey of 92 students (Q9, Q15, Q16). One square is one student.}
 \end{tikzpicture}}
+% \cfBreak{x}{stage}{n}{what}: stage name over the break; under it the count and a 92-square waffle (10 x 10 minus 8)
+\newcommand{\cfBreak}[4]{%
+ \node[anchor=south,inner sep=0pt] at (#1,50.4) {\fsKicker{#2}};
+ \node[anchor=north,inner sep=0pt] at (#1,39) {{\fontsize{16}{18}\selectfont\fsDisplayFace #3}\,\fsNote{of 92}};
+ \foreach \i in {0,...,91}{\pgfmathtruncatemacro{\r}{int(\i/10)}\pgfmathtruncatemacro{\c}{mod(\i,10)}%
+  \ifnum\i<#3 \def\col{fsS1}\else\def\col{white}\fi
+  \fill[\col,rounded corners=0.3mm] (#1-11.9+\c*2.4,30.2-\r*2.4) rectangle ++(2,2);}
+ \node[anchor=north,inner sep=0pt,text=fsInk2] at (#1,5.4) {#4};}
 
 % ---------- (2) Evidence to decision flow ----------
 % \cfFlow{x1}{x2}{top1}{bot1}{top2}{bot2}
 \newcommand{\cfFlow}[6]{\pgfmathsetmacro{\xm}{(#1+#2)/2}%
  \fill[fsDecideSoft!45] (#1,#3) .. controls (\xm,#3) and (\xm,#5) .. (#2,#5) -- (#2,#6) .. controls (\xm,#6) and (\xm,#4) .. (#1,#4) -- cycle;}
 % \cfBox{x}{top}{bot}{fill}{text colour}{text}
-\newcommand{\cfBox}[6]{\fill[#4,rounded corners=2.8mm] (#1,#3+0.6) rectangle ++(44,#2-#3-1.2);\node[anchor=west,text width=40mm,text=#5,align=left] at (#1+2.5,#3/2+#2/2) {#6};}
+\newcommand{\cfBox}[6]{\fill[#4,rounded corners=1.6mm] (#1,#3+0.6) rectangle ++(44,#2-#3-1.2);\node[anchor=west,text width=40mm,text=#5,align=left] at (#1+2.5,#3/2+#2/2) {#6};}
 
 \newcommand{\figFlow}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
 \node[anchor=south west] at (0,95) {\fsKicker{Finding, of 92}};
@@ -76,7 +76,7 @@
 \newcommand{\cfMark}[4]{\ifnum#1=1 \fill[#2] (#3-1.8,#4) circle(1.5);\else\draw[#2,line width=0.6pt] (#3-1.8,#4) circle(1.5);\fi}
 \newcommand{\cfRow}[9]{%
  \node[anchor=west,text width=52mm] at (0,#1) {#2};
- \fill[#3,rounded corners=2.2mm] (54,#1-4.1) rectangle (94,#1+4.1);\fill[#3,rounded corners=2.2mm] (96,#1-4.1) rectangle (136,#1+4.1);
+ \fill[#3,rounded corners=1.2mm] (54,#1-4.1) rectangle (94,#1+4.1);\fill[#3,rounded corners=1.2mm] (96,#1-4.1) rectangle (136,#1+4.1);
  \cfMark{#5}{#4}{58}{#1}\node[anchor=west,text=#4] at (59.5,#1) {#6};
  \cfMark{#7}{#4}{100}{#1}\node[anchor=west,text=#4] at (101.5,#1) {#8};
  \node[rounded rectangle,fill=#3,text=#4,inner xsep=2.4mm,inner ysep=1.1mm,anchor=west] at (139,#1) {#9};}
@@ -99,39 +99,41 @@
 \end{tikzpicture}}
 
 % ---------- (4) One student's semester (illustrative composite) ----------
-\newcommand{\cfWk}[1]{(26+#1*10.4-10.4)}
+% column centre of week #1 (15 = the exam), 10 mm a week from x=24
+\newcommand{\cfWk}[1]{(24+#1*10-5)}
+% \cfSess{week}{lane base y}{count}{style: 1 solid, 2 ghost}{colour}: study sessions stacked as small blocks
+\newcommand{\cfSess}[5]{\foreach \k in {1,...,#3}{%
+ \ifnum#4=1 \fill[#5,rounded corners=0.4mm] ({24+#1*10-8},{#2+(\k-1)*4}) rectangle ++(6,3.2);
+ \else \draw[fsInk2!45,line width=0.5pt,dash pattern=on 1pt off 1pt,rounded corners=0.4mm] ({24+#1*10-8},{#2+(\k-1)*4}) rectangle ++(6,3.2);\fi}}
 \newcommand{\figSemester}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-\fill[fsStopSoft,rounded corners=2.2mm] (26+5*10.4,32) rectangle (26+6*10.4,58);
-\node[anchor=west] at (0,54) {\fsKicker{As written}};\node[anchor=west] at (0,36) {\fsKicker{With Plux}};
-\draw[fs hair] (26,45)--(171.6,45);
-\foreach \w in {1,...,14}{\node[anchor=center,fill=white,inner sep=1pt,text=fsInk2] at ({26+\w*10.4-5.2},45) {\fsNum{\w}};}
-\node[anchor=east,text=fsInk2] at (24,45) {Week};
-% as written
-\foreach \w in {1,2,3,4,5}{\foreach \k in {0,1,2}{\fill[fsMute,rounded corners=0.8mm] ({26+(\w-1)*10.4+1+\k*3.1},51.5) rectangle ++(2.6,5);}}
-\foreach \w in {7,...,14}{\foreach \k in {0,1,2}{\draw[fsInk2!50,line width=0.5pt,dash pattern=on 1pt off 1pt,rounded corners=0.8mm] ({26+(\w-1)*10.4+1+\k*3.1},51.5) rectangle ++(2.6,5);}}
-\draw[fsStop,line width=1.2pt] (26+5*10.4+3.6,52)--(26+5*10.4+6.8,56);\draw[fsStop,line width=1.2pt] (26+5*10.4+3.6,56)--(26+5*10.4+6.8,52);
-% with Plux
-\foreach \w in {1,2,3,4,5}{\foreach \k in {0,1,2}{\fill[fsS1,rounded corners=0.8mm] ({26+(\w-1)*10.4+1+\k*3.1},33.5) rectangle ++(2.6,5);}}
-\foreach \w in {7,8,9,10,11,12,13,14}{\foreach \k in {0,1}{\fill[fsS1,rounded corners=0.8mm] ({26+(\w-1)*10.4+1+\k*3.1},34.2) rectangle ++(2.6,3.6);}}
-\fill[fsCheck] (26+8*10.4+8.6,36) circle (2.1);
-\fill[fsCheck] (26+12*10.4+8.6,36) circle (2.1);
-\draw[fs flow=fsS1] (26+5*10.4+2,36)--(26+6*10.4+0.6,36);
-% top callouts
-\draw[fs leader] (26+10.4,57)--(36.4,64);
-\node[anchor=south west,text width=44mm,align=left] at (26,64) {\textbf{Week 1.} A term plan is made.};
-\draw[fs leader] (26+5.5*10.4,57)--(26+5.5*10.4,68);
-\node[anchor=south west,text width=62mm,align=left] at (76,68) {{\color{fsStop}\textbf{Week 6.}} Midterms and a club event fill the week. The plan is dropped, with no way back in.};
-% bottom callouts
-\draw[fs leader] (88,32)--(88,25);
-\node[anchor=north west,text width=38mm,align=left] at (52,25) {\textbf{Week 7.} One tap replans from where the student is.};
-\draw[fs leader] (117.8,32)--(117.8,25);
-\node[anchor=north west,text width=36mm,align=left] at (94,25) {{\color{fsCheck}\textbf{Week 9.}} A short timed set.};
-\draw[fs leader] (159.4,32)--(159.4,25);
-\node[anchor=north west,text width=38mm,align=left] at (134,25) {{\color{fsCheck}\textbf{Week 13.}} A mock before the exam.};
-\node[anchor=west,text=fsInk2] at (0,3) {Across the survey};
-\cfTrack{40}{1.5}{60}{64}{92}{fsStop}
-\node[anchor=west] at (102,3) {\textbf{64 of 92} dropped a plan (Q15)};
-\node[anchor=south west,text=fsInk2] at (0,76) {Illustrative composite student};
+% lanes
+\fill[fsPaper,rounded corners=1.6mm] (0,36) rectangle (174,55);
+\fill[fsDecideSoft!45,rounded corners=1.6mm] (0,13) rectangle (174,32);
+\node[anchor=west,text width=20mm] at (2.5,45.5) {\fsKicker{On paper}};
+\node[anchor=west,text width=20mm] at (2.5,22.5) {\fsKicker{With Plux}};
+% the week that breaks plans: one grey band across both lanes
+\fill[fsInk,opacity=0.09,rounded corners=1.2mm] (74.6,10.5) rectangle (83.4,57.5);
+\node[anchor=south,inner sep=0pt] at (79,59.2) {\textbf{Midterms and a fest}};
+\fill[fsCheckSoft,rounded corners=1.2mm] (164.6,10.5) rectangle (173.4,57.5);
+% week numbers
+\foreach \w in {1,...,14}{\node[anchor=north,inner sep=0pt,text=fsInk2] at ({24+\w*10-5},8.6) {\fsNum{\w}};}
+\node[anchor=north,inner sep=0pt] at (169,8.6) {\textbf{Exam}};
+% on paper: five good weeks, a dropped week, then a plan nobody follows
+\foreach \w in {1,...,5}{\cfSess{\w}{39.5}{3}{1}{fsMute}}
+\draw[fsStop,line width=1.3pt] (76.6,42.5)--(81.4,48.5) (76.6,48.5)--(81.4,42.5);
+\foreach \w in {7,...,14}{\cfSess{\w}{39.5}{3}{2}{}}
+\draw[fsInk2!50,line width=0.8pt,dash pattern=on 1.2pt off 1.2pt] (169,45.5) circle (3);
+% with Plux: the plan bends instead of breaking
+\foreach \w in {1,...,5}{\cfSess{\w}{16.5}{3}{1}{fsS1}}
+\cfSess{6}{16.5}{1}{1}{fsS1}
+\foreach \w in {7,...,14}{\cfSess{\w}{16.5}{2}{1}{fsS1}}
+\node[rounded rectangle,fill=fsDecide,text=white,font=\fsSmall,inner xsep=2.2mm,inner ysep=0.9mm] at (79,27.6) {1 tap};
+\foreach \w/\l in {9/timed set,13/mock}{%
+ \fill[fsCheck] ({24+\w*10-5},27.4) circle (1.6);
+ \node[anchor=west,inner sep=0pt,text=fsCheckInk] at ({24+\w*10-2.6},27.4) {\fsSmall\l};}
+\fill[fsCheck] (169,22.5) circle (3.4);
+\draw[white,line width=1.2pt] (167.4,22.6)--(168.6,21.3)--(170.8,24);
+\fsSource{0}{2}{174mm}{An illustrative student's term. In the survey, 64 of 92 dropped a plan last term (Q15).}
 \end{tikzpicture}}
 
 % ---------- (5) Tools waffles ----------
@@ -140,41 +142,47 @@
 \newcommand{\cfWaffle}[6]{%
  \node[anchor=south west] at (#1,#2+1) {\textbf{#4}};
  \foreach \i in {0,...,91}{\pgfmathtruncatemacro{\r}{int(\i/10)}\pgfmathtruncatemacro{\c}{mod(\i,10)}%
-  \ifnum\i<#3 \fill[#6,rounded corners=0.9mm] (#1+\c*3.6,#2-\r*3.6-3.1) rectangle ++(3.1,3.1);\else \fill[fsWash,rounded corners=0.9mm] (#1+\c*3.6,#2-\r*3.6-3.1) rectangle ++(3.1,3.1);\fi}
+  \ifnum\i<#3 \fill[#6,rounded corners=0.4mm] (#1+\c*3.6,#2-\r*3.6-3.1) rectangle ++(3.1,3.1);\else \fill[fsWash,rounded corners=0.4mm] (#1+\c*3.6,#2-\r*3.6-3.1) rectangle ++(3.1,3.1);\fi}
  \node[anchor=north west,text width=17mm,align=left] at (#1+37.5,#2) {\cfNum{#6}{#3}\\{\color{fsInk2}of 92, #5}};}
 
 \newcommand{\figWaffles}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-\cfWaffle{0}{84}{72}{AI chat tools}{78\%}{fsS1}
-\cfWaffle{58}{84}{63}{YouTube}{68\%}{fsMute}
-\cfWaffle{116}{84}{39}{Coding sites}{42\%}{fsMute}
-\cfWaffle{0}{40}{36}{Textbooks}{39\%}{fsMute}
-\cfWaffle{58}{40}{20}{Seniors' notes}{22\%}{fsMute}
-\cfWaffle{116}{40}{7}{Coaching}{8\%}{fsMute}
-\fsSource{0}{0}{170mm}{One square is one of 92 students. Students could pick several tools (Q21).}
+% one column. Each tool is a strip of 92 students (4 rows, filled column by column), so the strips read as bars.
+\cfStrip{50}{AI chat tools}{72}{fsS1}
+\cfStrip{40.5}{YouTube}{63}{fsMute}
+\cfStrip{31}{Coding sites}{39}{fsMute}
+\cfStrip{21.5}{Textbooks}{36}{fsMute}
+\cfStrip{12}{Seniors' notes}{20}{fsMute}
+\cfStrip{2.5}{Coaching}{7}{fsMute}
+\fsSource{0}{-2.5}{84mm}{One square is one of 92 students; several picks allowed (Q21).}
 \end{tikzpicture}}
+% \cfStrip{ytop}{tool}{n}{colour}: name and count on one line, 46 x 2 squares under it
+\newcommand{\cfStrip}[4]{%
+ \node[anchor=south west,inner sep=0pt] at (0,#1+0.8) {#2};
+ \node[anchor=south east,inner sep=0pt] at (84,#1+0.8) {\ifx#4fsS1\textbf{\fsNum{#3}}\else\fsNum{#3}\fi\,\fsNote{of 92}};
+ \foreach \i in {0,...,91}{\pgfmathtruncatemacro{\c}{int(\i/2)}\pgfmathtruncatemacro{\r}{mod(\i,2)}%
+  \ifnum\i<#3 \def\col{#4}\else\def\col{fsWash}\fi
+  \fill[\col,rounded corners=0.3mm] (\c*1.832,#1-\r*1.832-1.5) rectangle ++(1.5,1.5);}}
 
 % ---------- (6) Goal families with callouts ----------
-\newcommand{\cfGoalRow}[4]{\node[anchor=east] at (42,#1) {#2};\pgfmathsetmacro{\ge}{44+#3*1.7}\fill[#4,rounded corners=1.2mm] (44,#1-2.5) rectangle (\ge,#1+2.5);\node[anchor=west] at (\ge+1.2,#1) {\fsNum{#3}};}
+\newcommand{\cfGoalRow}[4]{\node[anchor=east,inner sep=0pt] at (29,#1) {#2};\pgfmathsetmacro{\ge}{31+#3*1.45}\fill[#4,rounded corners=0.6mm] (31,#1-2.3) rectangle (\ge,#1+2.3);\node[anchor=west,inner sep=0pt] at (\ge+1.4,#1) {\fsNum{#3}};}
 \newcommand{\figGoals}{\begin{tikzpicture}[x=1mm,y=1mm,fs]
-\node[anchor=south west] at (0,90) {\fsKicker{Main goal}\enspace\fsNote{students out of 92, Q5}};
-\cfGoalRow{84}{Software or IT}{29}{fsS1}
-\cfGoalRow{76}{AI, ML or data}{19}{fsS1}
-\cfGoalRow{68}{Undecided}{10}{fsMute}
-\cfGoalRow{60}{Quant or finance}{7}{fsMute}
-\cfGoalRow{52}{Product or MBA}{7}{fsMute}
-\cfGoalRow{44}{Civil services}{5}{fsMute}
-\cfGoalRow{36}{Core engineering}{5}{fsMute}
-\draw[fs leader] (101,86.5)--(103,86.5)--(103,73.5)--(101,73.5);
-\draw[fs leader] (103,80)--(106,80);
-\node[anchor=west,text width=65mm,align=left] at (107,80) {\textbf{Software and AI: 48 of 92 (52\%).} Half the students aim at one of the two.};
-\draw[fs leader] (69,68)--(76,68);
-\node[anchor=west,text width=94mm,align=left] at (77,66) {\textbf{10 of 92 (11\%) have no main goal yet.} Plux starts them with exploring.};
-\node[anchor=south west] at (0,25) {\fsKicker{Has the main goal changed?}\enspace\fsNote{Q9}};
-\pgfmathsetmacro{\wa}{172*43/92}\pgfmathsetmacro{\wb}{172*70/92}
-\fill[fsWash,rounded corners=2.2mm] (0,14) rectangle (\wa-0.5,22);\fill[fsSeq2,rounded corners=2.2mm] (\wa+0.5,14) rectangle (\wb-0.5,22);\fill[fsSeq4,rounded corners=2.2mm] (\wb+0.5,14) rectangle (172,22);
-
-\node[anchor=center] at (\wa/2,18) {Never 43};\node[anchor=center] at ({(\wa+\wb)/2},18) {Once \fsNum{27}};\node[anchor=center,white] at ({(\wb+172)/2},18) {Twice or more 22};
-\draw[fs leader] (\wa,24.5)--(172,24.5);
-\node[anchor=south east,align=right] at (172,25.5) {\textbf{49 of 92 (53\%) changed it at least once.}};
-\fsSource{0}{10}{170mm}{Survey, 92 students. Q5 lists options with 5 or more answers. No question asks the starting goal, so no flow between goals is drawn.}
+% one column: the main goal (Q5), then whether it changed (Q9)
+\node[anchor=south west,inner sep=0pt] at (0,76) {\fsKicker{Main goal}};
+\cfGoalRow{70}{Software or IT}{29}{fsS1}
+\cfGoalRow{63}{AI, ML or data}{19}{fsS1}
+\cfGoalRow{56}{Undecided}{10}{fsMute}
+\cfGoalRow{49}{Quant or finance}{7}{fsMute}
+\cfGoalRow{42}{Product or MBA}{7}{fsMute}
+\cfGoalRow{35}{Civil services}{5}{fsMute}
+\cfGoalRow{28}{Core engineering}{5}{fsMute}
+\draw[fs leader] (77,72.4)--(78.6,72.4)--(78.6,60.6)--(77,60.6);
+\node[anchor=north east,inner sep=0pt,align=right] at (84,56.5) {{\fontsize{16}{18}\selectfont\fsDisplayFace 48}\\[1pt]\fsNote{half aim at}\\\fsNote{software or AI}};
+\draw[fs leader] (78.6,66.5)--(81.5,66.5)--(81.5,57.5);
+\node[anchor=south west,inner sep=0pt] at (0,15) {\fsKicker{Changed main goal}};
+\node[anchor=south east,inner sep=0pt] at (84,15) {\textbf{49 of 92}};
+\pgfmathsetmacro{\wa}{84*43/92}\pgfmathsetmacro{\wb}{84*70/92}
+\fill[fsWash,rounded corners=1.2mm] (0,0) rectangle (\wa-0.4,7.5);\fill[fsSeq2,rounded corners=1.2mm] (\wa+0.4,0) rectangle (\wb-0.4,7.5);\fill[fsSeq4,rounded corners=1.2mm] (\wb+0.4,0) rectangle (84,7.5);
+\node at (\wa/2,3.75) {\fsNum{43}};\node at ({(\wa+\wb)/2},3.75) {\fsNum{27}};\node[white] at ({(\wb+84)/2},3.75) {\fsNum{22}};
+\node[anchor=south west,inner sep=0pt,text=fsInk2] at (0.6,8.6) {\fsSmall never};\node[anchor=south west,inner sep=0pt,text=fsInk2] at (\wa+1,8.6) {\fsSmall once};\node[anchor=south east,inner sep=0pt,text=fsInk2] at (84,8.6) {\fsSmall twice or more};
+\fsSource{0}{-3.5}{84mm}{Survey of 92 students (Q5, Q9). Options with 5 or more answers.}
 \end{tikzpicture}}

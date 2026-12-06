@@ -86,9 +86,9 @@
  \pgfmathsetmacro{\py}{\ch*0.115}
  \ifnum#4<2 \def\cdPl{cdPlateNew}\def\cdTx{cdSoft}\else\def\cdPl{cdPlate}\def\cdTx{cdPaper}\fi
  \ifnum#4=5 \def\cdPl{cdStock!70!cdGold}\fi
- \fill[\cdPl,rounded corners=1.4mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);
- \ifnum#4=4 \draw[cdFam!70!cdPlate,line width=0.6pt,rounded corners=1.4mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);\fi
- \ifnum#4=5 \draw[cdGold,line width=0.6pt,rounded corners=1.4mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);\fi
+ \fill[\cdPl,rounded corners=0.6mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);
+ \ifnum#4=4 \draw[cdFam!70!cdPlate,line width=0.6pt,rounded corners=0.6mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);\fi
+ \ifnum#4=5 \draw[cdGold,line width=0.6pt,rounded corners=0.6mm] (\cw*0.08,\py) rectangle (\cw*0.92,\py+0.62);\fi
  \node[anchor=west,inner sep=0,text=\cdTx,font=\bfseries] at (\cw*0.08+0.13,\py+0.31) {#5};
  \ifnum#4=5 \cdStar{\cw*0.92-0.2}{\py+0.31}{0.14}{cdGoldHi}\else \cdMark{\cw*0.92-0.2}{\py+0.31}{#4}{0.22}\fi
 \end{scope}}
@@ -106,8 +106,8 @@
  \draw[cdFam!78!black,line width={(\cw*0.018)*1cm},rounded corners={(\cr-\cw*0.009)*1cm}] (\cw*0.009,\cw*0.009) rectangle (\cw-\cw*0.009,\ch-\cw*0.009);
  % plate
  \pgfmathsetmacro{\py}{\ch*0.47-0.36}
- \fill[cdPlate,rounded corners=1.6mm] (\cw*0.07,\py) rectangle (\cw*0.93,\py+0.72);
- \draw[cdFam!70!cdPlate,line width=0.6pt,rounded corners=1.6mm] (\cw*0.07,\py) rectangle (\cw*0.93,\py+0.72);
+ \fill[cdPlate,rounded corners=0.6mm] (\cw*0.07,\py) rectangle (\cw*0.93,\py+0.72);
+ \draw[cdFam!70!cdPlate,line width=0.6pt,rounded corners=0.6mm] (\cw*0.07,\py) rectangle (\cw*0.93,\py+0.72);
  \coordinate (cdPlateL) at (\cw*0.07,\py+0.36);
  \node[anchor=west,inner sep=0,text=cdPaper,font=\bfseries] at (\cw*0.07+0.25,\py+0.36) {Recursion};
  \foreach \k/\hh in {0/0.45,1/0.72,2/1.0}{\fill[\ifnum\k<2 cdFam\else cdPaper!16!cdPlate\fi,rounded corners=0.3pt]
@@ -121,7 +121,7 @@
  \coordinate (cdMoves) at (\cw*0.08+0.1,\py-0.86);
  % the foot: stands on, shaky on, counts for
  \pgfmathsetmacro{\fy}{\py-2.12}
- \fill[black,opacity=0.28,rounded corners=1.6mm] (\cw*0.06,\fy-0.5) rectangle (\cw*0.94,\fy+0.42);
+ \fill[black,opacity=0.28,rounded corners=0.6mm] (\cw*0.06,\fy-0.5) rectangle (\cw*0.94,\fy+0.42);
  \pgfmathsetmacro{\fc}{\cw*0.88/3}
  \foreach \k in {1,2}{\draw[white,opacity=0.09,line width=0.5pt] (\cw*0.06+\fc*\k,\fy-0.38) -- (\cw*0.06+\fc*\k,\fy+0.3);}
  \foreach \k/\a/\b in {0/Stands on/Arrays,1/Shaky on/Deep stacks,2/Counts for/2 goals}{
@@ -179,19 +179,19 @@
  \cdFront{0}{0}{\W}
  \cdBackFace{10.8}{0}{\W}
  \tikzset{cdcall/.style={anchor=west,align=left,text width=3.55cm,inner sep=0}}
- \node[cdcall] (a1) at (6.95,7.75) {\textbf{The creature,} one per skill. It breaks out of its window once proven.};
+ \node[cdcall] (a1) at (6.95,7.75) {\textbf{Creature}\\\fsNote{one per skill}};
  \draw[fs leader] ([xshift=-2pt]a1.west) -- (5.75,7.75);
- \node[cdcall] (a2) at (6.95,5.5) {\textbf{Name plate.} Three bars show the level reached.};
+ \node[cdcall] (a2) at (6.95,5.5) {\textbf{Level}\\\fsNote{three bars}};
  \draw[fs leader] ([xshift=-2pt]a2.west) -- (6.0,5.2) -- (6.0,4.33);
- \node[cdcall] (a3) at (6.95,3.25) {\textbf{Three checks,} filled when passed.};
+ \node[cdcall] (a3) at (6.95,3.25) {\textbf{Checks}\\\fsNote{filled when passed}};
  \draw[fs leader] ([xshift=-2pt]a3.west) -- (5.9,3.25);
- \node[cdcall] (a4) at (6.95,1.85) {\textbf{What it stands on,} and where it is still shaky.};
+ \node[cdcall] (a4) at (6.95,1.85) {\textbf{Foot}\\\fsNote{what it stands on}};
  \draw[fs leader] ([xshift=-2pt]a4.west) -- (6.15,1.85);
- \node[cdcall] (a5) at (6.95,0.5) {\textbf{Course and proof mark.} The mark is a shape.};
+ \node[cdcall] (a5) at (6.95,0.5) {\textbf{Proof mark}};
  \draw[fs leader] ([xshift=-2pt]a5.west) -- (6.28,0.5);
  \draw[fs flow=fsInk2,line width=0.8pt] (7.6,9.05) to[bend left=14] node[midway,above=1pt,text=fsInk2,inner sep=1pt] {turn over} (10.5,9.05);
- \node[anchor=north west,text=fsInk2,inner sep=0] at (0,-0.25) {\textbf{Front}\enspace the Recursion sample, Proven at Intermediate};
- \node[anchor=north west,text=fsInk2,inner sep=0] at (10.8,-0.25) {\textbf{Back}\enspace the record, written by code};
+ \node[anchor=north west,text=fsInk2,inner sep=0] at (0,-0.25) {\textbf{Front}};
+ \node[anchor=north west,text=fsInk2,inner sep=0] at (10.8,-0.25) {\textbf{Back}\enspace written by code};
 \end{tikzpicture}}
 
 % ---------- 2. The proof ladder (variant A): six cards in a row, each rung a different build ----------
@@ -236,7 +236,7 @@
  \node[anchor=west,text width=2.4cm,inner sep=0,text=fsPeopleInk] at (12.1,2.71) {the review date passes};
  \draw[fs flow=fsCheck] (10.45,2.3) -- (10.45,3.12);
  \node[anchor=east,text width=2.3cm,align=right,inner sep=0,text=fsCheckInk] at (10.2,2.71) {the review passes};
- \draw[fs flow=fsStop,rounded corners=3mm] (9.72,0.35) -- (6.255,0.35) -- (6.255,3.12);
+ \draw[fs flow=fsStop,rounded corners=1.6mm] (9.72,0.35) -- (6.255,0.35) -- (6.255,3.12);
  \node[anchor=north,text width=3.2cm,align=center,inner sep=0,text=fsStopInk] at (8.0,0.2) {the review is missed: passes cleared, proof starts again};
 \end{tikzpicture}}
 
