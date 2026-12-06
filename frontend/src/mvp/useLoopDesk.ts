@@ -9,6 +9,7 @@
  * question takes a set of picks, as the mock does.
  */
 import { useEffect, useRef, useState } from 'react'
+import { ApiError } from '@/api/client'
 import { deskError, fetchLoopDesk, loopAnswer, loopFinish, loopHint, loopNext, rightIndex, type LoopAsk, type LoopDesk, type LoopGiven, type LoopResult } from './arenaApi'
 
 export type LoopLog = { ok: boolean; hints: number; shown: boolean; topic: string; mode: string }
@@ -74,9 +75,16 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
     setErr(null)
     try {
       let topic = first !== undefined ? first : (await fetchLoopDesk(room)).next_topic
+      /* A topic with nothing to ask right now (proven and not due, or no question ready) must not end the desk: the
+         loop may name the same topic again, so move on to the desk's next topic not tried yet (6 Dec, demo). */
+      const tried = new Set<string>()
       for (let hop = 0; topic && hop < Math.max(desk.topics.length, 1) + 1; hop++) {
-        const ask = await loopNext(room, topic)
-        if (ask.question) {
+        tried.add(topic)
+        const ask = await loopNext(room, topic).catch((e) => {
+          if (e instanceof ApiError && e.status === 409) return null // not askable this week: try the next topic
+          throw e
+        })
+        if (ask?.question) {
           setQ(ask)
           setGiven(null)
           setRung(ask.hints)
@@ -88,8 +96,7 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
           return
         }
         const d = await fetchLoopDesk(room)
-        if (!d.next_topic || d.next_topic === topic) break
-        topic = d.next_topic
+        topic = d.next_topic && !tried.has(d.next_topic) ? d.next_topic : desk.topics.map((t) => t.topic).find((t) => !tried.has(t)) ?? null
       }
       if (all.length) await finish(all)
       else setPhase('empty')
