@@ -66,7 +66,7 @@ Copying the new folder over does not fix this. Step 4 does.
 | Nightly item calibration and FSRS refit | Core loop: `nightly.run_all` / `run_if_due` | Nothing else does this |
 | Placement in onboarding | Stays with E for now (section 7, decision 3) | Nothing yet |
 
-The host keeps everything that is not a learning decision: auth, students and profile, the KG, grading
+The host keeps everything that is not a learning decision, including `prototype_1_3`'s `outcomes.py` (planning refusals), `coverage.py` (what the catalogue cannot offer), `academic_rules.py` and `divergence.py` (goal versus evidence offers). `orchestrator.py` (`Buddy`) stays as the plumbing that runs an event end to end, but after steps 4 to 8 every learning and planning decision it makes comes from the loop. Also kept: auth, students and profile, the KG, grading
 (`grading.grade`), the `events_v2` audit log, the `behaviour` event log, calendars, chat and the admin pages.
 
 ---
@@ -123,6 +123,7 @@ where each part starts being used by the app.
 | Week plan and the academics/goal split | `planner/`, `goal_split/`, `planning_policy.py` | Step 7 |
 | Exam timetable and revision plan | `revision.py` | Step 8.1 |
 | Semester plan and degree rules | `degree_rules/`, `planner/semester.py` | Step 8.2 |
+| All settings, tuned values and `ENGINE_VERSION` (one place; log rows record the version) | `config.py` | Step 1 |
 | Offline tools, not part of the app | `sim.py`, `rapid_check.py`, `fsrs7_tune.py`, `router.py` (reference only) | Not mounted |
 
 Do them in order. Steps 1 to 4 make the loop the live engine. Steps 5 to 8 move the other jobs across and delete the
@@ -300,6 +301,8 @@ then.
 | C: `engine2/router.py` (`/engine2/...`), `shadow.py`, `engine.py` writer, `picker.py`, `mastery.py`, `belief.py`, `ENGINE2_SHADOW` | Unmount and delete | `pg_graph.py` (about line 25) and `admin.py` (about line 961) import a constant only: move it first |
 | C: rapid fire (`loop_router.py`) picker and its `diagnostic_quiz` evidence to B | Rapid fire asks `loop.next_question` and sends each answer to `loop.record_answer` (mode `practice`) | Keep the fit band (R-022): it is a planning view, not a learning decision |
 | D: top-level `engine/` | Already out of the image after step 2. Delete `fsrs.py`, `review.py`, `types.py`, `diagnose.py`, `next_step.py`, `personal.py`, `cards.py` once `evals/` and `experiments/` stop importing them | Their importers are all offline evals; check with `grep -rn "from engine\|import engine"` |
+| B's belief-update variants `prototype_1_3/kt_variants.py` (imported by `prototype/api/engine.py`, about line 25) | Delete with B's proof rule | |
+| The "has the student forgotten?" checks in `prototype_1_3/diagnostic.py`: the lapse check (`engine.py`, about line 24, as `calibration_check`) and the restart check after `RESTART_DAYS` idle (`onboarding.py`, about lines 641 to 680) | Delete. FSRS-7 reviews and the review-confirm question decide forgetting | Placement in onboarding stays for now (section 7, decision 3) |
 | `prototype_1_3/normalizer.py`, the wheel-spin trigger in `triggers.py`, the admin stuck flag | Delete; the loop's `stuck` flag replaces them (step 6) | |
 | Dead code: `experiments/deterministic_engine/`, `experiments/prototype-v1/engine/`, `app/qgen/pool.py` picker | Delete | Not in the image, so this is housekeeping |
 | `P1_LEARNING_ENGINE=d017` fallback | Delete the flag and the old path in `core_loop_runtime` (about lines 20, 85 and 347) | Last of all, after a week with the loop live |
