@@ -331,7 +331,7 @@ class World:
         # Seed students: the synthetic profiles in git (evals/students, stream 2). Only the visible profile is read;
         # the hidden truth next to it is for the eval harness and never enters the app.
         root = s.students_dir
-        ids = list(s.students) if s.students else R.student_ids(root)
+        ids = list(s.students) if s.students else R.student_ids(root) + _app_only_ids(root)
         # the three walk-through students first (README), then the rest in id order
         self.seed_ids = sorted(ids, key=lambda x: (DEMO.index(x) if x in DEMO else len(DEMO), x))
         self.raw = {sid: _read_profile(root, sid) for sid in self.seed_ids}
@@ -1102,9 +1102,18 @@ class World:
         return item_id.startswith(("quiz_", "ex_")) and item_id.split("_", 1)[1].rsplit("__", 1)[0] == qid
 
 
+# Profiles the app seeds that the eval harness never scores (no hidden truth): the rest of data/student_profiles.json.
+APP_ONLY = "app_only"
+
+
+def _app_only_ids(root: Path) -> list[str]:
+    return sorted(p.stem for p in (root / APP_ONLY).glob("*.yaml"))
+
+
 def _read_profile(root: Path, sid: str) -> dict:
     """The visible profile only (realdata.read_student also opens the hidden truth, which the app must not read)."""
-    return R.read_visible_student(sid, root)
+    extra = root / APP_ONLY / f"{sid}.yaml"
+    return R.load_yaml(extra) if extra.is_file() else R.read_visible_student(sid, root)
 
 
 def _log_admin(w: "World", sid: str, out: dict) -> None:

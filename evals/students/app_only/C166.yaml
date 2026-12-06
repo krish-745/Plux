@@ -1,0 +1,269 @@
+id: C166
+synthetic: true
+programme:
+  name: B.Tech Mechanical Engineering
+  branch: mech
+  in_mvp: true
+year: 3
+semester: 5
+onboarded_in_semester: 5
+transcript_shared: true
+cgpa:
+  value: 8.0
+  source: transcript
+  strength: strong
+  as_of: '2026-12-05'
+courses_completed:
+- code: CSX02
+  title: Foundations of Programming
+  credits: 4.5
+  semester: 1
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2024-12-15'
+- code: MAX01
+  title: Calculus and Linear Algebra
+  credits: 4
+  semester: 1
+  grade_point: 9
+  source: transcript
+  strength: strong
+  as_of: '2024-12-15'
+- code: PHX01
+  title: Physics
+  credits: 5.5
+  semester: 1
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2024-12-15'
+- code: EEX02
+  title: Electrical Sciences
+  credits: 4.5
+  semester: 1
+  grade_point: 8
+  source: transcript
+  strength: strong
+  as_of: '2024-12-15'
+- code: HSX01
+  title: English for Professionals
+  credits: 2.5
+  semester: 1
+  grade_point: 6
+  source: transcript
+  strength: strong
+  as_of: '2024-12-15'
+- code: CEX01
+  title: Engineering Graphics
+  credits: 2.5
+  semester: 1
+  grade_point: 6
+  source: transcript
+  strength: strong
+  as_of: '2024-12-15'
+- code: CSX03
+  title: Data Structure
+  credits: 4.5
+  semester: 2
+  grade_point: 5
+  source: transcript
+  strength: strong
+  as_of: '2025-06-15'
+- code: MAX02
+  title: Probability Theory and Ordinary Differential Equations
+  credits: 4
+  semester: 2
+  grade_point: 8
+  source: transcript
+  strength: strong
+  as_of: '2025-06-15'
+- code: CHX02
+  title: Chemistry
+  credits: 5.5
+  semester: 2
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2025-06-15'
+- code: MEX03
+  title: Mechanical Fabrication
+  credits: 1.5
+  semester: 2
+  grade_point: 6
+  source: transcript
+  strength: strong
+  as_of: '2025-06-15'
+- code: MEX04
+  title: Engineering Mechanics
+  credits: 4
+  semester: 2
+  grade_point: 6
+  source: transcript
+  strength: strong
+  as_of: '2025-06-15'
+courses_outside_kb: 10
+backlogs: []
+goal:
+  type: sde
+  journey: sde
+  statement: A software engineering role at placements
+  certainty: dual_with_fallback
+  fallback:
+    type: designer
+    journey: designer
+  history:
+  - type: civil_services
+    journey: upsc
+    until: '2026-05-01'
+    source: self_declared
+    strength: weak
+    as_of: '2026-05-01'
+  weeks_to_target: 44
+  supported: true
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+  held_since_months: 3
+interests:
+- value: Software engineer work
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+skill_claims:
+- card: code_review
+  level: intermediate
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+- card: recursion
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+- card: databases
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+- card: deployed_project
+  level: intermediate
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+- card: mock_rounds
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+diagnostic:
+- card: timed_sets
+  score_pct: 21
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+- card: search_trees
+  score_pct: 34
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+- card: recursion
+  score_pct: 18
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+- card: deployed_project
+  score_pct: 30
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+consistency:
+  value: stop_start
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+constraints:
+  hours_per_week:
+    value: 10
+    source: self_declared
+    strength: weak
+    as_of: '2026-12-05'
+  open_elective_slots_left:
+    value: 1
+    source: assumed
+    strength: medium
+    as_of: '2026-11-01'
+  credit_headroom_next_sem:
+    value: 6
+    source: assumed
+    strength: medium
+    as_of: '2026-11-01'
+  budget:
+    value: no_limit
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  schedule_disruptor:
+    value: leadership_meetings
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  class_load:
+    value: normal
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  eligibility:
+  - what: computing minor
+    min_cgpa: 7.5
+    source: academic_rules
+    strength: strong
+    as_of: '2026-11-01'
+    rule: 'data/knowledge_base/academic_rules.md: CPI of at least 7.5 for a minor
+      in another department'
+  not_same_semester:
+  - - recursion
+    - graphs
+preferences:
+  resource_style:
+    value: text_first
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  ai_use:
+    value: writes_assignments
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  motivation:
+    value: intrinsic
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  step_length:
+    value: short
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  video_language_barrier:
+    value: false
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  language:
+    value: en
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-29'
+  voice_style:
+    value: warm
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-29'
+catalogue_ref: data/knowledge_base/courses.csv
+outside_evidence:
+- what: internship offer from a campus drive
+  journey: sde
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-29'

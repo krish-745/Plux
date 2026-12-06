@@ -1,0 +1,262 @@
+id: C167
+synthetic: true
+programme:
+  name: B.Tech Mechanical Engineering
+  branch: mech
+  in_mvp: true
+year: 2
+semester: 3
+onboarded_in_semester: 3
+transcript_shared: true
+cgpa:
+  value: 8.5
+  source: transcript
+  strength: strong
+  as_of: '2026-12-05'
+courses_completed:
+- code: CSX02
+  title: Foundations of Programming
+  credits: 4.5
+  semester: 1
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2025-12-15'
+- code: MAX01
+  title: Calculus and Linear Algebra
+  credits: 4
+  semester: 1
+  grade_point: 5
+  source: transcript
+  strength: strong
+  as_of: '2025-12-15'
+- code: PHX01
+  title: Physics
+  credits: 5.5
+  semester: 1
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2025-12-15'
+- code: EEX02
+  title: Electrical Sciences
+  credits: 4.5
+  semester: 1
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2025-12-15'
+- code: HSX01
+  title: English for Professionals
+  credits: 2.5
+  semester: 1
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2025-12-15'
+- code: CEX01
+  title: Engineering Graphics
+  credits: 2.5
+  semester: 1
+  grade_point: 8
+  source: transcript
+  strength: strong
+  as_of: '2025-12-15'
+- code: CSX03
+  title: Data Structure
+  credits: 4.5
+  semester: 2
+  grade_point: 5
+  source: transcript
+  strength: strong
+  as_of: '2026-06-15'
+- code: MAX02
+  title: Probability Theory and Ordinary Differential Equations
+  credits: 4
+  semester: 2
+  grade_point: 6
+  source: transcript
+  strength: strong
+  as_of: '2026-06-15'
+- code: CHX02
+  title: Chemistry
+  credits: 5.5
+  semester: 2
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2026-06-15'
+- code: MEX03
+  title: Mechanical Fabrication
+  credits: 1.5
+  semester: 2
+  grade_point: 9
+  source: transcript
+  strength: strong
+  as_of: '2026-06-15'
+- code: MEX04
+  title: Engineering Mechanics
+  credits: 4
+  semester: 2
+  grade_point: 10
+  source: transcript
+  strength: strong
+  as_of: '2026-06-15'
+courses_outside_kb: 0
+backlogs: []
+goal:
+  type: quant
+  journey: quant
+  statement: A quant trading or research role
+  certainty: undecided
+  fallback: null
+  history:
+  - type: designer
+    journey: designer
+    until: '2026-03-01'
+    source: self_declared
+    strength: weak
+    as_of: '2026-03-01'
+  - type: startup
+    journey: startup
+    until: '2026-10-01'
+    source: self_declared
+    strength: weak
+    as_of: '2026-10-01'
+  weeks_to_target: 84
+  supported: true
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+  held_since_months: 3
+interests:
+- value: Quant (trading or research) work
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+skill_claims:
+- card: statistics
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+- card: probability
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+- card: q_estimation
+  level: beginner
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+diagnostic:
+- card: linear_algebra
+  score_pct: 30
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+- card: q_market_making
+  score_pct: 22
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+- card: q_estimation
+  score_pct: 9
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-01'
+- card: probability
+  score_pct: 25
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-29'
+- card: statistics
+  score_pct: 13
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-29'
+- card: q_mental_arithmetic
+  score_pct: 17
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-29'
+- card: q_combinatorics_ev
+  score_pct: 28
+  source: diagnostic
+  strength: strong
+  as_of: '2026-11-29'
+consistency:
+  value: serial_restarter
+  source: self_declared
+  strength: weak
+  as_of: '2026-11-01'
+constraints:
+  hours_per_week:
+    value: 2
+    source: self_declared
+    strength: weak
+    as_of: '2026-12-05'
+  open_elective_slots_left:
+    value: 3
+    source: assumed
+    strength: medium
+    as_of: '2026-11-01'
+  credit_headroom_next_sem:
+    value: 4
+    source: assumed
+    strength: medium
+    as_of: '2026-11-01'
+  budget:
+    value: free_only
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  schedule_disruptor:
+    value: exam_season
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  class_load:
+    value: normal
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+preferences:
+  resource_style:
+    value: maths_plus_code
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  ai_use:
+    value: study_aid
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  motivation:
+    value: intrinsic
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  step_length:
+    value: short
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  video_language_barrier:
+    value: false
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-01'
+  language:
+    value: en
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-29'
+  voice_style:
+    value: warm
+    source: self_declared
+    strength: weak
+    as_of: '2026-11-29'
+catalogue_ref: data/knowledge_base/courses.csv
+outside_evidence: []

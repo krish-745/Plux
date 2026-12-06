@@ -26,7 +26,7 @@ def unfiltered_world(client, monkeypatch):
 
 def test_fresh_world_seeds_all_visible_profiles_and_notes_unmapped_goals(unfiltered_world, client):
     world = unfiltered_world
-    assert len(world.seed_ids) == 132
+    assert len(world.seed_ids) == 169  # every profile in data/student_profiles.json
     assert {"S026", "S028", "N01", "C001", "N04", "T01"} <= set(world.seed_ids)
 
     for sid in ("C026", "N06", "C039"):
