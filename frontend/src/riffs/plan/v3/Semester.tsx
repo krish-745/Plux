@@ -70,7 +70,10 @@ function LiveSemester() {
   const cur = sems.find((x) => x.current) ?? sems.find((x) => x.semester === lv.degree.current_semester) ?? sems[0]
   const exams = lv.exams.list
   const today = lv.exams.today ?? lv.days.today ?? null
-  const rows = cur?.courses ?? []
+  const all = cur?.courses ?? []
+  /* a course whose syllabus isn't in the graph yet has no topics to place: it waits under the others as one short line */
+  const rows = all.filter((c) => (c.feeds ?? []).length)
+  const bare = all.filter((c) => !(c.feeds ?? []).length)
   const next = exams.map((e) => e.exam_date).filter((d) => !today || d >= today).sort()[0]
   const tl = lv.semester.timeline
   const weeks = tl?.weeks ?? SEM.weeks
@@ -100,10 +103,10 @@ function LiveSemester() {
           <div className="ps-grid ps-ruler">
             <span />
             <div className="ps-lane">{months.map(([m, w]) => <span key={m} className="ps-month" style={{ left: wPos(w) }}>{m}</span>)}</div>
-            <span className="ps-after-h">{rows.some((c) => !(c.feeds ?? []).length) ? 'No syllabus yet' : ''}</span>
+            <span />
           </div>
         )}
-        {rows.length === 0 && <p className="pl-note">Your courses for this term aren’t loaded yet.</p>}
+        {all.length === 0 && <p className="pl-note">Your courses for this term aren’t loaded yet.</p>}
         {rows.map((c, ci) => {
           const ex = exams.filter((e) => e.course_id === c.code).sort((a, b) => a.exam_date.localeCompare(b.exam_date))
           const feeds = (c.feeds ?? []).map((n) => ({ n, t: byName.get(n.toLowerCase()) }))
@@ -164,6 +167,15 @@ function LiveSemester() {
           </div>
         )}
       </div>
+      {bare.length > 0 && (
+        <div className="ps-bare" aria-label="Courses whose syllabus isn't in yet">
+          {bare.map((c) => (
+            <button key={c.code} type="button" className="ps-bare-row" onClick={() => act.open({ k: 'course', code: c.code })}>
+              <i aria-hidden="true" /><b>{c.name}</b><span className="ps-code">{c.code}</span><span className="ps-bare-note">Syllabus not in yet</span>
+            </button>
+          ))}
+        </div>
+      )}
     </>
   )
 }

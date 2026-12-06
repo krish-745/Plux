@@ -100,3 +100,10 @@
 /* live chips: room for a whole topic name on up to three lines, its state under it */
 .ps-bar.live { height: 80px; }
 .ps-bar.live .ps-seg .ps-seg-t b { -webkit-line-clamp: 3; }
+/* courses with no syllabus in yet: one compact line each, under the term's rows */
+.ps-bare { display: flex; flex-direction: column; gap: 2px; margin-top: 18px; }
+.ps-bare-row { display: flex; align-items: baseline; gap: 10px; width: fit-content; padding: 6px 12px; margin-left: -12px; border: 0; border-radius: var(--r-md); background: none; color: var(--soft); font: inherit; font-size: var(--t-small); text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+@media (hover: hover) and (pointer: fine) { .ps-bare-row:hover { background: var(--tile-hover); } }
+.ps-bare-row i { align-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.ps-bare-row b { font-weight: 600; color: var(--soft); }
+.ps-bare-note { font-size: var(--t-caption); color: var(--faint); }

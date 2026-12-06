@@ -126,8 +126,42 @@ function cardFoot(id: string) {
 }
 
 /* ── a course ── */
+/** a live course from /plan/semester, by code */
+const liveCourse = (code: string) => {
+  for (const s of plan.live?.semester.semesters ?? []) { const c = s.courses?.find((x) => x.code === code); if (c) return { ...c, semester: s.semester } }
+  return null
+}
+/** A live course: its topics in syllabus order with their proof state from /model; no syllabus in the graph yet says so. */
+function LiveCourseSheet({ code }: { code: string }) {
+  const c = liveCourse(code)!
+  const by = new Map((plan.live?.model.topics ?? []).map((t) => [(t.name ?? t.topic).toLowerCase(), t]))
+  const feeds = (c.feeds ?? []).map((n) => ({ n, s: (by.get(n.toLowerCase())?.state ?? 'not_started') as ProofState }))
+  const proven = feeds.filter((f) => f.s === 'proven').length
+  const meta = <span className="pls-faint">Sem {c.semester}{c.credits ? ` · ${c.credits} credits` : ''}{c.type ? ` · ${c.type.toLowerCase()}` : ''}</span>
+  if (!feeds.length) return (
+    <>
+      {meta}
+      <EmptyState scene="list" title="Syllabus not in yet">
+        Its topics aren’t in the course graph yet, so the plan can’t place this course on your trail.
+      </EmptyState>
+    </>
+  )
+  return (
+    <>
+      {meta}
+      <section className="pls-sec">
+        <H aside={`${proven} of ${feeds.length} proven`}>Topics, in syllabus order</H>
+        <ul className="pls-asked">
+          {feeds.map((f) => <li key={f.n}><b className="pls-asked-t">{f.n}</b><Proof s={f.s} /></li>)}
+        </ul>
+      </section>
+    </>
+  )
+}
+
 function CourseSheet({ code }: { code: string }) {
   useTrack(plan)
+  if (liveCourse(code)) return <LiveCourseSheet code={code} />
   if (code === COURSE_ADDED.code) return (
     <>
       <p className="pls-lead">Added by {COURSE_ADDED.by.toLowerCase()}, {COURSE_ADDED.when.toLowerCase()}.</p>
@@ -912,7 +946,7 @@ const META: Record<Exclude<K, 'row'>, { icon: string; tint: string; wide?: boole
 function titleOf(s: NonNullable<Sheet>): string {
   switch (s.k) {
     case 'card': return stop(s.id)?.t ?? 'Card'
-    case 'course': { if (s.code === COURSE_ADDED.code) return `${COURSE_ADDED.code} ${COURSE_ADDED.t}`; const c = COURSES.find((x) => x.code === s.code); return c ? `${c.code} ${c.t}` : 'Course' }
+    case 'course': { if (s.code === COURSE_ADDED.code) return `${COURSE_ADDED.code} ${COURSE_ADDED.t}`; const l = liveCourse(s.code); if (l) return `${l.code} ${l.name}`; const c = COURSES.find((x) => x.code === s.code); return c ? `${c.code} ${c.t}` : 'Course' }
     case 'day': { const d = days()[s.i]; return d ? `${d.d}, ${d.date}` : 'Day' }
     case 'goals': return 'Your goals, side by side'
     case 'probe': return 'Probe sprint: Product or founder'
