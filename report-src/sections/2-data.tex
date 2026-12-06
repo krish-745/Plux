@@ -7,12 +7,10 @@ source file. The graph is built to answer three questions fast: what does this
 need, who may take it, and which skills does it teach.}
 
 \subsection{Sources and coverage}
-We built the knowledge base from primary sources only: the institute's course
-catalogue and academic ordinance, its course material, and openly licensed
-resources. Four programmes are covered in depth (Table~\ref{tab:coverage}). The
-base holds 4,987 notes and 17,147 questions (bank v62). Every source was
-retrieved between 9 November and 3 December 2026, so the base is current as of
-3 December 2026.
+Primary sources only: the institute's catalogue and ordinance, its course
+material and openly licensed resources. Four programmes are covered in depth
+(Table~\ref{tab:coverage}): 4,987 notes and 17,147 questions (bank v62), all
+retrieved 9 November to 3 December, so current as of 3 December 2026.
 
 \begin{table}[!tb]
 \caption{Coverage by programme. Programmes share courses, and the catalogue includes electives.}
@@ -30,11 +28,10 @@ Economics & 108 & 24 & 21 \\
 \end{table}
 
 \subsection{One graph, three levels}
-A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}. A skill
-is the smallest thing one short question can test, and it is where mastery
-lives. Each skill is defined once, in the course that first teaches it. Later
-courses point to it, so proof earned in one course counts in every course that
-uses the skill (Figure~\ref{fig:schema}).
+A \emph{course} holds ordered \emph{topics}; a topic holds \emph{skills}, the
+smallest thing one short question can test and where mastery lives. A skill is
+defined once, where first taught, so proof earned once counts in every course
+that uses it (Figure~\ref{fig:schema}).
 
 \begin{figure}[!tb]\centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,
@@ -60,30 +57,25 @@ uses the skill (Figure~\ref{fig:schema}).
 \label{fig:schema}
 \end{figure}
 
-It all sits in PostgreSQL. Every item is a row in a node table, and every
-relation is a typed edge: \texttt{part\_of}, \texttt{requires}, \texttt{tests},
-\texttt{covers}, \texttt{needs}, \texttt{derived\_from}. ``All prerequisites of
-this skill'' is one recursive query over an indexed edge table, so there is no
-second database to keep in step. The build rejects a \texttt{requires} cycle, a
-prerequisite taught in a later semester, and a skill from an optional elective
-used as a prerequisite elsewhere, since a student may skip any elective.
+It all sits in PostgreSQL: items are nodes, relations are typed edges
+(\texttt{part\_of}, \texttt{requires}, \texttt{tests}, \texttt{covers}).
+``All prerequisites of this skill'' is one recursive query, so there is no
+second database to sync. The build rejects a \texttt{requires} cycle, a
+prerequisite taught later, and an optional elective used as a prerequisite.
 
 \aside{One fact, traced}{Course CSX06, Algorithms, is core for Computer Science
 and AI and Data Science: semester 3, 4.5 credits. The catalogue does not publish
 its prerequisites, so the build \emph{derives} them. It follows the
 \texttt{requires} edges of the 61 skills CSX06 teaches back to the courses that
-teach those skills first: CSX02 and CSX03. Each field records its basis, and the
-planner trusts a derived prerequisite only once it is reviewed. A note on data
-structures in this course points to source row \texttt{src\_06cb0dd871ed}, whose
-id is the first twelve characters of the file's SHA-256, so the id cannot drift
-from the file.}
+teach those skills first: CSX02 and CSX03. The planner trusts a derived
+prerequisite only once reviewed. Its notes cite source \texttt{src\_06cb0dd871ed},
+the first twelve characters of the file's SHA-256, so the id cannot drift.}
 
 \subsection{How we check it}
-Checks run at two points. When the graph is built, a broken link, an unknown
-reference or a duplicate id stops the load. When the question bank is packaged,
-release gates check each item (Table~\ref{tab:gates}). Gate G3 is the useful
-one: two solvers that never see the key answer each item. When both disagree with
-the stored key, the item goes to a person. Twelve did.
+A broken link, unknown reference or duplicate id stops the graph load. When
+the bank is packaged, release gates check each item (Table~\ref{tab:gates}). In
+G3, two solvers that never see the key answer each item; if both disagree with
+it, a person looks. Twelve did.
 
 \begin{table}[!tb]
 \caption{Release gates for question bank v62. Failed items are never served.}
@@ -100,19 +92,10 @@ G4 & a generated item's answer is recomputed by its code & 10,334 & 647$^\ast$ \
 \end{tabularx}
 \end{table}
 
-So 12,772 of 17,147 questions (74\%) carry a machine-checked key. Generated
-items are almost all checked (10,960 of 10,981). Past papers are not: 306 of
-3,268, and 1,141 have no exam year.
-
-People check what the gates cannot. Two reviewers each judge a sample on the
-review page (Figure~\ref{fig:reviewpage}), blind to each other, and the
-disagreements go to a third pass (Figure~\ref{fig:review}).
-
-\begin{figure}[!tb]
-\fig{\figReviewPage}
-\caption{The review page: two blind passes, then the disagreements.}
-\label{fig:reviewpage}
-\end{figure}
+So 12,772 of 17,147 questions (74\%) carry a machine-checked key: nearly all
+generated items, but only 306 of 3,268 past-paper items. People check what
+gates cannot: two blind reviewers judge a sample, and disagreements go to a
+third pass (Figure~\ref{fig:review}).
 
 \begin{figure*}[!t]
 \fig{\crReview}
@@ -126,12 +109,10 @@ Licences: we can show where every fact came from, but many institute sources
 are marked proprietary, so redistribution needs clearance.}
 
 \subsection{Reading a transcript}
-A student's record should not take an afternoon of typing. At onboarding Plux
-reads a transcript, from a PDF or a phone photo, into course code, term, credits
-and grade, and the student confirms each row before it counts
-(Figure~\ref{fig:ocr}). On made-up transcripts it read every field right, from
-clean PDFs and from phone photos. It breaks on heavy blur and on very small
-images, and those rows wait for the student.
+At onboarding Plux reads a transcript, PDF or phone photo, into course code,
+term, credits and grade; the student confirms each row (Figure~\ref{fig:ocr}).
+On made-up transcripts it read every field right. Heavy blur and tiny images
+break it, and those rows wait for the student.
 
 \begin{figure}[!tb]
 \fig{\alOcr}
@@ -141,15 +122,13 @@ images, and those rows wait for the student.
 
 \subsection{Synthetic students}
 \label{sec:profiles}
-No real student's data is in the submission. We built 169 synthetic profiles
-\emph{truth first}: each starts from a hidden mastery per skill, and its grades,
-CGPA, claims and placement answers are sampled from that truth. Because the truth
-is known, the tests in Section~\ref{sec:eval} can catch Plux being confidently
-wrong. The survey set the quotas; no answer was copied.
+No real student's data is in the submission. The 169 synthetic profiles are
+built \emph{truth first}: a hidden mastery per skill, with grades, CGPA, claims
+and placement answers sampled from it, so the tests in Section~\ref{sec:eval}
+can catch Plux being confidently wrong. The survey set the quotas.
 
 The set covers 13 goals, led by software (48), AI (21) and higher studies (19).
 It holds twin pairs that differ in one lever (a score, hours, a course, the goal,
-a backlog, a CGPA across a cut-off) and tagged edge cases: 31 whose claims beat
-their tested level, 19 near a CGPA cut-off, 11 with backlogs and 23 with a goal
-change. A validator checks every course code against the knowledge base and
-finds no errors across the 169.
+a backlog, a CGPA across a cut-off) and edge cases: 31 whose claims beat their
+tested level, 19 near a CGPA cut-off, 11 with backlogs and 23 with a goal
+change. Every course code validates against the knowledge base.

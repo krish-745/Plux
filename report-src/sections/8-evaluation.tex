@@ -20,13 +20,10 @@ Engineering & Same state, same plan; route snapshots across an engine merge & id
 \bottomrule
 \end{tabularx}
 \end{table*}
-\lede{Every claim in this report has a test that could have failed. Our
-evaluation process uses three kinds of test, and they cover different risks:
-simulation with known truth catches confident mistakes, metamorphic tests catch
-plans that move the wrong way, and scripted conversations with the real model
-catch invented facts and leaks.}
-
-
+\lede{Every claim here has a test that could have failed. Our evaluation
+process uses three kinds: simulation with known truth catches confident
+mistakes, metamorphic tests catch plans moving the wrong way, and scripted
+real-model conversations catch invented facts and leaks.}
 
 \begin{figure}[!tb]\centering
 \fig{\alRetrieval}
@@ -35,9 +32,8 @@ catch invented facts and leaks.}
 \end{figure}
 
 \subsection{What we changed because of a test}
-We built in short loops: build, measure, change. Each change below was forced by
-a number (Table~\ref{tab:changes}). Most of them made Plux stricter or simpler,
-not cleverer.
+We built in short loops: build, measure, change. Each change below was forced
+by a number (Table~\ref{tab:changes}); most made Plux stricter or simpler.
 
 \begin{table}[!tb]\centering
 \caption{Decisions a measurement changed.}
@@ -57,41 +53,34 @@ Every catalogue move was refused with a 422 & Contact-hour cap read from the rul
 \end{tabularx}
 \end{table}
 
-Students shaped it too. The survey's 64 of 92 dropped plans turned ``remind''
-into ``re-plan''. The 58 of 92 with no timed practice put Arena and mocks in
-every goal. The interviews' 12 of 30 abandoned planner apps told us that a plan
-which is hard to redo will not be redone. The next loop is the usefulness check:
-four tasks with five to eight consenting students on the final build (choose a
-goal and find the first plan; find why a step fits; finish a check and find the
-next action; cut the hours and find the new week), each scored as done unaided,
-done with help or not done, with batch totals only.
+Students shaped it too: 64 of 92 dropped plans turned ``remind'' into
+``re-plan'', and 58 of 92 with no timed practice put mocks in every goal. Next
+is the usefulness check: four tasks with five to eight consenting students on
+the final build, each scored done unaided, with help or not done, in batch
+totals only.
 
 \subsection{What is hard to copy}
-A chat assistant can say plausible things about a degree. Four things in Plux
-take more than a prompt:
+Four things in Plux take more than a prompt:
 \begin{enumerate}
-\item \textbf{Plans checked against real rules.} Four programmes' catalogues,
-ordinances and course material, every fact hashed to its source, and a verifier
-that rejects any plan that breaks a rule.
-\item \textbf{Proof measured on real learners.} A mastery rule chosen by replaying
-four public datasets of real students against the brief's own test: completed or
-proficient.
-\item \textbf{Claims kept apart from proof.} The goal map shows what a student
-said and what they showed side by side, and only the second moves mastery.
-\item \textbf{An agent that cannot act alone.} The model proposes; the student
-approves; code applies. It works the same with the model switched off.
+\item \textbf{Plans checked against real rules.} Four programmes' sources,
+every fact hashed, and a verifier that rejects any rule-breaking plan.
+\item \textbf{Proof measured on real learners.} A mastery rule chosen on four
+public datasets against the brief's test: completed or proficient.
+\item \textbf{Claims kept apart from proof.} Said and shown sit side by side;
+only shown moves mastery.
+\item \textbf{An agent that cannot act alone.} The model proposes, the student
+approves, code applies; it works with the model off.
 \end{enumerate}
 
 \subsection{Limits}
 \begin{itemize}
-\item \textbf{Synthetic students.} Every profile is synthetic. They follow the
-survey's quotas but under-represent goal changes: 23 of 169 profiles change goal,
-against 49 of 92 in the survey.
-\item \textbf{Weights from public data.} Evidence weights, the proof bar and the
-IRT settings were chosen on public datasets and in simulation, not fitted to our
-own students. The nightly jobs will refit them as answers accumulate.
-\item \textbf{One institute.} The survey and interviews come from one institute
-and are self-selected. The shares describe our sample.
+\item \textbf{Synthetic students.} Every profile is synthetic and goal changes
+are under-represented: 23 of 169, against 49 of 92 in the survey.
+\item \textbf{Weights from public data.} Evidence weights, the proof bar and IRT
+settings come from public data and simulation; nightly jobs refit them on real
+answers.
+\item \textbf{One institute.} Survey and interviews are one self-selected
+institute.
 \item \textbf{Not yet measured.} Activation and return need weeks of real use;
 cost per student and a prompt injection run need a real-model test at scale; the
 knowledge-base accuracy audit needs its labels; only 306 of 3,268 past-paper

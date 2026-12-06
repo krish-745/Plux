@@ -7,11 +7,10 @@ the wrong ones. Every change in Plux is a new plan version, tied to the event
 that caused it, with what moved and why, and it can be undone.}
 
 \subsection{Adobe's eight cases, on three students}
-The brief names the changes a buddy must handle: fewer hours, electives and
-credit headroom, CGPA across a line, a catalogue change, a quiz gone wrong or
-right, a new goal, and an edit that cannot be met. We ran all eight on each of
-our three students, one reset per case, and recorded the plan before and after
-through the API and the screens (Figure~\ref{fig:cases}).
+The brief names eight changes: fewer hours, credit headroom, CGPA across a
+line, a catalogue change, a quiz wrong or right, a new goal, and an impossible
+edit. We ran all eight on three students, one reset per case, recording the
+plan before and after (Figure~\ref{fig:cases}).
 
 \begin{figure}[!tb]
 \fig{\alCasesStrip}
@@ -19,8 +18,7 @@ through the API and the screens (Figure~\ref{fig:cases}).
 \label{fig:cases}
 \end{figure}
 
-Twenty-one of the 24 re-plan from the student's own data. A few, in the
-students' own terms:
+Twenty-one of the 24 re-plan from the student's own data. A few:
 \begin{itemize}
 \item \textbf{CGPA crosses the minor line.} N01 goes from 7.4 to 7.6, crossing
 7.5, and a minor course joins semester 4.
@@ -32,11 +30,9 @@ Networks card appears with three course topics.
 swap courses and the week grows from 29 to 38 sessions.
 \end{itemize}
 
-The other three are the infeasible edit, and Plux refuses it on all three
-students. Dropping a compulsory course returns 422 with the course named;
-setting credit headroom to $-5$ returns 409 with the allowed range. The plan does
-not change. Asked for a credit limit the plan cannot meet, the admin page shows
-the blocking rule and the nearest value that works.
+The other three are the impossible edit, refused on all three students:
+dropping a compulsory course returns 422 with the course named, credit headroom
+of $-5$ returns 409 with the allowed range, and the plan does not change.
 
 \begin{figure*}[!t]\centering
 \screencrop{85mm}{40mm}{case-proofs-art-C011-c1-before}{0mm}{0mm}{85mm}{Before: 5 h a week, 300 min planned}\hfill
@@ -45,21 +41,13 @@ the blocking rule and the nearest value that works.
 \label{fig:hoursshots}
 \end{figure*}
 
-\paragraph{The week follows the hours} Case 1 is the one students live through
-most. When hours drop, the week shrinks in proportion instead of piling up
-(Figures~\ref{fig:hoursshots} and~\ref{fig:dumbbell}). Topics that no longer fit
-are listed as ``no free time'', with their minutes, rather than vanishing.
-
-\begin{figure}[!tb]
-\fig{\alHoursDumbbell}
-\caption{Cut the hours and the week keeps the same share of them.}
-\label{fig:dumbbell}
-\end{figure}
+\paragraph{The week follows the hours} When hours drop, the week shrinks in
+proportion instead of piling up (Figure~\ref{fig:hoursshots}). Topics that no
+longer fit are listed as ``no free time'', with their minutes.
 
 \subsection{One sentence moves the week}
-Most changes come from life. S037 types ``I have a
-hackathon this Saturday, can you move my plan around it?'' The agent proposes a
-change as a card; nothing moves until the student approves
+S037 types ``I have a hackathon this Saturday, can you move my plan around
+it?'' The agent proposes a card; nothing moves until Approve
 (Figure~\ref{fig:hackathon}). After Approve, Saturday is kept free, its 1~h~8 of
 study moves to Friday and Sunday, and the week still holds 8 h of 8 h.
 
@@ -70,10 +58,9 @@ study moves to Friday and Sunday, and the week still holds 8 h of 8 h.
 \label{fig:hackathon}
 \end{figure*}
 
-The model's part is small: it reads the sentence and proposes a \texttt{busy\_day}
-change. Code computes the new week, the card shows it, and only the student's
-Approve applies it. If the model is down, the student can still mark the day
-busy by hand and get the same result.
+The model only proposes a \texttt{busy\_day} change; code computes the week,
+and Approve applies it. If the model is down, marking the day busy by hand gives
+the same result.
 
 \subsection{Interest versus grades}
 Interests and goals choose what to aim at; only tested answers change mastery.
@@ -82,29 +69,24 @@ flags a mismatch once
 \begin{equation}
 n \ge 4 \quad\text{and}\quad \Pr(m \ge g \mid \text{evidence}) < 0.20,
 \end{equation}
-where $n$ counts tested answers on the goal's skills and $m$ is the skill's
-mastery. It then offers two paths and their cost: repair the weak skills inside
-the current goal, or switch to the goal the evidence fits best, with the courses
-that would change. The student chooses; Plux never switches a goal on its own.
+where $n$ counts tested answers on the goal's skills and $m$ is mastery. It
+offers two paths with their cost, repair the weak skills or switch to the goal
+the evidence fits; the student chooses, never Plux.
 
 \subsection{Overrides and the impossible}
-A student can reject a recommended course, restore it, change goal or hours, and
-set rules. A rejected course is excluded from every later plan. When a request
-cannot be met, Plux relaxes the student's own rules before programme preferences
-and never relaxes an institute rule. If it is still infeasible, Plux names the
-blocking rule and searches for the nearest valid option: for a course pinned to a
-term, it tries the nearest other terms in turn and offers the first plan that
-passes the verifier. Where a rule is missing, such as an unpublished minor CGPA
-cut-off, Plux says it cannot decide rather than guessing.
+A student can override: reject or restore a course, change goal or hours, set
+rules. A rejected course stays out of later plans. When a request is
+impossible, Plux relaxes the student's rules before programme preferences, never
+an institute rule; then names the blocking rule and offers the nearest plan that
+passes the verifier. Where a rule is unpublished, it says it cannot decide.
 
 \subsection{Tested one change at a time}
-Metamorphic tests change one input on 132 students and check the direction of
-the change. Fewer weekly hours lowered the load, or explained why it could not,
-in 97 of 97 cases. A better prerequisite score moved the plan forward in 97 of
-97. A removed course was planned around in 96 of 96. A goal switch changed the
-plan in 132 of 132. For the same student with a strong and a weak quiz, the week
-differed as expected for all 97 eligible students: strong answers bring the next
-topic forward, and weak ones keep it waiting.
+Metamorphic tests change one input on 132 students and check the direction.
+Fewer hours lowered the load or explained why in 97 of 97; a better
+prerequisite score moved the plan forward in 97 of 97; a removed course was
+planned around in 96 of 96; a goal switch changed the plan in 132 of 132. A
+strong versus weak quiz changed the week as expected for all 97 eligible
+students.
 
 \open{The exam-date case (an exam within ten days should trigger a sprint week)
 predates the hook that implements it, so the stored run marks it unimplemented.}

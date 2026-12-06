@@ -6,45 +6,32 @@
 door is the only way out to a model. When that door is shut, Plux still plans,
 grades and shows the next step; only the wording is lost.}
 
-
-
 \subsection{Architecture and core models}
-\texttt{docker compose up} starts the whole system on linux/amd64 with no GPU
-(Figure~\ref{fig:system}). PostgreSQL 16 with pgvector is the only store: the
-course graph, the question bank, student state, plans, memory and the log of
-every model call. A FastAPI service holds the planner and verifier, the learning
-engine, the agent and the \emph{model door}, the one module allowed to call a
-model. The Next.js web app serves the student; Adminer and an admin page serve
-data control; text to speech runs on CPU inside the network. Host ports bind to
-localhost. Seed data ships as plain files with precomputed embeddings, and a
-reset command restores it.
+\texttt{docker compose up} starts everything on linux/amd64 with no GPU
+(Figure~\ref{fig:system}). PostgreSQL 16 with pgvector is the only store. A
+FastAPI service holds the planner and verifier, the learning engine, the agent
+and the \emph{model door}, the one module allowed to call a model. The Next.js
+app serves the student; Adminer and an admin page serve data control; text to
+speech runs on CPU inside the network. Seed data ships as plain files with
+precomputed embeddings, and a reset restores it.
 
-\paragraph{Datastores} One database, about 115 tables, in eight groups
-(Figure~\ref{fig:agent}): the course graph and notes; retrieval vectors in
-pgvector; the question bank; the learner engine (answers, item fits, review
-weights); agent memory with its log and tombstones; conversations, turns and tool
-calls; plan versions and the calendar; and every model call with its cache.
+\paragraph{Datastores} One database, about 115 tables in eight groups
+(Figure~\ref{fig:agent}): graph and notes, vectors, the bank, the learner
+engine, agent memory, conversations and tool calls, plans and calendar, and
+every model call with its cache.
 
-\paragraph{Data flow} Course pages, rules and notes are parsed into the graph,
-each fact keeping its source. Answers, placement, grades and onboarding claims are
-written as evidence, from which the engine recomputes each skill. The planner
-reads the profile, goal and graph, builds and verifies the plan, and the agent
-explains it.
-
-\paragraph{Data control} An edit on the admin page, or straight in the database
-viewer, triggers re-processing, so the student's plan reflects it on the next
-request. Adobe's eight cases (Section~\ref{sec:adapt}) are run this way.
+\paragraph{Data flow} Sources parse into the graph, each fact keeping its
+source; answers, grades and claims become evidence that recomputes each skill;
+the planner builds and verifies the plan from profile, goal and graph; the
+agent explains it. An admin or database edit triggers re-processing, which is
+how Adobe's eight cases run (Section~\ref{sec:adapt}).
 
 \subsection{The LLM versus deterministic split}
-Anything that must be right every time, or identical on a re-run, is code;
-anything that needs language is the model (Figure~\ref{fig:whodecides},
-Table~\ref{tab:split}). Academic rules are not opinions, and constraint checks are
-exact. Mastery must be auditable, and code can show the answers and the threshold
-behind a decision. Grading must not be persuadable, so the key never reaches the
-model before the student answers. In a free-text plan request the model makes
-three calls, each checked by code; with no model configured it makes none, and
-the plan is the same.
-
+What must be right every time, or identical on a re-run, is deterministic
+code; what needs language is the model (Figure~\ref{fig:whodecides},
+Table~\ref{tab:split}). Rules are exact, mastery must be auditable, and grading
+must not be persuadable. A free-text plan request makes three model calls, each
+checked; with no model, none, and the same plan.
 
 
 \begin{table}[!tb]
@@ -67,54 +54,41 @@ Summaries, memory suggestions & Summary caps; the memory gate \\
 
 \subsection{When things fail}
 The door retries rate limits, timeouts and provider errors at most twice,
-honouring \texttt{Retry-After}, inside a fixed window per call type: 12 seconds
-for a call the student waits on, 60 for background work. A circuit breaker per
-model opens for 30 seconds after five failures in a minute; calls then go
-straight to the code fallback instead of each waiting out its own timeout. Only
-provider failures trip it. With the model down or the breaker open, Plux answers
-from templates while planning, grading and the next step carry on. If embeddings
-time out after 2.5 seconds, memory search falls back to word matching. A slow turn
-never leaves half a change behind, because writes apply only after the turn
-completes its checks.
+honouring \texttt{Retry-After}, within 12 seconds for a waited-on call and 60
+for background work. A breaker opens for 30 seconds after five provider
+failures in a minute, sending calls straight to the code fallback: templates
+answer while planning and grading carry on. Embeddings past 2.5 seconds fall
+back to word matching. Writes apply only after checks, so a slow turn never
+leaves half a change.
 
 \subsection{Safety, privacy and prompt injection}
-Student text and retrieved passages are marked as data. Tools are allow-listed
-per lane, and on any turn that carries text the student did not type, the write
-tools are removed, so a document with an instruction in it cannot edit the plan.
-Before any provider call, redaction replaces emails, phone numbers, roll numbers,
-pasted keys and a stated name with labelled placeholders; grades, course codes
-and dates pass untouched so the sentence check still works. The only outbound
-call is to the configured model provider, through LiteLLM. The one paid
-service is that API: we run an OpenAI chat model and OpenAI embeddings through
-OpenRouter. Model, key and
-endpoint come from the environment.
+Against prompt injection, student and retrieved text is data, tools are
+allow-listed per lane, and turns with untyped text lose write tools. Before any
+provider call, redaction replaces emails, phones, roll numbers, keys and a
+stated name with placeholders. The only outbound call is the model provider,
+through LiteLLM; the one paid service is that API, an OpenAI chat model and
+embeddings via OpenRouter, configured from the environment.
 
 \subsection{Speed, cost and re-runs}
-Plans, grades and mastery come from stored state, so the same state gives the
-same plan: the plan's hash is identical on every run. Across the last engine
-merge, 27 route snapshots for the three walk-through students were identical
-before and after. Cost is bounded by low reasoning effort on every call, input and
-output caps per call type, a daily ceiling of 500 model calls and 5,000 embedding
-calls, and precomputed embeddings. On the latest smoke run (five turns, real
-model), the professor route answered at p95 237 ms and the agent at p95 417 ms
-to first event.
+Same state, same plan: the plan hash is identical on every re-run, and 27
+route snapshots were unchanged across the last engine merge. Cost is bounded by
+low reasoning effort, per-call token caps, a daily ceiling of 500 model and
+5,000 embedding calls, and precomputed embeddings. Latency on the latest smoke
+run: professor p95 237 ms, agent p95 417 ms to first event.
 
 \open{Cost per student, latency at scale and a prompt injection run against the
 real model are not measured. A per-student token budget is designed but not yet
 enforced.}
 
 \subsection{Scalability}
-The API keeps no state between requests beyond rebuildable caches, so more
-workers can share one database. The planner is the heaviest step; it solves one
-student at a time under a time limit and reports a timeout rather than a partial
-plan. Graph queries are indexed recursive SQL. The nightly jobs take a database
-lock, so they run once a night however many workers start them.
+The API is stateless beyond rebuildable caches, so workers can share one
+database. The planner, the heaviest step, solves one student under a time limit
+and reports a timeout, never a partial plan. Nightly jobs take a lock, so they
+run once however many workers start.
 
 \subsection{Design decisions and trade-offs}
-A stricter proof rule costs more questions per skill; we accept that, because a
-false ``proven'' hurts the student later. The planner could reach a goal sooner
-by stacking credits, but it keeps the week inside the student's hours, because
-the survey says overloaded plans are dropped. Skill-level mastery makes proof
-precise and lets a skill count across courses, at the price of many more items to
-write and check. Giving rules to code costs flexible wording; giving language to
-the model costs certainty. The split puts each cost where it does least harm.
+Each design decision is a trade-off. A stricter proof rule costs questions;
+a false ``proven'' costs more. Stacking credits would reach goals sooner, but
+overloaded plans get dropped. Skill-level mastery is precise and counts across
+courses, at the price of many more items. Code costs flexible wording; the
+model costs certainty; the split puts each cost where it hurts least.

@@ -7,13 +7,11 @@ about their degree. Plux keeps one valid plan, proves skills with tested
 answers, and re-plans when the week or the goal changes.}
 
 \subsection{What we heard}
-We talked before we built. Thirty students, in first to fourth year and
-across engineering, science and other programmes, told us how their last
-semester went. We coded each conversation on fixed fields, never keeping a quote
-or a name. 21 of 30 had dropped or cut a study plan, and 17 of them started it
-again. 12 of 30 had already abandoned a planner app, Notion most often. An
-anonymous survey then sized what we heard: 97 responses, 92 with consent, all
-students aged 18 or over, at one institute.
+We talked before we built. Thirty students, first to fourth year, told us how
+their last semester went; we coded each talk on fixed fields, with no quotes or
+names. 21 of 30 had dropped or cut a study plan, and 12 had abandoned a planner
+app. An anonymous survey then sized it: 92 consenting students, aged 18 or
+over, at one institute.
 
 Four findings set the product (Figures~\ref{fig:journey} and~\ref{fig:waffles}):
 \begin{itemize}
@@ -40,21 +38,16 @@ what this student has shown they can do.
 \label{fig:waffles}
 \end{figure}
 
-Two more findings shaped the details. Electives are picked for easy grading (33
-of 92) far more than for interest, and 26 of 92 were unsure of the minor rules,
-so Plux computes eligibility and shows what a course leads to before the choice.
-And 25 of 92 study two hours a week or less outside class, so a week never asks
-for more time than the student gave.
-
-The sample is one institute, self-selected and mostly second and third year. We
-read the shares as describing our sample, not all students. Counts under five
-are suppressed.
+Electives are picked for easy grading (33 of 92) more than interest, and 26 of
+92 were unsure of the minor rules, so Plux computes eligibility before the
+choice. 25 of 92 study two hours a week or less, so a week never asks for more
+time than given. The sample is one institute and self-selected; counts under
+five are suppressed.
 
 \subsection{Three students, three goals}
-Adobe's brief lists four illustrative personas. We built 169 synthetic profiles
-around them (Section~\ref{sec:profiles}) and picked three to walk through the
-whole product, each from a different programme (Table~\ref{tab:personas}). All
-three are synthetic and named by ID.
+We built 169 synthetic profiles around the brief's four personas
+(Section~\ref{sec:profiles}) and walk three, from three programmes, through the
+whole product (Table~\ref{tab:personas}).
 
 \begin{table}[!tb]
 \caption{The three walk-through students. Each maps to a persona in the brief.}
@@ -73,10 +66,9 @@ evidence: wants to found, but ``getting users'' tests at 32\% \\
 \end{table}
 
 \subsection{Where Plux sits}
-Students already have plenty of content: video, course platforms, coaching and
-chat assistants. What none of them do is plan against this student's own
-programme rules and prove what the student can do (Figure~\ref{fig:landscape}).
-That gap is the job: \emph{help me reach a goal that may change, with proof that
+Content is plentiful: video, courses, coaching, chat. None plans against the
+student's own programme rules or proves what they can do
+(Figure~\ref{fig:landscape}). The job: \emph{help me reach a goal that may change, with proof that
 I can do it}.
 
 \begin{figure}[!tb]
@@ -86,9 +78,8 @@ I can do it}.
 \end{figure}
 
 \subsection{Requirements and acceptance criteria}
-We ranked requirements by one question: would missing it break the student's
-trust, or the brief? Table~\ref{tab:req} lists the musts, each with a test that
-can fail.
+A requirement is a must if missing it breaks the student's trust or the brief.
+Each has a test that can fail (Table~\ref{tab:req}).
 
 \begin{table}[!tb]
 \caption{Must-have requirements, the test for each and where it stands.}
@@ -109,14 +100,11 @@ Short placement & at most 12 questions & 8 at most \\
 \end{table}
 
 \paragraph{Success metrics} The north star is \emph{proofs that survive their
-first review, per active student-week}: it rises only when students learn and
-keep it. Three input measures sit under it. \emph{Activation} is a first proven
-skill within ten minutes of sign-up. \emph{Plan trust} is the share of shown plans
-the verifier passed, which must stay at 100\%. \emph{Honest mastery} is the share
-of proofs that fail later, with a ceiling of 5\%. Activation and return need real
-students over weeks, so for now they are targets. One early demand
-signal exists: after the interview, 18 of 30 students offered an introduction to
-a friend or more of their own time.
+first review, per active student-week}. Under it: \emph{activation}, a first
+proven skill within ten minutes; \emph{plan trust}, verified shown plans at
+100\%; \emph{honest mastery}, proofs that fail later, under 5\%. Activation
+needs real students over weeks, so it is a target. One early signal: 18 of 30
+interviewees offered a friend's introduction or more of their time.
 
 \begin{figure*}[!t]
 \fig{\figSemester}
@@ -124,6 +112,5 @@ a friend or more of their own time.
 \label{fig:semester}
 \end{figure*}
 
-Figure~\ref{fig:semester} shows the answer to the first finding: when a week
-goes wrong, the student does not rebuild the plan. Plux does, and the semester
-still reaches the goal.
+When a week goes wrong, Plux rebuilds the plan, not the student
+(Figure~\ref{fig:semester}).
