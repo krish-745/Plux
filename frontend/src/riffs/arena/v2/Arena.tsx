@@ -76,9 +76,11 @@ import { Loading, Notice, fresh } from './Wait'
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
   oa: 'arena/mock', osmid: 'arena/mock/os-midsem', tech: 'arena/room/tech', viva: 'arena/room/viva', pitch: 'arena/room/pitch',
-  prof: 'arena/room/prof', trees: 'arena/practice/trees', sprint: 'arena/studio/game',
+  prof: 'arena/room/prof', trees: 'arena/practice/trees', plan: 'arena/practice/plan', sprint: 'arena/studio/game',
   rapid: 'arena/rapid', gate: 'arena/gate', quanttest: 'arena/quant',
 }
+/** "a", "a and b", "a, b and c" */
+const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const builtOffer = (o: (typeof OFFERS)[GoalId]): (typeof OFFERS)[GoalId] => {
   const ok = (id: string) => !!ROUTE[id]
   const first = o.first.filter(ok), also = o.also.filter(ok), ask = o.ask.filter(ok)
@@ -102,6 +104,7 @@ const ROOM_STEPS: Record<string, readonly string[]> = {
   oa: ['Picking five questions', 'Loading the test cases', 'Starting the clock'],
   osmid: ['Opening the past paper', 'Setting its format', 'Starting the clock'],
   tech: ['Finding your interviewer', 'Reading your backend notes', 'Choosing the first question'],
+  plan: ['Reading this week’s plan', 'Picking five questions', 'Setting out the board'],
   trees: ['Pulling trees from past papers', 'Ordering them easy to hard', 'Setting out the board'],
   viva: ['Reading your chat app', 'Writing the examiner’s questions', 'Warming up the mic'],
   pitch: ['Finding your angel investor', 'Reading your pitch notes', 'Warming up the mic'],
@@ -267,20 +270,23 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
 function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
   const offer = hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal]
-  const [pick, setPick] = useState(offer.next)
+  /* the plan desk leads when the plan has open topics: what to solve now follows the plan, the goal's rooms come after */
+  const planRoom: Opponent | null = home.plan?.n ? { ...ROOMS.plan!, brief: `Five questions on ${words(home.plan.topics)}${home.plan.n > home.plan.topics.length ? ' and more' : ''}, from your plan this week.` } : null
+  const roomOf = (id: string) => (id === 'plan' && planRoom ? planRoom : ROOMS[id]!)
+  const [pick, setPick] = useState(planRoom ? 'plan' : offer.next)
   const [more, setMore] = useState(false)
   const [bell, setBell] = useState<Bell>('idle')
   const [looked, setLooked] = useState(false)
   const [open, setOpen] = useState<PlayedMatch | null>(null)
 
-  const o = ROOMS[pick] ?? ROOMS[offer.next]!
+  const o = pick === 'plan' && planRoom ? planRoom : ROOMS[pick] ?? ROOMS[offer.next]!
   const axes = axesLive(goal, o, home.levels)
   const up = home.upcoming
   const PLAYED = playedOf(home.played)
 
   const groups = [
-    { word: 'Up next', items: [ROOMS[offer.next]!] },
-    { word: 'Picked for you', items: offer.first.map((id) => ROOMS[id]!) },
+    ...(planRoom ? [{ word: 'Up next', items: [planRoom] }, { word: 'Picked for you', items: [offer.next, ...offer.first].map(roomOf) }]
+      : [{ word: 'Up next', items: [ROOMS[offer.next]!] }, { word: 'Picked for you', items: offer.first.map(roomOf) }]),
     { word: 'Also', items: offer.also.map((id) => ROOMS[id]!) },
     ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
   ]

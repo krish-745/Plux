@@ -31,6 +31,8 @@ export interface ApiHome {
   ghost: ApiGhost | null
   upcoming: { course_id: string | null; name: string | null; date: string; days: number } | null
   solo: { alone: number; tried: number }
+  /** what the plan desk draws from: the first topic names and how many open topics the plan has (6 Dec) */
+  plan?: { topics: string[]; n: number }
 }
 export interface ApiQuestion { item_id: string; text: string; stem: string | null; options: string[]; skill: string; source: string }
 export interface ApiCheck { item_id: string; correct: boolean | null; shown: boolean; answer: string | null; answer_index: number; solution: string | null }
@@ -80,8 +82,10 @@ export const checkAnswer = (room: string, item_id: string, response: number | nu
 export const hintText = (item_id: string, rung: 1 | 2) =>
   post<{ rung: number; text: string }>(`/api/items/${encodeURIComponent(item_id)}/hint`, { rung, student_id: sid() })
 export interface DeskTry { item_id: string; response: number | null; shown: boolean; hints: number }
+/** what a desk's graded answers did to the mastery engine (6 Dec): answers recorded as evidence, topics proven by them */
+export type DeskMastery = { recorded: number; topics: number; plan_changed: boolean; proven_now: { id: string; name: string }[] }
 export const finishDesk = (room: string, tries: DeskTry[]) =>
-  post<{ alone: number; tried: number; solo: { alone: number; tried: number } }>(`${base()}/practice/${encodeURIComponent(room)}/finish`, { tries })
+  post<{ alone: number; tried: number; solo: { alone: number; tried: number }; mastery?: DeskMastery }>(`${base()}/practice/${encodeURIComponent(room)}/finish`, { tries })
 
 /* ── a talk room ───────────────────────────────────────────────────── */
 export interface ApiCriterion { k: string; level: number; quote: string; why: string; better?: string; fix?: boolean }
