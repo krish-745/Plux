@@ -35,6 +35,7 @@ from prototype.api import (
     challenges,
     goal_mocks,
     notebook,
+    notebook_filing,
     outside_work,
     rewards,
     riff_pages,
@@ -288,6 +289,7 @@ def _sid(sid: str) -> str:
 
 
 app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
+app.include_router(notebook_filing.router, dependencies=[Depends(_sid)])  # misses and lesson lines, filed once
 app.include_router(riff_pages.router, dependencies=[Depends(_sid)])  # Plan v1 and Today v2 riff read models
 
 
@@ -608,6 +610,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
         if correct is not None:
             graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
+        if correct is False:  # a miss goes into the notebook under this block's skill
+            notebook_filing.file_miss(w, sid, a.item_id, topic, a.response, f"A block on {explain.topic_name(topic)}")
     out = w.submit_block(sid, topic, graded)
     planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
     try:

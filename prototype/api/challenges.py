@@ -207,6 +207,7 @@ def answer_daily(sid: str, body: DeckAnswer) -> dict:
         qid = body.question_id
         if qid not in {c["question_id"] for c in view["cards"]}:
             _reject(409, "card_not_in_deck")
+        missed = None
         if qid not in row["results"]:
             result = row["results"][qid] = _grade(body, settings)
             result["hinted"] = body.hinted
@@ -216,7 +217,14 @@ def answer_daily(sid: str, body: DeckAnswer) -> dict:
                 (Jsonb(row["results"]), Jsonb(row["judgments"]), sid, day),
             )
             view = _daily_view(cur, w, sid, row)
-        return {"result": row["results"][qid], "deck": view}
+            if result["correct"] is False:
+                missed = next((c["topic"] for c in row["cards"] if c["question_id"] == qid), None)
+        out = {"result": row["results"][qid], "deck": view}
+    if missed:  # after the deck's transaction: the miss goes into the notebook under the card's skill
+        from prototype.api import explain, notebook_filing
+
+        notebook_filing.file_miss(w, sid, qid, missed, body.response, f"Today · a check on {explain.topic_name(missed)}")
+    return out
 
 
 @router.post("/daily/stop")
