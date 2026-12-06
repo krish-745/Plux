@@ -97,7 +97,7 @@ def test_software_engineer_seed_has_the_course_skill_links():
     source = {row["skill"]: row["w"] for row in goal["skills"]}
     edges = [row for row in section("cs", "kg_edges")
              if row["src"] == goal_id and row["type"] == "needs"]
-    assert len(goal["skills"]) == len(source) == len(edges) == 283
+    assert len(goal["skills"]) == len(source) == len(edges) == 307
     assert {row["dst"]: row["w"] for row in edges} == source
     expected = dict.fromkeys((
         "conditional_probability_bayes",
@@ -131,6 +131,21 @@ def test_software_engineer_seed_has_the_course_skill_links():
                     ds_model_evaluation=0.4, pandas_dataframes=0.4)
     assert {skill: source[skill] for skill in expected} == expected
     assert goal["review"]["status"] == "proposed"
+
+
+def test_goals_reach_the_computer_graphics_elective():
+    """Stream 4 (wbs/4.1-course-skill-mapping) goal weights on IDE-course skills, restored so IDE picks follow the goal."""
+    goals = {row["id"]: {s["skill"]: s["w"] for s in row["skills"]}
+             for row in json.loads((REPO / "kg" / "cs" / "goals.json").read_text(encoding="utf-8"))}
+    edges = {(r["src"], r["dst"]): r["w"] for r in section("cs", "kg_edges") if r["type"] == "needs"}
+    for goal, skills in (
+        ("goal_ai_engineer", ("homogeneous_coordinates", "transforms_3d", "quadtree_octree", "dav_svm", "maximum_likelihood")),
+        ("goal_software_engineer", ("rendering_pipeline", "bsp_trees", "quadtree_octree", "z_buffer", "bresenham")),
+    ):
+        for skill in skills:
+            assert goals[goal][skill] > 0 and edges[(goal, skill)] == goals[goal][skill], (goal, skill)
+    for unrelated in ("display_devices", "fractals", "csg_solids"):
+        assert unrelated not in goals["goal_software_engineer"] and unrelated not in goals["goal_ai_engineer"]
 
 
 def test_seed_has_slots_and_ltpc():

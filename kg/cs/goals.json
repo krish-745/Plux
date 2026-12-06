@@ -1183,6 +1183,102 @@
    {
     "skill": "simulating_distributions",
     "w": 0.2
+   },
+   {
+    "skill": "b_rep",
+    "w": 0.2
+   },
+   {
+    "skill": "back_face_culling",
+    "w": 0.2
+   },
+   {
+    "skill": "bezier_curves",
+    "w": 0.2
+   },
+   {
+    "skill": "bresenham",
+    "w": 0.2
+   },
+   {
+    "skill": "bsp_trees",
+    "w": 0.2
+   },
+   {
+    "skill": "da_logistic_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "da_simple_multiple_regression",
+    "w": 0.2
+   },
+   {
+    "skill": "dbscan",
+    "w": 0.2
+   },
+   {
+    "skill": "dda_line",
+    "w": 0.2
+   },
+   {
+    "skill": "graph_based_models",
+    "w": 0.2
+   },
+   {
+    "skill": "homogeneous_coordinates",
+    "w": 0.2
+   },
+   {
+    "skill": "illumination_models",
+    "w": 0.2
+   },
+   {
+    "skill": "kmeans_intro",
+    "w": 0.2
+   },
+   {
+    "skill": "knn",
+    "w": 0.4
+   },
+   {
+    "skill": "painters_algorithm",
+    "w": 0.2
+   },
+   {
+    "skill": "pca",
+    "w": 0.2
+   },
+   {
+    "skill": "polygon_filling",
+    "w": 0.2
+   },
+   {
+    "skill": "quadtree_octree",
+    "w": 0.4
+   },
+   {
+    "skill": "raster_scan_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "rendering_pipeline",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_2d",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_3d",
+    "w": 0.2
+   },
+   {
+    "skill": "windowing_clipping",
+    "w": 0.2
+   },
+   {
+    "skill": "z_buffer",
+    "w": 0.2
    }
   ],
   "review": {
@@ -2511,6 +2607,238 @@
    {
     "skill": "x_zero_few_shot",
     "w": 0.4
+   },
+   {
+    "skill": "cdf",
+    "w": 0.4
+   },
+   {
+    "skill": "central_limit_theorem",
+    "w": 0.4
+   },
+   {
+    "skill": "central_tendency_variability",
+    "w": 0.7
+   },
+   {
+    "skill": "chart_choice_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "chi_square_tests",
+    "w": 0.4
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 1.0
+   },
+   {
+    "skill": "confidence_intervals",
+    "w": 0.7
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 0.7
+   },
+   {
+    "skill": "data_cleaning_pandas",
+    "w": 0.7
+   },
+   {
+    "skill": "data_driven_decisions",
+    "w": 0.2
+   },
+   {
+    "skill": "data_science_process",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_case_studies",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_cluster_evaluation",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_dbscan",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_decision_trees",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_evaluation",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_kmeans",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_knn",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_lda",
+    "w": 0.4
+   },
+   {
+    "skill": "dav_logistic_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_missing_values",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_multiple_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_naive_bayes",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_preprocessing_tasks",
+    "w": 0.7
+   },
+   {
+    "skill": "dav_simple_regression",
+    "w": 1.0
+   },
+   {
+    "skill": "dav_svm",
+    "w": 0.7
+   },
+   {
+    "skill": "descriptive_statistics",
+    "w": 0.7
+   },
+   {
+    "skill": "distributions_outliers",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_dbscan",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_gmm",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_kmeans",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_knn",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_linear_regression",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_model_evaluation",
+    "w": 1.0
+   },
+   {
+    "skill": "ds_naive_bayes",
+    "w": 0.4
+   },
+   {
+    "skill": "ds_pca",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_population_sample",
+    "w": 0.4
+   },
+   {
+    "skill": "ggplot2_grammar",
+    "w": 0.2
+   },
+   {
+    "skill": "homogeneous_coordinates",
+    "w": 0.2
+   },
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.7
+   },
+   {
+    "skill": "matplotlib_plots",
+    "w": 0.4
+   },
+   {
+    "skill": "maximum_likelihood",
+    "w": 0.7
+   },
+   {
+    "skill": "numpy_arrays",
+    "w": 0.7
+   },
+   {
+    "skill": "pandas_dataframes",
+    "w": 0.7
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.7
+   },
+   {
+    "skill": "point_estimation_unbiased",
+    "w": 0.4
+   },
+   {
+    "skill": "population_vs_sample",
+    "w": 0.7
+   },
+   {
+    "skill": "probability_axioms",
+    "w": 0.7
+   },
+   {
+    "skill": "probability_inequalities",
+    "w": 0.4
+   },
+   {
+    "skill": "python_basics",
+    "w": 1.0
+   },
+   {
+    "skill": "quadtree_octree",
+    "w": 0.2
+   },
+   {
+    "skill": "r_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "scikit_learn_workflow",
+    "w": 0.7
+   },
+   {
+    "skill": "simulating_distributions",
+    "w": 0.4
+   },
+   {
+    "skill": "tableau_basics",
+    "w": 0.2
+   },
+   {
+    "skill": "test_normal_mean",
+    "w": 0.4
+   },
+   {
+    "skill": "transforms_2d",
+    "w": 0.2
+   },
+   {
+    "skill": "transforms_3d",
+    "w": 0.2
    }
   ],
   "review": {
