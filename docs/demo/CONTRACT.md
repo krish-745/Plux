@@ -25,6 +25,9 @@ Demo date Wed 21 Oct 2026 (`FUNDA_DEMO_DATE=2026-10-21`). Mon 19 and Tue 20 are 
 
 - API: `FUNDA_DEMO_DATE=2026-10-21 DEMO_HISTORY=1`, plus the usual prototype flags (`PLUX_AGENT_TOOLS=1 PLUX_CUTOVER=1
   CLAIM_CHECK=1 P1_TODOS=1 FUNDA_STUDIO=1`). For the live agent moment: `ROUND_START_CUTOFF_S=20 TURN_DEADLINE_S=30`.
+  `P1_SEMESTER_PLANNER=p1_3`: the core loop's semester planner (tech-2, 6 Dec) does not carry the elective-slot or
+  remaining-credits ceilings, so without it Admin cases 2 and 8 change nothing. With it, S037 at 0 slots loses CBX01-03
+  from Sem 4, 5, 7 and 0 credits is blocked (nearest 121). A credits ceiling falls back to the old solver either way.
   Then `POST /api/admin/reset` once (about 5 minutes; with DEMO_HISTORY=1 it replays two weeks of history).
 - Web: `FUNDA_API=<api> NEXT_PUBLIC_STRICT_LIVE=1 NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1 next build && next start`.
 - One warm-up ask after any API start (the first model turn can hit the round cutoff). Then a New chat.
