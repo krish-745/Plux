@@ -22,6 +22,8 @@ type Outcome = { title: string; diff: string[]; log: LogEntry | null; version: n
 export function Cases({ sid, before, onSaved }: { sid: string; before: Snapshot; onSaved: (s: Snapshot) => void }) {
   const [busy, setBusy] = useState('')
   const [out, setOut] = useState<Outcome | null>(null)
+  const outRef = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (out) outRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [out])
   const [row, setRow] = useState<StudentRow | null>(null)
   useEffect(() => { void studentRow(sid).then(setRow, () => setRow(null)) }, [sid, before.version])
   const prev = useRef(before)
@@ -35,10 +37,10 @@ export function Cases({ sid, before, onSaved }: { sid: string; before: Snapshot;
       const diff = planDiff(prev.current, after)
       const log = await lastLog(sid).catch(() => null)
       const msg = (r as { message?: string } | null)?.message ?? ((r as { card?: string } | null)?.card ? `The planner can meet it, so nothing is blocked. ${(r as { card: string }).card}` : undefined)
-      setOut({ title, diff, log, version: after.version, note: msg })
+      // The result panel is the confirmation. No toast: the bottom toast stack sat on top of the diff lines.
+      const tried = !!(r as { card?: string } | null)?.card
+      setOut({ title: tried ? `${title}: the planner can meet it (a try only, nothing saved)` : `${title}: saved`, diff, log, version: after.version, note: msg })
       onSaved(after)
-      if ((r as { card?: string } | null)?.card) toast(`${title}: the planner can meet it`, { description: 'A try only, nothing saved.' })
-      else toast.success(`${title}: saved`, { description: after.version !== prev.current.version ? `Plan v${prev.current.version} → v${after.version}` : 'The plan didn’t need to change.' })
     } catch (e) {
       const b = blockedOf(e)
       setOut({ title, diff: [], log: null, version: prev.current.version, blocked: b ?? undefined, note: b ? undefined : errorText(e) })
@@ -58,7 +60,7 @@ export function Cases({ sid, before, onSaved }: { sid: string; before: Snapshot;
         <BlockedCase sid={sid} busy={busy === 'blocked'} onTry={(v) => run('blocked', `Remaining credits ${v}`, () => tryCredits(sid, v))} />
         <ResetCase />
       </div>
-      {out && <OutcomeView o={out} />}
+      {out && <div ref={outRef}><OutcomeView o={out} /></div>}
     </section>
   )
 }
