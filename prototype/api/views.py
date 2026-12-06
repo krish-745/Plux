@@ -214,6 +214,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     return {
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
+        "card_id": card_ids.card_for(b["micro"], topic_name(b["micro"]),
+                                     card_ids.membership(getattr(w, "c2l", {}) or {})),  # kg/cards.json card, for art
         "reason": b["reason"],
         "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
         "reason_words": reasons.block_words(b["reason"]),
