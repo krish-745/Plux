@@ -338,6 +338,7 @@ class _Model:
                 m.Add(sum(x[c, s] for c in live for s in sems) == req.sizes.get(slot, 1)).OnlyEnforceIf(
                     group(f"PROGRAMME_SLOT_{slot}"))
         self.tracks: dict[str, dict[str, list[str]]] = {}
+        self.track_y: dict[str, dict[str, cp_model.IntVar]] = {}
         for slot, tracks in getattr(registration.home, "slot_tracks", {}).items():
             # One track per group (R049): a course can be planned only in the chosen track, and a course already
             # completed fixes the track. The objective picks the track whose courses serve the goal most.
@@ -356,6 +357,10 @@ class _Model:
                         m.Add(x[c, s] <= sum(inside)).OnlyEnforceIf(g)
                 elif c in done_here:
                     m.Add(sum(inside) >= 1).OnlyEnforceIf(g)
+            need = req.sizes.get(slot, getattr(registration.home, "slot_sizes", {}).get(slot, 1))
+            for t, cs in tracks.items():  # a chosen track carries the group's courses (so its bonus below is earned)
+                m.Add(sum(x[c, s] for c in cs if c in cands for s in sems) >= need * y[t])
+            self.track_y[slot] = y
 
         # Registration lock: once the current semester's courses are registered they cannot change until it ends.
         # A hard constraint, not a group, so no relaxation can drop it; a request for this semester just fails.
@@ -462,9 +467,19 @@ class _Model:
         self.goal_name = goal.name
         n = len(sems)
         # most coverage first; then earlier semesters; ties broken by course code order
-        m.Maximize(
-            sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s] for i, c in enumerate(cands) for s in sems)
-        )
+        objective = sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s]
+                        for i, c in enumerate(cands) for s in sems)
+        # The track that serves the goal best comes first: its bonus outweighs every course's value together, so extra
+        # courses never push the student into another track. No goal signal in any track: no bonus, first complete one.
+        bound = sum(abs(value[c]) * (n + 1) * 10 + len(cands) + n * 10 for c in cands) + 1
+        self.best_track: dict[str, str] = {}
+        for slot, y in self.track_y.items():
+            score = {t: sum(value.get(c, 0) for c in cs if c in value) for t, cs in self.tracks[slot].items()}
+            best = max(score, key=lambda t: score[t])
+            if score[best] > 0:
+                self.best_track[slot] = best
+                objective += bound * y[best]
+        m.Maximize(objective)
 
     def solve(self, active: list[str], first: bool = False) -> tuple[bool, cp_model.CpSolver]:
         """first=True stops at the first feasible plan: enough to tell feasible from not (the MUS search)."""

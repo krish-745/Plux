@@ -14,11 +14,11 @@ def course(code, term, slot=None, teaches=None, kind="Open_Elective"):
                 elective_slot=slot, teaches=teaches or {})
 
 
-def world(catalogue, *, ext=None, sizes=None, completed=None, sem=6, tracks=None):
+def world(catalogue, *, ext=None, sizes=None, completed=None, sem=6, tracks=None, targets=None):
     topics = sorted({t for c in catalogue for t in c["teaches"]} | {"pricing"})
     seed = dict(programme=PROGRAMME, courses=catalogue, micro=[{"id": t, "name": t, "domain": "STEM"} for t in topics],
                 resources=[], milestones=[], mutex=[],
-                goals=[dict(id="quant", name="Quant", targets={}, weights={}, milestones=[], courses=[])],
+                goals=[dict(id="quant", name="Quant", targets=targets or {}, weights={}, milestones=[], courses=[])],
                 ext_skills=[{"id": "x_put_call_parity", "name": "Put-call parity", "area": "Quant", "requires": []},
                             {"id": "x_option_pricing", "name": "Option pricing", "area": "Quant", "requires": ["pricing"]}],
                 ext_goal_targets={"quant": ext if ext is not None else {"x_put_call_parity": 1.0, "x_option_pricing": 0.5}})
@@ -104,3 +104,17 @@ def test_summer_courses_add_no_term_contact_hours():
         if code in kg.courses:
             assert kg.courses[code].weekly_workload_hrs == 0.0, code
     assert sum(len(cs) for cs in kg.slot_tracks.get("Spec", {}).values()) >= 4
+
+
+def test_an_extra_goal_course_never_pushes_the_student_out_of_the_goal_track():
+    spec = [course(f"TH8{i}", 8, "Spec") for i in range(4)]
+    spec += [course(f"FN7{i}", 7, "Spec") for i in range(2)] + [course(f"FN8{i}", 8, "Spec") for i in range(2)]
+    spec[-1]["teaches"] = {"put_call_parity": 1.0}
+    extra = {**course("EX701", 7, teaches={"put_call_parity": 1.0, "pricing": 1.0}), "weekly_workload_hrs": 18.0}
+    tracks = {"Spec": {"Economic Theories": [f"TH8{i}" for i in range(4)],
+                       "Finance & Risk Management": ["FN70", "FN71", "FN80", "FN81"]}}
+    kg, profile, states = world([*spec, extra], sizes={"Spec": 4}, tracks=tracks, targets={"pricing": 0.9})
+    # 24 contact hours a semester: the extra course and two Finance courses can't share semester 7
+    res = macro.solve_macro(profile, kg.goals["quant"], kg, states, rules={"max_contact_hours_per_sem": 24})
+    assert res.programme["slots"]["Spec"]["track"] == "Finance & Risk Management"
+    assert "EX701" not in res.semesters[7]
