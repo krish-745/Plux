@@ -1,6 +1,6 @@
 /**
  * Today's plan as a list (6 Dec): the same week the Week view stacks, read top to bottom. Today first, each session with
- * its minutes and a Start, then the six days after it. The trail stays; a toggle on Today switches between the two.
+ * its minutes and a Start. Only today: the other days are on This week. The trail stays; a toggle on Today switches between the two.
  */
 import { goPlace } from '@/base/placeNav'
 import { cx } from '@/base/cx'
@@ -26,7 +26,7 @@ function Row({ s, start }: { s: Sess; start?: boolean }) {
 export default function PlanList() {
   useTrack(plan)
   const ds = days()
-  const [first, ...rest] = ds
+  const first = ds[0] // today only: the week has its own page (This week)
   return (
     <div className="pl-plan" aria-label="Your plan as a list">
       {first && (
@@ -38,14 +38,6 @@ export default function PlanList() {
             : <p className="pl-faint pl-plan-empty">Nothing planned for today.</p>}
         </section>
       )}
-      {rest.length > 0 && <h2 className="pl-plan-next">The next {rest.length} days</h2>}
-      {rest.map((d) => (
-        <section key={`${d.d}-${d.date}`} className="pl-plan-day">
-          <header className="pl-plan-h"><b>{d.d}<span> {d.date}</span></b>{d.label && <em className={cx('pl-plan-tag', d.label.kind)}>{d.label.word}</em>}
-            <span className="pl-plan-sum">{d.sessions.length ? `${mins(d.sessions)} min` : d.ahead ? 'Next week' : 'Free'}</span></header>
-          {d.sessions.length > 0 && <ul className="pl-plan-ul">{d.sessions.map((s) => <Row key={s.id} s={s} />)}</ul>}
-        </section>
-      ))}
     </div>
   )
 }

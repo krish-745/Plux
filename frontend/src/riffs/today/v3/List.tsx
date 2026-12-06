@@ -1,6 +1,6 @@
 /**
  * Today as a plain list (6 Dec): the same plan the wheel deals, read top to bottom. Today's step and sessions first, each
- * with its minutes and a Start, then the six days after today with what's on each. The wheel stays; a toggle above the
+ * with its minutes and a Start. Only today: the other days are on Plan's This week. The wheel stays; a toggle above the
  * hero switches between the two (Today.tsx), so nothing on the wheel is lost.
  */
 import type { ReactNode } from 'react'
@@ -8,12 +8,11 @@ import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { goPlace } from '@/base/placeNav'
-import { KIND, WEEK_CARDS } from './data'
+import { KIND } from './data'
 import type { RawDay } from './live'
 import { boardHref, dealt, liveOn, stepNone, stepOf, today } from './state'
 
 type Item = { id: string; t: string; m?: number; word: string; topic?: string; done?: boolean }
-type Day = { on: string; d: string; date: string; label?: RawDay['label']; items: Item[] }
 
 const WORD: Record<RawDay['sessions'][number]['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
 const sum = (xs: Item[]) => xs.reduce((a, x) => a + (x.m ?? 0), 0)
@@ -34,16 +33,6 @@ function todayItems(day: RawDay | undefined): Item[] {
   return out
 }
 
-function laterDays(): Day[] {
-  const lv = liveOn(today) && today.live.week.on ? today.live.week : null
-  if (lv) {
-    return lv.days.filter((d) => d.on > (lv.today ?? '')).map((d) => ({ on: d.on, d: d.d, date: d.date, label: d.label,
-      items: d.sessions.map((x) => ({ id: x.id, t: x.t, m: x.m, word: WORD[x.kind] ?? 'Session', topic: x.card })) }))
-  }
-  /* the sample: its weekend, as the wheel deals it */
-  return ['Sat', 'Sun'].map((d) => ({ on: d, d, date: '', items: WEEK_CARDS.filter((w) => w.day === d).map((w) => ({ id: w.id, t: w.title, word: KIND[w.kind].word })) }))
-}
-
 function Row({ x, start }: { x: Item; start?: boolean }) {
   return (
     <li className={cx('td-li', x.done && 'done')}>
@@ -61,7 +50,6 @@ export default function DayList({ children }: { children?: ReactNode }) {
   useTrack(today)
   const lv = liveOn(today) && today.live.week.on ? today.live.week : null
   const mine = todayItems(lv?.days.find((d) => d.on === lv.today))
-  const later = laterDays()
   return (
     <div className="td-plan" aria-label="Your plan as a list">
       <section className="td-plan-day now">
@@ -70,17 +58,6 @@ export default function DayList({ children }: { children?: ReactNode }) {
           : <p className="td-faint td-plan-empty">Nothing planned for today.</p>}
       </section>
       {children}
-      {later.length > 0 && <h2 className="td-plan-next">The next {later.length} days</h2>}
-      {later.map((d) => (
-        <section key={d.on} className="td-plan-day">
-          <header className="td-plan-h">
-            <b>{d.d}{d.date && <span className="td-plan-date"> {d.date}</span>}</b>
-            {d.label && <em className={cx('td-plan-tag', d.label.kind)}>{d.label.word}</em>}
-            <span>{d.items.length ? `${sum(d.items) ? `${sum(d.items)} min` : `${d.items.length} steps`}` : 'Free'}</span>
-          </header>
-          {d.items.length > 0 && <ul className="td-plan-ul">{d.items.map((x) => <Row key={x.id} x={x} />)}</ul>}
-        </section>
-      ))}
     </div>
   )
 }
