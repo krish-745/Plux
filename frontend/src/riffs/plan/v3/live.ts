@@ -19,34 +19,54 @@ export type RawGoals = { goal_id?: string; goals?: RawGoal[] }
 export type RawLogEntry = {
   version: number; day?: number | null; who?: string; origin?: string; kind?: string; what?: string; why?: string; effects?: string[]
   status?: string; can_put_back?: boolean; why_not?: string | null; objection?: string | null
-  change?: { named?: { added?: { name: string }[]; removed?: { name: string }[]; inserted?: { name: string }[]; pruned?: { name: string }[] } }
+  change?: { initial?: boolean; named?: { added?: { id?: string; name: string }[]; removed?: { name: string }[]; inserted?: { name: string }[]; pruned?: { name: string }[] } }
 }
 
 export const liveDays = (raw: RawPlanDays | undefined): Day[] =>
   (raw?.days ?? []).map((d) => ({ d: d.d, date: d.date, label: d.label ?? undefined, busy: d.busy ?? undefined, sessions: d.sessions }))
 
 const BY: Record<string, By> = { student_ui: 'You', student_chat: 'You', professor: 'Plux', evidence: 'Plux', admin: 'Institute', system: 'Plux' }
-/** "Day 12" on the student's own clock: the log keeps days, not dates. */
-const WHEN = (day?: number | null) => (day == null ? 'Earlier' : `Day ${Math.floor(day)}`)
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** The log keeps days on the student's own clock. With the calendar's today and the clock's day now, a log day is a
+ *  date on the student's calendar ("Wed 21 Oct"); null when either is missing. */
+export const logDate = (today: string | null | undefined, clock: number | null | undefined) => {
+  if (!today || clock == null || !/^\d{4}-\d{2}-\d{2}$/.test(today)) return null
+  const [y, m, d] = today.split('-').map(Number)
+  return (day: number) => {
+    const t = new Date(Date.UTC(y!, m! - 1, d! + Math.floor(day) - Math.floor(clock)))
+    return `${WD[t.getUTCDay()]} ${t.getUTCDate()} ${MO[t.getUTCMonth()]}`
+  }
+}
+type DateOf = ((day: number) => string) | null
+/** A date when the log has a day (or "Day 12" without a calendar); a first plan with no day is "At the start". */
+const WHEN = (day: number | null | undefined, first: boolean, dateOf: DateOf) =>
+  day == null ? (first ? 'At the start' : 'Earlier') : dateOf ? dateOf(day) : `Day ${Math.floor(day)}`
 
-export type LiveVersion = Version & { canPutBack: boolean; whyNot: string | null; putBack: boolean; objection: string | null }
+/** `first`: the courses a first plan was built with (init entries), drawn by term instead of as before → after moves. */
+export type LiveVersion = Version & { canPutBack: boolean; whyNot: string | null; putBack: boolean; objection: string | null; first?: { id?: string; name: string }[] }
 
 /** A plan-log entry as a version card: what it did, why, who, and what moved (named, from the change's own diff). */
-export function liveVersion(e: RawLogEntry): LiveVersion {
+export function liveVersion(e: RawLogEntry, dateOf: DateOf = null): LiveVersion {
   const n = e.change?.named
-  const moved: Version['moved'] = [
+  /* a first plan adds every course at once: nothing was "not on the plan" before it, so it has no moves */
+  const first = e.kind === 'init' || e.change?.initial === true
+  const moved: Version['moved'] = first ? [] : [
     ...(n?.added ?? []).map((x) => ({ t: x.name, kind: 'added' as const })),
     ...(n?.removed ?? []).map((x) => ({ t: x.name, kind: 'removed' as const })),
     ...(n?.inserted ?? []).map((x) => ({ t: x.name, kind: 'added' as const, to: 'This week' })),
     ...(n?.pruned ?? []).map((x) => ({ t: x.name, kind: 'removed' as const })),
   ]
   return {
-    v: e.version, when: WHEN(e.day), why: e.what || e.why || `Version ${e.version}`, by: BY[e.origin ?? ''] ?? 'You', source: e.who ?? '', moved, slipped: e.effects ?? [], tier: 'applied',
+    v: e.version, when: WHEN(e.day, first, dateOf), why: e.what || e.why || `Version ${e.version}`, by: BY[e.origin ?? ''] ?? 'You', source: e.who ?? '', moved,
+    /* the first plan's course list is drawn by term (first), so its "31 courses added: …" line isn't repeated */
+    slipped: (e.effects ?? []).filter((x) => !(first && /^\d+ courses? added/.test(x))), tier: 'applied',
     canPutBack: e.can_put_back === true, whyNot: e.why_not ?? null, putBack: e.status === 'put_back', objection: e.objection ?? null,
+    ...(first ? { first: n?.added ?? [] } : {}),
   }
 }
 /** Oldest first, like the sample. */
-export const liveVersions = (entries: RawLogEntry[] | undefined): LiveVersion[] => [...(entries ?? [])].sort((a, b) => a.version - b.version).map(liveVersion)
+export const liveVersions = (entries: RawLogEntry[] | undefined, dateOf: DateOf = null): LiveVersion[] => [...(entries ?? [])].sort((a, b) => a.version - b.version).map((e) => liveVersion(e, dateOf))
 
 export const liveTerms = (raw: RawDegree | undefined): Term[] =>
   (raw?.terms ?? []).map((t) => ({ n: t.n, state: t.state, spi: t.spi ?? undefined, credits: t.credits, courses: t.courses, cards: [] }))

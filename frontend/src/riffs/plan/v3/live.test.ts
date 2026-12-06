@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { liveDays, liveTerms, liveVersions } from './live'
+import { liveDays, liveTerms, liveVersions, logDate } from './live'
 import { applyLive, days, plan, runwayOf, versions } from './state'
 import { DAYS } from './data'
 import type { LivePlan } from './api'
@@ -28,6 +28,19 @@ describe('Plan v3 live adapters', () => {
     expect(v.map((x) => x.v)).toEqual([2, 3])
     expect(v[1]).toMatchObject({ by: 'Plux', when: 'Day 12', canPutBack: true, moved: [{ t: 'Heaps', kind: 'added' }], slipped: ['1 step added to your week'] })
     expect(v[0]).toMatchObject({ canPutBack: false, whyNot: 'This follows from your answers.' })
+  })
+
+  it('draws a first plan as what it holds, and log days as dates on the student’s calendar', () => {
+    const at = logDate('2026-10-21', 3)
+    const [first, goal] = liveVersions([
+      { version: 1, day: null, origin: 'system', kind: 'init', what: 'Your first plan', effects: ['2 courses added: Dynamics (MEX05), Thermodynamics (MEX12)', '42 steps added to your week'],
+        change: { initial: true, named: { added: [{ id: 'MEX05', name: 'Dynamics' }, { id: 'MEX12', name: 'Thermodynamics' }] } } },
+      { version: 2, day: 4.2, origin: 'admin', kind: 'change_goal', what: 'Goal: AI engineer', change: { named: { removed: [{ name: 'Dynamics' }] } } },
+    ], at)
+    expect(first).toMatchObject({ when: 'At the start', moved: [], slipped: ['42 steps added to your week'], first: [{ id: 'MEX05', name: 'Dynamics' }, { id: 'MEX12', name: 'Thermodynamics' }] })
+    expect(goal).toMatchObject({ when: 'Thu 22 Oct', moved: [{ t: 'Dynamics', kind: 'removed' }] })
+    expect(goal!.first).toBeUndefined()
+    expect(liveVersions([{ version: 1, day: 0, kind: 'init', change: { initial: true } }], at)[0]!.when).toBe('Sun 18 Oct')
   })
 
   it('maps the degree’s terms', () => {

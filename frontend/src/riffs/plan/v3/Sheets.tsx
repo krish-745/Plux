@@ -683,6 +683,27 @@ function HistorySheet({ focus }: { focus?: number }) {
   )
 }
 
+/** A first plan's courses, by term (/plan/semester): what the plan was built with, not moves from an earlier plan. */
+function FirstPlan({ added }: { added: { id?: string; name: string }[] }) {
+  const sems = plan.live?.semester.semesters ?? []
+  const left = new Map(added.map((c) => [c.id ?? c.name, c.name]))
+  const terms: { label: string; names: string[] }[] = []
+  for (const s of sems) {
+    const names = (s.courses ?? []).filter((c) => left.has(c.code)).map((c) => { const n = left.get(c.code)!; left.delete(c.code); return n })
+    if (names.length) terms.push({ label: `Sem ${s.semester}`, names })
+  }
+  if (left.size) terms.push({ label: terms.length ? 'Other' : 'Courses', names: [...left.values()] })
+  if (!terms.length) return null
+  return (
+    <section className="pls-sec">
+      <H aside={`${added.length} ${added.length === 1 ? 'course' : 'courses'}`}>Your first plan holds</H>
+      <ul className="pls-first">
+        {terms.map((t) => <li key={t.label}><b>{t.label}</b><span>{t.names.join(', ')}</span></li>)}
+      </ul>
+    </section>
+  )
+}
+
 /** one move as before → after: the old value struck, the new one plain */
 function MoveRow({ m }: { m: Move }) {
   const before = m.kind === 'added' ? 'Not on the plan' : m.from ?? m.t
@@ -758,9 +779,10 @@ function VersionDetail({ x }: { x: Version & Partial<LiveVersion> }) {
       <p className="pls-big">{x.why}</p>
       <Cite>{x.source}</Cite>
       {x.said && <blockquote className="pls-said"><Icon name="quotes" size={15} />{x.said.replace(/[“”]/g, '')}</blockquote>}
+      {x.first && <FirstPlan added={x.first} />}
       {x.moved.length > 0 && <ul className="pls-moves">{x.moved.map((m) => <MoveRow key={m.t + m.kind} m={m} />)}</ul>}
       {x.slipped.length > 0 && <p className="pls-line"><Icon name="clock" size={15} />{x.slipped.join('. ')}.</p>}
-      {x.moved.length === 0 && x.slipped.length === 0 && <p className="pls-faint">Nothing moved. It set where the plan starts.</p>}
+      {!x.first && x.moved.length === 0 && x.slipped.length === 0 && <p className="pls-faint">Nothing moved. It set where the plan starts.</p>}
       {x.tier === 'proposed' ? (
         <div className="pls-row">
           <button type="button" className="pill small accent" onClick={() => { plan.proposal = 'accepted'; toast('Timed sets are on Thursdays', { action: { label: 'Undo', onAction: () => (plan.proposal = 'proposed') } }) }}>Accept</button>

@@ -7,7 +7,7 @@ import { runway, TERMS_LEFT } from '@/mvp/planRules'
 import { cardOf, detailOf, openSkillCard, proofOf } from '@/base/cards'
 import { findSkill } from '@/base/journey'
 import type { LivePlan } from './api'
-import { liveDays, liveVersions, type LiveVersion } from './live'
+import { liveDays, liveVersions, logDate, type LiveVersion } from './live'
 import { DAYS, EXAM_DAYS, FACE, GOALS, RECORD, SKIPS, stop, VERSIONS, type Dist, type Scenario, type Version } from './data'
 
 export type Sheet =
@@ -98,7 +98,7 @@ export const fmtMin = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60
 
 /** the student's own moves become plan versions after the fixture history */
 export function versions(s = plan): (Version | LiveVersion)[] {
-  if (s.live?.log.live) return liveVersions(s.live.log.entries as never)
+  if (s.live?.log.live) return liveVersions(s.live.log.entries as never, logDate(s.live.exams?.today, s.live.today?.day))
   const out = VERSIONS.map((v) => (v.tier === 'proposed' ? { ...v, tier: s.proposal === 'accepted' ? ('applied' as const) : v.tier } : v)).filter((v) => !(v.tier === 'proposed' && s.proposal === 'declined'))
   let n = VERSIONS.length + 1
   for (const id of s.added) {

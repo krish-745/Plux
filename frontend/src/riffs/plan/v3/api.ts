@@ -40,7 +40,7 @@ export async function loadPlan() {
     liveOr(() => get<RawPlanDays>(`${base}/plan/days`), {}, 'plan/days'),
     liveOr(() => get<RawDegree>(`${base}/plan/degree`), {}, 'plan/degree'),
     liveOr(() => get<RawGoals>(`${base}/goals/overview`), {}, 'goals/overview'),
-    liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
+    liveOr(() => get<{ day?: number; step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
     liveOr(() => get<RawProposal[]>(`${base}/proposals`), [], 'proposals'),
     liveOr(() => get<{ today?: string; exams?: CalExam[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
   ])
@@ -51,7 +51,8 @@ export async function loadPlan() {
     days: { ...days.data, live: days.live && !!days.data.days?.length },
     degree: { ...degree.data, live: degree.live && !!degree.data.terms },
     goals: { ...goals.data, live: goals.live && !!goals.data.goals },
-    today: { step: today.data.step ?? null, live: today.live },
+    /* day: the student's clock now, so the History can put log days on the calendar */
+    today: { step: today.data.step ?? null, day: typeof today.data.day === 'number' ? today.data.day : null, live: today.live },
     proposals: { list: proposals.data, live: proposals.live },
     exams: { list: calendar.data.exams ?? [], today: calendar.data.today ?? null, live: calendar.live },
     live: week.live || semester.live || past.live || log.live || model.live || days.live || degree.live,
@@ -101,5 +102,5 @@ let stepAsk = 0
 export async function reloadStep(minutes: number) {
   const mine = ++stepAsk
   const r = await liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`/api/students/${sid()}/today?minutes=${minutes}`), {}, 'today')
-  if (mine === stepAsk && r.live && plan.live) plan.live = { ...plan.live, today: { step: r.data.step ?? null, live: true } }
+  if (mine === stepAsk && r.live && plan.live) plan.live = { ...plan.live, today: { ...plan.live.today, step: r.data.step ?? null, live: true } }
 }
