@@ -12,21 +12,23 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { FACTS, FORECAST, GOALS, LETTER, NEXT_GOAL, PEEK, PROOF_WORD, SKIPS, stop, TERMS } from './data'
-import { act, plan, runwayOf, sampleOnly, SAMPLE_WHY } from './state'
+import { act, plan, runwayOf, sampleOnly, sampleView, SAMPLE_WHY } from './state'
 import { saveCgpa } from './api'
 import { hideUnbuilt } from '@/base/demoFlags'
 import { ApiError } from '@/api/client'
 import { liveTerms } from './live'
-import { Ask, Head, TrailCard } from './parts'
+import { Ask, Head, NotLoaded, TrailCard } from './parts'
 import './degree.css'
 
-/** The lead goal and how ready the student is for it: the server's own count (live), or the sample's. */
+/** The lead goal and how ready the student is for it: the server's own count (live), the sample's (backend away), or
+ *  null while loading or when the goals didn't answer (never the sample's 34% beside live data). */
 function leadGoal() {
   const g = plan.live?.goals
   if (g?.live) {
     const lead = g.goals!.find((x) => x.lead) ?? g.goals![0]!
     return { t: lead.name, ready: lead.ready, proven: lead.proven, of: lead.of, more: g.goals!.filter((x) => x.own && x.id !== lead.id).length }
   }
+  if (!sampleView()) return null
   const lead = GOALS.find((x) => x.id === plan.lead)!
   return { t: lead.t, ready: FORECAST.ready, proven: lead.proven, of: lead.of, more: GOALS.length - 1 }
 }
@@ -41,16 +43,18 @@ const lvl = (spi: number) => `${Math.max(FLOOR, Math.min(1, (spi - LO) / (HI - L
 export default function DegreeDist() {
   useTrack(plan)
   const r = runwayOf()
-  const known = plan.cgpa != null
+  const sample = sampleView()
+  /* the record's own CGPA (degree live) or the sample's; while loading the store still holds the sample's, so it isn't drawn */
+  const mine = !!plan.live?.degree.live || sample
+  const known = plan.cgpa != null && mine
   const need = r && !r.already ? r.need : null
   const lg = leadGoal()
-  const lead = { t: lg.t }
-  const terms = plan.live?.degree.live ? liveTerms(plan.live.degree) : TERMS
+  const terms = plan.live?.degree.live ? liveTerms(plan.live.degree) : sample ? TERMS : []
 
   return (
     <>
-      <Head title="Your degree, to the cup" sub={plan.live?.goals.live ? <><b>{lg.ready}% ready</b> for {lead.t} now: {lg.proven} of {lg.of} cards proven.</> : <><b>{FORECAST.ready}% ready</b> for {lead.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
-        <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lead.t}{lg.more > 0 && <span className="pd-more">and {lg.more} more {lg.more === 1 ? 'goal' : 'goals'}</span>}</button>
+      <Head title="Your degree, to the cup" sub={!lg ? <NotLoaded what="your goals" /> : plan.live?.goals.live ? <><b>{lg.ready}% ready</b> for {lg.t} now: {lg.proven} of {lg.of} cards proven.</> : <><b>{FORECAST.ready}% ready</b> for {lg.t} now, likely {FORECAST.likely[0]} to {FORECAST.likely[1]}% by {FORECAST.by}.</>}>
+        {lg && <button type="button" className="pill small" onClick={() => act.open({ k: 'goals' })}><Icon name="flag" size={14} />{lg.t}{lg.more > 0 && <span className="pd-more">and {lg.more} more {lg.more === 1 ? 'goal' : 'goals'}</span>}</button>}
         <button type="button" className="pill small ghosted" onClick={() => act.open({ k: 'runway' })}>CPI runway</button>
       </Head>
 
@@ -89,11 +93,12 @@ export default function DegreeDist() {
         </div>
         <Goal />
       </div>
+      {!plan.live?.degree.live && !sample && <NotLoaded what="your terms" />}
 
-      {!known && <AskCgpa />}
+      {!known && mine && <AskCgpa />}
 
-      {plan.live?.degree.live ? (
-        hideUnbuilt ? null : <p className="pl-faint" role="note"><b>Preview.</b> “Left out on purpose” and the note to yourself are sample content, so they are hidden while your own degree is showing.</p>
+      {!sample ? (
+        hideUnbuilt || !plan.live?.degree.live ? null : <p className="pl-faint" role="note"><b>Preview.</b> “Left out on purpose” and the note to yourself are sample content, so they are hidden while your own degree is showing.</p>
       ) : (
         <div className="pd-end">
           <LeftOut />
@@ -107,6 +112,7 @@ export default function DegreeDist() {
 /** the cup: how ready you are for your lead goal, what the job is like, and (only if asked) what comes after */
 function Goal() {
   const lg = leadGoal()
+  if (!lg) return null
   const lead = { t: lg.t }
   const live = !!plan.live?.goals.live
   return (

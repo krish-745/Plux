@@ -99,23 +99,23 @@ interface PassApi { intro: string; tags: string[]; teach: { code: string; topic:
 interface CardApi { id: string; name: string | null; programme: string | null; year: number | null; semester?: number | null; weekly_hours?: number | null; goal: string | null }
 export async function loadPass() {
   if (underTest()) return
-  const c = await liveOr(() => get<CardApi[]>('/api/students'), null, 'you: pass')
+  /* strict live mode throws here: the pass is then blank with a retry, as when the lookup misses */
+  const c = await liveOr(() => get<CardApi[]>('/api/students'), null, 'you: pass').catch(() => ({ data: null }))
   const me = c.data?.find((s) => s.id === sid())
-  if (me) {
-    you.live = true
-    if (me.name) you.over.name = me.name
-    if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
-    if (me.goal) you.over.heading = me.goal
-    if (me.semester) {
-      you.semester = me.semester
-      you.over.term = `Semester ${me.semester} · ${me.semester % 2 ? 'odd' : 'even'} sem`
-    }
-    if (me.weekly_hours) you.hours = me.weekly_hours
-    if (me.weekly_hours) you.over.term = `${you.over.term ? `${you.over.term} · ` : ''}${me.weekly_hours} h a week`
-    const m = await liveOr(() => get<{ active: { name: string; description: string }[] }>(`/api/students/${encodeURIComponent(sid())}/memory`), null, 'you: intro')
-    const words = m.data?.active.find((k) => k.name === 'in-their-words')
-    if (words?.description) you.over.intro = words.description
-  }
+  you.passFailed = !me
+  if (!me) return
+  you.live = true
+  if (me.name) you.over.name = me.name
+  if (me.programme && me.year) you.over.line = `${me.programme} · year ${me.year}`
+  if (me.goal) you.over.heading = me.goal
+  /* built fresh each read, so a refetch (on reveal, after a plan change) never appends the hours twice */
+  const term = [me.semester ? `Semester ${me.semester} · ${me.semester % 2 ? 'odd' : 'even'} sem` : '', me.weekly_hours ? `${me.weekly_hours} h a week` : ''].filter(Boolean).join(' · ')
+  if (me.semester) you.semester = me.semester
+  if (me.weekly_hours) you.hours = me.weekly_hours
+  if (term) you.over.term = term
+  const m = await liveOr(() => get<{ active: { name: string; description: string }[] }>(`/api/students/${encodeURIComponent(sid())}/memory`), null, 'you: intro')
+  const words = m.data?.active.find((k) => k.name === 'in-their-words')
+  if (words?.description) you.over.intro = words.description
   try {
     /* what onboarding wrote for this student's pass (Flow.tsx at finish): the only copy of the intro, tags and teach line */
     const kept = JSON.parse(localStorage.getItem(`funda.pass.${sid()}`) ?? 'null') as { intro?: string; tags?: string[]; teach?: { topic: string; proven: boolean } } | null

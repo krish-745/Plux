@@ -12,8 +12,8 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { COURSE_TINT, COURSES, ELECTIVES, EXAMS, liveSem, PROOF_WORD, REGISTRATION, SEM, type ProofState } from './data'
-import { act, plan, versions, sampleOnly, SAMPLE_WHY } from './state'
-import { Head } from './parts'
+import { act, plan, versions, sampleOnly, sampleView, SAMPLE_WHY } from './state'
+import { Head, NotLoaded } from './parts'
 import { Creature } from './Week'
 import { Tally } from './Today'
 import './semester.css'
@@ -99,7 +99,9 @@ function LiveSemester() {
 export default function SemesterDist() {
   useTrack(plan)
   if (plan.live?.semester.semesters?.length) return <LiveSemester />
-  return <SampleSemester />
+  /* the sample Sem 5 only when the backend is away; loading, or live without a term, says so instead */
+  if (sampleView()) return <SampleSemester />
+  return <><Head title="This semester" /><NotLoaded what="this term’s courses" /></>
 }
 
 function SampleSemester() {

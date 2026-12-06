@@ -6,7 +6,9 @@ import { proxy } from 'valtio/vanilla'
 import { activeSkills, findSkill, type Skill } from '@/base/journey'
 import type { LiveToday } from './api'
 import { adaptPacks, liveAlts, liveStep, proofWeek, todoStatus, type RawPack } from './live'
-import { addTopicToPlan, answerCard, endSession, openPackApi, reloadToday, startSession, todoAccept, todoDone, todoSkip } from './api'
+import { addTopicToPlan, answerCard, endSession, getPacks, openPackApi, reloadToday, startSession, todoAccept, todoDone, todoSkip } from './api'
+import { ApiError, chosenSid, strictLive } from '@/api/client'
+import { emitPlanChanged } from '@/base/planChanged'
 import { mistakeFor, pullMistakes, saveItemMistake } from '@/mvp/notebook'
 import { ALTS, CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
@@ -51,6 +53,9 @@ export const NO_STEP: Step = { id: 'none', title: 'Nothing to start today', why:
 /** The other ways in, from the planner's own alternatives; the sample ones only while the backend is away. */
 export const altsOf = (s: Liveable): Step[] => (liveOn(s) ? liveAlts(s.live.today) : ALTS)
 export const stepNone = (s: Liveable) => liveOn(s) && !liveStep(s.live.today)
+/** Nothing at all today: no step and no core card (no plan yet, a goal with nothing mapped, an empty deck). The page
+ *  then says why, never "That's today" as if something was done. */
+export const emptyDay = (s: Liveable & { why?: string | null; reminders?: Card[] }) => stepNone(s) && !core({ why: null, ...s }).length
 
 export function stepOf(s: Pick<TodayState, 'min' | 'alt' | 'scenario' | 'why'> & { live?: LiveToday | null }): Step {
   if (s.alt) return s.alt
@@ -86,8 +91,19 @@ export const proofDays = (s: Pick<TodayState, 'stepDone'> & { live?: LiveToday |
 export const proofs = (s: TodayState) =>
   liveOn(s) ? (s.live.today.progress?.this_week?.checks ?? 0) : WEEK.proofs + (s.stepDone ? 1 : 0) + Object.values(s.deck).filter((a) => a === 'right').length
 
-/** The packs and their charge from the proof-days (live), or the sample's while the backend is away. */
-export const packsOf = (s: Liveable) => (liveOn(s) && s.live.packs.on ? s.live.packs.list : PACKS)
+/** The packs and their charge from the proof-days (live: empty when /packs failed, never the sample's), or the
+ *  sample's while the backend is away on a demo. */
+export const packsOf = (s: Liveable) => (liveOn(s) ? s.live.packs.list : PACKS)
+
+/**
+ * May this page show sample data? Only on a demo: no strict live mode and nobody chose a student. A real student (a
+ * ?sid, or the one onboarding saved) or a strict build sees a loading line, then their own day or "Couldn't load".
+ */
+export const samplesOk = () => !strictLive() && !chosenSid()
+/** The first load's state, for the gate on Today (Today.tsx). */
+export const load = proxy({ state: 'loading' as 'loading' | 'failed' | 'done' })
+/** The page waits behind the gate: a real student whose day hasn't loaded (or failed). The dev sheet's demo days don't. */
+export const gated = (s: Liveable) => s.scenario === 'normal' && !liveOn(s) && !samplesOk()
 
 /** The to-dos the planner offered (live), or the sample's while the backend is away. */
 export const todosOf = (s: Liveable): Todo[] => (liveOn(s) ? s.live.todos.cards : TODOS)
@@ -198,16 +214,26 @@ export function ics(title: string, start: string, end: string, where: string): s
 /** A short notice on screen (loaded when needed, so the rules above stay free of the glass layer). */
 const say = (m: string, description?: string) => void import('@/base/glass').then((g) => g.toast(m, description ? { description } : undefined))
 
-/** A live pack: the server records the open and answers with the new charge and what the pack holds. */
+/** A live pack: the server records the open and answers with the new charge and what the pack holds. A refusal (409:
+ *  still charging, or already opened today) means the shelf was stale, so /packs is read again and the slot shows the
+ *  server's charge, never a guessed "ready". */
 async function openLive(t: Tier) {
   try {
     const r = (await openPackApi(t)) as { packs?: RawPack[] }
     const p = r.packs?.find((x) => x.tier === t)
     if (today.live && r.packs) today.live = { ...today.live, packs: { list: adaptPacks(r), on: true } }
     say(`${p?.word ?? t} pack opened and counted`, 'Its prizes aren’t handed out yet, so nothing was added to your account.')
-  } catch {
-    today.packs[t] = 'ready'
-    say('Couldn’t open the pack. Try again.')
+  } catch (e) {
+    const stale = e instanceof ApiError && e.status === 409
+    try {
+      const r = await getPacks()
+      const p = r.packs?.find((x) => x.tier === t)
+      if (today.live) today.live = { ...today.live, packs: { list: adaptPacks(r), on: true } }
+      today.packs[t] = p && p.have >= p.need ? 'ready' : 'charging'
+    } catch {
+      today.packs[t] = 'charging'
+    }
+    say(stale ? 'That pack isn’t ready to open.' : 'Couldn’t open the pack. Try again.')
   }
 }
 
@@ -232,7 +258,8 @@ async function answerLive(card: Card, option: string) {
 async function liveAdd(card: Card) {
   try {
     await addTopicToPlan(card.topic!)
-    void reloadToday(today.min)
+    emitPlanChanged({ from: 'today' })
+    void reloadToday(today.min).catch(() => {})
   } catch {
     delete today.deck[card.id]
     say('Couldn’t add that to your plan. Nothing changed. Try again.')
@@ -242,7 +269,7 @@ async function liveAdd(card: Card) {
 /** A live to-do: take it on, skip it or finish it. A refused move (the plan moved on) puts the row back. */
 async function liveTodo(liveId: number, id: string, st: TodoState, why?: string) {
   try {
-    if (st === 'added') await todoAccept(liveId)
+    if (st === 'added') { await todoAccept(liveId); emitPlanChanged({ from: 'today' }) }
     else if (st === 'skipped') await todoSkip(liveId, why ?? 'Something else')
     else if (st === 'proven') await todoDone(liveId)
   } catch {

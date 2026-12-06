@@ -15,6 +15,7 @@ import { act, liveOn, proofDays, proofs, todosOf, today, waitingCount } from './
 import { hideUnbuilt } from '@/base/demoFlags'
 import { approveProposal, declineProposal, proposalText, putBackVersion, reloadToday, whyFailed } from './api'
 import { proofWeek } from './live'
+import { emitPlanChanged } from '@/base/planChanged'
 
 interface RowProps {
   id: string
@@ -80,6 +81,7 @@ function undo(c: { id: string; version: number }) {
   putBackVersion(c.version).then(async (r) => {
     const waits = (r as { status?: string } | undefined)?.status === 'proposed'
     if (!waits) act.change(c.id, 'undone')
+    emitPlanChanged({ from: 'today' })
     await reloadToday(today.min)
     if (waits) toast('Waiting for your OK', { description: 'Answer the question at the top of Waiting on you.' })
   }).catch(() => toast('That change can’t be put back.'))
@@ -151,6 +153,8 @@ function Ask() {
     setBusy(true)
     try {
       await (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id))
+      /* an approved change (a goal switch too) moves the plan: Plan and You reload; Today reloads itself here */
+      emitPlanChanged({ from: 'today' })
       await reloadToday(today.min)
       act.change(key, next)
       toast(next === 'approved' ? 'Added to your plan' : 'Not added')
@@ -228,20 +232,22 @@ export function Week() {
   const on = liveOn(s)
   const lv = on ? s.live : null
   const idx = lv?.week.on ? lv.week.todayIdx : DAY.idx
-  const target = lv ? (lv.rewards?.target ?? WEEK.target) : WEEK.target
-  const stopMin = lv ? (lv.rewards?.stopMin ?? WEEK.stopMin) : WEEK.stopMin
+  /* live with no rewards answer: no target and no stop line, never the sample's */
+  const target: number | null = lv ? (lv.rewards?.target ?? null) : WEEK.target
+  const stopMin: number | null = lv ? (lv.rewards?.stopMin ?? null) : WEEK.stopMin
   const proven = lv ? proofWeek(lv.today.progress, lv.today.day, idx) : WEEK.proofDays
   const labels = lv ? lv.week.labels : DAY_LABEL
   const exams = lv ? lv.calendar.exams : EXAMS
   const next = exams[0]
-  const nextWords = next ? { title: `${next.course} ${next.what.split(':')[0]!.toLowerCase()} in ${next.inDays} days`, meta: `${next.what.split(': ')[1] ?? ''} · ${next.when}` } : { title: 'No exam dates yet', meta: 'Your courses’ dates show here once they are set' }
+  const calDown = !!lv && !lv.calendar.on
+  const nextWords = calDown ? { title: 'Couldn’t load your exams', meta: 'Reload the page to try again' } : next ? { title: `${next.course} ${next.what.split(':')[0]!.toLowerCase()} in ${next.inDays} days`, meta: `${next.what.split(': ')[1] ?? ''} · ${next.when}` } : { title: 'No exam dates yet', meta: 'Your courses’ dates show here once they are set' }
   const fest = lv?.calendar.reminders.find((r) => r.kind === 'fest')
   return (
     <section className="td-colm" aria-labelledby="td-week">
       <header className="td-sec"><h2 id="td-week">This week</h2><span>{proofs(s)} proofs</span></header>
       {/* the proof object (the sketch's boxed PROOF): this week's days, the ones proven filled, today ringed */}
-      <div className="td-proof" role="img" aria-label={`${proofDays(s)} of ${target} proof-days this week`}>
-        <p className="td-proof-n"><b>{proofDays(s)}</b><span>of {target} proof-days</span></p>
+      <div className="td-proof" role="img" aria-label={target == null ? `${proofDays(s)} proof-days this week` : `${proofDays(s)} of ${target} proof-days this week`}>
+        <p className="td-proof-n"><b>{proofDays(s)}</b><span>{target == null ? 'proof-days' : `of ${target} proof-days`}</span></p>
         <div className="td-week">
           {DAYS.map((d, i) => {
             const day = proven.includes(i) || (!lv && i === DAY.idx && s.stepDone)
@@ -249,7 +255,7 @@ export function Week() {
             return <div key={d} className={cx('td-day', day && 'on', i === idx && 'now', i > idx && 'later')}><span>{d}</span><i />{lab && <em className={lab.kind}>{lab.word}</em>}</div>
           })}
         </div>
-        <p className="td-faint">Today’s line: {stopMin} min, then Plux stops asking.</p>
+        {stopMin != null && <p className="td-faint">Today’s line: {stopMin} min, then Plux stops asking.</p>}
       </div>
       <ul className="td-list">
         {!on && (
@@ -272,7 +278,7 @@ export function Week() {
           status={!on && !s.examDate ? <span className="td-dot amber">1 date missing</span> : null} kicker="Exams" heading="Coming exams"
           foot={!on && !s.examDate ? <><span className="td-note">{NO_DATE.course} mid-sem: when is it?</span><div className="td-opts start">{NO_DATE.options.map((o) => <button key={o} className="pill small ghosted" onClick={() => (s.examDate = o)}>{o}</button>)}</div></> : undefined}>
           {exams.map((e) => <div key={e.id} className="td-exam"><span>{e.course} · {e.what}</span><span className="td-faint">{e.when} · {e.inDays} days</span></div>)}
-          {on ? !exams.length && <p className="td-note">No exam has a date yet.</p> : (
+          {on ? !exams.length && <p className="td-note">{calDown ? 'Couldn’t load your exam dates. Reload to try again.' : 'No exam has a date yet.'}</p> : (
           <div className="td-exam">
             <span>{NO_DATE.course} · Mid-sem</span>
             {s.examDate ? <span className="td-faint">{s.examDate} <button className="td-link" onClick={() => (s.examDate = null)}>Change</button></span> : <span className="td-faint">No date yet</span>}

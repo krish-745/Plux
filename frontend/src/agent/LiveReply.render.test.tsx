@@ -4,7 +4,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Turn } from '@/mvp/dock'
-import LiveReply from './LiveReply'
+import LiveReply, { FALLBACK_LINE } from './LiveReply'
+import * as agentStore from './agent'
 
 afterEach(cleanup)
 
@@ -24,6 +25,23 @@ const done: Live = {
 }
 
 describe('LiveReply', () => {
+  it('a deeper notes search shows its wait as a status line with Stop searching', () => {
+    const stop = vi.spyOn(agentStore, 'stopDeepen').mockImplementation(() => {})
+    render(<LiveReply t={{ ...done, deepening: 'run' }} turnId="t1" />)
+    expect(screen.getByRole('status').textContent).toContain('Searching your notes more closely')
+    fireEvent.click(screen.getByRole('button', { name: 'Stop searching' }))
+    expect(stop).toHaveBeenCalledWith('t1')
+    stop.mockRestore()
+  })
+
+  it('after the search it says what happened in one quiet line', () => {
+    const { rerender } = render(<LiveReply t={{ ...done, deepening: 'done' }} turnId="t1" />)
+    expect(screen.getByText('Updated from your notes.')).toBeTruthy()
+    rerender(<LiveReply t={{ ...done, deepening: 'same' }} turnId="t1" />)
+    expect(screen.getByText('Nothing more in your notes. This answer stands.')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Stop searching' })).toBeNull()
+  })
+
   it('shows the tools as a design-system box with the shared labels', () => {
     const { container } = render(<LiveReply t={done} turnId="t1" />)
     expect(container.querySelector('.fa-tool')).toBeNull()
@@ -37,8 +55,9 @@ describe('LiveReply', () => {
     const ask = vi.fn()
     const { container } = render(<LiveReply t={done} onAsk={ask} turnId="t1" />)
     expect(container.querySelector('.cht-said')?.textContent).toContain('Two cards are shaky')
-    expect(screen.getByRole('link', { name: /Open the lesson on the Board/ }).getAttribute('href')).toBe('#board/conv-1')
-    expect(screen.getByRole('link', { name: /See 2 on your plan/ }).getAttribute('href')).toBe('#map')
+    // real place hrefs (the old '#board/…' and '#map' did nothing on a /riffs page); a click changes place in-app
+    expect(screen.getByRole('link', { name: /Open the lesson on the Board/ }).getAttribute('href')).toBe('/mvp#board/conv-1')
+    expect(screen.getByRole('link', { name: /See 2 on your plan/ }).getAttribute('href')).toMatch(/^\/riffs\/plan\/v\d+$/)
     fireEvent.click(screen.getByRole('button', { name: 'Sampling' }))
     expect(ask).toHaveBeenCalledWith('Sampling')
     expect(screen.getByText('Signals notes p.12')).toBeTruthy()
@@ -69,5 +88,17 @@ describe('LiveReply', () => {
     render(<LiveReply t={{ ...done, reads: [{ id: 'N1', source: 'DSA notes', where: 'p. 4', kind: 'note', excerpt: 'Heaps keep the min on top.', match: 'close' }] }} turnId="t1" />)
     expect(screen.getByRole('button', { name: /Read 1 passage/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Used 2 tools/ })).toBeTruthy()
+  })
+
+  it('labels a stand-in reply, and tags a main-lane answer that cites none of the notes', () => {
+    const { rerender } = render(<LiveReply t={{ ...done, fallback: true }} />)
+    expect(screen.getByText(FALLBACK_LINE)).toBeTruthy()
+    expect(screen.queryByText('Not from your notes')).toBeNull()
+    rerender(<LiveReply t={{ ...done, lane: 'main', cites: [] }} />)
+    expect(screen.getByText('Not from your notes')).toBeTruthy()
+    rerender(<LiveReply t={{ ...done, lane: 'main', cites: ['N1'] }} />)
+    expect(screen.queryByText('Not from your notes')).toBeNull()
+    rerender(<LiveReply t={done} />) // a restored history turn: no cites known, no tag
+    expect(screen.queryByText('Not from your notes')).toBeNull()
   })
 })

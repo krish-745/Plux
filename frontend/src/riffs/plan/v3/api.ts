@@ -3,7 +3,12 @@ import { DAYS, type Day, type ProofState } from './data'
 import type { RawDegree, RawGoals, RawLogEntry, RawPlanDays } from './live'
 import { applyLive, plan } from './state'
 
-export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: unknown[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
+/** An outside step (progress.outside_steps over the plan's self_study): the skill and its name for sure; the learning
+ *  links (`resources`) come from the planner's recommended() and may be missing. */
+export type OutsideStep = { skill: string; name?: string; area?: string; done?: boolean; claimed?: boolean; checked?: boolean; resources?: { title?: string; url?: string }[] }
+/** A goal as GET /api/goals describes it (goal_graphs.plan_scope): guidance goals carry outside links to start from. */
+export type GoalScope = { id: string; plan_mode?: string; resources?: { title: string; url: string }[] }
+export type WeekResponse = { no_material_count?: number; deferred?: string[]; outside?: OutsideStep[]; exam_week?: boolean; version?: number; budget_minutes?: number; minutes?: number; blocks?: Array<{ topic?: string; topic_name?: string; minutes?: number; items?: Array<{ id: string; done?: boolean }> }> }
 export type SemesterTimeline = { today?: string; term_start?: string | null; term_end?: string | null; week_now?: number; weeks?: number; spans?: { kind: string; label: string; start: string; end: string; start_week: number; end_week: number }[] }
 export type SemesterResponse = { timeline?: SemesterTimeline; version?: number; goal_id?: string; goal?: string; semesters?: { semester: number; current?: boolean; credits?: number; courses?: { code: string; name: string; credits?: number | null; type?: string | null; feeds?: string[] }[] }[] }
 export type PastResponse = { weeks?: unknown[] }
@@ -14,7 +19,7 @@ export type ModelResponse = { topics?: Array<{ topic: string; name?: string; sta
 /** Live numbers only when /plan/week answered; otherwise undefined, so the screen keeps its sample values (never "0 min"). */
 export function adaptWeek(raw: WeekResponse, live: boolean, sample: Day[] = DAYS) {
   const num = (n: unknown) => (live && typeof n === 'number' ? n : undefined)
-  return { live, days: sample, minutes: num(raw.minutes), budget_minutes: num(raw.budget_minutes), blocks: raw.blocks ?? [], noMaterial: raw.no_material_count ?? 0, deferred: raw.deferred ?? [], outside: raw.outside ?? [] }
+  return { live, days: sample, minutes: num(raw.minutes), budget_minutes: num(raw.budget_minutes), blocks: raw.blocks ?? [], noMaterial: raw.no_material_count ?? 0, deferred: raw.deferred ?? [], outside: (raw.outside ?? []).filter((x) => !!x?.skill) }
 }
 
 /** The topic the student is at: the model's first topic, by its readable name. Null when the call failed. */
@@ -31,7 +36,7 @@ export async function loadPlan() {
   missed.clear() // a new page load starts with a clean slate (see api/OfflineNotice.tsx)
   const student = sid()
   const base = `/api/students/${student}`
-  const [week, semester, past, log, model, days, degree, goals, today, proposals, calendar] = await Promise.all([
+  const [week, semester, past, log, model, days, degree, goals, today, proposals, calendar, catalog] = await Promise.all([
     liveOr(() => get<WeekResponse>(`${base}/plan/week`), {}, 'plan/week'),
     liveOr(() => get<SemesterResponse>(`${base}/plan/semester`), {}, 'plan/semester'),
     liveOr(() => get<PastResponse>(`${base}/plan/past`), { weeks: [] }, 'plan/past'),
@@ -43,6 +48,8 @@ export async function loadPlan() {
     liveOr(() => get<{ step?: { topic?: string; topic_name?: string; reason_words?: string; why?: string; minutes?: number } | null }>(`${base}/today`), {}, 'today'),
     liveOr(() => get<RawProposal[]>(`${base}/proposals`), [], 'proposals'),
     liveOr(() => get<{ today?: string; exams?: CalExam[] }>(`/api/calendar/student/${student}`), {}, 'calendar'),
+    /* the goals' outside links (guidance goals): a plain read, so a miss in strict mode doesn't fail the whole page */
+    get<GoalScope[]>('/api/goals').catch(() => [] as GoalScope[]),
   ])
   return {
     week: adaptWeek(week.data, week.live),
@@ -50,13 +57,18 @@ export async function loadPlan() {
     model: { ...model.data, live: model.live, topic: adaptModelTopic(model.data, model.live) },
     days: { ...days.data, live: days.live && !!days.data.days?.length },
     degree: { ...degree.data, live: degree.live && !!degree.data.terms },
-    goals: { ...goals.data, live: goals.live && !!goals.data.goals },
+    goals: { ...goals.data, live: goals.live && !!goals.data.goals, scopes: Array.isArray(catalog) ? catalog : [] },
     today: { step: today.data.step ?? null, live: today.live },
     proposals: { list: proposals.data, live: proposals.live },
     exams: { list: calendar.data.exams ?? [], today: calendar.data.today ?? null, live: calendar.live },
     live: week.live || semester.live || past.live || log.live || model.live || days.live || degree.live,
   }
 }
+
+/** A free time or a class time for the planner (POST /api/calendar/student/{sid}/slots). weekday 0 is Monday
+ *  (calendar_research.WEEKDAYS); minutes are from midnight. */
+export const addSlot = (slot: { kind: 'free' | 'class'; weekday: number; start_minute: number; end_minute: number; course_id?: string }) =>
+  post(`/api/calendar/student/${sid()}/slots`, slot)
 
 /** Ask again after a change (a goal switch, a put-back, an exam added) and put the answer in the store. */
 export async function reloadPlan() {

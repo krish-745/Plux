@@ -169,12 +169,10 @@ const underTest = () => typeof process !== 'undefined' && !!process.env?.VITEST
 export async function loadModel() {
   const m = await liveOr(() => get<ApiModel>(`${base()}/model`), null, 'you: model')
   if (!m.data) return
-  /* HEAD mounts levels_router at /engine2/{sid}/levels (prefix "/engine2", no /api in main.py); the running stack
-     serves /api/engine2/{sid}/levels. Try HEAD's path, then the old one, then none (beliefs still load, without the level line).
-     GAP: next.config.ts only proxies /api/*, so HEAD's path 404s through the dev proxy; needs an /api prefix on the
-     router (backend) or a rewrite (frontend). */
+  /* levels_router is mounted twice (main.py): bare /engine2 and under /api. The front end reaches the API only under /api
+     (D07), so this calls that one. A miss leaves the beliefs without their level line. */
   const s = encodeURIComponent(sid())
-  const lv = await liveOr(() => get<ApiLevels>(`/engine2/${s}/levels`).catch(() => get<ApiLevels>(`/api/engine2/${s}/levels`)), null, 'you: levels')
+  const lv = await liveOr(() => get<ApiLevels>(`/api/engine2/${s}/levels`), null, 'you: levels')
   const { list, seeds, names } = toBeliefs(m.data, lv.data)
   if (list.length) {
     /* the store first, then the list, so a section never draws a live id without its state */
@@ -202,13 +200,25 @@ export async function loadMemory() {
 }
 
 let started = false
+let running: Promise<void> | null = null
+/** every loader once; a read already in flight is shared, so two callers never load twice at the same time. Strict
+ *  live mode rejects: allSettled keeps one failed loader from stopping the others or leaving `running` set. */
+function readAll(): Promise<void> {
+  running ??= Promise.allSettled([loadModel().then(() => loadPrefs()), loadPass(), loadMemory()]).then(() => {}).finally(() => { running = null })
+  return running
+}
 /** start every loader once per page; idempotent, so any of the lane's components can call it on mount */
 export function loadYou() {
   if (started || underTest()) return
   started = true
-  void loadModel().then(() => loadPrefs())
-  void loadPass()
-  void loadMemory()
+  void readAll()
+}
+/** read everything again: the page shown again (a kept place revealed) or the plan changed (funda:plan-changed).
+ *  Only You.tsx calls it, so a tab switch inside the page doesn't refetch and overwrite an open edit. */
+export function refreshYou() {
+  if (underTest()) return
+  started = true
+  void readAll()
 }
 
 /* ── memory actions: live ids call the route then re-read (PATCH and confirm change ids); sample ids stay local ── */

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { forgetUnknownStudent, ONBOARDING_HREF } from './client'
+import { forgetUnknownStudent, ONBOARDING_HREF, startsWithoutStudent } from './client'
 
 const store = new Map<string, string>()
 const loc = (pathname: string, search = '', hash = '') => ({ pathname, search, hash, assign: vi.fn() })
@@ -37,5 +37,18 @@ describe('forgetUnknownStudent', () => {
     expect(forgetUnknownStudent(body('U0003'), loc('/riffs/onboarding/v4'))).toBe(false)
     expect(forgetUnknownStudent(body('U0003'), loc('/mvp', '', '#admin'))).toBe(false)
     expect(store.get('funda.sid')).toBe('U0003')
+  })
+})
+
+describe('startsWithoutStudent', () => {
+  const at = (pathname: string, hash = '') => ({ pathname, hash })
+  it('sends a student page with nobody chosen to onboarding', () => {
+    expect(startsWithoutStudent(at('/riffs/today/v3'), null)).toBe(true)
+  })
+  it('leaves a chosen student, onboarding, admin and non-student pages alone', () => {
+    expect(startsWithoutStudent(at('/riffs/today/v3'), 'U0001')).toBe(false)
+    expect(startsWithoutStudent(at('/riffs/onboarding/v4'), null)).toBe(false)
+    expect(startsWithoutStudent(at('/riffs/plan/v3', '#admin'), null)).toBe(false)
+    expect(startsWithoutStudent(at('/lab'), null)).toBe(false)
   })
 })

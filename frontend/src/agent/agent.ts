@@ -10,6 +10,7 @@
 import { proxy, ref } from 'valtio/vanilla'
 import { aboutSubject, dock, guard, turn, type Subject, type Turn } from '@/mvp/dock'
 import { chatTurns, closeChat, isUnreachable, pluxTurn, type ApiTurn, type Source } from './api'
+import { emitPlanChanged } from '@/base/planChanged'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
 
@@ -116,6 +117,7 @@ export function ask(raw: string, subject: Subject | null = dock.subject, offline
   const live: Turn = { kind: 'live', text: '', state: 'wait', sources: [], tools: [], shows: [], fallback: false }
   const t = g ?? live
   const at: AgentTurn = { id: `at-${++ids}`, q, t: g ? ref(g) : live, about, act: null, undone: false, seen: false, off: dock.offRecord, started: now() }
+  for (const id of [...deepAborts.keys()]) stopDeepen(id) // a new question: the last answer stays as it is
   agent.turns.push(at)
   agent.open = true
   agent.working = true
@@ -145,8 +147,12 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
       }
     })
     const at = mine()
-    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads })
+    // lane and cites ride along (LiveMeta) so the reply can say when it isn't from the student's notes
+    if (at && at.t.kind === 'live' && !at.stopped) Object.assign(at.t, { state: 'done', text: r.text, sources: r.sources, tools: r.tools ?? [], shows: r.shows ?? [], fallback: r.fallback, room: r.room ?? null, remembered: r.remembered ?? [], reads: r.reads, lane: r.lane, cites: r.cites })
     if (r.threadId && !at?.off) agent.threadId = r.threadId
+    /* A turn that ran a tool or drew something may have changed the plan: the pages showing it reload. */
+    if ((r.tools?.length || r.shows?.length) && !r.fallback) emitPlanChanged({ from: 'plux' })
+    if (r.deeper && r.turnId && at && !at.stopped && !at.off && !r.fallback) void deepen(id, q, subject, r.turnId, r.threadId)
   } catch (e) {
     const at = mine()
     if (at && !at.stopped) {
@@ -166,6 +172,47 @@ async function runLive(id: string, q: string, subject: Subject | null, offline?:
 }
 
 const now = () => (typeof performance === 'undefined' ? 0 : performance.now())
+
+const deepAborts = new Map<string, AbortController>()
+/** The longest the deeper search may take before the first answer simply stays (the backend's turn deadline). */
+export const DEEPEN_CAP_MS = 12_000
+
+/** The answer cited no note: the first answer stays on screen while the backend searches the notes again, model
+ *  choosing the words (POST /api/plux/turn with deeper_of). A cited answer replaces it, words and sources; anything
+ *  else leaves it as it is. The student can stop it (`stopDeepen`); so can leaving the chat. */
+export async function deepen(id: string, q: string, subject: Subject | null, firstTurnId: string, threadId?: string) {
+  const live = () => {
+    const at = agent.turns.find((x) => x.id === id)
+    return at && at.t.kind === 'live' ? at.t : null
+  }
+  const t = live()
+  if (!t) return
+  const ctl = new AbortController()
+  deepAborts.set(id, ctl)
+  t.deepening = 'run'
+  const cap = setTimeout(() => ctl.abort(), DEEPEN_CAP_MS)
+  try {
+    const r = await pluxTurn(q, { signal: ctl.signal, threadId, deeperOf: firstTurnId, page: { screen: screenOf(), subject } })
+    const now = live()
+    if (!now || now.deepening !== 'run') return
+    if (r.improved && r.text) Object.assign(now, { text: r.text, sources: r.sources, reads: r.reads ?? now.reads, deepening: 'done' })
+    else now.deepening = 'same'
+  } catch {
+    const now = live()
+    if (now && now.deepening === 'run') now.deepening = undefined // timed out or failed: the first answer just stays
+  } finally {
+    clearTimeout(cap)
+    deepAborts.delete(id)
+  }
+}
+
+/** Stop searching: the first answer stays, and the backend keeps it stored (the stream closes before it can swap). */
+export function stopDeepen(id: string) {
+  const at = agent.turns.find((x) => x.id === id)
+  if (at && at.t.kind === 'live' && at.t.deepening === 'run') at.t.deepening = 'stopped'
+  deepAborts.get(id)?.abort()
+  deepAborts.delete(id)
+}
 
 /** Stop, in the place send was: aborts here at once (no wait on anything), keeps what had arrived, and leaves the
  *  surface where it is. The turn can be sent again from the same place. */
@@ -269,4 +316,6 @@ export async function openChat(tid: string) {
 const stopAll = () => {
   for (const c of aborts.values()) c.abort()
   aborts.clear()
+  for (const c of deepAborts.values()) c.abort()
+  deepAborts.clear()
 }

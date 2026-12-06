@@ -12,7 +12,8 @@
  * The back's parts are tabs on the page (the glass kit's tabs); the pass column holds only the pass and its turn.
  */
 import LoadError from '@/api/LoadError'
-import { loadYou } from './api'
+import { loadYou, refreshYou } from './api'
+import { loadPass } from './api-prefs'
 import '@/funda/register'
 import '@/funda/tokens.css'
 import '@fontsource-variable/gabarito'
@@ -120,6 +121,14 @@ function FrontPage() {
     feel('saved')
   }
   const shown = fields().filter(({ k }) => you.shown[k]).length
+  /* the pass stays blank until the student is found; a failed lookup says so and offers a retry (never a sample student) */
+  if (!you.live) return (
+    <div className="yo-page yo-front">
+      <Head title="Your pass" sub={you.passFailed ? 'Your pass didn’t load, so it’s blank for now.' : 'Loading your pass.'}>
+        {you.passFailed && <button type="button" className="pill small" onClick={() => void loadPass()}><Icon name="cycle" size={15} />Try again</button>}
+      </Head>
+    </div>
+  )
   return (
     <div className="yo-page yo-front">
       <Head title="Your pass" sub="What you’d show anyone. Tap a line to hide it or show it.">
@@ -257,7 +266,20 @@ export default function You() {
     if (url.s && SECTIONS.some((s) => s.id === url.s)) you.section = url.s
   }
   useDials(true)
-  useEffect(loadYou, []) // the pass front reads the live student too, not only the back's sections
+  /* the pass front reads the live student too, not only the back's sections. The first run loads; a later run is the
+     page shown again (a kept place is revealed and its effects re-run), so it reads everything again. */
+  const shownBefore = useRef(false)
+  useEffect(() => {
+    if (shownBefore.current) refreshYou()
+    else loadYou()
+    shownBefore.current = true
+  }, [])
+  /* the plan changed somewhere (a goal switch, a put-back): the pass and Plux's side read again */
+  useEffect(() => {
+    const on = () => refreshYou()
+    window.addEventListener('funda:plan-changed', on)
+    return () => window.removeEventListener('funda:plan-changed', on)
+  }, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

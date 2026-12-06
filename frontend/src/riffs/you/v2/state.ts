@@ -3,6 +3,7 @@
  * The record's contents live in record.ts (the sections lane); this file is only the object the student holds.
  */
 import { proxy } from 'valtio'
+import { chosenSid } from '@/api/client'
 import type { CardFace } from '@/base/pass/badge'
 import { BELIEFS, HEAT, heatBranch, proofsOn, type Belief, type Branch } from './data'
 
@@ -11,18 +12,6 @@ export type SectionId = 'beliefs' | 'proof' | 'keeps' | 'record' | 'rewards' | '
 
 /** a line on the pass the student can show or keep off it */
 export type Field = 'line' | 'intro' | 'tags' | 'teach' | 'heading' | 'term' | 'days'
-
-/** The pass as onboarding left it (the same answers, the same words). Grades and the record never go on it. */
-export const FULL: Required<CardFace> = {
-  name: 'Riya',
-  line: 'B.Tech CSE · year 3',
-  intro: 'Wants to build the thing, not support it.',
-  tags: ['Backend', 'Systems', 'Chess'],
-  teach: { topic: 'Code review', proven: false },
-  heading: 'Backend at a product company',
-  term: '2026–27 · odd sem',
-  days: { kept: 3, target: 4 },
-}
 
 export const FIELDS: { k: Field; word: string }[] = [
   { k: 'heading', word: 'Going for' },
@@ -42,23 +31,25 @@ export const you = proxy({
   shown: { line: true, intro: true, tags: true, teach: true, heading: true, term: true, days: true } as Record<Field, boolean>,
   /** the field the student last changed, so the pass and its row can both answer */
   touched: null as Field | null,
-  /** what the server knows of the student, laid over the sample pass (name, course line, goal, this week) */
-  over: {} as Partial<typeof FULL>,
-  /** set once GET /api/students answers for this student: the pass then shows only what the server knows, never the sample Riya */
+  /** what the server knows of the student, laid over a blank pass (name, course line, goal, this week) */
+  over: {} as Partial<Required<CardFace>>,
+  /** set once GET /api/students answers for this student: the pass then shows what the server knows */
   live: false,
+  /** the student lookup failed (or didn't find them): the pass stays blank and offers a retry. Never a sample student. */
+  passFailed: false,
   /** the student's current semester and weekly hours, from GET /api/students (live only) */
   semester: null as number | null,
   hours: null as number | null,
 })
 
-/** no sample line in live mode: a field the server doesn't know stays empty (and off the pass) */
+/** no sample line: a field the server doesn't know stays empty (and off the pass) */
 const BLANK: Required<CardFace> = { name: '', line: '', intro: '', tags: [], teach: { topic: '', proven: false }, heading: '', term: '', days: { kept: 0, target: 4 } }
-/** the pass's lines: the sample (backend down), or live: only what the server filled in */
-export const full = (): Required<CardFace> => ({ ...(you.live ? BLANK : FULL), ...you.over })
+/** the pass's lines: only what the server filled in. Loading or failed, the pass is blank (audit fix: no sample Riya). */
+export const full = (): Required<CardFace> => ({ ...BLANK, ...you.over })
 
-/** does the pass have this line to show? Live, tags and "can teach" have no route yet, and an empty line is hidden */
+/** does the pass have this line to show? Not until the student is found; tags and "can teach" have no route yet, and an empty line is hidden */
 export function has(k: Field): boolean {
-  if (!you.live) return true
+  if (!you.live) return false
   const v = full()[k]
   if (k === 'tags' || k === 'teach') return false
   if (k === 'days') return you.over.days != null
@@ -114,5 +105,6 @@ export const branchAt = (i: number): Branch => (live.proofs ? live.proofs[i]?.[0
 
 /** the "Prove it · 60 s" claim offer is one sample (Heaps): no route lists a student's open claims, so live it never shows */
 export const claimShown = (): boolean => !you.live && live.beliefs === null
-/** the term the student is in: live from the server, else the sample's Sem 5 */
-export const nowTerm = (): string => `Sem ${you.live ? you.semester ?? 0 : 5}`
+/** the term the student is in: live from the server; the sample's Sem 5 only with no student chosen (6 Dec, audit: a
+ *  real student whose card hadn't loaded read "Sem 5") */
+export const nowTerm = (): string => you.live ? `Sem ${you.semester ?? 0}` : chosenSid() ? 'this term' : 'Sem 5'

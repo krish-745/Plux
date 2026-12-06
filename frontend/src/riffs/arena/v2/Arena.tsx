@@ -70,7 +70,7 @@ import SheetRoom from './studio/Sheet'
 import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
-import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, type GoalId } from './data'
+import { GOALS, OFFERS, ROOMS, ROOM_SKILLS, STUDIO, nearestOnly, offerFor, type GoalId } from './data'
 import { axesLive, loadHome, playedOf, type ApiHome } from './api'
 import { Loading, Notice, fresh } from './Wait'
 
@@ -271,7 +271,10 @@ function Jumbotron({ o, played: PLAYED, onOpen }: { o: Opponent; played: PlayedM
 
 function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void; onStudio: (id: string) => void; home: ApiHome }) {
   /* NEXT_PUBLIC_DEMO_HIDE_UNBUILT=1: rooms with no backend (no route) are left off the roster */
-  const offer = hideUnbuilt ? builtOffer(OFFERS[goal]) : OFFERS[goal]
+  /* the student's own track bends to their goal (a GATE student sees the GATE mock first); a track they picked in the menu doesn't */
+  const own = home.goal === goal
+  const base = own ? offerFor(goal, home.goal_id) : OFFERS[goal]
+  const offer = hideUnbuilt ? builtOffer(base) : base
   /* the plan desk leads when the plan has open topics: what to solve now follows the plan, the goal's rooms come after */
   const planRoom: Opponent | null = home.plan?.n ? { ...ROOMS.plan!, brief: `Five questions on ${words(home.plan.topics)}${home.plan.n > home.plan.topics.length ? ' and more' : ''}, from your plan this week.` } : null
   const roomOf = (id: string) => (id === 'plan' && planRoom ? planRoom : ROOMS[id]!)
@@ -331,7 +334,7 @@ function Home({ goal, setGoal, onEnter, onStudio, home }: { goal: GoalId; setGoa
         <div className="ar1-side">
           <header className="ar1-head">
             <h1>Who do you want to face?</h1>
-            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> {home.goal === null && home.goal_id && <><span className="ar1-dot" aria-hidden="true">·</span> Arena has no track for your goal yet, so this is the backend one </>}{own && nearestOnly(goal, home.goal_id) && <><span className="ar1-dot" aria-hidden="true">·</span> the closest track to your goal </>}{up && <><span className="ar1-dot" aria-hidden="true">·</span> {up.name ? `your ${up.name} exam` : 'your next exam'} in {up.days} days</>}</div>
           </header>
           <div className="ar1-roster">
             <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesLive(goal, r, home.levels)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />

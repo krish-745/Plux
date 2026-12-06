@@ -1,11 +1,37 @@
 import { describe, expect, it } from 'vitest'
-import { adaptDeck, adaptPacks, adaptTodos, dayLabels, liveExams, liveStep, noStepWords, proofWeek, weekCards, type RawDays } from './live'
+import { adaptDeck, adaptPacks, adaptTodos, dayLabels, deckWords, liveExams, liveStep, noStepLink, noStepWords, proofWeek, weekCards, type RawDays } from './live'
 
 describe('Today v3 live adapters', () => {
   it('reads the step from the planner, and nothing when none is open', () => {
     expect(liveStep({ step: { topic: 'bst', topic_name: 'Search trees', reason_words: 'next in your courses', why: 'It comes next.', minutes: 20 } })).toMatchObject({ title: 'Search trees', rule: 'Next in your courses', min: 20 })
     expect(liveStep({ step: null })).toBeNull()
     expect(noStepWords({ holiday_off: true })).toMatch(/holiday/)
+  })
+
+  it('says why no step is open, honestly: no plan, holiday, all done, unmapped goal, nothing planned', () => {
+    const blocked = { error: 'blocked', detail: { blocked_by: 'plan_unavailable', rule_text: 'A plan is not available for this student yet.' } }
+    expect(noStepWords(blocked)).toBe('A plan is not available for this student yet.')
+    expect(noStepLink(blocked)).toBeNull()
+    expect(noStepWords({ blocks_total: 4, blocks_open: 0 })).toMatch(/Every check/)
+    // no blocks at all is not "all done"
+    expect(noStepWords({ blocks_total: 0, blocks_open: 0 })).not.toMatch(/Every check/)
+    const guidance = { blocks_total: 0, blocks_open: 0, coverage: { goal_scope: { plan_mode: 'guidance' } } }
+    expect(noStepWords(guidance)).toBe('Nothing is mapped for your goal yet.')
+    expect(noStepLink(guidance)).toEqual({ label: 'Open the Board', place: 'board' })
+    expect(noStepLink({ ...guidance, coverage: { goal_scope: { plan_mode: 'outside' } } })).toEqual({ label: 'See your outside steps', place: 'map' })
+    // an outside goal with course blocks, all done, is all done
+    expect(noStepWords({ blocks_total: 2, blocks_open: 0, coverage: { goal_scope: { plan_mode: 'outside' } } })).toMatch(/Every check/)
+    expect(noStepWords({ coverage: { missing: 'No study or outside activity fits this week with the available material.' } })).toMatch(/No study/)
+  })
+
+  it('names why the deck is empty', () => {
+    expect(deckWords({ status: 'insufficient_cards', reason: 'too_few_graded_questions' })).toBe('Not enough graded questions for your goal yet.')
+    expect(deckWords({ status: 'insufficient_cards', reason: 'goal_has_no_graded_topics' })).toMatch(/no graded questions/)
+    expect(deckWords({ status: 'goal_changed' })).toMatch(/goal changed/)
+    expect(deckWords({ status: 'stopped' })).toMatch(/stopped/)
+    expect(deckWords({ status: 'disabled' })).toMatch(/switched off/)
+    expect(deckWords({ status: 'ready' })).toBeNull()
+    expect(adaptDeck({ status: 'stopped', cards: [] }).note).toMatch(/stopped/)
   })
 
   it('draws only multiple-choice deck cards, with the server’s answers kept for the server', () => {

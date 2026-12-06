@@ -698,3 +698,39 @@ def test_a_goal_in_the_students_own_words_resolves_to_its_id():
     w = NS(kg=NS(goals=kg.goals, skills={}, micro={}))
     out = switch.from_world("S1", "GOAL_SDE", "founder", world=w)
     assert out["to"] == "GOAL_FOUNDER" and out["plan_mode"] == "guidance"
+
+
+NINE_GOALS = {"GOAL_SDE": "Software engineer", "GOAL_FOUNDER": "Product or founder", "GOAL_AI": "AI engineer",
+              "GOAL_DESIGNER": "Designer", "GOAL_HIGHER_STUDIES": "Higher studies", "GOAL_GATE_CS": "GATE Computer Science",
+              "GOAL_QUANT": "Quantitative trading and research", "GOAL_FINANCE": "Finance or consulting",
+              "GOAL_CIVIL_SERVICES": "Civil services"}
+
+
+@pytest.mark.parametrize("words,goal", [
+    ("design", "GOAL_DESIGNER"), ("quant research", "GOAL_QUANT"), ("GATE", "GOAL_GATE_CS"), ("AI engineer", "GOAL_AI"),
+    ("finance", "GOAL_FINANCE"), ("research", "GOAL_HIGHER_STUDIES"), ("product designer", None), ("engineer", None),
+    ("quant trading and research", "GOAL_QUANT"), ("switch me to quantitative trading and research", "GOAL_QUANT"),
+    ("an MS or quant research", None),
+])
+def test_both_goal_resolvers_name_the_same_goal(words, goal):
+    """6 Dec (audit): "design" resolved to nothing in Plux, and "quant research" was Quant in Plux but two goals for the
+    Professor. Both now read one table (switch.GOAL_WORDS); an ambiguous phrase is no goal in both."""
+    from types import SimpleNamespace as NS
+
+    from prototype.api import professor
+
+    kg = NS(goals={gid: NS(name=name, targets={}) for gid, name in NINE_GOALS.items()})
+    assert switch.resolve(kg, words) == goal
+    named = professor.goals_named(NS(kg=kg), words)
+    assert (named[0] if len(named) == 1 else None) == goal
+
+
+def test_every_goal_is_listed_and_offered_something():
+    """6 Dec (audit): the change_goal payload and GOAL_HINTS listed 7 of the 9 goals, and modality offered GATE and
+    Finance nothing while keeping two ids no goal has (GOAL_SWE, GOAL_UPSC)."""
+    from prototype.api import tools as api_tools
+
+    assert set(api_tools.GOAL_HINTS) == set(NINE_GOALS)
+    assert all(g in api_tools._PAYLOAD["description"] for g in NINE_GOALS)
+    assert set(modality.OFFERS) <= set(NINE_GOALS)
+    assert all(modality.offered(g) for g in NINE_GOALS if g != "GOAL_QUANT")  # Quant's come from quant_formats()

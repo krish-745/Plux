@@ -88,11 +88,28 @@ export const ROOMS: Record<string, Opponent> = {
 }
 
 /** MOD-11 offers per goal: up next, first, also, and only on request (MOD-12 keeps every room askable) */
-export const OFFERS: Record<GoalId, { next: string; first: string[]; also: string[]; ask: string[] }> = {
-  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid'], ask: ['pitch', 'prof', 'customer', 'market', 'quantpath'] },
-  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
-  founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa'] },
+export type Offer = { next: string; first: string[]; also: string[]; ask: string[] }
+/* the live rooms (rapid fire, the GATE mock, the Quant online test) sit on the tracks they test (audit fix, 6 Dec) */
+export const OFFERS: Record<GoalId, Offer> = {
+  backend: { next: 'oa', first: ['tech', 'trees'], also: ['viva', 'osmid', 'rapid'], ask: ['gate', 'pitch', 'prof', 'customer', 'market', 'quantpath'] },
+  quant: { next: 'quantpath', first: ['sprint', 'market'], also: ['quanttest', 'rapid', 'trees', 'oa'], ask: ['tech', 'customer', 'pitch'] },
+  founder: { next: 'customer', first: ['pitch', 'viva'], also: ['prof'], ask: ['market', 'tech', 'oa', 'rapid'] },
 }
+/** the goal ids each track was written for (prototype/api/arena.py GOALS); any other goal on a track is only its nearest */
+export const OWN_GOALS: Record<GoalId, string[]> = {
+  backend: ['goal_software_engineer', 'GOAL_SDE'], quant: ['goal_quant', 'GOAL_QUANT'], founder: ['goal_founder', 'GOAL_FOUNDER'],
+}
+/** a goal whose own mock is a room here gets it first in Picked for you (not Up next: the GATE mock can be switched off) */
+const OWN_MOCK: Record<string, string> = { goal_gate_cs: 'gate', GOAL_GATE_CS: 'gate', goal_quant: 'quanttest', GOAL_QUANT: 'quanttest' }
+export function offerFor(track: GoalId, goalId: string | null | undefined): Offer {
+  const o = OFFERS[track]
+  const m = goalId ? OWN_MOCK[goalId] : undefined
+  if (!m || o.next === m) return o
+  const drop = (xs: string[]) => xs.filter((x) => x !== m)
+  return { next: o.next, first: [m, ...drop(o.first)], also: drop(o.also), ask: drop(o.ask) }
+}
+/** the track is the nearest one for the student's goal, not the goal's own (GATE and AI on backend, finance on quant) */
+export const nearestOnly = (track: GoalId, goalId: string | null | undefined) => !!goalId && !OWN_GOALS[track].includes(goalId)
 
 /** where each level comes from: the round that graded it, in a few words (evidence one hover away) */
 export const WHY: Record<string, string> = {

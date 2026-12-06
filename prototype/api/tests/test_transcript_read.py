@@ -180,22 +180,35 @@ def test_text_only_model_photo_falls_back_to_typing(monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
     monkeypatch.setenv("LLM_SUPPORTS_VISION", "0")
     r = tr.read_transcript(_photo(), "image/jpeg")
-    assert r.route == "type" and r.rows == [] and r.message == tr.TYPE_MESSAGE  # no internal reason shown
+    assert r.route == "type" and r.rows == [] and r.message == tr.TYPE_MESSAGE  # 6 Dec: no "(image reading is off)"
 
 
-def test_model_error_falls_back_never_raises(monkeypatch):
+def test_model_error_falls_back_never_raises(monkeypatch, caplog):
+    """The student gets the plain line; the error class stays in the log (6 Dec: this asserted it was shown)."""
     monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
 
     def boom(**kw):
         raise TimeoutError("provider down")
     r = tr.read_transcript(_photo(), "image/jpeg", completion=boom)
-    assert r.route == "type" and "TimeoutError" not in r.message  # the reason stays in the log
+    assert r.route == "type" and r.message == tr.FAILED_MESSAGE and "TimeoutError" in caplog.text
 
 
 def test_garbage_file_falls_back(monkeypatch):
     monkeypatch.delenv("LLM_MODEL", raising=False)
     r = tr.read_transcript(b"not a file", None)
     assert r.route == "type"
+
+
+def test_the_fallback_reason_is_counted_not_shown(monkeypatch):
+    """6 Dec (audit): the student read "(no model configured)"; the reason is a degraded count now."""
+    from prototype.api import degraded
+
+    noted = []
+    monkeypatch.setattr(degraded, "note", lambda kind, reason, n=1: noted.append((kind, reason)))
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    r = tr.read_transcript(_photo(), "image/jpeg")
+    assert r.message == tr.TYPE_MESSAGE and "(" not in r.message
+    assert noted == [("transcript", "no model configured")]
 
 
 def _row(**kw):
@@ -271,3 +284,22 @@ def test_pass_no_pass_grades_are_no_credit_results():
     ], CAT)
     assert (pp.result, pp.credits, pp.grade_points, pp.confidence) == ("pass", 0.0, None, "high")
     assert (np_.result, np_.credits) == ("fail", 0.0)
+
+
+@pytest.mark.parametrize("model,sent", [("openai/gpt-5.6-terra", None), ("openai/other-model", "openai/other-model")])
+def test_the_door_gets_a_callers_own_model_only(monkeypatch, model, sent):
+    """6 Dec (audit): the door path dropped `model`. A caller's own model is passed; plain LLM_MODEL is left to the
+    door, so LLM_MODEL_BY_CALL can still route transcript_read."""
+    from prototype.api import llm as llm_mod
+
+    seen = {}
+
+    class Door:
+        def messages(self, kind, messages, *, schema=None, name=None, model=None):
+            seen["model"] = model
+            return SimpleNamespace(ok=True, text=json.dumps({"rows": []}), error=None), None
+
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    monkeypatch.setattr(llm_mod, "get_llm", lambda: Door())
+    tr.read_page(b"x", model)
+    assert seen["model"] == sent

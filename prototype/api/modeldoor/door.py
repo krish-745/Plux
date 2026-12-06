@@ -276,15 +276,18 @@ class ModelDoor:
                             fake=fake, schema=schema, name=name, messages=messages)
 
     def complete_tools(self, *, call_type: str, messages: list[dict], tools: list[dict], model: str | None = None,
-                       use_cache: bool | None = None, fake: bool | None = None) -> tuple[CallResult, list[dict]]:
-        """One tool-calling round, traced (T152, old T016); see _complete_tools."""
+                       use_cache: bool | None = None, fake: bool | None = None,
+                       tool_choice: str | dict = "auto") -> tuple[CallResult, list[dict]]:
+        """One tool-calling round, traced (T152, old T016); see _complete_tools. `tool_choice` stays "auto" except
+        when a caller must have one tool called (Plux's deeper pass forces search_notes, 6 Dec)."""
         r, calls = self._complete_tools(call_type=call_type, messages=messages, tools=tools, model=model,
-                                        use_cache=use_cache, fake=fake)
+                                        use_cache=use_cache, fake=fake, tool_choice=tool_choice)
         _trace_after(call_type, r)
         return r, calls
 
     def _complete_tools(self, *, call_type: str, messages: list[dict], tools: list[dict], model: str | None = None,
-                        use_cache: bool | None = None, fake: bool | None = None) -> tuple[CallResult, list[dict]]:
+                        use_cache: bool | None = None, fake: bool | None = None,
+                        tool_choice: str | dict = "auto") -> tuple[CallResult, list[dict]]:
         """One tool-calling round (Part 4 §4.2), ported from 6.1's `_call_tools` onto this door's kwargs, cache, cap
         and log. Sends tool_choice="auto" and parallel_tool_calls=False. Returns the call and the tool calls asked
         for, each {id, name, arguments: dict, raw}; arguments that aren't a JSON object come back as {"_unparsed"}.
@@ -305,7 +308,8 @@ class ModelDoor:
                 return self._fail(call_type, chosen, effort, system, user,
                                   f"Model '{chosen}' isn't in the allowed list (LLM_MODEL / LLM_MODELS).", note), []
         chosen = chosen or "fake"
-        tools_hash = hashlib.sha256(json.dumps(tools, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+        tools_hash = hashlib.sha256(json.dumps([tools, tool_choice] if tool_choice != "auto" else tools,
+                                               sort_keys=True).encode("utf-8")).hexdigest()[:16]
         key = _scoped(cache_key_messages(chosen, messages, "tools", use_fake, effort, tools_hash), call_type)
         if use_cache:
             hit = self.store.cache_get(key)
@@ -326,7 +330,7 @@ class ModelDoor:
         if capped:
             return self._fail(call_type, chosen, effort, system, user, capped, note), []
         kwargs = self._kwargs(chosen, system, user, None, None, effort, messages=messages, call_type=call_type)
-        kwargs.update(tools=tools, tool_choice="auto", parallel_tool_calls=False)
+        kwargs.update(tools=tools, tool_choice=tool_choice, parallel_tool_calls=False)
         completion = limited(self._completion or _litellm_completion())  # 04i §4: slots counted in Postgres
         started = time.monotonic()
         attempts, retries, last_error, waited = 0, 0, "", 0.0

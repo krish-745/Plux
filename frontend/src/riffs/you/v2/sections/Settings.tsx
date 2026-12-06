@@ -91,6 +91,7 @@ export default function Settings() {
             <li key={c.t}><b>{c.t}</b><span>{c.how}</span><span className="yr-faint">{c.when} · {c.source}</span></li>
           ))}
         </ul>
+        {!more.howtos.list && <p className="yr-faint">Examples. Your institute’s own steps aren’t loaded yet.</p>}
         <span className="yr-acts">
           {howtos.map((h) => (
             <Popover key={h.id}>

@@ -30,11 +30,11 @@ import {
   PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
   type By, type Move, type ProofState, type Version,
 } from './data'
-import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, SAMPLE_WHY } from './state'
+import { act, days, fmtMin, plan, runwayOf, versions, type Sheet, sampleOnly, sampleView, SAMPLE_WHY } from './state'
 import { addExam, approvePlanProposal, declinePlanProposal, deleteExam, objectTo, putBack as putBackLive, reloadPlan, saveCgpa, switchGoal } from './api'
 import { liveDeck, liveTerms, type LiveVersion } from './live'
 import { ApiError } from '@/api/client'
-import { Face, LiveCard, TrailCard } from './parts'
+import { Face, LiveCard, NotLoaded, OutsideSteps, TrailCard } from './parts'
 import './sheets.css'
 
 type K = NonNullable<Sheet>['k']
@@ -231,6 +231,8 @@ function LiveGoalsSheet() {
   const own = goals.filter((g) => g.own)
   const rest = goals.filter((g) => !g.own && g.mapped)
   const to = goals.find((g) => g.id === plan.switching)
+  const outside = plan.live!.week?.outside ?? []
+  const links = (id: string) => (plan.live!.goals.scopes ?? []).find((x) => x.id === id)?.resources ?? []
   const [busy, setBusy] = useState(false)
   const make = () => {
     if (!to) return
@@ -248,7 +250,13 @@ function LiveGoalsSheet() {
         {g.of === 0 && g.plan_mode === 'outside'
           ? <p className="pls-faint">Planned as outside steps (projects and practice beyond your courses), not cards.</p>
           : <PillMeter n={g.proven} of={Math.max(g.of, 1)} label={`${g.proven} of ${g.of} cards proven`}>{g.proven}/{g.of} proven</PillMeter>}
-        {!g.mapped && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
+        {/* the lead's outside steps this week, each with a link to open (they are only planned for the lead) */}
+        {g.lead && g.plan_mode === 'outside' && (outside.length ? <OutsideSteps steps={outside} /> : <p className="pls-faint">No outside step this week.</p>)}
+        {g.plan_mode === 'guidance' && (links(g.id).length
+          ? <><p className="pls-faint">No topics to check for it yet. Start here:</p>
+            <ul className="pls-list">{links(g.id).map((r) => <li key={r.url} className="pls-row between"><span>{r.title}</span><a className="pl-link" href={r.url} target="_blank" rel="noopener noreferrer">Open</a></li>)}</ul></>
+          : <p className="pls-faint">No topics to check for it yet, and no starting links.</p>)}
+        {!g.mapped && g.plan_mode !== 'guidance' && <p className="pls-faint">The knowledge graph has no topics for it yet.</p>}
       </div>
       <footer className="pls-goal-f">
         {g.lead ? <span className="pls-line tight"><Icon name="check" size={14} />{g.ready}% ready</span>
@@ -923,11 +931,11 @@ function body(s: NonNullable<Sheet>) {
     case 'card': return <CardSheet id={s.id} />
     case 'course': return <CourseSheet code={s.code} />
     case 'day': return <DaySheet i={s.i} />
-    case 'goals': return plan.live?.goals.live ? <LiveGoalsSheet /> : <GoalsSheet />
+    case 'goals': return plan.live?.goals.live ? <LiveGoalsSheet /> : sampleView() ? <GoalsSheet /> : <NotLoaded what="your goals" />
     case 'probe': return <ProbeSheet />
-    case 'exams': return plan.live?.exams.live ? <LiveExamsSheet /> : <ExamsSheet start={s.paper} />
-    case 'cards': return plan.live?.model.live ? <LiveCardsSheet /> : <CardsSheet />
-    case 'history': return <HistorySheet focus={s.v} />
+    case 'exams': return plan.live?.exams.live ? <LiveExamsSheet /> : sampleView() ? <ExamsSheet start={s.paper} /> : <NotLoaded what="your exams" />
+    case 'cards': return plan.live?.model.live ? <LiveCardsSheet /> : sampleView() ? <CardsSheet /> : <NotLoaded what="your cards" />
+    case 'history': return plan.live?.log.live || sampleView() ? <HistorySheet focus={s.v} /> : <NotLoaded what="your plan's history" />
     case 'runway': return <RunwaySheet />
     case 'terms': return <TermsSheet term={s.term} />
     case 'electives': return <ElectivesSheet />

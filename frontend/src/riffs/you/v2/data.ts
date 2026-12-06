@@ -308,11 +308,14 @@ export function listedModels(search = typeof location === 'undefined' ? '' : loc
 /* ── habits (T227, T232): habits.py {opted_in, weeks, line} ── */
 export const HABITS = { weeks: 5, line: 'Most of your proof lands Tue and Thu, after 7 pm.' }
 
-/* ── support (T202, T209): verified contacts and campus how-tos, sample ── */
+/* ── support (T202, T209): verified contacts and campus how-tos ──
+ * Tele-MANAS is the real national line. The campus row has no source yet (no student route reads support_data), so it
+ * names no place or hours: it says to ask the institute until one exists. */
 export const CONTACTS = [
   { t: 'Tele-MANAS', how: 'Call 14416', when: 'Any time, free', source: 'Ministry of Health, verified Nov 2026' },
-  { t: 'Campus counselling centre', how: 'Student Wellness Centre, ground floor', when: 'Mon to Sat, 9 to 6', source: 'Set by your institute' },
+  { t: 'Campus counselling', how: 'Ask your institute for this', when: 'Hours not on file', source: 'No campus source yet' },
 ]
+/** the how-tos below are examples until your institute's own steps load (more.howtos) */
 export const HOWTOS = [
   { id: 'medical-leave', t: 'Ask for medical leave', steps: ['Get a note from the campus hospital', 'Fill the leave form on the portal', 'Email your faculty advisor the form number'], docs: 'Hospital note' },
   { id: 'exam-clash', t: 'Report an exam clash', steps: ['Check both slots on the exam timetable', 'Write to the exam cell with both course codes', 'Keep the reply for the day'], docs: 'Timetable screenshot' },

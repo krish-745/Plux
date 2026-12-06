@@ -1,10 +1,10 @@
 import { api, get, post, sid } from '@/api/client'
-import { NOT_SURE, type Item } from './script'
+import { GOALS, NOT_SURE, PROGRAMMES, type Goal, type Item, type Programme } from './script'
 
 export interface Draft { id: string; student_id?: string | null; next_step?: string; [key: string]: unknown }
 
 /** The parts of GET /api/onboarding/options this riff reads. */
-export interface OptionGoal { id: string; name: string; plan_mode?: string }
+export interface OptionGoal { id: string; name: string; plan_mode?: string; mapped?: boolean }
 export interface PastCore { code: string; name: string; semester?: number }
 export interface Options {
   programmes: { name: string; covered: boolean }[]
@@ -26,6 +26,28 @@ export const options = (q: { semester?: number; programme?: string } = {}) => {
 /** The load, or null after `ms`: a slow backend hands the script to the sample path instead of stalling it. */
 export const within = <T,>(load: Promise<T>, ms = 4000): Promise<T | null> =>
   Promise.race([load.catch(() => null), new Promise<null>((res) => setTimeout(() => res(null), ms))])
+
+/** The goal picker's list: every live goal (GET /options `goals`, in the server's order), with the sample's short
+ *  word where it has one. The samples only when options didn't load. */
+export function liveGoals(opts: Options | null): Goal[] {
+  if (!opts?.goals?.length) return GOALS
+  return opts.goals.map((g) => {
+    const known = GOALS.find((x) => x.id === g.id)
+    return { id: g.id, name: g.name, short: known?.short ?? g.name.toLowerCase(), planMode: g.plan_mode,
+      mapped: g.mapped ?? (g.plan_mode !== undefined ? g.plan_mode !== 'guidance' : known?.mapped ?? true) }
+  })
+}
+
+/** The programme picker's list: every live programme, keeping the sample's id and short name where the names match (the
+ *  rest use their own name as id). The samples only when options didn't load. */
+export function livePrograms(opts: Options | null): Programme[] {
+  if (!opts?.programmes?.length) return PROGRAMMES
+  return opts.programmes.map((p) => {
+    const known = PROGRAMMES.find((x) => norm(x.name) === norm(p.name))
+    const short = p.name.replace(/^(B\.Tech|BS|B\.S\.) in /, '').replace(/ Engineering$/, '')
+    return { id: known?.id ?? p.name, name: p.name, short: known?.short ?? short, covered: p.covered }
+  })
+}
 
 /** The programme's earlier cores, with the codes `not_passed` needs. */
 export const pastCoresLive = (semester: number, programme: string) => options({ semester, programme }).then((o) => o.past_cores ?? [])

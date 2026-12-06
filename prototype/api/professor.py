@@ -27,6 +27,7 @@ from prototype.api.engine import World
 from prototype.api.explain import humanize, template_for, topic_name
 from prototype.api.llm import get_llm, note_off
 from prototype.api.modeldoor.door import call_meta
+from prototype.api.plux import switch as _switch
 
 PROMPT_VERSION = "prof-v1"
 MAX_IN = 1500
@@ -922,19 +923,8 @@ def hours_change(w: World, t: Turn, v: float, unit: str | None) -> dict:
     return change_reply(w, t, "set_hours", {"hours_per_week": week}, f"set your weekly hours to {_fmt(week)}{said}")
 
 
-# 6.4 (1 Dec, lab: "wanna become a product guy" got "not on file"): the words students use for each goal, beside the
-# goal's own name and id. Whole words only. A message naming more than one goal gets a choice, never a guess.
-GOAL_WORDS = {
-    "GOAL_SDE": r"software|sde|swe|developer|dev|coder|coding|programmer|backend|frontend|full[- ]?stack|placements?",
-    "GOAL_FOUNDER": r"product|pm|apm|product manager|founder|start[- ]?up|entrepreneur\w*|business|own (company|venture)",
-    "GOAL_AI": r"ai|ml|machine learning|data scien\w*|deep learning|llm|data analyst",
-    "GOAL_DESIGNER": r"design\w*|ux|ui|ui/ux|figma|visual",
-    "GOAL_HIGHER_STUDIES": r"higher stud\w*|masters|ms|m\.?tech|phd|gre|research|abroad",
-    "GOAL_FINANCE": r"finance|financial|consult\w*|mba|banking|investment|ib|cfa",
-    "GOAL_QUANT": r"quant|quantitative|trading|trader|hft|quant research",  # "quant" names this goal only
-    "GOAL_GATE_CS": r"gate|gate cs|gate exam",  # "gate" names this goal only (ids here are the engine's GOAL_*)
-    "GOAL_CIVIL_SERVICES": r"civil services?|upsc|ias|ips|ifs|government|govt|cse exam",
-}
+# 6 Dec: the words students use for each goal live in plux/switch.py, one table for this and Plux's resolve()
+GOAL_WORDS = _switch.GOAL_WORDS
 
 
 ASKED_GOAL = re.compile(r"which goal you'd switch to|which of these do you mean|these are the ones i can plan for|"
@@ -952,13 +942,7 @@ def _asked_which_goal(t: Turn) -> bool:
 
 def goals_named(w: World, text: str) -> list[str]:
     """Goal ids the message names, by the goal's name, its id or the everyday words for it (GOAL_WORDS)."""
-    out = []
-    for g in w.kg.goals.values():
-        pat = rf"\b({re.escape(g.name)}|{re.escape(g.id.split('_', 1)[1].replace('_', ' '))}"
-        pat += (f"|{GOAL_WORDS[g.id]}" if g.id in GOAL_WORDS else "") + r")\b"
-        if re.search(pat, text, re.I):
-            out.append(g.id)
-    return out
+    return _switch.goals_named(w.kg.goals, text)
 
 
 def model_converses() -> bool:

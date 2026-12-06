@@ -6,6 +6,7 @@ import { proxy } from 'valtio/vanilla'
 import { runway, TERMS_LEFT } from '@/mvp/planRules'
 import { cardOf, detailOf, openSkillCard, proofOf } from '@/base/cards'
 import { findSkill } from '@/base/journey'
+import { strictLive } from '@/api/client'
 import type { LivePlan } from './api'
 import { liveDays, liveVersions, type LiveVersion } from './live'
 import { DAYS, EXAM_DAYS, FACE, GOALS, RECORD, SKIPS, stop, VERSIONS, type Dist, type Scenario, type Version } from './data'
@@ -42,6 +43,8 @@ export const plan = proxy({
   probe: {} as Record<string, { pred?: number; ans?: number }>,
   switching: null as string | null,
   live: null as LivePlan | null,
+  /** the first load has answered or failed; until then nothing sample shows (audit fix, 6 Dec) */
+  settled: false,
 })
 
 export const act = {
@@ -76,9 +79,14 @@ export const act = {
 /** The planner answered for the week: the screen then shows its days, an empty day stays free, and the demo days (dev bar) are off. */
 export const liveWeek = (s: { live: LivePlan | null }) => (s.live?.days.live ? s.live : null)
 
+/** The sample only shows once the first load has settled with no live answer at all (the backend away, and not strict
+ *  live mode). While loading, or when any part answered, a part with no answer shows as not loaded, never as sample. */
+export const sampleView = (s: { settled: boolean; live: LivePlan | null } = plan) => s.settled && !s.live?.live && !strictLive()
+
 export const days = (s = plan) => {
   const lw = liveWeek(s)
   if (lw) return liveDays(lw.days)
+  if (!sampleView(s)) return []
   const base = s.scenario === 'exam' ? EXAM_DAYS : DAYS
   return base.map((d) => {
     let sessions = d.sessions
@@ -130,6 +138,6 @@ export function applyLive(live: LivePlan) {
   }
 }
 
-/** Buttons on sample content (the demo trail, cards and courses) do nothing real. While the student's own data is showing they are disabled, with the reason. */
-export const sampleOnly = () => !!plan.live?.live
+/** Buttons on sample content (the demo trail, cards and courses) do nothing real. They are disabled, with the reason, unless the sample view is what's showing (so also while the first load is out). */
+export const sampleOnly = () => !sampleView()
 export const SAMPLE_WHY = 'Sample content: this isn’t part of your plan yet'

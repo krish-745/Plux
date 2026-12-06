@@ -3,7 +3,8 @@
  * Same origin: next.config.ts rewrites /api/* to the backend (FUNDA_API, default 127.0.0.1:8000). No outside calls.
  */
 
-/** Seeded dev student (matches /api/admin/students default). 'demo' is not a student and 404s. */
+/** Seeded dev student (matches /api/admin/students default), for the dev and admin tools. 'demo' is not a student and
+ *  404s. Nobody lands on it from /: with no chosen student, / opens onboarding (app/page.tsx). */
 export const DEFAULT_SID = 'S028'
 
 /** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet. */
@@ -66,6 +67,14 @@ export function forgetUnknownStudent(body: string, loc: Pick<Location, 'pathname
   try { localStorage.removeItem('funda.sid') } catch { /* storage blocked: the redirect alone starts over */ }
   loc.assign(ONBOARDING_HREF)
   return true
+}
+
+/* 6 Dec (audit): a student page opened with nobody chosen (no ?sid=…, nothing saved) used to load the dev student
+   S028's plan. Such a page goes to onboarding instead. Not onboarding itself, the admin console, the lab or the Studio,
+   which pick students on purpose. Exported for tests. */
+export function startsWithoutStudent(loc: Pick<Location, 'pathname' | 'hash'>, who: string | null): boolean {
+  if (who || !loc.pathname.startsWith('/riffs/')) return false
+  return !/^\/riffs\/onboarding/.test(loc.pathname) && !loc.hash.startsWith('#admin')
 }
 
 export const get = <T>(path: string) => api<T>(path)
