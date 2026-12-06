@@ -108,6 +108,8 @@ function createBoard(mvp = false, showTour = true) {
     draft: '',
     toast: '',
     line: '',
+    /** The student's last ask and Plux's whole answer, on the Board until closed (typing always shows something). */
+    reply: null as null | { id: string; q: string; a: string; state: 'thinking' | 'done' },
     /** A plan change Plux proposed: the student decides (Accept or Not now). */
     change: null as null | { id: number | null; text: string; state: 'open' | 'busy' | 'done'; result?: string },
     lineKey: 0,
@@ -1401,7 +1403,8 @@ function createBoard(mvp = false, showTour = true) {
         S.drawerOpen = true
         break
       case 'close':
-        if (S.drawerOpen) closeDrawer()
+        if (S.reply) S.reply = null
+        else if (S.drawerOpen) closeDrawer()
         else S.typing = false
         break
       case 'lessons':
@@ -1509,6 +1512,7 @@ function createBoard(mvp = false, showTour = true) {
         const m = S.talk.find((x) => x.id === chat!.id)
         if (m) m.text = chat.text
         if (chat.side && S.btw) S.btw.a = chat.text
+        else if (S.reply?.id === chat.id) S.reply.a = chat.text
         else if (S.phase !== 'loading') S.interject = tail(chat.text)
         return
       }
@@ -1519,6 +1523,7 @@ function createBoard(mvp = false, showTour = true) {
       }
       case 'scene_start': {
         X.live = new LiveLesson(e)
+        S.reply = null
         S.made = [...turnTools, e.source === 'model' ? 'Written for you, every answer checked' : e.source === 'cache' ? 'Written for you earlier, opened from cache' : 'Checked ahead of time']
         if (chat) S.interject = ''
         if (S.phase !== 'loading') {
@@ -1554,7 +1559,11 @@ function createBoard(mvp = false, showTour = true) {
         if (chat && !mine(e)) {
           /* an earlier turn ended; the reply being written goes on */
         } else if (chat?.side) chat = null
-        else if (chat) {
+        else if (chat && S.reply?.id === chat.id) {
+          if (!S.reply.a) S.reply.a = 'Here it is on the Board.'
+          S.reply.state = 'done'
+          chat = null
+        } else if (chat) {
           const said = S.interject
           chat = null
           setTimeout(() => S.interject === said && (S.interject = ''), 4200)
@@ -1568,6 +1577,7 @@ function createBoard(mvp = false, showTour = true) {
           const m = S.talk.find((x) => x.id === chat!.id)
           if (m && !m.text) m.text = 'I can’t reach my notes right now. The board still works.'
           if (chat.side && S.btw) S.btw.a = m?.text ?? ''
+          else if (S.reply?.id === chat.id) S.reply = { ...S.reply, a: S.reply.a || 'I can’t reach my notes right now. Ask me again.', state: 'done' }
           else S.interject = 'I can’t reach my notes right now. The board still works.'
           chat = null
           setTimeout(() => (S.interject = ''), 3200)
@@ -1623,6 +1633,7 @@ function createBoard(mvp = false, showTour = true) {
     chat = { id: `a${at}-${S.talk.length}`, text: '', side }
     S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text, at }, { id: chat.id, role: 'assistant', text: '', at })
     S.transcript.push(text)
+    if (!side) S.reply = { id: chat.id, q: text, a: '', state: 'thinking' }
     face.current?.feel('listening')
     const send = (c: LiveClient) => void c.turn(text, { voice: !S.muted, mode, ...(aside ? { aside: true } : {}) })
     if (X.client) send(X.client)
@@ -1688,7 +1699,8 @@ function createBoard(mvp = false, showTour = true) {
 
   function onKeyDown(e: KeyboardEvent) {
     if (e.key === 'Escape') {
-      if (S.browsing) backToLesson()
+      if (S.reply && !S.typing) S.reply = null
+      else if (S.browsing) backToLesson()
       else if (S.flagOpen) S.flagOpen = false
       else if (S.topicsOpen) S.topicsOpen = false
       else if (S.drawerOpen) closeDrawer()
@@ -1762,6 +1774,18 @@ function createBoard(mvp = false, showTour = true) {
     return 5 + (S.phase === 'lesson' || (S.typing && S.draft) ? tool : 0) + tool / 2
   }
   const bubble = () => S.interject || S.line
+  /** One line on what to do now (the Board's coach), by where the lesson is. */
+  const coach = () => {
+    const talk = voice.state.sttUp ? 'hold Space to talk' : 'press / to type'
+    if (S.phase === 'idle') return `Pick a lesson below, or ask Plux anything: ${talk}.`
+    if (S.phase === 'done') return 'Pick what’s next below, or ask Plux anything.'
+    if (S.phase !== 'lesson') return ''
+    if (S.stage === 'ask') return 'Tap an answer on the Board, or say it.'
+    if (S.stage === 'ladder') return 'Say “next” to go on.'
+    if (S.stage === 'sayback') return 'Say what it’s for in one line, then tap Check.'
+    if (S.paused) return 'Paused. Say “resume” to go on.'
+    return `Listen along. Say “pause”, or ask a question: ${talk}.`
+  }
   const placeholder = () => {
     if (S.phase === 'idle') return voice.state.sttUp ? 'Ask Plux anything, or hold Space to talk' : 'Ask anything, or paste a question'
     if (S.stage === 'sayback') return 'In your own words…'
@@ -1789,7 +1813,7 @@ function createBoard(mvp = false, showTour = true) {
     caught, missedSlip, talkMeThrough, askAbout,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, closeDrawer, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
-    phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
+    phone, guideSize, guideTransform, mood, micRight, bubble, placeholder, coach,
     X, sc, comp, sData, sAsk, sWalkLines, startScene, answerScene, stepScene,
     connectLive, openLive, followPersona, liveTurn, decideChange,
     /** For the voice lane (src/voice/): the live client (setAudioSink, interrupt) and a spoken line's seq. */
@@ -2559,6 +2583,20 @@ export default function LearnBoard({ card }: { card?: string }) {
         >
           <Guide ref={b.face} mood={b.mood()} size={guideSize} tone="Moon" />
         </div>
+
+        {/* Plux's answer to what the student just typed or said: on the Board until closed. */}
+        {S.reply && !S.browsing && (
+          <div className="board-reply" role="status" aria-live="polite">
+            <button className="board-reply-x" aria-label="Close" onClick={() => (S.reply = null)}>
+              <Icon name="close" size={16} />
+            </button>
+            <p className="board-reply-q">You: {S.reply.q}</p>
+            <p className="board-reply-a">{S.reply.a || (S.reply.state === 'thinking' ? 'Plux is reading your notes…' : '')}</p>
+          </div>
+        )}
+        {b.coach() && phase !== 'intro' && phase !== 'loading' && !S.browsing && (
+          <p className={cx('board-coach', { low: phase === 'done' })}>{b.coach()}</p>
+        )}
 
         {/* Ask the professor: a plan change Plux proposed (the student decides), and one-tap asks once a lesson is said back. */}
         {(S.change || ((phase === 'done' || stage === 'sayback') && !S.browsing)) && (

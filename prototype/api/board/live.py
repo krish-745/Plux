@@ -56,6 +56,8 @@ def _students() -> list[dict]:
     except Exception:  # noqa: BLE001 - the Board shows no picker rather than failing
         log.warning("board students unavailable", exc_info=True)
         return []
+QUESTION = re.compile(r"\?|^\s*(what|why|how|when|where|which|who|is|are|does|do|can|could|explain|tell|show|"
+                      r"give|define|meaning|difference|example)\b", re.I)
 HISTORY_TURNS = 8
 STORE_MAX = 256
 LINES_MAX = 4096
@@ -907,7 +909,12 @@ class Turn:
                 reply = ("Here it is on the Board. Start with the question there." if opened
                          else "I couldn't answer that just now. Ask me again.")
                 self.emit("text_delta", text=reply)
-            seqs = [self.chan.say(self, self.id, conv_id, line, voice=req.voice) for line in lev.say_lines(reply)]
+            seqs = []
+            for line in lev.say_lines(reply):
+                try:  # a line with code or markup isn't spoken; the reply still shows whole in the chat
+                    seqs.append(self.chan.say(self, self.id, conv_id, line, voice=req.voice))
+                except ValueError:
+                    log.info("board: unspoken line skipped")
             if pick_f is not None:
                 try:
                     grounded = pick_f.result(timeout=GROUND_WAIT_S)
@@ -927,7 +934,8 @@ class Turn:
                                                                            or out.roleplay or out.mode == "roleplay"):
             chat_store.record(sid, self.thread["id"], self.id, req.text, reply, cites=out.cites, sources=out.sources,
                               page={"screen": "board", **({"topic": board["skill"]} if board else {})}, ms=out.ms)
-        self._release(reply if out is not None else "")
+        # a fallback line ("I'll have that in a moment") is never written on the Board: the outline plays instead
+        self._release(reply if out is not None and not out.fallback_used else "")
         self._change_card(out, sid)
 
     def _release(self, reply: str) -> None:
@@ -972,9 +980,12 @@ class Turn:
         from prototype.api.modeldoor.door import call_meta
         from prototype.api.plux.agent import TurnIn, run_turn
 
-        ctx = {"page": page, "btw": bool(self.req.aside), "end": False, "off_record": False, "history": history}
+        # Demo (6 Dec): a question asked mid-lesson is still an aside (it never swaps the lesson), but it runs on the
+        # main lane with the notes searched first; only small talk stays on the side lane ("I have no notes on that").
+        small_talk = bool(self.req.aside) and not QUESTION.search(text)
+        ctx = {"page": page, "btw": small_talk, "end": False, "off_record": False, "history": history}
         thread = getattr(self, "thread", None)
-        if self.req.aside:
+        if small_talk:
             # an aside runs on the side lane, which doesn't build the agent's context: it gets this Board talk's last
             # turns (asides included) as "Student: / You:" lines, else the thread's
             from prototype.api.plux import chat_store
@@ -992,6 +1003,8 @@ class Turn:
         tap.on_messages = self.gate.see
         try:
             with call_meta(off_record=False):
+                # The main lane's own notes pre-search answers questions; the forced deeper pass (TurnIn.deep) falls
+                # back to "I'll have that in a moment" when the notes have no vectors, so the Board doesn't force it.
                 out = run_turn(TurnIn(student_id=self.chan.student_id, text=text, context=ctx, lane="main"), model=tap)
         except Exception:  # noqa: BLE001
             log.warning("board live agent failed", exc_info=True)
@@ -1126,7 +1139,8 @@ def teach_scene(scene: CompiledScene, reply: str) -> CompiledScene | None:
     from .gen.compile import compile_draft
 
     sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", lev.shown(reply) if reply else "") if x.strip()]
-    if not sentences or not scene.beats:
+    canned = ("I'll have that in a moment", "I couldn't answer that", "Here it is on the Board", "I can’t reach")
+    if not sentences or not scene.beats or any(sentences[0].startswith(c) for c in canned):
         return None
     half = max(1, (len(sentences) + 1) // 2)
     what, example = " ".join(sentences[:half]), " ".join(sentences[half:])

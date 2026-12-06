@@ -1348,3 +1348,18 @@ html[data-edition='mvp'] .dock.open { border-color: rgb(240 179 106 / 0.22); box
 html[data-edition='mvp'], html[data-edition='mvp'] body { overflow-x: clip; }
 /* Dev only: on the riffs DialKit sits top right; it starts under the top bar so Plux keeps the bar's corner (lead, 6 Dec). */
 .dialkit-panel[data-position='top-right'] { top: 120px; max-height: calc(100dvh - 120px - 16px); }
+
+/* Demo board pass (6 Dec): calmer bubbles, Plux's reply card, and the coach line. */
+.speech { max-width: min(520px, calc(100% - 40px)); }
+.bubble { max-height: 38vh; overflow: auto; font-size: var(--t-body, 17px); line-height: 1.45; padding: 12px 18px 13px; border-radius: 22px 22px 22px 8px; text-wrap: pretty; overscroll-behavior: contain; }
+.board-reply { position: absolute; right: 28px; bottom: 128px; z-index: 34; width: min(440px, calc(100% - 56px)); max-height: 46vh; overflow: auto; padding: 14px 44px 16px 18px; border-radius: 22px; background: rgb(var(--ground-rgb) / 0.94); border: 1px solid var(--pane-line); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--pane-blur); backdrop-filter: var(--pane-blur); color: var(--ink); animation: pop-in var(--dur-pop) var(--ease-pop) both; overscroll-behavior: contain; }
+.board-reply-q { margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: rgb(var(--ink-rgb) / 0.6); }
+.board-reply-a { margin: 0; font-size: 15.5px; line-height: 1.55; text-wrap: pretty; white-space: pre-wrap; }
+.board-reply-x { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 0; background: transparent; color: rgb(var(--ink-rgb) / 0.6); cursor: pointer; }
+.board-reply-x:hover { background: rgb(var(--ink-rgb) / 0.08); color: var(--ink); }
+.board-coach { position: absolute; left: 50%; bottom: 102px; transform: translateX(-50%); z-index: 29; margin: 0; max-width: calc(100% - 48px); text-align: center; font-size: 13px; line-height: 1.4; color: rgb(var(--ink-rgb) / 0.62); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board-coach.low { bottom: 88px; }
+@media (max-width: 640px) {
+  .board-reply { right: 16px; left: 16px; width: auto; bottom: 150px; }
+  .board-coach { white-space: normal; }
+}
