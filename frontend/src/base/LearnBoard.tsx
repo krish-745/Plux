@@ -44,7 +44,7 @@ import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import LiveWait from './LiveWait'
-import { SkillCoin, cardOf, kindArt } from '@/base/cards'
+import { SkillCoin, cardOf, familyArt, kindArt, topicFamily, type Course, type FamilyKey } from '@/base/cards'
 import { SET, type SetCard } from '@/base/cards/set'
 import { boardHref } from '@/live/href'
 import { gradeSayBack } from '@/scenes/validate'
@@ -2055,7 +2055,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 <div className="cards">
                   {mine.slice(0, 3).map((l, i) => (
                     <a key={l.topic} className="fade-up card row-card" style={{ '--i': i + 2 } as CSSProperties} href={`#board/${encodeURIComponent(l.topic)}`}>
-                      <span className={cx('tile art', ['blue', 'pis', 'lav', 'mar'][i % 4])}>
+                      <span className={cx('tile art', ['blue', 'pis', 'lav', 'mar'][i % 4])} style={!l.card && l.family ? { background: `url(${familyArt(l.family)}) center / cover` } : undefined}>
                         {l.card ? <SkillCoin c={l.card} s={64} /> : <img src={kindArt('step')} alt="" width={64} height={64} style={{ objectFit: 'contain' }} />}
                       </span>
                       <span className="row-copy">
@@ -2902,7 +2902,7 @@ const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium',
 /** A chosen student's own starts (strict live): tonight's step and the other open steps from GET /today, each drawn with
  *  its skill card's art from /model `card`, or the step kind's art when no card covers the topic. A row opens that topic's
  *  lesson over the live channel (the card effect below). */
-type LiveStart = { topic: string; name: string; why: string; line: string; card: SetCard | null }
+type LiveStart = { topic: string; name: string; why: string; line: string; card: SetCard | null; family?: FamilyKey }
 type LiveStep = { topic?: string; topic_name?: string; why?: string; reason_words?: string; minutes?: number }
 const liveNames = new Map<string, string>()
 type ModelTopic = { topic: string; card?: string | null; for_goal?: boolean; claimed_level?: string | null; diagnostic_pct?: number | null }
@@ -2929,7 +2929,10 @@ function useLiveStarts(on: boolean): { rows: LiveStart[] | null; failed: boolean
     void Promise.all([
       get<{ step?: LiveStep | null; alternatives?: LiveStep[] }>(`${base}/today?minutes=10`),
       studentModel(sid),
-    ]).then(([t, m]) => {
+      /* the week's sessions name their courses: a card-less step's subject field (base/cards/family.ts); a failure leaves the kind's own look */
+      get<{ days?: { sessions: { t: string; card?: string; course?: string | null; course_code?: string | null }[] }[] }>(`${base}/plan/days`).catch(() => null),
+    ]).then(([t, m, wk]) => {
+      const courses: Course[] = (wk?.days ?? []).flatMap((d) => d.sessions.filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] })))
       if (off) return
       const cards = new Map((m.topics ?? []).filter((x) => x.card).map((x) => [x.topic, x.card!]))
       const seen = new Set<string>()
@@ -2938,7 +2941,7 @@ function useLiveStarts(on: boolean): { rows: LiveStart[] | null; failed: boolean
         const name = x.topic_name ?? x.topic.replace(/_/g, ' ')
         liveNames.set(x.topic, name)
         const id = cards.get(x.topic)
-        return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : ''].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null }
+        return { topic: x.topic, name, why: i === 0 ? 'Tonight’s step' : 'Also open', line: [x.reason_words ? x.reason_words[0]!.toUpperCase() + x.reason_words.slice(1) : x.why ?? 'Start from the first step', x.minutes ? `${x.minutes} min` : ''].filter(Boolean).join(' · '), card: (id && SET.find((k) => k.id === id)) || null, family: topicFamily({ card: id, topic: x.topic, name }, courses) }
       }))
     }).catch(() => { if (!off) setFailed(true) })
     return () => void (off = true)
